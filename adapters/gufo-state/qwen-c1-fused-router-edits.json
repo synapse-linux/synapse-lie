@@ -1,0 +1,43 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Bind the opt-in exact F16 projection and TopK fusion on gfx1151 AR C1",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "#include \"src/models/qwen38_flash_next/config.hpp\"",
+      "new": "#include \"src/models/qwen38_flash_next/config.hpp\"\n#define LIE_GUFO_FUSED_ROUTER_C1 1",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  [[nodiscard]] const Config& config() const noexcept {",
+      "new": "  [[nodiscard]] bool LieFusedRouterActive() const noexcept {\n    return s_.router_publication != nullptr;\n  }\n  [[nodiscard]] const Config& config() const noexcept {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    std::uint32_t* expert_counts;",
+      "new": "    std::uint32_t* expert_counts;\n    std::uint32_t* router_publication{nullptr};",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_small.h\"",
+      "new": "#include \"lie/hip_qwen_small.h\"\n#include \"lie/hip_qwen_token_ops.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  s.expert_counts = Alloc<std::uint32_t>(a, c.num_experts, error_msg);",
+      "new": "  s.expert_counts = Alloc<std::uint32_t>(a, c.num_experts, error_msg);\n  if (options.lie_c1_f16_stack && c.hidden_size == 2560 &&\n      c.num_experts == 512 && c.num_experts_used == 10) {\n    s.router_publication = Alloc<std::uint32_t>(a, 1, error_msg);\n    if (!s.router_publication ||\n        !Check(hipMemsetAsync(s.router_publication, 0, sizeof(std::uint32_t), e->stream_),\n               \"router publication init\", error_msg)) {\n      return false;\n    }\n  }",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (router_projection == RouterProjection::kCompute &&\n      !Dense(l.router, x, s_.router, n_tokens, error_msg, ordinary_decode)) {\n    return false;\n  }\n  RouterTopK(s_.router, c.num_experts + 1, s_.ids, s_.weights, n_tokens,\n             c.num_experts, used, stream_);",
+      "new": "  bool fused_router = false;\n  if (s_.router_publication && ordinary_decode && !prefill_phase && n_tokens == 1 &&\n      router_projection == RouterProjection::kCompute &&\n      l.router.type == GgmlType::kF16 && l.router.rows == 513 && l.router.cols == 2560) {\n    const lie_qwen_dense_request request{static_cast<std::uint32_t>(l.router.type),\n        l.router.cols, l.router.rows, n_tokens, false, model_->max_half_cols()};\n    lie_qwen_dense_route route{};\n    fused_router = lie_qwen_dense_route_make(&request, &route, nullptr) == LIE_OK &&\n        lie_qwen_f16_stack_ar_eligible(&request, route, true,\n            reinterpret_cast<std::uintptr_t>(l.router.data), reinterpret_cast<std::uintptr_t>(x));\n    if (fused_router) {\n      if (!lie_hip_qwen_router_fused_c1(l.router.data, x, s_.router, s_.ids, s_.weights,\n              s_.router_publication, stream_)) {\n        AssignError(error_msg, \"F16 fused router launch failed\");\n        return false;\n      }\n      lie_gufo::observe_dense(l.router.lie_matrix_plan, request.storage_type, l.router.cols,\n          l.router.rows, n_tokens, false, request.max_half_cols, LIE_QWEN_DENSE_F16_ROUTER_FUSED);\n    }\n  }\n  if (!fused_router) {\n    if (router_projection == RouterProjection::kCompute &&\n        !Dense(l.router, x, s_.router, n_tokens, error_msg, ordinary_decode)) {\n      return false;\n    }\n    RouterTopK(s_.router, c.num_experts + 1, s_.ids, s_.weights, n_tokens,\n               c.num_experts, used, stream_);\n  }",
+      "count": 1
+    }
+  ]
+}

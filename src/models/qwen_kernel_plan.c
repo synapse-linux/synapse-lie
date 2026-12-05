@@ -46,6 +46,15 @@ static bool q8_generic_cu_binding(const lie_kernel_plan_entry *entry,uint32_t ty
          (entry->k==2560&&entry->m==128&&!strcmp(entry->name,"indexer.k"))||
          (entry->k==640&&entry->m==2560&&!strcmp(entry->name,"shared.down")));
 }
+static bool router_fused_binding(const lie_kernel_plan_entry *entry,uint32_t type) {
+    return entry->phase==1 && type==LIE_GGUF_F16 && entry->k==2560 && entry->m==513 &&
+        !strcmp(entry->name,"router.stack");
+}
+static bool moe_q8_reuse_binding(const lie_kernel_plan_entry *entry,uint32_t type) {
+    return entry->phase==1 && entry->storage_type==LIE_GGUF_Q8_0 &&
+        type==LIE_GGUF_Q8_0 && entry->k==2560 && entry->m==640 &&
+        !strcmp(entry->name,"shared.up");
+}
 void lie_qwen_matrix_observer_init(lie_qwen_matrix_observer *o,uint64_t half) {
     memset(o,0,sizeof(*o));lie_kernel_plan_info_init(&o->plan);
     snprintf(o->plan.provider,sizeof(o->plan.provider),"qwen-dense");o->max_half_cols=half;
@@ -104,11 +113,72 @@ lie_status lie_qwen_matrix_observer_bind_planar(lie_qwen_matrix_observer *o,
     /* Index zero is semantic prefill, including its singleton output head.
      * The measured variant is selected only for ordinary decode. */
     const uint16_t index=indices[1];
-    if(o->plan.entries[index].selected_variant==LIE_QWEN_POLICY_Q8_PLANAR)return LIE_OK;
+    if(o->allowed_routes[index]&(UINT64_C(1)<<LIE_QWEN_DENSE_Q8_PLANAR))return LIE_OK;
+    if(o->plan.entries[index].selected_variant==LIE_QWEN_POLICY_Q8_GREEDY)
+        return invalid(e,"Planar vocabulary cannot replace an active raw binding");
     lie_kernel_plan_entry *entry=&o->plan.entries[index];
     entry->selected_variant=LIE_QWEN_POLICY_Q8_PLANAR;
     o->allowed_routes[index]|=UINT64_C(1)<<LIE_QWEN_DENSE_Q8_PLANAR;
     o->plan.fingerprint=word(word(o->plan.fingerprint,index),entry->selected_variant);
+    if(!o->plan.fingerprint)o->plan.fingerprint=1;
+    return LIE_OK;
+}
+lie_status lie_qwen_matrix_observer_bind_greedy(lie_qwen_matrix_observer *o,
+    uint16_t index,lie_error *e) {
+    if(!o||o->failed||index>=o->plan.count)
+        return invalid(e,"Invalid greedy vocabulary observer binding");
+    const lie_kernel_plan_entry *bound=&o->plan.entries[index];
+    if(bound->phase!=1||strcmp(bound->name,"output")||bound->storage_type!=LIE_GGUF_Q8_0||
+       o->device_type[index]!=LIE_GGUF_Q8_0||bound->k!=2560||bound->m!=248320||
+       (bound->selected_variant!=LIE_QWEN_POLICY_Q8_PLANAR&&bound->selected_variant!=LIE_QWEN_POLICY_Q8))
+        return invalid(e,"Greedy vocabulary requires a bound original Q8_0 decode output");
+    for(uint32_t i=0;i<o->plan.count;++i)
+        if(o->plan.entries[i].dispatch_count)
+            return invalid(e,"Greedy vocabulary must be bound before dispatch");
+    lie_kernel_plan_entry *entry=&o->plan.entries[index];
+    entry->selected_variant=LIE_QWEN_POLICY_Q8_GREEDY;
+    o->allowed_routes[index]|=UINT64_C(1)<<LIE_QWEN_DENSE_Q8_GREEDY;
+    o->plan.fingerprint=word(word(o->plan.fingerprint,index),entry->selected_variant);
+    if(!o->plan.fingerprint)o->plan.fingerprint=1;
+    return LIE_OK;
+}
+lie_status lie_qwen_matrix_observer_bind_fused_router(lie_qwen_matrix_observer *o,lie_error *e) {
+    if(!o||o->failed)return invalid(e,"Invalid fused router observer binding");
+    unsigned count=0;
+    for(uint32_t i=0;i<o->plan.count;++i) {
+        if(o->plan.entries[i].dispatch_count)
+            return invalid(e,"Fused router must be bound before dispatch");
+        count+=router_fused_binding(&o->plan.entries[i],o->device_type[i]);
+    }
+    if(!count)return invalid(e,"Fused router requires a bound F16 router stack");
+    for(uint32_t i=0;i<o->plan.count;++i) {
+        lie_kernel_plan_entry *entry=&o->plan.entries[i];
+        if(!router_fused_binding(entry,o->device_type[i])||
+           entry->selected_variant==LIE_QWEN_POLICY_F16_ROUTER_FUSED)continue;
+        entry->selected_variant=LIE_QWEN_POLICY_F16_ROUTER_FUSED;
+        o->allowed_routes[i]|=UINT64_C(1)<<LIE_QWEN_DENSE_F16_ROUTER_FUSED;
+        o->plan.fingerprint=word(word(o->plan.fingerprint,i),entry->selected_variant);
+    }
+    if(!o->plan.fingerprint)o->plan.fingerprint=1;
+    return LIE_OK;
+}
+lie_status lie_qwen_matrix_observer_bind_moe_q8_reuse(lie_qwen_matrix_observer *o,lie_error *e) {
+    if(!o||o->failed)return invalid(e,"Invalid Q8_1 MoE reuse observer binding");
+    unsigned count=0;
+    for(uint32_t i=0;i<o->plan.count;++i) {
+        if(o->plan.entries[i].dispatch_count)
+            return invalid(e,"Q8_1 MoE reuse must be bound before dispatch");
+        count+=moe_q8_reuse_binding(&o->plan.entries[i],o->device_type[i]);
+    }
+    if(!count)return invalid(e,"Q8_1 MoE reuse requires a bound native Q8 shared up");
+    for(uint32_t i=0;i<o->plan.count;++i) {
+        lie_kernel_plan_entry *entry=&o->plan.entries[i];
+        if(!moe_q8_reuse_binding(entry,o->device_type[i])||
+           entry->selected_variant==LIE_QWEN_POLICY_Q8_MOE_REUSE)continue;
+        entry->selected_variant=LIE_QWEN_POLICY_Q8_MOE_REUSE;
+        o->allowed_routes[i]|=UINT64_C(1)<<LIE_QWEN_DENSE_Q8_MOE_REUSE;
+        o->plan.fingerprint=word(word(o->plan.fingerprint,i),entry->selected_variant);
+    }
     if(!o->plan.fingerprint)o->plan.fingerprint=1;
     return LIE_OK;
 }
@@ -163,7 +233,7 @@ void lie_qwen_matrix_observer_record(lie_qwen_matrix_observer *o,uint16_t index,
     if(!o||o->failed)return;
     /* Selection already occurred once at the numerical boundary. Do not
      * repeat shape resolution, allocation or synchronization while observing. */
-    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT||
+    if(!r||!r->rows||index>=o->plan.count||route<1||route>LIE_QWEN_DENSE_Q8_MOE_REUSE||
        !(o->allowed_routes[index]&(UINT64_C(1)<<route))){o->failed=true;return;}
     lie_kernel_plan_entry *entry=&o->plan.entries[index];
     if(r->storage_type!=o->device_type[index]||r->k!=entry->k||r->m!=entry->m||
@@ -186,8 +256,21 @@ void lie_qwen_matrix_observer_record(lie_qwen_matrix_observer *o,uint16_t index,
         !q8_input_binding(entry,r->storage_type)||r->prefill||r->rows!=1)){
         o->failed=true;return;
     }
-    const bool planar=entry->selected_variant==LIE_QWEN_POLICY_Q8_PLANAR&&r->rows==1&&!r->prefill;
-    if((route==LIE_QWEN_DENSE_Q8_PLANAR)!=planar){o->failed=true;return;}
+    if(route==LIE_QWEN_DENSE_F16_ROUTER_FUSED&&
+       (entry->selected_variant!=LIE_QWEN_POLICY_F16_ROUTER_FUSED||
+        !router_fused_binding(entry,r->storage_type)||r->prefill||r->rows!=1)) {
+        o->failed=true;return;
+    }
+    if(route==LIE_QWEN_DENSE_Q8_MOE_REUSE&&
+       (entry->selected_variant!=LIE_QWEN_POLICY_Q8_MOE_REUSE||
+        !moe_q8_reuse_binding(entry,r->storage_type)||r->prefill||r->rows!=1)) {
+        o->failed=true;return;
+    }
+    const bool singleton=r->rows==1&&!r->prefill;
+    const bool planar=singleton&&(o->allowed_routes[index]&(UINT64_C(1)<<LIE_QWEN_DENSE_Q8_PLANAR));
+    if(route==LIE_QWEN_DENSE_Q8_GREEDY) {
+        if(!singleton||entry->selected_variant!=LIE_QWEN_POLICY_Q8_GREEDY){o->failed=true;return;}
+    }else if((route==LIE_QWEN_DENSE_Q8_PLANAR)!=planar){o->failed=true;return;}
     ++entry->dispatch_count;entry->observed_route_mask|=UINT64_C(1)<<route;
 }
 lie_status lie_qwen_matrix_observer_snapshot(const lie_qwen_matrix_observer *o,

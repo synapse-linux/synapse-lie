@@ -44,7 +44,10 @@ typedef enum {
     LIE_QWEN_DENSE_Q8_K_COOPERATIVE,
     LIE_QWEN_DENSE_Q8_K_CU_MODE,
     LIE_QWEN_DENSE_Q8_GENERIC_CU_MODE,
-    LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT
+    LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT,
+    LIE_QWEN_DENSE_Q8_GREEDY,
+    LIE_QWEN_DENSE_F16_ROUTER_FUSED,
+    LIE_QWEN_DENSE_Q8_MOE_REUSE
 } lie_qwen_dense_route;
 typedef struct {
     uint32_t storage_type, k, m, rows;
@@ -60,6 +63,9 @@ static inline bool lie_qwen_expert_matrix_rows(bool prefill,uint32_t rows) {
 }
 lie_status lie_qwen_dense_route_make(const lie_qwen_dense_request *,
                                     lie_qwen_dense_route *,lie_error *);
+/* Exact one-row F16 router and SSM alpha/beta projections on gfx1151. */
+bool lie_qwen_f16_stack_ar_eligible(const lie_qwen_dense_request *, lie_qwen_dense_route,
+                                    bool ordinary_decode, uintptr_t weights, uintptr_t input);
 /* Exact host policy for the two GatedDense projections and their activation.
  * The selected caller retains quantization, launches, errors and fallback. */
 typedef struct {
@@ -87,12 +93,18 @@ lie_qwen_gated_dense_route lie_qwen_gated_dense_activation_route(
  * caller owns an exact row group, contiguous shared scratch and one stream.
  * This predicate does not change ordinary dense dispatch or allocate state. */
 bool lie_qwen_shared_rows_candidate(const lie_qwen_gated_dense_request *);
+/* Ordinary AR C1 route for the same exact Q8_0 triplet. */
+bool lie_qwen_shared_gate_pack_candidate(const lie_qwen_gated_dense_request *,
+    bool ordinary_decode);
+bool lie_qwen_shared_gate_pack_default(uint32_t position);
+uint64_t lie_qwen_shared_gate_pack_graph_key(uint64_t trunk, bool enabled);
 /* Static row-policy IDs are distinct from observed launcher routes above.
  * storage_type in the public snapshot remains the original GGUF type, even
  * when the existing uploader creates an F16 numerical view of a router. */
 enum { LIE_QWEN_POLICY_Q8=8,LIE_QWEN_POLICY_F32,LIE_QWEN_POLICY_F16,LIE_QWEN_POLICY_BF16,
        LIE_QWEN_POLICY_Q8_PLANAR,LIE_QWEN_POLICY_Q8_GENERIC_CU,
-       LIE_QWEN_POLICY_Q8_WEIGHT_HINT };
+       LIE_QWEN_POLICY_Q8_WEIGHT_HINT,LIE_QWEN_POLICY_Q8_GREEDY,
+       LIE_QWEN_POLICY_F16_ROUTER_FUSED,LIE_QWEN_POLICY_Q8_MOE_REUSE };
 /* The linked model provider reports its actual compiled CU leaf. This pure
  * C17 query performs no device work and is shared by caller and observation.
  * Q8_VEC means the provider did not compile the optimized CU delivery. */
@@ -117,6 +129,16 @@ lie_status lie_qwen_matrix_observer_bind(lie_qwen_matrix_observer *,const char *
  * regimes. No pointer or GPU work in the plan. */
 lie_status lie_qwen_matrix_observer_bind_planar(lie_qwen_matrix_observer *,
     const uint16_t indices[2],lie_error *);
+/* On a bound planar output, admit exact greedy selection with the same
+ * planar fallback for consumers that need a full logit row. */
+lie_status lie_qwen_matrix_observer_bind_greedy(lie_qwen_matrix_observer *,
+    uint16_t decode_index,lie_error *);
+/* Admit the exact singleton F16 router stack with the native Dense fallback.
+ * Bind once after model upload and before host launcher observation. */
+lie_status lie_qwen_matrix_observer_bind_fused_router(lie_qwen_matrix_observer *,lie_error *);
+/* Admit the shared/routed gated pair as one decode activation reuse route
+ * under the shared.up binding, before its first observed dispatch. */
+lie_status lie_qwen_matrix_observer_bind_moe_q8_reuse(lie_qwen_matrix_observer *,lie_error *);
 /* Private model profile: after all device descriptor bindings and before any
  * launch. Admit only reached original-Q8 indexer/down decode roles, include
  * the selection in the fingerprint, and retain native route fallbacks.

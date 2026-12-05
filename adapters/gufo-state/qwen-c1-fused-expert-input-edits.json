@@ -1,0 +1,103 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Reuse the shared expert's Q8_1 input with native or fused routed gate/up on the same stream",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool Quantize(const float* x, std::uint32_t n_tokens, std::uint32_t k,",
+      "new": "  struct ExpertInputLoan {\n    Q8Input activation;\n    void* alternate;  // Shared down retires this slot before routed gate/up writes it.\n  };\n  bool Quantize(const float* x, std::uint32_t n_tokens, std::uint32_t k,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                  bool routed_gate_pack_requested = false) const;\n  bool MoeBatch",
+      "new": "                  bool routed_gate_pack_requested = false,\n                  const ExpertInputLoan* input_loan = nullptr) const;\n  bool MoeBatch",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::uint32_t used = c.num_experts_used;\n  if (terminal) {",
+      "new": "  const std::uint32_t used = c.num_experts_used;\n  ExpertInputLoan input_loan{};\n  if (terminal) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!Dense(l.shexp_down, Q8Input{nullptr, packed, n_tokens, l.shexp_down.cols},\n               s_.shexp_out, error_msg)) {\n      return false;\n    }\n  } else {",
+      "new": "    if (!Dense(l.shexp_down, Q8Input{nullptr, packed, n_tokens, l.shexp_down.cols},\n               s_.shexp_out, error_msg)) {\n      return false;\n    }\n    if (expert_input_reuse_requested && expert_stop == RoutedExpertStop::kComplete &&\n        out == s_.block_out && shared_input.data && shared_input.data != packed) {\n      const auto binding = [](const DeviceTensor& w) -> lie_qwen_expert_binding {\n        return {static_cast<std::uint32_t>(w.type), w.cols, w.rows, w.experts};\n      };\n      const lie_qwen_gated_experts_request routed{\n          binding(l.ffn_gate_exps), binding(l.ffn_up_exps), n_tokens, used, prefill_phase};\n      if (lie_qwen_moe_input_reuse_eligible(&routed))\n        input_loan = {shared_input, packed};\n    }\n  } else {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  return MoeExperts(l, x, out, n_tokens, error_msg, iq2_scope, compact_q4_final,\n                    expert_stop, routed_gate_pack_requested);",
+      "new": "  return MoeExperts(l, x, out, n_tokens, error_msg, iq2_scope, compact_q4_final,\n                    expert_stop, routed_gate_pack_requested,\n                    input_loan.activation.data ? &input_loan : nullptr);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "\n                          bool routed_gate_pack_requested) const {",
+      "new": "\n                          bool routed_gate_pack_requested,\n                          const ExpertInputLoan* input_loan) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    Q8Input input;\n    if (!Quantize(x, n_tokens, c.hidden_size, &input, error_msg)) return false;\n    auto* packed = s_.x_q8[lie_qwen_stage_next_q8_slot(&stage_cache_)];\n    if (lie_hip_qwen_moe_q4_gate_pack(l.ffn_gate_exps.data, l.ffn_up_exps.data,\n                                     input.data, s_.ids, packed, stream_) != 0) {",
+      "new": "    Q8Input input{};\n    void* packed;\n    if (input_loan) {\n      input = input_loan->activation;\n      packed = input_loan->alternate;\n    } else {\n      if (!Quantize(x, n_tokens, c.hidden_size, &input, error_msg)) return false;\n      packed = s_.x_q8[lie_qwen_stage_next_q8_slot(&stage_cache_)];\n    }\n    if (lie_hip_qwen_moe_q4_gate_pack(l.ffn_gate_exps.data, l.ffn_up_exps.data,\n                                     input.data, s_.ids, packed, stream_) != 0) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, x, s_.ids, s_.gate_e,\n                      n_tokens, used, error_msg)) {",
+      "new": "    if (!GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, x, s_.ids, s_.gate_e,\n                      n_tokens, used, error_msg, input_loan ? &input_loan->activation : nullptr)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   bool shared_gate_pack_requested = false,\n                   bool routed_gate_pack_requested = false) const;",
+      "new": "                   bool shared_gate_pack_requested = false,\n                   bool routed_gate_pack_requested = false,\n                   bool expert_input_reuse_requested = false) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   bool attention_pack_requested, bool shared_gate_pack_requested,\n                   bool routed_gate_pack_requested) const;",
+      "new": "                   bool attention_pack_requested, bool shared_gate_pack_requested,\n                   bool routed_gate_pack_requested, bool expert_input_reuse_requested) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           bool shared_gate_pack_requested, bool routed_gate_pack_requested) const {",
+      "new": "                           bool shared_gate_pack_requested, bool routed_gate_pack_requested,\n                           bool expert_input_reuse_requested) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::uint64_t key = lie_qwen_routed_gate_pack_graph_key(",
+      "new": "  static const char* expert_input_reuse_override = std::getenv(\"LIE_DIAG_QWEN_C1_EXPERT_INPUT_SHARE\");\n  const bool expert_input_reuse_requested = shared_gate_pack_requested &&\n      lie_kernel_variant_enabled(lie_qwen_moe_input_reuse_default(start_pos, attention_antirez_q2),\n                                 expert_input_reuse_override);\n  const std::uint64_t gate_pack_key = lie_qwen_routed_gate_pack_graph_key(",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "          shared_gate_pack_requested), routed_gate_pack_requested);",
+      "new": "          shared_gate_pack_requested), routed_gate_pack_requested);\n  const std::uint64_t key = lie_qwen_moe_input_reuse_graph_key(gate_pack_key, expert_input_reuse_requested);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                         attention_pack_requested, shared_gate_pack_requested, routed_gate_pack_requested);",
+      "new": "                         attention_pack_requested, shared_gate_pack_requested, routed_gate_pack_requested,\n                         expert_input_reuse_requested);",
+      "count": 2
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           bool attention_pack_requested, bool shared_gate_pack_requested,\n                           bool routed_gate_pack_requested) const {",
+      "new": "                           bool attention_pack_requested, bool shared_gate_pack_requested,\n                           bool routed_gate_pack_requested, bool expert_input_reuse_requested) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                       RouterProjection::kCompute, shared_gate_pack_requested, routed_gate_pack_requested))",
+      "new": "                       RouterProjection::kCompute, shared_gate_pack_requested, routed_gate_pack_requested,\n                       expert_input_reuse_requested))",
+      "count": 1
+    }
+  ]
+}

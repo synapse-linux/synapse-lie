@@ -37,6 +37,7 @@ if(DEFINED ATTENTION_FIXED_REFUSAL)
 endif()
 set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 set(header src/models/qwen38_flash_next/kernels/rocm/executor.hpp)
+set(LIE_TEST_MATCHED_CONTROL_DIAGNOSTIC ON)
 set(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC OFF)
 lie_variant_files(ON ON parent_files parent)
 set(LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC ON)
@@ -52,13 +53,21 @@ if(NOT count EQUAL 1 OR NOT old_header STREQUAL new_header)
 endif()
 string(JSON old GET "${recipe}" edits 0 old)
 string(JSON new GET "${recipe}" edits 0 new)
-include("${REPOSITORY}/tests/qwen_attention_reference.cmake")
-lie_test_without_compact_q4_final(fixed_only "${code}")
-string(REPLACE "${new}" "${old}" restored "${fixed_only}")
-if(NOT code STREQUAL old_code OR restored STREQUAL fixed_only)
+# Later Q4 manifests extend the enqueue body, so the exact owner coordinate
+# is the selector call shared by the two current compositions.
+set(selector "lie_qwen_attention_fixed_surface_select(&fused_request, ordinary_indexer_prefill)")
+string(REPLACE "${selector}" "" without_enqueue "${code}")
+string(LENGTH "${code}" before)
+string(LENGTH "${without_enqueue}" after)
+string(LENGTH "${selector}" edit_size)
+math(EXPR occurrences "(${before}-${after})/${edit_size}")
+if(NOT code STREQUAL old_code OR NOT occurrences EQUAL 1)
   message(FATAL_ERROR "Normal/diagnostic attention must share one exact enqueue recipe")
 endif()
 if(DEFINED RETAINED_PARENT)
+  include("${REPOSITORY}/tests/qwen_attention_reference.cmake")
+  lie_test_without_compact_q4_final(fixed_only "${code}")
+  string(REPLACE "${new}" "${old}" restored "${fixed_only}")
   file(READ "${RETAINED_PARENT}" retained)
   if(NOT retained STREQUAL restored)
     message(FATAL_ERROR "Restored attention fallback drifted from retained selected parent")
@@ -90,16 +99,29 @@ foreach(fragment
     message(FATAL_ERROR "Attention caller lost ${fragment}")
   endif()
 endforeach()
-# The original preparation and sticky failure handler must surround the new
-# block without a replay/fallback after a failed accepted enqueue.
-string(FIND "${fixed_only}" "PrepareHalfInput(x, n_tokens, l.attn_qkv.cols);\n${new}\n      if (!prepared) {\n        AssignError(error_msg, \"fused attention projection failed\");\n        return false;" surrounding)
-if(surrounding LESS 0)
-  message(FATAL_ERROR "Attention input preparation or sticky failure order changed")
-endif()
+# Preparation, selection and the native fallback are ordered, and an
+# accepted enqueue reaches the same terminal error check without a retry.
+set(order -1)
+foreach(fragment
+    "PrepareHalfInput(x, n_tokens, l.attn_qkv.cols)"
+    "${selector}"
+    "lie_hip_qwen_f16_attention_fixed_surface("
+    "prepared = AttentionF16Gemm("
+    [=[if (!prepared) {
+        AssignError(error_msg, "fused attention projection failed");
+        return false;]=])
+  string(FIND "${code}" "${fragment}" at)
+  if(NOT at GREATER order)
+    message(FATAL_ERROR "Attention preparation/failure order changed near ${fragment}")
+  endif()
+  set(order "${at}")
+endforeach()
 if(DEFINED OUTPUT_EXECUTOR)
   file(WRITE "${OUTPUT_EXECUTOR}" "${code}")
   file(WRITE "${OUTPUT_HEADER}" "${new_header}")
-  file(WRITE "${OUTPUT_PARENT}" "${restored}")
+  if(DEFINED RETAINED_PARENT AND DEFINED OUTPUT_PARENT)
+    file(WRITE "${OUTPUT_PARENT}" "${restored}")
+  endif()
 endif()
 foreach(defect target format state hc half q2fixed q2live)
   execute_process(COMMAND "${CMAKE_COMMAND}" "-DREPOSITORY=${REPOSITORY}"
@@ -109,4 +131,4 @@ foreach(defect target format state hc half q2fixed q2live)
     message(FATAL_ERROR "Attention scope refusal failed for ${defect}: ${error}")
   endif()
 endforeach()
-message(STATUS "Attention shared caller: one normal/diagnostic recipe, exact parent restoration, unchanged ABI/phase/lifetime/failure, seven scope refusals; CPU ONLY, NOT-INFERENCE")
+message(STATUS "Attention shared caller: one normal/diagnostic recipe, unchanged ABI/phase/lifetime/failure, seven scope refusals; CPU ONLY, NOT-INFERENCE")

@@ -11,6 +11,12 @@ bool lie_hip_qwen_rms(const float *input, const float *gamma, float *output, uin
                       uint32_t dim, uint32_t groups, float eps, void *stream);
 bool lie_hip_qwen_router(const float *logits, uint32_t stride, int32_t *ids, float *weights,
                          uint32_t rows, uint32_t experts, uint32_t used, void *stream);
+/* F16 [513,2560], one AR row, 512 experts and top 10. The executor owns the
+ * zero-initialized publication counter on this stream. Consecutive launches
+ * and graph replays must be ordered on that stream. Retains the shared gate
+ * as logits[512]. A true return reports enqueue, not completion. */
+bool lie_hip_qwen_router_fused_c1(const void *weights, const float *input, float *logits,
+    int32_t *ids, float *probabilities, uint32_t *retired, void *stream);
 bool lie_hip_qwen_expert_counts(const int32_t *ids, uint32_t *counts, uint32_t rows,
                                 uint32_t experts, uint32_t used, void *stream);
 bool lie_hip_qwen_moe_epilogue(lie_qwen_token_operation, const void *experts, const float *weights,

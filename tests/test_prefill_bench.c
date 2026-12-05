@@ -74,7 +74,7 @@ static void remove_flag(command *cmd, const char *name) {
   require(false, "missing flag to remove");
 }
 static void base(command *cmd, const char *binary, const char *mode,
-                 const char *output, const char *tokens) {
+                 const char *output, const char *tokens, const char *cache_mb) {
   *cmd = (command){0};
   const char *args[] = {
       binary, "--suite", "core", "--model",
@@ -82,12 +82,15 @@ static void base(command *cmd, const char *binary, const char *mode,
       "--output", output, "--tokens-file", tokens, "--context", "128",
       "--prefill-chunk", "8", "--prefill-capacity", "32", "--users",
       !strcmp(mode, "live") ? "2" : "1", "--tg", "32", "--warmups", "0",
-      "--repetitions", "1", "--kv-cache-ram-mb",
-      !strcmp(mode, "ram") ? "1" : "0", "--ignore-eos",
+      "--repetitions", "1", "--ignore-eos",
       "--prefill-probe", mode, "--timeout-ms", "10000",
       "--kv-cache-min-tokens", "16", "--kv-cache-boundary-trim-tokens", "0",
       "--kv-cache-boundary-align-tokens", "8"};
   for (size_t i = 0; i < sizeof(args) / sizeof(*args); ++i) append(cmd, args[i]);
+  if (cache_mb) {
+    append(cmd, "--kv-cache-ram-mb");
+    append(cmd, cache_mb);
+  }
 }
 static void run(const command *cmd, const char *name, int expected) {
   char log[2400];
@@ -126,7 +129,7 @@ static json_object *row(json_object *rows, const char *name, size_t occurrence) 
   require(false, "missing witness event");
   return NULL;
 }
-static void validate(const char *output, const char *mode) {
+static void validate(const char *output, const char *mode, const char *budget) {
   nb_error error = {0};
   json_object *rows = nb_read(output, true, &error);
   require(rows != NULL, error.message);
@@ -134,6 +137,7 @@ static void validate(const char *output, const char *mode) {
   require(flag(id, "synthetic") &&
               !strcmp(nb_string(id, "prefill_probe"), mode),
           "fixture classification");
+  require(!strcmp(nb_string(id, "cache_budget_mode"), budget), "RAM budget mode");
   json_object *last = json_object_array_get_idx(
       rows, json_object_array_length(rows) - 1);
   require(!strcmp(nb_string(last, "event"), "complete") &&
@@ -188,6 +192,17 @@ static void validate(const char *output, const char *mode) {
       require(json_object_equal(baseline, nb_get(row(rows, "job", step), "output_ids")),
               "complete restored output equality");
     }
+    if (!strcmp(budget, "auto")) {
+      json_object *sample = row(rows, "sample", 4);
+      int64_t state_bytes = nb_number(sample, "cache_largest_state_bytes");
+      int64_t budget_bytes = nb_number(sample, "cache_budget_bytes");
+      require(state_bytes > 0 && state_bytes <= INT64_MAX / 3 &&
+                  budget_bytes >= state_bytes &&
+                  nb_number(sample, "cache_desired_bytes") == 3 * state_bytes &&
+                  nb_number(sample, "cache_context_tokens") == 128 &&
+                  nb_number(sample, "cache_observed_tokens") >= 64,
+              "automatic RAM budget comes from the observed state");
+    }
   }
   char directory[2400];
   require(snprintf(directory, sizeof(directory), "%s.report", output) <
@@ -211,25 +226,35 @@ int main(int argc, char **argv) {
   fputc('[', file);
   for (unsigned i = 0; i < 64; ++i) fprintf(file, "%s%u", i ? "," : "", i);
   require(fputs("]\n", file) >= 0 && !fclose(file), "save physical tokens");
-  const char *modes[] = {"live", "ram", "ssd"};
-  for (unsigned mtp = 0; mtp < 2; ++mtp) for (size_t i = 0; i < 3; ++i) {
-    char name[64], output[2400], disk[2400], log[64];
-    snprintf(name, sizeof(name), "%s-%s.jsonl", modes[i], mtp ? "mtp" : "ar");
-    path(output, name);
-    command cmd;
-    base(&cmd, argv[1], modes[i], output, tokens);
-    if (mtp) append(&cmd, "--mtp");
-    if (i == 2) {
-      snprintf(name, sizeof(name), "ssd-%s", mtp ? "mtp" : "ar");
-      path(disk, name);
-      require(!mkdir(disk, 0700), "private SSD fixture directory");
-      append(&cmd, "--kv-disk-dir"); append(&cmd, disk);
-      append(&cmd, "--kv-disk-space-mb"); append(&cmd, "4");
-      append(&cmd, "--kv-disk-staging-mb"); append(&cmd, "1");
+  const struct {
+    const char *name, *probe, *cache_mb, *budget;
+  } modes[] = {
+      {"live", "live", "0", "off"},
+      {"ram", "ram", "1", "explicit"},
+      {"ssd", "ssd", "0", "off"},
+      {"ram-auto", "ram", "auto", "auto"},
+      {"ram-default", "ram", NULL, "auto"},
+  };
+  for (unsigned mtp = 0; mtp < 2; ++mtp) {
+    for (size_t i = 0; i < sizeof(modes) / sizeof(*modes); ++i) {
+      char name[64], output[2400], disk[2400], log[64];
+      snprintf(name, sizeof(name), "%s-%s.jsonl", modes[i].name, mtp ? "mtp" : "ar");
+      path(output, name);
+      command cmd;
+      base(&cmd, argv[1], modes[i].probe, output, tokens, modes[i].cache_mb);
+      if (mtp) append(&cmd, "--mtp");
+      if (!strcmp(modes[i].probe, "ssd")) {
+        snprintf(name, sizeof(name), "ssd-%s", mtp ? "mtp" : "ar");
+        path(disk, name);
+        require(!mkdir(disk, 0700), "private SSD fixture directory");
+        append(&cmd, "--kv-disk-dir"); append(&cmd, disk);
+        append(&cmd, "--kv-disk-space-mb"); append(&cmd, "4");
+        append(&cmd, "--kv-disk-staging-mb"); append(&cmd, "1");
+      }
+      snprintf(log, sizeof(log), "%s-%s.log", modes[i].name, mtp ? "mtp" : "ar");
+      run(&cmd, log, 0);
+      validate(output, modes[i].probe, modes[i].budget);
     }
-    snprintf(log, sizeof(log), "%s-%s.log", modes[i], mtp ? "mtp" : "ar");
-    run(&cmd, log, 0);
-    validate(output, modes[i]);
   }
   const char *keys[] = {"--prefill-probe", "--prefill-capacity", "--users",
                        "--warmups", "--repetitions", "--progress-ms",
@@ -243,7 +268,7 @@ int main(int argc, char **argv) {
     snprintf(log, sizeof(log), "refusal-%zu.log", i);
     path(output, name);
     command cmd;
-    base(&cmd, argv[1], "live", output, tokens);
+    base(&cmd, argv[1], "live", output, tokens, "0");
     if (i < sizeof(keys) / sizeof(*keys)) {
       if (!strcmp(keys[i], "--progress-ms") || !strcmp(keys[i], "--graphs") ||
           !strcmp(keys[i], "--temperature") || !strcmp(keys[i], "--frequency-penalty") ||
@@ -264,7 +289,7 @@ int main(int argc, char **argv) {
   char output[2400];
   path(output, "failed-prefill.jsonl");
   command failure;
-  base(&failure, argv[1], "live", output, tokens);
+  base(&failure, argv[1], "live", output, tokens, "0");
   set(&failure, "--model", ":progress-failure:");
   run(&failure, "failed-prefill.log", 1);
   nb_error error = {0};

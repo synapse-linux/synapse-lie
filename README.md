@@ -1,3 +1,73 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Synapse LIE
+
+[0.1.0-alpha release notes](docs/releases/0.1.0-alpha.md) · [Quickstart](docs/guides/USAGE.md) · [Model support](docs/guides/MODELS.md)
+
+On Strix Halo gfx1151, the optimized Qwen Flash Next provider selects
+guarded multi-session AR and greedy MTP decode for the admitted original
+Q2 and Q4 tensor layouts. Enable MTP with `--mtp`. Sampled MTP continues
+on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
+`LIE_DIAG_QWEN_MTP_BATCH=0` select the isolated reference for diagnosis.
+[Benchmark and regression notes](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md#guarded-default-decode).
+
+The optimized gfx1151 F32 provider reuses K/V loads across three query
+heads through 8,192 physical tokens and across two through 262,144.
+This applies to full 2,048-token AR C1 prefill chunks on original
+Antirez Q2 and Q4.
+For full sparse chunks starting at 32K or later it shares one compact
+block list between the head pairs, using the existing indexer scratch.
+Beyond 64K the paired route requires that scratch span. If the span
+is unavailable or the frontier exceeds 256K, the core uses the
+existing scalar route.
+Set `LIE_DIAG_F32_HEAD_TRIPLE=0` to measure the two-head short-context
+path or `LIE_DIAG_F32_HEAD_PAIR_COMPACT=0` to disable compact block lists.
+Set `LIE_DIAG_F32_HEAD_TRIPLE_COMPACT=1` to try the three-head reader
+on the same compact block list during an eligible sparse chunk.
+
+The gfx1151 provider selects grouped F32 attention on ordinary original
+Antirez Q2 and Q4 C1 MTP target prefill at 262,273 allocated positions.
+The measured 256K prefill gains are 33.16% on Q2 and 30.62% on Q4 with
+identical generated token IDs. The automatic dispatch checks cover the
+measured allocation and fallback at 8K. Use
+`LIE_DIAG_QWEN_MTP_C1_F32_PREFILL=0` for the diagnostic reference or
+`LIE_DIAG_QWEN_MTP_C1_F32_PREFILL=1` for the cache-off diagnostic override.
+[256K measurements](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md).
+
+For AR C1 on the original Antirez Q2 and Q4 models, this provider
+also selects lossless packed HC-down and HC-up readers when their mirrors
+fit the shared GPU memory budget. The eligible one-row HC-down projection
+applies SiLU in its device epilogue. Wider cohorts, MTP and vision use the
+native readers.
+
+For an explicit gfx1151 build with the optimized Qwen provider and DS4
+state access, `LIE_QWEN_C1_GREEDY_VOCABULARY=ON` enables exact greedy
+vocabulary selection for eligible single-stream AR requests. Set the
+CMake option when building both the verified provider and LIE clients.
+The variant uses an extra 400,308,000 bytes of GPU workspace. Sampling
+and score consumers can use the native dense projection. The diagnostic
+`LIE_DIAG_Q8_SESSION_GREEDY=0` keeps the same workspace and selects the
+native vocabulary route for a matched comparison.
+For eligible gfx1151 AR C1 models, `LIE_DIAG_Q8_SESSION_GREEDY_RAW=1`
+selects exact refinement on the original Q8_0 output tensor and saves
+606.25 MiB versus the planar binding. The ordinary-provider GPU check
+for this opt-in is pending.
+With that build, `LIE_DIAG_Q8_SESSION_PROGRESSIVE=1` selects a
+four-bit bound followed by selective fifth-bit tightening. Survivors
+are still evaluated with the original Q8_0 scores. This diagnostic
+adds 1,986,560 bytes to the preview workspace. Set the same
+environment value for the entire process.
+
+For the optimized gfx1151 provider, build both the provider and LIE
+clients with `LIE_QWEN_C1_FUSED_ROUTER=ON` to enable exact F16 router
+fusion for eligible single-stream AR requests. The fused kernel writes
+the native router scores and shared gate, then selects the same experts
+and probabilities. The kernel plan reports the fused route separately.
+
+For eligible single-stream AR requests, `LIE_QWEN_C1_MOE_Q8_REUSE=ON`
+builds the verified gfx1151 provider and both clients with one shared
+Q8_1 activation row for the shared and routed gated expert projections.
+The kernel plan reports the reuse on the decode `shared.up` entry.
+
 For plain thinking chat, the server and bench can recover when the model
 selects end of turn during reasoning. Use `--recover-reasoning-eos` to try
 recovery after nonempty reasoning, including prose. Use
@@ -866,9 +936,6 @@ Q2 prefill feature64 now has actual HIP compilation,8CPU CTests,exact native
 extraction proof and a linked saved qualifier. It changes no selected model
 path;full GPU numerical/graph/loaded-image/timing gates remain open.
 [Build status and measured static resources](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/Q2-FEATURE64-PREPARATION-R803.md).
-
-<!-- SPDX-License-Identifier: MIT -->
-# Synapse LIE
 
 Shared tool constraints have passed CUDA/original-model qualification and
 real Pi thinking/read/edit/read on .156; HIP GPU qualification is separate. See the
@@ -4017,11 +4084,36 @@ measured 1598.410 prefill tok/s and the integrated override measured
 [Original short-tail comparison](docs/PROGRESS.md#original-q4-short-tail-gateup-comparison).
 [Integrated short-tail comparison](docs/PROGRESS.md#tracked-short-tail-gateup-in-the-wide-q4-profile).
 [Fixed gate/up results](docs/PROGRESS.md#fixed-mk-and-packed-fragment-exchange-for-paired-q4_k-gateup).
+The gfx1151 fused-GDN profile also selects Panel16 for full, aligned
+Q2 AR chunks through 32K. The initial comparison measures 1780.674
+prefill tok/s at 2K and 1644.078 tok/s at 8K. The late continuation
+measures 1551.173 prefill tok/s at 32K, up 1.42%, with identical
+full-logit hashes and generated IDs. Set `LIE_DIAG_QWEN_LATE_GDN_PANEL16=0`
+to restore the 8K boundary or `LIE_DIAG_QWEN_Q2_GDN_PANEL16=0` to use
+the original Q2 recurrence for every chunk.
+The gfx1151 guarded Q2 batch decoder also combines original Rows4
+expert-down launches across target rows. The C8 comparison measures
+91.25 AR and 88.16 MTP aggregate decode tok/s with exact output IDs.
+Use `LIE_DIAG_QWEN_BATCH_Q2_DOWN_ROWS=0` to compare scalar submission.
+Within the gfx1151 guarded Q4 AR batch route, ordered Q4_K gate/up
+and MXFP4 down group the routed slots across two to eight decode rows.
+Each row retains its router, shared expert and epilogue. At C8 and 8K,
+ordered gate/up increases aggregate decode from 68.29 to 72.34 tok/s
+with grouped down in both arms. Projection checks match bit for bit
+and all generated IDs match. `LIE_DIAG_QWEN_Q4_NARROW_GROUPED_GATE=0`
+selects scalar gate/up. `LIE_DIAG_QWEN_Q4_NARROW_VECTOR_DOWN=0`
+restores scalar routed submission for that geometry.
 The selected gfx1151 Q4 profile retains packed SSM, GDN Panel16 and
 deferred HC for full 2,048-token continuations through the 8K frontier.
-The qualification uses original weights and verifies exact restored
-logits and output IDs.
-[Continuation qualification](docs/PROGRESS.md#retain-fixed-ssm-gdn-and-hc-in-continued-q4-prefill).
+On the gfx1151 tagged-WMMA provider, GDN/SSM Panel16 and deferred
+HC stay selected on ordinary full AR chunks through 256K. In the
+original Q4 cold 256K comparison, Panel16 raises prefill from
+1396.89 to 1409.43 tok/s with deferred residual active in both arms.
+The F32 attention provider retains the Panel16 limit at 32K.
+Use `LIE_DIAG_QWEN_LATE_GDN_PANEL16=0` or
+`LIE_DIAG_QWEN_Q4_LATE_RESIDUAL=0` to restore the earlier boundary for
+the corresponding path.
+[Early continuation qualification](docs/PROGRESS.md#retain-fixed-ssm-gdn-and-hc-in-continued-q4-prefill).
 The gfx1151 WMMA bench and server provider selects the compact final
 layer automatically under the qualified wide Q4 profile for the initial
 2,048-row ordinary prefill. It preserves full K/V and indexer state and

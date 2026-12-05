@@ -7,6 +7,7 @@
 #include <cstdlib>
 #include <cstring>
 #include "scalar.hpp"
+#include "f16_stack.hpp"
 #include <hip/hip_runtime.h>
 #include <stdexcept>
 namespace lie::qwen_hip::small {
@@ -170,6 +171,19 @@ __global__ void HcF16Batch8PackedKernel(const __half *weights,
   }
 }
 
+#if LIE_QWEN_C1_F16_STACK_ENABLED
+// Aligned loads retain the existing four RN products per K128 step.
+template<unsigned M>
+__global__ void F16StackArKernel(const __half* weights, const float* input, float* output) {
+  const unsigned lane = threadIdx.x % 32;
+  const unsigned row = blockIdx.x * (blockDim.x / 32) + threadIdx.x / 32;
+  if (row >= M) return;
+  const float value = F16Stack2560Row(weights + std::size_t(row) * 2560, input, lane);
+  if (lane == 0) output[row] = value;
+}
+
+#endif
+
 } // private kernels
 template<WeightType type, unsigned tokens>
 void LaunchSmallGemm(const void* w, const float* x, float* out, std::uint32_t m,
@@ -266,6 +280,22 @@ extern "C" bool lie_hip_qwen_small_gemm(const void *w,uint32_t type,
         x,out,rows,m,k,static_cast<hipStream_t>(stream));
     return true;
 }
+#if LIE_QWEN_C1_F16_STACK_ENABLED
+extern "C" bool lie_hip_qwen_f16_stack_ar(const void* weights, const float* input, float* output,
+                                         uint32_t m, void* stream) {
+    if (!weights || !input || !output || (m != 96 && m != 513) ||
+        reinterpret_cast<uintptr_t>(weights) % 8 || reinterpret_cast<uintptr_t>(input) % 16)
+        return false;
+    using lie::qwen_hip::small::F16StackArKernel;
+    const auto* w = static_cast<const __half*>(weights);
+    auto queue = static_cast<hipStream_t>(stream);
+    if (m == 96)
+        F16StackArKernel<96><<<24, 128, 0, queue>>>(w, input, output);
+    else
+        F16StackArKernel<513><<<129, 128, 0, queue>>>(w, input, output);
+    return hipGetLastError() == hipSuccess;
+}
+#endif
 extern "C" bool lie_hip_qwen_small_gemm_rows(const void *w,uint32_t type,
     const float *x,float *out,uint32_t rows,uint32_t m,uint32_t k,void *stream) {
     if(!w||!x||!out||!rows||!m||!k||(type!=0&&type!=1&&type!=30))return false;

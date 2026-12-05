@@ -84,9 +84,9 @@ bool lie_qwen_ple_inject_plan(size_t count, lie_qwen_recurrent_plan *out) {
     *out = p;
     return true;
 }
-bool lie_qwen_gdn_plan(uint32_t rows, uint32_t kh, uint32_t vh, uint32_t dim, uint32_t kernel,
-                       bool row_split, bool convolved, bool state_snapshots, bool conv_snapshots,
-                       lie_qwen_recurrent_plan *out) {
+static bool gdn_plan(uint32_t rows, uint32_t kh, uint32_t vh, uint32_t dim, uint32_t kernel,
+                     bool row_split, bool convolved, bool history_committed,
+                     bool state_snapshots, bool conv_snapshots, lie_qwen_recurrent_plan *out) {
     lie_qwen_recurrent_plan p = {0};
     uint64_t channels = ((uint64_t)2 * kh + vh) * dim;
     if (!out || !rows || rows > INT_MAX || !kh || !vh || dim != 128 || kernel < 2 ||
@@ -112,7 +112,7 @@ bool lie_qwen_gdn_plan(uint32_t rows, uint32_t kh, uint32_t vh, uint32_t dim, ui
         } else if (!flat(&p, LIE_QWEN_RECURRENT_CONV, p.elements))
             return false;
     }
-    if (!saved_history) {
+    if (!saved_history && !history_committed) {
         if (conv_snapshots && rows > 1) {
             size_t saved;
             if (!multiply(rows - 1, p.history_elements, &saved) || saved > SIZE_MAX / 4 ||
@@ -138,6 +138,32 @@ bool lie_qwen_gdn_plan(uint32_t rows, uint32_t kh, uint32_t vh, uint32_t dim, ui
         return false;
     if (!step(&p, LIE_QWEN_RECURRENT_EPILOGUE, ((uint64_t)rows * vh + 7) / 8, 1, 1, 256))
         return false;
+    *out = p;
+    return true;
+}
+bool lie_qwen_gdn_plan(uint32_t rows, uint32_t kh, uint32_t vh, uint32_t dim, uint32_t kernel,
+                       bool row_split, bool convolved, bool state_snapshots, bool conv_snapshots,
+                       lie_qwen_recurrent_plan *out) {
+    return gdn_plan(rows, kh, vh, dim, kernel, row_split, convolved, false,
+                    state_snapshots, conv_snapshots, out);
+}
+bool lie_qwen_gdn_projected_c1_plan(bool state_snapshots, bool conv_snapshots,
+                                    lie_qwen_recurrent_plan *out) {
+    return gdn_plan(1, 16, 48, 128, 4, false, true, true, state_snapshots, conv_snapshots, out);
+}
+bool lie_qwen_gdn_projected_c1_local_qk_plan(bool state_snapshots, bool conv_snapshots,
+                                             lie_qwen_recurrent_plan *out) {
+    lie_qwen_recurrent_plan p;
+    if (!out || !lie_qwen_gdn_projected_c1_plan(state_snapshots, conv_snapshots, &p) ||
+        p.step_count != 3 || p.steps[0].operation != LIE_QWEN_RECURRENT_PREP ||
+        p.steps[1].operation != LIE_QWEN_RECURRENT_GDN ||
+        p.steps[2].operation != LIE_QWEN_RECURRENT_EPILOGUE)
+        return false;
+    p.steps[0] = p.steps[1];
+    p.steps[0].operation = LIE_QWEN_RECURRENT_GDN_LOCAL_QK_C1;
+    p.steps[1] = p.steps[2];
+    p.steps[2] = (lie_qwen_recurrent_step){0};
+    p.step_count = 2;
     *out = p;
     return true;
 }

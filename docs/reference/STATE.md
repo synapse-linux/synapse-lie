@@ -1,6 +1,28 @@
 <!-- SPDX-License-Identifier: MIT -->
 # C17 prefix state, RAM cache and optional SSD
 
+## Qwen one-row projected convolution history
+
+For the qualified gfx1151 ordinary decode geometry, the Q8 projection owns
+the four-tap convolution for each QKV channel. It publishes the convolved
+row and commits the same three raw-history planes in the existing session
+buffer. The C17 projected plan then enqueues Q/K preparation, recurrence
+and output without a second history update. It refuses state or convolution
+snapshot rows. The caller restricts this route to one ordinary AR token, a
+16K-or-smaller session and the original projection geometry. Its in-order
+GPU stream carries the state between producer and recurrence. Serialized
+state uses the existing history buffer and representation.
+
+## Qwen multi-session MTP seed
+
+The C17 length owner tracks whether a decode commit has established the
+session's target frontier. Prompt updates, explicit policy reset and
+restore clear this runtime bit. Switching between isolated and batched
+draft policy preserves it. The guarded Q4 batch target uses an isolated
+decode while a member of its cohort needs this seed. The bit is outside
+the serialized estimator and snapshot layout. Restored contexts
+re-establish it from a successful decode.
+
 ## Shared immutable HC mirrors — R648
 
 Normal HC selection is fixed at model finish. The model validates its actual
@@ -236,6 +258,19 @@ cannot reuse a prefix calculated by a different numerical implementation. RAM
 checkpoints remain confined to the loaded model's state domain. DS4KVC framing
 and tensor layout do not change.
 
+The guarded gfx1151 Qwen decode recipe adds its own numerical identity
+suffix. Finished checkpoints can include tokens produced during decode.
+Each build therefore selects SSD entries with its matching recipe hash.
+The source-contract test also checks the independent identity of the
+full predictor replay build.
+
+For admitted gfx1151 Q2 text layouts, a request with a larger prefill
+chunk uses 2,048-token numerical tiles inside each scheduled prefill
+call. The row staging owner verifies the original key and the exact
+row IDs for each forward. It retains the staged rows until the final
+copy completes or the owner cancels the ticket. The provider recipe
+hash also identifies this numerical prefill policy.
+
 ## Reasoning prompt identity
 
 Thinking mode, effort and retained assistant reasoning affect rendered prompt
@@ -330,6 +365,21 @@ variant includes field access and, with default `LIE_DS4_RUNTIME_CACHE=ON`,
 complete raw index retention and eager pooled keys. Source/build hashes identify
 this separately from the earlier friend-only control. Active execution storage and forward math
 remain delegated; this does not claim an autonomous C model executor.
+
+The opt-in gfx1151 Qwen greedy vocabulary binds its selected token and
+retained Q8_1 activation to the live session position. A dense-logit reader
+or checkpoint capture materializes the original F32 row from that activation.
+The experimental `LIE_DIAG_Q8_SESSION_GREEDY_RAW=1` binding uses the
+original Q8_0 output tensor and exact refinement scales in place of its
+planar mirror. It requires the greedy provider, a singleton AR model
+without MTP or vision, and the qualified original vocabulary geometry.
+The C17 resource root owns the tensor and executor workspace. Deferred
+materialization uses the native Q8_0 row. This selection keeps the existing
+frontier and checkpoint representation.
+The saved logits section uses the existing format. A component restore
+installs the dense row and discards the deferred selection. The transient
+activation mailbox stays outside the persisted payload.
+
 
 The newer `1bff953` Point grammar/history/distribution GPU controls and seeded
 profiles preserve these DS4 payload and cache identities. Their
@@ -1200,6 +1250,17 @@ checkpoint payload or shared mutable counter. Both clients link the same owners.
 Final numerical/graph/model/MTP/vision qualification is deferred by owner direction
 to the end of phase E implementation; current checks are CPU/source/link only.
 
+### Packed F16 indexer candidate
+
+The opt-in gfx1151 provider reserves 34,611,200 bytes immediately
+after the full native score array. Both spans share the existing
+executor allocation and ordered stream. Bounds overwrite scores
+temporarily; the exact top-k mask is the output. The arena layout
+is 32-byte aligned. The C17 selector and binding check physical
+frontier, slice geometry, capacity and nonoverlap before enqueue.
+The extra space belongs to executor scratch. Session state, graph
+replay and snapshot payload contain no references to it.
+
 
 ## Recurrent extraction candidate state — October 16, 2026
 
@@ -1358,6 +1419,27 @@ conversion, KV precision, physical frontier or serialized checkpoint changes.
 Temporary pinned constructor allocations are registered immediately, before
 later constructor steps can fail. Weight staging/conversion scheduling remains
 unchanged; its separate upstream staging owner has not yet been retired.
+
+The optimized gfx1151 Qwen HC-down tile12 reader uses the C17 GPU weight
+mirror owner for 97 immutable F16 matrix views. Model preparation
+requires one text session in AR, a consistent original Antirez Q2 or Q4
+routed tensor profile and sufficient GPU memory. If any eligibility
+check fails, the executor uses the native reader. Each view charges 6,657,280 bytes
+for the maximum payload, directory and preparation scratch. Publication
+requires completion of classification, row-offset assignment and packing
+on the mirror stream. The original source stays pinned while a mirror owner
+or any executor loan exists. The executor drops its loan after checked
+retirement of device resources. The model retires the mirror before closing
+the original resource root. The packed arena and directory are model-resident
+resources with no serialized session or KV representation. Only an ordinary
+one-row F16 HC-down scalar dispatch can borrow the packed weights.
+
+The HC-up reader uses a second mirror owner with the same budget,
+publication and graph-retirement rules. Its four-byte row directory
+and packed arena reserve 6,594,560 bytes per matrix. It checks memory
+headroom after HC-down preparation. Only the ordinary one-row F16
+mixer can borrow the HC-up view. The mirror has no serialized state
+representation.
 
 Rollback trim first retires graphs with the original predicate. Each row's
 borrowed pointers are cleared only after successful release; a partially

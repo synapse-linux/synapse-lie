@@ -1,0 +1,31 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Allow the existing grouped F32 attention for original Antirez C1 MTP target prefill independently of the AR projection stack",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    bool lie_c1_f16_stack{false};\n",
+      "new": "    bool lie_c1_f16_stack{false};\n    enum class MtpF32Prefill : std::uint8_t { kDisabled, kAutomatic, kDiagnostic };\n    MtpF32Prefill lie_c1_mtp_f32_prefill{MtpF32Prefill::kDisabled};\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        std::unique_ptr<rocm::Executor> native;",
+      "new": "        const auto* mtp_f32 = std::getenv(\"LIE_DIAG_QWEN_MTP_C1_F32_PREFILL\");\n        using MtpF32Prefill = rocm::Executor::Options::MtpF32Prefill;\n        if (options.decode_concurrency == 1 && m->HasMtp() &&\n            !static_cast<bool>(m->vision_ && *m->vision_)) {\n          if (!mtp_f32)\n            exec.lie_c1_mtp_f32_prefill = MtpF32Prefill::kAutomatic;\n          else if (lie_kernel_variant_enabled(false, mtp_f32))\n            exec.lie_c1_mtp_f32_prefill = MtpF32Prefill::kDiagnostic;\n        }\n        if (mtp_f32) {\n          std::fprintf(stderr, \"LIE_QWEN_MTP_F32_TARGET selected=%d concurrency=%u\\n\",\n                       int(exec.lie_c1_mtp_f32_prefill == MtpF32Prefill::kDiagnostic),\n                       options.decode_concurrency);\n        }\n        std::unique_ptr<rocm::Executor> native;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const lie_qwen_attention_model_request f32_request{\n      n_tokens, start_pos, c.num_heads, c.num_kv_heads, c.head_dim,\n      c.compress_ratio, mask_words_,\n      static_cast<std::uint32_t>(options_.max_batch), max_context,\n      mask != nullptr, last_only,\n      prefill_phase && ordinary_indexer_prefill && options_.lie_c1_f16_stack &&\n      antirez_attention && lie_gufo::activation_observer == nullptr};",
+      "new": "  lie_qwen_attention_model_request f32_request{\n      n_tokens, start_pos, c.num_heads, c.num_kv_heads, c.head_dim,\n      c.compress_ratio, mask_words_,\n      static_cast<std::uint32_t>(options_.max_batch), max_context,\n      mask != nullptr, last_only,\n      prefill_phase && ordinary_indexer_prefill && antirez_attention &&\n      lie_gufo::activation_observer == nullptr};\n  using MtpF32Prefill = Options::MtpF32Prefill;\n  const bool mtp_f32_prefill =\n      options_.lie_c1_mtp_f32_prefill == MtpF32Prefill::kDiagnostic ||\n      (options_.lie_c1_mtp_f32_prefill == MtpF32Prefill::kAutomatic &&\n       lie_qwen_attention_mtp_f32_prefill_default(&f32_request));\n  f32_request.ordinary_prefill = f32_request.ordinary_prefill &&\n      (options_.lie_c1_f16_stack || mtp_f32_prefill);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "          launch = lie_qwen_attention_q2_wave_keys_default(&f32_request)",
+      "new": "          launch = !mtp_f32_prefill && lie_qwen_attention_q2_wave_keys_default(&f32_request)",
+      "count": 1
+    }
+  ]
+}

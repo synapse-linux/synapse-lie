@@ -36,6 +36,16 @@ set(CMAKE_HIP_STANDARD_REQUIRED ON)
 if(NOT IS_DIRECTORY "${GUFO_SOURCE}/src/models/qwen38_flash_next")
   message(FATAL_ERROR "GUFO_SOURCE must be the verified pinned source directory")
 endif()
+file(STRINGS "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+  f32_head_pair_binding REGEX "^#define LIE_GUFO_F32_HEAD_PAIR 1$")
+if(LIE_QWEN_F32_HEAD_PAIR_ENABLED)
+  if(NOT f32_head_pair_binding OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR NOT LIE_QWEN_F32_PREFILL_ATTENTION OR
+     NOT LIE_QWEN_Q2_OPTIMIZED)
+    message(FATAL_ERROR "F32 head-pair requires the composed optimized gfx1151 provider")
+  endif()
+elseif(f32_head_pair_binding)
+  message(FATAL_ERROR "Composed F32 head-pair requires its verified build selection")
+endif()
 if(LIE_C17_ROW_READER)
   file(READ "${GUFO_SOURCE}/src/models/qwen38_flash_next/ngram.hpp" lie_ngram_header)
   if(NOT lie_ngram_header MATCHES "#define LIE_GUFO_ROW_READER_BINDING 1")
@@ -260,12 +270,20 @@ set_property(SOURCE
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/moe_vector.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_MXFP4_ROWS4_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
+set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_cohort_gate.hip"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_IQ2_COHORT_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
+set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/indexer.hip"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_INDEXER_PARTITION_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/recurrent.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
-  "LIE_QWEN_GDN_PREFILL_FUSED_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
+  "LIE_QWEN_GDN_PREFILL_FUSED_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>"
+  "LIE_QWEN_GDN_LOCAL_QK_C1_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/attention.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
-  "LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>")
+  "LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>"
+  "LIE_QWEN_F32_HEAD_PAIR_ENABLED=$<BOOL:${LIE_QWEN_F32_HEAD_PAIR_ENABLED}>")
 if(LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
   set(packed_v "${LIE_ROOT}/kernels/hip/qwen_flash/attention_packed_v.hip")
   target_sources(gufo_qwen38_flash_next PRIVATE "${packed_v}")
@@ -363,7 +381,9 @@ lie_qwen_hc_moe_issue_fence_default(hc_moe_issue_fence_default_enabled
   "${LIE_QWEN_Q2_OPTIMIZED}" "${LIE_HIP_ARCHITECTURE}"
   "${LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC}"
   "${LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC}")
-set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
+set_property(SOURCE
+  "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+  "${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=$<BOOL:${hc_moe_issue_fence_default_enabled}>"
   "LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC=$<BOOL:${LIE_QWEN_HC_MOE_ISSUE_FENCE_MODEL_DIAGNOSTIC}>")
@@ -439,6 +459,18 @@ option(LIE_QWEN_IQ2_NARROW_COMMIT_DIAGNOSTIC
   "Build the separately qualified BN64 IQ2 component for model comparison" OFF)
 option(LIE_QWEN_IQ2_PAIRED_WAVE_DIAGNOSTIC
   "Build the separately qualified paired-wave BN64 model comparison" OFF)
+option(LIE_QWEN_Q2_PACK_WAVE_MAX_DIAGNOSTIC
+  "Build the private context-selected Q2 activation pack comparison" OFF)
+if(LIE_QWEN_Q2_PACK_WAVE_MAX_DIAGNOSTIC)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+    message(FATAL_ERROR "Q2 wave-maximum pack requires optimized gfx1151")
+  endif()
+  set_property(SOURCE
+    "${LIE_ROOT}/kernels/hip/qwen_flash/routed.hip"
+    "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+    "LIE_QWEN_Q2_PACK_WAVE_MAX_ENABLED=1")
+endif()
 option(LIE_QWEN_IQ2_FEATURE_WIDE_DIAGNOSTIC
   "Build the private wider-feature IQ2 model comparison" OFF)
 option(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC
@@ -667,6 +699,16 @@ if(indexer_carry_default_enabled OR LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR
     TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
     "${indexer_definition}")
 endif()
+if(LIE_QWEN_INDEXER_PACKED_F16_SCREEN)
+  if(NOT indexer_carry_default_enabled)
+    message(FATAL_ERROR "Packed F16 indexer screen requires the normal optimized gfx1151 carry provider")
+  endif()
+  target_sources(gufo_qwen38_flash_next PRIVATE
+    "${LIE_ROOT}/kernels/hip/qwen_flash/indexer_packed_f16.hip")
+  set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/indexer_packed_f16.hip"
+    TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_OPTIONS
+    -fno-fast-math -ffp-contract=off)
+endif()
 # The shared C17 owner still validates the exact ordinary-prefill shape,
 # half-stage identity and borrowed lifetime. No separate bench/server switch.
 set_property(SOURCE
@@ -849,6 +891,101 @@ endif()
 # same lossless numerical bodies. Normal bench/server use one C17 model owner.
 include("${LIE_ROOT}/cmake/qwen-hc-up-panel-delivery.cmake")
 lie_qwen_hc_up_panel_bind_target(gufo_qwen38_flash_next "${LIE_ROOT}")
+
+option(LIE_QWEN_HC_DOWN_TILE12_MODEL_SCREEN
+  "Build the private AR C1 HC-down tile12 comparison" OFF)
+# The composed source is the authority for internal executor ABI changes.
+file(STRINGS "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/device_model.hpp"
+  hc_down_tile12_binding REGEX "bool LiePrepareHcDownTile12\\(")
+if(LIE_QWEN_HC_DOWN_TILE12_MODEL_SCREEN AND NOT hc_down_tile12_binding)
+  message(FATAL_ERROR "HC-down tile12 comparison requires its composed provider")
+endif()
+if(hc_down_tile12_binding)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+    message(FATAL_ERROR "HC-down tile12 binding requires the optimized gfx1151 provider")
+  endif()
+  target_compile_definitions(gufo_qwen38_flash_next PUBLIC
+    LIE_QWEN_HC_DOWN_TILE12_ENABLED=1
+    "LIE_QWEN_HC_DOWN_TILE12_MODEL_SCREEN=$<BOOL:${LIE_QWEN_HC_DOWN_TILE12_MODEL_SCREEN}>")
+  set(hc_down_tile12 "${LIE_ROOT}/kernels/hip/qwen_flash/hc_down_tile12.hip")
+  target_sources(gufo_qwen38_flash_next PRIVATE "${hc_down_tile12}")
+  set_source_files_properties("${hc_down_tile12}" TARGET_DIRECTORY gufo_qwen38_flash_next PROPERTIES LANGUAGE HIP)
+endif()
+
+option(LIE_QWEN_HC_UP_TILE12_MODEL_SCREEN
+  "Build the private AR C1 HC-up tile12 comparison" OFF)
+file(STRINGS "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/device_model.hpp"
+  hc_up_tile12_binding REGEX "bool LiePrepareHcUpTile12\\(")
+if(LIE_QWEN_HC_UP_TILE12_MODEL_SCREEN AND NOT hc_up_tile12_binding)
+  message(FATAL_ERROR "HC-up tile12 comparison requires its composed gfx1151 provider")
+endif()
+if(hc_up_tile12_binding)
+  if(NOT hc_down_tile12_binding)
+    message(FATAL_ERROR "HC-up tile12 requires the shared gfx1151 mirror binding")
+  endif()
+  target_compile_definitions(gufo_qwen38_flash_next PUBLIC
+    LIE_QWEN_HC_UP_TILE12_ENABLED=1
+    "LIE_QWEN_HC_UP_TILE12_MODEL_SCREEN=$<BOOL:${LIE_QWEN_HC_UP_TILE12_MODEL_SCREEN}>")
+  set(hc_up_tile12 "${LIE_ROOT}/kernels/hip/qwen_flash/hc_up_tile12.hip")
+  target_sources(gufo_qwen38_flash_next PRIVATE "${hc_up_tile12}")
+  set_source_files_properties("${hc_up_tile12}" TARGET_DIRECTORY gufo_qwen38_flash_next PROPERTIES LANGUAGE HIP)
+endif()
+
+option(LIE_QWEN_C1_F16_STACK_SCREEN "Build the private AR C1 F16 stack comparison" OFF)
+file(STRINGS "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.hpp"
+  c1_f16_stack_binding REGEX "bool lie_c1_f16_stack")
+if(LIE_QWEN_C1_F16_STACK_SCREEN AND NOT c1_f16_stack_binding)
+  message(FATAL_ERROR "AR C1 F16 stack comparison requires its composed gfx1151 provider")
+endif()
+if(c1_f16_stack_binding)
+  if(NOT LIE_QWEN_Q2_OPTIMIZED OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+    message(FATAL_ERROR "AR C1 F16 stack binding requires the optimized gfx1151 provider")
+  endif()
+  target_compile_definitions(gufo_qwen38_flash_next PUBLIC
+    LIE_QWEN_C1_F16_STACK_ENABLED=1
+    "LIE_QWEN_C1_F16_STACK_SCREEN=$<BOOL:${LIE_QWEN_C1_F16_STACK_SCREEN}>")
+endif()
+
+option(LIE_QWEN_C1_FUSED_ROUTER "Enable exact fused F16 router selection on gfx1151" OFF)
+file(STRINGS "${GUFO_SOURCE}/src/models/qwen38_flash_next/engine.hpp"
+  fused_router_binding REGEX "^#define LIE_GUFO_FUSED_ROUTER_C1 1$")
+if(LIE_QWEN_C1_FUSED_ROUTER)
+  if(NOT fused_router_binding OR NOT c1_f16_stack_binding)
+    message(FATAL_ERROR "Exact fused F16 router requires its composed gfx1151 provider")
+  endif()
+  set(fused_router "${LIE_ROOT}/kernels/hip/qwen_flash/router_fused.hip")
+  target_sources(gufo_qwen38_flash_next PRIVATE "${fused_router}")
+  set_source_files_properties("${fused_router}" TARGET_DIRECTORY gufo_qwen38_flash_next
+    PROPERTIES LANGUAGE HIP COMPILE_OPTIONS "-O3;-ffast-math;-fno-finite-math-only")
+elseif(fused_router_binding)
+  message(FATAL_ERROR "Composed fused router requires LIE_QWEN_C1_FUSED_ROUTER")
+endif()
+
+option(LIE_QWEN_C1_MOE_Q8_REUSE "Share exact Q8_1 MoE activations on gfx1151" OFF)
+file(STRINGS "${GUFO_SOURCE}/src/models/qwen38_flash_next/engine.hpp"
+  moe_q8_reuse_binding REGEX "^#define LIE_GUFO_MOE_Q8_REUSE_C1 1$")
+if(LIE_QWEN_C1_MOE_Q8_REUSE)
+  if(NOT moe_q8_reuse_binding OR NOT c1_f16_stack_binding)
+    message(FATAL_ERROR "Exact Q8_1 MoE reuse requires its composed gfx1151 provider")
+  endif()
+elseif(moe_q8_reuse_binding)
+  message(FATAL_ERROR "Composed Q8_1 MoE reuse requires LIE_QWEN_C1_MOE_Q8_REUSE")
+endif()
+
+option(LIE_QWEN_C1_GREEDY_VOCABULARY "Enable exact greedy Q8 vocabulary selection on gfx1151" OFF)
+file(STRINGS "${GUFO_SOURCE}/src/models/qwen38_flash_next/engine.hpp"
+  greedy_vocabulary_binding REGEX "^#define LIE_GUFO_GREEDY_VOCABULARY 1$")
+if(LIE_QWEN_C1_GREEDY_VOCABULARY)
+  if(NOT greedy_vocabulary_binding OR NOT hc_down_tile12_binding OR NOT LIE_C17_SAMPLING)
+    message(FATAL_ERROR "Exact greedy vocabulary requires its composed gfx1151 provider")
+  endif()
+  set(greedy_vocabulary "${LIE_ROOT}/kernels/hip/qwen_flash/greedy_vocabulary.hip")
+  target_sources(gufo_qwen38_flash_next PRIVATE "${greedy_vocabulary}")
+  set_source_files_properties("${greedy_vocabulary}" TARGET_DIRECTORY gufo_qwen38_flash_next
+    PROPERTIES LANGUAGE HIP COMPILE_OPTIONS "-O3;-ffast-math;-fno-finite-math-only")
+elseif(greedy_vocabulary_binding)
+  message(FATAL_ERROR "Composed greedy vocabulary requires LIE_QWEN_C1_GREEDY_VOCABULARY")
+endif()
 
 # This screen imports the exact qualified leaf and the current normal owner;
 # it does not disable unrelated automatic SSM/HC defaults in the parent.

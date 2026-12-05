@@ -1,0 +1,61 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Bind exact fixed F16 small projections only through the AR C1 callers",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    float lie_rope_attention{1.0F};\n",
+      "new": "    float lie_rope_attention{1.0F};\n    bool lie_c1_f16_stack{false};\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        exec.lie_steering_values=options.lie_steering_values;\n",
+      "new": "        exec.lie_steering_values=options.lie_steering_values;\n        exec.lie_c1_f16_stack = options.decode_concurrency == 1 && !m->HasMtp() &&\n            !static_cast<bool>(m->vision_ && *m->vision_);\n#if LIE_QWEN_C1_F16_STACK_SCREEN\n        exec.lie_c1_f16_stack = exec.lie_c1_f16_stack &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_C1_F16_STACK\"));\n#endif\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_f16_projection.h\"\n",
+      "new": "#include \"lie/hip_qwen_f16_projection.h\"\n#include \"lie/hip_qwen_small.h\"\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    SmallGemm(w.data, SmallType(w.type), x, out, n_tokens, w.rows, w.cols,\n              stream_);",
+      "new": "    if (options_.lie_c1_f16_stack &&\n        lie_qwen_f16_stack_ar_eligible(&request, route, ordinary_decode,\n            reinterpret_cast<std::uintptr_t>(w.data), reinterpret_cast<std::uintptr_t>(x))) {\n      if (!lie_hip_qwen_f16_stack_ar(w.data, x, out, w.rows, stream_)) {\n        AssignError(error_msg, \"F16 stack AR projection failed\");\n        return false;\n      }\n    } else {\n      SmallGemm(w.data, SmallType(w.type), x, out, n_tokens, w.rows, w.cols, stream_);\n    }",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      !Dense(l.ssm_alpha_beta, x, s_.alpha_beta, n_tokens, error_msg)) {",
+      "new": "      !Dense(l.ssm_alpha_beta, x, s_.alpha_beta, n_tokens, error_msg, ordinary_input_decode)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   const lie_qwen_iq2_prefill_scope*, bool, const lie_qwen_hqv_binding*,\n                   RoutedExpertStop expert_stop = RoutedExpertStop::kComplete) const;",
+      "new": "                   const lie_qwen_iq2_prefill_scope*, bool, const lie_qwen_hqv_binding*,\n                   RoutedExpertStop expert_stop = RoutedExpertStop::kComplete,\n                   bool ordinary_decode = false) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           const lie_qwen_hqv_binding* terminal, RoutedExpertStop expert_stop) const {",
+      "new": "                           const lie_qwen_hqv_binding* terminal, RoutedExpertStop expert_stop,\n                           bool ordinary_decode) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!Dense(l.router, x, s_.router, n_tokens, error_msg)) {",
+      "new": "  if (!Dense(l.router, x, s_.router, n_tokens, error_msg, ordinary_decode)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                       terminal_ready ? &terminal.view : nullptr))",
+      "new": "                       terminal_ready ? &terminal.view : nullptr,\n                       RoutedExpertStop::kComplete, ordinary_hc_decode))",
+      "count": 1
+    }
+  ]
+}

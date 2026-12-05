@@ -1,0 +1,229 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Bind the exact greedy vocabulary operator for the opt-in gfx1151 C1 provider",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "  // Qualified ordinary-decode preparation. No per-session/token repacking.\n  // The existing C17 resource root owns both the original tensor and mirror.\n  const char* planar_setting=std::getenv(\"LIE_QWEN_AR_Q8_PLANAR_VOCAB\");\n  if(mtp==nullptr && (!planar_setting || std::strcmp(planar_setting,\"1\")==0)) {\n    hipDeviceProp_t prop{};\n    if(hipGetDeviceProperties(&prop,0)!=hipSuccess) {\n      if(error_msg)*error_msg=\"Cannot inspect planar vocabulary device\";\n      return false;\n    }\n    const bool qualified=std::strncmp(prop.gcnArchName,\"gfx1151\",7)==0 &&\n      (prop.gcnArchName[7]=='\\0'||prop.gcnArchName[7]==':') && prop.warpSize==32;\n    const lie_qwen_dense_request request{static_cast<std::uint32_t>(m->output_.type),\n      m->output_.cols,m->output_.rows,1,false,m->max_half_cols_};\n    lie_qwen_q8_planar_plan plan{};\n    if(qualified && lie_qwen_q8_planar_plan_make(request.m,request.k,675430400,&plan) &&\n       lie_qwen_q8_planar_vocabulary_eligible(&request,&plan)) {\n      lie_error detail{};\n      const auto pack=+[](void*,const void* source,size_t source_bytes,void* mirror,\n          size_t mirror_bytes,const lie_qwen_q8_planar_plan* p,void* stream,\n          lie_error* error)->lie_status {\n        if(lie_hip_qwen_q8_planar_pack(source,source_bytes,mirror,mirror_bytes,p,stream)==0)return LIE_OK;\n        if(error)std::snprintf(error->message,sizeof error->message,\"Planar vocabulary preparation failed\");\n        return LIE_BACKEND_FAILED;\n      };\n      const auto status=lie_qwen_q8_planar_prepare(m->resources_,&request,\n        m->output_.data,plan.source_bytes,plan.mirror_bytes,pack,nullptr,\n        &m->output_.lie_planar_vocabulary,&detail);\n      if(status!=LIE_OK){if(error_msg)*error_msg=detail.message;return false;}\n      m->bytes_+=plan.mirror_bytes;\n    }\n  }\n  if(!lie::weight_upload::Close(&m->upload_,error_msg))return false;\n  return true;",
+      "new": "  // Qualified ordinary-decode preparation. No per-session/token repacking.\n  // The existing C17 resource root owns both the original tensor and mirror.\n  const char* planar_setting=std::getenv(\"LIE_QWEN_AR_Q8_PLANAR_VOCAB\");\n  const char* raw_setting=std::getenv(\"LIE_DIAG_Q8_SESSION_GREEDY_RAW\");\n  const char* preview_setting=std::getenv(\"LIE_DIAG_Q8_SESSION_GREEDY\");\n  const bool raw=greedy_vocabulary && raw_setting && std::strcmp(raw_setting,\"1\")==0 &&\n    (!preview_setting || std::strcmp(preview_setting,\"1\")==0);\n  const bool use_planar=!planar_setting || std::strcmp(planar_setting,\"1\")==0;\n  if(mtp==nullptr && (raw || use_planar)) {\n    hipDeviceProp_t prop{};\n    if(hipGetDeviceProperties(&prop,0)!=hipSuccess) {\n      if(error_msg)*error_msg=\"Cannot inspect planar vocabulary device\";\n      return false;\n    }\n    const bool qualified=std::strncmp(prop.gcnArchName,\"gfx1151\",7)==0 &&\n      (prop.gcnArchName[7]=='\\0'||prop.gcnArchName[7]==':') && prop.warpSize==32;\n    const lie_qwen_dense_request request{static_cast<std::uint32_t>(m->output_.type),\n      m->output_.cols,m->output_.rows,1,false,m->max_half_cols_};\n    lie_qwen_q8_planar_plan plan{};\n    if(qualified && lie_qwen_q8_planar_plan_make(request.m,request.k,675430400,&plan) &&\n       lie_qwen_q8_planar_vocabulary_eligible(&request,&plan)) {\n      if(raw && m->output_.data &&\n         static_cast<std::uint32_t>(m->output_.lie_source_type)==LIE_GGUF_Q8_0) {\n        m->output_.lie_raw_vocabulary_bytes=plan.source_bytes;\n      } else if(use_planar) {\n        lie_error detail{};\n        const auto pack=+[](void*,const void* source,size_t source_bytes,void* mirror,\n            size_t mirror_bytes,const lie_qwen_q8_planar_plan* p,void* stream,\n            lie_error* error)->lie_status {\n          if(lie_hip_qwen_q8_planar_pack(source,source_bytes,mirror,mirror_bytes,p,stream)==0)return LIE_OK;\n          if(error)std::snprintf(error->message,sizeof error->message,\"Planar vocabulary preparation failed\");\n          return LIE_BACKEND_FAILED;\n        };\n        const auto status=lie_qwen_q8_planar_prepare(m->resources_,&request,\n          m->output_.data,plan.source_bytes,plan.mirror_bytes,pack,nullptr,\n          &m->output_.lie_planar_vocabulary,&detail);\n        if(status!=LIE_OK){if(error_msg)*error_msg=detail.message;return false;}\n        m->bytes_+=plan.mirror_bytes;\n      }\n    }\n  }\n  if(!lie::weight_upload::Close(&m->upload_,error_msg))return false;\n  return true;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "  mutable std::uint16_t lie_matrix_plan[2]{UINT16_MAX, UINT16_MAX};\n  lie_qwen_q8_planar_binding lie_planar_vocabulary{};",
+      "new": "  mutable std::uint16_t lie_matrix_plan[2]{UINT16_MAX, UINT16_MAX};\n  lie_qwen_q8_planar_binding lie_planar_vocabulary{};\n  std::size_t lie_raw_vocabulary_bytes{};",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    bool lie_c1_f16_stack{false};\n",
+      "new": "    bool lie_c1_f16_stack{false};\n    bool lie_greedy_vocabulary{false};\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        exec.lie_steering_values=options.lie_steering_values;\n",
+      "new": "        exec.lie_steering_values=options.lie_steering_values;\n        exec.lie_greedy_vocabulary = greedy_vocabulary;\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#include \"lie/qwen_iq2_commit.h\"",
+      "new": "#include \"lie/qwen_iq2_commit.h\"\n#include \"lie/hip_qwen_greedy_vocabulary.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                             ForwardMode mode, std::string* error_msg) const;\n  [[nodiscard]] bool ForwardExactVerify",
+      "new": "                             ForwardMode mode, std::string* error_msg,\n                             lie_qwen_preview_frontier* greedy = nullptr) const;\n  [[nodiscard]] bool LiePreviewActive() const noexcept { return preview_active_; }\n  [[nodiscard]] bool LiePreviewMaterialize(const lie_qwen_preview_frontier& frontier,\n                                           float* logits, std::string* error_msg) const;\n  [[nodiscard]] bool ForwardExactVerify",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   std::uint32_t first_layer, std::uint32_t end_layer,\n                   std::string* error_msg) const;",
+      "new": "                   std::uint32_t first_layer, std::uint32_t end_layer,\n                   std::string* error_msg, bool greedy = false) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  float* logits_host_{nullptr};",
+      "new": "  float* logits_host_{nullptr};\n  void* preview_workspace_{nullptr};\n  bool preview_active_{false};",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  if(model.LieHcUpPanelOwner()&&!e->LieBindHcUpPanels(error_msg))return false;\n#endif\n  return true;",
+      "new": "#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  if(model.LieHcUpPanelOwner()&&!e->LieBindHcUpPanels(error_msg))return false;\n#endif\n  const char* preview_mode = std::getenv(\"LIE_DIAG_Q8_SESSION_GREEDY\");\n  const auto& output = model.output();\n  const auto& planar = output.lie_planar_vocabulary;\n  const bool raw = output.lie_raw_vocabulary_bytes != 0;\n  const lie_qwen_dense_request preview_request{static_cast<std::uint32_t>(model.output().type),\n      model.output().cols,model.output().rows,1,false,model.max_half_cols()};\n  if (options.lie_greedy_vocabulary && preview_mode &&\n      std::strcmp(preview_mode, \"0\") != 0 && std::strcmp(preview_mode, \"1\") != 0) {\n    AssignError(error_msg, \"Invalid vocabulary preview mode\");\n    return false;\n  }\n  if (options.lie_greedy_vocabulary &&\n      (raw || lie_qwen_q8_planar_binding_matches(&planar,output.data,&preview_request,true))) {\n    const auto bytes = raw ? lie_hip_qwen_preview_raw_workspace_bytes()\n                           : lie_hip_qwen_preview_workspace_bytes();\n    if (!lie::hip_resources::Take(a,LIE_GPU_DEVICE,bytes,100,&e->preview_workspace_,error_msg))\n      return false;\n    const int packed = raw\n        ? lie_hip_qwen_preview_raw_pack(e->preview_workspace_,bytes,output.data,\n                                       output.lie_raw_vocabulary_bytes,e->stream_)\n        : lie_hip_qwen_preview_pack(e->preview_workspace_,planar.mirror,e->stream_);\n    if (packed || !Check(hipStreamSynchronize(e->stream_),\"vocabulary preview pack\",error_msg)) {\n      AssignError(error_msg,\"vocabulary preview preparation failed\");\n      return false;\n    }\n    e->preview_active_ = !preview_mode || preview_mode[0] == '1';\n    std::fprintf(stderr,\"LIE_Q8_SESSION_GREEDY pack_bytes=%zu enabled=%u raw=%u\\n\",\n                 bytes,static_cast<unsigned>(e->preview_active_),static_cast<unsigned>(raw));\n  }\n  return true;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                       std::uint32_t n_logits, float* logits, ForwardMode mode,\n                       std::string* error_msg) const {",
+      "new": "                       std::uint32_t n_logits, float* logits, ForwardMode mode,\n                       std::string* error_msg, lie_qwen_preview_frontier* greedy) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::uint32_t start_pos = session.position_;\n  if (!session.CheckCancellation(error_msg))",
+      "new": "  const std::uint32_t start_pos = session.position_;\n  if (greedy) greedy->position = 0;\n  const bool greedy_output = greedy && preview_active_ && logits && n_logits==1 && n==1 &&\n      mode==ForwardMode::kDecode && !session.mtp_enabled_ &&\n      session.VisionLayout().PrefixLength()==0;\n  if (!session.CheckCancellation(error_msg))",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                            (std::uint64_t{mode == ForwardMode::kCorrection} << 36);",
+      "new": "                            (std::uint64_t{mode == ForwardMode::kCorrection} << 36) |\n                            (std::uint64_t{greedy_output} << 37);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                       first_layer, c.num_layers, error_msg);\n  };\n  // Only the suffix",
+      "new": "                       first_layer, c.num_layers, error_msg,greedy_output);\n  };\n  // Only the suffix",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (n_logits > 0 && logits != nullptr) {\n    std::copy_n(logits_host_, static_cast<std::size_t>(n_logits) * c.vocab_size,\n                logits);\n  }\n\n  session.position_ += n;",
+      "new": "  if (greedy_output) {\n    constexpr auto offset=offsetof(lie_qwen_preview_frontier,result);\n    std::memcpy(reinterpret_cast<char*>(greedy)+offset,\n                reinterpret_cast<const char*>(logits_host_)+offset,\n                sizeof(*greedy)-offset);\n    greedy->position = start_pos+n;\n    if (greedy->result.fallback || greedy->result.best.index < 0 ||\n        greedy->result.best.index >= static_cast<std::int32_t>(c.vocab_size) ||\n        !std::isfinite(greedy->result.best.value)) {\n      if (!LiePreviewMaterialize(*greedy,logits,error_msg)) return false;\n      greedy->position = 0;\n    } else {\n      static bool announced = false;\n      if (!announced) {\n        announced = true;\n        std::fprintf(stderr,\"LIE_Q8_SESSION_GREEDY reached position=%u winner=%d\\n\",\n                     greedy->position,greedy->result.best.index);\n      }\n    }\n  } else if (n_logits > 0 && logits != nullptr) {\n    std::copy_n(logits_host_, static_cast<std::size_t>(n_logits) * c.vocab_size,\n                logits);\n  }\n\n  session.position_ += n;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           std::uint32_t first_layer, std::uint32_t end_layer,\n                           std::string* error_msg) const {",
+      "new": "                           std::uint32_t first_layer, std::uint32_t end_layer,\n                           std::string* error_msg, bool greedy) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               n_logits, error_msg, false, false, ordinary_hc_head) ||\n        !Dense(model_->output(), s_.mixed, s_.logits, n_logits, error_msg,\n               ordinary_decode)) {\n      return false;\n    }\n    if (download_logits &&",
+      "new": "               n_logits, error_msg, false, false, ordinary_hc_head)) return false;\n    if (greedy) {\n      Q8Input q{};\n      if (!Quantize(s_.mixed,1,config().hidden_size,&q,error_msg)) return false;\n      const auto& output = model_->output();\n      const auto& planar = output.lie_planar_vocabulary;\n      auto* mailbox = reinterpret_cast<lie_qwen_preview_frontier*>(logits_host_);\n      constexpr std::size_t activation_bytes = sizeof(mailbox->activation);\n      const int launched = !q.data ? -1 : planar.mirror\n          ? lie_hip_qwen_preview_launch(preview_workspace_,planar.mirror,\n                planar.plan.scales_offset,q.data,mailbox,stream_)\n          : lie_hip_qwen_preview_raw_launch(preview_workspace_,lie_hip_qwen_preview_raw_workspace_bytes(),\n                output.data,output.lie_raw_vocabulary_bytes,\n                q.data,activation_bytes,mailbox,stream_);\n      if (launched != 0) {\n        AssignError(error_msg,\"vocabulary preview dispatch failed\");\n        return false;\n      }\n      lie_gufo::observe_dense(output.lie_matrix_plan, static_cast<std::uint32_t>(output.type),\n          output.cols, output.rows, 1, false, model_->max_half_cols(), LIE_QWEN_DENSE_Q8_GREEDY);\n      return true;\n    }\n    if (!Dense(model_->output(), s_.mixed, s_.logits,n_logits,error_msg,ordinary_decode))\n      return false;\n    if (download_logits &&",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::ForwardExactVerify(Session& session,",
+      "new": "bool Executor::LiePreviewMaterialize(const lie_qwen_preview_frontier& frontier,\n                                   float* logits, std::string* error_msg) const {\n  if (!frontier.position || !logits || !preview_workspace_) {\n    AssignError(error_msg,\"invalid deferred vocabulary frontier\");\n    return false;\n  }\n  const auto& w=model_->output();\n  const auto& planar=w.lie_planar_vocabulary;\n  const lie_qwen_dense_request request{static_cast<std::uint32_t>(w.type),\n      w.cols,w.rows,1,false,model_->max_half_cols()};\n  std::memcpy(logits_host_,frontier.activation,sizeof(frontier.activation));\n  if (!Check(hipMemcpyAsync(s_.x_q8[0],logits_host_,sizeof(frontier.activation),\n        hipMemcpyHostToDevice,stream_),\"retained vocabulary activation upload\",error_msg))\n    return false;\n  const int launched = planar.mirror\n      ? lie_hip_qwen_q8_planar_vocabulary(planar.mirror,planar.plan.mirror_bytes,s_.x_q8[0],\n          sizeof(frontier.activation),s_.logits,std::size_t(w.rows)*sizeof(float),\n          &request,&planar.plan,stream_)\n      : lie_hip_qwen_q8_vector_native(w.data,nullptr,s_.x_q8[0],s_.logits,w.rows,1,w.cols,stream_);\n  if (launched != 0) {\n    AssignError(error_msg,\"retained vocabulary projection failed\");\n    return false;\n  }\n  if (!Check(hipMemcpyAsync(logits_host_,s_.logits,std::size_t(w.rows)*sizeof(float),\n         hipMemcpyDeviceToHost,stream_),\"retained vocabulary download\",error_msg) ||\n      !Check(hipStreamSynchronize(stream_),\"retained vocabulary completion\",error_msg)) return false;\n  std::copy_n(logits_host_,w.rows,logits);\n  static bool announced = false;\n  if (!announced) {\n    announced = true;\n    std::fprintf(stderr,\"LIE_Q8_SESSION_GREEDY materialized position=%u\\n\",frontier.position);\n  }\n  return true;\n}\n\nbool Executor::ForwardExactVerify(Session& session,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  [[nodiscard]] std::span<const float> Logits() const noexcept {\n    return lie_host_.valid ? std::span<const float>(logits_) : std::span<const float>{};\n  }",
+      "new": "  [[nodiscard]] std::span<const float> Logits() const noexcept;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "#include \"lie/qwen_mtp_batch.h\"",
+      "new": "#include \"lie/qwen_mtp_batch.h\"\n#include \"lie/hip_qwen_greedy_vocabulary.h\"\n#define LIE_GUFO_GREEDY_VOCABULARY 1",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  struct PendingDecode;",
+      "new": "  struct PendingDecode;\n  bool LieEnsureDenseFrontier(std::string* error) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  lie_qwen_mtp_length draft_length_{};",
+      "new": "  lie_qwen_mtp_length draft_length_{};\n  mutable lie_qwen_preview_frontier lie_preview_frontier_{};",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "#include \"gufo_sampling_observer.hpp\"",
+      "new": "#include \"gufo_sampling_observer.hpp\"\n#include \"gufo_activation_observer.hpp\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "void Session::Reset() {\n  LieControl",
+      "new": "void Session::Reset() {\n  lie_preview_frontier_.position=0;\n  LieControl",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  const auto token_count = static_cast<std::uint32_t>(tokens_.size());\n  const auto identity = ImageIdentity(token_count);\n  const std::uint32_t hidden_rows",
+      "new": "  if (!LieEnsureDenseFrontier(error_msg)) return nullptr;\n  const auto token_count = static_cast<std::uint32_t>(tokens_.size());\n  const auto identity = ImageIdentity(token_count);\n  const std::uint32_t hidden_rows",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  lie::session_storage::Check(committed);\n  return true;\n}\n\nSessionSnapshot::SessionSnapshot",
+      "new": "  lie::session_storage::Check(committed);\n  lie_preview_frontier_.position=0;\n  return true;\n}\n\nSessionSnapshot::SessionSnapshot",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Session::Sync(std::span<const std::int32_t> prompt,\n                   std::string* error_msg) {\n  LieControl",
+      "new": "bool Session::LieEnsureDenseFrontier(std::string* error) const {\n  auto& frontier=lie_preview_frontier_;\n  if (!frontier.position) return true;\n  if (frontier.position!=tokens_.size() || frontier.position!=session_->position()) {\n    AssignError(error,\"stale deferred vocabulary frontier\");\n    return false;\n  }\n  if (!model_->executor_->LiePreviewMaterialize(frontier,\n        static_cast<float*>(lie_host_.logits.data),error)) return false;\n  frontier.position=0;\n  return true;\n}\n\nstd::span<const float> Session::Logits() const noexcept {\n  if (!lie_host_.valid) return {};\n  try {\n    if (!LieEnsureDenseFrontier(nullptr)) return {};\n  } catch (...) { return {}; }\n  return std::span<const float>(logits_);\n}\n\nbool Session::Sync(std::span<const std::int32_t> prompt,\n                   std::string* error_msg) {\n  if (!LieEnsureDenseFrontier(error_msg)) return false;\n  LieControl",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Session::Evaluate(std::int32_t token, std::string* error_msg) {\n  LieControl",
+      "new": "bool Session::Evaluate(std::int32_t token, std::string* error_msg) {\n  if (!LieEnsureDenseFrontier(error_msg)) return false;\n  LieControl",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  bool point_mass{false};\n  // Scalar C17 copy metadata",
+      "new": "  bool point_mass{false};\n  bool preview_requested{false};\n  lie_qwen_preview_frontier preview{};\n  // Scalar C17 copy metadata",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          state->mtp_enabled=b.owner->MtpEnabled();\n          break;\n        }\n        case LIE_QWEN_PREPARE_MARK_STOP",
+      "new": "          state->mtp_enabled=b.owner->MtpEnabled();\n          b.pending->preview_requested = exec.LiePreviewActive() && !state->mtp_enabled &&\n              !sampler.RequiresDenseFrontier() && !state->defer_head && !b.owner->lie_host_.prompt_lookup &&\n              sampler.config().can_use_unmodified_argmax() &&\n              !sampler.SaveDrawState().pending &&\n              !lie_gufo::sampling_observation_active() && !lie_gufo::sampling_observer_callback &&\n              !lie_gufo::activation_observer && !lie_gufo::activation_observer_callback;\n          break;\n        }\n        case LIE_QWEN_PREPARE_MARK_STOP",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        case LIE_QWEN_PREPARE_DRAW_ANCHOR:\n          state->anchor=static_cast<std::int32_t>(\n              lie_gufo::observed_target_draw(sampler,b.owner->logits_));\n          break;",
+      "new": "        case LIE_QWEN_PREPARE_DRAW_ANCHOR: {\n          auto& frontier=b.owner->lie_preview_frontier_;\n          if (b.pending->preview_requested && frontier.position==b.owner->tokens_.size() &&\n              frontier.position && frontier.position==b.owner->session_->position()) {\n            state->anchor=frontier.result.best.index;\n          } else {\n            if (!b.owner->LieEnsureDenseFrontier(b.detail)) return LIE_BACKEND_FAILED;\n            state->anchor=static_cast<std::int32_t>(\n                lie_gufo::observed_target_draw(sampler,b.owner->logits_));\n          }\n          break;\n        }",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      rocm::Executor::ForwardMode::kDecode,error_msg);\n}\n\nbool Session::DecodeStep",
+      "new": "      rocm::Executor::ForwardMode::kDecode,error_msg,\n      pending.preview_requested ? &pending.preview : nullptr);\n}\n\nbool Session::DecodeStep",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  const auto status=lie_qwen_session_decode(&lie_host_,&operations,&binding,&error);\n  return control.Finish(status,error);",
+      "new": "  const auto status=lie_qwen_session_decode(&lie_host_,&operations,&binding,&error);\n  if (!control.Finish(status,error)) return false;\n  if (!pending.chain.empty()) lie_preview_frontier_=pending.preview;\n  return true;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "                &session.lie_host_, request.token, nullptr));\n            lie_qwen_mtp_length_invalidate_ds4_draft(&session.draft_length_);",
+      "new": "                &session.lie_host_, request.token, nullptr));\n            session.lie_preview_frontier_.position=0;\n            lie_qwen_mtp_length_invalidate_ds4_draft(&session.draft_length_);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "    std::unique_ptr<DeviceModel>* retained,std::string* error_msg) {",
+      "new": "    std::unique_ptr<DeviceModel>* retained,std::string* error_msg,bool greedy_vocabulary) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "      const MtpWeights*,const core::GgufReader*,std::unique_ptr<DeviceModel>*,\n      std::string* error_msg);",
+      "new": "      const MtpWeights*,const core::GgufReader*,std::unique_ptr<DeviceModel>*,\n      std::string* error_msg,bool greedy_vocabulary=false);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    auto* error_msg=ctx.error;\n    try {\n      switch(stage) {",
+      "new": "    auto* error_msg=ctx.error;\n    const bool greedy_vocabulary = options.decode_concurrency == 1 && !m->mtp_weights_ &&\n        !static_cast<bool>(m->vision_ && *m->vision_);\n    try {\n      switch(stage) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "              m->mtp_weights_,m->mtp_reader_.get(),&native,error_msg);",
+      "new": "              m->mtp_weights_,m->mtp_reader_.get(),&native,error_msg,greedy_vocabulary);",
+      "count": 1
+    }
+  ]
+}

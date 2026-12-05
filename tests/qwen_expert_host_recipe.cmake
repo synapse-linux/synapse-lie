@@ -6,6 +6,7 @@ if(NOT EXISTS "${REPOSITORY}/.deps/gufo-f783fedb")
   return()
 endif()
 include("${REPOSITORY}/cmake/provider/Source.cmake")
+set(LIE_HIP_ARCHITECTURE gfx1151)
 set(LIE_QWEN_Q2_OPTIMIZED ON)
 lie_variant_files(ON ON selected changed)
 set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
@@ -13,7 +14,7 @@ string(JSON code GET "${changed}" "${executor}")
 foreach(call IN ITEMS lie_qwen_experts_route_select lie_qwen_gated_experts_route_select
     lie_qwen_moe_host_admit lie_qwen_moe_host_dispatch_select lie_qwen_moe_q4_wide_down_eligible
     lie_qwen_moe_mxfp4_wide_down_eligible lie_qwen_moe_mxfp4_mixed_prefill_eligible
-    lie_qwen_route_append_mixed_pair lie_hip_qwen_routed_mixed_pair lie_hip_qwen_routed)
+    lie_qwen_route_append_mixed_pair lie_hip_qwen_routed)
   string(FIND "${code}" "${call}(" found)
   if(found LESS 0)
     message(FATAL_ERROR "Selected expert host route is not bound to C17: ${call}")
@@ -29,9 +30,14 @@ endif()
 foreach(guard IN ITEMS
     "lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"))"
     "true, std::getenv(\"LIE_DIAG_QWEN_Q4_MIXED_CONTINUED\")"
+    "std::getenv(\"LIE_DIAG_QWEN_Q4_MIXED_LATE\")"
+    "static const auto mixed_gate_limit = lie_qwen_moe_q4_mixed_gate_limit("
     "expert_major_pair = mixed_q4 && expert_major_enabled && iq2_scope &&"
-    "iq2_scope->ordinary_prefill &&\n      (iq2_scope->prefix_tokens == 0 ||"
-    "mixed_gate_continuation && n_tokens == 2048 &&\n        iq2_scope->prefix_tokens <= 6144 &&\n        iq2_scope->prefix_tokens % 2048 == 0")
+    "iq2_scope->ordinary_prefill && lie_qwen_moe_q4_mixed_gate_prefix("
+    "iq2_scope->context_capacity, mixed_gate_continuation, mixed_gate_limit)"
+    "const auto gate_launch = Q4PrefillGateDsWeights(l, iq2_scope)"
+    "? lie_hip_qwen_q4_gate_half_wave_ds : lie_hip_qwen_routed_mixed_pair;"
+    "return gate_launch(&request, &binding, stream_);")
   string(FIND "${code}" "${guard}" found)
   if(found LESS 0)
     message(FATAL_ERROR "Q4 expert-major admission lost a scope guard: ${guard}")
@@ -57,6 +63,54 @@ string(FIND "${code}" "const bool tiled =\n      (prefill_phase || n_rows > 4 * 
 string(FIND "${code}" "const bool iq2_wmma = ExpertMatrixRows(n_tokens)" prior_moe)
 if(NOT prior_gate LESS 0 OR NOT prior_tile LESS 0 OR NOT prior_moe LESS 0)
   message(FATAL_ERROR "Selected expert source still owns the previous host predicates")
+endif()
+string(JSON batch_code GET "${changed}" "src/models/qwen38_flash_next/kernels/rocm/batch.cpp")
+string(FIND "${batch_code}" "if (narrow_q4 && allow_narrow_q4_down && batch_mxfp4_down" q4_ar_guard)
+string(FIND "${batch_code}" "verify_router || lie_kernel_variant_enabled(true, router_mode)" q4_router_default)
+string(FIND "${batch_code}" "lie_qwen_router_rows_candidate(" q4_router_shape)
+string(FIND "${batch_code}" "DenseBatch(l.router, x, base.router, rows, error)" q4_router_projection)
+string(FIND "${batch_code}" "false, router_projection);" q4_router_consumer)
+string(FIND "${batch_code}" "MoeBatch(l, base.mixed, base.block_out, rows, error, ordinary_ar, true)" q4_router_ar)
+if(q4_ar_guard LESS 0 OR q4_router_default LESS 0 OR q4_router_shape LESS 0 OR
+   q4_router_projection LESS 0 OR q4_router_consumer LESS 0 OR q4_router_ar LESS 0 OR
+   NOT q4_ar_guard LESS q4_router_default OR NOT q4_router_default LESS q4_router_shape OR
+   NOT q4_router_shape LESS q4_router_projection OR NOT q4_router_projection LESS q4_router_consumer)
+  message(FATAL_ERROR "Grouped Q4 router lost its ordinary AR guard, default, shape check or projection handoff")
+endif()
+string(JSON mmq_code GET "${changed}" "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp")
+foreach(guard IN ITEMS
+    "true, std::getenv(\"LIE_DIAG_QWEN_Q4_WIDE_MXFP4_ROWS4\")"
+    "wide_rows4 && route == MtpBatchTarget::kQ4")
+  string(FIND "${batch_code}" "${guard}" found)
+  if(found LESS 0)
+    message(FATAL_ERROR "Wide MXFP4 down lost its qualified default or route guard: ${guard}")
+  endif()
+endforeach()
+string(FIND "${mmq_code}" "if (mxfp4_decode_rows4 && !W_b && input_k == K" decode_guard)
+string(FIND "${mmq_code}" "if (lie_hip_qwen_moe_mxfp4_decode_rows4(&shape" decode_rows4)
+string(FIND "${mmq_code}" "for (int projection = 0; projection < (W_b ? 2 : 1);" raw_dispatch)
+if(decode_guard LESS 0 OR decode_rows4 LESS 0 OR raw_dispatch LESS 0 OR
+   NOT decode_guard LESS decode_rows4 OR NOT decode_rows4 LESS raw_dispatch)
+  message(FATAL_ERROR "Wide MXFP4 down lost its raw fallback")
+endif()
+string(FIND "${batch_code}" "true, std::getenv(\"LIE_DIAG_QWEN_Q2_IQ2_COHORT_GATE\")" cohort_default)
+string(FIND "${batch_code}" "if (wide_q2 && allow_iq2_cohort && iq2_cohort)" cohort_guard)
+string(FIND "${batch_code}" "MoeBatch(l, base.mixed, base.block_out, rows, error, ordinary_ar, true)" cohort_target)
+string(FIND "${batch_code}" "MoeBatch(l, tail.mixed, tail.block_out, tail_rows, error)" cohort_predictor)
+string(FIND "${batch_code}" "const bool ok = MoePrepared(l, x + offset, out + offset,\n            std::min(kDecodeRows, rows - first)" cohort_prepare)
+string(FIND "${batch_code}" "if (lie_qwen_mmq_moe_iq2_cohort(" cohort_gate)
+string(FIND "${batch_code}" "const bool ok = MoeExperts(l, x + offset, out + offset," cohort_down)
+string(FIND "${batch_code}" "if (narrow_q4 || wide_q2)" cohort_fallback)
+string(FIND "${code}" "if (expert_stop != RoutedExpertStop::kGateReady && !GatedExperts" gate_ready)
+string(FIND "${batch_code}" "RoutedExpertStop::kGateReady);" cohort_resume)
+if(cohort_default LESS 0 OR cohort_guard LESS 0 OR NOT cohort_default LESS cohort_guard OR
+   cohort_target LESS 0 OR cohort_predictor LESS 0 OR
+   cohort_prepare LESS 0 OR cohort_gate LESS 0 OR cohort_down LESS 0 OR
+   cohort_fallback LESS 0 OR gate_ready LESS 0 OR cohort_resume LESS 0 OR
+   NOT cohort_guard LESS cohort_prepare OR
+   NOT cohort_prepare LESS cohort_gate OR NOT cohort_gate LESS cohort_down OR
+   NOT cohort_down LESS cohort_fallback)
+  message(FATAL_ERROR "Wide IQ2 lost prepare, gate, down or fallback ordering")
 endif()
 set(LIE_QWEN_Q2_OPTIMIZED OFF)
 lie_variant_files(ON ON format_only format_changed)

@@ -79,3 +79,10 @@ bool lie_qwen_iq2_feature_wide_normal_scope_allowed(
     const lie_qwen_iq2_prefill_scope *scope) {
     return lie_qwen_iq2_feature_wide_scope_allowed(scope, false);
 }
+bool lie_qwen_q2_pack_wave_max_allowed(const lie_qwen_iq2_prefill_scope *scope) {
+    const lie_kernel_context_scope range = {2048, 4096};
+    return scope && scope->ordinary_prefill && scope->chunk_tokens == 2048 &&
+           (scope->prefix_tokens == 0 || scope->prefix_tokens == 2048) &&
+           lie_kernel_context_allowed(&range, scope->prefix_tokens, scope->chunk_tokens,
+                                      scope->context_capacity);
+}

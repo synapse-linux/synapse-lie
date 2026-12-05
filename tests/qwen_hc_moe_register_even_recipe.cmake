@@ -30,9 +30,13 @@ foreach(fragment "bool Executor::ForwardBody(Session& session,"
     "std::getenv(\"LIE_DIAG_HC_REGISTER_EVEN\")"
     "constexpr bool qualified_default = true;"
     "constexpr bool qualified_default = false;"
-    "lie_qwen_hc_moe_register_even_enabled(qualified_default,"
+    "qualified_default, std::getenv(\"LIE_DIAG_HC_REGISTER_EVEN\")"
     "lie_qwen_hc_moe_register_even_shape(&b)"
-    "register_even_scope && register_even_enabled"
+    "register_even_scope && HcMoeRegisterEvenEnabled()"
+    "lie_qwen_hc_moe_half_resume_default(start_pos, n, session.max_context_)"
+    "lie_qwen_hc_moe_half_resume_plan(&q2_resume, prior_row, prior_weights)"
+    "q4_residual.pending && !q4_residual.half_resume ? nullptr : s_.block_out"
+    "lie_hip_qwen_hc_moe_half_resume(binding, prior_row, prior_weights,"
     "!session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX"
     "session.VisionLayout().PrefixLength()==0 &&"
     "lie_qwen_hc_moe_register_even_context_allowed(start_pos,n,session.max_context_)"
@@ -81,6 +85,16 @@ if(format_code MATCHES "LIE_DIAG_HC_REGISTER_EVEN|lie_hip_qwen_hc_moe_register_e
   message(FATAL_ERROR "Format-only owner acquired HC private delivery")
 endif()
 file(READ "${REPOSITORY}/cmake/gufo-runtime/CMakeLists.txt" runtime)
+string(FIND "${runtime}"
+  [=[set_property(SOURCE
+  "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+  "${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED=]=]
+  issue_fence_shared_definition)
+if(issue_fence_shared_definition LESS 0)
+  message(FATAL_ERROR "The issue-fence capability must reach the executor and the numerical unit")
+endif()
 foreach(fragment "option(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC"
     "delivery model comparison\" OFF)"
     "LIE_QWEN_HC_REGISTER_EVEN_ENABLED=$<AND:$<BOOL:"

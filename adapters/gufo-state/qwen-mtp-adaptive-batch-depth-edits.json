@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Opt-in per-session or six-session-gated second draft for the guarded exact greedy C8 target. Preserve snapshot layout and the selected one-draft default.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        case LIE_QWEN_PREPARE_FACTS:\n          state->context_tokens=b.owner->ContextSize();\n          // The exact target verifier currently supports one draft. Bound the\n          // policy here so every caller, including the server, uses it.\n          state->max_speculative=b.owner->lie_host_.prompt_lookup ?\n              std::min(exec.max_speculative(),8u) :\n              (b.owner->MtpEnabled() ?\n                std::min(exec.max_speculative(),\n                         (Ds4MtpVector() || Ds4MtpSerialCycle()) && !state->defer_head &&\n                             !state->has_batch_drafts &&\n                             !sampler.config().uses_random_sampling() ? 3u : 2u)\n                : exec.max_speculative());\n          state->mtp_enabled=b.owner->MtpEnabled();\n          break;\n",
+      "new": "        case LIE_QWEN_PREPARE_FACTS: {\n          state->context_tokens=b.owner->ContextSize();\n          const bool two_batch_drafts = state->defer_head &&\n              state->has_batch_drafts && state->batch_drafts == 2u &&\n              sampler.config().can_use_verification_argmax();\n          const bool serial_vector = (Ds4MtpVector() || Ds4MtpSerialCycle()) &&\n              !state->defer_head && !state->has_batch_drafts &&\n              !sampler.config().uses_random_sampling();\n          state->max_speculative=b.owner->lie_host_.prompt_lookup ?\n              std::min(exec.max_speculative(),8u) :\n              (b.owner->MtpEnabled() ?\n                std::min(exec.max_speculative(), two_batch_drafts || serial_vector ? 3u : 2u)\n                : exec.max_speculative());\n          state->mtp_enabled=b.owner->MtpEnabled();\n          break;\n        }\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  const auto cycle_start = std::chrono::steady_clock::now();\n  std::vector<PendingDecode> pending(requests.size());",
+      "new": "  static const bool adaptive_second_draft = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT\"));\n  const bool adaptive = adaptive_second_draft && vector_mtp && requests.size() == 8 &&\n      target != rocm::MtpBatchTarget::kNone && exec.max_speculative() >= 3;\n  static const bool cohort_gate = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_BATCH_ADAPTIVE_COHORT_GATE\"));\n  std::uint32_t widen = 0;\n  if (adaptive) {\n    std::array<lie_qwen_mtp_batch_depth_row, 8> rows{};\n    for (std::size_t i = 0; i < requests.size(); ++i) {\n      const auto& request = requests[i];\n      rows[i] = {&request.session->draft_length_, request.max_tokens};\n    }\n    widen = lie_qwen_mtp_length_batch_second_draft_mask(rows.data(), requests.size(), cohort_gate);\n  }\n  const auto cycle_start = std::chrono::steady_clock::now();\n  std::vector<PendingDecode> pending(requests.size());"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "      if (!r.session->PrepareDecode(r, &pending[i], &r.outcome->error, true,\n                                    batch_drafts))\n        pending[i] = {};",
+      "new": "      auto drafts = batch_drafts;\n      if (widen & (std::uint32_t{1} << i))\n        drafts = 2;\n      if (!r.session->PrepareDecode(r, &pending[i], &r.outcome->error, true,\n                                    drafts))\n        pending[i] = {};"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 #include "lie/hip_qwen_recurrent.h"
+#include "lie/hip_qwen_ssm_project_conv.h"
+#include "lie/kernel_plan.h"
 #include "recurrent.hpp"
 #include <cstdlib>
 #include <cstring>
@@ -102,13 +104,24 @@ extern "C" bool lie_hip_qwen_gdn(const lie_qwen_gdn_bindings *b, uint32_t rows, 
                                     convolved, window, queue);
 }
 template<bool fused_half, bool fused_prefill = false, bool panel16 = false,
-         bool packed_boundary = false>
+         bool packed_boundary = false, bool projected_c1 = false>
 static bool gdn_window_owned(const lie_qwen_gdn_bindings *b, uint32_t rows,
     uint32_t kh, uint32_t vh, uint32_t dim, uint32_t kernel, bool row_split,
     bool convolved, uint32_t window, void *queue) {
     lie_qwen_recurrent_plan p{};
     if (!b) return false;
-    if constexpr (fused_prefill) {
+    if constexpr (projected_c1) {
+        static_assert(!fused_half && !fused_prefill && !panel16 && !packed_boundary);
+        auto make_plan = lie_qwen_gdn_projected_c1_plan;
+#if defined(LIE_QWEN_GDN_LOCAL_QK_C1_GFX1151) && LIE_QWEN_GDN_LOCAL_QK_C1_GFX1151
+        static const bool local_qk = lie_kernel_variant_enabled(
+            true, std::getenv("LIE_DIAG_GDN_LOCAL_QK_C1"));
+        if (local_qk) make_plan = lie_qwen_gdn_projected_c1_local_qk_plan;
+#endif
+        if (b->out_half || b->out_q8 ||
+            !make_plan(b->state_snapshots.rows[0] != nullptr,
+                       b->conv_snapshots.rows[0] != nullptr, &p)) return false;
+    } else if constexpr (fused_prefill) {
         const bool state_snapshots = b->state_snapshots.rows[0] != nullptr;
         const bool conv_snapshots = b->conv_snapshots.rows[0] != nullptr;
         const bool half_output = b->out_half && !b->out_q8;
@@ -200,6 +213,13 @@ static bool gdn_window_owned(const lie_qwen_gdn_bindings *b, uint32_t rows,
                                b->conv_scratch, b->qn, b->kn, rows * kh, kh, p.channels, b->eps,
                                nullptr, 0);
             break;
+#if defined(LIE_QWEN_GDN_LOCAL_QK_C1_GFX1151) && LIE_QWEN_GDN_LOCAL_QK_C1_GFX1151
+        case LIE_QWEN_RECURRENT_GDN_LOCAL_QK_C1:
+            if constexpr (!projected_c1) return false;
+            hipLaunchKernelGGL(GdnLocalQkC1, grid(s), dim3(s.grid.threads), 0, stream,
+                               b->conv_scratch, b->alpha_beta, b->a, b->dt, b->state, b->raw, b->eps);
+            break;
+#endif
         case LIE_QWEN_RECURRENT_GDN:
             hipLaunchKernelGGL(GdnKernel<false>, grid(s), dim3(s.grid.threads), 0, stream,
                                b->conv_scratch, b->qn, b->kn, b->alpha_beta, b->a, b->dt, b->state,
@@ -248,6 +268,11 @@ extern "C" bool lie_hip_qwen_gdn_window(const lie_qwen_gdn_bindings *b,uint32_t 
     uint32_t kh,uint32_t vh,uint32_t dim,uint32_t kernel,bool row_split,
     bool convolved,uint32_t window,void *queue) {
     return gdn_window_owned<false>(b,rows,kh,vh,dim,kernel,row_split,convolved,window,queue);
+}
+extern "C" bool lie_hip_qwen_gdn_projected_c1(const lie_qwen_gdn_bindings *b, void *queue) {
+    return gdn_window_owned<false, false, false, false, true>(b, 1, 16, 48, 128, 4,
+                                                             false, true, 4, queue) &&
+        hipGetLastError() == hipSuccess;
 }
 #if defined(LIE_QWEN_GDN_FUSED_HALF_DIAGNOSTIC) && LIE_QWEN_GDN_FUSED_HALF_DIAGNOSTIC
 extern "C" bool lie_hip_qwen_gdn_fused_half(const lie_qwen_gdn_bindings *b,uint32_t rows,

@@ -174,12 +174,14 @@ bool NgramTable::StartRead(std::span<const std::uint32_t> rows, std::span<float>
         selected_ = false;
         if (rows.size() > out.size() / row_dim_)
             return false;
-        auto rc = lie_row_stage_copy_start(stage_, prepared_ticket_, &prepared_key_, rows.data(),
-                                           rows.size(), out.data(), out.size());
+        bool more = false;
+        auto rc = lie_row_stage_copy_start_next(stage_, prepared_ticket_, &prepared_key_,
+            rows.data(), rows.size(), out.data(), out.size(), &more);
         if (rc != LIE_ROW_OK)
             return false; // No fallback after explicit selection.
         // The C owner retains this output borrow. Only collection at the PLE
         // dependency copies ready rows into the pinned/graph-visible buffer.
+        selected_ = more;
         active_ = prepared_active_ = true;
         return true;
     }
@@ -196,6 +198,8 @@ bool NgramTable::WaitRead() {
         const auto rc = lie_row_stage_copy_finish(stage_, prepared_ticket_, true, &completion);
         if (rc != LIE_ROW_OK) return false;
         active_ = prepared_active_ = false;
+        if (completion.status != LIE_ROW_OK)
+            selected_ = false;
         return completion.status == LIE_ROW_OK;
     }
     lie_row_completion completion{};
@@ -215,6 +219,8 @@ lie_row_status NgramTable::CollectRead(lie_row_completion *out) {
         if (rc != LIE_ROW_OK)
             return rc; // Retain the active claim on a malformed retirement.
         active_ = prepared_active_ = false;
+        if (out->status != LIE_ROW_OK)
+            selected_ = false;
         return LIE_ROW_OK;
     }
     lie_row_completion completion{};

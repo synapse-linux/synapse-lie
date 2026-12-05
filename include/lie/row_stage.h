@@ -54,14 +54,18 @@ lie_row_status lie_row_stage_poll(lie_row_stage *, lie_row_ticket, int *io_errno
  * must retire all consumers, including GPU use, before release or destroy. */
 lie_row_status lie_row_stage_claim(lie_row_stage *, lie_row_ticket, const lie_row_stage_key *,
                                    const uint32_t *, size_t count, lie_row_stage_view *);
-/* Owner-only deferred copy into a numerical consumer's retained buffer. start
- * checks exact keys/rows before borrowing output, even when I/O is pending.
- * finish(false) never waits. A successful finish returns the I/O outcome in
- * completion, copies only successful data, detaches output and retires the
- * ticket. A pending/refused finish retains the borrow. No worker writes output.
- * finish(true) is for the legacy synchronous consumer only. */
+/* Owner-only deferred copy into a retained buffer. The full-copy entry
+ * requires every row. The next-copy entry requires the exact next rows of
+ * the same prepared ticket; more reports whether rows will remain after
+ * successful completion. Refusal preserves the borrow and more. */
 lie_row_status lie_row_stage_copy_start(lie_row_stage *, lie_row_ticket,
     const lie_row_stage_key *, const uint32_t *, size_t count, float *, size_t elements);
+lie_row_status lie_row_stage_copy_start_next(lie_row_stage *, lie_row_ticket,
+    const lie_row_stage_key *, const uint32_t *, size_t count, float *, size_t elements, bool *more);
+/* finish(false) never waits. A successful finish detaches the output and
+ * copies only successful data. The ticket retires after the last slice or
+ * an I/O failure. A pending/refused finish preserves the output borrow.
+ * No worker writes output. finish(true) is for the synchronous consumer. */
 lie_row_status lie_row_stage_copy_finish(lie_row_stage *, lie_row_ticket,
                                         bool wait, lie_row_completion *);
 /* READY/CLAIMED retires immediately. PENDING latches cancellation and returns

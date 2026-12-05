@@ -68,6 +68,14 @@ function(lie_qwen_q8_cu_mode_bind_target target root)
   set_source_files_properties("${bound}" PROPERTIES GENERATED TRUE EXTERNAL_OBJECT TRUE)
   target_sources(${target} PRIVATE "${bound}" "${root}/src/models/qwen_q8_cu_submit.c"
     "${root}/kernels/hip/qwen_flash/q8_cu_residency.hip")
+  add_library(lie_qwen_q8_cu_ssm_conv OBJECT "${root}/kernels/hip/qwen_flash/ssm_project_conv_c1.hip")
+  set_target_properties(lie_qwen_q8_cu_ssm_conv PROPERTIES HIP_STANDARD 20
+    HIP_STANDARD_REQUIRED TRUE HIP_EXTENSIONS OFF HIP_ARCHITECTURES gfx1151)
+  target_include_directories(lie_qwen_q8_cu_ssm_conv PRIVATE "${root}/include" "${directory}"
+    "${root}/tools/qualification" "${root}/kernels/hip/qwen_flash")
+  target_compile_options(lie_qwen_q8_cu_ssm_conv PRIVATE
+    -O3 -g -ffast-math -fno-finite-math-only -include chrono -mcumode)
+  target_sources(${target} PRIVATE $<TARGET_OBJECTS:lie_qwen_q8_cu_ssm_conv>)
   set_property(SOURCE "${root}/src/models/qwen_q8_cu_submit.c" TARGET_DIRECTORY ${target}
     APPEND PROPERTY INCLUDE_DIRECTORIES "${root}/tools/qualification")
   set_property(SOURCE "${root}/src/models/qwen_q8_cu_submit.c" TARGET_DIRECTORY ${target}

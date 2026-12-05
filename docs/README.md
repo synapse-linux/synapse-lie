@@ -12,6 +12,7 @@
 | [Context](guides/CONTEXT.md) | Native and YaRN profiles, memory requirements and qualification limits. |
 | [Run benchmarks](guides/BENCHMARKS.md) | Commands, metric definitions and graph export. |
 | [Benchmark results](benchmarks/README.md) | Tables and graphs, grouped by model and platform. |
+| [0.1.0-alpha](releases/0.1.0-alpha.md) | Tested model profiles and release scope. |
 | [Changelog](../CHANGELOG.md) | User-visible additions, changes and fixes. |
 
 ## Developing LIE

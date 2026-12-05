@@ -1,0 +1,12 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Use the measured wave maximum for original Q2 ordinary PP2048 at physical 2K and 4K.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        !PackQ2ScaledRows(s_.gate_e, scaled, inverse, n_tokens * used,\n                          c.expert_ff, stream_) ||",
+      "new": "#if LIE_QWEN_Q2_PACK_WAVE_MAX_ENABLED\n        !(n_tokens == 2048 && used == 10 && c.num_experts == 512 &&\n                  c.expert_ff == 640 && c.hidden_size == 2560 &&\n                  lie_qwen_q2_pack_wave_max_allowed(iq2_scope)\n              ? lie_hip_qwen_routed_scaled_pack_early(s_.gate_e, scaled, inverse,\n                    n_tokens * used, c.expert_ff, stream_)\n              : PackQ2ScaledRows(s_.gate_e, scaled, inverse, n_tokens * used,\n                                 c.expert_ff, stream_)) ||\n#else\n        !PackQ2ScaledRows(s_.gate_e, scaled, inverse, n_tokens * used,\n                          c.expert_ff, stream_) ||\n#endif"
+    }
+  ]
+}

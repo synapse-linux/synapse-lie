@@ -13,6 +13,49 @@ typedef struct {
     bool sparse,last_only,ordinary_prefill;
 } lie_qwen_attention_model_request;
 bool lie_qwen_attention_model_prefill_plan(const lie_qwen_attention_model_request*,lie_qwen_attention_plan*);
+/* The qualified F32 pair is a full 2048-row C1 prefill with a frontier
+ * at or below 65536. Returns a two-head scalar launch or refuses. */
+bool lie_qwen_attention_head_pair_prefill_plan(const lie_qwen_attention_model_request*,
+                                              lie_qwen_attention_plan*);
+/* Same admission envelope, with the three-head bitmap reader selected for
+ * qualified chunks through 8192 physical tokens when enabled. */
+bool lie_qwen_attention_f32_prefill_plan(const lie_qwen_attention_model_request*,
+                                        bool enable_three_heads, lie_qwen_attention_plan*);
+enum { LIE_QWEN_ATTENTION_COMPACT_BLOCKS = 512 };
+/* Size of the borrowed indexer score span for a qualified sparse chunk.
+ * Zero keeps the paired bitmap path. Reuse starts after the last score
+ * consumer on the shared stream. */
+size_t lie_qwen_attention_head_pair_compact_workspace(const lie_qwen_attention_plan*,
+    uint32_t first_position, uint32_t selected_blocks, size_t available_bytes);
+/* Select the ordinary C1 F32 route and its shared-stream scratch loan.
+ * The paired route beyond 64K requires the complete compact workspace.
+ * Zero available bytes keeps the existing bitmap/fallback behavior. */
+bool lie_qwen_attention_f32_prefill_route(const lie_qwen_attention_model_request*,
+    bool enable_three_heads, uint32_t selected_blocks, size_t available_bytes,
+    lie_qwen_attention_plan*, size_t* compact_bytes);
+/* The explicit compact option changes the group width after a complete
+ * scratch loan is available. The dense and bitmap decisions are independent. */
+bool lie_qwen_attention_f32_prefill_grouped_route(const lie_qwen_attention_model_request*,
+    bool enable_three_heads, bool enable_compact_three_heads,
+    uint32_t selected_blocks, size_t available_bytes, lie_qwen_attention_plan*,
+    size_t* compact_bytes);
+/* Explicit compact width for a qualified scratch loan. The bitmap route
+ * keeps its own width selection. */
+bool lie_qwen_attention_f32_prefill_compact_route(const lie_qwen_attention_model_request*,
+    bool enable_three_heads, uint32_t compact_heads, uint32_t selected_blocks,
+    size_t available_bytes, lie_qwen_attention_plan*, size_t* compact_bytes);
+bool lie_qwen_attention_f32_prefill_compact_model_route(const lie_qwen_attention_model_request*,
+    bool enable_three_heads, bool bitmap_through_32k, uint32_t compact_heads,
+    uint32_t selected_blocks, size_t available_bytes, lie_qwen_attention_plan*, size_t* compact_bytes);
+/* The wider compact route is qualified on whole chunks from 32K to 256K. */
+bool lie_qwen_attention_f32_compact_four_default(uint32_t first_position);
+uint32_t lie_qwen_attention_f32_compact_default_heads(uint32_t first_position, bool antirez_q2);
+bool lie_qwen_attention_grouped_softmax_default(const lie_qwen_attention_model_request *request, bool antirez_q2);
+bool lie_qwen_attention_mtp_f32_prefill_default(const lie_qwen_attention_model_request *request);
+/* Original Q2 wave-local keys at the measured 256K allocation. */
+bool lie_qwen_attention_q2_wave_keys_default(const lie_qwen_attention_model_request *request);
+/* Original Q4 four-head finalization at the measured 256K allocation. */
+bool lie_qwen_attention_q4_quad_finalize_default(const lie_qwen_attention_model_request *request);
 bool lie_qwen_attention_model_view_plan(const lie_qwen_attention_model_request*,const lie_qwen_attention_view*,lie_qwen_attention_view_plan*);
 #ifdef __cplusplus
 }

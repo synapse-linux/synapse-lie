@@ -27,7 +27,10 @@ public:
   using SamplingDistribution = gufo::sampling::SamplingDistribution;
 
   explicit SelectedRequestSampler(SamplingConfig config = {},
-      std::span<const TokenId> initial_history = {}) : config_(std::move(config)) {
+      std::span<const TokenId> initial_history = {},
+      bool requires_dense_frontier = false)
+      : config_(std::move(config)),
+        requires_dense_frontier_(requires_dense_frontier) {
     config_.Validate();
     state_ = OwnedRequestSampler(config_, config_.dry, config_.constraint,
                                  initial_history, initial_rng(config_.seed));
@@ -39,12 +42,14 @@ public:
       auto next = other.state_;
       config_ = other.config_;
       state_ = std::move(next);
+      requires_dense_frontier_ = other.requires_dense_frontier_;
     }
     return *this;
   }
   SelectedRequestSampler& operator=(SelectedRequestSampler&&) noexcept = default;
 
   const SamplingConfig& config() const noexcept { return config_; }
+  bool RequiresDenseFrontier() const noexcept { return requires_dense_frontier_; }
   SelectedRequestSampler WithoutConstraint() const {
     auto copy = *this;
     copy.config_.constraint.reset();
@@ -254,6 +259,7 @@ private:
 
   SamplingConfig config_;
   OwnedRequestSampler state_;
+  bool requires_dense_frontier_;
 };
 
 } // namespace lie_gufo

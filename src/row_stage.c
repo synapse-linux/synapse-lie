@@ -22,6 +22,7 @@ typedef struct {
     float *values;
     float *copy_output;
     size_t count, bytes;
+    size_t copied_rows, copy_rows;
     lie_row_status status;
     int io_errno;
     uint64_t submitted_ns, ready_ns;
@@ -234,7 +235,8 @@ lie_row_status lie_row_stage_claim(lie_row_stage *p, lie_row_ticket ticket,
     if (!p || !key_valid(key) || !rows || !view)
         return LIE_ROW_INVALID;
     stage_slot *s = lookup(p, ticket);
-    if (!s || s->phase == DRAINING || s->phase == CLAIMED || s->copy_output || !key_equal(key, &s->key) ||
+    if (!s || s->phase == DRAINING || s->phase == CLAIMED || s->copy_output || s->copied_rows ||
+        !key_equal(key, &s->key) ||
         s->count != count || memcmp(rows, s->rows, count * sizeof(*rows)))
         return LIE_ROW_STALE;
     lie_row_status rc = collect(p, s, false);
@@ -247,17 +249,36 @@ lie_row_status lie_row_stage_claim(lie_row_stage *p, lie_row_ticket ticket,
     *view = (lie_row_stage_view){s->values, s->rows, s->count, s->count * p->elements};
     return LIE_ROW_OK;
 }
-lie_row_status lie_row_stage_copy_start(lie_row_stage *p, lie_row_ticket ticket,
+static lie_row_status copy_start(lie_row_stage *p, lie_row_ticket ticket,
     const lie_row_stage_key *key, const uint32_t *rows, size_t count,
-    float *output, size_t elements) {
-    if (!p || !key_valid(key) || !rows || !output || count > elements / p->elements)
+    float *output, size_t elements, bool *more) {
+    if (!p || !key_valid(key) || !rows || !output || !count || count > elements / p->elements)
         return LIE_ROW_INVALID;
     stage_slot *s = lookup(p, ticket);
     if (!s || (s->phase != READING && s->phase != READY) || s->copy_output ||
-        !key_equal(key, &s->key) || s->count != count ||
-        memcmp(rows, s->rows, count * sizeof(*rows))) return LIE_ROW_STALE;
+        !key_equal(key, &s->key))
+        return LIE_ROW_STALE;
+    size_t remaining = s->count - s->copied_rows;
+    if (count > remaining || (!more && (s->copied_rows || count != remaining)) ||
+        memcmp(rows, s->rows + s->copied_rows, count * sizeof(*rows)))
+        return LIE_ROW_STALE;
     s->copy_output = output;
+    s->copy_rows = count;
+    if (more)
+        *more = count < remaining;
     return LIE_ROW_OK;
+}
+lie_row_status lie_row_stage_copy_start(lie_row_stage *p, lie_row_ticket ticket,
+    const lie_row_stage_key *key, const uint32_t *rows, size_t count,
+    float *output, size_t elements) {
+    return copy_start(p, ticket, key, rows, count, output, elements, NULL);
+}
+lie_row_status lie_row_stage_copy_start_next(lie_row_stage *p, lie_row_ticket ticket,
+    const lie_row_stage_key *key, const uint32_t *rows, size_t count,
+    float *output, size_t elements, bool *more) {
+    if (!more)
+        return LIE_ROW_INVALID;
+    return copy_start(p, ticket, key, rows, count, output, elements, more);
 }
 lie_row_status lie_row_stage_copy_finish(lie_row_stage *p, lie_row_ticket ticket,
                                         bool wait, lie_row_completion *out) {
@@ -267,14 +288,23 @@ lie_row_status lie_row_stage_copy_finish(lie_row_stage *p, lie_row_ticket ticket
         return LIE_ROW_STALE;
     lie_row_status rc = collect(p, s, wait);
     if (rc == LIE_ROW_PENDING || s->phase != READY) return rc;
+    size_t copied_elements = s->copy_rows * p->elements;
     if (rc == LIE_ROW_OK) {
-        memcpy(s->copy_output, s->values, s->count * p->elements * sizeof(float));
-        ++p->info.consumed;
+        memcpy(s->copy_output, s->values + s->copied_rows * p->elements,
+               copied_elements * sizeof(float));
+        s->copied_rows += s->copy_rows;
     }
     *out = (lie_row_completion){.status = rc, .io_errno = s->io_errno,
-        .rows = s->count, .elements = s->count * p->elements, .tag = s->key.sequence,
+        .rows = s->copy_rows, .elements = copied_elements, .tag = s->key.sequence,
         .submitted_ns = s->submitted_ns, .ready_ns = s->ready_ns};
-    retire(p, s);
+    s->copy_output = NULL;
+    s->copy_rows = 0;
+    if (rc != LIE_ROW_OK) {
+        retire(p, s);
+    } else if (s->copied_rows == s->count) {
+        ++p->info.consumed;
+        retire(p, s);
+    }
     return LIE_ROW_OK;
 }
 lie_row_status lie_row_stage_release(lie_row_stage *p, lie_row_ticket ticket) {

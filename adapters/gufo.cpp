@@ -1311,7 +1311,11 @@ extern "C" lie_status lie_sequence_configure(lie_sequence *s,const lie_generatio
                        "logit bias requires verified sampling variant");
 #endif
         rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
-        s->sampler = qfn::RequestSampler(c);
+#if LIE_C17_SAMPLING && LIE_QWEN_Q2_OPTIMIZED
+        s->sampler = qfn::RequestSampler(std::move(c), {}, o->logprobs != 0);
+#else
+        s->sampler = qfn::RequestSampler(std::move(c));
+#endif
         return LIE_OK;
     } catch (const std::exception &ex) { return error(e,LIE_INVALID,ex.what()); }
 }
@@ -1364,7 +1368,12 @@ lie_sequence_constrain(lie_sequence *s, const lie_generation_constraints *o,
     auto config = s->sampler.config();
     config.constraint = std::move(constraint);
     rc=invalidate_preparation(s,false,e);if(rc!=LIE_OK)return rc;
+#if LIE_C17_SAMPLING && LIE_QWEN_Q2_OPTIMIZED
+    s->sampler = qfn::RequestSampler(std::move(config), {},
+                                     s->sampler.RequiresDenseFrontier());
+#else
     s->sampler = qfn::RequestSampler(std::move(config));
+#endif
     return LIE_OK;
   } catch (const std::exception &ex) {
     return error(e, LIE_INVALID, ex.what());

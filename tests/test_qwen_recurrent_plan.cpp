@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "lie/qwen_recurrent.h"
+#include "lie/gguf.h"
+#include "lie/hip_qwen_ssm_project_conv.h"
 #include "reference/qwen_recurrent_launch.hpp"
 #include <cstdio>
 #include <cstring>
@@ -218,6 +220,114 @@ int main() {
         CHECK(!lie_qwen_gdn_delivery_plan(2048, 16, 48, 128, 4, true, true,
                                          false, false, invalid, &p) &&
               !std::memcmp(&p, &saved, sizeof(p)));
+    lie_qwen_recurrent_plan ordinary{};
+    CHECK(lie_qwen_gdn_plan(1, 16, 48, 128, 4, false, false, false, false, &ordinary));
+    CHECK(ordinary.steps[0].operation == LIE_QWEN_RECURRENT_CONV4_SAVED);
+    CHECK(lie_qwen_gdn_projected_c1_plan(false, false, &p));
+    CHECK(p.step_count + 1 == ordinary.step_count && p.channels == ordinary.channels &&
+          p.elements == ordinary.elements && p.history_elements == ordinary.history_elements);
+    for (unsigned i = 0; i < p.step_count; ++i)
+        CHECK(!std::memcmp(&p.steps[i], &ordinary.steps[i + 1], sizeof(p.steps[i])));
+    saved = p;
+    CHECK(!lie_qwen_gdn_projected_c1_plan(true, false, &p));
+    CHECK(!lie_qwen_gdn_projected_c1_plan(false, true, &p));
+    CHECK(!lie_qwen_gdn_projected_c1_plan(false, false, nullptr));
+    CHECK(!std::memcmp(&p, &saved, sizeof(p)));
+    CHECK(lie_qwen_gdn_projected_c1_local_qk_plan(false, false, &p));
+    CHECK(p.step_count == 2 && p.channels == saved.channels && p.elements == saved.elements &&
+          p.history_elements == saved.history_elements && !p.delivery_window);
+    CHECK(p.steps[0].operation == LIE_QWEN_RECURRENT_GDN_LOCAL_QK_C1);
+    CHECK(!std::memcmp(&p.steps[0].grid, &saved.steps[1].grid, sizeof(p.steps[0].grid)));
+    CHECK(!std::memcmp(&p.steps[1], &saved.steps[2], sizeof(p.steps[1])));
+    saved = p;
+    CHECK(!lie_qwen_gdn_projected_c1_local_qk_plan(true, false, &p));
+    CHECK(!lie_qwen_gdn_projected_c1_local_qk_plan(false, true, &p));
+    CHECK(!lie_qwen_gdn_projected_c1_local_qk_plan(false, false, nullptr));
+    CHECK(!std::memcmp(&p, &saved, sizeof(p)));
+    CHECK(lie_qwen_ssm_project_conv_context_limit(nullptr) == 16384);
+    CHECK(lie_qwen_ssm_project_conv_context_limit("1") == 16384);
+    CHECK(lie_qwen_ssm_project_conv_context_limit("0") == 0);
+    CHECK(lie_qwen_ssm_project_conv_context_limit("unsupported") == 0);
+    CHECK(lie_qwen_ssm_project_conv_context_limit("deep") == 262273);
+    const auto automatic_limit = lie_qwen_ssm_project_conv_context_limit(nullptr);
+    CHECK(lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, 8192, 16384));
+    CHECK(!lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, 16384, 16384));
+    CHECK(!lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, 0, 0));
+    for (unsigned first : {63488u, 65536u}) {
+        CHECK(!lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, first - 1, 67584));
+        CHECK(lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, first, 67584));
+        CHECK(lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, first + 127, 67584));
+        CHECK(!lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, first + 128, 67584));
+        CHECK(!lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, first, 67583));
+        CHECK(!lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, first, 67585));
+        CHECK(!lie_qwen_ssm_project_conv_context_enabled(automatic_limit, false, first, 67584));
+        CHECK(!lie_qwen_ssm_project_conv_context_enabled(0, false, first, 67584));
+        CHECK(lie_qwen_ssm_project_conv_context_enabled(262273, false, first, 67584));
+    }
+    constexpr uint32_t start128k = 128u * 1024u, capacity128k = start128k + 129u;
+    for (uint32_t position = start128k - 1; position < capacity128k; ++position) {
+        const bool measured = position >= start128k && position < start128k + 128u;
+        CHECK(lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, position, capacity128k) == measured);
+        CHECK(!lie_qwen_ssm_project_conv_context_enabled(automatic_limit, false, position, capacity128k));
+        CHECK(!lie_qwen_ssm_project_conv_context_enabled(0, false, position, capacity128k));
+        CHECK(!lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, position, capacity128k - 1));
+        CHECK(!lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, position, capacity128k + 1));
+        CHECK(lie_qwen_ssm_project_conv_context_enabled(262273, false, position, capacity128k));
+    }
+    constexpr uint32_t wide_capacity = 256u * 1024u;
+    for (uint32_t position = 0; position <= 8320u; ++position) {
+        const bool reached = (position >= 2048u && position < 2176u) ||
+            (position >= 4096u && position < 4224u) ||
+            (position >= 6144u && position < 6272u) ||
+            (position >= 8192u && position < 8320u);
+        CHECK(lie_qwen_ssm_project_conv_model_default(position, wide_capacity,
+                  LIE_GGUF_IQ2_XXS, LIE_GGUF_IQ2_XXS, LIE_GGUF_Q2_K) == reached);
+        CHECK(!lie_qwen_ssm_project_conv_model_default(position, wide_capacity,
+                  LIE_GGUF_Q4_K, LIE_GGUF_Q4_K, LIE_GGUF_MXFP4));
+    }
+    CHECK(!lie_qwen_ssm_project_conv_model_default(8192u, wide_capacity - 1,
+              LIE_GGUF_IQ2_XXS, LIE_GGUF_IQ2_XXS, LIE_GGUF_Q2_K));
+    CHECK(!lie_qwen_ssm_project_conv_model_default(8192u, wide_capacity + 1,
+              LIE_GGUF_IQ2_XXS, LIE_GGUF_IQ2_XXS, LIE_GGUF_Q2_K));
+    CHECK(!lie_qwen_ssm_project_conv_model_default(8192u, wide_capacity,
+              LIE_GGUF_IQ2_XXS, LIE_GGUF_Q4_K, LIE_GGUF_Q2_K));
+    constexpr uint32_t start256k = 256u * 1024u, capacity256k = start256k + 129u;
+    for (uint32_t position = start256k - 1; position < capacity256k; ++position) {
+        const bool reached = position >= start256k && position < start256k + 128u;
+        CHECK(lie_qwen_ssm_project_conv_model_default(position, capacity256k,
+                  LIE_GGUF_IQ2_XXS, LIE_GGUF_IQ2_XXS, LIE_GGUF_Q2_K) == reached);
+        CHECK(lie_qwen_ssm_project_conv_model_default(position, capacity256k,
+                  LIE_GGUF_Q4_K, LIE_GGUF_Q4_K, LIE_GGUF_MXFP4) == reached);
+        CHECK(!lie_qwen_ssm_project_conv_context_enabled(automatic_limit, true, position, capacity256k));
+    }
+    for (uint32_t capacity : {capacity256k - 1, capacity256k + 1}) {
+        CHECK(!lie_qwen_ssm_project_conv_model_default(start256k, capacity,
+                  LIE_GGUF_IQ2_XXS, LIE_GGUF_IQ2_XXS, LIE_GGUF_Q2_K));
+        CHECK(!lie_qwen_ssm_project_conv_model_default(start256k, capacity,
+                  LIE_GGUF_Q4_K, LIE_GGUF_Q4_K, LIE_GGUF_MXFP4));
+    }
+    CHECK(!lie_qwen_ssm_project_conv_model_default(start256k, capacity256k,
+              LIE_GGUF_Q4_K, LIE_GGUF_Q4_K, LIE_GGUF_Q2_K));
+    CHECK(!lie_qwen_ssm_project_conv_model_default(capacity256k, capacity256k,
+              LIE_GGUF_IQ2_XXS, LIE_GGUF_IQ2_XXS, LIE_GGUF_Q2_K));
+    lie_qwen_dense_request request{LIE_GGUF_Q8_0, 2560, 16384, 1, false, 2560};
+    CHECK(lie_qwen_ssm_project_conv_select(&request, true, false, false, false, false, 16, 48, 128, 4));
+    CHECK(!lie_qwen_ssm_project_conv_select(&request, false, false, false, false, false, 16, 48, 128, 4));
+    CHECK(!lie_qwen_ssm_project_conv_select(&request, true, false, true, false, false, 16, 48, 128, 4));
+    CHECK(!lie_qwen_ssm_project_conv_select(&request, true, true, false, false, false, 16, 48, 128, 4));
+    lie_qwen_ssm_project_conv_binding projection{
+        {reinterpret_cast<const void*>(0x40000000u), reinterpret_cast<const void*>(0x50000000u),
+         reinterpret_cast<float*>(0x60000000u), 16384u * 80u * 34u, 80u * 36u, 16384u * sizeof(float)},
+        reinterpret_cast<const float*>(0x61000000u), reinterpret_cast<float*>(0x62000000u),
+        reinterpret_cast<float*>(0x63000000u)};
+    lie_qwen_vector_plan vector{};
+    CHECK(lie_qwen_ssm_project_conv_bind(&projection, &request, &vector));
+    CHECK(vector.grid_x == 16384 && vector.threads == 64);
+    projection.convolved = projection.history;
+    CHECK(!lie_qwen_ssm_project_conv_bind(&projection, &request, &vector));
+    projection.convolved = reinterpret_cast<float*>(0x63000000u);
+    projection.projection.input_bytes--;
+    CHECK(!lie_qwen_ssm_project_conv_bind(&projection, &request, &vector));
     // Full-head fusion removes only the global raw/epilogue boundary.
     for (unsigned n : {16u,17u,31u,32u,33u,2047u,2048u,2049u,8192u}) {
         lie_qwen_recurrent_plan parent{};

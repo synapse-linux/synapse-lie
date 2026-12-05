@@ -1,0 +1,27 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Qualify exact Q8_1 attention input reuse for both original Antirez formats in ordinary C1 AR decode.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  bool prepared = false;\n  if (!l.attn_qkv.empty()) {",
+      "new": "  bool prepared = false;\n  Q8Input attention_input{};\n  // On one ordinary decode row, the stacked QKV and live indexer\n  // projections read the same hidden row. Keep its exact Q8_1 pack\n  // until the last indexer projection on this stream.\n  static const bool attention_q8_reuse_enabled = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_AR_ATTN_Q8_REUSE\"));\n  const auto uses_attention_pack = [&](const DeviceTensor& w) {\n    return w.type == GgmlType::kQ8_0 && w.cols == c.hidden_size && w.rows != 0;\n  };\n  const bool reuse_attention_input = attention_q8_reuse_enabled &&\n      ordinary_input_decode && !prefill_phase && n_tokens == 1 &&\n      c.hidden_size == 2560 && !projections_ready && l.attn_qkv.rows == 13312 &&\n      s.index_k != nullptr && uses_attention_pack(l.attn_qkv) &&\n      uses_attention_pack(l.indexer_k) &&\n      (!sparse || uses_attention_pack(l.indexer_q));\n  if (!l.attn_qkv.empty()) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      if (!projections_ready &&\n          !Dense(l.attn_qkv, x, s_.qg, n_tokens, error_msg, ordinary_input_decode)) {\n        return false;\n      }",
+      "new": "      if (!projections_ready) {\n        const bool projected = reuse_attention_input\n            ? Quantize(x, n_tokens, c.hidden_size, &attention_input, error_msg) &&\n                  Dense(l.attn_qkv, attention_input, s_.qg, error_msg, ordinary_input_decode)\n            : Dense(l.attn_qkv, x, s_.qg, n_tokens, error_msg, ordinary_input_decode);\n        if (!projected) return false;\n      }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!Dense(l.indexer_k, x, s_.ik, n_tokens, error_msg)) {",
+      "new": "    const bool projected = attention_input.data\n        ? Dense(l.indexer_k, attention_input, s_.ik, error_msg)\n        : Dense(l.indexer_k, x, s_.ik, n_tokens, error_msg);\n    if (!projected) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!Dense(l.indexer_q, x, s_.iq, n_tokens, error_msg)) {",
+      "new": "    const bool projected = attention_input.data\n        ? Dense(l.indexer_q, attention_input, s_.iq, error_msg)\n        : Dense(l.indexer_q, x, s_.iq, n_tokens, error_msg);\n    if (!projected) {"
+    }
+  ]
+}

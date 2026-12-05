@@ -3,11 +3,10 @@ cmake_minimum_required(VERSION 3.21)
 include("${REPOSITORY}/tests/qwen_hc_mix_parallel_recipe.cmake")
 foreach(fragment
     "lie_qwen_hqv_ticket q8_norm_view;"
-    "prefill_phase&&!session.mtp_enabled_&&!speculative"
     "!session.LieSteeringActive()&&MtpTracePosition()==UINT32_MAX"
     "nullptr,allow_q8_view?&q8_norm_view:nullptr"
     "nullptr,allow_q8_view?&q8_norm_view:nullptr,&q4_residual)"
-    "q4_residual.pending ? nullptr : s_.block_out"
+    "q4_residual.pending && !q4_residual.half_resume ? nullptr : s_.block_out"
     "lie_hip_qwen_hc_q4_residual_resume"
     [=[const bool enabled = lie_kernel_variant_enabled(false,
       std::getenv("LIE_QWEN_Q4_PP2048_EPILOGUES"))]=]
@@ -26,7 +25,7 @@ foreach(fragment
     "lie_hip_qwen_hc_q4_norm_mix(m.up.data,s_.hc_gate,&q4_norm"
     "Q4 deferred norm has no exact half down reader"
     "if (keep_f32_experts) return true"
-    "Q4 deferred residual retirement failed"
+    "deferred residual retirement failed"
     "lie_qwen_hqv_valid(&binding)"
     "lie_hip_qwen_hc_q8_norm_view_produce(&binding,c.rms_eps,stream_)"
     "lie_qwen_hqv_fail(q8_view)"

@@ -35,17 +35,31 @@ void grouped(const lie_qwen_moe_vector_shape &s, const lie_qwen_moe_vector_step 
              hipStream_t stream) {
     if (s.tokens == Tokens) {
         const dim3 grid(step.grid.x, step.grid.y, step.grid.z), block(step.block_x, step.block_y);
-        if (step.operation == LIE_QWEN_MOE_GROUPED_SINGLE) {
-            if constexpr (Type == QuantType::Q4_K && Tokens >= 3) {
-                hipLaunchKernelGGL((mul_mat_vec_moe_grouped<Type, Tokens, true>), grid, block, 0,
-                                   stream, gate, up, static_cast<const block_q8_1 *>(input), groups,
-                                   out, int(s.k), int(s.m), int(s.used), int(s.input_stride));
-            }
-        } else {
-            hipLaunchKernelGGL((mul_mat_vec_moe_grouped<Type, Tokens>), grid, block, 0, stream,
-                               gate, up, static_cast<const block_q8_1 *>(input), groups, out,
+        const auto run = [&]<bool Single, bool Ordered>() {
+            hipLaunchKernelGGL((mul_mat_vec_moe_grouped<Type, Tokens, Single, Ordered>),
+                               grid, block, 0, stream, gate, up,
+                               static_cast<const block_q8_1 *>(input), groups, out,
                                int(s.k), int(s.m), int(s.used), int(s.input_stride));
+        };
+#if LIE_QWEN_MXFP4_ROWS4_GFX1151
+        if constexpr (Type == QuantType::Q4_K) {
+            if (s.k == 2560 && s.m == 640 && s.used == 10) {
+                if constexpr (Tokens >= 3) {
+                    if (step.operation == LIE_QWEN_MOE_GROUPED_SINGLE) {
+                        run.template operator()<true, true>();
+                        return;
+                    }
+                }
+                run.template operator()<false, true>();
+                return;
+            }
         }
+#endif
+        if (step.operation == LIE_QWEN_MOE_GROUPED_SINGLE) {
+            if constexpr (Type == QuantType::Q4_K && Tokens >= 3)
+                run.template operator()<true, false>();
+        } else
+            run.template operator()<false, false>();
     } else if constexpr (Tokens < 8)
         grouped<Type, Tokens + 1>(s, step, gate, up, input, groups, out, stream);
 }
@@ -102,6 +116,21 @@ void launch(const lie_qwen_moe_vector_shape &s, const lie_qwen_moe_vector_plan &
     }
 }
 } // namespace
+extern "C" bool lie_hip_qwen_moe_mxfp4_decode_rows4(const lie_qwen_moe_vector_shape *s,
+    const void *weights, const void *input, const int32_t *ids, float *out, void *opaque) {
+#if LIE_QWEN_MXFP4_ROWS4_GFX1151
+    lie_qwen_moe_vector_plan plan;
+    if (!weights || !input || !ids || !out ||
+        !lie_qwen_moe_mxfp4_decode_rows4_plan_make(s, &plan))
+        return false;
+    plain<QuantType::MXFP4, 4>(*s, plan, plan.steps[0], weights, nullptr,
+                               input, ids, out, static_cast<hipStream_t>(opaque));
+    return true;
+#else
+    (void)s; (void)weights; (void)input; (void)ids; (void)out; (void)opaque;
+    return false;
+#endif
+}
 extern "C" bool lie_hip_qwen_moe_mxfp4_plane128(const lie_qwen_moe_vector_shape *s,
     uint32_t experts, const void *weights, size_t weight_bytes, const void *input,
     const int32_t *ids, float *out, void *opaque) {

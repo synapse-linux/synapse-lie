@@ -49,6 +49,18 @@ inline lie_status bind_model_matrices(gufo::models::qwen38_flash_next::Model& mo
     if(device.has_mtp())layer(device.mtp());
     if(status==LIE_OK && output.lie_planar_vocabulary.mirror)
         status=lie_qwen_matrix_observer_bind_planar(&observer,output.lie_matrix_plan,error);
+#ifdef LIE_GUFO_MOE_Q8_REUSE_C1
+    if(status==LIE_OK && LieStateAccess::MoeQ8Reuse(model))
+        status=lie_qwen_matrix_observer_bind_moe_q8_reuse(&observer,error);
+#endif
+#ifdef LIE_GUFO_FUSED_ROUTER_C1
+    if(status==LIE_OK && LieStateAccess::FusedRouter(model))
+        status=lie_qwen_matrix_observer_bind_fused_router(&observer,error);
+#endif
+#ifdef LIE_GUFO_GREEDY_VOCABULARY
+    if(status==LIE_OK && LieStateAccess::GreedyVocabulary(model))
+        status=lie_qwen_matrix_observer_bind_greedy(&observer,output.lie_matrix_plan[1],error);
+#endif
     if(status==LIE_OK && lie_qwen_model_q8_cu_route()==LIE_QWEN_DENSE_Q8_K_WEIGHT_HINT) {
         const auto hint=lie_qwen_matrix_observer_bind_q8_weight_hint(&observer,nullptr);
         if(hint!=LIE_OK && hint!=LIE_UNSUPPORTED) {

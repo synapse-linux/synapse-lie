@@ -1,0 +1,73 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#include \"lie/qwen_indexer.h\"\n",
+      "new": "#include \"lie/qwen_indexer.h\"\n#include \"lie/qwen_attention.h\"\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "const lie_qwen_indexer_partition_plan* partition = nullptr) const;",
+      "new": "const lie_qwen_indexer_partition_plan* partition = nullptr,\n                 const lie_qwen_attention_compact_decode_plan* compact_decode = nullptr) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "const lie_qwen_indexer_partition_plan* partition) const;",
+      "new": "const lie_qwen_indexer_partition_plan* partition,\n                   const lie_qwen_attention_compact_decode_plan* compact_decode) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "\n                         const lie_qwen_indexer_partition_plan* partition) const {\n  const Config& c = config();\n  const std::uint32_t kv_row",
+      "new": "\n                         const lie_qwen_indexer_partition_plan* partition,\n                         const lie_qwen_attention_compact_decode_plan* compact_decode) const {\n  const Config& c = config();\n  const std::uint32_t kv_row",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "\n                           const lie_qwen_indexer_partition_plan* partition) const {\n  const Config& c = config();\n  if (first_layer",
+      "new": "\n                           const lie_qwen_indexer_partition_plan* partition,\n                           const lie_qwen_attention_compact_decode_plan* compact_decode) const {\n  const Config& c = config();\n  if (first_layer",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    rocm::Attention(s_.q, s.k_cache, s.v_cache, mask, mask_words_, s_.ctx,\n                    split ? s_.attn_partials : nullptr, kAttnSplits, n_tokens,\n                    pos, c.num_heads, c.num_kv_heads, c.head_dim,\n                    c.compress_ratio, stream_);\n  }\n  SigmoidMul(s_.ctx, s_.attn_gate,",
+      "new": "    if (compact_decode) {\n      if (!lie_hip_qwen_attention_compact_decode(compact_decode, s_.q, s.k_cache, s.v_cache,\n              mask, s_.ctx, s_.attn_partials, pos, s_.scores, compact_decode->workspace_bytes, stream_)) {\n        AssignError(error_msg, \"bounded C1 compact attention binding refused\");\n        return false;\n      }\n      if (!Check(hipGetLastError(), \"C1 compact attention\", error_msg))\n        return false;\n    } else {\n      rocm::Attention(s_.q, s.k_cache, s.v_cache, mask, mask_words_, s_.ctx,\n                      split ? s_.attn_partials : nullptr, kAttnSplits, n_tokens,\n                      pos, c.num_heads, c.num_kv_heads, c.head_dim,\n                      c.compress_ratio, stream_);\n    }\n  }\n  SigmoidMul(s_.ctx, s_.attn_gate,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  static const bool partition_enabled = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_INDEXER_PARTITION_C1\"));\n  lie_qwen_indexer_partition_plan partition_plan{};\n  const lie_qwen_indexer_partition_plan* partition = nullptr;\n  if (partition_enabled && sparse && c.compress_ratio == 4 &&\n      mode == ForwardMode::kDecode && !prefill_phase && !speculative &&\n      !session.mtp_enabled_ && n == 1 && !MatrixRows(n) &&\n      !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0 &&\n      lie_gufo::activation_observer == nullptr && MtpTracePosition() == UINT32_MAX &&\n      s_.scores && !model_->layers().empty()) {\n    const auto& layer = model_->layers().front();\n    const bool antirez_q2 = layer.ffn_gate_exps.type == GgmlType::kIQ2_XXS &&\n        layer.ffn_up_exps.type == GgmlType::kIQ2_XXS &&\n        layer.ffn_down_exps.type == GgmlType::kQ2_K;\n    const bool antirez_q4 = layer.ffn_gate_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_up_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_down_exps.type == GgmlType::kMXFP4;\n    if (antirez_q2 || antirez_q4) {\n      const auto route = lie_qwen_attention_host_route_make(\n          n, session.max_context_, c.compress_ratio, false, sparse, false);\n      const lie_qwen_indexer_partition_request request{\n          n, route.first_query, start_pos, c.indexer_heads, c.indexer_head_dim,\n          c.compress_ratio, c.indexer_top_k / c.compress_ratio, mask_words_, route.max_blocks,\n          static_cast<std::size_t>(select_chunk_) * mask_words_ * 32, true};\n      if (lie_qwen_indexer_partition_plan_make(&request, &partition_plan))\n        partition = &partition_plan;\n    }\n  }\n  const std::uint64_t key = lie_qwen_indexer_partition_graph_key(\n      lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested), partition != nullptr);\n",
+      "new": "  static const char* partition_override = std::getenv(\"LIE_DIAG_QWEN_INDEXER_PARTITION_C1\");\n  static const bool partition_enabled = lie_kernel_variant_enabled(false, partition_override);\n  static const char* compact_override = std::getenv(\"LIE_DIAG_QWEN_ATTENTION_COMPACT_SPLITS_C1\");\n  const bool compact_decode_enabled = lie_kernel_variant_enabled(\n      lie_qwen_attention_compact_decode_default(start_pos), compact_override);\n  static const char* paired_compact_override = std::getenv(\"LIE_DIAG_QWEN_ATTENTION_PAIRED_COMPACT_SPLITS_C1\");\n  static const char* ordered_override = std::getenv(\"LIE_DIAG_QWEN_C1_INDEXER_ORDERED_MASK\");\n  const bool composed_window = !partition_override && !compact_override &&\n      !paired_compact_override && !ordered_override &&\n      lie_qwen_attention_composed_decode_window(start_pos, session.max_context_);\n  lie_qwen_indexer_partition_plan partition_plan{};\n  lie_qwen_attention_compact_decode_plan compact_decode_plan{};\n  const lie_qwen_indexer_partition_plan* partition = nullptr;\n  const lie_qwen_attention_compact_decode_plan* compact_decode = nullptr;\n  bool ordered_decode = false;\n  if ((composed_window || partition_enabled || compact_decode_enabled) && sparse && c.compress_ratio == 4 &&\n      mode == ForwardMode::kDecode && !prefill_phase && !speculative &&\n      !session.mtp_enabled_ && n == 1 && !MatrixRows(n) &&\n      !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0 &&\n      lie_gufo::activation_observer == nullptr && MtpTracePosition() == UINT32_MAX &&\n      s_.scores && !model_->layers().empty()) {\n    const auto& layer = model_->layers().front();\n    const bool attention_antirez_q2 = layer.ffn_gate_exps.type == GgmlType::kIQ2_XXS &&\n        layer.ffn_up_exps.type == GgmlType::kIQ2_XXS &&\n        layer.ffn_down_exps.type == GgmlType::kQ2_K;\n    const bool attention_antirez_q4 = layer.ffn_gate_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_up_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_down_exps.type == GgmlType::kMXFP4;\n    if (attention_antirez_q2 || attention_antirez_q4) {\n      const bool paired_compact_default =\n          lie_qwen_attention_compact_paired_default(start_pos, session.max_context_);\n      const bool paired_compact_enabled = lie_kernel_variant_enabled(\n          paired_compact_default, paired_compact_override);\n      const auto route = lie_qwen_attention_host_route_make(\n          n, session.max_context_, c.compress_ratio, false, sparse, false);\n      const auto score_words = static_cast<std::size_t>(select_chunk_) * mask_words_ * 32;\n      const auto budget = c.indexer_top_k / c.compress_ratio;\n      const lie_qwen_indexer_partition_request request{\n          n, route.first_query, start_pos, c.indexer_heads, c.indexer_head_dim,\n          c.compress_ratio, budget, mask_words_, route.max_blocks, score_words, true};\n      const lie_qwen_attention_compact_decode_request compact_request{\n          n, start_pos, session.max_context_, c.num_heads, c.num_kv_heads, c.head_dim,\n          c.compress_ratio, kAttnSplits, budget, mask_words_, score_words * sizeof(float), true, sparse, paired_compact_enabled};\n      if (composed_window && lie_qwen_attention_composed_decode_plan_make(\n          &request, &compact_request, attention_antirez_q2, &partition_plan, &compact_decode_plan)) {\n        partition = &partition_plan;\n        compact_decode = &compact_decode_plan;\n        ordered_decode = true;\n      } else {\n        if (partition_enabled && lie_qwen_indexer_partition_plan_make(&request, &partition_plan))\n          partition = &partition_plan;\n        if (compact_decode_enabled &&\n            lie_qwen_attention_compact_decode_plan_make(&compact_request, &compact_decode_plan))\n          compact_decode = &compact_decode_plan;\n        // Ordinary Q4 ABBA qualifies native publication only with paired attention.\n        const bool native_ordered_default = attention_antirez_q4 && !partition &&\n            paired_compact_default && paired_compact_enabled;\n        if (compact_decode && lie_kernel_variant_enabled(native_ordered_default, ordered_override)) {\n          ordered_decode = partition\n              ? lie_qwen_attention_ordered_decode_bind(&partition_plan, &compact_decode_plan)\n              : lie_qwen_attention_native_ordered_decode_bind(&request, &compact_decode_plan);\n        }\n      }\n    }\n  }\n  const std::uint64_t key = lie_qwen_attention_ordered_decode_graph_key(\n      lie_qwen_attention_compact_decode_graph_key(\n          lie_qwen_indexer_partition_graph_key(\n              lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested), partition != nullptr),\n          compact_decode), ordered_decode);\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": ", hc_pack_requested, partition);",
+      "new": ", hc_pack_requested, partition, compact_decode);",
+      "count": 2
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "hc_input.data ? &hc_input : nullptr, partition))",
+      "new": "hc_input.data ? &hc_input : nullptr, partition, compact_decode))",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "count": 1,
+      "old": "    // Align score rows to full cache lines. The selector still considers",
+      "new": "    const bool native_ordered = !partition && compact_decode && compact_decode->ordered_from_indexer;\n    if (native_ordered &&\n        !lie_hip_qwen_attention_select_native_ordered(\n            s_.iq, s.block_k, s_.mask, s_.scores, pos, mask_words_, attention_route.max_blocks, stream_)) {\n      AssignError(error_msg, \"bounded C1 native ordered indexer binding refused\");\n      return false;\n    }\n    // Align score rows to full cache lines. The selector still considers"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "count": 1,
+      "old": "         !partition && t0 < n_tokens; t0 += select_chunk_) {",
+      "new": "         !partition && !native_ordered && t0 < n_tokens; t0 += select_chunk_) {"
+    }
+  ],
+  "SPDX-License-Identifier": "MIT",
+  "purpose": "Share one ordered mask compaction across the scalar AR decode splits"
+}

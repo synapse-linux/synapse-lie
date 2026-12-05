@@ -18,26 +18,37 @@ typedef struct {
   lie_qwen_hc_moe_next_buffer buffer[LIE_QWEN_HMN_BUFFERS];
 } lie_qwen_hc_moe_next_binding;
 
-static inline bool lie_qwen_hc_moe_next_plan(const lie_qwen_hc_moe_next_binding *b) {
+static inline bool lie_qwen_hc_moe_next_spans(
+    const lie_qwen_hc_moe_next_binding *b,
+    const lie_qwen_hc_moe_next_buffer *prior) {
   if (!b || b->rows < 16 || b->rows > 8192 || b->hidden != 2560 ||
       b->streams != 4 || !b->used || b->used > 32 || b->parts != 3 ||
       b->gate_stride < 1 || b->gate_stride > 4096) return false;
   const size_t n = b->rows, d = 10240, h = 2560;
-  const size_t need[LIE_QWEN_HMN_BUFFERS] = {n*d*4, n*b->used*h*2,
+  const size_t need[] = {n*d*4, n*b->used*h*2,
     n*b->used*4, n*h*4, ((n-1)*b->gate_stride+1)*4, n*12*4, d*4,
-    n*4*4, n*d*2, 4*d*4, n*12*4};
-  const size_t align[LIE_QWEN_HMN_BUFFERS] = {16,16,4,16,4,4,16,16,4,16,4};
-  for (size_t i = 0; i < LIE_QWEN_HMN_BUFFERS; ++i) {
-    const uintptr_t at = (uintptr_t)b->buffer[i].data;
-    if (!at || at % align[i] || b->buffer[i].bytes < need[i] ||
+    n*4*4, n*d*2, 4*d*4, n*12*4, n*h*4, n*4*4};
+  const size_t align[] = {16,16,4,16,4,4,16,16,4,16,4,16,16};
+  const size_t count = LIE_QWEN_HMN_BUFFERS + (prior ? 2 : 0);
+  uintptr_t address[LIE_QWEN_HMN_BUFFERS + 2];
+  for (size_t i = 0; i < count; ++i) {
+    const lie_qwen_hc_moe_next_buffer *span = i < LIE_QWEN_HMN_BUFFERS
+        ? &b->buffer[i] : &prior[i - LIE_QWEN_HMN_BUFFERS];
+    const uintptr_t at = (uintptr_t)span->data;
+    if (!at || at % align[i] || span->bytes < need[i] ||
         at > UINTPTR_MAX - need[i]) return false;
+    address[i] = at;
     for (size_t j = 0; j < i; ++j) {
-      const uintptr_t other = (uintptr_t)b->buffer[j].data;
+      const uintptr_t other = address[j];
       if (i == LIE_QWEN_HMN_NEXT && j == LIE_QWEN_HMN_INJECT && at == other) continue;
       if (!(at + need[i] <= other || other + need[j] <= at)) return false;
     }
   }
   return true;
+}
+
+static inline bool lie_qwen_hc_moe_next_plan(const lie_qwen_hc_moe_next_binding *b) {
+  return lie_qwen_hc_moe_next_spans(b, NULL);
 }
 
 /* The host model route must not reach this variant from decode, verification,
@@ -54,6 +65,16 @@ static inline bool lie_qwen_hc_moe_register_even_shape(
     const lie_qwen_hc_moe_next_binding *b) {
   return b && b->rows == 2048 && b->hidden == 2560 && b->streams == 4 &&
          b->used == 10 && b->parts == 3 && b->gate_stride == 513;
+}
+/* The preceding attention row and inject weights are read only at retirement.
+ * Neither may alias a scratch loan written by the ordinary HC continuation. */
+static inline bool lie_qwen_hc_moe_half_resume_plan(
+    const lie_qwen_hc_moe_next_binding *b,
+    lie_qwen_hc_moe_next_buffer prior_row,
+    lie_qwen_hc_moe_next_buffer prior_weights) {
+  const lie_qwen_hc_moe_next_buffer prior[] = {prior_row, prior_weights};
+  return lie_qwen_hc_moe_register_even_shape(b) &&
+      lie_qwen_hc_moe_next_spans(b, prior);
 }
 /* Additive internal kernel choice. The existing model owner still supplies
  * phase/context/storage eligibility; enqueue independently checks all loans.
@@ -87,5 +108,12 @@ static inline bool lie_qwen_hc_moe_register_even_context_allowed(
     uint32_t prefix, uint32_t rows, uint32_t capacity) {
   const lie_kernel_context_scope scope = {2048, 262144};
   return rows == 2048 && lie_kernel_context_allowed(&scope, prefix, rows, capacity);
+}
+/* Original Q2 AR C1 ABBA qualifies full chunks through the 256K frontier. */
+static inline bool lie_qwen_hc_moe_half_resume_default(
+    uint32_t prefix, uint32_t rows, uint32_t capacity) {
+  const lie_kernel_context_scope scope = {2048, 262144};
+  return rows == 2048 && prefix % 2048 == 0 &&
+      lie_kernel_context_allowed(&scope, prefix, rows, capacity);
 }
 #endif

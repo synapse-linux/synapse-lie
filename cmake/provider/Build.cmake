@@ -59,6 +59,7 @@ endif()
 if(LIE_DS4_RUNTIME_CACHE AND NOT LIE_GUFO_STATE_ACCESS)
   message(FATAL_ERROR "DS4 state requires state access")
 endif()
+lie_qwen_f32_head_pair_selection("${LIE_GUFO_STATE_ACCESS}" f32_head_pair)
 set(build "${LIE_SOURCE_ROOT}/build/${LABEL}")
 set(out "${LIE_SOURCE_ROOT}/evidence/${LABEL}")
 if(EXISTS "${build}" OR EXISTS "${out}")
@@ -172,6 +173,7 @@ run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}/cmake/gufo-runt
   "-DLIE_QWEN_Q2_OPTIMIZED=${q2_optimized}"
   "-DLIE_QWEN_MXFP4_MMQ_DIAGNOSTIC=${LIE_QWEN_MXFP4_MMQ_DIAGNOSTIC}"
   "-DLIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC=${LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC}"
+  "-DLIE_QWEN_Q2_PACK_WAVE_MAX_DIAGNOSTIC=${LIE_QWEN_Q2_PACK_WAVE_MAX_DIAGNOSTIC}"
   "-DLIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC=${LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC}"
   "-DLIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC=${LIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC}"
   "-DLIE_QWEN_Q2_REUSE4_QUALIFIED_OBJECT=${LIE_QWEN_Q2_REUSE4_QUALIFIED_OBJECT}"
@@ -183,8 +185,15 @@ run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}/cmake/gufo-runt
   "-DLIE_QWEN_ATTENTION_QK_TAGGED_QUALIFIED_OBJECT=${LIE_QWEN_ATTENTION_QK_TAGGED_QUALIFIED_OBJECT}"
   "-DLIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC=${LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC}"
   "-DLIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC=${LIE_QWEN_HC_DOWN_FIXED_SURFACE_MODEL_DIAGNOSTIC}"
+  "-DLIE_QWEN_HC_DOWN_TILE12_MODEL_SCREEN=${LIE_QWEN_HC_DOWN_TILE12_MODEL_SCREEN}"
+  "-DLIE_QWEN_HC_UP_TILE12_MODEL_SCREEN=${LIE_QWEN_HC_UP_TILE12_MODEL_SCREEN}"
+  "-DLIE_QWEN_C1_F16_STACK_SCREEN=${LIE_QWEN_C1_F16_STACK_SCREEN}"
+  "-DLIE_QWEN_C1_FUSED_ROUTER=${LIE_QWEN_C1_FUSED_ROUTER}"
+  "-DLIE_QWEN_C1_MOE_Q8_REUSE=${LIE_QWEN_C1_MOE_Q8_REUSE}"
+  "-DLIE_QWEN_C1_GREEDY_VOCABULARY=${LIE_QWEN_C1_GREEDY_VOCABULARY}"
   "-DLIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC=${LIE_QWEN_ATTENTION_FIXED_SURFACE_MODEL_DIAGNOSTIC}"
   "-DLIE_QWEN_INDEXER_PAIR_DIAGNOSTIC=${LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC}"
+  "-DLIE_QWEN_INDEXER_PACKED_F16_SCREEN=${LIE_QWEN_INDEXER_PACKED_F16_SCREEN}"
   "-DLIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC=${LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC}"
   "-DLIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC=${LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC}"
   "-DLIE_QWEN_INDEXER_WORD_OBJECT=${LIE_QWEN_INDEXER_WORD_OBJECT}"
@@ -192,6 +201,7 @@ run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}/cmake/gufo-runt
   "-DLIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC=${LIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC}"
   "-DLIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC=${LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC}"
   "-DLIE_QWEN_F32_PREFILL_ATTENTION=${f32_prefill}"
+  "-DLIE_QWEN_F32_HEAD_PAIR_ENABLED=${f32_head_pair}"
   "-DCMAKE_CXX_FLAGS=-include chrono" "-DCMAKE_HIP_FLAGS=-include chrono" "-DGUFO_REVISION=${LIE_GUFO_PIN}")
 run_recorded(build "${CMAKE_COMMAND}" --build "${build}" --target gufo_qwen38_flash_next --parallel 1)
 lie_verify_files("${source}" "${files}")
@@ -201,6 +211,41 @@ foreach(name IN ITEMS libgufo_core.a src/models/qwen38_flash_next/libgufo_qwen38
   string(JSON libraries SET "${libraries}" "${name}" "\"${hash}\"")
 endforeach()
 string(JSON receipt SET "${receipt}" libraries "${libraries}")
+if(LIE_QWEN_INDEXER_PACKED_F16_SCREEN)
+  string(JSON receipt SET "${receipt}" packed_f16_indexer true)
+endif()
+if(LIE_QWEN_C1_FUSED_ROUTER)
+  set(router_sources "{}")
+  foreach(name IN LISTS LIE_FUSED_ROUTER_SOURCES)
+    file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
+    string(JSON router_sources SET "${router_sources}" "${name}" "\"${hash}\"")
+  endforeach()
+  string(JSON receipt SET "${receipt}" fused_router_files "${router_sources}")
+endif()
+if(LIE_QWEN_C1_MOE_Q8_REUSE)
+  set(moe_q8_sources "{}")
+  foreach(name IN LISTS LIE_MOE_Q8_REUSE_SOURCES)
+    file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
+    string(JSON moe_q8_sources SET "${moe_q8_sources}" "${name}" "\"${hash}\"")
+  endforeach()
+  string(JSON receipt SET "${receipt}" moe_q8_reuse_files "${moe_q8_sources}")
+endif()
+if(LIE_QWEN_C1_GREEDY_VOCABULARY)
+  set(greedy_sources "{}")
+  foreach(name IN LISTS LIE_GREEDY_VOCABULARY_SOURCES)
+    file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
+    string(JSON greedy_sources SET "${greedy_sources}" "${name}" "\"${hash}\"")
+  endforeach()
+  string(JSON receipt SET "${receipt}" greedy_vocabulary_files "${greedy_sources}")
+endif()
+if(f32_head_pair)
+  set(pair_sources "{}")
+  foreach(name IN LISTS LIE_QWEN_F32_HEAD_PAIR_SOURCES)
+    file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
+    string(JSON pair_sources SET "${pair_sources}" "${name}" "\"${hash}\"")
+  endforeach()
+  string(JSON receipt SET "${receipt}" f32_head_pair_files "${pair_sources}")
+endif()
 if(f32_prefill)
   string(JSON receipt SET "${receipt}" qwen_f32_prefill_attention true)
   file(SHA256 "${LIE_SOURCE_ROOT}/adapters/gufo-state/qwen-f32-prefill-attention-edits.json" hash)

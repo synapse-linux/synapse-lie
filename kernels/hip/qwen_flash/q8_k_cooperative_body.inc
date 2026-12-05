@@ -139,5 +139,11 @@
 #endif
     }
     sum=native_q8::warp_reduce_sum<32>(sum);
+#if defined(LIE_QWEN_Q8_SSM_CONV_EPILOGUE)
+    if(lane==0){
+#include "ssm_project_conv_c1_epilogue.inc"
+    }
+#else
     if(lane==0)output[blockIdx.x]=sum;
+#endif
   }

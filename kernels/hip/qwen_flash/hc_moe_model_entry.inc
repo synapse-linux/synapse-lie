@@ -12,9 +12,9 @@
 #error "HC balanced and register-even diagnostic policies are mutually exclusive"
 #endif
 #endif
-template<class Kernel>
+template<class Kernel, class... Inputs>
 static bool HcMoeNextEnqueue(const lie_qwen_hc_moe_next_binding *b, float eps,
-                             void *stream_handle, Kernel kernel) {
+                             void *stream_handle, Kernel kernel, Inputs... inputs) {
   if (!lie_qwen_hc_moe_next_plan(b) || eps != 1.0e-6f) return false;
   const auto f = [&](unsigned i) { return static_cast<float*>(b->buffer[i].data); };
   hipLaunchKernelGGL(kernel, dim3(b->rows), dim3(256), 0,
@@ -25,7 +25,7 @@ static bool HcMoeNextEnqueue(const lie_qwen_hc_moe_next_binding *b, float eps,
       b->gate_stride, b->used, f(LIE_QWEN_HMN_INJECT), b->parts,
       f(LIE_QWEN_HMN_GAMMA), f(LIE_QWEN_HMN_SCALES), b->hidden, eps,
       static_cast<__half*>(b->buffer[LIE_QWEN_HMN_HALF].data),
-      f(LIE_QWEN_HMN_NEXT_W), f(LIE_QWEN_HMN_NEXT));
+      f(LIE_QWEN_HMN_NEXT_W), f(LIE_QWEN_HMN_NEXT), inputs...);
   return true;
 }
 
@@ -33,6 +33,18 @@ extern "C" bool lie_hip_qwen_hc_moe_next_inject(
     const lie_qwen_hc_moe_next_binding *b, float eps, void *stream_handle) {
   return HcMoeNextEnqueue(b,eps,stream_handle,HcMoeHalfNextInjectKernel);
 }
+
+#if defined(LIE_QWEN_HC_Q4_RESIDUAL_ENABLED) && LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && \
+    defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED) && LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED
+extern "C" bool lie_hip_qwen_hc_moe_half_resume(
+    const lie_qwen_hc_moe_next_binding *b, lie_qwen_hc_moe_next_buffer prior_row,
+    lie_qwen_hc_moe_next_buffer prior_weights, float eps, void *stream_handle) {
+  if (!lie_qwen_hc_moe_half_resume_plan(b, prior_row, prior_weights)) return false;
+  return HcMoeNextEnqueue(b, eps, stream_handle, HcMoeHalfResidualResume,
+      static_cast<const float*>(prior_row.data), static_cast<const float*>(prior_weights.data)) &&
+      hipGetLastError() == hipSuccess;
+}
+#endif
 
 #if (defined(LIE_QWEN_HC_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_REGISTER_EVEN_ENABLED) || \
     (defined(LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC) && LIE_QWEN_HC_REGISTER_EVEN_DIAGNOSTIC)

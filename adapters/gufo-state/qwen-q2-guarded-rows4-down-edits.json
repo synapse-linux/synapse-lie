@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Select the original Q2_K Rows4 launch across guarded decode target rows. Keep original scalar entry and routing contracts.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/q2_decode_down_rows.hip",
+      "old": "static int Q2DownRows4(lie_gpu_scratch *arena_owner, const void* weights,const float* x,const int32_t* ids,float* out,hipStream_t stream) {\n  if(!weights||!x||!ids||!out)return -1;",
+      "new": "static int Q2DownRows4(lie_gpu_scratch *arena_owner, const void* weights,const float* x,const int32_t* ids,float* out,hipStream_t stream, uint32_t target_rows) {\n  if(!weights||!x||!ids||!out||target_rows<1||target_rows>8)return -1;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/q2_decode_down_rows.hip",
+      "old": "  constexpr uint32_t slots=10,input_k=640,physical_k=768,rows=2560;",
+      "new": "  constexpr uint32_t input_k=640,physical_k=768,rows=2560;\n  const uint32_t slots=10*target_rows;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/q2_decode_down_rows.hip",
+      "old": "int Q2DecodeDownRows4(lie_gpu_scratch *arena_owner, const void* weights,const float* x,const int32_t* ids,float* out,hipStream_t stream){return qfn_mmq::Q2DownRows4(arena_owner, weights,x,ids,out,stream);}",
+      "new": "int Q2DecodeDownRows4(lie_gpu_scratch* owner, const void* weights, const float* input,\n                      const int32_t* ids, float* output, hipStream_t stream) {\n  return qfn_mmq::Q2DownRows4(owner, weights, input, ids, output, stream, 1);\n}\nint Q2DecodeDownBatchRows4(lie_gpu_scratch* owner, const void* weights, const float* input,\n                           const int32_t* ids, float* output, hipStream_t stream,\n                           std::uint32_t target_rows) {\n  return qfn_mmq::Q2DownRows4(owner, weights, input, ids, output, stream, target_rows);\n}"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/kernels.hpp",
+      "old": "// Original Q2_K/Q8_1 scalar down, fixed2560/640/768 and ten slots.\nint Q2DecodeDownRows4(lie_gpu_scratch *arena_owner, const void* weights, const float* x, const int32_t* ids,\n                      float* out, hipStream_t stream);",
+      "new": "// Original Q2_K/Q8_1 scalar down, fixed2560/640/768 and ten slots.\nint Q2DecodeDownRows4(lie_gpu_scratch *arena_owner, const void* weights, const float* x, const int32_t* ids,\n                      float* out, hipStream_t stream);\n// Complete batch of ten original Q2_K slots per target row.\nint Q2DecodeDownBatchRows4(lie_gpu_scratch* owner, const void* weights, const float* input,\n                           const int32_t* ids, float* output, hipStream_t stream,\n                           std::uint32_t target_rows);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (preserve_q2_down) {\n      for (std::uint32_t row = 0; row < n_tokens; ++row) {\n        const auto first = std::size_t{row} * used;\n        if (!Experts(l.ffn_down_exps, s_.gate_e + first * c.expert_ff,\n                     s_.ids + first, s_.down_e + first * c.hidden_size,\n                     used, 1, 1, error_msg))\n          return false;\n      }\n",
+      "new": "    static const bool batch_q2_down = lie_kernel_variant_enabled(\n        true, std::getenv(\"LIE_DIAG_QWEN_BATCH_Q2_DOWN_ROWS\"));\n    if (preserve_q2_down && batch_q2_down) {\n      if (Q2DecodeDownBatchRows4(mmq_scratch_, l.ffn_down_exps.data,\n                                 s_.gate_e, s_.ids, s_.down_e, stream_,\n                                 n_tokens) != 0) {\n        AssignError(error_msg, \"batched exact Q2 Rows4 down failed\");\n        return false;\n      }\n    } else if (preserve_q2_down) {\n      for (std::uint32_t row = 0; row < n_tokens; ++row) {\n        const auto first = std::size_t{row} * used;\n        if (!Experts(l.ffn_down_exps, s_.gate_e + first * c.expert_ff,\n                     s_.ids + first, s_.down_e + first * c.hidden_size,\n                     used, 1, 1, error_msg))\n          return false;\n      }\n"
+    }
+  ]
+}

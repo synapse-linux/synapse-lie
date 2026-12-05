@@ -2,6 +2,12 @@
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 #include "lie/hip_qwen_attention.h"
 #include "indexer.hpp"
+#if LIE_QWEN_INDEXER_PARTITION_GFX1151
+namespace lie::qwen_hip::attention {
+#include "indexer_partition_body.inc"
+#include "indexer_ordered_merge.inc"
+}
+#endif
 using namespace lie::qwen_hip::attention;
 
 extern "C" bool lie_hip_qwen_attention_store_rows(const float* src, float* dst, uint32_t n_tokens,
@@ -63,4 +69,67 @@ extern "C" bool lie_hip_qwen_attention_select(const float* q, const void* blocks
                      budget, mask_words, max_blocks);
 
   return true;
+}
+
+extern "C" bool lie_hip_qwen_attention_select_native_ordered(const float *query, const void *blocks,
+    uint32_t *mask, float *scores, const uint32_t *position, uint32_t mask_words,
+    uint32_t max_blocks, void *stream_handle) {
+#if LIE_QWEN_INDEXER_PARTITION_GFX1151
+  lie_qwen_indexer_plan plan{};
+  if (!query || !blocks || !mask || !scores || !position ||
+      reinterpret_cast<std::uintptr_t>(scores) % alignof(uint4) ||
+      max_blocks != LIE_QWEN_INDEXER_NATIVE_ORDERED_MAX_BLOCKS ||
+      !lie_qwen_indexer_select_plan(1, 4, 128, 4, mask_words, max_blocks, &plan)) return false;
+  const auto stream = static_cast<hipStream_t>(stream_handle);
+  hipLaunchKernelGGL(SelectScoreKernel, dim3(plan.score.x, plan.score.y, plan.score.z),
+      dim3(plan.score.threads), 0, stream, query, static_cast<const __half*>(blocks),
+      scores, 1, position, 0, 4, q2SelectBudget, max_blocks);
+  hipLaunchKernelGGL(IndexerC1MarkOrdered64k, dim3(plan.mark.x, plan.mark.y, plan.mark.z),
+      dim3(plan.mark.threads), 0, stream, mask, scores, position, mask_words, max_blocks);
+  return true;
+#else
+  (void)query; (void)blocks; (void)mask; (void)scores; (void)position;
+  (void)mask_words; (void)max_blocks; (void)stream_handle;
+  return false;
+#endif
+}
+
+extern "C" bool lie_hip_qwen_attention_select_partitioned(const float *query, const void *blocks,
+    uint32_t *mask, float *scores, const uint32_t *position,
+    const lie_qwen_indexer_partition_plan *plan, void *stream_handle) {
+#if LIE_QWEN_INDEXER_PARTITION_GFX1151
+  if (!query || !blocks || !mask || !scores || !position || !plan ||
+      (plan->publish_word_scan && !plan->publish_ordered) ||
+      reinterpret_cast<std::uintptr_t>(scores) % alignof(uint4)) return false;
+  const auto stream = static_cast<hipStream_t>(stream_handle);
+  auto* candidate_keys = reinterpret_cast<std::uint32_t*>(scores + plan->keys_offset);
+  auto* candidate_ids = reinterpret_cast<std::uint32_t*>(scores + plan->ids_offset);
+  hipLaunchKernelGGL(SelectScoreKernel, dim3(plan->score.x, plan->score.y, plan->score.z),
+      dim3(plan->score.threads), 0, stream, query, static_cast<const __half*>(blocks),
+      scores, 1, position, 0, 4, 512, plan->max_blocks);
+  const dim3 partitions(plan->partitions.x, plan->partitions.y, plan->partitions.z);
+  const dim3 partition_threads(plan->partitions.threads);
+  if (plan->publish_word_scan) {
+    hipLaunchKernelGGL(IndexerC1PartitionsWordScan, partitions, partition_threads, 0, stream,
+        scores, position, candidate_keys, candidate_ids);
+  } else {
+    hipLaunchKernelGGL(IndexerC1Partitions, partitions, partition_threads, 0, stream,
+        scores, position, candidate_keys, candidate_ids);
+  }
+  if (plan->publish_ordered) {
+    // The rank pass has retired all reads of the original score row.
+    auto* ordered = reinterpret_cast<std::uint32_t*>(scores);
+    hipLaunchKernelGGL(IndexerC1PartitionMergeOrdered, dim3(plan->merge.x, plan->merge.y, plan->merge.z),
+        dim3(plan->merge.threads), 0, stream, mask, position, candidate_keys, candidate_ids,
+        plan->mask_words, ordered, ordered + q2SelectBudget);
+  } else {
+    hipLaunchKernelGGL(IndexerC1PartitionMerge, dim3(plan->merge.x, plan->merge.y, plan->merge.z),
+        dim3(plan->merge.threads), 0, stream, mask, position, candidate_keys, candidate_ids, plan->mask_words);
+  }
+  return true;
+#else
+  (void)query; (void)blocks; (void)mask; (void)scores;
+  (void)position; (void)plan; (void)stream_handle;
+  return false;
+#endif
 }
