@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Original Antirez Q2 and Q4 AR and MTP corpus walks on AMD Strix Halo through 256K.">
+  <title>Qwen Q2 and Q4 at 256K — Synapse LIE</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/manual.css">
+  <script src="assets/docs.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">synapse<span class="brand-dot">.</span>lie</a>
+    <nav aria-label="Main navigation"><a href="release-0.1.0-alpha.html">Release</a><a href="bench.html">Benchmark guide</a></nav>
+  </header>
+  <main id="main" class="docs-main">
+    <section class="manual-section" aria-labelledby="results">
+      <h1 id="results">Antirez Q2 and Q4 through 256K</h1>
+      <p>Original Antirez Q2 and Q4 use the same release binary and the same 262,144-token physical input. The C1 shared-core walk adds 2,048 tokens at each of 128 frontiers and generates 128 tokens per frontier. The 256K allocation uses 262,273 positions and YaRN2.</p>
+<p>Live, RAM and disk serving KV are disabled. The benchmark restores a temporary prompt checkpoint or replays the prefix. Capture, restore and prefix replay are outside the incremental PP and TG intervals. The CSV includes those costs and every measured frontier.</p>
+<p>These Q4 results use the original GGUF layout. The optional prebuilt lossless row backing has its own measurement scope.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Strix Halo C1, December 5, 2026. Each cell reports prefill / decode in tokens per second.</caption>
+          <thead><tr><th scope="col">Context</th><th scope="col">Q2 AR</th><th scope="col">Q2 MTP</th><th scope="col">Q4 AR</th><th scope="col">Q4 MTP</th></tr></thead>
+          <tbody><tr><th scope="row">2K</th><td>1,391.54 / 30.31</td><td>1,513.68 / 35.57</td><td>881.06 / 28.11</td><td>456.01 / 30.05</td></tr>
+<tr><th scope="row">4K</th><td>1,213.77 / 30.23</td><td>1,299.73 / 33.98</td><td>817.48 / 27.49</td><td>743.29 / 29.72</td></tr>
+<tr><th scope="row">6K</th><td>1,197.15 / 30.31</td><td>1,294.84 / 35.24</td><td>822.30 / 28.36</td><td>760.91 / 30.69</td></tr>
+<tr><th scope="row">8K</th><td>1,214.80 / 29.88</td><td>1,301.24 / 33.76</td><td>822.30 / 28.12</td><td>773.76 / 28.06</td></tr>
+<tr><th scope="row">16K</th><td>1,198.03 / 30.08</td><td>1,275.20 / 34.32</td><td>810.88 / 28.13</td><td>741.93 / 31.26</td></tr>
+<tr><th scope="row">32K</th><td>1,154.33 / 29.62</td><td>1,223.65 / 33.36</td><td>781.67 / 27.86</td><td>706.14 / 30.99</td></tr>
+<tr><th scope="row">64K</th><td>1,086.80 / 29.66</td><td>1,312.29 / 43.50</td><td>839.39 / 28.01</td><td>737.77 / 32.30</td></tr>
+<tr><th scope="row">128K</th><td>1,217.18 / 28.76</td><td>1,256.69 / 37.11</td><td>810.11 / 27.15</td><td>734.77 / 38.67</td></tr>
+<tr><th scope="row">256K</th><td>1,035.80 / 29.79</td><td>1,183.04 / 42.31</td><td>727.35 / 28.17</td><td>725.07 / 38.21</td></tr></tbody>
+        </table>
+      </div>
+      <p><a href="data/qwen-q2-q4-release-20261205-corpus-walk-256k.csv">Download all 512 measurements (CSV)</a> · <a href="data/qwen-q2-q4-release-20261205.json">Qualification receipts (JSON)</a></p>
+    </section>
+    <section class="manual-section" aria-labelledby="agreement">
+      <h2 id="agreement">Output agreement</h2>
+      <p>Q2. AR and MTP matched all 16,384 generated IDs. Against November 29, exact outputs match at 53/128 AR and 53/128 MTP frontiers.</p>
+<p>Q4. AR and MTP matched all 16,384 generated IDs. Against November 29, exact outputs match at 44/128 AR and 44/128 MTP frontiers.</p>
+<p>Q2 rates vs November 29. AR PP -9.29%, TG +7.17%. MTP PP -10.34%, TG -0.33%.</p>
+<p>Q4 rates vs November 29. MTP PP -7.31%, TG +0.69%. AR PP -0.42%, TG +7.84%.</p>
+      <p><a href="qwen-q2-q4-release-20261129.html">November 29 reference</a></p>
+    </section>
+    <section class="manual-section" aria-labelledby="concurrent">
+      <h2 id="concurrent">Concurrent requests</h2>
+      <p>Each C8 comparison starts with eight distinct 8,192-token inputs, PP2048, TG128, an allocated context of 16,384, greedy sampling, one draft at a time and serving KV off. PP and aggregate TG are harmonic means of two runs per mode in AR/MTP/MTP/AR order. The cohort executable shares the 1,370 device functions of the C1 client. Q4 reuses the existing lossless row backing in all four arms.</p><div class="table-wrap"><table><caption>Cold C8 at 8K, tokens per second.</caption><thead><tr><th scope="col">Model</th><th scope="col">AR PP / TG</th><th scope="col">MTP PP / TG</th><th scope="col">Output agreement</th></tr></thead><tbody><tr><th scope="row">Q2</th><td>1,083.65 / 88.38</td><td>1,153.84 / 79.99</td><td>Exact (1,024 IDs per arm)</td></tr>
+<tr><th scope="row">Q4</th><td>1,167.19 / 72.62</td><td>1,194.54 / 71.17</td><td>Exact (1,024 IDs per arm)</td></tr></tbody></table></div><p>The current cohort results cover C8 at 8K. C1–C8 results at 8K from the November 29 build and the current C1 walks through 256K are reported under their own workload definitions.</p><p><a href="data/qwen-q2-q4-release-20261205-c8.json">Measured samples and receipts</a></p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>First-party site code MIT.</p></footer>
+</body>
+</html>

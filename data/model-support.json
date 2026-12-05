@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "documentation_date": "2026-10-26",
-  "source_review": "local develop f9b76a9eef02048943e714b01b2fb41905870d80",
+  "documentation_date": "2026-12-05",
+  "source_review": "Synapse LIE 0.1.0-alpha qualification",
   "source_publication_pending": true,
   "scope": "Engine runtime support, offline recipes and agent qualification are separate.",
   "models": [
@@ -19,9 +19,31 @@
       "format": "Antirez Q2 / IQ2",
       "kind": "runtime",
       "status": "Original-weight tests",
-      "detail": "Integrated Q2 execution and retained AR/MTP development qualifications. Performance candidates and their numerical profiles have separate acceptance gates.",
+      "detail": "Original Strix Halo core/HTTP paths, embedded MTP and closed C1 AR/MTP walks through 256K.",
       "agent": "No matching lie-agent task qualification.",
-      "source": "docs/development/MTP-GUFO-COMPATIBILITY-2026-10-18.md"
+      "source": "qwen-q2-q4-release-20261205.html",
+      "vision": "Original-weight two-image smoke passed on Strix Halo in AR and embedded MTP using the separate Q8_0 projector.",
+      "vision_source": "data/qwen-q2-q4-vision-20261205.json"
+    },
+    {
+      "model": "Qwen3.8-Flash-Next",
+      "format": "Antirez Q4",
+      "kind": "runtime",
+      "status": "Original-weight tests",
+      "detail": "Strix Halo core and HTTP inference, with embedded MTP on the qualified profile.",
+      "agent": "No matching coding-task qualification.",
+      "source": "qwen-q2-q4-release-20261205.html",
+      "vision": "Original-weight two-image smoke passed on Strix Halo in AR and embedded MTP using the separate Q8_0 projector.",
+      "vision_source": "data/qwen-q2-q4-vision-20261205.json"
+    },
+    {
+      "model": "DeepSeek V4.1 Flash",
+      "format": "IQ2_XXS / Q2_K",
+      "kind": "runtime",
+      "status": "Optional provider",
+      "detail": "Optional LIE_DEEPSEEK41_RUNTIME provider. Short original-weight core and HTTP checks pass on gfx1151. SSD expert streaming is separate from KV state.",
+      "agent": "No matching coding-task qualification.",
+      "source": "docs/development/DEEPSEEK-V4.1-KERNEL-INTAKE.md"
     },
     {
       "model": "GLM53",

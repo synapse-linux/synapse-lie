@@ -1,0 +1,60 @@
+{
+  "context": 8192,
+  "date": "2026-12-05",
+  "device": "AMD Strix Halo gfx1151",
+  "engine_binary_sha256": "b0450556c335fd2fbc7a3066e2f0c294568f96c7954dd2d77b50d236b9b43cf2",
+  "plan_sha256": "11c9dcbabc6d3a6e7d5befb7abbc3f1596fbeb4335d6219693b929e6b82494bb",
+  "projector_bytes": 616703104,
+  "release_sha256": "0647eae07b1c79310fbe97c94c00a7d7033778c6437058c8006a3922b8d73aad",
+  "request": "Two 224 x 224 synthetic PNGs, a blue square followed by a red square",
+  "reviewed_requests": {
+    "q2-vision-ar": {
+      "accepted": 0,
+      "drafted": 0,
+      "finish": "stop",
+      "image_tokens": [
+        64,
+        64
+      ],
+      "prompt_tokens": 190,
+      "response": "Blue, Red"
+    },
+    "q2-vision-mtp": {
+      "accepted": 0,
+      "drafted": 2,
+      "finish": "stop",
+      "image_tokens": [
+        64,
+        64
+      ],
+      "prompt_tokens": 190,
+      "response": "Blue, Red"
+    },
+    "q4-vision-ar": {
+      "accepted": 0,
+      "drafted": 0,
+      "finish": "stop",
+      "image_tokens": [
+        64,
+        64
+      ],
+      "prompt_tokens": 190,
+      "response": "Blue, Red"
+    },
+    "q4-vision-mtp": {
+      "accepted": 1,
+      "drafted": 1,
+      "finish": "stop",
+      "image_tokens": [
+        64,
+        64
+      ],
+      "prompt_tokens": 190,
+      "response": "Blue, Red"
+    }
+  },
+  "semantic_review_sha256": "dce691f3dee7d937320991afa3fd329d23c4eda292acf5d08aa84dfd0f502fc6",
+  "strong_closure_sha256": "572c1fd1310babdef0b042b8b0bd05d2465b27bd39877ce8a60cd2845358b4a9",
+  "users": 1,
+  "vision_projector": "mmproj-Qwen3.8-Flash-Next-Q8_0.gguf"
+}

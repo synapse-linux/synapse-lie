@@ -17,12 +17,12 @@ measurement; its `report` suite is identified as an offline re-export
 utility. `reference.html` and `cli-options.html` now redirect old links to the
 appropriate reference.
 
-Commands and capability bounds were checked against
-`develop` at `9e793a64d725394ee5763b03dd1f143a4a2d8a6c`, especially
-`docs/guides/USAGE.md`, `docs/guides/BENCHMARKS.md`, `docs/guides/BUILD.md`
-and the CLI parsers. The normal GPU path is now `make strix-halo` and
-`build/strix-halo/` on develop. No new original-weight qualification run was
-performed for the site.
+The December 5 release pages document the C17 shared-core CLI, model profiles,
+cache defaults, OpenAI-compatible API and management listener. The attached
+Strix Halo records cover both original Antirez Q2 and Q4 through 256K in AR and
+embedded MTP, and the separate Q8_0 projector passes the two-PNG functional
+test on both models. See [the alpha release page](release-0.1.0-alpha.html) and
+[the measured corpus walks](qwen-q2-q4-release-20261205.html).
 
 `pi.html` contains the tested Pi profile and `clients.html` describes Codex
 and Claude Code protocol gaps. The model page links official Unsloth GGUF,

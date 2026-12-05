@@ -1,0 +1,64 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Synapse LIE 0.1.0-alpha release notes, supported profiles and verified measurements.">
+  <title>0.1.0-alpha — Synapse LIE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/manual.css">
+  <script src="assets/docs.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">synapse<span class="brand-dot">.</span>lie</a>
+    <nav aria-label="Main navigation">
+      <a href="docs.html">Documentation</a>
+      <a href="models.html">Models</a>
+      <a href="qwen-q2-q4-release-20261205.html">Benchmarks</a>
+    </nav>
+  </header>
+  <main class="docs-main" id="main">
+    <section class="manual-section" aria-labelledby="release-title">
+      <p class="manual-kicker">Engine release</p>
+      <h1 id="release-title">Synapse LIE 0.1.0-alpha</h1>
+      <p>Run a supported GGUF on your GPU and serve the model through the OpenAI-compatible API. The server and shared-core benchmark use the same C17 inference owner for request admission, scheduling, cache policy and metrics.</p>
+      <div class="manual-next-links">
+        <a href="manual.html"><strong>Quickstart</strong><span>Build, load a model and send a request.</span></a>
+        <a href="models.html"><strong>Model support</strong><span>Choose an admitted provider and weight format.</span></a>
+      </div>
+    </section>
+    <section class="manual-section" aria-labelledby="changes-title">
+      <h2 id="changes-title">What this alpha covers</h2>
+      <ul>
+        <li>Original Antirez Q2 and Q4 text inference on Strix Halo, with AR and embedded MTP. The guarded batch decoders use the selected model and request geometry.</li>
+        <li>Original Antirez Q2 and Q4 recognized two PNGs with the separate Q8_0 vision projector in AR and embedded MTP. <a href="data/qwen-q2-q4-vision-20261205.json">Vision test record</a>.</li>
+        <li>Grouped F32 causal attention and ordered sparse masks in the qualified prefill shapes. Exact packed layouts and fused projections retain the original weight data.</li>
+        <li>Idle session KV reuse, an automatic RAM snapshot budget and opt-in disk checkpoints. The model determines whether a restored state can support the current request and predictor.</li>
+        <li>Chat Completions, Responses and function tools through the model API. Health, the monitor and metrics use the separate management listener.</li>
+        <li>Optional GLM53 and DeepSeek V4.1 Flash providers with their own model, device and request limits.</li>
+      </ul>
+      <p><a href="server.html">Server settings</a> · <a href="openai-api.html">API reference</a> · <a href="actuator.html">Management listener</a></p>
+    </section>
+    <section class="manual-section" aria-labelledby="qualification-title">
+      <h2 id="qualification-title">Tested configurations</h2>
+      <p>The current Strix Halo corpus walks exercise every 2,048-token frontier through 256K in AR and MTP. The report lists raw rates, scope, output agreement and the November 29 comparison. Concurrent runs and cold full-prompt measurements have their own results and method.</p>
+      <p><a href="qwen-q2-q4-release-20261205.html">Complete benchmark tables and CSV</a></p>
+      <p>Context allocation and active sessions must fit the device and host. Check the measured configuration before applying the same settings to another model, GPU, cache policy or request type. The engine corpus walks qualify generation on the recorded prompts. See the separate model and agent support records for vision and coding tasks.</p>
+    </section>
+    <section class="manual-section" aria-labelledby="source-title">
+      <h2 id="source-title">Source and build</h2>
+      <p>Build from the Synapse LIE source with the toolchain for your GPU. Model weights and their publisher terms are separate from the engine's MIT source license.</p>
+      <p><a href="https://github.com/synapse-linux/synapse-lie">Source repository</a> · <a href="index.html#install">Build prerequisites</a> · <a href="https://github.com/synapse-linux/synapse-lie/blob/master/CHANGELOG.md">Changelog</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div><span class="footer-brand">synapse<span>.</span>lie</span><p>Engine release documentation</p></div>
+    <div class="footer-links"><a href="docs.html">Documentation</a><a href="bench.html">Benchmark guide</a></div>
+    <p class="footer-legal">First-party site code MIT.</p>
+  </footer>
+</body>
+</html>
