@@ -191,6 +191,13 @@ on the five affected pages; benchmark data/option tables keep their own styles.
 
 ## Qwen Q2 and Q4 release measurements
 
+The home preview and default explorer use the December 5 corpus-walk CSV from
+`0.1.0-alpha`. The AR and MTP curves for the original Antirez Q2 and Q4 share
+512 measured rows. The CSV also provides the matching November 29 inputs for
+the dashed reference curves. The December 5 C8 receipt and November 29 C1–C8
+CSV are independent campaigns. The explorer reads the original published files.
+
+
 [`qwen-q2-q4-release-20261129.html`](qwen-q2-q4-release-20261129.html) renders the verified original Antirez Strix Halo
 results in AR and MTP. The two CSVs in `data/` contain all 512 single-user
 frontiers and all 40 concurrent samples. The companion receipt links to the

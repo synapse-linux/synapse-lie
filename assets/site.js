@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: MIT
 "use strict";
 
-const CATALOG_URL = "data/catalog.json";
+const CATALOG_URL = "data/catalog.json?v=alpha-charts1";
+const RELEASE_MODES = ["ar", "mtp"];
 const FORMAT = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 const INTEGER = new Intl.NumberFormat("en-US");
 const SERIES_COLORS = ["#1b9f9a", "#e88147", "#5272d8", "#9472d9", "#a3a02f", "#375a72"];
 const csvCache = new Map();
-const state = { platform: "strix-halo", model: "qwen-q2", workload: "single", campaign: "counting-full", selectedSeries: [], request: 0 };
+const state = { platform: "strix-halo", model: "qwen-q2", workload: "single", campaign: "alpha-corpus", selectedSeries: [], request: 0 };
 let catalog = null;
 let activeDataset = null;
 let activeSeries = [];
@@ -30,7 +31,7 @@ function parseCsv(input) {
 
 function numeric(row, field) {
   const value = Number(row[field]);
-  if (!Number.isFinite(value) || value < 0 || row[field] === "") throw new Error("Invalid " + field + " in benchmark CSV.");
+  if (!Number.isFinite(value) || value < 0 || row[field] === "" || row[field] === null) throw new Error("Invalid " + field + " in benchmark CSV.");
   return value;
 }
 
@@ -89,6 +90,58 @@ function normalizedRows(dataset, csv) {
     keys.add(key);
   }
   return rows.sort((a, b) => a.chunk - b.chunk || a.prompt - b.prompt || a.users - b.users);
+}
+
+function releaseDataset(dataset) {
+  return dataset.format.startsWith("release-");
+}
+
+function releaseRows(dataset, csv) {
+  const measured = csv.rows.filter(row => row.model === dataset.row_model);
+  const rows = [];
+  if (dataset.format === "release-corpus-v1") {
+    for (const mode of RELEASE_MODES) {
+      const curve = measured.filter(row => row.mode === mode).sort((a, b) => Number(a.prompt_tokens) - Number(b.prompt_tokens));
+      if (curve.length !== 128) throw new Error("Missing release context frontiers.");
+      curve.forEach((row, index) => {
+        const prompt = numeric(row, "prompt_tokens");
+        if (prompt !== (index + 1) * 2048) throw new Error("Unexpected release context step.");
+        rows.push({ prompt, users: 1, chunk: 2048, mode,
+          prefillTps: numeric(row, "prefill_tps"), decodeTps: numeric(row, "decode_tps"),
+          historicalPrefillTps: numeric(row, "historical_prefill_tps"),
+          historicalDecodeTps: numeric(row, "historical_decode_tps") });
+      });
+    }
+  } else {
+    for (const mode of RELEASE_MODES) {
+      for (const users of [1, 2, 4, 6, 8]) {
+        const samples = measured.filter(row => row.mode === mode && Number(row.users) === users);
+        if (samples.length !== 2 || new Set(samples.map(row => row.rep)).size !== 2 ||
+            !samples.every(row => Number(row.prompt_tokens) === 8192)) {
+          throw new Error("Missing matched historical cohort samples.");
+        }
+        const mean = metric => samples.reduce((sum, row) => sum + numeric(row, metric), 0) / samples.length;
+        rows.push({ prompt: 8192, users, chunk: 2048, mode,
+          prefillTps: mean("prefill_tps"), decodeTps: mean("decode_tps"), wallTps: mean("wall_tps") });
+      }
+    }
+  }
+  return rows;
+}
+
+async function loadDataset(dataset) {
+  if (dataset.format === "release-c8-v1") {
+    const response = await fetch(dataset.json);
+    if (!response.ok) throw new Error("Could not load the release C8 receipt.");
+    const receipt = await response.json();
+    const timing = receipt.results?.[dataset.row_model]?.timing;
+    if (!timing) throw new Error("Missing model in the release C8 receipt.");
+    return RELEASE_MODES.map(mode => ({ prompt: 8192, users: 8, chunk: 2048, mode,
+      prefillTps: numeric(timing.prefill_tps, mode), decodeTps: numeric(timing.decode_tps, mode),
+      wallTps: numeric(timing.wall_tps, mode) }));
+  }
+  const csv = await readCsv(dataset.csv);
+  return releaseDataset(dataset) ? releaseRows(dataset, csv) : normalizedRows(dataset, csv);
 }
 
 function element(tag, className, content) {
@@ -165,11 +218,13 @@ function renderInsights() {
   const target = document.getElementById("insight-grid");
   target.replaceChildren();
   const choices = selectedSeries();
-  const focused = state.workload === "concurrent"
-    ? choices[choices.length - 1]
+  const focused = releaseDataset(activeDataset)
+    ? choices.find(series => series.model === state.model && !series.historical && series.mode === "ar") || choices[0]
+    : state.workload === "concurrent"
+      ? choices[choices.length - 1]
     : choices.find(series => series.model === state.model && series.chunk === 2048) || choices.find(series => series.model === state.model) || choices[0];
   const last = focused.rows[focused.rows.length - 1];
-  const label = focused.label + " · " + formatContext(last.prompt);
+  const label = focused.label + " · " + (activeDataset.format === "release-cohort-v1" ? "C" + last.users : formatContext(last.prompt));
   target.append(
     makeInsight(label + " prefill", FORMAT.format(last.prefillTps), "input tokens per second · longest measured prompt", true),
     makeInsight(label + " decode", FORMAT.format(last.decodeTps), state.workload === "concurrent" ? "combined output tokens per second · longest prompt" : "output tokens per second · longest measured prompt")
@@ -208,14 +263,15 @@ function renderToolbar() {
 }
 
 function chartConfigurations() {
+  const corpus = activeDataset.format === "release-corpus-v1";
   return [
-    { key: "prefillTps", title: "Prefill throughput", description: "Input tokens processed per second. The vertical axis starts at zero.", unit: "input tok/s", color: "#1b9f9a" },
+    { key: "prefillTps", title: "Prefill throughput", description: corpus ? "Throughput of each new 2,048-token block at its context frontier." : "Input tokens processed per second. The vertical axis starts at zero.", unit: "input tok/s", color: "#1b9f9a" },
     { key: "decodeTps", title: "Decode throughput", description: state.workload === "single" ? "Output tokens generated per second for one request. The vertical axis starts at zero." : "Combined output across the selected request group, not per-user speed. The vertical axis starts at zero.", unit: "output tok/s", color: "#e88147" }
   ];
 }
 
 function chartSeries() {
-  return selectedSeries().map(series => ({ name: series.label, color: series.color, model: series.model, rows: series.rows }));
+  return selectedSeries().map(series => ({ name: series.label, color: series.color, model: series.model, historical: series.historical, rows: series.rows }));
 }
 
 function escapeHtml(value) {
@@ -230,7 +286,12 @@ function drawChart(host, config, index) {
   title.append(element("p", "chart-number", "CHART " + String(index + 1).padStart(2, "0")), element("h4", "", config.title));
   heading.append(title, element("span", "chart-unit", config.unit));
   article.append(heading, element("p", "chart-description", config.description));
-  const long = activeDataset.format === "full-prefill-v1";
+  const long = ["full-prefill-v1", "release-corpus-v1"].includes(activeDataset.format);
+  const cohort = activeDataset.format === "release-cohort-v1";
+  const bars = activeDataset.format === "release-c8-v1";
+  const x = row => cohort ? row.users : row.prompt;
+  const xName = cohort || bars ? "Concurrent requests" : "Prompt tokens";
+  const context = value => cohort ? "C" + value : formatContext(value);
   const series = chartSeries();
   const key = element("div", "chart-key");
   key.setAttribute("aria-label", "Visible curves");
@@ -245,7 +306,7 @@ function drawChart(host, config, index) {
   article.append(key);
   const plot = element("div", "chart-plot");
   plot.setAttribute("role", "img");
-  plot.setAttribute("aria-label", config.title + " by prompt length for the selected curves. Vertical axis begins at zero. Values are in the table below.");
+  plot.setAttribute("aria-label", config.title + " by " + xName.toLowerCase() + ". Values are in the table below.");
   article.append(plot);
   host.append(article);
   const chart = window.echarts.init(plot, null, { renderer: "svg" });
@@ -258,16 +319,18 @@ function drawChart(host, config, index) {
     tooltip: {
       trigger: "axis", confine: true, axisPointer: { type: "line" },
       formatter: items => {
-        const at = formatContext(items[0].value[0]) + " prompt";
+        if (!items.length) return "";
+        const at = bars ? "C8 · 8K prompts" : context(items[0].value[0]) + (cohort ? " requests" : " prompt");
         return "<strong>" + escapeHtml(at) + "</strong><br>" + items.map(item =>
-          escapeHtml(item.seriesName) + ": <strong>" + FORMAT.format(item.value[1]) + " " + escapeHtml(config.unit) + "</strong>"
+          escapeHtml(item.seriesName) + ": <strong>" + FORMAT.format(bars ? item.value : item.value[1]) + " " + escapeHtml(config.unit) + "</strong>"
         ).join("<br>");
       }
     },
-    xAxis: {
-      type: "value", min: 0,
-      name: "Prompt tokens", nameLocation: "middle", nameGap: 28,
-      axisLabel: { color: "#657987", hideOverlap: true, formatter: value => window.innerWidth < 600 && value >= 1000 ? INTEGER.format(value / 1000) + "k" : formatContext(value) },
+    xAxis: bars ? {
+      type: "category", data: ["C8"], name: xName, nameLocation: "middle", nameGap: 28
+    } : {
+      type: "value", min: cohort ? 1 : 0, name: xName, nameLocation: "middle", nameGap: 28,
+      axisLabel: { color: "#657987", hideOverlap: true, formatter: context },
       axisLine: { lineStyle: { color: "#aebfc5" } }, splitLine: { show: false }
     },
     yAxis: {
@@ -281,9 +344,10 @@ function drawChart(host, config, index) {
       { type: "slider", xAxisIndex: 0, filterMode: "none", bottom: 7, height: 20, borderColor: "#d3dfd8", fillerColor: "rgba(27,159,154,.12)" }
     ] : [],
     series: series.map(item => ({
-      name: item.name, type: "line", smooth: false, showSymbol: item.rows.length <= 12, symbolSize: 7,
-      lineStyle: { width: item.model === state.model ? 3.3 : 2.4 }, emphasis: { focus: "series" },
-      data: item.rows.map(row => [row.prompt, row[config.key]])
+      name: item.name, type: bars ? "bar" : "line", smooth: false,
+      showSymbol: item.rows.length <= 12, symbolSize: 7, emphasis: { focus: "series" },
+      lineStyle: { width: item.model === state.model ? 3.3 : 2.4, type: item.historical ? "dashed" : "solid" },
+      data: item.rows.map(row => bars ? row[config.key] : [x(row), row[config.key]])
     }))
   });
 }
@@ -298,7 +362,7 @@ function renderTable(rows) {
     ...(long ? [["Chunk tokens", "chunk"]] : []),
     ["Prefill t/s", "prefillTps"], ["Decode t/s", "decodeTps"],
     ...(state.workload === "concurrent" ? [["Whole-group t/s", "wallTps"]] : []),
-    ["Prefill seconds", "prefillSeconds"], ["Decode seconds", "decodeSeconds"]
+    ...(!releaseDataset(activeDataset) ? [["Prefill seconds", "prefillSeconds"], ["Decode seconds", "decodeSeconds"]] : [])
   ];
   const tr = element("tr");
   for (const [label] of columns) {
@@ -346,6 +410,9 @@ function renderMethod(dataset) {
   list.replaceChildren(...dataset.conditions.map(value => element("li", "", value)));
   const hasMatchedQ2Ud = dataset.format === "full-prefill-v1" && activeSeries.some(series => series.model === "qwen-q2" && series.chunk === 2048) && activeSeries.some(series => series.model === "qwen-ud-q4" && series.chunk === 2048);
   document.getElementById("dataset-caveat").textContent = dataset.caveat + (hasMatchedQ2Ud ? " Q2/UD at 2K are matched; Q2 at 4K/8K changes the chunk size." : "");
+  const report = document.getElementById("dataset-report");
+  report.hidden = !dataset.report;
+  if (dataset.report) report.href = dataset.report;
   const quality = document.getElementById("quality-link");
   quality.hidden = !dataset.quality;
   if (dataset.quality) quality.href = dataset.quality;
@@ -370,14 +437,28 @@ async function showSelection() {
   }
   available.hidden = true;
   empty.hidden = true;
-  status.textContent = "Loading measured CSV…";
+  status.textContent = "Loading measured results…";
   try {
-    const comparable = dataset.format === "full-prefill-v1" && dataset.comparison_group
+    const comparable = dataset.comparison_group
       ? catalog.datasets.filter(item => item.workload === dataset.workload && item.platform === dataset.platform && item.campaign === dataset.campaign && item.format === dataset.format && item.comparison_group === dataset.comparison_group)
       : [dataset];
-    const sources = await Promise.all(comparable.map(async item => ({ item, rows: normalizedRows(item, await readCsv(item.csv)) })));
+    const sources = await Promise.all(comparable.map(async item => ({ item, rows: await loadDataset(item) })));
     const series = [];
-    if (dataset.format === "full-prefill-v1") {
+    if (releaseDataset(dataset)) {
+      for (const source of sources) {
+        const model = catalog.models.find(item => item.id === source.item.model);
+        for (const mode of RELEASE_MODES) {
+          const label = model.chart_name + " " + mode.toUpperCase();
+          const rows = source.rows.filter(row => row.mode === mode);
+          series.push({ id: source.item.id + ":" + mode, label, model: model.id, mode, rows });
+          if (dataset.format === "release-corpus-v1") {
+            series.push({ id: source.item.id + ":" + mode + ":nov29", label: label + " · Nov 29",
+              model: model.id, mode, historical: true, rows: rows.map(row => ({ ...row,
+                prefillTps: row.historicalPrefillTps, decodeTps: row.historicalDecodeTps })) });
+          }
+        }
+      }
+    } else if (dataset.format === "full-prefill-v1") {
       const promptHashes = new Map();
       for (const source of sources) {
         for (const row of source.rows) {
@@ -410,13 +491,22 @@ async function showSelection() {
       const model = catalog.models.find(item => item.id === dataset.model);
       series.push({ id: dataset.id, label: (model.chart_name || model.name) + " · C1", model: dataset.model, users: 1, rows: sources[0].rows });
     }
-    series.forEach((item, index) => { item.color = SERIES_COLORS[index % SERIES_COLORS.length]; });
+    const colors = new Map();
+    for (const item of series) {
+      const key = item.mode ? item.model + ":" + item.mode : item.id;
+      if (!colors.has(key)) colors.set(key, SERIES_COLORS[colors.size % SERIES_COLORS.length]);
+      item.color = colors.get(key);
+    }
     if (request !== state.request) return;
     const sameCampaign = activeDataset && activeDataset.campaign === dataset.campaign && activeDataset.platform === dataset.platform && activeDataset.workload === dataset.workload;
     const previous = sameCampaign ? state.selectedSeries.filter(id => series.some(item => item.id === id)) : [];
     activeDataset = dataset;
     activeSeries = series;
-    state.selectedSeries = previous.length ? previous : dataset.format === "full-prefill-v1" ? series.filter(item => item.chunk === 2048).map(item => item.id) : series.map(item => item.id);
+    const initial = series.filter(item => {
+      if (dataset.format === "full-prefill-v1") return item.chunk === 2048;
+      return !item.historical || (item.model === state.model && item.mode === "ar");
+    });
+    state.selectedSeries = previous.length ? previous : initial.map(item => item.id);
     if (!state.selectedSeries.length) state.selectedSeries = [series[0].id];
     if (dataset.format === "full-prefill-v1" && !series.some(item => item.model === state.model && state.selectedSeries.includes(item.id))) {
       const focused = series.find(item => item.model === state.model && item.chunk === 2048) || series.find(item => item.model === state.model);
@@ -425,7 +515,9 @@ async function showSelection() {
     document.getElementById("dataset-overline").textContent = state.workload === "concurrent" ? "NATIVE BATCH TEST" : "SINGLE REQUEST TEST";
     document.getElementById("dataset-title").textContent = dataset.title;
     document.getElementById("dataset-intro").textContent = dataset.intro;
-    document.getElementById("dataset-download").href = dataset.csv;
+    const download = document.getElementById("dataset-download");
+    download.href = dataset.csv || dataset.json;
+    download.textContent = dataset.csv ? "Download source CSV" : "Download measurement JSON";
     renderMethod(dataset);
     available.hidden = false;
     renderDataset();
@@ -506,12 +598,16 @@ async function initExplorer() {
     const response = await fetch(CATALOG_URL);
     if (!response.ok) throw new Error("Catalog returned HTTP " + response.status + ".");
     catalog = validateCatalog(await response.json());
+    const campaign = new URLSearchParams(location.search).get("campaign");
+    const linked = catalog.datasets.find(item => item.campaign === campaign);
+    if (linked) Object.assign(state, { campaign: linked.campaign, workload: linked.workload, model: linked.model, platform: linked.platform });
     renderOptions();
-    const core = await readCsv("data/q2-core-model-flow-2k8k.csv");
-    const example = normalizedRows(catalog.datasets.find(item => item.id === "q2-promessi-single"), core).find(row => row.prompt === 2048);
+    await showSelection();
+    const preview = await loadDataset(catalog.datasets.find(item => item.id === "alpha-corpus-q2"));
+    const example = preview.find(row => row.prompt === 2048 && row.mode === "ar");
     document.querySelector("[data-hero='prefill']").textContent = FORMAT.format(example.prefillTps);
     document.querySelector("[data-hero='decode']").textContent = FORMAT.format(example.decodeTps);
-    await showSelection();
+    document.querySelector("[data-hero='reference']").textContent = FORMAT.format(example.historicalPrefillTps);
   } catch (error) {
     status.classList.add("error");
     status.textContent = "Could not load the benchmark explorer: " + error.message;

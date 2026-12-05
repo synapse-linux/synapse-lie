@@ -7,19 +7,143 @@
   ],
   "models": [
     {"id": "qwen-q2", "name": "Qwen3.8 Flash Next · Q2", "chart_name": "Q2", "detail": "Antirez compressed weights"},
+    {"id": "qwen-q4", "name": "Qwen3.8 Flash Next · Antirez Q4", "chart_name": "Q4", "detail": "Original Antirez Q4 GGUF"},
     {"id": "qwen-ud-q4", "name": "Qwen3.8 Flash Next · UD-Q4_K_XL", "chart_name": "UD-Q4", "detail": "Unsloth weights"},
     {"id": "glm53-flash", "name": "GLM-5.3 Flash", "detail": "Awaiting an integrated benchmark"}
   ],
   "workloads": [
-    {"id": "single", "name": "One request", "detail": "Complete prompts from 2K to 128K"},
+    {"id": "single", "name": "One request", "detail": "Measured context frontiers through 256K"},
     {"id": "concurrent", "name": "Several requests", "detail": "Serialized prompts and native batched generation"}
   ],
   "campaigns": [
+    {"id": "alpha-corpus", "name": "Dec 5 alpha · C1 through 256K", "detail": "Incremental 2K steps · AR and MTP · 262,273 allocated positions · YaRN2"},
+    {"id": "alpha-c8", "name": "Dec 5 alpha · C8 at 8K", "detail": "Eight distinct cold prompts · AR and MTP · native 16K allocation"},
+    {"id": "nov29-cohorts", "name": "Nov 29 reference · C1–C8 at 8K", "detail": "Shared prompt per session · measured C1, C2, C4, C6 and C8 · AR and MTP"},
     {"id": "counting-full", "name": "Counting · 2K–128K", "detail": "Repeated counting chat · warmup + measured pass · IOMMU on"},
     {"id": "promessi-single", "name": "Promessi · C1", "detail": "I promessi sposi · one measured pass · IOMMU off"},
     {"id": "promessi-concurrent", "name": "Promessi · C1–C8", "detail": "I promessi sposi · native batch · IOMMU off"}
   ],
   "datasets": [
+    {
+      "id": "alpha-corpus-q2",
+      "platform": "strix-halo",
+      "model": "qwen-q2",
+      "workload": "single",
+      "campaign": "alpha-corpus",
+      "format": "release-corpus-v1",
+      "comparison_group": "alpha-corpus",
+      "row_model": "q2",
+      "csv": "data/qwen-q2-q4-release-20261205-corpus-walk-256k.csv",
+      "report": "qwen-q2-q4-release-20261205.html",
+      "title": "Release corpus walk through 256K",
+      "intro": "The same 512 measurements as the release report. Each prefill point times the next 2,048 tokens at the given context frontier.",
+      "conditions": [
+        "Original Antirez Q2 and Q4 · Strix Halo gfx1151",
+        "C1 · 128 output tokens per frontier · greedy AR or embedded MTP",
+        "262,273 allocated positions · YaRN2 · serving KV cache off"
+      ],
+      "caveat": "The 2K point uses the full long-context allocation. Prompt restore, replay and capture costs are listed in the source CSV and excluded from the timed PP/TG intervals. The November 28 short-context Q2 AR result was 1,753.02 tok/s under its own benchmark conditions."
+    },
+    {
+      "id": "alpha-c8-q2",
+      "platform": "strix-halo",
+      "model": "qwen-q2",
+      "workload": "concurrent",
+      "campaign": "alpha-c8",
+      "format": "release-c8-v1",
+      "comparison_group": "alpha-c8",
+      "row_model": "q2",
+      "json": "data/qwen-q2-q4-release-20261205-c8.json",
+      "report": "qwen-q2-q4-release-20261205.html#concurrent",
+      "title": "Release AR and MTP at C8",
+      "intro": "Eight distinct cold 8K prompts. Each model and mode reports the harmonic mean of two runs.",
+      "conditions": [
+        "Original Antirez Q2 and Q4 · Strix Halo gfx1151",
+        "C8 · 8,192 physical input tokens and 128 output tokens per session",
+        "Native 16K allocation · one MTP draft at a time · serving KV cache off"
+      ],
+      "caveat": "This campaign measures C8. The November 29 campaign provides the measured C1–C8 series."
+    },
+    {
+      "id": "nov29-cohorts-q2",
+      "platform": "strix-halo",
+      "model": "qwen-q2",
+      "workload": "concurrent",
+      "campaign": "nov29-cohorts",
+      "format": "release-cohort-v1",
+      "comparison_group": "nov29-cohorts",
+      "row_model": "q2",
+      "csv": "data/qwen-q2-q4-release-20261129-concurrent-8k.csv",
+      "report": "qwen-q2-q4-release-20261129.html",
+      "title": "November 29 concurrency at 8K",
+      "intro": "Each point is the mean of two measured runs. The same 8K prompt is used for every session.",
+      "conditions": [
+        "Original Antirez Q2 and Q4 · Strix Halo gfx1151",
+        "C1, C2, C4, C6 and C8 · 2,048-token prefill chunks · 128 output tokens",
+        "Greedy AR or MTP · serving KV cache off"
+      ],
+      "caveat": "Historical build and workload. The raw samples retain AR output divergence for C2 and above."
+    },
+    {
+      "id": "alpha-corpus-q4",
+      "platform": "strix-halo",
+      "model": "qwen-q4",
+      "workload": "single",
+      "campaign": "alpha-corpus",
+      "format": "release-corpus-v1",
+      "comparison_group": "alpha-corpus",
+      "row_model": "q4",
+      "csv": "data/qwen-q2-q4-release-20261205-corpus-walk-256k.csv",
+      "report": "qwen-q2-q4-release-20261205.html",
+      "title": "Release corpus walk through 256K",
+      "intro": "The same 512 measurements as the release report. Each prefill point times the next 2,048 tokens at the given context frontier.",
+      "conditions": [
+        "Original Antirez Q2 and Q4 · Strix Halo gfx1151",
+        "C1 · 128 output tokens per frontier · greedy AR or embedded MTP",
+        "262,273 allocated positions · YaRN2 · serving KV cache off"
+      ],
+      "caveat": "The 2K point uses the full long-context allocation. Prompt restore, replay and capture costs are listed in the source CSV and excluded from the timed PP/TG intervals. The November 28 short-context Q2 AR result was 1,753.02 tok/s under its own benchmark conditions."
+    },
+    {
+      "id": "alpha-c8-q4",
+      "platform": "strix-halo",
+      "model": "qwen-q4",
+      "workload": "concurrent",
+      "campaign": "alpha-c8",
+      "format": "release-c8-v1",
+      "comparison_group": "alpha-c8",
+      "row_model": "q4",
+      "json": "data/qwen-q2-q4-release-20261205-c8.json",
+      "report": "qwen-q2-q4-release-20261205.html#concurrent",
+      "title": "Release AR and MTP at C8",
+      "intro": "Eight distinct cold 8K prompts. Each model and mode reports the harmonic mean of two runs.",
+      "conditions": [
+        "Original Antirez Q2 and Q4 · Strix Halo gfx1151",
+        "C8 · 8,192 physical input tokens and 128 output tokens per session",
+        "Native 16K allocation · one MTP draft at a time · serving KV cache off"
+      ],
+      "caveat": "This campaign measures C8. The November 29 campaign provides the measured C1–C8 series."
+    },
+    {
+      "id": "nov29-cohorts-q4",
+      "platform": "strix-halo",
+      "model": "qwen-q4",
+      "workload": "concurrent",
+      "campaign": "nov29-cohorts",
+      "format": "release-cohort-v1",
+      "comparison_group": "nov29-cohorts",
+      "row_model": "q4",
+      "csv": "data/qwen-q2-q4-release-20261129-concurrent-8k.csv",
+      "report": "qwen-q2-q4-release-20261129.html",
+      "title": "November 29 concurrency at 8K",
+      "intro": "Each point is the mean of two measured runs. The same 8K prompt is used for every session.",
+      "conditions": [
+        "Original Antirez Q2 and Q4 · Strix Halo gfx1151",
+        "C1, C2, C4, C6 and C8 · 2,048-token prefill chunks · 128 output tokens",
+        "Greedy AR or MTP · serving KV cache off"
+      ],
+      "caveat": "Historical build and workload. The raw samples retain AR output divergence for C2 and above."
+    },
     {
       "id": "q2-promessi-single",
       "platform": "strix-halo",
