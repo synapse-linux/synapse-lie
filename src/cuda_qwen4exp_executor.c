@@ -128,7 +128,7 @@ lie_status lie_backend_open_batch(const char *path,const lie_model_options *o,ui
     if(!m->state_domain){free(m);return fail(e,LIE_RESOURCE_LIMIT,"CUDA state domain exhausted");}
     m->owner=pthread_self();m->width=width;*out=m;
     lie_status s=lie_gguf_open(path,&m->file,e);
-    if(s==LIE_OK)s=lie_qwen4exp_gguf_q2_open(m->file,&m->model,e);
+    if(s==LIE_OK)s=lie_qwen4exp_gguf_open(m->file,&m->model,e);
     if(s!=LIE_OK){m->failed=1;return s;}
     const lie_qwen4exp_config *cfg=lie_qwen4exp_gguf_config(m->model);
     const uint64_t cells=cfg->vocabulary;

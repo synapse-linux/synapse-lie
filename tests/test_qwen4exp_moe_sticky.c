@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* CPU composition contract for decode and grouped-prefill MoE dispatch. */
 #include "lie/cuda_qwen4exp_moe.h"
+#include "lie/cuda_qwen4exp_q4_experts.h"
 #include <assert.h>
 #include <stdint.h>
 
@@ -9,7 +10,7 @@ static const void *status = (const void *)(uintptr_t)0x2000;
 static int order[10];
 static uint32_t used;
 static uint32_t expected_rows=1u,expected_grouped,expected_decode,expected_fused,
-    expected_packed,expected_kind;
+    expected_packed,expected_kind,expected_q4,expected_q4_output_f32;
 #define HAS_ROUTE (expected_grouped||expected_decode)
 
 static void step(int value) {
@@ -32,6 +33,7 @@ lie_status lie_cuda_qwen4exp_router_enqueue(
     const lie_cuda_qwen4exp_router_args *a, lie_error *e) {
     (void)e;
     assert(a && a->rows == expected_rows && a->hidden == 2560 && a->stream == stream);
+    if (expected_q4) assert(a->mode == LIE_CUDA_QMM_DECODE);
     step(1);
     return LIE_OK;
 }
@@ -55,7 +57,7 @@ lie_status lie_cuda_qwen4exp_gate_up_enqueue_views(
     const lie_cuda_qwen4exp_tensor_view *up,
     const lie_cuda_qwen4exp_gate_up_args *a, lie_error *e) {
     (void)e;
-    assert(gate && up && a && a->status.data == status && a->stream == stream);
+    assert(!expected_q4 && gate && up && a && a->status.data == status && a->stream == stream);
     assert(a->rows==expected_rows&&a->grouped_prefill==expected_grouped);
     if(HAS_ROUTE)assert(a->route_plan.rows==expected_rows&&
         a->route_plan.route_tile==0&&a->route_plan.picks.data==a->expert_ids.data);
@@ -80,7 +82,8 @@ lie_status lie_cuda_qwen4exp_dense_mm_enqueue(
     if (out.data == (void *)(uintptr_t)0x3010) step(HAS_ROUTE?4:3);
     else if (out.data == (void *)(uintptr_t)0x3020) step(HAS_ROUTE?5:4);
     else if (out.data == (void *)(uintptr_t)0x3050) {
-        assert(output_f32==!expected_grouped);step(HAS_ROUTE?8:7);
+        assert(output_f32 == (expected_q4 ? expected_q4_output_f32 : !expected_grouped));
+        step(expected_q4 ? 6 : (HAS_ROUTE ? 8 : 7));
     }
     else assert(!"unexpected dense projection destination");
     return LIE_OK;
@@ -112,7 +115,7 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
     const lie_cuda_qwen4exp_tensor_view *w,
     const lie_cuda_qwen4exp_expert_args *a, lie_error *e) {
     (void)e;
-    assert(w && a && a->status.data == status && a->stream == stream);
+    assert(!expected_q4 && w && a && a->status.data == status && a->stream == stream);
     assert(a->input_per_route && a->grouped_prefill == expected_grouped);
     assert(a->output_bf16==expected_grouped);
     if(HAS_ROUTE)assert(a->route_plan.rows==expected_rows&&
@@ -125,6 +128,20 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
     return LIE_OK;
 }
 
+lie_status lie_cuda_qwen4exp_q4_experts_enqueue(
+    const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
+    (void)e;
+    assert(expected_q4 && a && a->status.data == status && a->stream == stream);
+    assert(a->rows == expected_rows && a->output_f32 == expected_q4_output_f32);
+    assert(a->gate.type == LIE_GGUF_Q4_K && a->up.type == LIE_GGUF_Q4_K &&
+        a->down.type == LIE_GGUF_MXFP4);
+    assert(a->expert_ids.data == (void *)(uintptr_t)0x300a);
+    assert(a->activations.data == (void *)(uintptr_t)0x300c);
+    assert(a->output.data == (void *)(uintptr_t)0x3060);
+    step(2);
+    return LIE_OK;
+}
+
 lie_status lie_cuda_qwen4exp_moe_pack_shared_enqueue(
     lie_cuda_span shared, lie_cuda_span outputs, uint32_t rows,
     uint32_t output_f32, void *q, lie_error *e) {
@@ -132,8 +149,8 @@ lie_status lie_cuda_qwen4exp_moe_pack_shared_enqueue(
     assert(shared.data == (void *)(uintptr_t)0x3050);
     assert(outputs.data == (void *)(uintptr_t)0x3060);
     assert(rows == expected_rows && q == stream);
-    assert(output_f32==!expected_grouped);
-    step(HAS_ROUTE?9:8);
+    assert(output_f32 == (expected_q4 ? expected_q4_output_f32 : !expected_grouped));
+    step(expected_q4 ? 7 : (HAS_ROUTE ? 9 : 8));
     return LIE_OK;
 }
 
@@ -218,5 +235,21 @@ int main(void) {
         profile.packed_down_prefill.captured==1u);
     assert(profile.packed_gate_up_decode.captured==2u&&
         profile.packed_down_decode.captured==2u);
+    expected_q4 = 1u;
+    expected_grouped = expected_decode = expected_fused = expected_packed = expected_kind = 0u;
+    a.decode_launch = (lie_cuda_qwen4exp_expert_launch){0};
+    a.route_members = a.route_items = a.route_counts = (lie_cuda_span){0};
+    a.shared_expert_fused = a.packed_gate_up_kind = 0u;
+    a.packed_gate_up = a.packed_down = (lie_cuda_span){0};
+    a.gate_experts.type = a.up_experts.type = LIE_GGUF_Q4_K;
+    a.down_experts.type = LIE_GGUF_MXFP4;
+    for (uint32_t mode = LIE_CUDA_QMM_DECODE; mode <= LIE_CUDA_QMM_PREFILL; ++mode) {
+        a.mode = mode;
+        expected_q4_output_f32 = mode == LIE_CUDA_QMM_DECODE;
+        used = 0;
+        assert(lie_cuda_qwen4exp_moe_enqueue(&a, &e) == LIE_OK);
+        assert(used == 7u);
+        for (uint32_t i = 0; i < used; ++i) assert(order[i] == (int)i + 1);
+    }
     return 0;
 }

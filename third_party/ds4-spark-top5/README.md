@@ -276,3 +276,9 @@ guards and input immutability. Those CUDA cases are prepared, not executed.
 Evidence `evidence/qwen38-ds4-q4-prefill-import-20261014-r50/verification.json`.
 Model owner/loader/common-dispatch integration and CUDA qualification remain
 open; the Q4 model-admission refusal and stock-Q2 defaults remain unchanged.
+
+`kernels/cuda/qwen4exp_q4_experts.cu` reuses the `moe_mv` and `value4`
+warp layout previously integrated in LIE `357de908d`. For the original
+Antirez Q4 trunk, the implementation decodes Q4_K gate/up and unpadded MXFP4
+down on demand from the original loans. The [GGML wire notice](../ggml-mtp-codec-NOTICE)
+records the scale and code rules. The C17 caller is `cuda_qwen4exp_moe.c`.

@@ -7,6 +7,25 @@ earlier admitted binary; the newer SP17 defaults were exercised on `.158` and ha
 not been deployed there. Expanded IQ2 remains disabled. The fixed SP01–SP18
 checklist below retains its original numbering and SP18 is still open.
 
+## Original Antirez Q4 AR integration
+
+The existing Q2 and Q4 catalogue validators admit the same 48-layer trunk
+geometry with a different routed triplet. The headless benchmark and shared
+CUDA executor select the catalogue from the GGUF gate encoding. The C17 model
+admission keeps the common Q8 dense, PLE, state and graph owners. For Q4 it
+resolves direct routes with raw expert residency, up to 2,048 prefill rows.
+
+The DS4-derived four-warp expert code from LIE commit `357de908d` is now
+called by `src/cuda_qwen4exp_moe.c` for Q4_K gate/up and unpadded MXFP4 down.
+Each lane processes four adjacent weights and retains the XOR reduction. The
+Q4 leaf shares the router, BF16 activation, Q8 shared expert and hyper-connection
+writeback with the rest of the C17 runtime. The exact source pin and wire
+codec are recorded in [DS4 provenance](../third_party/ds4-spark-top5/README.md).
+
+The host contracts pass. Original Q4 numerical acceptance, AR throughput,
+embedded MTP and vision acceptance still require device qualification.
+This integration leaves the SP01–SP18 checklist below at its recorded status.
+
 ## Performance gap analysis and roadmap — 2026-10-12
 
 This is the current performance work plan for `feature/qwen38-antirez-dgxspark`.

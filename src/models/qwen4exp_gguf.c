@@ -884,6 +884,21 @@ lie_status lie_qwen4exp_gguf_q4_open(const lie_gguf_file *file,
     return open_trunk(file, true, out, error);
 }
 
+lie_status lie_qwen4exp_gguf_open(const lie_gguf_file *file,
+                                 lie_qwen4exp_gguf **out, lie_error *e) {
+    if (!file || !out || *out)
+        return fail(e, LIE_INVALID, "Invalid Qwen4Exp GGUF binder arguments");
+    const size_t index = lie_gguf_file_tensor_find(file, "blk.0.ffn_gate_exps.weight");
+    const lie_gguf_tensor_info *gate = lie_gguf_file_tensor_at(file, index);
+    if (!gate)
+        return fail(e, LIE_INVALID, "Missing Qwen4Exp routed gate tensor");
+    if (gate->type == LIE_GGUF_IQ2_XXS)
+        return lie_qwen4exp_gguf_q2_open(file, out, e);
+    if (gate->type == LIE_GGUF_Q4_K)
+        return lie_qwen4exp_gguf_q4_open(file, out, e);
+    return fail(e, LIE_UNSUPPORTED, "Unsupported Qwen4Exp routed gate encoding");
+}
+
 lie_status lie_qwen4exp_ngram_options(const lie_qwen4exp_gguf *model,
                                       lie_qwen_ngram_options *out,lie_error *e) {
     if(!model || !out)

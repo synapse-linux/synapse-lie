@@ -90,7 +90,7 @@ static void tensor_as_hc_norm(lie_qwen4exp_tensor *tensor) {
 static void build_profile(void) {
     config=(lie_qwen4exp_config){.stored_layers=LAYERS+1,.trunk_layers=LAYERS,
         .predictor_layers=1,.ple_layer=17,.full_attention_layers=12,
-        .recurrent_layers=LAYERS-12};
+        .recurrent_layers=LAYERS-12,.expert_width=640u,.down_physical_width=768u};
     for(uint32_t i=0;i<LAYERS;++i) {
         lie_qwen4exp_layer *p=&profile[i];
         p->kind=(i%4u==3u)?LIE_QWEN4EXP_QSA_ATTENTION:LIE_QWEN4EXP_RECURRENT;
@@ -327,5 +327,32 @@ int main(void) {
         ==LIE_INVALID);
     assert(recurrent[0].recurrent.qkv.encoded.data==NULL);
     recurrent[0].recurrent.qkv=before;
+
+    config.down_physical_width = config.expert_width;
+    build_descriptors(layers);
+    for (uint32_t i = 0; i < LAYERS; ++i) {
+        ((lie_gguf_tensor_info *)profile[i].gate_experts.info)->type = LIE_GGUF_Q4_K;
+        ((lie_gguf_tensor_info *)profile[i].up_experts.info)->type = LIE_GGUF_Q4_K;
+        ((lie_gguf_tensor_info *)profile[i].down_experts.info)->type = LIE_GGUF_MXFP4;
+    }
+    const lie_qwen4exp_gguf *model = (const lie_qwen4exp_gguf *)&model_marker;
+    const lie_cuda_qwen4exp_weights *weights =
+        (const lie_cuda_qwen4exp_weights *)&weights_marker;
+    bad = (lie_gguf_tensor_info *)profile[LAYERS - 1].down_experts.info;
+    bad->type = LIE_GGUF_Q2_K;
+    assert(lie_cuda_qwen4exp_decoder_bind_weights(
+        model, weights, layers, LAYERS, &ple, &error) == LIE_UNSUPPORTED);
+    assert(recurrent[0].ffn.moe.down_experts.type == LIE_GGUF_Q2_K);
+    bad->type = LIE_GGUF_MXFP4;
+    assert(lie_cuda_qwen4exp_decoder_bind_weights(
+        model, weights, layers, LAYERS, &ple, &error) == LIE_OK);
+    for (uint32_t i = 0; i < LAYERS; ++i) {
+        const lie_cuda_qwen4exp_moe_args *moe =
+            profile[i].kind == LIE_QWEN4EXP_RECURRENT ?
+            &recurrent[i].ffn.moe : &attention[i].ffn.moe;
+        assert_view(moe->gate_experts, &profile[i].gate_experts, LIE_GGUF_Q4_K);
+        assert_view(moe->up_experts, &profile[i].up_experts, LIE_GGUF_Q4_K);
+        assert_view(moe->down_experts, &profile[i].down_experts, LIE_GGUF_MXFP4);
+    }
     return 0;
 }

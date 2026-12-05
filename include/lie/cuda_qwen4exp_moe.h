@@ -54,7 +54,10 @@ typedef struct {
 /* Plans and executes the Qwen4Exp feed-forward MoE branch on one caller-owned
  * stream. Router and shared dense matrices retain their original supported
  * GGUF encoding (Q8_0/F32/F16/BF16); routed gate/up use original IQ2_XXS and
- * routed down uses original Q2_K. All buffers are
+ * routed down uses original Q2_K. Original Q4_K gate/up and MXFP4 down
+ * instead use direct routing, F32 routers and a separate Q8_0 shared expert.
+ * Both routed profiles use BF16 inputs and preserve the source encodings.
+ * All buffers are
  * caller-owned, no allocation or synchronization occurs, and every loan must
  * remain alive through stream completion. `expert_outputs` and shared down
  * are F32 for DECODE and BF16 for PREFILL, [rows,11,2560], including the separate shared expert in slot 10;

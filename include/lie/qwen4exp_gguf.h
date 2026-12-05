@@ -64,6 +64,10 @@ lie_status lie_qwen4exp_gguf_q2_open(const lie_gguf_file *,
  * device bindings. The caller retains the GGUF file for the catalogue lifetime. */
 lie_status lie_qwen4exp_gguf_q4_open(const lie_gguf_file *,
                                     lie_qwen4exp_gguf **, lie_error *);
+/* Select the original Q2 or Q4 trunk by its first routed gate descriptor.
+ * Validate the entire selected catalogue before publishing the borrowed view. */
+lie_status lie_qwen4exp_gguf_open(const lie_gguf_file *,
+                                 lie_qwen4exp_gguf **, lie_error *);
 /* Map only the validated Qwen4Exp AR state geometry into LIE's shared text
  * state contract. This does not bind MLX weights or claim graph compatibility. */
 lie_status lie_qwen4exp_state_config(const lie_qwen4exp_gguf *,

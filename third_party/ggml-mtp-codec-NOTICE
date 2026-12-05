@@ -1,0 +1,12 @@
+The Q4_K and MXFP4 decoders in kernels/cuda/qwen4exp_q4_experts.cu
+follow the GGML wire layout, scale/min reconstruction, doubled E2M1
+codebook and E8M0-half semantics.
+
+Reference: ggml-org/ggml@facdc44a67da17df4433adcc468b424f48e9ded2,
+src/ggml-quants.c::dequantize_row_q4_K/dequantize_row_mxfp4,
+src/ggml-common.h::block_q4_K/block_mxfp4/kvalues_mxfp4,
+src/ggml-impl.h::ggml_e8m0_to_fp32_half.
+
+LIE owns the C17 span validation and CUDA launches. The decoder uses
+original GGUF weights with no GGML link dependency. Retain the MIT license
+and the exact source pin alongside this notice.

@@ -190,6 +190,9 @@ static void run_fixture(uint32_t context_length, int expected_success) {
     lie_gguf_file *file = NULL;
     lie_error error = {{0}};
     assert(lie_gguf_open(path, &file, &error) == LIE_OK);
+    lie_qwen4exp_gguf *trunk = NULL;
+    assert(lie_qwen4exp_gguf_open(file, &trunk, &error) == LIE_INVALID);
+    assert(trunk == NULL && strstr(error.message, "Missing Qwen4Exp routed gate tensor"));
     lie_qwen4exp_config config, original;
     memset(&config, 0x5a, sizeof(config));
     memcpy(&original, &config, sizeof(config));
@@ -277,7 +280,7 @@ static int inspect_q4_artifact(const char *path) {
         return 1;
     }
     lie_qwen4exp_gguf *trunk = NULL;
-    status = lie_qwen4exp_gguf_q4_open(file, &trunk, &error);
+    status = lie_qwen4exp_gguf_open(file, &trunk, &error);
     lie_qwen4exp_gguf_close(&trunk);
     lie_gguf_close(&file);
     if (status != LIE_OK) {

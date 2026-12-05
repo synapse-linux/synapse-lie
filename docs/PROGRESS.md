@@ -1,3 +1,19 @@
+## December 5 — Antirez Q4 CUDA autoregressive source integration
+
+The shared CUDA model admission selects the original Q2 or Q4 trunk by its
+first routed gate type, then validates every layer. Q4 gate and up borrow
+original Q4_K views. The down projection borrows original MXFP4 with logical
+and physical width 640. The Q4 route uses the DS4 four-warp layout with BF16
+activation boundaries and phase-appropriate BF16 or F32 output. Q2 keeps its
+existing grouped and packed selection. The C17 loader, residency planner,
+execution graph, PLE and state owners are shared.
+
+Eight focused CPU CTests and an ASan/UBSan replay passed. The checks cover
+transactional Q2 and Q4 bindings, phase dispatch, invalid spans, partial
+submission, and the GGUF metadata contract. CUDA compilation and
+original-weight inference still require device qualification. CUDA embedded
+MTP and vision remain open. See [DGX Spark integration](DGX-SPARK.md#original-antirez-q4-ar-integration).
+
 ## December 5 — Antirez Q2 and Q4 release benchmark and vision
 
 The same Strix Halo build completes all 128 physical frontiers through 256K
@@ -62562,7 +62578,7 @@ The selected normal R361 product is unchanged; no GPU run or new family closed.
 ## 2026-10-25 — R368 HC half-only qualifier ready, GPU gate pending
 
 The shared HC fixture adds a distinct half-only archive/schema without relaxing
-legacy full-F32 publication. Seven focused CPU CTests pass with ASan/UBSan/LSan;
+legacy full-F32 publication. Eight focused CPU CTests pass with ASan/UBSan/LSan;
 8097 graph row geometries/34 rejecting ABI cases per mode,219 reader controls
 and a complete60-record CPU archive pass. Changed graph input/output and three
 distinct timing operand contents are required independently. Every actual graph

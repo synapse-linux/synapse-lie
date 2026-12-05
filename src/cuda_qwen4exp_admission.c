@@ -27,6 +27,18 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
     lie_cuda_qwen4exp_admission_options o;
     lie_status s=lie_cuda_qwen4exp_policy_resolve(input,&o,e);
     if(s!=LIE_OK)return s;
+    if (cfg->down_physical_width == cfg->expert_width) {
+        if (o.chunk > 2048u)
+            return fail(e, LIE_UNSUPPORTED, "Original Q4 CUDA prefill supports up to 2048 rows per chunk");
+        /* Direct Q4_K/MXFP4 operators borrow raw GGUF views. Q2-only
+         * route grouping and packed residency cannot supply these views. */
+        o.expert_decode_grouped = 0u;
+        o.shared_expert_fusion = 0u;
+        o.packed_gate_up_prefill = 0u;
+        o.packed_down_prefill = 0u;
+        o.packed_expert_decode = 0u;
+        o.packed_gate_up_kind = 0u;
+    }
     const uint32_t prompt_count=o.prompt_count;
     lie_gguf_stats gguf_stats={0};
     s=lie_gguf_file_stats(lie_qwen4exp_gguf_file(model),&gguf_stats,e);

@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_moe.h"
 #include "lie/gguf.h"
+#include "cuda_qwen4exp_moe_profile_internal.h"
 #include <limits.h>
 #include <math.h>
 #include <stdio.h>
@@ -117,17 +118,27 @@ lie_status lie_cuda_qwen4exp_moe_plan(
               a->decode_launch.packed_shared_q2_blocks||a->decode_launch.packed_shared_gate_up_blocks||
               a->decode_launch.device)
         return invalid(e,"Empty Qwen4Exp MoE decode launch must be all zero");
+    const int q4 = lie_qwen4exp_moe_q4_profile(a);
+    if (q4 && (a->shared_expert_fused || a->decode_launch.abi_version ||
+        a->packed_gate_up.data || a->packed_down.data ||
+        a->router.type != LIE_GGUF_F32 || a->shared_router.type != LIE_GGUF_F32 ||
+        a->shared_gate.type != LIE_GGUF_Q8_0 || a->shared_up.type != LIE_GGUF_Q8_0 ||
+        a->shared_down.type != LIE_GGUF_Q8_0 ||
+        a->route_members.data || a->route_members.bytes || a->route_items.data || a->route_items.bytes ||
+        a->route_counts.data || a->route_counts.bytes || a->route_rank.data || a->route_rank.bytes ||
+        a->route_hist.data || a->route_hist.bytes))
+        return invalid(e, "Q4 MoE requires direct routes, F32 routers and separate Q8_0 shared weights");
     const uint64_t router_dims[2] = {HIDDEN, ROUTED};
     const uint64_t shared_router_dims[1] = {HIDDEN};
     const uint64_t gate_dims[3] = {HIDDEN, WIDTH, ROUTED};
-    const uint64_t down_dims[3] = {DOWN_K, HIDDEN, ROUTED};
+    const uint64_t down_dims[3] = {q4 ? WIDTH : DOWN_K, HIDDEN, ROUTED};
     const uint64_t shared_gate_dims[2] = {HIDDEN, WIDTH};
     const uint64_t shared_down_dims[2] = {WIDTH, HIDDEN};
     if (!native_dense_shape(&a->router, 2, router_dims) ||
         !native_dense_shape(&a->shared_router, 1, shared_router_dims) ||
-        !view_shape(&a->gate_experts, 3, LIE_GGUF_IQ2_XXS, gate_dims) ||
-        !view_shape(&a->up_experts, 3, LIE_GGUF_IQ2_XXS, gate_dims) ||
-        !view_shape(&a->down_experts, 3, LIE_GGUF_Q2_K, down_dims) ||
+        !view_shape(&a->gate_experts, 3, q4 ? LIE_GGUF_Q4_K : LIE_GGUF_IQ2_XXS, gate_dims) ||
+        !view_shape(&a->up_experts, 3, q4 ? LIE_GGUF_Q4_K : LIE_GGUF_IQ2_XXS, gate_dims) ||
+        !view_shape(&a->down_experts, 3, q4 ? LIE_GGUF_MXFP4 : LIE_GGUF_Q2_K, down_dims) ||
         !native_dense_shape(&a->shared_gate, 2, shared_gate_dims) ||
         !native_dense_shape(&a->shared_up, 2, shared_gate_dims) ||
         !native_dense_shape(&a->shared_down, 2, shared_down_dims))
@@ -140,9 +151,21 @@ lie_status lie_cuda_qwen4exp_moe_plan(
        (a->down_experts.packed_only&&!a->packed_down.data))
         return invalid(e,"Packed-only experts require their selected phase's packed loans");
 
+    uint64_t gate_weight_bytes, down_weight_bytes;
+    if (q4) {
+        const lie_cuda_qwen4exp_q4_experts_args routed = lie_qwen4exp_moe_q4_experts(a);
+        lie_cuda_qwen4exp_q4_experts_sizes sizes;
+        const lie_status st = lie_cuda_qwen4exp_q4_experts_plan(&routed, &sizes, e);
+        if (st != LIE_OK) return st;
+        gate_weight_bytes = sizes.gate_bytes;
+        down_weight_bytes = sizes.down_bytes;
+    } else if (!iq2_bytes(HIDDEN, WIDTH, ROUTED, &gate_weight_bytes) ||
+               !q2k_bytes(DOWN_K, HIDDEN, ROUTED, &down_weight_bytes)) {
+        return invalid(e, "Qwen4Exp MoE routed weight extent overflows");
+    }
+
     uint64_t id_rows, input_elements, router_bytes, shared_router_bytes;
-    uint64_t iq2_weight_bytes, down_weight_bytes, shared_gate_bytes, shared_up_bytes,
-             shared_down_bytes;
+    uint64_t shared_gate_bytes, shared_up_bytes, shared_down_bytes;
     uint64_t input_bytes, routed_logits_bytes, packed_logits_bytes, route_bytes;
     uint64_t activation_elements, shared_elements, routed_down_elements;
     if (!mul_u64(a->rows, ROUTES, &id_rows) ||
@@ -151,8 +174,6 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         input_elements > UINT64_MAX / 2u ||
         !native_dense_bytes(&a->router,HIDDEN,ROUTED,&router_bytes) ||
         !native_dense_bytes(&a->shared_router,HIDDEN,1u,&shared_router_bytes) ||
-        !iq2_bytes(HIDDEN, WIDTH, ROUTED, &iq2_weight_bytes) ||
-        !q2k_bytes(DOWN_K, HIDDEN, ROUTED, &down_weight_bytes) ||
         !native_dense_bytes(&a->shared_gate,HIDDEN,WIDTH,&shared_gate_bytes) ||
         !native_dense_bytes(&a->shared_up,HIDDEN,WIDTH,&shared_up_bytes) ||
         !native_dense_bytes(&a->shared_down,WIDTH,HIDDEN,&shared_down_bytes) ||
@@ -173,7 +194,7 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         !mul_u64(packed_logits_bytes, 4u, &packed_logits_bytes))
         return invalid(e, "Qwen4Exp MoE router extent overflows");
     lie_cuda_expert_plan_sizes route_plan_sizes = {0};
-    if (a->mode==LIE_CUDA_QMM_PREFILL || a->decode_launch.abi_version) {
+    if (!q4 && (a->mode==LIE_CUDA_QMM_PREFILL || a->decode_launch.abi_version)) {
         lie_cuda_expert_plan route_plan = {
             .abi_version = LIE_CUDA_EXPERT_ABI,
             .struct_bytes = sizeof(route_plan),
@@ -200,8 +221,8 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         .input_bytes = input_bytes,
         .router_weight_bytes = router_bytes,
         .shared_router_weight_bytes = shared_router_bytes,
-        .gate_weight_bytes = iq2_weight_bytes,
-        .up_weight_bytes = iq2_weight_bytes,
+        .gate_weight_bytes = gate_weight_bytes,
+        .up_weight_bytes = gate_weight_bytes,
         .down_weight_bytes = down_weight_bytes,
         .shared_gate_weight_bytes = shared_gate_bytes,
         .shared_up_weight_bytes = shared_up_bytes,
@@ -231,6 +252,7 @@ lie_status lie_cuda_qwen4exp_moe_validate(
     lie_cuda_qwen4exp_moe_sizes s;
     lie_status st = lie_cuda_qwen4exp_moe_plan(a, &s, e);
     if (st != LIE_OK) return st;
+    const int q4 = lie_qwen4exp_moe_q4_profile(a);
     const lie_cuda_span spans[] = {
         a->x, a->router.encoded, a->shared_router.encoded,
         a->gate_experts.encoded, a->up_experts.encoded, a->down_experts.encoded,
@@ -256,7 +278,7 @@ lie_status lie_cuda_qwen4exp_moe_validate(
     const unsigned alignment[] = {
         2u, native_dense_alignment(a->router.type),
         native_dense_alignment(a->shared_router.type),
-        2u, 2u, 2u, native_dense_alignment(a->shared_gate.type),
+        2u, 2u, q4 ? 1u : 2u, native_dense_alignment(a->shared_gate.type),
         native_dense_alignment(a->shared_up.type),
         native_dense_alignment(a->shared_down.type),
         4u, 4u, 4u, 4u, 4u, 2u, 4u, 4u, 2u,
@@ -275,7 +297,12 @@ lie_status lie_cuda_qwen4exp_moe_validate(
             if (overlaps(spans[i], bytes[i], spans[j], bytes[j]))
                 return invalid(e, "Qwen4Exp MoE input, weights and workspaces overlap");
     }
-    if (a->mode==LIE_CUDA_QMM_PREFILL || a->decode_launch.abi_version) {
+    if (q4) {
+        const lie_cuda_qwen4exp_q4_experts_args routed = lie_qwen4exp_moe_q4_experts(a);
+        lie_cuda_qwen4exp_q4_experts_sizes sizes;
+        st = lie_cuda_qwen4exp_q4_experts_validate(&routed, &sizes, e);
+        if (st != LIE_OK) return st;
+    } else if (s.route_plan.pairs) {
         lie_cuda_expert_plan route_plan = {
             .abi_version = LIE_CUDA_EXPERT_ABI,
             .struct_bytes = sizeof(route_plan),

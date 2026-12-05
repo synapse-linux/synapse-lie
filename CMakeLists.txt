@@ -1827,6 +1827,16 @@ if(BUILD_TESTING)
   target_compile_features(test-qwen4exp-moe-route-plan PRIVATE c_std_17)
   target_compile_options(test-qwen4exp-moe-route-plan PRIVATE -UNDEBUG)
   target_link_libraries(test-qwen4exp-moe-route-plan PRIVATE m)
+  target_link_libraries(test-qwen4exp-moe-route-plan PRIVATE lie_cuda_qwen4exp_q4_experts_contract)
+  add_executable(test-cuda-qwen4exp-q4-experts tests/test_cuda_qwen4exp_q4_experts.c
+    src/cuda_qwen4exp_q4_experts.c)
+  target_include_directories(test-cuda-qwen4exp-q4-experts BEFORE PRIVATE tests/cuda_hc_retype_stub include)
+  target_compile_features(test-cuda-qwen4exp-q4-experts PRIVATE c_std_17)
+  target_compile_options(test-cuda-qwen4exp-q4-experts PRIVATE -UNDEBUG)
+  target_link_libraries(test-cuda-qwen4exp-q4-experts PRIVATE lie_cuda_qwen4exp_moe_contract)
+  add_test(NAME cuda-qwen4exp-q4-experts-cpu COMMAND test-cuda-qwen4exp-q4-experts)
+  set_tests_properties(cuda-qwen4exp-q4-experts-cpu PROPERTIES
+    TIMEOUT 20 LABELS "host;not-inference;fault-injection")
   add_test(NAME qwen4exp-moe-grouped-route-plan-cpu
     COMMAND test-qwen4exp-moe-route-plan)
   add_executable(test-qwen4exp-moe-sticky-status
@@ -2792,6 +2802,11 @@ add_library(lie_cuda_qwen4exp_router_contract STATIC src/cuda_qwen4exp_router_co
 target_include_directories(lie_cuda_qwen4exp_router_contract PUBLIC include)
 add_library(lie_cuda_qwen4exp_moe_contract STATIC src/cuda_qwen4exp_moe_contract.c)
 target_include_directories(lie_cuda_qwen4exp_moe_contract PUBLIC include)
+add_library(lie_cuda_qwen4exp_q4_experts_contract STATIC src/cuda_qwen4exp_q4_experts_contract.c)
+target_include_directories(lie_cuda_qwen4exp_q4_experts_contract PUBLIC include)
+target_compile_features(lie_cuda_qwen4exp_q4_experts_contract PUBLIC c_std_17)
+target_link_libraries(lie_cuda_qwen4exp_q4_experts_contract PUBLIC m)
+target_link_libraries(lie_cuda_qwen4exp_moe_contract PUBLIC lie_cuda_qwen4exp_q4_experts_contract)
 add_library(lie_cuda_qwen4exp_hc_contract STATIC src/cuda_qwen4exp_hc_contract.c)
 target_include_directories(lie_cuda_qwen4exp_hc_contract PUBLIC include)
 add_library(lie_cuda_qwen4exp_hc_branch_contract STATIC src/cuda_qwen4exp_hc_branch_contract.c)
@@ -3452,11 +3467,21 @@ if(LIE_CUDA_KERNELS)
   target_compile_options(lie_cuda_qwen4exp_router PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-O3>)
   target_include_directories(lie_cuda_qwen4exp_router PUBLIC include PRIVATE src kernels/cuda)
   target_link_libraries(lie_cuda_qwen4exp_router PUBLIC lie_cuda_qwen4exp_router_contract lie_cuda_qwen4exp_linear lie_cuda_moe CUDA::cudart)
+  add_library(lie_cuda_qwen4exp_q4_experts STATIC src/cuda_qwen4exp_q4_experts.c
+    kernels/cuda/qwen4exp_q4_experts.cu)
+  set_target_properties(lie_cuda_qwen4exp_q4_experts PROPERTIES
+    CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED YES CUDA_ARCHITECTURES 121)
+  target_compile_options(lie_cuda_qwen4exp_q4_experts PRIVATE
+    $<$<COMPILE_LANGUAGE:CUDA>:-O3> $<$<COMPILE_LANGUAGE:CUDA>:--ftz=false>)
+  target_include_directories(lie_cuda_qwen4exp_q4_experts PUBLIC include PRIVATE src kernels/cuda)
+  target_link_libraries(lie_cuda_qwen4exp_q4_experts PUBLIC
+    lie_cuda_qwen4exp_q4_experts_contract CUDA::cudart)
+
   add_library(lie_cuda_qwen4exp_moe STATIC src/cuda_qwen4exp_moe.c kernels/cuda/qwen4exp_moe.cu)
   set_target_properties(lie_cuda_qwen4exp_moe PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED YES CUDA_ARCHITECTURES 121)
   target_compile_options(lie_cuda_qwen4exp_moe PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-O3>)
   target_include_directories(lie_cuda_qwen4exp_moe PUBLIC include PRIVATE src kernels/cuda)
-  target_link_libraries(lie_cuda_qwen4exp_moe PUBLIC lie_cuda_qwen4exp_moe_contract lie_cuda_qwen4exp_router lie_cuda_qwen4exp_q2_experts lie_cuda_qwen4exp_linear lie_cuda_experts CUDA::cudart)
+  target_link_libraries(lie_cuda_qwen4exp_moe PUBLIC lie_cuda_qwen4exp_moe_contract lie_cuda_qwen4exp_router lie_cuda_qwen4exp_q2_experts lie_cuda_qwen4exp_q4_experts lie_cuda_qwen4exp_linear lie_cuda_experts CUDA::cudart)
   add_library(lie_cuda_qwen4exp_hc STATIC src/cuda_qwen4exp_hc.c src/cuda_qwen4exp_hc_branch.c kernels/cuda/qwen4exp_hc_grouped.cu kernels/cuda/qwen4exp_hc_branch.cu)
   set_target_properties(lie_cuda_qwen4exp_hc PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED YES CUDA_ARCHITECTURES 121)
   target_compile_options(lie_cuda_qwen4exp_hc PRIVATE $<$<COMPILE_LANGUAGE:CUDA>:-O3>)
