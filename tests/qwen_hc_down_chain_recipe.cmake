@@ -29,8 +29,10 @@ foreach(fragment "lie_qwen_hc_down_chain_eligible(&projection_request, ordinary_
   endif()
 endforeach()
 foreach(scope
-    "!speculative, &deferred_inject,"
-    "&next_inject,\n               prefill_phase && !session.mtp_enabled_ && !speculative,")
+    "LazyMtpPrefill() && prefill_phase && !speculative && !correction_hidden"
+    "const bool optimized_prompt = prefill_phase && !speculative &&\n      (!session.mtp_enabled_ || share_mtp_prompt);"
+    "optimized_prompt, &deferred_inject,"
+    "&next_inject,\n               optimized_prompt,")
   string(FIND "${code}" "${scope}" gate)
   if(gate LESS 0)
     message(FATAL_ERROR "HC chain lost attention/FFN session semantic gates")

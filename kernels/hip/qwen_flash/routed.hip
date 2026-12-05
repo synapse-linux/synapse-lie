@@ -386,16 +386,35 @@ extern "C" bool lie_hip_qwen_q4_gate_half_wave_ds(const lie_qwen_routed_request 
     const lie_qwen_routed_bindings *binding, void *stream) {
     return launch_mixed_pair(request, binding, stream, true);
 }
-extern "C" bool lie_hip_qwen_routed_scaled_pack(const float *input, void *out, float *inverse,
-                                                uint32_t rows, uint32_t cols, void *opaque) {
+static bool launch_scaled_pack(const float *input, void *out, float *inverse,
+                               uint32_t rows, uint32_t cols, void *opaque,
+                               bool wave_max) {
     lie_qwen_launch_grid p;
     if (!input || !out || !inverse || !lie_qwen_routed_scaled_pack_plan(rows, cols, &p))
         return false;
     auto stream = static_cast<hipStream_t>(opaque);
-    hipLaunchKernelGGL(PackQ2ScaledWaveRowsKernel, dim3(p.x), dim3(p.threads), 0, stream, input,
-                       static_cast<__half *>(out), inverse, rows);
+#if LIE_QWEN_Q2_PACK_WAVE_MAX_ENABLED
+    if (wave_max)
+        hipLaunchKernelGGL(PackQ2ScaledWaveMaxKernel, dim3(p.x), dim3(p.threads),
+                           0, stream, input, static_cast<__half *>(out), inverse, rows);
+    else
+#else
+    (void)wave_max;
+#endif
+        hipLaunchKernelGGL(PackQ2ScaledWaveRowsKernel, dim3(p.x), dim3(p.threads),
+                           0, stream, input, static_cast<__half *>(out), inverse, rows);
     return hipGetLastError() == hipSuccess;
 }
+extern "C" bool lie_hip_qwen_routed_scaled_pack(const float *input, void *out, float *inverse,
+                                                uint32_t rows, uint32_t cols, void *opaque) {
+    return launch_scaled_pack(input, out, inverse, rows, cols, opaque, false);
+}
+#if LIE_QWEN_Q2_PACK_WAVE_MAX_ENABLED
+extern "C" bool lie_hip_qwen_routed_scaled_pack_early(const float *input, void *out,
+    float *inverse, uint32_t rows, uint32_t cols, void *opaque) {
+    return launch_scaled_pack(input, out, inverse, rows, cols, opaque, true);
+}
+#endif
 extern "C" bool lie_hip_qwen_routed_compact(const int32_t *ids, const uint32_t *counts,
                                             int32_t *bounds, int32_t *cursors, int32_t *rows_token,
                                             int32_t *rows_slot, uint32_t rows, uint32_t used,

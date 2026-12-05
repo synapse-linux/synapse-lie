@@ -50,12 +50,81 @@ bool lie_hip_qwen_attention_select(const float* q, const void* blocks_buffer, ui
                   uint32_t heads, uint32_t dim, uint32_t ratio,
                   uint32_t budget, uint32_t mask_words,
                   uint32_t max_blocks, void* stream_handle);
+/* Enqueue the ordinary F32 score and the exact two-stage index mark. The
+ * supplied C17 plan and position must describe the same singleton row. */
+bool lie_hip_qwen_attention_select_partitioned(const float *query, const void *blocks,
+    uint32_t *mask, float *scores, const uint32_t *position,
+    const lie_qwen_indexer_partition_plan *plan, void *stream_handle);
+/* Native F32 score and mark with the selected block IDs published in scores.
+ * The caller reserves max_blocks floats and keeps scores alive through attention. */
+bool lie_hip_qwen_attention_select_native_ordered(const float *query, const void *blocks,
+    uint32_t *mask, float *scores, const uint32_t *position, uint32_t mask_words,
+    uint32_t max_blocks, void *stream_handle);
 bool lie_hip_qwen_attention_scalar(const float* q, const void* k_cache_buffer, const void* v_cache_buffer,
                const uint32_t* mask, uint32_t mask_words, float* out,
                float* partials, uint32_t splits, uint32_t n_tokens,
                const uint32_t* start_pos, uint32_t heads,
                uint32_t kv_heads, uint32_t d, uint32_t ratio,
                void* stream_handle);
+bool lie_hip_qwen_attention_compact_decode(
+    const lie_qwen_attention_compact_decode_plan *, const float* query, const void* keys,
+    const void* values, const uint32_t* mask, float* output, float* partials,
+    const uint32_t* position, void* workspace, size_t workspace_bytes, void* stream_handle);
+/* Exact singleton split merge, sigmoid and Q8_1 pack. A compact plan is
+ * optional. packed_output borrows the ordinary 6144-column Q8_1 slot. */
+bool lie_hip_qwen_attention_q8_merge(const lie_qwen_attention_plan *,
+    const lie_qwen_attention_compact_decode_plan *, const float* query, const void* keys,
+    const void* values, const uint32_t* mask, uint32_t mask_words, const float* gate,
+    void* packed_output, float* partials, const uint32_t* position,
+    void* workspace, size_t workspace_bytes, void* stream_handle);
+/* Linkable in all HIP builds. Returns false when the qualified gfx1151
+ * variant is absent or the borrowed buffers and plan do not agree. */
+bool lie_hip_qwen_attention_head_pair(const lie_qwen_attention_plan* plan,
+               const float* q, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* out,
+               const uint32_t* start_pos, void* stream);
+/* Same borrowed spans and stream contract with three heads per workgroup. */
+bool lie_hip_qwen_attention_head_triple(const lie_qwen_attention_plan* plan,
+               const float* q, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* out,
+               const uint32_t* start_pos, void* stream);
+/* Enqueues mask packing and sparse attention on the same stream. The
+ * workspace is borrowed until both stages retire. */
+bool lie_hip_qwen_attention_head_pair_compact(const lie_qwen_attention_plan* plan,
+               const float* query, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* output,
+               const uint32_t* position, void* workspace, size_t workspace_bytes, void* stream);
+bool lie_hip_qwen_attention_head_triple_compact(const lie_qwen_attention_plan* plan,
+               const float* query, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* output,
+               const uint32_t* position, void* workspace, size_t workspace_bytes, void* stream);
+bool lie_hip_qwen_attention_head_quad_compact(const lie_qwen_attention_plan* plan,
+               const float* query, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* output,
+               const uint32_t* position, void* workspace, size_t workspace_bytes, void* stream);
+/* Same four-head binding with probabilities broadcast from their producing lane. */
+bool lie_hip_qwen_attention_head_quad_readlane(const lie_qwen_attention_plan* plan,
+               const float* query, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* output,
+               const uint32_t* position, void* workspace, size_t workspace_bytes, void* stream);
+/* Same four-head binding with one lane finalizing each head's softmax reduction. */
+bool lie_hip_qwen_attention_head_quad_finalize(const lie_qwen_attention_plan* plan,
+               const float* query, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* output,
+               const uint32_t* position, void* workspace, size_t workspace_bytes, void* stream);
+bool lie_hip_qwen_attention_head_six_compact(const lie_qwen_attention_plan* plan,
+               const float* query, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* output,
+               const uint32_t* position, void* workspace, size_t workspace_bytes, void* stream);
+bool lie_hip_qwen_attention_head_six_finalize(const lie_qwen_attention_plan* plan,
+               const float* query, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* output,
+               const uint32_t* position, void* workspace, size_t workspace_bytes, void* stream);
+/* Qualified six-head route with wave-local keys in compact tiles. */
+bool lie_hip_qwen_attention_head_six_finalize_wave_keys(const lie_qwen_attention_plan* plan,
+               const float* query, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* output,
+               const uint32_t* position, void* workspace, size_t workspace_bytes, void* stream);
 bool lie_hip_qwen_attention_wmma(const float* q, const float* gate,
                          const void* k_cache_buffer, const void* v_cache_buffer,
                          const uint32_t* mask, uint32_t mask_words,

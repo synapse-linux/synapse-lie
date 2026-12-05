@@ -16,14 +16,15 @@ def _require(condition, message):
         raise ValueError(message)
 
 
-def summarize(runs, depths):
+def summarize(runs, depths, *, include_warmups=True):
     """Retain every declared point/order; rates are tokens / summed phase ns."""
     _require(type(depths) is list and depths and all(type(n) is int for n in depths),
              'Invalid physical frontiers')
     _require(depths == list(range(2048, depths[-1] + 1, 2048)) and depths[-1] <= 262144,
              'Frontiers must be the complete declared PP2048 curve')
-    _require(type(runs) is list and len(runs) == 6 and
-             [run['case'] for run in runs] == list(CASES), 'Incomplete ordered runs')
+    cases = CASES if include_warmups else CASES[2:]
+    _require(type(runs) is list and [run['case'] for run in runs] == list(cases),
+             'Incomplete ordered runs')
     for run in runs:
         candidate = run['case'].startswith('candidate')
         warmup = run['case'].endswith('warmup')
@@ -39,7 +40,7 @@ def summarize(runs, depths):
             for _, key, _ in PHASES:
                 _require(type(point[key]) is int and point[key] > 0,
                          'Phase duration must be a positive integer ns value')
-    measured = runs[2:]
+    measured = runs[2:] if include_warmups else runs
     by_case = {run['case']: run for run in measured}
     aggregate, orders = {}, {}
     for phase, key, tokens in PHASES:

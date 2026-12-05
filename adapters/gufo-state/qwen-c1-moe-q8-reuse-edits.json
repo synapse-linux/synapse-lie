@@ -1,0 +1,109 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Share one native Q8_1 activation between the gated shared and routed experts in ordinary gfx1151 AR C1",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "#include \"src/models/qwen38_flash_next/config.hpp\"",
+      "new": "#include \"src/models/qwen38_flash_next/config.hpp\"\n#define LIE_GUFO_MOE_Q8_REUSE_C1 1",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/hip_qwen_small.h\"",
+      "new": "#include \"lie/hip_qwen_small.h\"\n#include \"lie/hip_qwen_moe_vector.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    std::uint32_t* expert_counts;",
+      "new": "    std::uint32_t* expert_counts;\n    void* moe_q8_row{nullptr};",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  [[nodiscard]] const Config& config() const noexcept {",
+      "new": "  [[nodiscard]] bool LieMoeQ8ReuseActive() const noexcept {\n    return s_.moe_q8_row != nullptr;\n  }\n  [[nodiscard]] const Config& config() const noexcept {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  s.expert_counts = Alloc<std::uint32_t>(a, c.num_experts, error_msg);",
+      "new": "  s.expert_counts = Alloc<std::uint32_t>(a, c.num_experts, error_msg);\n  if (options.lie_c1_f16_stack && c.hidden_size == 2560 && c.expert_ff == 640 &&\n      c.num_experts == 512 && c.num_experts_used == 10) {\n    s.moe_q8_row = Alloc<std::uint8_t>(a, qfn_mmq_q8_1_bytes(1, 2560), error_msg);\n    if (!s.moe_q8_row) return false;\n  }",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool Quantize(const float* x, std::uint32_t n_tokens, std::uint32_t k,\n                Q8Input* q, std::string* error_msg) const;",
+      "new": "  bool Quantize(const float* x, std::uint32_t n_tokens, std::uint32_t k,\n                Q8Input* q, std::string* error_msg, void* retained_slot = nullptr) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Executor::Quantize(const float* x, std::uint32_t n_tokens, std::uint32_t k,\n                        Q8Input* q, std::string* error_msg) const {",
+      "new": "bool Executor::Quantize(const float* x, std::uint32_t n_tokens, std::uint32_t k,\n                        Q8Input* q, std::string* error_msg, void* retained_slot) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  void* slot = s_.x_q8[lie_qwen_stage_next_q8_slot(&stage_cache_)];",
+      "new": "  void* slot = s_.x_q8[lie_qwen_stage_next_q8_slot(&stage_cache_)];\n  if (retained_slot) slot = retained_slot;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                  bool q4_register_swiglu = false) const;",
+      "new": "                  bool q4_register_swiglu = false, Q8Input* reuse = nullptr) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                          bool q4_register_swiglu) const {\n  // Decode and verification use the same fused projections and activation.",
+      "new": "                          bool q4_register_swiglu, Q8Input* reuse) const {\n  // Decode and verification use the same fused projections and activation.",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    Q8Input xq;\n    if (!Quantize(x, n_tokens, up.cols, &xq, error_msg)) {\n      return false;\n    }\n    if (qfn_mmq_q8_0_dense_vec_preq(up.data, gate.data, xq.data, out,",
+      "new": "    Q8Input local;\n    Q8Input* const xq = reuse ? reuse : &local;\n    if (!Quantize(x, n_tokens, up.cols, xq, error_msg, reuse ? s_.moe_q8_row : nullptr)) {\n      return false;\n    }\n    if (qfn_mmq_q8_0_dense_vec_preq(up.data, gate.data, xq->data, out,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool direct_last_route = compact_q4_final && !out &&\n      DirectQ4LastRoute(l, n_tokens, iq2_scope);\n  const std::uint32_t used = c.num_experts_used;",
+      "new": "  const bool direct_last_route = compact_q4_final && !out &&\n      DirectQ4LastRoute(l, n_tokens, iq2_scope);\n  const std::uint32_t used = c.num_experts_used;\n  Q8Input shared_input{};\n  const auto shared_shape = [](const DeviceTensor& w) {\n    return w.type == GgmlType::kQ8_0 && w.cols == 2560 && w.rows == 640;\n  };\n  const auto routed_shape = [](const DeviceTensor& w) {\n    return w.cols == 2560 && w.rows == 640 && w.experts == 512 &&\n        (w.type == GgmlType::kIQ2_XXS || w.type == GgmlType::kQ4_K);\n  };\n  const bool reuse_shared_input = s_.moe_q8_row && ordinary_decode && !prefill_phase &&\n      !terminal && !direct_last_route && !last_only && expert_stop == RoutedExpertStop::kComplete &&\n      n_tokens == 1 && shared_shape(l.shexp_up) && shared_shape(l.shexp_gate) &&\n      l.ffn_gate_exps.type == l.ffn_up_exps.type &&\n      routed_shape(l.ffn_gate_exps) && routed_shape(l.ffn_up_exps);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!GatedDense(l.shexp_up, l.shexp_gate, x, s_.shexp_up, n_tokens,\n                  &l.shexp_down, error_msg,\n                  Q4PrefillEpilogues(l, iq2_scope))) {",
+      "new": "  if (!GatedDense(l.shexp_up, l.shexp_gate, x, s_.shexp_up, n_tokens,\n                  &l.shexp_down, error_msg, Q4PrefillEpilogues(l, iq2_scope),\n                  reuse_shared_input ? &shared_input : nullptr)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  return MoeExperts(l, x, out, n_tokens, error_msg,\n                    iq2_scope, compact_q4_final, expert_stop);\n}",
+      "new": "  // Both consumers run on stream_. Shared-down uses separate scratch, and\n  // the next layer cannot overwrite this row before routed gate/up reads it.\n  return MoeExperts(l, x, out, n_tokens, error_msg, iq2_scope, compact_q4_final,\n                    expert_stop, shared_input.data ? &shared_input : nullptr);\n}",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                  RoutedExpertStop expert_stop = RoutedExpertStop::kComplete) const;\n  bool MoeBatch",
+      "new": "                  RoutedExpertStop expert_stop = RoutedExpertStop::kComplete,\n                  const Q8Input* shared_input = nullptr) const;\n  bool MoeBatch",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                          bool compact_q4_final, RoutedExpertStop expert_stop) const {\n#if !LIE_QWEN_COMPACT_FINAL_GFX1151",
+      "new": "                          bool compact_q4_final, RoutedExpertStop expert_stop,\n                          const Q8Input* shared_input) const {\n#if !LIE_QWEN_COMPACT_FINAL_GFX1151",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, x, s_.ids, s_.gate_e,\n                      n_tokens, used, error_msg)) {\n      return false;\n    }\n    if (expert_stop == RoutedExpertStop::kBeforeDown) return true;",
+      "new": "    if (!GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, x, s_.ids, s_.gate_e,\n                      n_tokens, used, error_msg, shared_input)) {\n      return false;\n    }\n    if (shared_input) {\n      const auto& up = l.shexp_up;\n      lie_gufo::observe_dense(up.lie_matrix_plan, static_cast<std::uint32_t>(up.type),\n          up.cols, up.rows, n_tokens, false, model_->max_half_cols(), LIE_QWEN_DENSE_Q8_MOE_REUSE);\n    }\n    if (expert_stop == RoutedExpertStop::kBeforeDown) return true;",
+      "count": 1
+    }
+  ]
+}

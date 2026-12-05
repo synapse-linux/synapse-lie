@@ -463,6 +463,23 @@ session/KV/reactive ABIs remain unchanged. R552 qualifies host behavior only;
 R553/R555 extend actual model/root/caller qualification. Normal performance
 admission and real-device fault/retry qualification remain open.
 
+## Private packed indexer query chunk — December 4, 2026
+
+`lie_qwen_indexer_packed_chunk_workspace` validates a full 2,048-query
+binding with one borrowed 512-query score window. The full query and mask
+spans participate in the disjointness check. The device position and the
+pooled key prefix must already be published on the launch stream. The HIP
+entry prepares that prefix once, then consumes it in four ordered slices.
+Only the prepared key view is reused across slices. Query bounds, exact
+refinement scratch and scores are sequentially overwritten. The caller
+must keep the full binding and workspace live until stream completion.
+
+The diagnostic is available when the packed F16 provider is built, and
+the existing ordinary-prefill and frontier selectors still apply. The
+selector can continue on the usual per-slice path before submission.
+After selecting the chunk path, an enqueue failure terminates the
+operation so partially published masks cannot be used.
+
 ## Private shared indexer model comparison — October 28, 2026
 
 R517 adds a C17 reuse planner over the unchanged borrowed-span binding. It
@@ -4020,6 +4037,34 @@ bench/HTTP witness qualifies the40-entry ordinary-Dense catalog with identical
 selection and reached route masks. This is partial graph coverage;
 fused/routed/recurrent/attention routes remain the0b.1 integration gate.
 
+For the opt-in gfx1151 greedy vocabulary, the `output` decode entry
+uses policy ID 15 and permits observed route bit 14 for exact greedy
+selection. The existing planar route bit 8 remains valid for full logits.
+The prefill entry keeps its existing policy. A host enqueue witness includes
+graph capture. Device traces are required to quantify replay.
+The progressive preview selected by `LIE_DIAG_Q8_SESSION_PROGRESSIVE=1`
+uses the same route and mailbox. It allocates one pair of F32
+values per vocabulary row for bound tightening. Workspace sizing
+and dispatch use the same process-level selection. The final score
+still uses the original Q8_0 weights.
+
+For the opt-in gfx1151 F16 router fusion, the `router.stack` decode entry
+uses policy ID 16 and permits route bit 15. The F16 numerical view has
+K2560 and M513. The semantic prefill entry retains its original F16
+policy. The fused enqueue in `lie/hip_qwen_token_ops.h` writes the
+complete logit row with the shared gate in slot 512 and returns ten
+expert IDs and their weights. The executor owns one zero-initialized
+publication counter for calls ordered on its stream, including graph
+replay. A successful host enqueue contributes to the observation mask.
+
+
+For the opt-in gfx1151 MoE Q8_1 reuse, the `shared.up` decode entry
+uses policy ID 17 and permits route bit 16. The executor owns the device
+row. The shared gated projection prepares the row and hands a typed
+borrow to the routed gated projection in the same forward. Shared down
+uses its own scratch and stream ordering keeps the borrow valid through
+the routed consumer. Native fallback remains legal.
+
 `lie/hip_qwen_small.h` exposes only borrowed weight/input/output device pointers,
 canonical GGUF type IDs and an opaque borrowed HIP stream. Supported storage is
 F32/F16/BF16; false refuses an invalid host binding before enqueue. True means
@@ -4175,6 +4220,136 @@ refuses it before any matrix launch. No data representation, mask/rank ordering,
 softmax/reduction, split assignment or precision policy changes in this transfer.
 Source/host/compiler/link checks pass; final E GPU/model acceptance is pending.
 
+The opt-in `lie/qwen_indexer_packed.h` adds a gfx1151 binding for
+full PP2048 chunks with a physical end position from 196,608 to
+262,144. The input and output contracts remain F32 queries, original
+F16 keys and native ranked masks. The binding validates the appended
+score workspace, including 32-byte alignment, before enqueue. It
+leaves the workspace result untouched on rejection. A submitted
+operation keeps the borrowed score and mask spans live until stream
+completion.
+
+For the optional gfx1151 C1 ordered-mask composition, the shared executor
+binds a one-row partition plan and compact split plan for the same position
+and score allocation. The binder validates mask pitch and space for 512
+ordered block IDs and one count before the live rank arrays. On the common
+stream, the merge publishes the original bitmap and writes the list in the
+retired score row. The split kernel reads that list before the next layer
+can reuse the scratch. Graph key bit 48 identifies the composed route.
+
+The compact two-head decode selector uses the Antirez variant, physical
+position and session capacity. Both Antirez variants select paired
+heads at positions 65,536–65,663 with capacity 67,584. Only Q2 selects
+paired heads at positions 262,144–262,271 with capacity 262,273.
+The planner still requires the ordinary one-row sparse geometry.
+Graph key bit 52 distinguishes paired and single-head compact
+captures. Their partial format and merge are the same.
+
+The ordinary prefill expert selectors qualify aligned PP2048 chunks
+whose end is at most 131,072. Q2 uses deferred residual retirement
+and Q4 uses the expert-major gate/up map. Both retain native fallback
+when the geometry, capacity or ordinary prefill checks refuse the
+route. The Q4 diagnostic can request the earlier 8K control or the
+256K test range independently of the ordinary limit.
+
+The optional gfx1151 C1 Q8 merge uses the same eight F32 partials
+and admits a one-row Q8_0 output projection of shape K6144/M2560.
+The ordinary adapter selects the route through the C17 planner and
+sets trunk graph key bit 49 in both the PLE prefix and suffix. The
+HIP entry borrows the stream and ordinary Q8_1 packing slot. The
+selected split reader produces the same partials, then the merged
+and gated row is rounded to F32 inside the packer. The existing
+projection immediately consumes the packed row on the same stream.
+The C17 default uses the 128-token suffixes starting at 2K, 6K
+and 8K on Q2 and at 2K, 4K, 6K and 8K on Q4 with the ordinary
+split reader. The compact reader is qualified at the Q2 8K suffix.
+The opt-in comparison switch can override that bounded policy.
+Prefill, MTP, steering, vision and observed activations use
+their established paths.
+
+The diagnostic gfx1151 shared-expert pack admits an ordinary Antirez
+AR C1 row with Q8_0 gate and up of K2560/M640 and Q8_0 down of
+K640/M2560. It uses trunk graph key bit 50 for both capture bodies.
+The stream orders the original input quantizer, the fused gate and
+up producer, the borrowed second Q8_1 slot, and the original down
+projection. The packer writes padded 1024-column Q8_1 exactly.
+The default selects ordinary split sessions at the 128-token
+suffixes starting at 2K, 4K, 6K and 8K. The separate diagnostic
+profile that shares the input with the routed experts uses its
+own binding.
+
+The gfx1151 routed-expert pack covers a raw 512-expert
+Q4_K gate/up triplet with MXFP4 down in ordinary AR C1. It borrows
+two distinct stream-ordered Q8_1 slots. The second slot must hold
+ten padded 1024-column rows (11,520 bytes). The raw MXFP4 vector
+consumes those rows before the original expert epilogue. Graph
+key bit 51 distinguishes the gated route. The C17 default selects
+the 128-token suffixes starting at 2K, 6K and 8K with ordinary splits.
+The diagnostic selector can override that position gate. The
+separate Plane128 representation, other formats and execution
+phases retain their existing dispatch.
+
+The internal `LIE_DIAG_QWEN_C1_EXPERT_INPUT_SHARE=1` comparison
+reuses the exact shared gate/up Q8_1 activation for native IQ2,
+native Q4_K or fused Q4_K routed gate/up. The ordinary shared
+gate pack must already be selected. Shared down enqueues its
+read of the alternate slot before a fused routed producer can
+reuse that slot. The activation and alternate are borrowed by
+one forward on the same stream. The diagnostic is fixed for the
+process, and the shared-gate graph key still identifies its route.
+
+The Q2 deferred-residual path borrows the ordinary prefill
+F32 residual producer and resumes in the half-expert retirement
+kernel. The C17 continuation validates the read-only prior attention
+row and four prior weights per token against all existing scratch
+spans. The ordinary F32 injection input and output may occupy the
+same span. The adapter checks the PP2048 shape and adjacent F16
+projection before handing off the deferred residual. PLE and the
+final layer retain the established path. Once published, a failed
+retirement aborts the forward before any scratch can be reused.
+The source default covers the four aligned PP2048 chunks ending
+from 2K through 8K. A diagnostic override can exercise the wider
+context bound independently.
+
+
+### Qualified F32 head-group prefill on gfx1151
+
+`lie_qwen_attention_head_pair_prefill_plan` selects a grid of 12
+by 2,048 workgroups with 256 lanes for a complete ordinary AR C1
+prompt chunk. The qualified frontiers are successive multiples of
+2,048 through 65,536 physical tokens on the original Antirez Q2/Q4
+tensor layouts. Sparse chunks require enough mask words for their
+physical frontier, up to 512 words. The host checks mask pitch,
+context and scratch extents before the launcher borrows Q, K, V,
+mask, output and the stream position. The next full chunk ends at
+67,584 physical tokens and uses scalar attention.
+Each workgroup uses the same K/V and mask traversal for two query
+heads. F32 probabilities and partial outputs remain independent.
+
+`lie_qwen_attention_f32_prefill_plan` accepts the same request and
+selects eight workgroups per query, each processing three heads, for
+the four full chunks ending at or below 8,192 physical tokens.
+`lie_hip_qwen_attention_head_triple` uses that plan with the same
+borrowed pointers and stream lifetime. The ordinary gfx1151 provider
+selects this route by default. `LIE_DIAG_F32_HEAD_TRIPLE=0` restores
+the two-head geometry for comparison.
+
+`lie_hip_qwen_attention_head_pair` consumes the resolved plan on the
+existing stream. The prefill observer records the scalar dense or
+sparse class and the GPU trace identifies the paired kernel. The
+ordinary provider recipe and compiled source hashes are in the build
+receipt. The F32 head-pair recipe has a distinct SSD numerical identity.
+
+`lie_qwen_attention_head_pair_compact_workspace` qualifies a sparse
+full chunk with a starting position from 32,768 through 63,488. It
+requires space for 512 block IDs and one count per query row. The
+executor borrows 4,202,496 bytes of indexer score scratch after the
+last mask selector enqueue. `lie_hip_qwen_attention_head_pair_compact`
+enqueues the compactor and attention consumer on the same stream.
+The following layer may reuse that scratch after the consumer.
+The original bitmap supplies the causal tail and handles overflow.
+The packed IDs never enter session snapshots. The same recipe
+fingerprint covers the compact variant and its fallback.
 
 ## Recurrent extraction candidate contract — October 16, 2026
 

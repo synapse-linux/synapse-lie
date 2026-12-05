@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "gfx1151 guarded Qwen AR and greedy MTP decode on validated original Q2 and Q4 expert layouts. Preserve serial HC reduction, Q2_K down and narrow Q4 MoE, plus C17-owned Q4 seed. Retain the diagnostic controls. Use canonical 2048-token numerical tiles within larger admitted Q2 text prefills.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "class Executor;\n// ArgmaxCandidate",
+      "new": "enum class MtpBatchTarget { kNone, kQ2, kQ4 };\n\nclass MtpBatchTargetScope {\npublic:\n  explicit MtpBatchTargetScope(MtpBatchTarget target) noexcept\n      : previous_(current_) { current_ = target; }\n  ~MtpBatchTargetScope() { current_ = previous_; }\n  MtpBatchTargetScope(const MtpBatchTargetScope&) = delete;\n  MtpBatchTargetScope& operator=(const MtpBatchTargetScope&) = delete;\n  [[nodiscard]] static MtpBatchTarget Current() noexcept { return current_; }\n\nprivate:\n  static inline thread_local MtpBatchTarget current_ = MtpBatchTarget::kNone;\n  const MtpBatchTarget previous_;\n};\n\nclass Executor;\n// ArgmaxCandidate",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  [[nodiscard]] bool ForwardBatch(std::span<const BatchItem> items,",
+      "new": "  [[nodiscard]] MtpBatchTarget SelectMtpBatchTarget() const noexcept;\n  [[nodiscard]] bool ForwardBatch(std::span<const BatchItem> items,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool HcMixBatch(const DeviceMixer& m, const float* res, bool normed,\n                  float* mixed, float* inject, std::uint32_t rows,\n                  std::string* error) const;",
+      "new": "  bool HcMixBatch(const DeviceMixer& m, const float* res, bool normed,\n                  float* mixed, float* inject, std::uint32_t rows,\n                  std::string* error, bool target_forward = false) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "#include \"lie/qwen_hc.h\"",
+      "new": "#include \"lie/qwen_hc.h\"\n#include \"lie/hip_qwen_hc_pair.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "bool Executor::HcMixBatch(const DeviceMixer& m, const float* res, bool normed,\n                          float* mixed, float* inject, std::uint32_t rows,\n                          std::string* error) const {",
+      "new": "MtpBatchTarget Executor::SelectMtpBatchTarget() const noexcept {\n  using core::GgmlType;\n  const auto& c = config();\n  const auto& layers = model_->layers();\n  if (layers.size() != 48 || c.hidden_size != 2560 || c.hc_count != 4 ||\n      c.hc_low_rank != 320 || c.expert_ff != 640 || c.num_experts != 512 ||\n      c.num_experts_used != 10)\n    return MtpBatchTarget::kNone;\n  const auto mixer = [](const DeviceMixer& m) {\n    return m.down.type == GgmlType::kF16 && m.down.rows == 320 &&\n        m.down.cols == 10240 && m.up.type == GgmlType::kF16 &&\n        m.up.rows == 10240 && m.up.cols == 320;\n  };\n  if (!mixer(model_->hc_head()) ||\n      !std::ranges::all_of(layers, [&](const auto& layer) {\n        return mixer(layer.hc_attn) && mixer(layer.hc_ffn);\n      }))\n    return MtpBatchTarget::kNone;\n  const auto matches = [&](GgmlType gate, GgmlType down, unsigned down_cols) {\n    return std::ranges::all_of(layers, [&](const auto& layer) {\n      const auto routed_gate = [&](const DeviceTensor& w) {\n        return w.type == gate && w.cols == c.hidden_size &&\n            w.rows == c.expert_ff && w.experts == c.num_experts;\n      };\n      return routed_gate(layer.ffn_gate_exps) && routed_gate(layer.ffn_up_exps) &&\n          layer.ffn_down_exps.type == down && layer.ffn_down_exps.cols == down_cols &&\n          layer.ffn_down_exps.rows == c.hidden_size &&\n          layer.ffn_down_exps.experts == c.num_experts;\n    });\n  };\n  if (matches(GgmlType::kIQ2_XXS, GgmlType::kQ2_K, 768))\n    return MtpBatchTarget::kQ2;\n  if (matches(GgmlType::kQ4_K, GgmlType::kMXFP4, 640))\n    return MtpBatchTarget::kQ4;\n  return MtpBatchTarget::kNone;\n}\n\nbool Executor::HcMixBatch(const DeviceMixer& m, const float* res, bool normed,\n                          float* mixed, float* inject, std::uint32_t rows,\n                          std::string* error, bool target_forward) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "  if (!DenseBatch(m.down, s_.xn, s_.lo, rows, error))\n    return false;",
+      "new": "  const auto route = MtpBatchTargetScope::Current();\n  const bool pair_down = (route == MtpBatchTarget::kQ2 ||\n      (route == MtpBatchTarget::kQ4 && target_forward)) &&\n      m.down.type == core::GgmlType::kF16 && m.down.cols == 10240 &&\n      m.down.rows == 320;\n  if (pair_down) {\n    for (std::uint32_t first = 0; first < rows; first += kDecodeRows) {\n      const auto count = std::min(kDecodeRows, rows - first);\n      const auto* input = s_.xn + std::size_t{first} * m.down.cols;\n      auto* output = s_.lo + std::size_t{first} * m.down.rows;\n      if (count == 1) {\n        if (!Dense(m.down, input, output, 1, error)) return false;\n      } else if (!lie_hip_qwen_hc_pair_down(m.down.data, input, output,\n                                            count, stream_)) {\n        return Fail(error, \"paired target HC projection was refused\");\n      }\n      if (!Check(hipGetLastError(), error)) return false;\n    }\n  } else if (!DenseBatch(m.down, s_.xn, s_.lo, rows, error)) {\n    return false;\n  }",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "  if (rows <= kDecodeRows)\n    return Moe(l, x, out, rows, error);\n  const auto& c = config();\n  const Scratch base = s_;\n  if (!DenseBatch(l.router,",
+      "new": "  const auto route = MtpBatchTargetScope::Current();\n  const bool narrow_q4 = route == MtpBatchTarget::kQ4 &&\n      rows > 1 && rows <= kDecodeRows &&\n      l.ffn_gate_exps.type == core::GgmlType::kQ4_K &&\n      l.ffn_up_exps.type == core::GgmlType::kQ4_K &&\n      l.ffn_down_exps.type == core::GgmlType::kMXFP4;\n  const bool wide_q2 = route == MtpBatchTarget::kQ2 && rows > kDecodeRows &&\n      l.ffn_gate_exps.type == core::GgmlType::kIQ2_XXS &&\n      l.ffn_up_exps.type == core::GgmlType::kIQ2_XXS &&\n      l.ffn_down_exps.type == core::GgmlType::kQ2_K &&\n      l.ffn_down_exps.cols == 768;\n  const auto& c = config();\n  const Scratch base = s_;\n  if (narrow_q4 || wide_q2) {\n    const auto group = narrow_q4 ? 1U : kDecodeRows;\n    for (std::uint32_t first = 0; first < rows; first += group) {\n      const auto offset = std::size_t{first} * c.hidden_size;\n      UseScratch(RowScratch(base, first));\n      const bool ok = Moe(l, x + offset, out + offset,\n                          std::min(group, rows - first), error);\n      UseScratch(base);\n      if (!ok) return false;\n    }\n    return true;\n  }\n  if (rows <= kDecodeRows)\n    return Moe(l, x, out, rows, error);\n  if (!DenseBatch(l.router,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "HcMixBatch(l.hc_attn, base.res, normed, base.mixed, base.inject,\n                      rows, error)",
+      "new": "HcMixBatch(l.hc_attn, base.res, normed, base.mixed, base.inject,\n                      rows, error, true)",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "HcMixBatch(l.hc_ffn, base.res, true, base.mixed, base.inject, rows,\n                      error)",
+      "new": "HcMixBatch(l.hc_ffn, base.res, true, base.mixed, base.inject, rows,\n                      error, true)",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "HcMixBatch(model_->hc_head(), base.res, false, base.mixed, nullptr,\n                      rows, error)",
+      "new": "HcMixBatch(model_->hc_head(), base.res, false, base.mixed, nullptr,\n                      rows, error, true)",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (dispatch.generic_q2_down) {\n      RoutedCompact",
+      "new": "    const bool preserve_q2_down =\n        MtpBatchTargetScope::Current() == MtpBatchTarget::kQ2 &&\n        !prefill_phase && n_tokens > 1 && n_tokens <= 8 && used == 10 &&\n        l.ffn_down_exps.type == GgmlType::kQ2_K && l.ffn_down_exps.rows == 2560 &&\n        l.ffn_down_exps.cols == 768 && l.ffn_down_exps.experts == 512 &&\n        c.expert_ff == 640 && c.hidden_size == 2560;\n    if (preserve_q2_down) {\n      for (std::uint32_t row = 0; row < n_tokens; ++row) {\n        const auto first = std::size_t{row} * used;\n        if (!Experts(l.ffn_down_exps, s_.gate_e + first * c.expert_ff,\n                     s_.ids + first, s_.down_e + first * c.hidden_size,\n                     used, 1, 1, error_msg))\n          return false;\n      }\n    } else if (dispatch.generic_q2_down) {\n      RoutedCompact",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  static const bool try_multi_speculative = [] {\n    const char* value = std::getenv(\"LIE_DIAG_QWEN_MTP_BATCH\");\n    return value && std::strcmp(value, \"1\") == 0;\n  }();",
+      "new": "  static const bool try_target = [] {\n    const char* value = std::getenv(\"LIE_DIAG_QWEN_MTP_BATCH\");\n    return value && std::strcmp(value, \"target\") == 0;\n  }();\n  static const bool try_multi_speculative = [] {\n    const char* value = std::getenv(\"LIE_DIAG_QWEN_MTP_BATCH\");\n    return try_target || (value && std::strcmp(value, \"1\") == 0);\n  }();",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (requests.size() == 1 || (has_mtp && !vector_mtp)) {\n    bool all_completed = true;",
+      "new": "  const char* ar_mode = has_mtp ? nullptr : std::getenv(\"LIE_DIAG_QWEN_AR_BATCH\");\n  const bool ar_target = ar_mode && std::strcmp(ar_mode, \"target\") == 0;\n  const bool ar_serial = ar_mode && std::strcmp(ar_mode, \"serial\") == 0;\n  const auto target = (vector_mtp && try_target) || ar_target ?\n      requests.front().session->model_->executor_->SelectMtpBatchTarget() :\n      rocm::MtpBatchTarget::kNone;\n  const bool seed_serial = has_mtp && target == rocm::MtpBatchTarget::kQ4 &&\n      std::ranges::any_of(requests, [](const auto& request) {\n        return !lie_qwen_mtp_length_batch_seeded(&request.session->draft_length_);\n      });\n  if (trace_batch && seed_serial)\n    std::fprintf(stderr, \"LIE_DIAG_QWEN_BATCH_RUNTIME_SEED users=%zu\\n\",\n                 requests.size());\n  if (requests.size() == 1 || (has_mtp && !vector_mtp) || seed_serial || ar_serial) {\n    bool all_completed = true;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  std::optional<std::uint32_t> batch_drafts;\n  if (vector_mtp) batch_drafts = 1;",
+      "new": "  const rocm::MtpBatchTargetScope target_scope(target);\n  std::optional<std::uint32_t> batch_drafts;\n  if (vector_mtp) batch_drafts = 1;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (vector_mtp) {\n    for (std::size_t i = 0; i < requests.size(); ++i) {\n      const auto& request = requests[i];\n      auto& owner = *request.session;\n      auto& work = pending[i];",
+      "new": "  if (vector_mtp && target == rocm::MtpBatchTarget::kNone) {\n    for (std::size_t i = 0; i < requests.size(); ++i) {\n      const auto& request = requests[i];\n      auto& owner = *request.session;\n      auto& work = pending[i];",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "                                        error_msg)) return false;\n  if (!vector_mtp && batch_drafts && items.size() == requests.size() &&",
+      "new": "                                        error_msg)) return false;\n  if (trace_batch && target != rocm::MtpBatchTarget::kNone && !items.empty())\n    std::fprintf(stderr, \"LIE_QWEN_%s_BATCH_WITNESS sessions=%zu target_rows=%u\\n\",\n                 has_mtp ? \"MTP\" : \"AR\", items.size(), total_rows);\n  if (!vector_mtp && batch_drafts && items.size() == requests.size() &&",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  static const bool try_target = [] {\n    const char* value = std::getenv(\"LIE_DIAG_QWEN_MTP_BATCH\");\n    return value && std::strcmp(value, \"target\") == 0;\n  }();\n  static const bool try_multi_speculative = [] {\n    const char* value = std::getenv(\"LIE_DIAG_QWEN_MTP_BATCH\");\n    return try_target || (value && std::strcmp(value, \"1\") == 0);\n  }();\n  const bool has_mtp = std::ranges::any_of(requests, [](const auto& request) {\n    return request.session->MtpEnabled();\n  });\n  const bool vector_mtp = try_multi_speculative && requests.size() >= 2 &&\n      has_mtp && std::ranges::all_of(requests, [](const auto& request) {\n        return request.session->MtpEnabled() &&\n               request.sampler->config().can_use_verification_argmax() &&\n               !request.session->lie_host_.prompt_lookup &&\n               !request.session->session_->LieSteeringActive() &&\n               request.session->session_->VisionLayout().PrefixLength() == 0;\n      });\n  const char* ar_mode = has_mtp ? nullptr : std::getenv(\"LIE_DIAG_QWEN_AR_BATCH\");\n  const bool ar_target = ar_mode && std::strcmp(ar_mode, \"target\") == 0;\n  const bool ar_serial = ar_mode && std::strcmp(ar_mode, \"serial\") == 0;\n  const auto target = (vector_mtp && try_target) || ar_target ?\n      requests.front().session->model_->executor_->SelectMtpBatchTarget() :\n      rocm::MtpBatchTarget::kNone;\n",
+      "new": "  static const char* const mtp_mode = std::getenv(\"LIE_DIAG_QWEN_MTP_BATCH\");\n  static const char* const ar_mode = std::getenv(\"LIE_DIAG_QWEN_AR_BATCH\");\n  static const bool trace_default = [] {\n    const char* value = std::getenv(\"LIE_DIAG_QWEN_BATCH_WITNESS\");\n    return value && std::strcmp(value, \"1\") == 0;\n  }();\n  const bool has_mtp = std::ranges::any_of(requests, [](const auto& request) {\n    return request.session->MtpEnabled();\n  });\n  const bool explicit_target = has_mtp\n      ? mtp_mode && std::strcmp(mtp_mode, \"target\") == 0\n      : ar_mode && std::strcmp(ar_mode, \"target\") == 0;\n  const bool auto_target = has_mtp ? !mtp_mode : !ar_mode;\n  const bool predictor_only = has_mtp && mtp_mode && std::strcmp(mtp_mode, \"1\") == 0;\n  const bool trace_batch = trace_default || explicit_target || predictor_only;\n  const bool ar_serial = !has_mtp && ar_mode && std::strcmp(ar_mode, \"serial\") == 0;\n  const auto supports_text_batch = [](const auto& request) {\n    const auto& session = *request.session;\n    return !session.lie_host_.prompt_lookup && !session.session_->LieSteeringActive() &&\n           session.session_->VisionLayout().PrefixLength() == 0;\n  };\n  auto target = rocm::MtpBatchTarget::kNone;\n  if (requests.size() >= 2 &&\n      (explicit_target ||\n       (auto_target && std::ranges::all_of(requests, supports_text_batch)))) {\n    target = requests.front().session->model_->executor_->SelectMtpBatchTarget();\n  }\n  const bool vector_mtp = has_mtp && requests.size() >= 2 &&\n      (target != rocm::MtpBatchTarget::kNone || explicit_target || predictor_only) &&\n      std::ranges::all_of(requests, [&](const auto& request) {\n        return request.session->MtpEnabled() && supports_text_batch(request) &&\n               request.sampler->config().can_use_verification_argmax();\n      });\n  if (has_mtp && !vector_mtp) target = rocm::MtpBatchTarget::kNone;\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  } round{requests, pending, exec, error_msg, vector_mtp, {}};",
+      "new": "  } round{requests, pending, exec, error_msg, trace_batch && vector_mtp, {}};",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Session::Sync(std::span<const std::int32_t> prompt,\n                   std::string* error_msg) {\n  LieControl control{this,error_msg,{},{}};\n  const auto execution=control.Execution();lie_error error{};\n  const auto old_size=tokens_.size();\n  const auto status=lie_qwen_session_sync(&lie_host_,&execution,prompt.data(),prompt.size(),&error);\n  if(status==LIE_OK && tokens_.size()!=old_size)\n    lie_qwen_mtp_length_invalidate_ds4_draft(&draft_length_);\n  return control.Finish(status,error);\n}\n\n",
+      "new": "bool Session::Sync(std::span<const std::int32_t> prompt,\n                   std::string* error_msg) {\n  LieControl control{this,error_msg,{},{}};\n  auto execution=control.Execution();\n  constexpr std::size_t kQ2PrefillTile = 2048;\n  if (execution.chunk_tokens > kQ2PrefillTile &&\n      !lie_host_.prompt_lookup && !session_->LieSteeringActive() &&\n      session_->VisionLayout().PrefixLength() == 0 &&\n      model_->executor_->SelectMtpBatchTarget() == rocm::MtpBatchTarget::kQ2)\n    execution.chunk_tokens = kQ2PrefillTile;\n  lie_error error{};\n  const auto old_size=tokens_.size();\n  const auto status=lie_qwen_session_sync(&lie_host_,&execution,prompt.data(),prompt.size(),&error);\n  if(status==LIE_OK && tokens_.size()!=old_size)\n    lie_qwen_mtp_length_invalidate_ds4_draft(&draft_length_);\n  return control.Finish(status,error);\n}\n\n",
+      "count": 1
+    }
+  ]
+}

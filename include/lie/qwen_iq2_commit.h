@@ -49,6 +49,8 @@ bool lie_qwen_iq2_feature_wide_scope_allowed(const lie_qwen_iq2_prefill_scope *,
  * Shape, target and enablement still pass the independent producer selector.
  * NULL, non-ordinary phases, partial chunks and out-of-range frontiers refuse. */
 bool lie_qwen_iq2_feature_wide_normal_scope_allowed(const lie_qwen_iq2_prefill_scope *);
+/* Only the two measured complete early chunks may use the Q2 wave maximum. */
+bool lie_qwen_q2_pack_wave_max_allowed(const lie_qwen_iq2_prefill_scope *);
 /* Private context qualification preserves the admitted early envelope in both
  * arms, so saved early/native-late controls remain reproducible. This override
  * does not define the normal policy or establish performance admission. */

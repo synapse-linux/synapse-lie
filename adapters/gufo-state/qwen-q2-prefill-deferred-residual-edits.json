@@ -1,0 +1,91 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Resume the deferred attention residual through the original Antirez Q2 half-expert prefill path",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  void CombinePrepared(float* res, const float* gamma, std::uint32_t rows,",
+      "new": "  lie_qwen_hc_moe_next_binding HcMoeContinuation(float* res, const DeviceMixer& next,\n      std::uint32_t rows, void* norm_half) const;\n  void CombinePrepared(float* res, const float* gamma, std::uint32_t rows,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "          const std::size_t rows = n_tokens, dim = c.HcDim(), hidden = c.hidden_size;\n          const std::size_t used = c.num_experts_used, stride = c.num_experts + 1;\n          lie_qwen_hc_moe_next_binding b{n_tokens,c.hidden_size,c.hc_count,\n              c.num_experts_used,hc_state_.inject_parts,c.num_experts + 1,{}};\n          b.buffer[LIE_QWEN_HMN_RES] = {res, rows * dim * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_EXPERT] = {s_.down_e, rows * used * hidden * sizeof(__half)};\n          b.buffer[LIE_QWEN_HMN_WEIGHTS] = {s_.weights, rows * used * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_SHARED] = {s_.shexp_out, rows * hidden * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_GATE] = {s_.router + c.num_experts,\n              ((rows - 1) * stride + 1) * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_INJECT] = {s_.inject, rows * 12 * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_GAMMA] = {const_cast<float*>(gamma), dim * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_SCALES] = {scales, rows * 4 * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_HALF] = {norm_half, rows * dim * sizeof(__half)};\n          b.buffer[LIE_QWEN_HMN_NEXT_W] = {const_cast<float*>(next->inject.f32()),\n              4 * dim * sizeof(float)};\n          b.buffer[LIE_QWEN_HMN_NEXT] = b.buffer[LIE_QWEN_HMN_INJECT];\n",
+      "new": "          const auto b = HcMoeContinuation(res, *next, n_tokens, norm_half);\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "void Executor::CombinePrepared(float* res, const float* gamma,",
+      "new": "lie_qwen_hc_moe_next_binding Executor::HcMoeContinuation(float* res, const DeviceMixer& next,\n    std::uint32_t n_tokens, void* norm_half) const {\n  const Config& c = config();\n  const std::size_t rows = n_tokens, dim = c.HcDim(), hidden = c.hidden_size;\n  const std::size_t used = c.num_experts_used, stride = c.num_experts + 1;\n  lie_qwen_hc_moe_next_binding b{n_tokens,c.hidden_size,c.hc_count,\n      c.num_experts_used,hc_state_.inject_parts,c.num_experts + 1,{}};\n  b.buffer[LIE_QWEN_HMN_RES] = {res, rows * dim * sizeof(float)};\n  b.buffer[LIE_QWEN_HMN_EXPERT] = {s_.down_e, rows * used * hidden * sizeof(__half)};\n  b.buffer[LIE_QWEN_HMN_WEIGHTS] = {s_.weights, rows * used * sizeof(float)};\n  b.buffer[LIE_QWEN_HMN_SHARED] = {s_.shexp_out, rows * hidden * sizeof(float)};\n  b.buffer[LIE_QWEN_HMN_GATE] = {s_.router + c.num_experts,\n      ((rows - 1) * stride + 1) * sizeof(float)};\n  b.buffer[LIE_QWEN_HMN_INJECT] = {s_.inject, rows * 12 * sizeof(float)};\n  b.buffer[LIE_QWEN_HMN_GAMMA] = {const_cast<float*>(next.norm.f32()), dim * sizeof(float)};\n  b.buffer[LIE_QWEN_HMN_SCALES] = {s_.hc_gate + rows * c.hc_low_rank, rows * 4 * sizeof(float)};\n  b.buffer[LIE_QWEN_HMN_HALF] = {norm_half, rows * dim * sizeof(__half)};\n  b.buffer[LIE_QWEN_HMN_NEXT_W] = {const_cast<float*>(next.inject.f32()),\n      4 * dim * sizeof(float)};\n  b.buffer[LIE_QWEN_HMN_NEXT] = b.buffer[LIE_QWEN_HMN_INJECT];\n  return b;\n}\n\nvoid Executor::CombinePrepared(float* res, const float* gamma,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        static const bool enabled = [] {\n          const char* p = std::getenv(\"LIE_DIAG_HC_MOE_NEXT\");\n#if defined(LIE_QWEN_HC_MOE_NEXT_ENABLED) && LIE_QWEN_HC_MOE_NEXT_ENABLED\n          return !p || std::strcmp(p, \"0\") != 0;\n#else\n          (void)p;\n          return false;\n#endif\n        }();\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "if (enabled && lie_qwen_hc_projection_route_make(&request, &route) &&",
+      "new": "if (HcMoeNextEnabled() && lie_qwen_hc_projection_route_make(&request, &route) &&",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "          static const bool register_even_enabled = [] {\n#if defined(LIE_QWEN_HC_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_REGISTER_EVEN_ENABLED\n            constexpr bool qualified_default = true;\n#else\n            constexpr bool qualified_default = false;\n#endif\n            return lie_qwen_hc_moe_register_even_enabled(qualified_default,\n                std::getenv(\"LIE_DIAG_HC_REGISTER_EVEN\"));\n          }();\n",
+      "new": "",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "const bool register_even = register_even_scope && register_even_enabled &&",
+      "new": "const bool register_even = register_even_scope && HcMoeRegisterEvenEnabled() &&",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "lie_qwen_hc_moe_next_binding Executor::HcMoeContinuation",
+      "new": "namespace {\nbool HcMoeNextEnabled() {\n#if defined(LIE_QWEN_HC_MOE_NEXT_ENABLED) && LIE_QWEN_HC_MOE_NEXT_ENABLED\n  static const bool enabled = [] {\n    const char* p = std::getenv(\"LIE_DIAG_HC_MOE_NEXT\");\n    return !p || std::strcmp(p, \"0\") != 0;\n  }();\n  return enabled;\n#else\n  return false;\n#endif\n}\n[[maybe_unused]] bool HcMoeRegisterEvenEnabled() {\n#if defined(LIE_QWEN_HC_REGISTER_EVEN_ENABLED) && LIE_QWEN_HC_REGISTER_EVEN_ENABLED\n  constexpr bool qualified_default = true;\n#else\n  constexpr bool qualified_default = false;\n#endif\n  static const bool enabled = lie_qwen_hc_moe_register_even_enabled(\n      qualified_default, std::getenv(\"LIE_DIAG_HC_REGISTER_EVEN\"));\n  return enabled;\n}\n}\n\nlie_qwen_hc_moe_next_binding Executor::HcMoeContinuation",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n  if (q4_residual && q4_residual->pending) {\n    if (produce_half",
+      "new": "#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED\n  if (q4_residual && q4_residual->pending) {\n#if defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED) && LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED\n    if (const auto* binding = q4_residual->half_resume) {\n      bool half_experts = false;\n      if (produce_half && next && deferred_ticket && gamma == next->norm.f32() &&\n          !hc_state_.moe_f32_pending &&\n          lie_qwen_hc_take_moe(&hc_state_, &half_experts) && half_experts) {\n        const auto& scale = binding->buffer[LIE_QWEN_HMN_SCALES];\n        const lie_qwen_hc_moe_next_buffer prior_row{\n            s_.block_out, std::size_t(n_tokens) * c.hidden_size * sizeof(float)};\n        const lie_qwen_hc_moe_next_buffer prior_weights{\n            q4_residual->weights.data, q4_residual->weights.bytes};\n        if (lie_hip_qwen_hc_moe_half_resume(binding, prior_row, prior_weights, c.rms_eps, stream_) &&\n            lie_qwen_hc_norm_publish(&hc_state_.deferred, res, gamma,\n                static_cast<float*>(scale.data), n_tokens) &&\n            lie_qwen_hc_deferred_inject_publish(deferred_ticket, &hc_state_.deferred,\n                next->inject.f32(), s_.inject)) {\n          publish_half();\n          q4_residual->pending = false;\n        }\n      }\n      return;\n    }\n#endif\n    if (produce_half",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    lie_qwen_hc_q4_terminal_binding terminal{};",
+      "new": "#if LIE_QWEN_HC_Q4_RESIDUAL_ENABLED && defined(LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED) && LIE_QWEN_HC_MOE_ISSUE_FENCE_ENABLED\n    lie_qwen_hc_moe_next_binding q2_resume{};\n    static const char* q2_residual_override = std::getenv(\"LIE_DIAG_QWEN_Q2_DEFER_RESIDUAL\");\n    const bool defer_q2_residual = lie_kernel_variant_enabled(\n        lie_qwen_hc_moe_half_resume_default(start_pos, n, session.max_context_),\n        q2_residual_override);\n    if (defer_q2_residual && allow_q8_view && prefill_phase &&\n        !session.mtp_enabled_ && !speculative && !correction_hidden &&\n        first_layer == 0 && end_layer == c.num_layers &&\n        lie_gufo::activation_observer == nullptr && session.VisionLayout().PrefixLength() == 0 &&\n        il + 1 < end_layer && next_norm && !wide_mixer_ &&\n        n <= options_.max_batch && c.HcDim() <= model_->max_half_cols() &&\n        c.hidden_size == 2560 && c.hc_count == 4 && c.hc_low_rank == 320 &&\n        c.num_experts == 512 && c.num_experts_used == 10 && c.expert_ff == 640 &&\n        hc_state_.inject_parts == 3 && c.rms_eps == 1.0e-6f &&\n        l.ffn_gate_exps.type == GgmlType::kIQ2_XXS &&\n        l.ffn_up_exps.type == GgmlType::kIQ2_XXS &&\n        l.ffn_down_exps.type == GgmlType::kQ2_K && l.ffn_down_exps.cols == 768 &&\n        lie_qwen_hc_moe_register_even_context_allowed(start_pos, n, session.max_context_) &&\n        HcMoeNextEnabled() && HcMoeRegisterEvenEnabled() &&\n        model_->LieHcUpPanelMode() == LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL &&\n        lie_hc_panel_borrow_.owner) {\n      const auto& next = layers[il + 1].hc_attn;\n      const auto projection = HcProjection(next, s_.inject, n, false);\n      lie_qwen_hc_projection_route route{};\n      if (lie_qwen_hc_projection_route_make(&projection, &route) &&\n          route.fused_raw_projection && projection.down.storage_type == LIE_GGUF_F16 &&\n          projection.up.storage_type == LIE_GGUF_F16 && projection.inject.storage_type == LIE_GGUF_F32) {\n        q2_resume = HcMoeContinuation(s_.res, next, n, s_.x_half);\n        const lie_qwen_hc_moe_next_buffer prior_row{\n            s_.block_out, std::size_t(n) * c.hidden_size * sizeof(float)};\n        const lie_qwen_hc_moe_next_buffer prior_weights{\n            s_.hc_gate + std::size_t(n) * (c.hc_low_rank + 4), std::size_t(n) * 4 * sizeof(float)};\n        if (lie_qwen_hc_moe_half_resume_plan(&q2_resume, prior_row, prior_weights)) {\n          lie_gpu_weight_mirror_view panel{};\n          lie_error detail{};\n          const auto status = lie_qwen_hc_up_panel_lookup(model_->LieHcUpPanelOwner(),\n              &lie_hc_panel_borrow_, UINT32_MAX, l.hc_ffn.up.data, n, LIE_HCP_VIEW,\n              true, true, &panel, &detail);\n          if (status == LIE_OK) {\n            q4_residual.panel = panel.mirror;\n            q4_residual.weights = {prior_weights.data, prior_weights.bytes};\n            q4_residual.half_resume = &q2_resume;\n          } else if (status != LIE_UNSUPPORTED) {\n            AssignError(error_msg, detail.message);\n            return false;\n          }\n        }\n      }\n    }\n#endif\n    lie_qwen_hc_q4_terminal_binding terminal{};",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "if (!MoePrepared(l, s_.mixed, q4_residual.pending ? nullptr : s_.block_out,",
+      "new": "if (!MoePrepared(l, s_.mixed,\n                       q4_residual.pending && !q4_residual.half_resume ? nullptr : s_.block_out,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "deferred Q4 residual lost its normalized-view consumer",
+      "new": "deferred residual lost its normalized-view consumer",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "Q4 deferred residual panel failed",
+      "new": "deferred residual panel failed",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "AssignError(error_msg,\"Q4 deferred residual retirement failed\");",
+      "new": "AssignError(error_msg,\"deferred residual retirement failed\");",
+      "count": 1
+    }
+  ]
+}

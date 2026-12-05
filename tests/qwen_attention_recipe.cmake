@@ -22,6 +22,43 @@ file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-q2-optimized-edits.json" has
 if(NOT old_identity STREQUAL "q2-optimized-${hash}")
   message(FATAL_ERROR "OFF changed the historical SSD identity")
 endif()
+set(LIE_HIP_ARCHITECTURE gfx1151)
+lie_qwen_numerical_identity(ON guarded_identity)
+file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-mtp-guarded-batch-target-edits.json" guarded_hash)
+file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-c1-ssm-project-conv-edits.json" ssm_hash)
+if(NOT guarded_identity STREQUAL "${old_identity}/guarded-batch-${guarded_hash}/ssm-project-conv-c1-${ssm_hash}")
+  message(FATAL_ERROR "Guarded decode and its selected SSM epilogue need distinct SSD identity")
+endif()
+set(engine src/models/qwen38_flash_next/engine.cpp)
+lie_variant_files(ON ON guarded guarded_changed)
+string(JSON guarded_executor GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
+string(JSON guarded_batch_tail GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
+string(FIND "${guarded_executor}" "if (expert_stop != RoutedExpertStop::kGateReady && !GatedExperts" cohort_resume)
+string(FIND "${guarded_batch_tail}" "RoutedExpertStop::kGateReady);" cohort_call)
+if(cohort_resume LESS 0 OR cohort_call LESS 0 OR guarded_executor MATCHES "ExpertInputLoan")
+  message(FATAL_ERROR "Guarded IQ2 resume must compose without the F32 expert-input handoff")
+endif()
+string(JSON guarded_engine GET "${guarded_changed}" "${engine}")
+string(JSON unguarded_engine GET "${before_changed}" "${engine}")
+string(FIND "${guarded_engine}" "lie_qwen_mtp_length_batch_second_draft_mask(rows.data(), requests.size(), cohort_gate)" depth_call)
+string(FIND "${guarded_engine}" "false, std::getenv(\"LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT\")" depth_default)
+if(depth_call LESS 0 OR depth_default LESS 0 OR
+   unguarded_engine MATCHES "LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT")
+  message(FATAL_ERROR "Adaptive second draft escaped its opt-in guarded target")
+endif()
+set(LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE ON)
+lie_qwen_numerical_identity(ON replay_identity)
+if(replay_identity MATCHES "/guarded-batch-" OR NOT replay_identity MATCHES "/mtp-cache-replay-")
+  message(FATAL_ERROR "Full predictor replay acquired the guarded decode identity")
+endif()
+unset(LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE)
+set(LIE_QWEN_MTP_EXACT_DOWN_CANDIDATE ON)
+lie_qwen_guarded_batch_selection(ON guarded_legacy_exact_down)
+if(guarded_legacy_exact_down)
+  message(FATAL_ERROR "Legacy exact-down verifier acquired the guarded Rows4 entry")
+endif()
+unset(LIE_QWEN_MTP_EXACT_DOWN_CANDIDATE)
+unset(LIE_HIP_ARCHITECTURE)
 set(LIE_QWEN_F32_PREFILL_ATTENTION ON)
 lie_variant_files(ON ON after after_changed)
 lie_qwen_numerical_identity(ON new_identity)
@@ -75,5 +112,187 @@ file(READ "${REPOSITORY}/third_party/gufo-source.json" manifest)
 string(JSON pristine GET "${manifest}" files)
 if(NOT control STREQUAL pristine)
   message(FATAL_ERROR "Independent upstream control was modified")
+endif()
+unset(LIE_QWEN_Q2_OPTIMIZED)
+set(LIE_HIP_ARCHITECTURE gfx1151)
+lie_qwen_f32_head_pair_selection(ON pair)
+lie_qwen_numerical_identity(ON paired_identity)
+lie_variant_files(ON ON paired paired_changed)
+string(JSON paired_executor GET "${paired_changed}" "${executor}")
+string(JSON paired_engine GET "${paired_changed}" "${engine}")
+string(JSON paired_executor_header GET "${paired_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.hpp)
+string(FIND "${paired_engine}"
+  "if (options.decode_concurrency == 1 && m->HasMtp() &&\n            !static_cast<bool>(m->vision_ && *m->vision_))"
+  mtp_f32_owner_gate)
+string(FIND "${paired_executor}"
+  "prefill_phase && ordinary_indexer_prefill && antirez_attention &&\n      lie_gufo::activation_observer == nullptr"
+  mtp_f32_phase_gate)
+string(FIND "${paired_executor}"
+  "MtpF32Prefill::kAutomatic &&\n       lie_qwen_attention_mtp_f32_prefill_default(&f32_request)"
+  mtp_f32_default_gate)
+if(mtp_f32_owner_gate LESS 0 OR mtp_f32_phase_gate LESS 0 OR mtp_f32_default_gate LESS 0 OR
+   NOT paired_executor_header MATCHES "lie_c1_mtp_f32_prefill\\{MtpF32Prefill::kDisabled\\}" OR
+   NOT paired_engine MATCHES "exec.lie_c1_mtp_f32_prefill = MtpF32Prefill::kAutomatic" OR
+   NOT paired_engine MATCHES "lie_kernel_variant_enabled\\(false, mtp_f32\\)" OR
+   NOT paired_engine MATCHES "std::getenv\\(\"LIE_DIAG_QWEN_MTP_C1_F32_PREFILL\"\\)" OR
+   guarded_engine MATCHES "LIE_DIAG_QWEN_MTP_C1_F32_PREFILL" OR
+   selected_executor MATCHES "lie_c1_mtp_f32_prefill")
+  message(FATAL_ERROR "MTP target F32 attention escaped its qualified prefill route")
+endif()
+foreach(fragment
+    "const bool project_conv_requested = mode == ForwardMode::kDecode && !prefill_phase &&"
+    "!speculative && !session.mtp_enabled_ && n == 1 &&"
+    "!project_conv_override && !model_->layers().empty()"
+    "lie_qwen_ssm_project_conv_model_default(start_pos, session.max_context_,"
+    "std::uint64_t{project_conv_requested} << 55")
+  string(FIND "${paired_executor}" "${fragment}" ssm_wide_binding)
+  if(ssm_wide_binding LESS 0)
+    message(FATAL_ERROR "C1 SSM dispatch lost ${fragment}")
+  endif()
+endforeach()
+string(REGEX MATCHALL "ForwardBody\\(session,[^;]*sparse, start_pos, project_conv_requested,"
+  ssm_graph_calls "${paired_executor}")
+list(LENGTH ssm_graph_calls ssm_graph_count)
+if(NOT ssm_graph_count EQUAL 2)
+  message(FATAL_ERROR "C1 SSM dispatch must reach both captured trunk bodies")
+endif()
+if(selected_executor MATCHES "lie_qwen_ssm_project_conv_model_default")
+  message(FATAL_ERROR "The unqualified provider acquired the Q2 SSM route")
+endif()
+foreach(fragment "LIE_DIAG_QWEN_C1_EXPERT_INPUT_SHARE"
+    "lie_qwen_moe_input_reuse_default(start_pos, attention_antirez_q2)"
+    "lie_qwen_moe_input_reuse_graph_key(gate_pack_key, expert_input_reuse_requested)"
+    "if (expert_input_reuse_requested && expert_stop"
+    "input_loan = {shared_input, packed}"
+    "packed = input_loan->alternate;"
+    "input_loan ? &input_loan->activation : nullptr")
+  string(FIND "${paired_executor}" "${fragment}" expert_input_binding)
+  if(expert_input_binding LESS 0)
+    message(FATAL_ERROR "C1 expert input reuse lost ${fragment}")
+  endif()
+endforeach()
+string(REGEX MATCHALL "ForwardBody\\(session,[^;]*routed_gate_pack_requested,[ \n]+expert_input_reuse_requested\\)"
+  expert_input_graph_calls "${paired_executor}")
+list(LENGTH expert_input_graph_calls expert_input_graph_count)
+if(NOT expert_input_graph_count EQUAL 2)
+  message(FATAL_ERROR "C1 expert input reuse must reach both captured trunk bodies")
+endif()
+if(selected_executor MATCHES "LIE_DIAG_QWEN_C1_EXPERT_INPUT_SHARE")
+  message(FATAL_ERROR "The unqualified provider acquired the C1 expert input handoff")
+endif()
+string(FIND "${paired_executor}" "lie_qwen_attention_f32_compact_default_heads(f32_request.start_pos, antirez_q2)" compact_default)
+string(FIND "${paired_executor}" "!compact_quad_override.has_value() && compact_triple && default_compact_heads == 6" six_default)
+string(FIND "${paired_executor}" "bitmap_32k_override.value_or(antirez_q2)" extended_bitmap)
+string(FIND "${paired_executor}"
+  "antirez_attention && !antirez_q2 && lie_qwen_attention_grouped_softmax_default(&f32_request, false)"
+  q4_readlane_default)
+if(q4_readlane_default LESS 0 OR selected_executor MATCHES "lie_qwen_attention_grouped_softmax_default")
+  message(FATAL_ERROR "The qualified Q4 readlane default lost its model binding")
+endif()
+string(FIND "${paired_executor}"
+  "if (antirez_attention && !antirez_q2 && finalize_quad)\n          launch = lie_hip_qwen_attention_head_quad_finalize;"
+  q4_quad_finalize)
+string(FIND "${paired_executor}"
+  "antirez_attention && !antirez_q2 && lie_qwen_attention_q4_quad_finalize_default(&f32_request),"
+  q4_quad_default)
+if(q4_quad_finalize LESS 0 OR q4_quad_default LESS 0 OR
+   NOT paired_executor MATCHES "quad_finalize_override = std::getenv\\(\"LIE_DIAG_F32_HEAD_QUAD_FINALIZE\"\\)" OR
+   selected_executor MATCHES "lie_hip_qwen_attention_head_quad_finalize")
+  message(FATAL_ERROR "The four-head finalization route lost its qualified Q4 binding or override")
+endif()
+string(FIND "${paired_executor}"
+  "if (antirez_q2 && finalize_six) {\n          launch = !mtp_f32_prefill && lie_qwen_attention_q2_wave_keys_default(&f32_request)\n              ? lie_hip_qwen_attention_head_six_finalize_wave_keys\n              : lie_hip_qwen_attention_head_six_finalize;\n        } else {\n          launch = lie_hip_qwen_attention_head_six_compact;"
+  q2_six_finalize)
+string(FIND "${paired_executor}"
+  "antirez_q2 && lie_qwen_attention_grouped_softmax_default(&f32_request, true),"
+  q2_six_default)
+if(q2_six_finalize LESS 0 OR q2_six_default LESS 0 OR
+   NOT paired_executor MATCHES "finalize_override = std::getenv\\(\"LIE_DIAG_F32_HEAD_SIX_FINALIZE\"\\)" OR
+   selected_executor MATCHES "lie_hip_qwen_attention_head_six_finalize")
+  message(FATAL_ERROR "The six-head finalization route lost its Q2-only model binding or override")
+endif()
+string(FIND "${paired_executor}" "lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested)" hc_pack_key)
+string(REGEX MATCHALL "error_msg, (false|greedy_output), hc_pack_requested" hc_pack_calls "${paired_executor}")
+list(LENGTH hc_pack_calls hc_pack_call_count)
+string(REGEX MATCHALL "error_msg, (false|greedy_output), hc_pack_requested, partition" partition_calls "${paired_executor}")
+list(LENGTH partition_calls partition_call_count)
+if(NOT partition_call_count EQUAL 2 OR
+   NOT paired_executor MATCHES "lie_qwen_indexer_partition_capture_key" OR
+   NOT paired_executor MATCHES "partition_plan.publish_word_scan = partition && partition_plan.publish_ordered &&" OR
+   NOT paired_executor MATCHES "lie_kernel_variant_enabled\\(composed_window && attention_antirez_q4, partition_word_scan_override\\)" OR
+   NOT paired_executor MATCHES "partition_word_scan_override = std::getenv\\(\"LIE_DIAG_QWEN_C1_INDEXER_WORD_SCAN\"\\)" OR
+   selected_executor MATCHES "lie_qwen_indexer_partition_capture_key" OR
+   NOT paired_executor MATCHES "lie_hip_qwen_attention_select_partitioned" OR
+   NOT paired_executor MATCHES "!partition && !native_ordered && t0 < n_tokens" OR
+   NOT paired_executor MATCHES "partition_override = std::getenv\\(\"LIE_DIAG_QWEN_INDEXER_PARTITION_C1\"\\)" OR
+   NOT paired_executor MATCHES "lie_kernel_variant_enabled\\(false, partition_override\\)" OR
+   selected_executor MATCHES "lie_hip_qwen_attention_select_partitioned")
+  message(FATAL_ERROR "C1 partitioned indexer lost its opt-in route or separate captures")
+endif()
+string(REGEX MATCHALL "hc_pack_requested, partition, compact_decode" compact_decode_calls "${paired_executor}")
+list(LENGTH compact_decode_calls compact_decode_call_count)
+if(NOT compact_decode_call_count EQUAL 2 OR
+   NOT paired_executor MATCHES "lie_qwen_attention_compact_decode_graph_key" OR
+   NOT paired_executor MATCHES "lie_qwen_attention_compact_decode_plan_make" OR
+   NOT paired_executor MATCHES "composed_window && lie_qwen_attention_composed_decode_plan_make" OR
+   NOT paired_executor MATCHES "attention_antirez_q2, &partition_plan, &compact_decode_plan" OR
+   NOT paired_executor MATCHES "composed_window = !partition_override && !compact_override &&[\n ]+!paired_compact_override && !ordered_override" OR
+   NOT paired_executor MATCHES "LIE_DIAG_QWEN_ATTENTION_PAIRED_COMPACT_SPLITS_C1" OR
+   NOT paired_executor MATCHES "true, sparse, paired_compact_enabled" OR
+   NOT paired_executor MATCHES "lie_hip_qwen_attention_compact_decode" OR
+   NOT paired_executor MATCHES "lie_qwen_attention_ordered_decode_graph_key" OR
+   NOT paired_executor MATCHES "lie_qwen_attention_compact_paired_default\\(start_pos, session.max_context_\\)" OR
+   NOT paired_executor MATCHES "native_ordered_default = attention_antirez_q4 && !partition &&[\n ]+paired_compact_default && paired_compact_enabled" OR
+   paired_executor MATCHES "native_ordered_default = antirez_q4" OR
+   NOT paired_executor MATCHES "compact_decode && lie_kernel_variant_enabled\\(native_ordered_default, ordered_override\\)" OR
+   NOT paired_executor MATCHES "lie_qwen_attention_ordered_decode_bind" OR
+   NOT paired_executor MATCHES "lie_qwen_attention_native_ordered_decode_bind" OR
+   NOT paired_executor MATCHES "lie_hip_qwen_attention_select_native_ordered" OR
+   NOT paired_executor MATCHES "ordered_override = std::getenv\\(\"LIE_DIAG_QWEN_C1_INDEXER_ORDERED_MASK\"\\)" OR
+   NOT paired_executor MATCHES "std::getenv\\(\"LIE_DIAG_QWEN_ATTENTION_COMPACT_SPLITS_C1\"\\)" OR
+   NOT paired_executor MATCHES "lie_qwen_attention_compact_decode_default\\(start_pos\\), compact_override" OR
+   selected_executor MATCHES "lie_hip_qwen_attention_compact_decode|lie_hip_qwen_attention_select_native_ordered")
+  message(FATAL_ERROR "C1 compact attention lost its opt-in route or separate captures")
+endif()
+string(REGEX MATCHALL "hc_pack_requested, partition, compact_decode,[\n ]+attention_pack_requested" merge_calls "${paired_executor}")
+list(LENGTH merge_calls merge_call_count)
+if(NOT merge_call_count EQUAL 2 OR
+   NOT paired_executor MATCHES "lie_qwen_attention_q8_merge_graph_key" OR
+   NOT paired_executor MATCHES "lie_qwen_attention_q8_merge_plan_make" OR
+   NOT paired_executor MATCHES "lie_hip_qwen_attention_q8_merge" OR
+   NOT paired_executor MATCHES "lie_qwen_attention_q8_merge_default" OR
+   NOT paired_executor MATCHES "std::getenv\\(\"LIE_DIAG_QWEN_C1_ATTENTION_Q8_MERGE\"\\)" OR
+   selected_executor MATCHES "lie_hip_qwen_attention_q8_merge")
+  message(FATAL_ERROR "C1 Q8 attention merge lost its shared route or graph separation")
+endif()
+if(NOT pair OR NOT paired_identity MATCHES "/f32-head-pair-" OR
+   NOT paired_executor MATCHES "lie_qwen_attention_f32_prefill_compact_model_route" OR
+   NOT paired_executor MATCHES "lie_hip_qwen_attention_head_triple" OR
+   NOT paired_executor MATCHES "lie_hip_qwen_attention_head_triple_compact" OR
+   NOT paired_executor MATCHES "lie_hip_qwen_attention_head_quad_compact" OR
+   NOT paired_executor MATCHES "readlane_override = std::getenv\\(\"LIE_DIAG_F32_HEAD_QUAD_READLANE\"\\)" OR
+   NOT paired_executor MATCHES "launch = readlane \\? lie_hip_qwen_attention_head_quad_readlane" OR
+   NOT paired_executor MATCHES "LIE_DIAG_F32_HEAD_QUAD_COMPACT" OR
+   NOT paired_executor MATCHES "lie_hip_qwen_attention_head_six_compact" OR
+   NOT paired_executor MATCHES "LIE_DIAG_F32_HEAD_SIX_COMPACT" OR
+   compact_default LESS 0 OR six_default LESS 0 OR extended_bitmap LESS 0 OR
+   hc_pack_key LESS 0 OR NOT hc_pack_call_count EQUAL 2 OR
+   NOT paired_executor MATCHES "lie_hip_qwen_attention_head_pair_compact" OR
+   NOT paired_executor MATCHES "lie_hip_qwen_attention_head_pair" OR
+   selected_executor MATCHES "lie_hip_qwen_attention_head_pair" OR
+   NOT paired_executor MATCHES "rocm::Attention")
+  message(FATAL_ERROR "F32 head-pair lost its qualified guard, source identity or fallback")
+endif()
+set(LIE_QWEN_C1_F16_STACK_SCREEN ON)
+lie_qwen_f32_head_pair_selection(ON screen_pair)
+unset(LIE_QWEN_C1_F16_STACK_SCREEN)
+set(LIE_HIP_ARCHITECTURE gfx1150)
+lie_qwen_f32_head_pair_selection(ON point_pair)
+set(LIE_HIP_ARCHITECTURE gfx1151)
+set(LIE_QWEN_F32_PREFILL_ATTENTION OFF)
+lie_qwen_f32_head_pair_selection(ON wmma_pair)
+lie_qwen_f32_head_pair_selection(OFF pristine_pair)
+if(screen_pair OR point_pair OR wmma_pair OR pristine_pair)
+  message(FATAL_ERROR "Unqualified builds acquired the F32 head-pair route")
 endif()
 message(STATUS "F32 prefill selection and SSD isolation PASS; NOT-INFERENCE")

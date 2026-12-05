@@ -2,6 +2,7 @@
 #include "lie/gpu_graphs.h"
 #include "lie/gpu_scratch.h"
 #include "lie/matrix_runtime.h"
+#include "lie/qwen_hc_up_tile12.h"
 #include <algorithm>
 #include <cstdlib>
 #include <cstdint>
@@ -134,6 +135,30 @@ static size_t oracle(){
  original::backend=nullptr;return compared;
 }
 static void seed(Backend &b,lie_gpu_graphs *g,uint64_t key){b.key=key;require(lie_gpu_graphs_run(g,key,true,body,&b,true,nullptr)==LIE_OK,"eager seed failed");require(lie_gpu_graphs_run(g,key,true,body,&b,true,nullptr)==LIE_OK,"capture seed failed");}
+static void hc_pack_crosses_graph_boundary() {
+ Backend backend;
+ auto *graphs = open(backend);
+ constexpr uint64_t body_key = 1 | (UINT64_C(1) << 16) | (UINT64_C(1) << 33);
+ constexpr uint64_t prefix_key = body_key | (UINT64_C(1) << 35);
+ for (uint32_t pos : {6141u,6142u,6143u,6144u,6145u,6146u,6271u,6272u}) {
+  const bool packed = lie_qwen_hc_up_pack_decode_select(LIE_QWEN_HC_UP_PACK_Q4_6K, true, true, pos);
+  for (uint64_t trunk : {body_key,prefix_key}) {
+   backend.key = lie_qwen_hc_up_pack_graph_key(trunk, packed);
+   const auto before = backend.events.size();
+   require(lie_gpu_graphs_run(graphs, backend.key, true, body, &backend, true, nullptr) == LIE_OK,
+           "HC pack graph run failed");
+   const char first = backend.events[before].first;
+   if (pos == 6141 || pos == 6144)
+    require(first == 'B', "HC pack transition reused the other eager graph");
+   else if (pos == 6142 || pos == 6145)
+    require(first == 'C', "HC pack route did not capture separately");
+   else
+    require(first == 'L', "HC pack route did not replay its captured graph");
+  }
+ }
+ require(info(graphs).executables == 4, "Expected eager and packed variants for prefix and body");
+ close(graphs);
+}
 static bool deeper(void *v,uint64_t key){auto depth=*static_cast<uint32_t*>(v);return (key&(UINT64_C(1)<<32))&&!(key&(UINT64_C(1)<<40))&&(key&0xffffu)>depth+1;}
 static void invalidation(){
  Backend b;auto *g=open(b);uint32_t depth=1;
@@ -182,4 +207,4 @@ static void failures(){
  {Backend a,b;auto *first=open(a),*second=open(b);seed(a,first,3);seed(b,second,3);close(first);b.key=3;require(lie_gpu_graphs_run(second,3,true,body,&b,true,nullptr)==LIE_OK,"another session destroyed shared graph");close(second);}
  {Backend b;auto *g=open(b);seed(b,g,(UINT64_C(1)<<32)|4);original::backend=&b;selected::Executor exec;selected::Session session{g};session.owner_=&exec;session.rollback_depth_=3;session.rollback_bytes_=768;session.rollback_allocations_={reinterpret_cast<void*>(1),reinterpret_cast<void*>(2),reinterpret_cast<void*>(3)};session.ngram_snapshots_.resize(3);session.linear_.resize(1);session.ple_snapshots_.rows[1]=reinterpret_cast<float*>(2);b.failure='X';std::string error;size_t releases=std::count_if(b.events.begin(),b.events.end(),[](auto p){return p.first=='R';});require(!session.TrimRollback(1,&error)&&session.rollback_depth_==3&&session.rollback_allocations_.size()==3&&session.ple_snapshots_.rows[1]!=nullptr,"failed graph invalidation released rollback rows");require(size_t(std::count_if(b.events.begin(),b.events.end(),[](auto p){return p.first=='R';}))==releases,"rollback free ran after graph failure");b.failure=0;require(session.TrimRollback(1,&error)&&session.rollback_depth_==1&&session.rollback_allocations_.size()==1&&session.ple_snapshots_.rows[1]==nullptr&&session.rollback_bytes_==256,"checked rollback retry lost original row bookkeeping");close(g);original::backend=nullptr;}
 }
-int main(){try{auto count=oracle();invalidation();failures();std::cout<<"original_graph_runs="<<count<<" event_order=true rollback_warmup=true retained_faults=true GPU_execution=false\n";return 0;}catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}}
+int main(){try{auto count=oracle();hc_pack_crosses_graph_boundary();invalidation();failures();std::cout<<"original_graph_runs="<<count<<" event_order=true rollback_warmup=true retained_faults=true GPU_execution=false\n";return 0;}catch(const std::exception &e){std::cerr<<e.what()<<'\n';return 1;}}

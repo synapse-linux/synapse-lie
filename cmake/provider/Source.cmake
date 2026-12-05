@@ -1,7 +1,44 @@
 # SPDX-License-Identifier: MIT
 include_guard(GLOBAL)
 get_filename_component(LIE_SOURCE_ROOT "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+include("${LIE_SOURCE_ROOT}/cmake/qwen-q8-cu-mode.cmake")
 set(LIE_GUFO_PIN f783fedb9bea2ec7de941f6da4e02f4a4596b29e)
+set(LIE_GREEDY_VOCABULARY_SOURCES
+  adapters/gufo-state/qwen-c1-greedy-vocabulary-edits.json
+  adapters/gufo_matrix_plan.hpp
+  include/lie/hip_qwen_greedy_vocabulary.h
+  include/lie/qwen_matrix.h
+  kernels/hip/qwen_flash/greedy_vocabulary.hip
+  kernels/hip/qwen_flash/vocabulary_preview_layout.hpp
+  src/models/qwen_kernel_plan.c)
+set(LIE_FUSED_ROUTER_SOURCES
+  adapters/gufo-state/qwen-c1-fused-router-edits.json adapters/gufo-state/access.hpp
+  adapters/gufo_matrix_plan.hpp include/lie/hip_qwen_token_ops.h include/lie/qwen_matrix.h
+  kernels/hip/qwen_flash/f16_stack.hpp kernels/hip/qwen_flash/small.hip
+  kernels/hip/qwen_flash/router_topk.hpp kernels/hip/qwen_flash/router_moe.hpp
+  kernels/hip/qwen_flash/router_fused.hip src/models/qwen_kernel_plan.c)
+
+set(LIE_MOE_Q8_REUSE_SOURCES
+  adapters/gufo-state/qwen-c1-moe-q8-reuse-edits.json adapters/gufo-state/access.hpp
+  adapters/gufo_matrix_plan.hpp include/lie/hip_qwen_moe_vector.h
+  include/lie/qwen_matrix.h src/models/qwen_kernel_plan.c)
+
+set(LIE_QWEN_F32_HEAD_PAIR_SOURCES
+  adapters/gufo-state/qwen-f32-head-pair-edits.json
+  adapters/gufo-state/qwen-mtp-target-f32-prefill-edits.json
+  include/lie/hip_qwen_attention.h include/lie/qwen_attention_model.h
+  kernels/hip/qwen_flash/attention.hip kernels/hip/qwen_flash/attention.hpp
+  kernels/hip/qwen_flash/attention_scalar_head_pair.hpp
+  kernels/hip/qwen_flash/attention_scalar_head_pair_body.inc
+  kernels/hip/qwen_flash/attention_scalar_head_triple.hpp
+  kernels/hip/qwen_flash/attention_scalar_head_triple_body.inc
+  adapters/gufo-state/qwen-c1-attention-compact-splits-edits.json
+  adapters/gufo-state/qwen-c1-attention-q8-merge-edits.json
+  adapters/gufo-state/qwen-c1-indexer-word-scan-edits.json
+  kernels/hip/qwen_flash/attention_merge_pack_q8.hpp
+  kernels/hip/qwen_flash/attention_scalar_split_body.inc
+  kernels/hip/qwen_flash/indexer_ordered_merge.inc
+  kernels/hip/qwen_flash/attention_scalar_tiles.inc src/models/qwen_attention.c)
 
 function(lie_qwen_q2_selection state_access out)
   if(NOT DEFINED LIE_QWEN_Q2_FORMATS)
@@ -46,8 +83,44 @@ function(lie_qwen_f32_prefill_selection state_access out)
   set(${out} "${selected}" PARENT_SCOPE)
 endfunction()
 
-# SSD prefixes must not cross numerical recipes with different attention
-# precision. Preserve the historical identity exactly when the option is OFF.
+function(lie_qwen_guarded_batch_selection optimized out)
+  set(selected OFF)
+  # The legacy exact-down verifier owns a different Rows4 entry signature.
+  if(optimized AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" AND
+      NOT LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE AND
+      NOT LIE_QWEN_MTP_EXACT_DOWN_CANDIDATE)
+    set(selected ON)
+  endif()
+  set(${out} "${selected}" PARENT_SCOPE)
+endfunction()
+
+function(lie_qwen_hc_down_tile12_selection optimized out)
+  lie_qwen_guarded_batch_selection("${optimized}" guarded)
+  include("${LIE_SOURCE_ROOT}/cmake/qwen-isolated-build.cmake")
+  lie_qwen_isolated_build(other_diagnostic OFF)
+  set(selected OFF)
+  if(guarded AND NOT other_diagnostic)
+    set(selected ON)
+  endif()
+  set(${out} "${selected}" PARENT_SCOPE)
+endfunction()
+
+# The C1 model flag is composed by the same gfx1151 provider profile.
+function(lie_qwen_f32_head_pair_selection state_access out)
+  lie_qwen_f32_prefill_selection("${state_access}" precise)
+  lie_qwen_q2_optimized_selection("${state_access}" optimized)
+  lie_qwen_hc_down_tile12_selection("${optimized}" c1_model)
+  include("${LIE_SOURCE_ROOT}/cmake/qwen-isolated-build.cmake")
+  lie_qwen_isolated_build(isolated ON)
+  set(enabled OFF)
+  if(precise AND c1_model AND NOT isolated AND NOT LIE_QWEN_C1_F16_STACK_SCREEN)
+    set(enabled ON)
+  endif()
+  set(${out} "${enabled}" PARENT_SCOPE)
+endfunction()
+
+# SSD checkpoints may include the decoded suffix. Bind them to the
+# numerical recipes composed into the provider.
 function(lie_qwen_numerical_identity state_access out)
   lie_qwen_q2_optimized_selection("${state_access}" optimized)
   set(identity "q2-format-only-v1")
@@ -55,10 +128,30 @@ function(lie_qwen_numerical_identity state_access out)
     file(SHA256 "${LIE_SOURCE_ROOT}/adapters/gufo-state/qwen-q2-optimized-edits.json" hash)
     set(identity "q2-optimized-${hash}")
   endif()
+  lie_qwen_guarded_batch_selection("${optimized}" guarded_batch)
+  if(guarded_batch)
+    file(SHA256 "${LIE_SOURCE_ROOT}/adapters/gufo-state/qwen-mtp-guarded-batch-target-edits.json" hash)
+    string(APPEND identity "/guarded-batch-${hash}")
+  endif()
   lie_qwen_f32_prefill_selection("${state_access}" precise)
   if(precise)
     file(SHA256 "${LIE_SOURCE_ROOT}/adapters/gufo-state/qwen-f32-prefill-attention-edits.json" hash)
     string(APPEND identity "/attention-f32-${hash}")
+  endif()
+  lie_qwen_f32_head_pair_selection("${state_access}" head_pair)
+  if(head_pair)
+    set(pair_inputs "")
+    foreach(name IN LISTS LIE_QWEN_F32_HEAD_PAIR_SOURCES)
+      file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
+      string(APPEND pair_inputs "${hash}")
+    endforeach()
+    string(SHA256 hash "${pair_inputs}")
+    string(APPEND identity "/f32-head-pair-${hash}")
+  endif()
+  lie_qwen_q8_cu_mode_default(ssm_project_conv "${optimized}" "${LIE_HIP_ARCHITECTURE}")
+  if(ssm_project_conv)
+    file(SHA256 "${LIE_SOURCE_ROOT}/adapters/gufo-state/qwen-c1-ssm-project-conv-edits.json" hash)
+    string(APPEND identity "/ssm-project-conv-c1-${hash}")
   endif()
   if(optimized AND LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE)
     file(SHA256 "${LIE_SOURCE_ROOT}/adapters/gufo-state/qwen-mtp-cache-replay-candidate-edits.json" hash)
@@ -127,6 +220,14 @@ function(lie_variant_files state_access kvc out_files out_changed)
   include("${LIE_SOURCE_ROOT}/cmake/qwen-iq2-weight-delivery.cmake")
   lie_qwen_q2_optimized_selection("${state_access}" iq2_weight_optimized)
   lie_qwen_iq2_weight_global32_check("${iq2_weight_optimized}" "${LIE_HIP_ARCHITECTURE}")
+  if(LIE_QWEN_Q2_PACK_WAVE_MAX_DIAGNOSTIC)
+    lie_qwen_q2_optimized_selection("${state_access}" q2_pack_optimized)
+    if(NOT q2_pack_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+        LIE_QWEN_Q2_LIVE_ACT_DIAGNOSTIC OR LIE_QWEN_Q2_FIXED_SURFACE_DIAGNOSTIC OR
+        LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC OR LIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC)
+      message(FATAL_ERROR "Q2 wave-maximum pack requires an isolated optimized gfx1151 variant")
+    endif()
+  endif()
   if(LIE_QWEN_Q2_CODE_ADDRESS_MODEL_DIAGNOSTIC)
     lie_qwen_q2_optimized_selection("${state_access}" q2_code_optimized)
     if(NOT q2_code_optimized OR NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
@@ -386,6 +487,14 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # One shared caller serves normal delivery and the private comparisons;
       # target definitions and the C17 selector retain unsupported fallbacks.
       list(APPEND manifests qwen-indexer-pair-candidate-edits.json)
+      if(LIE_QWEN_INDEXER_PACKED_F16_SCREEN)
+        if(NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151" OR
+            LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC OR
+            LIE_QWEN_INDEXER_REUSE8_MODEL_DIAGNOSTIC OR LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC)
+          message(FATAL_ERROR "Packed F16 indexer screen requires the normal gfx1151 carry owner")
+        endif()
+        list(APPEND manifests qwen-indexer-packed-f16-edits.json)
+      endif()
       if(LIE_QWEN_INDEXER_WORD_MODEL_DIAGNOSTIC)
         if(LIE_QWEN_INDEXER_PAIR_DIAGNOSTIC OR
             LIE_QWEN_INDEXER_FLOAT_CARRY_DIAGNOSTIC OR
@@ -430,6 +539,9 @@ function(lie_variant_files state_access kvc out_files out_changed)
         if(LIE_QWEN_IQ2_FEATURE_CONTEXT_DIAGNOSTIC)
           list(APPEND manifests qwen-iq2-feature-context-candidate-edits.json)
         endif()
+      endif()
+      if(LIE_QWEN_Q2_PACK_WAVE_MAX_DIAGNOSTIC)
+        list(APPEND manifests qwen-q2-pack-wave-max-edits.json)
       endif()
       if(LIE_QWEN_Q2_REUSE4_MODEL_DIAGNOSTIC)
         list(APPEND manifests qwen-q2-reuse4-model-entry-edits.json)
@@ -477,6 +589,77 @@ function(lie_variant_files state_access kvc out_files out_changed)
       # prefill forward. Qualify this fast path with the decode-seeded predictor.
       if(NOT LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE)
         list(APPEND manifests qwen-mtp-target-prefill-edits.json)
+      endif()
+      lie_qwen_guarded_batch_selection("${q2_optimized}" guarded_batch)
+      if(guarded_batch)
+        list(APPEND manifests qwen-mtp-predictor-batch-exact-target-edits.json
+                              qwen-mtp-guarded-batch-target-edits.json
+                              qwen-mtp-adaptive-batch-depth-edits.json)
+        list(APPEND manifests qwen-ar-attention-q8-reuse-edits.json
+                              qwen-q2-gdn-panel16-edits.json
+                              qwen-q2-guarded-rows4-down-edits.json
+                              qwen-q4-guarded-narrow-vector-down-edits.json)
+      endif()
+    endif()
+    lie_qwen_hc_down_tile12_selection("${q2_optimized}" hc_down_tile12)
+    if((LIE_QWEN_HC_DOWN_TILE12_MODEL_SCREEN OR LIE_QWEN_HC_UP_TILE12_MODEL_SCREEN) AND NOT hc_down_tile12)
+      message(FATAL_ERROR "HC tile12 comparison requires the guarded optimized gfx1151 provider")
+    endif()
+    if(LIE_QWEN_C1_F16_STACK_SCREEN AND NOT hc_down_tile12)
+      message(FATAL_ERROR "AR C1 F16 stack comparison requires the guarded optimized gfx1151 provider")
+    endif()
+    if(hc_down_tile12)
+      list(APPEND manifests qwen-hc-down-tile12-edits.json qwen-hc-up-tile12-edits.json
+                           qwen-c1-f16-stack-edits.json qwen-q4-ar-router-rows-edits.json)
+    endif()
+    if(LIE_QWEN_C1_GREEDY_VOCABULARY)
+      if(NOT hc_down_tile12 OR NOT LIE_C17_SAMPLING OR NOT kvc)
+        message(FATAL_ERROR "Exact greedy vocabulary requires the optimized gfx1151 provider with C17 sampling and DS4 state")
+      endif()
+      list(APPEND manifests qwen-c1-greedy-vocabulary-edits.json)
+    endif()
+    if(LIE_QWEN_C1_FUSED_ROUTER)
+      if(NOT hc_down_tile12)
+        message(FATAL_ERROR "Exact fused F16 router requires the guarded optimized gfx1151 provider")
+      endif()
+      list(APPEND manifests qwen-c1-fused-router-edits.json)
+    endif()
+    if(LIE_QWEN_C1_MOE_Q8_REUSE)
+      if(NOT hc_down_tile12)
+        message(FATAL_ERROR "Exact Q8_1 MoE reuse requires the guarded optimized gfx1151 provider")
+      endif()
+      list(APPEND manifests qwen-c1-moe-input-loan-edits.json qwen-c1-moe-q8-reuse-edits.json)
+    endif()
+    lie_qwen_f32_head_pair_selection("${state_access}" head_pair)
+    if(head_pair)
+      list(APPEND manifests qwen-f32-head-pair-edits.json)
+    endif()
+    lie_qwen_q8_cu_mode_default(ssm_project_conv "${q2_optimized}" "${LIE_HIP_ARCHITECTURE}")
+    if(ssm_project_conv)
+      list(APPEND manifests qwen-c1-ssm-project-conv-edits.json)
+      if(hc_down_tile12)
+        list(APPEND manifests qwen-hc-up-c1-pack-edits.json qwen-c1-indexer-partition-edits.json)
+        if(head_pair)
+          list(APPEND manifests qwen-c1-attention-compact-splits-edits.json)
+          list(APPEND manifests qwen-c1-attention-q8-merge-edits.json)
+          if(NOT LIE_QWEN_C1_MOE_Q8_REUSE)
+            list(APPEND manifests qwen-c1-shared-gate-pack-edits.json)
+            list(APPEND manifests qwen-c1-routed-gate-pack-edits.json)
+            list(APPEND manifests qwen-c1-moe-input-loan-edits.json
+                                  qwen-c1-fused-expert-input-edits.json)
+          endif()
+          list(APPEND manifests qwen-c1-indexer-word-scan-edits.json)
+        endif()
+      endif()
+    endif()
+    if(head_pair AND hc_down_tile12)
+      list(APPEND manifests qwen-mtp-target-f32-prefill-edits.json)
+    endif()
+    if(q2_optimized)
+      list(APPEND manifests qwen-q2-prefill-deferred-residual-edits.json)
+      if(guarded_batch)
+        list(APPEND manifests qwen-q4-wide-mxfp4-rows4-edits.json
+                              qwen-q2-iq2-cohort-gate-edits.json)
       endif()
     endif()
     foreach(edit_manifest IN LISTS manifests)
@@ -612,6 +795,14 @@ function(lie_variant_files state_access kvc out_files out_changed)
         string(JSON name GET "${edits}" edits ${i} path)
         string(JSON old GET "${edits}" edits ${i} old)
         string(JSON new GET "${edits}" edits ${i} new)
+        if(edit_manifest STREQUAL "qwen-hc-up-c1-pack-edits.json" AND NOT LIE_QWEN_C1_GREEDY_VOCABULARY)
+          # The HC and indexer paths also compose with the native output head.
+          string(JSON without_greedy ERROR_VARIABLE no_alternative GET "${edits}" edits ${i} old_without_greedy)
+          if(NOT no_alternative)
+            set(old "${without_greedy}")
+            string(JSON new GET "${edits}" edits ${i} new_without_greedy)
+          endif()
+        endif()
         string(JSON expected_count ERROR_VARIABLE count_error GET "${edits}" edits ${i} count)
         if(count_error)
           set(expected_count 1)

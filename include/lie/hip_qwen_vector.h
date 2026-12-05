@@ -16,6 +16,10 @@ bool lie_hip_qwen_quantize_q8_1_native_enqueue(const float *,void *,const lie_qw
 int lie_hip_qwen_quantize_q8_1_native(const float *,void *,size_t rows,size_t k,void *);
 int lie_hip_qwen_q8_vector(const void *weights,const void *gate,const void *input,
     float *output,size_t m,size_t rows,size_t k,void *stream);
+/* Fixed gfx1151 gate/up with padded Q8_1 output. The original shared-down
+ * vector consumes the borrowed output on the same stream. */
+int lie_hip_qwen_shared_gate_pack(const void *up,const void *gate,const void *input,
+    void *packed,void *stream);
 int lie_hip_qwen_q8_vector_cache(const void *weights,const void *gate,const void *input,
     float *output,size_t m,size_t rows,size_t k,void *stream);
 int lie_hip_qwen_q8_vector_native(const void *weights,const void *gate,const void *input,

@@ -8,6 +8,9 @@
 #include "q8_math.hpp"
 #include "scalar.hpp"
 #include "iq2_signs.hpp"
+#if LIE_QWEN_Q2_PACK_WAVE_MAX_ENABLED
+#include "q8_native_math.hpp"
+#endif
 #include "lie/gguf.h"
 #include <type_traits>
 #if defined(LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC) && LIE_QWEN_Q2_CODE_ADDRESS_DIAGNOSTIC
@@ -3025,8 +3028,9 @@ __launch_bounds__(256) __global__ void RoutedQ2HalfStorageKernel(
 // SPDX-License-Identifier: MIT
 // Experimental activation representation; original encoded weights stay intact.
 #if !defined(LIE_QWEN_ROUTED_TEMPLATE_ONLY)
-__global__ void PackQ2ScaledWaveRowsKernel(const float* x, __half* out,
-                                           float* inverse, std::uint32_t rows) {
+template<bool WaveMax>
+__device__ __forceinline__ void PackQ2ScaledWaveRows(const float* x, __half* out,
+                                                  float* inverse, std::uint32_t rows) {
   constexpr unsigned cols = 640;
   const unsigned lane = threadIdx.x & 31;
   const std::size_t row = std::size_t(blockIdx.x) * 8 + (threadIdx.x >> 5);
@@ -3052,18 +3056,40 @@ __global__ void PackQ2ScaledWaveRowsKernel(const float* x, __half* out,
     local = fmaxf(local, fabsf(v.z));
     local = fmaxf(local, fabsf(v.w));
   }
-  for (unsigned offset = 16; offset; offset >>= 1)
-    local = fmaxf(local, __shfl_down(local, offset, 32));
-  float multiplier = 1.0F;
-  if (lane == 0) {
-    const unsigned bits = __builtin_bit_cast(unsigned, local);
+  const auto scale_shift = [](float maximum) {
+    const unsigned bits = __builtin_bit_cast(unsigned, maximum);
     const int exponent = int((bits >> 23) & 255U) - 127;
-    int shift = local == 0.0F ? 0 : 13 - exponent;
-    shift = shift < -120 ? -120 : shift > 120 ? 120 : shift;
+    const int shift = maximum == 0.0F ? 0 : 13 - exponent;
+    return shift < -120 ? -120 : shift > 120 ? 120 : shift;
+  };
+  float multiplier;
+#if LIE_QWEN_Q2_PACK_WAVE_MAX_ENABLED
+  if constexpr (WaveMax) {
+    // Each lane receives the full row maximum in the original reduction order.
+    // Only the inverse scale store is lane-owned.
+    using lie::qwen_hip::vector::native_q8::xor_lane;
+    local = fmaxf(local, xor_lane<16>(local));
+    local = fmaxf(local, xor_lane<8>(local));
+    local = fmaxf(local, xor_lane<4>(local));
+    local = fmaxf(local, xor_lane<2>(local));
+    local = fmaxf(local, xor_lane<1>(local));
+    const int shift = scale_shift(local);
     multiplier = __builtin_bit_cast(float, unsigned(127 + shift) << 23);
-    inverse[row] = __builtin_bit_cast(float, unsigned(127 - shift) << 23);
+    if (lane == 0)
+      inverse[row] = __builtin_bit_cast(float, unsigned(127 - shift) << 23);
+  } else
+#endif
+  {
+    for (unsigned offset = 16; offset; offset >>= 1)
+      local = fmaxf(local, __shfl_down(local, offset, 32));
+    multiplier = 1.0F;
+    if (lane == 0) {
+      const int shift = scale_shift(local);
+      multiplier = __builtin_bit_cast(float, unsigned(127 + shift) << 23);
+      inverse[row] = __builtin_bit_cast(float, unsigned(127 - shift) << 23);
+    }
+    multiplier = __shfl(multiplier, 0, 32);
   }
-  multiplier = __shfl(multiplier, 0, 32);
 #pragma unroll
   for (unsigned i = 0; i < 5; ++i) {
     const unsigned c = (i * 32 + lane) * 4;
@@ -3082,6 +3108,16 @@ __global__ void PackQ2ScaledWaveRowsKernel(const float* x, __half* out,
   }
 }
 
+__global__ void PackQ2ScaledWaveRowsKernel(const float* x, __half* out,
+                                          float* inverse, std::uint32_t rows) {
+  PackQ2ScaledWaveRows<false>(x, out, inverse, rows);
+}
+#if LIE_QWEN_Q2_PACK_WAVE_MAX_ENABLED
+__global__ void PackQ2ScaledWaveMaxKernel(const float* x, __half* out,
+                                         float* inverse, std::uint32_t rows) {
+  PackQ2ScaledWaveRows<true>(x, out, inverse, rows);
+}
+#endif
 
 #include "q2_wave.hpp"
 #endif // Header-defined common kernels.

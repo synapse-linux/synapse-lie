@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.21)
+include("${LIE_ROOT}/cmake/provider/Source.cmake")
+
+function(expect_selection expected optimized architecture)
+  set(LIE_HIP_ARCHITECTURE "${architecture}")
+  lie_qwen_hc_down_tile12_selection("${optimized}" actual)
+  if(NOT actual STREQUAL expected)
+    message(FATAL_ERROR "Unexpected HC-down tile12 selection for ${optimized}/${architecture}: ${actual}")
+  endif()
+endfunction()
+
+expect_selection(ON ON gfx1151)
+expect_selection(OFF OFF gfx1151)
+expect_selection(OFF ON gfx1150)
+set(LIE_QWEN_HC_DOWN_TILE12_MODEL_SCREEN ON)
+expect_selection(ON ON gfx1151)
+unset(LIE_QWEN_HC_DOWN_TILE12_MODEL_SCREEN)
+set(LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC ON)
+expect_selection(OFF ON gfx1151)
+unset(LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DIAGNOSTIC)
+set(LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE ON)
+expect_selection(OFF ON gfx1151)
+unset(LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE)
+set(LIE_QWEN_MTP_EXACT_DOWN_CANDIDATE ON)
+expect_selection(OFF ON gfx1151)
+unset(LIE_QWEN_MTP_EXACT_DOWN_CANDIDATE)
+
+# The selection predicate and source composition must stay in sync. The
+# ordinary provider needs the two mixer bindings and the F16 projections
+# with the diagnostic switches disabled.
+foreach(option IN ITEMS LIE_GUFO_STATE_ACCESS LIE_DS4_RUNTIME_CACHE
+    LIE_QWEN_Q2_FORMATS LIE_QWEN_Q2_OPTIMIZED LIE_C17_ROW_READER LIE_C17_SAMPLING
+    LIE_VISION_WEIGHT_DECODE LIE_ATTENTION_DISPATCH_STATS LIE_LONG_CONTEXT_WMMA
+    LIE_DIRECTIONAL_STEERING)
+  set(${option} ON)
+endforeach()
+set(LIE_QWEN_HC_UP_TILE12_MODEL_SCREEN OFF)
+set(LIE_HIP_ARCHITECTURE gfx1151)
+lie_variant_files(ON ON native_files native_changes)
+set(model_header "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp")
+string(JSON model GET "${native_changes}" "${model_header}")
+foreach(entry IN ITEMS LiePrepareHcDownTile12 LiePrepareHcUpTile12)
+  if(NOT model MATCHES "${entry}")
+    message(FATAL_ERROR "Missing ordinary gfx1151 mirror binding ${entry}")
+  endif()
+endforeach()
+set(executor_header "src/models/qwen38_flash_next/kernels/rocm/executor.hpp")
+string(JSON executor GET "${native_changes}" "${executor_header}")
+if(NOT executor MATCHES "bool lie_c1_f16_stack")
+  message(FATAL_ERROR "Missing ordinary gfx1151 F16 stack binding")
+endif()
+
+set(executor_source "src/models/qwen38_flash_next/kernels/rocm/executor.cpp")
+string(JSON native_executor_impl GET "${native_changes}" "${executor_source}")
+foreach(binding IN ITEMS
+    "true, std::getenv(\"LIE_DIAG_HC_DOWN_TILE12_SILU\")"
+    "coalesce_activation && ordinary_decode && n_tokens == 1 && c.hc_count == 4"
+    "if (!activated)\n      SiluScale")
+  string(FIND "${native_executor_impl}" "${binding}" found)
+  if(found LESS 0)
+    message(FATAL_ERROR "Missing HC-down activation route guard or native fallback")
+  endif()
+endforeach()
+
+set(engine_header "src/models/qwen38_flash_next/engine.hpp")
+string(JSON native_engine GET "${native_changes}" "${engine_header}")
+if(native_engine MATCHES "LIE_GUFO_GREEDY_VOCABULARY")
+  message(FATAL_ERROR "Greedy vocabulary must be opt-in")
+endif()
+set(LIE_QWEN_C1_GREEDY_VOCABULARY ON)
+lie_variant_files(ON ON greedy_files greedy_changes)
+string(JSON greedy_engine GET "${greedy_changes}" "${engine_header}")
+string(JSON greedy_engine_impl GET "${greedy_changes}" "src/models/qwen38_flash_next/engine.cpp")
+string(JSON greedy_executor GET "${greedy_changes}" "src/models/qwen38_flash_next/kernels/rocm/executor.cpp")
+if(NOT greedy_engine MATCHES "LIE_GUFO_GREEDY_VOCABULARY" OR
+   NOT greedy_executor MATCHES "lie_hip_qwen_preview_launch" OR
+   NOT greedy_executor MATCHES "LIE_QWEN_DENSE_Q8_GREEDY")
+  message(FATAL_ERROR "Greedy vocabulary requires the source, launcher and plan bindings")
+endif()
+if(NOT greedy_engine_impl MATCHES "!sampler[.]RequiresDenseFrontier[(][)]")
+  message(FATAL_ERROR "Greedy preview must retain the dense frontier for score reporting")
+endif()
+unset(LIE_QWEN_C1_GREEDY_VOCABULARY)
+
+set(LIE_HIP_ARCHITECTURE gfx1150)
+lie_variant_files(ON ON fallback_files fallback_changes)
+string(JSON fallback GET "${fallback_changes}" "${model_header}")
+if(fallback MATCHES "LiePrepareHc(Down|Up)Tile12")
+  message(FATAL_ERROR "Found an unsupported tile12 mirror binding on gfx1150")
+endif()
+string(JSON fallback_executor GET "${fallback_changes}" "${executor_header}")
+if(fallback_executor MATCHES "bool lie_c1_f16_stack")
+  message(FATAL_ERROR "Found an unsupported F16 stack binding on gfx1150")
+endif()

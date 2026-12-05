@@ -25,6 +25,17 @@ benchmark records token IDs rather than decoded text, so this result verifies
 the image execution path and AR/MTP parity, not color recognition quality.
 Its one-sample prefill/decode values are observations, not a speed claim.
 
+## Original Antirez Q2 and Q4 on Strix Halo
+
+The December 5 release build ran both text GGUFs with the separate
+`mmproj-Qwen3.8-Flash-Next-Q8_0.gguf` projector. The shared core accepted two
+inline 224×224 PNGs in each request and expanded each image to 64 physical
+tokens. Q2 and Q4 returned `Blue, Red` in AR and with their embedded MTP
+predictors. Both MTP requests attempted drafts. The four short responses
+qualify the tested still-image pairing and color recognition.
+
+[Vision qualification and receipts](../benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/vision.json).
+
 ## Use
 
 Build as described in the [build guide](../guides/BUILD.md). `LIE_VISION=ON` is the
@@ -65,7 +76,7 @@ For a direct core client with one image appended to a user prompt:
 build/release/synapse-lie-bench --suite core \
   --model /models/target-00001-of-00004.gguf \
   --model-vision /models/encoder.gguf --image-file image.png \
-  --prompt-file prompt.txt --context 4096 --chunk 2048 \
+  --prompt-file prompt.txt --context 4096 --prefill-chunk 2048 \
   --users 2 --tg 128 --repetitions 3 \
   --output vision.jsonl --graphs vision-graphs
 ```

@@ -1,0 +1,55 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Share the existing exact F16 router projection across ordinary Q4 AR rows, preserving per-row top-k and shared experts.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  enum class RoutedExpertStop { kComplete, kBeforeDown, kBeforeGate };\n",
+      "new": "  enum class RoutedExpertStop { kComplete, kBeforeDown, kBeforeGate };\n  enum class RouterProjection { kCompute, kPrepared };\n  bool VerifyRouterRows(const DeviceTensor&, const float*, float*, std::uint32_t,\n                        std::string*) const;\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   RoutedExpertStop expert_stop = RoutedExpertStop::kComplete,\n                   bool ordinary_decode = false) const;",
+      "new": "                   RoutedExpertStop expert_stop = RoutedExpertStop::kComplete,\n                   bool ordinary_decode = false,\n                   RouterProjection router_projection = RouterProjection::kCompute) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           const lie_qwen_hqv_binding* terminal, RoutedExpertStop expert_stop,\n                           bool ordinary_decode) const {",
+      "new": "                           const lie_qwen_hqv_binding* terminal, RoutedExpertStop expert_stop,\n                           bool ordinary_decode, RouterProjection router_projection) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!Dense(l.router, x, s_.router, n_tokens, error_msg, ordinary_decode)) {",
+      "new": "  if (router_projection == RouterProjection::kCompute &&\n      !Dense(l.router, x, s_.router, n_tokens, error_msg, ordinary_decode)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "#include <cstdlib>\n",
+      "new": "#include <cstdlib>\n#include <cstdio>\n#include <cstring>\n\n#include \"lie/qwen_moe_vector.h\"\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "bool Executor::MoeBatch(const DeviceLayer& l, const float* x, float* out,",
+      "new": "// Runs only in the verification arm. Read the complete packed result\n// before overwriting it with the original singleton projection.\nbool Executor::VerifyRouterRows(const DeviceTensor& w, const float* x, float* output,\n                                std::uint32_t rows, std::string* error) const {\n  std::array<float, kDecodeRows * 513> grouped, reference;\n  const auto words = std::size_t{rows} * w.rows;\n  const auto bytes = words * sizeof(float);\n  if (!Check(hipStreamSynchronize(stream_), error) ||\n      !Check(hipMemcpy(grouped.data(), output, bytes, hipMemcpyDeviceToHost), error))\n    return false;\n  for (std::uint32_t row = 0; row < rows; ++row) {\n    if (!Dense(w, x + std::size_t{row} * w.cols, output + std::size_t{row} * w.rows, 1, error))\n      return false;\n  }\n  if (!Check(hipStreamSynchronize(stream_), error) ||\n      !Check(hipMemcpy(reference.data(), output, bytes, hipMemcpyDeviceToHost), error))\n    return false;\n  if (std::memcmp(grouped.data(), reference.data(), bytes) != 0)\n    return Fail(error, \"Grouped Q4 AR router differs from the per-row projection\");\n  std::fprintf(stderr, \"LIE_Q4_AR_ROUTER rows=%u f32_words=%zu exact=1\\n\", rows, words);\n  return true;\n}\n\nbool Executor::MoeBatch(const DeviceLayer& l, const float* x, float* out,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "    // Retain the scalar router and shared expert per row. The same routed\n    // slots feed the two grouped projections in their original order.\n    for (std::uint32_t row = 0; row < rows; ++row) {",
+      "new": "    static const char* const router_mode = std::getenv(\"LIE_DIAG_QWEN_Q4_AR_ROUTER_ROWS\");\n    static const bool verify_router = router_mode && std::strcmp(router_mode, \"verify\") == 0;\n    static const bool group_router = verify_router || lie_kernel_variant_enabled(true, router_mode);\n    auto router_projection = RouterProjection::kCompute;\n    if (group_router && l.router.rows == c.num_experts + 1 &&\n        lie_qwen_router_rows_candidate(static_cast<std::uint32_t>(l.router.type),\n                                      l.router.cols, l.router.rows, rows, false)) {\n      if (!DenseBatch(l.router, x, base.router, rows, error) ||\n          (verify_router && !VerifyRouterRows(l.router, x, base.router, rows, error)))\n        return false;\n      router_projection = RouterProjection::kPrepared;\n    }\n    // Top-k and shared experts retain their per-row scheduling and output.\n    for (std::uint32_t row = 0; row < rows; ++row) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "                                  batch_q4_gate ? RoutedExpertStop::kBeforeGate\n                                                : RoutedExpertStop::kBeforeDown);",
+      "new": "                                  batch_q4_gate ? RoutedExpertStop::kBeforeGate\n                                                : RoutedExpertStop::kBeforeDown,\n                                  false, router_projection);",
+      "count": 1
+    }
+  ]
+}

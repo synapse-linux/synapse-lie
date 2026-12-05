@@ -61,6 +61,10 @@ typedef enum {
 } lie_qwen_gated_experts_route;
 lie_qwen_gated_experts_route lie_qwen_gated_experts_route_select(
     const lie_qwen_gated_experts_request *);
+/* One original Antirez AR C1 input can feed both exact gated vector paths. */
+bool lie_qwen_moe_input_reuse_eligible(const lie_qwen_gated_experts_request *);
+bool lie_qwen_moe_input_reuse_default(uint32_t position, bool antirez_q2);
+uint64_t lie_qwen_moe_input_reuse_graph_key(uint64_t trunk, bool enabled);
 /* Internal candidate: actual target IQ2 envelope, outside prefill. */
 bool lie_qwen_iq2_fragment_candidate(const lie_qwen_gated_experts_request *);
 /* MoeExperts selection is split at RouteHints: admission is read before its
@@ -70,6 +74,11 @@ typedef struct {
     uint32_t tokens, used, hidden_size, expert_ff, hc_count, hc_low_rank;
     bool prefill, wide_mixer, output_is_block;
 } lie_qwen_moe_host_request;
+/* Exact raw Q4_K gate/up and raw MXFP4 down triplet. */
+bool lie_qwen_moe_q4_gate_pack_eligible(const lie_qwen_moe_host_request *,
+    bool ordinary_decode, size_t packed_capacity);
+bool lie_qwen_moe_q4_gate_pack_default(uint32_t position);
+uint64_t lie_qwen_routed_gate_pack_graph_key(uint64_t trunk, bool enabled);
 typedef struct {
     bool iq2_wmma, compact_down;
 } lie_qwen_moe_host_admission;
@@ -97,6 +106,11 @@ bool lie_qwen_moe_mxfp4_wide_down_eligible(const lie_qwen_moe_host_request *,
     lie_qwen_moe_host_dispatch, uint32_t pair_rows, uint32_t pair_tiles);
 /* Reuse the per-expert wide and tail tiles for the exact original Q4 prefill. */
 bool lie_qwen_moe_mxfp4_mixed_prefill_eligible(const lie_qwen_moe_host_request *);
+/* Ordinary expert-major Q4 prefill is qualified through 128K. The diagnostic
+ * can retain the 8K control or exercise the full 256K range. */
+uint32_t lie_qwen_moe_q4_mixed_gate_limit(const char *override);
+bool lie_qwen_moe_q4_mixed_gate_prefix(uint32_t prefix_tokens, uint32_t chunk_tokens,
+    uint32_t context_capacity, bool continued, uint32_t frontier_limit);
 typedef enum {
     LIE_QWEN_MOE_VECTOR,
     LIE_QWEN_MOE_GROUP_SLOTS,
@@ -123,6 +137,10 @@ typedef struct {
  * are flattened prefill slots. Partition only output rows within a wave. */
 bool lie_qwen_moe_mxfp4_prefill_rows4_plan_make(const lie_qwen_moe_vector_shape *,
                                                lie_qwen_moe_vector_plan *);
+/* Raw MXFP4 down for qualified wide Q4 verification cohorts.
+ * The caller supplies ten flattened slots per target row. */
+bool lie_qwen_moe_mxfp4_decode_rows4_plan_make(const lie_qwen_moe_vector_shape *,
+                                              lie_qwen_moe_vector_plan *);
 /* Lossless K64 planes of 128 rows for the original Antirez MXFP4 down
  * tensor. The caller supplies the byte extent excluding its guard tail. */
 enum {
@@ -151,6 +169,13 @@ typedef struct {
 bool lie_qwen_moe_scratch_plan_make(uint32_t storage, uint32_t k, uint32_t input_k, uint32_t tokens,
                                     uint32_t experts, uint32_t used, bool gated,
                                     lie_qwen_moe_scratch_plan *);
+typedef struct {
+    lie_qwen_moe_scratch_plan scratch;
+    lie_gpu_launch_grid grouping, gate;
+} lie_qwen_iq2_cohort_plan;
+/* Exact Antirez Q2 verification gate/up for 9–24 target rows. */
+bool lie_qwen_moe_iq2_cohort_plan_make(const lie_qwen_gated_experts_request *,
+                                     lie_qwen_iq2_cohort_plan *);
 #ifdef __cplusplus
 }
 #endif

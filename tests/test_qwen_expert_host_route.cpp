@@ -133,6 +133,26 @@ int main() {
   CHECK(lie_qwen_moe_mxfp4_mixed_prefill_eligible(&ud_q4));
   CHECK(!lie_qwen_moe_mxfp4_mixed_prefill_eligible(&mixed_q4));
   CHECK(!lie_qwen_moe_mxfp4_mixed_prefill_eligible(nullptr));
+  const auto early = lie_qwen_moe_q4_mixed_gate_limit("0");
+  const auto ordinary = lie_qwen_moe_q4_mixed_gate_limit(nullptr);
+  const auto diagnostic = lie_qwen_moe_q4_mixed_gate_limit("1");
+  CHECK(early == 8192 && ordinary == 262144 && diagnostic == ordinary);
+  CHECK(lie_qwen_moe_q4_mixed_gate_limit("") == early);
+  CHECK(lie_qwen_moe_q4_mixed_gate_limit("other") == early);
+  for (uint32_t prefix = 0; prefix <= 264192; prefix += 2048) {
+    constexpr uint32_t chunk = 2048;
+    constexpr uint32_t capacity = 264192;
+    for (const auto limit : {early, ordinary, diagnostic}) {
+      CHECK(lie_qwen_moe_q4_mixed_gate_prefix(prefix, chunk, capacity, true, limit) ==
+            (prefix < limit));
+      CHECK(lie_qwen_moe_q4_mixed_gate_prefix(prefix, chunk, capacity, false, limit) ==
+            (prefix == 0));
+      CHECK(!lie_qwen_moe_q4_mixed_gate_prefix(prefix + 1, chunk, capacity, true, limit));
+      CHECK(!lie_qwen_moe_q4_mixed_gate_prefix(prefix, chunk - 1, capacity, true, limit));
+      CHECK(!lie_qwen_moe_q4_mixed_gate_prefix(prefix, chunk, prefix + chunk - 1, true, limit));
+    }
+  }
+  CHECK(!lie_qwen_moe_q4_mixed_gate_prefix(UINT32_MAX, 2048, 262144, true, ordinary));
   CHECK(!lie_qwen_moe_q4_wide_down_eligible(&ud_q4, {true,true,false,false,
         LIE_QWEN_MOE_EPILOGUE_F16}, 128, 10));
   for (const uint32_t rows : {64u, 128u}) {

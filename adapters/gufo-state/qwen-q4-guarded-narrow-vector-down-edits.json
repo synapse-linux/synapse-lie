@@ -1,0 +1,72 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Group original Q4 guarded AR routed gate/up and MXFP4 down across two to eight rows on gfx1151, retaining per-row router, shared expert and epilogue.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool MoePrepared(const DeviceLayer&, const float*, float*, std::uint32_t, std::string*, bool,\n                   const lie_qwen_iq2_prefill_scope*, bool, const lie_qwen_hqv_binding*) const;",
+      "new": "  enum class RoutedExpertStop { kComplete, kBeforeDown, kBeforeGate };\n  bool MoePrepared(const DeviceLayer&, const float*, float*, std::uint32_t, std::string*, bool,\n                   const lie_qwen_iq2_prefill_scope*, bool, const lie_qwen_hqv_binding*,\n                   RoutedExpertStop expert_stop = RoutedExpertStop::kComplete) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr, bool compact_q4_final = false) const;\n  bool MoeBatch",
+      "new": "const lie_qwen_iq2_prefill_scope* iq2_scope = nullptr, bool compact_q4_final = false,\n                  RoutedExpertStop expert_stop = RoutedExpertStop::kComplete) const;\n  bool MoeBatch"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  bool MoeBatch(const DeviceLayer& l, const float* x, float* out,\n                std::uint32_t rows, std::string* error) const;",
+      "new": "  bool MoeBatch(const DeviceLayer& l, const float* x, float* out,\n                std::uint32_t rows, std::string* error,\n                bool allow_narrow_q4_down = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "const lie_qwen_hqv_binding* terminal) const {",
+      "new": "const lie_qwen_hqv_binding* terminal, RoutedExpertStop expert_stop) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "iq2_scope, compact_q4_final);\n}\n\nbool Executor::MoeExperts",
+      "new": "iq2_scope, compact_q4_final, expert_stop);\n}\n\nbool Executor::MoeExperts"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool compact_q4_final) const {\n#if !LIE_QWEN_COMPACT_FINAL_GFX1151",
+      "new": "bool compact_q4_final, RoutedExpertStop expert_stop) const {\n#if !LIE_QWEN_COMPACT_FINAL_GFX1151"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    // Q2 down consumes the existing F32 slot buffer, splitting activations",
+      "new": "    if (expert_stop == RoutedExpertStop::kBeforeDown) return true;\n    // Q2 down consumes the existing F32 slot buffer, splitting activations"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  } else {\n    if (!GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, x, s_.ids, s_.gate_e,",
+      "new": "  } else {\n    if (expert_stop == RoutedExpertStop::kBeforeGate) return true;\n    if (!GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, x, s_.ids, s_.gate_e,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "  if (narrow_q4 || wide_q2) {",
+      "new": "  static const bool batch_mxfp4_down = lie_kernel_variant_enabled(\n      true, std::getenv(\"LIE_DIAG_QWEN_Q4_NARROW_VECTOR_DOWN\"));\n  static const bool batch_q4_gate = lie_kernel_variant_enabled(\n      true, std::getenv(\"LIE_DIAG_QWEN_Q4_NARROW_GROUPED_GATE\"));\n  if (narrow_q4 && allow_narrow_q4_down && batch_mxfp4_down &&\n      c.hidden_size == 2560 && c.expert_ff == 640 && c.num_experts_used == 10 &&\n      l.ffn_down_exps.rows == 2560 && l.ffn_down_exps.cols == 640 &&\n      l.ffn_down_exps.experts == 512 && !l.ffn_down_exps.lie_mxfp4_plane128_bytes) {\n    // Retain the scalar router and shared expert per row. The same routed\n    // slots feed the two grouped projections in their original order.\n    for (std::uint32_t row = 0; row < rows; ++row) {\n      const auto offset = std::size_t{row} * c.hidden_size;\n      UseScratch(RowScratch(base, row));\n      const bool ok = MoePrepared(l, x + offset, out + offset, 1, error,\n                                  false, nullptr, false, nullptr,\n                                  batch_q4_gate ? RoutedExpertStop::kBeforeGate\n                                                : RoutedExpertStop::kBeforeDown);\n      UseScratch(base);\n      if (!ok) return false;\n    }\n    const auto used = c.num_experts_used;\n    if (batch_q4_gate &&\n        !GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, x, base.ids, base.gate_e,\n                      rows, used, error))\n      return false;\n    if (!Experts(l.ffn_down_exps, base.gate_e, base.ids, base.down_e,\n                 rows * used, 1, rows, error))\n      return false;\n    for (std::uint32_t row = 0; row < rows; ++row) {\n      const auto view = RowScratch(base, row);\n      const auto offset = std::size_t{row} * c.hidden_size;\n      MoeEpilogue(view.down_e, view.weights, view.shexp_out,\n                  view.router + c.num_experts, c.num_experts + 1,\n                  out + offset, 1, used, c.hidden_size, stream_);\n    }\n    return true;\n  }\n  if (narrow_q4 || wide_q2) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "#include <array>\n",
+      "new": "#include <array>\n#include <cstdlib>\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "bool Executor::MoeBatch(const DeviceLayer& l, const float* x, float* out,\n                        std::uint32_t rows, std::string* error) const {",
+      "new": "bool Executor::MoeBatch(const DeviceLayer& l, const float* x, float* out,\n                        std::uint32_t rows, std::string* error,\n                        bool allow_narrow_q4_down) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "  const bool steering_ffn = std::ranges::any_of(items, [](const auto& item) {",
+      "new": "  const bool ordinary_ar = std::ranges::none_of(items, [](const auto& item) {\n    return item.session->mtp_enabled_ || item.session->LieSteeringActive() ||\n           item.session->VisionLayout().PrefixLength() != 0;\n  });\n  const bool steering_ffn = std::ranges::any_of(items, [](const auto& item) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "      if (!MoeBatch(l, base.mixed, base.block_out, rows, error))",
+      "new": "      if (!MoeBatch(l, base.mixed, base.block_out, rows, error, ordinary_ar))"
+    }
+  ]
+}

@@ -89,6 +89,15 @@ class LieStateAccess {
 public:
   // Borrow immutable numerical descriptors; only host observer slots mutate.
   static const auto& MatrixDevice(Model& m) noexcept { return *m.device_; }
+#ifdef LIE_GUFO_MOE_Q8_REUSE_C1
+  static bool MoeQ8Reuse(const Model& m) noexcept { return m.executor_->LieMoeQ8ReuseActive(); }
+#endif
+#ifdef LIE_GUFO_FUSED_ROUTER_C1
+  static bool FusedRouter(const Model& m) noexcept { return m.executor_->LieFusedRouterActive(); }
+#endif
+#ifdef LIE_GUFO_GREEDY_VOCABULARY
+  static bool GreedyVocabulary(const Model& m) noexcept { return m.executor_->LiePreviewActive(); }
+#endif
 #ifdef LIE_DS4_RUNTIME_CACHE
 #if LIE_C17_ROW_READER
   // Borrow only the row table and committed n-gram history. The C17
@@ -190,6 +199,9 @@ public:
     // Only the LIE binding may supply a scope already validated by its C17
     // policy transaction. Native snapshot APIs retain their steering refusal.
     if(s.LieSteeringActive()&&!owned_scope){error="steering state requires owned policy admission";return LIE_INVALID;}
+#ifdef LIE_GUFO_GREEDY_VOCABULARY
+    if (!restore && !s.LieEnsureDenseFrontier(&error)) return LIE_BACKEND_FAILED;
+#endif
     auto& d=*s.session_;const auto& c=s.model_->config();auto stream=d.owner_->stream();
 #ifdef LIE_DS4_RUNTIME_CACHE
     const auto geometry=Geometry(s);uint64_t payload=0;
@@ -291,7 +303,11 @@ public:
 #endif
         case LIE_STATE_CACHE_SCOPE:continue;
         case LIE_STATE_TOKENS:bound=s.tokens_.data();device=false;break;
-        case LIE_STATE_LOGITS:bound=s.logits_.data();device=false;break;
+        case LIE_STATE_LOGITS:
+#ifdef LIE_GUFO_GREEDY_VOCABULARY
+          if (restore) s.lie_preview_frontier_.position=0;
+#endif
+          bound=s.logits_.data();device=false;break;
 #ifndef LIE_DS4_RUNTIME_CACHE
         case LIE_STATE_NGRAM:bound=d.ngram_.prev.data();device=false;break;
 #endif

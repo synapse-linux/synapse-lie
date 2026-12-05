@@ -52,3 +52,110 @@ Each independent user received the same 8,192-token prefix and a 128-token outpu
 At C8 on these prompts, AR reaches 81.40 tok/s for Q2 and 77.01 for Q4. MTP delivers 33.04 and 31.05 tok/s respectively, close to its C1 rates. All MTP cohorts completed without a recorded output divergence. AR output divergences are preserved in the measurements.
 
 [All 512 walk points](corpus-walk-256k.csv) · [All 40 cohorts](concurrent-8k.csv) · [Verified receipts](receipts.json).
+
+## Guarded MTP target profile
+
+On the gfx1151 build with the optimized Qwen backend, set
+`LIE_DIAG_QWEN_MTP_BATCH=target` and pass `--mtp`. The profile checks
+the original layer and expert tensor layouts before using the batch
+target. Unsupported MTP layouts retain the isolated target verifier.
+Use `LIE_DIAG_QWEN_MTP_BATCH=1` for the predictor-only experiment.
+
+The composed build used the original Q2 and Q4 weights, 8,192
+physical tokens per session, PP2048, TG128 and cache off. Each row
+has one serial sample and one batch sample.
+
+| Model | Users | Serial PP | Batch PP | Serial TG | Batch TG | IDs matching |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q4 | 2 | 1753.10 | 1749.46 | 31.78 | 44.39 | 256 / 256 |
+| Q2 | 8 | 1647.42 | 1617.90 | 33.53 | 85.44 | 1024 / 1024 |
+| Q4 | 8 | 1625.78 | 1695.79 | 31.74 | 85.16 | 1024 / 1024 |
+
+Q4 also matches draft and acceptance counts in both cases. Q2 matches
+generated IDs with different acceptance counts. The prefill samples
+vary with run order in the preceding Q4 experiment. These measurements
+cover the matched greedy 8K workloads.
+
+## Guarded AR target profile
+
+Set `LIE_DIAG_QWEN_AR_BATCH=target` for the matched Q2/Q4 AR profile.
+The benchmark control uses `LIE_DIAG_QWEN_AR_BATCH=serial` to run
+isolated decode within the same multi-session workload. This uses the
+same model, 8,192 physical input IDs, PP2048, TG128 and cache off.
+
+| Model | Users | Serial PP | Batch PP | Serial TG | Batch TG | IDs matching |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 2 | 1662.06 | 1664.23 | 27.90 | 43.90 | 256 / 256 |
+| Q2 | 4 | 1659.93 | 1655.76 | 27.89 | 66.28 | 512 / 512 |
+| Q2 | 8 | 1646.81 | 1645.23 | 27.89 | 86.70 | 1024 / 1024 |
+| Q4 | 2 | 1760.50 | 1703.66 | 26.39 | 37.86 | 256 / 256 |
+| Q4 | 4 | 1744.97 | 1744.79 | 26.30 | 51.04 | 512 / 512 |
+| Q4 | 8 | 1720.75 | 1676.32 | 26.28 | 61.13 | 1024 / 1024 |
+
+Each row has one sample per arm. The Q4 prefill samples include lower
+rates at C2 and C8. The two profiles remain opt-in for the measured
+greedy workloads.
+
+## Guarded default decode
+
+The later gfx1151 provider enables the guarded path for concurrent text
+sessions when their actual Q2 or Q4 shapes match. AR supports normal
+sampling. MTP uses the existing per-request argmax verifier check and
+keeps an isolated target for sampled requests. Use
+`LIE_DIAG_QWEN_AR_BATCH=serial` or `LIE_DIAG_QWEN_MTP_BATCH=0` for the
+serial control. `LIE_DIAG_QWEN_BATCH_WITNESS=1` reports reached guarded
+dispatches without selecting a decode route.
+
+At PP2048, TG128, 8K and C8 the default matched all 4,096 serial IDs.
+Aggregate TG was 86.71 (Q2 AR), 85.48 (Q2 MTP), 61.25 (Q4 AR) and
+85.29 (Q4 MTP) tok/s. The two sampled MTP C2 fallback comparisons
+matched all 512 IDs. The 4K Q4 AR replay matched another 64 IDs.
+The Q2 serial chunk-width difference at 4K was corrected separately.
+With the prepared rows delivered in the same 2,048-token numerical
+tiles, chunk 2048 and chunk 4096 match all 32 dense-logit hashes. The
+final Q2 AR C8 ABBA at PP2048 matches every output and measures
+1,643.33 and 1,643.43 prefill tok/s, compared with 1,649.95 and
+1,641.51 for the controls. Both candidate decode rates are 86.7 tok/s.
+
+[Current release measurements](../release-2026-12-05/README.md).
+
+## Regression checks for later builds
+
+Use the coordinated benchmark runners with the same original weights, physical
+prompt, dispatch profile, GPU and driver. Keep a verified serial reference
+for each model, mode and concurrency being compared. Run the candidate with
+the same 8K physical IDs, PP2048, TG128 and cache off. Check all 128 IDs
+per session across all repetitions.
+
+```sh
+python3 tools/qualification/qwen-regression.py mtp serial.jsonl candidate.jsonl
+python3 tools/qualification/qwen-regression.py ar serial.jsonl candidate.jsonl
+```
+
+Use an execution witness from the candidate to verify actual predictor or
+target batching when comparing an optimization against the serial reference.
+Greedy output equality covers the recorded prompts and cohorts.
+
+For other physical prompt lengths, pass `--prompt-tokens N`. Use
+`--seed SEED` to compare explicitly seeded sampled results by repetition
+and user. Use `--ram-restore` for two or more repetitions with RAM auto,
+live-session retention off and SSD off. The checker requires a cold
+request and a genuine RAM restore for every later request, with the
+same restored token count in both arms.
+
+For the C1 AR prefill check, retain two rounds in AB/BA order on the historical
+corpus from 2K through 256K, PP2048/TG128 and cache off. Declare the tolerated
+loss based on repeatability in matched control runs before measuring. The
+checker compares both orders at every frontier and across the complete curve.
+The example uses a 3 percent tolerance.
+
+```sh
+python3 tools/qualification/qwen-regression.py prefill \
+  control-a.jsonl candidate-a.jsonl candidate-b.jsonl control-b.jsonl \
+  --max-loss-percent 3
+```
+
+Exit 0 means pass. Exit 1 means a reproduced performance regression or a
+divergent output token. Exit 2 reports an invalid comparison or a one-order
+performance miss that needs a fresh matched run. The CPU CTest checks the
+checker with fixtures. The GPU runners produce original-model evidence.

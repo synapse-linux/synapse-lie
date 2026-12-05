@@ -1,0 +1,67 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Bind opt-in sparse AR C1 mark partitions to the ordinary Antirez forward and graph key",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#include \"lie/qwen_iq2_commit.h\"\n",
+      "new": "#include \"lie/qwen_iq2_commit.h\"\n#include \"lie/qwen_indexer.h\"\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool ordinary_indexer_prefill = false, bool compact_q4_final = false,\n                 const Q8Input* prepared_hc = nullptr) const;",
+      "new": "bool ordinary_indexer_prefill = false, bool compact_q4_final = false,\n                 const Q8Input* prepared_hc = nullptr,\n                 const lie_qwen_indexer_partition_plan* partition = nullptr) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool ordinary_indexer_prefill, bool compact_q4_final,\n                         const Q8Input* prepared_hc) const {",
+      "new": "bool ordinary_indexer_prefill, bool compact_q4_final,\n                         const Q8Input* prepared_hc,\n                         const lie_qwen_indexer_partition_plan* partition) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "std::string* error_msg, bool greedy, bool hc_pack_requested) const;",
+      "new": "std::string* error_msg, bool greedy, bool hc_pack_requested,\n                   const lie_qwen_indexer_partition_plan* partition) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool hc_pack_requested) const {",
+      "new": "bool hc_pack_requested,\n                           const lie_qwen_indexer_partition_plan* partition) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::uint64_t key = lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested);",
+      "new": "  static const bool partition_enabled = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_INDEXER_PARTITION_C1\"));\n  lie_qwen_indexer_partition_plan partition_plan{};\n  const lie_qwen_indexer_partition_plan* partition = nullptr;\n  if (partition_enabled && sparse && c.compress_ratio == 4 &&\n      mode == ForwardMode::kDecode && !prefill_phase && !speculative &&\n      !session.mtp_enabled_ && n == 1 && !MatrixRows(n) &&\n      !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0 &&\n      lie_gufo::activation_observer == nullptr && MtpTracePosition() == UINT32_MAX &&\n      s_.scores && !model_->layers().empty()) {\n    const auto& layer = model_->layers().front();\n    const bool antirez_q2 = layer.ffn_gate_exps.type == GgmlType::kIQ2_XXS &&\n        layer.ffn_up_exps.type == GgmlType::kIQ2_XXS &&\n        layer.ffn_down_exps.type == GgmlType::kQ2_K;\n    const bool antirez_q4 = layer.ffn_gate_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_up_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_down_exps.type == GgmlType::kMXFP4;\n    if (antirez_q2 || antirez_q4) {\n      const auto route = lie_qwen_attention_host_route_make(\n          n, session.max_context_, c.compress_ratio, false, sparse, false);\n      const lie_qwen_indexer_partition_request request{\n          n, route.first_query, start_pos, c.indexer_heads, c.indexer_head_dim,\n          c.compress_ratio, c.indexer_top_k / c.compress_ratio, mask_words_, route.max_blocks,\n          static_cast<std::size_t>(select_chunk_) * mask_words_ * 32, true};\n      if (lie_qwen_indexer_partition_plan_make(&request, &partition_plan))\n        partition = &partition_plan;\n    }\n  }\n  const std::uint64_t key = lie_qwen_indexer_partition_graph_key(\n      lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested), partition != nullptr);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": ", hc_pack_requested);",
+      "new": ", hc_pack_requested, partition);",
+      "count": 2
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "session.VisionLayout().PrefixLength()==0, compact_q4_final,\n                          hc_input.data ? &hc_input : nullptr))",
+      "new": "session.VisionLayout().PrefixLength()==0, compact_q4_final,\n                          hc_input.data ? &hc_input : nullptr, partition))",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    // Align score rows to full cache lines. The selector still considers\n",
+      "new": "    if (partition &&\n        !lie_hip_qwen_attention_select_partitioned(\n            s_.iq, s.block_k, s_.mask, s_.scores, pos, partition, stream_)) {\n      AssignError(error_msg, \"bounded C1 indexer partition binding refused\");\n      return false;\n    }\n    // Align score rows to full cache lines. The selector still considers\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "         t0 < n_tokens; t0 += select_chunk_) {",
+      "new": "         !partition && t0 < n_tokens; t0 += select_chunk_) {",
+      "count": 1
+    }
+  ]
+}

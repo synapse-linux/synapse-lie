@@ -14,6 +14,8 @@ if(NATIVE_SIGNATURE)
 endif()
 set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 set(header src/models/qwen38_flash_next/kernels/rocm/executor.hpp)
+# Keep the isolated screen's surrounding provider defaults in both arms.
+set(LIE_TEST_MATCHED_CONTROL_DIAGNOSTIC ON)
 set(LIE_QWEN_Q8_FIXED6144_MODEL_SCREEN OFF)
 lie_variant_files(ON ON native_files native_changed)
 string(JSON old GET "${native_changed}" "${executor}")

@@ -2,6 +2,7 @@
 #include "lie/qwen_mtp_length.h"
 #include "src/models/qwen38_flash_next/mtp_policy.hpp"
 #include <array>
+#include <bit>
 #include <cassert>
 #include <cstdint>
 #include <cstdio>
@@ -22,6 +23,25 @@ static void equal_state(const MtpLengthController& old,
   assert(std::memcmp(&previous, &now.state, sizeof(previous)) == 0);
 }
 int main() {
+  {
+    lie_qwen_mtp_length length{};
+    lie_qwen_mtp_length_init(&length, 2, 8);
+    lie_qwen_mtp_length_set_ds4_cycle(&length, true);
+    assert(!lie_qwen_mtp_length_batch_seeded(&length));
+    lie_qwen_mtp_length_observe_ar_token(&length);
+    assert(lie_qwen_mtp_length_batch_seeded(&length));
+    lie_qwen_mtp_length_set_ds4_cycle(&length, false);
+    assert(lie_qwen_mtp_length_batch_seeded(&length));
+    lie_qwen_mtp_length_invalidate_ds4_draft(&length);
+    assert(!lie_qwen_mtp_length_batch_seeded(&length));
+    lie_qwen_mtp_length_observe(&length, 1, 1, 2048);
+    assert(lie_qwen_mtp_length_batch_seeded(&length));
+    assert(lie_qwen_mtp_length_restore(&length, &length.state));
+    assert(!lie_qwen_mtp_length_batch_seeded(&length));
+    lie_qwen_mtp_length_observe_ar_token(&length);
+    lie_qwen_mtp_length_reset(&length);
+    assert(!lie_qwen_mtp_length_batch_seeded(&length));
+  }
   {
     lie_qwen_mtp_length ds4{};
     lie_qwen_mtp_length_init(&ds4, 2, 1);
@@ -95,6 +115,47 @@ int main() {
     lie_qwen_mtp_length_observe_ar_token(&exact);
     assert(lie_qwen_mtp_length_choose(&exact, 1, 2048) == 1);
     assert(lie_qwen_mtp_length_restore(&exact, &exact.state));
+  }
+  {
+    lie_qwen_mtp_length depth{};
+    lie_qwen_mtp_length_init(&depth, 2, 8);
+    assert(!lie_qwen_mtp_length_batch_second_draft(nullptr));
+    assert(!lie_qwen_mtp_length_batch_second_draft(&depth));
+    for (unsigned i = 0; i < 6; ++i)
+      lie_qwen_mtp_length_observe(&depth, 1, 1, 8192);
+    assert(lie_qwen_mtp_length_batch_second_draft(&depth));
+    std::array<lie_qwen_mtp_batch_depth_row, 8> rows{};
+    const auto accepted_state = depth.state;
+    const auto limit = std::uint32_t{1} << rows.size();
+    for (std::uint32_t mask = 0; mask < limit; ++mask) {
+      for (std::size_t i = 0; i < rows.size(); ++i)
+        rows[i] = {&depth, (mask & (std::uint32_t{1} << i)) ? 3U : 2U};
+      assert(lie_qwen_mtp_length_batch_second_draft_mask(rows.data(), rows.size(), false) == mask);
+      assert(lie_qwen_mtp_length_batch_second_draft_mask(rows.data(), rows.size(), true) ==
+             (std::popcount(mask) >= 6 ? mask : 0U));
+    }
+    rows[0].length = nullptr;
+    rows[7].max_tokens = 1;
+    assert(lie_qwen_mtp_length_batch_second_draft_mask(rows.data(), rows.size(), true) == 0x7eU);
+    assert(lie_qwen_mtp_length_batch_second_draft_mask(rows.data(), rows.size() - 1, true) == 0U);
+    assert(lie_qwen_mtp_length_batch_second_draft_mask(rows.data(), rows.size() + 1, false) == 0U);
+    assert(lie_qwen_mtp_length_batch_second_draft_mask(nullptr, rows.size(), true) == 0U);
+    assert(std::memcmp(&depth.state, &accepted_state, sizeof(accepted_state)) == 0);
+    lie_qwen_mtp_length_observe(&depth, 1, 2, 8192);
+    assert(!lie_qwen_mtp_length_batch_second_draft(&depth));
+    for (unsigned i = 0; i < 4; ++i)
+      lie_qwen_mtp_length_observe(&depth, 2, 2, 8192);
+    assert(lie_qwen_mtp_length_batch_second_draft(&depth));
+    auto single = depth;
+    single.limit = 1;
+    assert(!lie_qwen_mtp_length_batch_second_draft(&single));
+    auto serial = depth;
+    lie_qwen_mtp_length_set_ds4_cycle(&serial, true);
+    assert(!lie_qwen_mtp_length_batch_second_draft(&serial));
+    lie_qwen_mtp_length_observe(&depth, 0, 1, 8192);
+    assert(!lie_qwen_mtp_length_batch_second_draft(&depth));
+    lie_qwen_mtp_length_reset(&depth);
+    assert(!lie_qwen_mtp_length_batch_second_draft(&depth));
   }
   constexpr std::array<std::uint32_t, 8> contexts{
       0, 4095, 4096, 4097, 32768, 32769, 131072, 262144};

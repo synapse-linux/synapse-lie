@@ -3,6 +3,7 @@
 #define LIE_QWEN_HC_Q4_RESIDUAL_H
 #include "lie/qwen_hc_q8_norm_view.h"
 #include "lie/qwen_hc_state.h"
+#include "lie/qwen_hc_moe_next.h"
 
 #ifndef LIE_QWEN_HC_Q4_RESIDUAL_ENABLED
 #define LIE_QWEN_HC_Q4_RESIDUAL_ENABLED 0
@@ -18,6 +19,8 @@ typedef struct {
     bool panel32_input;
     /* The checked FFN consumers read the published F16 and tiled Q8. */
     bool packed_mix_only;
+    /* Q2 borrows the same producer but retires the original F16 expert rows. */
+    const lie_qwen_hc_moe_next_binding *half_resume;
 } lie_qwen_hc_q4_residual;
 
 enum { LIE_QWEN_Q4_TERMINAL_ROWS = LIE_QWEN_Q8_MACRO_TOKENS };
@@ -68,7 +71,8 @@ typedef struct {
 static inline bool lie_qwen_hc_q4_terminal_bind(const lie_qwen_hqv_binding *full,
         const lie_qwen_hc_q4_residual *state, lie_qwen_hc_q4_terminal_binding *out) {
     if (!out || !lie_qwen_hc_q4_residual_view_valid(full, state) ||
-        state->pending || !state->panel32_input || !state->packed_mix_only)
+        state->pending || state->half_resume ||
+        !state->panel32_input || !state->packed_mix_only)
         return false;
     const size_t first = full->rows - LIE_QWEN_Q4_TERMINAL_ROWS;
     const size_t row_bytes[LIE_QWEN_HQV_COUNT] = {

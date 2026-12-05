@@ -32,6 +32,7 @@ typedef struct {
     bool ds4_depth3_engaged;
     uint8_t ds4_forced_depth; /* 0=auto, 2/3=diagnostic row depth. */
     uint8_t ds4_first_accept_window;
+    bool batch_seeded; /* A decode committed after the latest prompt/reset. */
     uint32_t ds4_cycles;
     uint32_t ds4_reject2_streak;
 } lie_qwen_mtp_length;
@@ -48,6 +49,20 @@ void lie_qwen_mtp_length_set_ds4_depth(lie_qwen_mtp_length *, uint8_t depth);
 /* A changed prompt invalidates the pending predictor proposal. Keep the
  * measured depth window, as DS4 does, but require one ordinary target row. */
 void lie_qwen_mtp_length_invalidate_ds4_draft(lie_qwen_mtp_length *);
+/* Candidate batch verification starts after an ordinary decode establishes
+ * the frontier. Switching between isolated and batched policy preserves it. */
+bool lie_qwen_mtp_length_batch_seeded(const lie_qwen_mtp_length *);
+/* Select a second draft for one row of the exact greedy C8 target. The
+ * caller owns cohort eligibility and remaining proposal capacity. */
+bool lie_qwen_mtp_length_batch_second_draft(const lie_qwen_mtp_length *);
+typedef struct {
+    const lie_qwen_mtp_length *length;
+    size_t max_tokens;
+} lie_qwen_mtp_batch_depth_row;
+/* One bit per eligible row of the exact greedy C8 target. The optional
+ * cohort gate requires six eligible rows before adding a second draft. */
+uint32_t lie_qwen_mtp_length_batch_second_draft_mask(
+    const lie_qwen_mtp_batch_depth_row *, size_t count, bool cohort_gate);
 void lie_qwen_mtp_length_set_ds4_pending(lie_qwen_mtp_length *,
     uint32_t position, int32_t parent);
 bool lie_qwen_mtp_length_get_ds4_pending(const lie_qwen_mtp_length *,

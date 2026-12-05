@@ -1,0 +1,55 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "const lie_qwen_attention_compact_decode_plan* compact_decode = nullptr) const;",
+      "new": "const lie_qwen_attention_compact_decode_plan* compact_decode = nullptr,\n                 bool attention_pack_requested = false) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "const lie_qwen_attention_compact_decode_plan* compact_decode) const;",
+      "new": "const lie_qwen_attention_compact_decode_plan* compact_decode,\n                   bool attention_pack_requested) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                         const lie_qwen_attention_compact_decode_plan* compact_decode) const {",
+      "new": "                         const lie_qwen_attention_compact_decode_plan* compact_decode,\n                         bool attention_pack_requested) const {",
+      "count": 2
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const lie_qwen_attention_model_request f32_request{",
+      "new": "  if (attention_pack_requested && split && project_output && !last_only && antirez_attention) {\n    const lie_qwen_dense_request output_request{static_cast<std::uint32_t>(l.attn_out.type),\n        l.attn_out.cols, l.attn_out.rows, n_tokens, prefill_phase, model_->max_half_cols()};\n    lie_qwen_attention_plan merge_plan{};\n    if (lie_qwen_attention_q8_merge_plan_make(&output_request, c.num_heads, c.num_kv_heads,\n          c.head_dim, c.compress_ratio, kAttnSplits, ordinary_input_decode, &merge_plan)) {\n      // Borrow the same alternating slot as the original Dense quantizer.\n      auto* packed = s_.x_q8[lie_qwen_stage_next_q8_slot(&stage_cache_)];\n      const auto workspace_bytes = compact_decode ? compact_decode->workspace_bytes : 0;\n      if (!lie_hip_qwen_attention_q8_merge(&merge_plan, compact_decode, s_.q,\n            s.k_cache, s.v_cache, mask, mask_words_, s_.attn_gate, packed,\n            s_.attn_partials, pos, s_.scores, workspace_bytes, stream_)) {\n        AssignError(error_msg, \"C1 attention Q8_1 merge binding refused\");\n        return false;\n      }\n      return Check(hipGetLastError(), \"C1 attention Q8_1 merge\", error_msg) &&\n             Dense(l.attn_out, Q8Input{nullptr, packed, n_tokens, l.attn_out.cols}, out, error_msg);\n    }\n  }\n  const lie_qwen_attention_model_request f32_request{",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if ((composed_window || partition_enabled || compact_decode_enabled) && sparse && c.compress_ratio == 4 &&\n      mode == ForwardMode::kDecode && !prefill_phase && !speculative &&\n      !session.mtp_enabled_ && n == 1 && !MatrixRows(n) &&\n      !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0 &&\n      lie_gufo::activation_observer == nullptr && MtpTracePosition() == UINT32_MAX &&\n      s_.scores && !model_->layers().empty()) {\n    const auto& layer = model_->layers().front();\n    const bool attention_antirez_q2 = layer.ffn_gate_exps.type == GgmlType::kIQ2_XXS &&\n        layer.ffn_up_exps.type == GgmlType::kIQ2_XXS &&\n        layer.ffn_down_exps.type == GgmlType::kQ2_K;\n    const bool attention_antirez_q4 = layer.ffn_gate_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_up_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_down_exps.type == GgmlType::kMXFP4;\n    if (attention_antirez_q2 || attention_antirez_q4) {",
+      "new": "  const bool ordinary_attention_decode = mode == ForwardMode::kDecode && !prefill_phase &&\n      !speculative && !session.mtp_enabled_ && n == 1 && !MatrixRows(n) &&\n      !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0 &&\n      lie_gufo::activation_observer == nullptr && MtpTracePosition() == UINT32_MAX;\n  bool attention_antirez_q2 = false, attention_antirez_q4 = false;\n  if (ordinary_attention_decode && !model_->layers().empty()) {\n    const auto& layer = model_->layers().front();\n    attention_antirez_q2 = layer.ffn_gate_exps.type == GgmlType::kIQ2_XXS &&\n        layer.ffn_up_exps.type == GgmlType::kIQ2_XXS &&\n        layer.ffn_down_exps.type == GgmlType::kQ2_K;\n    attention_antirez_q4 = layer.ffn_gate_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_up_exps.type == GgmlType::kQ4_K &&\n        layer.ffn_down_exps.type == GgmlType::kMXFP4;\n  }\n  if ((composed_window || partition_enabled || compact_decode_enabled) && sparse && c.compress_ratio == 4 &&\n      ordinary_attention_decode && s_.scores) {\n    if (attention_antirez_q2 || attention_antirez_q4) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::uint64_t key = lie_qwen_attention_ordered_decode_graph_key(\n      lie_qwen_attention_compact_decode_graph_key(\n          lie_qwen_indexer_partition_graph_key(\n              lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested), partition != nullptr),\n          compact_decode), ordered_decode);",
+      "new": "  static const char* attention_pack_override = std::getenv(\"LIE_DIAG_QWEN_C1_ATTENTION_Q8_MERGE\");\n  const bool attention_pack_requested = ordinary_attention_decode && (attention_antirez_q2 || attention_antirez_q4) &&\n      lie_kernel_variant_enabled(lie_qwen_attention_q8_merge_default(\n          start_pos, attention_antirez_q4, compact_decode != nullptr), attention_pack_override);\n  const std::uint64_t key = lie_qwen_attention_q8_merge_graph_key(\n      lie_qwen_attention_ordered_decode_graph_key(\n          lie_qwen_attention_compact_decode_graph_key(\n              lie_qwen_indexer_partition_graph_key(\n                  lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested), partition != nullptr),\n              compact_decode), ordered_decode), attention_pack_requested);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "hc_pack_requested, partition, compact_decode);",
+      "new": "hc_pack_requested, partition, compact_decode,\n                         attention_pack_requested);",
+      "count": 2
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "hc_input.data ? &hc_input : nullptr, partition, compact_decode))",
+      "new": "hc_input.data ? &hc_input : nullptr, partition, compact_decode,\n                          attention_pack_requested))",
+      "count": 1
+    }
+  ],
+  "purpose": "Publish ordinary C1 attention output in its original Q8_1 format",
+  "SPDX-License-Identifier": "MIT"
+}

@@ -1,0 +1,52 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Select native IQ2 gate/up across original Q2 verification slices, with retained per-slice routing and down.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  enum class RoutedExpertStop { kComplete, kBeforeDown, kBeforeGate };",
+      "new": "  enum class RoutedExpertStop { kComplete, kBeforeDown, kBeforeGate, kGateReady };"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (expert_stop == RoutedExpertStop::kBeforeGate) return true;\n    if (!GatedExperts(",
+      "new": "    if (expert_stop == RoutedExpertStop::kBeforeGate) return true;\n    if (expert_stop != RoutedExpertStop::kGateReady && !GatedExperts("
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.h",
+      "old": "// input_k may be less than K for Q2 padded down projections.",
+      "new": "int lie_qwen_mmq_moe_iq2_cohort(lie_gpu_scratch *arena_owner,\n    const lie_qwen_gated_experts_request* request, const void* gate, const void* up,\n    const float* input, const int32_t* ids, float* out, hipStream_t stream);\n\n// input_k may be less than K for Q2 padded down projections."
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "extern \"C\" int lie_qwen_mmq_q8_0_moe_raw(",
+      "new": "extern \"C\" int lie_qwen_mmq_moe_iq2_cohort(lie_gpu_scratch *arena_owner,\n    const lie_qwen_gated_experts_request* request, const void* gate, const void* up,\n    const float* input, const int32_t* ids, float* out, hipStream_t stream) {\n  lie_qwen_iq2_cohort_plan plan;\n  if (!lie_qwen_moe_iq2_cohort_plan_make(request, &plan))\n    return -1;\n  lie_error scratch_error{};\n  if (lie_gpu_scratch_bind(arena_owner, static_cast<uint32_t>(ggml_hip_get_device()),\n                           stream, &scratch_error) != LIE_OK)\n    return -1;\n  ggml_backend_hip_context context(arena_owner);\n  ggml_hip_pool_alloc<char> scratch;\n  auto* workspace = scratch.alloc(context.pool(), plan.scratch.total_bytes);\n  return lie_hip_qwen_moe_iq2_cohort(request, gate, up, input, ids, workspace,\n                                     plan.scratch.total_bytes, out, stream);\n}\n\nextern \"C\" int lie_qwen_mmq_q8_0_moe_raw("
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "  if (narrow_q4 || wide_q2) {",
+      "new": "  static const bool iq2_cohort = lie_kernel_variant_enabled(\n      true, std::getenv(\"LIE_DIAG_QWEN_Q2_IQ2_COHORT_GATE\"));\n  if (wide_q2 && allow_iq2_cohort && iq2_cohort) {\n    const auto binding = [](const DeviceTensor& w) -> lie_qwen_expert_binding {\n      return {static_cast<std::uint32_t>(w.type), w.cols, w.rows, w.experts};\n    };\n    const lie_qwen_gated_experts_request request{\n        binding(l.ffn_gate_exps), binding(l.ffn_up_exps), rows, c.num_experts_used, false};\n    lie_qwen_iq2_cohort_plan plan;\n    if (lie_qwen_moe_iq2_cohort_plan_make(&request, &plan)) {\n      // Preserve the per-slice router, shared experts, down and epilogue.\n      for (std::uint32_t first = 0; first < rows; first += kDecodeRows) {\n        const auto offset = std::size_t{first} * c.hidden_size;\n        UseScratch(RowScratch(base, first));\n        const bool ok = MoePrepared(l, x + offset, out + offset,\n            std::min(kDecodeRows, rows - first), error, false, nullptr, false,\n            nullptr, RoutedExpertStop::kBeforeGate);\n        UseScratch(base);\n        if (!ok) return false;\n      }\n      if (lie_qwen_mmq_moe_iq2_cohort(mmq_scratch_, &request, l.ffn_gate_exps.data,\n              l.ffn_up_exps.data, x, base.ids, base.gate_e, stream_) != 0)\n        return Fail(error, \"batched IQ2 cohort gate/up failed\");\n      for (std::uint32_t first = 0; first < rows; first += kDecodeRows) {\n        const auto offset = std::size_t{first} * c.hidden_size;\n        UseScratch(RowScratch(base, first));\n        const bool ok = MoeExperts(l, x + offset, out + offset,\n            std::min(kDecodeRows, rows - first), error, nullptr, false,\n            RoutedExpertStop::kGateReady);\n        UseScratch(base);\n        if (!ok) return false;\n      }\n      return true;\n    }\n  }\n  if (narrow_q4 || wide_q2) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.h",
+      "old": "#include \"lie/gpu_scratch.h\"",
+      "new": "#include \"lie/gpu_scratch.h\"\n#include \"lie/qwen_moe_vector.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                bool allow_narrow_q4_down = false) const;",
+      "new": "                bool allow_narrow_q4_down = false, bool allow_iq2_cohort = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "                        bool allow_narrow_q4_down) const {",
+      "new": "                        bool allow_narrow_q4_down, bool allow_iq2_cohort) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "if (!MoeBatch(l, base.mixed, base.block_out, rows, error, ordinary_ar))",
+      "new": "if (!MoeBatch(l, base.mixed, base.block_out, rows, error, ordinary_ar, true))"
+    }
+  ]
+}

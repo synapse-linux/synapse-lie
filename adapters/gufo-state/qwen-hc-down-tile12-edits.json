@@ -1,0 +1,151 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Matched AR C1 HC-down tile12 residency and phase selection",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "#include \"lie/qwen_hc_up_panel_model.h\"\n",
+      "new": "#include \"lie/qwen_hc_up_panel_model.h\"\n#if LIE_QWEN_HC_DOWN_TILE12_ENABLED\n#include \"lie/qwen_hc_down_tile12.h\"\n#endif\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "  const Config& config() const noexcept { return config_; }",
+      "new": "#if LIE_QWEN_HC_DOWN_TILE12_ENABLED\n  bool LiePrepareHcDownTile12(std::uint64_t, std::uint32_t, std::uint64_t, bool, bool, std::string*);\n  bool LieCloseHcDownTile12(std::string*);\n  auto* LieHcDownTile12Owner() const noexcept { return lie_hc_down_owner_; }\n  auto LieHcDownTile12Mode() const noexcept { return lie_hc_down_mode_; }\n#endif\n  const Config& config() const noexcept { return config_; }",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
+      "old": "  std::size_t max_q8_cols_{32};\n",
+      "new": "  std::size_t max_q8_cols_{32};\n#if LIE_QWEN_HC_DOWN_TILE12_ENABLED\n  lie_gpu_weight_mirror_owner* lie_hc_down_owner_{nullptr};\n  lie_gpu_resources* lie_hc_down_pending_{nullptr};\n  lie_qwen_hc_down_tile12_mode lie_hc_down_mode_{LIE_HC_DOWN_TILE12_DISABLED};\n  std::size_t lie_hc_down_accounted_{0};\n#endif\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "#include \"hip/qwen-hc-up-panel-model.inc\"\n",
+      "new": "#include \"hip/qwen-hc-up-panel-model.inc\"\n#include \"hip/qwen-hc-down-tile12-model.inc\"\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.cpp",
+      "old": "bool DeviceModel::LieCloseResources(std::string* error) {\n",
+      "new": "bool DeviceModel::LieCloseResources(std::string* error) {\n#if LIE_QWEN_HC_DOWN_TILE12_ENABLED\n  if (!LieCloseHcDownTile12(error)) return false;\n#endif\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        m->options_.lie_steering_values={}; // Never retain a borrowed host span.",
+      "new": "#if LIE_QWEN_HC_DOWN_TILE12_ENABLED\n        if (!m->device_->LiePrepareHcDownTile12(\n              m->SessionBytes(core::SessionMode::kAutoregressive, options.max_context),\n              options.decode_concurrency, m->DeferredScratchBytes(), m->HasMtp(),\n              static_cast<bool>(m->vision_ && *m->vision_), error_msg) ||\n            !m->executor_->LieBindHcDownTile12(error_msg)) return LIE_BACKEND_FAILED;\n#endif\n        m->options_.lie_steering_values={}; // Never retain a borrowed host span.",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  bool LieBindHcUpPanels(std::string*);",
+      "new": "#if LIE_QWEN_HC_DOWN_TILE12_ENABLED\n  bool LieBindHcDownTile12(std::string*);\n  bool LieDropHcDownTile12(std::string*);\n  bool LieHcDownTile12(const void*, const float*, float*, bool*, std::string*, bool activate = false) const;\n#endif\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  bool LieBindHcUpPanels(std::string*);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  mutable lie_qwen_stage_cache stage_cache_{};\n",
+      "new": "  mutable lie_qwen_stage_cache stage_cache_{};\n#if LIE_QWEN_HC_DOWN_TILE12_ENABLED\n  lie_gpu_weight_mirror_borrow lie_hc_down_borrow_{};\n#endif\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "             bool exact_verify_pair = false) const;\n  /// Share mixer",
+      "new": "             bool exact_verify_pair = false, bool ordinary_decode = false) const;\n  /// Share mixer",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "      lie_qwen_hc_norm_state* q4_next_norm = nullptr, bool* packed_ssm = nullptr) const;",
+      "new": "      lie_qwen_hc_norm_state* q4_next_norm = nullptr, bool* packed_ssm = nullptr,\n      bool ordinary_decode = false) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"hip/qwen-hc-up-panel-executor.inc\"\n",
+      "new": "#include \"hip/qwen-hc-up-panel-executor.inc\"\n#include \"hip/qwen-hc-down-tile12-executor.inc\"\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  stream_=nullptr;counts_ready_=nullptr;\n",
+      "new": "  stream_=nullptr;counts_ready_=nullptr;\n#if LIE_QWEN_HC_DOWN_TILE12_ENABLED\n  if (!LieDropHcDownTile12(error)) return false;\n#endif\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if(!lie::hip_resources::Good(a,error_msg))return false;\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED",
+      "new": "  if(!lie::hip_resources::Good(a,error_msg))return false;\n#if LIE_QWEN_HC_DOWN_TILE12_ENABLED\n  if (!e->LieBindHcDownTile12(error_msg)) return false;\n#endif\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (route == LIE_QWEN_DENSE_SMALL) {\n    SmallGemm(w.data, SmallType(w.type), x, out, n_tokens, w.rows, w.cols,",
+      "new": "  if (route == LIE_QWEN_DENSE_SMALL) {\n#if LIE_QWEN_HC_DOWN_TILE12_ENABLED\n    if (lie_qwen_hc_down_tile12_eligible(&request, route, ordinary_decode)) {\n      bool handled = false;\n      if (!LieHcDownTile12(w.data, x, out, &handled, error_msg)) return false;\n      if (handled) return true;\n    }\n#endif\n    SmallGemm(w.data, SmallType(w.type), x, out, n_tokens, w.rows, w.cols,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                     bool exact_verify_pair) const {\n  return HcMixPrepared(m, res, normed, mixed, inject, n_tokens, error_msg,\n                      produce_q8, exact_verify_pair, nullptr);",
+      "new": "                     bool exact_verify_pair, bool ordinary_decode) const {\n  return HcMixPrepared(m, res, normed, mixed, inject, n_tokens, error_msg,\n                      produce_q8, exact_verify_pair, nullptr, false, nullptr, nullptr,\n                      nullptr, nullptr, nullptr, ordinary_decode);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                     bool* packed_ssm) const {\n  [[maybe_unused]] const bool request_packed_ssm",
+      "new": "                     bool* packed_ssm, bool ordinary_decode) const {\n  [[maybe_unused]] const bool request_packed_ssm",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    } else if (!Dense(m.down, s_.xn, s_.lo, n_tokens, error_msg)) {",
+      "new": "    } else if (!Dense(m.down, s_.xn, s_.lo, n_tokens, error_msg, ordinary_decode)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!HcMixPrepared(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n,",
+      "new": "    const bool ordinary_hc_decode = ordinary_decode && !prefill_phase && !speculative &&\n        !session.mtp_enabled_ && n == 1 && session.VisionLayout().PrefixLength() == 0;\n    if (!HcMixPrepared(l.hc_attn, s_.res, normed, s_.mixed, s_.inject, n,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               nullptr, nullptr, &q4_next_norm, &packed_ssm)) {",
+      "new": "               nullptr, nullptr, &q4_next_norm, &packed_ssm, ordinary_hc_decode)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               nullptr,allow_q8_view?&q8_norm_view:nullptr,&q4_residual)) return false;",
+      "new": "               nullptr,allow_q8_view?&q8_norm_view:nullptr,&q4_residual,\n               nullptr, nullptr, ordinary_hc_decode)) return false;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (n_logits > 0) {\n    PrefillPhase head_phase(false);",
+      "new": "  if (n_logits > 0) {\n    const bool ordinary_hc_head = ordinary_decode && !prefill_phase && !speculative &&\n        !session.mtp_enabled_ && n == 1 && session.VisionLayout().PrefixLength() == 0;\n    PrefillPhase head_phase(false);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "               n_logits, error_msg) ||\n        !Dense(model_->output(), s_.mixed, s_.logits, n_logits, error_msg,",
+      "new": "               n_logits, error_msg, false, false, ordinary_hc_head) ||\n        !Dense(model_->output(), s_.mixed, s_.logits, n_logits, error_msg,",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "count": 1,
+      "old": "    if (!down_chain) {\n",
+      "new": "    if (!down_chain) {\n    bool activated = false;\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "count": 1,
+      "old": "    } else if (!Dense(m.down, s_.xn, s_.lo, n_tokens, error_msg, ordinary_decode)) {\n      return false;\n    }\n    SiluScale(s_.lo, 1.0F / static_cast<float>(c.hc_count),\n              static_cast<std::size_t>(n_tokens) * c.hc_low_rank, stream_);",
+      "new": "    } else {\n#if LIE_QWEN_HC_DOWN_TILE12_ENABLED\n      static const bool coalesce_activation = lie_kernel_variant_enabled(\n          true, std::getenv(\"LIE_DIAG_HC_DOWN_TILE12_SILU\"));\n      if (coalesce_activation && ordinary_decode && n_tokens == 1 && c.hc_count == 4) {\n        if (!LieHcDownTile12(m.down.data, s_.xn, s_.lo, &activated, error_msg, true))\n          return false;\n      }\n#endif\n      if (!activated && !Dense(m.down, s_.xn, s_.lo, n_tokens, error_msg, ordinary_decode))\n        return false;\n    }\n    if (!activated)\n      SiluScale(s_.lo, 1.0F / static_cast<float>(c.hc_count),\n                static_cast<std::size_t>(n_tokens) * c.hc_low_rank, stream_);"
+    }
+  ]
+}

@@ -129,6 +129,9 @@ bool lie_hip_qwen_hc_moe_next_inject(const lie_qwen_hc_moe_next_binding *binding
  * barriers and enqueue-only error contract as the selected parent above. */
 bool lie_hip_qwen_hc_moe_register_even(const lie_qwen_hc_moe_next_binding *binding,
                                      float eps, void *stream_handle);
+bool lie_hip_qwen_hc_moe_half_resume(const lie_qwen_hc_moe_next_binding *binding,
+    lie_qwen_hc_moe_next_buffer prior_row, lie_qwen_hc_moe_next_buffer prior_weights,
+    float eps, void *stream_handle);
 #ifdef __cplusplus
 }
 #endif

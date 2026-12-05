@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_matrix.h"
+#include "lie/qwen_hc_up_tile12.h"
 #include <stdio.h>
 #include <string.h>
 
@@ -71,6 +72,30 @@ static int split_output(void) {
     lie_gguf_catalog_close(&embedding); lie_gguf_catalog_close(&head);
     lie_qwen_output_route route=0;
     CHECK(lie_qwen_output_c1_route(&out,&route,&error)==LIE_OK && route==LIE_QWEN_OUTPUT_Q8_VEC);
+    return 0;
+}
+static int f16_stack_ar(void) {
+    lie_qwen_dense_request r={LIE_GGUF_F16,2560,96,1,false,4096};
+    const lie_qwen_dense_route small=LIE_QWEN_DENSE_SMALL;
+    CHECK(lie_qwen_f16_stack_ar_eligible(&r,small,true,0x1000,0x2000));
+    CHECK(!lie_qwen_f16_stack_ar_eligible(&r,small,false,0x1000,0x2000));
+    CHECK(!lie_qwen_f16_stack_ar_eligible(&r,small,true,0x1002,0x2000));
+    CHECK(!lie_qwen_f16_stack_ar_eligible(&r,small,true,0x1000,0x2004));
+    CHECK(!lie_qwen_f16_stack_ar_eligible(&r,small,true,0,0x2000));
+    CHECK(!lie_qwen_f16_stack_ar_eligible(&r,LIE_QWEN_DENSE_F16_BLASLT,true,0x1000,0x2000));
+    r.m=513;
+    CHECK(lie_qwen_f16_stack_ar_eligible(&r,small,true,0x1000,0x2000));
+    r.prefill=true;
+    CHECK(!lie_qwen_f16_stack_ar_eligible(&r,small,true,0x1000,0x2000));
+    r.prefill=false;
+    r.rows=2;
+    CHECK(!lie_qwen_f16_stack_ar_eligible(&r,small,true,0x1000,0x2000));
+    r.rows=1;
+    r.storage_type=LIE_GGUF_F32;
+    CHECK(!lie_qwen_f16_stack_ar_eligible(&r,small,true,0x1000,0x2000));
+    r.storage_type=LIE_GGUF_F16;
+    r.k=3072;
+    CHECK(!lie_qwen_f16_stack_ar_eligible(&r,small,true,0x1000,0x2000));
     return 0;
 }
 static int dense_routes(void) {
@@ -186,6 +211,172 @@ static int planar_observation(void) {
     CHECK(!memcmp(&before,&o,sizeof o));
     return 0;
 }
+static int greedy_vocabulary_observation(void) {
+    lie_qwen_matrix_observer o;lie_error error={0};uint16_t output[2];
+    lie_qwen_matrix_observer_init(&o,4096);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"output",8,8,2560,248320,output,&error)==LIE_OK);
+    const lie_qwen_matrix_observer native=o;
+    CHECK(lie_qwen_matrix_observer_bind_greedy(&o,output[0],&error)==LIE_BACKEND_FAILED);
+    CHECK(lie_qwen_matrix_observer_bind_greedy(&o,output[1],&error)==LIE_OK);
+    const lie_qwen_matrix_observer raw=o;
+    CHECK(lie_qwen_matrix_observer_bind_planar(&o,output,&error)==LIE_BACKEND_FAILED);
+    CHECK(!memcmp(&raw,&o,sizeof o));
+    lie_qwen_dense_request native_req={8,2560,248320,1,false,4096};
+    lie_qwen_matrix_observer_record(&o,output[1],&native_req,LIE_QWEN_DENSE_Q8_VEC);
+    lie_qwen_matrix_observer_record(&o,output[1],&native_req,LIE_QWEN_DENSE_Q8_GREEDY);
+    CHECK(!o.failed && o.plan.entries[output[1]].dispatch_count==2);
+    o=raw;
+    lie_qwen_matrix_observer_record(&o,output[1],&native_req,LIE_QWEN_DENSE_Q8_PLANAR);
+    CHECK(o.failed);
+    o=raw;native_req.prefill=true;
+    lie_qwen_matrix_observer_record(&o,output[1],&native_req,LIE_QWEN_DENSE_Q8_GREEDY);
+    CHECK(o.failed);
+    o=native;o.plan.entries[output[1]].storage_type=LIE_GGUF_F16;
+    CHECK(lie_qwen_matrix_observer_bind_greedy(&o,output[1],&error)==LIE_BACKEND_FAILED);
+    o=native;o.device_type[output[1]]=LIE_GGUF_F16;
+    CHECK(lie_qwen_matrix_observer_bind_greedy(&o,output[1],&error)==LIE_BACKEND_FAILED);
+    o=native;o.plan.entries[output[1]].k=2528;
+    CHECK(lie_qwen_matrix_observer_bind_greedy(&o,output[1],&error)==LIE_BACKEND_FAILED);
+    o=native;
+    CHECK(lie_qwen_matrix_observer_bind_planar(&o,output,&error)==LIE_OK);
+    const lie_qwen_matrix_observer planar=o;
+    CHECK(lie_qwen_matrix_observer_bind_greedy(&o,output[0],&error)==LIE_BACKEND_FAILED);
+    CHECK(lie_qwen_matrix_observer_bind_greedy(&o,output[1],&error)==LIE_OK);
+    CHECK(o.plan.fingerprint!=planar.plan.fingerprint);
+    CHECK(o.plan.entries[output[0]].selected_variant==LIE_QWEN_POLICY_Q8);
+    CHECK(o.plan.entries[output[1]].selected_variant==LIE_QWEN_POLICY_Q8_GREEDY);
+    const lie_qwen_matrix_observer greedy=o;
+    CHECK(lie_qwen_matrix_observer_bind_planar(&o,output,&error)==LIE_OK);
+    CHECK(!memcmp(&greedy,&o,sizeof o));
+
+    lie_qwen_dense_request r={8,2560,248320,1,false,4096};
+    lie_qwen_matrix_observer_record(&o,output[0],&r,LIE_QWEN_DENSE_Q8_VEC);
+    lie_qwen_matrix_observer_record(&o,output[1],&r,LIE_QWEN_DENSE_Q8_GREEDY);
+    lie_qwen_matrix_observer_record(&o,output[1],&r,LIE_QWEN_DENSE_Q8_PLANAR);
+    CHECK(!o.failed&&o.plan.entries[output[0]].dispatch_count==1);
+    CHECK(o.plan.entries[output[1]].dispatch_count==2);
+    CHECK(o.plan.entries[output[1]].observed_route_mask==
+          ((UINT64_C(1)<<LIE_QWEN_DENSE_Q8_GREEDY)|(UINT64_C(1)<<LIE_QWEN_DENSE_Q8_PLANAR)));
+
+    o=planar;
+    lie_qwen_matrix_observer_record(&o,output[1],&r,LIE_QWEN_DENSE_Q8_GREEDY);
+    CHECK(o.failed);
+    o=greedy;r.rows=2;
+    lie_qwen_matrix_observer_record(&o,output[1],&r,LIE_QWEN_DENSE_Q8_GREEDY);
+    CHECK(o.failed);
+    o=greedy;r.rows=1;r.prefill=true;
+    lie_qwen_matrix_observer_record(&o,output[0],&r,LIE_QWEN_DENSE_Q8_GREEDY);
+    CHECK(o.failed);
+    return 0;
+}
+static int fused_router_observation(void) {
+    lie_qwen_matrix_observer o;lie_error error={0};uint16_t router[2],other[2];
+    lie_qwen_matrix_observer_init(&o,4096);
+    CHECK(lie_qwen_matrix_observer_bind_fused_router(&o,&error)==LIE_BACKEND_FAILED);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"router.stack",0,1,2560,513,router,&error)==LIE_OK);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"other",1,1,2560,513,other,&error)==LIE_OK);
+    const lie_qwen_matrix_observer native=o;
+    CHECK(lie_qwen_matrix_observer_bind_fused_router(&o,&error)==LIE_OK);
+    CHECK(o.plan.fingerprint!=native.plan.fingerprint);
+    CHECK(o.plan.entries[router[0]].selected_variant==LIE_QWEN_POLICY_F16);
+    CHECK(o.plan.entries[other[1]].selected_variant==LIE_QWEN_POLICY_F16);
+    CHECK(o.plan.entries[router[1]].selected_variant==LIE_QWEN_POLICY_F16_ROUTER_FUSED);
+    const lie_qwen_matrix_observer fused=o;
+    CHECK(lie_qwen_matrix_observer_bind_fused_router(&o,&error)==LIE_OK);
+    CHECK(!memcmp(&fused,&o,sizeof o));
+    lie_qwen_dense_request r={1,2560,513,1,false,4096};
+    lie_qwen_matrix_observer_record(&o,router[1],&r,LIE_QWEN_DENSE_F16_ROUTER_FUSED);
+    lie_qwen_matrix_observer_record(&o,router[1],&r,LIE_QWEN_DENSE_SMALL);
+    CHECK(!o.failed&&o.plan.entries[router[1]].dispatch_count==2);
+    CHECK(o.plan.entries[router[1]].observed_route_mask==
+          ((UINT64_C(1)<<LIE_QWEN_DENSE_F16_ROUTER_FUSED)|(UINT64_C(1)<<LIE_QWEN_DENSE_SMALL)));
+    CHECK(lie_qwen_matrix_observer_bind_fused_router(&o,&error)==LIE_BACKEND_FAILED);
+    o=native;
+    lie_qwen_matrix_observer_record(&o,router[1],&r,LIE_QWEN_DENSE_F16_ROUTER_FUSED);
+    CHECK(o.failed);
+    o=fused;r.rows=2;
+    lie_qwen_matrix_observer_record(&o,router[1],&r,LIE_QWEN_DENSE_F16_ROUTER_FUSED);
+    CHECK(o.failed);
+    o=fused;r.rows=1;r.prefill=true;
+    lie_qwen_matrix_observer_record(&o,router[1],&r,LIE_QWEN_DENSE_F16_ROUTER_FUSED);
+    CHECK(o.failed);
+    return 0;
+}
+static int moe_q8_reuse_observation(void) {
+    lie_qwen_matrix_observer o;lie_error error={0};uint16_t up[2],other[2];
+    lie_qwen_matrix_observer_init(&o,4096);
+    CHECK(lie_qwen_matrix_observer_bind_moe_q8_reuse(&o,&error)==LIE_BACKEND_FAILED);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"shared.gate",8,8,2560,640,other,&error)==LIE_OK);
+    CHECK(lie_qwen_matrix_observer_bind_moe_q8_reuse(&o,&error)==LIE_BACKEND_FAILED);
+    CHECK(lie_qwen_matrix_observer_bind(&o,"shared.up",8,8,2560,640,up,&error)==LIE_OK);
+    const lie_qwen_matrix_observer native=o;
+    CHECK(lie_qwen_matrix_observer_bind_moe_q8_reuse(&o,&error)==LIE_OK);
+    CHECK(o.plan.fingerprint!=native.plan.fingerprint);
+    CHECK(o.plan.entries[up[0]].selected_variant==LIE_QWEN_POLICY_Q8);
+    CHECK(o.plan.entries[other[1]].selected_variant==LIE_QWEN_POLICY_Q8);
+    CHECK(o.plan.entries[up[1]].selected_variant==LIE_QWEN_POLICY_Q8_MOE_REUSE);
+    const lie_qwen_matrix_observer prepared=o;
+    CHECK(lie_qwen_matrix_observer_bind_moe_q8_reuse(&o,&error)==LIE_OK);
+    CHECK(!memcmp(&prepared,&o,sizeof o));
+    lie_qwen_dense_request r={8,2560,640,1,false,4096};
+    lie_qwen_matrix_observer_record(&o,up[1],&r,LIE_QWEN_DENSE_Q8_VEC);
+    lie_qwen_matrix_observer_record(&o,up[1],&r,LIE_QWEN_DENSE_Q8_MOE_REUSE);
+    CHECK(!o.failed&&o.plan.entries[up[1]].dispatch_count==2);
+    CHECK(o.plan.entries[up[1]].observed_route_mask==
+          ((UINT64_C(1)<<LIE_QWEN_DENSE_Q8_MOE_REUSE)|(UINT64_C(1)<<LIE_QWEN_DENSE_Q8_VEC)));
+    CHECK(lie_qwen_matrix_observer_bind_moe_q8_reuse(&o,&error)==LIE_BACKEND_FAILED);
+    o=native;
+    lie_qwen_matrix_observer_record(&o,up[1],&r,LIE_QWEN_DENSE_Q8_MOE_REUSE);
+    CHECK(o.failed);
+    o=prepared;r.rows=2;
+    lie_qwen_matrix_observer_record(&o,up[1],&r,LIE_QWEN_DENSE_Q8_MOE_REUSE);
+    CHECK(o.failed);
+    o=prepared;r.rows=1;r.prefill=true;
+    lie_qwen_matrix_observer_record(&o,up[1],&r,LIE_QWEN_DENSE_Q8_MOE_REUSE);
+    CHECK(o.failed);
+    return 0;
+}
+static int hc_up_pack_routes(void) {
+    lie_qwen_dense_request request = {LIE_GGUF_Q8_0, 2560, 16384, 1, false, 10240};
+    CHECK(lie_qwen_hc_up_tile12_pack_q8_select(&request, true, true));
+    CHECK(!lie_qwen_hc_up_tile12_pack_q8_select(&request, false, true));
+    CHECK(!lie_qwen_hc_up_tile12_pack_q8_select(&request, true, false));
+    request.m = 13312;
+    CHECK(lie_qwen_hc_up_tile12_pack_q8_select(&request, true, false));
+    CHECK(!lie_qwen_hc_up_tile12_pack_q8_select(&request, true, true));
+    request.rows = 2;
+    CHECK(!lie_qwen_hc_up_tile12_pack_q8_select(&request, true, false));
+    request.rows = 1;
+    request.prefill = true;
+    CHECK(!lie_qwen_hc_up_tile12_pack_q8_select(&request, true, false));
+    request.prefill = false;
+    request.storage_type = LIE_GGUF_F16;
+    CHECK(!lie_qwen_hc_up_tile12_pack_q8_select(&request, true, false));
+    request.storage_type = LIE_GGUF_Q8_0;
+    request.k = 6144;
+    CHECK(!lie_qwen_hc_up_tile12_pack_q8_select(&request, true, false));
+    CHECK(!lie_qwen_hc_up_tile12_pack_q8_select(NULL, true, false));
+    CHECK(lie_qwen_hc_up_pack_mode_make(NULL) == LIE_QWEN_HC_UP_PACK_OFF);
+    CHECK(lie_qwen_hc_up_pack_mode_make("0") == LIE_QWEN_HC_UP_PACK_OFF);
+    CHECK(lie_qwen_hc_up_pack_mode_make("10") == LIE_QWEN_HC_UP_PACK_OFF);
+    CHECK(lie_qwen_hc_up_pack_mode_make("1") == LIE_QWEN_HC_UP_PACK_ALL);
+    CHECK(lie_qwen_hc_up_pack_mode_make("q4-6k") == LIE_QWEN_HC_UP_PACK_Q4_6K);
+    for (uint32_t pos = 6142; pos <= 6274; ++pos) {
+        const bool active = pos >= 6144 && pos < 6272;
+        const uint64_t key = UINT64_C(1) | (UINT64_C(1) << 16) | (UINT64_C(1) << 33);
+        const uint64_t prefix = key | (UINT64_C(1) << 35);
+        const bool selected = lie_qwen_hc_up_pack_decode_select(LIE_QWEN_HC_UP_PACK_Q4_6K, true, true, pos);
+        CHECK(selected == active);
+        CHECK(!lie_qwen_hc_up_pack_decode_select(LIE_QWEN_HC_UP_PACK_Q4_6K, true, false, pos));
+        CHECK(!lie_qwen_hc_up_pack_decode_select(LIE_QWEN_HC_UP_PACK_Q4_6K, false, true, pos));
+        CHECK(lie_qwen_hc_up_pack_graph_key(key, selected) == key + ((uint64_t)active << 38));
+        CHECK(lie_qwen_hc_up_pack_graph_key(prefix, selected) == prefix + ((uint64_t)active << 38));
+        CHECK(lie_qwen_hc_up_pack_graph_key(lie_qwen_hc_up_pack_graph_key(prefix, true), false) == prefix);
+    }
+    CHECK(lie_qwen_hc_up_pack_decode_select(LIE_QWEN_HC_UP_PACK_ALL, true, false, 131072));
+    CHECK(!lie_qwen_hc_up_pack_decode_select(LIE_QWEN_HC_UP_PACK_ALL, false, true, 6144));
+    return 0;
+}
 static int hc_down_observation(void) {
     lie_qwen_matrix_observer o;lie_error error={0};uint16_t index[2];
     lie_qwen_matrix_observer_init(&o,10240);
@@ -253,8 +444,13 @@ static int q8_input_observation(void) {
 int main(void) {
     CHECK(!split_output());
     CHECK(!dense_routes());
+    CHECK(!f16_stack_ar());
     CHECK(!observed_routes());
     CHECK(!planar_observation());
+    CHECK(!greedy_vocabulary_observation());
+    CHECK(!fused_router_observation());
+    CHECK(!moe_q8_reuse_observation());
+    CHECK(!hc_up_pack_routes());
     CHECK(!hc_down_observation());
     CHECK(!q8_input_observation());
     CHECK(!check(0,256,256,0,LIE_OK));

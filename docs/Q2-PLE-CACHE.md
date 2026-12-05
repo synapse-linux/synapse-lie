@@ -16,6 +16,30 @@ Here, cache means **PLE embedding rows, not KV state**.
 
 ![Isolated gathering versus complete inference](figures/q2-ple-cache.svg)
 
+## December 3 — Original Antirez Q2 and Q4 storage
+
+On Strix Halo, the current Q2 PLE table is unencoded across its entire
+102,400,491,520-byte file range. The current Q4 GGUF still has encoded
+extents in its table. LIE already has a verified, byte-identical Q4
+backing. The earlier controlled runner omitted the cache-root environment for both
+benchmark entry paths, so those runs read the original GGUF.
+
+A same-binary Q4 BAAB passes all output-ID comparisons. At C1 AR,
+PP2048/TG128 and serving cache off, reuse brings mean PP from 1,155.71
+to 1,649.03 tok/s at 2K and from 1,277.32 to 1,540.40 tok/s at 8K.
+One warm source arm reaches 1,694.36 tok/s at 8K. The backing lowers
+variation in these samples. The GPU image is identical and the copy
+already existed before the benchmark. A host/device trace observes
+938.13 ms of PLE wait within a 939.93 ms device gap for a slow Q4
+prefill. Its Q2 replica reads ahead successfully.
+
+For the controlled Q4 comparison, set `XDG_CACHE_HOME` to the
+cache root containing the existing verified row backing.
+The `LIE_QWEN_ROW_STORAGE` record must show `selected=1 reused=1`,
+`copy_ns=0` and `verify_ns=0`. Keep that storage state the same across
+kernel comparisons and record it with the PP/TG results.
+[Current original-GGUF walk](benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md).
+
 ## Descriptor-local advice does not help
 
 Eight distinct synthetic 2K token sets are visited in ABBA-balanced first-policy

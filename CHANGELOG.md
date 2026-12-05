@@ -5,6 +5,19 @@ User-visible changes are recorded here. This branch is under development; no
 stable release is declared. Detailed validation history is in
 [development progress](docs/PROGRESS.md).
 
+## 0.1.0-alpha
+
+- Share the C17 inference owner, request scheduling and cache accounting
+  between the benchmark and HTTP server.
+- Run the original Strix Halo Antirez Q2 and Q4 weights with AR or their
+  embedded predictor through `--mtp`.
+- Report incremental PP2048, TG128, checkpoint timing and output agreement
+  through 256K in the native corpus walk.
+- Keep the model API and management listener separate. Automatically size RAM
+  snapshots and provide opt-in disk checkpoints.
+
+[Release notes](docs/releases/0.1.0-alpha.md).
+
 ## Unreleased
 
 - Select the lie-agent inference backend at compile time with

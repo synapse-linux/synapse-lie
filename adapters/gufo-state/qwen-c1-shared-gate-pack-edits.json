@@ -1,0 +1,61 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Publish the original shared expert Q8_1 row directly from gated projections in ordinary AR C1",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   RouterProjection router_projection = RouterProjection::kCompute) const;",
+      "new": "                   RouterProjection router_projection = RouterProjection::kCompute,\n                   bool shared_gate_pack_requested = false) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                   bool attention_pack_requested) const;\n  bool MtpBody",
+      "new": "                   bool attention_pack_requested, bool shared_gate_pack_requested) const;\n  bool MtpBody",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                           bool ordinary_decode, RouterProjection router_projection) const {",
+      "new": "                           bool ordinary_decode, RouterProjection router_projection,\n                           bool shared_gate_pack_requested) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  hc_state_.shared_half_ready = false;\n  if (!GatedDense(l.shexp_up, l.shexp_gate, x, s_.shexp_up, n_tokens,\n                  &l.shexp_down, error_msg,\n                  Q4PrefillEpilogues(l, iq2_scope))) {\n    return false;\n  }\n  if (lie_qwen_hc_take_shared_half(&hc_state_)) {\n    if (!DenseF16Gemm(l.shexp_down.data, s_.shexp_half, s_.shexp_out, n_tokens,\n                      l.shexp_down.rows, l.shexp_down.cols, stream_)) {\n      AssignError(error_msg, \"shared expert F16 GEMM failed\");\n      return false;\n    }\n  } else if (!Dense(l.shexp_down, s_.shexp_up, s_.shexp_out, n_tokens,\n                    error_msg)) {\n    return false;\n  }\n",
+      "new": "  hc_state_.shared_half_ready = false;\n  const bool shared_gate_pack = [&] {\n    if (!shared_gate_pack_requested || last_only) return false;\n    const auto shape = [](const DeviceTensor& w) -> lie_qwen_gated_dense_binding {\n      return {static_cast<std::uint32_t>(w.type), w.cols, w.rows};\n    };\n    const lie_qwen_gated_dense_request shared{\n        shape(l.shexp_up), shape(l.shexp_gate), shape(l.shexp_down),\n        n_tokens, static_cast<std::uint32_t>(options_.max_batch),\n        model_->max_half_cols(), prefill_phase, true};\n    return lie_qwen_shared_gate_pack_candidate(&shared, ordinary_decode);\n  }();\n  if (shared_gate_pack) {\n    Q8Input shared_input;\n    if (!Quantize(x, n_tokens, l.shexp_up.cols, &shared_input, error_msg)) {\n      return false;\n    }\n    // Consume the same two alternating slots and enqueue the original down\n    // projection before the routed experts borrow the staging buffers.\n    auto* packed = s_.x_q8[lie_qwen_stage_next_q8_slot(&stage_cache_)];\n    if (lie_hip_qwen_shared_gate_pack(l.shexp_up.data, l.shexp_gate.data,\n                                    shared_input.data, packed, stream_) != 0) {\n      AssignError(error_msg, \"C1 shared expert Q8_1 pack failed\");\n      return false;\n    }\n    if (!Dense(l.shexp_down, Q8Input{nullptr, packed, n_tokens, l.shexp_down.cols},\n               s_.shexp_out, error_msg)) {\n      return false;\n    }\n  } else {\n    if (!GatedDense(l.shexp_up, l.shexp_gate, x, s_.shexp_up, n_tokens,\n                    &l.shexp_down, error_msg,\n                    Q4PrefillEpilogues(l, iq2_scope))) {\n      return false;\n    }\n    if (lie_qwen_hc_take_shared_half(&hc_state_)) {\n      if (!DenseF16Gemm(l.shexp_down.data, s_.shexp_half, s_.shexp_out, n_tokens,\n                        l.shexp_down.rows, l.shexp_down.cols, stream_)) {\n        AssignError(error_msg, \"shared expert F16 GEMM failed\");\n        return false;\n      }\n    } else if (!Dense(l.shexp_down, s_.shexp_up, s_.shexp_out, n_tokens,\n                      error_msg)) {\n      return false;\n    }\n  }\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::uint64_t key = lie_qwen_attention_q8_merge_graph_key(\n",
+      "new": "  static const char* shared_gate_pack_override = std::getenv(\"LIE_DIAG_QWEN_C1_SHARED_GATE_PACK\");\n  const bool shared_gate_pack_requested = ordinary_attention_decode &&\n      (attention_antirez_q2 || attention_antirez_q4) &&\n      lie_kernel_variant_enabled(!compact_decode && lie_qwen_shared_gate_pack_default(start_pos),\n                                 shared_gate_pack_override);\n  const std::uint64_t key = lie_qwen_shared_gate_pack_graph_key(\n      lie_qwen_attention_q8_merge_graph_key(\n",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      lie_qwen_attention_ordered_decode_graph_key(\n          lie_qwen_attention_compact_decode_graph_key(\n              lie_qwen_indexer_partition_graph_key(\n                  lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested), partition != nullptr),\n              compact_decode), ordered_decode), attention_pack_requested);",
+      "new": "          lie_qwen_attention_ordered_decode_graph_key(\n              lie_qwen_attention_compact_decode_graph_key(\n                  lie_qwen_indexer_partition_graph_key(\n                      lie_qwen_hc_up_pack_graph_key(trunk_key, hc_pack_requested), partition != nullptr),\n                  compact_decode), ordered_decode), attention_pack_requested),\n      shared_gate_pack_requested);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "partition, compact_decode,\n                         attention_pack_requested);",
+      "new": "partition, compact_decode,\n                         attention_pack_requested, shared_gate_pack_requested);",
+      "count": 2
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                         bool attention_pack_requested) const {\n  const Config& c = config();\n  if (first_layer == 0)",
+      "new": "                           bool attention_pack_requested, bool shared_gate_pack_requested) const {\n  const Config& c = config();\n  if (first_layer == 0)",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                       RoutedExpertStop::kComplete, ordinary_hc_decode))",
+      "new": "                       RoutedExpertStop::kComplete, ordinary_hc_decode,\n                       RouterProjection::kCompute, shared_gate_pack_requested))",
+      "count": 1
+    }
+  ]
+}

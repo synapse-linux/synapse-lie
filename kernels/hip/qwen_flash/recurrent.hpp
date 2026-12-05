@@ -380,6 +380,10 @@ __global__ void GdnKernel(const float* conv_out, const float* qn,
   }
 }
 
+#if defined(LIE_QWEN_GDN_LOCAL_QK_C1_GFX1151) && LIE_QWEN_GDN_LOCAL_QK_C1_GFX1151
+#include "gdn_local_qk_c1.inc"
+#endif
+
 __global__ void RestoreGdnStateKernel(float* state, RollbackRows snapshots,
                                       std::uint32_t keep, std::uint32_t k_heads,
                                       std::uint32_t v_heads) {
