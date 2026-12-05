@@ -29,6 +29,17 @@ Each cell reports prefill / decode in tokens per second.
 
 **Q4 rates vs November 29.** MTP PP -7.31%, TG +0.69%. AR PP -0.42%, TG +7.84%.
 
-The separate December 4 cold C8 run uses eight distinct 8K prompts. Aggregate TG is 88.14 AR and 94.52 MTP for Q2, and 69.70 AR and 82.64 MTP for Q4. The full 256K cold C1–C8 matrix remains under qualification.
+## Concurrent C8 at 8K
+
+Each C8 comparison starts with eight distinct 8,192-token inputs, PP2048, TG128, an allocated context of 16,384, greedy sampling, one draft at a time and serving KV off. PP and aggregate TG are harmonic means of two runs per mode in AR/MTP/MTP/AR order. The cohort executable shares the 1,370 device functions of the C1 client. Q4 reuses the existing lossless row backing in all four arms.
+
+| Model | AR PP / TG | MTP PP / TG | Output agreement |
+| --- | ---: | ---: | --- |
+| Q2 | 1,083.65 / 88.38 | 1,153.84 / 79.99 | Exact (1,024 IDs per arm) |
+| Q4 | 1,167.19 / 72.62 | 1,194.54 / 71.17 | Exact (1,024 IDs per arm) |
+
+The current cohort results cover C8 at 8K. C1–C8 results at 8K from the November 29 build and the current C1 walks through 256K are reported under their own workload definitions.
+
+[Measured samples and receipts](concurrent-8k.json).
 
 [All 512 measurements](corpus-walk-256k.csv) · [Qualification receipts](qualification.json) · [November 29 reference](../release-2026-11-29/README.md)
