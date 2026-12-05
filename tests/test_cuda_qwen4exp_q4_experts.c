@@ -77,7 +77,11 @@ int main(void) {
         .struct_bytes=sizeof(args),.rows=3,.input_stride=2568,.output_f32=1,.stream=&queue,.swiglu_limit=7.f,
         .gate=view(LIE_GGUF_Q4_K,3,2560,640,512),.up=view(LIE_GGUF_Q4_K,3,2560,640,512),
         .down=view(LIE_GGUF_MXFP4,3,640,2560,512)};
-    lie_cuda_qwen4exp_q4_experts_sizes z;assert(lie_cuda_qwen4exp_q4_experts_plan(&args,&z,NULL)==LIE_OK);
+    /* Resident owners publish the global dense budget on routed views too. */
+    args.gate.fp8_prefill_budget_bytes = args.up.fp8_prefill_budget_bytes =
+        args.down.fp8_prefill_budget_bytes = UINT64_C(4096) * 1024 * 1024;
+    lie_cuda_qwen4exp_q4_experts_sizes z;
+    assert(lie_cuda_qwen4exp_q4_experts_plan(&args,&z,NULL)==LIE_OK);
     assert(z.gate_bytes==471859200&&z.up_bytes==z.gate_bytes&&z.down_bytes==445644800);
     args.gate.encoded.bytes=z.gate_bytes;args.up.encoded.bytes=z.up_bytes;args.down.encoded.bytes=z.down_bytes;
     args.x=loan(z.input_bytes);args.expert_ids=loan(z.id_bytes);args.activations=loan(z.activation_bytes);
@@ -119,7 +123,7 @@ int main(void) {
         case 9:b.gate.type=LIE_GGUF_Q4_0;break;case 10:b.up.type=LIE_GGUF_IQ2_XXS;break;
         case 11:b.down.dimensions[0]=768;break;case 12:b.down.type=LIE_GGUF_Q2_K;break;
         case 13:b.gate.dimensions[2]=511;break;case 14:b.down.packed_only=1;break;
-        case 15:b.up.fp8_prefill_budget_bytes=1;break;default:b.down.dimensions[3]=1;break;}refused(&b);
+        case 15:b.up.packed_joint_q8_columns=1;break;default:b.down.dimensions[3]=1;break;}refused(&b);
     }
     /* The common MoE contract selects the expert route and sizes output by phase. */
     lie_cuda_qwen4exp_moe_args m={.abi_version=LIE_CUDA_QWEN4EXP_MOE_ABI,.struct_bytes=sizeof(m),

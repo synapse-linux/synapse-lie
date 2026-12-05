@@ -7,10 +7,12 @@ static lie_status invalid(lie_error *e, const char *s) {
     if (e) snprintf(e->message, sizeof(e->message), "%s", s);
     return LIE_INVALID;
 }
+/* The owner exposes its dense FP8 budget on every tensor view. The Q4
+ * kernels borrow only the encoded expert spans and never stage dense FP8. */
 static int original(const lie_cuda_qwen4exp_tensor_view *v, uint32_t type, uint32_t k, uint32_t n) {
     if (v->type != type || v->rank != 3 || v->dimensions[0] != k ||
         v->dimensions[1] != n || v->dimensions[2] != 512 || v->packed_only ||
-        v->fp8_prefill_budget_bytes || v->hc_q8_phase_mask || v->hc_q8.data || v->hc_q8.bytes ||
+        v->hc_q8_phase_mask || v->hc_q8.data || v->hc_q8.bytes ||
         v->packed_q8_codes.data || v->packed_q8_codes.bytes || v->packed_q8_scales.data ||
         v->packed_q8_scales.bytes || v->packed_joint_q8_codes.data || v->packed_joint_q8_codes.bytes ||
         v->packed_joint_q8_scales.data || v->packed_joint_q8_scales.bytes || v->packed_joint_q8_columns) return 0;
