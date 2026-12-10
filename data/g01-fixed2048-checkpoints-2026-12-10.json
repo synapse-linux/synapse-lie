@@ -377,9 +377,113 @@
       "plan": "d59b8632c493e279b456af8ff68dfb83c857f2a170f590dc5212547b60a72104",
       "order": "ABBA and BAAB",
       "aggregation": "median of four samples per arm"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · packed shared down with joined gate/up",
+      "tg_tokens": 32,
+      "control": [
+        2400.26,
+        29.018
+      ],
+      "candidate": [
+        2404.29,
+        28.963
+      ],
+      "control_build_id": "dd0a767965d2c14155d3556eaf34143518e12890",
+      "candidate_commit": "dd0a767965d2c14155d3556eaf34143518e12890",
+      "plan": "8465a42f15a615c34435ed5e47f349ed3e9140c33a0de2e49e908857ea318c02",
+      "order": "ABBA and BAAB",
+      "aggregation": "median of four samples per arm"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · native versus combined Q8 candidate",
+      "tg_tokens": 32,
+      "control": [
+        2410.07,
+        29.153
+      ],
+      "candidate": [
+        2409.57,
+        28.968
+      ],
+      "control_build_id": "spark-sharedpair-7382bac21",
+      "candidate_commit": "dd0a767965d2c14155d3556eaf34143518e12890",
+      "plan": "c0823504cd62e6721884e4fb53dfbe3cdd732a0b9cab1335d46cd6bcca988ab2",
+      "order": "ABBA and BAAB",
+      "aggregation": "median of four samples per arm"
     }
   ],
   "runtime_checks": {
+    "spark_q2_c1_packed_shared_down": {
+      "collection_sha256": "44a71f161d9acaefd095daacc4d046870d48831445eb83024c779cfed8604f28",
+      "release_registry_sha256": "de3a283c17b7e92938a5a2b82d869607a930d368bdea14eace70c0c05b8d3c56",
+      "control_bench_sha256": "56c54ff640790a3b4701b69f1056d5175b05157a5b064aac50d7b53cd3d08e2e",
+      "candidate_bench_sha256": "b51101e35cafc68b984c753bef55d1e00bb3ca65a3fbb5214954d588ef762121",
+      "median_pp_delta_percent": 0.16776391656572187,
+      "median_tg_delta_percent": -0.1895970041760231,
+      "rates": {
+        "reference": {
+          "prefill": {
+            "min": 2236.2021080644517,
+            "median": 2400.2619724284405,
+            "max": 2403.1972972328945
+          },
+          "decode": {
+            "min": 28.987207619171574,
+            "median": 29.017745570053986,
+            "max": 29.037176455813437
+          }
+        },
+        "candidate": {
+          "prefill": {
+            "min": 2390.9532232697243,
+            "median": 2404.2887459212243,
+            "max": 2423.2867204627246
+          },
+          "decode": {
+            "min": 28.927485784549855,
+            "median": 28.962728793773742,
+            "max": 29.077777223068694
+          }
+        }
+      },
+      "all_eight_output_streams_exact": true
+    },
+    "spark_q2_c1_retained_native_vs_combined_q8": {
+      "collection_sha256": "666aa5dda38e12d5864ff4e5157a82696c61f5ff8699e4230f50d2368012749f",
+      "release_registry_sha256": "6b59f969bcabfdade8e0f65f47f6892086f5aa952b3f27e975dbf5fd501c4355",
+      "control_bench_sha256": "37ae0cef7729f9d4a4255307f84fe15623f4713fdfe8911a8170701786cd91af",
+      "candidate_bench_sha256": "b51101e35cafc68b984c753bef55d1e00bb3ca65a3fbb5214954d588ef762121",
+      "median_pp_delta_percent": -0.02088556786383755,
+      "median_tg_delta_percent": -0.6333516372306724,
+      "rates": {
+        "reference": {
+          "prefill": {
+            "min": 2322.832861900907,
+            "median": 2410.073392281909,
+            "max": 2425.8871717246807
+          },
+          "decode": {
+            "min": 29.03931090811449,
+            "median": 29.153034918678564,
+            "max": 29.208150020930105
+          }
+        },
+        "candidate": {
+          "prefill": {
+            "min": 2397.7517798887284,
+            "median": 2409.570034767996,
+            "max": 2426.7606767842126
+          },
+          "decode": {
+            "min": 28.96336724443718,
+            "median": 28.968393694718685,
+            "max": 29.029333388440683
+          }
+        }
+      },
+      "all_eight_output_streams_exact": true
+    },
     "spark_q2_c1_retained_native_vs_guarded_release_preset": {
       "collection_sha256": "f9cca47cdc3d5c7e0962d1aadf66be786838988357cd8f5e1e74bd8cee119fd5",
       "release_registry_sha256": "e29c1509a1ef046c88e7d7b2679c2e594afd6aed3d0e5da451f88060b538b141",
