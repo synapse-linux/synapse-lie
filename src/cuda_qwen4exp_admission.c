@@ -4,6 +4,7 @@
 #include "lie/cuda_memory_live.h"
 #include "lie/cuda_reduce.h"
 #include "lie/qwen4exp_memory_admission.h"
+#include "cuda_qwen4exp_weights_internal.h"
 #include <cuda_runtime_api.h>
 #include <stdio.h>
 #if LIE_SPARK_IQ2_FIXED2048_PREFILL
@@ -87,7 +88,9 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
     wo.packed_joint_decode=o.packed_dense_decode&&o.packed_joint_decode?
         ((o.gdn_projection_fusion&2u)?1u:0u)|
         ((o.qsa_projection_fusion&2u)?2u:0u):0u;
-    lie_cuda_qwen4exp_weights_sizes wz;s=lie_cuda_qwen4exp_weights_plan(model,&wo,&wz,e);
+    lie_cuda_qwen4exp_weights_sizes wz;
+    uint64_t gdn_charge=0;
+    s=lie_cuda_qwen4exp_weights_plan_gdn(model,&wo,&wz,&gdn_charge,e);
     if(s!=LIE_OK)return s;
     uint64_t per_state_device=budget/o.sessions,per_state_host=host_budget/o.sessions;
     lie_cuda_qwen_state_options so={.capacity=o.context,.max_rows=o.chunk,
@@ -163,7 +166,8 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
         }
         packed_down_bytes=down_layout.packed_bytes*cfg->experts*cfg->trunk_layers;
     }
-    uint64_t device_accounted=wz.resident_bytes,host_accounted=gguf_stats.header_bytes;
+    const uint64_t mandatory_weights=wz.resident_bytes-gdn_charge;
+    uint64_t device_accounted=mandatory_weights,host_accounted=gguf_stats.header_bytes;
 #if LIE_SPARK_IQ2_FIXED2048_PREFILL
     if (!account_bytes(&device_accounted, LIE_CUDA_IQ2_PREFILL_TABLE_BYTES))
         return fail(e, LIE_RESOURCE_LIMIT, "IQ2 prefill tables overflow the device memory estimate");
@@ -215,14 +219,16 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
         account_bytes(&device_accounted,reduce_sizes.scratch_bytes);
     for(size_t i=0;i<sizeof(host_parts)/sizeof(host_parts[0]);++i)
         accounted=accounted&&account_bytes(&host_accounted,host_parts[i]);
-    uint64_t combined_accounted=0;
+    uint64_t combined_accounted=0,selected_gdn_charge=0;
     lie_qwen4exp_memory_admission admission={
         .device_bytes=device_accounted,.host_bytes=host_accounted,
         .device_budget_bytes=total_budget,.host_budget_bytes=total_host_budget,
         .integrated=observation.integrated};
-    s=accounted?lie_qwen4exp_memory_admission_check(&admission,
-        &combined_accounted,e):LIE_RESOURCE_LIMIT;
+    s=accounted?lie_qwen4exp_memory_admission_optional_device(&admission,
+        gdn_charge,&selected_gdn_charge,&combined_accounted,e):LIE_RESOURCE_LIMIT;
     if(s!=LIE_OK)return accounted?s:fail(e,LIE_RESOURCE_LIMIT,"Complete model memory estimate overflows");
+    wz.resident_bytes=mandatory_weights+selected_gdn_charge;
+    device_accounted+=selected_gdn_charge;
     uint64_t runtime_device_accounted=device_accounted-sampler_device;
     uint64_t workspace_headroom=observation.integrated?
         total_budget-combined_accounted:budget-runtime_device_accounted;
@@ -252,6 +258,7 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
         .observation=observation,.device=device,.sms=sms,.io_bytes=io_bytes,
         .packed_gate_up_bytes=packed_gate_up_bytes,.packed_down_bytes=packed_down_bytes,
         .device_accounted=device_accounted,.host_accounted=host_accounted,
-        .combined_accounted=combined_accounted,.total_budget=total_budget,.total_host_budget=total_host_budget};
+        .combined_accounted=combined_accounted,.total_budget=total_budget,.total_host_budget=total_host_budget,
+        .gdn_prefill_charge_bytes=selected_gdn_charge};
     return LIE_OK;
 }

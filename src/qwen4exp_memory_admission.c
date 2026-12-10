@@ -23,3 +23,21 @@ lie_status lie_qwen4exp_memory_admission_check(
     *combined_bytes=combined;
     return LIE_OK;
 }
+
+lie_status lie_qwen4exp_memory_admission_optional_device(
+    const lie_qwen4exp_memory_admission *a,uint64_t requested_bytes,
+    uint64_t *selected_bytes,uint64_t *combined_bytes,lie_error *e) {
+    if(!selected_bytes||!combined_bytes||selected_bytes==combined_bytes)
+        return fail(e,LIE_INVALID,"Invalid optional memory admission destination");
+    uint64_t combined;
+    lie_status status=lie_qwen4exp_memory_admission_check(a,&combined,e);
+    if(status!=LIE_OK)return status;
+
+    const uint64_t device_charge=a->integrated?combined:a->device_bytes;
+    const uint64_t headroom=a->device_budget_bytes-device_charge;
+    const uint64_t selected=requested_bytes<headroom&&requested_bytes<=UINT64_MAX-combined
+        ?requested_bytes:0u;
+    *selected_bytes=selected;
+    *combined_bytes=combined+selected;
+    return LIE_OK;
+}

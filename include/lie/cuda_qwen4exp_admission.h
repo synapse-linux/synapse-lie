@@ -45,6 +45,7 @@ typedef struct {
     size_t io_bytes;
     uint64_t packed_gate_up_bytes,packed_down_bytes;
     uint64_t device_accounted,host_accounted,combined_accounted,total_budget,total_host_budget;
+    uint64_t gdn_prefill_charge_bytes;
 } lie_cuda_qwen4exp_admission;
 /* Creator/current-device call: observes memory, prepares launch metadata and
  * admits weights, all states, graph, workspace, SSD readers and client buffers.

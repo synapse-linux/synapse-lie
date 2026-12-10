@@ -145,7 +145,8 @@ lie_status lie_backend_open_batch(const char *path,const lie_model_options *o,ui
     m->grammar_host.limit=128u*MIB;
     s=lie_cuda_qwen4exp_admit(m->model,&a,getenv("TENSORFOLD_MEMORY_RESERVE_GIB"),&m->plan,e);
     if(s==LIE_OK)s=lie_qwen_gguf_tokenizer_create(m->file,256u*MIB,&m->tokenizer,e);
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_create(m->model,&m->plan.resources,&m->resources,e);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_create_gdn(m->model,&m->plan.resources,
+        m->plan.gdn_prefill_charge_bytes!=0,&m->resources,e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_borrow(m->resources,&m->view,e);
     if(s!=LIE_OK)m->failed=1;
     return s;

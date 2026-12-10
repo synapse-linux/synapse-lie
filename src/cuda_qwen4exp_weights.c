@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-#include "lie/cuda_qwen4exp_weights.h"
+#include "cuda_qwen4exp_weights_internal.h"
 #include "lie/cuda_memory.h"
 #include "lie/cuda_ds4_retype_q8.h"
 #ifndef LIE_DS4_HC_Q8_PHASE_MASK
@@ -625,7 +625,7 @@ static lie_status packed_resident_plan(const lie_qwen4exp_gguf *model,uint32_t m
 }
 static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     const lie_cuda_qwen4exp_weights_options *o,lie_cuda_qwen4exp_weights_sizes *out,
-    uint32_t enforce_budget,lie_error *e) {
+    uint32_t gdn_admitted,uint64_t *gdn_bytes,lie_error *e) {
     if(!model || !o || !out || o->abi_version!=LIE_CUDA_QWEN4EXP_WEIGHTS_ABI ||
        o->struct_bytes!=sizeof(*o) || !o->resident_budget_bytes || !o->metadata_budget_bytes||
        !lie_expert_iq2_pair_tile_bytes(o->packed_gate_up_kind) ||
@@ -737,11 +737,6 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
        !add_bytes(&resident_bytes,packed_joint_bytes) ||
        !add_bytes(&resident_bytes,hc.bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp total resident weight plan overflows");
-#ifdef LIE_SPARK_Q8_GDN_PREFILL
-    const uint64_t gdn_resident=gdn_prefill_bytes(model,bundles,bundle_count);
-    if(gdn_resident&&!add_bytes(&resident_bytes,gdn_resident+LIE_Q8_GDN_PREFILL_CAPTURE_BYTES))
-        return fail(e,LIE_RESOURCE_LIMIT,"Q8 GDN prefill startup plan overflows");
-#endif
 #ifdef LIE_SPARK_F16_HC_COMPLETE
     if(!add_bytes(&resident_bytes,LIE_HC_GATE_BYTES))
         return fail(e,LIE_RESOURCE_LIMIT,"HC complete-tile prefill module exceeds the weight plan");
@@ -754,10 +749,23 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
        casts.bytes>SIZE_MAX || casts.max_source_bytes>SIZE_MAX ||
        casts.max_elements>SIZE_MAX/sizeof(uint16_t))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp cscale preparation exceeds the host address space");
-    if(enforce_budget && admitted_bytes>o->resident_budget_bytes)
+    if(admitted_bytes>o->resident_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp AR weights exceed the admitted resident budget");
     if(metadata>o->metadata_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp CUDA weight metadata exceeds its budget");
+    uint64_t gdn_charge=0;
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+    const uint64_t gdn_resident=gdn_admitted?gdn_prefill_bytes(model,bundles,bundle_count):0u;
+    if(gdn_resident&&gdn_resident<=UINT64_MAX-LIE_Q8_GDN_PREFILL_CAPTURE_BYTES) {
+        const uint64_t requested=gdn_resident+LIE_Q8_GDN_PREFILL_CAPTURE_BYTES;
+        if(requested<=o->resident_budget_bytes-admitted_bytes) {
+            gdn_charge=requested;
+            resident_bytes+=gdn_charge;
+        }
+    }
+#else
+    (void)gdn_admitted;
+#endif
     lie_cuda_qwen4exp_weights_sizes result={.tensor_count=(uint32_t)n,
         .resident_tensor_count=cs.count,.cscale_tensor_count=scales.count,
         .bf16_tensor_count=casts.count,.source_bytes=cs.bytes,.cscale_bytes=scales.bytes,
@@ -769,6 +777,7 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
         .packed_dense_decode_bytes=packed_dense_bytes,
         .packed_joint_decode_bytes=packed_joint_bytes,
         .hc_q8_bytes=hc.bytes,.hc_q8_phase_mask=LIE_DS4_HC_Q8_PHASE_MASK};
+    if(gdn_bytes)*gdn_bytes=gdn_charge;
     *out=result;return LIE_OK;
 }
 
@@ -783,13 +792,26 @@ lie_status lie_cuda_qwen4exp_weights_dense_prefill_handle(
 }
 lie_status lie_cuda_qwen4exp_weights_plan(const lie_qwen4exp_gguf *model,
     const lie_cuda_qwen4exp_weights_options *o,lie_cuda_qwen4exp_weights_sizes *out,lie_error *e) {
-    return plan_internal(model,o,out,1,e);
+    return lie_cuda_qwen4exp_weights_plan_gdn(model,o,out,NULL,e);
+}
+lie_status lie_cuda_qwen4exp_weights_plan_gdn(const lie_qwen4exp_gguf *model,
+    const lie_cuda_qwen4exp_weights_options *o,lie_cuda_qwen4exp_weights_sizes *out,
+    uint64_t *gdn_bytes,lie_error *e) {
+    return plan_internal(model,o,out,1u,gdn_bytes,e);
 }
 lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     lie_direct_reader *reader,lie_cuda_memory *memory,const lie_cuda_qwen4exp_weights_options *o,
     lie_cuda_qwen4exp_weights **out,lie_error *e) {
+    return lie_cuda_qwen4exp_weights_create_gdn(model,reader,memory,o,1u,out,e);
+}
+lie_status lie_cuda_qwen4exp_weights_create_gdn(const lie_qwen4exp_gguf *model,
+    lie_direct_reader *reader,lie_cuda_memory *memory,const lie_cuda_qwen4exp_weights_options *o,
+    uint32_t gdn_admitted,lie_cuda_qwen4exp_weights **out,lie_error *e) {
     if(!out || *out || !reader || !memory)return fail(e,LIE_INVALID,"Invalid Qwen4Exp CUDA weight owner destination");
-    lie_cuda_qwen4exp_weights_sizes z;lie_status s=plan_internal(model,o,&z,1,e);if(s!=LIE_OK)return s;
+    lie_cuda_qwen4exp_weights_sizes z;
+    uint64_t gdn_charge=0;
+    lie_status s=plan_internal(model,o,&z,gdn_admitted,&gdn_charge,e);
+    if(s!=LIE_OK)return s;
     lie_cuda_qwen4exp_weights *w=calloc(1,sizeof(*w));
     if(!w)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp CUDA weight owner");
     s=collect_hc_q8(model,&w->hc_q8,e);if(s!=LIE_OK){free(w);return s;}
@@ -845,10 +867,10 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
         free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w->packed_dense);free(w);return s;
     }
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
-    w->gdn_prefill_reserved_bytes=gdn_prefill_bytes(model,w->projection_bundles,w->projection_bundle_count);
-    if(w->gdn_prefill_reserved_bytes)
-        w->resident_bytes-=w->gdn_prefill_reserved_bytes+LIE_Q8_GDN_PREFILL_CAPTURE_BYTES;
+    if(gdn_charge)
+        w->gdn_prefill_reserved_bytes=gdn_charge-LIE_Q8_GDN_PREFILL_CAPTURE_BYTES;
 #endif
+    w->resident_bytes-=gdn_charge;
     lie_cuda_weight_source_options source_options={.max_loans=2,
         .metadata_budget_bytes=o->metadata_budget_bytes};
     *out=w;
