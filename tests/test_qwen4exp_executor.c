@@ -61,6 +61,7 @@ static void check_variant_identity(lie_model *m) {
 }
 
 static uint32_t active_slot,joined_count,joined_slots[8],joined_calls,recycled;
+static lie_status cohort_start_status=LIE_OK;
 static int32_t pick=260;
 static lie_sequence *running;
 static lie_qwen4exp_config config={.vocabulary=263};
@@ -110,7 +111,9 @@ lie_status lie_cuda_qwen4exp_runtime_slot_recycle(lie_cuda_qwen4exp_runtime *r,u
 }
 lie_status lie_cuda_qwen4exp_runtime_begin_decode_cohort(lie_cuda_qwen4exp_runtime *r,
     const lie_cuda_qwen4exp_runtime_cohort_item *items,uint32_t n,lie_error *e) {
-    (void)e;assert(r&&n>=2u&&n<=4u);joined_count=n;++joined_calls;
+    assert(r&&n>=2u&&n<=4u);joined_count=n;++joined_calls;
+    if(cohort_start_status!=LIE_OK)
+        return fail(e,cohort_start_status,"Synthetic cohort start failure");
     for(uint32_t i=0;i<n;++i)joined_slots[i]=items[i].slot;
     return LIE_OK;
 }
@@ -241,6 +244,20 @@ int main(void) {
     assert(lie_sequence_prefill(seq[0],ids,2,&e)==LIE_OK);
     for(unsigned i=0;i<3;++i)assert(lie_sequence_close(&seq[i],&e)==LIE_OK);
     assert(closed==before_closed+1&&!m.shared_runtime&&!m.sequences[0]&&!m.sequences[1]&&!m.sequences[2]);
+    for(unsigned i=0;i<2;++i) {
+        assert(lie_sequence_create(&m,&seq[i],&e)==LIE_OK);
+        assert(lie_sequence_prefill(seq[i],ids,2,&e)==LIE_OK);
+    }
+    assert(lie_sequences_decode(seq,2,results,&e)==LIE_OK);
+    cohort_start_status=LIE_INVALID;
+    assert(lie_sequences_decode(seq,2,results,&e)==LIE_INVALID&&!m.failed);
+    wait_phase=LIE_QWEN4EXP_RUNTIME_FAILED;
+    assert(lie_sequences_decode(seq,2,results,&e)==LIE_BACKEND_FAILED&&m.failed);
+    assert(!strcmp(e.message,"Synthetic cohort start failure"));
+    const uint32_t recycled_before_failure=recycled;
+    assert(lie_sequence_close(&seq[0],&e)==LIE_OK&&recycled==recycled_before_failure);
+    assert(lie_sequence_close(&seq[1],&e)==LIE_OK&&!m.shared_runtime);
+    cohort_start_status=LIE_OK;wait_phase=0;m.failed=0;
     /* Bind the real shared C grammar to simulated completed logits. No CPU
      * model forward or claim of GPU masking: verify calls, state and ownership. */
     m.width=1;m.grammar_host.limit=128u*MIB;pick='{';

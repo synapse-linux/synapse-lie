@@ -528,7 +528,16 @@ lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,lie_decode_ou
                 s=fail(e,LIE_BACKEND_FAILED,"CUDA cohort sampling wait failed");break;
             }
         }
-        if(s!=LIE_OK)return checked(m,s);
+        if(s!=LIE_OK) {
+            /* The runtime can report the original descriptor error after
+             * retiring the window and entering its terminal failed phase. */
+            lie_cuda_qwen4exp_runtime_status state;
+            if(s!=LIE_BACKEND_FAILED&&
+               lie_cuda_qwen4exp_runtime_snapshot(m->shared_runtime,&state,NULL)==LIE_OK&&
+               state.phase==LIE_QWEN4EXP_RUNTIME_FAILED)
+                s=LIE_BACKEND_FAILED;
+            return checked(m,s);
+        }
         if(count!=pending_count)return checked(m,fail(e,LIE_BACKEND_FAILED,"CUDA cohort returned an unexpected row count"));
         for(uint32_t i=0;i<count;++i){
             if(slots[i]!=rows[pending[i]]->slot)
