@@ -2375,6 +2375,122 @@ Trace plan `9f6394d51e6b0d1b9778e9e4effa79fc6a72c845c89bbad8c015369f34d06157`.
 Trace registry SHA256 `60d67acbaef604b707c6dd5c2fc8e59a5f05891057de72831000c4df3251a538`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-q8-shared-pair-runtime-trace-20261211-r1/`.
 
+### Spark packed Q8 shared down at fixed 2K
+
+`dd0a76796` adds a separately selectable M2048/N2560/K640 shared-down
+path. It uses the original packed Q8 model view, the existing BF16 output
+loan and the native tensor-core schedule with a fault guard. Four host
+tests pass three runs each under normal and ASan/UBSan builds. Masked
+build R1 fails CMake configuration because the GPU fixture requires
+core-only. R2 builds the fixture separately and verifies the ON/OFF
+benchmark, diagnostic and server binaries. Both builds release.
+
+The fixed-operand GPU oracle compares 5,242,880 BF16 entries with the raw
+original Q8 down projection and verifies redzones and guarded graph
+replay. A subsequent trace on original Antirez Q2 physical PP2048,
+chunk2048, C1 AR TG32 matches all 32 reference output IDs. Local SQLite
+review verifies 48 packed down kernels between first embedding and
+first logits, each after its joined GEMM and SwiGLU. Shared down takes
+6.947 ms in this trace, versus 11.008 ms for the general path in the
+preceding trace. These operator durations come from separate profiling
+runs. Both 48-call arms retain the selected activation path and the latest
+trace has zero pair-sized D2D copies in the prefill interval. All 12 hashes
+and two independent empty retirement scans verify.
+
+Build plan `aed359b8d7714894597b871cfc2a02d5815f4d38399de9a377d824bb3a60701c`.
+Oracle and trace plan `c17dbd27afbb7ca0abe450aef3608771dffce4b12067389eb2605508a98048bb`.
+Trace release registry SHA256 `45fb3b33e8cf28f00f73543dc1fae6a8ce338a9544cf115c2a8a7da62c994722`.
+See `worktrees/g01-spark-serving/evidence/g01-spark-q8-shared-down-oracle-trace-20261211-r1/offline-review.json`.
+
+The unprofiled public-bench ABBA and BAAB compare the same source with
+the joined Q8 gate/up enabled in both arms. The workload is original
+Antirez Q2 physical PP2048, chunk2048, C1 AR TG32, 4K allocation and cache off.
+
+| Rate (tok/s) | General median [min, max] | Packed median [min, max] | Median change |
+| --- | ---: | ---: | ---: |
+| PP | 2,400.26 [2,236.20, 2,403.20] | 2,404.29 [2,390.95, 2,423.29] | +0.17% |
+| TG | 29.018 [28.987, 29.037] | 28.963 [28.927, 29.078] | −0.19% |
+
+Paired PP changes are +6.92%, −0.14%, +0.86% and +0.45%. The first control
+is unusually slow. The predeclared median per-order gates pass (+3.39% ABBA,
++0.65% BAAB), as do the −1% bounds on each PP and TG pair. All eight streams
+match the reference across all 256 output IDs. Offline replay verifies 36
+stage hashes and 41 collected hashes. The independent release passes. The
+timing result applies to this component with the joined pair enabled.
+The performance of the combined candidate against the native reference and
+its release preset eligibility are separate gates.
+
+Plan `8465a42f15a615c34435ed5e47f349ed3e9140c33a0de2e49e908857ea318c02`.
+Release registry SHA256 `de3a283c17b7e92938a5a2b82d869607a930d368bdea14eace70c0c05b8d3c56`.
+See `worktrees/g01-spark-serving/evidence/g01-spark-q8-shared-down-abba-20261211-r1/offline-review.json`.
+
+The candidate with both Q8 changes enabled reproduces four native quality
+prompts at 2,048 physical IDs and a 512-token generation cap. The 1,513 output
+IDs, all four finish reasons and the existing case limitations match. Two
+responses reach the cap. The fourth response quotes the sentence and leaves
+the memo rewrite incomplete. The review verifies 28 file hashes. The first
+read-only preflight checked a previous label and exited before admission.
+The corrected probe, four original-model calls and independent release pass.
+
+Quality plan `ff4e768e5aab5a2186ea905458a9a3de025a2ae88258d77d66af1489bb062a78`.
+Release registry SHA256 `783992bbd666c8563f26b85e5887d7097e3d87f30af7115f5a10c7386fe82b4b`.
+See `worktrees/g01-spark-serving/evidence/g01-spark-q8-shared-down-quality-20261211-r1/offline-review.json`.
+
+### Spark combined Q8 versus native at fixed 2K
+
+The retained public bench for `7382bac21` and the combined `dd0a76796`
+bench run the identical original Q2 physical input and parameters
+PP2048, chunk2048, C1 AR TG32, 4K allocation and cache off. Each arm has
+four unprofiled samples, split ABBA and BAAB.
+
+| Rate (tok/s) | Native median [min, max] | Combined median [min, max] | Change |
+| --- | ---: | ---: | ---: |
+| PP | 2,410.07 [2,322.83, 2,425.89] | 2,409.57 [2,397.75, 2,426.76] | −0.02% |
+| TG | 29.153 [29.039, 29.208] | 28.968 [28.963, 29.029] | −0.63% |
+
+Median PP is within the frozen −1% bound. Both orders pass the −1.5%
+paired median floor for each rate. In order, median paired PP changes
+are +1.83% and −0.21%. Decode is consistently lower in all four pairs
+(−0.82%, −0.26%, −0.74%, −0.32%), within the test's bounds. All 256
+timed output IDs match. The finding is short fixed-2K C1 recovery under
+the stated bounds. The integrated long-context, cohort and Q4 gates
+remain open alongside the SP12 format-specific scope.
+
+Plan `c0823504cd62e6721884e4fb53dfbe3cdd732a0b9cab1335d46cd6bcca988ab2`.
+All 41 collected hashes and both empty retirement scans verify.
+Release registry SHA256 `6b59f969bcabfdade8e0f65f47f6892086f5aa952b3f27e975dbf5fd501c4355`.
+See `worktrees/g01-spark-serving/evidence/g01-spark-native-combined-q8-fixed2048-20261211-r1/offline-review.json`.
+
+### Optional delegation during G01
+
+The owner authorizes bounded read-only tasks on idle nodes served by LIE.
+The December 11 readiness check uses HTTP GET on loopback through SSH.
+The expected port 8000 refuses on both reference Spark and Halo. Alternate
+listeners return a redirect or 404, or fail to respond. On the reference
+Spark, the second isolated `sudo -n true` check succeeds after one SSH
+timeout. The reference Spark needs a reachable LIE service before it can
+take a delegated task. The read-only probe stops at readiness while the
+development Spark is reserved for G01 work.
+See `worktrees/eco-p00-roadmap/evidence/g01-lie-worker-availability-20261211-r1/`.
+
+### Spark original-weight precision and the historical SP12 experiments
+
+The original-weight intake `b4e6d6e84` changed the common execution policy.
+The current public policy defaults to zero FP8 staging budget and returns
+`LIE_UNSUPPORTED` for any nonzero budget for Q8-to-FP8 lossy weight staging.
+The existing fixture verifies the default, three refused requests, the
+preserved policy on refusal and native dense/joint selector behavior. It
+passes three iterations in normal and sanitizer modes on the combined
+branch. The first test invocation exits 127 because CMake is outside PATH.
+The repeat uses the same cached CMake already pinned in the build tree.
+
+The recorded FP8 staging results remain component evidence for the
+historical configuration. Keep SP12 partial and retain the unresolved
+quality scope in the Spark plan. A native FP8 format, if evaluated, needs its
+own format identity and comparison. Use the original weights for the current
+Q2/Q4 performance recovery.
+See `worktrees/g01-spark-serving/evidence/g01-spark-sp12-precision-policy-host-20261211-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
