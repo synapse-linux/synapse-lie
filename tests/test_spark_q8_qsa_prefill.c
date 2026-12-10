@@ -12,10 +12,10 @@ static void *allocate(size_t bytes) {
     return result;
 }
 
-int main(void) {
-    const unsigned m = LIE_SPARK_QSA_M, n = LIE_SPARK_QSA_N, k = LIE_SPARK_QSA_K;
-    int devices = 0;
-    if (cudaGetDeviceCount(&devices) != cudaSuccess || !devices) return 77;
+static void check_cell(bool guarded) {
+    const unsigned m = LIE_SPARK_QSA_M;
+    const unsigned n = guarded ? LIE_SPARK_QSA_OUT_N : LIE_SPARK_QSA_N;
+    const unsigned k = guarded ? LIE_SPARK_QSA_OUT_K : LIE_SPARK_QSA_K;
     const size_t xb = (size_t)m * k * 2, wb = (size_t)n * (k / 32) * 34;
     const size_t elements = (size_t)m * n, yb = elements * 2;
     unsigned char *weights = malloc(wb);
@@ -55,10 +55,17 @@ int main(void) {
     assert(cudaMemcpyAsync(a.x.data, input, xb, cudaMemcpyHostToDevice, stream) == cudaSuccess);
     assert(cudaMemcpyAsync(a.weights.data, weights, wb, cudaMemcpyHostToDevice, stream) == cudaSuccess);
     assert(lie_cuda_q8_0_pack_enqueue(a.weights, n, k, codes, scales, stream, NULL) == LIE_OK);
-    assert(lie_cuda_q8_0_mm_enqueue(&a, NULL) == LIE_OK);
+    const lie_cuda_span fault = guarded ? (lie_cuda_span){allocate(sizeof(uint32_t)), sizeof(uint32_t)} :
+                                         (lie_cuda_span){0};
+    if (guarded) {
+        assert(cudaMemsetAsync(fault.data, 0, fault.bytes, stream) == cudaSuccess);
+        assert(lie_cuda_q8_0_mm_guarded_enqueue(&a, fault, NULL) == LIE_OK);
+    } else {
+        assert(lie_cuda_q8_0_mm_enqueue(&a, NULL) == LIE_OK);
+    }
     assert(cudaMemcpyAsync(expected, a.output.data, yb, cudaMemcpyDeviceToHost, stream) == cudaSuccess);
     assert(cudaMemsetAsync(buffers[2], 0xa5, yb + 64, stream) == cudaSuccess);
-    assert(lie_spark_q8_qsa_prefill_enqueue(&a, codes, scales, NULL) == LIE_OK);
+    assert(lie_spark_q8_qsa_prefill_enqueue(&a, codes, scales, fault, NULL) == LIE_OK);
     unsigned char guards[64];
     assert(cudaMemcpyAsync(actual, a.output.data, yb, cudaMemcpyDeviceToHost, stream) == cudaSuccess);
     assert(cudaMemcpyAsync(guards, buffers[2], 32, cudaMemcpyDeviceToHost, stream) == cudaSuccess);
@@ -68,10 +75,34 @@ int main(void) {
         if (expected[i] != actual[i]) {
             fprintf(stderr, "QSA row %zu column %zu expected %#06x actual %#06x\n",
                 i / n, i % n, expected[i], actual[i]);
-            return 1;
+            abort();
         }
     }
     for (unsigned i = 0; i < sizeof(guards); ++i) assert(guards[i] == 0xa5);
+    if (guarded) {
+        cudaGraph_t graph = NULL;
+        cudaGraphExec_t executable = NULL;
+        assert(cudaStreamBeginCapture(stream, cudaStreamCaptureModeThreadLocal) == cudaSuccess);
+        assert(lie_spark_q8_qsa_prefill_enqueue(&a, codes, scales, fault, NULL) == LIE_OK);
+        assert(cudaStreamEndCapture(stream, &graph) == cudaSuccess);
+        assert(cudaGraphInstantiateWithFlags(&executable, graph, 0u) == cudaSuccess);
+        assert(cudaGraphDestroy(graph) == cudaSuccess);
+        const int flags[] = {1, 0, 7};
+        for (unsigned i = 0; i < sizeof(flags) / sizeof(flags[0]); ++i) {
+            assert(cudaMemsetAsync(fault.data, flags[i], fault.bytes, stream) == cudaSuccess);
+            assert(cudaMemsetAsync(a.output.data, 0xa5, yb, stream) == cudaSuccess);
+            assert(cudaGraphLaunch(executable, stream) == cudaSuccess);
+            assert(cudaMemcpyAsync(actual, a.output.data, yb, cudaMemcpyDeviceToHost, stream) == cudaSuccess);
+            assert(cudaStreamSynchronize(stream) == cudaSuccess);
+            if (flags[i])
+                for (size_t j = 0; j < elements; ++j) assert(actual[j] == 0xa5a5u);
+            else
+                assert(memcmp(expected, actual, yb) == 0);
+        }
+        assert(cudaGraphExecDestroy(executable) == cudaSuccess);
+        assert(cudaFree(fault.data) == cudaSuccess);
+        printf("guarded Q8 QSA output graph: three fault states, all %zu BF16 entries checked\n", elements);
+    }
     assert(cudaStreamDestroy(stream) == cudaSuccess);
     for (unsigned i = 0; i < sizeof(buffers) / sizeof(*buffers); ++i)
         assert(cudaFree(buffers[i]) == cudaSuccess);
@@ -80,5 +111,12 @@ int main(void) {
     free(input);
     free(weights);
     printf("original Q8 QSA N%u/K%u: all %zu BF16 entries exact, output guards intact\n", n, k, elements);
+}
+
+int main(void) {
+    int devices = 0;
+    if (cudaGetDeviceCount(&devices) != cudaSuccess || !devices) return 77;
+    check_cell(false);
+    check_cell(true);
     return 0;
 }

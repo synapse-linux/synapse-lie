@@ -123,7 +123,8 @@ if(LIE_SPARK_GDN_TYPED_PREFILL AND (NOT LIE_CUDA_KERNELS OR
   message(FATAL_ERROR "Direct GDN typed prefill requires dgx-spark CUDA")
 endif()
 option(LIE_SPARK_Q8_QSA_PREFILL "Qualify packed original-Q8 QSA fixed2048 prefill" OFF)
-if(LIE_SPARK_Q8_QSA_PREFILL AND (NOT LIE_CUDA_KERNELS OR
+option(LIE_SPARK_Q8_QSA_OUTPUT_PREFILL "Qualify guarded packed original-Q8 QSA output prefill" OFF)
+if((LIE_SPARK_Q8_QSA_PREFILL OR LIE_SPARK_Q8_QSA_OUTPUT_PREFILL) AND (NOT LIE_CUDA_KERNELS OR
    NOT LIE_TARGET_PLATFORM STREQUAL "dgx-spark" OR LIE_Q8_SOURCE_TILE_CANDIDATE
    OR LIE_DS4_CUBLAS_PREFILL_CANDIDATE))
   message(FATAL_ERROR "Packed Q8 QSA prefill requires dgx-spark CUDA and group-major planes")
@@ -3264,9 +3265,11 @@ if(LIE_CUDA_KERNELS)
   if(LIE_SPARK_Q8_GDN_PREFILL)
     target_compile_definitions(lie_cuda_qwen4exp_linear PRIVATE LIE_SPARK_Q8_GDN_PREFILL=1)
   endif()
-  if(LIE_SPARK_Q8_QSA_PREFILL)
+  if(LIE_SPARK_Q8_QSA_PREFILL OR LIE_SPARK_Q8_QSA_OUTPUT_PREFILL)
     target_sources(lie_cuda_q8_0_mm PRIVATE kernels/cuda/q8_qsa_prefill.cu)
-    target_compile_definitions(lie_cuda_qwen4exp_linear PRIVATE LIE_SPARK_Q8_QSA_PREFILL=1)
+    target_compile_definitions(lie_cuda_qwen4exp_linear PRIVATE
+      LIE_SPARK_Q8_QSA_PREFILL=$<BOOL:${LIE_SPARK_Q8_QSA_PREFILL}>
+      LIE_SPARK_Q8_QSA_OUTPUT_PREFILL=$<BOOL:${LIE_SPARK_Q8_QSA_OUTPUT_PREFILL}>)
   endif()
   if(LIE_Q8_K64_DECODE)
     target_compile_definitions(lie_cuda_qwen4exp_linear PRIVATE LIE_Q8_K64_DECODE=1)
@@ -3889,7 +3892,7 @@ if(LIE_CUDA_KERNELS)
       target_compile_options(test-spark-gdn-typed-prefill PRIVATE -UNDEBUG)
       target_link_libraries(test-spark-gdn-typed-prefill PRIVATE lie_cuda_qwen4exp_gdn)
     endif()
-    if(LIE_SPARK_Q8_QSA_PREFILL)
+    if(LIE_SPARK_Q8_QSA_PREFILL OR LIE_SPARK_Q8_QSA_OUTPUT_PREFILL)
       add_executable(test-spark-q8-qsa-prefill tests/test_spark_q8_qsa_prefill.c)
       target_compile_features(test-spark-q8-qsa-prefill PRIVATE c_std_17)
       target_include_directories(test-spark-q8-qsa-prefill PRIVATE src)
