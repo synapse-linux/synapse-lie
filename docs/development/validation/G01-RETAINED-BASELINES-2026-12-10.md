@@ -2054,9 +2054,48 @@ Device PP span is 807.20 ms native, 852.13 ms before the changes and
 The 96 N4/K10240 original-F16 HC injection calls use 22.27 ms with the
 native input-reuse leaf and 27.61 ms with the current scalar route.
 The native function is present in `7382bac21` through `7282c21ff`.
-This is the next standalone prefill recovery comparison.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-residual-fixed2048-offline-20261210-r1/residual.json`.
 Point, Halo recovery and the full Spark gates remain open.
+
+### Spark original F16 HC injection prefill
+
+`2377ba06e` restores the F16 HC injection leaf and its full-output
+fixture from the retained native source. The common CUDA dense
+dispatcher selects M2048/N4/K10240 original F16, BF16 input and F32 output
+only during prefill. The existing per-output FMA and reduction order is
+preserved. Four focused normal and sanitizer host contracts pass three
+times. Both masked build variants pass and release independently.
+The measured ON binary's targeted SASS extraction shows scalar FMA and
+shuffle reductions with no local loads/stores or CTA barriers.
+
+| Same-source Q2 C1 AR | OFF median (tok/s) | ON median (tok/s) | Change |
+| --- | ---: | ---: | ---: |
+| PP2048, chunk2048 | 2334.54 | 2352.78 | +0.78% |
+| TG32 | 28.476 | 28.457 | −0.07% |
+
+Both PP pairs improve (+0.89% and +0.67%) and both TG comparisons
+stay within the frozen 1% loss limit. All 128 IDs match. The GPU
+fixture matches 9,768 original-scalar and CPU-oracle words in 18
+frames. A separate CUDA-node trace observes all 96 selected calls on
+512 blocks by 128 threads during prefill, totaling 22.93 ms. The raw
+frame and trace hashes verify locally. Both device retirement scans
+pass. The experimental exact F32 decode sidecar is off in both arms.
+The timing applies to this fixed2048 scope.
+
+Build plan `145d1471f86c0c130664e6d3bdb048eec7dd7dcf5430cf52c162c586faf93263`.
+Model plan `0d5005536abd9b26016cc6fc9e135874f0907d762182799f63b8a80af6f1fe72`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-hc-inject-{build,model2048}-20261210-r1/`.
+
+The same ON executable produces all 1,513 retained native output IDs
+with the same finish conditions on four original fixed2048 natural-stop
+cases. Two cases reach 512 tokens and the other two stop at 479 and 10
+tokens. The previously incomplete memo rewrite remains incomplete. The
+independent review and release verify 28 collected hashes. The release
+preset enables the measured M2048 prefill route. The benchmark and
+quality evidence use `2377ba06e` with the same option enabled explicitly.
+
+Quality plan `a801777f928460494b6a50af2e65fa5ca8d81529bfc70c408d9edf8b8deceb6f`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-hc-inject-natural-quality-20261210-r1/`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
