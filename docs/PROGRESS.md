@@ -160,6 +160,15 @@ late prefills each hold exclusive ownership across four chunks.
 normal and sanitizer fixture.
 [Staggered HTTP evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-staggered-http-decode-membership).
 
+The uninstrumented integrated build reproduces all 1,513 native output
+IDs across four retained SP16 prompts, with the same finish conditions
+and task limits. In a separate fixed2048 ABBA, native and integrated
+median rates are 2397.39 and 2292.13 PP, and 29.291 and 28.539 TG.
+The four model commands pass and preserve all 32 IDs per arm and trial.
+The frozen reviewer fails on the missing candidate dispatch event.
+Offline timing reconciliation, 23 hashes and independent retirement pass.
+[Matched replay](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-matched-uninstrumented-fixed2048-replay).
+
 SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).

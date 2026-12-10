@@ -1416,6 +1416,16 @@ See `offline-rubric.md` there and plan
 This bounds the quality comparison to the retained prompts. SP16's broader
 qualification remains open.
 
+The uninstrumented integrated build `8b62dd334` replays the four physical
+inputs against the sealed native receipt. It matches all 1,513 output IDs
+and each finish condition. Two answers hit the 512-token cap, the forecast
+stops at 479, and the quote-only answer stops at 10. The retained task
+review therefore still applies. The four GPU commands, 28 hashes and
+independent release pass. Bench SHA256
+`4ed311e118f96ae2c20cefd0303e285e5982d2f2a842ca2f32a830b0ddba2237`.
+Plan `8d5e6ff6a3f6e68ae77c0cd99d6f4751e997915ac22e7e4acf64fb13f7c6e04a`.
+See `worktrees/g01-spark-serving/evidence/g01-spark-sp16-integrated-quality-20261210-r1/`.
+
 #### Spark GDN arena eligibility under a bounded memory plan
 
 The earlier enabled build charged all prepared Q8 GDN operands and
@@ -1718,6 +1728,40 @@ same-protocol historical replay with one sample per frontier. The
 fixed2048 gain comparisons use the separate scoped results. Source data
 and plan identities are in [Spark qualification](g01-spark-qualification-2026-12-10.json).
 Raw scope `worktrees/g01-spark-serving/evidence/g01-spark-sp18-long-c1-20261210-r1/`.
+
+### Spark matched uninstrumented fixed2048 replay
+
+The original Q2 GGUF and the retained 2,048 physical IDs are shared by
+the native `spark-sharedpair-7382bac21` and integrated `8b62dd334`
+binaries. The core bench uses C1, chunk2048, TG32 with fixed length,
+capacity4096, AR, and cache disabled. Rates use the completed executor
+intervals with two samples per arm in ABBA order.
+
+| Arm | PP median and range, tok/s | TG median and range, tok/s |
+| --- | ---: | ---: |
+| Native reference | 2397.39 (2393.15–2401.64) | 29.291 (29.270–29.312) |
+| Integrated | 2292.13 (2279.33–2304.92) | 28.539 (28.512–28.565) |
+| Integrated change | −4.39% | −2.57% |
+
+Both PP pairs favor the native reference, by 5.09% and 3.69% relative
+to the native sample. All four 32-token streams match the retained
+native output IDs and the four bench commands exit 0.
+The frozen reviewer exits 1 because the integrated product still
+reports a neutral kernel plan and omits the dispatch event. The
+offline reviewer verifies the matched timing protocol and all 23
+file hashes. Independent retirement and lock release pass. Treat the
+timing and exact outputs as measured and keep dispatch attribution open.
+
+The neutral response originates in `src/cuda_qwen4exp_executor_optional.c`.
+The sibling `feature/spark-phase-specialization` has the model-owned HC
+catalog in `ed1194dd3`. Audit its provider bindings and current numerical
+eligibility before porting its observation contract. Use a separate
+original-Q2 device trace on the current executable to localize the
+remaining gap. Preserve the uninstrumented ABBA as the reference for
+that investigation.
+
+Plan `ac7f07bdd2c1d67b4d4086757beb788c402748285f6332e919fa9e638ddc3416`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-sp17-integrated-fixed2048-20261210-r1/`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
