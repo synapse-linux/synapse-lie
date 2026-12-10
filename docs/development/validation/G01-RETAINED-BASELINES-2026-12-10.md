@@ -1890,8 +1890,29 @@ are separate gates.
 
 Four CPU contracts pass three times under normal and ASan/UBSan builds.
 The weight fixture rejects a late inexact value without any allocation
-or upload and verifies the exact counterpart. These are host contracts.
-Evidence `worktrees/g01-spark-serving/evidence/g01-spark-exact-bf16-views-host-20261210-r1/`.
+or upload and verifies the exact counterpart. The retained exact-F32
+storage fixture from `5230fe709` also builds and passes with today's
+exact converter in both modes. It checks full-width values, joined
+fallback, the bounded plan and rollback on failure. Its GPU owner
+integration remains separate. These are host contracts.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-exact-bf16-views-host-20261210-r1/`
+and `worktrees/g01-spark-serving/evidence/g01-spark-f32-exact-donor-host-20261210-r2/`.
+
+The CUDA masked build of `1bc584084` exits 0 and passes both client
+identity checks and the independent release check. Bench SHA256
+`78aaaf8cadf14d3acb353abd3c3d2fd0c0915b431a48f035385981e4f09600c9`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-exact-bf16-qsa-build-20261210-r1/`.
+
+The rebuilt binary then completes the four retained original-Q2 C1 AR
+quality prompts with 2,048 physical IDs each. It matches all 1,513 native
+output IDs and finish conditions. The first two cases reach the 512-token
+limit and the requested memo rewrite is still incomplete, as in the
+native reference. All four commands and independent release pass. Offline
+review validates 28 collected hashes. This is the natural-stop quality
+scope. The fixed-length rates above belong to the separate QSA ABBA.
+
+Plan `8bbd16ffe9a6b35d6914b06a9b13dc52acec799d632756382ca4a884044385e3`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-exact-bf16-qsa-quality-20261210-r1/`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later

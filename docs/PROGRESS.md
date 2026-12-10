@@ -185,8 +185,11 @@ guards. `1bc584084` enables both QSA kernels in the CUDA release preset.
 `0e02a42e2` restores the native exact-only BF16 GDN and PLE weight view
 guard. The current rounded-call regression and original exact native
 reference are both recorded. Four normal and sanitizer CTests pass three
-times each. The combined build and original-model test are distinct from
-the proposed exact F32 decode slice.
+times each. The rebuilt `1bc584084` passes masked build and original-Q2
+SP16 replay. All 1,513 native IDs and four finish conditions match,
+including the retained truncations and incomplete rewrite. The next
+decode slice can reuse the exact converter, which also passes the native
+F32 storage fixture with synthetic operands.
 [Exact-view evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-exact-gdn-and-ple-weight-views).
 
 SP12 and SP16–SP18 remain open.
