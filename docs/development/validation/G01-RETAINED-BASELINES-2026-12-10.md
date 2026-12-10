@@ -2338,6 +2338,43 @@ Boundary plan `104668d7f70c99b8220128a056deaa7f86f6b9670f8251c1c6213e26739f5a59`
 Boundary registry SHA256 `f6b92635e4521808b705df6058a04f8ec66ffdef2cc8e7fffbb17bc9fff98cab`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-q8-shared-pair-boundary-20261211-r1/`.
 
+### Spark joined Q8 repeated public bench
+
+Both executables are compiled from `ce604b52d`, varying only the joined
+shared Q8 candidate. Original Antirez Q2 physical PP2048, chunk2048, TG32,
+C1 AR and 4K context capacity are fixed with the cache disabled. ABBA and
+BAAB give four unprofiled samples per arm.
+
+| Rate (tok/s) | Separate median [min, max] | Joined median [min, max] | Median change |
+| --- | ---: | ---: | ---: |
+| PP | 2,377.95 [2,368.96, 2,393.04] | 2,398.07 [2,377.14, 2,418.34] | +0.85% |
+| TG | 28.999 [28.953, 29.036] | 29.012 [28.944, 29.178] | +0.04% |
+
+Paired PP changes are +0.35%, +0.80%, −0.05% and +2.01%. No decode pair
+loses 1%. All eight 32-token streams match. The median gain leaves one
+negative PP pair against the predeclared requirement that each pair improve.
+Keep the option experimental. Offline review recomputes all samples and
+verifies 36 stage hashes and 41 collected hashes. The independent release
+verifies two empty scans.
+
+Plan `80d54d33eaee2e6380b68bb5b040ab3b727f56e44464df2d776a9e98898eb093`.
+Release registry SHA256 `c75ee9c5bb966064f0958d4d6c4bdf4d8cca6291e14262d9e9475d5f42003ac1`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-q8-shared-pair-abba-20261211-r1/`.
+
+The separate public-bench device trace runs the same original Q2 input and
+matches all 32 output IDs. Local SQLite replay finds 48 GEMMs (10.480 ms)
+and 48 SwiGLU calls (1.020 ms) between first embedding and first logits.
+All 48 operand preparations occur before this interval. No corresponding
+device-to-device copy appears during it. The separate-pair trace spent
+17.368 ms on gate/up and SwiGLU. Shared down retains 48 separate launches
+at 11.008 ms on the candidate and is outside this change. The offline
+review verifies nine stage hashes from original bytes, including the
+carriage returns in the raw Nsight progress log. Independent release passes.
+
+Trace plan `9f6394d51e6b0d1b9778e9e4effa79fc6a72c845c89bbad8c015369f34d06157`.
+Trace registry SHA256 `60d67acbaef604b707c6dd5c2fc8e59a5f05891057de72831000c4df3251a538`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-q8-shared-pair-runtime-trace-20261211-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
