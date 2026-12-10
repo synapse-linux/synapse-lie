@@ -88,6 +88,13 @@ struct lie_cuda_qwen4exp_weights {
     lie_cuda_span gdn_prefill_arena;
     uint64_t gdn_prefill_reserved_bytes;
     void *gdn_prefill_stream;
+#ifdef LIE_SPARK_Q8_GDN_OUTPUT_PREFILL
+    struct {
+        uint32_t tensor;
+        lie_cuda_span operands;
+    } gdn_output[LIE_QWEN4EXP_Q2_LAYERS];
+    uint32_t gdn_output_count;
+#endif
     struct {
         lie_cuda_span staging;
         cudaGraph_t graph;
@@ -291,6 +298,23 @@ static int gdn_prefill_bundle(const lie_gguf_file *file,const projection_bundle 
         columns==LIE_Q8_GDN_PREFILL_N&&raw_bytes==LIE_Q8_GDN_PREFILL_RAW_BYTES;
 }
 
+#ifdef LIE_SPARK_Q8_GDN_OUTPUT_PREFILL
+static const lie_qwen4exp_tensor *gdn_output_tensor(const lie_qwen4exp_gguf *model,uint32_t layer) {
+    const lie_qwen4exp_layer *l=lie_qwen4exp_gguf_layer(model,layer);
+    if(!l||l->kind!=LIE_QWEN4EXP_RECURRENT)return NULL;
+    const lie_qwen4exp_tensor *tensor=&l->recurrent[8];
+    const lie_gguf_tensor_info *info=tensor->info;
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
+    if(!info||tensor->index>=lie_gguf_tensor_count(file)||
+       lie_gguf_file_tensor_at(file,tensor->index)!=info||
+       info->type!=LIE_GGUF_Q8_0||info->rank!=2u||
+       info->dimensions[0]!=LIE_Q8_GDN_OUTPUT_K||info->dimensions[1]!=LIE_Q8_GDN_OUTPUT_N||
+       info->data_bytes!=lie_cuda_q8_gdn_raw_bytes(LIE_Q8_GDN_OUTPUT_N,LIE_Q8_GDN_OUTPUT_K))
+        return NULL;
+    return tensor;
+}
+#endif
+
 static uint64_t gdn_prefill_bytes(const lie_qwen4exp_gguf *model,
     const projection_bundle *bundles,uint32_t count) {
     const lie_qwen4exp_layer *layer=lie_qwen4exp_gguf_layer(model,0u);
@@ -301,6 +325,12 @@ static uint64_t gdn_prefill_bytes(const lie_qwen4exp_gguf *model,
     uint64_t result=0;
     for(uint32_t i=0;i<count;++i)
         if(gdn_prefill_bundle(file,&bundles[i]))result+=LIE_Q8_GDN_PREFILL_OPERAND_BYTES;
+#ifdef LIE_SPARK_Q8_GDN_OUTPUT_PREFILL
+    const lie_qwen4exp_config *config=lie_qwen4exp_gguf_config(model);
+    for(uint32_t i=0;i<config->trunk_layers;++i)
+        if(gdn_output_tensor(model,i))
+            result+=lie_cuda_q8_gdn_operand_bytes(LIE_Q8_GDN_OUTPUT_N,LIE_Q8_GDN_OUTPUT_K);
+#endif
     return result?result+LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES:0;
 }
 #endif
@@ -1114,9 +1144,11 @@ static lie_status retire_gdn_prefill_capture(lie_cuda_qwen4exp_weights *w,lie_er
 }
 
 static lie_status prepare_gdn_prefill_code(lie_cuda_qwen4exp_weights *w,
-    lie_cuda_span operands,lie_error *e) {
+    lie_cuda_span operands,uint32_t n,uint32_t k,lie_error *e) {
     lie_cuda_span *staging=&w->gdn_prefill_capture.staging;
-    const uint64_t bytes=LIE_Q8_GDN_PREFILL_CAPTURE_BYTES;
+    const uint64_t input_bytes=(uint64_t)LIE_Q8_GDN_PREFILL_M*k*2u;
+    const uint64_t output_bytes=(uint64_t)LIE_Q8_GDN_PREFILL_M*n*2u;
+    const uint64_t bytes=input_bytes+output_bytes;
     lie_status s=lie_cuda_memory_allocate(w->memory,bytes,&staging->data,e);
     if(s!=LIE_OK)return s;
     if(!staging->data)return fail(e,LIE_BACKEND_FAILED,"Q8 GDN code capture staging is empty");
@@ -1131,11 +1163,9 @@ static lie_status prepare_gdn_prefill_code(lie_cuda_qwen4exp_weights *w,
     if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
     w->gdn_prefill_capture.open=1u;
     const lie_cuda_q8_0_mm_args a={.abi_version=LIE_CUDA_Q8_0_MM_ABI,.struct_bytes=sizeof(a),
-        .m=LIE_Q8_GDN_PREFILL_M,.n=LIE_Q8_GDN_PREFILL_N,.k=LIE_Q8_GDN_PREFILL_K,
-        .input_stride=LIE_Q8_GDN_PREFILL_K,.mode=LIE_CUDA_QMM_PREFILL,.stream=stream,
-        .x={staging->data,LIE_Q8_GDN_PREFILL_CAPTURE_X_BYTES},
-        .output={(unsigned char *)staging->data+LIE_Q8_GDN_PREFILL_CAPTURE_X_BYTES,
-                 LIE_Q8_GDN_PREFILL_CAPTURE_Y_BYTES}};
+        .m=LIE_Q8_GDN_PREFILL_M,.n=n,.k=k,.input_stride=k,.mode=LIE_CUDA_QMM_PREFILL,.stream=stream,
+        .x={staging->data,input_bytes},
+        .output={(unsigned char *)staging->data+input_bytes,output_bytes}};
     const lie_cuda_span workspace={w->gdn_prefill_arena.data,LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES};
     s=lie_cuda_q8_gdn_prefill_enqueue(&a,w->dense_prefill_handle,operands,workspace,e);
     const lie_status ended=end_gdn_prefill_capture(w,s==LIE_OK?e:NULL);
@@ -1186,32 +1216,72 @@ static lie_status prepare_gdn_prefill(lie_cuda_qwen4exp_weights *w,lie_error *e)
         bundle->gdn_prefill_operands=(lie_cuda_span){
             (unsigned char *)w->gdn_prefill_arena.data+offset,LIE_Q8_GDN_PREFILL_OPERAND_BYTES};
         if(!first.data)first=bundle->gdn_prefill_operands;
-        s=lie_cuda_q8_gdn_prefill_prepare(raw,bundle->gdn_prefill_operands,stream,e);
+        s=lie_cuda_q8_gdn_prefill_prepare(raw,bundle->gdn_prefill_operands,
+            LIE_Q8_GDN_PREFILL_N,LIE_Q8_GDN_PREFILL_K,stream,e);
         offset+=LIE_Q8_GDN_PREFILL_OPERAND_BYTES;
     }
+#ifdef LIE_SPARK_Q8_GDN_OUTPUT_PREFILL
+    const lie_qwen4exp_config *config=lie_qwen4exp_gguf_config(w->model);
+    const uint64_t output_bytes=lie_cuda_q8_gdn_operand_bytes(LIE_Q8_GDN_OUTPUT_N,LIE_Q8_GDN_OUTPUT_K);
+    for(uint32_t layer=0;layer<config->trunk_layers&&s==LIE_OK;++layer) {
+        const lie_qwen4exp_tensor *tensor=gdn_output_tensor(w->model,layer);
+        if(!tensor)continue;
+        if(offset>bytes||output_bytes>bytes-offset||w->gdn_output_count==LIE_QWEN4EXP_Q2_LAYERS) {
+            s=fail(e,LIE_BACKEND_FAILED,"Q8 GDN output differs from the admitted weight plan");
+            break;
+        }
+        lie_cuda_span operands={(unsigned char *)w->gdn_prefill_arena.data+offset,output_bytes};
+        s=lie_cuda_q8_gdn_prefill_prepare(w->spans[tensor->index],operands,
+            LIE_Q8_GDN_OUTPUT_N,LIE_Q8_GDN_OUTPUT_K,stream,e);
+        w->gdn_output[w->gdn_output_count].tensor=(uint32_t)tensor->index;
+        w->gdn_output[w->gdn_output_count++].operands=operands;
+        offset+=output_bytes;
+    }
+#endif
     const cudaError_t drained=cudaStreamSynchronize((cudaStream_t)stream);
     if(s!=LIE_OK)return s;
     if(drained!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(drained));
-    if(offset!=bytes||!first.data)return fail(e,LIE_BACKEND_FAILED,"Q8 GDN prefill bytes differ from their admission");
-    return prepare_gdn_prefill_code(w,first,e);
+    if(offset!=bytes)return fail(e,LIE_BACKEND_FAILED,"Q8 GDN prefill bytes differ from their admission");
+    if(first.data)
+        s=prepare_gdn_prefill_code(w,first,LIE_Q8_GDN_PREFILL_N,LIE_Q8_GDN_PREFILL_K,e);
+#ifdef LIE_SPARK_Q8_GDN_OUTPUT_PREFILL
+    if(s==LIE_OK&&w->gdn_output_count)
+        s=prepare_gdn_prefill_code(w,w->gdn_output[0].operands,LIE_Q8_GDN_OUTPUT_N,LIE_Q8_GDN_OUTPUT_K,e);
+#endif
+    return s;
 }
 
 lie_status lie_cuda_qwen4exp_weights_gdn_prefill(lie_cuda_qwen4exp_weights *w,
     const lie_cuda_q8_0_mm_args *args,lie_error *e) {
-    if(!w||!args||!w->gdn_prefill_arena.data||args->weights.bytes!=LIE_Q8_GDN_PREFILL_RAW_BYTES)
+    if(!w||!args||!w->gdn_prefill_arena.data||
+       !lie_cuda_q8_gdn_prefill_shape(args->n,args->k)||
+       args->weights.bytes!=lie_cuda_q8_gdn_raw_bytes(args->n,args->k))
         return LIE_UNSUPPORTED;
     if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Q8 GDN prefill belongs to another creator");
     if(!w->loaded||w->failed)return fail(e,LIE_BACKEND_FAILED,"Q8 GDN prefill weights are unavailable");
     if(w->gdn_prefill_stream&&w->gdn_prefill_stream!=args->stream)return LIE_UNSUPPORTED;
-    for(uint32_t i=0;i<w->projection_bundle_count;++i) {
-        const projection_bundle *bundle=&w->projection_bundles[i];
-        if(bundle->storage.data!=args->weights.data||!bundle->gdn_prefill_operands.data)continue;
-        const lie_cuda_span workspace={w->gdn_prefill_arena.data,LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES};
-        w->gdn_prefill_stream=args->stream;
-        return lie_cuda_q8_gdn_prefill_enqueue(args,w->dense_prefill_handle,
-            bundle->gdn_prefill_operands,workspace,e);
+    lie_cuda_span operands={0};
+    if(args->n==LIE_Q8_GDN_PREFILL_N) {
+        for(uint32_t i=0;i<w->projection_bundle_count;++i) {
+            const projection_bundle *bundle=&w->projection_bundles[i];
+            if(bundle->storage.data==args->weights.data) {
+                operands=bundle->gdn_prefill_operands;
+                break;
+            }
+        }
     }
-    return LIE_UNSUPPORTED;
+#ifdef LIE_SPARK_Q8_GDN_OUTPUT_PREFILL
+    else for(uint32_t i=0;i<w->gdn_output_count;++i) {
+        if(w->spans[w->gdn_output[i].tensor].data==args->weights.data) {
+            operands=w->gdn_output[i].operands;
+            break;
+        }
+    }
+#endif
+    if(!operands.data)return LIE_UNSUPPORTED;
+    const lie_cuda_span workspace={w->gdn_prefill_arena.data,LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES};
+    w->gdn_prefill_stream=args->stream;
+    return lie_cuda_q8_gdn_prefill_enqueue(args,w->dense_prefill_handle,operands,workspace,e);
 }
 #endif
 

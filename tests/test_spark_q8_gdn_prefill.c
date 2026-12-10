@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* Exact full-array oracle for the prepared original-Q8 prefix geometry. */
+/* Exact full-array oracles for the prepared original-Q8 GDN geometries. */
 #include "cuda_q8_gdn_prefill.h"
 #include "lie/cuda_ds4_dense_prefill.h"
 #include <assert.h>
@@ -20,12 +20,11 @@ static void *device(uint64_t bytes) {
     return result;
 }
 
-int main(void) {
-    int devices=0;
-    if(cudaGetDeviceCount(&devices)!=cudaSuccess||!devices)return 77;
-    const uint32_t m=LIE_Q8_GDN_PREFILL_M,n=LIE_Q8_GDN_PREFILL_N,k=LIE_Q8_GDN_PREFILL_K;
-    const uint64_t xb=(uint64_t)m*k*2u,yb=(uint64_t)m*n*2u,wb=LIE_Q8_GDN_PREFILL_RAW_BYTES;
-    const uint64_t ob=LIE_Q8_GDN_PREFILL_OPERAND_BYTES,sb=LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES;
+static void check_shape(uint32_t n,uint32_t k) {
+    const uint32_t m=LIE_Q8_GDN_PREFILL_M;
+    const uint64_t xb=(uint64_t)m*k*2u,yb=(uint64_t)m*n*2u;
+    const uint64_t wb=lie_cuda_q8_gdn_raw_bytes(n,k),ob=lie_cuda_q8_gdn_operand_bytes(n,k);
+    const uint64_t sb=LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES;
     unsigned char *weights=calloc(1,wb);
     uint16_t *x=malloc(xb),*y=malloc(yb);
     assert(weights&&x&&y);
@@ -46,9 +45,9 @@ int main(void) {
     assert(cudaMemcpyAsync(dw,weights,wb,cudaMemcpyHostToDevice,stream)==cudaSuccess);
     lie_error error={0};
     assert(lie_cuda_q8_gdn_prefill_prepare((lie_cuda_span){dw,wb-1u},
-        (lie_cuda_span){operands,ob},stream,&error)==LIE_INVALID);
+        (lie_cuda_span){operands,ob},n,k,stream,&error)==LIE_INVALID);
     assert(lie_cuda_q8_gdn_prefill_prepare((lie_cuda_span){dw,wb},
-        (lie_cuda_span){operands,ob},stream,&error)==LIE_OK);
+        (lie_cuda_span){operands,ob},n,k,stream,&error)==LIE_OK);
     lie_cuda_q8_0_mm_args args={.abi_version=LIE_CUDA_Q8_0_MM_ABI,.struct_bytes=sizeof(args),
         .m=m,.n=n,.k=k,.input_stride=k,.mode=LIE_CUDA_QMM_PREFILL,.stream=stream,
         .x={dx,xb},.weights={dw,wb},.output={dy,yb}};
@@ -81,6 +80,13 @@ int main(void) {
     free(y);
     free(x);
     free(weights);
-    puts("prepared original-Q8 GDN prefill: all 33554432 output entries exact");
+    printf("prepared original-Q8 GDN prefill N%u/K%u: all %u output entries exact\n",n,k,m*n);
+}
+
+int main(void) {
+    int devices=0;
+    if(cudaGetDeviceCount(&devices)!=cudaSuccess||!devices)return 77;
+    check_shape(LIE_Q8_GDN_PREFILL_N,LIE_Q8_GDN_PREFILL_K);
+    check_shape(LIE_Q8_GDN_OUTPUT_N,LIE_Q8_GDN_OUTPUT_K);
     return 0;
 }

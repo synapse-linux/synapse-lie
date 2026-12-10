@@ -211,9 +211,9 @@ extern "C" lie_status lie_cuda_ds4_dense_enqueue(const lie_cuda_ds4_dense_args *
 #include "cuda_q8_gdn_prefill.h"
 
 namespace {
+template<unsigned N,unsigned K>
 __global__ void q8_gdn_prefill_operands(B *out,const char *original) {
-    constexpr unsigned K=LIE_Q8_GDN_PREFILL_K;
-    constexpr unsigned count=LIE_Q8_GDN_PREFILL_N*K;
+    constexpr unsigned count=N*K;
     constexpr unsigned row_bytes=K/32u*34u;
     for(unsigned at=blockIdx.x*blockDim.x+threadIdx.x;at<count;at+=gridDim.x*blockDim.x) {
         const char *row=original+(at/K)*row_bytes;
@@ -223,26 +223,31 @@ __global__ void q8_gdn_prefill_operands(B *out,const char *original) {
 }
 
 extern "C" lie_status lie_cuda_q8_gdn_prefill_prepare(lie_cuda_span raw,
-    lie_cuda_span operands,void *stream,lie_error *e) {
-    if(!stream||!raw.data||raw.bytes!=LIE_Q8_GDN_PREFILL_RAW_BYTES||
-       !operands.data||operands.bytes!=LIE_Q8_GDN_PREFILL_OPERAND_BYTES||
+    lie_cuda_span operands,uint32_t n,uint32_t k,void *stream,lie_error *e) {
+    if(!stream||!lie_cuda_q8_gdn_prefill_shape(n,k)||
+       !raw.data||raw.bytes!=lie_cuda_q8_gdn_raw_bytes(n,k)||
+       !operands.data||operands.bytes!=lie_cuda_q8_gdn_operand_bytes(n,k)||
        (uintptr_t)raw.data%16u||(uintptr_t)operands.data%16u)
         return LIE_INVALID;
-    q8_gdn_prefill_operands<<<65535u,256u,0,(cudaStream_t)stream>>>(
-        (B *)operands.data,(const char *)raw.data);
+    if(n==LIE_Q8_GDN_PREFILL_N)
+        q8_gdn_prefill_operands<LIE_Q8_GDN_PREFILL_N,LIE_Q8_GDN_PREFILL_K>
+            <<<65535u,256u,0,(cudaStream_t)stream>>>((B *)operands.data,(const char *)raw.data);
+    else
+        q8_gdn_prefill_operands<LIE_Q8_GDN_OUTPUT_N,LIE_Q8_GDN_OUTPUT_K>
+            <<<65535u,256u,0,(cudaStream_t)stream>>>((B *)operands.data,(const char *)raw.data);
     return cuda_status(e);
 }
 
-/* The geometry and BF16/FP32 recipe come from LIE 7382bac210's prepared Q8
- * prefix. Here the exact joined raw view feeds startup preparation directly,
- * without requiring the separate decode representation. */
+/* Use the prepared BF16/FP32 geometries from LIE 7382bac210 and 9ed065fad.
+ * The original Q8 view feeds startup preparation directly. Decode keeps
+ * its separate packed representation. */
 extern "C" lie_status lie_cuda_q8_gdn_prefill_enqueue(const lie_cuda_q8_0_mm_args *a,
     void *handle,lie_cuda_span operands,lie_cuda_span workspace,lie_error *e) {
     if(!a||!handle||!operands.data||!workspace.data||
-       operands.bytes!=LIE_Q8_GDN_PREFILL_OPERAND_BYTES||
+       !lie_cuda_q8_gdn_prefill_shape(a->n,a->k)||
+       operands.bytes!=lie_cuda_q8_gdn_operand_bytes(a->n,a->k)||
        workspace.bytes!=LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES||
-       a->m!=LIE_Q8_GDN_PREFILL_M||a->n!=LIE_Q8_GDN_PREFILL_N||
-       a->k!=LIE_Q8_GDN_PREFILL_K||a->input_stride!=a->k||a->output_f32||
+       a->m!=LIE_Q8_GDN_PREFILL_M||a->input_stride!=a->k||a->output_f32||
        a->mode!=LIE_CUDA_QMM_PREFILL)
         return LIE_INVALID;
     const auto h=(cublasHandle_t)handle;
