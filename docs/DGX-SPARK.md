@@ -1,11 +1,15 @@
 # DGX Spark engine port
 
-The October13 serving integration and the later SP17 public benchmark
-functional check are recorded in `docs/PROGRESS.md`. The shared C17 core binds the
-CUDA executor in both server and benchmark. The `.156` service remains on its
-earlier admitted binary; the newer SP17 defaults were exercised on `.158` and have
-not been deployed there. Expanded IQ2 remains disabled. The fixed SP01–SP18
-checklist below retains its original numbering and SP18 is still open.
+The October 13 serving integration and the later SP17 public benchmark
+functional check are recorded in [Progress](PROGRESS.md). The shared C17 core
+binds the CUDA executor in both server and benchmark. The historical `.156`
+service used an earlier admitted binary. On December 10 the checked ports
+had no LIE listener. Current G01 CUDA qualification uses `.158`. The combined
+original-Q2 build reaches 2311.56 PP and 28.94 TG at fixed2048 C1. A separate
+C2 diagnostic preserves the third-token divergence and localizes the first
+changed BF16 residual to decoder layer 0. See the
+[G01 receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
+Expanded IQ2 remains disabled. SP18 is open.
 
 ## Performance gap analysis and roadmap — 2026-10-12
 

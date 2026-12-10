@@ -4431,8 +4431,10 @@ are pending; its presence is not a new throughput result.
 On DGX Spark, `make spark` builds `synapse-lie-server`, the public
 `synapse-lie-bench`, its report tool and the separate
 `synapse-lie-kernel-bench` diagnostic for SM 12.1 into `build/spark/`. The public
-benchmark and HTTP server link the same CUDA executor through the C17 core;
-the current `.156` service uses an earlier qualified binary. The model's FFN
+benchmark and HTTP server link the same CUDA executor through the C17 core.
+The historical `.156` deployment used an earlier qualified binary. See the
+[current qualification notes](docs/DGX-SPARK.md) for availability and scope.
+The model's FFN
 subgraph includes typed HC readout, routed/shared MoE and grouped HC write-back;
 the source now adapts Spark's 16x64 Tensor Core tiles to original IQ2_XXS
 gate/up and Q2_K down weights, with fused gate/up and grouped prefill routing.

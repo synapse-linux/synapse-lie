@@ -115,8 +115,11 @@ same 32 IDs. A lower cap refuses the mandatory plan before loading weights.
 The integrated Spark C1 samples report median 2311.56 PP and 28.94 TG.
 The raw C1 report is recovered locally after fixing the provider-state parser.
 Mixed C2 requests diverge at the third token. The direct C2 peers agree at
-that frontier and choose a different token than serial C1. The next comparison
-copies all accepted BF16 logits at that frontier.
+that frontier and choose a different token than serial C1. A layer witness
+reproduces all three accepted BF16 logit vectors. It matches the C1 and C2
+prefill and decode embedding, then finds 10,217 of 10,240 differing BF16
+values after decoder layer 0. The first changed operator is still under
+investigation. Both model commands and independent release pass.
 [SP18 C1 and cohort evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification

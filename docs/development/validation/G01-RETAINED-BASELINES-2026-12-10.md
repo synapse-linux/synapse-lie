@@ -1445,11 +1445,24 @@ The C1 command preserves the third-token vector bitwise and writes 100
 populated BF16 rows of 10,240 words each. It then exits with SIGSEGV and
 an incomplete trial summary. The frozen driver stops before C2. Independent
 release verifies two empty owned-process and GPU-client scans. The raw
-C1 rows and the failed summary remain in the collection. R2 uses the same
-layer copies and emits only the physical token counts and IDs in its trial
-summary. Attribution still requires complete C1 and C2 captures and a check
-against the uninstrumented third-token vectors.
+C1 rows and the failed summary remain in the collection. The compact trial
+summary keeps only the physical token counts and IDs. R2's build fails
+on the now-unused formatter and independently releases. R3 removes that
+formatter and its include. Both diagnostic sources pass strict C17 object
+compilation locally. The build, release and both matched model commands pass.
 See `worktrees/g01-spark-serving/evidence/g01-spark-cohort-layer-rows-model2k-20261210-r1/`.
+
+The R3 readbacks preserve all three prior accepted BF16 logit vectors at
+the identical physical frontier. Every captured prefill boundary agrees.
+The decode embedding agrees across C1 and C2. The first changed decode
+residual is after zero-based layer 0. Its 10,217 of 10,240 differing BF16
+words have relative L2 0.81437 and maximum absolute difference 0.102539.
+Both C2 peers agree exactly at all captured decode boundaries. The PLE
+boundary already carries divergence. The diagnostic leaves open which
+operator inside layer 0 first changes the result. The frozen review, all
+19 collected artifacts and two external retirement scans verify. Plan
+`760f265cda1a4d23d2c9ed4fb154a22ccc8b0c6c0b5e553b10ede3d6a727c3cf`.
+See `worktrees/g01-spark-serving/evidence/g01-spark-cohort-layer-rows-model2k-20261210-r3/`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
