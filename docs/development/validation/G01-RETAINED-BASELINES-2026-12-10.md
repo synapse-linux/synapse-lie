@@ -1914,6 +1914,90 @@ scope. The fixed-length rates above belong to the separate QSA ABBA.
 Plan `8bbd16ffe9a6b35d6914b06a9b13dc52acec799d632756382ca4a884044385e3`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-exact-bf16-qsa-quality-20261210-r1/`.
 
+### Spark exact F32 decode integration
+
+`e9f17acad` adapts the retained exact storage implementation and GPU
+operator from `5230fe709` and the measured output gates from `9b9ccf78c`.
+The original Qwen C17 router and GDN pass their existing spans through
+the shared dense dispatcher. Only single-row decode with K2560 and
+either 512 F32 router logits or 96 BF16 joined rates selects a certified
+sidecar. Reconstructing the high 16 bits preserves the source values.
+The device leaf retains F32 accumulation and the original output dtypes.
+
+The common resource admission prices the sidecar separately after the
+GDN prefill selection, including host staging and the complete host,
+device and shared physical budgets. The source stream drains each upload
+before staging reuse. The weight owner retains the original allocations,
+checks creator and view identity and retires the additional arena with
+its other weight resources. Source matrices with inexact or nonfinite
+values leave their original route available.
+
+Seven CPU contracts pass three times under normal and ASan/UBSan builds.
+They cover full exact contents, source corruption, missing headroom,
+joined-view adjacency, wrong creator, rejecting retirement, and the
+phase, active row and output-type boundaries. Build candidate and control
+from this same source with the exact option ON and OFF. The GPU operator
+oracle precedes the four timed model arms. The loaded device symbols are
+checked in a separate trace.
+
+Host evidence `worktrees/g01-spark-serving/evidence/g01-spark-f32-exact-model-host-20261210-r3/`.
+The first masked build reaches the shared admission target and exposes
+the misspelled CUDA device-attribute call. It releases independently.
+`7876501c2` corrects the call. The second masked build produces distinct
+same-source OFF and ON executables. `cuobjdump` reports 32 registers and
+zero local memory or static shared memory for both exact kernels.
+The build and two owned-resource scans pass.
+
+| Artifact | SHA256 |
+| --- | --- |
+| OFF benchmark | `f267a1c48f311cbb377cbf1a1adef09abcf2058a09d8b995c0d77485cfba1bbd` |
+| ON benchmark | `760e3d03c2b3456bd37c4d24f36542199afa9ed284ec5e02ca5e1ed1a9bd0a64` |
+| Raw/compact GPU oracle | `d4f9ab16e032bef9ec25124eaf71c0b8405aa66c44bd88c6793bc5461f0d8f47` |
+
+Build evidence `worktrees/g01-spark-serving/evidence/g01-spark-f32-exact-model-build-20261210-{r1,r2}/`.
+The first GPU oracle exits 0 before model loading, with all 48 exact
+frames and 108 rejecting controls. Its runner treats eight JSONL resource
+records and their summary as a single JSON object. The same
+two builds and fixture proceed to a new frozen window with a JSONL
+reader and independent raw frame verification.
+
+The second window completes the numeric oracle and all four unprofiled
+Q2 requests on 2,048 physical IDs, chunk2048, C1 AR, TG32 and cache off.
+It preserves all 128 output IDs. Both decode pairs improve and both
+prefill pairs remain within the prespecified 1% bound.
+
+| Matched original Q2 | OFF median | ON median | Change |
+| --- | ---: | ---: | ---: |
+| PP tok/s | 2343.16 | 2331.89 | −0.48% |
+| TG tok/s | 28.534 | 29.046 | +1.80% |
+
+The initial profiler process changes process group before the window
+finishes. The keeper stops it after the unprofiled comparison. The
+recovery verifier confirms the recorded process identities are dead,
+the original lock is released and two scans find no GPU client or live
+owned process. It verifies all 31 text artifacts and the oracle's binary
+hash. The offline review independently recomputes the four rates and
+matches all output IDs and frozen timing thresholds.
+
+A separate candidate-only device trace uses the ancestry-aware keeper
+and completes with the same physical input, 32 output IDs and 31 decode
+forwards after the first token. It observes 1,488 `kernel<true>` router
+launches in 19.02 ms and 1,116 `kernel<false>` joined GDN launches in
+7.01 ms. Both shapes execute after prefill. The retained raw paths in
+the earlier integrated device trace spent 36.75 and 9.68 ms on those
+same call counts. The paired throughput comparison above uses only the
+uninstrumented processes. Local review checks both raw trace artifacts
+and the 48 full oracle frames independently from the remote summaries.
+The final device window releases with two empty owned-resource scans.
+
+Model plan `387cf469ed300b79ea68b5da688f661ee668ec21eea33e08f5af855113c0e0d5`.
+Trace plan `610211ab28a9df7724189be98a6adfced7aa7ff6189eb7b23eed02d26a44400b`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-f32-exact-model2048-20261210-r2/`
+and `worktrees/g01-spark-serving/evidence/g01-spark-f32-exact-decode-trace2048-20261210-r1/`.
+The build option remains off by default until original-Q2 natural-stop
+quality and constrained-memory fallback are verified. Point, remaining
+Halo recovery and the full Spark gates remain separate.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on

@@ -192,6 +192,16 @@ decode slice can reuse the exact converter, which also passes the native
 F32 storage fixture with synthetic operands.
 [Exact-view evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-exact-gdn-and-ple-weight-views).
 
+The exact F32 Spark decode slice `7876501c2` builds and verifies the
+candidate and control from a shared source. In the fixed2048 ABBA the
+original Q2 preserves all 128 IDs. Median TG improves 28.534 → 29.046
+tok/s (+1.80%), and median PP changes 2343.16 → 2331.89 tok/s (−0.48%).
+The numeric oracle validates 48 complete frames, and the recovered
+device trace records 2,604 verified launches across the two decode
+shapes. The natural-stop and memory-pressure checks remain open for
+the candidate preset.
+[Exact F32 scope and receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-exact-f32-decode-integration).
+
 SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
