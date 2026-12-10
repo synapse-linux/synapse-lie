@@ -40,9 +40,10 @@ Its AR samples vary by run order.
 
 ## G01 development checkpoints
 
-Each ABBA pair uses 2,048 physical prompt tokens, chunk2048, capacity4096,
-C1 and cache off. Halo reports harmonic means and Spark reports medians of
-the paired rates in tokens/s. The IQ2-only Spark diagnostic retains the
+Each comparison uses 2,048 physical prompt tokens, chunk2048, capacity4096,
+C1 and cache off. Halo reports harmonic means and Spark reports medians in
+tokens/s. The final Spark row uses ABBA followed by BAAB, with four samples
+per arm. The IQ2-only Spark diagnostic retains the
 earlier FP8 policy. The Q2_K down and later Q8 comparisons use original weight
 precision in both arms. The Spark GDN and packed Q8 QSA comparisons use
 opt-in qualification builds. The [December 5 release walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md)
@@ -71,6 +72,7 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · guarded Q8 QSA output candidate | 32 | 2,297.72 / 28.739 | 2,304.43 / 28.521 |
 | Spark Antirez Q2 AR · original F16 HC injection | 32 | 2,334.54 / 28.476 | 2,352.78 / 28.457 |
 | Spark Antirez Q2 AR · parallel HC write and normalization | 32 | 2,356.55 / 28.470 | 2,375.68 / 28.495 |
+| Spark Antirez Q2 AR · retained native versus integrated | 32 | 2,398.05 / 29.144 | 2,372.27 / 28.482 |
 
 The PLE correction restores all 32 historical native output IDs for this
 Spark prompt.

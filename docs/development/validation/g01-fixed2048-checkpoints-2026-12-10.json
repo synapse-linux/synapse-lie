@@ -328,9 +328,39 @@
       "candidate_commit": "41bb5d70b927884a46435e92fe65997efbfcd904",
       "plan": "9de92570e1fa4fe9f13870544c14f32e2c0add989cb9d1f47b8a1688081b6192",
       "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · retained native versus integrated",
+      "tg_tokens": 32,
+      "control": [
+        2398.05,
+        29.144
+      ],
+      "candidate": [
+        2372.27,
+        28.482
+      ],
+      "control_build_id": "spark-sharedpair-7382bac21",
+      "candidate_commit": "41bb5d70b927884a46435e92fe65997efbfcd904",
+      "plan": "bfef7db7b5dc67ff6f3984cc0b683e659b5881582da9323e68a1b3983c31d7b5",
+      "order": "ABBA and BAAB",
+      "aggregation": "median of four samples per arm"
     }
   ],
   "runtime_checks": {
+    "spark_q2_c1_retained_native_vs_integrated": {
+      "collection_sha256": "5cc829ef82ba32e32a762122fdad7544153149ed832239ecf152325518b2193c",
+      "release_registry_sha256": "d928b4a3ba34ab878f864e7aab66f3e41c469b5aff074db221d3cb66e45db0bb",
+      "control_bench_sha256": "37ae0cef7729f9d4a4255307f84fe15623f4713fdfe8911a8170701786cd91af",
+      "candidate_bench_sha256": "84e82665774b9c366efac8e08c8ad4a8cc5c0c7b2c9dc43eafd6efe199f97b1d",
+      "control_pp_range": [2362.3323486298523, 2416.389706874561],
+      "candidate_pp_range": [2362.720532129334, 2384.961923506448],
+      "control_tg_range": [28.624443417488866, 29.21644778457223],
+      "candidate_tg_range": [28.43100262021364, 28.51540765982342],
+      "median_pp_delta_percent": -1.074806382262894,
+      "median_tg_delta_percent": -2.271780550589353,
+      "all_eight_output_streams_exact": true
+    },
     "halo_q2_mtp_first_chunk_repeat": {
       "plan_sha256": "3f017e7ff22705495b3617c021b7d0cd95dfa88a805d170f0d2186ea47891fd2",
       "release_sha256": "c7d9585632546be8c18d1922d6e13301d9dc5577f72d440fecfab8eb20d70ee8",

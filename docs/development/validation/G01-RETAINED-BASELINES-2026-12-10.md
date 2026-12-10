@@ -2139,6 +2139,38 @@ The timing and quality runs use `41bb5d70b` with that option enabled explicitly.
 Quality plan `3cc3d86fa07b7eb6f69e73564d2c2f0f8c8aae7ec1c56dd5ef9f4225515d1d6b`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-hc-parallel-natural-quality-20261210-r1/`.
 
+### Spark retained native versus integrated at fixed 2K
+
+Eight unprofiled arms on one Spark compare the retained `7382bac21`
+native executable with the measured `41bb5d70b` integrated executable.
+They use original Antirez Q2, the same 2,048 physical IDs and chunk,
+4,096 context capacity, C1 AR, TG32 with EOS ignored and cache off.
+The order is ABBA followed by BAAB with four samples per arm and no timed
+warmup. PP and TG use completed executor call boundaries. Both qualified HC
+prefill options are on in the candidate. The exact F32 decode sidecar is off.
+
+| Metric (tok/s) | Native median [min, max] | Integrated median [min, max] | Median change |
+| --- | ---: | ---: | ---: |
+| PP | 2398.05 [2362.33, 2416.39] | 2372.27 [2362.72, 2384.96] | −1.07% |
+| TG | 29.144 [28.624, 29.216] | 28.482 [28.431, 28.515] | −2.27% |
+
+PP pair changes are +0.96%, −1.58%, −1.62% and −1.18%. TG is lower in all
+four pairs (−0.68%, −2.35%, −2.40%, −2.19%). All eight 32-ID streams match
+the retained IDs. The PP ranges overlap and the test defines no timing
+equivalence threshold. The TG samples separate across the two binaries.
+These fixed-2K results leave a measurable decode gap and do not qualify
+long contexts or other formats. The [earlier exact F32 experiment](#spark-exact-f32-decode-integration)
+gained 1.80% TG in a separate same-source test. Resolve its measured workspace
+admission boundary before testing it on top of the combined candidate.
+
+The keeper and independent release pass. Offline review reproduces both
+medians from raw timers and verifies 36 stage and 41 collected hashes.
+Native binary SHA256 `37ae0cef7729f9d4a4255307f84fe15623f4713fdfe8911a8170701786cd91af`.
+Integrated binary SHA256 `84e82665774b9c366efac8e08c8ad4a8cc5c0c7b2c9dc43eafd6efe199f97b1d`.
+Plan `bfef7db7b5dc67ff6f3984cc0b683e659b5881582da9323e68a1b3983c31d7b5`.
+Release registry SHA256 `d928b4a3ba34ab878f864e7aab66f3e41c469b5aff074db221d3cb66e45db0bb`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-native-current-fixed2048-20261210-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
