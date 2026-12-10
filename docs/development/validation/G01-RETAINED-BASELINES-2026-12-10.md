@@ -1037,6 +1037,36 @@ hashes and all four raw profiles verify independently. Trace plan
 See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-hc-f16-subset-trace2k-20261210-r1/`
 and its `first-logits-attribution.json`.
 
+#### Spark quality scope and QSA follow-up
+
+The archived native `7382bac210` build and the corrected shared build
+produce the same 32 output IDs for the retained fixed2048 prompt. The
+repeat model checks establish output identity on that prompt. They carry
+no measured task-quality result for other prompts, long context, tool
+usage or cohorts. The earlier SP16 four-prompt checks are evidence of
+their own source revisions and known task limitations. See
+[SP16](../../DGX-SPARK.md#fixed-implementation-roadmap) and the [exact-input quality record](../../PROGRESS.md#sp16sp17-ds4-decode-selected-after-exact-input-quality--october-14-2026).
+
+The QSA follow-up `ff94a388e` restores the measured M2048/N13952/K2560
+cell of `7382bac210`'s vector full-grid pair-store implementation. The
+current trace spends 34.8 ms in 12 original Q8 projections. The historical
+trace spends 22.0 ms in the same shape. Each call consumes original Q8
+codes and F16 scales plus BF16 input and output. Their unique logical
+extents total 105,582,592 bytes per call. This is a lower bound from shape,
+with cache and reload traffic unmeasured. The paired scope has no measured
+memory-ceiling verdict.
+
+The shaped CUDA leaf reuses the already admitted group-major code/scale
+planes bound by the C17 joint QSA projection. It uses no additional weight
+storage. Only the exact BF16 prefill, aligned loan and supported device
+are eligible. The raw route covers guarded calls, tail shapes and
+unavailable compatible planes. The change retains the FP32 K-order,
+independent BF16 rounding and original Q8 weights. The two C17 host
+contracts pass three times each normally and with ASan/UBSan. Pending
+device validation compares each of 28,573,696 BF16 results against the
+same-build raw route before any model throughput claim.
+See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-qsa-host-20261210-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
