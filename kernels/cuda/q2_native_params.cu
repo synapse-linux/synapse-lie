@@ -14,6 +14,7 @@
 #include <cstdint>
 #include "cuda_spark_q2_native_params.h"
 #include "cuda_spark_q2_code_window.h"
+#include "cuda_spark_q2_fragment_rows48.h"
 #include "cuda_spark_q2_row_tiles.h"
 #include "experts.cuh"
 #include "spark_decode_tile.cuh"

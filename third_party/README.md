@@ -1603,3 +1603,9 @@ large and small kernel bodies use their recorded configuration. The C17
 controller, validated spans and ownership integration are first-party MIT.
 See [Spark qualification](../docs/DGX-SPARK.md) for the numerical and
 same-protocol performance gates.
+
+The separate fixed2048 Q2 down leaf from the same pin retains the
+original Q2_K packed encoding, N128 code-window transport, paired
+16/32/48-row and scalar 64-row BF16 reconstruction. The numerical source
+retains its TensorFold, MiaAI and DS4 notices. The optional selector, typed
+loan checks and sticky-status fixture are first-party MIT.
