@@ -37,15 +37,34 @@ The 1,494 MiB host cap drops the 143,523,840-byte device sidecar and
 executes the original F32 projections. All 32 output IDs match the broad
 budget and retained core run. Both arms execute the same 72 GDN prefill
 calls. A separate metadata check declines the sidecar under a 54,429 MiB
-device cap and retains GDN. Independent release passes. Promotion still
-requires a forward at the device-budget boundary because the required
-workspace is calculated after sidecar admission.
+device cap and retains GDN. Independent release passes.
+
+A separate allocation trace observes 725,614,592 device bytes requested
+immediately before the first full-prompt embedding. At 55,114 MiB device
+budget the raw fallback has 801,830,440 bytes of workspace headroom
+and completes. The exact view leaves 650,431,664 bytes and the forward
+returns `LIE_RESOURCE_LIMIT`. At 55,202 MiB the exact path has
+742,706,352 bytes of headroom and completes. Both successful runs preserve
+all 32 reference output IDs and 72 prepared GDN prefill calls. The
+allocation trace and the three-run comparison release independently.
+The release preset keeps the exact view off while its allocation can
+take memory from a previously viable forward.
+
+An offline comparison of the independently released native and current
+traces reports device PP spans of 807.20 and 832.56 ms. Original F16
+HC injection uses 22.27 ms across 96 calls in the native reference and
+27.61 ms across the same number of generic F16 calls in the current
+trace. This is a candidate for the next matched comparison. The retained
+traces are single samples and use different revisions.
 
 Evidence `evidence/g01-spark-f32-exact-model-host-20261210-r3/`,
 `evidence/g01-spark-f32-exact-model2048-20261210-r2/`,
 `evidence/g01-spark-f32-exact-decode-trace2048-20261210-r1/`,
 `evidence/g01-spark-f32-exact-natural-quality-20261210-r1/` and
-`evidence/g01-spark-f32-exact-pressure-20261210-r1/`.
+`evidence/g01-spark-f32-exact-pressure-20261210-r1/`,
+`evidence/g01-spark-f32-workspace-allocation-20261210-r1/`,
+`evidence/g01-spark-f32-workspace-boundary-20261210-r1/` and
+`evidence/g01-spark-residual-fixed2048-offline-20261210-r1/`.
 
 ## December 10 — Select the qualified packed QSA prefill projections
 

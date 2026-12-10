@@ -659,9 +659,11 @@ and a separate executed-kernel trace pass. The four original-Q2 quality
 prompts preserve the native reference's 1,513 IDs, finish conditions and
 existing task limitations. The constrained host fallback preserves all
 32 tested IDs and the prepared GDN prefill. Device-cap planning retains
-the original F32 route with insufficient headroom for the sidecar. An
-actual forward at the device-budget boundary remains open before selection
-in the release preset.
+the original F32 route with insufficient headroom for the sidecar. At
+55,114 MiB the sidecar fits by itself but leaves too little workspace
+for a forward that succeeds with original F32. The 55,202 MiB control
+restores the same output with the compact view. Release selection
+remains off until the optional allocation preserves forward admission.
 [Source and evidence](PROGRESS.md#december-10--exact-f32-decode-views-for-the-spark-q2-router-and-gdn).
 
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
