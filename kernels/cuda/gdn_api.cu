@@ -23,10 +23,18 @@ template<bool GUARDED> __global__ static void conv_tail(const __nv_bfloat16 *p,c
     unsigned src=rows+i/c,col=i%c;
     out[i]=src<3?in[src*c+col]:p[(size_t)(src-3)*pw+col];
 }
-extern "C" lie_status lie_cuda_gdn_tail(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
-    unsigned c=(2*a->nk+a->nv)*128,pw=c+a->nv*128+2*a->nv;
+static lie_status launch_tail(const lie_cuda_gdn_args *a,lie_cuda_span guard,unsigned pw,lie_error *e) {
+    const unsigned c=(2*a->nk+a->nv)*128;
     auto launch=[&](auto kernel) { kernel<<<(3*c+255)/256,256,0,gs(a)>>>(gp<__nv_bfloat16>(a,LIE_GDN_PROJECTION),
         gp<__nv_bfloat16>(a,LIE_GDN_CONV_IN),gp<__nv_bfloat16>(a,LIE_GDN_CONV_OUT),a->rows,c,pw,(const unsigned*)guard.data); };
     if(guard.data)launch(conv_tail<true>);else launch(conv_tail<false>);
     return gr(cudaGetLastError(),e);
 }
+extern "C" lie_status lie_cuda_gdn_tail(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+    return launch_tail(a,guard,(2*a->nk+2*a->nv)*128+2*a->nv,e);
+}
+#ifdef LIE_SPARK_GDN_TYPED_PREFILL
+extern "C" lie_status lie_cuda_gdn_tail_typed_prefill(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+    return launch_tail(a,guard,16384u,e);
+}
+#endif

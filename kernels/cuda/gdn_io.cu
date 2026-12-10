@@ -39,13 +39,16 @@ __device__ __forceinline__ float conv_act(const __nv_bfloat16* P, const __nv_bfl
 }
 
 // Block (row, head): heads < NK L2-norm q (times DK^-0.5) and k as the chain kernel's warps 0 and 1; others v, g, beta.
-template <int NK, int NV,bool GUARDED>
+// The typed pitch and rate-plane offsets follow LIE 7382bac210's
+// gdn_typed_projection.cu. Both layouts share the same arithmetic body.
+template <int NK, int NV,bool GUARDED,bool TYPED=false>
 __global__ void __launch_bounds__(128) front_kernel(
         const __nv_bfloat16* __restrict__ P, const __nv_bfloat16* __restrict__ cs, const __nv_bfloat16* __restrict__ cw, const float* __restrict__ a_log,
         const float* __restrict__ dt_bias, float* __restrict__ q, float* __restrict__ k,
         __nv_bfloat16* __restrict__ v, float* __restrict__ g, float* __restrict__ beta,const unsigned *guard,unsigned convention) {
     if constexpr(GUARDED) { if(*guard)return; }
-    constexpr int C = 2 * NK * DK + NV * DV, PW = C + NV * DV + 2 * NV;
+    constexpr int C = 2 * NK * DK + NV * DV, MAIN = C + NV * DV;
+    constexpr int PW = MAIN + (TYPED ? 0 : 2 * NV);
     const int r = blockIdx.x, head = blockIdx.y, t = threadIdx.x, warp = t >> 5, lane = t & 31;
     __shared__ float xs[2][DK];
     if (head < NK) {
@@ -69,21 +72,23 @@ __global__ void __launch_bounds__(128) front_kernel(
     v[((size_t)r * NV + hv) * DV + t] = __float2bfloat16_rn(conv_act(P, cs, cw, r, 2 * NK * DK + hv * DV + t,
                                                                      C, PW));
     if (t == 0) {
-        const float b = __bfloat162float(P[(size_t)r * PW + C + NV * DV + hv]);
-        const float a = __bfloat162float(P[(size_t)r * PW + C + NV * DV + NV + hv]);
+        const size_t rates = TYPED ? (size_t)gridDim.x * MAIN + (size_t)r * (2 * NV) :
+            (size_t)r * PW + MAIN;
+        const float b = __bfloat162float(P[rates + hv]);
+        const float a = __bfloat162float(P[rates + NV + hv]);
         g[r * NV + hv] = expf((convention == LIE_GDN_GGUF_TILED ? a_log[hv] : -expf(a_log[hv])) * softplusf_(a + dt_bias[hv]));
         beta[r * NV + hv] = bf(sigmoidf_(b));
     }
 }
 
 // Block (row, value head): gated RMSNorm on warp 0's sum as the chain kernel, then bf16 out and 32-channel group sums.
-template <int NK, int NV,bool GUARDED>
+template <int NK, int NV,bool GUARDED,bool TYPED=false>
 __global__ void __launch_bounds__(128) back_kernel(
         const __nv_bfloat16* __restrict__ y, const __nv_bfloat16* __restrict__ P,
         const __nv_bfloat16* __restrict__ norm_w, float eps, __nv_bfloat16* __restrict__ out,
         float* __restrict__ xs,const unsigned *guard) {
     if constexpr(GUARDED) { if(*guard)return; }
-    constexpr int C = 2 * NK * DK + NV * DV, PW = C + NV * DV + 2 * NV;
+    constexpr int C = 2 * NK * DK + NV * DV, PW = C + NV * DV + (TYPED ? 0 : 2 * NV);
     const int r = blockIdx.x, hv = blockIdx.y, t = threadIdx.x, warp = t >> 5, lane = t & 31;
     __shared__ float ys[DV];
     __shared__ float rinv;
@@ -105,25 +110,49 @@ __global__ void __launch_bounds__(128) back_kernel(
     if (lane == 0) xs[(size_t)r * (NV * DV / 32) + hv * (DV / 32) + warp] = gs;
 }
 
-}  // namespace
-
-extern "C" lie_status lie_cuda_gdn_front(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+template<bool TYPED>
+lie_status launch_front(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
     auto launch=[&](auto kernel) {
         kernel<<<dim3(a->rows,a->nk+a->nv),128,0,gs(a)>>>(gp<__nv_bfloat16>(a,LIE_GDN_PROJECTION),
             gp<__nv_bfloat16>(a,LIE_GDN_CONV_IN),gp<__nv_bfloat16>(a,LIE_GDN_CONV_WEIGHT),gp<float>(a,LIE_GDN_A_LOG),
             gp<float>(a,LIE_GDN_DT_BIAS),gp<float>(a,LIE_GDN_Q),gp<float>(a,LIE_GDN_K),gp<__nv_bfloat16>(a,LIE_GDN_V),
             gp<float>(a,LIE_GDN_G),gp<float>(a,LIE_GDN_BETA),(const unsigned*)guard.data,a->convention);
     };
-    if(guard.data) { if(a->nv==48)launch(front_kernel<16,48,true>);else launch(front_kernel<8,24,true>); }
-    else { if(a->nv==48)launch(front_kernel<16,48,false>);else launch(front_kernel<8,24,false>); }
+    if constexpr(TYPED) {
+        if(guard.data)launch(front_kernel<16,48,true,true>);else launch(front_kernel<16,48,false,true>);
+    } else {
+        if(guard.data) { if(a->nv==48)launch(front_kernel<16,48,true>);else launch(front_kernel<8,24,true>); }
+        else { if(a->nv==48)launch(front_kernel<16,48,false>);else launch(front_kernel<8,24,false>); }
+    }
     return gr(cudaGetLastError(),e);
 }
-extern "C" lie_status lie_cuda_gdn_back(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+template<bool TYPED>
+lie_status launch_back(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
     auto launch=[&](auto kernel) {
         kernel<<<dim3(a->rows,a->nv),128,0,gs(a)>>>(gp<__nv_bfloat16>(a,LIE_GDN_Y),gp<__nv_bfloat16>(a,LIE_GDN_PROJECTION),
             gp<__nv_bfloat16>(a,LIE_GDN_NORM),a->epsilon,gp<__nv_bfloat16>(a,LIE_GDN_OUTPUT),gp<float>(a,LIE_GDN_SUMS),(const unsigned*)guard.data);
     };
-    if(guard.data) { if(a->nv==48)launch(back_kernel<16,48,true>);else launch(back_kernel<8,24,true>); }
-    else { if(a->nv==48)launch(back_kernel<16,48,false>);else launch(back_kernel<8,24,false>); }
+    if constexpr(TYPED) {
+        if(guard.data)launch(back_kernel<16,48,true,true>);else launch(back_kernel<16,48,false,true>);
+    } else {
+        if(guard.data) { if(a->nv==48)launch(back_kernel<16,48,true>);else launch(back_kernel<8,24,true>); }
+        else { if(a->nv==48)launch(back_kernel<16,48,false>);else launch(back_kernel<8,24,false>); }
+    }
     return gr(cudaGetLastError(),e);
 }
+}  // namespace
+
+extern "C" lie_status lie_cuda_gdn_front(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+    return launch_front<false>(a,guard,e);
+}
+extern "C" lie_status lie_cuda_gdn_back(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+    return launch_back<false>(a,guard,e);
+}
+#ifdef LIE_SPARK_GDN_TYPED_PREFILL
+extern "C" lie_status lie_cuda_gdn_front_typed_prefill(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+    return launch_front<true>(a,guard,e);
+}
+extern "C" lie_status lie_cuda_gdn_back_typed_prefill(const lie_cuda_gdn_args *a,lie_cuda_span guard,lie_error *e) {
+    return launch_back<true>(a,guard,e);
+}
+#endif

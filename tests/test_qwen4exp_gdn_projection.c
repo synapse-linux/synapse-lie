@@ -1,10 +1,11 @@
 /* SPDX-License-Identifier: MIT */
 /* Actual GDN composition and C validators; enqueue recording only, no forward. */
+#define LIE_SPARK_GDN_TYPED_PREFILL 1
 #include "../src/cuda_qwen4exp_gdn.c"
 #include "lie/cuda_q8_0_mm.h"
 #include "lie/cuda_qwen4exp_scalar_mm.h"
 #include <assert.h>
-static unsigned calls,pack_calls,projection_calls,fail_call;
+static unsigned calls,pack_calls,projection_calls,fail_call,typed_calls;
 static unsigned events[16],widths[8],modes[8];
 static lie_cuda_span targets[8];
 lie_status lie_cuda_qwen4exp_dense_mm_validate(const lie_cuda_qwen4exp_tensor_view *w,
@@ -46,6 +47,14 @@ lie_status lie_cuda_qwen4exp_gdn_pack_typed_enqueue(uint32_t rows,
 lie_status lie_cuda_gdn_guard_enqueue(const lie_cuda_gdn_args *g,lie_cuda_span status,lie_error *e) {
     lie_cuda_gdn_sizes sizes;assert(lie_cuda_gdn_guard_validate(g,status,e)==LIE_OK);
     assert(lie_cuda_gdn_validate(g,&sizes,e)==LIE_OK);events[calls++]=3;return LIE_OK;
+}
+lie_status lie_cuda_gdn_typed_prefill_enqueue(const lie_cuda_gdn_args *g,
+    lie_cuda_span status,lie_error *e) {
+    assert(g->mode==LIE_GDN_PREFILL&&g->rows==LIE_GDN_TYPED_PREFILL_ROWS);
+    assert(g->convention==LIE_GDN_GGUF_TILED&&g->buffers[LIE_GDN_PROJECTION].data==targets[0].data);
+    assert(lie_cuda_gdn_guard_validate(g,status,e)==LIE_OK);
+    ++typed_calls;events[calls++]=5;
+    return calls==fail_call?LIE_BACKEND_FAILED:LIE_OK;
 }
 int lie_cuda_qwen4exp_gdn_status_or_async(void *stream,const void *state,
     uint64_t state_bytes,const void *conv,uint64_t conv_bytes,
@@ -90,6 +99,20 @@ static lie_cuda_qwen4exp_gdn_args descriptor(uint32_t rows,uint32_t mode,uint32_
     return a;
 }
 int main(void) {
+    lie_cuda_qwen4exp_gdn_args full=descriptor(LIE_GDN_TYPED_PREFILL_ROWS,LIE_GDN_PREFILL,1u);
+    full.projection_fused=1u;
+    full.gdn.convention=LIE_GDN_GGUF_TILED;
+    assert(lie_cuda_qwen4exp_gdn_enqueue(&full,NULL)==LIE_OK);
+    assert(calls==5&&projection_calls==3&&typed_calls==1&&!pack_calls);
+    assert(events[0]==1&&events[1]==1&&events[2]==5&&events[3]==1&&events[4]==4);
+    assert(widths[0]==16384&&widths[1]==96&&widths[2]==2560);
+    assert(targets[0].data==full.projected.data&&targets[2].data==full.branch_output.data);
+    calls=projection_calls=typed_calls=0;fail_call=3;
+    assert(lie_cuda_qwen4exp_gdn_enqueue(&full,NULL)==LIE_BACKEND_FAILED);
+    assert(calls==3&&projection_calls==2&&typed_calls==1&&!pack_calls);
+    calls=projection_calls=typed_calls=fail_call=0;
+    full.status.data=full.projected.data;
+    assert(lie_cuda_qwen4exp_gdn_enqueue(&full,NULL)==LIE_INVALID&&!calls);
     const uint32_t rows[]={1,1,17},mode[]={LIE_GDN_DECODE,LIE_GDN_PREFILL,LIE_GDN_PREFILL};
     for(unsigned native=0;native<2;++native)for(unsigned i=0;i<3;++i) {
         lie_cuda_qwen4exp_gdn_args a=descriptor(rows[i],mode[i],native);lie_cuda_qwen4exp_gdn_sizes z;

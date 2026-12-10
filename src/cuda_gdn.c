@@ -126,6 +126,23 @@ lie_status lie_cuda_gdn_enqueue(const lie_cuda_gdn_args *a,lie_error *e) { retur
 lie_status lie_cuda_gdn_guard_enqueue(const lie_cuda_gdn_args *a,lie_cuda_span g,lie_error *e) {
     lie_status s=lie_cuda_gdn_guard_validate(a,g,e);return s==LIE_OK?enqueue(a,g,e):s;
 }
+#ifdef LIE_SPARK_GDN_TYPED_PREFILL
+lie_status lie_cuda_gdn_typed_prefill_enqueue(const lie_cuda_gdn_args *a,
+    lie_cuda_span guard,lie_error *e) {
+    if(!a || a->mode!=LIE_GDN_PREFILL || a->convention!=LIE_GDN_GGUF_TILED ||
+       a->rows!=LIE_GDN_TYPED_PREFILL_ROWS || a->nk!=16u || a->nv!=48u ||
+       ((guard.data==NULL)!=(guard.bytes==0u)))
+        return invalid(e,"Invalid typed GDN prefill geometry or guard");
+    lie_cuda_gdn_sizes sizes;
+    lie_status s=guard.data?lie_cuda_gdn_guard_validate(a,guard,e):lie_cuda_gdn_validate(a,&sizes,e);
+    if(s!=LIE_OK)return s;
+    s=lie_cuda_gdn_device(a,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_gdn_front_typed_prefill(a,guard,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_gdn_prefill(a,guard,e);if(s!=LIE_OK)return s;
+    s=lie_cuda_gdn_back_typed_prefill(a,guard,e);if(s!=LIE_OK)return s;
+    return lie_cuda_gdn_tail_typed_prefill(a,guard,e);
+}
+#endif
 lie_status lie_cuda_gdn_serial_prefill_enqueue(const lie_cuda_gdn_args *a,lie_error *e) {
     lie_cuda_gdn_sizes z;
     lie_status r=lie_cuda_gdn_serial_prefill_validate(a,&z,e);if(r!=LIE_OK)return r;
