@@ -254,6 +254,14 @@ if(NOT compact_decode_call_count EQUAL 2 OR
    selected_executor MATCHES "lie_hip_qwen_attention_compact_decode|lie_hip_qwen_attention_select_native_ordered")
   message(FATAL_ERROR "C1 compact attention lost its opt-in route or separate captures")
 endif()
+string(FIND "${paired_executor}" "const bool short_allocation = f32_request.context_capacity == 4096u;" dense_short)
+string(FIND "${paired_executor}" "const bool full_allocation = f32_request.context_capacity == 262273u;" dense_full)
+string(FIND "${paired_executor}" "mtp_f32_prefill && (short_allocation || full_allocation), dense_override" dense_default)
+string(FIND "${paired_executor}" "(short_allocation || (full_allocation && mtp_f32_prefill))" dense_full_guard)
+if(dense_short LESS 0 OR dense_full LESS 0 OR dense_default LESS 0 OR dense_full_guard LESS 0 OR
+   NOT paired_executor MATCHES "dense_finalized && !mask && !f32_request.start_pos")
+  message(FATAL_ERROR "Dense F32 MTP must stay scoped to the first qualified allocation chunk")
+endif()
 string(REGEX MATCHALL "hc_pack_requested, partition, compact_decode,[\n ]+attention_pack_requested" merge_calls "${paired_executor}")
 list(LENGTH merge_calls merge_call_count)
 if(NOT merge_call_count EQUAL 2 OR
