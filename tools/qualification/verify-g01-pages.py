@@ -97,6 +97,33 @@ def main():
     table.feed(bench_html)
     if markdown_rows != wanted or table.rows[1:] != wanted:
         raise SystemExit("Fixed2048 development table differs from source")
+    data = validation / "g01-halo-c1-walk256k-2026-12-10.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Matched 256K development data differs from source")
+    walk = json.loads(data.read_bytes())
+    wanted = []
+    for mode, cell in walk["release_and_current"].items():
+        rates = {row["frontier"]: row for row in cell["rows"]}
+        if sorted(rates) != list(range(2048, 262145, 2048)) or len(cell["rows"]) != 128:
+            raise SystemExit(f"Incomplete 256K curve: {mode}")
+        row = [mode.replace("-walk-", " ").upper()]
+        for frontier in (2048, 8192, 65536, 262144):
+            sample = rates[frontier]
+            row.append(f'{sample["released_pp"]:,.2f} → {sample["current_pp"]:,.2f}')
+        row.append(f'{sample["released_tg"]:.2f} → {sample["current_tg"]:.2f}')
+        row.append(f'{cell["median_frontier_pp_change"]:+.2f}%')
+        wanted.append(row)
+    report = (validation / "G01-RETAINED-BASELINES-2026-12-10.md").read_text()
+    summary = report.split("### Matched Halo C1 release walk through 256K\n", 1)[1]
+    summary = summary.split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in summary.splitlines() if line.startswith(("| Q2", "| Q4"))]
+    table = MatchedTable("g01-c1-walk256k-table")
+    table.feed(page.read_text())
+    if markdown_rows != wanted or table.rows[1:] != wanted:
+        raise SystemExit("Matched 256K tables differ from source")
+    if f'{page.name}#g01-c1-walk256k' not in bench_html:
+        raise SystemExit("Benchmark manual is missing the 256K replay link")
     examples = bench_html.split('id="examples"', 1)[1].split("</section>", 1)[0]
     if "--suite corpus-walk " not in examples or "--ctx-max 8192" not in examples:
         raise SystemExit("Benchmark example disagrees with the alpha walk interface")

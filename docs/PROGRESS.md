@@ -17,6 +17,10 @@ In the repeated Q4 AR published-binary replay through 32K the candidate
 loses 5.25–5.80% PP at 2K and wins both pairings from 16K to 32K. Every
 output matches and intermediate samples show wider dispersion.
 [16-frontier comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-ar-published-binary-replay-through-32k).
+The matched 256K replay verifies all 512 output sequences. Q4 AR has a
+9.78% median frontier loss on one long walk. The follow-up repeats the
+affected range with host memory samples at each frontier.
+[256K comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k).
 
 The separate C17 scheduler branch passes sanitized host checks for FIFO,
 mixed arrivals, cancellation, rejected restore and async decode retirement.
@@ -55,6 +59,9 @@ build separates them by 1.000 logit. The PLE trace and CPU regression
 fixtures expose the reversed history convention at that boundary.
 `76d831b0a` restores all 32 native IDs in both corrected original-model
 arms. The paired median is 2073.99 → 2054.66 PP and 28.765 → 28.883 TG.
+With that correction in both builds, the original F16 complete-tile HC
+option raises PP from 2066.74 to 2167.46. Both paired streams match
+the native baseline. The separate 96-call trace drops 101.501 → 50.678 ms.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 

@@ -347,6 +347,40 @@ review `b07622a9ad9423defe079e0bf0eda31b7b25e7335f67ff82a54230ea92ec3129`,
 43-artifact strong closure `09f7403b86450cd8e643cb664747507d0d82c05f1e2899e0ec39d31bb90b0f1a`,
 release `36f306fa7da293ec3d914f186d9a5f9ee9a31f289657c2bbe92d383e204c289b`.
 
+### Matched Halo C1 release walk through 256K
+
+The December 10 candidate `868fa36c6` replays the December 5 physical
+corpus for Q2/Q4 AR/MTP. Each mode completes 128 frontiers with chunk2048,
+TG128, YaRN2 and 262,273 allocated positions. Serving cache is disabled.
+The benchmark uses a verified temporary snapshot with zero replay after
+the first frontier. Reported PP and TG exclude checkpoint capture and
+restore. The full allocation retains its qualified default dispatch.
+
+| Model and mode | PP at 2K | PP at 8K | PP at 64K | PP at 256K | TG at 256K | Median PP change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 AR | 1,391.54 → 1,552.73 | 1,214.80 → 1,330.00 | 1,086.80 → 1,189.05 | 1,035.80 → 1,092.22 | 29.79 → 29.81 | +0.88% |
+| Q2 MTP | 1,513.68 → 1,517.01 | 1,301.24 → 1,299.52 | 1,312.29 → 1,310.89 | 1,183.04 → 1,184.83 | 42.31 → 42.29 | -0.08% |
+| Q4 AR | 881.06 → 1,470.12 | 822.30 → 1,338.71 | 839.39 → 677.45 | 727.35 → 750.16 | 28.17 → 28.16 | -9.78% |
+| Q4 MTP | 456.01 → 660.29 | 773.76 → 727.40 | 737.77 → 805.03 | 725.07 → 701.75 | 38.21 → 38.19 | +1.88% |
+
+Rates are tokens/s, shown December 5 → December 10. The median is taken
+over per-frontier relative changes, with one sample per build and mode.
+Each current output agrees with its publication counterpart at all 128
+frontiers. On each model, AR and MTP match across the 16,384 current output
+IDs. Q2 MTP PP stays within 0.71% across the two runs at every frontier.
+Q4 AR falls 19.29% at 64K and has variable signs across the short and
+long portions. The Q4 AR/MTP commands record about 52.4 and 45.3 million
+background reclaim pages with zero direct reclaim. The Q2 commands
+record zero background reclaim in this window. These are command-wide
+system counters. Repeat the affected Q4 AR region with time-aligned memory
+observations before assigning a cause or claiming a recovery.
+
+All four commands and frozen review exit 0. The independent collector
+verifies 38 file hashes, two empty owned and KFD scans, and release of the
+original locks. Plan `5c448abedc763457f4e77a9287b6dcf1283e7bcefd47eebb9e09da0950a39e58`.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-default-c1-walk256k-20261210-r1/`
+and [all measured frontiers](g01-halo-c1-walk256k-2026-12-10.json).
+
 ### MTP first-chunk diagnostic at the full allocation
 
 `94b38d6d5` compares the dense F32 finalizer off/on in one binary under
@@ -836,10 +870,24 @@ take 101.459 ms on the shared candidate and 52.950 ms in the retained
 native complete-tile module, excluding packing. Dense Q8 geometries and
 grouped residual work also differ. This prioritizes a matched HC test
 with original values, prepared code and the real owner/consumer path.
-`16a46f79f` imports the complete-tile numerical leaf under that scoped
-option, using the existing C17 validation and loans. Three host HC
-contracts pass three times in normal and sanitizer configurations.
-CUDA build and numerical fixture qualification remain pending.
+`16a46f79f` imports the complete-tile numerical leaf under a scoped
+option, using the existing C17 validation and workspace loans. Its
+immutable gate table charges 8 KiB. Three host HC contracts pass three
+times in normal and sanitizer configurations. The CUDA-masked build
+passes. Synthetic GPU qualification compares all 20,971,520 projected
+and 5,242,880 mixed BF16 words against the existing original F16 route.
+Every word and the guard checks pass.
+
+The original Q2 physically matched fixed2048 ABBA compares the PLE
+correction with and without the complete F16 leaf. PP median is
+2066.74 → 2167.46 (+4.39% and +5.36%), TG 28.795 → 28.750, and all four
+32-token outputs match the older native reference. The separate CUDA
+trace measures 101.501 → 50.678 ms across 96 matching consumer calls.
+The preserved native end-to-end reference is still 2400.42 PP.
+Longer contexts and cohorts are still open. Keep the option scoped.
+The fixture, model and trace verify 11, 25 and 17 collected hashes with
+independent release. See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-hc-complete-{fixture,model2k,trace2k}-20261210-r1/`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
@@ -965,6 +1013,28 @@ strong `4d698be8f43420c93484617c85fb35433b84ba94efd6afed4ea24b5e456e241b`,
 release `ccbd185a8d4ab0776d4ce63e8c87685d5bfb2c8f2c75ea409fd6b3c51b8a77eb`.
 See `worktrees/g01-halo-serving/evidence/g01-halo-serving-metrics-20261210-r1/`.
 
+The sealed owner traces also report time between tokens for the six active
+peers after the first late prompt arrives. Each row is one cohort. The
+timestamp marks executor return before output validation. Tokens returned
+together by MTP share that timestamp. The separate analysis preserves both
+zero gaps within a batch and gaps between nonempty decode results. Counts
+reconcile with successful HTTP output for every job.
+
+| Model and mode | Policy | Token intervals | p50, ms | p95, ms | p99, ms |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Q2 AR | FAIR | 555 | 78.00 | 606.82 | 659.88 |
+| Q2 AR | Cold-exclusive | 555 | 77.92 | 79.09 | 2251.88 |
+| Q2 AR | SWEEP | 570 | 77.54 | 79.22 | 1245.75 |
+| Q2 MTP | FAIR | 535 | 42.45 | 638.03 | 688.55 |
+| Q2 MTP | Cold-exclusive | 535 | 42.36 | 118.98 | 2301.94 |
+| Q2 MTP | SWEEP | 564 | 0.00 | 116.98 | 1280.35 |
+| Q4 AR | Cold-exclusive | 555 | 88.54 | 92.24 | 5207.05 |
+| Q4 MTP | Cold-exclusive | 540 | 83.53 | 118.64 | 5280.71 |
+
+Q2 cold-exclusive concentrates the peer delay into fewer, longer intervals.
+Use the repeated uninstrumented server cohorts for client-visible estimates.
+The hash-checking reduction and per-peer results are in
+`worktrees/g01-halo-serving/evidence/g01-halo-serving-itl-offline-20261210-r1/`.
 
 ### Original-model disconnect during cold prefill
 
@@ -988,6 +1058,23 @@ review `da773d2ef92bef8e4dc3402714b28f06f419764de45a384a87d30deb29916fcc`,
 strong `98cb62de55762d885da2590471e02042984922218086a54b56bf5fd06f736653`,
 release `aff1541780dbb448a2d47bbd5fabc8e0b324d7d63de2bf8320460c48491850f5`.
 See `worktrees/g01-halo-serving/evidence/g01-halo-serving-disconnect-20261210-r3/`.
+
+### Unread TCP receive window with a cold peer
+
+The normal combined server `f5750b7eb` serves an original Q2 streaming
+request over a real TCP socket with a 1 KiB requested receive buffer.
+The client sends its request and reads zero bytes. In AR the server stops
+at 65 generated tokens. In MTP it stops at 158. Across six 75 ms checks
+the stalled request stays active with no generated-token or decode-start
+progress. A distinct prompt completes four cold prefill chunks and
+returns the expected case code while the first request remains blocked.
+The TCP disconnect produces one cancellation, zero failed requests and
+an empty scheduler. A follow-up prompt completes in both modes.
+
+Both server exits, the review, 34 file hashes and independent lock
+verification pass. Plan
+`b0ba979b994049eb270f0b016da5cc949f581ab9c812d337105d4dbde6f4860e`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-serving-slow-client-20261210-r1/`.
 
 ### Fatal prefill lifecycle with six peers
 

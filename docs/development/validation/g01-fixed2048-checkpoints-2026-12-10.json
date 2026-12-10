@@ -208,6 +208,21 @@
       "candidate_commit": "76d831b0abf3cc0a93d03a6d11fb7f791175cace",
       "plan": "8d8298be60d4fa9bc7332e2ccec516c4b3957036987d27b31f5b03887701112f",
       "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · original F16 complete-tile HC",
+      "tg_tokens": 32,
+      "control": [
+        2066.74,
+        28.795
+      ],
+      "candidate": [
+        2167.46,
+        28.75
+      ],
+      "candidate_commit": "16a46f79f5812c3b5ee0c840fa22d0e81730a275",
+      "plan": "7bc3e7a6a93ad7f76d6f42e92a063dec7c48037a77e790dfcec9983fa4caa5e1",
+      "aggregation": "median of paired rates"
     }
   ]
 }

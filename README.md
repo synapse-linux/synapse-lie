@@ -62,10 +62,13 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · GDN Q8 without code preparation | 32 | 1,952.29 / 28.853 | 1,751.12 / 28.826 |
 | Spark Antirez Q2 AR · GDN Q8 with startup code preparation | 32 | 1,951.54 / 28.786 | 2,056.09 / 28.850 |
 | Spark Antirez Q2 AR · corrected PLE token history order | 32 | 2,073.99 / 28.765 | 2,054.66 / 28.883 |
+| Spark Antirez Q2 AR · original F16 complete-tile HC | 32 | 2,066.74 / 28.795 | 2,167.46 / 28.750 |
 
 The PLE correction restores all 32 historical native output IDs for this
 Spark prompt. Longer-context recovery, the rest of the Spark matrix and
 Strix Point qualification remain open.
+[Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
+records all four Q2/Q4 AR/MTP modes and their exact output agreement.
 [Results and receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md)
 · [checkpoint data](docs/development/validation/g01-fixed2048-checkpoints-2026-12-10.json).
 
