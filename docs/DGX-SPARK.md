@@ -721,6 +721,23 @@ a −0.19% median TG change and exact IDs in all eight runs. Keep the scope of
 the result to original Q2 C1 at fixed 2K. The candidate remains opt-in.
 [Build, fixture, original-model trace and paired rates](PROGRESS.md#december-11--restore-packed-q8-shared-down-at-fixed-2k-on-spark).
 
+The historical SP12 experiments and the G01 original-weight recovery
+use different precision policies. The shared policy inherited from
+`b4e6d6e84` defaults to zero FP8 staging budget and rejects requests for
+lossy staging of original Q8 weights. The December 11 host check reiterates
+that policy in the combined branch. Keep SP12's historical measurements and
+partial status. A profile that starts from native FP8 weights requires its
+own identity and qualification.
+
+The combined original-Q2 candidate and the retained native public bench
+complete their matched fixed-2K C1 comparison. Median PP is 2,410.07 native
+and 2,409.57 combined. Median TG is 29.153 native and 28.968 combined. These
+rates pass the frozen C1 bounds. The measured decode rate is lower in all
+four pairs. All 256 timed IDs and the 1,513 IDs in the four paired quality
+responses match. The existing task limitations are also reproduced. Long
+contexts, cohort behavior and Q4 qualification remain open.
+[Matched runs and quality](PROGRESS.md#december-11--restore-packed-q8-shared-down-at-fixed-2k-on-spark).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).

@@ -58,6 +58,28 @@ Quality plan `ff4e768e5aab5a2186ea905458a9a3de025a2ae88258d77d66af1489bb062a78`.
 Quality release registry SHA256 `783992bbd666c8563f26b85e5887d7097e3d87f30af7115f5a10c7386fe82b4b`.
 Evidence `evidence/g01-spark-q8-shared-down-quality-20261211-r1/`.
 
+The direct native comparison keeps the historical `7382bac21` public
+bench and replaces only the candidate executable with the combined
+`dd0a76796` build. Both use the same original Q2 input, physical PP2048,
+chunk2048, C1 AR TG32, 4K allocation and cache off. ABBA and BAAB each
+contribute two unprofiled samples per arm.
+
+| Rate (tok/s) | Native median [min, max] | Combined median [min, max] | Change |
+| --- | ---: | ---: | ---: |
+| PP | 2,410.07 [2,322.83, 2,425.89] | 2,409.57 [2,397.75, 2,426.76] | −0.02% |
+| TG | 29.153 [29.039, 29.208] | 28.968 [28.963, 29.029] | −0.63% |
+
+Both rates meet the predeclared median floor of −1% and the median per
+order floor of −1.5%. Every paired decode rate is lower, with a range
+of −0.82% to −0.26%. All 256 timed output IDs match. The scope qualifies
+original Q2 at fixed 2K with both Q8 changes selected. The release preset
+decision still requires evidence for longer prompts and real serving.
+
+Comparison plan `c0823504cd62e6721884e4fb53dfbe3cdd732a0b9cab1335d46cd6bcca988ab2`.
+All 41 collected hashes and the independent release verify. The release
+registry SHA256 is `6b59f969bcabfdade8e0f65f47f6892086f5aa952b3f27e975dbf5fd501c4355`.
+Evidence `evidence/g01-spark-native-combined-q8-fixed2048-20261211-r1/`.
+
 ## December 11 — Bind the joined Spark Q8 pair to the C17 runtime
 
 `ce604b52d` admits the fixed M2048 joined gate/up for original Q2 C1 when
