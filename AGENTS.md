@@ -3,6 +3,9 @@
 The parent Synapse workspace policy applies. First-party source is MIT; keep
 SPDX markers. Use Git Flow (`feature/*` from `develop`); no implicit publication.
 
+Read [the roadmap and restart record](docs/development/ROADMAP.md) before
+starting or resuming a milestone. Each goal activates only on owner instruction.
+
 - Own this repository only. DS4 is owned by the other agent. No changes to its
   source, build, service, cache, profiles, model files or qualified evidence.
 - Do not import project code/artifacts from the sibling CachyOS workspace.

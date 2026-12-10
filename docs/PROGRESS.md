@@ -1,3 +1,11 @@
+## December 10 — ECO roadmap intake
+
+P00 records all 60 ECO requirements, 58 source references, milestone contracts
+G01–G14, and the later owner decisions. The Spark SP01–SP18 and agent
+LA14–LA16 plans retain their existing scope. See the [roadmap and restart
+record](development/ROADMAP.md) for the first P0 comparison and the open
+evidence gaps. This update records planning and retained evidence.
+
 ## December 5 — Antirez Q2 and Q4 release benchmark and vision
 
 The same Strix Halo build completes all 128 physical frontiers through 256K
