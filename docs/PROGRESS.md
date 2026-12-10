@@ -52,7 +52,16 @@ The MTP negative control takes cold ownership because live retention is
 disabled while using drafts. The combined normal-server build passes all
 24 bounded original Q2/Q4 AR/MTP quality checks for exact recall, JSON
 arithmetic and typed tool-call output against its control. Additional
-failure cases remain open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
+failure cases remain open. Five normal and sanitized CTests pass five
+repeats on the updated combined branch.
+[Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
+
+The rebuilt full-allocation MTP default completes the Q2 and Q4 C1 256K
+walks with every output stream matching the release. First-block PP is
+1592.96 Q2 and 1573.43 Q4. Later Q2 frontiers are a median 7.12% slower
+than the preceding candidate in one walk. A same-binary Q2 ABBA through
+32K isolates the first-chunk switch before combined promotion.
+[256K default verification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#rebuilt-full-allocation-mtp-default-through-256k).
 
 On Spark the fixed PP2048 shared-core ABBA reproduces median PP 2400.42 →
 1121.46 and 10/32 matching IDs. The candidate has no CUDA host-dispatch
@@ -98,6 +107,10 @@ returns identical native and recovered output IDs on all four retained
 prompts. The shared quality limits are two truncations and an omitted
 rewrite. The post-workload reporter failed, and independent release and
 offline review verify all 43 artifact hashes. [SP16 text comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-sp12-and-retained-sp16-inputs).
+The Spark GDN arena is now optional at complete memory admission.
+Host tests and the GPU-masked bench, diagnostic and server build pass.
+Runtime admission and fallback under an actual memory cap remain to qualify.
+[SP17 memory admission](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-gdn-arena-eligibility-under-a-bounded-memory-plan).
 SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).

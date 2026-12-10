@@ -544,8 +544,41 @@ and rejected it before admission. The corrected freeze uses the flag.
 Commit `2f9f9bf90` enables the measured dense leaf for this allocation
 as well as the existing 4096 allocation. The policy applies only to
 the initial qualified MTP F32 chunk. The two attention launch tests
-and source composition test pass. The rebuilt default and integrated
-long-context matrix remain to qualify.
+and source composition test pass.
+
+#### Rebuilt full-allocation MTP default through 256K
+
+The rebuilt `2f9f9bf90` completes both canonical C1 MTP walks. Each has
+128 frontiers, PP2048, TG128, YaRN2, 262273 capacity and zero replay.
+Every output ID matches both the release and the previous candidate
+`868fa36c6`. The two separate TG1 traces each select 12 dense-finalized
+first-chunk launches, totaling 163.80 ms Q2 and 167.69 ms Q4.
+
+| Model / physical frontier | Release PP | Previous PP | Current PP | Current TG |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 2K | 1513.68 | 1517.01 | 1592.96 | 35.61 |
+| Q2 8K | 1301.24 | 1299.52 | 1312.11 | 33.80 |
+| Q2 32K | 1223.65 | 1223.69 | 1122.53 | 33.40 |
+| Q2 256K | 1183.04 | 1184.83 | 1121.12 | 42.33 |
+| Q4 2K | 456.01 | 660.29 | 1573.43 | 30.33 |
+| Q4 8K | 773.76 | 727.40 | 911.10 | 28.39 |
+| Q4 32K | 706.14 | 745.91 | 724.52 | 31.50 |
+| Q4 256K | 725.07 | 701.75 | 718.25 | 38.18 |
+
+Across frontiers after the first chunk, median PP changes relative to the
+previous candidate are −7.12% Q2 and −0.58% Q4. These are depth samples
+from one walk per mode. The comparison establishes the slower observed
+Q2 curve and leaves its cause open. A same-binary Q2 ABBA through 32K
+isolates the first-chunk switch at the first differing depths, with one
+excluded warmup and two separate dispatch traces. The longer default
+stays out of the combined serving branch pending that comparison.
+
+The two walks, two traces, masked preflight and frozen review exit 0.
+All 42 artifact hashes and independent release pass. Plan
+`ea3c2d6b7c1a69d84b451ffff8e1ce76a32fd6b4d13b710a487d07cf96daafdf`,
+strong `5e82ba1f31d8d7d5571cdba9a34289d42e85d3af8c2176bc58ef55a1b4f448e4`,
+release `9255f0bedca90f9da2059214e562d195d0d38dad68889ce3b07bab855865c630`.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-long-default-mtp256k-20261210-r1/`.
 
 The sealed short TG1 traces also bound the remaining Halo costs from
 the first embedding through the first vocabulary logits. The device span
@@ -1299,6 +1332,31 @@ See `offline-rubric.md` there and plan
 This bounds the quality comparison to the retained prompts. SP16's broader
 qualification remains open.
 
+#### Spark GDN arena eligibility under a bounded memory plan
+
+The earlier enabled build charged all prepared Q8 GDN operands and
+capture workspace as mandatory. `74019b14b` first admits the original
+resident plan, including packed expert storage and the known device and
+host costs. The optional GDN charge must fit the applicable memory domain
+and leave workspace headroom. The shared core and the kernel diagnostic
+pass the identical choice to the weight owner. When it declines the
+prepared arena, original packed and encoded consumers retain their
+admitted budget and the projection falls back to original Q8.
+
+Host checks cover the budget boundary, discrete and shared memory,
+overflow, failure without publication and forwarding the decision to weight
+startup without changing the existing teardown contract. Three focused
+CTests pass five repeats each in normal and ASan/UBSan builds. See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-optional-gdn-memory-host-20261210-r1/`.
+A GPU-masked CUDA build completes the shared benchmark, server and kernel
+diagnostic. Independent release verifies seven files and the benchmark
+identity. The first verification command used the wrong Python invocation
+and was corrected without rebuilding. Plan
+`30a2482fdd851350e8c3ae6e485c32af6d534e7dc4bb1f359773486d56845bd2`.
+See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-optional-gdn-memory-build-20261210-r1/`.
+The host proof bounds known allocations. Actual budget admission, fallback
+and runtime workspace fit remain part of SP17–SP18 qualification.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
@@ -1520,6 +1578,11 @@ the peer decodes, and the next FIFO cold request runs both chunks.
 The core remains ready and all resources retire. The region lifetime
 CTest passes ten repeats each in normal and ASan/UBSan builds.
 The test is included in the combined Halo branch as `53bd7de65`.
+The combined revision passes five scheduler, region and SSD CTests five
+times each in normal and ASan/UBSan builds. The first local configure
+failed to resolve libyaml. The repeat uses the same existing local
+dependency as the scheduler baseline. See
+`worktrees/g01-halo-serving/evidence/g01-combined-scheduler-host-20261210-r1/`.
 See `worktrees/g01-cold-prefill/evidence/g01-cold-prefill-region-cancel-host-20261210-r1/`.
 
 ### Real SSD hits alongside cold prefill
