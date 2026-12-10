@@ -1,3 +1,20 @@
+## December 10 — G01 short MTP prefill recovered in part
+
+The same committed Halo build improves the original Q2/Q4 C1 MTP first
+PP2048 chunk at 4,096 allocated positions. Q2 moves from 1403.76 to
+1518.72 tok/s PP (+8.19%) and Q4 from 1469.39 to 1599.55 (+8.86%),
+with identical 128-token outputs and draft counts in every matched arm.
+Separate TG1 traces verify the grouped F32 prefill dispatch. The original
+review counted one-row decode launches as prefill and failed. The sealed
+trace replay splits both by grid geometry and passes. External release
+passed and 141 artifacts verified.
+[Matched timings and receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#december-10-verification-of-the-committed-short-mtp-guard).
+
+The separate C17 scheduler branch passes sanitized host checks for FIFO
+cold prefill, mixed arrivals, eight-row decode, reuse, cancellation and
+async decode fence retirement. The live GPU scheduler, remaining Halo
+recovery, Spark SP gates and Point remain open.
+
 ## December 10 — ECO roadmap intake
 
 P00 records all 60 ECO requirements, 58 source references, milestone contracts

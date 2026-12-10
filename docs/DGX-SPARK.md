@@ -46,6 +46,28 @@ weight traffic also do not guarantee identical rates.
 Evidence: [Spark r7](../evidence/mlx-current-performance-summary-r7/summary.md),
 [Q2 r3](../evidence/q2-q8-fp8-prefill-perf-20261012-r3/analysis.json).
 
+### December G01 evidence intake
+
+The original Antirez Q2 reference at `7382bac21` reached 2492.09 PP /
+28.95 TG with fixed PP2048, chunk2048, KV8, C1 and TG32. A retained December
+rerun and direct CUDA candidate at `8a64f5f38` used the same physical IDs,
+allocation 4096, output length and KV precision. They reported 2438.21 /
+26.69 in the reference shared core and 1119.87 / 22.23 in the direct
+diagnostic. The change of client/timer contract and selected implementation
+prevents attribution to one branch change. The original Q4 direct path with
+per-token expert dispatch is a separate porting gap.
+
+For SP09, trace the reference's shared Q8 pair preparation and reached
+prefill caller through the existing C17 weight owner. For SP16/SP17, use
+the same public core client, actual dispatch fingerprints, physical inputs
+and output witnesses on the two paths. Preserve SP12 quality and SP18
+context/cohort acceptance. The source branches diverged and require scoped
+intake rather than replacing the current CUDA backend. The frozen reference
+service remains untouched.
+[Matched-protocol receipts and interpretation](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point)
+· reference receipt at `42f4cc305` under
+`docs/development/validation/spark-q8-shared-pair-model2k-native-2026-11-09-r1.md`.
+
 ### Main source differences
 
 An offline hash comparison finds **110 of 110 shared CUDA files identical**

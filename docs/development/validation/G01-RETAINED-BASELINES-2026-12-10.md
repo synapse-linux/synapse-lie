@@ -114,6 +114,53 @@ about 1.1–2.5% and leave decode close. It belongs to its retained source
 diff and build with a separate review. Keep it as a bounded candidate
 until it can be isolated against the actual G01 integration.
 
+### December 10 verification of the committed short MTP guard
+
+The G01 HIP bench and server build from
+`3eec6e2731b0f66cb1e929b8110f91ba001cb74f` with the scheduler unchanged.
+Bench SHA256 is `3c5497b0034ad433f0afbe5bad7d8ae5dbf4a365831355273f0c591e4289e88b`.
+The original Q2/Q4 models ran at the same native 4,096-position C1 PP2048/
+chunk2048/TG128 scope. Each model/mode uses two pairs in OFF/default/default/OFF
+order. Four separate TG1 traces ran after the unprofiled requests.
+
+| Model / mode | OFF PP / TG | Automatic PP / TG | Paired PP change |
+| --- | ---: | ---: | ---: |
+| Q2 AR | 1558.71 / 30.726 | 1562.16 / 30.660 | −0.14%, +0.58% |
+| Q2 MTP | 1403.76 / 35.297 | 1518.72 / 35.291 | +8.09%, +8.28% |
+| Q4 AR | 1598.70 / 28.939 | 1601.68 / 28.942 | +0.27%, +0.10% |
+| Q4 MTP | 1469.39 / 33.670 | 1599.55 / 33.683 | +8.82%, +8.90% |
+
+Both MTP gains exceed the recorded control spread and the one-percent paired
+floor. AR changes are below that floor. All 16 sequences match their archived
+128-token witnesses. Q2 MTP proposes/accepts 78/57 per run and Q4 MTP
+89/67. The profiler confirms twelve 2,048-row `AttentionScalarHeadTriple`
+launches in each automatic arm instead of twelve `AttentionKernel` launches.
+Their summed time changes from 333.60 to 216.98 ms in Q2 and 329.24 to
+214.49 ms in Q4. The one-row decode launch family is unchanged. The retained
+full-logit proof is from the earlier guard candidate. This run proves output
+IDs, draft counts and dispatch on the committed build.
+
+Masked preflight and all 20 model commands exited 0. The frozen reviewer
+exited 1 because it counted the twelve one-row decode attention calls with
+the twelve prefill calls in the TG1 control. The offline replay used the
+same sealed CSVs, classified launches by logical grid rows and retained
+both phases. It exited 0. All 141 collected artifacts verified. Strong
+closure records the original failure. Release and two independent empty
+owned-process/KFD scans passed with unchanged model metadata.
+
+| Record | SHA-256 |
+| --- | --- |
+| Plan | `17baa2cecc8a3dcf10a22c4845ac5621d097c82a59f2ae005cde481ac51a6136` |
+| Strong closure | `3b507ecdce574b290b4da3c42b666ab39add7da44caa59e1da9012e131d8fe84` |
+| Release | `23a6ad15d2bbb32137a3635fce7f71397bc48ab551907c3be40e8203305045e5` |
+| Corrected offline review | `ddbc301c4e8887c54f9fe09c03e1c9c5ea7c0d5c2200d5f54bc98b8215711c1e` |
+
+Raw events and both reviews are retained under
+`worktrees/g01-halo-first-chunk/evidence/g01-halo-first-chunk-model2k-20261210-r2/`.
+This fixes a measured part of the 4,096-position MTP regression. The
+historical short MTP replay remains faster, and the long-allocation and
+cohort gates remain separate.
+
 ### Preserved artifact identities
 
 The listed scope labels are under the existing
@@ -147,12 +194,43 @@ its 2443.17 / 29.16 parent, C1 PP2048, chunk2048, TG32. The later cross-platform
 candidate records Q2 1104.91 / 28.91 and Q4 173.07 / 22.99 at PP2048/chunk2048,
 TG128. Those two latter runs are single samples. The Q4 direct four-warp
 expert launches once per token, with grouped resident prefill unfinished.
-This documents a Q4 porting gap and a plausible Q2 integration gap.
-Restore a matched Q2 control with the same output length and dispatch
-witness before selecting the last good and first bad. Keep SP16–SP18 open
-under the [canonical Spark plan](../../DGX-SPARK.md). Spark development
-SSH responded in the December 10 inventory; exclusive eligibility was not
-established. Reference service remains frozen.
+
+A separate retained December 5 control, `spark-antirez-q2-reference-2k-20261205-r1`,
+does fix the input, TG and allocation differences. Comparing its raw
+`current.jsonl`, `reference.jsonl` and `tokens.txt` confirms identical physical
+IDs, PP2048, chunk2048, capacity4096, C1, TG32 and KV8. It still changes the
+client/measurement boundary:
+
+| Retained Spark arm | Client and source | PP / TG |
+| --- | --- | ---: |
+| Reference rerun | Public shared-core `--suite core`, `7382bac21`, completed executor calls | 2438.21 / 26.69 |
+| December port | Headless CUDA diagnostic, `8a64f5f38`, direct phase durations | 1119.87 / 22.23 |
+
+The published r7, November 9 plain run, December 5 reference rerun and
+December 5 direct diagnostic are four distinct records. The direct plan
+records packed Q2 gate/up but does not establish that it selects the
+reference's bounded shared Q8 pair, typed routed decode and HC projection
+routes. The December matching protocol is the next comparison witness,
+with both arms run through the same shared-core client and output/timer
+contract plus actual dispatch. Profile separately to identify which
+operator and CPU/device boundary explains the gap. A direct timing ratio
+cannot identify the first bad commit.
+
+The reference and local develop diverge at `17b4c9f0b046`, with 1,662
+develop-only and 1,196 reference-only commits as of this audit. Preserve
+the current changes and intake the matching staged implementation under
+SP09/SP16/SP17 before assuming graph and long-context support. The
+corresponding signal paths and prerequisites are recorded in the
+[canonical Spark plan](../../DGX-SPARK.md). Keep SP12 and SP16–SP18 open.
+Spark development SSH responded in the December 10 inventory. Exclusive
+eligibility was not established. The reference service remains frozen.
+
+The December matched-protocol plan hash is
+`c322c6f06e511647cc33d6ca9de08c73475c51b431b5a3268a2df016f101d620`.
+The closed bundle JSON hash is
+`dc13ccda74c1c71639330edc3f46a2acad8bd1cc4961a0aa6e90b5f8e911536d`.
+Those files are in the retained cross-platform worktree inventory
+`evidence/cross-platform-20261205/spark-q2-reference-2k-r1/`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
