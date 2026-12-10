@@ -68,8 +68,10 @@ option raises PP from 2066.74 to 2167.46. Both paired streams match
 the native baseline. The separate 96-call trace drops 101.501 → 50.678 ms.
 The prepared original Q8 GDN output projection then measures 2164.78 →
 2206.90 PP with source weights preserved and all 32 native IDs in every
-arm. The separate trace verifies the added 36 GEMMs. SP12 and SP16–SP18
-remain open.
+arm. The separate trace verifies the added 36 GEMMs. The original
+F16 HC-down exact-subset candidate passes the synthetic split and
+graph oracles, and measures 2210.55 → 2243.43 on the same original Q2
+prompt with exact native IDs. SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 

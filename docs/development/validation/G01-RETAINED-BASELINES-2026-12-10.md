@@ -282,6 +282,19 @@ strong `3f89c0bc99a1eae4861e195bc5f5784985f73755b056b61d3b39a76180810e28`,
 release `c21a2455324e4e2b6eada9e09d237c9f5c34e151cf2af283d043875500f24f2e`.
 See `worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-finalized-model2k-20261210-r1/`.
 
+#### Static resource check on the verified gfx1151 build
+
+The retained first-chunk code object from `94b38d6d5` reports 92 VGPR,
+11,456 bytes of static LDS and zero private segment bytes for dense
+triple-head finalization. The separate sparse-capable finalized quad and
+six-head kernels report 121/160 VGPR, 17,952/20,128 bytes of static LDS,
+and zero private segment bytes. All three are Wave32 with 256-thread
+workgroups. The sparse-capable kernels include additional code and
+scratch. Their resource counts do not predict the dense variant's
+speed or occupancy. The exact dense triple remains the control.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-attention-f32-isa-20261210-r1/analysis.json`
+for the code object identity and counted instructions.
+
 ### Q4 first-pass and allocation diagnostic
 
 The same original Q4 binary at `6a144ea6b` runs the public core suite with
@@ -977,6 +990,52 @@ with independent release. See
 `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-gdn-output-{fixture,model2k,trace2k}-20261210-r1/`.
 Model plan `d1c32007a48362520d4ec94914039a81daf56631adb380c95c0a10e84fa7e574`.
 Trace plan `d15048335d3f203f5cd7c87a17246e1e9b19769ebc638ef01e9fbe383a0911f6`.
+
+#### Spark exact-subset F16 HC-down fixture
+
+`c29c9b52c` preserves the original F16 source and admits the one-component
+consumer only for the fixed 2048×320×10240 prefill geometry when every
+source value is finite and exactly representable in BF16. The source-byte
+certificate is scoped to the creator's immutable resident view. The C17
+inspection fixture covers all 65,536 F16 encodings and transactional read
+failure. Three normal and three ASan/UBSan repeats pass after correction
+of the fixture's interpretation of F16 non-finite decode results. The
+first failing fixture is retained.
+
+The masked build and independent release pass. In the separate synthetic
+GPU window the output and split partials match all 7,864,320 F32 words
+across four cases. Graph replay matches. The test verifies 40 rejected
+loans, 13 detectable mutations and 32 guard regions. Ten stage hashes,
+including the two binary arrays, verify after release.
+See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-hc-f16-subset-{host,build,fixture}-20261210-r1/`.
+The original-Q2 fixed2048 ABBA compares `1c971bb32` and `c29c9b52c`.
+PP is 2210.55 → 2243.43 tok/s (+1.28% and +1.70% by pair). TG is
+28.729 → 28.752 tok/s. All four 32-token outputs match the same native
+reference. Four model commands pass and 20 stage hashes verify after
+release. This candidate stays scoped. The matched native reference of
+2400.42 remains 6.54% ahead when expressed as the candidate's shortfall
+from baseline.
+
+The sealed reviewer incorrectly labels its scope with the previous Q8
+projection title. The plan, asset identities, executed arguments and
+measured outputs bind this result to the F16 comparison. The retained
+`offline-scope-review.json` verifies that binding against the sealed
+review hash and preserves the original text. Model plan
+`8fa8e2b9a475a16bf9f815e3162ab8e201153f11c1b1dcef476afd619506d0d1`.
+See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-hc-f16-subset-model2k-20261210-r1/`.
+
+The separate TG1 trace confirms 96 projection calls at the measured
+shape. Projection device time is 49.254 → 34.242 ms, and the candidate
+uses 0.609 ms for the 96 split-reduction calls. The main device span
+from input lookup through first logits is 878.37 → 862.15 ms. The
+historical native device span is 803.78 ms with its own trace receipt.
+The largest directly paired remaining Q8 projection differences are
+QSA N13952 at 34.8 versus 22.0 ms and QSA N2560 at 16.7 versus 10.4 ms.
+Use those geometries for the next narrow investigation. The 16 stage
+hashes and all four raw profiles verify independently. Trace plan
+`a11c1943f8d666a501d1ece7cc9c092306eec82d6fdc13779ea03bba6937e402`.
+See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-hc-f16-subset-trace2k-20261210-r1/`
+and its `first-logits-attribution.json`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later

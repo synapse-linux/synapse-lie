@@ -238,6 +238,21 @@
       "candidate_commit": "1c971bb322ad121194ecb66075ba7ab8597afc45",
       "plan": "d1c32007a48362520d4ec94914039a81daf56631adb380c95c0a10e84fa7e574",
       "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · original F16 exact-subset HC-down",
+      "tg_tokens": 32,
+      "control": [
+        2210.55,
+        28.729
+      ],
+      "candidate": [
+        2243.43,
+        28.752
+      ],
+      "candidate_commit": "c29c9b52c73c0c0ff94798a6e5af8691749f0b56",
+      "plan": "8fa8e2b9a475a16bf9f815e3162ab8e201153f11c1b1dcef476afd619506d0d1",
+      "aggregation": "median of paired rates"
     }
   ]
 }
