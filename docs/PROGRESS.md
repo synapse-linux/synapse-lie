@@ -71,7 +71,11 @@ The prepared original Q8 GDN output projection then measures 2164.78 →
 arm. The separate trace verifies the added 36 GEMMs. The original
 F16 HC-down exact-subset candidate passes the synthetic split and
 graph oracles, and measures 2210.55 → 2243.43 on the same original Q2
-prompt with exact native IDs. SP12 and SP16–SP18 remain open.
+prompt with exact native IDs. The opt-in Q8 QSA candidate restores
+the historical N13952/K2560 projection at 36.143 → 22.037 ms with
+exact BF16 outputs. Its unprofiled original-Q2 ABBA measures 2265.76 →
+2272.71 PP with exact native IDs. Both paired gains fall below the
+frozen 1% gate. SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 

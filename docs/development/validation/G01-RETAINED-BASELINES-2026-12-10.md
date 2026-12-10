@@ -1062,10 +1062,37 @@ storage. Only the exact BF16 prefill, aligned loan and supported device
 are eligible. The raw route covers guarded calls, tail shapes and
 unavailable compatible planes. The change retains the FP32 K-order,
 independent BF16 rounding and original Q8 weights. The two C17 host
-contracts pass three times each normally and with ASan/UBSan. Pending
-device validation compares each of 28,573,696 BF16 results against the
-same-build raw route before any model throughput claim.
-See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-qsa-host-20261210-r1/`.
+contracts pass three times each normally and with ASan/UBSan. After the
+GPU-masked CUDA build, the synthetic device oracle matches all
+28,573,696 BF16 outputs against the same-build raw route. Output sentinels
+remain intact. Both external release checks pass.
+
+The original Q2 C1 fixed2048 ABBA compares `c29c9b52c` and `ff94a388e`
+with the same PP2048, chunk2048, TG32 and cache-off setup. PP is
+2265.76 → 2272.71, with paired changes +0.44% and +0.17% against the
+frozen 1% gate. TG is 28.766 → 28.604. All four 32-token outputs match
+the original native reference. All 20 stage hashes and the independent
+release check pass. Keep the kernel opt-in pending useful system benefit.
+Model plan `f0c9f2f00675e7505aa86dab22b7d93be208451ea5705c915d5f7595f6cc20a5`.
+See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-qsa-{host,build,fixture,model2k}-20261210-r1/`.
+
+The separate TG1 trace confirms the twelve selected QSA launches at
+36.143 → 22.037 ms, matching the historical kernel's 22.048 ms.
+The input-lookup-to-first-logits device span moves 869.529 → 847.492 ms.
+The unprofiled TG32 medians correspond to 903.892 → 901.127 ms.
+The two protocols have different instrumentation and output lengths.
+The individual operator recovery is verified. The repeated model gain
+does not clear its frozen acceptance gate. Trace plan
+`f60c0b3758858b80aca61736dfcb83adba85fe2b1981105ebc0c263a9938d56a`.
+The trace reviewer, 16 stage hashes, four raw profiles and external
+release verify. See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-qsa-trace2k-20261210-r1/`.
+
+The next separate cost is GDN projection packing. It takes 19.843 ms
+across 36 calls in the candidate trace. The native trace has no calls
+to that kernel in the same interval. A source comparison with
+`7382bac210` shows its typed-plane consumer bypasses the staging call.
+Verify that layout and owner contract before considering a new test.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
