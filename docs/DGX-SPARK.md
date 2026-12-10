@@ -704,9 +704,11 @@ Its fixed-operand CUDA fixture matches the staged control, preserves the
 historical cuBLAS kernel selection, and verifies graph replay and the sticky
 guard. The C17 runtime now binds it in an opt-in build. Original Q2 at fixed
 2048 verifies resident and transient execution with identical output IDs and
-successful replacement after pressure. Throughput acceptance remains open.
+successful replacement after pressure. The same-source four-pair comparison
+gains 0.85% median PP with stable TG. A single −0.05% PP pair falls outside
+the frozen repeat criterion. The joined candidate remains opt-in.
 [Component qualification](PROGRESS.md#december-10--qualify-direct-cuda-loans-for-the-joined-spark-q8-pair).
-[Runtime and memory boundary](PROGRESS.md#december-11--bind-the-joined-spark-q8-pair-to-the-c17-runtime).
+[Runtime, memory boundary and paired rates](PROGRESS.md#december-11--bind-the-joined-spark-q8-pair-to-the-c17-runtime).
 
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the

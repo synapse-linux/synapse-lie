@@ -31,6 +31,31 @@ Boundary plan `104668d7f70c99b8220128a056deaa7f86f6b9670f8251c1c6213e26739f5a59`
 Evidence `evidence/g01-spark-q8-shared-pair-integrated-build-20261210-r1/` and
 `evidence/g01-spark-q8-shared-pair-boundary-20261211-r1/`.
 
+The unprofiled public-bench replay runs four original-Q2 fixed2048 pairs in
+ABBA then BAAB order. Prefill median is 2,377.95 → 2,398.07 tok/s (+0.85%).
+The OFF range is 2,368.96–2,393.04 and ON is 2,377.14–2,418.34. Decode
+median is 28.999 → 29.012 tok/s (+0.04%). Paired PP changes are +0.35%,
++0.80%, −0.05% and +2.01%. The snapshot preserves all eight 32-token
+streams. Decode meets the 1% pair bound. One PP pair misses the predeclared
+requirement for a positive change in each pairing, so the candidate remains
+opt-in. Offline replay verifies 36 stage hashes and 41 collected hashes,
+and the independent release verifies retirement.
+
+Timing plan `80d54d33eaee2e6380b68bb5b040ab3b727f56e44464df2d776a9e98898eb093`.
+Evidence `evidence/g01-spark-q8-shared-pair-abba-20261211-r1/`.
+
+The separate public CUDA trace and local SQLite replay match all 32 IDs
+and verify nine strong hashes. They count 48 joined GEMMs and 48 SwiGLU
+kernels in prefill, with all 48 weight preparations before first embedding
+and no pair-sized device copies in prefill. The joined operation takes
+11.500 ms versus 17.368 ms in the previous separate-path trace. Shared down
+still uses 48 separate original-Q8 projections at 11.008 ms. The two device
+traces identify the next independent kernel candidate. Unprofiled rates
+remain the throughput reference.
+
+Trace plan `9f6394d51e6b0d1b9778e9e4effa79fc6a72c845c89bbad8c015369f34d06157`.
+Evidence `evidence/g01-spark-q8-shared-pair-runtime-trace-20261211-r1/`.
+
 ## December 10 — Qualify direct CUDA loans for the joined Spark Q8 pair
 
 `8784858ae` adapts `7382bac210:kernels/cuda/q8_shared_pair.cu` at
