@@ -73,6 +73,15 @@ lie_status lie_cuda_window_shift_prepare(lie_cuda_window_shift_launch *,lie_erro
  * No allocation, implicit stream, worker, state rollback or CPU fallback. */
 lie_status lie_cuda_window_shift_enqueue(const lie_cuda_window_shift_args *,lie_error *);
 lie_status lie_cuda_window_shift_guard_enqueue(const lie_cuda_window_shift_args *,lie_cuda_span,lie_error *);
+/* The sealed DEVICE destination table and matching HOST window spans use
+ * the same layer-major order. Every destination is disjoint from all input
+ * windows and the other destinations. Both banks remain borrowed until
+ * completion. */
+lie_status lie_cuda_window_shift_paired_validate(const lie_cuda_window_shift_args *,
+    lie_cuda_span destination_table,lie_cuda_span destination_loans,
+    lie_cuda_window_shift_sizes *,lie_error *);
+lie_status lie_cuda_window_shift_paired_enqueue(const lie_cuda_window_shift_args *,
+    lie_cuda_span destination_table,lie_cuda_span destination_loans,lie_error *);
 #ifdef __cplusplus
 }
 #endif

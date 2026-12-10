@@ -21,7 +21,7 @@ lie_status lie_cuda_gdn_cycle_layout_plan(const lie_pending_rows_options *o,uint
     lie_cuda_gdn_cycle_layout p={0};uint64_t rows=o->max_rows,layers=o->layers,n=o->max_streams,used=0;
     p.key_bytes=rows*nk*128u*4u;p.value_bytes=rows*nv*128u*2u;p.gate_bytes=rows*nv*4u;
     p.projection_bytes=rows*((2u*nk+2u*nv)*128u+2u*nv)*2u;
-    p.i32_bytes=(8u*rows+2u*n+1u+n*rows)*4u;p.i64_bytes=2u*layers*n*8u;
+    p.i32_bytes=(8u*rows+2u*n+1u+n*rows)*4u;p.i64_bytes=4u*layers*n*8u;
     p.q=take(&used,p.key_bytes);p.k=take(&used,2u*layers*p.key_bytes);
     p.v=take(&used,2u*layers*p.value_bytes);p.g=take(&used,2u*layers*p.gate_bytes);
     p.beta=take(&used,2u*layers*p.gate_bytes);p.projection=take(&used,layers*p.projection_bytes);

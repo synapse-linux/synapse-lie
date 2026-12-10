@@ -24,7 +24,8 @@ static lie_status validate(const lie_cuda_gdn_round_args *a,unsigned before_y,li
         f->convention != t->convention || f->convention != b->convention ||
         f->rows != t->nodes || f->rows != b->rows || f->streams != t->streams ||
         f->nk != t->hk || f->nk != b->nk || f->nv != t->hv || f->nv != b->nv ||
-        t->dv != 128u || t->key_type != LIE_GDN_TREE_F32 || t->table_mode != 1u || t->save_final ||
+        t->dv != 128u || t->key_type != LIE_GDN_TREE_F32 || t->table_mode != 1u ||
+        (t->save_final && (t->pending_nodes || t->nodes!=t->streams)) ||
         f->stream != t->stream || f->stream != b->stream ||
         f->launch.device != t->launch.device || f->launch.device != b->launch.device ||
         f->buffers[LIE_GDN_IO_P].data != b->buffers[LIE_GDN_IO_P].data ||
@@ -42,7 +43,8 @@ static lie_status validate(const lie_cuda_gdn_round_args *a,unsigned before_y,li
             if (!(before_y && j==LIE_GDN_TREE_Y) && overlaps(p, n, t->buffers[j], ts.bytes[j]))
                 return bad(e, "Original GDN front overwrites a later tree loan");
         for (unsigned j = 0; j < t->streams; ++j)
-            if (overlaps(p, n, rs[j], ts.state_bytes))
+            if (overlaps(p, n, rs[j], ts.state_bytes) ||
+                (t->save_final && overlaps(p, n, ((const lie_cuda_span *)t->final_loans.data)[j], ts.state_bytes)))
                 return bad(e, "Original GDN front overwrites committed state");
         if (overlaps(p, n, t->state_loans, tm) ||
             overlaps(p, n, b->buffers[LIE_GDN_IO_NORM_W], bs.bytes[LIE_GDN_IO_NORM_W]))
@@ -69,22 +71,24 @@ static lie_status validate(const lie_cuda_gdn_round_args *a,unsigned before_y,li
         if (overlaps(p, n, f->conv_loans, fm) || overlaps(p, n, t->state_loans, tm))
             return bad(e, "Original GDN back overwrites HOST state loans");
         for (unsigned j = 0; j < f->streams; ++j)
-            if (overlaps(p, n, cs[j], fs.conv_bytes) || overlaps(p, n, rs[j], ts.state_bytes))
+            if (overlaps(p, n, cs[j], fs.conv_bytes) || overlaps(p, n, rs[j], ts.state_bytes) ||
+                (t->save_final && overlaps(p, n, ((const lie_cuda_span *)t->final_loans.data)[j], ts.state_bytes)))
                 return bad(e, "Original GDN back overwrites retained state");
     }
-    /* A pending tree fold mutates old committed states before back. These
-     * addresses must not overlap the front's readonly weights/conv history or
-     * the back's normalization weights. Tree's own validator checks its loans. */
-    if (t->pending_nodes) for (unsigned i = 0; i < t->streams; ++i) {
+    /* A lazy fold writes the current bank. A paired round instead writes a
+     * disjoint final bank. Check cross-stage loans in either case. */
+    if (t->pending_nodes || t->save_final) for (unsigned i = 0; i < t->streams; ++i) {
+        const lie_cuda_span written=t->save_final?((const lie_cuda_span *)t->final_loans.data)[i]:rs[i];
         for (unsigned j = 0; j < LIE_GDN_IO_BUFFER_COUNT; ++j)
-            if (overlaps(rs[i], ts.state_bytes, f->buffers[j], fs.bytes[j]))
-                return bad(e, "Original GDN pending fold overwrites a front loan");
-        if (overlaps(rs[i], ts.state_bytes, f->conv_loans, fm) ||
-            overlaps(rs[i], ts.state_bytes, b->buffers[LIE_GDN_IO_NORM_W], bs.bytes[LIE_GDN_IO_NORM_W]))
-            return bad(e, "Original GDN pending fold overwrites a HOST or weight loan");
+            if (overlaps(written, ts.state_bytes, f->buffers[j], fs.bytes[j]))
+                return bad(e, "Original GDN state write overlaps a front loan");
+        if (overlaps(written, ts.state_bytes, f->conv_loans, fm) ||
+            overlaps(written, ts.state_bytes, b->buffers[LIE_GDN_IO_NORM_W], bs.bytes[LIE_GDN_IO_NORM_W]))
+            return bad(e, "Original GDN state write overlaps a HOST or weight loan");
         for (unsigned j = 0; j < f->streams; ++j)
-            if (overlaps(rs[i], ts.state_bytes, cs[j], fs.conv_bytes))
-                return bad(e, "Original GDN pending fold overwrites convolution state");
+            if (overlaps(written, ts.state_bytes, cs[j], fs.conv_bytes) ||
+                (t->save_final && overlaps(written, ts.state_bytes, rs[j], ts.state_bytes)))
+                return bad(e, "Original GDN state write overlaps an input bank");
     }
     return LIE_OK;
 }

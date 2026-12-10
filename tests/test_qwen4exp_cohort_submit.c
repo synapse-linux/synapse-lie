@@ -26,6 +26,7 @@ static lie_status accept_begin_status=LIE_OK,accept_convolution_status=LIE_OK,
     state_resolve_status[2]={LIE_OK,LIE_OK};
 static uint32_t cycle_done,state_done[2],cycle_poll_calls,state_poll_calls;
 static uint32_t accept_poll_done,accept_poll_calls,resolve_async;
+static uint32_t paired_cycle,discarded_states;
 static uint32_t enqueue_calls,cycle_seal_calls,abort_calls,state_seal_calls;
 static uint32_t cancel_seals,completed_seals;
 static uint32_t accept_begin_calls,accept_convolution_calls,accept_seal_calls,
@@ -80,6 +81,10 @@ lie_status lie_cuda_gdn_cycle_accept_poll(lie_cuda_gdn_cycle *owner,
     (void)e;assert(owner==&cycle&&ticket.owner==pending_ticket.owner&&done);
     ++accept_poll_calls;*done=accept_poll_done;return accept_poll_status;
 }
+int lie_cuda_gdn_cycle_paired(const lie_cuda_gdn_cycle *owner) {
+    assert(owner==&cycle);
+    return paired_cycle!=0u;
+}
 lie_status lie_cuda_qwen_state_snapshot(lie_cuda_qwen_state *state,
     lie_cuda_qwen_state_status *out,lie_error *e) {
     (void)e;if(!state||!out)return LIE_INVALID;*out=state->status;return LIE_OK;
@@ -115,10 +120,12 @@ lie_status lie_cuda_qwen_state_seal(lie_cuda_qwen_state *state,
 }
 lie_status lie_cuda_qwen_state_resolve(lie_cuda_qwen_state *state,
     lie_cuda_qwen_state_ticket ticket,uint32_t accept,lie_error *e) {
-    (void)e;assert(state&&ticket.owner==state&&accept==1u);
+    (void)e;assert(state&&ticket.owner==state&&accept<=1u);
     uint32_t slot=state==&state_storage[0]?0u:1u;
     ++state_resolve_calls;sequence[sequence_count++]=3u+slot;
     if(state_resolve_status[slot]!=LIE_OK)return state_resolve_status[slot];
+    if(accept)state->status.current^=1u;
+    else ++discarded_states;
     state->status.phase=resolve_async?LIE_QWEN_STATE_COMMITTING:LIE_QWEN_STATE_IDLE;
     if(!resolve_async)state->status.rows=0u;
     return LIE_OK;
@@ -147,6 +154,7 @@ static void reset(void) {
     cycle_poll_status=state_poll_status[0]=state_poll_status[1]=LIE_OK;
     accept_begin_status=accept_convolution_status=accept_seal_status=LIE_OK;
     accept_poll_status=LIE_OK;accept_poll_done=accept_poll_calls=resolve_async=0u;
+    paired_cycle=discarded_states=0u;
     state_resolve_status[0]=state_resolve_status[1]=LIE_OK;
     cycle_done=state_done[0]=state_done[1]=cycle_poll_calls=state_poll_calls=0u;
     enqueue_calls=cycle_seal_calls=abort_calls=state_seal_calls=0u;
@@ -280,5 +288,21 @@ int main(void) {
     assert(lie_cuda_qwen4exp_compute_accept_cohort(&cycle,pending_ticket,states,
         tickets,2u,kept,compute.completion_status,NULL)==LIE_BACKEND_FAILED);
     assert(state_resolve_calls==2u&&accept_seal_calls==1u&&abort_calls==1u);
+    for(unsigned failed=0;failed<2u;++failed) {
+        reset();paired_cycle=1u;
+        state_storage[0].status.phase=state_storage[1].status.phase=LIE_QWEN_STATE_READY;
+        assert(lie_cuda_qwen4exp_compute_accept_cohort(&cycle,pending_ticket,states,
+            tickets,2u,partial,compute.completion_status,NULL)==LIE_OK);
+        assert(accept_seal_calls==1u&&!state_resolve_calls);
+        assert(lie_cuda_qwen4exp_compute_poll_accept_cohort(&cycle,pending_ticket,
+            states,tickets,2u,&accept_ready,NULL)==LIE_OK&&!accept_ready&&!state_resolve_calls);
+        assert(state_storage[0].status.current==0u&&state_storage[1].status.current==1u);
+        accept_poll_done=1u;
+        accept_poll_status=failed?LIE_BACKEND_FAILED:LIE_OK;
+        assert(lie_cuda_qwen4exp_compute_poll_accept_cohort(&cycle,pending_ticket,
+            states,tickets,2u,&accept_ready,NULL)==accept_poll_status&&accept_ready);
+        assert(state_resolve_calls==2u&&discarded_states==2u*failed);
+        assert(state_storage[0].status.current==1u-failed&&state_storage[1].status.current==failed);
+    }
     return 0;
 }

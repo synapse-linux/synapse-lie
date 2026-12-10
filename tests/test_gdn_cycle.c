@@ -285,6 +285,60 @@ static void destroy(fixture *f) {
     assert(lie_pending_rows_close(&f->core,NULL)==LIE_OK && !f->core);free(f->arena.data);
     for(unsigned i=0;i<LIE_GDN_CYCLE_FIELD_COUNT;++i)free(f->fields.buffers[i].data);
 }
+static void paired_rounds(void) {
+    fixture f;
+    create(&f,24u);
+    for(unsigned round=0;round<2u;++round) {
+        const unsigned selected[]={round,round+1u};
+        const lie_pending_rows_input input[]={{f.states[selected[0]].id,1u},
+                                             {f.states[selected[1]].id,1u}};
+        const lie_cuda_gdn_pending_state state[]={f.states[selected[0]],f.states[selected[1]]};
+        lie_cuda_span convolution[4],recurrent[4];
+        for(unsigned layer=0;layer<2u;++layer) {
+            for(unsigned slot=0;slot<2u;++slot) {
+                unsigned index=layer*2u+slot,stream=selected[slot];
+                unsigned alternative=round&&slot==0u?0u:1u;
+                convolution[index]=memory(1u+alternative*2u,stream*2u+layer,f.conv[stream][layer].bytes);
+                recurrent[index]=memory(2u+alternative*2u,stream*2u+layer,f.state[stream][layer].bytes);
+            }
+        }
+        const lie_cuda_span conv_span=host(convolution,sizeof(convolution));
+        const lie_cuda_span recurrent_span=host(recurrent,sizeof(recurrent));
+        assert(lie_pending_rows_begin(f.core,input,2u,&f.ticket,NULL)==LIE_OK);
+        const lie_cuda_span saved=recurrent[0];
+        recurrent[0]=f.state[selected[0]][0];
+        assert(lie_cuda_gdn_cycle_begin_paired(f.cycle,f.ticket,host(state,sizeof(state)),
+            conv_span,recurrent_span,NULL)==LIE_INVALID);
+        recurrent[0]=saved;
+        assert(lie_cuda_gdn_cycle_begin_paired(f.cycle,f.ticket,host(state,sizeof(state)),
+            conv_span,recurrent_span,NULL)==LIE_OK);
+        lie_cuda_gdn_round_args args;
+        lie_cuda_gdn_cycle_weights w=weights(24u);
+        assert(lie_cuda_gdn_cycle_layer(f.cycle,f.ticket,0u,&w,&args,NULL)==LIE_OK);
+        assert(args.tree.save_final&&!args.tree.pending_nodes&&args.tree.final_loans.data==recurrent);
+        forward(&f,24u,(lie_cuda_span){0});
+        finish(&f,LIE_PENDING_EXECUTED);
+        const int32_t partial[]={1,0},complete[]={1,1};
+        lie_cuda_gdn_cycle_commit commit;
+        assert(lie_cuda_gdn_cycle_accept_begin(f.cycle,f.ticket,partial,2u,&commit,NULL)==LIE_INVALID);
+        assert(lie_cuda_gdn_cycle_accept_begin(f.cycle,f.ticket,complete,2u,&commit,NULL)==LIE_OK);
+        assert(lie_cuda_gdn_cycle_accept_convolution(f.cycle,f.ticket,NULL)==LIE_OK);
+        assert(lie_cuda_gdn_cycle_accept_seal(f.cycle,f.ticket,host(&f.final,4u),NULL)==LIE_OK);
+        uint32_t done=0;
+        not_ready=1;
+        assert(lie_cuda_gdn_cycle_accept_poll(f.cycle,f.ticket,&done,NULL)==LIE_OK&&!done);
+        assert(status(&f).phase==LIE_PENDING_COMMITTING);
+        assert(lie_cuda_gdn_cycle_accept_poll(f.cycle,f.ticket,&done,NULL)==LIE_OK&&done);
+        assert(status(&f).pending_streams==0u&&status(&f).accepted_rounds==round+1u);
+        for(unsigned layer=0;layer<2u;++layer) {
+            for(unsigned slot=0;slot<2u;++slot) {
+                f.conv[selected[slot]][layer]=convolution[layer*2u+slot];
+                f.state[selected[slot]][layer]=recurrent[layer*2u+slot];
+            }
+        }
+    }
+    destroy(&f);
+}
 static void *foreign(void *arg) {
     fixture *f=arg;lie_cuda_gdn_cycle_weights w=weights(24);lie_cuda_gdn_round_args a;
     unsigned before=cuda_calls;
@@ -319,6 +373,7 @@ int main(int argc,char **argv) {
     assert(argc==1 || (argc==2 && (!strcmp(argv[1],"--fields") || !strcmp(argv[1],"--factory"))));
     separate_fields=argc==2;transient_y=argc==2 && !strcmp(argv[1],"--factory");
     plan_refusals();
+    if(!separate_fields)paired_rounds();
     for(unsigned nv=24;nv<=48;nv+=24) {
         fixture f;create(&f,nv);bind_refusals(&f);
         fields_layer_refusals(&f,nv);

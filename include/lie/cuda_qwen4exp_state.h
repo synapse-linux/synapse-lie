@@ -55,6 +55,14 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_begin(
     const uint64_t *,const uint32_t *,uint32_t,
     lie_cuda_qwen4exp_gdn_cohort_state *,uint32_t,
     lie_pending_rows_ticket *,lie_error *);
+/* One token per stream. Read the current State banks and write the other
+ * banks. Both caller-owned destination arrays use [layer][stream] order
+ * and remain live through the acceptance event. */
+lie_status lie_cuda_qwen4exp_gdn_cohort_begin_paired(
+    lie_pending_rows *,lie_cuda_gdn_cycle *,const lie_qwen4exp_gguf *,
+    lie_cuda_qwen_state *const *,const lie_cuda_qwen_state_ticket *,
+    const uint64_t *,uint32_t,lie_cuda_span destination_convolution,
+    lie_cuda_span destination_recurrent,lie_pending_rows_ticket *,lie_error *);
 /* Attach one shared retained GDN cycle/ticket to every recurrent layer in the
  * validated 48-layer graph. The per-layer cycle ordinals and original typed
  * weights are staged first; no layer descriptor or output binding changes on

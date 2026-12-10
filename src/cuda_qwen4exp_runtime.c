@@ -37,17 +37,14 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen_state *state;
     lie_cuda_qwen_state **states;
     uint32_t state_count,state_slots,active_slot;
-    /* GDN's convolution/recurrent ping-pong owner advances independently of
-     * the State KV/PLE current-bank selector. Keep one selector per recurrent
-     * layer and request slot for the joined-cycle adapter. */
-    uint32_t cohort_gdn_banks[16][LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS];
     lie_pending_rows *cohort_gdn_core;
     lie_cuda_gdn_cycle *cohort_gdn_cycle;
     lie_cuda_span cohort_gdn_arena;
     lie_cuda_qwen4exp_qsa_cohort_resources qsa_resources;
     lie_cuda_attn_multi_binding qsa_bindings[12];
     lie_cuda_attn_multi_storage_binding qsa_storage[12];
-    lie_cuda_qwen4exp_gdn_cohort_state cohort_gdn_states[16];
+    lie_cuda_span cohort_gdn_convolution[16u*LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS];
+    lie_cuda_span cohort_gdn_recurrent[16u*LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS];
     lie_cuda_qwen4exp_gdn_multi_binding cohort_gdn_bindings[36];
     lie_cuda_qwen4exp_ple_cohort_segment cohort_ple_segments[16];
     lie_cuda_qwen4exp_ple_cohort_args cohort_ple;
@@ -55,13 +52,11 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen_state *cohort_states[16];
     lie_cuda_qwen_state_ticket cohort_tickets[16];
     uint64_t cohort_stream_ids[16];
-    uint32_t cohort_selected_banks[16][LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS];
     uint32_t cohort_slots[16],cohort_count;
     uint32_t cohort_begun_count;
     int32_t cohort_kept[16];
     lie_pending_rows_ticket cohort_pending;
     lie_io_result cohort_io_result;
-    uint32_t cohort_accept_started;
     lie_row_tables_segment qsa_segments[16];
     lie_row_pointer_loan qsa_loans[16u*12u*6u];
     lie_cuda_span qsa_positions[16];
@@ -1228,8 +1223,6 @@ lie_status lie_cuda_qwen4exp_runtime_begin_decode_cohort(
         r->cohort_slots[i]=slot;r->cohort_states[i]=r->states[slot];
         r->state=r->cohort_states[i];r->active_slot=slot;
         r->cohort_stream_ids[i]=(uint64_t)slot+1u;
-        memcpy(r->cohort_selected_banks[i],r->cohort_gdn_banks[slot],
-            sizeof(r->cohort_selected_banks[i]));
         r->cohort_kept[i]=1;
         r->cohort_ple_segments[i]=(lie_cuda_qwen4exp_ple_cohort_segment){
             .row_offset=i,.rows=1u,.keep=1u,.status=r->cohort_statuses[slot]};
@@ -1242,10 +1235,12 @@ lie_status lie_cuda_qwen4exp_runtime_begin_decode_cohort(
         r->cohort_tickets,count,r->layers,LIE_QWEN4EXP_Q2_LAYERS,
         &r->qsa_resources,e);
     if(s==LIE_OK)s=cohort_workspace_bind(r,e);
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_gdn_cohort_begin(r->cohort_gdn_core,
+    const uint64_t gdn_loan_bytes=(uint64_t)count*config->recurrent_layers*sizeof(lie_cuda_span);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_gdn_cohort_begin_paired(r->cohort_gdn_core,
         r->cohort_gdn_cycle,r->model,r->cohort_states,r->cohort_tickets,
-        r->cohort_stream_ids,&r->cohort_selected_banks[0][0],count,
-        r->cohort_gdn_states,16u,&r->cohort_pending,e);
+        r->cohort_stream_ids,count,
+        (lie_cuda_span){r->cohort_gdn_convolution,gdn_loan_bytes},
+        (lie_cuda_span){r->cohort_gdn_recurrent,gdn_loan_bytes},&r->cohort_pending,e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_gdn_cohort_bind_layers(r->model,
         r->cohort_gdn_cycle,r->cohort_pending,r->layers,
         LIE_QWEN4EXP_Q2_LAYERS,r->cohort_gdn_bindings,36u,e);
@@ -1310,7 +1305,6 @@ lie_status lie_cuda_qwen4exp_runtime_slot_recycle(
         return fail(e,LIE_INVALID,"Qwen4Exp request State recycling requires an idle valid slot");
     s=graph_cache_clear(r,e);if(s!=LIE_OK)return s;
     s=lie_cuda_qwen_state_recycle(r->states[slot],e);if(s!=LIE_OK)return s;
-    memset(r->cohort_gdn_banks[slot],0,sizeof(r->cohort_gdn_banks[slot]));
     return LIE_OK;
 }
 
@@ -1402,7 +1396,6 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
             lie_error original={0};if(e)original=*e;
             return cohort_start_rollback(r,s,&original,e);
         }
-        r->cohort_accept_started=1u;
         r->phase=LIE_QWEN4EXP_RUNTIME_COHORT_ACCEPT;
     }
     if(r->phase==LIE_QWEN4EXP_RUNTIME_COHORT_ACCEPT) {
@@ -1411,9 +1404,13 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
             r->cohort_pending,r->cohort_states,r->cohort_tickets,
             r->cohort_count,&done,e);
         if(!done) {
-            if(s!=LIE_OK){r->pending_error=s;if(e)r->pending_diagnostic=*e;}
+            if(s!=LIE_OK) {
+                lie_error original={0};if(e)original=*e;
+                return cohort_start_rollback(r,s,&original,e);
+            }
             return LIE_OK;
         }
+        r->cohort_pending=(lie_pending_rows_ticket){0};
         if(s!=LIE_OK||r->pending_error!=LIE_OK) {
             r->last_error=s!=LIE_OK?s:r->pending_error;
             if(r->cohort_stage.gather.io.owner) {
@@ -1430,9 +1427,6 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
         s=lie_qwen4exp_ple_table_gather_release(r->io,
             r->cohort_stage.gather,e);if(s!=LIE_OK)return s;
         memset(&r->cohort_stage,0,sizeof(r->cohort_stage));
-        for(uint32_t i=0;i<r->cohort_count;++i)
-            for(uint32_t layer=0;layer<LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS;++layer)
-                r->cohort_gdn_banks[r->cohort_slots[i]][layer]^=1u;
         r->committed=1u;r->compute_done=1u;
         r->phase=LIE_QWEN4EXP_RUNTIME_READY;*ready=1u;return LIE_OK;
     }
@@ -1516,9 +1510,6 @@ lie_status lie_cuda_qwen4exp_runtime_advance(lie_cuda_qwen4exp_runtime *r,
         if(s!=LIE_OK&&!done)return s;
         if(!done)return LIE_OK;
         r->compute_done=1;r->committed=committed;
-        if(committed)for(uint32_t layer=0;
-            layer<LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS;++layer)
-            r->cohort_gdn_banks[r->active_slot][layer]^=1u;
         lie_status cleanup=release_ple(r,e);if(cleanup!=LIE_OK)return cleanup;
         if(s!=LIE_OK&&r->pending_error==LIE_OK) {
             r->pending_error=s;

@@ -113,6 +113,23 @@ lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *p,
     assert(v[1].recurrent.bytes==RECURRENT*sizeof(lie_cuda_span));
     return mock_gdn_begin_status;
 }
+lie_status lie_cuda_gdn_cycle_begin_paired(lie_cuda_gdn_cycle *p,
+    lie_pending_rows_ticket ticket,lie_cuda_span states,lie_cuda_span convolution,
+    lie_cuda_span recurrent,lie_error *e) {
+    assert(convolution.bytes==2u*RECURRENT*sizeof(lie_cuda_span));
+    assert(recurrent.bytes==convolution.bytes);
+    const lie_cuda_gdn_pending_state *input=states.data;
+    const lie_cuda_span *conv_out=convolution.data,*state_out=recurrent.data;
+    for(uint32_t slot=0;slot<2u;++slot) {
+        const lie_cuda_span *conv_in=input[slot].convolution.data;
+        const lie_cuda_span *state_in=input[slot].recurrent.data;
+        for(uint32_t layer=0;layer<RECURRENT;++layer) {
+            assert(conv_out[layer*2u+slot].data!=conv_in[layer].data);
+            assert(state_out[layer*2u+slot].data!=state_in[layer].data);
+        }
+    }
+    return lie_cuda_gdn_cycle_begin(p,ticket,states,e);
+}
 lie_status lie_cuda_gdn_cycle_abort(lie_cuda_gdn_cycle *p,
     lie_pending_rows_ticket ticket,lie_error *e) {
     (void)e;if(p!=&mock_gdn_cycle||ticket.owner!=mock_pending_ticket.owner||
@@ -271,6 +288,21 @@ static void test_gdn_cohort_states(const lie_qwen4exp_gguf *model) {
         tickets,ids,banks,2u,begun,2u,&pending_ticket,NULL)==LIE_BACKEND_FAILED);
     assert(mock_gdn_abort_calls==1u&&pending_ticket.generation==71u&&
         memcmp(before,begun,sizeof(begun))==0);
+
+    lie_cuda_span next_conv[2u*RECURRENT],next_recurrent[2u*RECURRENT];
+    lie_cuda_span conv_span={next_conv,sizeof(next_conv)};
+    lie_cuda_span recurrent_span={next_recurrent,sizeof(next_recurrent)};
+    state.status.rows=state.view.rows=1u;
+    state.status.current=state.view.current=1u;
+    mock_gdn_begin_status=LIE_OK;
+    assert(lie_cuda_qwen4exp_gdn_cohort_begin_paired(
+        (lie_pending_rows *)&mock_pending_core,&mock_gdn_cycle,model,states,
+        tickets,ids,2u,conv_span,recurrent_span,&pending_ticket,NULL)==LIE_OK);
+    assert(mock_pending_inputs[0].rows==1u&&mock_pending_inputs[1].rows==1u);
+    assert(next_conv[0].data==state_layers[0].convolution[0].data&&
+           next_conv[1].data==peer_layers[0].convolution[1].data);
+    assert(next_recurrent[2].data==state_layers[1].recurrent[0].data&&
+           next_recurrent[3].data==peer_layers[1].recurrent[1].data);
 }
 
 static void test_gdn_cohort_layer_bind(const lie_qwen4exp_gguf *model,

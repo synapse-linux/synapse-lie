@@ -112,6 +112,13 @@ lie_status lie_cuda_gdn_cycle_create_factories(lie_pending_rows *,uint32_t nk,ui
  * Tables, both scratch banks and selected state loans stay pinned until the
  * whole model/cycle and acceptance frontier has completed or drained. */
 lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,lie_cuda_span states,lie_error *);
+/* One-token decode per stream using caller-owned alternate banks. The two
+ * immutable HOST span arrays are layer-major [layers,streams]. The accepted
+ * recurrence and convolution are materialized in those banks and leave no
+ * scratch rows for a later cohort to replay. It requires the retained table
+ * arena and a frontier without pending replay. */
+lie_status lie_cuda_gdn_cycle_begin_paired(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,
+    lie_cuda_span states,lie_cuda_span destination_convolution,lie_cuda_span destination_recurrent,lie_error *);
 /* Borrow exact owned-buffer front/tree/back descriptor for the next layer.
  * Caller produces P with the actual GPU input projection before enqueue and
  * consumes OUT/XS before the next layer overwrites shared intermediates.
@@ -172,6 +179,8 @@ lie_status lie_cuda_gdn_cycle_accept_convolution(lie_cuda_gdn_cycle *,lie_pendin
  * Commit admission cannot be cancelled/discarded; uncertain failure poisons. */
 lie_status lie_cuda_gdn_cycle_accept_seal(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,lie_cuda_span,lie_error *);
 lie_status lie_cuda_gdn_cycle_accept_poll(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,uint32_t *done,lie_error *);
+/* Whether the current round publishes materialized alternate banks. */
+int lie_cuda_gdn_cycle_paired(const lie_cuda_gdn_cycle *);
 /* READY numerical round only; consumes completed preceding folds or preserves
  * suppressed preceding rows, according to the core outcome. No bank flip. */
 lie_status lie_cuda_gdn_cycle_discard(lie_cuda_gdn_cycle *,lie_pending_rows_ticket,lie_error *);

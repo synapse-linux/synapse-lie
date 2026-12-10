@@ -4322,6 +4322,10 @@ if(BUILD_TESTING)
   add_test(NAME qwen-collective-verification-cpu COMMAND test-qwen-collective --verify)
   add_test(NAME qwen-collective-original-sampling-cpu COMMAND test-qwen-collective --sampling)
   add_test(NAME qwen-collective-request-round-cpu COMMAND test-qwen-collective --requests)
+  foreach(gdn_host_target IN ITEMS test-gdn-cycle test-qwen4exp-gdn-cycle test-linear-cycle
+      test-qwen-gdn test-qwen-slots test-qwen-serial-resources test-qwen-collective)
+    target_sources(${gdn_host_target} PRIVATE tests/cuda_gdn_cycle_paired_stub.c)
+  endforeach()
   # Compile and exercise the actual whole serial owner; numerical endpoints
   # remain explicitly unselected/refusing in this private HOST fixture.
   get_target_property(LIE_SERIAL_HOST_SOURCES test-qwen-collective SOURCES)
@@ -4495,6 +4499,7 @@ if(BUILD_TESTING)
   target_link_options(test-qwen-graph-owner PRIVATE -Wl,--wrap=calloc -Wl,--wrap=lie_qwen_model_weights_config -Wl,--wrap=lie_qwen_model_weights_layer -Wl,--wrap=lie_cuda_qwen_graph_plan)
   add_test(NAME qwen-graph-owner-cpu COMMAND test-qwen-graph-owner)
   add_executable(test-cuda-state-owner tests/test_cuda_qwen_state.c tests/cuda_state_cycle_stubs.c src/cuda_qwen_state.c src/cuda_qwen_cycle.c src/cuda_gdn_cycle.c src/cuda_memory.c)
+  target_sources(test-cuda-state-owner PRIVATE tests/cuda_gdn_cycle_paired_stub.c)
   target_link_libraries(test-cuda-state-owner PRIVATE lie_cuda_memory_contract)
   target_compile_definitions(test-cuda-state-owner PRIVATE LIE_STATE_STUB=1)
   target_include_directories(test-cuda-state-owner PRIVATE tests/cuda_state_stub)
