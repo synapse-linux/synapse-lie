@@ -2097,13 +2097,56 @@ quality evidence use `2377ba06e` with the same option enabled explicitly.
 Quality plan `a801777f928460494b6a50af2e65fa5ca8d81529bfc70c408d9edf8b8deceb6f`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-hc-inject-natural-quality-20261210-r1/`.
 
+### Spark parallel HC write and normalization
+
+`41bb5d70b` adapts both retained CUDA schedules from `7382bac21` for
+full 2048-row prefill. The grouped path preserves the original 11-route
+FMA order and fused BF16 residual update. The single-branch path retains
+both BF16 rounding boundaries. Both keep the same ordered PSS reduction,
+all four streams and sticky-fault behavior. Three host contracts pass
+three times in normal and sanitizer modes. Both masked build variants
+independently release. The compiled kernels use 40 registers, 6,480
+static shared bytes and zero local bytes each. A disassembly of the
+SHA-verified candidate confirms FP32 FMAs and shuffle reductions with
+no local loads or stores in either qualified kernel.
+
+| Same-source Q2 C1 AR | OFF median (tok/s) | ON median (tok/s) | Change |
+| --- | ---: | ---: | ---: |
+| PP2048, chunk2048 | 2356.55 | 2375.68 | +0.81% |
+| TG32 | 28.470 | 28.495 | +0.09% |
+
+Both PP pairs improve (+0.62% and +1.00%). All 128 output IDs match.
+The GPU oracles verify complete residual, PSS and normalized outputs
+in 52 grouped and 40 single-branch cases, including naturally aligned
+gamma views that cannot use vector loads, in-place residuals and
+sticky-fault suppression. The separate device trace observes 46 grouped
+calls at 48.58 ms and 48 single-branch calls at 28.65 ms, both entirely
+in prefill. The earlier integrated trace on those physical tokens spent
+53.01 and 29.64 ms respectively. The last two trace values describe
+different instrumented processes. The table uses the unprofiled pairs.
+All 37 collected hashes and two empty release scans verify.
+
+Build plan `4e38e5102eb33a767f8fb5fed8faae44990ec122b6edd71e3d96ea5af96bb8dc`.
+Model plan `9de92570e1fa4fe9f13870544c14f32e2c0add989cb9d1f47b8a1688081b6192`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-hc-parallel-{build,model2048}-20261210-r1/`.
+
+The same ON binary matches all 1,513 retained native output IDs and
+all four finish conditions on the original fixed2048 natural-stop cases.
+The same two cases reach the output limit and the same memo rewrite
+remains incomplete. Independent release verifies 28 collected hashes.
+The release preset selects both measured prefill schedules at `f4b10a599`.
+The timing and quality runs use `41bb5d70b` with that option enabled explicitly.
+Quality plan `3cc3d86fa07b7eb6f69e73564d2c2f0f8c8aae7ec1c56dd5ef9f4225515d1d6b`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-hc-parallel-natural-quality-20261210-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
 gfx1150. Its model identity and evidence scope differ from the historical
-run. Five read-only Point SSH verifications on December 10 failed with
-`No route to host` (exit 255). The .155 route resolves via wlan0 and the neighbor entry is FAILED.
-Retry when connectivity is restored and keep the matched gate open.
+run. The latest read-only Point verification (`g01-point-readonly-connectivity-20261210-r7`)
+fails before authentication with `No route to host` (exit 255). The editing host's
+route resolves via wlan0 and the neighbor entry is FAILED. Retry when connectivity
+is restored and keep the matched gate open.
 
 ## Halo server scheduler qualification
 

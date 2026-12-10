@@ -69,6 +69,8 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · packed Q8 QSA candidate | 32 | 2,265.76 / 28.766 | 2,272.71 / 28.604 |
 | Spark Antirez Q2 AR · direct typed GDN prefill | 32 | 2,259.70 / 28.611 | 2,291.20 / 28.679 |
 | Spark Antirez Q2 AR · guarded Q8 QSA output candidate | 32 | 2,297.72 / 28.739 | 2,304.43 / 28.521 |
+| Spark Antirez Q2 AR · original F16 HC injection | 32 | 2,334.54 / 28.476 | 2,352.78 / 28.457 |
+| Spark Antirez Q2 AR · parallel HC write and normalization | 32 | 2,356.55 / 28.470 | 2,375.68 / 28.495 |
 
 The PLE correction restores all 32 historical native output IDs for this
 Spark prompt.
