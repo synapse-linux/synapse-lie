@@ -63,6 +63,16 @@ than the preceding candidate in one walk. A same-binary Q2 ABBA through
 32K isolates the first-chunk switch before combined promotion.
 [256K default verification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#rebuilt-full-allocation-mtp-default-through-256k).
 
+The integrated Halo build completes all four original-model C1 curves
+through 256K and matches all 512 release output sequences. Median PP across
+frontier comparisons changes by +5.27% Q2 AR, -0.61% Q2 MTP, -0.14% Q4 AR
+and +3.85% Q4 MTP. The Q4 MTP first frontier drops from a previous
+development sample at 1573.43 to 883.13 PP. The warmed ABBA repeat
+measures 1660.25 → 1656.52 PP at 2K with exact outputs and draft counts.
+That difference is under 0.27% in each pair. The cause of the earlier
+slow first samples remains open.
+[Integrated matrix and data](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k).
+
 On Spark the fixed PP2048 shared-core ABBA reproduces median PP 2400.42 →
 1121.46 and 10/32 matching IDs. The candidate has no CUDA host-dispatch
 event. Matched timing and ID checks replayed successfully offline, with
@@ -118,8 +128,12 @@ Mixed C2 requests diverge at the third token. The direct C2 peers agree at
 that frontier and choose a different token than serial C1. A layer witness
 reproduces all three accepted BF16 logit vectors. It matches the C1 and C2
 prefill and decode embedding, then finds 10,217 of 10,240 differing BF16
-values after decoder layer 0. The first changed operator is still under
-investigation. Both model commands and independent release pass.
+values after decoder layer 0. A substage capture matches the HC readout
+and finds 2,557 differing BF16 words at the GDN branch output. Holding the
+bank stable in a diagnostic reduces this to two words and recovers the
+same third output ID in both C2 peers. Both runs and independent release
+pass. Production still needs transactional state publication through
+changing cohort membership and serial continuation.
 [SP18 C1 and cohort evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification

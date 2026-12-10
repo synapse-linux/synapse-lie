@@ -105,7 +105,7 @@ def main():
     halo_rates = f'{halo["first_pp_control"]:,.2f} to {halo["first_pp_candidate"]:,.2f} tok/s'
     if halo_rates not in page.read_text():
         raise SystemExit("Halo same-binary first-chunk summary differs from source")
-    data = validation / "g01-halo-c1-walk256k-2026-12-10.json"
+    data = validation / "g01-halo-c1-integrated-walk256k-2026-12-10.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
         raise SystemExit("Matched 256K development data differs from source")
     walk = json.loads(data.read_bytes())
@@ -130,6 +130,14 @@ def main():
     table.feed(page.read_text())
     if markdown_rows != wanted or table.rows[1:] != wanted:
         raise SystemExit("Matched 256K tables differ from source")
+    repeat = walk["q4_mtp_paired_repeat"]
+    first = repeat["pair_summary"][0]
+    warmed = [f'{first["pp"][arm]:,.2f}' for arm in ("baseline", "integrated")]
+    if first["frontier"] != 2048 or not repeat["exact_output_and_speculation"]:
+        raise SystemExit("Paired Q4 MTP scope or output parity differs from source")
+    for version in (summary, page.read_text(), (base / "README.md").read_text()):
+        if not all(rate in version for rate in warmed):
+            raise SystemExit("Warmed Q4 MTP summary differs from source")
     if f'{page.name}#g01-c1-walk256k' not in bench_html:
         raise SystemExit("Benchmark manual is missing the 256K replay link")
     examples = bench_html.split('id="examples"', 1)[1].split("</section>", 1)[0]

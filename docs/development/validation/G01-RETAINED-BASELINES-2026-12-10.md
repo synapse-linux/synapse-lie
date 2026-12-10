@@ -395,6 +395,51 @@ release `36f306fa7da293ec3d914f186d9a5f9ee9a31f289657c2bbe92d383e204c289b`.
 
 ### Matched Halo C1 release walk through 256K
 
+The integrated candidate `fb3c37da5` replays the December 5 physical corpus
+on the original Q2 and Q4 weights. Each AR and MTP run covers 128 frontiers
+with chunk2048, TG128, YaRN2 and 262,273 allocated positions. Serving cache
+is disabled. PP and TG exclude temporary checkpoint capture and restore.
+Each restored frontier has zero replay.
+
+| Model and mode | PP at 2K | PP at 8K | PP at 64K | PP at 256K | TG at 256K | Median PP change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 AR | 1,391.54 → 1,565.11 | 1,214.80 → 1,338.50 | 1,086.80 → 1,257.55 | 1,035.80 → 1,115.30 | 29.79 → 29.77 | +5.27% |
+| Q2 MTP | 1,513.68 → 1,578.43 | 1,301.24 → 1,297.61 | 1,312.29 → 1,310.27 | 1,183.04 → 1,177.70 | 42.31 → 42.28 | -0.61% |
+| Q4 AR | 881.06 → 1,584.45 | 822.30 → 888.94 | 839.39 → 814.07 | 727.35 → 732.86 | 28.17 → 28.11 | -0.14% |
+| Q4 MTP | 456.01 → 883.13 | 773.76 → 804.07 | 737.77 → 825.07 | 725.07 → 708.01 | 38.21 → 38.22 | +3.85% |
+
+Rates are tokens/s, shown December 5 → integrated December 10 candidate.
+The median covers the relative PP change at every frontier. All 512
+output sequences agree with the release, and AR and MTP match within each
+model at every frontier. Each cell has one run per build. The integrated
+Q4 MTP result starts at 883.13 PP, below the 1,573.43 PP observed with the
+previous full-allocation MTP build. The ready-stage kernel plan matches
+that run. The two measurements leave build and startup effects unresolved.
+
+The four model commands, masked preflight and frozen review exit 0. The
+collector verifies all 38 strong-inventory hashes and two empty retirement
+scans. Plan `f122357ff51f4241b654edbf2b0f46bfd41cbc0364171d87e520f1d081f2064a`.
+See [all measured frontiers and identities](g01-halo-c1-integrated-walk256k-2026-12-10.json) and
+`worktrees/g01-halo-first-chunk/evidence/g01-halo-serving-final-c1-walk256k-20261210-r1/`.
+
+The full-allocation Q4 MTP ABBA repeat measures the prior `2f9f9bf90`
+and integrated `fb3c37da5` binaries on the same physical prefix. With one
+excluded first-frontier warmup per arm, the measured 2K PP is 1,660.25 →
+1,656.52 tok/s (paired changes -0.27% and -0.18%). Decode is 31.678 →
+31.676 tok/s. All outputs and draft/accept counts agree. The earlier 44%
+single-run PP drop fails to reproduce under the warmed protocol.
+
+The excluded prior-build warmup measures 722.91 PP. Its first measured
+walk slows to 744–794 PP at 4–8K. The reverse-order pair differs by
+0.03–0.24% across those depths. The observed intervals have zero scanned
+reclaim pages. Startup and later-frontier outliers remain recorded. Their
+cause remains open. All eight phase exits, 61 file hashes and two empty
+retirement scans pass. Plan
+`8d17e580aab4e9bc1157c266dcb509ff80571db219dbfa721e6108705fad3c61`.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-mtp-integrated-repeat8k-20261210-r1/`.
+
+### Earlier Halo C1 release walk through 256K
+
 The December 10 candidate `868fa36c6` replays the December 5 physical
 corpus for Q2/Q4 AR/MTP. Each mode completes 128 frontiers with chunk2048,
 TG128, YaRN2 and 262,273 allocated positions. Serving cache is disabled.
@@ -598,7 +643,8 @@ candidate. The source composition test and GPU-masked bench and server
 builds pass. The final C1 plan
 `f122357ff51f4241b654edbf2b0f46bfd41cbc0364171d87e520f1d081f2064a`
 uses the original physical tokens and archived metric protocol for all four
-Q2/Q4 AR/MTP cells. See
+Q2/Q4 AR/MTP cells. The [completed matrix](#matched-halo-c1-release-walk-through-256k)
+records all 512 exact output sequences. See
 `worktrees/g01-halo-first-chunk/evidence/g01-halo-serving-final-c1-walk256k-20261210-r1/`.
 
 The sealed short TG1 traces also bound the remaining Halo costs from
@@ -1475,6 +1521,45 @@ same formatter. Profile-report, decoder-schedule and recurrent-layer tests
 each pass five times in normal and ASan/UBSan builds. This correction affects
 post-trial telemetry. The layer-0 numerical investigation remains open.
 See `worktrees/g01-spark-serving/evidence/g01-spark-profile-report-20261210-r1/`.
+
+The layer-zero substage witness preserves the prior 50 activation
+boundaries and all three accepted BF16 logit vectors. Both CUDA model
+commands produce complete reports with the registered HC labels. The
+HC input to GDN is bit-identical across C1 and C2. The GDN branch output
+already differs at 2,557 of 2,560 BF16 words (relative L2 1.00375), and the
+two C2 branch outputs match exactly. Both commands, the review, 19 collected
+artifacts and independent release pass. Plan
+`58fe201577bb8cb80eb8e66bd37a17321f16cba0b07786228a35fcead89f9c53`.
+See `worktrees/g01-spark-serving/evidence/g01-spark-cohort-layer0-model2k-20261210-r1/`.
+
+The retained GDN cycle shifts convolution windows in place and keeps the
+accepted recurrence row for a later fold into the selected state. The
+runtime switches the GDN bank after acceptance even though this cycle
+never writes the alternate bank. Stabilizing the bank is a uniform-cohort
+diagnostic. Production also needs committed state for transitions between
+C1 and native cohorts, and for cohorts that change membership. The pending
+row owner currently refuses to omit a stream with retained replay rows.
+
+The diagnostic keeps the cohort bank unchanged after acceptance. Serial C1
+retains its complete activation and logit identities. Both C2 peers recover
+C1's third greedy ID, 248045. The layer-zero GDN discrepancy falls from
+2,557 to 2 BF16 words, with relative L2 falling from 1.00375 to 1.91e-6.
+The first HC writeback becomes bitwise equal. End-to-end BF16 logits still
+differ, with relative L2 0.05672 and maximum absolute difference 0.5. This
+confirms a stale-bank cause for the large recurrent error. The run exercises
+an unchanged two-peer cohort for three generated tokens. Both model commands,
+19 collected artifacts and the independent release checks pass. Plan
+`7b40ece5d8bc81939c8817542432e5493a2bd2c95a478a550ceeb74e8afb3373`.
+See `worktrees/g01-spark-serving/evidence/g01-spark-cohort-gdn-bank-model2k-20261210-r1/`.
+
+The production correction should bind the active state and its alternate
+destination for every admitted slot. Use the existing GDN tree final-state
+write and a grouped convolution shift into the alternate bank. Publish
+complete recurrent and convolution state only after the accepted GPU work
+retires, and clear the associated replay obligation once the state has been
+materialized. Preserve the existing generic lazy replay for its other
+callers. Test omission, re-entry, serial continuation, cancellation and
+guarded failure before measuring C2/C4/C8 or claiming numerical parity.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
