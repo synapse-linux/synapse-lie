@@ -8,6 +8,9 @@ Separate TG1 traces verify the grouped F32 prefill dispatch. The original
 review counted one-row decode launches as prefill and failed. The sealed
 trace replay splits both by grid geometry and passes. External release
 passed and 141 artifacts verified.
+Dense F32 finalization subsequently improves the already repaired short
+MTP path to 1592.17/1668.30 PP for Q2/Q4. Separate traces confirm the
+execution family and all generated IDs match. AR data remains variable.
 [Matched timings and receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#december-10-verification-of-the-committed-short-mtp-guard).
 
 The separate C17 scheduler branch passes sanitized host checks for FIFO,
@@ -20,8 +23,10 @@ against FAIR, longer peer SSE gaps and similar cohort goodput. A real disconnect
 the second cold chunk retires safely and resumes all six peers in Q2 AR/MTP.
 Mixed SSD hits now pass in original Q2 AR/MTP with five active peers and
 a cold miss. The full hit computes zero prompt tokens. The partial hit
-computes its suffix without acquiring cold ownership. Real mixed live
-reuse and additional failure cases remain open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
+computes its suffix without acquiring cold ownership. An AR continuation
+with an exact generated prefix also reuses live KV during mixed traffic.
+The MTP negative control takes cold ownership because live retention is
+disabled while using drafts. Additional failure cases remain open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
 
 On Spark the fixed PP2048 shared-core ABBA reproduces median PP 2400.42 →
 1121.46 and 10/32 matching IDs. The candidate has no CUDA host-dispatch
@@ -33,8 +38,11 @@ and stable TG in the fixed2048 ABBA. Separate device timings confirm
 the selected leaves. A distinct policy repair reinstates original model
 weight precision. It measures 1794.73 PP versus 1917.22 in the matched FP8
 control, with identical output IDs in that scope. The native reference
-remains faster and cross-build output divergence remains. Halo performance
-recovery, Spark SP gates and Point qualification are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
+remains faster. The original Q2_K down intake subsequently raises matched
+PP from 1798.45 to 1923.87 with exact output together with a separate kernel
+trace. The broad original-format cuBLAS experiment takes 1009.83 PP and
+changes output. Its selector stays off. Halo performance recovery, Spark
+SP gates and Point qualification are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 
 ## December 10 — ECO roadmap intake
 

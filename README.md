@@ -40,14 +40,22 @@ Its AR samples vary by run order.
 
 ## G01 development checkpoints
 
-Each pair uses 2,048 physical prompt tokens, chunk2048, capacity4096, C1 and cache off. PP and TG are median tokens/s. Within each row the command and input match. The Spark IQ2-only row retains the older FP8 policy for diagnosis. The last row measures restoring the original weight precision with the IQ2 leaf held constant. The [December 5 release walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md) has its own context and checkpoint protocol.
+Each ABBA pair uses 2,048 physical prompt tokens, chunk2048, capacity4096,
+C1 and cache off. Halo reports harmonic means and Spark reports medians of
+the paired rates in tokens/s. The IQ2-only Spark diagnostic retains the
+earlier FP8 policy. The Q2_K down comparison uses original weight precision
+in both arms. The [December 5 release walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md)
+uses a separate context and checkpoint protocol.
 
 | Case | Output tokens | Control PP / TG | Candidate PP / TG |
 | --- | ---: | ---: | ---: |
 | Halo Antirez Q2 MTP | 128 | 1,403.76 / 35.297 | 1,518.72 / 35.291 |
 | Halo Antirez Q4 MTP | 128 | 1,469.39 / 33.670 | 1,599.55 / 33.683 |
+| Halo Antirez Q2 MTP · dense F32 finalization | 128 | 1,523.62 / 34.543 | 1,592.17 / 35.253 |
+| Halo Antirez Q4 MTP · dense F32 finalization | 128 | 1,598.00 / 33.125 | 1,668.30 / 33.681 |
 | Spark Antirez Q2 AR · IQ2 kernel only | 32 | 1,118.44 / 29.205 | 1,916.44 / 29.177 |
 | Spark Antirez Q2 AR · restore original weight precision | 32 | 1,917.22 / 28.998 | 1,794.73 / 28.876 |
+| Spark Antirez Q2 AR · original Q2_K down kernel | 32 | 1,798.45 / 28.971 | 1,923.87 / 28.928 |
 
 Longer-context recovery, Spark output parity against its native reference
 and Strix Point qualification remain open.

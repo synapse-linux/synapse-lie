@@ -92,6 +92,11 @@ with original weights. TG is 28.998 and 28.876. The 32 output IDs match
 between these arms for this prompt. Only 10 of 32 match the earlier native
 reference, so SP12 and overall SP16–SP18 remain open. Routed Q2 down is the
 next measured cost center at 170.42 ms versus 95.03 ms in the native trace.
+The original Q2_K down intake `8d0cc364c` moves matched original-weight
+PP from 1798.45 to 1923.87 with exact outputs against its immediate
+control. A separate trace confirms 168.299 → 94.909 ms for routed down.
+The broader original-format cuBLAS trial reduces throughput and changes
+output on this prompt. Keep it off. Native output diagnosis remains open.
 [Matched-protocol receipts and interpretation](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point)
 · reference receipt at `42f4cc305` under
 `docs/development/validation/spark-q8-shared-pair-model2k-native-2026-11-09-r1.md`.

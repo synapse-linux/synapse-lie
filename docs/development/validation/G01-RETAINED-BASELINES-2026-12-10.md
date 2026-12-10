@@ -236,6 +236,40 @@ The December 10 read-only Halo observation found SSH reachable, no PID entries
 under KFD, no target listening port and the previously used executables still
 present. Availability must be checked again at admission.
 
+### First-chunk dense F32 finalization
+
+A same-binary ABBA at `6a144ea6b` compares the previously repaired grouped
+F32 path with dense finalization on 2,048 physical prompt tokens, chunk
+2,048, C1, TG128, native context capacity 4,096 and cache off. All generated
+IDs and MTP draft/accept counts match their controls. The 16 requests,
+four separate TG1 traces and review exit 0. All 141 hashes and external
+retirement verify.
+
+| Original MTP | Control PP | Finalized PP | Paired change | Attention device sum control → final |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 | 1523.62 | 1592.17 | +4.28% / +4.72% | 215.94 → 163.00 ms |
+| Q4 | 1598.00 | 1668.30 | +4.47% / +4.33% | 213.58 → 161.87 ms |
+
+The AR pairs show uncertainty. Q2 gains of 10.99% and 3.97% straddle
+the 6.02% control spread. The first Q4 AR control takes 4.530 s to prefill,
+with about 67,694 additional direct scan pages, 8,504 swap-in pages
+and 45,745 swap-out pages over the command. The second Q4 AR control takes
+1.281 s. The two candidate prefill calls take 1.243 and 1.245 s. These
+are correlated process-window and system-wide measurements. They do
+not establish which pages came from LIE. An allocation and in-process
+repeat diagnostic follows separately.
+
+`868fa36c6` selects dense finalization automatically only for the measured
+short MTP guard and retains the AR default. That selector needs a masked
+rebuild and original-model default-route check. The published long-allocation
+regression and remaining native short recovery gap stay open.
+
+Plan `e092968d062ddeeffb9e8706fb35ebcf300de7c3b9ff59bd3c8938150b941fae`,
+review `062730bbafcdbf44b116e25702237de1151ad06a439ca03aa6419e56ae2b8f49`,
+strong `3f89c0bc99a1eae4861e195bc5f5784985f73755b056b61d3b39a76180810e28`,
+release `c21a2455324e4e2b6eada9e09d237c9f5c34e151cf2af283d043875500f24f2e`.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-finalized-model2k-20261210-r1/`.
+
 ## Spark and Point
 
 Spark r7 at ~2400 PP refers to the native affine4/group32 64K sample
@@ -456,6 +490,67 @@ external receipt SHA256
 See
 `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-original-weight-model2k-20261210-r1/`.
 
+#### Fixed2048 original Q2_K routed down
+
+The C17 gate in `44e1b05af` and `8d0cc364c` admits the previously measured
+`q2_down_native_code_window_prefill` geometry only for the original
+fixed2048 packed route. The default-off build keeps other layouts and
+decode on the existing path. The masked build and separately admitted
+four-bucket GPU fixture pass stock BF16 equality, an independent original
+Q2_K oracle and the sticky status control. The first compilation failed
+the missing 48-row fragment guard and is retained separately.
+
+| ABBA arm | PP A / B | Median PP | TG A / B | Median TG |
+| --- | ---: | ---: | ---: | ---: |
+| `b4e6d6e84` original precision with IQ2 leaves | 1805.67 / 1791.24 | 1798.45 | 28.970 / 28.972 | 28.971 |
+| Add Q2_K down `8d0cc364c` | 1916.47 / 1931.28 | 1923.87 | 28.899 / 28.958 | 28.928 |
+
+The paired PP increases are 6.14% and 7.82%. TG changes by −0.25% and
+−0.05%. All 32 output IDs match the immediate control. The native
+historical sequence first differs at token 11. The remaining positional
+mismatch count includes the autoregressive continuation after that
+divergence. The native throughput median remains 2400.42 PP, leaving the
+candidate about 19.9% below it across the separate matched windows.
+
+A distinct TG1 trace confirms 48 selected Q2_K down launches at 94.909 ms
+total against 168.299 ms in the control. Both retain the 48 K128 and 96 K32
+IQ2 calls and have no FP8 staging or FP8 dense prefill launch. The largest
+remaining selected symbol is original Q8 dense prefill, 387 calls /
+344.590 ms in the candidate. That device sum identifies a cost center.
+It does not represent a standalone stage improvement or throughput.
+
+ABBA plan `af4c0c42c48b04740968d541b38cbfab38cbb8af5cad5c335e3f85fb62e4d928`,
+review `de6cc4124e30ad2203f41e1e11057a31dc2202e35c6b4cf17059275e4a872c14`,
+20-artifact collection
+`adffdc72870b83bf0d41d9e3fa79d9a3e98fd6901ff2df890138bf749737939e`,
+external receipt `690e78b05300034f49d3a68231a353778a305fa0d399499017da7f0494749678`.
+Trace plan `d280f2be1f0d302d40868f5048a1b091595258c7dddb538febded0cd9c9ea23a`,
+review `3c639abedde713a69243bf72fed3aaac4daa23fa2f69cb2f0f6ff7688abded09`,
+16-artifact collection
+`d5c0d4af5c8dd67990c2fc38c9391a3b52e4e18c4bb2b4e2fa1a598b36a48114`,
+external receipt `bf9b69b4ba4f21bd4b0f895ffa4823cf62ab4ddbdf0166bc649826a787e83864`.
+The first post-release SSH check timed out. The second completes the
+original-lock verification. See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q2-down-*-20261210-*/`.
+
+#### Original-format dense cuBLAS control
+
+The Q2 down candidate's largest remaining device symbol is the original
+Q8 dense prefill. The retained `LIE_DS4_CUBLAS_PREFILL_CANDIDATE` covers
+a broader set of dense tensors. A GPU-masked build and separate fixture
+verify all 44 synthetic FP64, guarded-output and immutable-input cases.
+The original Q2 fixed2048 ABBA compares the same source, original weights
+and routed leaves with only that option changed. Median PP/TG falls
+from 1929.25/28.970 to 1009.83/28.377. Candidate PP is −47.87% and −47.45%
+in the paired runs. Both candidate outputs match only 12 positional IDs
+against their control and 29 against the native reference. Neither
+quantity (12 or 29) measures task quality. Keep the broad selector off
+and investigate the first differing score on the common physical history.
+
+Plan `b99203dd49a9fe75dc72b711a6892fe3657e1ab3ba92ba6baeac8ceba18259f6`.
+The verified build, fixture, model and independent original-lock receipts
+are under `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-original-dense-*-20261210-*/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
@@ -621,8 +716,8 @@ computed its full SSD compatibility identity for the original model and
 linked binaries. R2 explicitly scopes this calculation and allows up to
 480 seconds before declaring readiness failure. Both GPU model commands
 and the R2 review exit 0. All 111 artifact hashes and independent
-retirement verify. Zero-step live reuse under mixed GPU load, real slow
-client behavior and additional recovery cases remain separate.
+retirement verify. The following section covers live reuse. Real slow clients and additional
+recovery cases remain separate.
 
 Plan `53f8b75f903a211e751b7ade2b823fb7604783a0722fb3fec0c4390a91941242`,
 review `8d7b44884c3b88be5bb94b3db2a549ba97196d47229ff25c1fdcfba2453d2256`,
@@ -630,13 +725,37 @@ strong `1fff3080c80461ecd93644ca2e8e1dcab8a5af99245259d52d7f30addc0bf783`,
 release `1a61179d41a4277dfed35d9dfc15a9edad8ed961d39a850c2180ec062123f5d3`.
 See `worktrees/g01-halo-serving/evidence/g01-halo-serving-mixed-ssd-20261210-r2/`.
 
+### Real live KV continuation alongside cold work
+
+Original Q2 AR continues a rendered chat after its exact generated
+frontier. Physical prompt and output IDs from the seed form the prefix
+of the next input. With five active peers and a cold miss, the continuation
+reuses 1,933 live tokens and computes 23 new tokens in a single call
+without acquiring exclusivity. RAM and SSD retention are disabled.
+The matching MTP negative control presents the same physical prefix.
+The adapter deliberately refuses live retention with active drafts. That
+request reuses zero tokens and computes all 1,956 in four chunks under
+cold ownership. Both scopes complete eight requests. There are 195/142
+trace records, zero drops and no decode inside the actual cold spans.
+The earlier SSD and RAM MTP results cover genuine validated restores.
+
+The R1 review failed on a witness field that lives in HTTP timing and
+then identified the unsupported MTP live case. Offline replay verifies
+both paths. R2 freezes the corrected two-path expectation before replay.
+Both model commands, review, 102 artifact hashes and external verification
+pass. Plan `0516d337c99c0f531dc1ff872d1be4ee14e3f942b973bcc0364a5b166c48fc11`,
+review `8db2829ae9847dc0a9413fce5fa3ffd4c4078186ec538ca22ede09e8b90b2e86`,
+strong `bd1143c60b98844d5af12531095323f8fc30a094aa4221ebc5ca6c3a01ef8853`,
+release `d440d523ef216c78f1346419a7157eb42f79c2e4b11c8ac3feb0f879de6f6b88`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-serving-mixed-live-20261210-r2/`.
+
 ### Pages source and preview
 
 Read-only remote ref evidence on December 10 binds public master to
 `34b186381e27c945fa8db5e2522749593139c013`, develop to
 `9e793a64d725394ee5763b03dd1f143a4a2d8a6c` and gh-pages to
 `92ff15b8f7eb3f4b2990aac0dbe72783c0caede7`. The local preview
-`docs/g01-pages-preview@436f40a7e` retains historical release graphs and
+`docs/g01-pages-preview@2f254499c` retains historical release graphs and
 adds an explicitly scoped table backed by the same JSON as the README.
 The checker verifies links, row values and release data preservation.
 Desktop and mobile Firefox renders and served page/data checks passed.
