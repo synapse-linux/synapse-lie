@@ -1994,9 +1994,36 @@ Model plan `387cf469ed300b79ea68b5da688f661ee668ec21eea33e08f5af855113c0e0d5`.
 Trace plan `610211ab28a9df7724189be98a6adfced7aa7ff6189eb7b23eed02d26a44400b`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-f32-exact-model2048-20261210-r2/`
 and `worktrees/g01-spark-serving/evidence/g01-spark-f32-exact-decode-trace2048-20261210-r1/`.
-The build option remains off by default until original-Q2 natural-stop
-quality and constrained-memory fallback are verified. Point, remaining
-Halo recovery and the full Spark gates remain separate.
+The ON build subsequently repeats the four retained original-Q2 C1 prompts
+with 2,048 physical IDs per request, chunk2048, cache disabled and a
+512-token output limit. The review matches all 1,513 generated IDs and
+all four native finish conditions. Two answers reach the length limit at
+512 tokens and the other two stop at 479 and 10. The retained memo case still
+omits the rewrite. The pass establishes repeatability for these inputs.
+Independent release and local review verify all 28 collected hashes.
+
+Quality plan `93ab003d467686c2916eaa25ee6bea58737ecc6fb9ff23223d791540c798a11c`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-f32-exact-natural-quality-20261210-r1/`.
+
+The CUDA diagnostic built from the same commit compares broad and
+1,494 MiB host caps with the same original weights and fixed physical
+2048/chunk2048/TG32 inputs. The broad cap admits 143,523,840 optional
+device bytes. The tighter host cap falls back to the original F32 path.
+The host dispatch counts agree for both shapes and all 32 output IDs
+agree with each other and the retained core run. Both arms reserve the
+same 4,263,510,016-byte prepared GDN prefill and each dispatches 72 GDN
+prefill calls. A separate 54,429 MiB device-cap metadata check declines
+the sidecar and retains the GDN charge, with 83,555,880 bytes of reported
+workspace headroom. It does not execute a forward. The independent
+release and both empty ownership scans pass.
+
+Pressure plan `8dcd6f28730b9fa125b5d47a56404f9d5d62d3694f08335cce5d1732e2d051fa`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-f32-exact-pressure-20261210-r1/`.
+The release preset stays off. Admission can select the optional charge
+before forward computes the required workspace. A matched forward at the
+device-budget boundary is required to show that previously viable
+prefills remain admissible. Point, Halo recovery and the full Spark gates
+remain open.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
