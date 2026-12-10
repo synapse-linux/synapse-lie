@@ -1,9 +1,9 @@
 <!-- SPDX-License-Identifier: MIT -->
 # G01 retained baseline reconciliation
 
-**Scope:** read-only evidence review on 2026-12-10. The results here were
-collected in earlier coordinated GPU windows. New implementation and
-qualification belong to separate receipts. Rates are PP / TG in tokens/s.
+This checkpoint reconciles retained benchmark evidence and records the
+separate December 10 G01 recovery and scheduler qualifications. Rates are
+PP / TG in tokens/s.
 See [Resume here](../ROADMAP.md#current-work--resume-here).
 
 ## Halo: release, repeat and original geometry
@@ -81,6 +81,15 @@ The Q4 device gap decreases by 80.01 ms in this profile. These traces
 establish a device-stage change but cannot assign the whole unprofiled
 first-walk PP drop or an achieved-bandwidth ceiling. Tensor traffic for
 these exact leaves was not measured.
+
+The precision boundary is a correctness constraint. `b7344f790214` selected
+F32 after the same physical Q2 prompt returned premature EOS when its
+prefill was split at 9,475 tokens. The earlier query-isolated WMMA candidate
+still selected EOS. The F32 control matched the full and split activation
+and logits witnesses and started nonempty output in all nine arms. A
+candidate seeking the historical WMMA time must preserve this result and
+the applicable cache/restore contract. See the [original F32 attention
+control](q2-eos-f32-attention-gpu-2026-10-10.json).
 
 At 4,096 positions the base C17 selector admitted the grouped F32 MTP
 route only at the 262,273-position allocation. Consequently the alpha's
@@ -225,6 +234,19 @@ corresponding signal paths and prerequisites are recorded in the
 Spark development SSH responded in the December 10 inventory. Exclusive
 eligibility was not established. The reference service remains frozen.
 
+A follow-up read-only `.158` inventory confirms both executable hashes.
+The reference supports `--suite core` and reports the pinned native CUDA
+build. The December 5 executable prints the direct `--backend antirez-q2`
+usage and has no shared-core front end. `CMakeLists.txt` selects that direct
+client for `LIE_CORE_ONLY`; with the full product it has the distinct
+`synapse-lie-kernel-bench` target. A matching candidate needs the full
+`synapse-lie-bench` build. The host `pkg-config` inventory lacks metadata
+for OpenSSL, json-c, curl and ICU, among others. Check the retained build
+toolchain before prescribing a new dependency or running a comparison.
+The GPU query lists no compute clients at the observation time. That
+observation confers no lease. Local hashes and command exits are under
+`evidence/g01-spark-comparison-inventory-20261210/` in the roadmap worktree.
+
 The December matched-protocol plan hash is
 `c322c6f06e511647cc33d6ca9de08c73475c51b431b5a3268a2df016f101d620`.
 The closed bundle JSON hash is
@@ -239,3 +261,64 @@ gfx1150. Its model identity and evidence scope differ from the historical
 run. The read-only Point SSH verification on December 10 failed with
 `No route to host`. Retry when connectivity is restored and keep the
 matched shared-change gate open.
+
+## Halo server scheduler qualification
+
+The serving candidate `77c9273b248efc19d5b77d1a69e1aafa1d1e18bb`
+combines the verified first-chunk change and a separately committed
+shared-core scheduling policy. Its normal server was built with GPUs masked.
+The original-model diagnostic relinks the same objects with a bounded consumer
+of the core scheduling trace. A synthetic host smoke exercised that consumer
+before use. Keep the traced workload separate from throughput runs.
+
+R1 (`g01-halo-serving-staggered-20261210-r1`) starts six 47-token requests,
+waits until all are actively streaming, then admits two distinct 1,916-token
+cold prompts in order. Each cold prompt spans 512+512+512+380 physical
+tokens. Both original Q2 AR/MTP server workloads return all 672 requested
+output tokens across eight requests. Each ninth request is refused with
+HTTP 429 and `queue_full`. Physical prompt and output IDs were captured by
+the server with stable job IDs.
+
+| Mode | Lossless owner events | Cold A / B exclusive span | New decode starts during either span | Peak decode batch | Peer decoders resumed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR | 262 | 2.279 / 2.170 s | 0 | 8 | 6 |
+| MTP | 168 | 2.177 / 2.178 s | 0 | 8 | 6 |
+
+The MTP server exited 0 after writing the complete trace. The R1 supervisor
+then rejected the server KFD entry during the exit race and terminated the
+outer client with `-15`. That failure stays in the strong receipt. The
+external verification found empty owned-process and KFD scans. The strong
+receipt additionally records both loopback ports free in two scans.
+All 95 collected artifacts matched their hashes. Replaying the independent
+review on those artifacts exits 0 and confirms that no other cold prefill
+advanced during either exclusive span. R2 records and validates the server
+PID, process group and start ticks while it is a live member of the owned
+group.
+
+R1 plan `945d356850e18f38bb865a6a4d57965eecf8fde42fc2cd580f1dc922ad84f061`,
+strong `39f03307353612517265f64d3c893b1f0de7a9d7e91774bde05c6e24fc5cf70d`,
+release `8b9d8e5399bc6b33ea77c9252a23b117d7281190420029af753cebe617858bcf`,
+offline review `effb2a84292930ef6ba5060aab19762b5742451d080e4a4be7dad021df1c83af`.
+Collected paths are under
+`worktrees/g01-halo-serving/evidence/g01-halo-serving-staggered-20261210-r1/`.
+R2 (`g01-halo-serving-staggered-20261210-r2`) passed the masked build
+check, all six original-weight client/server phases and the independent review.
+Each pair uses the same eight physical prompts and matches all eight
+output-ID sequences within AR and within MTP. The ninth request is refused
+in each phase. All 279 artifact hashes verified. The closure has two empty
+owned-process, KFD and listening-port scans. Peak CPU was 81.375 °C.
+
+| Policy | AR / MTP owner events | New decode starts during a late prefill, AR / MTP | Peak decode rows | Discarded trace events |
+| --- | ---: | ---: | ---: | ---: |
+| Cold-exclusive | 262 / 168 | 0 / 0 | 8 | 0 |
+| FAIR | 246 / 152 | 7 / 7 | 8 | 0 |
+| SWEEP | 236 / 140 | 3 / 3 | 8 | 0 |
+
+R2 plan `36a4b38ffd748d2ab94ebbf51e88867640440a26db5bb843b674c9362b6cb580`,
+strong `7788d1205829942a37908282cdc5c7a7b56757ec5a32fbbebc4e40b7a8905834`,
+release `f1a711dedb5cdd5dd706c72e255e116e2622e52fd94636c66778f0047ab7e05b`,
+review `4ff4ad52aa866e025edf37559b9ddcb34395308c05cebbf12beeff27b0df4c21`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-serving-staggered-20261210-r2/remote/`.
+The live witness disables prefix caching. GPU cache hits and failure paths,
+Q4 and the uninstrumented policy comparison remain separate qualification
+gates. Trace counts establish device-owner scheduling behavior in this scope.
