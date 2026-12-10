@@ -19,7 +19,11 @@ output matches and intermediate samples show wider dispersion.
 [16-frontier comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-ar-published-binary-replay-through-32k).
 The matched 256K replay verifies all 512 output sequences. Q4 AR has a
 9.78% median frontier loss on one long walk. The follow-up repeats the
-affected range with host memory samples at each frontier.
+affected range with host memory samples at each frontier. The 64K ABBA
+measures 906.80 → 902.69 PP. A fresh 96K seed followed by 2K increments
+measures 803.43 → 820.44 PP at 128K. The longer incremental band varies
+by order and host counters do not isolate the cause. Both paired reviews
+and external release checks pass.
 [256K comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k).
 
 The separate C17 scheduler branch passes sanitized host checks for FIFO,
@@ -62,6 +66,10 @@ arms. The paired median is 2073.99 → 2054.66 PP and 28.765 → 28.883 TG.
 With that correction in both builds, the original F16 complete-tile HC
 option raises PP from 2066.74 to 2167.46. Both paired streams match
 the native baseline. The separate 96-call trace drops 101.501 → 50.678 ms.
+The prepared original Q8 GDN output projection then measures 2164.78 →
+2206.90 PP with source weights preserved and all 32 native IDs in every
+arm. The separate trace verifies the added 36 GEMMs. SP12 and SP16–SP18
+remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 

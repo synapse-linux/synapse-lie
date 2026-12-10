@@ -63,6 +63,7 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · GDN Q8 with startup code preparation | 32 | 1,951.54 / 28.786 | 2,056.09 / 28.850 |
 | Spark Antirez Q2 AR · corrected PLE token history order | 32 | 2,073.99 / 28.765 | 2,054.66 / 28.883 |
 | Spark Antirez Q2 AR · original F16 complete-tile HC | 32 | 2,066.74 / 28.795 | 2,167.46 / 28.750 |
+| Spark Antirez Q2 AR · original Q8 GDN output projection | 32 | 2,164.78 / 28.777 | 2,206.90 / 28.733 |
 
 The PLE correction restores all 32 historical native output IDs for this
 Spark prompt. Longer-context recovery, the rest of the Spark matrix and

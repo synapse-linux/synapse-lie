@@ -381,6 +381,66 @@ original locks. Plan `5c448abedc763457f4e77a9287b6dcf1283e7bcefd47eebb9e09da0950
 See `worktrees/g01-halo-first-chunk/evidence/g01-halo-default-c1-walk256k-20261210-r1/`
 and [all measured frontiers](g01-halo-c1-walk256k-2026-12-10.json).
 
+#### Q4 AR repeat through 64K with memory observations
+
+The follow-up repeats the same published binary and candidate in ABBA
+order from 2K through 64K. It retains YaRN2, the full allocation, the
+physical tokens, TG128 and verified snapshot restore. The keeper reads
+system-wide VM counters at each flushed frontier. An interval includes
+prefill, decode and checkpoint work. The first interval also includes
+model startup.
+
+| Frontier | Published PP | Candidate PP | Paired PP changes |
+| --- | ---: | ---: | --- |
+| 2K | 967.08 | 992.73 | +12.54%, -7.57% |
+| 32K | 816.45 | 815.42 | +2.40%, -2.63% |
+| 48K | 870.35 | 863.94 | +1.38%, -2.89% |
+| 64K | 906.80 | 902.69 | +0.98%, -1.94% |
+
+Rates are harmonic means of the two measured samples per arm.
+The first order favors the candidate at 13 of the 17 frontiers from
+32K. The reverse order favors the published binary at all 17, with a
+median candidate change of -4.37%. The median change in the first
+order is +0.98%. The 64K harmonic mean differs by -0.45%, compared
+with -19.29% in the full 256K walks. Background reclaim spans 5.95
+to 8.28 million pages across the four runs. Its rank association with
+PP from 32K is weak and changes sign across runs. Reclaim and timing
+data remain open as a causal question at longer depths.
+
+All 32 frontiers produce exact IDs across both pairs and use zero
+replay. Four commands, the review, 47 file hashes and external release
+pass. The memory reduction is `analyze-memory.py` in
+`worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-ar-reclaim64k-20261210-r1/`.
+Plan `b79f9d56aa00112fc33a4a935408d783e32c4ca79e6d8c933b07c5ef55c167ab`.
+#### Q4 AR repeat from a fresh 96K seed through 128K
+
+This ABBA repeats the same binaries, full allocation, YaRN2 and physical
+input at deeper frontiers. Each command measures one fresh 96K prefill
+and then sixteen 2K increments with verified restores and zero replay.
+Keep the initial total separate from the incremental series.
+
+| Frontier and measurement | Published PP | Candidate PP | Paired PP changes |
+| --- | ---: | ---: | --- |
+| 96K fresh prompt | 1272.71 | 1269.84 | -0.62%, +0.17% |
+| 112K incremental | 835.66 | 823.69 | +3.52%, -6.50% |
+| 128K incremental | 803.43 | 820.44 | +3.57%, +0.70% |
+
+The sixteen incremental frontiers report median paired changes of
++3.20% and -5.81%, with 11 and 3 positive frontiers respectively.
+The opposite direction by order prevents a stable band-wide conclusion.
+System-wide background reclaim ranges from 12.37 to 14.43 million pages
+across the four runs. Its rank association with PP changes sign between
+runs. These samples do not establish which memory traffic caused the
+variation. TG at 128K is 27.162 → 27.145 tok/s.
+
+All four commands and the reviewer exit 0. Every 128-ID stream matches
+across both pairs and within each binary. All 47 artifact hashes and the
+external release check pass. See
+`worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-ar-reclaim128k-20261210-r1/`
+and its `memory-analysis.json`.
+Plan `7a28cc870964f461f6cca32d9c2b198d7ff976d57f47d1f9ad29a8b379a85b20`,
+release `3480d406099ace2c620bc71780599259f966b162301a3c10e0ef2c831287fae5`.
+
 ### MTP first-chunk diagnostic at the full allocation
 
 `94b38d6d5` compares the dense F32 finalizer off/on in one binary under
@@ -888,6 +948,35 @@ Longer contexts and cohorts are still open. Keep the option scoped.
 The fixture, model and trace verify 11, 25 and 17 collected hashes with
 independent release. See
 `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-hc-complete-{fixture,model2k,trace2k}-20261210-r1/`.
+
+#### Spark original Q8 recurrent output projection
+
+`1c971bb32` extends the prepared GDN route to the original Q8 output
+projection at M2048/N2560/K6144, alongside the input projection at
+M2048/N16384/K2560. The source weights remain Q8. The scoped candidate
+holds 1,132,462,080 additional bytes of model-owned BF16 multiplicands.
+The dual-shape synthetic oracle compares 38,797,312 BF16 words and
+passes every word.
+
+The original Q2 C1 fixed2048 ABBA compares the post-PLE, complete-tile HC
+control and the additional output projection. Median PP is 2164.78 →
+2206.90 tok/s (+1.45% and +2.44% in the two pairs). TG is 28.777 →
+28.733 tok/s. All four 32-token outputs match the same native reference.
+The candidate remains 8.06% below the matched native PP of 2400.42.
+These are qualification-build results for one prompt and depth.
+
+In the separate TG1 trace 36 raw output projections are replaced by 36
+vendor GEMMs and 36 operand-preparation calls. The raw group drops by
+50.672 ms, while the added GEMM and preparation take 29.577 and 9.246
+ms. The profiled prefill span moves from 941.671 to 928.243 ms. This
+trace identifies the executed path. Run throughput comes from the
+unprofiled ABBA.
+
+The synthetic, model and trace check 11, 25 and 17 collected hashes
+with independent release. See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-gdn-output-{fixture,model2k,trace2k}-20261210-r1/`.
+Model plan `d1c32007a48362520d4ec94914039a81daf56631adb380c95c0a10e84fa7e574`.
+Trace plan `d15048335d3f203f5cd7c87a17246e1e9b19769ebc638ef01e9fbe383a0911f6`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
