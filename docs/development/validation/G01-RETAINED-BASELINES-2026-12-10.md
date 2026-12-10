@@ -1573,8 +1573,8 @@ and the corrected reruns are retained in
 `worktrees/g01-spark-serving/evidence/g01-spark-cohort-gdn-paired-host-20261210-r{1,2,3}/`.
 The original .158 release has registry SHA256
 `412ee8284e8cc5932933f2ca184fab4d9b4a4898360023d3af5d8894f34b824c`.
-Both fresh SSH preflights exit 255 with a connection timeout before
-staging. Compile on the authorized CUDA toolchain, then exercise omission,
+Both direct SSH preflights and the LAN-hop check exit 255 with a timeout
+before staging. Compile on the authorized CUDA toolchain, then exercise omission,
 re-entry, serial continuation and cancellation on original Q2 before
 measuring C2/C4/C8 or claiming numerical parity.
 
