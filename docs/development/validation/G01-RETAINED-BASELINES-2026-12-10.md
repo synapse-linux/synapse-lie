@@ -2282,6 +2282,32 @@ empty GPU and owned-process scans. Plan `86a705575467502399124d922315ed35d2bb8f8
 release registry SHA256 `32efdfea45ba31e1a95dff229899c4b764d8c8d092a0e12785a19e99d239c00d`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-shared-q8-selected-trace2048-20261210-r1/`.
 
+### Spark joined Q8 direct-loan oracle
+
+`8784858ae` restores the historical fixed M2048/N640/K2560 prefill leaf
+with direct caller loans. The GPU-masked build produces an sm_121 binary
+and verifies the disassembly. Cache preparation and SwiGLU use 18 and 17
+registers with zero local bytes. The separately admitted synthetic fixture
+checks 3,276,800 rounded BF16 operand words, 2,621,440 FP32 logits and
+1,310,720 BF16 activations. Direct and staged outputs match bit for bit.
+The sparse CPU oracle independently checks all logits and allows one BF16
+unit for the activation's `expf` difference. Two CUDA kernel graph nodes,
+sticky output suppression, replay and nine refusal checks pass.
+
+All four GEMMs use `cutlass_80_tensorop_s16816gemm_bf16_128x256_32x3_tn_align8`
+with grid 64x2x1 and block 256x1x1, as in the retained reference. The trace
+contains one 10,485,760-byte device copy and one 2,621,440-byte device copy,
+both in the staged control. This scope proves fixed-operand behavior. The
+production dispatch, weight ownership, budget, state identity and complete
+matched-model PP/TG are pending.
+
+Build plan `b303d5434887cfc42ac659f98e8fe45447cc05b9d94737b08596a59998094bf7`.
+Fixture SHA256 `21a4510bbbb29892cdebfac4ade4107f8cfbd0c95b298e28bfdf563782d6662d`.
+Oracle plan `ecf8ed80b8cbf01a41f4f959bf03d22a352c9bf6a630e3562b5864cc2c3ad69b`.
+Independent release verified eight strong collection hashes and two empty
+scans with registry SHA256 `2985f176ef531ac4c355a4d56b96e2b543fa055b9c8db36b2f6a9a80f9dd6299`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-q8-shared-pair-oracle-20261210-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
