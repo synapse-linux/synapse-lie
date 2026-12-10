@@ -1274,6 +1274,31 @@ TG512 EOS runs separate from speed measurements. The earlier cases
 include incomplete answers and truncation, which remain quality limits.
 See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-sp16-retained-inputs-20261210-r1/`.
 
+The eight R2 original-weight requests on `.158` completed with exit 0.
+The archived native `7382bac21` and recovered `6422f3ec0` returned identical
+IDs and finish conditions in all four cases. Both report the default
+runtime reasoning mode as on, with identical physical prompt IDs rendered
+without a thinking prefix. The offline text review yields:
+
+| Retained case | Tokens / finish | Task result in both arms |
+| --- | --- | --- |
+| SPSC ring | 512 / length | Partial. Cursor ownership and the writer's ordering are present. The reader section truncates. |
+| Sorted library carts | 512 / length | Partial. A two-pointer merge and simultaneous-cart contention are present. The ordering discussion truncates. |
+| Forecast horizon | 479 / stop | Pass. Explains sensitivity to imperfect initial conditions. |
+| Quote and memo | 10 / stop | Partial. The quote is exact. The memo rewrite is absent. |
+
+R1 exited before inference when the archived CLI rejected the `--thinking`
+capability check. R2's post-workload report exited 1 on an undefined digest.
+Independent release and two empty retirement scans passed. The 43 verified
+artifact hashes and metadata-only token lookup permit local replay without
+repeating inference. Run `python3 read-output-ids.py` and
+`python3 review-output-text.py` under
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-sp16-retained-quality-20261210-r2/`.
+See `offline-rubric.md` there and plan
+`7b493de854b14a21b967d780997d9c2224f19d6bd9e268ae2b850dd4ac667651`.
+This bounds the quality comparison to the retained prompts. SP16's broader
+qualification remains open.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
@@ -1484,6 +1509,18 @@ request are synthetic and the store uses a real isolated fixture path.
 Both native-state and KVC tests pass five repeats under normal and
 ASan/UBSan builds. See
 `worktrees/g01-cold-prefill/evidence/g01-cold-prefill-ssd-miss-host-20261210-r1/`.
+
+### Cancellation waits for a cold prefill region
+
+`e8b5909c0` adds a synthetic async provider case. An acknowledged
+cancellation leaves the cold owner and its outstanding region fence
+in place while a peer regains decode credit and another cold prompt
+waits. When the fence retires, the cancelled owner emits zero tokens,
+the peer decodes, and the next FIFO cold request runs both chunks.
+The core remains ready and all resources retire. The region lifetime
+CTest passes ten repeats each in normal and ASan/UBSan builds.
+The test is included in the combined Halo branch as `53bd7de65`.
+See `worktrees/g01-cold-prefill/evidence/g01-cold-prefill-region-cancel-host-20261210-r1/`.
 
 ### Real SSD hits alongside cold prefill
 

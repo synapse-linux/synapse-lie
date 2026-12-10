@@ -93,7 +93,12 @@ in all 36 recurrent layers. The guarded QSA output candidate at
 `6606f2bc7` preserves the full BF16 fixture, graph fault semantics and
 all 32 native IDs. Its 12 device projections fall from 16.565 to 11.260 ms.
 Matched PP medians are 2297.72 → 2304.43 with two losing pairs. Keep the
-candidate opt-in. SP12 and SP16–SP18 remain open.
+candidate opt-in. A separate original-Q2 SP16 quality comparison
+returns identical native and recovered output IDs on all four retained
+prompts. The shared quality limits are two truncations and an omitted
+rewrite. The post-workload reporter failed, and independent release and
+offline review verify all 43 artifact hashes. [SP16 text comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-sp12-and-retained-sp16-inputs).
+SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 

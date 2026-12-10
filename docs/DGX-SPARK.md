@@ -718,6 +718,12 @@ both policy resolution and weight-owner admission. SP12 retains its original
 evidence and open experimental scope. No FP8 derivative is accepted for
 the original-Q2 recovery comparison.
 
+The December 10 SP16 comparison of native and recovered original Q2
+preserves every generated token on the four retained fixed2048 prompts.
+The same truncations and incomplete rewrite occur in both arms. See
+[the SP16 text review and release record](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-sp12-and-retained-sp16-inputs).
+The result covers these C1 AR prompts and leaves the broader SP16 gate open.
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).
