@@ -1437,6 +1437,20 @@ release pass. Plan
 `50f270cbd58fc4f90d8738b39d5acfed836b368dc4e518ee7aff328836771d12`.
 See `worktrees/g01-spark-serving/evidence/g01-spark-cohort-logits-model2k-20261210-r1/`.
 
+The first layer witness adds ordered, pinned D2H copies after the embedding,
+each of the 48 residual writebacks and PLE. Both modified files belong to
+a diagnostic source archive built with the GPU masked and the existing
+release preset. The original weights and both numerical paths are unchanged.
+The C1 command preserves the third-token vector bitwise and writes 100
+populated BF16 rows of 10,240 words each. It then exits with SIGSEGV and
+an incomplete trial summary. The frozen driver stops before C2. Independent
+release verifies two empty owned-process and GPU-client scans. The raw
+C1 rows and the failed summary remain in the collection. R2 uses the same
+layer copies and emits only the physical token counts and IDs in its trial
+summary. Attribution still requires complete C1 and C2 captures and a check
+against the uninstrumented third-token vectors.
+See `worktrees/g01-spark-serving/evidence/g01-spark-cohort-layer-rows-model2k-20261210-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
