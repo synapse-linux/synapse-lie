@@ -65,12 +65,15 @@ candidate's public core binding lacks a CUDA host-dispatch snapshot, so the
 first review failed the attribution gate. The four model runs, offline
 timing and ID review, artifact checks and original-lock release passed.
 
-For SP09 and SP17, compare the actual shared-Q8, HC, dense and routed
-expert dispatch together in separate device traces. The candidate's older
-direct diagnostic uses packed routed experts and some FP8 dense projections.
-Retain the numerical gate for FP8 in SP12 and keep SP16 and SP18 qualification
-open. The source branches diverged and need scoped intake. The reference
-service on `.156` remains frozen.
+The paired TG1 CUDA trace now resolves the first SP09/SP17 attribution.
+Routed IQ2 gate/up consumes 919.045 ms in the candidate and 157.955 ms
+across the reference's K128 warp-input and K32 scale-cache leaves. This
+accounts for about 78% of the profiled PP call gap. Routed Q2 down adds a
+separate ~77.5 ms difference. Use the unprofiled ABBA for the throughput
+comparison. Intake the two measured IQ2 leaves first, keep the current
+shared-core code as control and require fixed-route numerical evidence.
+Retain the numerical gate for FP8 in SP12 and keep SP16–SP18 qualification
+open. The reference service on `.156` remains frozen.
 [Matched-protocol receipts and interpretation](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point)
 · reference receipt at `42f4cc305` under
 `docs/development/validation/spark-q8-shared-pair-model2k-native-2026-11-09-r1.md`.

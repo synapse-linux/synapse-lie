@@ -15,14 +15,16 @@ mixed arrivals, cancellation, rejected restore and async decode retirement.
 Live original Q2/Q4 AR/MTP traces verify no new decode during a four-chunk
 cold prefill, eight-row decode after release and HTTP 429 on a ninth request.
 Q2 AR/MTP verified full RAM hits and partial hits bypass cold exclusivity.
-The uninstrumented policy comparison and further live failure cases remain
-open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
+The uninstrumented 12-arm comparison finds 24–29% lower cold-prompt TTFT
+against FAIR, longer peer SSE gaps and similar cohort goodput. Mixed live/SSD
+and live failure cases remain open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
 
 On Spark the fixed PP2048 shared-core ABBA reproduces median PP 2400.42 →
 1121.46 and 10/32 matching IDs. The candidate has no CUDA host-dispatch
 event. Matched timing and ID checks replayed successfully offline, with
-independent release. P0 recoveries at longer Halo contexts, Spark SP gates
-and Point qualification remain open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
+independent release. A separate TG1 device trace finds routed IQ2 gate/up
+accounts for about 78% of the profiled PP gap. Halo performance recovery,
+Spark SP gates and Point qualification remain open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 
 ## December 10 — ECO roadmap intake
 

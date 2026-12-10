@@ -324,14 +324,42 @@ cause or adopting any candidate precision.
 
 All four benchmark commands exit 0. The frozen reviewer exits 1 because it
 expected a dispatch event from the candidate. The offline review verifies
-timings and token identities from all 23 hash-checked artifacts. Dispatch
-attribution and cross-build output parity remain open. The original lease
+timings and token identities from all 23 hash-checked artifacts. This
+unprofiled comparison leaves cross-build output parity open. The original lease
 is released and two external scans found no owned processes or clients.
 Plan `fd6afc78deac954166c9bd5e034783b43bacdac99fbc4d0e2df2dce8c52a5820`,
 keeper `c604d98350fca8f712a4b5ffd4191605ce193be98c1a25377aba3dfab410fb96`,
 offline review `59a2e1881890cc627de5dcfd0a86bad3f064446a6bbae39a8343460c3cf8aacd`.
 See `worktrees/eco-p00-roadmap/evidence/g01-spark-core-q2-model2k-20261210-r1/`.
 SP12 and SP16–SP18 are still open. No Spark settings or services changed.
+
+### Spark fixed2048 device trace
+
+A separate TG1 Nsight Systems window on the same public core binaries,
+input and weights passed both commands and the timing review. CUDA activity
+records show the shared core spending 919.045 ms in 48 launches of
+`qwen4exp_iq2_gate_up_grouped_register_prefill`. The reference spends
+95.545 ms in 48 `iq2_gate_up_large_k128_warp_input_rows_prefill` launches
+and 62.410 ms in 96 `iq2_gate_up_small_k32_scale_cache_parent_small_prefill`
+launches. The 761.090 ms difference accounts for about 78% of the profiled
+PP call delta (849.898 → 1824.733 ms). Routed Q2 down contributes another
+~77.5 ms of device-duration difference (95.031 → 172.569 ms). Load, transfer
+and other kernels are retained in the raw traces. The device-duration sums
+apply to the profiled run. Use the separate ABBA for throughput.
+
+The first intake targets the two original IQ2 leaves on the shared C17
+validation path for the exact reached packed shape. The existing dispatch
+remains the control. Direct parity checks and a measured dispatch witness
+are required before adopting either leaf. The reported 10/32 cross-build
+ID match still requires a separate diagnosis and SP12 remains open.
+
+Plan `92f0c0c699157d5429e1dbc9cb7c037dbe696ddfc1f7b78d027a098fb180bece`,
+review `dfae9b04dae3be338fb2e9228e866420c44e8ecd03673fdd98cd82ae889c92ea`,
+strong `9ef1b7fc194c9015fa9f25250026a3756219f54566acaa5c2e103151054a91a4`,
+independent release receipt `7b79973a4e1e934544d609c54f8d4014942207ee51d306dc8e2f139a0b9c13af`.
+The original-lock check and two empty owned-process and GPU-client scans
+passed. Read `worktrees/eco-p00-roadmap/evidence/g01-spark-core-q2-trace2k-20261210-r1/`
+for the two commands, raw SQLite/NSYS archive and independent receipts.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
@@ -398,9 +426,9 @@ strong `7788d1205829942a37908282cdc5c7a7b56757ec5a32fbbebc4e40b7a8905834`,
 release `f1a711dedb5cdd5dd706c72e255e116e2622e52fd94636c66778f0047ab7e05b`,
 review `4ff4ad52aa866e025edf37559b9ddcb34395308c05cebbf12beeff27b0df4c21`.
 See `worktrees/g01-halo-serving/evidence/g01-halo-serving-staggered-20261210-r2/remote/`.
-The live witness disables prefix caching. GPU cache hits and failure paths,
-Q4 and the uninstrumented policy comparison remain separate qualification
-gates. Trace counts establish device-owner scheduling behavior in this scope.
+The live witness disables prefix caching. Trace counts establish device-owner
+scheduling behavior in this scope. The following windows cover Q4, RAM
+cache hits and the uninstrumented policy comparison.
 
 The following window, `g01-halo-serving-cache-q4-20261210-r1`, closes the
 sequential Q2 RAM and the Q4 six-plus-two trace cases in both AR and MTP.
@@ -423,3 +451,36 @@ was also replayed ten times in the normal and ASan/UBSan synthetic suites
 at `f5c24ff40`. The restore fault retires with no decode, new prefill or
 false reuse event. Live/SSD hits under mixed load and GPU cancellation
 remain separate from the sequential RAM qualification.
+
+
+### Uninstrumented Halo policy comparison
+
+The original Q2/Q4 AR/MTP server ran FAIR, cold-exclusive and SWEEP for
+the same staggered six-plus-two workload. Each cell has one warmup and
+three measured cohorts of 672 output tokens, with 512-token chunking and
+caching off. Numbers are medians. Slashes within a cell follow the order
+FAIR / cold-exclusive / SWEEP.
+
+| Model and mode | Prepared PP, tok/s | Aggregate executor TG, tok/s | Cohort goodput, tok/s | New prompt TTFT p50, ms | Existing peer SSE gap p99, ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 AR | 768.42 / 764.64 / 767.36 | 95.46 / 95.36 / 98.53 | 53.88 / 53.72 / 54.81 | 4691 / 3481 / 4721 | 665 / 2311 / 1265 |
+| Q2 MTP | 764.22 / 761.48 / 765.46 | 123.87 / 123.83 / 130.44 | 61.63 / 61.51 / 63.28 | 5019 / 3588 / 4928 | 699 / 2364 / 1298 |
+| Q4 AR | 376.41 / 375.78 / 376.09 | 82.08 / 82.23 / 88.54 | 35.01 / 35.00 / 36.12 | 9847 / 7500 / 10095 | 1399 / 4977 / 2716 |
+| Q4 MTP | 375.30 / 375.80 / 375.38 | 99.26 / 99.58 / 123.26 | 37.67 / 37.75 / 40.70 | 10424 / 7917 / 10497 | 1480 / 5292 / 2745 |
+
+Cold-exclusive cuts median cold TTFT by 24–29% versus FAIR. Peer SSE gaps
+grow across the full cold span. Cohort goodput stays close to FAIR and
+SWEEP completes this workload faster, particularly Q4 MTP. SSE gaps measure
+client-observed content events. An MTP event can carry several tokens, so
+the samples do not establish per-token ITL. The raw review contains sample
+counts, ranges, per-request goodput, queue/latency percentiles, fairness
+and makespan. The server timing
+scope differs from the direct PP2048 client.
+
+All 12 arms and the review exit 0. All 135 artifact hashes and two empty
+external retirement scans verify. Peak sampled CPU temperature is 89.25 C.
+Plan `d7000e7b111db043429b914f0d3d70405d4518cc36b1428fae28e475258fa636`,
+review `89db393590d594ce796cad4d8fcb87d14c8c39695b28c3b8d4d67d205bfcc11f`,
+strong `4d698be8f43420c93484617c85fb35433b84ba94efd6afed4ea24b5e456e241b`,
+release `ccbd185a8d4ab0776d4ce63e8c87685d5bfb2c8f2c75ea409fd6b3c51b8a77eb`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-serving-metrics-20261210-r1/`.
