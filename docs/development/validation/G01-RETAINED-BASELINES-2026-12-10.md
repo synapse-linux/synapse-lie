@@ -433,7 +433,13 @@ The excluded prior-build warmup measures 722.91 PP. Its first measured
 walk slows to 744–794 PP at 4–8K. The reverse-order pair differs by
 0.03–0.24% across those depths. The observed intervals have zero scanned
 reclaim pages. Startup and later-frontier outliers remain recorded. Their
-cause remains open. All eight phase exits, 61 file hashes and two empty
+cause remains open. The three slow intervals add 3, 4 and 0 system-wide
+major faults and swap-ins. The corresponding integrated-arm intervals
+add 0, 2 and 8 while holding about 1,350 PP. The later slowdown therefore
+has no consistent association with the retained memory counters. The
+next focused run should correlate per-process faults, GPU clock and
+power, and elapsed kernel time at the same frontiers. All eight phase
+exits, 61 file hashes and two empty
 retirement scans pass. Plan
 `8d17e580aab4e9bc1157c266dcb509ff80571db219dbfa721e6108705fad3c61`.
 See `worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-mtp-integrated-repeat8k-20261210-r1/`.
@@ -1552,14 +1558,25 @@ an unchanged two-peer cohort for three generated tokens. Both model commands,
 `7b40ece5d8bc81939c8817542432e5493a2bd2c95a478a550ceeb74e8afb3373`.
 See `worktrees/g01-spark-serving/evidence/g01-spark-cohort-gdn-bank-model2k-20261210-r1/`.
 
-The production correction should bind the active state and its alternate
-destination for every admitted slot. Use the existing GDN tree final-state
-write and a grouped convolution shift into the alternate bank. Publish
-complete recurrent and convolution state only after the accepted GPU work
-retires, and clear the associated replay obligation once the state has been
-materialized. Preserve the existing generic lazy replay for its other
-callers. Test omission, re-entry, serial continuation, cancellation and
-guarded failure before measuring C2/C4/C8 or claiming numerical parity.
+`8173907ff` in `feature/g01-spark-serving` binds the active and alternate
+state banks for each admitted slot. It uses the existing GDN tree final-state
+write and a grouped convolution shift into the alternate bank. The accepted
+GPU event gates publication and completed banks carry no pending replay.
+The generic GDN cycle still supports lazy replay for other callers.
+Host fixtures reject aliased banks, accept changing stream sets
+`{11,22}` then `{22,33}`, preserve current banks before event retirement
+and discard the alternate candidate on a failed commit. Sixteen focused
+CTests pass three times each in normal and ASan/UBSan builds. The C17
+runtime also passes a syntax check against fixture CUDA declarations.
+The first legacy fixture failure
+and the corrected reruns are retained in
+`worktrees/g01-spark-serving/evidence/g01-spark-cohort-gdn-paired-host-20261210-r{1,2,3}/`.
+The original .158 release has registry SHA256
+`412ee8284e8cc5932933f2ca184fab4d9b4a4898360023d3af5d8894f34b824c`.
+Both fresh SSH preflights exit 255 with a connection timeout before
+staging. Compile on the authorized CUDA toolchain, then exercise omission,
+re-entry, serial continuation and cancellation on original Q2 before
+measuring C2/C4/C8 or claiming numerical parity.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later

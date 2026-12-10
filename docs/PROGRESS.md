@@ -132,8 +132,11 @@ values after decoder layer 0. A substage capture matches the HC readout
 and finds 2,557 differing BF16 words at the GDN branch output. Holding the
 bank stable in a diagnostic reduces this to two words and recovers the
 same third output ID in both C2 peers. Both runs and independent release
-pass. Production still needs transactional state publication through
-changing cohort membership and serial continuation.
+pass. The follow-up candidate `8173907ff` binds GDN state to each
+request's frontier and waits for the acceptance event before publication.
+Sixteen CPU fixture tests pass three times in normal and sanitizer builds.
+The Spark SSH preflight times out before staging, so CUDA compilation and
+original-model continuation across changing cohorts remain pending.
 [SP18 C1 and cohort evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
