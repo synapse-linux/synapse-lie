@@ -72,7 +72,7 @@ static void usage(FILE *out) {
           "  --ple-read-ahead on|off  Next-chunk SSD futures (default on; one extra dispatch worker)\n"
           "  --memory-budget-mib N   Upper bound for this run (default: observed free GPU memory)\n"
           "  --host-budget-mib N     Host metadata/staging bound (default: observed available host memory)\n"
-          "  --fp8-prefill-budget-mib N  TensorFold W8A8 Q8 prefill sidecar ceiling (default 4096)\n"
+          "  --fp8-prefill-budget-mib 0  Legacy option. Lossy weight requantization is prohibited\n"
           "  --warmups N --repetitions N  Resident-weight trials (default 1 and 3)\n"
           "  --timeout N             Per-trial deadline in seconds (default 3600)\n"
           "  --plan-only             Print validated memory plan without loading weights\n"

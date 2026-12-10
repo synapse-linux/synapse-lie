@@ -10,7 +10,7 @@ lie_cuda_qwen4exp_admission_options lie_cuda_qwen4exp_policy_defaults(void) {
         .packed_gate_up_prefill=1u,.packed_down_prefill=1u,
         .packed_expert_decode=3u,.packed_dense_decode=1u,
         .packed_joint_decode=LIE_QWEN4EXP_PACKED_JOINT_AUTO,
-        .fp8_prefill_budget=UINT64_C(4096)*1048576u};
+        .fp8_prefill_budget=0};
 }
 
 lie_status lie_cuda_qwen4exp_policy_resolve(
@@ -26,6 +26,11 @@ lie_status lie_cuda_qwen4exp_policy_resolve(
        input->packed_joint_decode>LIE_QWEN4EXP_PACKED_JOINT_AUTO) {
         if(e)snprintf(e->message,sizeof(e->message),"Invalid Qwen4Exp execution policy");
         return LIE_INVALID;
+    }
+    if(input->fp8_prefill_budget) {
+        if(e)snprintf(e->message,sizeof(e->message),
+            "Lossy Q8-to-FP8 model weight requantization is prohibited");
+        return LIE_UNSUPPORTED;
     }
     lie_cuda_qwen4exp_admission_options resolved=*input;
     const uint32_t joined=resolved.packed_dense_decode&&

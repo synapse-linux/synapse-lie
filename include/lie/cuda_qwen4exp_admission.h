@@ -23,6 +23,8 @@ typedef struct {
 #define LIE_QWEN4EXP_PACKED_JOINT_AUTO 2u
 /* C17 policy shared by serving and diagnostic clients; no CUDA calls or model
  * access. Callers set request geometry and resource limits, not kernel defaults. */
+/* The retained ABI field fp8_prefill_budget must be zero. Model admission
+ * preserves original weight precision on both bench and serving paths. */
 lie_cuda_qwen4exp_admission_options lie_cuda_qwen4exp_policy_defaults(void);
 /* Resolves dependent selections before memory planning. Output is unchanged
  * on refusal; input and output may alias. SSD persistence is outside this policy. */

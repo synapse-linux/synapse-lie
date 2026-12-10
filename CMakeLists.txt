@@ -90,9 +90,9 @@ option(LIE_CORE_ONLY "Build the C engine and headless fixtures without protocol 
 # the slower combined prefill. Explicit cache values remain diagnostic overrides.
 option(LIE_DS4_GDN_DECODE_CANDIDATE "Select the qualified DS4 GDN scan on GGUF decode" ON)
 set(LIE_DS4_HC_WRITEBACK_CANDIDATE "1" CACHE STRING "DS4 HC writeback: 0 baseline, 1 decode rows1..8, 2 all phases/rows")
-set(LIE_DS4_HC_Q8_PHASE_MASK "0" CACHE STRING "Diagnostic lossy HC Q8: 0 off, 1 decode, 2 prefill, 3 both")
-if(NOT LIE_DS4_HC_Q8_PHASE_MASK MATCHES "^[0123]$")
-  message(FATAL_ERROR "Invalid DS4 HC Q8 phase mask")
+set(LIE_DS4_HC_Q8_PHASE_MASK "0" CACHE STRING "Reserved legacy HC Q8 option; only 0 is supported")
+if(NOT LIE_DS4_HC_Q8_PHASE_MASK STREQUAL "0")
+  message(FATAL_ERROR "Lossy F16-to-Q8 model weight requantization is prohibited")
 endif()
 option(LIE_DS4_GDN_SCAN_CANDIDATE "Qualify the pinned DS4 GDN scan on GGUF prefill" OFF)
 option(LIE_DS4_CUBLAS_PREFILL_CANDIDATE "Qualify the pinned DS4 F16/Q8/F32 cuBLAS prefill path" OFF)

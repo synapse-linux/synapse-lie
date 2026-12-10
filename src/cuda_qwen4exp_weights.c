@@ -554,6 +554,9 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
        o->packed_joint_decode>3u ||
        (o->packed_joint_decode&&!o->packed_dense_decode))
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp CUDA weight plan request");
+    /* The weight owner also protects callers that construct options directly. */
+    if(o->fp8_prefill_budget_bytes || LIE_DS4_HC_Q8_PHASE_MASK)
+        return fail(e,LIE_UNSUPPORTED,"Lossy model weight requantization is prohibited");
     const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
     lie_status s=lie_gguf_file_check(file,e);if(s!=LIE_OK)return s;
     size_t n=lie_gguf_tensor_count(file);
