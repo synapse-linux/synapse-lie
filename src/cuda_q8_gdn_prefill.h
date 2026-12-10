@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef LIE_CUDA_Q8_GDN_PREFILL_H
+#define LIE_CUDA_Q8_GDN_PREFILL_H
+
+#include "lie/cuda_q8_0_mm.h"
+#include "lie/cuda_qwen4exp_weights.h"
+
+#define LIE_Q8_GDN_PREFILL_M 2048u
+#define LIE_Q8_GDN_PREFILL_N 16384u
+#define LIE_Q8_GDN_PREFILL_K 2560u
+#define LIE_Q8_GDN_PREFILL_RAW_BYTES (UINT64_C(16384)*80u*34u)
+#define LIE_Q8_GDN_PREFILL_OPERAND_BYTES (UINT64_C(16384)*2560u*2u)
+#define LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES (UINT64_C(32)*1024u*1024u)
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* One uploaded original Q8 bundle, converted to the BF16 multiplicands of
+ * the existing Tensor Core path. The model owner keeps the raw bytes. */
+lie_status lie_cuda_q8_gdn_prefill_prepare(lie_cuda_span,lie_cuda_span,void *,lie_error *);
+lie_status lie_cuda_q8_gdn_prefill_enqueue(const lie_cuda_q8_0_mm_args *,
+    void *,lie_cuda_span,lie_cuda_span,lie_error *);
+lie_status lie_cuda_qwen4exp_weights_gdn_prefill(lie_cuda_qwen4exp_weights *,
+    const lie_cuda_q8_0_mm_args *,lie_error *);
+
+#ifdef __cplusplus
+}
+#endif
+#endif

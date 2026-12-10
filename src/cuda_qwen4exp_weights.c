@@ -14,6 +14,9 @@ uint32_t lie_cuda_qwen4exp_hc_q8_variant(void) {return LIE_DS4_HC_Q8_PHASE_MASK;
 #include "lie/cuda_ds4_dense_prefill.h"
 #include "lie/gguf_source.h"
 #include "lie/weight_decode.h"
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+#include "cuda_q8_gdn_prefill.h"
+#endif
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -69,12 +72,20 @@ typedef struct {
     lie_cuda_span storage;
     lie_cuda_span packed_joint;
     uint32_t packed_joint_columns;
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+    lie_cuda_span gdn_prefill_operands;
+#endif
 } projection_bundle;
 
 struct lie_cuda_qwen4exp_weights {
     lie_qwen4exp_dispatch_profile profile;
     pthread_t owner;
     void *dense_prefill_handle;
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+    lie_cuda_span gdn_prefill_arena;
+    uint64_t gdn_prefill_reserved_bytes;
+    void *gdn_prefill_stream;
+#endif
     const lie_qwen4exp_gguf *model;
     lie_direct_reader *reader;
     lie_cuda_memory *memory;
@@ -263,6 +274,29 @@ static lie_status projection_q8_prefix(const lie_gguf_file *file,
         return fail(e,LIE_INVALID,"Qwen4Exp joint Q8 prefix has invalid extent");
     *columns=(uint32_t)n;*raw_bytes=bytes;return LIE_OK;
 }
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+static int gdn_prefill_bundle(const lie_gguf_file *file,const projection_bundle *bundle) {
+    if(bundle->count!=4u)return 0;
+    uint32_t columns=0;
+    uint64_t raw_bytes=0;
+    return projection_q8_prefix(file,bundle,&columns,&raw_bytes,NULL)==LIE_OK&&
+        columns==LIE_Q8_GDN_PREFILL_N&&raw_bytes==LIE_Q8_GDN_PREFILL_RAW_BYTES;
+}
+
+static uint64_t gdn_prefill_bytes(const lie_qwen4exp_gguf *model,
+    const projection_bundle *bundles,uint32_t count) {
+    const lie_qwen4exp_layer *layer=lie_qwen4exp_gguf_layer(model,0u);
+    if(!layer||!layer->gate_experts.info||!layer->down_experts.info||
+       layer->gate_experts.info->type!=LIE_GGUF_IQ2_XXS||
+       layer->down_experts.info->type!=LIE_GGUF_Q2_K)return 0;
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
+    uint64_t result=0;
+    for(uint32_t i=0;i<count;++i)
+        if(gdn_prefill_bundle(file,&bundles[i]))result+=LIE_Q8_GDN_PREFILL_OPERAND_BYTES;
+    return result?result+LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES:0;
+}
+#endif
+
 static lie_status upload_projection_bundle_tensor(lie_cuda_qwen4exp_weights *w,
     projection_bundle *b,uint32_t index,const lie_gguf_tensor_info *info,
     lie_error *e) {
@@ -652,6 +686,10 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
        !add_bytes(&resident_bytes,packed_joint_bytes) ||
        !add_bytes(&resident_bytes,hc.bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp total resident weight plan overflows");
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+    if(!add_bytes(&resident_bytes,gdn_prefill_bytes(model,bundles,bundle_count)))
+        return fail(e,LIE_RESOURCE_LIMIT,"Q8 GDN prefill residency overflows");
+#endif
     uint64_t admitted_bytes=resident_bytes;
     if(!add_bytes(&admitted_bytes,o->fp8_prefill_budget_bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp FP8 prefill admission overflows");
@@ -747,6 +785,10 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     if(s!=LIE_OK) {
         free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w->packed_dense);free(w);return s;
     }
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+    w->gdn_prefill_reserved_bytes=gdn_prefill_bytes(model,w->projection_bundles,w->projection_bundle_count);
+    w->resident_bytes-=w->gdn_prefill_reserved_bytes;
+#endif
     lie_cuda_weight_source_options source_options={.max_loans=2,
         .metadata_budget_bytes=o->metadata_budget_bytes};
     *out=w;
@@ -757,6 +799,9 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
         globals->output.info->type==LIE_GGUF_Q4_0;
 #ifdef LIE_DS4_CUBLAS_PREFILL_CANDIDATE
     needs_dense=1u;
+#endif
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+    needs_dense|=w->gdn_prefill_reserved_bytes!=0u;
 #endif
     if(needs_dense) {
         s=lie_cuda_ds4_dense_handle_create(&w->dense_prefill_handle,e);
@@ -1014,6 +1059,59 @@ static lie_status prepare_packed_joint(lie_cuda_qwen4exp_weights *w,lie_error *e
     return LIE_OK;
 }
 
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+static lie_status prepare_gdn_prefill(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    const uint64_t bytes=w->gdn_prefill_reserved_bytes;
+    if(!bytes)return LIE_OK;
+    lie_status s=lie_cuda_memory_allocate(w->memory,bytes,&w->gdn_prefill_arena.data,e);
+    if(s!=LIE_OK)return s;
+    if(!w->gdn_prefill_arena.data)return fail(e,LIE_BACKEND_FAILED,"Q8 GDN prefill allocation is empty");
+    w->gdn_prefill_arena.bytes=bytes;
+    w->resident_bytes+=bytes;
+    w->loaded_bytes+=bytes;
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
+    void *stream=lie_cuda_weight_source_stream(w->source);
+    uint64_t offset=LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES;
+    for(uint32_t i=0;i<w->projection_bundle_count&&s==LIE_OK;++i) {
+        projection_bundle *bundle=&w->projection_bundles[i];
+        if(!gdn_prefill_bundle(file,bundle))continue;
+        if(offset>bytes||LIE_Q8_GDN_PREFILL_OPERAND_BYTES>bytes-offset||
+           bundle->storage.bytes<LIE_Q8_GDN_PREFILL_RAW_BYTES) {
+            s=fail(e,LIE_BACKEND_FAILED,"Q8 GDN prefill bundle differs from its weight plan");
+            break;
+        }
+        const lie_cuda_span raw={bundle->storage.data,LIE_Q8_GDN_PREFILL_RAW_BYTES};
+        bundle->gdn_prefill_operands=(lie_cuda_span){
+            (unsigned char *)w->gdn_prefill_arena.data+offset,LIE_Q8_GDN_PREFILL_OPERAND_BYTES};
+        s=lie_cuda_q8_gdn_prefill_prepare(raw,bundle->gdn_prefill_operands,stream,e);
+        offset+=LIE_Q8_GDN_PREFILL_OPERAND_BYTES;
+    }
+    const cudaError_t drained=cudaStreamSynchronize((cudaStream_t)stream);
+    if(s!=LIE_OK)return s;
+    if(drained!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(drained));
+    if(offset!=bytes)return fail(e,LIE_BACKEND_FAILED,"Q8 GDN prefill bytes differ from their admission");
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_weights_gdn_prefill(lie_cuda_qwen4exp_weights *w,
+    const lie_cuda_q8_0_mm_args *args,lie_error *e) {
+    if(!w||!args||!w->gdn_prefill_arena.data||args->weights.bytes!=LIE_Q8_GDN_PREFILL_RAW_BYTES)
+        return LIE_UNSUPPORTED;
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Q8 GDN prefill belongs to another creator");
+    if(!w->loaded||w->failed)return fail(e,LIE_BACKEND_FAILED,"Q8 GDN prefill weights are unavailable");
+    if(w->gdn_prefill_stream&&w->gdn_prefill_stream!=args->stream)return LIE_UNSUPPORTED;
+    for(uint32_t i=0;i<w->projection_bundle_count;++i) {
+        const projection_bundle *bundle=&w->projection_bundles[i];
+        if(bundle->storage.data!=args->weights.data||!bundle->gdn_prefill_operands.data)continue;
+        const lie_cuda_span workspace={w->gdn_prefill_arena.data,LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES};
+        w->gdn_prefill_stream=args->stream;
+        return lie_cuda_q8_gdn_prefill_enqueue(args,w->dense_prefill_handle,
+            bundle->gdn_prefill_operands,workspace,e);
+    }
+    return LIE_UNSUPPORTED;
+}
+#endif
+
 lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error *e) {
     if(!owner(w))return fail(e,w?LIE_WRONG_OWNER:LIE_INVALID,"Qwen4Exp CUDA weights belong to another creator");
     if(w->failed || w->loaded || !w->source)return fail(e,LIE_INVALID,"Qwen4Exp CUDA weights are failed, loaded or unbound");
@@ -1057,6 +1155,9 @@ lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error
     s=prepare_hc_q8(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
     s=prepare_packed_dense(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
     s=prepare_packed_joint(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+    s=prepare_gdn_prefill(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
+#endif
     w->loaded=1;
     if(w->packed_resident) {
         const lie_qwen4exp_config *c=lie_qwen4exp_gguf_config(w->model);
@@ -1647,6 +1748,14 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
         lie_status closed=lie_cuda_ds4_dense_handle_close(&w->dense_prefill_handle,e);
         if(closed!=LIE_OK)return closed;
     }
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+    if(w->gdn_prefill_arena.data) {
+        lie_status s=lie_cuda_memory_retire(w->memory,
+            (lie_cache_buffer){w->gdn_prefill_arena.data,w->gdn_prefill_arena.bytes},e);
+        if(s!=LIE_OK)return s;
+        w->gdn_prefill_arena=(lie_cuda_span){0};
+    }
+#endif
     if(w->pending) {
         lie_status s=lie_cuda_weight_tensor_retire(&w->pending,e);if(s!=LIE_OK)return s;
     }

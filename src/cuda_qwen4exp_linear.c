@@ -7,6 +7,9 @@
 #include "lie/cuda_modelopt_prefill8w.h"
 #include "lie/cuda_ds4_dense_prefill.h"
 #include "lie/gguf.h"
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+#include "cuda_q8_gdn_prefill.h"
+#endif
 #include <stdio.h>
 
 static lie_status fail(lie_error *e,lie_status status,const char *message) {
@@ -188,6 +191,15 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
         } else {
             s=lie_cuda_q8_0_mm_validate(&args,&sizes,e);
             if(s!=LIE_OK||!enqueue)return s;
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+            if(mode==LIE_CUDA_QMM_PREFILL&&m==LIE_Q8_GDN_PREFILL_M&&n==LIE_Q8_GDN_PREFILL_N&&
+               k==LIE_Q8_GDN_PREFILL_K&&input_stride==k&&!output_f32&&
+               !((uintptr_t)x.data%16u)&&!((uintptr_t)output.data%16u)) {
+                s=lie_cuda_qwen4exp_weights_gdn_prefill(weight->owner,&args,e);
+                if(s!=LIE_UNSUPPORTED)return recorded(weight,m,n,k,mode,
+                    LIE_Q4_PATH_Q8_GDN_PREFILL,LIE_Q4_FP8_DISABLED,0u,1u,output_f32,s);
+            }
+#endif
             s=use_q8_k64?lie_cuda_q8_0_mm_k64_decode_enqueue(&args,e):
                 lie_cuda_q8_0_mm_enqueue(&args,e);
         }
