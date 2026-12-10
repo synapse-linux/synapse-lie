@@ -673,6 +673,12 @@ natural-stop quality replay matches all 1,513 retained output IDs. The
 release preset selects the measured prefill leaf.
 [Source and evidence](PROGRESS.md#december-10--restore-native-f16-hc-injection-on-spark).
 
+The release preset also selects parallel HC write and normalization
+at M2048 prefill. The original-Q2 ABBA improves median PP by 0.81% with
+exact output IDs and stable TG. The same candidate matches all 1,513
+IDs across the four retained native quality cases.
+[Source and evidence](PROGRESS.md#december-10--restore-parallel-hc-write-and-normalization-on-spark).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).

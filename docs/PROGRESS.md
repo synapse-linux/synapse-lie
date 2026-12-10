@@ -1,3 +1,51 @@
+## December 10 — Restore parallel HC write and normalization on Spark
+
+The retained `7382bac21` original Q2 trace spends 47.18 ms in 46 grouped
+HC write/norm calls and 29.05 ms in 48 single-branch calls. The latest
+integrated trace with F16 HC injection enabled spends 53.01 and 29.64 ms
+in the corresponding prefill calls on the same tokens. These individual
+traces identify the grouped route as the larger of the two residuals.
+
+`41bb5d70b` adapts both retained schedules to the common checked CUDA
+entry points. Grouped prefill uses the original 11 ordered F32 route FMAs,
+one BF16 rounding and a fused BF16 residual update. Single-branch prefill
+preserves separate BF16 product and residual rounding. Both preserve the
+ten ordered PSS groups, all four streams and sticky-fault suppression.
+The qualification option selects full 2048-row prefill only. Other
+requests use the established paths.
+
+The three host contracts pass three times under normal and sanitizer
+builds. Masked builds create the two same-source executables and
+standalone GPU oracles, then release independently. Both selected
+functions report 40 registers, 6,480 static shared bytes and zero local
+bytes. The SHA-verified disassembly of both functions contains FP32 FMAs,
+shuffle reductions and no local load or store instructions. Two SSH
+attempts time out before connection. On the authenticated
+transport used for compilation, the read-only check finds an unchanged
+registry and absent stage before admission.
+
+Host evidence `evidence/g01-spark-hc-parallel-host-20261210-r1/`.
+Build evidence `evidence/g01-spark-hc-parallel-build-20261210-r1/`.
+
+The standalone GPU oracles check 52 grouped and 40 single-branch cases.
+They preserve all residual, PSS and normalized buffers, including
+in-place residuals, sticky faults and naturally aligned gamma loans
+that are ineligible for vector loads. Same-source original-Q2 C1 AR
+ABBA with PP2048, chunk2048 and TG32 increases median PP from 2356.55
+to 2375.68 tok/s (+0.81%). Both pairs improve (+0.62% and +1.00%).
+Median TG is 28.470 versus 28.495 tok/s and all 128 output IDs match.
+A separate verified trace observes 46 grouped calls in 48.58 ms and
+48 single-branch calls in 28.65 ms, all before first logits. All 37
+collection hashes and independent release pass.
+Model evidence `evidence/g01-spark-hc-parallel-model2048-20261210-r1/`.
+
+The same ON executable preserves all 1,513 IDs and four finish
+conditions of the retained native Q2 quality run. Two cases reach
+the 512-token cap and the memo rewrite remains incomplete. The
+independent release and 28 collected hashes pass. The DGX Spark
+release preset selects the measured M2048 prefill schedules.
+Quality evidence `evidence/g01-spark-hc-parallel-natural-quality-20261210-r1/`.
+
 ## December 10 — Restore native F16 HC injection on Spark
 
 The original Q2 device traces identify 96 F16 HC injection projections
