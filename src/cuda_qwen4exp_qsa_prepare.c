@@ -62,6 +62,11 @@ lie_status lie_cuda_qwen4exp_qsa_cohort_prepare(
     if(r->host_capacities.data!=r->capacities||
        r->host_capacities.bytes<capacity_bytes)
         return fail(e,LIE_INVALID,"Qwen4Exp QSA capacity upload must use the bound HOST array");
+    if(r->device_capacities.bytes<capacity_bytes)
+        return fail(e,LIE_BUFFER_SMALL,"Qwen4Exp QSA capacity allocation is undersized");
+    /* The owner retains storage for the maximum admitted width. The
+     * descriptor and upload borrow the prefix for this cohort only. */
+    const lie_cuda_span device_capacities={r->device_capacities.data,capacity_bytes};
     const lie_cuda_span metadata[]={
         {r->bindings,(uint64_t)qsa_count*sizeof(*r->bindings)},
         {r->storage,(uint64_t)qsa_count*sizeof(*r->storage)},
@@ -85,7 +90,7 @@ lie_status lie_cuda_qwen4exp_qsa_cohort_prepare(
         count,r->bindings,r->binding_capacity,r->storage,r->storage_capacity,
         r->segments,r->segment_capacity,r->loans,r->loan_capacity,r->positions,
         r->position_capacity,r->capacities,r->capacity_capacity,r->host_ints,
-        r->host_pointers,r->device_ints,r->device_pointers,r->device_capacities,
+        r->host_pointers,r->device_ints,r->device_pointers,device_capacities,
         &layout,e);
     if(s!=LIE_OK)return s;
 
@@ -115,7 +120,7 @@ lie_status lie_cuda_qwen4exp_qsa_cohort_prepare(
     }
     s=lie_cuda_qwen4exp_qsa_cohort_upload(r->host_ints,r->host_pointers,
         r->host_capacities,r->device_ints,r->device_pointers,
-        r->device_capacities,&layout,view.stream,e);
+        device_capacities,&layout,view.stream,e);
     if(s!=LIE_OK) {
         for(uint32_t i=0;i<qsa_count;++i)ops[i]->multi_storage=old[i];
         return s;

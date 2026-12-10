@@ -605,7 +605,7 @@ int main(void) {
             .host_pointers={host_table_pointers,sizeof(host_table_pointers)},
             .host_capacities={cache_capacities,sizeof(cache_capacities)},
             .device_ints=dummy_device_i32,.device_pointers=dummy_device_ptrs,
-            .device_capacities=span(0x75020000u,sizeof(cache_capacities))};
+            .device_capacities=span(0x75020000u,8u*sizeof(uint32_t))};
         mock_qsa_upload_status=LIE_OK;mock_qsa_upload_calls=0;
         assert(lie_cuda_qwen4exp_qsa_cohort_prepare(&model,members,tickets,2u,
             layers,LAYERS,&qsa_resources,NULL)==LIE_OK);
@@ -629,7 +629,15 @@ int main(void) {
         assert(lie_cuda_qwen4exp_qsa_cohort_bind_layers(&model,layers,LAYERS,
             storage_bindings,model_config.full_attention_layers,2u,NULL)==LIE_OK);
         for(uint32_t q=0;q<model_config.full_attention_layers;++q)
-            assert(attention[RECURRENT+q].multi_storage==&storage_bindings[q]);
+            assert(attention[RECURRENT+q].multi_storage==&storage_bindings[q]&&
+                storage_bindings[q].device_capacities.bytes==sizeof(cache_capacities));
+        lie_cuda_span capacities_allocation=qsa_resources.device_capacities;
+        assert(capacities_allocation.bytes==8u*sizeof(uint32_t));
+        qsa_resources.device_capacities.bytes=sizeof(uint32_t);
+        assert(lie_cuda_qwen4exp_qsa_cohort_prepare(&model,members,tickets,2u,
+            layers,LAYERS,&qsa_resources,NULL)==LIE_BUFFER_SMALL);
+        assert(mock_qsa_upload_calls==1u);
+        qsa_resources.device_capacities=capacities_allocation;
         const lie_cuda_attn_multi_storage_binding *attached_before[12];
         for(uint32_t q=0;q<model_config.full_attention_layers;++q)
             attached_before[q]=attention[RECURRENT+q].multi_storage;
