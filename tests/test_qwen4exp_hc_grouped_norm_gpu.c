@@ -57,7 +57,7 @@ static int poisoned(allocation a) {
     free(x);return ok;
 }
 static int run(uint32_t rows,uint32_t type,uint32_t inplace,uint32_t expert_f32,
-    cudaStream_t stream) {
+    size_t norm_offset,cudaStream_t stream) {
     allocation a[13]={{0}};int ok=0;
     /* H0,H1,O0,O1,P0,P1,N0,N1,experts,inject,norm,weights,logits and fault. */
     allocation fault={0};
@@ -95,8 +95,10 @@ static int run(uint32_t rows,uint32_t type,uint32_t inplace,uint32_t expert_f32,
        !alloc(&a[3],hbytes,NULL)||!alloc(&a[4],pbytes,NULL)||!alloc(&a[5],pbytes,NULL)||
        !alloc(&a[6],hbytes,NULL)||!alloc(&a[7],hbytes,NULL)||
        !alloc(&a[8],expert_bytes,experts)||!alloc(&a[9],(size_t)rows*S*2u,inject)||
-       !alloc(&a[10],nbytes,norm)||!alloc(&a[11],(size_t)rows*11u*4u,weights)||
+       !alloc(&a[10],nbytes+norm_offset,NULL)||!alloc(&a[11],(size_t)rows*11u*4u,weights)||
        !alloc(&a[12],(size_t)rows*513u*4u,logits)||!alloc(&fault,4u,&zero))goto done;
+    void *norm_data=(uint8_t *)a[10].data+norm_offset;
+    if(!check(cudaMemcpy(norm_data,norm,nbytes,cudaMemcpyHostToDevice)))goto done;
     lie_cuda_qwen4exp_hc_grouped_args x={.abi_version=LIE_CUDA_QWEN4EXP_HC_GROUPED_ABI,
         .struct_bytes=sizeof(x),.mode=expert_f32?LIE_CUDA_QMM_DECODE:LIE_CUDA_QMM_PREFILL,
         .rows=rows,.expert_output_f32=expert_f32,.stream=stream,.h=span(a[0]),
@@ -106,7 +108,7 @@ static int run(uint32_t rows,uint32_t type,uint32_t inplace,uint32_t expert_f32,
     lie_cuda_qwen4exp_hc_readout_args r={.abi_version=LIE_CUDA_QWEN4EXP_HC_READOUT_ABI,
         .struct_bytes=sizeof(r),.rows=rows,.stream=stream,.epsilon=1.e-6f,
         .h=x.hout,.pss=x.pss,.normed=span(a[6]),
-        .norm={.encoded=span(a[10]),.type=type,.rank=2,.dimensions={H,S}}};
+        .norm={.encoded={norm_data,nbytes},.type=type,.rank=2,.dimensions={H,S}}};
     lie_cuda_qwen4exp_hc_readout_args q=r;q.h=y.hout;q.pss=y.pss;q.normed=span(a[7]);
     lie_error e={0};lie_status s;
     /* Both phases compare against the qualified generic Spark implementation,
@@ -138,8 +140,8 @@ static int run(uint32_t rows,uint32_t type,uint32_t inplace,uint32_t expert_f32,
        !check(cudaStreamSynchronize(stream)))goto done;
     ok=poisoned(a[inplace?0:2])&&poisoned(a[4])&&poisoned(a[6]);
 done:
-    if(!ok)fprintf(stderr,"HC grouped/norm failed rows=%u type=%u inplace=%u expert_f32=%u\n",
-        rows,type,inplace,expert_f32);
+    if(!ok)fprintf(stderr,"HC grouped/norm failed rows=%u type=%u inplace=%u expert_f32=%u norm_offset=%zu\n",
+        rows,type,inplace,expert_f32,norm_offset);
     cudaStreamSynchronize(stream);
     for(size_t i=0;i<13u;++i)if(a[i].data)cudaFree(a[i].data);
     if(fault.data)cudaFree(fault.data);
@@ -149,13 +151,15 @@ int main(void) {
     int count=0;if(cudaGetDeviceCount(&count)!=cudaSuccess||!count)return 77;
     cudaStream_t stream=NULL;if(!check(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking)))return 1;
     const uint32_t types[]={LIE_GGUF_F32,LIE_GGUF_F16,LIE_GGUF_BF16,LIE_GGUF_Q8_0};
-    const uint32_t rows[]={1u,17u,129u};int ok=1;
-    for(size_t t=0;t<4u&&ok;++t)for(size_t r=0;r<3u&&ok;++r)
-        for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(rows[r],types[t],inplace,0u,stream);
-    for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(2048u,LIE_GGUF_F32,inplace,0u,stream);
+    const uint32_t rows[]={1u,17u,129u,2048u};int ok=1;
+    for(size_t t=0;t<4u&&ok;++t)for(size_t r=0;r<4u&&ok;++r)
+        for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(rows[r],types[t],inplace,0u,0u,stream);
+    // Naturally aligned gamma loans need not meet the vector-load alignment.
+    for(size_t t=0;t<4u&&ok;++t)
+        ok=run(2048u,types[t],1u,0u,types[t]==LIE_GGUF_F32?4u:2u,stream);
     for(size_t t=0;t<4u&&ok;++t)for(size_t r=0;r<2u&&ok;++r)
-        for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(rows[r],types[t],inplace,1u,stream);
+        for(uint32_t inplace=0;inplace<2u&&ok;++inplace)ok=run(rows[r],types[t],inplace,1u,0u,stream);
     const int sync=check(cudaStreamSynchronize(stream)),destroy=check(cudaStreamDestroy(stream));
-    if(ok&&sync&&destroy)puts("{\"scope\":\"synthetic-hc-grouped-norm\",\"cases\":42,\"prefill_bf16_cases\":26,\"decode_f32_cases\":16,\"both_phases_spark_reference\":true,\"plain_and_fused\":true,\"f32_precision_witness\":true,\"residual_pss_norm_exact\":true,\"sticky_fault\":true}");
+    if(ok&&sync&&destroy)puts("{\"scope\":\"synthetic-hc-grouped-norm\",\"cases\":52,\"prefill_bf16_cases\":36,\"decode_f32_cases\":16,\"unaligned_gamma_cases\":4,\"both_phases_spark_reference\":true,\"plain_and_fused\":true,\"f32_precision_witness\":true,\"residual_pss_norm_exact\":true,\"sticky_fault\":true}");
     return ok&&sync&&destroy?0:1;
 }
