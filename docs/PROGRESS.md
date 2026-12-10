@@ -1,3 +1,19 @@
+## December 10 — Select the qualified packed QSA prefill projections
+
+The DGX Spark CUDA release preset selects the two paired Q8 QSA
+prefill kernels. Dispatch requires a 2,048-row prefill with the exact
+input or guarded output shape and group-major packed weights. Other
+shapes, decode and unsupported devices use their usual dispatch.
+
+On the original Q2 GGUF, the same-source fixed2048 ABBA passes both
+full-array oracles and preserves every output ID. Median PP improves
+from 2310.42 to 2344.10 tok/s (+1.46%). A separate trace confirms 12
+launches of each kernel. The matched 8K/16K/32K corpus walk preserves
+all 1,536 IDs with a 2.30–2.55% PP increase and <=0.05% median TG loss.
+The receipts are under `evidence/g01-spark-sp17-qsa-paired-*-20261210-r1/`.
+These results qualify the measured Q2 geometry and do not qualify
+original Q4 CUDA serving.
+
 ## December 10 — Restore exact BF16 weight views on Spark
 
 The original Qwen C17 CUDA weight owner again checks every value before
