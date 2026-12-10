@@ -10,7 +10,7 @@ static void *wrong_thread(void *opaque) {
     assert(lie_cuda_qwen4exp_weights_native_f32_exact(v,&out,NULL)==LIE_WRONG_OWNER);
     assert(out.data==saved.data&&out.bytes==saved.bytes);return NULL;
 }
-static void native_owner(unsigned inexact,unsigned reclaim) {
+static void native_owner(unsigned inexact,unsigned reclaim,unsigned refuse_allocation) {
     catalogue();
     for(unsigned j=5u;j<=6u;++j) {
         tensors[j].type=LIE_GGUF_F32;tensors[j].data_bytes=UINT64_C(48)*2560u*4u;
@@ -40,7 +40,20 @@ static void native_owner(unsigned inexact,unsigned reclaim) {
     assert(!w->native_f32_lookup&&!w->native_f32.allocation.data);
     ++w->resident_budget_bytes;
     const unsigned drained=native_drains;
+    fail_allocate=refuse_allocation;
     assert(lie_cuda_qwen4exp_weights_native_f32_prepare(w,device,debit,NULL)==LIE_OK);
+    fail_allocate=0u;
+    if(refuse_allocation) {
+        unsigned loan_token;
+        const struct lie_cuda_qwen4exp_runtime *loan=(void *)&loan_token;
+        uint32_t resident=1u;
+        assert(native_drains==drained&&!w->failed&&!w->native_f32_lookup&&!w->native_f32.allocation.data);
+        assert(w->resident_bytes==w->resident_budget_bytes-device&&w->loaded_bytes==w->resident_bytes);
+        assert(lie_cuda_qwen4exp_weights_native_f32_claim(w,loan,debit,&resident,NULL)==LIE_OK&&resident==0u);
+        assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_OK&&!w&&!live);
+        native_probe=0u;
+        return;
+    }
     assert(native_drains-drained==2u-inexact);
     assert(w->loaded_bytes==w->resident_bytes&&w->resident_bytes==w->resident_budget_bytes);
     assert(w->native_f32.count==2u&&w->native_f32.entries[0].indices[0]==8u&&
@@ -123,7 +136,7 @@ static void native_owner(unsigned inexact,unsigned reclaim) {
 }
 int main(void) {
     assert(original_bundle_fixture_main()==0);
-    native_owner(0u,1u);native_owner(1u,0u);
+    native_owner(0u,1u,0u);native_owner(1u,0u,0u);native_owner(0u,0u,1u);
     puts("Native FP32 exact owner: indexed loans, workspace reclaim, raw fallback and retryable retirement PASS (HOST ONLY)");
     return 0;
 }

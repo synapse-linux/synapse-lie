@@ -3925,7 +3925,9 @@ slots. Before a mandatory workspace can consume that debit, the runtime checks
 the actual layout, closes its decode captures and retires the cache. Raw F32
 views remain resident. Later windows and replacement runtimes use the original
 views after reclaim. No reclaimed budget is published until the retirement
-succeeds. Rebuild callers using the previous runtime structure.
+succeeds. A resource shortage before optional storage has been acquired also
+preserves the original values and makes the debit available to the runtime.
+Rebuild callers using the previous runtime structure.
 
 ### Antirez Q2 request States (runtime ABI7)
 

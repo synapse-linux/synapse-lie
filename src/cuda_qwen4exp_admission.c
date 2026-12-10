@@ -236,9 +236,11 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
 #if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
     /* Select storage only after the existing prefill arena and all mandatory
      * consumers have been admitted. Leave the established plans intact if
-     * device, host or shared physical memory cannot also fit the exact view. */
+     * device, host or shared physical memory cannot also fit the exact view.
+     * Release qualification covers the original Q2 C1 projection path. */
     int major=0,minor=0;
-    if(sms==48&&cudaDeviceGetAttribute(&major,cudaDevAttrComputeCapabilityMajor,device)==cudaSuccess&&
+    if(o.sessions==1u&&cfg->down_physical_width!=cfg->expert_width&&sms==48&&
+       cudaDeviceGetAttribute(&major,cudaDevAttrComputeCapabilityMajor,device)==cudaSuccess&&
        cudaDeviceGetAttribute(&minor,cudaDevAttrComputeCapabilityMinor,device)==cudaSuccess&&
        major==12&&minor==1) {
         uint64_t requested_device,requested_host;

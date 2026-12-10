@@ -662,9 +662,14 @@ existing task limitations. The constrained host fallback preserves all
 the original F32 route with insufficient headroom for the sidecar. At
 55,114 MiB the sidecar fits by itself but leaves too little workspace
 for a forward that succeeds with original F32. The 55,202 MiB control
-restores the same output with the compact view. Release selection
-remains off until the optional allocation preserves forward admission.
+restores the same output with the compact view. The workspace reclaim fix
+preserves the successful raw forward at 55,114 MiB and retains compact
+dispatch at 55,202 MiB. On the combined build, same-source fixed2048 C1
+ABBA improves TG from 28.390 to 29.041 tok/s (+2.29%) with exact output
+IDs and all four retained quality cases preserved. The Spark release preset
+selects the cache for original Q2 C1. The wider qualification remains open.
 [Source and evidence](PROGRESS.md#december-10--exact-f32-decode-views-for-the-spark-q2-router-and-gdn).
+[Workspace correction and paired evidence](PROGRESS.md#december-10--give-mandatory-spark-workspace-priority-over-the-exact-fp32-cache).
 
 SP17 also restores the native original-F16 HC injection prefill leaf from
 `7282c21ff` at M2048/N4/K10240. Original Q2 fixed2048 ABBA passes its

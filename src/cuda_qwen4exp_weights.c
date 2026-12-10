@@ -391,11 +391,25 @@ lie_status lie_cuda_qwen4exp_weights_native_f32_prepare(lie_cuda_qwen4exp_weight
        !add_bytes(&combined,admitted_bytes)||combined>w->resident_budget_bytes)
         return fail(e,LIE_RESOURCE_LIMIT,"Native FP32 exact storage differs from admitted weights");
     w->native_f32_lookup=calloc(w->tensor_count,1u);
-    if(!w->native_f32_lookup)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate native FP32 source index");
+    if(!w->native_f32_lookup) {
+        w->native_f32_workspace_debit=workspace_debit;
+        return LIE_OK;
+    }
     for(uint32_t i=0;i<w->native_f32.count;++i)
         w->native_f32_lookup[w->native_f32.entries[i].indices[0]]=(uint8_t)(i+1u);
-    s=lie_native_f32_exact_prepare(&w->native_f32,&native_f32_ops,w,e);
-    if(s!=LIE_OK) { w->failed=1;return s; }
+    lie_error error={0};
+    s=lie_native_f32_exact_prepare(&w->native_f32,&native_f32_ops,w,&error);
+    if(s==LIE_RESOURCE_LIMIT&&!w->native_f32.allocation.data) {
+        free(w->native_f32_lookup);
+        w->native_f32_lookup=NULL;
+        w->native_f32_workspace_debit=workspace_debit;
+        return LIE_OK;
+    }
+    if(s!=LIE_OK) {
+        if(e)*e=error;
+        w->failed=1;
+        return s;
+    }
     w->resident_bytes+=admitted_bytes;
     w->loaded_bytes+=admitted_bytes;
     w->native_f32_workspace_debit=workspace_debit;

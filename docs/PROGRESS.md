@@ -13,8 +13,35 @@ The runtime option structure is ABI12.
 
 The focused host fixtures verify the owner, mismatched and concurrent loans,
 faulted retirement and retry, accounting, and raw joined/router lookup after
-reclaim. The GPU mask build and real-model boundary replay are separate gates.
+reclaim. Eight focused tests pass three times under normal and sanitizer
+configurations with leak checks enabled on the successful retry.
 Host evidence `evidence/g01-spark-native-f32-reclaim-host-20261210-r1/`.
+
+A guarded masked build of `d87b05bce` produces both options from the same
+source. The first upload attempt is stopped before extraction when a full-tree
+archive is detected, and independently releases. The second uses a 45 MB
+source archive and passes. The original-Q2 boundary replay retains all four
+32-ID streams. At 55,114 MiB the original path, the first reclaim and a
+replacement runtime each issue 336 raw F32 projection enqueues and retain the
+same resident bytes. At 55,202 MiB the compact control keeps its 143,523,840
+bytes and issues 336 compact enqueues. All four trials retain the 72 prepared
+GDN prefill enqueues. The separate review verifies 21 hashes and retirement.
+
+Original Q2 fixed2048 C1 AR TG32 unprofiled ABBA measures OFF → ON at
+2353.46 → 2369.44 PP and 28.390 → 29.041 TG (+2.29%). Both decode pairs
+improve (+2.21%, +2.38%) and prefill is within the frozen bound in both
+pairs. All 128 IDs match. The ON executable matches 1,513 output IDs and
+all four finish reasons of the retained native quality cases. The same two
+cases reach the token cap and the same memo rewrite remains incomplete.
+The keeper and independent review verify release and all 47 hashes.
+The release preset now selects the cache on Spark for original Q2 C1.
+This selection adds an explicit scope guard to the tested ON configuration.
+It also keeps raw weights usable when the optional host index or device
+allocation is declined before any compact storage has been acquired.
+
+Build evidence `evidence/g01-spark-native-f32-reclaim-build-20261210-r2/`.
+Boundary evidence `evidence/g01-spark-native-f32-reclaim-boundary-20261210-r1/`.
+Timing and quality evidence `evidence/g01-spark-native-f32-reclaim-qualified-20261210-r1/`.
 
 ## December 10 — Repeat the native Spark fixed-2K comparison
 
