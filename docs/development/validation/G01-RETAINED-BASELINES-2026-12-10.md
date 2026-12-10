@@ -347,6 +347,35 @@ review `b07622a9ad9423defe079e0bf0eda31b7b25e7335f67ff82a54230ea92ec3129`,
 43-artifact strong closure `09f7403b86450cd8e643cb664747507d0d82c05f1e2899e0ec39d31bb90b0f1a`,
 release `36f306fa7da293ec3d914f186d9a5f9ee9a31f289657c2bbe92d383e204c289b`.
 
+### MTP first-chunk diagnostic at the full allocation
+
+`94b38d6d5` compares the dense F32 finalizer off/on in one binary under
+capacity 262,273 and YaRN2. Two paired walks per arm use the first 8,192
+canonical physical IDs, PP2048/TG128, C1 and forced snapshot restoration.
+Separate TG1 traces show exactly 12 first-chunk attention launches. The Q2
+sum drops 216.472 → 164.015 ms and Q4 drops 214.077 → 162.466 ms. The old
+and new leaves produce exact 128-token outputs and identical proposal and
+acceptance counts at every frontier and in both pairs, with zero replay.
+
+| Workload | 2K PP off A / B | 2K PP on A / B | 8K PP off A / B | 8K PP on A / B |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 MTP | 1053.43 / 1513.17 | 1581.82 / 1579.17 | 1187.38 / 1301.05 | 1301.73 / 1299.12 |
+| Q4 MTP | 1537.52 / 1585.83 | 1540.23 / 1655.35 | 816.22 / 1321.35 | 1299.68 / 1318.45 |
+
+Both Q2 first-block pairings improve. Q4's first-block improvements are
+0.18% and 4.38%. Later chunks use unchanged attention dispatch and their
+variance is retained. Q4 walks record 893,469–1,356,484 background reclaim
+pages, while Q2 records zero. The first Q2 control also shows a large PP
+outlier with zero reclaim, so the Q4 memory observation cannot explain all
+variation. These results retain the large-allocation path as diagnostic.
+
+All 13 measured commands, the review, 94 hashes and the independent release
+pass. Plan `62e18b0b1e97c1ef5dc78754773cf9333191c08cd99123422ec3d3ad4f66ecff`,
+review `0ffddab45f47b132f5930eec0d83e4eb9523b9ddea23168f2da3a0c5b01b2398`,
+strong `c3144d5c90e30fbe620d876125f617caaafea32c03b8854212a128dbfb02b5e2`,
+release `417768353dd3cc6b74f94b7ecfc9977e499ccbd8facedb594357eb84faaf1770`.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-long-mtp-model8k-20261210-r1/`.
+
 ## Spark and Point
 
 Spark r7 at ~2400 PP refers to the native affine4/group32 64K sample
@@ -670,8 +699,25 @@ BF16 operands preserve the existing conversion; the library reduction
 order still needs numerical and model checks. Thirty-six prepared matrices
 and 32 MiB workspace require 3,053,453,312 additional bytes. Other shapes,
 attention, guarded launches and AR decode retain their previous dispatch.
-Masked build, a full-output synthetic GPU fixture and paired model proof
-are tracked separately from this device attribution.
+The masked build and full-array fixture pass, with all 33,554,432 output
+values exact against its sparse independent oracle. The separate unprofiled
+original-Q2 ABBA preserves all output IDs, with PP 1952.29 → 1751.12
+(−10.95% and −9.66%) and TG 28.853 → 28.826. The option remains off. The
+targeted TG1 trace confirms replacement of the 36 original kernels
+(121.482 ms) by 36 vendor GEMMs (62.891 ms). From the 2048-row embedding to
+logit reduction, `cuLibraryLoadData` totals 296.200 ms versus 4.046 ms.
+The separately profiled device span increases 1000.137 → 1267.553 ms.
+The profiles identify deferred code loading as a major contributor to the
+negative candidate even though its selected device leaf is faster.
+
+`2d10a7cb1` ports the historical capture-only code preparation before READY.
+It budgets 74 MiB of transient input/output storage, captures the original
+GDN library enqueue, validates kernel-only nodes and destroys the graph
+without instantiation or execution. Startup, exact outputs, peak memory,
+throughput and absence of timed code loading require a new comparison.
+The synthetic report, plain model receipt and separate trace are under
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-gdn-{fixture,model2k,trace2k}-20261210-r1/`.
+The SQLite reduction is `attribute.py` beside `runtime-attribution.json`.
 
 #### Native output divergence diagnostics
 
@@ -713,11 +759,23 @@ excludes it from text output and still verifies its raw SHA256 against the
 strong collection. See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-token11-exact-logits-20261210-r1/`,
 plan `1f610bfa72d141f269157bb28b7bd51054980ce125dadf6d128ea476dd7fd8e3`.
 
+The two diagnostic relinks retain those exact AR logits and capture 49
+BF16 residual rows for each phase. On the final row of the first prefill,
+all 49 boundaries and their 10,240 values agree. On the tenth AR decode,
+the input embedding and layer-0 output agree. The first difference is the
+zero-based layer-1 output, with 10,017 of 10,240 values different and
+relative L2 difference 0.1710. At layer 47 the relative L2 is 0.08386.
+The layer-1 span includes PLE in this model family. The capture has not yet
+separated its effect from the remainder of the layer and from prior state.
+All archive-object relinks and model calls pass. See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-token11-layer-rows-20261210-r1/`,
+plan `ae0946d11f0203834d9911b48866c04a7f8adb0326d0e3711009abec8faa1666`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
 gfx1150. Its model identity and evidence scope differ from the historical
-run. Four read-only Point SSH verifications on December 10 failed with
+run. Five read-only Point SSH verifications on December 10 failed with
 `No route to host` (exit 255). Retry when connectivity is restored and keep the
 matched shared-change gate open.
 
@@ -860,6 +918,19 @@ review `da773d2ef92bef8e4dc3402714b28f06f419764de45a384a87d30deb29916fcc`,
 strong `98cb62de55762d885da2590471e02042984922218086a54b56bf5fd06f736653`,
 release `aff1541780dbb448a2d47bbd5fabc8e0b324d7d63de2bf8320460c48491850f5`.
 See `worktrees/g01-halo-serving/evidence/g01-halo-serving-disconnect-20261210-r3/`.
+
+### Fatal prefill lifecycle with six peers
+
+`8a537fab7` extends the real C17 core fixture with a synthetic fatal failure
+on the second chunk of the exclusive cold prefill. Six credit-blocked
+peers return credit during that request and a second cold prompt waits.
+The failure retires the owner and all seven peers with backend errors,
+releases cold ownership once, takes no additional decode dispatch and
+leaves zero active and queued jobs. The bounded contract and mixed-arrival
+CTests pass ten repeats each in normal and ASan/UBSan builds. LSan was
+excluded for the host ptrace restriction. The first run with the broader
+regex lacked the separate bounded-test binary and remains in evidence.
+See `worktrees/g01-cold-prefill/evidence/g01-cold-prefill-fatal-peers-host-20261210-r1/`.
 
 ### Real SSD hits alongside cold prefill
 
