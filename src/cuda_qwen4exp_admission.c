@@ -9,6 +9,9 @@
 #if LIE_SPARK_IQ2_FIXED2048_PREFILL
 #include "cuda_spark_iq2_large_bound.h"
 #endif
+#if LIE_SPARK_Q2_FIXED2048_PREFILL
+#include "cuda_spark_q2_native_params.h"
+#endif
 #define MIB UINT64_C(1048576)
 static lie_status fail(lie_error *e,lie_status status,const char *message) {
     if(e)snprintf(e->message,sizeof(e->message),"%s",message);
@@ -164,6 +167,10 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
 #if LIE_SPARK_IQ2_FIXED2048_PREFILL
     if (!account_bytes(&device_accounted, LIE_CUDA_IQ2_PREFILL_TABLE_BYTES))
         return fail(e, LIE_RESOURCE_LIMIT, "IQ2 prefill tables overflow the device memory estimate");
+#endif
+#if LIE_SPARK_Q2_FIXED2048_PREFILL
+    if (!account_bytes(&device_accounted, LIE_CUDA_Q2_PREFILL_TABLE_BYTES))
+        return fail(e, LIE_RESOURCE_LIMIT, "Q2 prefill tables overflow the device memory estimate");
 #endif
     if(!account_bytes(&device_accounted,wz.fp8_prefill_budget_bytes)) {
         return fail(e,LIE_RESOURCE_LIMIT,"FP8 prefill sidecar admission overflows the device memory estimate");

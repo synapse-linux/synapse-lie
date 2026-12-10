@@ -4,6 +4,9 @@
 #if LIE_SPARK_IQ2_FIXED2048_PREFILL
 #include "cuda_spark_iq2_header_cache.h"
 #endif
+#if LIE_SPARK_Q2_FIXED2048_PREFILL
+#include "cuda_spark_q2_native_params.h"
+#endif
 
 static lie_status invalid(lie_error *e, const char *message) {
     if (e) snprintf(e->message, sizeof(e->message), "%s", message);
@@ -36,6 +39,10 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view(
     lie_cuda_qwen4exp_expert_args bound = *args;
     bound.weights = weight->encoded;
     bound.weight_type = weight->type;
+#if LIE_SPARK_Q2_FIXED2048_PREFILL
+    if (lie_spark_q2_native_params_model_eligible(&bound))
+        return lie_cuda_q2_native_params_enqueue(&bound, 1u, e);
+#endif
     return lie_cuda_qwen4exp_expert_enqueue(&bound, e);
 }
 
@@ -54,6 +61,10 @@ lie_status lie_cuda_qwen4exp_expert_enqueue_view_sticky(
     lie_cuda_qwen4exp_expert_args bound = *args;
     bound.weights = weight->encoded;
     bound.weight_type = weight->type;
+#if LIE_SPARK_Q2_FIXED2048_PREFILL
+    if (lie_spark_q2_native_params_model_eligible(&bound))
+        return lie_cuda_q2_native_params_enqueue(&bound, 0u, e);
+#endif
     return lie_cuda_qwen4exp_expert_enqueue_sticky(&bound, e);
 }
 

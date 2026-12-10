@@ -6,6 +6,9 @@
 #if LIE_SPARK_IQ2_FIXED2048_PREFILL
 #include "cuda_spark_iq2_header_cache.h"
 #endif
+#if LIE_SPARK_Q2_FIXED2048_PREFILL
+#include "cuda_spark_q2_native_params.h"
+#endif
 struct lie_cuda_qwen4exp_resources {
     pthread_t owner;
     lie_cuda_qwen4exp_resources_view view;
@@ -34,6 +37,9 @@ lie_status lie_cuda_qwen4exp_resources_create(const lie_qwen4exp_gguf *model,
     lie_status s=lie_cuda_memory_create_queued(&o->memory,o->memory_events,&r->view.memory,e);
 #if LIE_SPARK_IQ2_FIXED2048_PREFILL
     if (s == LIE_OK) s = lie_cuda_iq2_prefill_prepare(e);
+#endif
+#if LIE_SPARK_Q2_FIXED2048_PREFILL
+    if (s == LIE_OK) s = lie_cuda_q2_native_params_prepare(e);
 #endif
     if(s==LIE_OK)s=lie_cuda_direct_reader_create(r->view.memory,o->reader_budget_bytes,&r->reader,e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_create(model,
