@@ -169,6 +169,26 @@ The frozen reviewer fails on the missing candidate dispatch event.
 Offline timing reconciliation, 23 hashes and independent retirement pass.
 [Matched replay](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-matched-uninstrumented-fixed2048-replay).
 
+A separate device trace attributes 19.99 ms of the additional prefill
+kernel time to two QSA Q8 projections. The integrated path also spends
+19.78 ms more on the exact F32 router and joined GDN projections during
+31 decode forwards. With both exact QSA alternatives enabled on the same
+source, the fixed2048 ABBA passes its numerical oracle and output-ID gate.
+Median PP improves from 2310.42 to 2344.10 tok/s (+1.46%). Median TG is
+28.532 and 28.491. A separate candidate-only trace confirms 12 launches
+of each specialization within prefill. The retained inference and
+offline symbol review pass after a frozen-review parser error. The 8K,
+16K and 32K continuation retains all 1,536 output IDs and passes timing
+guards. `1bc584084` enables both QSA kernels in the CUDA release preset.
+[Device attribution and paired QSA results](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-fixed2048-matched-cuda-attribution).
+
+`0e02a42e2` restores the native exact-only BF16 GDN and PLE weight view
+guard. The current rounded-call regression and original exact native
+reference are both recorded. Four normal and sanitizer CTests pass three
+times each. The combined build and original-model test are distinct from
+the proposed exact F32 decode slice.
+[Exact-view evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-exact-gdn-and-ple-weight-views).
+
 SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).

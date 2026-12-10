@@ -1763,6 +1763,136 @@ that investigation.
 Plan `ac7f07bdd2c1d67b4d4086757beb788c402748285f6332e919fa9e638ddc3416`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-sp17-integrated-fixed2048-20261210-r1/`.
 
+### Spark fixed2048 matched CUDA attribution
+
+The separate CUDA-node traces use both exact ABBA executables, the same
+original weights, the same 2,048 physical IDs and all 32 matching output
+IDs. They locate prefill from the full-prompt embedding to the first
+vocabulary reduction, and decode from that boundary through the final
+reduction. Each arm records 32 matching reduction shapes, with 31 decode
+forwards after the first token. The interval union includes CUDA kernels,
+memory copies and memsets. It excludes process startup from both spans.
+
+| Device trace, ms | Native | Integrated | Change |
+| --- | ---: | ---: | ---: |
+| Prefill span | 807.20 | 852.13 | +44.93 |
+| Prefill CUDA activity union | 784.85 | 825.17 | +40.31 |
+| Prefill without recorded activity | 22.34 | 26.96 | +4.62 |
+| Decode span | 1094.05 | 1123.67 | +29.62 |
+| Decode CUDA activity union | 1055.25 | 1083.32 | +28.07 |
+| Decode without recorded activity | 38.80 | 40.35 | +1.55 |
+
+| Selected kernel family, summed ms | Native | Integrated | Change |
+| --- | ---: | ---: | ---: |
+| QSA Q8 input N13952 / K2560 | 22.15 | 36.25 | +14.10 |
+| QSA Q8 output N2560 / K6144 | 10.80 | 16.69 | +5.89 |
+| Shared Q8 down N2560 / K640 | 6.74 | 10.36 | +3.62 |
+| F16 HC injection N4 / K10240 | 22.27 | 26.94 | +4.67 |
+| F32 router N512 / K2560 decode | 19.73 | 36.75 | +17.01 |
+| F32 joined GDN N96 / K2560 decode | 6.92 | 9.68 | +2.76 |
+| IQ2 gate/up decode | 135.96 | 144.24 | +8.29 |
+| Q2 routed down decode | 96.88 | 96.00 | −0.88 |
+
+The two QSA leaves account for 19.99 ms of additional kernel time.
+The integrated path uses `dense_register_prefill` from the common
+Q8 dispatch. The native path uses the lossless plane-backed vector
+pair stores. The integrated path already carries the guarded and
+unguarded exact QSA alternatives. The paired fixed2048 comparison below
+tests both alternatives after the full-array and fault oracles. The prior
+isolated inconclusive runs remain available as controls.
+
+The decode gap is concentrated in the two original F32 projections.
+The integrated Qwen dense caller selects raw DS4 `native_matvec_rows`.
+The natively qualified `5230fe709` and `9b9ccf78c` use a separate
+exact BF16-representable storage loan and FP32 accumulation only on
+the two measured single-row output contracts. Carry the immutable
+certificate, budget and raw fallback into the integrated owner when
+adapting this path. This is separate from changing KV or quantizing
+model weights. The trace shows comparable Q8 vocabulary-head timings,
+and does not support prioritizing a head change for this gap.
+
+Both profile executions, the phase-boundary checks, the four raw
+Nsight artifact hashes and independent retirement pass. The complete
+geometry and stage tables retain device timing and dispatch counts.
+Use the uninstrumented ABBA for published rates. Plan
+`ffb5360c84c3abdd2615f19c7d958dda4b29d21a76b56174f771581aaca92b26`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-sp17-integrated-trace2048-20261210-r1/`.
+
+### Spark paired exact QSA prefill
+
+Two binaries from the same `8b62dd334` source differ only in the two
+QSA prefill options. The candidate runs the original Q2 weights and
+the retained 2,048 physical IDs in one chunk, C1 AR, TG32 and cache
+off. Before loading the model, the GPU oracle checks all 28,573,696 BF16
+entries for N13952/K2560, all 5,242,880 entries for N2560/K6144, both
+output guards and all three guarded graph fault cases.
+
+| ABBA arm | PP tok/s | TG tok/s |
+| --- | ---: | ---: |
+| Control A | 2309.82 | 28.570 |
+| Paired QSA A | 2328.76 | 28.473 |
+| Paired QSA B | 2359.44 | 28.509 |
+| Control B | 2311.03 | 28.494 |
+| Control median | 2310.42 | 28.532 |
+| Paired QSA median | 2344.10 | 28.491 |
+
+PP gains of 0.82% and 2.09% clear the positive-pair threshold. The
+median gains 1.46%, above the prespecified 0.5%. TG changes by −0.34%
+and +0.05% within the prespecified 1% loss limit. All four 32-token
+streams match the native IDs. Offline review recomputes timing and
+validates 28 collected hashes. The keeper and two independent release
+scans pass. The measured candidate is an experimental build.
+
+Plan `8129171bf0a3a803be38e7ddf6b1eeea19e616064d0f0a23e0253c81ace58a0f`.
+Candidate binary `a4e6a59d7f645c4f72e2d33e1f78376a7d14a63fc82caf7a35e2365d82641797`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-sp17-qsa-paired-model2048-20261210-r1/`.
+
+A separate candidate-only device trace records 12 launches of each
+expected specialization, all between the full-prompt embedding and first
+vocabulary reduction. QSA input takes 21.67 ms and guarded output takes
+10.95 ms, against 36.25 ms and 16.69 ms in the integrated control trace.
+The trace preserves all 32 IDs. Its model exits 0 and the frozen reviewer
+exits 1 because Nsight prints template arguments as explicitly cast
+integers and booleans. Independent release passes. Offline review
+validates both collected trace hashes, SQLite integrity, both launch
+geometries and the original physical input. The reviewed trace proves
+the selected path. Throughput figures come from the separate ABBA.
+
+Plan `6310b405fd19b9b695fb160e02707f4ca26bd0048ddbea08faeace3862e350bc`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-sp17-qsa-paired-trace2048-20261210-r1/`.
+
+The separate continuation guard uses the same two binaries in ABBA,
+the retained corpus, 2,048-token chunks and TG128. All twelve output
+streams match the 1,536 historical IDs. At 8K, 16K and 32K paired
+median PP improves from 2244.74 to 2302.07, 2181.86 to 2232.14 and
+2106.26 to 2157.79 tok/s. Median TG changes by −0.01%, −0.01% and
+−0.04%. All four commands exit 0. The first release parser asks for
+a fixture outside this scope. The corrected independent reviewer
+validates 26 hashes and two empty retirement scans for the same run.
+`1bc584084` enables both measured kernels in the Spark release preset,
+with existing phase, geometry, layout and device guards. Q4 CUDA and
+longer contexts remain separate qualification gates.
+
+Plan `9af148aae1270f8b9aa274ab2a60deae69d38d44e7c84b1cf37d4123f874e333`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-sp17-qsa-paired-walk32k-20261210-r1/`.
+
+### Spark exact GDN and PLE weight views
+
+`7382bac21` contains `d17394b3d` and requires exact BF16 views for
+the GDN and PLE operands. The integrated `8b62dd334` lacked that ancestry
+and called the rounded converter in `prepare_bf16_views`. Its retained
+model output comparisons still match within their recorded scope.
+`0e02a42e2` restores exact certification at that caller and leaves the
+explicit rounding API and E4M3 decoding available to their callers.
+The independently retained native Q2 run loads the original weights
+with the exact guard. The new integrated build and real-model replay
+are separate gates.
+
+Four CPU contracts pass three times under normal and ASan/UBSan builds.
+The weight fixture rejects a late inexact value without any allocation
+or upload and verifies the exact counterpart. These are host contracts.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-exact-bf16-views-host-20261210-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
