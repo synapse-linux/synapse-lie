@@ -655,8 +655,13 @@ are representable. It uses the memory and dispatch contracts shared by
 bench and server. In a same-source original-Q2 PP2048/TG32 C1 AR ABBA,
 TG improves 28.534 → 29.046 tok/s (+1.80%) and PP changes 2343.16 →
 2331.89 tok/s (−0.48%). All 128 IDs match. The GPU full-array oracle
-and a separate executed-kernel trace pass. Quality and constrained-memory
-qualification remain open before the release preset selects this route.
+and a separate executed-kernel trace pass. The four original-Q2 quality
+prompts preserve the native reference's 1,513 IDs, finish conditions and
+existing task limitations. The constrained host fallback preserves all
+32 tested IDs and the prepared GDN prefill. Device-cap planning retains
+the original F32 route with insufficient headroom for the sidecar. An
+actual forward at the device-budget boundary remains open before selection
+in the release preset.
 [Source and evidence](PROGRESS.md#december-10--exact-f32-decode-views-for-the-spark-q2-router-and-gdn).
 
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired

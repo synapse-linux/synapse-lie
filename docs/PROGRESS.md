@@ -29,12 +29,23 @@ bounds and all 128 output IDs agree. The ABBA completes before the
 profiler is stopped on the changed process group. Independent retirement
 passes. A separate trace with verified process ancestry confirms 1,488
 router and 1,116 joined GDN launches in decode. The complete raw frame
-and trace hashes verify locally. The option remains a qualification
-build setting pending quality and memory-pressure checks.
+and trace hashes verify locally. The same ON executable preserves all
+1,513 IDs and four finish conditions of the retained native Q2 quality
+run. Two answers reach the 512-token cap and the memo rewrite remains
+incomplete. The independent release and 28 collected hashes pass.
+The 1,494 MiB host cap drops the 143,523,840-byte device sidecar and
+executes the original F32 projections. All 32 output IDs match the broad
+budget and retained core run. Both arms execute the same 72 GDN prefill
+calls. A separate metadata check declines the sidecar under a 54,429 MiB
+device cap and retains GDN. Independent release passes. Promotion still
+requires a forward at the device-budget boundary because the required
+workspace is calculated after sidecar admission.
 
 Evidence `evidence/g01-spark-f32-exact-model-host-20261210-r3/`,
-`evidence/g01-spark-f32-exact-model2048-20261210-r2/` and
-`evidence/g01-spark-f32-exact-decode-trace2048-20261210-r1/`.
+`evidence/g01-spark-f32-exact-model2048-20261210-r2/`,
+`evidence/g01-spark-f32-exact-decode-trace2048-20261210-r1/`,
+`evidence/g01-spark-f32-exact-natural-quality-20261210-r1/` and
+`evidence/g01-spark-f32-exact-pressure-20261210-r1/`.
 
 ## December 10 — Select the qualified packed QSA prefill projections
 
