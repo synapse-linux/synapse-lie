@@ -692,6 +692,13 @@ are 2398.05 and 2372.27 PP, 29.144 and 28.482 TG, with exact output IDs in
 all eight runs. Keep the decode gap open alongside the workspace gate.
 [Protocol and evidence](PROGRESS.md#december-10--repeat-the-native-spark-fixed-2k-comparison).
 
+The guarded release trace confirms 96 individual shared Q8 gate/up calls.
+Against the retained joined design, gate/up and SwiGLU take 17.368 ms in
+the preset and 13.486 ms in the native trace including its 96 device copies.
+Shared down takes 10.342 and 6.742 ms respectively. Fixed2048 attribution
+keeps the joined candidate and the shared-down specialization independent.
+[Device activities and limits](PROGRESS.md#december-10--account-for-the-native-shared-q8-pair-copies-on-spark).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).

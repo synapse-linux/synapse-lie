@@ -1,3 +1,34 @@
+## December 10 — Account for the native shared Q8 pair copies on Spark
+
+The guarded preset `1908d8a84` runs the original Q2 physical PP2048,
+chunk2048, C1 AR TG32 trace on Spark. The replay of the archived native
+`7382bac21` trace and the new trace verifies both SQLite hashes, the 2,048
+input IDs and the 32 output IDs. At each layer, the native path copies the
+BF16 input into its private arena immediately before cuBLAS and copies the
+BF16 activation out after SwiGLU. The copies are on the same stream as the
+GEMM and activation. The guarded preset uses existing runtime loans.
+
+| Shared expert activity before first logits | Native, ms | Guarded preset, ms |
+| --- | ---: | ---: |
+| Q8 gate/up projections and SwiGLU | 10.052 | 17.368 |
+| Pair input/output device copies | 3.434 | 0.000 |
+| Gate/up, SwiGLU and pair copies | 13.486 | 17.368 |
+| Q8 down projection, 48 layers | 6.742 | 10.342 |
+
+The measured gate/up difference is 3.882 ms including copies. The separate
+shared-down difference is 3.600 ms. These are device events from one trace
+per executable. The paired unprofiled benchmark remains the throughput
+reference. For the joined candidate, test whether the current aligned
+runtime input/activation loans can feed the original library schedule
+directly. Keep FP32 accumulation and the original decoded Q8 operands.
+Check selected kernel, output, failure retirement and admission with the
+extra operand and workspace bytes before qualifying any timing. Keep the
+shared-down change independent so the gains remain attributable.
+
+Independent release and the nine file hashes in the strong collection pass.
+Plan `86a705575467502399124d922315ed35d2bb8f8cf9151547c2cf1aae7210b3d2`.
+Evidence `evidence/g01-spark-shared-q8-selected-trace2048-20261210-r1/`.
+
 ## December 10 — Give mandatory Spark workspace priority over the exact FP32 cache
 
 The earlier 55,114 MiB run admitted the exact FP32 sidecar while leaving too
@@ -54,9 +85,8 @@ Replay evidence `evidence/g01-spark-native-selected-f32-20261210-r1/`.
 
 Older fixed2048 device profiles show 10.05 ms in native joined shared Q8
 gate/up and SwiGLU, compared with 17.11 ms in the separate integrated path.
-They precede the current preset. Refresh device attribution before carrying
-over the exact native Q8 pair. Keep the separately measured shared-down
-projection outside that first change. Historical attribution
+The [current replay](#december-10--account-for-the-native-shared-q8-pair-copies-on-spark)
+also accounts for the native pair's copies. Historical kernel-only attribution
 `evidence/g01-spark-shared-q8-prefill-attribution-20261210-r1/`.
 
 ## December 10 — Repeat the native Spark fixed-2K comparison
