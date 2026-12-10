@@ -43,8 +43,8 @@ Its AR samples vary by run order.
 Each ABBA pair uses 2,048 physical prompt tokens, chunk2048, capacity4096,
 C1 and cache off. Halo reports harmonic means and Spark reports medians of
 the paired rates in tokens/s. The IQ2-only Spark diagnostic retains the
-earlier FP8 policy. The Q2_K down comparison uses original weight precision
-in both arms. The [December 5 release walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md)
+earlier FP8 policy. The Q2_K down and later Q8 comparisons use original weight
+precision in both arms. The Spark GDN comparisons remain opt-in. The [December 5 release walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md)
 uses a separate context and checkpoint protocol.
 
 | Case | Output tokens | Control PP / TG | Candidate PP / TG |
@@ -53,9 +53,14 @@ uses a separate context and checkpoint protocol.
 | Halo Antirez Q4 MTP | 128 | 1,469.39 / 33.670 | 1,599.55 / 33.683 |
 | Halo Antirez Q2 MTP · dense F32 finalization | 128 | 1,523.62 / 34.543 | 1,592.17 / 35.253 |
 | Halo Antirez Q4 MTP · dense F32 finalization | 128 | 1,598.00 / 33.125 | 1,668.30 / 33.681 |
+| Halo Antirez Q2 MTP · verified short default | 128 | 1,518.05 / 34.587 | 1,586.27 / 35.374 |
+| Halo Antirez Q4 MTP · verified short default | 128 | 1,598.77 / 32.647 | 1,665.60 / 33.565 |
 | Spark Antirez Q2 AR · IQ2 kernel only | 32 | 1,118.44 / 29.205 | 1,916.44 / 29.177 |
 | Spark Antirez Q2 AR · restore original weight precision | 32 | 1,917.22 / 28.998 | 1,794.73 / 28.876 |
 | Spark Antirez Q2 AR · original Q2_K down kernel | 32 | 1,798.45 / 28.971 | 1,923.87 / 28.928 |
+| Spark Antirez Q2 AR · original Q8 warp geometry | 32 | 1,924.19 / 28.941 | 1,952.71 / 28.817 |
+| Spark Antirez Q2 AR · GDN Q8 without code preparation | 32 | 1,952.29 / 28.853 | 1,751.12 / 28.826 |
+| Spark Antirez Q2 AR · GDN Q8 with startup code preparation | 32 | 1,951.54 / 28.786 | 2,056.09 / 28.850 |
 
 Longer-context recovery, Spark output parity against its native reference
 and Strix Point qualification remain open.

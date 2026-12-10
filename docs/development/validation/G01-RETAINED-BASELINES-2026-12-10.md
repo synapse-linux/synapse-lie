@@ -714,8 +714,27 @@ negative candidate even though its selected device leaf is faster.
 It budgets 74 MiB of transient input/output storage, captures the original
 GDN library enqueue, validates kernel-only nodes and destroys the graph
 without instantiation or execution. Startup, exact outputs, peak memory,
-throughput and absence of timed code loading require a new comparison.
-The synthetic report, plain model receipt and separate trace are under
+throughput and timed code loading are checked in their own scopes.
+
+The second unprofiled ABBA recovers PP 1951.54 → 2056.09 (+4.89% and
++5.83%), TG 28.786 → 28.850, and all 32 IDs in each pair. The separately
+profiled run finds 36 vendor GEMMs at 65.033 ms versus 36 native Q8
+work units at 122.557 ms. `cuLibraryLoadData` during the measured device
+span drops from 296.200 ms in the unprepared candidate to 4.115 ms after
+startup preparation. The matched trace reference has 3.845 ms. The candidate
+records one begin/end capture before embedding, zero startup vendor GEMMs
+and zero graph instantiation or launches in that interval. Load-to-ready
+varies across both plain pairs (reference 29.551–31.219 s, candidate
+29.738–30.677 s). This scope leaves a 14.34% PP gap to the 2400.42 matched
+native reference and retains the option for explicitly selected builds.
+
+Plan `7baa5f3190a06630191317123c8dbabb8c8e30e5b69bb5f89122befb0baf8393`
+ABBA and plan `7085883870a23dd05213b1ddd539ee842cffda9b9b2abed170ad03706dc80c2c`
+device trace pass all command, hash and release checks. See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-gdn-code-{model2k,trace2k}-20261210-r1/`.
+The separately sealed trace assets include `code-prep-audit.json` and
+`runtime-attribution.json`.
+The initial synthetic report, plain model receipt and separate trace are under
 `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-gdn-{fixture,model2k,trace2k}-20261210-r1/`.
 The SQLite reduction is `attribute.py` beside `runtime-attribution.json`.
 
@@ -932,6 +951,17 @@ excluded for the host ptrace restriction. The first run with the broader
 regex lacked the separate bounded-test binary and remains in evidence.
 See `worktrees/g01-cold-prefill/evidence/g01-cold-prefill-fatal-peers-host-20261210-r1/`.
 
+### Nonmutating SSD read error falls back to exclusive prefill
+
+`3cad3a5eb` injects EIO into an optional SSD read before device state is
+applied. The original C17 store/core records a miss and no state upload.
+The request takes cold ownership, recomputes all eight fixture tokens in
+two chunks and only starts decode after release. The provider and storage
+request are synthetic and the store uses a real isolated fixture path.
+Both native-state and KVC tests pass five repeats under normal and
+ASan/UBSan builds. See
+`worktrees/g01-cold-prefill/evidence/g01-cold-prefill-ssd-miss-host-20261210-r1/`.
+
 ### Real SSD hits alongside cold prefill
 
 A private SSD store seeded a checkpoint from original Q2. The AR and MTP
@@ -1011,10 +1041,12 @@ Read-only remote ref evidence on December 10 binds public master to
 `34b186381e27c945fa8db5e2522749593139c013`, develop to
 `9e793a64d725394ee5763b03dd1f143a4a2d8a6c` and gh-pages to
 `92ff15b8f7eb3f4b2990aac0dbe72783c0caede7`. The local preview
-`docs/g01-pages-preview@2f254499c` retains historical release graphs and
+`docs/g01-pages-preview@0441342f5` retains historical release graphs and
 adds an explicitly scoped table backed by the same JSON as the README.
 The checker verifies links, row values and release data preservation.
 Desktop and mobile Firefox renders and served page/data checks passed.
+The table uses the existing narrow-screen card layout.
 See `evidence/g01-public-ref-check-20261210/refs.tsv` and
-`evidence/g01-pages-bench-preview-20261210-r2/result.json`. Final release
+`evidence/g01-pages-bench-preview-20261210-r3/result.json` and
+`evidence/g01-pages-table-preview-20261210-r2/result.json`. Final release
 tables depend on the remaining performance and correctness gates.
