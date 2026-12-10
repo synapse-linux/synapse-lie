@@ -64,7 +64,7 @@ lie_status lie_qwen4exp_ple_table_gather_layout(const lie_qwen4exp_ple_table *t,
 }
 
 int main(void) {
-    const int32_t history[]={2,1},tokens[]={3,4,5};
+    const int32_t history[]={1,2},tokens[]={3,4,5};
     state.status=(lie_cuda_qwen_state_status){.rows=3,.generation=41,
         .phase=LIE_QWEN_STATE_ACTIVE};
     state.view=(lie_cuda_qwen_state_view){.tokens=tokens,.history=history,
@@ -189,7 +189,8 @@ int main(void) {
         cohort_ticket.gather.io.owner==&queue);
     lie_qwen_ngram_options options;assert(lie_qwen4exp_ngram_options(&model,&options,NULL)==LIE_OK);
     uint32_t expected_peer[8];int32_t peer_tail[2];
-    assert(lie_qwen_ngram_plan(&options,peer_history,2u,peer_tokens,2u,
+    const int32_t peer_lags[]={peer_history[1],peer_history[0]};
+    assert(lie_qwen_ngram_plan(&options,peer_lags,2u,peer_tokens,2u,
         expected_peer,8u,peer_tail,2u));
     assert(!memcmp(joined_ple_ids+12u,expected_peer,sizeof(expected_peer)));
     cohort_ticket.rows=0xdeadbeefu;gather_result=LIE_RESOURCE_LIMIT;

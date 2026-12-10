@@ -35,6 +35,8 @@ lie_status lie_cuda_qwen4exp_ple_rows_plan(const lie_qwen4exp_gguf *model,
     s=lie_cuda_qwen_state_borrow(state,&view,e);if(s!=LIE_OK)return s;
     lie_qwen_ngram_options options;
     s=lie_qwen4exp_ngram_options(model,&options,e);if(s!=LIE_OK)return s;
+    if(options.order<2u||options.order>LIE_QWEN4EXP_NGRAM_ORDER)
+        return fail(e,LIE_INVALID,"Qwen4Exp PLE hash order exceeds the State adapter");
     const size_t history_count=(size_t)options.order-1u;
     const size_t heads=(size_t)(options.order-1u)*options.heads_per_order;
     if(view.rows!=status.rows||view.history_tokens!=history_count||
@@ -58,8 +60,11 @@ lie_status lie_cuda_qwen4exp_ple_rows_plan(const lie_qwen4exp_gguf *model,
        overlap(row_count,sizeof(*row_count),view.history,history_bytes)||
        overlap(row_count,sizeof(*row_count),view.tokens,token_bytes))
         return fail(e,LIE_INVALID,"Invalid or aliased Qwen4Exp PLE row spans");
-    int32_t tail[LIE_QWEN4EXP_NGRAM_ORDER-1u];
-    if(!lie_qwen_ngram_plan(&options,view.history,history_count,view.tokens,
+    /* The hash planner consumes newest-first lags from chronological State. */
+    int32_t lags[LIE_QWEN4EXP_NGRAM_ORDER-1u],tail[LIE_QWEN4EXP_NGRAM_ORDER-1u];
+    for(size_t j=0;j<history_count;++j)
+        lags[j]=view.history[history_count-1u-j];
+    if(!lie_qwen_ngram_plan(&options,lags,history_count,view.tokens,
         status.rows,row_ids,capacity,tail,history_count))
         return fail(e,LIE_INVALID,"Qwen4Exp model metadata or active tokens cannot plan PLE rows");
     *row_count=(uint32_t)count;
@@ -113,7 +118,8 @@ lie_status lie_cuda_qwen4exp_ple_rows_forecast(const lie_qwen4exp_gguf *model,
             return fail(e,LIE_INVALID,"Qwen4Exp PLE forecast token is outside vocabulary");
     int32_t raw_tail[LIE_QWEN4EXP_NGRAM_ORDER-1u],tail[LIE_QWEN4EXP_NGRAM_ORDER-1u];
     for(size_t j=0;j<history_count;++j)
-        raw_tail[j]=j<view.rows?view.tokens[view.rows-1u-j]:view.history[j-view.rows];
+        raw_tail[j]=j<view.rows?view.tokens[view.rows-1u-j]:
+            view.history[history_count-1u-(j-view.rows)];
     if(!lie_qwen_ngram_plan(&options,raw_tail,history_count,next,next_rows,
         row_ids,capacity,tail,history_count))
         return fail(e,LIE_INVALID,"Qwen4Exp PLE forecast cannot plan next chunk");

@@ -541,9 +541,11 @@ int main(void) {
             joined_tokens[0]==state_tokens[0]&&joined_tokens[1]==peer_tokens[0]);
         lie_qwen_ngram_options ngram;assert(lie_qwen4exp_ngram_options(&model,&ngram,NULL)==LIE_OK);
         uint32_t expected_state[16],expected_peer[16];int32_t tail[2];
-        assert(lie_qwen_ngram_plan(&ngram,state_history,2u,state_tokens,1u,
+        const int32_t state_lags[]={state_history[1],state_history[0]};
+        const int32_t peer_lags[]={peer_history[1],peer_history[0]};
+        assert(lie_qwen_ngram_plan(&ngram,state_lags,2u,state_tokens,1u,
             expected_state,16u,tail,2u));
-        assert(lie_qwen_ngram_plan(&ngram,peer_history,2u,peer_tokens,1u,
+        assert(lie_qwen_ngram_plan(&ngram,peer_lags,2u,peer_tokens,1u,
             expected_peer,16u,tail,2u));
         assert(!memcmp(joined_ple,expected_state,sizeof(expected_state))&&
             !memcmp(joined_ple+16u,expected_peer,sizeof(expected_peer)));
