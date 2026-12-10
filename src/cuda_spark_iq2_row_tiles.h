@@ -2,6 +2,7 @@
 #ifndef LIE_CUDA_SPARK_IQ2_ROW_TILES_H
 #define LIE_CUDA_SPARK_IQ2_ROW_TILES_H
 #include <stdint.h>
+enum { LIE_SPARK_IQ2_COLUMN_WM = 1u, LIE_SPARK_IQ2_COLUMN_WN = 8u };
 #ifdef __CUDACC__
 #define LIE_IQ2_ROW_INLINE static __host__ __device__ __forceinline__
 #else
