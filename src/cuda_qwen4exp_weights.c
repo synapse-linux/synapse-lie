@@ -1008,11 +1008,14 @@ static lie_status prepare_bf16_views(lie_cuda_qwen4exp_weights *w,lie_error *e) 
         lie_status s=lie_gguf_tensor_read(file,entry->tensor_index,0,encoded,
             (size_t)info->data_bytes,e);
         if(s!=LIE_OK) {free(staging);free(encoded);return s;}
-        lie_weight_status decoded=lie_weight_decode_bf16(encoding,encoded,
+        lie_weight_status decoded=lie_weight_decode_bf16_exact(encoding,encoded,
             (size_t)info->data_bytes,(size_t)entry->elements,
             staging+(size_t)(entry->offset/sizeof(uint16_t)),(size_t)entry->elements);
         if(decoded!=LIE_WEIGHT_OK) {
             free(staging);free(encoded);
+            if(decoded==LIE_WEIGHT_INEXACT)
+                return fail_tensor(e,LIE_UNSUPPORTED,info,
+                    "Lossy model weight conversion to BF16 is prohibited");
             if(decoded==LIE_WEIGHT_NONFINITE)
                 return fail_tensor(e,LIE_INVALID,info,
                     "GDN/PLE convolution source contains a non-finite value");

@@ -84,9 +84,15 @@ static lie_weight_status decode_e4m3_row(const unsigned char *row, float *out) {
     return LIE_WEIGHT_OK;
 }
 
-lie_weight_status lie_weight_decode_bf16(lie_weight_encoding encoding,
+static int exact_bf16(float value) {
+    uint32_t bits;
+    memcpy(&bits, &value, sizeof(bits));
+    return (bits & 0xffffu) == 0;
+}
+
+static lie_weight_status decode_bf16(lie_weight_encoding encoding,
     const void *source, size_t source_bytes, size_t count,
-    uint16_t *output, size_t output_capacity) {
+    uint16_t *output, size_t output_capacity, int require_exact) {
     if (!source || !output || !count || count > SIZE_MAX / sizeof(*output))
         return LIE_WEIGHT_INVALID;
     size_t bytes;
@@ -128,6 +134,28 @@ lie_weight_status lie_weight_decode_bf16(lie_weight_encoding encoding,
             if ((read_half(input + block * 34) & 0x7c00u) == 0x7c00u)
                 return LIE_WEIGHT_NONFINITE;
     }
+    /* A finite F16 scale times an int8 fits exactly in binary32. Check the
+     * whole source before writing a BF16 weight view. */
+    if (require_exact && encoding == LIE_WEIGHT_ENCODING_F32) {
+        for (size_t i = 0; i < count; ++i)
+            if (read_word(input + i * 4) & 0xffffu)
+                return LIE_WEIGHT_INEXACT;
+    } else if (require_exact && encoding == LIE_WEIGHT_ENCODING_F16) {
+        for (size_t i = 0; i < count; ++i)
+            if (!exact_bf16(half_float(read_half(input + i * 2))))
+                return LIE_WEIGHT_INEXACT;
+    } else if (require_exact && encoding == LIE_WEIGHT_ENCODING_Q8_0) {
+        for (size_t block = 0; block < count / 32; ++block) {
+            const unsigned char *p = input + block * 34;
+            const float scale = half_float(read_half(p));
+            for (size_t j = 0; j < 32; ++j) {
+                int value = p[2 + j];
+                if (value >= 128) value -= 256;
+                if (!exact_bf16(scale * (float)value))
+                    return LIE_WEIGHT_INEXACT;
+            }
+        }
+    }
     if (encoding == LIE_WEIGHT_ENCODING_F16) {
         for (size_t i = 0; i < count; ++i)
             output[i] = bf16(half_float(read_half(input + i * 2)));
@@ -153,6 +181,20 @@ lie_weight_status lie_weight_decode_bf16(lie_weight_encoding encoding,
         }
     }
     return LIE_WEIGHT_OK;
+}
+
+lie_weight_status lie_weight_decode_bf16(lie_weight_encoding encoding,
+    const void *source, size_t source_bytes, size_t count,
+    uint16_t *output, size_t output_capacity) {
+    return decode_bf16(encoding, source, source_bytes, count,
+                       output, output_capacity, 0);
+}
+
+lie_weight_status lie_weight_decode_bf16_exact(lie_weight_encoding encoding,
+    const void *source, size_t source_bytes, size_t count,
+    uint16_t *output, size_t output_capacity) {
+    return decode_bf16(encoding, source, source_bytes, count,
+                       output, output_capacity, 1);
 }
 
 lie_weight_status lie_weight_row_bytes(lie_weight_encoding format, size_t n, size_t *bytes) {

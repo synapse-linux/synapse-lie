@@ -1,3 +1,19 @@
+## December 10 — Restore exact BF16 weight views on Spark
+
+The original Qwen C17 CUDA weight owner again checks every value before
+creating GDN and PLE BF16 views. The retained native reference
+`7382bac21` contains `d17394b3d`, which introduced this check. The integrated
+`8b62dd334` lacked that ancestry and called the rounded converter. Restore
+the exact API while preserving the explicit rounded converter and the
+DeepSeek Engram decoding path.
+
+Four CPU contracts pass three times in normal and ASan/UBSan builds. The
+weight-owner fixture confirms that one inexact final value rejects the
+whole view before allocating or uploading it. Its exact counterpart
+preserves the full operand. Evidence is in
+`evidence/g01-spark-exact-bf16-views-host-20261210-r1/`.
+The integrated CUDA build and original-model replay remain to be verified.
+
 ## December 5 — Antirez Q4 CUDA autoregressive source integration
 
 The shared CUDA model admission selects the original Q2 or Q4 trunk by its

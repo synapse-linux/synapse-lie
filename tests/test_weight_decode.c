@@ -31,8 +31,63 @@ static uint16_t expected_bf16(double value) {
     assert(!(bits & 0xffffu));
     return (uint16_t)(bits >> 16);
 }
+static double bf16_value(uint16_t h) {
+    unsigned exponent = (h >> 7) & 255u, mantissa = h & 127u;
+    double v = exponent ? ldexp(1.0 + mantissa / 128.0, (int)exponent - 127)
+                        : ldexp((double)mantissa, -133);
+    return h & 0x8000u ? -v : v;
+}
+static void exact_f32_and_bf16(void) {
+    const int modes[] = {FE_TONEAREST, FE_UPWARD, FE_DOWNWARD, FE_TOWARDZERO};
+    for (size_t mode = 0; mode < sizeof(modes) / sizeof(modes[0]); ++mode) {
+        assert(fesetround(modes[mode]) == 0);
+        for (unsigned h = 0; h <= UINT16_MAX; ++h) {
+            unsigned char data[4]; uint16_t out = 0xdead;
+            half_bytes(data, (uint16_t)h);
+            lie_weight_status s = lie_weight_decode_bf16_exact(
+                LIE_WEIGHT_ENCODING_BF16, data, 2, 1, &out, 1);
+            int finite = (h & 0x7f80u) != 0x7f80u;
+            assert(s == (finite ? LIE_WEIGHT_OK : LIE_WEIGHT_NONFINITE));
+            assert(out == (finite ? h : 0xdeadu));
+            out = 0xdead;
+            word_bytes(data, (uint32_t)h << 16);
+            s = lie_weight_decode_bf16_exact(LIE_WEIGHT_ENCODING_F32, data, 4, 1, &out, 1);
+            assert(s == (finite ? LIE_WEIGHT_OK : LIE_WEIGHT_NONFINITE));
+            assert(out == (finite ? h : 0xdeadu));
+            /* One binary32 low bit changes the source while remaining finite,
+             * including subnormals, signed zero and the largest BF16 values. */
+            out = 0xdead;
+            word_bytes(data, ((uint32_t)h << 16) | 1u);
+            s = lie_weight_decode_bf16_exact(LIE_WEIGHT_ENCODING_F32, data, 4, 1, &out, 1);
+            assert(s == (finite ? LIE_WEIGHT_INEXACT : LIE_WEIGHT_NONFINITE));
+            assert(out == 0xdeadu);
+        }
+    }
+    assert(fesetround(FE_TONEAREST) == 0);
+    /* Late rejection must not publish a rounded or partially written view. */
+    unsigned char mixed[12]; uint16_t out[3] = {0xa123, 0xb456, 0xc789};
+    const uint16_t saved[3] = {0xa123, 0xb456, 0xc789};
+    word_bytes(mixed, 0x3f800000u); word_bytes(mixed + 4, 0x80000000u);
+    word_bytes(mixed + 8, 0x3f800001u);
+    assert(lie_weight_decode_bf16_exact(LIE_WEIGHT_ENCODING_F32, mixed, 12, 3,
+                                      out, 3) == LIE_WEIGHT_INEXACT);
+    assert(!memcmp(out, saved, sizeof(out)));
+    word_bytes(mixed, 0x3f800001u); word_bytes(mixed + 8, 0x7f800000u);
+    assert(lie_weight_decode_bf16_exact(LIE_WEIGHT_ENCODING_F32, mixed, 12, 3,
+                                      out, 3) == LIE_WEIGHT_NONFINITE);
+    assert(!memcmp(out, saved, sizeof(out)));
+    assert(lie_weight_decode_bf16_exact(LIE_WEIGHT_ENCODING_F32, mixed, 11, 3,
+                                      out, 3) == LIE_WEIGHT_INVALID);
+    assert(lie_weight_decode_bf16_exact(LIE_WEIGHT_ENCODING_F32, mixed, 12, 3,
+                                      out, 2) == LIE_WEIGHT_BUFFER_SMALL);
+    assert(lie_weight_decode_bf16_exact(LIE_WEIGHT_ENCODING_F16, mixed, 2, 1,
+                                      (uint16_t *)mixed, 1) == LIE_WEIGHT_INVALID);
+    assert(lie_weight_decode_bf16_exact(LIE_WEIGHT_ENCODING_F32, mixed, 12, SIZE_MAX,
+                                      out, 3) == LIE_WEIGHT_INVALID);
+}
 int main(void) {
     assert(fesetround(FE_TONEAREST) == 0);
+    exact_f32_and_bf16();
     unsigned char data[272]; uint16_t out[258];
     unsigned char f32[16];
     const uint32_t f32_bits[] = {0x3f800000u,0x3f808000u,0x3f818000u,0xbf808000u};
@@ -66,6 +121,17 @@ int main(void) {
             assert(out[0] == expected_bf16(half_value((uint16_t)h)));
             ++checked;
         }
+        uint16_t exact = 0xdead;
+        status = lie_weight_decode_bf16_exact(LIE_WEIGHT_ENCODING_F16, data, 2, 1, &exact, 1);
+        if ((h & 0x7c00u) == 0x7c00u) {
+            assert(status == LIE_WEIGHT_NONFINITE && exact == 0xdeadu);
+        } else {
+            double value = half_value((uint16_t)h);
+            uint16_t rounded = expected_bf16(value);
+            int same = value == bf16_value(rounded);
+            assert(status == (same ? LIE_WEIGHT_OK : LIE_WEIGHT_INEXACT));
+            assert(exact == (same ? rounded : 0xdeadu));
+        }
     }
     size_t quantized = 0;
     for (unsigned h = 0; h <= UINT16_MAX; h += 31) {
@@ -79,11 +145,21 @@ int main(void) {
         assert(lie_weight_decode_bf16(LIE_WEIGHT_ENCODING_Q8_0, data, sizeof(data),
             256, out + 1, 256) == LIE_WEIGHT_OK);
         assert(out[0] == 0xbeef && out[257] == 0xbeef);
+        int all_exact = 1;
         for (unsigned q = 0; q < 256; ++q) {
             int signed_q = q >= 128 ? (int)q - 256 : (int)q;
-            assert(out[q + 1] == expected_bf16(half_value((uint16_t)h) * signed_q));
+            double value = half_value((uint16_t)h) * signed_q;
+            assert(out[q + 1] == expected_bf16(value));
+            if (value != bf16_value(out[q + 1])) all_exact = 0;
             ++quantized;
         }
+        uint16_t exact[258]; memset(exact, 0xa5, sizeof(exact));
+        lie_weight_status status = lie_weight_decode_bf16_exact(
+            LIE_WEIGHT_ENCODING_Q8_0, data, sizeof(data), 256, exact + 1, 256);
+        assert(status == (all_exact ? LIE_WEIGHT_OK : LIE_WEIGHT_INEXACT));
+        assert(exact[0] == 0xa5a5u && exact[257] == 0xa5a5u);
+        if (all_exact) assert(!memcmp(exact + 1, out + 1, 256 * sizeof(*out)));
+        else for (unsigned q = 1; q <= 256; ++q) assert(exact[q] == 0xa5a5u);
     }
     memset(out, 0x55, sizeof(out));
     half_bytes(data + 7 * 34, 0x7c01);
@@ -120,6 +196,6 @@ int main(void) {
     assert(lie_weight_decode_f32(LIE_WEIGHT_ENCODING_IQ4_NL, iq4_row, 18, 32, expanded_row, 31) == LIE_WEIGHT_BUFFER_SMALL);
     assert(lie_weight_decode_f32(LIE_WEIGHT_ENCODING_IQ4_NL, iq4_row, 18, 32,
                                   (float *)iq4_row, 32) == LIE_WEIGHT_INVALID);
-    printf("Weight decode: %zu finite F16 values, %zu Q8 values, F32/BF16 casts, atomic refusals PASS (NOT-INFERENCE)\n", checked, quantized);
+    printf("Weight decode: %zu finite F16 values, %zu Q8 values, exact BF16/F32 in four rounding modes, atomic refusals PASS (NOT-INFERENCE)\n", checked, quantized);
     return 0;
 }
