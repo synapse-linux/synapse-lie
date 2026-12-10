@@ -42,8 +42,8 @@ Its AR samples vary by run order.
 
 Each comparison uses 2,048 physical prompt tokens, chunk2048, capacity4096,
 C1 and cache off. Halo reports harmonic means and Spark reports medians in
-tokens/s. The two native-reference rows use ABBA followed by BAAB, with four
-samples per arm. The IQ2-only Spark diagnostic retains the
+tokens/s. The native-reference and packed shared-down comparisons use ABBA
+followed by BAAB, with four samples per arm. The IQ2-only Spark diagnostic retains the
 earlier FP8 policy. The Q2_K down and later Q8 comparisons use original weight
 precision in both arms. The Spark GDN and packed Q8 QSA comparisons use
 opt-in qualification builds. The [December 5 release walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md)
@@ -75,6 +75,15 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · exact F32 decode with workspace reclaim | 32 | 2,353.46 / 28.390 | 2,369.44 / 29.041 |
 | Spark Antirez Q2 AR · native versus integrated without exact F32 | 32 | 2,398.05 / 29.144 | 2,372.27 / 28.482 |
 | Spark Antirez Q2 AR · native versus guarded release preset | 32 | 2,386.49 / 29.213 | 2,374.31 / 28.940 |
+| Spark Antirez Q2 AR · packed shared down with joined gate/up | 32 | 2,400.26 / 29.018 | 2,404.29 / 28.963 |
+| Spark Antirez Q2 AR · native versus combined Q8 candidate | 32 | 2,410.07 / 29.153 | 2,409.57 / 28.968 |
+
+The combined Q8 candidate matches all 256 output IDs in the 2K comparison.
+Median prefill is within 0.02% of the native build and median decode is
+0.63% lower. A separate four-case quality check matches all 1,513 output
+IDs and finish reasons, including two responses that reach the token cap
+and an incomplete memo rewrite.
+[Matched Spark Q8 comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-q8-versus-native-at-fixed-2k).
 
 The PLE correction restores all 32 historical native output IDs for this
 Spark prompt.
