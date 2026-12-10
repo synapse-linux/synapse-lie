@@ -305,6 +305,14 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
             }
         }
 #endif
+#ifdef LIE_SPARK_HC_INJECT_INPUT_REUSE
+        if(mode==LIE_CUDA_QMM_PREFILL&&m==2048u&&n==4u&&k==10240u&&
+           weight->type==LIE_GGUF_F16&&output_f32==1u) {
+            s=lie_cuda_qwen4exp_scalar_mm_n4_input_reuse_enqueue(&args,e);
+            return recorded(weight,m,n,k,mode,LIE_Q4_PATH_F16_HC_INPUT_REUSE_PREFILL,
+                LIE_Q4_FP8_NON_Q8,4u,1u,output_f32,s);
+        }
+#endif
 #ifdef LIE_DS4_NATIVE_TF32_CANDIDATE
         if(mode==LIE_CUDA_QMM_PREFILL) {
             s=lie_cuda_qwen4exp_scalar_mm_ds4_prefill_enqueue(&args,e);

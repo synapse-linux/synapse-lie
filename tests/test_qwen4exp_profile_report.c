@@ -15,11 +15,12 @@ int main(void) {
         LIE_Q4_PATH_HC_COMPLETE_PREFILL,
         LIE_Q4_PATH_HC_F16_SUBSET_PREFILL,
         LIE_Q4_PATH_Q8_QSA_PREFILL,
+        LIE_Q4_PATH_F16_HC_INPUT_REUSE_PREFILL,
         UINT32_MAX,
     };
     for (size_t i = 0; i < sizeof(ids) / sizeof(*ids); ++i) {
         const uint32_t key[] = {LIE_CUDA_QMM_PREFILL, 0, 2048, 320, 10240,
-                                ids[i], i == 3 ? UINT32_MAX : LIE_Q4_FP8_NON_Q8,
+                                ids[i], ids[i] == UINT32_MAX ? UINT32_MAX : LIE_Q4_FP8_NON_Q8,
                                 64, 1, 0};
         lie_qwen4exp_profile_record(&profile, key);
     }
@@ -35,6 +36,7 @@ int main(void) {
     assert(strstr(json, "\"path\":\"hc_complete_prefill\""));
     assert(strstr(json, "\"path\":\"hc_f16_subset_prefill\""));
     assert(strstr(json, "\"path\":\"q8_qsa_prefill\""));
+    assert(strstr(json, "\"path\":\"f16_hc_input_reuse_prefill\""));
     assert(strstr(json, "\"path\":\"unknown\",\"fp8_reason\":\"unknown\""));
     return 0;
 }
