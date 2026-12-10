@@ -85,6 +85,11 @@ struct lie_cuda_qwen4exp_weights {
     lie_cuda_span gdn_prefill_arena;
     uint64_t gdn_prefill_reserved_bytes;
     void *gdn_prefill_stream;
+    struct {
+        lie_cuda_span staging;
+        cudaGraph_t graph;
+        uint32_t open;
+    } gdn_prefill_capture;
 #endif
     const lie_qwen4exp_gguf *model;
     lie_direct_reader *reader;
@@ -687,8 +692,9 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
        !add_bytes(&resident_bytes,hc.bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp total resident weight plan overflows");
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
-    if(!add_bytes(&resident_bytes,gdn_prefill_bytes(model,bundles,bundle_count)))
-        return fail(e,LIE_RESOURCE_LIMIT,"Q8 GDN prefill residency overflows");
+    const uint64_t gdn_resident=gdn_prefill_bytes(model,bundles,bundle_count);
+    if(gdn_resident&&!add_bytes(&resident_bytes,gdn_resident+LIE_Q8_GDN_PREFILL_CAPTURE_BYTES))
+        return fail(e,LIE_RESOURCE_LIMIT,"Q8 GDN prefill startup plan overflows");
 #endif
     uint64_t admitted_bytes=resident_bytes;
     if(!add_bytes(&admitted_bytes,o->fp8_prefill_budget_bytes))
@@ -787,7 +793,8 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     }
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
     w->gdn_prefill_reserved_bytes=gdn_prefill_bytes(model,w->projection_bundles,w->projection_bundle_count);
-    w->resident_bytes-=w->gdn_prefill_reserved_bytes;
+    if(w->gdn_prefill_reserved_bytes)
+        w->resident_bytes-=w->gdn_prefill_reserved_bytes+LIE_Q8_GDN_PREFILL_CAPTURE_BYTES;
 #endif
     lie_cuda_weight_source_options source_options={.max_loans=2,
         .metadata_budget_bytes=o->metadata_budget_bytes};
@@ -1060,6 +1067,90 @@ static lie_status prepare_packed_joint(lie_cuda_qwen4exp_weights *w,lie_error *e
 }
 
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
+/* Use the historical Q8 operand-cache startup contract: capture a library
+ * enqueue on the preparation stream, then destroy its graph definition.
+ * Graph operations never instantiate or execute a dummy GEMM. */
+static lie_status end_gdn_prefill_capture(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    cudaStream_t stream=(cudaStream_t)lie_cuda_weight_source_stream(w->source);
+    if(!w->gdn_prefill_capture.open)return LIE_OK;
+    enum cudaStreamCaptureStatus state;
+    cudaError_t code=cudaStreamIsCapturing(stream,&state);
+    if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    if(state==cudaStreamCaptureStatusNone) {
+        w->gdn_prefill_capture.open=0u;
+        return LIE_OK;
+    }
+    code=cudaStreamEndCapture(stream,&w->gdn_prefill_capture.graph);
+    if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    w->gdn_prefill_capture.open=0u;
+    return LIE_OK;
+}
+
+static lie_status retire_gdn_prefill_capture(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    lie_status s=end_gdn_prefill_capture(w,e);
+    if(s!=LIE_OK)return s;
+    if(w->gdn_prefill_capture.graph) {
+        const cudaError_t code=cudaGraphDestroy(w->gdn_prefill_capture.graph);
+        if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+        w->gdn_prefill_capture.graph=NULL;
+    }
+    lie_cuda_span *staging=&w->gdn_prefill_capture.staging;
+    if(staging->data) {
+        s=lie_cuda_memory_retire(w->memory,(lie_cache_buffer){staging->data,staging->bytes},e);
+        if(s!=LIE_OK)return s;
+        *staging=(lie_cuda_span){0};
+    }
+    return LIE_OK;
+}
+
+static lie_status prepare_gdn_prefill_code(lie_cuda_qwen4exp_weights *w,
+    lie_cuda_span operands,lie_error *e) {
+    lie_cuda_span *staging=&w->gdn_prefill_capture.staging;
+    const uint64_t bytes=LIE_Q8_GDN_PREFILL_CAPTURE_BYTES;
+    lie_status s=lie_cuda_memory_allocate(w->memory,bytes,&staging->data,e);
+    if(s!=LIE_OK)return s;
+    if(!staging->data)return fail(e,LIE_BACKEND_FAILED,"Q8 GDN code capture staging is empty");
+    staging->bytes=bytes;
+    cudaStream_t stream=(cudaStream_t)lie_cuda_weight_source_stream(w->source);
+    enum cudaStreamCaptureStatus state;
+    cudaError_t code=cudaStreamIsCapturing(stream,&state);
+    if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    if(state!=cudaStreamCaptureStatusNone)
+        return fail(e,LIE_RESOURCE_LIMIT,"Q8 GDN preparation found an existing stream capture");
+    code=cudaStreamBeginCapture(stream,cudaStreamCaptureModeThreadLocal);
+    if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    w->gdn_prefill_capture.open=1u;
+    const lie_cuda_q8_0_mm_args a={.abi_version=LIE_CUDA_Q8_0_MM_ABI,.struct_bytes=sizeof(a),
+        .m=LIE_Q8_GDN_PREFILL_M,.n=LIE_Q8_GDN_PREFILL_N,.k=LIE_Q8_GDN_PREFILL_K,
+        .input_stride=LIE_Q8_GDN_PREFILL_K,.mode=LIE_CUDA_QMM_PREFILL,.stream=stream,
+        .x={staging->data,LIE_Q8_GDN_PREFILL_CAPTURE_X_BYTES},
+        .output={(unsigned char *)staging->data+LIE_Q8_GDN_PREFILL_CAPTURE_X_BYTES,
+                 LIE_Q8_GDN_PREFILL_CAPTURE_Y_BYTES}};
+    const lie_cuda_span workspace={w->gdn_prefill_arena.data,LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES};
+    s=lie_cuda_q8_gdn_prefill_enqueue(&a,w->dense_prefill_handle,operands,workspace,e);
+    const lie_status ended=end_gdn_prefill_capture(w,s==LIE_OK?e:NULL);
+    if(s!=LIE_OK)return s;
+    if(ended!=LIE_OK)return ended;
+    cudaGraph_t graph=w->gdn_prefill_capture.graph;
+    if(!graph)return fail(e,LIE_BACKEND_FAILED,"Q8 GDN code capture returned no graph");
+    cudaGraphNode_t nodes[64];
+    size_t count=0;
+    code=cudaGraphGetNodes(graph,NULL,&count);
+    if(code!=cudaSuccess||!count||count>sizeof(nodes)/sizeof(*nodes))
+        return fail(e,LIE_BACKEND_FAILED,"Invalid Q8 GDN code capture node count");
+    const size_t expected=count;
+    code=cudaGraphGetNodes(graph,nodes,&count);
+    if(code!=cudaSuccess||count!=expected)
+        return fail(e,LIE_BACKEND_FAILED,"Cannot collect Q8 GDN code capture nodes");
+    for(size_t i=0;i<count;++i) {
+        enum cudaGraphNodeType type;
+        code=cudaGraphNodeGetType(nodes[i],&type);
+        if(code!=cudaSuccess||type!=cudaGraphNodeTypeKernel)
+            return fail(e,LIE_BACKEND_FAILED,"Expected a Q8 GDN kernel-only code capture");
+    }
+    return retire_gdn_prefill_capture(w,e);
+}
+
 static lie_status prepare_gdn_prefill(lie_cuda_qwen4exp_weights *w,lie_error *e) {
     const uint64_t bytes=w->gdn_prefill_reserved_bytes;
     if(!bytes)return LIE_OK;
@@ -1072,6 +1163,7 @@ static lie_status prepare_gdn_prefill(lie_cuda_qwen4exp_weights *w,lie_error *e)
     const lie_gguf_file *file=lie_qwen4exp_gguf_file(w->model);
     void *stream=lie_cuda_weight_source_stream(w->source);
     uint64_t offset=LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES;
+    lie_cuda_span first={0};
     for(uint32_t i=0;i<w->projection_bundle_count&&s==LIE_OK;++i) {
         projection_bundle *bundle=&w->projection_bundles[i];
         if(!gdn_prefill_bundle(file,bundle))continue;
@@ -1083,14 +1175,15 @@ static lie_status prepare_gdn_prefill(lie_cuda_qwen4exp_weights *w,lie_error *e)
         const lie_cuda_span raw={bundle->storage.data,LIE_Q8_GDN_PREFILL_RAW_BYTES};
         bundle->gdn_prefill_operands=(lie_cuda_span){
             (unsigned char *)w->gdn_prefill_arena.data+offset,LIE_Q8_GDN_PREFILL_OPERAND_BYTES};
+        if(!first.data)first=bundle->gdn_prefill_operands;
         s=lie_cuda_q8_gdn_prefill_prepare(raw,bundle->gdn_prefill_operands,stream,e);
         offset+=LIE_Q8_GDN_PREFILL_OPERAND_BYTES;
     }
     const cudaError_t drained=cudaStreamSynchronize((cudaStream_t)stream);
     if(s!=LIE_OK)return s;
     if(drained!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(drained));
-    if(offset!=bytes)return fail(e,LIE_BACKEND_FAILED,"Q8 GDN prefill bytes differ from their admission");
-    return LIE_OK;
+    if(offset!=bytes||!first.data)return fail(e,LIE_BACKEND_FAILED,"Q8 GDN prefill bytes differ from their admission");
+    return prepare_gdn_prefill_code(w,first,e);
 }
 
 lie_status lie_cuda_qwen4exp_weights_gdn_prefill(lie_cuda_qwen4exp_weights *w,
@@ -1744,6 +1837,10 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
     lie_cuda_qwen4exp_weights *w=*out;if(!w)return LIE_OK;
     if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp CUDA weights belong to another creator");
     /* Runtime/stream consumers must already be drained by the resource owner. */
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+    lie_status capture_retired=retire_gdn_prefill_capture(w,e);
+    if(capture_retired!=LIE_OK)return capture_retired;
+#endif
     if(w->dense_prefill_handle) {
         lie_status closed=lie_cuda_ds4_dense_handle_close(&w->dense_prefill_handle,e);
         if(closed!=LIE_OK)return closed;
