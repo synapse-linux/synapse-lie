@@ -1609,3 +1609,9 @@ original Q2_K packed encoding, N128 code-window transport, paired
 16/32/48-row and scalar 64-row BF16 reconstruction. The numerical source
 retains its TensorFold, MiaAI and DS4 notices. The optional selector, typed
 loan checks and sticky-status fixture are first-party MIT.
+
+The opt-in fixed2048 Q8_0 geometry in `kernels/cuda/q8_0_mm.cu` follows
+LIE's `8a1e6896d` warp reuse intake, as retained in `7382bac21`. It reuses
+the existing TensorFold-derived staging and MMA body under the same
+Apache-2.0 notices. Original GGUF Q8 codes, F16 scales and the BF16
+arithmetic path are unchanged.

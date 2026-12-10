@@ -21,8 +21,9 @@ static uint16_t bf16(float value) {
     return (uint16_t)(bits>>16u);
 }
 
-static int run(unsigned format,unsigned tile,unsigned f32,unsigned mode,cudaStream_t stream) {
-    const unsigned m=129u,n=333u,k=256u,stride=k+(mode==1u);
+static int run(unsigned format,unsigned tile,unsigned f32,unsigned mode,cudaStream_t stream,
+    unsigned m,unsigned n,unsigned k) {
+    const unsigned stride=k+(mode==1u);
     const size_t xb=((size_t)(m-1u)*stride+k)*2u;
     const size_t row_bytes=format?(size_t)k*(format==2u?4u:2u):(k/32u)*34u;
     const size_t wb=n*row_bytes,yb=(size_t)m*n*(f32?4u:2u);
@@ -71,10 +72,16 @@ static int run(unsigned format,unsigned tile,unsigned f32,unsigned mode,cudaStre
             .m=m,.n=n,.k=k,.input_stride=stride,.output_f32=f32,.mode=LIE_CUDA_QMM_PREFILL,.stream=stream,
             .x={dx,xb},.weights={dw,wb},.output={da,yb},.partials={dp,pb}};
         const lie_cuda_span gs={guard,4u};
-        if(lie_test_q8_0_mm_legacy_prefill_enqueue(&args,gs,&error)!=LIE_OK)goto failed;
-        args.output.data=db;
-        if(lie_test_q8_0_mm_prefill_tile_enqueue(&args,gs,tile,&error)!=LIE_OK)goto failed;
-        if(!tile&&!mode) {
+        if(m==2048u) {
+            if(lie_test_q8_0_mm_prefill_tile_enqueue(&args,gs,0,&error)!=LIE_OK)goto failed;
+            args.output.data=db;
+            if(lie_cuda_q8_0_mm_guarded_enqueue(&args,gs,&error)!=LIE_OK)goto failed;
+        } else {
+            if(lie_test_q8_0_mm_legacy_prefill_enqueue(&args,gs,&error)!=LIE_OK)goto failed;
+            args.output.data=db;
+            if(lie_test_q8_0_mm_prefill_tile_enqueue(&args,gs,tile,&error)!=LIE_OK)goto failed;
+        }
+        if(m!=2048u&&!tile&&!mode) {
             /* The ordinary dispatcher must select the same default tile. */
             if(!cuda_ok(cudaStreamSynchronize(stream))||
                !cuda_ok(cudaMemcpy(b,db,yb,cudaMemcpyDeviceToHost)))goto done;
@@ -105,6 +112,9 @@ static int run(unsigned format,unsigned tile,unsigned f32,unsigned mode,cudaStre
         fprintf(stderr,"Prefill mismatch format=%u tile=%u f32=%u mode=%u byte=%zu\n",
             format,tile,f32,mode,first);goto done;
     }
+    if(mode==3u)
+        for(size_t i=0;i<yb;++i)
+            if(b[i]!=0xa5u)goto failed;
     {
         unsigned char tail[32];
         if(!cuda_ok(cudaMemcpy(tail,(unsigned char*)db+yb,32u,cudaMemcpyDeviceToHost)))goto done;
@@ -127,10 +137,24 @@ done:
 int main(int argc,char **argv) {
     int devices=0;
     if(cudaGetDeviceCount(&devices)!=cudaSuccess||!devices)return 77;
-    if(argc>2||(argc==2&&strcmp(argv[1],"--racecheck")))return 2;
-    const unsigned quick=argc==2;
+    if(argc>2)return 2;
+    const int fixed=argc==2&&!strcmp(argv[1],"--fixed2048-q8");
+    const int quick=argc==2&&!strcmp(argv[1],"--racecheck");
+    if(argc==2&&!fixed&&!quick)return 2;
     cudaStream_t stream=NULL;
     if(!cuda_ok(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking)))return 1;
+    if(fixed) {
+        const unsigned shapes[][3]={{640,2560,1},{2560,640,0},{2560,6144,0},
+                                    {13952,2560,0},{16384,2560,0}};
+        int ok=1;
+        for(unsigned i=0;i<sizeof(shapes)/sizeof(*shapes)&&ok;++i)
+            for(unsigned blocked=0;blocked<2&&ok;++blocked)
+                ok=run(0,0,shapes[i][2],blocked?3u:0u,stream,2048u,shapes[i][0],shapes[i][1]);
+        if(!cuda_ok(cudaStreamDestroy(stream))||!ok)return 1;
+        puts("{\"scope\":\"synthetic-original-q8-fixed2048\",\"shapes\":5,"
+             "\"default_output_bitwise\":true,\"guard_and_tail\":true}");
+        return 0;
+    }
     unsigned cases=0;
     for(unsigned tile=0;tile<LIE_SPARK_PREFILL_SHAPES;++tile) {
         if(quick&&tile!=0u&&tile!=7u)continue;
@@ -138,7 +162,7 @@ int main(int argc,char **argv) {
             for(unsigned mode=0;mode<4u;++mode) {
                 if(mode==2u&&format!=2u)continue;
                 if(mode==3u&&format!=0u)continue;
-                if(!run(format,tile,f32,mode,stream)) {cudaStreamDestroy(stream);return 1;}
+                if(!run(format,tile,f32,mode,stream,129u,333u,256u)) {cudaStreamDestroy(stream);return 1;}
                 ++cases;
             }
     }
