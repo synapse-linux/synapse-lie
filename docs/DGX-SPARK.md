@@ -57,13 +57,20 @@ diagnostic. The change of client/timer contract and selected implementation
 prevents attribution to one branch change. The original Q4 direct path with
 per-token expert dispatch is a separate porting gap.
 
-For SP09, trace the reference's shared Q8 pair preparation and reached
-prefill caller through the existing C17 weight owner. For SP16/SP17, use
-the same public core client, actual dispatch fingerprints, physical inputs
-and output witnesses on the two paths. Preserve SP12 quality and SP18
-context/cohort acceptance. The source branches diverged and require scoped
-intake rather than replacing the current CUDA backend. The frozen reference
-service remains untouched.
+A same-client C1 ABBA now confirms the Q2 gap under the identical fixed2048
+physical prompt, chunk2048, capacity4096, TG32 and KV8. Median PP/TG are
+2400.42/28.241 on `7382bac21` and 1121.46/26.635 on `8a64f5f38`.
+Both orders lose about 53% PP and match only 10 of 32 output IDs. The
+candidate's public core binding lacks a CUDA host-dispatch snapshot, so the
+first review failed the attribution gate. The four model runs, offline
+timing and ID review, artifact checks and original-lock release passed.
+
+For SP09 and SP17, compare the actual shared-Q8, HC, dense and routed
+expert dispatch together in separate device traces. The candidate's older
+direct diagnostic uses packed routed experts and some FP8 dense projections.
+Retain the numerical gate for FP8 in SP12 and keep SP16 and SP18 qualification
+open. The source branches diverged and need scoped intake. The reference
+service on `.156` remains frozen.
 [Matched-protocol receipts and interpretation](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point)
 · reference receipt at `42f4cc305` under
 `docs/development/validation/spark-q8-shared-pair-model2k-native-2026-11-09-r1.md`.
@@ -1212,11 +1219,15 @@ For the model-specific CUDA checks without configuring unrelated OpenSSL-backed
 tests, set `BUILD_TESTING=OFF` and `LIE_QWEN4EXP_GPU_TESTS=ON`, then build
 `synapse-lie-bench`, `test-qwen4exp-q8-dense` and
 `test-qwen4exp-q2-grouped` and run their registered GPU CTests. These qualify
-synthetic operators only. `make spark` configures and compiles the native CUDA
-Qwen engine for SM 12.1 using the existing CUDA 13 compiler, with at most two
-build jobs. It builds the headless physical-token client and does not execute a
-model or build the HTTP server. The `dgx-spark-cuda` preset selects the same
-engine profile. Ordinary CTest never launches GPU operators.
+synthetic operators only. `make spark` defaults to two build jobs and uses the
+existing CUDA 13 compiler for SM 12.1. It builds the shared-core server,
+`synapse-lie-bench`, the report generator and the separate
+`synapse-lie-kernel-bench` diagnostic. It does not execute a model. The
+`dgx-spark-cuda` presets build the headless diagnostic with `LIE_CORE_ONLY=ON`.
+That build calls the direct physical-token client `synapse-lie-bench` and
+exposes `--backend antirez-q2`. For comparison with the public core benchmark,
+require the executable with `--suite core` and verify its masked build
+identity. Ordinary CTest never launches GPU operators.
 
 `tests/test_platform_config.py` checks wrong platform/provider combinations and
 rejects a toolchain that merely labels the x86 compiler as ARM. It retains actual

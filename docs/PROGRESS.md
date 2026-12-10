@@ -1,4 +1,4 @@
-## December 10 — G01 short MTP prefill recovered in part
+## December 10 — G01 recovery and cold-prefill server checks
 
 The same committed Halo build improves the original Q2/Q4 C1 MTP first
 PP2048 chunk at 4,096 allocated positions. Q2 moves from 1403.76 to
@@ -10,10 +10,19 @@ trace replay splits both by grid geometry and passes. External release
 passed and 141 artifacts verified.
 [Matched timings and receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#december-10-verification-of-the-committed-short-mtp-guard).
 
-The separate C17 scheduler branch passes sanitized host checks for FIFO
-cold prefill, mixed arrivals, eight-row decode, reuse, cancellation and
-async decode fence retirement. The live GPU scheduler, remaining Halo
-recovery, Spark SP gates and Point remain open.
+The separate C17 scheduler branch passes sanitized host checks for FIFO,
+mixed arrivals, cancellation, rejected restore and async decode retirement.
+Live original Q2/Q4 AR/MTP traces verify no new decode during a four-chunk
+cold prefill, eight-row decode after release and HTTP 429 on a ninth request.
+Q2 AR/MTP verified full RAM hits and partial hits bypass cold exclusivity.
+The uninstrumented policy comparison and further live failure cases remain
+open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
+
+On Spark the fixed PP2048 shared-core ABBA reproduces median PP 2400.42 →
+1121.46 and 10/32 matching IDs. The candidate has no CUDA host-dispatch
+event. Matched timing and ID checks replayed successfully offline, with
+independent release. P0 recoveries at longer Halo contexts, Spark SP gates
+and Point qualification remain open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 
 ## December 10 — ECO roadmap intake
 

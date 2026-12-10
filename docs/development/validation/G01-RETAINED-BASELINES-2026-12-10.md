@@ -157,6 +157,46 @@ both phases. It exited 0. All 141 collected artifacts verified. Strong
 closure records the original failure. Release and two independent empty
 owned-process/KFD scans passed with unchanged model metadata.
 
+### December 10 controls at long allocation through 8K
+
+The December 5 alpha and the committed pre-scheduler build ran the two
+previously confirmed problem cells at 262,273 positions with YaRN2, C1,
+physical PP2048, chunk2048 and TG128. Each arm ran twice in ABBA order with
+independent timing, then separate TG1 traces. The four incremental frontiers
+all have zero replayed tokens. All corresponding 128-ID outputs match.
+
+| Cell | Frontier | Alpha → candidate PP | Alpha → candidate TG | Paired PP change |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 MTP | 2K | 1518.64 → 1517.66 | 35.602 → 35.586 | −0.34%, +0.21% |
+| Q2 MTP | 4K | 1305.11 → 1302.71 | 34.010 → 33.997 | −0.40%, +0.04% |
+| Q2 MTP | 6K | 1296.22 → 1298.08 | 35.612 → 35.600 | +0.10%, +0.19% |
+| Q2 MTP | 8K | 1303.88 → 1304.20 | 33.818 → 33.806 | −0.06%, +0.11% |
+| Q4 AR | 2K | 1538.27 → 1519.64 | 28.486 → 26.725 | +0.51%, −2.79% |
+| Q4 AR | 4K | 980.17 → 1018.45 | 27.517 → 26.735 | +40.25%, −25.71% |
+| Q4 AR | 6K | 1055.08 → 1277.72 | 28.614 → 28.592 | +48.97%, −6.12% |
+| Q4 AR | 8K | 1077.75 → 1332.15 | 28.305 → 28.604 | +46.31%, +0.22% |
+
+The build leaves the long-allocation Q2 MTP route unchanged. Both traces
+execute twelve first-prefill `AttentionScalarHeadTriple` launches with
+217.55/216.66 ms total. Q4 AR also selects that F32 family in both arms
+with 221.45/212.08 ms. Q4 timing samples have large order-dependent spread,
+including alpha PP 808.7/1244.0 at 4K and 897.3/1349.1 at 8K. Kernel activity
+alone does not explain that spread. During the four timing processes host
+`pgscan_kswapd` rises 400,899 to 1,071,297 pages per process interval, with
+no swap or direct reclaim. Q2 timing processes show zero changes in all
+three counters. Reclaim is an observed covariate. Collect per-frontier CPU/GPU
+frequency, memory pressure and dispatch with a repeat before attributing the
+Q4 variance or promoting a change. The historical long-allocation Q2 MTP
+and Q4 AR recovery goals remain open.
+
+All 12 model commands, two masked preflights and independent review exit 0.
+99 artifact hashes and external closure verified. Plan
+`c3958ceb34a332c03f3ebaa52fb8da7562fa38fcc684c2953242205c7a633a9b`,
+strong `8fc92fea4f450399c498d341ab333c69746e4c5d93b2c561996d13ed50301f68`,
+release `fcf7392cb2b4a780be35aabcb5c2429aa3d9ff7df1563c22c8277f0a3743c1aa`,
+review `50d05a01b34913b6f356610fc03074119d573613b8c29a69226c3160d7c7d66e`.
+Evidence is in `worktrees/g01-halo-first-chunk/evidence/g01-halo-long-allocation-8k-20261210-r1/`.
+
 | Record | SHA-256 |
 | --- | --- |
 | Plan | `17baa2cecc8a3dcf10a22c4845ac5621d097c82a59f2ae005cde481ac51a6136` |
@@ -254,6 +294,45 @@ The closed bundle JSON hash is
 Those files are in the retained cross-platform worktree inventory
 `evidence/cross-platform-20261205/spark-q2-reference-2k-r1/`.
 
+A local Git source archive from `8a64f5f385d5739a6e43a3d723c2dce201001788`
+was built in the existing masked `.158` SDK, with `LIE_CORE_ONLY=OFF` and the
+public `synapse-lie-bench` target. Both build and masked `--suite core`
+identity checks pass. The original lock was released and independently
+reacquired for two empty owned-process and GPU-client scans. The first
+release checker expected uppercase Docker error text. A read-only rerun with
+case-insensitive matching verifies closure and seven file hashes.
+
+| Shared-core 2K ABBA arm | PP samples and median | TG samples and median |
+| --- | ---: | ---: |
+| `7382bac21` reference | 2394.00, 2406.84 · **2400.42** | 26.675, 29.807 · **28.241** |
+| `8a64f5f38` candidate | 1118.02, 1124.89 · **1121.46** | 23.749, 29.522 · **26.635** |
+
+Both use identical physical IDs, original Q2 weights and C1 PP2048/chunk2048,
+TG32, capacity4096, KV8, serving cache disabled, and completed executor
+call timing. Both pairs show a 53% PP loss. TG has greater spread. The
+reference repeats the known output exactly. The candidate repeats its own
+output and matches only 10 of 32 reference token IDs in each pair.
+The source has a neutral kernel plan snapshot in
+`src/cuda_qwen4exp_executor_optional.c`; the current public client therefore
+has no final CUDA `kernel_dispatch` event. The reference reports 48
+joined shared-Q8 prefill launches, 96 HC upmix and 96 HC down submissions.
+The older direct diagnostic for the candidate shows packed routed gate/up
+and down, separate shared prefill, several FP8 dense projections and native
+F16 HC. Those counts describe that direct run. They prioritize actual
+device tracing with the current public client before assigning a kernel
+cause or adopting any candidate precision.
+
+All four benchmark commands exit 0. The frozen reviewer exits 1 because it
+expected a dispatch event from the candidate. The offline review verifies
+timings and token identities from all 23 hash-checked artifacts. Dispatch
+attribution and cross-build output parity remain open. The original lease
+is released and two external scans found no owned processes or clients.
+Plan `fd6afc78deac954166c9bd5e034783b43bacdac99fbc4d0e2df2dce8c52a5820`,
+keeper `c604d98350fca8f712a4b5ffd4191605ce193be98c1a25377aba3dfab410fb96`,
+offline review `59a2e1881890cc627de5dcfd0a86bad3f064446a6bbae39a8343460c3cf8aacd`.
+See `worktrees/eco-p00-roadmap/evidence/g01-spark-core-q2-model2k-20261210-r1/`.
+SP12 and SP16–SP18 are still open. No Spark settings or services changed.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
@@ -322,3 +401,25 @@ See `worktrees/g01-halo-serving/evidence/g01-halo-serving-staggered-20261210-r2/
 The live witness disables prefix caching. GPU cache hits and failure paths,
 Q4 and the uninstrumented policy comparison remain separate qualification
 gates. Trace counts establish device-owner scheduling behavior in this scope.
+
+The following window, `g01-halo-serving-cache-q4-20261210-r1`, closes the
+sequential Q2 RAM and the Q4 six-plus-two trace cases in both AR and MTP.
+Q2 full hits restore 1,917 physical tokens and make zero prefill calls.
+Output IDs match the seed request. Partial hits restore 1,853 tokens and
+compute 77 new tokens in two calls. Neither hit acquires cold exclusivity.
+The separate miss restores zero tokens and takes exclusivity through its
+five prefill calls. Both Q4 modes reach eight decode rows, refuse a ninth
+request and resume all six peers, with no decode start or other prefill
+during the late four-chunk exclusive spans. All four live arms and the
+review exit 0. 159 hashes, model identity and release are verified.
+
+Plan `c7a555a8900fcf32833a7dc7c79f5def10fd923ce3637e1efb96f7a241868f49`,
+strong `2bfc93d0d30429e297522b41b39f5fe316565ca5bed7ff12db97c554f8f7b3c0`,
+release `8cff4a9ff8e60aa59a438fa575995e1ba886eb675ccaf48975de00288a5ab0e0`,
+review `fcd54e8aa34186df90cb4c4fb49d690f4b9872e481b17b38b6779a9fc4a4d377`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-serving-cache-q4-20261210-r1/remote/`.
+Cold scheduling with an actually rejected restore and seven prior decoders
+was also replayed ten times in the normal and ASan/UBSan synthetic suites
+at `f5c24ff40`. The restore fault retires with no decode, new prefill or
+false reuse event. Live/SSD hits under mixed load and GPU cancellation
+remain separate from the sequential RAM qualification.
