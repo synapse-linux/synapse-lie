@@ -20,6 +20,10 @@ uint32_t lie_cuda_qwen4exp_hc_q8_variant(void) {return LIE_DS4_HC_Q8_PHASE_MASK;
 #ifdef LIE_SPARK_F16_HC_COMPLETE
 #include "cuda_spark_hc_complete.h"
 #endif
+#ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
+#include "cuda_hc_f16_subset_internal.h"
+#include "cuda_hc_f16_subset_prefill_internal.h"
+#endif
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -84,6 +88,9 @@ struct lie_cuda_qwen4exp_weights {
     lie_qwen4exp_dispatch_profile profile;
     pthread_t owner;
     void *dense_prefill_handle;
+#ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
+    lie_hc_f16_subset hc_f16_subset;
+#endif
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
     lie_cuda_span gdn_prefill_arena;
     uint64_t gdn_prefill_reserved_bytes;
@@ -676,6 +683,12 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
         }
     }
     uint64_t metadata=sizeof(lie_cuda_qwen4exp_weights),source_metadata;
+#ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
+    if(!add_bytes(&metadata,2u*sizeof(lie_hc_f16_subset)+LIE_HC_F16_SUBSET_CHUNK)) {
+        free(seen);free(order);
+        return fail(e,LIE_RESOURCE_LIMIT,"HC F16 subset metadata exceeds the weight plan");
+    }
+#endif
     if((uint64_t)n>UINT64_MAX/sizeof(lie_cuda_span) ||
        !add_bytes(&metadata,(uint64_t)n*sizeof(lie_cuda_span)) ||
        !add_bytes(&metadata,(uint64_t)cs.count*sizeof(uint32_t)) ||
@@ -1004,6 +1017,73 @@ static lie_status prepare_bf16_views(lie_cuda_qwen4exp_weights *w,lie_error *e) 
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp loaded BF16 cast byte accounting overflows");
     return LIE_OK;
 }
+
+#ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
+static lie_status hc_f16_subset_collect(const lie_qwen4exp_gguf *model,
+    lie_hc_f16_subset *out,lie_error *e) {
+    const lie_qwen4exp_config *c=lie_qwen4exp_gguf_config(model);
+    const lie_qwen4exp_global *g=lie_qwen4exp_gguf_global(model);
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
+    if(!c||!g||!file||!c->trunk_layers||c->trunk_layers>LIE_QWEN4EXP_Q2_LAYERS)
+        return fail(e,LIE_INVALID,"Missing HC F16 subset catalogue");
+    lie_hc_f16_subset pending={0};
+    for(uint32_t i=0;i<=c->trunk_layers;++i) {
+        const lie_qwen4exp_layer *l=i<c->trunk_layers?
+            lie_qwen4exp_gguf_layer(model,i):NULL;
+        if(i<c->trunk_layers&&!l)
+            return fail(e,LIE_INVALID,"Missing HC F16 subset layer");
+        const lie_qwen4exp_tensor *t[]={l?&l->attn_down:&g->hc_head_down,
+            l?&l->ffn_down:NULL};
+        for(uint32_t j=0;j<(l?2u:1u);++j) {
+            const lie_gguf_tensor_info *v=t[j]->info;
+            if(!v||t[j]->index>UINT32_MAX||
+               lie_gguf_file_tensor_at(file,t[j]->index)!=v)
+                return fail(e,LIE_INVALID,"HC F16 subset descriptor identity mismatch");
+            /* Other original types/geometries retain the general consumer. */
+            if(v->type!=LIE_GGUF_F16||v->rank!=2u||
+               v->dimensions[0]!=10240u||v->dimensions[1]!=320u)continue;
+            if(v->data_bytes!=LIE_HC_F16_SUBSET_BYTES)
+                return fail(e,LIE_INVALID,"HC F16 subset source extent mismatch");
+            for(uint32_t k=0;k<pending.count;++k)
+                if(pending.entries[k].index==t[j]->index)
+                    return fail(e,LIE_INVALID,"Duplicate HC F16 subset descriptor");
+            if(pending.count>=LIE_HC_F16_SUBSET_LIMIT)
+                return fail(e,LIE_RESOURCE_LIMIT,"HC F16 subset catalogue exceeds its bound");
+            pending.entries[pending.count++]=(lie_hc_f16_subset_entry){
+                .index=(uint32_t)t[j]->index,.bytes=v->data_bytes};
+        }
+    }
+    *out=pending;return LIE_OK;
+}
+static lie_status hc_f16_subset_check(void *opaque,lie_error *e) {
+    return lie_gguf_file_check(opaque,e);
+}
+static lie_status hc_f16_subset_read(void *opaque,uint32_t index,uint64_t offset,
+    void *out,size_t bytes,lie_error *e) {
+    return lie_gguf_tensor_read(opaque,index,offset,out,bytes,e);
+}
+static lie_status prepare_hc_f16_subset(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    const lie_qwen4exp_layer *layer=lie_qwen4exp_gguf_layer(w->model,0u);
+    if(!layer||!layer->gate_experts.info||!layer->down_experts.info||
+       layer->gate_experts.info->type!=LIE_GGUF_IQ2_XXS||
+       layer->down_experts.info->type!=LIE_GGUF_Q2_K)return LIE_OK;
+    lie_hc_f16_subset plan={0};
+    lie_status s=hc_f16_subset_collect(w->model,&plan,e);if(s!=LIE_OK)return s;
+    if(!plan.count)return LIE_OK;
+    unsigned char *scratch=malloc(LIE_HC_F16_SUBSET_CHUNK);
+    if(!scratch)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate bounded HC F16 subset scratch");
+    const lie_hc_f16_subset_ops ops={hc_f16_subset_check,hc_f16_subset_read};
+    s=lie_hc_f16_subset_prepare(&w->hc_f16_subset,plan.entries,plan.count,
+        scratch,LIE_HC_F16_SUBSET_CHUNK,&ops,
+        (void *)lie_qwen4exp_gguf_file(w->model),e);
+    free(scratch);
+    if(s!=LIE_OK)return s;
+    for(uint32_t i=0;i<w->hc_f16_subset.count;++i)
+        if(w->hc_f16_subset.entries[i].eligible)
+            return lie_cuda_hc_f16_subset_prefill_prepare(e);
+    return LIE_OK;
+}
+#endif
 
 static lie_status prepare_hc_q8(lie_cuda_qwen4exp_weights *w,lie_error *e) {
     if(!w->hc_q8.count)return LIE_OK;
@@ -1336,6 +1416,9 @@ lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error
     w->resident_bytes+=LIE_HC_GATE_BYTES;
     w->loaded_bytes+=LIE_HC_GATE_BYTES;
 #endif
+#ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
+    s=prepare_hc_f16_subset(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
+#endif
     w->loaded=1;
     if(w->packed_resident) {
         const lie_qwen4exp_config *c=lie_qwen4exp_gguf_config(w->model);
@@ -1358,6 +1441,30 @@ lie_cuda_span lie_cuda_qwen4exp_weights_span(const lie_cuda_qwen4exp_weights *w,
     lie_cuda_qwen4exp_tensor_view view={0};
     return lie_cuda_qwen4exp_weights_view(w,t,&view,NULL)==LIE_OK?view.encoded:(lie_cuda_span){0};
 }
+#ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
+lie_status lie_cuda_qwen4exp_weights_hc_f16_subset(
+    const lie_cuda_qwen4exp_tensor_view *v,uint32_t *out,lie_error *e) {
+    if(!v||!out||!v->owner||!v->source)
+        return fail(e,LIE_INVALID,"Missing HC F16 subset view identity");
+    const lie_cuda_qwen4exp_weights *w=v->owner;
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"HC F16 subset belongs to another creator");
+    if(!w->loaded||w->failed)
+        return fail(e,LIE_INVALID,"HC F16 subset requires a completed model load");
+    const lie_qwen4exp_tensor *t=v->source;
+    const lie_gguf_tensor_info *info=t->info;
+    if(t->index>=w->tensor_count||!info||
+       lie_gguf_file_tensor_at(lie_qwen4exp_gguf_file(w->model),t->index)!=info||
+       v->encoded.data!=w->spans[t->index].data||
+       v->encoded.bytes!=info->data_bytes||v->encoded.bytes!=w->spans[t->index].bytes||
+       !v->encoded.data||v->type!=info->type||v->rank!=info->rank||
+       memcmp(v->dimensions,info->dimensions,sizeof(v->dimensions))||v->packed_only||
+       v->hc_q8.data||v->hc_q8.bytes||v->hc_q8_phase_mask)
+        return fail(e,LIE_INVALID,"HC F16 subset view differs from original resident source");
+    *out=lie_hc_f16_subset_has(&w->hc_f16_subset,(uint32_t)t->index);
+    return LIE_OK;
+}
+#endif
+
 lie_status lie_cuda_qwen4exp_weights_view(const lie_cuda_qwen4exp_weights *w,
     const lie_qwen4exp_tensor *t,lie_cuda_qwen4exp_tensor_view *out,lie_error *e) {
     if(!w || !t || !t->info || !out || t->index>=w->tensor_count)

@@ -10,6 +10,10 @@
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
 #include "cuda_q8_gdn_prefill.h"
 #endif
+#ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
+#include "cuda_hc_f16_subset_internal.h"
+#include "cuda_hc_f16_subset_prefill_internal.h"
+#endif
 #include <stdio.h>
 
 static lie_status fail(lie_error *e,lie_status status,const char *message) {
@@ -257,6 +261,19 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
         lie_cuda_qwen4exp_scalar_mm_sizes sizes;
         lie_status s=lie_cuda_qwen4exp_scalar_mm_validate(&args,&sizes,e);
         if(s!=LIE_OK||!enqueue)return s;
+#ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
+        if(mode==LIE_CUDA_QMM_PREFILL&&lie_hc_f16_subset_prefill_shape(&args,&sizes)&&
+           weight->owner&&weight->source) {
+            uint32_t certified=0;
+            s=lie_cuda_qwen4exp_weights_hc_f16_subset(weight,&certified,e);
+            if(s!=LIE_OK)return s;
+            if(certified) {
+                s=lie_cuda_hc_f16_subset_prefill_enqueue(&args,e);
+                return recorded(weight,m,n,k,mode,LIE_Q4_PATH_HC_F16_SUBSET_PREFILL,
+                    LIE_Q4_FP8_NON_Q8,128u,2u,output_f32,s);
+            }
+        }
+#endif
 #ifdef LIE_DS4_NATIVE_TF32_CANDIDATE
         if(mode==LIE_CUDA_QMM_PREFILL) {
             s=lie_cuda_qwen4exp_scalar_mm_ds4_prefill_enqueue(&args,e);
