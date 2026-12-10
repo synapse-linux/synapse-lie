@@ -75,6 +75,36 @@
       "aggregation": "harmonic mean of paired rates"
     },
     {
+      "case": "Halo Antirez Q2 MTP · verified short default",
+      "tg_tokens": 128,
+      "control": [
+        1518.05,
+        34.587
+      ],
+      "candidate": [
+        1586.27,
+        35.374
+      ],
+      "candidate_commit": "868fa36c68f0f6e588d18c41db72816e5893d42a",
+      "plan": "1b2941e3a712e8eb87a3e0ae01aadd74ea376efc87a098769b24ab0e543280a3",
+      "aggregation": "harmonic mean of paired rates"
+    },
+    {
+      "case": "Halo Antirez Q4 MTP · verified short default",
+      "tg_tokens": 128,
+      "control": [
+        1598.77,
+        32.647
+      ],
+      "candidate": [
+        1665.6,
+        33.565
+      ],
+      "candidate_commit": "868fa36c68f0f6e588d18c41db72816e5893d42a",
+      "plan": "1b2941e3a712e8eb87a3e0ae01aadd74ea376efc87a098769b24ab0e543280a3",
+      "aggregation": "harmonic mean of paired rates"
+    },
+    {
       "case": "Spark Antirez Q2 AR · IQ2 kernel only",
       "tg_tokens": 32,
       "control": [
@@ -117,6 +147,51 @@
       ],
       "candidate_commit": "8d0cc364cbb8f74e2f43b2662c50d43a77a65cf9",
       "plan": "af4c0c42c48b04740968d541b38cbfab38cbb8af5cad5c335e3f85fb62e4d928",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · original Q8 warp geometry",
+      "tg_tokens": 32,
+      "control": [
+        1924.19,
+        28.941
+      ],
+      "candidate": [
+        1952.71,
+        28.817
+      ],
+      "candidate_commit": "ebf7222e9ee0fd9cb72d97930773d3b8c03136d1",
+      "plan": "cb37ad47daf633360aa17fce3bfe337ea51a7ec61e764106bbf5d4c4fe7af801",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · GDN Q8 without code preparation",
+      "tg_tokens": 32,
+      "control": [
+        1952.29,
+        28.853
+      ],
+      "candidate": [
+        1751.12,
+        28.826
+      ],
+      "candidate_commit": "62e5475054926e50b60dae1f310e7d9f18d33dac",
+      "plan": "6f1305ab13d51f4452017edd165c99ea132a0797565348402f4c0e49924eff96",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · GDN Q8 with startup code preparation",
+      "tg_tokens": 32,
+      "control": [
+        1951.54,
+        28.786
+      ],
+      "candidate": [
+        2056.09,
+        28.85
+      ],
+      "candidate_commit": "2d10a7cb1d17e892d392c0cf0df41a8fa5dbf7ab",
+      "plan": "7baa5f3190a06630191317123c8dbabb8c8e30e5b69bb5f89122befb0baf8393",
       "aggregation": "median of paired rates"
     }
   ]

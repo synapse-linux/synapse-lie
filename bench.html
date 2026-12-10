@@ -43,15 +43,20 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
 <section class="manual-section" id="g01-development-checks">
   <p class="manual-kicker">Development evidence · December 10, 2026</p>
   <h2>Matched fixed-2K checkpoints</h2>
-  <p>Each row compares two arms within one fixed native C1 scope, with 2,048 physical prompt tokens, chunk2048, capacity4096 and cache off. Halo reports harmonic means and Spark reports medians of the paired rates in tokens/s. The IQ2-only Spark diagnostic retains the earlier FP8 policy. The Q2_K down pair uses original weight precision in both arms.</p>
-  <div class="table-wrap"><table id="g01-fixed2048"><thead><tr><th scope="col">Case</th><th scope="col">Output tokens</th><th scope="col">Control PP / TG</th><th scope="col">Candidate PP / TG</th></tr></thead><tbody>
+  <p>Each row compares two arms within one fixed native C1 scope, with 2,048 physical prompt tokens, chunk2048, capacity4096 and cache off. Halo reports harmonic means and Spark reports medians of the paired rates in tokens/s. The IQ2-only Spark diagnostic retains the earlier FP8 policy. The Q2_K down and later Q8 pairs use original weight precision in both arms. The Spark GDN paths remain opt-in.</p>
+  <div class="suite-map-table"><table id="g01-fixed2048"><thead><tr><th scope="col">Case</th><th scope="col">Output tokens</th><th scope="col">Control PP / TG</th><th scope="col">Candidate PP / TG</th></tr></thead><tbody>
     <tr><th scope="row">Halo Antirez Q2 MTP</th><td data-label="Output tokens">128</td><td data-label="Control PP / TG">1,403.76 / 35.297</td><td data-label="Candidate PP / TG">1,518.72 / 35.291</td></tr>
     <tr><th scope="row">Halo Antirez Q4 MTP</th><td data-label="Output tokens">128</td><td data-label="Control PP / TG">1,469.39 / 33.670</td><td data-label="Candidate PP / TG">1,599.55 / 33.683</td></tr>
     <tr><th scope="row">Halo Antirez Q2 MTP · dense F32 finalization</th><td data-label="Output tokens">128</td><td data-label="Control PP / TG">1,523.62 / 34.543</td><td data-label="Candidate PP / TG">1,592.17 / 35.253</td></tr>
     <tr><th scope="row">Halo Antirez Q4 MTP · dense F32 finalization</th><td data-label="Output tokens">128</td><td data-label="Control PP / TG">1,598.00 / 33.125</td><td data-label="Candidate PP / TG">1,668.30 / 33.681</td></tr>
+    <tr><th scope="row">Halo Antirez Q2 MTP · verified short default</th><td data-label="Output tokens">128</td><td data-label="Control PP / TG">1,518.05 / 34.587</td><td data-label="Candidate PP / TG">1,586.27 / 35.374</td></tr>
+    <tr><th scope="row">Halo Antirez Q4 MTP · verified short default</th><td data-label="Output tokens">128</td><td data-label="Control PP / TG">1,598.77 / 32.647</td><td data-label="Candidate PP / TG">1,665.60 / 33.565</td></tr>
     <tr><th scope="row">Spark Antirez Q2 AR · IQ2 kernel only</th><td data-label="Output tokens">32</td><td data-label="Control PP / TG">1,118.44 / 29.205</td><td data-label="Candidate PP / TG">1,916.44 / 29.177</td></tr>
     <tr><th scope="row">Spark Antirez Q2 AR · restore original weight precision</th><td data-label="Output tokens">32</td><td data-label="Control PP / TG">1,917.22 / 28.998</td><td data-label="Candidate PP / TG">1,794.73 / 28.876</td></tr>
     <tr><th scope="row">Spark Antirez Q2 AR · original Q2_K down kernel</th><td data-label="Output tokens">32</td><td data-label="Control PP / TG">1,798.45 / 28.971</td><td data-label="Candidate PP / TG">1,923.87 / 28.928</td></tr>
+    <tr><th scope="row">Spark Antirez Q2 AR · original Q8 warp geometry</th><td data-label="Output tokens">32</td><td data-label="Control PP / TG">1,924.19 / 28.941</td><td data-label="Candidate PP / TG">1,952.71 / 28.817</td></tr>
+    <tr><th scope="row">Spark Antirez Q2 AR · GDN Q8 without code preparation</th><td data-label="Output tokens">32</td><td data-label="Control PP / TG">1,952.29 / 28.853</td><td data-label="Candidate PP / TG">1,751.12 / 28.826</td></tr>
+    <tr><th scope="row">Spark Antirez Q2 AR · GDN Q8 with startup code preparation</th><td data-label="Output tokens">32</td><td data-label="Control PP / TG">1,951.54 / 28.786</td><td data-label="Candidate PP / TG">2,056.09 / 28.850</td></tr>
   </tbody></table></div>
   <p>Longer-context recovery, native-reference output parity and the Point retest remain open. See the <a href="data/g01-fixed2048-checkpoints-2026-12-10.json">data and plan identities</a> and the separate <a href="qwen-q2-q4-release-20261205.html">December 5 release walk</a>.</p>
 </section>
