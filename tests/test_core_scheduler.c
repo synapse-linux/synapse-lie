@@ -212,28 +212,30 @@ static void release_output(lie_job *job){
     }
 }
 
-static void cold_pause_and_batch(void){
+static void cold_pause_and_batch(unsigned cold_count){
     lie_core *core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,LIE_SCHEDULER_ROWS,0);
-    lie_job *decoding[6];
-    for(unsigned i=0;i<6;++i)decoding[i]=submit(core,2,64);
+    assert(cold_count==1||cold_count==2);
+    const unsigned peers=LIE_SCHEDULER_ROWS-cold_count;
+    lie_job *decoding[LIE_SCHEDULER_ROWS];
+    for(unsigned i=0;i<peers;++i)decoding[i]=submit(core,2,64);
     unsigned blocked=0;
-    for(unsigned i=0;i<5000 && blocked<6;++i){
+    for(unsigned i=0;i<5000 && blocked<peers;++i){
         lie_core_info info;lie_core_snapshot(core,&info);
         blocked=info.output_blocked;
-        if(blocked<6)pause_short();
+        if(blocked<peers)pause_short();
     }
-    assert(blocked==6);
+    assert(blocked==peers);
     assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
     fake_barrier_arm_phase(FAKE_PREFILL);
     lie_job *a=submit_mode(core,8,64,1);fake_barrier_wait();
-    lie_job *b=submit_mode(core,6,64,3);
+    lie_job *b=cold_count==2?submit_mode(core,6,64,3):NULL;
     int32_t tokens[]={1,1};
     lie_core_request request;lie_core_request_init(&request);
     request.kind=LIE_INPUT_TOKENS;request.tokens=tokens;request.token_count=2;
     lie_job *extra=NULL;
     assert(lie_core_submit(core,&request,&extra)==2 && !extra); /* queue_full */
     assert(lie_core_set_schedule_mode(core,LIE_SCHEDULE_SWEEP,NULL)==LIE_RESOURCE_LIMIT);
-    for(unsigned i=0;i<6;++i){
+    for(unsigned i=0;i<peers;++i){
         release_output(decoding[i]);
         assert(lie_flow_request(lie_job_flow(decoding[i]),2)==LIE_FLOW_OK);
     }
@@ -246,7 +248,7 @@ static void cold_pause_and_batch(void){
         while(lie_core_trace_next(core,&event)==1){
             assert(event.clock_valid);
             if(event.kind==LIE_TRACE_ADMITTED){
-                assert(admitted<2);ids[admitted++]=event.jobs[0];
+                assert(admitted<cold_count);ids[admitted++]=event.jobs[0];
             }else if(event.kind==LIE_TRACE_COLD_PREFILL_ACQUIRED){
                 assert(!owns && released<admitted && event.jobs[0]==ids[released]);
                 owns=true;chunks=0;
@@ -259,17 +261,20 @@ static void cold_pause_and_batch(void){
                 owns=false;++released;
             }else if(event.kind==LIE_TRACE_DECODE_BEGIN){
                 assert(!owns);
-                if(released==1){assert(event.rows==7);decoded_between=true;}
-                if(released==2 && event.rows==8)decoded_all=true;
+                if(released==1&&cold_count==2){assert(event.rows==peers+1);decoded_between=true;}
+                if(released==cold_count&&event.rows==LIE_SCHEDULER_ROWS)decoded_all=true;
             }
         }
         if(!decoded_all)pause_short();
     }
-    assert(admitted==2&&released==2&&decoded_between&&decoded_all&&!view(core).trace_dropped);
-    for(unsigned i=0;i<6;++i)lie_job_cancel(decoding[i]);
-    lie_job_cancel(a);lie_job_cancel(b);
-    for(unsigned i=0;i<6;++i){retired(decoding[i]);lie_job_release(decoding[i]);}
-    retired(a);retired(b);lie_job_release(a);lie_job_release(b);
+    assert(admitted==cold_count&&released==cold_count&&decoded_all&&!view(core).trace_dropped);
+    assert(cold_count==1||decoded_between);
+    for(unsigned i=0;i<peers;++i)lie_job_cancel(decoding[i]);
+    lie_job_cancel(a);
+    if(b)lie_job_cancel(b);
+    for(unsigned i=0;i<peers;++i){retired(decoding[i]);lie_job_release(decoding[i]);}
+    retired(a);lie_job_release(a);
+    if(b){retired(b);lie_job_release(b);}
     stop(core);
 }
 
@@ -364,6 +369,30 @@ static void validated_reuse(void){
     assert(acquisitions==1&&reuses==2&&!view(core).trace_dropped);
     lie_job_release(full);lie_job_release(partial);stop(core);
 }
+
+static void rejected_restore(void){
+    lie_core *core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,2,1u<<20);
+    lie_job *seed=submit(core,4,1);
+    retired(seed);lie_job_release(seed);
+    fake_calls before=fake_calls_snapshot();
+    assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
+    fake_state_fault(3);
+    lie_job *hit=submit(core,4,1);
+    retired(hit);
+    lie_job_info info;lie_job_snapshot(hit,&info);
+    assert(info.finish==LIE_FINISH_BACKEND&&!info.cached_tokens&&!info.output_tokens);
+    fake_calls after=fake_calls_snapshot();
+    assert(after.restore==before.restore+1&&after.decode==before.decode&&after.prefill==before.prefill);
+    lie_schedule_event event;lie_schedule_event_init(&event);
+    unsigned failed_restores=0;
+    while(lie_core_trace_next(core,&event)==1){
+        assert(event.kind!=LIE_TRACE_PREFILL_REUSED&&event.kind!=LIE_TRACE_COLD_PREFILL_ACQUIRED);
+        assert(event.kind!=LIE_TRACE_PREFILL_BEGIN&&event.kind!=LIE_TRACE_DECODE_BEGIN);
+        if(event.kind==LIE_TRACE_RESTORE_END){assert(event.status!=LIE_OK);++failed_restores;}
+    }
+    assert(failed_restores==1&&!view(core).trace_dropped);
+    lie_job_release(hit);stop(core);
+}
 int main(void){
     lie_diagnostics_info d;lie_diagnostics_info_init(&d);
     d.prefill.duration_ns=30;d.decode.duration_ns=50;
@@ -374,5 +403,6 @@ int main(void){
     lie_diagnostics_add(&d,&d.blocked_ns,1);assert(!d.valid&&d.blocked_ns==UINT64_MAX);
     order(LIE_SCHEDULE_FAIR);order(LIE_SCHEDULE_SWEEP);
     cancel_trace(FAKE_PREFILL);cancel_trace(FAKE_DECODE);invalid_frontier_trace();batch_trace();
-    cold_pause_and_batch();cold_cancel();cold_fifo_at_capacity();validated_reuse();
+    cold_pause_and_batch(1);cold_pause_and_batch(2);cold_cancel();cold_fifo_at_capacity();
+    validated_reuse();rejected_restore();
     puts("Mixed arrivals, live controls, cancelled/faulted frontiers and batch trace: PASS (NOT-INFERENCE)");}
