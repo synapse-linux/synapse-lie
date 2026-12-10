@@ -283,6 +283,21 @@
       "candidate_commit": "6422f3ec0fdaec0e7c57ec8d220c1e31fa8d0adf",
       "plan": "c7968988d008bef81c2f7a818c5ff4737bd60640b84b5e63b0b1216dad2386c1",
       "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · guarded Q8 QSA output candidate",
+      "tg_tokens": 32,
+      "control": [
+        2297.72,
+        28.739
+      ],
+      "candidate": [
+        2304.43,
+        28.521
+      ],
+      "candidate_commit": "6606f2bc71a5a70c78d4c73f014a8e1934e88e01",
+      "plan": "b4c500e082d718af6ed9fea9e02403628de07c5776acf38364cb9c430735c664",
+      "aggregation": "median of four samples per arm; failed paired gain gate"
     }
   ]
 }
