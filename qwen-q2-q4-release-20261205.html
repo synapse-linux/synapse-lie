@@ -60,6 +60,23 @@
       </div>
       <p>Both orders show an alpha MTP prefill drop. The historical AR pairs disagree in direction on both models. The alpha and comparison build match the 128 output IDs in both orders for every cell. <a href="data/qwen-q2-q4-release-20261205-matched-first2k.json">Build identities, timing samples and receipts (JSON)</a></p>
     </section>
+    <section class="manual-section" aria-labelledby="g01-c1-walk256k">
+      <h2 id="g01-c1-walk256k">December 10 matched development walk</h2>
+      <p>The left value is the December 5 release. The right value is candidate <code>868fa36c6</code>. Each mode uses the same 128 physical frontiers, PP2048, TG128, YaRN2 and 262,273 allocated positions. The timers exclude the temporary checkpoint capture and restore.</p>
+      <div class="suite-map-table">
+        <table id="g01-c1-walk256k-table">
+          <caption>Tokens per second and median PP change over the 128 frontiers.</caption>
+          <thead><tr><th scope="col">Model / mode</th><th scope="col">PP at 2K</th><th scope="col">PP at 8K</th><th scope="col">PP at 64K</th><th scope="col">PP at 256K</th><th scope="col">TG at 256K</th><th scope="col">Median PP change</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Q2 AR</th><td data-label="PP at 2K">1,391.54 → 1,552.73</td><td data-label="PP at 8K">1,214.80 → 1,330.00</td><td data-label="PP at 64K">1,086.80 → 1,189.05</td><td data-label="PP at 256K">1,035.80 → 1,092.22</td><td data-label="TG at 256K">29.79 → 29.81</td><td data-label="Median PP change">+0.88%</td></tr>
+            <tr><th scope="row">Q2 MTP</th><td data-label="PP at 2K">1,513.68 → 1,517.01</td><td data-label="PP at 8K">1,301.24 → 1,299.52</td><td data-label="PP at 64K">1,312.29 → 1,310.89</td><td data-label="PP at 256K">1,183.04 → 1,184.83</td><td data-label="TG at 256K">42.31 → 42.29</td><td data-label="Median PP change">-0.08%</td></tr>
+            <tr><th scope="row">Q4 AR</th><td data-label="PP at 2K">881.06 → 1,470.12</td><td data-label="PP at 8K">822.30 → 1,338.71</td><td data-label="PP at 64K">839.39 → 677.45</td><td data-label="PP at 256K">727.35 → 750.16</td><td data-label="TG at 256K">28.17 → 28.16</td><td data-label="Median PP change">-9.78%</td></tr>
+            <tr><th scope="row">Q4 MTP</th><td data-label="PP at 2K">456.01 → 660.29</td><td data-label="PP at 8K">773.76 → 727.40</td><td data-label="PP at 64K">737.77 → 805.03</td><td data-label="PP at 256K">725.07 → 701.75</td><td data-label="TG at 256K">38.21 → 38.19</td><td data-label="Median PP change">+1.88%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Each mode has one run per build. All 512 output sequences match the release. The Q4 AR prefill decline across the middle of the walk needs a repeated comparison. <a href="data/g01-halo-c1-walk256k-2026-12-10.json">All frontiers, build and proof identities (JSON)</a></p>
+    </section>
     <section class="manual-section" aria-labelledby="agreement">
       <h2 id="agreement">Output agreement</h2>
       <p>Q2. AR and MTP matched all 16,384 generated IDs. Against November 29, exact outputs match at 53/128 AR and 53/128 MTP frontiers.</p>
