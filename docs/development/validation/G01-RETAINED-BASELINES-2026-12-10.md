@@ -1464,6 +1464,18 @@ operator inside layer 0 first changes the result. The frozen review, all
 `760f265cda1a4d23d2c9ed4fb154a22ccc8b0c6c0b5e553b10ede3d6a727c3cf`.
 See `worktrees/g01-spark-serving/evidence/g01-spark-cohort-layer-rows-model2k-20261210-r3/`.
 
+The first witness also exposes an independent reporting defect. Successful
+older logit diagnostics contain `(null)` for previously unnamed dispatches.
+The R1 witness terminates before completing the report. A host fixture
+reproduces undefined access to path index 23 in a 23-entry table under UBSan.
+The enum already defines HC-complete, HC-F16-subset and QSA-prefill after the
+last formatter entry. `969f900ba` binds names to their enum values and handles
+unknown path or reason IDs explicitly. Both benchmark entry points use the
+same formatter. Profile-report, decoder-schedule and recurrent-layer tests
+each pass five times in normal and ASan/UBSan builds. This correction affects
+post-trial telemetry. The layer-0 numerical investigation remains open.
+See `worktrees/g01-spark-serving/evidence/g01-spark-profile-report-20261210-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
