@@ -1,3 +1,36 @@
+## December 10 — Qualify direct CUDA loans for the joined Spark Q8 pair
+
+`8784858ae` adapts `7382bac210:kernels/cuda/q8_shared_pair.cu` at
+M2048/N640/K2560. It keeps original Q8_0 reconstruction into rounded BF16
+operands, the joined BF16/FP32 cuBLAS GEMM, and the original BF16 SwiGLU.
+The caller supplies aligned runtime input, activation, logits and workspace.
+The standalone leaf owns no allocation or stream and the sticky guard
+suppresses activation writes without breaking graph replay.
+
+The masked Spark build and independent release pass. CUDA disassembly
+reports 18 registers for preparation and 17 for SwiGLU, zero local bytes,
+and no local-memory instructions or barriers. A separate GPU fixture
+checks 3,276,800 reconstructed BF16 words, 2,621,440 FP32 logits and
+1,310,720 BF16 activations. Direct loans and explicit staging produce
+identical GPU results. The logits also match the independent sparse CPU
+oracle exactly. The CPU activation oracle allows one BF16 unit for host
+and device `expf` rounding. Nine refusals, a two-kernel graph, sticky-fault
+suppression and replay after clearing the flag pass.
+
+The independent CUDA trace finds the same `Kernel2` BF16 128x256 GEMM and
+64x2 grid for all four calls. The two device copies belong to the staged
+control. The release checker verifies eight strong collection hashes and
+two empty scans. Four existing host workspace and admission contracts pass
+in normal and ASan/UBSan builds. CMake rejects the CUDA option in the
+CPU configuration. This qualifies the fixed-shape component. Runtime selection,
+model-weight and memory admission, persistent-prefix identity, and
+unprofiled original-Q2 throughput remain to be verified.
+
+Build plan `b303d5434887cfc42ac659f98e8fe45447cc05b9d94737b08596a59998094bf7`.
+Oracle plan `ecf8ed80b8cbf01a41f4f959bf03d22a352c9bf6a630e3562b5864cc2c3ad69b`.
+Evidence `evidence/g01-spark-q8-shared-pair-build-20261210-r1/` and
+`evidence/g01-spark-q8-shared-pair-oracle-20261210-r1/`.
+
 ## December 10 — Account for the native shared Q8 pair copies on Spark
 
 The guarded preset `1908d8a84` runs the original Q2 physical PP2048,

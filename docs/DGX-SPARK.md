@@ -699,6 +699,12 @@ Shared down takes 10.342 and 6.742 ms respectively. Fixed2048 attribution
 keeps the joined candidate and the shared-down specialization independent.
 [Device activities and limits](PROGRESS.md#december-10--account-for-the-native-shared-q8-pair-copies-on-spark).
 
+The isolated joined Q8 gate/up leaf uses direct input and activation loans.
+Its fixed-operand CUDA fixture matches the staged control, preserves the
+historical cuBLAS kernel selection, and verifies graph replay and the sticky
+guard. The shared-core runtime admission and full-model comparison are open.
+[Component qualification](PROGRESS.md#december-10--qualify-direct-cuda-loans-for-the-joined-spark-q8-pair).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).
