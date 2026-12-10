@@ -16,10 +16,25 @@ diagnostic create resources from the same admission plan.
 
 Seven CPU contracts pass three times in normal and sanitizer builds,
 including wrong-owner and joined-loan checks, exact and inexact operands,
-allocation charges, retryable retirement and phase/type fallbacks.
-The option stays scoped to qualification builds pending the device
-oracle, the matched Q2 run and executed-kernel attribution.
-Evidence `evidence/g01-spark-f32-exact-model-host-20261210-r3/`.
+allocation charges, retryable retirement and phase/type fallbacks. The
+first masked build catches a misspelled CUDA attribute call. `7876501c2`
+corrects it, and the same-source OFF and ON builds verify independently.
+The GPU oracle checks 48 complete frames and rejects all 108 deliberate
+output, source and guard corruptions.
+
+In original Q2 C1 AR ABBA, at PP2048, chunk2048 and TG32, median TG
+improves from 28.534 to 29.046 tok/s (+1.80%). Median PP changes from
+2343.16 to 2331.89 tok/s (−0.48%). Both pairs meet the frozen timing
+bounds and all 128 output IDs agree. The ABBA completes before the
+profiler is stopped on the changed process group. Independent retirement
+passes. A separate trace with verified process ancestry confirms 1,488
+router and 1,116 joined GDN launches in decode. The complete raw frame
+and trace hashes verify locally. The option remains a qualification
+build setting pending quality and memory-pressure checks.
+
+Evidence `evidence/g01-spark-f32-exact-model-host-20261210-r3/`,
+`evidence/g01-spark-f32-exact-model2048-20261210-r2/` and
+`evidence/g01-spark-f32-exact-decode-trace2048-20261210-r1/`.
 
 ## December 10 — Select the qualified packed QSA prefill projections
 
