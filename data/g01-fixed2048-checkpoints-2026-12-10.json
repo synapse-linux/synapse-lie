@@ -298,6 +298,36 @@
       "candidate_commit": "6606f2bc71a5a70c78d4c73f014a8e1934e88e01",
       "plan": "b4c500e082d718af6ed9fea9e02403628de07c5776acf38364cb9c430735c664",
       "aggregation": "median of four samples per arm; failed paired gain gate"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · original F16 HC injection",
+      "tg_tokens": 32,
+      "control": [
+        2334.54,
+        28.476
+      ],
+      "candidate": [
+        2352.78,
+        28.457
+      ],
+      "candidate_commit": "2377ba06e9e98561eeb99131903ff6410a3620c5",
+      "plan": "0d5005536abd9b26016cc6fc9e135874f0907d762182799f63b8a80af6f1fe72",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · parallel HC write and normalization",
+      "tg_tokens": 32,
+      "control": [
+        2356.55,
+        28.47
+      ],
+      "candidate": [
+        2375.68,
+        28.495
+      ],
+      "candidate_commit": "41bb5d70b927884a46435e92fe65997efbfcd904",
+      "plan": "9de92570e1fa4fe9f13870544c14f32e2c0add989cb9d1f47b8a1688081b6192",
+      "aggregation": "median of paired rates"
     }
   ],
   "runtime_checks": {
