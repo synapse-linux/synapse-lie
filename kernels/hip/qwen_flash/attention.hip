@@ -171,6 +171,30 @@ extern "C" bool lie_hip_qwen_attention_head_triple(const lie_qwen_attention_plan
   return true;
 }
 
+extern "C" bool lie_hip_qwen_attention_head_triple_dense_finalized(const lie_qwen_attention_plan* plan,
+               const float* q, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* out,
+               const uint32_t* start_pos, void* stream) {
+#if defined(LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151) && LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151
+  if (mask)
+    return false;
+  if (!plan || !q || !keys || !values || !out || !start_pos ||
+      plan->sparse ||
+      plan->heads_per_block != 3 || plan->launch.x != 8 || plan->launch.y != 2048 ||
+      plan->launch.z != 1 || plan->launch.threads != 256)
+    return false;
+  hipLaunchKernelGGL(AttentionScalarHeadTripleDenseFinalized, dim3(plan->launch.x, plan->launch.y),
+      dim3(plan->launch.threads), 0, static_cast<hipStream_t>(stream),
+      q, static_cast<const __half*>(keys), static_cast<const __half*>(values),
+      out, start_pos);
+  (void)mask_words;
+  return true;
+#else
+  return lie_hip_qwen_attention_head_triple(plan, q, keys, values, mask,
+                                            mask_words, out, start_pos, stream);
+#endif
+}
+
 enum class HeadGroupSoftmax { shared, readlane, finalize };
 
 template<std::uint32_t group, HeadGroupSoftmax softmax = HeadGroupSoftmax::shared,

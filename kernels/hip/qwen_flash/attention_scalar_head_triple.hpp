@@ -105,6 +105,20 @@ __launch_bounds__(256) __global__ void AttentionScalarHeadTriple(
 #include "attention_scalar_head_triple_body.inc"
 }
 
+#if defined(LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151) && LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151
+__launch_bounds__(256) __global__ void AttentionScalarHeadTripleDenseFinalized(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT 1
+#define LIE_QWEN_ATTENTION_GROUP_READLANE 1
+#define LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE
+#undef LIE_QWEN_ATTENTION_GROUP_READLANE
+#undef LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT
+}
+#endif
+
 // Use the same mask order and shared-stream compaction as the two-head reader.
 __launch_bounds__(256) __global__ void AttentionScalarHeadTripleCompact(
     const float* q, const __half* k_cache, const __half* v_cache,
