@@ -12,6 +12,11 @@ Dense F32 finalization subsequently improves the already repaired short
 MTP path to 1592.17/1668.30 PP for Q2/Q4. Separate traces confirm the
 execution family and all generated IDs match. AR data remains variable.
 [Matched timings and receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#december-10-verification-of-the-committed-short-mtp-guard).
+The short MTP four-head F32 diagnostic `0c6cf778b` preserves IDs and
+speculation counts. It reduces profiled attention by about 2 ms in both
+models. Q2 and Q4 second timing pairs improve only 0.294% and 0.005%.
+Initial controls are slower and the per-pair gate fails. The variant
+stays diagnostic. All 93 stage hashes and the independent release verify.
 
 In the repeated Q4 AR published-binary replay through 32K the candidate
 loses 5.25–5.80% PP at 2K and wins both pairings from 16K to 32K. Every
@@ -75,7 +80,11 @@ prompt with exact native IDs. The opt-in Q8 QSA candidate restores
 the historical N13952/K2560 projection at 36.143 → 22.037 ms with
 exact BF16 outputs. Its unprofiled original-Q2 ABBA measures 2265.76 →
 2272.71 PP with exact native IDs. Both paired gains fall below the
-frozen 1% gate. SP12 and SP16–SP18 remain open.
+frozen 1% gate. The original-Q2 direct typed GDN candidate at
+`6422f3ec0` passes the numerical GPU guards and raises matched PP
+2259.70 → 2291.20 with exact native IDs and stable TG. The separate
+trace shows 36 → 0 projection packs and typed front and back execution
+in all 36 recurrent layers. SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 

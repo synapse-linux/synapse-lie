@@ -268,6 +268,21 @@
       "candidate_commit": "ff94a388e8928dab9561011f0bafa988ac4dcc96",
       "plan": "f0c9f2f00675e7505aa86dab22b7d93be208451ea5705c915d5f7595f6cc20a5",
       "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · direct typed GDN prefill",
+      "tg_tokens": 32,
+      "control": [
+        2259.7,
+        28.611
+      ],
+      "candidate": [
+        2291.2,
+        28.679
+      ],
+      "candidate_commit": "6422f3ec0fdaec0e7c57ec8d220c1e31fa8d0adf",
+      "plan": "c7968988d008bef81c2f7a818c5ff4737bd60640b84b5e63b0b1216dad2386c1",
+      "aggregation": "median of paired rates"
     }
   ]
 }

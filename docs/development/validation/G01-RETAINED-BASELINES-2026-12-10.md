@@ -276,6 +276,39 @@ strong `0c99b710a08a2a1052cdd2739b4b5d52752b30882d24f188a735b981e0a3f694`,
 release `2ab1e9ab7b7493a452540fd19791302d2c7eb55f88b99342ae0fe1313d419543`.
 See `worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-default-model2k-20261210-r1/`.
 
+#### Four-head dense F32 diagnostic
+
+`0c6cf778b` adds a same-binary four-head diagnostic for the short MTP
+guard. The standard three-head path still applies in the normal build.
+The code object uses 112 VGPR and 12,544 LDS bytes for the four-head leaf,
+against 92 VGPR and 11,456 bytes in the three-head leaf. Both report zero
+register spills on gfx1151. Three focused host contracts pass normally
+and with ASan/UBSan.
+
+| MTP case | Three-head PP A / B | Four-head PP A / B | Paired change | Attention device sum control → candidate |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 | 1378.87 / 1586.99 | 1595.18 / 1591.65 | +15.687% / +0.294% | 163.398 → 161.263 ms |
+| Q4 | 1077.18 / 1673.59 | 1669.74 / 1673.68 | +55.010% / +0.005% | 161.135 → 159.061 ms |
+
+A and B refer to the corresponding orders in ABBA. Both first controls
+are slow. The second pairs show only a small change, below the frozen
+gate. System-wide direct and background reclaim counters stay flat
+in the eight timing commands. This rules out an increase in those
+counters in this window. The cause of the slow initial samples is open.
+All four samples per model match each other and the historical recorded
+outputs at all 128 IDs. The candidate preserves draft/accept counts
+(78/57 for Q2 and 89/67 for Q4). The separate TG1 traces each verify
+twelve calls to the selected leaf and unchanged one-row decode geometry.
+Keep the four-head route diagnostic.
+
+The 13 GPU commands, frozen CPU review, 93 artifact hashes and independent
+retirement checks pass. The local unpack initially used the wrong archive
+name. The same verified archive was unpacked after fixing the local name.
+Plan `bebc8c14c1bb8e5ecc8562ebced9a737747e6d5a9360acd45437393883bef905`.
+Release `e62c86e92a0ec5709eecf5df3f83e3a1ac1e8691a00da4575c246429e6939fc5`.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-quad-model2k-20261210-r1/`
+and the gfx1151 metadata in `g01-halo-dense-quad-build-20261210-r1/attention-isa-summary.json`.
+
 Plan `e092968d062ddeeffb9e8706fb35ebcf300de7c3b9ff59bd3c8938150b941fae`,
 review `062730bbafcdbf44b116e25702237de1151ad06a439ca03aa6419e56ae2b8f49`,
 strong `3f89c0bc99a1eae4861e195bc5f5784985f73755b056b61d3b39a76180810e28`,
@@ -1088,11 +1121,55 @@ The trace reviewer, 16 stage hashes, four raw profiles and external
 release verify. See
 `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-qsa-trace2k-20261210-r1/`.
 
-The next separate cost is GDN projection packing. It takes 19.843 ms
-across 36 calls in the candidate trace. The native trace has no calls
-to that kernel in the same interval. A source comparison with
-`7382bac210` shows its typed-plane consumer bypasses the staging call.
-Verify that layout and owner contract before considering a new test.
+#### Spark direct typed GDN prefill
+
+GDN projection packing takes 19.843 ms across 36 calls in the QSA candidate
+trace. The native trace has no calls to that kernel in the same interval,
+and the typed-plane consumer in `7382bac210` reads the projections directly.
+The opt-in build at `6422f3ec0` adopts that layout for the exact 2,048-row
+original-GGUF GDN prefill. The existing front, scan, back and convolution
+tail retain their arithmetic. The C17 projection validator checks the
+main and rate plane extents before submission. The compiled selector
+requires the GGUF prefill geometry and compatible typed loans.
+
+Three host contracts pass in normal and sanitizer builds. The independent
+GPU fixture verifies 20 bitwise buffer pairs, including state and
+frontiers, under guarded and unguarded execution. It also checks 60
+mutations and 40 fault-guard cases. All 11 fixture stage hashes verify.
+
+| Original Q2 fixed2048 C1 AR TG32 | Control | Direct typed GDN |
+| --- | ---: | ---: |
+| Prefill PP, median token/s | 2259.701 | 2291.198 |
+| Decode TG, median token/s | 28.611 | 28.679 |
+| Historical native output IDs, each sample | 32/32 | 32/32 |
+
+Both orders improve PP by 1.292% and 1.495%, above the frozen 1% gate.
+Both arms use the same physical IDs, weights, off-cache policy, preparation
+options and CUDA device. The staged and direct consumers come from separate
+builds. The model review and independent release verify 25 files.
+Model plan `c7968988d008bef81c2f7a818c5ff4737bd60640b84b5e63b0b1216dad2386c1`.
+
+A separate TG1 trace selects the typed front and back template in all 36
+recurrent layers, drops all 36 fixed-geometry packs (20.278 ms in the
+control), and retains the 36 convolution tails. The front plus back cost
+rises from 32.396 to 35.448 ms. The device span from embedding through the
+first logits falls from 866.492 to 846.123 ms. These are profiled timing
+intervals. The trace review and independent release pass. Trace plan
+`191401ca4f01e67cc8081f5c407e3d575b64a0c8d4d66cae0e6cf3a6c4142b4c`.
+See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-gdn-typed-prefill-{host,build,fixture,model2k,trace2k}-20261210-r1/`.
+The build option stays opt-in pending integrated qualification. The
+candidate remains 4.55% below the matched native reference of 2400.42 PP.
+The 32 matched IDs cover a single prompt. Model quality and the remaining
+SP gates require broader evidence.
+
+The archived NSight SQL replay compares the post-change device span of
+846.123 ms with the native 803.779 ms. The two biggest scoped Q8 projection
+differences are the N13952 input (36.405 → 22.048 ms from current to native)
+and the N2560/K6144 output (17.435 → 10.440 ms). The first variant already
+has a negative original-model promotion verdict. The output also needs a
+guarded enqueue and an original packed-operand provenance check. Treat the
+remaining projection, shared Q8 K640 and HC differences as separate causes
+to verify. Device sums do not predict whole-model throughput.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later

@@ -44,7 +44,8 @@ Each ABBA pair uses 2,048 physical prompt tokens, chunk2048, capacity4096,
 C1 and cache off. Halo reports harmonic means and Spark reports medians of
 the paired rates in tokens/s. The IQ2-only Spark diagnostic retains the
 earlier FP8 policy. The Q2_K down and later Q8 comparisons use original weight
-precision in both arms. The Spark GDN and packed Q8 QSA comparisons remain opt-in. The [December 5 release walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md)
+precision in both arms. The Spark GDN and packed Q8 QSA comparisons use
+opt-in qualification builds. The [December 5 release walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md)
 uses a separate context and checkpoint protocol.
 
 | Case | Output tokens | Control PP / TG | Candidate PP / TG |
@@ -66,6 +67,7 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · original Q8 GDN output projection | 32 | 2,164.78 / 28.777 | 2,206.90 / 28.733 |
 | Spark Antirez Q2 AR · original F16 exact-subset HC-down | 32 | 2,210.55 / 28.729 | 2,243.43 / 28.752 |
 | Spark Antirez Q2 AR · packed Q8 QSA candidate | 32 | 2,265.76 / 28.766 | 2,272.71 / 28.604 |
+| Spark Antirez Q2 AR · direct typed GDN prefill | 32 | 2,259.70 / 28.611 | 2,291.20 / 28.679 |
 
 The PLE correction restores all 32 historical native output IDs for this
 Spark prompt. Longer-context recovery, the rest of the Spark matrix and

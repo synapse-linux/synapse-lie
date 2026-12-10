@@ -116,8 +116,12 @@ M2048/N2560/K6144 output projection. Fixed2048 PP is 2164.78 → 2206.90
 with all 32 native IDs in each arm. The separate trace verifies 36
 replaced raw calls. The original F16 HC-down exact-subset candidate
 `c29c9b52c` preserves weights and all 32 native IDs in the matched
-fixed2048 ABBA, improving 2210.55 → 2243.43 PP. The native PP reference
-of 2400.42 and remaining Spark gates stay open.
+fixed2048 ABBA, improving 2210.55 → 2243.43 PP. The direct typed GDN
+candidate at `6422f3ec0` removes the 36 recurrent projection packs in
+a separate trace. Unprofiled original-Q2 PP rises 2259.70 → 2291.20
+with all 32 native IDs and stable TG. This remains an opt-in fixed2048
+configuration. The native PP reference of 2400.42 and remaining Spark gates
+stay open.
 [Matched-protocol receipts and interpretation](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point)
 · reference receipt at `42f4cc305` under
 `docs/development/validation/spark-q8-shared-pair-model2k-native-2026-11-09-r1.md`.
