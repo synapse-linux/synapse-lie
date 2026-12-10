@@ -2,6 +2,7 @@
 /* Bind active shared Qwen state/cache loans into the TensorFold layer graph. */
 #include "lie/cuda_qwen4exp_state.h"
 #include "lie/cuda_qwen4exp_ple_rows.h"
+#include "cuda_attn_multi_internal.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -1307,6 +1308,10 @@ lie_status lie_cuda_qwen4exp_qsa_cohort_bind_states(
                 op->attention.selection.capacity=op->attention.attention.capacity=max_capacity;
             op->attention.prep.context=op->attention.index.context=
                 op->attention.selection.context=op->attention.attention.context=max_capacity;
+            /* The shared arena also serves sparse windows. The short
+             * collective borrows only the dense attention workspace. */
+            if(!lie_cuda_attn_multi_uses_score_storage(max_capacity))
+                op->attention.index.scores=op->attention.selection.scores=(lie_cuda_span){0};
             /* Canonical primitive descriptors name stream zero's actual
              * cache loans; per-stream kernels obtain peers from the tables. */
             const lie_cuda_qwen_layer_state *first=&views[0].layers[index];

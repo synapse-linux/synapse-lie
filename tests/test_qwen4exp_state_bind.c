@@ -727,6 +727,9 @@ int main(void) {
             attention[layer].attention.prep.index_keys=(lie_cuda_span){0};
             attention[layer].attention.index.keys=(lie_cuda_span){0};
             attention[layer].attention.index.pooled=(lie_cuda_span){0};
+            /* The shared arena was reserved before the cohort picked short cache loans. */
+            attention[layer].attention.index.scores=
+                attention[layer].attention.selection.scores=span(0x76004000u,8192u);
             attention[layer].attention.attention.k=(lie_cuda_span){0};
             attention[layer].attention.attention.v=(lie_cuda_span){0};
             attention[layer].attention.tile_control=(lie_cuda_span){0};
@@ -762,6 +765,8 @@ int main(void) {
             assert(q->prep.index_keys.data==state_layers[layer].index_keys.data&&
                 q->index.keys.data==q->prep.index_keys.data&&
                 q->index.pooled.data==state_layers[layer].pooled.data);
+            assert(!q->index.scores.data&&!q->index.scores.bytes&&
+                !q->selection.scores.data&&!q->selection.scores.bytes);
         }
         lie_cuda_span prior_position=attention[RECURRENT].attention.prep.position;
         tickets[1].generation++;

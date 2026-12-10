@@ -240,6 +240,8 @@ lie_status lie_cuda_qwen4exp_attention_multi_storage_validate(
         (lie_cuda_span){(void *)b->binding,sizeof(*b->binding)},outer,used,
         (unsigned)(sizeof(outer)/sizeof(outer[0])),e);
     if(st!=LIE_OK)return st;
+    if(!lie_cuda_attn_multi_uses_score_storage(a->prep.capacity))
+        z.index.scores=z.selection.scores=0;
     if(out)*out=z;
     return LIE_OK;
 }
