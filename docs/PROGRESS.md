@@ -51,8 +51,12 @@ PP from 1798.45 to 1923.87 with exact output together with a separate kernel
 trace. The broad original-format cuBLAS experiment takes 1009.83 PP and
 changes output. Its selector stays off. In a separate exact-history AR
 probe the historical native top two tokens tie at 22.875 while the current
-build separates them by 1.000 logit. Layer attribution, Halo performance
-recovery, Spark SP gates and Point qualification are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
+build separates them by 1.000 logit. The PLE trace and CPU regression
+fixtures expose the reversed history convention at that boundary.
+`76d831b0a` restores all 32 native IDs in both corrected original-model
+arms. The paired median is 2073.99 → 2054.66 PP and 28.765 → 28.883 TG.
+Halo performance recovery, wider Spark SP gates and Point qualification
+are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 
 ## December 10 — ECO roadmap intake
 

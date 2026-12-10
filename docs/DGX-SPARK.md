@@ -101,8 +101,12 @@ capture-only startup preparation increases paired original-Q2 PP from
 1951.54 to 2056.09 and preserves 32/32 IDs per pair. Its device trace verifies
 actual Q8 route selection and the moved library initialization. It remains
 opt-in with a 3.05 GB resident operand/workspace cost. An independent AR
-probe localizes the first native/shared residual difference to layer 1.
-Native output parity and the remaining PP gap stay open.
+probe localizes the first native/shared residual difference to the layer-1
+PLE input. `76d831b0a` corrects the order of historical tokens passed to the
+PLE hash. An original-Q2 ABBA restores all 32 native IDs in both corrected
+arms. With prepared GDN Q8 in both builds, PP is 2073.99 → 2054.66 and TG is
+28.765 → 28.883. Wider numerical qualification and the remaining native
+PP gap stay open.
 [Matched-protocol receipts and interpretation](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point)
 · reference receipt at `42f4cc305` under
 `docs/development/validation/spark-q8-shared-pair-model2k-native-2026-11-09-r1.md`.

@@ -732,8 +732,8 @@ Plan `7baa5f3190a06630191317123c8dbabb8c8e30e5b69bb5f89122befb0baf8393`
 ABBA and plan `7085883870a23dd05213b1ddd539ee842cffda9b9b2abed170ad03706dc80c2c`
 device trace pass all command, hash and release checks. See
 `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-gdn-code-{model2k,trace2k}-20261210-r1/`.
-The separately sealed trace assets include `code-prep-audit.json` and
-`runtime-attribution.json`.
+The local `code-prep-audit.json` and `runtime-attribution.json` are derived
+from the sealed Nsight SQLite files.
 The initial synthetic report, plain model receipt and separate trace are under
 `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-gdn-{fixture,model2k,trace2k}-20261210-r1/`.
 The SQLite reduction is `attribute.py` beside `runtime-attribution.json`.
@@ -789,6 +789,57 @@ separated its effect from the remainder of the layer and from prior state.
 All archive-object relinks and model calls pass. See
 `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-token11-layer-rows-20261210-r1/`,
 plan `ae0946d11f0203834d9911b48866c04a7f8adb0326d0e3711009abec8faa1666`.
+
+The next capture isolates the original PLE stage and again reproduces the
+same scored output. Every captured PLE buffer agrees on the last prefill row.
+On the tenth AR row, the first captured PLE input already differs.
+The BF16 table has 2,557 of 2,560 words different and the incoming
+convolution tail has 92,074 of 92,160 different. After PLE application,
+9,980 of 10,240 BF16 residual words differ. Both status words agree.
+Two model calls and independent release pass. The local receipt verifies
+17 textual artifacts and the binary digests in the strong collection.
+See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-token11-ple-rows-20261210-r1/`,
+plan `4f3ba15d849d677aea007b2a5431d9050ba23620298a21a34c1ffbdd301c13eb`.
+
+The shared State stores committed tokens chronologically. The Antirez
+hash planner consumes lags from newest to oldest. The shared integration
+passed the chronological array directly and also selected its oldest
+token when extending a one-row forecast. `76d831b0a` adapts both paths
+while preserving the shared State ABI. Before the fix, the corrected
+row-plan and gather fixtures fail with distinct history tokens (CTest
+exit 8). After it, row plan, gather stage, joined state binding and state
+owner pass five repetitions in each normal and ASan/UBSan build. The
+normal application configuration lacks local YAML; the focused core
+configuration supplies the tested targets. See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-ple-order-host-20261210-r1/`.
+The subsequent original-model ABBA compares the prepared `2d10a7cb1`
+build with the correction `76d831b0a` while keeping original-Q2 weights,
+fixed2048 PP, TG32, AR, KV and all prefill options identical. Both controls
+match 10 of 32 native IDs and both corrected runs match all 32. The PP
+median is 2073.99 → 2054.66 (paired −1.305% and −0.561%) and the TG median
+is 28.765 → 28.883. Both pairs pass the frozen 5% PP and TG guards. This
+restores the observed sequence on the matched prompt. Other prompts,
+long context and cohorts still require qualification.
+All four commands and 25 collected hashes pass, with two independent
+empty retirement scans. See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-ple-order-model2k-20261210-r1/`,
+plan `8d8298be60d4fa9bc7332e2ccec516c4b3957036987d27b31f5b03887701112f`.
+The masked candidate build passed after an initial SSH timeout. The
+retry checked the unchanged registry, absent stage and empty GPU.
+
+The local `g01-spark-remaining-prefill-trace-audit-20261210-r1/inspect.py`
+reduces the verified native reference and shared prepared trace. The
+unmatched trace windows span 803.779 and 951.682 ms from first embedding
+through first logit reduction. Routed IQ2 gate/up and Q2 down now account
+for approximately 253 ms in both. The 96 original F16 HC up/mix consumers
+take 101.459 ms on the shared candidate and 52.950 ms in the retained
+native complete-tile module, excluding packing. Dense Q8 geometries and
+grouped residual work also differ. This prioritizes a matched HC test
+with original values, prepared code and the real owner/consumer path.
+`16a46f79f` imports the complete-tile numerical leaf under that scoped
+option, using the existing C17 validation and loans. Three host HC
+contracts pass three times in normal and sanitizer configurations.
+CUDA build and numerical fixture qualification remain pending.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later

@@ -193,6 +193,21 @@
       "candidate_commit": "2d10a7cb1d17e892d392c0cf0df41a8fa5dbf7ab",
       "plan": "7baa5f3190a06630191317123c8dbabb8c8e30e5b69bb5f89122befb0baf8393",
       "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · corrected PLE token history order",
+      "tg_tokens": 32,
+      "control": [
+        2073.99,
+        28.765
+      ],
+      "candidate": [
+        2054.66,
+        28.883
+      ],
+      "candidate_commit": "76d831b0abf3cc0a93d03a6d11fb7f791175cace",
+      "plan": "8d8298be60d4fa9bc7332e2ccec516c4b3957036987d27b31f5b03887701112f",
+      "aggregation": "median of paired rates"
     }
   ]
 }

@@ -61,9 +61,11 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · original Q8 warp geometry | 32 | 1,924.19 / 28.941 | 1,952.71 / 28.817 |
 | Spark Antirez Q2 AR · GDN Q8 without code preparation | 32 | 1,952.29 / 28.853 | 1,751.12 / 28.826 |
 | Spark Antirez Q2 AR · GDN Q8 with startup code preparation | 32 | 1,951.54 / 28.786 | 2,056.09 / 28.850 |
+| Spark Antirez Q2 AR · corrected PLE token history order | 32 | 2,073.99 / 28.765 | 2,054.66 / 28.883 |
 
-Longer-context recovery, Spark output parity against its native reference
-and Strix Point qualification remain open.
+The PLE correction restores all 32 historical native output IDs for this
+Spark prompt. Longer-context recovery, the rest of the Spark matrix and
+Strix Point qualification remain open.
 [Results and receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md)
 · [checkpoint data](docs/development/validation/g01-fixed2048-checkpoints-2026-12-10.json).
 
