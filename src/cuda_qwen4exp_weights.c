@@ -14,6 +14,9 @@ uint32_t lie_cuda_qwen4exp_hc_q8_variant(void) {return LIE_DS4_HC_Q8_PHASE_MASK;
 #include "lie/cuda_ds4_dense_prefill.h"
 #include "lie/gguf_source.h"
 #include "lie/weight_decode.h"
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+#include "cuda_native_f32_exact_internal.h"
+#endif
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
 #include "cuda_q8_gdn_prefill.h"
 #endif
@@ -124,6 +127,10 @@ struct lie_cuda_qwen4exp_weights {
     lie_cuda_span hc_q8_arena;
     uint32_t hc_q8_ready;
     lie_cuda_span bf16_arena;
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    lie_native_f32_exact native_f32;
+    uint8_t *native_f32_lookup;
+#endif
     /* One raw allocation per eligible GDN qkv/z/b/a or QSA q/k/v/iq/ik group.
      * Original Q8/F32 encodings and spans[] remain
      * exact original tensor views; only storage owns retirement. */
@@ -273,6 +280,192 @@ static lie_status collect_projection_bundles(const lie_qwen4exp_gguf *model,
     }
     *count=n;return LIE_OK;
 }
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+static lie_status native_f32_collect(const lie_qwen4exp_gguf *model,
+    const projection_bundle *bundles,uint32_t bundle_count,
+    lie_native_f32_exact *out,lie_error *e) {
+    const lie_qwen4exp_config *c=lie_qwen4exp_gguf_config(model);
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
+    if(!c||!file||c->trunk_layers>LIE_QWEN4EXP_Q2_LAYERS||
+       bundle_count>LIE_QWEN4EXP_Q2_LAYERS||(bundle_count&&!bundles))
+        return fail(e,LIE_INVALID,"Missing native FP32 source catalogue");
+    lie_native_f32_exact_entry entries[LIE_NATIVE_F32_EXACT_LIMIT]={0};
+    uint32_t count=0u;
+    for(uint32_t i=0;i<c->trunk_layers;++i) {
+        const lie_qwen4exp_layer *l=lie_qwen4exp_gguf_layer(model,i);
+        if(!l)return fail(e,LIE_INVALID,"Missing native FP32 source layer");
+        const lie_qwen4exp_tensor *t=&l->router;
+        const lie_gguf_tensor_info *v=t->info;
+        if(!v||v->type!=LIE_GGUF_F32||v->rank!=2u||
+           v->dimensions[0]!=2560u||v->dimensions[1]!=512u)continue;
+        if(t->index>UINT32_MAX||lie_gguf_file_tensor_at(file,t->index)!=v||
+           v->data_bytes!=UINT64_C(2560)*512u*4u)
+            return fail(e,LIE_INVALID,"Native FP32 router source identity differs");
+        entries[count++]=(lie_native_f32_exact_entry){
+            .indices={(uint32_t)t->index,0u},.parts=1u,.n=512u};
+    }
+    for(uint32_t i=0;i<bundle_count;++i) {
+        const projection_bundle *b=&bundles[i];
+        if(b->count!=4u)continue;
+        uint32_t eligible=1u;
+        for(uint32_t j=2u;j<4u;++j) {
+            const lie_gguf_tensor_info *v=lie_gguf_file_tensor_at(file,b->indices[j]);
+            if(!v||v->type!=LIE_GGUF_F32) {eligible=0u;continue;}
+            if(v->rank!=2u||v->dimensions[0]!=2560u||v->dimensions[1]!=48u||
+               v->data_bytes!=UINT64_C(2560)*48u*4u||
+               (j==3u&&b->offsets[3]!=b->offsets[2]+v->data_bytes))
+                return fail(e,LIE_INVALID,"Native FP32 GDN source extent differs");
+        }
+        if(eligible)entries[count++]=(lie_native_f32_exact_entry){
+            .indices={b->indices[2],b->indices[3]},.parts=2u,.n=96u};
+    }
+    return lie_native_f32_exact_plan(entries,count,out,e);
+}
+static lie_status native_f32_check(void *opaque,lie_error *e) {
+    lie_cuda_qwen4exp_weights *w=opaque;
+    return lie_gguf_file_check(lie_qwen4exp_gguf_file(w->model),e);
+}
+static lie_status native_f32_read(void *opaque,uint32_t index,void *out,
+    size_t bytes,lie_error *e) {
+    lie_cuda_qwen4exp_weights *w=opaque;
+    return lie_gguf_tensor_read(lie_qwen4exp_gguf_file(w->model),index,0,out,bytes,e);
+}
+static lie_status native_f32_allocate(void *opaque,uint64_t bytes,void **out,lie_error *e) {
+    return lie_cuda_memory_allocate(((lie_cuda_qwen4exp_weights *)opaque)->memory,bytes,out,e);
+}
+static lie_status native_f32_upload(void *opaque,lie_cuda_span destination,
+    const void *source,lie_error *e) {
+    lie_cuda_qwen4exp_weights *w=opaque;
+    cudaStream_t stream=lie_cuda_weight_source_stream(w->source);
+    if(!stream)return fail(e,LIE_INVALID,"Missing native FP32 exact weight upload stream");
+    const cudaError_t submitted=cudaMemcpyAsync(destination.data,source,(size_t)destination.bytes,
+        cudaMemcpyHostToDevice,stream);
+    /* Reuse of the host staging block and later graph capture both require
+     * the copy to finish. This runs only during owner startup. */
+    const cudaError_t drained=cudaStreamSynchronize(stream);
+    const cudaError_t code=submitted==cudaSuccess?drained:submitted;
+    return code==cudaSuccess?LIE_OK:fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+}
+static lie_status native_f32_retire(void *opaque,lie_cuda_span allocation,lie_error *e) {
+    return lie_cuda_memory_retire(((lie_cuda_qwen4exp_weights *)opaque)->memory,
+        (lie_cache_buffer){allocation.data,allocation.bytes},e);
+}
+static const lie_native_f32_exact_ops native_f32_ops={native_f32_check,native_f32_read,
+    native_f32_allocate,native_f32_upload,native_f32_retire};
+lie_status lie_cuda_qwen4exp_weights_native_f32_price(const lie_qwen4exp_gguf *model,
+    uint64_t *device_bytes,uint64_t *host_bytes,lie_error *e) {
+    const lie_gguf_file *file=lie_qwen4exp_gguf_file(model);
+    const size_t tensors=file?lie_gguf_tensor_count(file):0;
+    if(!device_bytes||!host_bytes||!tensors||tensors>UINT32_MAX)
+        return fail(e,LIE_INVALID,"Missing native FP32 exact memory price input");
+    projection_bundle bundles[LIE_QWEN4EXP_Q2_LAYERS];
+    uint32_t bundle_count;
+    lie_status s=collect_projection_bundles(model,(uint32_t)tensors,bundles,&bundle_count,e);
+    if(s!=LIE_OK)return s;
+    lie_native_f32_exact plan;
+    s=native_f32_collect(model,bundles,bundle_count,&plan,e);
+    if(s!=LIE_OK)return s;
+    *device_bytes=plan.bytes;
+    /* Index storage, bounded stack planning and one full/compact pair. */
+    *host_bytes=plan.bytes?tensors+plan.max_source_bytes+plan.max_compact_bytes+
+        3u*sizeof(lie_native_f32_exact):0;
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_weights_native_f32_prepare(lie_cuda_qwen4exp_weights *w,
+    uint64_t admitted_bytes,lie_error *e) {
+    if(!w)return fail(e,LIE_INVALID,"Missing native FP32 exact weight owner");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Native FP32 exact storage belongs to another creator");
+    if(!w->loaded||w->failed||w->native_f32_lookup||!admitted_bytes)
+        return fail(e,LIE_INVALID,"Invalid native FP32 exact preparation state");
+    lie_status s=native_f32_collect(w->model,w->projection_bundles,w->projection_bundle_count,
+        &w->native_f32,e);
+    if(s!=LIE_OK)return s;
+    uint64_t combined=w->resident_bytes;
+    if(w->native_f32.bytes!=admitted_bytes||
+       !add_bytes(&combined,w->packed_expert_bytes)||
+       !add_bytes(&combined,w->fp8_prefill_budget_bytes)||
+       !add_bytes(&combined,admitted_bytes)||combined>w->resident_budget_bytes)
+        return fail(e,LIE_RESOURCE_LIMIT,"Native FP32 exact storage differs from admitted weights");
+    w->native_f32_lookup=calloc(w->tensor_count,1u);
+    if(!w->native_f32_lookup)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate native FP32 source index");
+    for(uint32_t i=0;i<w->native_f32.count;++i)
+        w->native_f32_lookup[w->native_f32.entries[i].indices[0]]=(uint8_t)(i+1u);
+    s=lie_native_f32_exact_prepare(&w->native_f32,&native_f32_ops,w,e);
+    if(s!=LIE_OK) { w->failed=1;return s; }
+    w->resident_bytes+=admitted_bytes;
+    w->loaded_bytes+=admitted_bytes;
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_weights_native_f32_exact(
+    const lie_cuda_qwen4exp_tensor_view *v,lie_cuda_span *out,lie_error *e) {
+    if(!v||!out||!v->owner||!v->source)
+        return fail(e,LIE_INVALID,"Missing native FP32 exact source identity");
+    const lie_cuda_qwen4exp_weights *w=v->owner;
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Native FP32 exact view belongs to another creator");
+    if(!w->loaded||w->failed)return fail(e,LIE_INVALID,"Native FP32 exact query requires a completed load");
+    const lie_qwen4exp_tensor *t=v->source;const lie_gguf_tensor_info *info=t->info;
+    if(t->index>=w->tensor_count||!info||
+       lie_gguf_file_tensor_at(lie_qwen4exp_gguf_file(w->model),t->index)!=info||
+       info->type!=LIE_GGUF_F32||info->rank!=2u||
+       v->type!=LIE_GGUF_F32||v->rank!=2u||
+       !v->encoded.data||v->encoded.data!=w->spans[t->index].data||
+       w->spans[t->index].bytes!=info->data_bytes||
+       v->dimensions[0]!=info->dimensions[0]||
+       memcmp(v->dimensions+2,info->dimensions+2,(LIE_GGUF_RANK_LIMIT-2u)*sizeof(uint64_t))||
+       v->packed_only||v->fp8_prefill_budget_bytes||
+       v->hc_q8.data||v->hc_q8.bytes||v->hc_q8_phase_mask||
+       v->packed_q8_codes.data||v->packed_q8_codes.bytes||v->packed_q8_scales.data||v->packed_q8_scales.bytes||
+       v->packed_joint_q8_codes.data||v->packed_joint_q8_codes.bytes||
+       v->packed_joint_q8_scales.data||v->packed_joint_q8_scales.bytes||v->packed_joint_q8_columns)
+        return fail(e,LIE_INVALID,"Native FP32 exact view differs from original resident source");
+    const lie_native_f32_exact *p=&w->native_f32;
+    if(!w->native_f32_lookup) {
+        *out=(lie_cuda_span){0};
+        return LIE_OK;
+    }
+    if(!p->ready)
+        return fail(e,LIE_BACKEND_FAILED,"Native FP32 exact source index is not prepared");
+    const uint32_t slot=w->native_f32_lookup[t->index];
+    if(slot&&v->dimensions[1]!=info->dimensions[1]) {
+        if(slot>p->count)return fail(e,LIE_BACKEND_FAILED,"Native FP32 exact index is invalid");
+        const lie_native_f32_exact_entry *entry=&p->entries[slot-1u];
+        if(entry->parts!=2u||entry->indices[0]!=t->index||
+           v->dimensions[1]!=entry->n||v->encoded.bytes!=2u*info->data_bytes)
+            return fail(e,LIE_INVALID,"Native FP32 exact joined view has invalid extent");
+    } else if(v->dimensions[1]!=info->dimensions[1]||v->encoded.bytes!=info->data_bytes)
+        return fail(e,LIE_INVALID,"Native FP32 exact view has invalid extent");
+    if(slot) {
+        if(slot>p->count)return fail(e,LIE_BACKEND_FAILED,"Native FP32 exact index is invalid");
+        const lie_native_f32_exact_entry *entry=&p->entries[slot-1u];
+        if(entry->indices[0]!=t->index)return fail(e,LIE_BACKEND_FAILED,"Native FP32 source index changed");
+        /* An individual alpha/beta child is a valid raw view, but only the
+         * actually reached joined N96 projection owns a compact entry. */
+        if(v->dimensions[1]!=entry->n){*out=(lie_cuda_span){0};return LIE_OK;}
+        if(entry->parts==2u) {
+            const uint32_t second=entry->indices[1];
+            const lie_gguf_tensor_info *child=lie_gguf_file_tensor_at(lie_qwen4exp_gguf_file(w->model),second);
+            if(second>=w->tensor_count||!child||child->type!=LIE_GGUF_F32||child->rank!=2u||
+               child->dimensions[0]!=2560u||child->dimensions[1]!=48u||
+               child->data_bytes!=info->data_bytes||w->spans[second].bytes!=child->data_bytes||
+               (uintptr_t)v->encoded.data>UINTPTR_MAX-info->data_bytes||
+               (uintptr_t)w->spans[second].data!=(uintptr_t)v->encoded.data+info->data_bytes)
+                return fail(e,LIE_INVALID,"Native FP32 exact joined source is not adjacent");
+        }
+        const uint64_t bytes=(uint64_t)entry->n*2560u*2u;
+        if(v->dimensions[0]!=2560u||v->encoded.bytes!=2u*bytes||
+           !p->allocation.data||p->allocation.bytes!=p->bytes||
+           entry->offset>p->bytes||bytes>p->bytes-entry->offset)
+            return fail(e,LIE_BACKEND_FAILED,"Native FP32 exact storage exceeds its admission");
+        if(entry->eligible) {
+            *out=(lie_cuda_span){(unsigned char *)p->allocation.data+(size_t)entry->offset,bytes};
+            return LIE_OK;
+        }
+    }
+    *out=(lie_cuda_span){0};return LIE_OK;
+}
+#endif
 static projection_bundle *find_projection_bundle(lie_cuda_qwen4exp_weights *w,
     uint32_t index) {
     for(uint32_t i=0;i<w->projection_bundle_count;++i)for(unsigned j=0;j<w->projection_bundles[i].count;++j)
@@ -2054,6 +2247,10 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
     lie_cuda_qwen4exp_weights *w=*out;if(!w)return LIE_OK;
     if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp CUDA weights belong to another creator");
     /* Runtime/stream consumers must already be drained by the resource owner. */
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    lie_status exact_retired=lie_native_f32_exact_close(&w->native_f32,&native_f32_ops,w,e);
+    if(exact_retired!=LIE_OK)return exact_retired;
+#endif
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
     lie_status capture_retired=retire_gdn_prefill_capture(w,e);
     if(capture_retired!=LIE_OK)return capture_retired;
@@ -2149,5 +2346,8 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
         if(s!=LIE_OK)return s;
     }
     lie_status s=lie_cuda_weight_source_close(&w->source,e);if(s!=LIE_OK)return s;
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    free(w->native_f32_lookup);
+#endif
     free(w->spans);free(w->order);free(w->cscales);free(w->bf16_views);free(w->fp8_prefill);free(w->packed_dense);free(w);*out=NULL;return LIE_OK;
 }

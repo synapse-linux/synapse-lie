@@ -1,3 +1,26 @@
+## December 10 — Exact F32 decode views for the Spark Q2 router and GDN
+
+The shared admission and weight owner integrate the exact storage and
+CUDA leaf from `5230fe709`, with the output-type gates from `9b9ccf78c`.
+The affected callers are the N512 router and the joined N96 GDN rates,
+both K2560, in single-row decode. The complete source bit pattern must
+survive reconstruction from the high 16 bits. Computation retains the
+native F32 accumulation and both original output dtypes.
+
+Admission prices the sidecar after the selected GDN prefill allocation
+and against the full host, device and UMA budgets. The primary weights
+remain available. Failed certification leaves the affected tensor on
+its raw path. Uploads retire on the weight source stream before the
+staging block is reused. The shared core and the standalone CUDA
+diagnostic create resources from the same admission plan.
+
+Seven CPU contracts pass three times in normal and sanitizer builds,
+including wrong-owner and joined-loan checks, exact and inexact operands,
+allocation charges, retryable retirement and phase/type fallbacks.
+The option stays scoped to qualification builds pending the device
+oracle, the matched Q2 run and executed-kernel attribution.
+Evidence `evidence/g01-spark-f32-exact-model-host-20261210-r3/`.
+
 ## December 10 — Select the qualified packed QSA prefill projections
 
 The DGX Spark CUDA release preset selects the two paired Q8 QSA

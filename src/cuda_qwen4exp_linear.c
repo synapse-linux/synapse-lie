@@ -7,6 +7,10 @@
 #include "lie/cuda_modelopt_prefill8w.h"
 #include "lie/cuda_ds4_dense_prefill.h"
 #include "lie/gguf.h"
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+#include "cuda_native_f32_decode.h"
+#include "cuda_native_f32_exact_internal.h"
+#endif
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
 #include "cuda_q8_gdn_prefill.h"
 #endif
@@ -272,6 +276,22 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
         lie_cuda_qwen4exp_scalar_mm_sizes sizes;
         lie_status s=lie_cuda_qwen4exp_scalar_mm_validate(&args,&sizes,e);
         if(s!=LIE_OK||!enqueue)return s;
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+        /* Router logits and joined GDN rates have distinct output contracts.
+         * Only the two measured single-row decode cases use the exact view. */
+        if(mode==LIE_CUDA_QMM_DECODE&&lie_native_f32_decode_shape(&args)&&
+           ((n==512u&&output_f32==1u)||(n==96u&&output_f32==0u))&&
+           weight->owner&&weight->source) {
+            lie_cuda_span compact={0};
+            s=lie_cuda_qwen4exp_weights_native_f32_exact(weight,&compact,e);
+            if(s!=LIE_OK)return s;
+            if(compact.data) {
+                s=lie_cuda_native_f32_exact_enqueue(&args,compact,e);
+                return recorded(weight,m,n,k,mode,LIE_Q4_PATH_NATIVE_F32_EXACT_BF16_DECODE,
+                    LIE_Q4_FP8_NON_Q8,1u,1u,output_f32,s);
+            }
+        }
+#endif
 #ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
         if(mode==LIE_CUDA_QMM_PREFILL&&lie_hc_f16_subset_prefill_shape(&args,&sizes)&&
            weight->owner&&weight->source) {

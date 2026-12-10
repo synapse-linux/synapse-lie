@@ -7,6 +7,9 @@
 #include "cuda_qwen4exp_weights_internal.h"
 #include <cuda_runtime_api.h>
 #include <stdio.h>
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+#include "cuda_native_f32_exact_internal.h"
+#endif
 #if LIE_SPARK_IQ2_FIXED2048_PREFILL
 #include "cuda_spark_iq2_large_bound.h"
 #endif
@@ -229,6 +232,35 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
     if(s!=LIE_OK)return accounted?s:fail(e,LIE_RESOURCE_LIMIT,"Complete model memory estimate overflows");
     wz.resident_bytes=mandatory_weights+selected_gdn_charge;
     device_accounted+=selected_gdn_charge;
+    uint64_t selected_native_f32=0;
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    /* Select storage only after the existing prefill arena and all mandatory
+     * consumers have been admitted. Leave the established plans intact if
+     * device, host or shared physical memory cannot also fit the exact view. */
+    int major=0,minor=0;
+    if(sms==48&&cudaGetDeviceAttribute(&major,cudaDevAttrComputeCapabilityMajor,device)==cudaSuccess&&
+       cudaGetDeviceAttribute(&minor,cudaDevAttrComputeCapabilityMinor,device)==cudaSuccess&&
+       major==12&&minor==1) {
+        uint64_t requested_device,requested_host;
+        s=lie_cuda_qwen4exp_weights_native_f32_price(model,&requested_device,&requested_host,e);
+        if(s!=LIE_OK)return s;
+        lie_qwen4exp_memory_admission proposed=admission;
+        proposed.device_bytes=device_accounted;
+        proposed.host_bytes=host_accounted;
+        uint64_t proposed_combined;
+        if(requested_device&&account_bytes(&proposed.device_bytes,requested_device)&&
+           account_bytes(&proposed.host_bytes,requested_host)&&
+           lie_qwen4exp_memory_admission_check(&proposed,&proposed_combined,NULL)==LIE_OK&&
+           (proposed.integrated?proposed_combined:proposed.device_bytes)<total_budget) {
+            selected_native_f32=requested_device;
+            wz.resident_bytes+=requested_device;
+            wz.metadata_bytes+=requested_host;
+            device_accounted=proposed.device_bytes;
+            host_accounted=proposed.host_bytes;
+            combined_accounted=proposed_combined;
+        }
+    }
+#endif
     uint64_t runtime_device_accounted=device_accounted-sampler_device;
     uint64_t workspace_headroom=observation.integrated?
         total_budget-combined_accounted:budget-runtime_device_accounted;
@@ -259,6 +291,22 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
         .packed_gate_up_bytes=packed_gate_up_bytes,.packed_down_bytes=packed_down_bytes,
         .device_accounted=device_accounted,.host_accounted=host_accounted,
         .combined_accounted=combined_accounted,.total_budget=total_budget,.total_host_budget=total_host_budget,
-        .gdn_prefill_charge_bytes=selected_gdn_charge};
+        .gdn_prefill_charge_bytes=selected_gdn_charge,.native_f32_charge_bytes=selected_native_f32};
     return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_resources_create_admitted(const lie_qwen4exp_gguf *model,
+    const lie_cuda_qwen4exp_admission *plan,lie_cuda_qwen4exp_resources **out,lie_error *e) {
+    if(!plan)return fail(e,LIE_INVALID,"Missing Qwen4Exp admission");
+    lie_status s=lie_cuda_qwen4exp_resources_create_gdn(model,&plan->resources,
+        plan->gdn_prefill_charge_bytes!=0,out,e);
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    if(s==LIE_OK&&plan->native_f32_charge_bytes) {
+        lie_cuda_qwen4exp_resources_view view;
+        s=lie_cuda_qwen4exp_resources_borrow(*out,&view,e);
+        if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_native_f32_prepare(view.weights,
+            plan->native_f32_charge_bytes,e);
+    }
+#endif
+    return s;
 }

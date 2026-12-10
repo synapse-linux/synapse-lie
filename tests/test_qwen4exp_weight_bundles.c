@@ -18,6 +18,24 @@ static unsigned fp8_stage_calls;
 static unsigned q8_joint_pack_calls;
 static unsigned bf16_probe,host_copies;
 static unsigned char bf16_source[32];
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+static unsigned native_probe,native_inexact;
+lie_status lie_gguf_file_check(const lie_gguf_file *file,lie_error *e) {
+    (void)e;assert(file&&native_probe);return LIE_OK;
+}
+size_t lie_gguf_tensor_count(const lie_gguf_file *file) {
+    assert(file);return sizeof(tensors)/sizeof(*tensors);
+}
+static unsigned native_drains;
+cudaError_t cudaMemcpyAsync(void *dst,const void *src,size_t bytes,int kind,cudaStream_t stream) {
+    assert(native_probe&&stream==(void *)(uintptr_t)0x70000000u);
+    return cudaMemcpy(dst,src,bytes,kind);
+}
+cudaError_t cudaStreamSynchronize(cudaStream_t stream) {
+    assert(native_probe&&stream==(void *)(uintptr_t)0x70000000u);
+    ++native_drains;return cudaSuccess;
+}
+#endif
 void *lie_cuda_weight_source_stream(const lie_cuda_weight_source *s) {
     assert(s);return (void *)(uintptr_t)0x70000000u;
 }
@@ -66,7 +84,18 @@ lie_status lie_cuda_weight_tensor_retire(lie_cuda_weight_tensor **p,lie_error *e
 lie_status lie_cuda_weight_source_close(lie_cuda_weight_source **s,lie_error *e) {(void)e;assert(!live&&s&&*s);*s=NULL;return LIE_OK;}
 lie_status lie_gguf_tensor_read(const lie_gguf_file *file,size_t tensor,
     uint64_t offset,void *out,size_t bytes,lie_error *e) {
-    (void)e;assert(file&&tensor<3u&&offset==0u&&out);
+    (void)e;assert(file&&offset==0u&&out);
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    if(native_probe) {
+        assert((tensor==5u||tensor==6u||tensor==8u)&&bytes==tensors[tensor].data_bytes);
+        unsigned char *data=out;
+        memset(data,0,bytes);
+        for(size_t i=3;i<bytes;i+=4u)data[i]=0x3fu;
+        if(native_inexact&&tensor==6u)data[bytes-4u]=1u;
+        return LIE_OK;
+    }
+#endif
+    assert(tensor<3u);
     if(bf16_probe) {
         assert(tensor==0u&&bytes==sizeof(bf16_source));
         memcpy(out,bf16_source,bytes);return LIE_OK;

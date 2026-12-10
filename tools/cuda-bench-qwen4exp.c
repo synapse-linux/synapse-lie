@@ -606,7 +606,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         "\"sessions\":%u,\"context\":%u,\"prompt_tokens\":%u,"
         "\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,"
         "\"weight_bytes\":%"PRIu64",\"fp8_prefill_budget_bytes\":%"PRIu64","
-        "\"gdn_prefill_charge_bytes\":%"PRIu64","
+        "\"gdn_prefill_charge_bytes\":%"PRIu64",\"native_f32_charge_bytes\":%"PRIu64","
         "\"packed_gate_up_prefill\":%s,\"packed_gate_up_bytes\":%"PRIu64","
         "\"packed_down_prefill\":%s,\"packed_down_bytes\":%"PRIu64","
         "\"packed_expert_decode\":\"%s\","
@@ -629,7 +629,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         o.temperature,o.top_k,o.top_p,o.min_p,o.seed,o.plan.sampler_device_budget,
         o.plan.sampler_pinned_budget,o.plan.sampler_metadata_budget,o.plan.sessions,o.plan.context,
         prompt_count,o.plan.outputs,o.plan.chunk,o.plan.kv_bits,wz.resident_bytes,
-        wz.fp8_prefill_budget_bytes,admitted.gdn_prefill_charge_bytes,
+        wz.fp8_prefill_budget_bytes,admitted.gdn_prefill_charge_bytes,admitted.native_f32_charge_bytes,
         o.plan.packed_gate_up_prefill?"true":"false",
         packed_gate_up_bytes,o.plan.packed_down_prefill?"true":"false",
         packed_down_bytes,(const char *[]) {"off","gate-up","down","both"}[o.plan.packed_expert_decode],
@@ -653,9 +653,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         fputs("Known model allocations leave no CUDA workspace headroom\n",stderr);
         result=2;goto done;
     }
-    const lie_cuda_qwen4exp_resources_options ro=admitted.resources;
-    s=lie_cuda_qwen4exp_resources_create_gdn(model,&ro,
-        admitted.gdn_prefill_charge_bytes!=0,&resources,&e);
+    s=lie_cuda_qwen4exp_resources_create_admitted(model,&admitted,&resources,&e);
     lie_cuda_qwen4exp_resources_view view={0};
     if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_borrow(resources,&view,&e);
     if(s!=LIE_OK){diagnostic("resident model startup",s,&e);goto done;}

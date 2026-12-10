@@ -45,7 +45,7 @@ typedef struct {
     size_t io_bytes;
     uint64_t packed_gate_up_bytes,packed_down_bytes;
     uint64_t device_accounted,host_accounted,combined_accounted,total_budget,total_host_budget;
-    uint64_t gdn_prefill_charge_bytes;
+    uint64_t gdn_prefill_charge_bytes,native_f32_charge_bytes;
 } lie_cuda_qwen4exp_admission;
 /* Creator/current-device call: observes memory, prepares launch metadata and
  * admits weights, all states, graph, workspace, SSD readers and client buffers.
@@ -54,6 +54,9 @@ typedef struct {
 lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *,
     const lie_cuda_qwen4exp_admission_options *,const char *reserve_gib,
     lie_cuda_qwen4exp_admission *,lie_error *);
+/* Create resources from the same complete admission used by every client. */
+lie_status lie_cuda_qwen4exp_resources_create_admitted(const lie_qwen4exp_gguf *,
+    const lie_cuda_qwen4exp_admission *,lie_cuda_qwen4exp_resources **,lie_error *);
 #ifdef __cplusplus
 }
 #endif
