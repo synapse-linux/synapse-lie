@@ -2019,11 +2019,44 @@ release and both empty ownership scans pass.
 
 Pressure plan `8dcd6f28730b9fa125b5d47a56404f9d5d62d3694f08335cce5d1732e2d051fa`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-f32-exact-pressure-20261210-r1/`.
-The release preset stays off. Admission can select the optional charge
-before forward computes the required workspace. A matched forward at the
-device-budget boundary is required to show that previously viable
-prefills remain admissible. Point, Halo recovery and the full Spark gates
-remain open.
+
+The separate allocation trace uses the same diagnostic binary and original
+inputs. Its last device allocation before the 2,048-row embedding
+requests 725,614,592 bytes, 0.646 ms before the kernel begins. The SQLite
+receipt verifies CUDA allocation and retirement for the same address.
+The measured extent sets the device caps for three unprofiled forwards.
+
+| Route | Device budget (MiB) | Workspace headroom (bytes) | Forward |
+| --- | ---: | ---: | --- |
+| Original F32, forced by the qualified host cap | 55,114 | 801,830,440 | Exit 0 |
+| Exact compact F32 | 55,114 | 650,431,664 | Exit 3, forward status 7 |
+| Exact compact F32, headroom control | 55,202 | 742,706,352 | Exit 0 |
+
+Both successful arms match all 32 reference IDs and execute 72 prepared
+GDN prefill calls. This isolates an admission regression in the diagnostic
+build. The plan charges the optional view before the runtime computes the
+forward workspace. The release preset remains off pending a workspace-aware
+decision that preserves the raw path under pressure. The initial comparison
+SSH attempt exits 255 before connection. A read-only check finds the
+unchanged registry and absent stage, and the same plan succeeds on retry.
+Both test windows independently release.
+
+Allocation plan `1944357a468d9a2b73a5ea8a813c747b9cc78aa22f80d9a12cd8a9cea93c0963`.
+Boundary plan `477a23dcd46778f27015980c4b1734040b89de44a33b84c3a23146b2bb284e2e`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-f32-workspace-{allocation,boundary}-20261210-r1/`.
+
+An offline replay reuses the matched original native trace and the
+uninstrumented-build CUDA-node trace after QSA and exact F32 integration.
+Both have the same weight metadata, physical inputs and 32 output IDs.
+Device PP span is 807.20 ms native, 852.13 ms before the changes and
+832.56 ms after them. Device decode spans are 1,094.05, 1,123.67 and
+1,108.48 ms. These are individual traces from different revisions.
+The 96 N4/K10240 original-F16 HC injection calls use 22.27 ms with the
+native input-reuse leaf and 27.61 ms with the current scalar route.
+The native function is present in `7382bac21` through `7282c21ff`.
+This is the next standalone prefill recovery comparison.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-residual-fixed2048-offline-20261210-r1/residual.json`.
+Point, Halo recovery and the full Spark gates remain open.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
