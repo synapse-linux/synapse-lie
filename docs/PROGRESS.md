@@ -43,6 +43,22 @@ Build evidence `evidence/g01-spark-native-f32-reclaim-build-20261210-r2/`.
 Boundary evidence `evidence/g01-spark-native-f32-reclaim-boundary-20261210-r1/`.
 Timing and quality evidence `evidence/g01-spark-native-f32-reclaim-qualified-20261210-r1/`.
 
+A fresh masked build uses the guarded preset `1908d8a84` without overriding
+the cache selection. Against the retained native executable, original Q2
+fixed2048 ABBA and BAAB measure 2386.49 → 2374.31 PP (−0.51%) and
+29.213 → 28.940 TG (−0.93%). All eight 32-ID streams match. PP ranges
+overlap and preserve the slow native sample. TG is lower in all four pairs.
+The independent release and local review verify all 41 collected hashes.
+Rebuilt preset evidence `evidence/g01-spark-native-f32-release-build-20261210-r1/`.
+Replay evidence `evidence/g01-spark-native-selected-f32-20261210-r1/`.
+
+Older fixed2048 device profiles show 10.05 ms in native joined shared Q8
+gate/up and SwiGLU, compared with 17.11 ms in the separate integrated path.
+They precede the current preset. Refresh device attribution before carrying
+over the exact native Q8 pair. Keep the separately measured shared-down
+projection outside that first change. Historical attribution
+`evidence/g01-spark-shared-q8-prefill-attribution-20261210-r1/`.
+
 ## December 10 — Repeat the native Spark fixed-2K comparison
 
 The retained `7382bac21` and integrated `41bb5d70b` binaries run the same

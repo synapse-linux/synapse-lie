@@ -667,7 +667,9 @@ preserves the successful raw forward at 55,114 MiB and retains compact
 dispatch at 55,202 MiB. On the combined build, same-source fixed2048 C1
 ABBA improves TG from 28.390 to 29.041 tok/s (+2.29%) with exact output
 IDs and all four retained quality cases preserved. The Spark release preset
-selects the cache for original Q2 C1. The wider qualification remains open.
+selects the cache for original Q2 C1. The rebuilt preset repeats the native
+fixed2048 comparison at 2386.49 → 2374.31 PP and 29.213 → 28.940 TG with
+four samples per arm and exact output IDs. The wider qualification remains open.
 [Source and evidence](PROGRESS.md#december-10--exact-f32-decode-views-for-the-spark-q2-router-and-gdn).
 [Workspace correction and paired evidence](PROGRESS.md#december-10--give-mandatory-spark-workspace-priority-over-the-exact-fp32-cache).
 
