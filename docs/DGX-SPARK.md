@@ -679,6 +679,12 @@ exact output IDs and stable TG. The same candidate matches all 1,513
 IDs across the four retained native quality cases.
 [Source and evidence](PROGRESS.md#december-10--restore-parallel-hc-write-and-normalization-on-spark).
 
+A separate native-versus-integrated fixed-2K repeat uses four unprofiled
+samples per arm with original Antirez Q2. Native and integrated medians
+are 2398.05 and 2372.27 PP, 29.144 and 28.482 TG, with exact output IDs in
+all eight runs. Keep the decode gap open alongside the workspace gate.
+[Protocol and evidence](PROGRESS.md#december-10--repeat-the-native-spark-fixed-2k-comparison).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).

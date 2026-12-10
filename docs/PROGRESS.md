@@ -1,3 +1,22 @@
+## December 10 — Repeat the native Spark fixed-2K comparison
+
+The retained `7382bac21` and integrated `41bb5d70b` binaries run the same
+original Q2 physical PP2048, chunk2048, C1 AR TG32, 4K capacity and cache-off
+scope in ABBA followed by BAAB. The integrated binary uses both qualified
+HC prefill paths and leaves the exact F32 decode sidecar off. All eight
+output streams match the original 32 IDs. The independent release passes
+and local review verifies 41 collected hashes and recomputes the timings.
+
+Median PP is 2398.05 → 2372.27 tok/s (−1.07%), with overlapping sample
+ranges. Median TG is 29.144 → 28.482 tok/s (−2.27%), lower in every
+pair. Native TG spans 28.624–29.216 and integrated TG spans 28.431–28.515.
+Reserve the required runtime workspace before selecting optional exact F32
+storage, then replay the constrained-memory boundary and the matched decode
+comparison. This fixed-2K repeat leaves the broader SP qualification open.
+
+Evidence `evidence/g01-spark-native-current-fixed2048-20261210-r1/`.
+Release registry `d928b4a3ba34ab878f864e7aab66f3e41c469b5aff074db221d3cb66e45db0bb`.
+
 ## December 10 — Restore parallel HC write and normalization on Spark
 
 The retained `7382bac21` original Q2 trace spends 47.18 ms in 46 grouped
