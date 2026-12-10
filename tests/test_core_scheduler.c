@@ -300,6 +300,46 @@ static void cold_cancel(void){
     lie_job_release(a);lie_job_release(b);stop(core);
 }
 
+static void cold_fifo_at_capacity(void){
+    lie_core *core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,LIE_SCHEDULER_ROWS,0);
+    lie_job *jobs[LIE_SCHEDULER_ROWS];
+    assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
+    fake_barrier_arm_phase(FAKE_PREFILL);
+    jobs[0]=submit(core,6,1);
+    fake_barrier_wait();
+    for(unsigned i=1;i<LIE_SCHEDULER_ROWS;++i)
+        jobs[i]=submit(core,6,1);
+    fake_barrier_release();
+    for(unsigned i=0;i<LIE_SCHEDULER_ROWS;++i)retired(jobs[i]);
+    lie_schedule_event event;lie_schedule_event_init(&event);
+    uint64_t ids[LIE_SCHEDULER_ROWS]={0};
+    unsigned admitted=0,released=0,decoded=0;
+    bool owns=false;
+    while(lie_core_trace_next(core,&event)==1){
+        if(event.kind==LIE_TRACE_ADMITTED){
+            assert(admitted<LIE_SCHEDULER_ROWS);
+            ids[admitted++]=event.jobs[0];
+        }else if(event.kind==LIE_TRACE_COLD_PREFILL_ACQUIRED){
+            assert(!owns && released<admitted && event.jobs[0]==ids[released]);
+            owns=true;
+        }else if(event.kind==LIE_TRACE_COLD_PREFILL_RELEASED){
+            assert(owns && event.jobs[0]==ids[released] &&
+                   event.positions[0]==6 && event.status==LIE_OK);
+            owns=false;++released;
+        }else if(event.kind==LIE_TRACE_PREFILL_BEGIN){
+            assert(owns && event.jobs[0]==ids[released]);
+        }else if(event.kind==LIE_TRACE_DECODE_BEGIN){
+            assert(!owns && event.rows==1 && released==decoded+1 &&
+                   event.jobs[0]==ids[decoded]);
+            ++decoded;
+        }
+    }
+    assert(admitted==LIE_SCHEDULER_ROWS&&released==admitted&&decoded==admitted);
+    assert(!view(core).trace_dropped);
+    for(unsigned i=0;i<LIE_SCHEDULER_ROWS;++i)lie_job_release(jobs[i]);
+    stop(core);
+}
+
 static void validated_reuse(void){
     lie_core *core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,2,1u<<20);
     assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
@@ -334,5 +374,5 @@ int main(void){
     lie_diagnostics_add(&d,&d.blocked_ns,1);assert(!d.valid&&d.blocked_ns==UINT64_MAX);
     order(LIE_SCHEDULE_FAIR);order(LIE_SCHEDULE_SWEEP);
     cancel_trace(FAKE_PREFILL);cancel_trace(FAKE_DECODE);invalid_frontier_trace();batch_trace();
-    cold_pause_and_batch();cold_cancel();validated_reuse();
+    cold_pause_and_batch();cold_cancel();cold_fifo_at_capacity();validated_reuse();
     puts("Mixed arrivals, live controls, cancelled/faulted frontiers and batch trace: PASS (NOT-INFERENCE)");}
