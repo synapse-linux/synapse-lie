@@ -31,7 +31,10 @@ a cold miss. The full hit computes zero prompt tokens. The partial hit
 computes its suffix without acquiring cold ownership. An AR continuation
 with an exact generated prefix also reuses live KV during mixed traffic.
 The MTP negative control takes cold ownership because live retention is
-disabled while using drafts. Additional failure cases remain open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
+disabled while using drafts. The combined normal-server build passes all
+24 bounded original Q2/Q4 AR/MTP quality checks for exact recall, JSON
+arithmetic and typed tool-call output against its control. Additional
+failure cases remain open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
 
 On Spark the fixed PP2048 shared-core ABBA reproduces median PP 2400.42 →
 1121.46 and 10/32 matching IDs. The candidate has no CUDA host-dispatch

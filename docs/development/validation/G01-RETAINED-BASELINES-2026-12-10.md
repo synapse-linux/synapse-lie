@@ -648,6 +648,31 @@ confirmed the same registry and absent stage, then the frozen replay
 ran and released the original lock. See
 `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-warp-model2k-20261210-r1/`.
 
+#### Largest reached original Q8 prefill group
+
+A read-only regrouping of the verified packed-down TG1 device trace shows
+that `dense_register_prefill` mixes Q8, F16 and F32 instantiations. The
+actual unguarded original-Q8 GDN prefix shape M2048/N16384/K2560 alone
+accounts for 131.485 ms across 36 128×16-grid calls in its candidate arm
+and 133.428 ms in the control. The historical public HC86 composition
+reports 62.397 ms for 36 calls to its prepared Q8 prefix library path.
+This cross-run kernel gap motivates an isolated intake. It does not
+establish attributable end-to-end gain. The other leading instantiations
+include 84 unguarded Q8 `20×16` calls at 64.783 ms, and 96 native F16
+`3×16×2` calls at 48.974 ms. The raw traces are in
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q2-down-trace2k-20261210-r1/raw-traces.tar.gz`.
+
+`62e547505` adds an opt-in comparison for the original joined GDN Q8
+prefix only. It retains the original weight source, prepares the BF16
+multiplicands used by the existing Q8 MMA in a bounded C17-owned arena,
+and uses FP32 cuBLAS accumulation on the admitted stream. The equivalent
+BF16 operands preserve the existing conversion; the library reduction
+order still needs numerical and model checks. Thirty-six prepared matrices
+and 32 MiB workspace require 3,053,453,312 additional bytes. Other shapes,
+attention, guarded launches and AR decode retain their previous dispatch.
+Masked build, a full-output synthetic GPU fixture and paired model proof
+are tracked separately from this device attribution.
+
 #### Native output divergence diagnostics
 
 The direct state bench captured no logits on any of the historical,
@@ -885,6 +910,29 @@ review `8db2829ae9847dc0a9413fce5fa3ffd4c4078186ec538ca22ede09e8b90b2e86`,
 strong `bd1143c60b98844d5af12531095323f8fc30a094aa4221ebc5ca6c3a01ef8853`,
 release `d440d523ef216c78f1346419a7157eb42f79c2e4b11c8ac3feb0f879de6f6b88`.
 See `worktrees/g01-halo-serving/evidence/g01-halo-serving-mixed-live-20261210-r2/`.
+
+### Paired original-model server quality
+
+`77c9273b` and the combined `f5750b7eb` serve the same original Q2/Q4
+weights through the normal server. Each build runs AR and embedded MTP
+with C1, a 4,096-position allocation, chunk 2,048 and cache disabled. The
+three matched requests check exact recall of an early fact, a structured
+arithmetic answer, and a typed tool-call result with a known argument.
+The tool call is returned as data. The fixture executes no tool. Every
+request verifies physical prompt accounting with two prefill calls and
+zero cached tokens. The independent review finds 24/24 expected answers
+and no control-to-candidate quality failures in this bounded fixture.
+
+The R1 Q2 AR control returns all three expected outputs and exits zero.
+Its runner fails because the driver omits the child PID/start receipt.
+R2 publishes the identity from inside the owned process group before
+sending requests. All ten commands, the frozen reviewer, 99 artifact
+hashes and the independent release check pass. See
+`worktrees/g01-halo-serving/evidence/g01-halo-serving-quality-20261210-r2/`.
+Plan `c4134c5c85440c4ee365a44f930e9ea1fde9bf507aa84d335c1b6c5aa02a4888`,
+review `5dd32fd9490836b6acdf6af92f162942e6e61c1aeb0a1073445a52ca717b4dba`,
+strong `18a8bf30701f2f47570d1b07f4dcc7eae86e13a8297429703979f71e89ad3f5f`,
+release `7559226991033426044d943526ea1aec91da30a8a4386c97f43a599fda81b3cf`.
 
 ### Pages source and preview
 
