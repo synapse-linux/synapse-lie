@@ -1591,3 +1591,15 @@ binds that entry to R319; normal defaults remain unchanged pending actual-model
 selection and performance qualification. No sibling DS4/CachyOS source or
 artifacts are imported. Host policy, qualification and orchestration are
 first-party MIT; component evidence does not establish model/task quality.
+
+### Spark G01 original IQ2 prefill recovery comparison
+
+The internal opt-in fixed2048 packed IQ2 path reuses the C17 route and the
+K128 warp-input and small K32 scale-cache leaves from Synapse LIE
+`7382bac210ab38cbccf4a419e580ca4d505c69bf`. The two CUDA translation units keep the original
+TensorFold/MiaAI/DS4/ggml numerical lineage and their MIT and Apache-2.0 notices,
+including the IQ2 codebook and the original-precision BF16 pair table. The
+large and small kernel bodies use their recorded configuration. The C17
+controller, validated spans and ownership integration are first-party MIT.
+See [Spark qualification](../docs/DGX-SPARK.md) for the numerical and
+same-protocol performance gates.

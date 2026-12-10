@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_q2_experts.h"
 #include <stdio.h>
+#if LIE_SPARK_IQ2_FIXED2048_PREFILL
+#include "cuda_spark_iq2_header_cache.h"
+#endif
 
 static lie_status invalid(lie_error *e, const char *message) {
     if (e) snprintf(e->message, sizeof(e->message), "%s", message);
@@ -76,5 +79,9 @@ lie_status lie_cuda_qwen4exp_gate_up_enqueue_views(
     lie_cuda_qwen4exp_gate_up_args bound = *args;
     bound.gate_weights = gate->encoded;
     bound.up_weights = up->encoded;
+#if LIE_SPARK_IQ2_FIXED2048_PREFILL
+    if (lie_spark_iq2_header_cache_eligible(&bound))
+        return lie_cuda_iq2_prefill_enqueue(&bound, e);
+#endif
     return lie_cuda_qwen4exp_gate_up_enqueue(&bound, e);
 }
