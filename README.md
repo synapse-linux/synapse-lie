@@ -68,6 +68,7 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · original F16 exact-subset HC-down | 32 | 2,210.55 / 28.729 | 2,243.43 / 28.752 |
 | Spark Antirez Q2 AR · packed Q8 QSA candidate | 32 | 2,265.76 / 28.766 | 2,272.71 / 28.604 |
 | Spark Antirez Q2 AR · direct typed GDN prefill | 32 | 2,259.70 / 28.611 | 2,291.20 / 28.679 |
+| Spark Antirez Q2 AR · guarded Q8 QSA output candidate | 32 | 2,297.72 / 28.739 | 2,304.43 / 28.521 |
 
 The PLE correction restores all 32 historical native output IDs for this
 Spark prompt. Longer-context recovery, the rest of the Spark matrix and

@@ -17,6 +17,11 @@ speculation counts. It reduces profiled attention by about 2 ms in both
 models. Q2 and Q4 second timing pairs improve only 0.294% and 0.005%.
 Initial controls are slower and the per-pair gate fails. The variant
 stays diagnostic. All 93 stage hashes and the independent release verify.
+The full-allocation repeat with a discarded warmup per model isolates a
+first-block gain in both pairs, Q2 1517.27 → 1586.58 and Q4 1586.23 →
+1656.90. The four physical frontiers preserve all 128 output IDs and
+speculation counts. `2f9f9bf90` selects the dense leaf for this first
+MTP chunk. The default-route rebuild and integrated matrix remain open.
 
 In the repeated Q4 AR published-binary replay through 32K the candidate
 loses 5.25–5.80% PP at 2K and wins both pairings from 16K to 32K. Every
@@ -84,7 +89,11 @@ frozen 1% gate. The original-Q2 direct typed GDN candidate at
 `6422f3ec0` passes the numerical GPU guards and raises matched PP
 2259.70 → 2291.20 with exact native IDs and stable TG. The separate
 trace shows 36 → 0 projection packs and typed front and back execution
-in all 36 recurrent layers. SP12 and SP16–SP18 remain open.
+in all 36 recurrent layers. The guarded QSA output candidate at
+`6606f2bc7` preserves the full BF16 fixture, graph fault semantics and
+all 32 native IDs. Its 12 device projections fall from 16.565 to 11.260 ms.
+Matched PP medians are 2297.72 → 2304.43 with two losing pairs. Keep the
+candidate opt-in. SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 

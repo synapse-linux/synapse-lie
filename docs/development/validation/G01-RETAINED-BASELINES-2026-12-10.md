@@ -516,6 +516,48 @@ strong `c3144d5c90e30fbe620d876125f617caaafea32c03b8854212a128dbfb02b5e2`,
 release `417768353dd3cc6b74f94b7ecfc9977e499ccbd8facedb594357eb84faaf1770`.
 See `worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-long-mtp-model8k-20261210-r1/`.
 
+#### Warmed repeat at full allocation and default selection
+
+The repeat uses the same `94b38d6d5` binary, exact original Q2/Q4 physical
+IDs, C1 MTP, YaRN2, 262273 capacity, cache off, PP2048 and TG128 through 8K.
+One full walk per model warms the system before its paired comparisons.
+Warmup output remains in the audit and its timing is excluded.
+
+| Original MTP | First 2048 PP control | First 2048 PP finalized | Paired first-block change |
+| --- | ---: | ---: | ---: |
+| Q2 | 1517.27 | 1586.58 | +4.192% / +4.946% |
+| Q4 | 1586.23 | 1656.90 | +4.381% / +4.529% |
+
+All four timed arms and the excluded warmup per quant match the complete
+128-ID sequences and draft/accept counts. Every 4K–8K frontier restores
+an actual checkpoint with zero replay. Later Q2 pairs vary by at most
+0.37%. Q4 later samples are more variable and their kernel selection is
+unchanged. The change qualifies the first physical chunk at full allocation.
+The first 8K still contains four separate prompt processing blocks.
+
+Plan `d5e8b35efb8565c08bd45cc1113b607f926a7801198d2b25aa2e83d2491f85e8`, 74 artifact hashes,
+review and independent release `0a1fac94da984b1c4467927d253d2d697c428410ded48bfeb2f84ea0e7559f9a` pass.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-long-mtp-warmed8k-20261210-r1/`.
+The initial local freeze identified the warmup output argument by position
+and rejected it before admission. The corrected freeze uses the flag.
+
+Commit `2f9f9bf90` enables the measured dense leaf for this allocation
+as well as the existing 4096 allocation. The policy applies only to
+the initial qualified MTP F32 chunk. The two attention launch tests
+and source composition test pass. The rebuilt default and integrated
+long-context matrix remain to qualify.
+
+The sealed short TG1 traces also bound the remaining Halo costs from
+the first embedding through the first vocabulary logits. The device span
+is 1316.80 ms Q2 and 1244.35 ms Q4 in the three-head controls. Estimated
+gaps inside those spans are 7.59 and 7.34 ms. The Q2 routed down and SSM
+projection sum to 149.91 and 146.62 ms. Q4 routed gate/up and down sum
+to 196.34 and 141.28 ms. These are device timings with fixed launch counts.
+R570 already tests the balanced Q2 HC issue-fence variant across 256K
+and records a flat model result. Preserve that finding before reusing
+the operator. See
+`worktrees/g01-halo-first-chunk/evidence/g01-halo-short-mtp-stage-audit-20261210-r1/`.
+
 ## Spark and Point
 
 Spark r7 at ~2400 PP refers to the native affine4/group32 64K sample
@@ -1171,13 +1213,74 @@ guarded enqueue and an original packed-operand provenance check. Treat the
 remaining projection, shared Q8 K640 and HC differences as separate causes
 to verify. Device sums do not predict whole-model throughput.
 
+#### Spark guarded Q8 QSA output
+
+The grouped output path already owns the original Q8 code plane and
+original F16 scales in its decode pack. `6606f2bc7` reuses that pack for
+M2048/N2560/K6144 BF16 prefill. It consumes the existing upstream status
+and sends work through the same stream. The guarded specialization
+runs only on Spark and uses no extra model weights. The unguarded N13952
+QSA candidate stays independently selectable.
+
+The host contract passes normally and with ASan/UBSan. The sandbox
+prevented LeakSanitizer from attaching, and its failure is retained.
+The masked build reports 98 registers, zero stack and local memory,
+1,024 static and 50,176 dynamic shared bytes for the selected kernel.
+The synthetic GPU fixture verifies all 5,242,880 BF16 output words and
+both output boundaries. A captured replay checks three fault states
+and verifies suppressed output for both nonzero states. The older
+N13952 helper also revalidates 28,573,696 BF16 values.
+
+| Original Q2 fixed2048 C1 AR TG32 | Control | Guarded QSA output |
+| --- | ---: | ---: |
+| Median PP, token/s | 2297.723 | 2304.433 |
+| Median TG, token/s | 28.739 | 28.521 |
+| Native output IDs in each arm | 32/32 | 32/32 |
+
+Four matched pairs change PP by −1.764%, +0.949%, +0.258% and −0.307%.
+TG is lower in all four pairings, including −4.868% in the first.
+The positive median PP does not clear the frozen per-pair 0.5% requirement.
+Keep the variant opt-in. The eight model commands, review and 41 collected
+hashes verify with independent release. Plan
+`b4c500e082d718af6ed9fea9e02403628de07c5776acf38364cb9c430735c664`.
+
+The separate device traces confirm twelve selected output kernels
+at 16.565 → 11.260 ms and unchanged raw N13952 input dispatch.
+The first-embedding-to-logits spans are 841.665 and 848.084 ms.
+The model timings and profile therefore do not support a whole-prefill
+gain. Trace plan
+`31b2621fa837c73d795569a851ce474ff83c9a595e93ab8c603df7d77dac23ee`.
+Independent release and four raw-profile hashes verify after retrying
+one read-only SSH timeout. The trace workload was executed once.
+Evidence in
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-qsa-output-{host,build,fixture,model2k,trace2k}-20261210-r1/`.
+
+#### Spark SP12 and retained SP16 inputs
+
+The current original-weight policy prohibits lossy Q8-to-FP8 model
+requantization. Both the common C17 policy resolver and the weight
+owner reject a nonzero FP8 budget. The focused host policy test
+rechecks that rejection and preservation of the unchanged destination.
+The previous FP8 findings belong to the historical optional configuration,
+whose open qualification is preserved under SP12. Original-Q2 recovery
+uses the admitted original-precision path.
+
+The four SP16 original 2048-token prompts were retrieved from the frozen
+R38 evidence. The individual byte hashes match both the R38 plan and
+the original prompt manifest. The same Q2 file stat is present in the
+current Spark plan. Reuse these exact prompts to compare the native
+reference with the recovered direct typed GDN configuration, keeping
+TG512 EOS runs separate from speed measurements. The earlier cases
+include incomplete answers and truncation, which remain quality limits.
+See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-sp16-retained-inputs-20261210-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
 gfx1150. Its model identity and evidence scope differ from the historical
 run. Five read-only Point SSH verifications on December 10 failed with
-`No route to host` (exit 255). Retry when connectivity is restored and keep the
-matched shared-change gate open.
+`No route to host` (exit 255). The .155 route resolves via wlan0 and the neighbor entry is FAILED.
+Retry when connectivity is restored and keep the matched gate open.
 
 ## Halo server scheduler qualification
 
