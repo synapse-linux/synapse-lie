@@ -238,8 +238,8 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
      * consumers have been admitted. Leave the established plans intact if
      * device, host or shared physical memory cannot also fit the exact view. */
     int major=0,minor=0;
-    if(sms==48&&cudaGetDeviceAttribute(&major,cudaDevAttrComputeCapabilityMajor,device)==cudaSuccess&&
-       cudaGetDeviceAttribute(&minor,cudaDevAttrComputeCapabilityMinor,device)==cudaSuccess&&
+    if(sms==48&&cudaDeviceGetAttribute(&major,cudaDevAttrComputeCapabilityMajor,device)==cudaSuccess&&
+       cudaDeviceGetAttribute(&minor,cudaDevAttrComputeCapabilityMinor,device)==cudaSuccess&&
        major==12&&minor==1) {
         uint64_t requested_device,requested_host;
         s=lie_cuda_qwen4exp_weights_native_f32_price(model,&requested_device,&requested_host,e);
