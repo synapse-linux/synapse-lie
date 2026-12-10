@@ -147,9 +147,19 @@ prompt stops before output, and a repeat on the retained SP16 case
 passes with seven C2 decode batches, 32 peer tokens and cancelled
 retirement of the held request. The historical six-frontier C1 replay
 matches all 768 generated IDs. At 262,015 tokens it reports 1367.81 PP
-and 25.85 TG with one sample per frontier. Directed membership traces
-and broader Spark acceptance remain open.
+and 25.85 TG with one sample per frontier.
 [SP18 C1 and cohort evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
+
+The staggered Spark HTTP replay exposes an invalid score loan in short
+native decode cohorts. `97af9ce2d` corrects the binding. The same
+original-Q2 AR workload then completes 12 requests, preserves the
+directed output IDs against the serial request, records 46 full
+eight-row dispatches and refuses a ninth request with HTTP 429. Two
+late prefills each hold exclusive ownership across four chunks.
+`8b62dd334` separately fixes terminal-error retirement with a focused
+normal and sanitizer fixture.
+[Staggered HTTP evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-staggered-http-decode-membership).
+
 SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).

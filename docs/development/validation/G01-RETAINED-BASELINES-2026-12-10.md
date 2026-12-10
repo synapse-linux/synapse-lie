@@ -1630,6 +1630,70 @@ after the borrowed bytes are verified unchanged. All twelve captured files
 and both release scans pass. See
 `worktrees/g01-spark-serving/evidence/g01-spark-sp18-cancel-20261210-r1/`.
 
+### Spark staggered HTTP decode membership
+
+The original Q2 AR server on `2f51b7ab4` reproduced a failure with
+two short requests at different decode positions. The first owner
+batch combined one cached first token with a single forward. The next
+batch entered the native collective at positions 48 and 46 and failed
+before either request advanced. The provider reported
+`Invalid duplicate multi storage span`. Both requests retired with
+backend failure. Slot recycling also reported an error during shutdown.
+The R2 workload exit is 1. Its eighteen captured files and two independent
+retirement scans verify. Plan
+`b76de4c39b112012511c85e0b04730a1eb3c0e47e66ff14c1da8304bdacd4965`.
+R1 exited at masked startup with a missing `libllhttp.so`. R2 used the
+library from the pinned build image in the private run directory.
+
+`97af9ce2d` clears the two score aliases when the largest active cache
+capacity is at most 2,048. The collective's dense storage contract
+already requires empty aliases. Its sparse path retains the score
+storage and existing kernels. The state-binding fixture fails on
+`2f51b7ab4` with preallocated score aliases and passes on the corrected
+source. Composition checks verify zero reported score bytes for dense
+storage and continued rejection of a nonempty dense score loan. Six
+focused tests pass three times each in normal and ASan/UBSan builds.
+
+The separate `8b62dd334` fix preserves the provider diagnostic and
+classifies a terminal failed-state window as a backend failure. The
+executor then retires the shared runtime without recycling individual
+slots. A refused start with a usable runtime keeps its original error
+status. The focused lifecycle test reproduces the former failure and
+passes three times each in normal and ASan/UBSan builds. Its failure
+injection uses a synthetic runtime on the host.
+
+The corrected server diagnostic uses a 4,096-record ring in its private
+build overlay. The preceding 128-record trace dropped events during
+the initial serial request. The ring expansion and linker witness
+apply only to the diagnostic. Use the separate archived throughput
+results for performance comparisons.
+
+R3 replayed the same workload on corrected `97af9ce2d`. All 12 requests
+completed. Stable IDs show A → A+B → A → A+C → A at dispatches
+204, 213, 230, 239 and 256. B and C join at a different position and
+retire before the next solo dispatch. A produces the identical 96 IDs
+as its serial control. B and C match the corresponding eight-ID prefix.
+Two later prompts each process 7,676 physical tokens across four chunks.
+They acquire exclusivity in order and allow zero new decode dispatches
+while held. The original model runs 46 full eight-row dispatches after
+all eight rows have consumed their first token. The ninth HTTP request
+returns 429 `queue_full`.
+
+The trace has 670 events with zero loss. The server, driver and frozen
+review exit 0. The independent replay verifies all 24 collected file
+hashes. The two scans verify retirement and release of the original
+Spark lock. Plan
+`e647df546db39634565eb5688a407bfe708d6acecbd25e553606756901bb67fa`.
+The replay checks original-weight AR serving and membership. The
+terminal-error fix is a later commit with its own focused host evidence.
+
+Raw folders under `worktrees/g01-spark-serving/evidence/` are
+`g01-spark-sp18-membership-model-20261210-r1/`,
+`g01-spark-sp18-membership-model-20261210-r2/`,
+`g01-spark-sp18-membership-model-20261210-r3/`,
+`g01-spark-short-qsa-cohort-host-20261210-r1/` and
+`g01-spark-failed-cohort-retirement-host-20261210-r1/`.
+
 ### Spark original Q2 C1 long replay
 
 The current build `2f51b7ab4` replays the original October 14 long-walk
