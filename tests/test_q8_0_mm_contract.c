@@ -124,10 +124,16 @@ static void ds4_decode_policy(void) {
     assert(!lie_cuda_q8_0_mm_ds4_decode_warps(NULL));
 }
 
-static void qsa_prefill_loans(bool guarded) {
+static void fixed_prefill_loans(bool guarded, bool shared_down) {
+    lie_status (*validate)(const lie_cuda_q8_0_mm_args *, lie_cuda_span,
+        lie_cuda_span, lie_cuda_span, lie_error *) = shared_down ?
+        lie_spark_q8_shared_down_prefill_validate : lie_spark_q8_qsa_prefill_validate;
+    int (*selected)(const lie_cuda_q8_0_mm_args *, lie_cuda_span,
+        lie_cuda_span, lie_cuda_span, lie_cuda_q8_pack_layout) = shared_down ?
+        lie_spark_q8_shared_down_prefill_selected : lie_spark_q8_qsa_prefill_selected;
     const unsigned m = LIE_SPARK_QSA_M;
-    const unsigned n = guarded ? LIE_SPARK_QSA_OUT_N : LIE_SPARK_QSA_N;
-    const unsigned k = guarded ? LIE_SPARK_QSA_OUT_K : LIE_SPARK_QSA_K;
+    const unsigned n = shared_down ? LIE_SPARK_SHARED_DOWN_N : guarded ? LIE_SPARK_QSA_OUT_N : LIE_SPARK_QSA_N;
+    const unsigned k = shared_down ? LIE_SPARK_SHARED_DOWN_K : guarded ? LIE_SPARK_QSA_OUT_K : LIE_SPARK_QSA_K;
     lie_cuda_q8_0_mm_args a = {
         .abi_version = LIE_CUDA_Q8_0_MM_ABI, .struct_bytes = sizeof(a),
         .m = m, .n = n, .k = k, .input_stride = k, .mode = LIE_CUDA_QMM_PREFILL,
@@ -140,31 +146,35 @@ static void qsa_prefill_loans(bool guarded) {
     const lie_cuda_span scales = {(void *)(uintptr_t)0x50000000u, (uint64_t)n * (k / 32u) * 2u};
     const lie_cuda_span fault = guarded ? (lie_cuda_span){(void *)(uintptr_t)0x60000000u, 4u} :
                                          (lie_cuda_span){0};
-    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, scales, fault, NULL) == LIE_OK);
-    assert(!lie_spark_q8_qsa_prefill_selected(&a, codes, scales, fault, LIE_CUDA_Q8_PACK_SOURCE_TILE));
-    assert(lie_spark_q8_qsa_prefill_validate(&a, (lie_cuda_span){0}, scales, fault, NULL) == LIE_UNSUPPORTED);
-    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, (lie_cuda_span){codes.data, scales.bytes}, fault, NULL) == LIE_INVALID);
-    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, (lie_cuda_span){a.output.data, scales.bytes}, fault, NULL) == LIE_INVALID);
-    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, (lie_cuda_span){scales.data, scales.bytes - 2u}, fault, NULL) == LIE_INVALID);
+    assert(validate(&a, codes, scales, fault, NULL) == LIE_OK);
+    assert(!selected(&a, codes, scales, fault, LIE_CUDA_Q8_PACK_SOURCE_TILE));
+    assert(validate(&a, (lie_cuda_span){0}, scales, fault, NULL) == LIE_UNSUPPORTED);
+    assert(validate(&a, codes, (lie_cuda_span){codes.data, scales.bytes}, fault, NULL) == LIE_INVALID);
+    assert(validate(&a, codes, (lie_cuda_span){a.output.data, scales.bytes}, fault, NULL) == LIE_INVALID);
+    assert(validate(&a, codes, (lie_cuda_span){scales.data, scales.bytes - 2u}, fault, NULL) == LIE_INVALID);
     if (guarded) {
-        assert(lie_spark_q8_qsa_prefill_validate(&a, codes, scales, (lie_cuda_span){0}, NULL) == LIE_UNSUPPORTED);
+        assert(validate(&a, codes, scales, (lie_cuda_span){0}, NULL) == LIE_UNSUPPORTED);
         const void *aliases[] = {codes.data, scales.data, a.output.data, a.x.data, a.weights.data};
         for (size_t i = 0; i < sizeof(aliases) / sizeof(aliases[0]); ++i)
-            assert(lie_spark_q8_qsa_prefill_validate(&a, codes, scales,
+            assert(validate(&a, codes, scales,
                 (lie_cuda_span){(void *)aliases[i], 4u}, NULL) == LIE_INVALID);
-        assert(lie_spark_q8_qsa_prefill_validate(&a, codes, scales,
+        assert(validate(&a, codes, scales,
             (lie_cuda_span){fault.data, 3u}, NULL) == LIE_INVALID);
     }
     a.mode = LIE_CUDA_QMM_DECODE;
-    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, scales, fault, NULL) == LIE_UNSUPPORTED);
+    assert(validate(&a, codes, scales, fault, NULL) == LIE_UNSUPPORTED);
     a.mode = LIE_CUDA_QMM_PREFILL;
+    a.output_f32 = 1u;
+    assert(validate(&a, codes, scales, fault, NULL) == LIE_UNSUPPORTED);
+    a.output_f32 = 0u;
     --a.m;
-    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, scales, fault, NULL) == LIE_UNSUPPORTED);
+    assert(validate(&a, codes, scales, fault, NULL) == LIE_UNSUPPORTED);
 }
 
 int main(void) {
-    qsa_prefill_loans(false);
-    qsa_prefill_loans(true);
+    fixed_prefill_loans(false, false);
+    fixed_prefill_loans(true, false);
+    fixed_prefill_loans(true, true);
     ds4_decode_policy();
     source_policy();
     dgx_k64_policy();

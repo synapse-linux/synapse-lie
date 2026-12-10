@@ -672,6 +672,13 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
     for(size_t i=0;i<sizeof(prop.uuid.bytes);++i)
         snprintf(uuid+2u*i,3u,"%02x",(unsigned char)prop.uuid.bytes[i]);
     char policy[512];
+    const char *shared_down_policy="";
+#if LIE_SPARK_Q8_SHARED_DOWN_PREFILL
+    const lie_qwen4exp_config *cfg=lie_qwen4exp_gguf_config(m->model);
+    if(cfg->down_physical_width!=cfg->expert_width&&m->plan.resolved.packed_dense_decode&&
+       m->plan.resolved.chunk>=2048u&&!(m->plan.runtime.shared_expert_fusion&1u))
+        shared_down_policy="/shared-down=1";
+#endif
     /* The prefill arithmetic is part of a persistent prefix's identity.
      * Keep checkpoints from different shared/packed/FP8 policies separate. */
     int n=snprintf(policy,sizeof(policy),
@@ -679,7 +686,7 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
         "gpu=%s/cc=%d.%d/runtime=%d/driver=%d/"
         "gdn=%u/qsa=%u/packed-expert=%u/dense=%u/"
         "shared=%u/packed-gu=%u/packed-down=%u/fp8-budget=%llu/"
-        "ds4-blas=%u/gdn-pp=%u/gdn-tg=%u/hc-write=%u/shared-vector=%u/q8-paired-stage=%u/hc-q8=%u%s",
+        "ds4-blas=%u/gdn-pp=%u/gdn-tg=%u/hc-write=%u/shared-vector=%u/q8-paired-stage=%u/hc-q8=%u%s%s",
         m->plan.resolved.context,m->plan.resolved.chunk,uuid,
         prop.major,prop.minor,runtime,driver,
         m->plan.runtime.gdn_projection_fusion,
@@ -694,7 +701,7 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
         lie_cuda_gdn_ds4_prefill_enabled(),lie_cuda_gdn_ds4_decode_enabled(),
         lie_cuda_qwen4exp_hc_writeback_variant(),lie_cuda_qwen4exp_shared_q8_vector_enabled(),
         lie_cuda_q8_0_paired_stage_enabled(),lie_cuda_qwen4exp_hc_q8_variant(),
-        m->plan.runtime.shared_pair_enabled?"/shared-pair=1":"");
+        m->plan.runtime.shared_pair_enabled?"/shared-pair=1":"",shared_down_policy);
     if(n<0||(size_t)n>=sizeof(policy))return LIE_RESOURCE_LIMIT;
     int fd=lie_gguf_file_fd(m->file);
     if(fd<0)return LIE_INVALID;

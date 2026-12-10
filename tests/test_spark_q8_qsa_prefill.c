@@ -12,10 +12,16 @@ static void *allocate(size_t bytes) {
     return result;
 }
 
-static void check_cell(bool guarded) {
+static void check_cell(bool guarded, bool shared_down) {
     const unsigned m = LIE_SPARK_QSA_M;
-    const unsigned n = guarded ? LIE_SPARK_QSA_OUT_N : LIE_SPARK_QSA_N;
-    const unsigned k = guarded ? LIE_SPARK_QSA_OUT_K : LIE_SPARK_QSA_K;
+    const unsigned n = shared_down ? LIE_SPARK_SHARED_DOWN_N : guarded ? LIE_SPARK_QSA_OUT_N : LIE_SPARK_QSA_N;
+    const unsigned k = shared_down ? LIE_SPARK_SHARED_DOWN_K : guarded ? LIE_SPARK_QSA_OUT_K : LIE_SPARK_QSA_K;
+    const char *name = shared_down ? "shared down" : "QSA";
+    lie_status (*enqueue)(const lie_cuda_q8_0_mm_args *, lie_cuda_span,
+        lie_cuda_span, lie_cuda_span, lie_error *) = lie_spark_q8_qsa_prefill_enqueue;
+#if LIE_SPARK_Q8_SHARED_DOWN_PREFILL
+    if (shared_down) enqueue = lie_spark_q8_shared_down_prefill_enqueue;
+#endif
     const size_t xb = (size_t)m * k * 2, wb = (size_t)n * (k / 32) * 34;
     const size_t elements = (size_t)m * n, yb = elements * 2;
     unsigned char *weights = malloc(wb);
@@ -57,15 +63,23 @@ static void check_cell(bool guarded) {
     assert(lie_cuda_q8_0_pack_enqueue(a.weights, n, k, codes, scales, stream, NULL) == LIE_OK);
     const lie_cuda_span fault = guarded ? (lie_cuda_span){allocate(sizeof(uint32_t)), sizeof(uint32_t)} :
                                          (lie_cuda_span){0};
-    if (guarded) {
-        assert(cudaMemsetAsync(fault.data, 0, fault.bytes, stream) == cudaSuccess);
+    if (guarded) assert(cudaMemsetAsync(fault.data, 0, fault.bytes, stream) == cudaSuccess);
+    if (shared_down) {
+        /* Model shared-down uses the source-policy loan for raw prefill. */
+        uint64_t bytes = 0;
+        uint32_t split = 0;
+        assert(lie_cuda_q8_0_mm_partial_bytes(m, n, k, &bytes, &split, NULL) == LIE_OK);
+        const uint64_t loan = bytes ? bytes : sizeof(uint32_t);
+        a.partials = (lie_cuda_span){allocate(loan), loan};
+        assert(lie_cuda_q8_0_mm_enqueue(&a, NULL) == LIE_OK);
+    } else if (guarded) {
         assert(lie_cuda_q8_0_mm_guarded_enqueue(&a, fault, NULL) == LIE_OK);
     } else {
         assert(lie_cuda_q8_0_mm_enqueue(&a, NULL) == LIE_OK);
     }
     assert(cudaMemcpyAsync(expected, a.output.data, yb, cudaMemcpyDeviceToHost, stream) == cudaSuccess);
     assert(cudaMemsetAsync(buffers[2], 0xa5, yb + 64, stream) == cudaSuccess);
-    assert(lie_spark_q8_qsa_prefill_enqueue(&a, codes, scales, fault, NULL) == LIE_OK);
+    assert(enqueue(&a, codes, scales, fault, NULL) == LIE_OK);
     unsigned char guards[64];
     assert(cudaMemcpyAsync(actual, a.output.data, yb, cudaMemcpyDeviceToHost, stream) == cudaSuccess);
     assert(cudaMemcpyAsync(guards, buffers[2], 32, cudaMemcpyDeviceToHost, stream) == cudaSuccess);
@@ -73,8 +87,8 @@ static void check_cell(bool guarded) {
     assert(cudaStreamSynchronize(stream) == cudaSuccess);
     for (size_t i = 0; i < elements; ++i) {
         if (expected[i] != actual[i]) {
-            fprintf(stderr, "QSA row %zu column %zu expected %#06x actual %#06x\n",
-                i / n, i % n, expected[i], actual[i]);
+            fprintf(stderr, "%s row %zu column %zu expected %#06x actual %#06x\n",
+                name, i / n, i % n, expected[i], actual[i]);
             abort();
         }
     }
@@ -83,7 +97,7 @@ static void check_cell(bool guarded) {
         cudaGraph_t graph = NULL;
         cudaGraphExec_t executable = NULL;
         assert(cudaStreamBeginCapture(stream, cudaStreamCaptureModeThreadLocal) == cudaSuccess);
-        assert(lie_spark_q8_qsa_prefill_enqueue(&a, codes, scales, fault, NULL) == LIE_OK);
+        assert(enqueue(&a, codes, scales, fault, NULL) == LIE_OK);
         assert(cudaStreamEndCapture(stream, &graph) == cudaSuccess);
         assert(cudaGraphInstantiateWithFlags(&executable, graph, 0u) == cudaSuccess);
         assert(cudaGraphDestroy(graph) == cudaSuccess);
@@ -101,22 +115,26 @@ static void check_cell(bool guarded) {
         }
         assert(cudaGraphExecDestroy(executable) == cudaSuccess);
         assert(cudaFree(fault.data) == cudaSuccess);
-        printf("guarded Q8 QSA output graph: three fault states, all %zu BF16 entries checked\n", elements);
+        printf("guarded Q8 %s output graph: three fault states, all %zu BF16 entries checked\n", name, elements);
     }
     assert(cudaStreamDestroy(stream) == cudaSuccess);
+    if (a.partials.data) assert(cudaFree(a.partials.data) == cudaSuccess);
     for (unsigned i = 0; i < sizeof(buffers) / sizeof(*buffers); ++i)
         assert(cudaFree(buffers[i]) == cudaSuccess);
     free(actual);
     free(expected);
     free(input);
     free(weights);
-    printf("original Q8 QSA N%u/K%u: all %zu BF16 entries exact, output guards intact\n", n, k, elements);
+    printf("original Q8 %s N%u/K%u: all %zu BF16 entries exact, output guards intact\n", name, n, k, elements);
 }
 
 int main(void) {
     int devices = 0;
     if (cudaGetDeviceCount(&devices) != cudaSuccess || !devices) return 77;
-    check_cell(false);
-    check_cell(true);
+    check_cell(false, false);
+    check_cell(true, false);
+#if LIE_SPARK_Q8_SHARED_DOWN_PREFILL
+    check_cell(true, true);
+#endif
     return 0;
 }

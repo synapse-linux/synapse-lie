@@ -2,6 +2,9 @@
 #include "lie/cuda_qwen4exp_moe.h"
 #include "cuda_qwen4exp_moe_internal.h"
 #include "cuda_qwen4exp_moe_profile_internal.h"
+#if LIE_SPARK_Q8_SHARED_DOWN_PREFILL
+#include "cuda_spark_q8_qsa_prefill.h"
+#endif
 
 static lie_status record_moe(const lie_cuda_qwen4exp_moe_args *a,lie_status s) {
     lie_qwen4exp_dispatch_profile *p=a->gate_experts.profile;
@@ -22,6 +25,39 @@ static lie_status record_moe(const lie_cuda_qwen4exp_moe_args *a,lie_status s) {
         }
     }
     return s;
+}
+
+static lie_status shared_down_enqueue(const lie_cuda_qwen4exp_moe_args *a,
+    uint32_t dense_mode, uint32_t output_f32, lie_error *e) {
+#if LIE_SPARK_Q8_SHARED_DOWN_PREFILL
+    const lie_cuda_qwen4exp_tensor_view *weight = &a->shared_down;
+    if (dense_mode == LIE_CUDA_QMM_PREFILL && a->rows == LIE_SPARK_QSA_M &&
+        weight->type == LIE_GGUF_Q8_0 && weight->owner && weight->source) {
+        const lie_cuda_q8_0_mm_args args = {
+            .abi_version = LIE_CUDA_Q8_0_MM_ABI, .struct_bytes = sizeof(args),
+            .m = a->rows, .n = LIE_SPARK_SHARED_DOWN_N, .k = LIE_SPARK_SHARED_DOWN_K,
+            .input_stride = LIE_SPARK_SHARED_DOWN_K, .mode = dense_mode,
+            .output_f32 = output_f32, .stream = a->stream, .x = a->shared_activations,
+            .weights = weight->encoded, .output = a->shared_down_output
+        };
+        /* MoE validation established the original fixed geometry. Reuse its
+         * exact resident planes, preserving the existing down-output loan.
+         * A missing pack selects the existing raw path before any launch. */
+        const lie_status s = lie_spark_q8_shared_down_prefill_enqueue(&args,
+            weight->packed_q8_codes, weight->packed_q8_scales, a->status, e);
+        if (s != LIE_UNSUPPORTED) {
+            if (s == LIE_OK) {
+                const uint32_t key[] = {dense_mode, LIE_GGUF_Q8_0, args.m, args.n, args.k,
+                    LIE_Q4_PATH_SHARED_Q8_DOWN_PREFILL, LIE_Q4_FP8_DISABLED, LIE_SPARK_QSA_TILE, 1u, output_f32};
+                lie_qwen4exp_profile_record(weight->profile, key);
+            }
+            return s;
+        }
+    }
+#endif
+    return lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->shared_down,
+        a->rows,640u,a->shared_activations,a->shared_down_output,output_f32,a->stream,
+        a->q8_partials,dense_mode,e);
 }
 
 lie_status lie_cuda_qwen4exp_moe_enqueue(
@@ -132,9 +168,7 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         if (st != LIE_OK) return st;
     }
     if(a->shared_expert_fused)return record_moe(a,LIE_OK);
-    st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->shared_down,
-        a->rows,640u,a->shared_activations,a->shared_down_output,output_f32,a->stream,
-        a->q8_partials,dense_mode,e);
+    st = shared_down_enqueue(a,dense_mode,output_f32,e);
     if (st != LIE_OK) return st;
     st=lie_cuda_qwen4exp_moe_pack_shared_enqueue(a->shared_down_output,
         a->expert_outputs, a->rows, output_f32, a->stream, e);

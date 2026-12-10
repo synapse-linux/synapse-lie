@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT AND Apache-2.0
-// Fixed QSA cells of LIE 7382bac210's q8_vector_full_grid_pair_store_prefill.
+// Fixed QSA and shared-down cells of LIE 7382bac210's q8_vector_full_grid_pair_store_prefill.
 // Retains TensorFold v0.6.1 transport, stage lifetime and MMA ordering.
 // See third_party/tensorfold-v061-path/{LICENSE,NOTICE} and TensorFold-LICENSE.
 #include "cuda_spark_q8_qsa_prefill.h"
@@ -137,7 +137,7 @@ lie_status launch_prefill(const lie_cuda_q8_0_mm_args *args,
         status = cudaGetLastError();
     }
     if (status == cudaSuccess) return LIE_OK;
-    if (error) snprintf(error->message, sizeof(error->message), "Q8 QSA packed prefill: %s", cudaGetErrorString(status));
+    if (error) snprintf(error->message, sizeof(error->message), "Q8 packed prefill: %s", cudaGetErrorString(status));
     return LIE_BACKEND_FAILED;
 }
 }
@@ -150,3 +150,12 @@ extern "C" lie_status lie_spark_q8_qsa_prefill_enqueue(const lie_cuda_q8_0_mm_ar
         launch_prefill<LIE_SPARK_QSA_OUT_N, LIE_SPARK_QSA_OUT_K, true>(args, codes, scales, guard, error) :
         launch_prefill<LIE_SPARK_QSA_N, LIE_SPARK_QSA_K, false>(args, codes, scales, guard, error);
 }
+
+#if LIE_SPARK_Q8_SHARED_DOWN_PREFILL
+extern "C" lie_status lie_spark_q8_shared_down_prefill_enqueue(const lie_cuda_q8_0_mm_args *args,
+    lie_cuda_span codes, lie_cuda_span scales, lie_cuda_span guard, lie_error *error) {
+    const auto validated = lie_spark_q8_shared_down_prefill_validate(args, codes, scales, guard, error);
+    if (validated != LIE_OK) return validated;
+    return launch_prefill<LIE_SPARK_SHARED_DOWN_N, LIE_SPARK_SHARED_DOWN_K, true>(args, codes, scales, guard, error);
+}
+#endif
