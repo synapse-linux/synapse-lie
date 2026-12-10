@@ -128,6 +128,58 @@ static void decode_cancel(void) {
     execution_fixture_hold_decode(1,false);stopped(c);
     assert(fake_calls_snapshot().prefill==1 && !fake_calls_snapshot().decode && fake_calls_snapshot().close==1);
 }
+static void cold_prefill_waits_for_decode_fence(void) {
+    execution_fixture_reset(5,EXEC_FIXTURE_OK);
+    lie_core_options o=options(8,false);
+    lie_core *core=start(&o);
+    assert(lie_core_set_schedule_mode(core,LIE_SCHEDULE_COLD_EXCLUSIVE,NULL)==LIE_OK);
+    assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
+    execution_fixture_hold_decode(1,true);
+    execution_fixture_hold(2,true);
+    lie_job *decoding=submit(core,1,4,3);
+    for(unsigned n=0;n<5000 && !execution_fixture_snapshot().waiting[1];++n)
+        pause_short();
+    assert(execution_fixture_snapshot().waiting[1]);
+    lie_job *cold=submit(core,2,12,1);
+    for(unsigned n=0;n<20;++n)pause_short();
+    assert(execution_fixture_snapshot().begin[0]==1 &&
+           execution_fixture_snapshot().begin[1]==1);
+    execution_fixture_hold_decode(1,false);
+    for(unsigned n=0;n<5000 && !execution_fixture_snapshot().waiting[2];++n)
+        pause_short();
+    assert(execution_fixture_snapshot().waiting[2]);
+    for(unsigned n=0;n<20;++n)pause_short();
+    assert(execution_fixture_snapshot().begin[1]==1);
+    execution_fixture_hold(2,false);
+    retired(decoding,LIE_FINISH_LENGTH);
+    retired(cold,LIE_FINISH_LENGTH);
+
+    lie_schedule_event event;lie_schedule_event_init(&event);
+    uint64_t owner=0;
+    unsigned exclusive_intervals=0,decode_intervals=0;
+    bool decode_pending=false;
+    while(lie_core_trace_next(core,&event)==1){
+        if(event.kind==LIE_TRACE_DECODE_BEGIN){
+            assert(!owner&&!decode_pending);decode_pending=true;
+        }else if(event.kind==LIE_TRACE_DECODE_END){
+            assert(!owner&&decode_pending);decode_pending=false;++decode_intervals;
+        }else if(event.kind==LIE_TRACE_COLD_PREFILL_ACQUIRED){
+            assert(!owner&&!decode_pending);
+            assert((exclusive_intervals==0&&decode_intervals==0)||
+                   (exclusive_intervals==1&&decode_intervals==1));
+            owner=event.jobs[0];
+        }else if(event.kind==LIE_TRACE_COLD_PREFILL_RELEASED){
+            assert(owner&&owner==event.jobs[0]&&event.status==LIE_OK);
+            assert(event.positions[0]==(exclusive_intervals==0?4u:12u));
+            owner=0;++exclusive_intervals;
+        }
+    }
+    lie_schedule_info schedule;lie_schedule_info_init(&schedule);
+    assert(lie_core_schedule_snapshot(core,&schedule,NULL)==LIE_OK);
+    assert(exclusive_intervals==2&&decode_intervals>=2&&!decode_pending&&
+           !owner&&!schedule.trace_dropped);
+    lie_job_release(decoding);lie_job_release(cold);stop(core);
+}
 static void copy_wait_and_peer(void) {
     execution_fixture_reset(5,EXEC_FIXTURE_OK);lie_core_options o=options(8,false);lie_core *c=start(&o);
     execution_fixture_hold_copies(true);lie_job *a=submit(c,1,4,1);
@@ -181,7 +233,8 @@ int main(void) {
     unsigned parts[]={1,2,3,5,16};
     for(unsigned i=0;i<sizeof(parts)/sizeof(*parts);++i)parts_and_windows(parts[i]);
     resident_and_seed();provider_window_limit();peer_and_cancel(LIE_SCHEDULE_FAIR);peer_and_cancel(LIE_SCHEDULE_SWEEP);
-    decode_cancel();copy_wait_and_peer();file_wait_and_parent();separate_core_clients();failures();
+    decode_cancel();cold_prefill_waits_for_decode_fence();copy_wait_and_peer();
+    file_wait_and_parent();separate_core_clients();failures();
     puts("PASS: shared C17 core regions/windows, actual private file I/O, peer readiness, cancellation and fences (NOT-INFERENCE)");
     return 0;
 }
