@@ -666,6 +666,13 @@ restores the same output with the compact view. Release selection
 remains off until the optional allocation preserves forward admission.
 [Source and evidence](PROGRESS.md#december-10--exact-f32-decode-views-for-the-spark-q2-router-and-gdn).
 
+SP17 also restores the native original-F16 HC injection prefill leaf from
+`7282c21ff` at M2048/N4/K10240. Original Q2 fixed2048 ABBA passes its
+timing and exact outputs gates with +0.78% median PP. The separate
+natural-stop quality replay matches all 1,513 retained output IDs. The
+release preset selects the measured prefill leaf.
+[Source and evidence](PROGRESS.md#december-10--restore-native-f16-hc-injection-on-spark).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).

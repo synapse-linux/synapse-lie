@@ -1,3 +1,45 @@
+## December 10 — Restore native F16 HC injection on Spark
+
+The original Q2 device traces identify 96 F16 HC injection projections
+with N4/K10240. Across the two revisions the original scalar leaf takes
+27.61 ms and the retained input-reuse leaf takes 22.27 ms. The latter
+comes from `7282c21ff` and runs in the native `7382bac21` comparison.
+`2377ba06e` restores it through `cuda_qwen4exp_hc_readout.c` and the
+common CUDA dense dispatcher for M2048 prefill. The operand formats,
+per-output FP32 FMA order and warp reduction remain the same.
+
+The guarded qualification build keeps the established decode, other
+row counts and alternate storage or output types. Four focused host
+tests pass three times in normal and sanitizer builds. The dedicated
+Spark build produces same-source OFF and ON executables, the server and
+the restored full-output CUDA fixture. The device is masked during
+compilation. The ON image reports 36 registers, 1,024 static shared
+bytes and zero local bytes for the leaf. The build independently releases.
+The SHA-verified binary's SASS shows scalar FFMA, the four shuffle
+reductions and four global stores. The disassembly contains no local
+load/store instructions or CTA barriers in the selected function.
+
+Build evidence `evidence/g01-spark-hc-inject-build-20261210-r1/`.
+Host evidence `evidence/g01-spark-hc-inject-host-20261210-r1/`.
+
+The original Q2 C1 AR run uses the same physical PP2048, chunk2048,
+TG32, cache policy and source in all four unprofiled arms. Median PP
+increases from 2334.54 to 2352.78 tok/s (+0.78%). Both pairs improve
+(+0.89% and +0.67%). Median TG is 28.476 versus 28.457 tok/s.
+All 128 output IDs agree. The independent CUDA oracle matches all
+9,768 output words across 18 frames. The separately collected device
+trace verifies that all 96 restored calls run during prefill. Those
+calls take 22.93 ms. All 34 collection hashes and independent release pass.
+Model evidence `evidence/g01-spark-hc-inject-model2048-20261210-r1/`.
+
+The same ON executable preserves all 1,513 IDs and four finish
+conditions of the retained native Q2 quality run. Two answers reach
+the 512-token cap and the memo rewrite remains incomplete. The
+independent release and all 28 collected hashes pass. The DGX Spark
+release preset selects the measured M2048 prefill leaf. Other prefill
+geometries and decode keep their established dispatch.
+Quality evidence `evidence/g01-spark-hc-inject-natural-quality-20261210-r1/`.
+
 ## December 10 — Exact F32 decode views for the Spark Q2 router and GDN
 
 The shared admission and weight owner integrate the exact storage and
