@@ -6,6 +6,9 @@ separate December 10 G01 recovery and scheduler qualifications. Rates are
 PP / TG in tokens/s.
 See [Resume here](../ROADMAP.md#current-work--resume-here).
 
+The [fixed2048 checkpoint data](g01-fixed2048-checkpoints-2026-12-10.json)
+feeds the development table in README and the Pages preview.
+
 ## Halo: release, repeat and original geometry
 
 The December 5 release plots are one walk per model and mode with 262,273
@@ -409,7 +412,49 @@ strong `cad6384a292241892c679ddf8c9f2412e1a7109a3e51fb9f942a8ebe45e948fd`,
 independent release `baeb9af9ecea022604f2aff17b189654a78a3f6c3b0c8170dcf239ea6d828046`.
 See `worktrees/g01-spark-iq2-prefill/evidence/` for the
 `g01-spark-iq2-fixed2048-{build,fixture,model2k}-20261210-*` packets.
-A separate TG1 device trace checks the new executable's submitted symbols.
+A separate TG1 device trace confirms the selected IQ2 leaves. The control
+uses 48 grouped calls totaling 918.685 ms. The candidate uses 48 K128
+calls totaling 96.018 ms and 96 K32 calls totaling 62.284 ms. Total IQ2
+device time is 158.303 ms. The profiled PP call measures 1835.537 ms for
+the control and 1073.687 ms for the candidate. The one output ID matches.
+Routed Q2 down still accounts for 170.42 ms in the candidate against
+95.03 ms in the earlier native trace. Neither trace supplies unprofiled
+throughput.
+
+Trace plan `3359630ca304033790ebd4e99adc21c7e352fedaaca21c60e25cc46e2e82f9d8`,
+review `50b779d5f534a433fa3a96b4993e3c057228457778284fbb5f23729687325491`,
+strong `280c82eec0045335942063e113b5d2e51302a7ad8dee7766d846be42b2b07bfb`,
+release `feb46714eb6276b9dcb111f36f1a88beb92ea339a1da61f2d90b10e496f76973`.
+Raw SQLite and Nsight reports are in
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-iq2-fixed2048-trace2k-20261210-r1/`.
+
+#### Original weight policy restoration
+
+Historical commit `5c58c51bd` forbids lossy model weight requantization.
+The composed control reintroduced a 4,096 MiB Q8-to-FP8 staging budget and
+permitted lossy F16-to-Q8 HC phase settings. Its retained trace includes
+228 FP8 prefill calls. The matched native reference trace contains none.
+`b4e6d6e84` restores the shared C17 policy, checks the weight owner's
+admission and rejects the unsupported HC build/CLI masks. The negative
+policy test and the normal and ASan/UBSan focused suites pass.
+
+The original Q2 replay holds the IQ2 leaf and benchmark protocol constant.
+The FP8-enabled control measures 1917.22 PP / 28.998 TG. The original-weight
+candidate measures 1794.73 PP / 28.876 TG. PP decreases 6.77% and 6.01%
+in the paired arms. All 32 generated IDs match across these four trials.
+Both arms still match only 10 of 32 IDs in the historical native reference.
+The fixed input cannot establish general numerical or task parity.
+The remaining 25.2% PP gap to the native median is measured across
+separate matched windows. Retain the original weight policy and diagnose
+the residual timing and output differences.
+
+Plan `c7440f39c7386abfaabd0600061b393a787c07adc23acba6d4b1377a1e44ea6b`,
+review `609b083b9ff1613262a6e742792c16271526e7a7d5f3e729c2b6524b46a2beac`,
+strong `e5ff3df73ea8dc6a1fb298d77fff83b7d4fbce011457319dc536ba598530cbd3`,
+external receipt SHA256
+`3b3dd010b2c40cb766dcc4115e2ed993d2e09c0b98b2c211c32e9493311e646d`.
+See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-original-weight-model2k-20261210-r1/`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
@@ -499,8 +544,8 @@ See `worktrees/g01-halo-serving/evidence/g01-halo-serving-cache-q4-20261210-r1/r
 Cold scheduling with an actually rejected restore and seven prior decoders
 was also replayed ten times in the normal and ASan/UBSan synthetic suites
 at `f5c24ff40`. The restore fault retires with no decode, new prefill or
-false reuse event. Live/SSD hits under mixed load and GPU cancellation
-remain separate from the sequential RAM qualification.
+false reuse event. The following sections report live disconnect and mixed SSD
+cases separately from the sequential RAM qualification.
 
 
 ### Uninstrumented Halo policy comparison
@@ -558,3 +603,43 @@ review `da773d2ef92bef8e4dc3402714b28f06f419764de45a384a87d30deb29916fcc`,
 strong `98cb62de55762d885da2590471e02042984922218086a54b56bf5fd06f736653`,
 release `aff1541780dbb448a2d47bbd5fabc8e0b324d7d63de2bf8320460c48491850f5`.
 See `worktrees/g01-halo-serving/evidence/g01-halo-serving-disconnect-20261210-r3/`.
+
+### Real SSD hits alongside cold prefill
+
+A private SSD store seeded a checkpoint from original Q2. The AR and MTP
+fixtures each complete nine requests. Five peers remain active when a
+distinct miss and two SSD hit requests arrive. Live and RAM reuse are
+disabled. The full SSD hit restores 1,918 physical tokens, makes zero
+prefill calls and matches the seed output IDs. The partial restores 1,854
+and computes 72 new tokens in two prefill calls. Neither takes cold
+ownership. The unrelated miss restores zero and computes all 1,915 tokens
+in five calls while holding exclusivity. No new decode begins inside that
+span. The two traces contain 224/164 events with zero drops.
+
+R1 hit a 100-second readiness cutoff before inference while the runtime
+computed its full SSD compatibility identity for the original model and
+linked binaries. R2 explicitly scopes this calculation and allows up to
+480 seconds before declaring readiness failure. Both GPU model commands
+and the R2 review exit 0. All 111 artifact hashes and independent
+retirement verify. Zero-step live reuse under mixed GPU load, real slow
+client behavior and additional recovery cases remain separate.
+
+Plan `53f8b75f903a211e751b7ade2b823fb7604783a0722fb3fec0c4390a91941242`,
+review `8d7b44884c3b88be5bb94b3db2a549ba97196d47229ff25c1fdcfba2453d2256`,
+strong `1fff3080c80461ecd93644ca2e8e1dcab8a5af99245259d52d7f30addc0bf783`,
+release `1a61179d41a4277dfed35d9dfc15a9edad8ed961d39a850c2180ec062123f5d3`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-serving-mixed-ssd-20261210-r2/`.
+
+### Pages source and preview
+
+Read-only remote ref evidence on December 10 binds public master to
+`34b186381e27c945fa8db5e2522749593139c013`, develop to
+`9e793a64d725394ee5763b03dd1f143a4a2d8a6c` and gh-pages to
+`92ff15b8f7eb3f4b2990aac0dbe72783c0caede7`. The local preview
+`docs/g01-pages-preview@436f40a7e` retains historical release graphs and
+adds an explicitly scoped table backed by the same JSON as the README.
+The checker verifies links, row values and release data preservation.
+Desktop and mobile Firefox renders and served page/data checks passed.
+See `evidence/g01-public-ref-check-20261210/refs.tsv` and
+`evidence/g01-pages-bench-preview-20261210/result.json`. Final release
+tables depend on the remaining performance and correctness gates.

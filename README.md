@@ -38,6 +38,24 @@ show different allocated contexts and RoPE modes. The paired short replay
 confirms slower MTP prefill in the published alpha on both original models.
 Its AR samples vary by run order.
 
+## G01 development checkpoints
+
+Each pair uses 2,048 physical prompt tokens, chunk2048, capacity4096, C1 and cache off. PP and TG are median tokens/s. Within each row the command and input match. The Spark IQ2-only row retains the older FP8 policy for diagnosis. The last row measures restoring the original weight precision with the IQ2 leaf held constant. The [December 5 release walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md) has its own context and checkpoint protocol.
+
+| Case | Output tokens | Control PP / TG | Candidate PP / TG |
+| --- | ---: | ---: | ---: |
+| Halo Antirez Q2 MTP | 128 | 1,403.76 / 35.297 | 1,518.72 / 35.291 |
+| Halo Antirez Q4 MTP | 128 | 1,469.39 / 33.670 | 1,599.55 / 33.683 |
+| Spark Antirez Q2 AR · IQ2 kernel only | 32 | 1,118.44 / 29.205 | 1,916.44 / 29.177 |
+| Spark Antirez Q2 AR · restore original weight precision | 32 | 1,917.22 / 28.998 | 1,794.73 / 28.876 |
+
+Longer-context recovery, Spark output parity against its native reference
+and Strix Point qualification remain open.
+[Results and receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md)
+· [checkpoint data](docs/development/validation/g01-fixed2048-checkpoints-2026-12-10.json).
+
+## Qualified Halo execution paths
+
 For AR C1 on the original Antirez Q2 and Q4 models, this provider
 also selects lossless packed HC-down and HC-up readers when their mirrors
 fit the shared GPU memory budget. The eligible one-row HC-down projection

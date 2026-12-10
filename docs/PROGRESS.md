@@ -18,7 +18,10 @@ Q2 AR/MTP verified full RAM hits and partial hits bypass cold exclusivity.
 The uninstrumented 12-arm comparison finds 24–29% lower cold-prompt TTFT
 against FAIR, longer peer SSE gaps and similar cohort goodput. A real disconnect in
 the second cold chunk retires safely and resumes all six peers in Q2 AR/MTP.
-Mixed live/SSD and further failure cases remain open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
+Mixed SSD hits now pass in original Q2 AR/MTP with five active peers and
+a cold miss. The full hit computes zero prompt tokens. The partial hit
+computes its suffix without acquiring cold ownership. Real mixed live
+reuse and additional failure cases remain open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
 
 On Spark the fixed PP2048 shared-core ABBA reproduces median PP 2400.42 →
 1121.46 and 10/32 matching IDs. The candidate has no CUDA host-dispatch
@@ -26,9 +29,12 @@ event. Matched timing and ID checks replayed successfully offline, with
 independent release. A separate TG1 device trace finds routed IQ2 gate/up
 accounts for about 78% of the profiled PP gap. The opt-in IQ2 intake then
 raises the shared-core PP median 1118.44 → 1916.44 with exact output IDs
-and stable TG in the fixed2048 ABBA. The native reference remains faster
-and cross-build token divergence remains. Halo performance recovery, Spark
-SP gates and Point qualification are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
+and stable TG in the fixed2048 ABBA. Separate device timings confirm
+the selected leaves. A distinct policy repair reinstates original model
+weight precision. It measures 1794.73 PP versus 1917.22 in the matched FP8
+control, with identical output IDs in that scope. The native reference
+remains faster and cross-build output divergence remains. Halo performance
+recovery, Spark SP gates and Point qualification are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 
 ## December 10 — ECO roadmap intake
 

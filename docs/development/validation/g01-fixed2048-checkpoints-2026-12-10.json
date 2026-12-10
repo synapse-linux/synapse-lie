@@ -1,0 +1,74 @@
+{
+  "schema": "synapse-lie.g01-fixed2048-checkpoints.v1",
+  "date": "2026-12-10",
+  "status": "development-checkpoints",
+  "release_master": "34b186381e27c945fa8db5e2522749593139c013",
+  "protocol": {
+    "physical_prompt": 2048,
+    "chunk": 2048,
+    "capacity": 4096,
+    "users": 1,
+    "cache": "off",
+    "timer": "completed executor calls",
+    "order": "ABBA",
+    "unit": "tokens/s"
+  },
+  "rows": [
+    {
+      "case": "Halo Antirez Q2 MTP",
+      "tg_tokens": 128,
+      "control": [
+        1403.76,
+        35.297
+      ],
+      "candidate": [
+        1518.72,
+        35.291
+      ],
+      "candidate_commit": "3eec6e2731b0f66cb1e929b8110f91ba001cb74f",
+      "plan": "17baa2cecc8a3dcf10a22c4845ac5621d097c82a59f2ae005cde481ac51a6136"
+    },
+    {
+      "case": "Halo Antirez Q4 MTP",
+      "tg_tokens": 128,
+      "control": [
+        1469.39,
+        33.67
+      ],
+      "candidate": [
+        1599.55,
+        33.683
+      ],
+      "candidate_commit": "3eec6e2731b0f66cb1e929b8110f91ba001cb74f",
+      "plan": "17baa2cecc8a3dcf10a22c4845ac5621d097c82a59f2ae005cde481ac51a6136"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · IQ2 kernel only",
+      "tg_tokens": 32,
+      "control": [
+        1118.44,
+        29.205
+      ],
+      "candidate": [
+        1916.44,
+        29.177
+      ],
+      "candidate_commit": "68a47c4b3",
+      "plan": "e80d78055077e0ac421d8847163e92939a216f2167040b02cf1dec7438e25e71"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · restore original weight precision",
+      "tg_tokens": 32,
+      "control": [
+        1917.22,
+        28.998
+      ],
+      "candidate": [
+        1794.73,
+        28.876
+      ],
+      "candidate_commit": "b4e6d6e84",
+      "plan": "c7440f39c7386abfaabd0600061b393a787c07adc23acba6d4b1377a1e44ea6b"
+    }
+  ]
+}

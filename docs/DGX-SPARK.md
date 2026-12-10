@@ -82,6 +82,16 @@ shared-core control. TG remains within the prefixed guard (29.205 →
 29.177). The historical native reference still measures 2400.42 PP and
 matches only 10 of 32 IDs with either shared-core arm. Keep broad
 recovery and numerical qualification open.
+
+A separate device trace confirms the intake executes both K128/K32 leaves
+in 158.303 ms against 918.685 ms in the grouped control. The original
+weight audit also finds that the composed control enables the lossy FP8
+staging forbidden by `5c58c51bd`. `b4e6d6e84` restores policy. With the
+same IQ2 leaf in both arms, PP is 1917.22 with FP8 staging and 1794.73
+with original weights. TG is 28.998 and 28.876. The 32 output IDs match
+between these arms for this prompt. Only 10 of 32 match the earlier native
+reference, so SP12 and overall SP16–SP18 remain open. Routed Q2 down is the
+next measured cost center at 170.42 ms versus 95.03 ms in the native trace.
 [Matched-protocol receipts and interpretation](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point)
 · reference receipt at `42f4cc305` under
 `docs/development/validation/spark-q8-shared-pair-model2k-native-2026-11-09-r1.md`.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Verify the preserved Halo release corpus and matched replay across docs and Pages."""
+"""Verify release and fixed2048 development datasets across docs and Pages."""
 import argparse
 from html.parser import HTMLParser
 import json
@@ -8,8 +8,9 @@ from pathlib import Path
 
 
 class MatchedTable(HTMLParser):
-    def __init__(self):
+    def __init__(self, table_id):
         super().__init__()
+        self.table_id = table_id
         self.in_table = False
         self.cell = None
         self.row = []
@@ -17,7 +18,7 @@ class MatchedTable(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         if tag == "table":
-            self.in_table = dict(attrs).get("id") == "g01-matched-first2k"
+            self.in_table = dict(attrs).get("id") == self.table_id
         elif self.in_table and tag in {"td", "th"}:
             self.cell = []
 
@@ -71,13 +72,35 @@ def main():
     if markdown_rows != rows:
         raise SystemExit("Matched replay table differs from source: release README")
     page = args.pages / "qwen-q2-q4-release-20261205.html"
-    table = MatchedTable()
+    table = MatchedTable("g01-matched-first2k")
     table.feed(page.read_text())
     if table.rows[1:] != rows:
         raise SystemExit("Matched replay table differs from source: Pages")
     if f'{page.name}#matched-first2k' not in (args.pages / "index.html").read_text():
         raise SystemExit("Homepage is missing the matched replay link")
-    print("Release corpus, matched replay data, tables and homepage link agree")
+    validation = base / "docs/development/validation"
+    data = validation / "g01-fixed2048-checkpoints-2026-12-10.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Pages development data differs from source")
+    checks = json.loads(data.read_bytes())
+    wanted = []
+    for run in checks["rows"]:
+        row = [run["case"], str(run["tg_tokens"])]
+        row.extend(f"{pp:,.2f} / {tg:.3f}" for pp, tg in (run["control"], run["candidate"]))
+        wanted.append(row)
+    summary = (base / "README.md").read_text().split("## G01 development checkpoints\n", 1)[1]
+    summary = summary.split("\n## ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in summary.splitlines() if line.startswith(("| Halo", "| Spark"))]
+    table = MatchedTable("g01-fixed2048")
+    bench_html = (args.pages / "bench.html").read_text()
+    table.feed(bench_html)
+    if markdown_rows != wanted or table.rows[1:] != wanted:
+        raise SystemExit("Fixed2048 development table differs from source")
+    examples = bench_html.split('id="examples"', 1)[1].split("</section>", 1)[0]
+    if "--suite corpus-walk " not in examples or "--ctx-max 8192" not in examples:
+        raise SystemExit("Benchmark example disagrees with the alpha walk interface")
+    print("Release and development data, README, Pages tables and links agree")
 
 
 if __name__ == "__main__":
