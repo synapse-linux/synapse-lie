@@ -3929,6 +3929,25 @@ succeeds. A resource shortage before optional storage has been acquired also
 preserves the original values and makes the debit available to the runtime.
 Rebuild callers using the previous runtime structure.
 
+### Antirez Q2 Spark joined shared Q8 gate/up (MoE ABI12, runtime ABI13)
+
+`shared_pair_layer` identifies an admitted Q2 layer by its one-based index.
+At M2048 the joined FP32 logits occupy `shared_gate_logits` and
+`shared_up_logits` must be empty. The two planes have the same total byte
+count as the separate path. The candidate uses the existing 32 MiB GDN
+workspace on the same ordered CUDA stream and reuses the down output as
+transient operand storage before the down projection writes it.
+
+`shared_pair_enabled` selects the arithmetic before prefix identity is
+published. `shared_pair_workspace_debit` records the optional resident
+operands charged to workspace admission. A retirement refunds this debit
+after it succeeds. Transient preparation reconstructs the same BF16 values
+and feeds the same FP32 accumulator, so resident and transient execution
+share a cache identity. Separate prefill has a distinct identity. The
+candidate build admits original Q2 C1 with chunk2048 and an admitted GDN
+arena. Decode and partial prefill retain their separate paths. Rebuild
+callers against both current structures.
+
 ### Antirez Q2 request States (runtime ABI7)
 
 `lie_cuda_qwen4exp_runtime_options` adds `state_slots` (zero selects the

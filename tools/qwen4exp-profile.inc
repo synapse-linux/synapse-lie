@@ -40,6 +40,8 @@ static lie_status qwen4exp_profile_write(FILE *out,
         [LIE_Q4_PATH_Q8_QSA_PREFILL]="q8_qsa_prefill",
         [LIE_Q4_PATH_NATIVE_F32_EXACT_BF16_DECODE]="f32_exact_bf16_decode",
         [LIE_Q4_PATH_F16_HC_INPUT_REUSE_PREFILL]="f16_hc_input_reuse_prefill",
+        [LIE_Q4_PATH_SHARED_Q8_PREFILL_RESIDENT]="shared_q8_prefill_resident",
+        [LIE_Q4_PATH_SHARED_Q8_PREFILL_TRANSIENT]="shared_q8_prefill_transient",
     };
     static const char *const reasons[]={
         [LIE_Q4_FP8_SELECTED]="selected",

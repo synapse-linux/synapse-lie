@@ -66,6 +66,29 @@ int main(void) {
     assert(sizes.route_plan.max_items == 865u);
     assert(sizes.route_plan.items_bytes == 865u*12u);
 
+    /* A fixed M2048 joined pair replaces two logit planes with one of
+     * equal total size. Its transient operand staging fits in dead down
+     * output. Partial prefill and decode still use their separate planes. */
+    const uint64_t separate=sizes.shared_gate_logits_bytes+sizes.shared_up_logits_bytes;
+    args.shared_pair_layer=48u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.shared_gate.type=LIE_GGUF_Q8_0;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.shared_gate_logits_bytes==separate&&!sizes.shared_up_logits_bytes);
+    assert(sizes.shared_down_bytes>=UINT64_C(1280)*2560u*2u);
+    args.shared_pair_layer=49u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.shared_pair_layer=48u;
+    --args.rows;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.shared_gate_logits_bytes==sizes.shared_up_logits_bytes);
+    args.rows=1u;
+    args.mode=LIE_CUDA_QMM_DECODE;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.shared_gate_logits_bytes==sizes.shared_up_logits_bytes);
+    args.mode=LIE_CUDA_QMM_PREFILL;
+    args.shared_pair_layer=0u;
+
     args.rows = 1u;
     args.shared_gate.type=LIE_GGUF_Q8_0;
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);

@@ -5,6 +5,9 @@
 #include "lie/cuda_reduce.h"
 #include "lie/qwen4exp_memory_admission.h"
 #include "cuda_qwen4exp_weights_internal.h"
+#if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+#include "cuda_q8_shared_pair.h"
+#endif
 #include <cuda_runtime_api.h>
 #include <stdio.h>
 #if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
@@ -265,6 +268,30 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
         }
     }
 #endif
+    uint32_t shared_pair_enabled=0u;
+    uint64_t selected_shared_pair=0u;
+#if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+    shared_pair_enabled=selected_gdn_charge&&o.sessions==1u&&sms==48&&
+        o.chunk==LIE_Q8_SHARED_PAIR_M&&!(o.shared_expert_fusion&1u)&&
+        lie_cuda_qwen4exp_weights_shared_pair_supported(model);
+    if(shared_pair_enabled) {
+        /* Only prepared operands are optional. Both storage modes use the
+         * same GEMM and borrow scratch already reserved by GDN and the MoE. */
+        const uint64_t requested=LIE_QWEN4EXP_Q2_LAYERS*LIE_Q8_SHARED_PAIR_OPERAND_BYTES;
+        lie_qwen4exp_memory_admission proposed=admission;
+        proposed.device_bytes=device_accounted;
+        proposed.host_bytes=host_accounted;
+        uint64_t proposed_combined;
+        if(account_bytes(&proposed.device_bytes,requested)&&
+           lie_qwen4exp_memory_admission_check(&proposed,&proposed_combined,NULL)==LIE_OK&&
+           (proposed.integrated?proposed_combined:proposed.device_bytes)<total_budget) {
+            selected_shared_pair=requested;
+            wz.resident_bytes+=requested;
+            device_accounted=proposed.device_bytes;
+            combined_accounted=proposed_combined;
+        }
+    }
+#endif
     uint64_t runtime_device_accounted=device_accounted-sampler_device;
     uint64_t workspace_headroom=observation.integrated?
         total_budget-combined_accounted:budget-runtime_device_accounted;
@@ -285,7 +312,8 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
         .packed_gate_up_prefill=o.packed_gate_up_prefill,
         .packed_down_prefill=o.packed_down_prefill,
         .packed_expert_decode=o.packed_expert_decode,
-        .native_f32_workspace_debit=native_f32_workspace_debit};
+        .native_f32_workspace_debit=native_f32_workspace_debit,
+        .shared_pair_workspace_debit=selected_shared_pair,.shared_pair_enabled=shared_pair_enabled};
     const lie_cuda_qwen4exp_resources_options resources={
         .abi_version=LIE_CUDA_QWEN4EXP_RESOURCES_ABI,.struct_bytes=sizeof(resources),
         .memory_events=memory_events,.reader_budget_bytes=reader_budget,
@@ -296,7 +324,8 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
         .packed_gate_up_bytes=packed_gate_up_bytes,.packed_down_bytes=packed_down_bytes,
         .device_accounted=device_accounted,.host_accounted=host_accounted,
         .combined_accounted=combined_accounted,.total_budget=total_budget,.total_host_budget=total_host_budget,
-        .gdn_prefill_charge_bytes=selected_gdn_charge,.native_f32_charge_bytes=selected_native_f32};
+        .gdn_prefill_charge_bytes=selected_gdn_charge,.native_f32_charge_bytes=selected_native_f32,
+        .shared_pair_charge_bytes=selected_shared_pair};
     return LIE_OK;
 }
 
@@ -311,6 +340,14 @@ lie_status lie_cuda_qwen4exp_resources_create_admitted(const lie_qwen4exp_gguf *
         s=lie_cuda_qwen4exp_resources_borrow(*out,&view,e);
         if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_native_f32_prepare(view.weights,
             plan->native_f32_charge_bytes,plan->runtime.native_f32_workspace_debit,e);
+    }
+#endif
+#if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+    if(s==LIE_OK&&plan->runtime.shared_pair_enabled) {
+        lie_cuda_qwen4exp_resources_view view;
+        s=lie_cuda_qwen4exp_resources_borrow(*out,&view,e);
+        if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_shared_pair_prepare(view.weights,
+            plan->shared_pair_charge_bytes,e);
     }
 #endif
     return s;

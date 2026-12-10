@@ -2,6 +2,9 @@
 #include "cuda_qwen4exp_weights_internal.h"
 #include "lie/cuda_memory.h"
 #include "lie/cuda_ds4_retype_q8.h"
+#if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+#include "cuda_qwen4exp_moe_internal.h"
+#endif
 #ifndef LIE_DS4_HC_Q8_PHASE_MASK
 #define LIE_DS4_HC_Q8_PHASE_MASK 0
 #endif
@@ -91,6 +94,10 @@ struct lie_cuda_qwen4exp_weights {
     lie_qwen4exp_dispatch_profile profile;
     pthread_t owner;
     void *dense_prefill_handle;
+#if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+    void *shared_pair_handle;
+    lie_cuda_span shared_pair_cache;
+#endif
 #ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
     lie_hc_f16_subset hc_f16_subset;
 #endif
@@ -1645,6 +1652,172 @@ lie_status lie_cuda_qwen4exp_weights_gdn_prefill(lie_cuda_qwen4exp_weights *w,
 }
 #endif
 
+#if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+static int shared_pair_source(const lie_qwen4exp_tensor *tensor) {
+    const lie_gguf_tensor_info *info=tensor->info;
+    return info&&info->rank==2u&&info->type==LIE_GGUF_Q8_0&&
+        info->dimensions[0]==LIE_Q8_SHARED_PAIR_K&&info->dimensions[1]==LIE_Q8_SHARED_PAIR_N&&
+        info->data_bytes==LIE_Q8_SHARED_PAIR_RAW_BYTES;
+}
+
+int lie_cuda_qwen4exp_weights_shared_pair_supported(const lie_qwen4exp_gguf *model) {
+    const lie_qwen4exp_config *cfg=model?lie_qwen4exp_gguf_config(model):NULL;
+    if(!cfg||cfg->trunk_layers!=LIE_QWEN4EXP_Q2_LAYERS||
+       cfg->down_physical_width==cfg->expert_width)return 0;
+    for(uint32_t i=0;i<cfg->trunk_layers;++i) {
+        const lie_qwen4exp_layer *layer=lie_qwen4exp_gguf_layer(model,i);
+        if(!layer||!shared_pair_source(&layer->shared_gate)||!shared_pair_source(&layer->shared_up))
+            return 0;
+    }
+    return 1;
+}
+
+static lie_cuda_span shared_pair_slice(lie_cuda_span arena,uint64_t offset,uint64_t bytes) {
+    return (lie_cuda_span){(unsigned char *)arena.data+offset,bytes};
+}
+
+/* The existing GDN arena already owns the ordered cuBLAS loan. Capture and
+ * discard a kernel-only graph to load the library code before the first
+ * timed forward. The unused capture descriptors borrow GDN weight storage
+ * as addresses only. There is deliberately no executable graph or launch. */
+static lie_status shared_pair_prepare_code(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    const uint64_t scratch=LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES;
+    const uint64_t operands=LIE_Q8_SHARED_PAIR_OPERAND_BYTES;
+    const uint64_t input=LIE_Q8_SHARED_PAIR_INPUT_BYTES;
+    const uint64_t logits=LIE_Q8_SHARED_PAIR_LOGIT_BYTES;
+    const uint64_t activation=LIE_Q8_SHARED_PAIR_OUTPUT_BYTES;
+    const lie_cuda_span arena=w->gdn_prefill_arena;
+    if(arena.bytes<scratch+operands+input+logits+activation)
+        return fail(e,LIE_INVALID,"Shared Q8 pair code capture does not fit the GDN arena");
+    cudaStream_t stream=(cudaStream_t)lie_cuda_weight_source_stream(w->source);
+    enum cudaStreamCaptureStatus state;
+    cudaError_t code=cudaStreamIsCapturing(stream,&state);
+    if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    if(state!=cudaStreamCaptureStatusNone||w->gdn_prefill_capture.open||w->gdn_prefill_capture.graph)
+        return fail(e,LIE_INVALID,"Shared Q8 pair code capture requires an idle source stream");
+    code=cudaStreamBeginCapture(stream,cudaStreamCaptureModeThreadLocal);
+    if(code!=cudaSuccess)return fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(code));
+    w->gdn_prefill_capture.open=1u;
+    const lie_cuda_q8_shared_pair_args args={.handle=w->shared_pair_handle,.stream=stream,
+        .workspace=shared_pair_slice(arena,0,scratch),
+        .operands=shared_pair_slice(arena,scratch,operands),
+        .input=shared_pair_slice(arena,scratch+operands,input),
+        .logits=shared_pair_slice(arena,scratch+operands+input,logits),
+        .activation=shared_pair_slice(arena,scratch+operands+input+logits,activation)};
+    lie_status s=lie_cuda_q8_shared_pair_enqueue(&args,e);
+    const lie_status ended=end_gdn_prefill_capture(w,s==LIE_OK?e:NULL);
+    if(s!=LIE_OK)return s;
+    if(ended!=LIE_OK)return ended;
+    cudaGraph_t graph=w->gdn_prefill_capture.graph;
+    cudaGraphNode_t nodes[16];
+    size_t count=0;
+    if(!graph||cudaGraphGetNodes(graph,NULL,&count)!=cudaSuccess||count<2||
+       count>sizeof(nodes)/sizeof(*nodes)||cudaGraphGetNodes(graph,nodes,&count)!=cudaSuccess)
+        return fail(e,LIE_BACKEND_FAILED,"Invalid shared Q8 pair code capture");
+    for(size_t i=0;i<count;++i) {
+        enum cudaGraphNodeType type;
+        if(cudaGraphNodeGetType(nodes[i],&type)!=cudaSuccess||type!=cudaGraphNodeTypeKernel)
+            return fail(e,LIE_BACKEND_FAILED,"Shared Q8 pair code capture contains a non-kernel node");
+    }
+    return retire_gdn_prefill_capture(w,e);
+}
+
+lie_status lie_cuda_qwen4exp_weights_shared_pair_prepare(lie_cuda_qwen4exp_weights *w,
+    uint64_t bytes,lie_error *e) {
+    const uint64_t reserved=LIE_QWEN4EXP_Q2_LAYERS*LIE_Q8_SHARED_PAIR_OPERAND_BYTES;
+    if(!owner(w)||!w->loaded||w->failed||w->shared_pair_handle||
+       !w->gdn_prefill_arena.data||!lie_cuda_qwen4exp_weights_shared_pair_supported(w->model)||
+       (bytes&&bytes!=reserved))
+        return fail(e,LIE_INVALID,"Invalid shared Q8 pair admission");
+    lie_status s=lie_cuda_q8_shared_pair_handle_create(&w->shared_pair_handle,e);
+    if(s!=LIE_OK)return s;
+    s=shared_pair_prepare_code(w,e);
+    if(s!=LIE_OK||!bytes)return s;
+    lie_error optional={0};
+    s=lie_cuda_memory_allocate(w->memory,bytes,&w->shared_pair_cache.data,&optional);
+    if(s==LIE_RESOURCE_LIMIT&&!w->shared_pair_cache.data)return LIE_OK;
+    if(w->shared_pair_cache.data) {
+        w->shared_pair_cache.bytes=bytes;
+        w->resident_bytes+=bytes;
+        w->loaded_bytes+=bytes;
+    }
+    if(s!=LIE_OK) {
+        if(e)*e=optional;
+        return s;
+    }
+    if(!w->shared_pair_cache.data)return fail(e,LIE_BACKEND_FAILED,"Shared Q8 pair allocation is empty");
+    void *stream=lie_cuda_weight_source_stream(w->source);
+    for(uint32_t i=0;i<LIE_QWEN4EXP_Q2_LAYERS&&s==LIE_OK;++i) {
+        const lie_qwen4exp_layer *layer=lie_qwen4exp_gguf_layer(w->model,i);
+        const uint64_t stride=LIE_Q8_SHARED_PAIR_OPERAND_BYTES;
+        s=lie_cuda_q8_shared_pair_prepare(w->spans[layer->shared_gate.index],
+            w->spans[layer->shared_up.index],shared_pair_slice(w->shared_pair_cache,i*stride,stride),
+            stream,e);
+    }
+    const cudaError_t drained=cudaStreamSynchronize((cudaStream_t)stream);
+    if(s!=LIE_OK)return s;
+    return drained==cudaSuccess?LIE_OK:fail(e,LIE_BACKEND_FAILED,cudaGetErrorString(drained));
+}
+
+uint64_t lie_cuda_qwen4exp_weights_shared_pair_resident(const lie_cuda_qwen4exp_weights *w) {
+    return owner(w)?w->shared_pair_cache.bytes:0u;
+}
+
+lie_status lie_cuda_qwen4exp_weights_shared_pair_reclaim(lie_cuda_qwen4exp_weights *w,lie_error *e) {
+    if(!owner(w))return fail(e,LIE_INVALID,"Missing shared Q8 pair weight owner");
+    if(!w->shared_pair_cache.data)return LIE_OK;
+    const uint64_t bytes=w->shared_pair_cache.bytes;
+    lie_status s=lie_cuda_memory_retire(w->memory,
+        (lie_cache_buffer){w->shared_pair_cache.data,bytes},e);
+    if(s!=LIE_OK)return s;
+    w->shared_pair_cache=(lie_cuda_span){0};
+    w->resident_bytes-=bytes;
+    w->loaded_bytes-=bytes;
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_weights_shared_pair_enqueue(const lie_cuda_qwen4exp_moe_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_weights *w=a->shared_gate.owner;
+    if(!lie_qwen4exp_moe_shared_pair(a)||!owner(w)||w!=a->shared_up.owner||
+       !w->loaded||w->failed||!w->shared_pair_handle||
+       a->stream!=lie_cuda_weight_source_stream(w->source)||
+       (w->gdn_prefill_stream&&w->gdn_prefill_stream!=a->stream))
+        return fail(e,LIE_INVALID,"Shared Q8 pair is outside its admitted owner or stream");
+    const uint32_t i=a->shared_pair_layer-1u;
+    const lie_qwen4exp_layer *layer=lie_qwen4exp_gguf_layer(w->model,i);
+    if(!layer||a->shared_gate.source!=&layer->shared_gate||a->shared_up.source!=&layer->shared_up||
+       a->shared_gate.encoded.data!=w->spans[layer->shared_gate.index].data||
+       a->shared_up.encoded.data!=w->spans[layer->shared_up.index].data)
+        return fail(e,LIE_INVALID,"Shared Q8 pair requires the original resident layer tensors");
+
+    const uint64_t bytes=LIE_Q8_SHARED_PAIR_OPERAND_BYTES;
+    lie_cuda_span operands;
+    if(w->shared_pair_cache.data)operands=shared_pair_slice(w->shared_pair_cache,i*bytes,bytes);
+    else {
+        /* Shared down has not run. Reuse its dead output for exactly the
+         * same BF16 operands when residency is declined or reclaimed. */
+        operands=a->shared_down_output;
+        lie_status s=lie_cuda_q8_shared_pair_prepare(a->shared_gate.encoded,
+            a->shared_up.encoded,operands,a->stream,e);
+        if(s!=LIE_OK)return s;
+    }
+    w->gdn_prefill_stream=a->stream;
+    const lie_cuda_q8_shared_pair_args args={.handle=w->shared_pair_handle,.stream=a->stream,
+        .operands=operands,.input=a->x,.logits=a->shared_gate_logits,.activation=a->shared_activations,
+        .workspace=shared_pair_slice(w->gdn_prefill_arena,0,LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES),
+        .guard=a->status,.swiglu_limit=a->swiglu_limit};
+    lie_status s=lie_cuda_q8_shared_pair_enqueue(&args,e);
+    if(s==LIE_OK) {
+        const uint32_t path=w->shared_pair_cache.data?
+            LIE_Q4_PATH_SHARED_Q8_PREFILL_RESIDENT:LIE_Q4_PATH_SHARED_Q8_PREFILL_TRANSIENT;
+        const uint32_t profile[]={LIE_CUDA_QMM_PREFILL,LIE_GGUF_Q8_0,LIE_Q8_SHARED_PAIR_M,
+            2u*LIE_Q8_SHARED_PAIR_N,LIE_Q8_SHARED_PAIR_K,path,LIE_Q4_FP8_DISABLED,0u,0u,0u};
+        lie_qwen4exp_profile_record(&w->profile,profile);
+    }
+    return s;
+}
+#endif
+
 lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error *e) {
     if(!owner(w))return fail(e,w?LIE_WRONG_OWNER:LIE_INVALID,"Qwen4Exp CUDA weights belong to another creator");
     if(w->failed || w->loaded || !w->source)return fail(e,LIE_INVALID,"Qwen4Exp CUDA weights are failed, loaded or unbound");
@@ -2318,6 +2491,12 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
     lie_status capture_retired=retire_gdn_prefill_capture(w,e);
     if(capture_retired!=LIE_OK)return capture_retired;
+#endif
+#if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+    lie_status pair_closed=lie_cuda_q8_shared_pair_handle_close(&w->shared_pair_handle,e);
+    if(pair_closed!=LIE_OK)return pair_closed;
+    pair_closed=lie_cuda_qwen4exp_weights_shared_pair_reclaim(w,e);
+    if(pair_closed!=LIE_OK)return pair_closed;
 #endif
     if(w->dense_prefill_handle) {
         lie_status closed=lie_cuda_ds4_dense_handle_close(&w->dense_prefill_handle,e);

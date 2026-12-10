@@ -7,7 +7,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_MOE_ABI 11u
+#define LIE_CUDA_QWEN4EXP_MOE_ABI 12u
 typedef struct {
     uint32_t abi_version, struct_bytes, rows, input_stride,mode;
     float swiglu_limit;
@@ -36,6 +36,9 @@ typedef struct {
     /* Optional SP04 resident Q2_K down tile; prefill only. */
     lie_cuda_span packed_down;
     uint32_t packed_gate_up_kind;
+    /* One-based layer in the admitted fixed2048 Q8 gate/up policy. The
+     * joined FP32 logits use shared_gate_logits; shared_up_logits is empty. */
+    uint32_t shared_pair_layer;
 } lie_cuda_qwen4exp_moe_args;
 
 typedef struct {

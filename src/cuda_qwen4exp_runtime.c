@@ -1,6 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 /* C17 owner for the complete original-weight Antirez Qwen4Exp AR window. */
 #include "lie/cuda_qwen4exp_runtime.h"
+#if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+#include "cuda_qwen4exp_weights_internal.h"
+#endif
 #include "lie/cuda_qwen4exp_graph_contract.h"
 #include "lie/cuda_reduce.h"
 #include "lie/cuda_graph_context.h"
@@ -282,6 +285,21 @@ static lie_status graph_cache_clear(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
 static lie_status workspace_require_budget(lie_cuda_qwen4exp_runtime *r,
     uint64_t bytes,lie_error *e) {
     if(bytes<=r->options.workspace_device_budget_bytes)return LIE_OK;
+#if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+    const uint64_t pair=r->options.shared_pair_workspace_debit;
+    const uint64_t shortage=bytes-r->options.workspace_device_budget_bytes;
+    if(pair&&(shortage<=pair||shortage-pair<=r->options.native_f32_workspace_debit)) {
+        /* The shared pair runs only on the ordinary prefill queue and is
+         * never captured by a decode graph. The previous window is retired.
+         * Reconstructing into dead MoE scratch keeps its arithmetic stable. */
+        lie_status s=lie_cuda_qwen4exp_weights_shared_pair_reclaim(r->weights,e);
+        if(s!=LIE_OK)return s;
+        r->options.shared_pair_workspace_debit=0u;
+        r->options.workspace_device_budget_bytes+=pair;
+        s=lie_cuda_memory_empty(r->memory,e);if(s!=LIE_OK)return s;
+        if(bytes<=r->options.workspace_device_budget_bytes)return LIE_OK;
+    }
+#endif
 #if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
     const uint64_t debit=r->options.native_f32_workspace_debit;
     if(r->native_f32_claimed&&bytes-r->options.workspace_device_budget_bytes<=debit) {
@@ -597,6 +615,7 @@ static void bind_phase_policy(lie_cuda_qwen4exp_runtime *r,uint32_t mode) {
         lie_cuda_qwen4exp_ffn_args *ffn=layer->kind==LIE_QWEN4EXP_RECURRENT?
             &r->recurrent[i].ffn:&r->attention[i].ffn;
         if(r->options.expert_decode_grouped)ffn->moe.decode_launch=r->expert_decode_launch;
+        ffn->moe.shared_pair_layer=r->options.shared_pair_enabled&&mode==LIE_CUDA_QMM_PREFILL?i+1u:0u;
         ffn->moe.shared_expert_fused=!!(r->options.shared_expert_fusion &
             (mode==LIE_CUDA_QMM_PREFILL?1u:2u));
         ffn->moe.packed_gate_up=(mode==LIE_CUDA_QMM_PREFILL?
@@ -624,7 +643,15 @@ lie_status lie_cuda_qwen4exp_runtime_create(
        o->abi_version!=LIE_CUDA_QWEN4EXP_RUNTIME_ABI||
        o->struct_bytes!=sizeof(*o)||!lie_io_is_owner(io))
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp runtime creation input or I/O owner");
-    if(o->native_f32_workspace_debit>UINT64_MAX-o->workspace_device_budget_bytes)
+    if(o->shared_pair_enabled>1u||
+       o->shared_pair_workspace_debit>UINT64_MAX-o->workspace_device_budget_bytes||
+       (o->shared_pair_workspace_debit&&!o->shared_pair_enabled))
+        return fail(e,LIE_INVALID,"Qwen4Exp shared Q8 pair workspace debit is invalid");
+#if !LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+    if(o->shared_pair_enabled)return fail(e,LIE_UNSUPPORTED,"Shared Q8 pair support is not linked");
+#endif
+    if(o->native_f32_workspace_debit>
+       UINT64_MAX-o->workspace_device_budget_bytes-o->shared_pair_workspace_debit)
         return fail(e,LIE_INVALID,"Qwen4Exp native FP32 workspace debit overflows");
 #if !LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
     if(o->native_f32_workspace_debit)
@@ -813,6 +840,18 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     }
     *out=r;
 
+#if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+    if(o->shared_pair_enabled) {
+        if(state_slots!=1u)return fail(e,LIE_INVALID,"Shared Q8 pair requires one runtime slot");
+        const uint64_t actual=lie_cuda_qwen4exp_weights_shared_pair_resident(weights);
+        if(actual&&actual!=o->shared_pair_workspace_debit)
+            return fail(e,LIE_INVALID,"Shared Q8 pair cache differs from its weight admission");
+        if(!actual) {
+            r->options.workspace_device_budget_bytes+=r->options.shared_pair_workspace_debit;
+            r->options.shared_pair_workspace_debit=0u;
+        }
+    }
+#endif
 #if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
     s=lie_cuda_qwen4exp_weights_native_f32_claim(weights,r,o->native_f32_workspace_debit,
         &r->native_f32_claimed,e);

@@ -91,7 +91,14 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
     }
     if (st != LIE_OK) return st;
 
-    if(!a->shared_expert_fused) {
+    if(lie_qwen4exp_moe_shared_pair(a)) {
+#if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
+        st=lie_cuda_qwen4exp_weights_shared_pair_enqueue(a,e);
+        if(st!=LIE_OK)return st;
+#else
+        return LIE_UNSUPPORTED;
+#endif
+    } else if(!a->shared_expert_fused) {
         st = lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->shared_gate,
             a->rows,a->input_stride,a->x,a->shared_gate_logits,1u,a->stream,
             a->q8_partials,dense_mode,e);

@@ -2,6 +2,7 @@
 #include "lie/cuda_qwen4exp_moe.h"
 #include "lie/gguf.h"
 #include "cuda_qwen4exp_moe_profile_internal.h"
+#include "cuda_qwen4exp_moe_internal.h"
 #include <limits.h>
 #include <math.h>
 #include <stdio.h>
@@ -143,6 +144,11 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         !native_dense_shape(&a->shared_up, 2, shared_gate_dims) ||
         !native_dense_shape(&a->shared_down, 2, shared_down_dims))
         return invalid(e, "Qwen4Exp MoE dense or routed tensor views differ from the source profile");
+    const int pair=lie_qwen4exp_moe_shared_pair(a);
+    if(a->shared_pair_layer>LIE_QWEN4EXP_Q2_LAYERS ||
+       (pair && (q4 || a->input_stride!=LIE_Q8_SHARED_PAIR_K ||
+        a->shared_gate.type!=LIE_GGUF_Q8_0 || a->shared_up.type!=LIE_GGUF_Q8_0)))
+        return invalid(e,"Joined shared Q8 gate/up requires an original Q2 layer");
     if(a->shared_expert_fused &&
        (a->shared_gate.type!=LIE_GGUF_Q8_0 || a->shared_up.type!=LIE_GGUF_Q8_0 ||
         a->shared_down.type!=LIE_GGUF_Q8_0))
@@ -233,8 +239,8 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         .expert_id_bytes = route_bytes,
         .route_weight_bytes = route_bytes,
         .routed_activation_bytes = activation_elements * 2u,
-        .shared_gate_logits_bytes = shared_elements * 4u,
-        .shared_up_logits_bytes = shared_elements * 4u,
+        .shared_gate_logits_bytes = pair ? LIE_Q8_SHARED_PAIR_LOGIT_BYTES : shared_elements * 4u,
+        .shared_up_logits_bytes = pair ? 0u : shared_elements * 4u,
         .shared_activation_bytes = shared_elements * 2u,
         .shared_down_bytes = shared_elements * (HIDDEN / WIDTH) *
             (a->mode==LIE_CUDA_QMM_DECODE?4u:2u),
@@ -286,7 +292,7 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         a->mode==LIE_CUDA_QMM_DECODE?4u:2u, 4u,4u,16u,16u
     };
     for (size_t i = 0; i < sizeof(spans) / sizeof(spans[0]); ++i) {
-        if(((i>=3u&&i<=5u)||i>=sizeof(spans)/sizeof(spans[0])-3u)&&!bytes[i]) {
+        if(!bytes[i]) {
             if(spans[i].data||spans[i].bytes)
                 return invalid(e,"Empty Qwen4Exp MoE optional buffer must have no loan");
             continue;
