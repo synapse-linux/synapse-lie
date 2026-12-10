@@ -2249,16 +2249,38 @@ Replay plan `d59b8632c493e279b456af8ff68dfb83c857f2a170f590dc5212547b60a72104`.
 Release registry SHA256 `e29c1509a1ef046c88e7d7b2679c2e594afd6aed3d0e5da451f88060b538b141`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-native-selected-f32-20261210-r1/`.
 
-The older matched device profiles identify a prefill candidate. Native
-joined shared-expert gate/up plus SwiGLU takes 10.05 ms across 48 layers.
-The corresponding separate projections and SwiGLU in `7876501c2` take
-17.11 ms. The shared-down projection separately takes 6.74 and 10.75 ms.
-Those times precede this guarded preset. Reconfirm launch attribution before
-restoring the exact-source gate/up schedule at M2048, N640 per projection and
-K2560. The native leaf borrows 6,553,600 bytes per layer for its exact rounded
-operands plus reusable logits and cuBLAS scratch. Preserve resource fit,
-fixed operands, FP32 accumulation and the original rounding order.
-Evidence `worktrees/g01-spark-serving/evidence/g01-spark-shared-q8-prefill-attribution-20261210-r1/`.
+### Spark shared Q8 prefill with device copy accounting
+
+The guarded preset `1908d8a84` runs a separate CUDA-node trace at the same
+physical PP2048, chunk2048, C1 AR TG32, 4K context capacity and cache-off
+scope. The local review compares it with the retained native `7382bac21`
+trace. Both raw SQLite hashes, the 2,048 input IDs and 32 output IDs match
+their sealed receipts. The measured interval starts at the physical prompt
+embedding and ends at the first logits reduction.
+
+| Device activity | Native, ms | Guarded preset, ms |
+| --- | ---: | ---: |
+| Gate/up projections | 9.109344 (48 launches) | 16.634720 (96 launches) |
+| SwiGLU | 0.942720 (48 launches) | 0.733088 (48 launches) |
+| Same-stream pair input/output copies | 3.434080 (96 copies) | 0 |
+| Gate/up incl. SwiGLU and pair copies | 13.486144 | 17.367808 |
+| Shared down separately | 6.741920 (48 launches) | 10.341568 (48 launches) |
+
+The previous kernel-only comparison omitted the historical pair's 48 input
+copies (10,485,760 bytes each) and 48 output copies (2,621,440 bytes each).
+The selected preset's gap is 3.882 ms for this operation including the copies,
+and 3.600 ms for the independent shared-down operation. These values are
+single-trace device activities and do not replace the repeated PP/TG results.
+The exact-source join operates at M2048, N640 per projection and K2560.
+The native cache holds 6,553,600 bytes of rounded operands per layer,
+reusable logits, private input/output staging and cuBLAS scratch. Test the
+aligned runtime loans with the native FP32 accumulation and rounding contract,
+then verify the selected kernel, budget, cancellation and repeated performance.
+
+The independent release verifies all nine strong-collection hashes and two
+empty GPU and owned-process scans. Plan `86a705575467502399124d922315ed35d2bb8f8cf9151547c2cf1aae7210b3d2`,
+release registry SHA256 `32efdfea45ba31e1a95dff229899c4b764d8c8d092a0e12785a19e99d239c00d`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-shared-q8-selected-trace2048-20261210-r1/`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
