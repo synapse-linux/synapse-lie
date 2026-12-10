@@ -4,6 +4,7 @@
 #include "fake_executor.h"
 #include <assert.h>
 #include <dirent.h>
+#include <errno.h>
 #include <poll.h>
 #include <stdatomic.h>
 #include <stdio.h>
@@ -15,7 +16,8 @@
 
 #define TEST_CACHE_BYTES (UINT64_C(16) * 1024u * 1024u)
 
-static atomic_bool held,entered;
+static atomic_bool held,entered,read_fault;
+static atomic_uint read_faults;
 #ifdef TEST_MTP_CACHE
 static const char *test_predictor=":fixture:";
 static unsigned test_drafts;
@@ -24,6 +26,7 @@ static void pause_short(void){struct timespec t={0,1000000};nanosleep(&t,NULL);}
 ssize_t __real_pread(int,void *,size_t,off_t);
 ssize_t __wrap_pread(int fd,void *out,size_t bytes,off_t offset){
     if(atomic_load(&held)){atomic_store(&entered,true);while(atomic_load(&held))pause_short();}
+    if(atomic_load(&read_fault)){atomic_fetch_add(&read_faults,1);errno=EIO;return -1;}
     return __real_pread(fd,out,bytes,offset);
 }
 static void wait_read(void){for(unsigned i=0;i<4000;++i){if(atomic_load(&entered))return;pause_short();}assert(!"read barrier deadline");}
@@ -64,6 +67,40 @@ static void throughput(lie_core *c,uint64_t cached,uint64_t prefill,uint64_t dec
     assert(t.cache_count_valid&&t.cached_tokens==cached&&t.prefill.tokens==prefill&&t.decode.tokens==decode);
     assert(t.prefill.valid&&t.decode.valid);
     if(!prefill)assert(!t.prefill.calls&&!t.prefill.duration_ns);
+}
+static void read_error_uses_cold_prefill(const char *path,const int32_t *tokens){
+    fake_calls_reset();
+    lie_core *core=start(path,0);
+    assert(lie_core_set_schedule_mode(core,LIE_SCHEDULE_COLD_EXCLUSIVE,NULL)==LIE_OK);
+    assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
+    atomic_store(&read_faults,0);
+    atomic_store(&read_fault,true);
+    lie_job_info info=consume(submit(core,tokens,8,2),LIE_FLOW_COMPLETE);
+    atomic_store(&read_fault,false);
+    assert(atomic_load(&read_faults)>0);
+    assert(info.ssd_read_ns&&!info.cached_tokens&&!info.ssd_cached_tokens&&info.prefill_tokens==8);
+    fake_calls calls=fake_calls_snapshot();
+    assert(!calls.restore&&calls.prefill==2);
+    lie_schedule_event event;lie_schedule_event_init(&event);
+    uint64_t cold=0;
+    unsigned chunks=0,releases=0;
+    while(lie_core_trace_next(core,&event)==1){
+        assert(event.kind!=LIE_TRACE_PREFILL_REUSED);
+        if(event.kind==LIE_TRACE_COLD_PREFILL_ACQUIRED){
+            assert(!cold);cold=event.jobs[0];
+        }else if(event.kind==LIE_TRACE_PREFILL_END){
+            assert(cold==event.jobs[0]&&event.status==LIE_OK);
+            assert(event.positions[0]==4*(++chunks));
+        }else if(event.kind==LIE_TRACE_COLD_PREFILL_RELEASED){
+            assert(cold==event.jobs[0]&&chunks==2&&event.status==LIE_OK);
+            ++releases;
+        }else if(event.kind==LIE_TRACE_DECODE_BEGIN){
+            assert(releases==1);
+        }
+    }
+    assert(cold&&chunks==2&&releases==1);
+    lie_core_info state=stop(core);
+    assert(state.ssd.misses==1&&!state.ssd.hits&&!state.failed_requests);
 }
 static void child(const char *self,const char *mode,const char *path){
     pid_t pid=fork();assert(pid>=0);if(!pid){execl(self,self,mode,path,(char *)NULL);_exit(127);}
@@ -137,6 +174,8 @@ int main(int argc,char **argv){
         assert(i.error[0]&&i.finish==LIE_FINISH_BACKEND);ci=stop(c);assert(ci.failed_requests==1);
         fake_calls_reset();
     }
+
+    read_error_uses_cold_prefill(path,a);
 
     /* A mutating upload failure poisons the core; it cannot turn into prefill. */
     fake_calls_reset();c=start(path,0);fake_state_fault(3);
