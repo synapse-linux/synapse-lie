@@ -62,20 +62,21 @@
     </section>
     <section class="manual-section" aria-labelledby="g01-c1-walk256k">
       <h2 id="g01-c1-walk256k">December 10 matched development walk</h2>
-      <p>The left value is the December 5 release. The right value is candidate <code>868fa36c6</code>. Each mode uses the same 128 physical frontiers, PP2048, TG128, YaRN2 and 262,273 allocated positions. The timers exclude the temporary checkpoint capture and restore.</p>
+      <p>The left value is the December 5 release. The right value is integrated candidate <code>fb3c37da5</code>. Each mode uses the same 128 physical frontiers, PP2048, TG128, YaRN2 and 262,273 allocated positions. The timers exclude the temporary checkpoint capture and restore.</p>
       <div class="suite-map-table">
         <table id="g01-c1-walk256k-table">
           <caption>Tokens per second and median PP change over the 128 frontiers.</caption>
           <thead><tr><th scope="col">Model / mode</th><th scope="col">PP at 2K</th><th scope="col">PP at 8K</th><th scope="col">PP at 64K</th><th scope="col">PP at 256K</th><th scope="col">TG at 256K</th><th scope="col">Median PP change</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Q2 AR</th><td data-label="PP at 2K">1,391.54 → 1,552.73</td><td data-label="PP at 8K">1,214.80 → 1,330.00</td><td data-label="PP at 64K">1,086.80 → 1,189.05</td><td data-label="PP at 256K">1,035.80 → 1,092.22</td><td data-label="TG at 256K">29.79 → 29.81</td><td data-label="Median PP change">+0.88%</td></tr>
-            <tr><th scope="row">Q2 MTP</th><td data-label="PP at 2K">1,513.68 → 1,517.01</td><td data-label="PP at 8K">1,301.24 → 1,299.52</td><td data-label="PP at 64K">1,312.29 → 1,310.89</td><td data-label="PP at 256K">1,183.04 → 1,184.83</td><td data-label="TG at 256K">42.31 → 42.29</td><td data-label="Median PP change">-0.08%</td></tr>
-            <tr><th scope="row">Q4 AR</th><td data-label="PP at 2K">881.06 → 1,470.12</td><td data-label="PP at 8K">822.30 → 1,338.71</td><td data-label="PP at 64K">839.39 → 677.45</td><td data-label="PP at 256K">727.35 → 750.16</td><td data-label="TG at 256K">28.17 → 28.16</td><td data-label="Median PP change">-9.78%</td></tr>
-            <tr><th scope="row">Q4 MTP</th><td data-label="PP at 2K">456.01 → 660.29</td><td data-label="PP at 8K">773.76 → 727.40</td><td data-label="PP at 64K">737.77 → 805.03</td><td data-label="PP at 256K">725.07 → 701.75</td><td data-label="TG at 256K">38.21 → 38.19</td><td data-label="Median PP change">+1.88%</td></tr>
+            <tr><th scope="row">Q2 AR</th><td data-label="PP at 2K">1,391.54 → 1,565.11</td><td data-label="PP at 8K">1,214.80 → 1,338.50</td><td data-label="PP at 64K">1,086.80 → 1,257.55</td><td data-label="PP at 256K">1,035.80 → 1,115.30</td><td data-label="TG at 256K">29.79 → 29.77</td><td data-label="Median PP change">+5.27%</td></tr>
+            <tr><th scope="row">Q2 MTP</th><td data-label="PP at 2K">1,513.68 → 1,578.43</td><td data-label="PP at 8K">1,301.24 → 1,297.61</td><td data-label="PP at 64K">1,312.29 → 1,310.27</td><td data-label="PP at 256K">1,183.04 → 1,177.70</td><td data-label="TG at 256K">42.31 → 42.28</td><td data-label="Median PP change">-0.61%</td></tr>
+            <tr><th scope="row">Q4 AR</th><td data-label="PP at 2K">881.06 → 1,584.45</td><td data-label="PP at 8K">822.30 → 888.94</td><td data-label="PP at 64K">839.39 → 814.07</td><td data-label="PP at 256K">727.35 → 732.86</td><td data-label="TG at 256K">28.17 → 28.11</td><td data-label="Median PP change">-0.14%</td></tr>
+            <tr><th scope="row">Q4 MTP</th><td data-label="PP at 2K">456.01 → 883.13</td><td data-label="PP at 8K">773.76 → 804.07</td><td data-label="PP at 64K">737.77 → 825.07</td><td data-label="PP at 256K">725.07 → 708.01</td><td data-label="TG at 256K">38.21 → 38.22</td><td data-label="Median PP change">+3.85%</td></tr>
           </tbody>
         </table>
       </div>
-      <p>Each mode has one run per build. All 512 output sequences match the release. The subsequent Q4 AR comparisons at 64K and 128K varied by run order. <a href="data/g01-halo-c1-walk256k-2026-12-10.json">All frontiers, build and proof identities (JSON)</a></p>
+      <p>Each mode has one run per build. All 512 output sequences match the release. Q4 MTP prefill at 2K measured 883.13 tok/s here and 1,573.43 tok/s in the previous full-allocation MTP run. <a href="data/g01-halo-c1-integrated-walk256k-2026-12-10.json">Integrated frontiers, build and proof identities (JSON)</a> · <a href="data/g01-halo-c1-walk256k-2026-12-10.json">Earlier four-mode walk (JSON)</a></p>
+      <p>The warmed Q4 MTP repeat measures 1,660.25 to 1,656.52 tok/s PP at 2K across the prior and integrated builds. Both pairs differ by less than 0.27% and preserve outputs and draft counts. The integrated JSON includes the individual samples.</p>
       <p id="g01-halo-first-chunk-repeat">A later Q2 MTP repeat through 32K with the full allocation isolates the first-chunk change. First-block PP rises from 1,512.23 to 1,580.88 tok/s. All paired differences beyond 8K stay within 0.50% in that repeat, with exact output IDs. <a href="data/g01-fixed2048-checkpoints-2026-12-10.json">Separate run and proof identities (JSON)</a></p>
     </section>
     <section class="manual-section" aria-labelledby="agreement">
