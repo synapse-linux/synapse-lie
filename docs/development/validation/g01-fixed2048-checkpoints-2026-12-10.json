@@ -345,7 +345,7 @@
       "aggregation": "median of paired rates"
     },
     {
-      "case": "Spark Antirez Q2 AR · retained native versus integrated",
+      "case": "Spark Antirez Q2 AR · native versus integrated without exact F32",
       "tg_tokens": 32,
       "control": [
         2398.05,
@@ -360,9 +360,39 @@
       "plan": "bfef7db7b5dc67ff6f3984cc0b683e659b5881582da9323e68a1b3983c31d7b5",
       "order": "ABBA and BAAB",
       "aggregation": "median of four samples per arm"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · native versus guarded release preset",
+      "tg_tokens": 32,
+      "control": [
+        2386.49,
+        29.213
+      ],
+      "candidate": [
+        2374.31,
+        28.94
+      ],
+      "control_build_id": "spark-sharedpair-7382bac21",
+      "candidate_commit": "1908d8a84f6b278d26f01a0c8a209ee83056cdb5",
+      "plan": "d59b8632c493e279b456af8ff68dfb83c857f2a170f590dc5212547b60a72104",
+      "order": "ABBA and BAAB",
+      "aggregation": "median of four samples per arm"
     }
   ],
   "runtime_checks": {
+    "spark_q2_c1_retained_native_vs_guarded_release_preset": {
+      "collection_sha256": "f9cca47cdc3d5c7e0962d1aadf66be786838988357cd8f5e1e74bd8cee119fd5",
+      "release_registry_sha256": "e29c1509a1ef046c88e7d7b2679c2e594afd6aed3d0e5da451f88060b538b141",
+      "control_bench_sha256": "37ae0cef7729f9d4a4255307f84fe15623f4713fdfe8911a8170701786cd91af",
+      "candidate_bench_sha256": "8858668d6738cc7bbd75428de82daff3e1943bf0e5dbef82b23014eca5d4643f",
+      "control_pp_range": [1985.4589369428227, 2437.0925282887806],
+      "candidate_pp_range": [2353.532333823546, 2405.959857673471],
+      "control_tg_range": [29.122098116702308, 29.267999860157495],
+      "candidate_tg_range": [28.88882159398392, 29.02775277586186],
+      "median_pp_delta_percent": -0.510078131182623,
+      "median_tg_delta_percent": -0.9334121047863686,
+      "all_eight_output_streams_exact": true
+    },
     "spark_q2_c1_retained_native_vs_integrated": {
       "collection_sha256": "5cc829ef82ba32e32a762122fdad7544153149ed832239ecf152325518b2193c",
       "release_registry_sha256": "d928b4a3ba34ab878f864e7aab66f3e41c469b5aff074db221d3cb66e45db0bb",

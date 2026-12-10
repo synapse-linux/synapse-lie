@@ -2224,6 +2224,42 @@ Plan `bfef7db7b5dc67ff6f3984cc0b683e659b5881582da9323e68a1b3983c31d7b5`.
 Release registry SHA256 `d928b4a3ba34ab878f864e7aab66f3e41c469b5aff074db221d3cb66e45db0bb`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-native-current-fixed2048-20261210-r1/`.
 
+### Spark guarded release preset versus native at fixed 2K
+
+The rebuilt default `1908d8a84` and retained native `7382bac21` repeat the
+same original Antirez Q2 physical PP2048, chunk2048, C1 AR TG32, 4K context
+capacity, cache-off workload. ABBA followed by BAAB gives four unprofiled
+samples per arm. All eight streams match the original 32 output IDs.
+
+| Rate (tok/s) | Native median [min, max] | Guarded preset median [min, max] | Median change |
+| --- | ---: | ---: | ---: |
+| PP | 2386.49 [1985.46, 2437.09] | 2374.31 [2353.53, 2405.96] | −0.51% |
+| TG | 29.213 [29.122, 29.268] | 28.940 [28.889, 29.028] | −0.93% |
+
+PP pair changes are +18.54%, −0.32%, +0.56% and −2.51%. The slow native
+sample stays in the measurements. TG is lower in all four pairings
+(−1.30%, −0.93%, −0.32%, −0.93%). All 41 collected hashes, timer recomputation
+and independent release pass. This comparison sets no timing-equivalence
+threshold. The retained-precision and long-context, cohort and Q4 gates
+remain independently scoped.
+
+Build plan `a7996001beb795334fb7cd56798ece50cc9fa9906596a5f2dbc149daebdb2efe`.
+Rebuilt preset SHA256 `8858668d6738cc7bbd75428de82daff3e1943bf0e5dbef82b23014eca5d4643f`.
+Replay plan `d59b8632c493e279b456af8ff68dfb83c857f2a170f590dc5212547b60a72104`.
+Release registry SHA256 `e29c1509a1ef046c88e7d7b2679c2e594afd6aed3d0e5da451f88060b538b141`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-native-selected-f32-20261210-r1/`.
+
+The older matched device profiles identify a prefill candidate. Native
+joined shared-expert gate/up plus SwiGLU takes 10.05 ms across 48 layers.
+The corresponding separate projections and SwiGLU in `7876501c2` take
+17.11 ms. The shared-down projection separately takes 6.74 and 10.75 ms.
+Those times precede this guarded preset. Reconfirm launch attribution before
+restoring the exact-source gate/up schedule at M2048, N640 per projection and
+K2560. The native leaf borrows 6,553,600 bytes per layer for its exact rounded
+operands plus reusable logits and cuBLAS scratch. Preserve resource fit,
+fixed operands, FP32 accumulation and the original rounding order.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-shared-q8-prefill-attribution-20261210-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
