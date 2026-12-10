@@ -1,3 +1,36 @@
+## December 11 — Bind the joined Spark Q8 pair to the C17 runtime
+
+`ce604b52d` admits the fixed M2048 joined gate/up for original Q2 C1 when
+the existing GDN prefill arena is present and shared fusion is disabled in
+prefill. One owner shares the GDN cuBLAS workspace across the ordered
+stream. The joined logits occupy the same total byte count as the two
+separate planes. At the workspace boundary, the owner can release the
+314,572,800-byte operand cache and reconstruct the same BF16 values in the
+shared-down output before that projection writes it. The prefix identity
+records the joined arithmetic and stays stable across that storage change.
+Partial prefill, decode and Q4 retain their established selection.
+
+Six focused CTests pass three times under normal and ASan/UBSan builds.
+The paired ON/OFF build masks the GPU and verifies the bench, diagnostic and
+server binaries. The first independent build verifier expects the bench's
+synthetic flag in the server build-info object and exits 1. The schema-specific
+verifier passes on the same closed build and verifies all six binaries.
+
+The original-model fixed PP2048, chunk2048, C1 AR TG32 boundary replay
+passes at 55,114 MiB device budget. The separate control and both joined
+trials retain 53,363,106,304 resident weight bytes after mandatory workspace
+allocation. The joined trial and its replacement runtime each issue 48
+transient gate/up enqueues. At 55,650 MiB the joined path issues 48 resident
+enqueues and retains the 300 MiB pair cache and the exact FP32 sidecar.
+All four trials retain 72 prepared GDN enqueues and match all 32 output IDs.
+Offline review verifies 15 stage hashes and 20 collected hashes. Both
+compile and model windows pass independent release.
+
+Build plan `82753e9b90d8ddc58678aff88f44bf10aff17d932653d8e1e61b22188fbbddc9`.
+Boundary plan `104668d7f70c99b8220128a056deaa7f86f6b9670f8251c1c6213e26739f5a59`.
+Evidence `evidence/g01-spark-q8-shared-pair-integrated-build-20261210-r1/` and
+`evidence/g01-spark-q8-shared-pair-boundary-20261211-r1/`.
+
 ## December 10 — Qualify direct CUDA loans for the joined Spark Q8 pair
 
 `8784858ae` adapts `7382bac210:kernels/cuda/q8_shared_pair.cu` at

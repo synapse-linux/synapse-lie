@@ -702,8 +702,11 @@ keeps the joined candidate and the shared-down specialization independent.
 The isolated joined Q8 gate/up leaf uses direct input and activation loans.
 Its fixed-operand CUDA fixture matches the staged control, preserves the
 historical cuBLAS kernel selection, and verifies graph replay and the sticky
-guard. The shared-core runtime admission and full-model comparison are open.
+guard. The C17 runtime now binds it in an opt-in build. Original Q2 at fixed
+2048 verifies resident and transient execution with identical output IDs and
+successful replacement after pressure. Throughput acceptance remains open.
 [Component qualification](PROGRESS.md#december-10--qualify-direct-cuda-loans-for-the-joined-spark-q8-pair).
+[Runtime and memory boundary](PROGRESS.md#december-11--bind-the-joined-spark-q8-pair-to-the-c17-runtime).
 
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
