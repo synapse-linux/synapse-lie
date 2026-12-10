@@ -1,3 +1,63 @@
+## December 11 — Restore packed Q8 shared down at fixed 2K on Spark
+
+`dd0a76796` admits the original Q2 M2048/N2560/K640 shared-down projection
+through the existing packed Q8 model view and BF16 output loan. The exact
+shape uses the native CUDA schedule with the sticky fault guard. The C17
+dispatch validates the source, layout, extent and overlap and retains the
+general path for other shapes. The option
+defaults to OFF. Four focused host contracts pass three runs each in normal
+and ASan/UBSan builds.
+
+The first masked build exits 1 during CMake configuration because the GPU
+fixture requires core-only. Its release verifies. The second build separates
+that fixture from the normal ON/OFF builds and verifies the six clients and
+the fixture. The GPU fixture matches all 5,242,880 BF16 entries against the
+original raw down projection and passes output redzones, sticky suppression
+and graph replay.
+
+The separate trace uses original Antirez Q2 physical PP2048, chunk2048,
+C1 AR and TG32 in the public bench. All 32 output IDs match the reference.
+Local SQLite review finds 48 packed shared-down kernels, 48 joined GEMMs
+and 48 SwiGLU calls in the timed prefill. The packed down kernels take
+6.947 ms in this trace. The previous joined-pair trace measured 11.008 ms
+for the general down projection. The figures are device durations from
+separate diagnostic runs. The review verifies all 12 hashes and two empty
+retirement scans.
+
+Build plan `aed359b8d7714894597b871cfc2a02d5815f4d38399de9a377d824bb3a60701c`.
+Oracle and trace plan `c17dbd27afbb7ca0abe450aef3608771dffce4b12067389eb2605508a98048bb`.
+Trace release registry SHA256 `45fb3b33e8cf28f00f73543dc1fae6a8ce338a9544cf115c2a8a7da62c994722`.
+Evidence `evidence/g01-spark-q8-shared-down-build-20261211-r2/` and
+`evidence/g01-spark-q8-shared-down-oracle-trace-20261211-r1/`.
+
+The unprofiled ABBA and BAAB compare the same source with joined gate/up
+enabled in both arms. Packed shared down moves median PP from 2,400.26
+[2,236.20, 2,403.20] to 2,404.29 [2,390.95, 2,423.29] tok/s (+0.17%).
+Median TG moves from 29.018 to 28.963 tok/s (−0.19%). The four PP pair
+changes are +6.92%, −0.14%, +0.86% and +0.45%. The first control is
+unusually slow. The two order medians (+3.39% and +0.65%), individual PP
+and TG guards, and all 256 output IDs pass. The result qualifies only this
+timing gate. The release preset still uses the general down path.
+
+Timing plan `8465a42f15a615c34435ed5e47f349ed3e9140c33a0de2e49e908857ea318c02`.
+All 41 collected hashes and the independent release verify. The release
+registry SHA256 is `de3a283c17b7e92938a5a2b82d869607a930d368bdea14eace70c0c05b8d3c56`.
+Evidence `evidence/g01-spark-q8-shared-down-abba-20261211-r1/`.
+
+The combined candidate replays the four retained native quality prompts,
+each with 2,048 physical IDs and a 512-token generation cap. All 1,513
+generated IDs and all four finish reasons match. The same two responses
+hit the cap, and the same fourth response contains the quoted sentence
+without completing the requested memo rewrite. The comparison shows
+quality parity on the observed cases, including those limitations.
+The first read-only preflight checked a previous label and exited before
+admission. The corrected probe and all four model commands pass.
+Offline review verifies 28 hashes and the independent release passes.
+
+Quality plan `ff4e768e5aab5a2186ea905458a9a3de025a2ae88258d77d66af1489bb062a78`.
+Quality release registry SHA256 `783992bbd666c8563f26b85e5887d7097e3d87f30af7115f5a10c7386fe82b4b`.
+Evidence `evidence/g01-spark-q8-shared-down-quality-20261211-r1/`.
+
 ## December 11 — Bind the joined Spark Q8 pair to the C17 runtime
 
 `ce604b52d` admits the fixed M2048 joined gate/up for original Q2 C1 when

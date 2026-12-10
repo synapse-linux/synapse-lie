@@ -710,6 +710,17 @@ the frozen repeat criterion. The joined candidate remains opt-in.
 [Component qualification](PROGRESS.md#december-10--qualify-direct-cuda-loans-for-the-joined-spark-q8-pair).
 [Runtime, memory boundary and paired rates](PROGRESS.md#december-11--bind-the-joined-spark-q8-pair-to-the-c17-runtime).
 
+The fixed M2048/N2560/K640 shared-down projection now has an independent
+packed Q8 candidate. The GPU fixture matches the original path across the
+entire BF16 output. The original-Q2 device trace selects it in all 48
+layers, matches all 32 output IDs and accounts for 6.947 ms of shared-down
+device time. The previous joined-pair trace accounts for 11.008 ms on the
+general path. With joined gate/up enabled in both arms, the unprofiled
+comparison passes the prescribed timing gate with a +0.17% median PP change,
+a −0.19% median TG change and exact IDs in all eight runs. Keep the scope of
+the result to original Q2 C1 at fixed 2K. The candidate remains opt-in.
+[Build, fixture, original-model trace and paired rates](PROGRESS.md#december-11--restore-packed-q8-shared-down-at-fixed-2k-on-spark).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).
