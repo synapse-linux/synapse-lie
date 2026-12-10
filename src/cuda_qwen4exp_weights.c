@@ -17,6 +17,9 @@ uint32_t lie_cuda_qwen4exp_hc_q8_variant(void) {return LIE_DS4_HC_Q8_PHASE_MASK;
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
 #include "cuda_q8_gdn_prefill.h"
 #endif
+#ifdef LIE_SPARK_F16_HC_COMPLETE
+#include "cuda_spark_hc_complete.h"
+#endif
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdio.h>
@@ -696,6 +699,10 @@ static lie_status plan_internal(const lie_qwen4exp_gguf *model,
     if(gdn_resident&&!add_bytes(&resident_bytes,gdn_resident+LIE_Q8_GDN_PREFILL_CAPTURE_BYTES))
         return fail(e,LIE_RESOURCE_LIMIT,"Q8 GDN prefill startup plan overflows");
 #endif
+#ifdef LIE_SPARK_F16_HC_COMPLETE
+    if(!add_bytes(&resident_bytes,LIE_HC_GATE_BYTES))
+        return fail(e,LIE_RESOURCE_LIMIT,"HC complete-tile prefill module exceeds the weight plan");
+#endif
     uint64_t admitted_bytes=resident_bytes;
     if(!add_bytes(&admitted_bytes,o->fp8_prefill_budget_bytes))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp FP8 prefill admission overflows");
@@ -750,6 +757,9 @@ lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *model,
     w->cscale_bytes=z.cscale_bytes;
     w->resident_bytes=z.resident_bytes-z.packed_resident_storage_bytes-
         z.packed_dense_decode_bytes-z.packed_joint_decode_bytes-z.hc_q8_bytes;
+#ifdef LIE_SPARK_F16_HC_COMPLETE
+    w->resident_bytes-=LIE_HC_GATE_BYTES;
+#endif
     w->packed_reserved_bytes=z.packed_resident_storage_bytes;
     w->packed_source_bytes=z.packed_resident_bytes;w->packed_resident=o->packed_resident;
     w->packed_gate_up_kind=o->packed_gate_up_kind?o->packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR;
@@ -1250,6 +1260,11 @@ lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error
     s=prepare_packed_joint(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
     s=prepare_gdn_prefill(w,e);if(s!=LIE_OK) {w->failed=1;return s;}
+#endif
+#ifdef LIE_SPARK_F16_HC_COMPLETE
+    s=lie_cuda_hc_complete_prepare(e);if(s!=LIE_OK) {w->failed=1;return s;}
+    w->resident_bytes+=LIE_HC_GATE_BYTES;
+    w->loaded_bytes+=LIE_HC_GATE_BYTES;
 #endif
     w->loaded=1;
     if(w->packed_resident) {
