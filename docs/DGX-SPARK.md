@@ -9,7 +9,9 @@ original-Q2 build reaches 2311.56 PP and 28.94 TG at fixed2048 C1. A separate
 C2 diagnostic localized the earlier third-token divergence to GDN state in
 decoder layer 0. The transactional state and active-width fixes preserve
 all 45 C1/C2/C4/C8 output streams on the retained fixed2048 prompt. The
-separate cancellation probe and long-context acceptance remain open. See the
+held-loan cancellation repeat passes with a natural output prompt. The
+historical C1 corpus replay through 262,015 tokens matches all 768 output
+IDs across six frontiers. Broader scale acceptance remains open. See the
 [G01 receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 Expanded IQ2 remains disabled. SP18 is open.
 

@@ -71,14 +71,17 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · guarded Q8 QSA output candidate | 32 | 2,297.72 / 28.739 | 2,304.43 / 28.521 |
 
 The PLE correction restores all 32 historical native output IDs for this
-Spark prompt. Longer-context recovery, the rest of the Spark matrix and
-Strix Point qualification remain open.
+Spark prompt.
 The combined Spark release-preset candidate completes three C1 samples
 at 2,048 physical prompt tokens and 32 output tokens. Median PP/TG are
-2,311.56/28.94 tok/s. The first strict C2 comparison observed divergent
-greedy outputs. A separate capture localizes the first divergence to the
-output of decoder layer 0. Cohort qualification remains open.
+2,311.56/28.94 tok/s. A separate capture localizes the initial C2 divergence
+to the recurrent state of decoder layer 0. The corrected build records
+2,303.93/28.99 tok/s at C1 and preserves all 45 output streams at C1–C8.
+Its matched C1 walk reaches 1,367.81/25.85 tok/s at 262,015 physical tokens
+and preserves all 768 output IDs across six frontiers. The long walk has
+one sample per frontier. Broader Spark acceptance and Point remain open.
 [Combined Spark evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
+[Spark cohort and long-walk data](docs/development/validation/g01-spark-qualification-2026-12-10.json).
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP

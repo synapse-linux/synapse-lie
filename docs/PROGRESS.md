@@ -142,10 +142,13 @@ before output. `2f51b7ab4` binds the active cohort prefix of the reserved
 capacity array and passes five host tests repeatedly and the masked build.
 The corrected CUDA model replay completes C1/C2/C4/C8 and preserves all
 45 native 32-token streams. C1 median PP/TG is 2303.93/28.986. The
-separate cancellation fixture uses natural EOS, which stops before any
-payload on this fixed throughput prompt. Its repeat uses the retained
-SP16 case that emits 512 tokens under natural EOS. Directed cohort
-membership transitions and long-context acceptance remain open.
+separate cancellation fixture uses natural EOS. The fixed throughput
+prompt stops before output, and a repeat on the retained SP16 case
+passes with seven C2 decode batches, 32 peer tokens and cancelled
+retirement of the held request. The historical six-frontier C1 replay
+matches all 768 generated IDs. At 262,015 tokens it reports 1367.81 PP
+and 25.85 TG with one sample per frontier. Directed membership traces
+and broader Spark acceptance remain open.
 [SP18 C1 and cohort evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification

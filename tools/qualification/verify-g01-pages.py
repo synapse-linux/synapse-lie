@@ -140,6 +140,36 @@ def main():
             raise SystemExit("Warmed Q4 MTP summary differs from source")
     if f'{page.name}#g01-c1-walk256k' not in bench_html:
         raise SystemExit("Benchmark manual is missing the 256K replay link")
+    data = validation / "g01-spark-qualification-2026-12-10.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Spark qualification data differs between project and Pages")
+    spark = json.loads(data.read_bytes())
+    spark_walk = spark["walk"]
+    frontiers = [row["frontier"] for row in spark_walk["samples"]]
+    if (frontiers != [8192, 16384, 32768, 65536, 131072, 262015]
+            or not spark_walk["same_physical_ids"]
+            or any(row["historical_output_id_matches"] != 128 for row in spark_walk["samples"])):
+        raise SystemExit("Spark replay frontiers or output matches differ from source")
+    wanted = [[f'{row["frontier"]:,}', f'{row["new_tokens"]:,}',
+               f'{row["historical_pp"]:,.2f} / {row["historical_tg"]:.2f}',
+               f'{row["current_pp"]:,.2f} / {row["current_tg"]:.2f}']
+              for row in spark_walk["samples"]]
+    section = report.split("### Spark original Q2 C1 long replay\n", 1)[1]
+    section = section.split("\n##",1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith("| ") and line[2].isdigit()]
+    table = MatchedTable("g01-spark-long-c1")
+    table.feed(bench_html)
+    if markdown_rows != wanted or table.rows[1:] != wanted:
+        raise SystemExit("Spark long replay tables differ from source")
+    cohorts = spark["cohort"]["widths"]
+    exact = sum(row["exact_streams"] for row in cohorts.values())
+    c1 = cohorts["c1"]
+    c1_rates = f'{c1["pp_tok_s"]["median"]:,.2f}/{c1["tg_per_user_tok_s"]["median"]:.2f} tok/s'
+    if (exact != 45 or spark["cancellation"]["cancelled_delta"] != 1
+            or any(c1_rates not in text or f"all {exact} output" not in text.lower()
+                   for text in ((base / "README.md").read_text(), bench_html))):
+        raise SystemExit("Spark cohort summary differs from source")
     examples = bench_html.split('id="examples"', 1)[1].split("</section>", 1)[0]
     if "--suite corpus-walk " not in examples or "--ctx-max 8192" not in examples:
         raise SystemExit("Benchmark example disagrees with the alpha walk interface")

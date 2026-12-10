@@ -1622,6 +1622,39 @@ repeat the probe with the SP16 case known to emit 512 natural tokens.
 Artifact verification and independent release pass. See
 `worktrees/g01-spark-serving/evidence/g01-spark-cohort-gdn-paired-model2k-20261210-r2/`.
 
+The repeat with the retained SP16 prompt admits both requests with natural
+EOS. Seven native C2 decode batches run while the owner retains the
+borrowed output. The peer produces 32 tokens and completes. The held
+request stops at eight tokens while blocked, then retires on cancellation
+after the borrowed bytes are verified unchanged. All twelve captured files
+and both release scans pass. See
+`worktrees/g01-spark-serving/evidence/g01-spark-sp18-cancel-20261210-r1/`.
+
+### Spark original Q2 C1 long replay
+
+The current build `2f51b7ab4` replays the original October 14 long-walk
+corpus. The six physical input hashes, chunk2048, 262,144-token allocation,
+TG128 and the three snapshot/two replay restore methods match the archived
+`corpus-walk-v2` protocol. PP counts new input tokens only. Each frontier
+has one observation and all 128 generated IDs match.
+
+| Physical prompt | New tokens | October PP / TG | Development PP / TG |
+| ---: | ---: | ---: | ---: |
+| 8,192 | 8,192 | 1,127.08 / 19.96 | 2,243.68 / 28.19 |
+| 16,384 | 8,192 | 1,133.46 / 20.45 | 2,184.90 / 28.11 |
+| 32,768 | 16,384 | 1,107.52 / 20.27 | 2,108.66 / 27.72 |
+| 65,536 | 32,768 | 1,067.14 / 19.84 | 1,977.95 / 26.91 |
+| 131,072 | 65,536 | 992.78 / 19.74 | 1,764.10 / 26.65 |
+| 262,015 | 130,943 | 860.35 / 19.13 | 1,367.81 / 25.85 |
+
+Rates are tokens/s. The window takes 336.59 s. Sampled limits peak at
+58,982 MiB device memory, 70 °C GPU and 78.3 °C platform temperature.
+Fourteen collected files and independent release verify. This is a
+same-protocol historical replay with one sample per frontier. The
+fixed2048 gain comparisons use the separate scoped results. Source data
+and plan identities are in [Spark qualification](g01-spark-qualification-2026-12-10.json).
+Raw scope `worktrees/g01-spark-serving/evidence/g01-spark-sp18-long-c1-20261210-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
