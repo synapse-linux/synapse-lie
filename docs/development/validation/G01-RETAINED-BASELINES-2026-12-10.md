@@ -361,12 +361,62 @@ The original-lock check and two empty owned-process and GPU-client scans
 passed. Read `worktrees/eco-p00-roadmap/evidence/g01-spark-core-q2-trace2k-20261210-r1/`
 for the two commands, raw SQLite/NSYS archive and independent receipts.
 
+### Spark fixed2048 IQ2 recovery slice
+
+`feature/g01-spark-iq2-prefill@68a47c4b3` retains the measured K128
+warp-input and K32 scale-cache leaves behind the default-off build option
+`LIE_SPARK_IQ2_FIXED2048_PREFILL`. The C17 path validates original packed
+IQ2 views, one fixed2048 chunk and 64-row item layout before CUDA
+submission. It caps the selector at the source's measured envelope and
+preserves the status from each submitted leaf. The preparation step
+checks SM12.1 and launch resources during model admission.
+
+The CUDA-masked Spark build and three local ASan/UBSan CTest contracts
+pass. Initial configurations returned exit 1 for an incompatible
+targeted-test flag, then exit 1 for the unavailable general-suite JPEG
+dependency. The first targeted compilation returned exit 2 for missing
+column-warp constants. R5 keeps the original 1×8 warp geometry and uses
+the existing SDK to build the fixture with the focused core-only
+configuration, then the normal client without general tests.
+All attempts have independent retirement receipts. The synthetic fixture
+in a separate exclusive window covers 16/32/48/64-row items, verifies
+stock packed, specialized packed and raw grouped BF16 equality and
+compares original bytes with the independent oracle. It exits 0.
+
+The original Q2 GGUF then ran two public-core clients in ABBA order with
+identical physical PP2048, chunk2048, native capacity4096, TG32, KV8, C1,
+AR and cache off. The candidate executable SHA-256 is
+`af2746a668ad2561efb18c3aa5f3bbcb5f3308672e9595dcc6b6dd2d76544f42`.
+
+| C1 2K build | PP A / B | Median PP | TG A / B | Median TG |
+| --- | ---: | ---: | ---: | ---: |
+| Shared-core control `8a64f5f38` | 1115.98 / 1120.90 | 1118.44 | 29.149 / 29.260 | 29.205 |
+| IQ2 candidate `68a47c4b3` | 1908.10 / 1924.78 | 1916.44 | 29.291 / 29.063 | 29.177 |
+| Historical native reference `7382bac21`, separate window | 2394.00 / 2406.84 | 2400.42 | — | 28.241 |
+
+Paired PP gains are 70.98% and 71.72%, and TG changes are +0.49% and
+−0.67%. Both candidate sequences match every control ID. Both shared-core
+builds still match only 10 of 32 native historical IDs. At these medians,
+the remaining native-to-candidate PP gap is about 20.2%. Keep SP12 and
+SP16–SP18 open. The scope does not admit a rollout to other chunks,
+layouts or model families.
+
+Four model commands, masked preflights and independent review exit 0.
+The 20 artifact hashes and original-lock release verify. Model plan
+`e80d78055077e0ac421d8847163e92939a216f2167040b02cf1dec7438e25e71`,
+review `3c5b54c7cc6b0dbde0907d28643b3ceecf890ff4048d45ca7dae88c4a784131d`,
+strong `cad6384a292241892c679ddf8c9f2412e1a7109a3e51fb9f942a8ebe45e948fd`,
+independent release `baeb9af9ecea022604f2aff17b189654a78a3f6c3b0c8170dcf239ea6d828046`.
+See `worktrees/g01-spark-iq2-prefill/evidence/` for the
+`g01-spark-iq2-fixed2048-{build,fixture,model2k}-20261210-*` packets.
+A separate TG1 device trace checks the new executable's submitted symbols.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
 gfx1150. Its model identity and evidence scope differ from the historical
-run. The read-only Point SSH verification on December 10 failed with
-`No route to host`. Retry when connectivity is restored and keep the
+run. Three read-only Point SSH verifications on December 10 failed with
+`No route to host` (exit 255). Retry when connectivity is restored and keep the
 matched shared-change gate open.
 
 ## Halo server scheduler qualification
@@ -484,3 +534,27 @@ review `89db393590d594ce796cad4d8fcb87d14c8c39695b28c3b8d4d67d205bfcc11f`,
 strong `4d698be8f43420c93484617c85fb35433b84ba94efd6afed4ea24b5e456e241b`,
 release `ccbd185a8d4ab0776d4ce63e8c87685d5bfb2c8f2c75ea409fd6b3c51b8a77eb`.
 See `worktrees/g01-halo-serving/evidence/g01-halo-serving-metrics-20261210-r1/`.
+
+
+### Original-model disconnect during cold prefill
+
+In Q2 AR and MTP, six streaming peers stayed active while a new cold
+prompt started. The client disconnected during the second 512-token chunk.
+The executor retired that chunk safely, released ownership with cancellation
+status and resumed all six peers. No decode began during ownership and the
+cancelled request advanced no further. All six peers and the next distinct
+request completed. The socket-close-to-retirement intervals were 472.68 ms
+(AR) and 501.12 ms (MTP). These intervals include the in-flight chunk tail.
+They are diagnostic single observations.
+
+In R1 the trace consumer published the cold boundary too late for its trigger
+and aborted before the planned disconnect. R2 demonstrated the actual
+disconnects, but overflowed the bounded trace ring with 192-output peers.
+R3 retained the same cold prompts and shortened peer budgets to 80 output
+tokens. Both R3 runs and review exit 0, with 226/148 events and zero loss.
+All 99 artifact hashes and independent retirement passed. Plan
+`b89c489c35063e3f7f3c3a43e82dfab2a65649f96f083b4a14a42a277c4ed1c8`,
+review `da773d2ef92bef8e4dc3402714b28f06f419764de45a384a87d30deb29916fcc`,
+strong `98cb62de55762d885da2590471e02042984922218086a54b56bf5fd06f736653`,
+release `aff1541780dbb448a2d47bbd5fabc8e0b324d7d63de2bf8320460c48491850f5`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-serving-disconnect-20261210-r3/`.

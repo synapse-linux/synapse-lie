@@ -74,6 +74,14 @@ comparison. Intake the two measured IQ2 leaves first, keep the current
 shared-core code as control and require fixed-route numerical evidence.
 Retain the numerical gate for FP8 in SP12 and keep SP16–SP18 qualification
 open. The reference service on `.156` remains frozen.
+
+The default-off `68a47c4b3` intake passes the fixed2048 synthetic oracle
+and both original-weight ABBA pairs. Runner protocol preserves input IDs,
+config and timer. PP rises 1118.44 → 1916.44 and all 32 IDs match the
+shared-core control. TG remains within the prefixed guard (29.205 →
+29.177). The historical native reference still measures 2400.42 PP and
+matches only 10 of 32 IDs with either shared-core arm. Keep broad
+recovery and numerical qualification open.
 [Matched-protocol receipts and interpretation](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point)
 · reference receipt at `42f4cc305` under
 `docs/development/validation/spark-q8-shared-pair-model2k-native-2026-11-09-r1.md`.

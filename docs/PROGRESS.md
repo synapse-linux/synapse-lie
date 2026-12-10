@@ -16,15 +16,19 @@ Live original Q2/Q4 AR/MTP traces verify no new decode during a four-chunk
 cold prefill, eight-row decode after release and HTTP 429 on a ninth request.
 Q2 AR/MTP verified full RAM hits and partial hits bypass cold exclusivity.
 The uninstrumented 12-arm comparison finds 24–29% lower cold-prompt TTFT
-against FAIR, longer peer SSE gaps and similar cohort goodput. Mixed live/SSD
-and live failure cases remain open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
+against FAIR, longer peer SSE gaps and similar cohort goodput. A real disconnect in
+the second cold chunk retires safely and resumes all six peers in Q2 AR/MTP.
+Mixed live/SSD and further failure cases remain open. [Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
 
 On Spark the fixed PP2048 shared-core ABBA reproduces median PP 2400.42 →
 1121.46 and 10/32 matching IDs. The candidate has no CUDA host-dispatch
 event. Matched timing and ID checks replayed successfully offline, with
 independent release. A separate TG1 device trace finds routed IQ2 gate/up
-accounts for about 78% of the profiled PP gap. Halo performance recovery,
-Spark SP gates and Point qualification remain open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
+accounts for about 78% of the profiled PP gap. The opt-in IQ2 intake then
+raises the shared-core PP median 1118.44 → 1916.44 with exact output IDs
+and stable TG in the fixed2048 ABBA. The native reference remains faster
+and cross-build token divergence remains. Halo performance recovery, Spark
+SP gates and Point qualification are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 
 ## December 10 — ECO roadmap intake
 
