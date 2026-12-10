@@ -455,6 +455,29 @@ static int q4_quad_finalize_default() {
  CHECK(!lie_qwen_attention_q4_quad_finalize_default(nullptr));
  return 0;
 }
+static int mtp_first_chunk_default() {
+ constexpr unsigned chunk = 2048, capacity = 4096;
+ const lie_qwen_attention_model_request qualified{
+     chunk,0,24,2,256,4,capacity/128,chunk,capacity,false,false,true};
+ CHECK(lie_qwen_attention_mtp_f32_prefill_default(&qualified));
+ for (unsigned allocation : {capacity-1,capacity+1,8192u}) {
+  auto request=qualified;
+  request.context_capacity=allocation;
+  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ }
+ auto request=qualified;
+ request.start_pos=chunk;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request=qualified;request.sparse=true;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request=qualified;request.rows=chunk-1;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request=qualified;request.last_only=true;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request=qualified;request.ordinary_prefill=false;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ return 0;
+}
 static int grouped_softmax_default() {
  constexpr unsigned chunk = 2048, frontier = 65536, capacity = 67584, deep = 262144;
  for (bool q2 : {false,true})
@@ -518,6 +541,7 @@ static int grouped_softmax_default() {
  return 0;
 }
 int main() {
+ CHECK(mtp_first_chunk_default() == 0);
  CHECK(q8_merge_plan() == 0);
  CHECK(compact_decode_plan() == 0);
  CHECK(compact_decode_native_capacity() == 0);

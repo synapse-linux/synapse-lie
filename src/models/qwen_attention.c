@@ -277,8 +277,13 @@ static bool grouped_softmax_eligible(const lie_qwen_attention_model_request *r) 
 }
 
 bool lie_qwen_attention_mtp_f32_prefill_default(const lie_qwen_attention_model_request *r) {
-    return r && r->ordinary_prefill && !r->last_only && r->rows == F32_CHUNK_ROWS &&
-        r->context_capacity == F32_COMPACT_FRONTIER + 129u &&
+    if (!r || !r->ordinary_prefill || r->last_only || r->rows != F32_CHUNK_ROWS)
+        return false;
+    /* The original Q2/Q4 replay qualified the first dense chunk at this
+     * exact short allocation, with unchanged target and restored logits. */
+    if (r->context_capacity == 2u * F32_CHUNK_ROWS)
+        return r->start_pos == 0 && !r->sparse;
+    return r->context_capacity == F32_COMPACT_FRONTIER + 129u &&
         r->start_pos <= F32_COMPACT_FRONTIER - F32_CHUNK_ROWS &&
         r->start_pos % F32_CHUNK_ROWS == 0;
 }
