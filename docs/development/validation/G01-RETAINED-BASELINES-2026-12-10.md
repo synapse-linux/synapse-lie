@@ -444,6 +444,17 @@ retirement scans pass. Plan
 `8d17e580aab4e9bc1157c266dcb509ff80571db219dbfa721e6108705fad3c61`.
 See `worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-mtp-integrated-repeat8k-20261210-r1/`.
 
+The read-only process/GPU telemetry replay repeats the exact Q4 MTP ABBA
+and excluded warmups. At 2K the harmonic PP rates are 1,659.94 and 1,660.86
+tok/s. Every paired PP difference through 8K stays within 0.33%. The earlier
+744–794 PP intervals and slow warmup do not recur. Later frontiers have
+98–99% median GPU busy readings and zero observed process major faults and
+storage reads. Observations bracket flushed frontiers and include decode.
+They establish stable conditions for this replay while leaving the cause
+of the historical outlier open. Outputs and MTP counters agree exactly.
+All eight phase exits, 67 hashes and independent release pass. See
+`worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-mtp-interval-telemetry8k-20261210-r1/`.
+
 ### Earlier Halo C1 release walk through 256K
 
 The December 10 candidate `868fa36c6` replays the December 5 physical
@@ -1573,10 +1584,43 @@ and the corrected reruns are retained in
 `worktrees/g01-spark-serving/evidence/g01-spark-cohort-gdn-paired-host-20261210-r{1,2,3}/`.
 The original .158 release has registry SHA256
 `412ee8284e8cc5932933f2ca184fab4d9b4a4898360023d3af5d8894f34b824c`.
-Both direct SSH preflights and the LAN-hop check exit 255 with a timeout
-before staging. Compile on the authorized CUDA toolchain, then exercise omission,
-re-entry, serial continuation and cancellation on original Q2 before
-measuring C2/C4/C8 or claiming numerical parity.
+The initial SSH attempts time out before staging. A subsequent read-only
+admission passes and the masked CUDA build compiles all four targets.
+The original Q2 fixed2048/TG32 window completes three C1 and three C2
+trials. All nine 32-ID streams match the native witness. Each C2 trial
+records 31 batches, 62 batched rows and two single decode calls. C1 median
+PP/TG is 2297.93/28.896. The aggregate counters establish mixed single
+and batched decoding. Per-request cohort order remains unobserved by this
+benchmark. C4 fails before output with the QSA device table loan guard.
+C8 and cancellation were not reached. Independent release and offline
+verification of all 18 collected files pass. See
+`worktrees/g01-spark-serving/evidence/g01-spark-cohort-gdn-paired-model2k-20261210-r1/`.
+
+`2f51b7ab4` fixes the C4 guard by lending and uploading the exact active
+capacity prefix of storage reserved for the maximum cohort width. Five
+normal and sanitizer tests pass three times. The independent masked CUDA
+build and release pass. The original Q2 replay on that build completes
+three samples at each width with PP2048, chunk2048, allocation4096, TG32,
+AR and cache off. All 45 output streams match the native 32-ID witness.
+
+| Requests | Exact streams | Median executor PP per request | Median executor TG per request | Median wall output including prefill |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 3 / 3 | 2,303.93 | 28.986 | 15.981 |
+| 2 | 6 / 6 | 2,390.63 | 17.009 | 17.432 |
+| 4 | 12 / 12 | 2,455.28 | 13.334 | 21.166 |
+| 8 | 24 / 24 | 2,467.57 | 9.527 | 24.456 |
+
+Rates are tokens/s. C1 PP spans 2,283.97–2,335.88 and TG spans
+28.561–29.004. Every C4 sample records 33 batches, 126 batched rows and
+two single calls. C8 records 37 batches, 254 batched rows and two single
+calls. Per-request timings overlap. Aggregate wall output also includes
+queueing and prefill and has a different denominator from executor TG.
+The separate cancellation probe exits 1 before borrowing output. Its
+natural EOS policy differs from the forced-length throughput trials,
+whose first selected ID 248046 is a stop token. Retain the failure and
+repeat the probe with the SP16 case known to emit 512 natural tokens.
+Artifact verification and independent release pass. See
+`worktrees/g01-spark-serving/evidence/g01-spark-cohort-gdn-paired-model2k-20261210-r2/`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later

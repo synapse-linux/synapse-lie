@@ -135,8 +135,17 @@ same third output ID in both C2 peers. Both runs and independent release
 pass. The follow-up candidate `8173907ff` binds GDN state to each
 request's frontier and waits for the acceptance event before publication.
 Sixteen CPU fixture tests pass three times in normal and sanitizer builds.
-The Spark SSH preflight times out before staging, so CUDA compilation and
-original-model continuation across changing cohorts remain pending.
+The masked CUDA build passes. Original Q2 produces exact native IDs in
+three C1 and three C2 trials. Each C2 trial executes 31 two-row batches and
+two single decode calls. The C4 arm stops on a QSA capacity-loan guard
+before output. `2f51b7ab4` binds the active cohort prefix of the reserved
+capacity array and passes five host tests repeatedly and the masked build.
+The corrected CUDA model replay completes C1/C2/C4/C8 and preserves all
+45 native 32-token streams. C1 median PP/TG is 2303.93/28.986. The
+separate cancellation fixture uses natural EOS, which stops before any
+payload on this fixed throughput prompt. Its repeat uses the retained
+SP16 case that emits 512 tokens under natural EOS. Directed cohort
+membership transitions and long-context acceptance remain open.
 [SP18 C1 and cohort evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
