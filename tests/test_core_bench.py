@@ -918,6 +918,41 @@ class CoreBench(unittest.TestCase):
                 other['configurations'][0]['prefill_chunk']=1
                 with self.assertRaises(ValueError):REPORT['compare'](result,other,True)
 
+    def test_report_cuda_state_format_is_provider_bound(self):
+        state_format = 'qwen4exp-cuda-aligned-v2'
+        with tempfile.TemporaryDirectory(prefix='lie-core-report-cuda-state-') as tmp:
+            root = Path(tmp)
+            completed, input_path = self.run_case(tmp)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            # Only the report identity is under test. The raw sample comes
+            # from the host fixture and does not qualify CUDA inference.
+            rows = [json.loads(line) for line in input_path.read_text().splitlines()]
+            for name, provider, synthetic, accepted in (
+                ('cuda', 'qwen4exp-cuda', False, True),
+                ('foreign', 'unknown', False, False),
+                ('synthetic', 'qwen4exp-cuda', True, False),
+            ):
+                with self.subTest(case=name):
+                    rows[0].update(provider=provider, synthetic=synthetic, state_format=state_format)
+                    candidate = root / f'{name}.jsonl'
+                    candidate.write_text('\n'.join(json.dumps(row) for row in rows) + '\n')
+                    if accepted:
+                        result = REPORT['read_result'](candidate)
+                        self.assertEqual(result['configurations'][0]['state_format'], state_format)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'invalid core state format'):
+                            REPORT['read_result'](candidate)
+                    if NATIVE_REPORT:
+                        native_result = subprocess.run(
+                            [NATIVE_REPORT, str(candidate), '--output', str(root / f'{name}-report')],
+                            capture_output=True, text=True, timeout=15,
+                        )
+                        if accepted:
+                            self.assertEqual(native_result.returncode, 0, native_result.stderr)
+                        else:
+                            self.assertNotEqual(native_result.returncode, 0)
+                            self.assertIn('Invalid state format', native_result.stderr)
+
     def test_supervisor_binds_core_input_and_ports(self):
         bind=RUNNER['bind_args']
         with tempfile.TemporaryDirectory(prefix='lie-core-binding-') as tmp:

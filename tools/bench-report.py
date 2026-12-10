@@ -276,7 +276,10 @@ def read_core_result(path,rows):
     if identity.get('suite')!='core' or identity.get('execution')!='shared-reactive-core':
         raise ValueError('invalid core benchmark identity')
     state_format=identity.get('state_format','synthetic-aligned-components' if identity.get('synthetic') else 'lie-aligned-components')
-    if state_format not in ('none','lie-aligned-components','ds4-kvc-payload','synthetic-aligned-components','synthetic-kvc-payload'):
+    cuda_state = (state_format == 'qwen4exp-cuda-aligned-v2'
+                  and identity.get('provider') == 'qwen4exp-cuda'
+                  and not identity.get('synthetic'))
+    if not cuda_state and state_format not in ('none','lie-aligned-components','ds4-kvc-payload','synthetic-aligned-components','synthetic-kvc-payload'):
         raise ValueError('invalid core state format')
     if state_format.startswith('synthetic-') and not identity.get('synthetic'):
         raise ValueError('synthetic state format in a model benchmark')

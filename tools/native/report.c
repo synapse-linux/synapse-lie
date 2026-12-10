@@ -567,6 +567,8 @@ static json_object *core(json_object *rows, nb_error *e) {
   CHECK(!*format || !strcmp(format, "none") ||
             !strcmp(format, "lie-aligned-components") ||
             !strcmp(format, "ds4-kvc-payload") ||
+            (!strcmp(format, "qwen4exp-cuda-aligned-v2") &&
+             eqs(id, "provider", "qwen4exp-cuda") && !flag(id, "synthetic")) ||
             !strcmp(format, "synthetic-aligned-components") ||
             !strcmp(format, "synthetic-kvc-payload"),
         "Invalid state format");
