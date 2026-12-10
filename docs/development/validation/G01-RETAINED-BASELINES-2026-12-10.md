@@ -2308,11 +2308,41 @@ Independent release verified eight strong collection hashes and two empty
 scans with registry SHA256 `2985f176ef531ac4c355a4d56b96e2b543fa055b9c8db36b2f6a9a80f9dd6299`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-q8-shared-pair-oracle-20261210-r1/`.
 
+### Spark joined Q8 runtime and memory pressure
+
+`ce604b52d` selects the joined arithmetic in the C17 runtime under the
+qualification option. C1 original Q2 at chunk2048 borrows the ordered GDN
+cuBLAS workspace. A mandatory workspace can reclaim the 314,572,800-byte
+operand cache. Reconstruction into the not-yet-written shared-down loan
+feeds the same GEMM and therefore retains the joined prefix identity.
+Separate arithmetic retains its original identity.
+
+| Fixed2048 C1 AR TG32 case | Device cap, MiB | Joined enqueues | Resident weight bytes |
+| --- | ---: | --- | ---: |
+| Separate control | 55,114 | 0 | 53,363,106,304 |
+| Joined, after reclaim | 55,114 | 48 transient | 53,363,106,304 |
+| Joined, replacement runtime | 55,114 | 48 transient | 53,363,106,304 |
+| Joined, retained cache | 55,650 | 48 resident | 53,821,202,944 |
+
+All 128 output IDs match the retained reference and 72 prepared GDN calls
+remain in each trial. The masked build produces verified ON/OFF public
+bench, diagnostic and server binaries. The first independent build verifier
+expects the bench's synthetic flag in the server schema and exits 1. The
+adjusted verifier passes against the same released build. The boundary
+verifies all 15 stage hashes and 20 collected hashes. Both release checks
+have two empty GPU/owned-process scans. These runs qualify the memory
+boundary and do not supply paired throughput measurements.
+
+Build plan `82753e9b90d8ddc58678aff88f44bf10aff17d932653d8e1e61b22188fbbddc9`.
+Boundary plan `104668d7f70c99b8220128a056deaa7f86f6b9670f8251c1c6213e26739f5a59`.
+Boundary registry SHA256 `f6b92635e4521808b705df6058a04f8ec66ffdef2cc8e7fffbb17bc9fff98cab`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-q8-shared-pair-boundary-20261211-r1/`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
 gfx1150. Its model identity and evidence scope differ from the historical
-run. The latest read-only Point verification (`g01-point-readonly-connectivity-20261210-r8`)
+run. The latest read-only Point verification (`g01-point-readonly-connectivity-20261211-r1`)
 fails before authentication with `No route to host` (exit 255). The editing host's
 route resolves via wlan0 and the neighbor entry is FAILED. Retry when connectivity
 is restored and keep the matched gate open.
