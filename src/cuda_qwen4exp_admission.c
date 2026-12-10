@@ -232,7 +232,7 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
     if(s!=LIE_OK)return accounted?s:fail(e,LIE_RESOURCE_LIMIT,"Complete model memory estimate overflows");
     wz.resident_bytes=mandatory_weights+selected_gdn_charge;
     device_accounted+=selected_gdn_charge;
-    uint64_t selected_native_f32=0;
+    uint64_t selected_native_f32=0,native_f32_workspace_debit=0;
 #if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
     /* Select storage only after the existing prefill arena and all mandatory
      * consumers have been admitted. Leave the established plans intact if
@@ -253,6 +253,8 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
            lie_qwen4exp_memory_admission_check(&proposed,&proposed_combined,NULL)==LIE_OK&&
            (proposed.integrated?proposed_combined:proposed.device_bytes)<total_budget) {
             selected_native_f32=requested_device;
+            native_f32_workspace_debit=proposed.integrated?
+                proposed_combined-combined_accounted:requested_device;
             wz.resident_bytes+=requested_device;
             wz.metadata_bytes+=requested_host;
             device_accounted=proposed.device_bytes;
@@ -280,7 +282,8 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
         .ple_read_ahead=o.ple_read_ahead,.ple_workers=o.io_workers,
         .packed_gate_up_prefill=o.packed_gate_up_prefill,
         .packed_down_prefill=o.packed_down_prefill,
-        .packed_expert_decode=o.packed_expert_decode};
+        .packed_expert_decode=o.packed_expert_decode,
+        .native_f32_workspace_debit=native_f32_workspace_debit};
     const lie_cuda_qwen4exp_resources_options resources={
         .abi_version=LIE_CUDA_QWEN4EXP_RESOURCES_ABI,.struct_bytes=sizeof(resources),
         .memory_events=memory_events,.reader_budget_bytes=reader_budget,
@@ -305,7 +308,7 @@ lie_status lie_cuda_qwen4exp_resources_create_admitted(const lie_qwen4exp_gguf *
         lie_cuda_qwen4exp_resources_view view;
         s=lie_cuda_qwen4exp_resources_borrow(*out,&view,e);
         if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_native_f32_prepare(view.weights,
-            plan->native_f32_charge_bytes,e);
+            plan->native_f32_charge_bytes,plan->runtime.native_f32_workspace_debit,e);
     }
 #endif
     return s;

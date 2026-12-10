@@ -3914,6 +3914,19 @@ bootstrap, including M1 prefill; capture copies retain the selected descriptor.
 Workspace plan/bind include joint split capacity regardless of initial phase.
 Host evidence does not establish CUDA numerical, model-quality or speed parity.
 
+### Antirez Qwen Spark exact FP32 workspace admission (runtime ABI12)
+
+`lie_cuda_qwen4exp_runtime_options.native_f32_workspace_debit` records the
+workspace capacity temporarily charged to an optional, bit-exact FP32 cache.
+It includes the staging charge on a shared UMA budget. Zero is the original
+weight path. The weight owner validates the debit against the shared admission
+and lends the cache to a single runtime, which can still own multiple request
+slots. Before a mandatory workspace can consume that debit, the runtime checks
+the actual layout, closes its decode captures and retires the cache. Raw F32
+views remain resident. Later windows and replacement runtimes use the original
+views after reclaim. No reclaimed budget is published until the retirement
+succeeds. Rebuild callers using the previous runtime structure.
+
 ### Antirez Q2 request States (runtime ABI7)
 
 `lie_cuda_qwen4exp_runtime_options` adds `state_slots` (zero selects the

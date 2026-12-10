@@ -130,6 +130,8 @@ struct lie_cuda_qwen4exp_weights {
 #if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
     lie_native_f32_exact native_f32;
     uint8_t *native_f32_lookup;
+    const struct lie_cuda_qwen4exp_runtime *native_f32_runtime;
+    uint64_t native_f32_workspace_debit;
 #endif
     /* One raw allocation per eligible GDN qkv/z/b/a or QSA q/k/v/iq/ik group.
      * Original Q8/F32 encodings and spans[] remain
@@ -373,10 +375,11 @@ lie_status lie_cuda_qwen4exp_weights_native_f32_price(const lie_qwen4exp_gguf *m
 }
 
 lie_status lie_cuda_qwen4exp_weights_native_f32_prepare(lie_cuda_qwen4exp_weights *w,
-    uint64_t admitted_bytes,lie_error *e) {
+    uint64_t admitted_bytes,uint64_t workspace_debit,lie_error *e) {
     if(!w)return fail(e,LIE_INVALID,"Missing native FP32 exact weight owner");
     if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Native FP32 exact storage belongs to another creator");
-    if(!w->loaded||w->failed||w->native_f32_lookup||!admitted_bytes)
+    if(!w->loaded||w->failed||w->native_f32_lookup||w->native_f32_workspace_debit||
+       !admitted_bytes||workspace_debit<admitted_bytes)
         return fail(e,LIE_INVALID,"Invalid native FP32 exact preparation state");
     lie_status s=native_f32_collect(w->model,w->projection_bundles,w->projection_bundle_count,
         &w->native_f32,e);
@@ -395,6 +398,51 @@ lie_status lie_cuda_qwen4exp_weights_native_f32_prepare(lie_cuda_qwen4exp_weight
     if(s!=LIE_OK) { w->failed=1;return s; }
     w->resident_bytes+=admitted_bytes;
     w->loaded_bytes+=admitted_bytes;
+    w->native_f32_workspace_debit=workspace_debit;
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_weights_native_f32_claim(lie_cuda_qwen4exp_weights *w,
+    const struct lie_cuda_qwen4exp_runtime *runtime,uint64_t debit,uint32_t *resident,
+    lie_error *e) {
+    if(!w||!runtime||!resident)return fail(e,LIE_INVALID,"Missing native FP32 runtime loan input");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Native FP32 runtime loan belongs to another creator");
+    if(!w->loaded||w->failed||debit!=w->native_f32_workspace_debit||
+       (w->native_f32_lookup&&!w->native_f32.ready))
+        return fail(e,LIE_INVALID,"Native FP32 runtime debit differs from weight admission");
+    if(w->native_f32_lookup&&w->native_f32_runtime)
+        return fail(e,LIE_RESOURCE_LIMIT,"Native FP32 cache already has a runtime owner");
+    *resident=w->native_f32_lookup!=NULL;
+    if(*resident)w->native_f32_runtime=runtime;
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_weights_native_f32_reclaim(lie_cuda_qwen4exp_weights *w,
+    const struct lie_cuda_qwen4exp_runtime *runtime,lie_error *e) {
+    if(!w||!runtime)return fail(e,LIE_INVALID,"Missing native FP32 reclaim input");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Native FP32 cache belongs to another creator");
+    if(w->native_f32_runtime!=runtime||!w->native_f32_lookup||w->profile.capturing)
+        return fail(e,LIE_INVALID,"Native FP32 reclaim requires the sole runtime loan outside capture");
+    const uint64_t bytes=w->native_f32.bytes;
+    if(bytes>w->resident_bytes||bytes>w->loaded_bytes)
+        return fail(e,LIE_BACKEND_FAILED,"Native FP32 reclaim exceeds resident weight accounting");
+    lie_status s=lie_native_f32_exact_close(&w->native_f32,&native_f32_ops,w,e);
+    if(s!=LIE_OK)return s;
+    free(w->native_f32_lookup);
+    w->native_f32_lookup=NULL;
+    w->native_f32_runtime=NULL;
+    w->resident_bytes-=bytes;
+    w->loaded_bytes-=bytes;
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_weights_native_f32_release(lie_cuda_qwen4exp_weights *w,
+    const struct lie_cuda_qwen4exp_runtime *runtime,lie_error *e) {
+    if(!w||!runtime)return fail(e,LIE_INVALID,"Missing native FP32 runtime release input");
+    if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Native FP32 runtime loan belongs to another creator");
+    if(w->native_f32_runtime!=runtime)
+        return fail(e,LIE_INVALID,"Native FP32 runtime release has a different owner");
+    w->native_f32_runtime=NULL;
     return LIE_OK;
 }
 
@@ -2248,6 +2296,8 @@ lie_status lie_cuda_qwen4exp_weights_close(lie_cuda_qwen4exp_weights **out,lie_e
     if(!owner(w))return fail(e,LIE_WRONG_OWNER,"Qwen4Exp CUDA weights belong to another creator");
     /* Runtime/stream consumers must already be drained by the resource owner. */
 #if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    if(w->native_f32_runtime)
+        return fail(e,LIE_INVALID,"Qwen4Exp weights still have a native FP32 runtime loan");
     lie_status exact_retired=lie_native_f32_exact_close(&w->native_f32,&native_f32_ops,w,e);
     if(exact_retired!=LIE_OK)return exact_retired;
 #endif

@@ -45,7 +45,18 @@ lie_status lie_native_f32_exact_close(lie_native_f32_exact *,
 lie_status lie_cuda_qwen4exp_weights_native_f32_price(const lie_qwen4exp_gguf *,
     uint64_t *device_bytes,uint64_t *host_bytes,lie_error *);
 lie_status lie_cuda_qwen4exp_weights_native_f32_prepare(lie_cuda_qwen4exp_weights *,
-    uint64_t admitted_bytes,lie_error *);
+    uint64_t admitted_bytes,uint64_t workspace_debit,lie_error *);
+
+struct lie_cuda_qwen4exp_runtime;
+/* A resident optional cache has one runtime owner, including all of its
+ * cohort slots. After that owner drains its captures, reclaim returns the
+ * original weights to use for all later runtimes on this model. */
+lie_status lie_cuda_qwen4exp_weights_native_f32_claim(lie_cuda_qwen4exp_weights *,
+    const struct lie_cuda_qwen4exp_runtime *,uint64_t debit,uint32_t *resident,lie_error *);
+lie_status lie_cuda_qwen4exp_weights_native_f32_reclaim(lie_cuda_qwen4exp_weights *,
+    const struct lie_cuda_qwen4exp_runtime *,lie_error *);
+lie_status lie_cuda_qwen4exp_weights_native_f32_release(lie_cuda_qwen4exp_weights *,
+    const struct lie_cuda_qwen4exp_runtime *,lie_error *);
 
 /* O(1) creator-owned lookup into the fully prepared original-source table.
  * A zero span means the optional view is not eligible, never rounded data.

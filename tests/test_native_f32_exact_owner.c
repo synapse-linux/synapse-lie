@@ -10,7 +10,7 @@ static void *wrong_thread(void *opaque) {
     assert(lie_cuda_qwen4exp_weights_native_f32_exact(v,&out,NULL)==LIE_WRONG_OWNER);
     assert(out.data==saved.data&&out.bytes==saved.bytes);return NULL;
 }
-static void native_owner(unsigned inexact) {
+static void native_owner(unsigned inexact,unsigned reclaim) {
     catalogue();
     for(unsigned j=5u;j<=6u;++j) {
         tensors[j].type=LIE_GGUF_F32;tensors[j].data_bytes=UINT64_C(48)*2560u*4u;
@@ -32,19 +32,20 @@ static void native_owner(unsigned inexact) {
     assert(lie_cuda_qwen4exp_weights_native_f32_price(w->model,&device,&host,NULL)==LIE_OK);
     assert(device==UINT64_C(608)*2560u*2u&&host==10u+UINT64_C(512)*2560u*6u+
         3u*sizeof(lie_native_f32_exact));
+    const uint64_t debit=device+host;
     packed_allocation_bytes=device;
     w->resident_budget_bytes=w->resident_bytes+device-1u;
     native_probe=1u;native_inexact=inexact;
-    assert(lie_cuda_qwen4exp_weights_native_f32_prepare(w,device,NULL)==LIE_RESOURCE_LIMIT);
+    assert(lie_cuda_qwen4exp_weights_native_f32_prepare(w,device,debit,NULL)==LIE_RESOURCE_LIMIT);
     assert(!w->native_f32_lookup&&!w->native_f32.allocation.data);
     ++w->resident_budget_bytes;
     const unsigned drained=native_drains;
-    assert(lie_cuda_qwen4exp_weights_native_f32_prepare(w,device,NULL)==LIE_OK);
+    assert(lie_cuda_qwen4exp_weights_native_f32_prepare(w,device,debit,NULL)==LIE_OK);
     assert(native_drains-drained==2u-inexact);
     assert(w->loaded_bytes==w->resident_bytes&&w->resident_bytes==w->resident_budget_bytes);
     assert(w->native_f32.count==2u&&w->native_f32.entries[0].indices[0]==8u&&
         w->native_f32.entries[1].indices[0]==5u&&w->native_f32.entries[1].indices[1]==6u);
-    assert(lie_cuda_qwen4exp_weights_native_f32_prepare(w,device,NULL)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_weights_native_f32_prepare(w,device,debit,NULL)==LIE_INVALID);
     lie_cuda_qwen4exp_tensor_view router={0},joined={0},child={0};
     assert(lie_cuda_qwen4exp_weights_view(w,&layer.router,&router,NULL)==LIE_OK);
     assert(lie_cuda_qwen4exp_weights_view(w,&layer.recurrent[5],&child,NULL)==LIE_OK);
@@ -82,18 +83,47 @@ static void native_owner(unsigned inexact) {
         if(i==14u)w->spans[6u].data=(unsigned char *)w->spans[6u].data-16u;
         w->failed=0u;
     }
-    void *held=w->native_f32.allocation.data;fail_retire=1u;
-    assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_BACKEND_FAILED&&w&&
-        !w->native_f32.ready&&w->native_f32.allocation.data==held);
-    compact=(lie_cuda_span){(void *)(uintptr_t)16u,19u};
-    assert(lie_cuda_qwen4exp_weights_native_f32_exact(&joined,&compact,NULL)==LIE_BACKEND_FAILED);
-    assert(compact.data==(void *)(uintptr_t)16u&&compact.bytes==19u);
+    unsigned loan_token,other_token;
+    const struct lie_cuda_qwen4exp_runtime *loan=(void *)&loan_token;
+    const struct lie_cuda_qwen4exp_runtime *other=(void *)&other_token;
+    uint32_t resident=2u;
+    assert(lie_cuda_qwen4exp_weights_native_f32_claim(w,loan,debit-1u,&resident,NULL)==LIE_INVALID&&resident==2u);
+    assert(lie_cuda_qwen4exp_weights_native_f32_claim(w,loan,debit,&resident,NULL)==LIE_OK&&resident==1u);
+    assert(lie_cuda_qwen4exp_weights_native_f32_claim(w,other,debit,&resident,NULL)==LIE_RESOURCE_LIMIT);
+    assert(lie_cuda_qwen4exp_weights_native_f32_reclaim(w,other,NULL)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_weights_native_f32_release(w,other,NULL)==LIE_INVALID);
+    assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_INVALID&&w);
+    void *held=w->native_f32.allocation.data;
+    if(reclaim) {
+        w->profile.capturing=1u;
+        assert(lie_cuda_qwen4exp_weights_native_f32_reclaim(w,loan,NULL)==LIE_INVALID);
+        w->profile.capturing=0u;
+        fail_retire=1u;
+        assert(lie_cuda_qwen4exp_weights_native_f32_reclaim(w,loan,NULL)==LIE_BACKEND_FAILED);
+        assert(!w->native_f32.ready&&w->native_f32.allocation.data==held&&
+            w->native_f32_runtime==loan&&w->resident_bytes==w->resident_budget_bytes);
+        assert(lie_cuda_qwen4exp_weights_native_f32_reclaim(w,loan,NULL)==LIE_OK);
+        assert(!w->native_f32_runtime&&!w->native_f32_lookup&&!w->native_f32.allocation.data);
+        assert(w->resident_bytes==w->resident_budget_bytes-device&&w->loaded_bytes==w->resident_bytes);
+        assert(lie_cuda_qwen4exp_weights_native_f32_exact(&router,&compact,NULL)==LIE_OK&&!compact.data&&!compact.bytes);
+        assert(lie_cuda_qwen4exp_weights_native_f32_exact(&joined,&compact,NULL)==LIE_OK&&!compact.data&&!compact.bytes);
+        assert(lie_cuda_qwen4exp_weights_native_f32_claim(w,other,debit,&resident,NULL)==LIE_OK&&resident==0u);
+        assert(lie_cuda_qwen4exp_weights_native_f32_prepare(w,device,debit,NULL)==LIE_INVALID);
+    } else {
+        assert(lie_cuda_qwen4exp_weights_native_f32_release(w,loan,NULL)==LIE_OK);
+        fail_retire=1u;
+        assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_BACKEND_FAILED&&w&&
+            !w->native_f32.ready&&w->native_f32.allocation.data==held);
+        compact=(lie_cuda_span){(void *)(uintptr_t)16u,19u};
+        assert(lie_cuda_qwen4exp_weights_native_f32_exact(&joined,&compact,NULL)==LIE_BACKEND_FAILED);
+        assert(compact.data==(void *)(uintptr_t)16u&&compact.bytes==19u);
+    }
     assert(lie_cuda_qwen4exp_weights_close(&w,NULL)==LIE_OK&&!w&&!live);
     native_probe=0u;
 }
 int main(void) {
     assert(original_bundle_fixture_main()==0);
-    native_owner(0u);native_owner(1u);
-    puts("Native FP32 exact owner: indexed original/joined identity, fallback and retryable retirement PASS (HOST ONLY)");
+    native_owner(0u,1u);native_owner(1u,0u);
+    puts("Native FP32 exact owner: indexed loans, workspace reclaim, raw fallback and retryable retirement PASS (HOST ONLY)");
     return 0;
 }

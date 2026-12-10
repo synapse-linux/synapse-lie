@@ -9,6 +9,9 @@
 #include "lie/cuda_grammar_mask.h"
 #include "qwen4exp_descriptor_snapshot.h"
 #include "qwen4exp_workspace_bind_internal.h"
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+#include "cuda_native_f32_exact_internal.h"
+#endif
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdint.h>
@@ -115,6 +118,9 @@ struct lie_cuda_qwen4exp_runtime {
     uint32_t has_ple_ticket,preple_submitted,compute_done,committed,vocabulary,memory_pinned;
     uint32_t graph_cache_limit,graph_cache_slots,graph_disabled;
     uint32_t wants_logits,mode,closing,sampling_active,sampling_configured;
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    uint32_t native_f32_claimed;
+#endif
     uint64_t workspace_bytes,generation;
 };
 
@@ -273,6 +279,46 @@ static lie_status graph_cache_clear(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
     }
     r->active_graph=NULL;return LIE_OK;
 }
+static lie_status workspace_require_budget(lie_cuda_qwen4exp_runtime *r,
+    uint64_t bytes,lie_error *e) {
+    if(bytes<=r->options.workspace_device_budget_bytes)return LIE_OK;
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    const uint64_t debit=r->options.native_f32_workspace_debit;
+    if(r->native_f32_claimed&&bytes-r->options.workspace_device_budget_bytes<=debit) {
+        /* No decoder work for the new window has been submitted. Previously
+         * captured pointers must retire before the optional arena can leave. */
+        if(r->graph_context) {
+            lie_status s=graph_cache_clear(r,e);if(s!=LIE_OK)return s;
+        }
+        lie_status s=lie_cuda_qwen4exp_weights_native_f32_reclaim(r->weights,r,e);
+        if(s!=LIE_OK)return s;
+        r->native_f32_claimed=0u;
+        r->options.native_f32_workspace_debit=0u;
+        r->options.workspace_device_budget_bytes+=debit;
+        /* Retiring a block returns it to the pool. Release free segments too
+         * so the next, differently sized allocation gets physical headroom. */
+        return lie_cuda_memory_empty(r->memory,e);
+    }
+#endif
+    return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp workspace exceeds admitted device budget");
+}
+
+static lie_status workspace_ensure(lie_cuda_qwen4exp_runtime *r,
+    const lie_cuda_qwen4exp_workspace_layout *layout,lie_error *e) {
+    lie_status s=workspace_require_budget(r,layout->total_bytes,e);
+    if(s!=LIE_OK)return s;
+    if(r->workspace) {
+        s=lie_cuda_qwen4exp_workspace_require_layout(r->workspace,layout,e);
+        if(s!=LIE_BUFFER_SMALL)return s;
+        s=graph_cache_clear(r,e);if(s!=LIE_OK)return s;
+        s=lie_cuda_qwen4exp_workspace_close(&r->workspace,e);if(s!=LIE_OK)return s;
+        r->workspace_bytes=0;
+    }
+    s=lie_cuda_qwen4exp_workspace_create(r->memory,layout,&r->workspace,e);
+    if(s==LIE_OK)r->workspace_bytes=layout->total_bytes;
+    return s;
+}
+
 static lie_status graph_for_window(lie_cuda_qwen4exp_runtime *r,
     uint32_t rows,uint32_t parity,uint32_t cache_capacity,uint32_t end,
     qwen4exp_decode_graph **out,lie_error *e) {
@@ -518,23 +564,7 @@ static lie_status cohort_workspace_bind(lie_cuda_qwen4exp_runtime *r,
     lie_status s=lie_cuda_qwen4exp_workspace_decoder_plan(&r->compute.decoder,
         &layout,e);
     if(s!=LIE_OK)return s;
-    if(layout.total_bytes>r->options.workspace_device_budget_bytes)
-        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp joined workspace exceeds admitted device budget");
-    uint32_t have_workspace=0;
-    if(r->workspace) {
-        s=lie_cuda_qwen4exp_workspace_require_layout(r->workspace,&layout,e);
-        if(s==LIE_OK)have_workspace=1u;
-        else if(s==LIE_BUFFER_SMALL) {
-            s=graph_cache_clear(r,e);if(s!=LIE_OK)return s;
-            s=lie_cuda_qwen4exp_workspace_close(&r->workspace,e);
-            if(s!=LIE_OK)return s;
-        } else return s;
-    }
-    if(!have_workspace) {
-        s=lie_cuda_qwen4exp_workspace_create(r->memory,&layout,&r->workspace,e);
-        if(s!=LIE_OK)return s;
-        r->workspace_bytes=layout.total_bytes;
-    }
+    s=workspace_ensure(r,&layout,e);if(s!=LIE_OK)return s;
     return lie_qwen4exp_workspace_decoder_bind_staged(&r->compute.decoder,
         &r->compute.head.mixer,&r->cohort_ple.layer,r->workspace,&layout,r->binding_stage,
         LIE_QWEN4EXP_Q2_LAYERS,e);
@@ -594,6 +624,12 @@ lie_status lie_cuda_qwen4exp_runtime_create(
        o->abi_version!=LIE_CUDA_QWEN4EXP_RUNTIME_ABI||
        o->struct_bytes!=sizeof(*o)||!lie_io_is_owner(io))
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp runtime creation input or I/O owner");
+    if(o->native_f32_workspace_debit>UINT64_MAX-o->workspace_device_budget_bytes)
+        return fail(e,LIE_INVALID,"Qwen4Exp native FP32 workspace debit overflows");
+#if !LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    if(o->native_f32_workspace_debit)
+        return fail(e,LIE_INVALID,"Qwen4Exp native FP32 workspace debit is unavailable");
+#endif
     const lie_qwen4exp_config *config=lie_qwen4exp_gguf_config(model);
     uint64_t id_count=0,id_bytes=0,ple_host_bytes=0;
     lie_status s=storage_sizes(config,o,&id_count,&id_bytes,e);if(s!=LIE_OK)return s;
@@ -646,12 +682,11 @@ lie_status lie_cuda_qwen4exp_runtime_create(
         if(s!=LIE_OK)return s;
         s=lie_cuda_gdn_cycle_plan(&cohort_options,16u,48u,&cohort_sizes,e);
         if(s!=LIE_OK)return s;
-        if(cohort_sizes.device_bytes>=o->workspace_device_budget_bytes||
-           cohort_sizes.pinned_bytes>=o->host_scratch_budget_bytes)
-            return fail(e,LIE_RESOURCE_LIMIT,"Shared GDN cohort owner exceeds runtime device or pinned scratch budget");
+        if(cohort_sizes.pinned_bytes>=o->host_scratch_budget_bytes)
+            return fail(e,LIE_RESOURCE_LIMIT,"Shared GDN cohort owner exceeds runtime pinned scratch budget");
         const uint64_t device_reserved=cohort_sizes.device_bytes+qsa_device_bytes;
         if(device_reserved<cohort_sizes.device_bytes||
-           device_reserved>=o->workspace_device_budget_bytes)
+           device_reserved>=o->workspace_device_budget_bytes+o->native_f32_workspace_debit)
             return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp GDN and QSA cohort owners exceed device workspace budget");
     }
     if(!mul_u64(id_count,config->ple_dimension,&ple_host_bytes)||
@@ -759,11 +794,7 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     if(!r)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp runtime metadata");
     r->owner=pthread_self();r->device=-1;r->model=model;r->weights=weights;
     r->table=table;r->io=io;r->memory=memory;r->options=*o;
-    if(state_slots>1u) {
-        const uint64_t device_reserved=cohort_sizes.device_bytes+qsa_device_bytes;
-        r->options.workspace_device_budget_bytes-=device_reserved;
-        r->options.host_scratch_budget_bytes-=cohort_host_bytes;
-    }
+    if(state_slots>1u)r->options.host_scratch_budget_bytes-=cohort_host_bytes;
     r->state_slots=state_slots;
     r->vocabulary=config->vocabulary;r->row_id_capacity=(size_t)id_count;
     r->ple_scratch_bytes=o->ple_read_ahead?
@@ -781,6 +812,21 @@ lie_status lie_cuda_qwen4exp_runtime_create(
         return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp graph keys or request State table");
     }
     *out=r;
+
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    s=lie_cuda_qwen4exp_weights_native_f32_claim(weights,r,o->native_f32_workspace_debit,
+        &r->native_f32_claimed,e);
+    if(s!=LIE_OK)return s;
+    if(!r->native_f32_claimed) {
+        r->options.workspace_device_budget_bytes+=r->options.native_f32_workspace_debit;
+        r->options.native_f32_workspace_debit=0u;
+    }
+#endif
+    if(state_slots>1u) {
+        const uint64_t device_reserved=cohort_sizes.device_bytes+qsa_device_bytes;
+        s=workspace_require_budget(r,device_reserved+1u,e);if(s!=LIE_OK)return s;
+        r->options.workspace_device_budget_bytes-=device_reserved;
+    }
 
     /* Build the pair before pinning the runtime queue. The weight owner
      * retains it across trials and retires it after every runtime closes. */
@@ -998,24 +1044,7 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,uint32_t slot,
     lie_cuda_qwen4exp_workspace_layout layout;
     s=lie_cuda_qwen4exp_workspace_decoder_plan(&r->compute.decoder,&layout,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
-    if(layout.total_bytes>r->options.workspace_device_budget_bytes)
-        return cancel_and_seal(r,LIE_RESOURCE_LIMIT,e);
-    uint32_t have_workspace=0;
-    if(r->workspace) {
-        s=lie_cuda_qwen4exp_workspace_require_layout(r->workspace,&layout,e);
-        if(s==LIE_OK)have_workspace=1;
-        else if(s==LIE_BUFFER_SMALL) {
-            s=graph_cache_clear(r,e);
-            if(s!=LIE_OK)return cancel_and_seal(r,s,e);
-            s=lie_cuda_qwen4exp_workspace_close(&r->workspace,e);
-            if(s!=LIE_OK)return cancel_and_seal(r,s,e);
-        } else return cancel_and_seal(r,s,e);
-    }
-    if(!have_workspace) {
-        s=lie_cuda_qwen4exp_workspace_create(r->memory,&layout,
-            &r->workspace,e);if(s!=LIE_OK)return cancel_and_seal(r,s,e);
-        r->workspace_bytes=layout.total_bytes;
-    }
+    s=workspace_ensure(r,&layout,e);if(s!=LIE_OK)return cancel_and_seal(r,s,e);
     s=lie_qwen4exp_workspace_decoder_bind_staged(&r->compute.decoder,
         &r->compute.head.mixer,&r->ple,r->workspace,&layout,r->binding_stage,
         LIE_QWEN4EXP_Q2_LAYERS,e);
@@ -2086,6 +2115,12 @@ lie_status lie_cuda_qwen4exp_runtime_close(
     }
     if(r->storage) {s=lie_cuda_qwen4exp_graph_storage_close(&r->storage,e);if(s!=LIE_OK)return s;}
     if(r->memory_pinned) {s=lie_cuda_memory_unpin(r->memory,e);if(s!=LIE_OK)return s;r->memory_pinned=0;}
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+    if(r->native_f32_claimed) {
+        s=lie_cuda_qwen4exp_weights_native_f32_release(r->weights,r,e);if(s!=LIE_OK)return s;
+        r->native_f32_claimed=0u;
+    }
+#endif
     free(r->row_ids);r->row_ids=NULL;
     free(r->cohort_row_scratch);r->cohort_row_scratch=NULL;
     free(r->ple_scratch);r->ple_scratch=NULL;

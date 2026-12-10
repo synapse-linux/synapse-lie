@@ -3745,6 +3745,7 @@ if(LIE_CUDA_KERNELS)
     lie_cuda_qwen4exp_runtime lie_cuda_memory_live lie_qwen4exp_memory_admission)
   if(LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC)
     target_compile_definitions(lie_cuda_qwen4exp_admission PRIVATE LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC=1)
+    target_compile_definitions(lie_cuda_qwen4exp_runtime PRIVATE LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC=1)
   endif()
   if(LIE_SPARK_IQ2_FIXED2048_PREFILL)
     target_compile_definitions(lie_cuda_qwen4exp_admission PRIVATE

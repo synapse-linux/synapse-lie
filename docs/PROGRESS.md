@@ -1,3 +1,21 @@
+## December 10 — Give mandatory Spark workspace priority over the exact FP32 cache
+
+The earlier 55,114 MiB run admitted the exact FP32 sidecar while leaving too
+little space for the actual prefill arena. The runtime now uses one workspace
+check for serial and joined decode. If the required layout only fits with the
+cache's admission debit returned, the sole runtime borrower clears CUDA decode
+captures and retires the optional arena before allocating workspace. The pool
+releases free segments and subsequent forward calls read original FP32 values.
+A replacement runtime uses the recovered budget and never re-creates the cache.
+The prefill arithmetic, kernel eligibility and underlying model weights stay
+the same. The change is under the existing exact-storage qualification switch.
+The runtime option structure is ABI12.
+
+The focused host fixtures verify the owner, mismatched and concurrent loans,
+faulted retirement and retry, accounting, and raw joined/router lookup after
+reclaim. The GPU mask build and real-model boundary replay are separate gates.
+Host evidence `evidence/g01-spark-native-f32-reclaim-host-20261210-r1/`.
+
 ## December 10 — Repeat the native Spark fixed-2K comparison
 
 The retained `7382bac21` and integrated `41bb5d70b` binaries run the same
