@@ -305,8 +305,8 @@ Concurrent system reclaim is higher in all four long-allocation commands.
 There are no direct scan pages in this scope. The measurements do not
 distinguish reserve pressure from model placement, RoPE or unrelated
 memory consumers. Neither tuning nor resetting host cache formed part
-of the comparison. A matched C1 alpha versus promoted-source walk
-through 32K with the canonical physical input is a separate check.
+of the comparison. The matched C1 alpha versus promoted-source check below uses the canonical
+physical input through 32K.
 
 Plan `b8e59e7d66ba34c956cb13d35f51f8020e82270a1ead1beae4e43493a6680347`,
 review `ad3c8c8adaff8686e98be871a281a77b3080d8ba7067f12e7dbbb82212d5c565`,
@@ -314,6 +314,38 @@ review `ad3c8c8adaff8686e98be871a281a77b3080d8ba7067f12e7dbbb82212d5c565`,
 `6cc6aed4a56382c7f866427fa4177a595a9c3991707c51cd0648b5383be94ceb`,
 release `46c115b98c62d8c8040297b7dd58c846f1d1313ddaad73ba1a07033f60058eaf`.
 See `worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-allocation-warm-20261210-r2/`.
+
+### Q4 AR published binary replay through 32K
+
+Two ABBA arms per build compare the archived December alpha executable and
+`868fa36c6` on the first 32,768 published physical IDs. Both use C1,
+PP2048/TG128, capacity 262,273, YaRN2 and forced snapshot restoration between
+frontiers. Every restore advances without token replay. All 128 generated IDs
+agree in both pairs at every frontier. The table shows harmonic rates and
+within-pair PP changes at selected frontiers. The receipt includes all 16.
+
+| Physical frontier | Alpha PP | Current PP | Paired PP change A / B |
+| --- | ---: | ---: | ---: |
+| 2,048 | 1582.70 | 1495.21 | −5.80% / −5.25% |
+| 4,096 | 691.01 | 748.92 | +48.14% / −34.81% |
+| 8,192 | 785.27 | 744.80 | +24.96% / −37.07% |
+| 16,384 | 681.51 | 880.18 | +23.46% / +37.75% |
+| 24,576 | 685.83 | 892.45 | +19.32% / +47.63% |
+| 32,768 | 714.54 | 874.59 | +10.21% / +41.05% |
+
+The archived executable's 2K replay differs from the original release
+report's 881.06 PP. Within this window the new build loses at the first
+frontier, has inconsistent paired results at intermediate depths and wins
+both pairings from 16K to 32K. All phase exit codes are zero. System kswapd
+scans more pages during the current build's walks (4.018–4.209 million)
+than during the alpha walks (3.443–3.447 million). The aggregate page
+counts leave attribution unresolved. The 256K range remains open.
+
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-ar-allocation32k-20261210-r1/`.
+Plan `8b46a889dea97cabcf33ee12424aafd866e243bd6ad5778b308117428abaa2bf`,
+review `b07622a9ad9423defe079e0bf0eda31b7b25e7335f67ff82a54230ea92ec3129`,
+43-artifact strong closure `09f7403b86450cd8e643cb664747507d0d82c05f1e2899e0ec39d31bb90b0f1a`,
+release `36f306fa7da293ec3d914f186d9a5f9ee9a31f289657c2bbe92d383e204c289b`.
 
 ## Spark and Point
 
@@ -634,6 +666,27 @@ not identify a particular kernel or establish any score margin. Prefill
 diagnostic plan `288a30fddd5897a6c862445ffbccd06234c2c644df08469e97564ac01f1fb558`.
 State diagnostic plan
 `076835a578954a882b97317ca48128ceeef8f697ccb8a2b1c78bf57e864b649f`.
+
+A subsequent diagnostic relinks the exact archived engine objects with a
+client that explicitly continues after the first EOS. All three builds share
+2,048 physical prompt tokens and the same ten AR-generated IDs before the
+first divergent output. The ordered logits at physical frontier 2,058 are:
+
+| Build | ID 2574 | ID 3766 | Top-1 gap | Selected ID |
+| --- | ---: | ---: | ---: | ---: |
+| Historical native | 22.875 | 22.875 | 0.000 | 2574 |
+| Current original-weight shared core | 22.625 | 23.625 | 1.000 | 3766 |
+| Broad original-format cuBLAS diagnostic | 22.750 | 23.875 | 1.125 | 3766 |
+
+The native output uses the lower ID at an exact tie. The shared-core margin
+changes on an identical AR history. The broad dense selector barely moves
+that margin and remains off after its prefill loss. Per-layer attribution and
+quality qualification remain pending. The diagnostic relink has no throughput
+meaning. All three GPU commands and the external checks pass. The first
+collector incorrectly decodes the binary input as UTF-8. `verify-r2.py`
+excludes it from text output and still verifies its raw SHA256 against the
+strong collection. See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-token11-exact-logits-20261210-r1/`,
+plan `1f610bfa72d141f269157bb28b7bd51054980ce125dadf6d128ea476dd7fd8e3`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later

@@ -13,6 +13,11 @@ MTP path to 1592.17/1668.30 PP for Q2/Q4. Separate traces confirm the
 execution family and all generated IDs match. AR data remains variable.
 [Matched timings and receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#december-10-verification-of-the-committed-short-mtp-guard).
 
+In the repeated Q4 AR published-binary replay through 32K the candidate
+loses 5.25–5.80% PP at 2K and wins both pairings from 16K to 32K. Every
+output matches and intermediate samples show wider dispersion.
+[16-frontier comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-ar-published-binary-replay-through-32k).
+
 The separate C17 scheduler branch passes sanitized host checks for FIFO,
 mixed arrivals, cancellation, rejected restore and async decode retirement.
 Live original Q2/Q4 AR/MTP traces verify no new decode during a four-chunk
@@ -41,8 +46,10 @@ control, with identical output IDs in that scope. The native reference
 remains faster. The original Q2_K down intake subsequently raises matched
 PP from 1798.45 to 1923.87 with exact output together with a separate kernel
 trace. The broad original-format cuBLAS experiment takes 1009.83 PP and
-changes output. Its selector stays off. Halo performance recovery, Spark
-SP gates and Point qualification are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
+changes output. Its selector stays off. In a separate exact-history AR
+probe the historical native top two tokens tie at 22.875 while the current
+build separates them by 1.000 logit. Layer attribution, Halo performance
+recovery, Spark SP gates and Point qualification are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
 
 ## December 10 — ECO roadmap intake
 
