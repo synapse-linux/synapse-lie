@@ -330,6 +330,21 @@
       "aggregation": "median of paired rates"
     },
     {
+      "case": "Spark Antirez Q2 AR · exact F32 decode with workspace reclaim",
+      "tg_tokens": 32,
+      "control": [
+        2353.46,
+        28.39
+      ],
+      "candidate": [
+        2369.44,
+        29.041
+      ],
+      "candidate_commit": "d87b05bce9f1cd93042cc4ae5d168cb8473bede1",
+      "plan": "7752f5c9930e207bc924b9d9b82d668c01bb2f2f8eda105bf8835b4d5df05b03",
+      "aggregation": "median of paired rates"
+    },
+    {
       "case": "Spark Antirez Q2 AR · retained native versus integrated",
       "tg_tokens": 32,
       "control": [

@@ -72,6 +72,7 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · guarded Q8 QSA output candidate | 32 | 2,297.72 / 28.739 | 2,304.43 / 28.521 |
 | Spark Antirez Q2 AR · original F16 HC injection | 32 | 2,334.54 / 28.476 | 2,352.78 / 28.457 |
 | Spark Antirez Q2 AR · parallel HC write and normalization | 32 | 2,356.55 / 28.470 | 2,375.68 / 28.495 |
+| Spark Antirez Q2 AR · exact F32 decode with workspace reclaim | 32 | 2,353.46 / 28.390 | 2,369.44 / 29.041 |
 | Spark Antirez Q2 AR · retained native versus integrated | 32 | 2,398.05 / 29.144 | 2,372.27 / 28.482 |
 
 The PLE correction restores all 32 historical native output IDs for this

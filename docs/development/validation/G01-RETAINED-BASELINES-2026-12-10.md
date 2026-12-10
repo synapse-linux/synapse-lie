@@ -2139,6 +2139,59 @@ The timing and quality runs use `41bb5d70b` with that option enabled explicitly.
 Quality plan `3cc3d86fa07b7eb6f69e73564d2c2f0f8c8aae7ec1c56dd5ef9f4225515d1d6b`.
 Evidence `worktrees/g01-spark-serving/evidence/g01-spark-hc-parallel-natural-quality-20261210-r1/`.
 
+### Spark exact F32 workspace reclaim
+
+`d87b05bce` gives the actual runtime workspace priority over the optional
+exact FP32 storage. One runtime owns the compact cache loan across its
+request slots. It invalidates its captured pointers and retires the cache
+before it spends the released admission charge. Subsequent requests and
+replacement runtimes use the original FP32 views after retirement.
+
+| Original Q2 PP2048, chunk2048, C1 AR TG32 | Device cap (MiB) | Cache charged at admission (bytes) | Cache still resident after the forward (bytes) | Router and joined-rate enqueues |
+| --- | ---: | ---: | ---: | --- |
+| Raw reference | 55114 | 0 | 0 | 336 raw |
+| First runtime with reclaim | 55114 | 143523840 | 0 | 336 raw |
+| Replacement runtime on the same weights | 55114 | 143523840 | 0 | 336 raw |
+| Compact headroom control | 55202 | 143523840 | 143523840 | 336 compact |
+
+All four 32-ID streams match the original reference. Each retains 72 prepared
+GDN prefill enqueues. The combined binary uses the same HC prefill selections
+as the prior C1 benchmark. The boundary test covers C1 at the retained two
+caps. Its four trials address fit and dispatch. The timed comparison uses
+separate requests with matched conditions and a single cache-option change.
+
+Build plan `8861a1930c63e10f888f5f6492b49016d04b1a8736c9332a70dab9a344ee1870`.
+Diagnostic SHA256 `918621714c71732ce47e6c747f18c912bdd74edb284e2cfe831299fd24d7a2af`.
+Boundary plan `49700188db086edb6631dd8e952aefbf7b92f6f42e7afe10d7329bda7dbe78b8`.
+Independent release and local review verify all 21 collected hashes.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-native-f32-reclaim-boundary-20261210-r1/`.
+
+After the boundary gate, fixed2048 ABBA compares same-source builds with
+both previously qualified HC prefill paths. The original-Q2 AR C1 input
+uses identical 2,048 physical IDs, chunk2048, 4,096 capacity, TG32 and
+disabled cache. The exact FP32 storage option is the sole arm switch.
+
+| Rate (tok/s) | OFF median [min, max] | ON median [min, max] | Median change |
+| --- | ---: | ---: | ---: |
+| PP | 2353.46 [2332.98, 2373.94] | 2369.44 [2346.74, 2392.15] | +0.68% |
+| TG | 28.390 [28.381, 28.400] | 29.041 [29.027, 29.055] | +2.29% |
+
+TG improves by +2.21% and +2.38% within the two pairs. All 128 fixed-length
+IDs match. The ON executable also matches 1,513 IDs and four finish reasons
+in the retained natural-stop quality cases. Two cases still hit the cap and
+the same memo rewrite remains incomplete. The frozen performance guards,
+quality checks, 47 collected hashes and independent release pass. These
+rates compare the same source with the option off and on. A repeat against
+the retained native binary is needed to quantify the remaining gap.
+
+Timed ON SHA256 `d0205a8672801367fdcf6e065d2ad9174b5ede09ca82050eb59c649b84e84466`.
+Timed OFF SHA256 `80bf02a2592054e9cf06e79545e9512b571724edfacc03ba0318e15ba8971da8`.
+Plan `7752f5c9930e207bc924b9d9b82d668c01bb2f2f8eda105bf8835b4d5df05b03`.
+Release registry SHA256 `dbed5a27fb5be233309fd34e9b070aa94cee56267614ca2878b9f9c62c18c38f`.
+Evidence `worktrees/g01-spark-serving/evidence/g01-spark-native-f32-reclaim-qualified-20261210-r1/`.
+The release setting includes a Q2/C1 admission guard. The masked build and
+replay of that commit, plus the wider SP qualification, remain separate gates.
+
 ### Spark retained native versus integrated at fixed 2K
 
 Eight unprofiled arms on one Spark compare the retained `7382bac21`
@@ -2175,7 +2228,7 @@ Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
 gfx1150. Its model identity and evidence scope differ from the historical
-run. The latest read-only Point verification (`g01-point-readonly-connectivity-20261210-r7`)
+run. The latest read-only Point verification (`g01-point-readonly-connectivity-20261210-r8`)
 fails before authentication with `No route to host` (exit 255). The editing host's
 route resolves via wlan0 and the neighbor entry is FAILED. Retry when connectivity
 is restored and keep the matched gate open.
