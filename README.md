@@ -33,6 +33,11 @@ measured allocation and fallback at 8K. Use
 `LIE_DIAG_QWEN_MTP_C1_F32_PREFILL=1` for the cache-off diagnostic override.
 [256K measurements](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md).
 
+The [release benchmark and separate matched 2K replay](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md#separate-matched-2k-replay)
+show different allocated contexts and RoPE modes. The paired short replay
+confirms slower MTP prefill in the published alpha on both original models.
+Its AR samples vary by run order.
+
 For AR C1 on the original Antirez Q2 and Q4 models, this provider
 also selects lossless packed HC-down and HC-up readers when their mirrors
 fit the shared GPU memory budget. The eligible one-row HC-down projection
