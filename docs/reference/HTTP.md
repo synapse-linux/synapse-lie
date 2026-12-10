@@ -85,6 +85,14 @@ The native core bench reporter compares the complete admitted plan when both
 runs provide it and rejects a comparison if only one does. Pairs of older
 receipts without this field retain their historical comparison behavior.
 
+`scheduler.policy` records the effective server scheduling policy. The default
+`cold-exclusive` keeps decode paused and admits one cold prompt at a time
+through its last prefill chunk. Validated live/RAM/SSD reuse, including a
+partial hit, does not acquire cold ownership. Misses and replays from zero
+are cold. Any existing cold owner still pauses decode. At release, ready
+sequences receive a decode-batch opportunity within existing credit and
+capacity limits. Previously buffered SSE remains deliverable throughout.
+
 `scheduler.executor` has scope `owner_dispatch_intervals`: `phase` is `none`,
 `prefill` or `decode`, with cumulative `prefill_started/returned` and
 `decode_started/returned` counters. Each pair differs by zero or one; only one

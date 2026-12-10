@@ -138,6 +138,12 @@ static void complete_prefill_call(lie_core *w, lie_job *j, size_t index,
     if (rc!=LIE_OK) {
       if (rc!=LIE_CANCELLED) lie_worker_poison(w,error);
       lie_core_finish_job(w,index,rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_BACKEND,error->message);
+      return;
+    }
+    if (w->cold_prefill_owner == j && j->fed == j->tokens) {
+      pthread_mutex_lock(&w->gate);
+      lie_core_schedule_release_cold_locked(w, j, LIE_OK);
+      pthread_mutex_unlock(&w->gate);
     }
     return;
   }
@@ -174,7 +180,13 @@ static void complete_prefill_call(lie_core *w, lie_job *j, size_t index,
                           rc == LIE_CANCELLED ? LIE_FINISH_CANCEL
                                               : LIE_FINISH_BACKEND,
                           error->message);
+      return;
     }
+  }
+  if (w->cold_prefill_owner == j && j->fed == j->tokens) {
+    pthread_mutex_lock(&w->gate);
+    lie_core_schedule_release_cold_locked(w, j, LIE_OK);
+    pthread_mutex_unlock(&w->gate);
   }
 }
 

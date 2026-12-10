@@ -1674,12 +1674,13 @@ core/job-info layouts unchanged. Initialize `lie_schedule_info` and
 changing the output. Calls borrow the core, whose lifetime must cover the call.
 The existing core gate serializes configuration, snapshots and trace reads.
 
-`lie_core_set_schedule_mode` selects `LIE_SCHEDULE_FAIR` (default) or the
-historical `LIE_SCHEDULE_SWEEP`. A change applies at the next owner turn and
-does not preempt an in-flight operation. LOADING/READY accept changes; stopping
-and failed instances refuse. Revision starts at one, increments for changes,
-and is stable for idempotent setters; exhaustion refuses. No new thread,
-allocation, numerical call or peer-collection delay enters the setter.
+`lie_core_set_schedule_mode` selects `LIE_SCHEDULE_FAIR` (core default),
+historical `LIE_SCHEDULE_SWEEP`, or `LIE_SCHEDULE_COLD_EXCLUSIVE` (server
+default). A change applies at the next owner turn. Switching into or out of
+exclusive mode requires an idle core, including no queued or preparing jobs.
+LOADING/READY accept eligible changes. Stopping and failed instances refuse.
+The revision starts at one, increments for changes and is stable for
+idempotent setters. The setter does not issue numerical calls.
 
 FAIR checks decode, admits the oldest queued request when capacity permits,
 and rotates active preparation/prefill jobs. It permits one progressing owner
@@ -1691,6 +1692,17 @@ bounds prefill to one chunk per turn, not the cost of every owner operation.
 SWEEP retains the previous live-slot scan followed by decode. Both use the
 existing ready-row AR/MTP dispatcher and completed-return executor ABI.
 
+With COLD_EXCLUSIVE the owner waits for any accepted decode ticket to retire,
+then admits the oldest eligible cold prompt. The ownership interval spans
+all chunks, including readiness gaps. Another cold prompt cannot prefill
+and decode stays paused until the owner completes or safely retires.
+The owner gives ready decode rows one batch opportunity before the next
+cold prompt. The existing credit and provider limits still permit up to
+eight rows. A validated full KV hit does not prefill. A validated partial
+hit may compute its uncached suffix without acquiring cold ownership.
+Only previously validated reused state may advance that work during an
+existing cold interval, subject to provider and resource rules.
+
 `lie_core_trace_enable` enables the preallocated 128-record ring, disabled by
 default. Enabling/disabling neither clears pending records nor changes model
 state. `lie_core_trace_next` returns one for a copied record, zero for empty,
@@ -1701,6 +1713,12 @@ On numerical failure, reported frontiers remain last confirmed; zero confirmed
 tokens does not prove that no device work occurred. Failed reporting preparation
 before decode creates no numerical-call record. Saturating counters and explicit
 overflow prevent a partial trace from masquerading as complete evidence.
+Exclusive mode records `LIE_TRACE_COLD_PREFILL_ACQUIRED` once immediately
+before the first preparation/dispatch and `LIE_TRACE_COLD_PREFILL_RELEASED`
+after completion or safe retirement. The release status records completion,
+cancellation or failure. `LIE_TRACE_PREFILL_REUSED` records the verified
+number of reused tokens and their frontier, including full hits. All three
+records carry the same stable job ID as the existing dispatch records.
 
 This is a shared C17 policy/observation interface. It does not add asynchronous
 GPU submission, owned model execution or an HTTP management endpoint.

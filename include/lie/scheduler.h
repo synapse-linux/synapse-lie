@@ -10,14 +10,19 @@
 
 /* FAIR reconsiders decode after each owner action and rotates preparation/
  * prefill jobs. SWEEP preserves the previous prefill-all-then-decode control.
- * Neither policy preempts a running GPU operation or waits to collect peers. */
-typedef enum { LIE_SCHEDULE_FAIR, LIE_SCHEDULE_SWEEP } lie_schedule_mode;
+ * COLD_EXCLUSIVE pauses decode across all chunks of one cold prompt.
+ * The owner never preempts a running operation to switch phases. */
+typedef enum {
+    LIE_SCHEDULE_FAIR, LIE_SCHEDULE_SWEEP, LIE_SCHEDULE_COLD_EXCLUSIVE
+} lie_schedule_mode;
 typedef enum {
     LIE_TRACE_ADMITTED, LIE_TRACE_PREFILL_BEGIN, LIE_TRACE_PREFILL_END,
     LIE_TRACE_DECODE_BEGIN, LIE_TRACE_DECODE_END,
     LIE_TRACE_OUTPUT_BLOCKED, LIE_TRACE_OUTPUT_RESUMED,
     LIE_TRACE_CAPTURE_BEGIN, LIE_TRACE_CAPTURE_END,
-    LIE_TRACE_RESTORE_BEGIN, LIE_TRACE_RESTORE_END, LIE_TRACE_RETIRED
+    LIE_TRACE_RESTORE_BEGIN, LIE_TRACE_RESTORE_END, LIE_TRACE_RETIRED,
+    LIE_TRACE_COLD_PREFILL_ACQUIRED, LIE_TRACE_COLD_PREFILL_RELEASED,
+    LIE_TRACE_PREFILL_REUSED
 } lie_trace_kind;
 typedef struct {
     uint32_t abi_version, struct_bytes;
