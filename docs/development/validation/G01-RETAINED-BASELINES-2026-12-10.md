@@ -260,15 +260,60 @@ not establish which pages came from LIE. An allocation and in-process
 repeat diagnostic follows separately.
 
 `868fa36c6` selects dense finalization automatically only for the measured
-short MTP guard and retains the AR default. That selector needs a masked
-rebuild and original-model default-route check. The published long-allocation
-regression and remaining native short recovery gap stay open.
+short MTP guard and preserves the AR default. The independently rebuilt
+binary (SHA256 `2d2a8497f37fe48efef2fe4b9bfa60bad278ba4f19c032666d3d17805b4921af`)
+passes the 21-command check. Q2 MTP 1518.05 → 1586.27 PP and Q4 MTP
+1598.77 → 1665.60 PP, equivalent to +4.44%/+4.55% and +4.27%/+4.09%
+in their two pairs. All generated IDs and MTP counts match. The TG1
+traces confirm the default path triggers the dense finalized kernel.
+The AR control pairs are within 0.94% in both directions. The original
+long-allocation regression and remaining short historical gap stay open.
+
+Default-route plan
+`1b2941e3a712e8eb87a3e0ae01aadd74ea376efc87a098769b24ab0e543280a3`,
+review `d6add547ac47ef5c090d930b8eb519fecf314b09b34fead23119bf643ce8de15`,
+strong `0c99b710a08a2a1052cdd2739b4b5d52752b30882d24f188a735b981e0a3f694`,
+release `2ab1e9ab7b7493a452540fd19791302d2c7eb55f88b99342ae0fe1313d419543`.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-default-model2k-20261210-r1/`.
 
 Plan `e092968d062ddeeffb9e8706fb35ebcf300de7c3b9ff59bd3c8938150b941fae`,
 review `062730bbafcdbf44b116e25702237de1151ad06a439ca03aa6419e56ae2b8f49`,
 strong `3f89c0bc99a1eae4861e195bc5f5784985f73755b056b61d3b39a76180810e28`,
 release `c21a2455324e4e2b6eada9e09d237c9f5c34e151cf2af283d043875500f24f2e`.
 See `worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-finalized-model2k-20261210-r1/`.
+
+### Q4 first-pass and allocation diagnostic
+
+The same original Q4 binary at `6a144ea6b` runs the public core suite with
+three independent first-frontier requests in each process. The physical
+prompt, TG128 and cache policy match within every run. Compare native
+capacity 4,096 with capacity 262,273 and YaRN2. These two settings change
+together. The core suite permits repetition. The initial attempt returns
+CLI usage exit 2 because the cumulative walk admits one repetition.
+
+| Workload | First PP A / B | Subsequent PP range | Window reclaim pages (kswapd) A / B |
+| --- | ---: | ---: | ---: |
+| Q4 AR 4,096 native | 1471.0 / 1440.3 | 1591.5–1605.2 | 88,841 / 0 |
+| Q4 AR 262,273 YaRN2 | 1137.0 / 577.7 | 979.9–1580.6 | 599,785 / 820,794 |
+| Q4 MTP 4,096 native | 1601.9 / 1360.5 | 1600.9–1601.4 | 0 / 0 |
+| Q4 MTP 262,273 YaRN2 | 1393.3 / 1343.4 | 1505.9–1589.9 | 664,921 / 464,657 |
+
+All three generated sequences per run match. The large-allocation Q4 AR
+loss reproduces with unchanged source in the first sample, and its later
+samples can approach short-allocation rates or fluctuate substantially.
+Concurrent system reclaim is higher in all four long-allocation commands.
+There are no direct scan pages in this scope. The measurements do not
+distinguish reserve pressure from model placement, RoPE or unrelated
+memory consumers. Neither tuning nor resetting host cache formed part
+of the comparison. A matched C1 alpha versus promoted-source walk
+through 32K with the canonical physical input is a separate check.
+
+Plan `b8e59e7d66ba34c956cb13d35f51f8020e82270a1ead1beae4e43493a6680347`,
+review `ad3c8c8adaff8686e98be871a281a77b3080d8ba7067f12e7dbbb82212d5c565`,
+61-artifact strong closure
+`6cc6aed4a56382c7f866427fa4177a595a9c3991707c51cd0648b5383be94ceb`,
+release `46c115b98c62d8c8040297b7dd58c846f1d1313ddaad73ba1a07033f60058eaf`.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-allocation-warm-20261210-r2/`.
 
 ## Spark and Point
 
@@ -551,11 +596,50 @@ Plan `b99203dd49a9fe75dc72b711a6892fe3657e1ab3ba92ba6baeac8ceba18259f6`.
 The verified build, fixture, model and independent original-lock receipts
 are under `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-original-dense-*-20261210-*/`.
 
+#### Fixed2048 original Q8 warp geometry
+
+`ebf7222e9` recovers the small original Q8 fixed2048 warp geometry from
+the measured October 26 LIE path. The guarded GPU fixture compares every
+output byte with the current stock on five shapes and checks untouched
+output and tails. A matched original Q2 replay moves median PP from
+1924.19 to 1952.71, with gains of 1.17% and 1.79% and exact all 32 IDs.
+The median TG is 28.941 → 28.817. The two positive samples fall below
+the frozen 2% materiality threshold for this pair. Keep the candidate
+available opt-in and retain the modest measured result with its limit.
+The gap to the same-protocol native reference remains about 18.7%.
+
+Plan `cb37ad47daf633360aa17fce3bfe337ea51a7ec61e764106bbf5d4c4fe7af801`,
+review `31e7d09b57bf49d3a399836e6d4c9b4382374bcd75d15a7886c8c18465efbdd6`,
+external receipt `722839df4aa87991d211cab050972c1257cb72d3b4a7b4d2d69dabb7dd1e6e8a`.
+The first SSH submission timed out before stage. A read-only check
+confirmed the same registry and absent stage, then the frozen replay
+ran and released the original lock. See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-q8-warp-model2k-20261210-r1/`.
+
+#### Native output divergence diagnostics
+
+The direct state bench captured no logits on any of the historical,
+original-weight shared-core or broad dense cuBLAS builds. All three
+commands return exit 1 and report `Shared gather workers are still retiring`.
+The keeper and artifact verification succeed. This message is observed
+during teardown and the client retains only one error string. The primary
+failure cannot yet be attributed to gather retirement. A separate public
+core check compares top-1 at the same physical prefix computed as two
+prefill chunks. Its result has a different scope from the original AR
+history and from a complete logits probe. The public core check selects
+native 2574, shared 2574 and broad dense 3766 at the same physical
+frontier. Their one-by-one AR counterparts select 2574, 3766 and 3766.
+This isolates a path-sensitive difference for the shared build. It does
+not identify a particular kernel or establish any score margin. Prefill
+diagnostic plan `288a30fddd5897a6c862445ffbccd06234c2c644df08469e97564ac01f1fb558`.
+State diagnostic plan
+`076835a578954a882b97317ca48128ceeef8f697ccb8a2b1c78bf57e864b649f`.
+
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
 gfx1150. Its model identity and evidence scope differ from the historical
-run. Three read-only Point SSH verifications on December 10 failed with
+run. Four read-only Point SSH verifications on December 10 failed with
 `No route to host` (exit 255). Retry when connectivity is restored and keep the
 matched shared-change gate open.
 
@@ -760,5 +844,5 @@ adds an explicitly scoped table backed by the same JSON as the README.
 The checker verifies links, row values and release data preservation.
 Desktop and mobile Firefox renders and served page/data checks passed.
 See `evidence/g01-public-ref-check-20261210/refs.tsv` and
-`evidence/g01-pages-bench-preview-20261210/result.json`. Final release
+`evidence/g01-pages-bench-preview-20261210-r2/result.json`. Final release
 tables depend on the remaining performance and correctness gates.
