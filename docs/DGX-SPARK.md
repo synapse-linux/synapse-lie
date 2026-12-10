@@ -724,6 +724,14 @@ The same truncations and incomplete rewrite occur in both arms. See
 [the SP16 text review and release record](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-sp12-and-retained-sp16-inputs).
 The result covers these C1 AR prompts and leaves the broader SP16 gate open.
 
+For SP17, the December 10 original-Q2 device check verifies that a tight
+budget keeps the original Q8 GDN route and all 32 output IDs. For SP18,
+the integrated release-preset C1 runs complete all three samples and the
+first mixed C2 check exposes a serial-versus-batched greedy difference.
+Synchronized direct C2 peers agree with each other at the first differing
+token. Continue from the exact frontier before qualifying C4/C8.
+[Memory, C1 and cohort evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-gdn-arena-eligibility-under-a-bounded-memory-plan).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).

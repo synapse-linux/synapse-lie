@@ -568,10 +568,7 @@ first-chunk launches, totaling 163.80 ms Q2 and 167.69 ms Q4.
 Across frontiers after the first chunk, median PP changes relative to the
 previous candidate are −7.12% Q2 and −0.58% Q4. These are depth samples
 from one walk per mode. The comparison establishes the slower observed
-Q2 curve and leaves its cause open. A same-binary Q2 ABBA through 32K
-isolates the first-chunk switch at the first differing depths, with one
-excluded warmup and two separate dispatch traces. The longer default
-stays out of the combined serving branch pending that comparison.
+Q2 curve and leaves its cause open.
 
 The two walks, two traces, masked preflight and frozen review exit 0.
 All 42 artifact hashes and independent release pass. Plan
@@ -579,6 +576,30 @@ All 42 artifact hashes and independent release pass. Plan
 strong `5e82ba1f31d8d7d5571cdba9a34289d42e85d3af8c2176bc58ef55a1b4f448e4`,
 release `9255f0bedca90f9da2059214e562d195d0d38dad68889ce3b07bab855865c630`.
 See `worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-long-default-mtp256k-20261210-r1/`.
+
+The same-binary Q2 ABBA through 32K isolates the first-chunk switch at the
+first differing depths. After one excluded warmup, Q2 first-block PP is
+1512.23 → 1580.88, with paired gains of 4.26% and 4.82%. At 32K PP
+is 1220.64 → 1221.33. All paired deltas beyond 8K stay within 0.50%.
+Every output ID and draft/accept count matches and each restored prefix
+uses a snapshot with zero replay. Separate TG1 traces verify twelve
+first-block launches at 218.47 → 163.87 ms. The slowdown from the unpaired
+walk fails to reproduce under the selector change through 32K. The longer
+portion of the integrated curve still requires measurement.
+
+Plan `3f017e7ff22705495b3617c021b7d0cd95dfa88a805d170f0d2186ea47891fd2`,
+strong `a59541678a08cfe746bb078c95966cf27e671fa652ec53aaa15180028f425cd4`,
+release `c7d9585632546be8c18d1922d6e13301d9dc5577f72d440fecfab8eb20d70ee8`.
+All eight commands, 60 artifact hashes and independent release pass. See
+`worktrees/g01-halo-first-chunk/evidence/g01-halo-dense-long-mtp-repeat32k-20261210-r1/`.
+
+`fb3c37da5` integrates the verified three-head selector into the serving
+candidate. The source composition test and GPU-masked bench and server
+builds pass. The final C1 plan
+`f122357ff51f4241b654edbf2b0f46bfd41cbc0364171d87e520f1d081f2064a`
+uses the original physical tokens and archived metric protocol for all four
+Q2/Q4 AR/MTP cells. See
+`worktrees/g01-halo-first-chunk/evidence/g01-halo-serving-final-c1-walk256k-20261210-r1/`.
 
 The sealed short TG1 traces also bound the remaining Halo costs from
 the first embedding through the first vocabulary logits. The device span
@@ -1354,8 +1375,67 @@ identity. The first verification command used the wrong Python invocation
 and was corrected without rebuilding. Plan
 `30a2482fdd851350e8c3ae6e485c32af6d534e7dc4bb1f359773486d56845bd2`.
 See `worktrees/g01-spark-iq2-prefill/evidence/g01-spark-optional-gdn-memory-build-20261210-r1/`.
-The host proof bounds known allocations. Actual budget admission, fallback
-and runtime workspace fit remain part of SP17–SP18 qualification.
+The host proof bounds known allocations. On the original Q2 GGUF, the
+same diagnostic binary admits 4,263,510,016 bytes of optional GDN state
+at the wider budget. At 54,221 MiB it keeps the mandatory original
+operands with 4,128,965,216 bytes of workspace headroom. It refuses
+50,219 MiB before loading weights. The wider trial selects 36 prepared
+calls for each of the 16384×2560 and 2560×6144 projections. The tight
+trial selects the 72 matching original-Q8 calls in their place. Both
+TG32 streams match the archived native IDs. These two samples qualify
+the allocation choice in the tested C1 geometry. Keep other shapes
+and runtime pressure in the SP17–SP18 matrix. All 29 artifact hashes
+and independent release pass. See
+`worktrees/g01-spark-iq2-prefill/evidence/g01-spark-gdn-memory-model2k-20261210-r1/`.
+
+#### Spark combined release build and initial SP18 results
+
+`aae707dd0` brings together G01's separate scheduler commits and the
+release preset with the measured original-weight prefill paths. The
+GPU-masked build checks all eleven preset choices in the actual CMake cache
+and links the shared bench, server, kernel diagnostic and report. Eight
+focused host contracts pass three times in normal and ASan/UBSan builds.
+The build and release verify under plan
+`290d93fe5d8117cdb7bf42eb7946777f91c7bae7d44cece90ab3b55a0364953d`.
+
+Three original Q2 C1 samples at PP2048/TG32 report median executor
+PP 2311.56, range 2286.43–2328.89. TG is 28.94, range 28.63–28.98.
+The window exits 1 in the report step after inference succeeds. The native
+and Python report parsers rejected the CUDA provider's aligned state format.
+`1abefb5f0` binds it to the CUDA identity and preserves the unknown-format
+and synthetic refusal cases. Normal and sanitized tests pass. Both native
+report builds export the original hashed JSONL to JSON, CSV, SVG and PNG.
+The Python parser accepts the same bytes and emits JSON and CSV. Its plot
+step exits because matplotlib is absent from the local Python environment.
+Evidence in `worktrees/g01-spark-serving/evidence/g01-spark-native-report-replay-20261210-r1/`.
+
+The continuation reruns neither C1 inference nor its failed exporter.
+Its strict C2 comparison detects divergent greedy output at index 2
+between peers with identical physical input. The first alert records
+31 batched calls, 62 rows and two single calls. Both streams and the
+failure are kept. C4 and C8 did not start. No conclusion yet assigns
+the drift to a specific kernel. Both failure windows have an
+independently verified release. See
+`worktrees/g01-spark-serving/evidence/g01-spark-serving-cohort2k-20261210-r{1,2}/`.
+
+The direct CUDA diagnostic preserves the prompt and the first two
+generated IDs. Serial chooses ID 248045 at the third token. Both
+synchronized cohort rows independently choose 71093. This reproduces
+the serial-versus-batched difference outside the shared-core scheduler.
+The mixed shared-core run used the two different continuations for
+otherwise identical requests. The whole diagnostic and the external
+release pass with 17 artifact hashes. See
+`worktrees/g01-spark-serving/evidence/g01-spark-cohort-first-drift-20261210-r1/`.
+The next diagnostic captures the complete accepted BF16 logit vectors at
+that frontier, before selecting the third token. The C2 peers have
+bit-identical logits. Against C1, 247,962 of 248,320 BF16 words differ,
+with maximum absolute error 31.9375 and relative L2 1.2971. ID 248045 is
+42.75 in C1 and 10.8125 in C2. ID 71093 is 7.0 in C1 and 12.4375 in C2.
+This locates the discrepancy before greedy selection. The first changed
+layer remains to be identified. All 17 artifact hashes and independent
+release pass. Plan
+`50f270cbd58fc4f90d8738b39d5acfed836b368dc4e518ee7aff328836771d12`.
+See `worktrees/g01-spark-serving/evidence/g01-spark-cohort-logits-model2k-20261210-r1/`.
 
 Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next/strix-point/README.md)
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later

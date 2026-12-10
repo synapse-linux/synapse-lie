@@ -73,6 +73,11 @@ uses a separate context and checkpoint protocol.
 The PLE correction restores all 32 historical native output IDs for this
 Spark prompt. Longer-context recovery, the rest of the Spark matrix and
 Strix Point qualification remain open.
+The combined Spark release-preset candidate completes three C1 samples
+at 2,048 physical prompt tokens and 32 output tokens. Median PP/TG are
+2,311.56/28.94 tok/s. The first strict C2 comparison observed divergent
+greedy outputs, so cohort qualification remains open.
+[Combined Spark evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes and their exact output agreement.
 [Results and receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md)

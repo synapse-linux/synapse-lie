@@ -108,9 +108,16 @@ prompts. The shared quality limits are two truncations and an omitted
 rewrite. The post-workload reporter failed, and independent release and
 offline review verify all 43 artifact hashes. [SP16 text comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-sp12-and-retained-sp16-inputs).
 The Spark GDN arena is now optional at complete memory admission.
-Host tests and the GPU-masked bench, diagnostic and server build pass.
-Runtime admission and fallback under an actual memory cap remain to qualify.
+The original Q2 device check selects 72 prepared projections when they fit
+and 72 original-Q8 projections at a 54,221 MiB cap. Both runs preserve the
+same 32 IDs. A lower cap refuses the mandatory plan before loading weights.
 [SP17 memory admission](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-gdn-arena-eligibility-under-a-bounded-memory-plan).
+The integrated Spark C1 samples report median 2311.56 PP and 28.94 TG.
+The raw C1 report is recovered locally after fixing the provider-state parser.
+Mixed C2 requests diverge at the third token. The direct C2 peers agree at
+that frontier and choose a different token than serial C1. The next comparison
+copies all accepted BF16 logits at that frontier.
+[SP18 C1 and cohort evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 SP12 and SP16–SP18 remain open.
 Halo performance recovery, wider Spark SP gates and Point qualification
 are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).

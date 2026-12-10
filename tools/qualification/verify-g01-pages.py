@@ -97,6 +97,14 @@ def main():
     table.feed(bench_html)
     if markdown_rows != wanted or table.rows[1:] != wanted:
         raise SystemExit("Fixed2048 development table differs from source")
+    spark = checks["runtime_checks"]["spark_q2_c1_combined"]
+    spark_rates = f'{spark["executor_pp"]["median"]:,.2f}/{spark["executor_tg"]["median"]:.2f} tok/s'
+    if spark_rates not in summary or spark_rates not in bench_html:
+        raise SystemExit("Combined Spark C1 summary differs from source")
+    halo = checks["runtime_checks"]["halo_q2_mtp_first_chunk_repeat"]
+    halo_rates = f'{halo["first_pp_control"]:,.2f} to {halo["first_pp_candidate"]:,.2f} tok/s'
+    if halo_rates not in page.read_text():
+        raise SystemExit("Halo same-binary first-chunk summary differs from source")
     data = validation / "g01-halo-c1-walk256k-2026-12-10.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
         raise SystemExit("Matched 256K development data differs from source")

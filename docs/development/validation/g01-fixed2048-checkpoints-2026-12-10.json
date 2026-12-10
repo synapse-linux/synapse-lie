@@ -299,5 +299,45 @@
       "plan": "b4c500e082d718af6ed9fea9e02403628de07c5776acf38364cb9c430735c664",
       "aggregation": "median of four samples per arm; failed paired gain gate"
     }
-  ]
+  ],
+  "runtime_checks": {
+    "halo_q2_mtp_first_chunk_repeat": {
+      "plan_sha256": "3f017e7ff22705495b3617c021b7d0cd95dfa88a805d170f0d2186ea47891fd2",
+      "release_sha256": "c7d9585632546be8c18d1922d6e13301d9dc5577f72d440fecfab8eb20d70ee8",
+      "build_id": "2f9f9bf90b2e10713148e90a161b07d837f678ba",
+      "physical_chunk": 2048,
+      "context_capacity": 262273,
+      "last_frontier": 32768,
+      "output_tokens": 128,
+      "first_pp_control": 1512.2322802221204,
+      "first_pp_candidate": 1580.8822489312845,
+      "paired_first_pp_pct": [
+        4.259036356372881,
+        4.821471072666039
+      ],
+      "max_abs_pp_change_after_8k_pct": 0.494129278474853,
+      "exact_ids_and_speculation_counts": true
+    },
+    "spark_q2_c1_combined": {
+      "plan_sha256": "aec5c26a25bfae9f79d4fdc2e5ca2f46106b8f06c76c021fbdda2ff2b69fe638",
+      "raw_c1_sha256": "854b6de48ce1e62db862295d83db658cbc41ccc867843706b41e0dcfc4bb51ee",
+      "build_id": "aae707dd0d40519fe0d99a5ac7bcefe901374406",
+      "physical_prompt": 2048,
+      "physical_chunk": 2048,
+      "output_tokens": 32,
+      "samples": 3,
+      "executor_pp": {
+        "median": 2311.5648690876897,
+        "min": 2286.433113746292,
+        "max": 2328.889180141549
+      },
+      "executor_tg": {
+        "median": 28.941171207125524,
+        "min": 28.625352012774584,
+        "max": 28.975808381907065
+      },
+      "report_replay_commit": "1abefb5f0",
+      "cohort_qualified": false
+    }
+  }
 }
