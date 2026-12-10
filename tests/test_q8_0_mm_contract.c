@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_q8_0_mm.h"
 #include "lie/cuda_nvfp4_qmmf.h"
+#include "cuda_spark_q8_qsa_prefill.h"
 #include <assert.h>
 #include <stdint.h>
 
@@ -123,7 +124,33 @@ static void ds4_decode_policy(void) {
     assert(!lie_cuda_q8_0_mm_ds4_decode_warps(NULL));
 }
 
+static void qsa_prefill_loans(void) {
+    const unsigned m = LIE_SPARK_QSA_M, n = LIE_SPARK_QSA_N, k = LIE_SPARK_QSA_K;
+    lie_cuda_q8_0_mm_args a = {
+        .abi_version = LIE_CUDA_Q8_0_MM_ABI, .struct_bytes = sizeof(a),
+        .m = m, .n = n, .k = k, .input_stride = k, .mode = LIE_CUDA_QMM_PREFILL,
+        .stream = (void *)(uintptr_t)1u,
+        .x = {(void *)(uintptr_t)0x10000000u, (uint64_t)m * k * 2u},
+        .weights = {(void *)(uintptr_t)0x20000000u, (uint64_t)n * (k / 32u) * 34u},
+        .output = {(void *)(uintptr_t)0x30000000u, (uint64_t)m * n * 2u}
+    };
+    const lie_cuda_span codes = {(void *)(uintptr_t)0x40000000u, (uint64_t)n * k};
+    const lie_cuda_span scales = {(void *)(uintptr_t)0x50000000u, (uint64_t)n * (k / 32u) * 2u};
+    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, scales, NULL) == LIE_OK);
+    assert(!lie_spark_q8_qsa_prefill_selected(&a, codes, scales, LIE_CUDA_Q8_PACK_SOURCE_TILE));
+    assert(lie_spark_q8_qsa_prefill_validate(&a, (lie_cuda_span){0}, scales, NULL) == LIE_UNSUPPORTED);
+    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, (lie_cuda_span){codes.data, scales.bytes}, NULL) == LIE_INVALID);
+    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, (lie_cuda_span){a.output.data, scales.bytes}, NULL) == LIE_INVALID);
+    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, (lie_cuda_span){scales.data, scales.bytes - 2u}, NULL) == LIE_INVALID);
+    a.mode = LIE_CUDA_QMM_DECODE;
+    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, scales, NULL) == LIE_UNSUPPORTED);
+    a.mode = LIE_CUDA_QMM_PREFILL;
+    --a.m;
+    assert(lie_spark_q8_qsa_prefill_validate(&a, codes, scales, NULL) == LIE_UNSUPPORTED);
+}
+
 int main(void) {
+    qsa_prefill_loans();
     ds4_decode_policy();
     source_policy();
     dgx_k64_policy();

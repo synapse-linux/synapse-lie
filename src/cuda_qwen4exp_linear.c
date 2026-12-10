@@ -10,6 +10,9 @@
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
 #include "cuda_q8_gdn_prefill.h"
 #endif
+#ifdef LIE_SPARK_Q8_QSA_PREFILL
+#include "cuda_spark_q8_qsa_prefill.h"
+#endif
 #ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
 #include "cuda_hc_f16_subset_internal.h"
 #include "cuda_hc_f16_subset_prefill_internal.h"
@@ -195,6 +198,14 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
         } else {
             s=lie_cuda_q8_0_mm_validate(&args,&sizes,e);
             if(s!=LIE_OK||!enqueue)return s;
+#ifdef LIE_SPARK_Q8_QSA_PREFILL
+            const lie_cuda_span codes=weight->packed_q8_codes,scales=weight->packed_q8_scales;
+            if(lie_spark_q8_qsa_prefill_selected(&args,codes,scales,lie_cuda_q8_0_pack_layout())) {
+                s=lie_spark_q8_qsa_prefill_enqueue(&args,codes,scales,e);
+                if(s!=LIE_UNSUPPORTED)return recorded(weight,m,n,k,mode,
+                    LIE_Q4_PATH_Q8_QSA_PREFILL,LIE_Q4_FP8_DISABLED,128u,1u,output_f32,s);
+            }
+#endif
 #ifdef LIE_SPARK_Q8_GDN_PREFILL
             if(mode==LIE_CUDA_QMM_PREFILL&&m==LIE_Q8_GDN_PREFILL_M&&
                lie_cuda_q8_gdn_prefill_shape(n,k)&&input_stride==k&&!output_f32&&
