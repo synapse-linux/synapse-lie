@@ -52,10 +52,10 @@ Q4 leaf shares the router, BF16 activation, Q8 shared expert and hyper-connectio
 writeback with the rest of the C17 runtime. The exact source pin and wire
 codec are recorded in [DS4 provenance](../third_party/ds4-spark-top5/README.md).
 
-The host contracts and initial original-Q4 C1 AR device guard pass.
-Broader numerical acceptance, a repeated AR performance comparison,
-embedded MTP and vision still require qualification.
-This integration leaves the SP01–SP18 checklist below at its recorded status.
+The host contracts and original-Q4 C1 AR device checks pass. The repeated
+fixed-2K comparisons below establish numerical and timing evidence for the
+reached AR path. Broader numerical acceptance, embedded MTP and vision still
+require qualification. The SP01–SP18 checklist retains its existing scope.
 
 The December 11 combined Q8 candidate retains the Q4-specific raw
 Q4_K/MXFP4 route. The admission policy disables Q2 expert packing and
@@ -99,9 +99,20 @@ the qualified kernel in the normal grouped 2,048-row BF16 path. The rebuilt
 client confirms selection and four exclusion controls on GB10.
 [Timing, quality and normal dispatch](PROGRESS.md#december-11--reuse-activations-in-original-q4-grouped-gateup).
 
+The rebuilt aligned Q4_K gate/up default, `b0e99e683`, reaches 493.25 PP
+and 25.650 TG at physical PP2048, chunk2048 and TG32 in C1 AR. The same
+binary with the aligned loads disabled reaches 444.39 PP and 25.627 TG.
+All logits and generated IDs match. The paired traces verify 48 aligned
+prefill launches and unchanged direct decode dispatch. A separate exact
+MXFP4 down transport experiment reduced prefill to 485.59 PP against its
+491.78 PP control. The experiment was reverted after both pairs lost speed.
+These are original-Q4 fixed-2K results from the development Spark.
+[Default qualification](PROGRESS.md#december-11--spark-original-q4-aligned-gateup-default-verified)
+and [down transport screen](PROGRESS.md#december-11--exact-q4-down-transport-screen-fails-the-speed-guard).
+
 ## Performance gap analysis and roadmap — 2026-10-12
 
-This is the current performance work plan for `feature/qwen38-antirez-dgxspark`.
+This is the October 12 performance work plan for `feature/qwen38-antirez-dgxspark`.
 It uses `feature/dgx-spark@89eb38d9` as the implementation reference and the
 candidate at `5a5066b7` plus its current working-tree changes. It does not
 renumber or reopen the previous Python-to-C conversion checklist. The older
