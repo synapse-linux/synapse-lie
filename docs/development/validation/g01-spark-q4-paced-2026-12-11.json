@@ -1,0 +1,115 @@
+{
+  "bench_sha256": "fad2b2b04041fd9cfb358fbfceb389bacf8c6857b79f40d50ac58e9915c76fb5",
+  "build": "0032f15e95f6c2c53b16628152cec383f3de1422",
+  "chunk": 2048,
+  "cooling": [
+    {
+      "first_platform_c": 57.7,
+      "last_platform_c": 45.7,
+      "max_platform_c": 57.7,
+      "pause_s": 120.002138529,
+      "prompt_tokens": 65536,
+      "samples": 113
+    },
+    {
+      "first_platform_c": 54.6,
+      "last_platform_c": 46.7,
+      "max_platform_c": 54.6,
+      "pause_s": 120.002153277,
+      "prompt_tokens": 131072,
+      "samples": 112
+    },
+    {
+      "first_platform_c": 54.7,
+      "last_platform_c": 46.7,
+      "max_platform_c": 54.7,
+      "pause_s": 120.00141103,
+      "prompt_tokens": 196608,
+      "samples": 113
+    }
+  ],
+  "ctx_alloc": 262144,
+  "input_sha256": "1a83371ea272bc6bc864974e9b546094fa7d9ca4c484c18efeb8e18216fe1e8f",
+  "measurement_contract": "core-corpus-walk-v2",
+  "mode": "AR",
+  "model": "Original Antirez Qwen3.8 Flash Next Q4",
+  "output": 128,
+  "pause_ms": 120000,
+  "pause_seconds": 360.005702836,
+  "peak_cuda_mib": 82946,
+  "peak_gpu_c": 74.0,
+  "peak_platform_c": 83.9,
+  "plan_sha256": "0ae5dcbcf4e77d0e732155316b8da14d247ba6ee3cfdb28aab1cb613d32e32f0",
+  "platform": "DGX Spark",
+  "reference_checks": {
+    "131072": {
+      "exact": true,
+      "first_difference": null
+    },
+    "65536": {
+      "exact": true,
+      "first_difference": null
+    }
+  },
+  "released_registry_sha256": "88ccb0e0e30fc319a224d87ed777fef7d814bd7e50771c26938ecffcbc526523",
+  "rope": "native",
+  "rows": [
+    {
+      "capture_ms": 10834.433992,
+      "checkpoint_bytes": 1224194128,
+      "first_token_ms": 158732.402439,
+      "frontier": 65536,
+      "full_job_ms": 163986.618252,
+      "input_timed": 65536,
+      "pp": 443.2341838775518,
+      "replayed_tokens": 0,
+      "restore_ms": 0.0,
+      "reused_tokens": 0,
+      "tg": 24.233115834492477
+    },
+    {
+      "capture_ms": 21164.438963,
+      "checkpoint_bytes": 2331752528,
+      "first_token_ms": 174055.111147,
+      "frontier": 131072,
+      "full_job_ms": 179318.031923,
+      "input_timed": 65536,
+      "pp": 429.0371093265933,
+      "replayed_tokens": 0,
+      "restore_ms": 81.251169,
+      "reused_tokens": 65536,
+      "tg": 24.36566315937381
+    },
+    {
+      "capture_ms": 30868.703758,
+      "checkpoint_bytes": 3439310928,
+      "first_token_ms": 189767.509538,
+      "frontier": 196608,
+      "full_job_ms": 195111.0018,
+      "input_timed": 65536,
+      "pp": 413.035192887434,
+      "replayed_tokens": 0,
+      "restore_ms": 103.414487,
+      "reused_tokens": 131072,
+      "tg": 23.9915936349889
+    },
+    {
+      "capture_ms": 0.0,
+      "checkpoint_bytes": 0,
+      "first_token_ms": 175473.619505,
+      "frontier": 262015,
+      "full_job_ms": 180868.051388,
+      "input_timed": 65407,
+      "pp": 373.3615037074217,
+      "replayed_tokens": 0,
+      "restore_ms": 110.514302,
+      "reused_tokens": 196608,
+      "tg": 23.76602687877408
+    }
+  ],
+  "schema": "synapse-lie.g01.spark-q4-paced-walk.v1",
+  "snapshot_budget_bytes": 4294967296,
+  "users": 1,
+  "verified_files": 13,
+  "wall_seconds": 1090.274627097
+}

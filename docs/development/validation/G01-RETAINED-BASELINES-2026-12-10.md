@@ -4014,6 +4014,26 @@ Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-core-snapshot64k-202612
 Plan `6977be668b4073b95961f39acb6f6c43325e7f361e77be9360ad345dfb13a1ea`.
 Released registry SHA256 `1376def9acb2c6d1b2782064e2abcd876793e5ba1bfdcc17955e48874c13b8f1`.
 
+### Spark original Q4 paced walk through 256K
+
+Development bench `0032f15e9` on original Q4, C1 AR, native RoPE, chunk2048 and TG128. The first point starts cold. The other points restore the full prefix with zero replay. The 120 s diagnostic waits occur after job retirement. PP/TG time the new suffix and decode. The complete invocation includes checkpoint capture, restore and pause durations.
+
+| Physical prompt | New tokens in PP | Restored tokens | PP (tok/s) | AR TG (tok/s) | First token (s) | Restore (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 65,536 | 65,536 | 0 | 443.23 | 24.23 | 158.73 | 0.00 |
+| 131,072 | 65,536 | 65,536 | 429.04 | 24.37 | 174.06 | 81.25 |
+| 196,608 | 65,536 | 131,072 | 413.04 | 23.99 | 189.77 | 103.41 |
+| 262,015 | 65,407 | 196,608 | 373.36 | 23.77 | 175.47 | 110.51 |
+
+Whole invocation 1090.27 s includes 360.01 s of measured pauses. Peak platform temperature 83.9 °C, GPU 74 °C and CUDA allocation 82,946 MiB. The first 64K and 128K output streams match their retained
+Q4 references. The device guardian retains its 85 °C platform limit.
+The cold, unpaced 256K failure and the outstanding long-context cohorts
+remain separate. All 13 hashes and both release scans verify.
+[Rates, timings and receipt identities](g01-spark-q4-paced-2026-12-11.json).
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-core-paced256k-20261211-r1/`.
+Plan `0ae5dcbcf4e77d0e732155316b8da14d247ba6ee3cfdb28aab1cb613d32e32f0`.
+Released registry SHA256 `88ccb0e0e30fc319a224d87ed777fef7d814bd7e50771c26938ecffcbc526523`.
+
 ### Spark original Q4 C1 device guard
 
 Two same-source `dd0a76796` builds run original Antirez Q4 on the

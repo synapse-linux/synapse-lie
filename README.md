@@ -158,9 +158,15 @@ All 60 output streams match the archived reference for their model.
 [Spark fixed-2K cohort data](docs/development/validation/g01-spark-fixed2048-cohorts-2026-12-11.json).
 On original Q4 C1 AR, the Spark context walk reaches 65,536 tokens
 at 390.55 / 24.16 tok/s on its final increment. A separate cold
-131,072-token request reaches 387.61 / 24.24 tok/s. The incremental
-128K point and the 256K point remain unmeasured after a platform thermal
-stop. [Spark Q4 context data](docs/development/validation/g01-spark-q4-context-2026-12-11.json).
+131,072-token request reaches 387.61 / 24.24 tok/s. A platform thermal stop
+ended the unpaced walk before its incremental 128K point. A separate cold
+256K request also hit that limit.
+[Spark Q4 context data](docs/development/validation/g01-spark-q4-context-2026-12-11.json).
+A paced shared-core run reaches 262,015 tokens with zero prefix replay and
+373.36 / 23.77 tok/s on its final suffix. Whole invocation is
+1090.27 s including 360.01 s of pauses. The 64K and 128K output
+streams match their retained Q4 references.
+[Paced Spark Q4 data](docs/development/validation/g01-spark-q4-paced-2026-12-11.json).
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP

@@ -428,6 +428,40 @@ def main():
             or any(f"{row[3]} / {row[4]} tok/s" not in readme for row in q4_rows[-2:])):
         raise SystemExit("Spark Q4 context table, README or evidence links differ from source")
 
+    data = validation / "g01-spark-q4-paced-2026-12-11.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Paced Spark Q4 data differs between project and Pages")
+    paced = json.loads(data.read_bytes())
+    frontiers = [65536, 131072, 196608, 262015]
+    samples = paced["rows"]
+    if ([row["frontier"] for row in samples] != frontiers
+            or [row["reused_tokens"] for row in samples] != [0, *frontiers[:-1]]
+            or [row["input_timed"] for row in samples] != [65536, 65536, 65536, 65407]
+            or any(row["replayed_tokens"] for row in samples)
+            or (paced["mode"], paced["users"], paced["chunk"], paced["output"]) != ("AR", 1, 2048, 128)
+            or len(paced["cooling"]) != 3
+            or not 360 <= paced["pause_seconds"] < paced["wall_seconds"]
+            or paced["peak_platform_c"] >= 85
+            or paced["reference_checks"] != {str(n): {"exact": True, "first_difference": None}
+                                             for n in frontiers[:2]}):
+        raise SystemExit("Paced Spark Q4 receipt differs from the qualified scope")
+    rows = [[f'{row["frontier"]:,}', f'{row["input_timed"]:,}', f'{row["reused_tokens"]:,}',
+             f'{row["pp"]:.2f}', f'{row["tg"]:.2f}', f'{row["first_token_ms"]/1000:.2f}',
+             f'{row["restore_ms"]:.2f}'] for row in samples]
+    table = MatchedTable("g01-spark-q4-paced-table")
+    table.feed(bench_html)
+    section = report.split("### Spark original Q4 paced walk through 256K\n", 1)[1]
+    section = section.split("\n### ", 1)[0]
+    markdown_rows = [[cell.strip() for cell in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith("| ") and line[2].isdigit()]
+    if (table.rows[1:] != rows or markdown_rows != rows
+            or any(data.name not in surface for surface in (readme, section, bench_html))
+            or f"{rows[-1][3]} / {rows[-1][4]} tok/s" not in readme
+            or any(f'{paced[field]:.2f} s' not in surface
+                   for surface in (readme, section, bench_html)
+                   for field in ("wall_seconds", "pause_seconds"))):
+        raise SystemExit("Paced Spark Q4 table, timing summary or evidence link differs from source")
+
     data = validation / "g01-paired-prefill-2026-12-11.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
         raise SystemExit("Paired prefill data differs between project and Pages")
