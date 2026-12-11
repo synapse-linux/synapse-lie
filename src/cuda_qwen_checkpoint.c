@@ -118,9 +118,13 @@ static lie_status submitted_error(lie_cuda_qwen_state *s,cudaError_t first,lie_e
 
 enum { CHECKPOINT_PREFAULT=1u,CHECKPOINT_BATCH=2u };
 
-static unsigned checkpoint_capture_override(void) {
+static unsigned checkpoint_capture_policy(const lie_cuda_qwen_state *s,
+    const lie_state_layout *l,size_t bytes,bool q2_c1) {
     const char *value=getenv("LIE_DIAG_SPARK_CHECKPOINT_CAPTURE");
-    if(!value)return 0u;
+    if(!value) {
+        return q2_c1&&lie_checkpoint_prefault_default_shape(s->options.max_rows,l->token_count,bytes)
+            ?CHECKPOINT_PREFAULT:0u;
+    }
     if(!strcmp(value,"prefault"))return CHECKPOINT_PREFAULT;
     if(!strcmp(value,"batch"))return CHECKPOINT_BATCH;
     if(!strcmp(value,"combined"))return CHECKPOINT_PREFAULT|CHECKPOINT_BATCH;
@@ -128,7 +132,7 @@ static unsigned checkpoint_capture_override(void) {
 }
 
 static lie_status transfer(lie_cuda_qwen_state *s,const lie_state_layout *l,
-    void *payload,size_t bytes,int write,lie_error *e) {
+    void *payload,size_t bytes,bool write,bool q2_c1,lie_error *e) {
     lie_status rc=check_state(s,l,payload,bytes,write,e);if(rc!=LIE_OK)return rc;
     checkpoint_scalar scalar={LIE_CUDA_QWEN_CHECKPOINT_VERSION,l->token_count,s->status.current,0u};
     const lie_state_section *meta=NULL,*history=NULL;
@@ -168,7 +172,7 @@ static lie_status transfer(lie_cuda_qwen_state *s,const lie_state_layout *l,
     unsigned policy=0u;
     if(!write&&copies&&lie_checkpoint_prefault_shape(s->options.kv_bits,
             s->options.rope_axes,s->options.capacity,s->options.max_rows,l->token_count,bytes)) {
-        policy=checkpoint_capture_override();
+        policy=checkpoint_capture_policy(s,l,bytes,q2_c1);
         if(policy) {
             struct cudaDeviceProp device={0};
             cudaError_t ce=cudaGetDeviceProperties(&device,s->device);
@@ -224,9 +228,13 @@ static lie_status transfer(lie_cuda_qwen_state *s,const lie_state_layout *l,
 }
 lie_status lie_cuda_qwen_checkpoint_read(lie_cuda_qwen_state *s,
     const lie_state_layout *l,void *payload,size_t bytes,lie_error *e) {
-    return transfer(s,l,payload,bytes,0,e);
+    return transfer(s,l,payload,bytes,false,false,e);
+}
+lie_status lie_cuda_qwen_checkpoint_read_q2_c1(lie_cuda_qwen_state *s,
+    const lie_state_layout *l,void *payload,size_t bytes,lie_error *e) {
+    return transfer(s,l,payload,bytes,false,true,e);
 }
 lie_status lie_cuda_qwen_checkpoint_write(lie_cuda_qwen_state *s,
     const lie_state_layout *l,const void *payload,size_t bytes,lie_error *e) {
-    return transfer(s,l,(void*)payload,bytes,1,e);
+    return transfer(s,l,(void*)payload,bytes,true,false,e);
 }

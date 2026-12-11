@@ -809,7 +809,15 @@ lie_status lie_sequence_state_read(lie_sequence *q,
     memcpy((char*)payload+scope->offset,q->cache_scope,scope->bytes);
     lie_cuda_qwen_state *state=NULL;
     s=lie_cuda_qwen4exp_runtime_checkpoint_state(q->runtime,&state,e);
-    if(s==LIE_OK)s=lie_cuda_qwen_checkpoint_read(state,l,payload,bytes,e);
+    if(s==LIE_OK) {
+        /* Description has already confined the format to one active slot.
+         * The validated first gate discriminator selects the original Q2 trunk. */
+        const lie_qwen4exp_layer *layer=lie_qwen4exp_gguf_layer(q->model->model,0u);
+        if(layer->gate_experts.info->type==LIE_GGUF_IQ2_XXS)
+            s=lie_cuda_qwen_checkpoint_read_q2_c1(state,l,payload,bytes,e);
+        else
+            s=lie_cuda_qwen_checkpoint_read(state,l,payload,bytes,e);
+    }
     if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_checkpoint_logits_read(q->runtime,
         (float*)((char*)payload+logits->offset),logits->shape[0],e);
     return checked(q->model,s);

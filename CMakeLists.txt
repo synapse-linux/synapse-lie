@@ -2525,7 +2525,7 @@ if(BUILD_TESTING)
     foreach(checkpoint_sdk IN ITEMS 13020 13030)
       set(transport_test test-cuda-checkpoint-transport-${checkpoint_sdk})
       add_executable(${transport_test} tests/test_cuda_checkpoint_transport.c
-        src/cuda_qwen_checkpoint.c src/host_write_prefault.c src/state_layout.c)
+        src/cuda_qwen_checkpoint.c src/state_layout.c)
       target_compile_definitions(${transport_test} PRIVATE LIE_TEST_CUDART_VERSION=${checkpoint_sdk})
       target_include_directories(${transport_test} PRIVATE include src tests/cuda_checkpoint_stub)
       target_compile_options(${transport_test} PRIVATE -UNDEBUG)
