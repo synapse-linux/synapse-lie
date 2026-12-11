@@ -169,9 +169,9 @@ streams match their retained Q4 references.
 [Paced Spark Q4 data](docs/development/validation/g01-spark-q4-paced-2026-12-11.json).
 Long-context Spark cohorts reach C8 on both original checkpoints.
 The historical Q4 C4 and C8 failures led to a correction in the GDN
-decode projection. The corrected development replays match all 3,072
+decode projection. The corrected development replays match all 3,584
 generated IDs against both same-build and archived C1 controls across
-Q2 C4/C8 and Q4 C4/C8. The integrated and diagnostic builds are identified
+Q2 and Q4 C2/C4/C8. The integrated and diagnostic builds are identified
 per row. SP18 is still open.
 [Historical cohort data](docs/development/validation/g01-spark-long-cohorts-2026-12-11.json)
 and [cohort replays](docs/development/validation/g01-spark-gdn-cohort-parity-2026-12-11.json).

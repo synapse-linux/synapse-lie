@@ -1600,8 +1600,8 @@ The Q4 verifier result does not qualify Q2, cohorts or CUDA.
 
 #### Inference Techniques catalog review
 
-The public catalog at `eae24f705385ac425f33048988bb196db53dc083` indexes
-824 technique notes. It is a source index and experiment record. The
+The public catalog at `eae24f705385ac425f33048988bb196db53dc083` contains
+823 technique notes and one index under `techniques/`. The
 CC0 designation covers its original material. Upstream code and
 models retain their own terms. The following entries inform the
 existing G01 work without adding a runtime dependency.
@@ -1617,6 +1617,9 @@ existing G01 work without adding a runtime dependency.
 | MoE bytes by executed route plan | For Spark Q4, derive bytes from the actual grouped Q4_K gate/up and MXFP4 down jobs at PP2048, including separate groups that reread an expert. Compare the latest two-output leaves with the retained replay and keep the shared Q8 path fixed. Earlier compact scheduling reduced the launched grid from 7,684 to 6,145 groups and raised end-to-end PP by only 0.48%. Use kernel time and observed traffic before promoting further route-packing experiments. [Timed route accounting](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/price-moe-floor-from-timed-routing-bytes.md). |
 | Fused reconstruction versus a staged GEMM | Screen the crossover by rows assigned to each expert. The 2,048-token original Q4 trace has 22,528 routed and shared slots across 513 expert IDs in each layer. The resulting 43.9 rows per ID is a mean. Use the actual histogram and preserve route weights, decoded weight values and reduction order in a GB10 fixed-operand comparison. The catalog's thresholds depend on donor formats, shapes and GPUs. [Fused prefill GEMM](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/gemm-gemv/fused-dequant-tiled-prefill-gemm.md). |
 | GDN chunked WY prefill | Candidate at the already instrumented GDN boundary. Qualify against the original F32 recurrent state and end-to-end output before considering the extra grouped transforms. The catalog reports mixed outcomes by GPU and a small end-to-end gain in its Strata Halo example. The immediate 2K AR/MTP route repair has a narrower, already measured cause. [Catalog note](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/linear-attention-ssm/gdn-chunked-wy-tensor-core-prefill.md) · [FlashQLA](https://github.com/QwenLM/FlashQLA). |
+| Fixed-continuation verifier ceiling | Replay saved physical continuation IDs at the existing Q2 widths and measure verify plus commit. Keep the same frontier and account for restores outside the measured interval. Time the real draft and rejection paths separately. Report the committed tokens per cycle needed to beat the measured AR time and the maximum when every proposal matches. A low maximum points to target verifier cost. A high maximum with a slow real cycle calls for checking draft, acceptance, synchronization and rollback. Preserve original target outputs and keep this diagnostic separate from generation throughput. [Speculation ceiling](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/speculation-upside-oracle.md). |
+| Same-model MTP input audit | The Qwen3.8 Flash Next entry gives two checks for the original GGUF path, the effective RMSNorm scale and the grouping across hidden streams. LIE already validates the full hidden norm width and handles the scale convention in its affine4 loader. Trace those values independently through the reached GGUF loader and predictor at the first draft after cold load, restore and rollback. Use a matched activation and token fixture before changing the head. The reference observation uses a different pack and gives no independent original-weight activation parity. [Input-contract oracle](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/mtp-input-contract-oracle-check.md). |
+| Prefill overhead by shape and frontier | At 2K and the first slower continuation, keep physical inputs, chunk, policy and timer fixed. Separate Q2/Q4 routed gate/up and down, shared dense projections, GDN and attention, gathers, intermediate writes, and the wait on the critical path. Use same-size device traffic if a bandwidth bound is needed. The catalog's measured ceilings and launch costs come from other GPUs. Export cache, snapshot and replay time independently of PP. [Prefill attribution](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/prefill-glue-byte-floor-audit.md) · [Cross-engine controls](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/fair-cross-engine-benchmark-config.md). |
 
 DeepInfer's variable-length verification supports the cost-based
 approach. Its deployment curves are for a different drafter and
@@ -1857,14 +1860,43 @@ time. Both inference caches remain disabled.
 Rates are token/s. All 3,072 output IDs and all same-frontier MTP
 counters agree. The first pair's 2K TG improves 2.93%, while the
 second changes −0.02%. PP gains are confined to the first block in
-this scope. At 4–8K MTP prefill remains below the AR anchors. Retain
-the default-off selector until real-task quality checks and wider
-qualification. All commands, byte-identical review replay, 49 hashes
+this scope. At 4–8K MTP prefill remains below the AR anchors.
+All commands, byte-identical review replay, 49 hashes
 and both release scans pass. Plan
 `a714ae772c23f489f2a923c3a5a4677d3c3d841a3bd511d644ed115185e638c5`.
 Release
 `a82858b3bad3bd810b66ba261d250d5c85da3f04f42eb795941389ad8219a056`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-panel16-long-walk8k-20261211-r1/`.
+
+Converting each run's rates to elapsed milliseconds per 2,048 new
+tokens puts the remaining MTP-on median excess at 37.93 ms at 4K,
+34.70 ms at 6K and 36.41 ms at 8K against the two AR anchors. At 4K
+the two AR samples span 1,533.66–1,543.39 ms and the four MTP arms span
+1,573.68–1,578.90 ms. This supplies a target for the next device and
+host trace at a single frontier. The AR anchors bracket the MTP ABBA.
+Time spent in each kernel, synchronization and MTP state preparation
+still needs to be attributed.
+
+A paired HTTP check on the original Q2 MTP weights at the same
+262,273 capacity covers recall, structured arithmetic and typed tool
+arguments with 3,051–3,369 input tokens. Both arms pass all three
+tasks with matching answers, token counts, finish reasons and 17
+proposals / 10 acceptances. The initial run exits before inference
+because a GPU mask leaks from the preflight. The corrected run and
+the failed attempt both release. The corrected scope is
+`worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-panel16-long-quality-20261211-r2/`.
+
+`857bcbcd1` makes the qualified leaf automatic for a complete first
+2,048-token Q2 MTP C1 chunk within the fused-GDN profile on gfx1151.
+The rebuilt original-model device witness runs at 4,096 and 262,273
+allocated positions. Each automatic arm dispatches 36 Panel16 and 36
+input kernels. Both explicit opt-outs and the 16,384 automatic control
+dispatch 36 previous fused-half kernels. At each paired capacity
+the logits, 135 state sections, 32 generated IDs and MTP counts
+match. All phases, offline replay and both empty release scans pass.
+Plan `7f45c268c4053520f9309a294bc138320b65547d79b7f28b2823d232c44856dd`.
+Release `54fa8f4d68872ccbfbb47fc5691111e12bd745ecf9398ddb73766ef5505cf136`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-panel16-default-oracle-20261211-r1/`.
 
 ### Spark common Q8 paths and routed Q4 attribution
 
@@ -4622,23 +4654,38 @@ pass. The first status query times out. The second observes the same
 running keeper and one owned GPU client. The work completes and
 releases without a retry.
 
+A separate integrated replay reaches C2 at 131,072 physical Q2 tokens
+and at 32,768 physical Q4 tokens per user. All 512 cohort IDs match the
+same-build, archived C1 and earlier C2 references. All four commands,
+37 collected hashes, offline replay and two empty retirement scans pass.
+The current native CUDA reporter and its sanitized build both export the
+C2 reports. An earlier reporter from the Halo worktree lacks the CUDA
+snapshot parser carried on the Spark branch. These cohorts add correctness
+and resource observations from one cold sample per cell.
+
 The table also includes the earlier diagnostic build with the same
 reduction. Each row represents one cold AR cohort with chunk2048,
 TG128, native RoPE and cache off. PP/TG are per-user medians and
 end-to-end TG includes prefill and queueing.
 
-| Model | Users | Physical prompt per user | PP tok/s | TG tok/s | End-to-end TG tok/s | TTFT range (s) | IDs matching C1 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Q2 | C4 | 65,536 | 2,133.37 | 11.28 | 3.80 | 120.11–123.54 | 512/512 |
-| Q2 | C8 | 32,768 | 2,244.70 | 8.28 | 7.70 | 110.44–117.84 | 1,024/1,024 |
-| Q4 | C4 | 16,384 | 454.55 | 11.72 | 3.29 | 130.81–144.61 | 512/512 |
-| Q4 | C8 | 8,192 | 444.53 | 8.10 | 6.23 | 114.67–148.71 | 1,024/1,024 |
+| Model | Users | Physical prompt per user | PP tok/s | TG tok/s | End-to-end TG tok/s | TTFT range (s) | Peak CUDA (MiB) | IDs matching C1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 | C2 | 131,072 | 1,960.82 | 15.63 | 1.80 | 132.52–133.78 | 63,612 | 256/256 |
+| Q2 | C4 | 65,536 | 2,133.37 | 11.28 | 3.80 | 120.11–123.54 | 63,306 | 512/512 |
+| Q2 | C8 | 32,768 | 2,244.70 | 8.28 | 7.70 | 110.44–117.84 | 64,441 | 1,024/1,024 |
+| Q4 | C2 | 32,768 | 449.93 | 14.98 | 1.66 | 141.10–145.74 | 83,719 | 256/256 |
+| Q4 | C4 | 16,384 | 454.55 | 11.72 | 3.29 | 130.81–144.61 | 84,275 | 512/512 |
+| Q4 | C8 | 8,192 | 444.53 | 8.10 | 6.23 | 114.67–148.71 | 85,071 | 1,024/1,024 |
 
 SP18 remains open. See [measurements and receipts](g01-spark-gdn-cohort-parity-2026-12-11.json).
 Integrated plan `1bbe5af0b6814c17efe5758f651961e8e13fc61abbfff94f7c24c84d81a5ec98`.
 Released registry `1bad419ff38fe36f2ec7aa69fb44424fc8dce19f5baeed354d8233dfe2f0e4bd`.
+C2 plan `4aa0099aed4038efc529ae14fb8dc7df6549214cb2e017e3bc643392ed20e1c3`.
+C2 released registry `c8f50aaf4469ce2360cb5b6d83f249f27cf08a01ac61441c314f5038b1583f17`.
 Replay `python3 evidence/g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1/replay.py`
-from `worktrees/g01-spark-serving`.
+and `python3 evidence/g01-spark-sp18-gdn-ds4-c2-20261211-r1/replay.py`
+from `worktrees/g01-spark-serving`. Rebuild the six exported rows with
+`python3 evidence/g01-spark-sp18-gdn-ds4-c2-20261211-r1/cohort-data.py`.
 
 ### Spark original Q4 C1 device guard
 

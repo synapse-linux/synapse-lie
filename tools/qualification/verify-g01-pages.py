@@ -501,25 +501,26 @@ def main():
         raise SystemExit("Corrected Spark cohort data differs between project and Pages")
     corrected = json.loads(data.read_bytes())
     samples = corrected["rows"]
-    expected = [("q2-c4", 65536), ("q2-c8", 32768), ("q4-c4", 16384), ("q4-c8", 8192)]
+    expected = [("q2-c2", 131072), ("q2-c4", 65536), ("q2-c8", 32768),
+                ("q4-c2", 32768), ("q4-c4", 16384), ("q4-c8", 8192)]
     if ([(row["name"], row["physical_prompt"]) for row in samples] != expected
             or corrected["protocol"] != dict(suite="core", mode="ar", chunk=2048, output_per_user=128,
                                              rope_scaling="native", cache="off", samples_per_case=1)
-            or sum(row["output_ids"] for row in samples) != 3072):
+            or sum(row["output_ids"] for row in samples) != 3584):
         raise SystemExit("Corrected Spark cohort data has unexpected workload geometry")
     rows = []
     for row in samples:
         model, users = row["name"].upper().split("-")
         count = int(users[1:])
         if (row["scope"] not in corrected["receipts"] or row["reached_width"] != count
-                or row["output_ids"] != count * 128
+                or row["output_ids"] != count * 128 or row["peak_compute_mib"] <= 0
                 or row["same_build_c1_differences"] != [None] * count
                 or row["archived_c1_differences"] != [None] * count):
             raise SystemExit(f"Corrected Spark cohort {row['name']} lost its parity witness")
         first = row["first_token_ms"]
         rows.append([model, users, f'{row["physical_prompt"]:,}', f'{row["median_pp"]:,.2f}',
                      f'{row["median_tg"]:.2f}', f'{row["aggregate_end_to_end_tg"]:.2f}',
-                     f'{min(first)/1000:.2f}–{max(first)/1000:.2f}',
+                     f'{min(first)/1000:.2f}–{max(first)/1000:.2f}', f'{row["peak_compute_mib"]:,}',
                      f'{row["output_ids"]:,}/{row["output_ids"]:,}'])
     table = MatchedTable("g01-spark-gdn-cohort-table")
     table.feed(bench_html)
