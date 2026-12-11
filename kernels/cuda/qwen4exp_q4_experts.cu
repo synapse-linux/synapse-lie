@@ -125,19 +125,21 @@ template<bool F32> __global__ void down(lie_cuda_qwen4exp_q4_experts_args a) {
     if (!lane) store_down<F32>(a, token * 11 + slot, row, id, value);
 }
 
-/* Partition each existing 16-route item into groups of four. Keep one
+/* Partition each route item into groups of four. Keep one
  * warp per output row and the original lane and reduction order for every
  * token. Decode each weight packet once before the four independent FMAs. */
-constexpr unsigned grouped_tile = 16, grouped_rows = 4;
+constexpr unsigned grouped_rows = LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE;
+constexpr unsigned baseline_groups_per_item = 4;
 struct grouped_route {
     int expert, live;
     unsigned pairs[grouped_rows];
 };
+template<unsigned GroupsPerItem>
 __device__ __forceinline__ grouped_route read_route(const int *items, const int *counts,
                                                     const int *members) {
     grouped_route route{};
-    const unsigned item = blockIdx.y / (grouped_tile / grouped_rows);
-    const unsigned offset = (blockIdx.y % (grouped_tile / grouped_rows)) * grouped_rows;
+    const unsigned item = blockIdx.y / GroupsPerItem;
+    const unsigned offset = (blockIdx.y % GroupsPerItem) * grouped_rows;
     if (item >= (unsigned)counts[0]) return route;
     const int *entry = items + (size_t)item * 3;
     route.live = min((int)grouped_rows, entry[2] - (int)offset);
@@ -147,6 +149,7 @@ __device__ __forceinline__ grouped_route read_route(const int *items, const int 
         if (i < route.live) route.pairs[i] = members[entry[1] + offset + i];
     return route;
 }
+template<unsigned GroupsPerItem>
 __global__ void gate_up_grouped(lie_cuda_qwen4exp_q4_experts_args a,
                                 const int *items, const int *counts, const int *members) {
     const bool upstream_fault = a.upstream_status.data && *(const unsigned *)a.upstream_status.data;
@@ -156,7 +159,7 @@ __global__ void gate_up_grouped(lie_cuda_qwen4exp_q4_experts_args a,
                                                                  (unsigned)LIE_Q4_EXPERT_ID);
         return;
     }
-    const grouped_route route = read_route(items, counts, members);
+    const grouped_route route = read_route<GroupsPerItem>(items, counts, members);
     if (route.live <= 0) return;
     const unsigned row = blockIdx.x * 4 + threadIdx.x / 32, lane = threadIdx.x & 31;
     float g[grouped_rows]{}, u[grouped_rows]{};
@@ -187,10 +190,11 @@ __global__ void gate_up_grouped(lie_cuda_qwen4exp_q4_experts_args a,
     }
 }
 
+template<unsigned GroupsPerItem>
 __global__ void down_grouped(lie_cuda_qwen4exp_q4_experts_args a,
                              const int *items, const int *counts, const int *members) {
     if (*(const unsigned *)a.status.data) return;
-    const grouped_route route = read_route(items, counts, members);
+    const grouped_route route = read_route<GroupsPerItem>(items, counts, members);
     if (route.live <= 0) return;
     const unsigned row = blockIdx.x * 4 + threadIdx.x / 32, lane = threadIdx.x & 31;
     float value[grouped_rows]{};
@@ -236,16 +240,28 @@ extern "C" lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q
 extern "C" lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *plan,
     uint32_t max_items, lie_error *e) {
-    gate_up_grouped<<<dim3(160, max_items * (grouped_tile / grouped_rows)), 128, 0,
-        static_cast<cudaStream_t>(a->stream)>>>(*a, static_cast<const int *>(plan->items.data),
-        static_cast<const int *>(plan->counts.data), static_cast<const int *>(plan->members.data));
+    const auto stream = static_cast<cudaStream_t>(a->stream);
+    const auto *items = static_cast<const int *>(plan->items.data);
+    const auto *counts = static_cast<const int *>(plan->counts.data);
+    const auto *members = static_cast<const int *>(plan->members.data);
+    if (plan->route_tile == LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE)
+        gate_up_grouped<1><<<dim3(160, max_items), 128, 0, stream>>>(*a, items, counts, members);
+    else
+        gate_up_grouped<baseline_groups_per_item><<<dim3(160, max_items * baseline_groups_per_item), 128, 0, stream>>>(
+            *a, items, counts, members);
     return launched(e);
 }
 extern "C" lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *plan,
     uint32_t max_items, lie_error *e) {
-    down_grouped<<<dim3(640, max_items * (grouped_tile / grouped_rows)), 128, 0,
-        static_cast<cudaStream_t>(a->stream)>>>(*a, static_cast<const int *>(plan->items.data),
-        static_cast<const int *>(plan->counts.data), static_cast<const int *>(plan->members.data));
+    const auto stream = static_cast<cudaStream_t>(a->stream);
+    const auto *items = static_cast<const int *>(plan->items.data);
+    const auto *counts = static_cast<const int *>(plan->counts.data);
+    const auto *members = static_cast<const int *>(plan->members.data);
+    if (plan->route_tile == LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE)
+        down_grouped<1><<<dim3(640, max_items), 128, 0, stream>>>(*a, items, counts, members);
+    else
+        down_grouped<baseline_groups_per_item><<<dim3(640, max_items * baseline_groups_per_item), 128, 0, stream>>>(
+            *a, items, counts, members);
     return launched(e);
 }

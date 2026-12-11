@@ -162,6 +162,7 @@ int main(void) {
     args.down_experts = view(LIE_GGUF_MXFP4, 3, 640, 2560, 512);
     args.mode = LIE_CUDA_QMM_PREFILL;
     assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL") == 0);
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_COMPACT_ROUTES") == 0);
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
     assert(sizes.route_plan.pairs == (LIE_SPARK_Q4_GROUPED_PREFILL ? 2048u * 11u : 0u));
     assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL", "0", 1) == 0);
@@ -195,6 +196,13 @@ int main(void) {
     };
     for (size_t i = 0; i < sizeof(loans) / sizeof(*loans); ++i)
         *loans[i] = (lie_cuda_span){(void *)(uintptr_t)((i + 1u) * UINT64_C(0x20000000)), bytes[i]};
+    assert(lie_cuda_qwen4exp_moe_validate(&args, &sizes, &error) == LIE_OK);
+    assert(setenv("LIE_DIAG_SPARK_Q4_COMPACT_ROUTES", "1", 1) == 0);
+    assert(lie_cuda_qwen4exp_moe_validate(&args, &sizes, &error) == LIE_INVALID);
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.tile == LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE);
+    assert(sizes.route_plan.max_items == 6145u && sizes.route_plan.items_bytes == 6145u * 12u);
+    args.route_items.bytes = sizes.route_plan.items_bytes;
     assert(lie_cuda_qwen4exp_moe_validate(&args, &sizes, &error) == LIE_OK);
     const lie_cuda_span hist = args.route_hist;
     args.route_hist = (lie_cuda_span){0};

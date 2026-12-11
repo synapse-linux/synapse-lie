@@ -12,6 +12,7 @@ static int order[10];
 static uint32_t used;
 static uint32_t expected_rows=1u,expected_grouped,expected_decode,expected_fused,
     expected_packed,expected_kind,expected_q4,expected_q4_output_f32;
+static uint32_t expected_q4_tile = 16u, expected_q4_items = 1921u;
 #define HAS_ROUTE (expected_grouped||expected_decode)
 
 static void step(int value) {
@@ -28,7 +29,7 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         assert(a->route_members.data&&a->route_items.data&&a->route_counts.data);
     *z = (lie_cuda_qwen4exp_moe_sizes){.status_bytes = sizeof(uint32_t),
         .route_plan = {.pairs = HAS_ROUTE ? a->rows * 11u : 0u,
-                       .max_items = HAS_ROUTE ? 1921u : 0u}};
+                       .max_items = HAS_ROUTE ? expected_q4_items : 0u}};
     return LIE_OK;
 }
 
@@ -46,7 +47,7 @@ lie_status lie_cuda_experts_route_enqueue(
     (void)e;
     assert(HAS_ROUTE&&a);
     assert(a->rows==expected_rows&&a->slots==11&&a->experts==513&&
-        a->prefill==expected_grouped&&a->route_tile==(expected_q4 ? 16u : 0u)&&a->stream==stream);
+        a->prefill==expected_grouped&&a->route_tile==(expected_q4 ? expected_q4_tile : 0u)&&a->stream==stream);
     assert(a->picks.data==(void *)(uintptr_t)0x300a);
     assert(a->members.data==(void *)(uintptr_t)0x3100);
     assert(a->items.data==(void *)(uintptr_t)0x3200);
@@ -148,8 +149,8 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue(
 lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *plan,
     uint32_t max_items, lie_error *e) {
-    assert(expected_q4 && expected_grouped && max_items == 1921u);
-    assert(plan->picks.data == a->expert_ids.data && plan->route_tile == 16u);
+    assert(expected_q4 && expected_grouped && max_items == expected_q4_items);
+    assert(plan->picks.data == a->expert_ids.data && plan->route_tile == expected_q4_tile);
     return lie_cuda_qwen4exp_q4_experts_enqueue(a, e);
 }
 
@@ -272,6 +273,13 @@ int main(void) {
     used = 0;
     assert(lie_cuda_qwen4exp_moe_enqueue(&a, &e) == LIE_OK);
     assert(used == 8u && profile.moe[LIE_CUDA_QMM_PREFILL][1][0].direct == 1u);
+    for (uint32_t i = 0; i < used; ++i) assert(order[i] == (int)i + 1);
+    assert(setenv("LIE_DIAG_SPARK_Q4_COMPACT_ROUTES", "1", 1) == 0);
+    expected_q4_tile = LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE;
+    expected_q4_items = 6145u;
+    used = 0;
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a, &e) == LIE_OK);
+    assert(used == 8u && profile.moe[LIE_CUDA_QMM_PREFILL][1][0].direct == 2u);
     for (uint32_t i = 0; i < used; ++i) assert(order[i] == (int)i + 1);
     return 0;
 }

@@ -17,7 +17,8 @@ static int overlap(lie_cuda_span a,uint64_t n,lie_cuda_span b,uint64_t m) {
 lie_status lie_cuda_expert_plan_layout(const lie_cuda_expert_plan *p,lie_cuda_expert_plan_sizes *s,lie_error *e) {
     if (!p || !s || p->abi_version!=LIE_CUDA_EXPERT_ABI || p->struct_bytes!=sizeof(*p) ||
         !p->rows || !p->slots || !p->experts || p->experts>1024 || p->slots>p->experts || p->prefill>1 ||
-        (p->route_tile && (p->route_tile!=16 || !p->prefill)) ||
+        (p->route_tile && (!p->prefill || (p->route_tile != 16u &&
+         p->route_tile != LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE))) ||
         (uint64_t)p->rows*p->slots>INT_MAX-1024u)
         return invalid(e,"Invalid grouped-expert plan ABI, dimensions or mode");
     uint32_t pairs=p->rows*p->slots,tile=p->route_tile?p->route_tile:(p->prefill?64:16);
@@ -43,7 +44,8 @@ lie_status lie_cuda_expert_validate(const lie_cuda_expert_args *a,lie_cuda_exper
     if (!a || !s) return invalid(e,"Missing grouped-expert arguments");
     lie_cuda_expert_plan_sizes plan;lie_status result=lie_cuda_expert_plan_validate(&a->plan,&plan,e);
     if (result!=LIE_OK) return result;
-    if (!a->n || !a->k || a->n%32 || a->k%32 || a->n>1048576 || a->k>1048576 ||
+    if (plan.tile == LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE ||
+        !a->n || !a->k || a->n%32 || a->k%32 || a->n>1048576 || a->k>1048576 ||
         a->input_stride<a->k || a->input_stride>INT_MAX || a->input_stride%8 ||
         (a->epilogue!=0 && a->epilogue!=2 && !(a->plan.prefill && a->epilogue==3)) ||
         !isfinite(a->limit) || a->limit<0 || (a->epilogue!=2 && a->limit!=0) ||

@@ -26,13 +26,18 @@ static inline int lie_qwen4exp_moe_uses_route_plan(const lie_cuda_qwen4exp_moe_a
 }
 static inline lie_cuda_expert_plan lie_qwen4exp_moe_route_plan(
     const lie_cuda_qwen4exp_moe_args *a, int q4) {
+    uint32_t route_tile = 0u;
+    if (q4) {
+        const int compact = lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_COMPACT_ROUTES"));
+        route_tile = compact ? LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE : LIE_QWEN4EXP_Q4_PREFILL_ROUTE_TILE;
+    }
     return (lie_cuda_expert_plan){
         .abi_version = LIE_CUDA_EXPERT_ABI, .struct_bytes = sizeof(lie_cuda_expert_plan),
         .rows = a->rows, .slots = LIE_QWEN4EXP_MOE_ROUTES, .experts = LIE_QWEN4EXP_MOE_EXPERTS,
         .prefill = a->mode == LIE_CUDA_QMM_PREFILL, .stream = a->stream, .picks = a->expert_ids,
         .members = a->route_members, .items = a->route_items, .counts = a->route_counts,
         .rank = a->route_rank, .hist = a->route_hist,
-        .route_tile = q4 ? LIE_QWEN4EXP_Q4_PREFILL_ROUTE_TILE : 0u
+        .route_tile = route_tile
     };
 }
 static inline lie_cuda_qwen4exp_q4_experts_args lie_qwen4exp_moe_q4_experts(const lie_cuda_qwen4exp_moe_args *a) {
