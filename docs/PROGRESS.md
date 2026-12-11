@@ -19,8 +19,26 @@ See `evidence/g01-halo-dense-dpp-head-sharing-oracle-20261211-r1/`.
 `93d388207` wires the measured geometry through the C17 planner and
 `LIE_DIAG_F32_DENSE_DPP_QUAD`. Both attention launcher contracts pass
 normally and with ASan/UBSan. The source-composition check confirms the
-diagnostic stays within the first short dense DPP gate. Original-model
-rate and output comparisons remain open.
+diagnostic stays within the first short dense DPP gate. The masked HIP
+build and both client identities pass. Its device objects retain the
+fixture's register and LDS allocations. Their instruction encodings differ.
+
+Two order-balanced pairs per original model use physical PP2048, chunk2048,
+TG128, C1, capacity 4,096 and cache off. The timed arms use the same binary.
+
+| Model | PP control → four heads, tok/s | TG control → four heads, tok/s | Paired PP change | Attention kernel sum |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 MTP | 1,611.29 → 1,617.91 | 35.357 → 35.352 | +0.30%, +0.52% | 146.653 → 138.622 ms |
+| Q4 MTP | 1,693.96 → 1,700.49 | 33.695 → 33.697 | +0.25%, +0.52% | 143.624 → 138.287 ms |
+
+All eight timed streams reproduce the archived 128 IDs and the same draft
+and acceptance counts. Separate TG1 traces confirm twelve selected launches
+at the planned geometry per arm. All 13 commands, 93 artifact hashes,
+review replay and two external retirement scans pass. The candidate stays
+opt-in pending the normal selector and full-allocation guards. Plan
+`221e66a8646e58a871871b2fa49a5fd7cd99271bd1b758c26261f812d8f2b5c0`.
+Release `90b7cbcb18cf59f084be5a94ce64459fc25f5984fcbbfdac43ffae2c5be2a78c`.
+See `evidence/g01-halo-dense-dpp-head-sharing-model2k-20261211-r1/`.
 
 ## December 11 — Keep the F32 butterfly and remove its LDS score permutes
 
