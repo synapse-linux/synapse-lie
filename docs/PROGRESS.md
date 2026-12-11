@@ -102,6 +102,15 @@ remains specific to original Q2 C1 KV8 on GB10. The deep refinement band
 has its own comparison. Broader task quality, other backends and the
 final combined 256K serving qualification remain open.
 
+At 113,745–114,085 physical tokens, the same-source C1 AR servers with
+both native leaves OFF or ON each pass all three tasks. The paired inputs
+match exactly. The tasks score a late correction, an ordered ledger sum
+and typed tool arguments. All 119 emitted IDs and finish reasons match.
+The 17 stage artifact hashes, private archive, independent retirement
+and local regrading pass. Plan
+`7d4e6445a4cb27409b78572779dec8d2c8e77323721badf5257f379fe9536a9c`.
+Replay `python3 evidence/g01-spark-native-qsa128k-task-quality-20261211-r1/offline-review.py`.
+
 ## December 11 — Enable deep QSA in the Spark release preset
 
 The original Q2 preset comparison builds control and candidate from
