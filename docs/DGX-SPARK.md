@@ -7,6 +7,14 @@ earlier admitted binary; the newer SP17 defaults were exercised on `.158` and ha
 not been deployed there. Expanded IQ2 remains disabled. The fixed SP01–SP18
 checklist below retains its original numbering and SP18 is still open.
 
+The December 11 deep-context comparison restores the original Antirez Q2
+C1 prefill rate near 256K through an opt-in QSA path. Same-source ABBA
+median PP at 262,015 positions rises from 1,409.14 to 1,757.29 tok/s.
+Both pairs preserve every output and prefill-logit hash. The 128K band
+falls outside the restored dispatch envelope. SP17 default selection,
+the original-model device trace and the remaining SP18 matrix stay open.
+[Matched measurements and CUDA oracle](PROGRESS.md#december-11--reproduce-the-spark-deep-context-prefill-gap).
+
 ## Original Antirez Q4 AR integration
 
 The existing Q2 and Q4 catalogue validators admit the same 48-layer trunk

@@ -44,7 +44,28 @@ the retained vector4 launcher references a separate scalar packed
 fallback. The original lease and container retire in both release scans.
 The source now includes that unchanged CUDA fallback from the same
 revision. Evidence `evidence/g01-spark-deep-qsa-refine-build-20261211-r1/`.
-CUDA dispatch, numerical and elapsed-time qualification remain open.
+
+The corrected masked build `94775a8d1` supplies matched OFF and ON
+benchmarks. Original Q2 C1 AR TG128, native RoPE, chunk2048 and six
+physical frontiers through 262,015 positions run in ABBA. At 262,015,
+median PP rises from 1,409.14 to 1,757.29 tok/s (+24.65% and +24.77%
+by pair). The earlier single matched native run records 1,761.52 PP.
+Median TG is 26.10 → 26.08. All 1,536 paired IDs and 12 prefill-logit
+hashes are exact. All 26 hashes and external retirement pass. Restore
+and snapshot timing stay outside PP/TG. At 131,072 positions the
+refinement is ineligible and the gap to native remains 6.54%.
+Evidence `evidence/g01-spark-deep-qsa-refine-walk256k-20261211-r1/`.
+
+`6de05533d` verifies exact selected IDs and statuses for the generic
+and refined launchers, including an odd workspace pitch, upstream and
+position faults, recovery and replay of the seven-node graph. The first
+Nsight attempt terminates after capture under its default shutdown
+behavior. The separate repeat uses `--capture-range-end=stop` and
+retains four isolated device traces. Summed kernel time is 3.233 →
+1.678 ms at 131,328 positions and 7.800 → 3.321 ms at 261,888.
+Local SQLite replay and independent release pass. Evidence
+`evidence/g01-spark-deep-qsa-refine-oracle-trace-20261211-r2/`.
+The original-model dispatch witness and default promotion remain open.
 
 ## December 11 — Restore packed Q8 shared down at fixed 2K on Spark
 
