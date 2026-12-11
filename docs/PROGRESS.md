@@ -1,3 +1,34 @@
+## December 11 — Use aligned Q4_K loads in the grouped original-Q4 prefill
+
+The `6732ced5d` gate/up variant transports the original 16-byte Q4_K
+header and four code bytes with aligned loads. The paired prefill
+C17 selector checks the two weight bases and uses the existing general
+transport for a 2-byte-aligned loan. Host contracts pass normally and
+with sanitizers. The fixed-operand CUDA fixture matches 72,547,200
+BF16 words against the direct scalar route. Its trace confirms five
+aligned launches in the synthetic 2,048-row case. The rebuilt SM121
+PTX has zero of the former 56 static byte loads and the same 96
+explicit F32 FMA and 80 reduction shuffle instructions.
+
+On the original Q4, fixed PP2048, chunk2048, C1 and TG32, median PP
+increases from 442.71 to 491.94 tok/s. The two paired gains are 11.21%
+and 11.01%. TG is 25.670 → 25.592 tok/s within the frozen guard.
+The candidate reaches 48 aligned gate/up launches and both arms keep
+3,072 direct expert decode launches. Full logit hashes and generated
+IDs match the archived witness. Gate/up device time changes from
+2,276.67 to 1,817.28 ms. Both retirement scans, 39 text hashes and
+two raw traces pass independent replay.
+Scope `evidence/g01-spark-q4-gate-word-loads-model2k-20261211-r1/`.
+
+Both private HTTP servers pass the three original Q4 checks at
+3,393–3,733 physical prompt tokens. All 119 emitted IDs agree
+across control and candidate. The raw-response regrade, all 17
+seals and both retirement scans pass.
+Scope `evidence/g01-spark-q4-gate-word-loads-quality-20261211-r1/`.
+`b0e99e683` selects the measured aligned path by default with the
+existing phase, shape and alignment guards. Host normal and
+ASan/UBSan tests cover default selection, opt-out and fallback.
+
 ## December 11 — Compare the integrated MXFP4 matrix path
 
 `06a5f1e7c` exposes the MXFP4 matrix leaf for the 2,048-row original Q4
