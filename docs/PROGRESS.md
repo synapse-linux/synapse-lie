@@ -1,3 +1,46 @@
+## December 11 — Verify the grouped IQ2 launches and sampled width cap
+
+The greedy profile is independent of the unprofiled gate-only pairs.
+At configured depth two it replaces 5,280 singleton IQ2 gate/up calls
+with 2,640 grouped width-two launches. At depth three it replaces 6,432
+singleton calls with 48 width-two and 2,112 width-three launches. Q2_K
+Rows4 down counts are equal at 5,328 and 6,480. Recurrent rollback
+counts are equal at 540 and 936. Counting the group-map work, the
+gate-only kernel sums change 244.29 → 232.62 ms and 281.65 → 262.59 ms.
+All four 96-token outputs and paired MTP counters agree. Timing from
+those traces is attribution evidence. The unprofiled runs provide the
+token rates. Reviewer, 45 hashes and two empty retirement scans pass.
+Plan `2bddcad38b8b7944771267a16197dddbab869fb871bfeb10c5868cd49eb659e5`.
+Release `0baa3bb34371a9c3f902423320193e8e03739f03a06fcfc70bb75cf7450a10f7`.
+
+The seeded sampled follow-up uses the same Q2 prompt with seed 60261211,
+temperature 0.6 and top-p 0.95. All four commands exit 0. The frozen
+review exits 1 because requesting depth three reaches width two. The
+provider caps sampled non-lookup C1 verification at two. Both configured
+depths produce 2,256 grouped width-two launches, with matching 756
+recurrent rollback launches and matching output IDs and MTP counters.
+The independent offline checker accepts only the reached sampled scope
+and preserves the frozen review failure. All 45 hashes and both empty
+retirement scans verify.
+Plan `7727e608d943e74a0bfd27167afd2af1ae8116f66f85b2b121af6889b6384b59`.
+Release `56a9d06905e97f85d87085bed940156c3419766d6a38eb291fbeb04505a9a620`.
+Replay `python3 evidence/g01-halo-q2-mtp-grouped-gate-sampled8k-20261211-r1/verify-sampled-cap.py`.
+
+The sealed greedy traces give the explicit GDN restore launches
+14.893–14.998 ms at depth two and 29.035–29.086 ms at depth three,
+or 0.52–1.02% of the same profiled decode intervals. Price snapshot
+writes and copies before deciding whether to test recurrent replay.
+Replay `python3 evidence/g01-halo-q2-mtp-grouped-gate-device8k-20261211-r1/rollback-time.py`.
+
+The dynamic-chunk RAM scope exits 1 in the serial control after its
+changed-chunk case calls prefill three times against a two-call check.
+With chunk2048 fixed, each arm computes 8,192 cold tokens in four calls
+and restores all 8,192 with zero prefill calls on the repeat. All 384
+output IDs and MTP counters agree. Both commands, byte-identical local
+review, 25 collected hashes and two empty retirement scans pass.
+Plan `a10f6e22bf02a85d29a5233fcc7df6e01eeed6a8c9d3546ae24503195cba524c`.
+Release `ebc8a8a6fecc582f799bad3b81cb2b3f1823dd5d14f1630e86764d6d467d5caa`.
+
 ## December 11 — Rebind and measure the original Q2 verifier gate grouping
 
 October's [R102/R103 gate-only experiment](development/MTP-PROMPT-LOOKUP-2026-10-18.md)
