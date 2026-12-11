@@ -1,0 +1,16 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Exercise the existing narrow Q4 grouped expert path on one speculative text sequence. Leave ordinary decode and prefill on their existing paths.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const auto& layers = model_->layers();\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res",
+      "new": "#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n  static const bool group_c1_q4_experts = lie_kernel_variant_enabled(false,\n      std::getenv(\"LIE_DIAG_QWEN_MTP_C1_Q4_ROUTED\"));\n  const bool grouped_mtp_q4 = group_c1_q4_experts && speculative && !prefill_phase &&\n      n >= 2 && n <= 3 && MtpVectorExactPair() &&\n      !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0 &&\n      MtpTracePosition() == UINT32_MAX && lie_gufo::activation_observer == nullptr &&\n      SelectMtpBatchTarget() == MtpBatchTarget::kQ4;\n#endif\n  const auto& layers = model_->layers();\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (speculative && n >= 2 && n <= 3 && MtpVectorExactPair()) {\n      // Keep the verifier's two output rows",
+      "new": "#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n    if (grouped_mtp_q4) {\n      const MtpBatchTargetScope routed_scope(MtpBatchTarget::kQ4);\n      if (!MoeBatch(l, s_.mixed, s_.block_out, n, error_msg, true))\n        return false;\n    } else\n#endif\n    if (speculative && n >= 2 && n <= 3 && MtpVectorExactPair()) {\n      // Keep the verifier's two output rows"
+    }
+  ]
+}
