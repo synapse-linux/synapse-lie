@@ -60,6 +60,15 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>Rates are in tokens/s. All 3,072 output IDs match. <a href="data/g01-halo-q2-mtp-continuation-2026-12-11.json">Download samples and receipt identities</a>.</p>
 </section>
+<section class="manual-section" id="g01-halo-mtp-c1-8k-verifier">
+  <h2>Halo C1 MTP device verification at 8K</h2>
+  <p>Each original model uses its own development binary in a same-binary comparison with 8,192 physical input tokens, chunk2048 and TG96. The rates are medians in tokens/s. PP times the entire prompt. Output IDs and speculative counters match.</p>
+  <div class="suite-map-table"><table id="g01-halo-mtp-c1-8k-table"><thead><tr><th scope="col">Original model</th><th scope="col">Control PP / TG</th><th scope="col">Automatic PP / TG</th><th scope="col">Paired TG changes</th></tr></thead><tbody>
+    <tr><th scope="row">Q2</th><td data-label="Control PP / TG">1,379.66 / 34.496</td><td data-label="Automatic PP / TG">1,377.33 / 35.240</td><td data-label="Paired TG changes">+2.04% / +2.18%</td></tr>
+    <tr><th scope="row">Q4</th><td data-label="Control PP / TG">1,231.36 / 31.363</td><td data-label="Automatic PP / TG">1,227.00 / 34.014</td><td data-label="Paired TG changes">+8.44% / +8.48%</td></tr>
+  </tbody></table></div>
+  <p><a href="data/g01-halo-mtp-c1-8k-verifier-2026-12-11.json">Download samples and verifier receipts</a>.</p>
+</section>
 <section class="manual-section" id="g01-development-checks">
   <p class="manual-kicker">Development evidence · December 10–11, 2026</p>
   <h2>Matched fixed-2K checkpoints</h2>
