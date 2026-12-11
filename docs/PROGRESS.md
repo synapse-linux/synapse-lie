@@ -1,3 +1,22 @@
+## December 11 — Verify the integrated GDN selector at long C2 frontiers
+
+The public CUDA bench at `e059f4d7e` reaches width two with original Q2
+at 131,072 physical prompt tokens and original Q4 at 32,768 per user.
+All 512 cohort output IDs match the same-build C1, archived C1 and
+the previous C2 runs. Each cell has one cold AR sample with chunk2048,
+TG128, native RoPE and cache off. Q2 median per-user PP/TG are
+1,960.82/15.63 tok/s and Q4 are 449.93/14.98 tok/s. Peak sampled owned
+GPU memory is 63,612 MiB on Q2 and 83,719 MiB on Q4. The current native
+and sanitized CUDA report exporters both render the jobs successfully.
+
+All four commands, all 37 collected hashes and two empty retirement
+scans pass. Plan
+`4aa0099aed4038efc529ae14fb8dc7df6549214cb2e017e3bc643392ed20e1c3`.
+Released registry `c8f50aaf4469ce2360cb5b6d83f249f27cf08a01ac61441c314f5038b1583f17`.
+Replay `python3 evidence/g01-spark-sp18-gdn-ds4-c2-20261211-r1/replay.py`.
+The six corrected C2/C4/C8 cells provide numerical and execution
+evidence. The full SP18 release qualification remains open.
+
 ## December 11 — Retest Q4 C4 and Q2 C8 with the integrated GDN selector
 
 The public bench at `e059f4d7e` runs original Q4 C1/C4 with 16,384
