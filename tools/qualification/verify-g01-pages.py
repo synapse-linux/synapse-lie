@@ -138,6 +138,14 @@ def main():
     for version in (summary, page.read_text(), (base / "README.md").read_text()):
         if not all(rate in version for rate in warmed):
             raise SystemExit("Warmed Q4 MTP summary differs from source")
+    resident = walk["q4_ar_resident_repeat"]
+    resident_rates = " → ".join(f'{resident["steady_medians"][arm]["pp"]:,.2f}'
+                               for arm in ("alpha", "integrated"))
+    if (resident["timing_scope"] != "prepared_phase_elapsed" or not resident["output_ids_exact"]
+            or any(len(row["pp"]["steady"]) != 6 for row in resident["sorted_rates"].values())
+            or any(resident_rates not in version for version in (
+                page.read_text(), (base / "README.md").read_text()))):
+        raise SystemExit("Resident Q4 AR summary differs from source")
     if f'{page.name}#g01-c1-walk256k' not in bench_html:
         raise SystemExit("Benchmark manual is missing the 256K replay link")
     data = validation / "g01-spark-qualification-2026-12-10.json"
@@ -189,6 +197,27 @@ def main():
     table.feed(bench_html)
     if markdown_rows != wanted or table.rows[1:] != wanted:
         raise SystemExit("Matched Spark native versus combined walk tables differ from source")
+    refine_data = validation / "g01-spark-deep-qsa-refine-walk256k-2026-12-11.json"
+    if refine_data.read_bytes() != (args.pages / "data" / refine_data.name).read_bytes():
+        raise SystemExit("Spark deep QSA data differs between project and Pages")
+    refine = json.loads(refine_data.read_bytes())
+    if (refine["samples_per_arm"] != 2 or refine["native_samples"] != 1
+            or refine["output_ids_matched_per_pair"] != 768
+            or refine["prefill_logit_hashes_matched_per_pair"] != 6
+            or [row["frontier"] for row in refine["frontiers"]] != frontiers):
+        raise SystemExit("Spark deep QSA scope or output parity differs from source")
+    wanted = [[f'{row["frontier"]:,}', f'{row["new_tokens"]:,}',
+               f'{row["native_pp"]:,.2f} / {row["native_tg"]:.2f}',
+               *(f'{row[arm]["prefill_tps"]:,.2f} / {row[arm]["decode_tps"]:.2f}'
+                 for arm in ("control", "refine"))] for row in refine["frontiers"]]
+    section = report.split("### Spark deep QSA refinement through 256K\n", 1)[1]
+    section = section.split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith("| ") and line[2].isdigit()]
+    table = MatchedTable("g01-spark-qsa-long-table")
+    table.feed(bench_html)
+    if markdown_rows != wanted or table.rows[1:] != wanted:
+        raise SystemExit("Spark deep QSA tables differ from source")
     cohorts = spark["cohort"]["widths"]
     exact = sum(row["exact_streams"] for row in cohorts.values())
     c1 = cohorts["c1"]

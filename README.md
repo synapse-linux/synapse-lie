@@ -88,8 +88,15 @@ and an incomplete memo rewrite.
 The same Spark builds run one matched original Q2 walk each through
 262,015 physical tokens. At that frontier the observed native and
 candidate prefill rates are 1,761.52 and 1,411.63 tok/s. All 768
-generated IDs match. The long-context performance gap remains open.
+generated IDs match.
 [Matched Spark Q8 walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-q8-versus-native-through-256k).
+
+The same-source deep QSA comparison measures 1,409.14 → 1,757.29 tok/s
+PP at 262,015 positions with refinement OFF and ON. Both ABBA pairs
+preserve output IDs and prefill logits. At 128K the prefill gap to the
+archived native walk remains. The refinement is an opt-in development
+candidate pending a dispatch capture on the original model.
+[Measured Spark refinement](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-deep-qsa-refinement-through-256k).
 
 The PLE correction restores all 32 historical native output IDs for this
 Spark prompt.
@@ -108,6 +115,10 @@ records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP
 repeat against the prior development build measures 1,660.25 versus
 1,656.52 tok/s PP at 2K. The single cold-start samples remain in the data.
+The separate Q4 AR resident-model repeat measures 1,579.97 → 1,584.23
+tok/s PP at 2K from archived alpha to the integrated build. Six steady
+samples per arm use the prepared-phase timer with prefix reuse disabled.
+[Matched resident-model evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-ar-fixed-2k-repeat-with-a-resident-model).
 [Results and receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md)
 · [checkpoint data](docs/development/validation/g01-fixed2048-checkpoints-2026-12-10.json).
 

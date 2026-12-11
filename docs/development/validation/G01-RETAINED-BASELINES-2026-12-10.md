@@ -425,6 +425,35 @@ external release scans verify. Plan
 Release SHA256 `6d74dab09b1a2ec7d00ef3257d14634575ac822cf004e6537fcf7b27c567cd74`.
 See `worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-ar-integrated-repeat2k-20261211-r1/`.
 
+### Q4 AR fixed-2K repeat with a resident model
+
+The same binaries and original input use public `--suite core`. This
+preserves the physical PP2048/TG128, C1, chunk2048, YaRN2 and 262,273
+allocated positions. Each of four ABBA processes loads once, runs one
+excluded first prompt, then runs three measured prompts. All jobs
+compute the entire prefix and report zero cached tokens. Durations use
+the benchmark's prepared-phase timer.
+
+| Arm | PP median, tok/s | Steady PP range | TG median, tok/s | Steady TG range |
+|---|---:|---:|---:|---:|
+| Archived alpha | 1,579.97 | 1,552.58–1,588.60 | 28.565 | 28.538–28.582 |
+| Integrated | 1,584.23 | 1,580.67–1,588.26 | 28.642 | 28.602–28.653 |
+
+Paired medians change +0.10% and +0.15% PP, and +0.33% and +0.26% TG.
+The excluded first alpha prompts measure 1,289.98 and 1,585.41 PP. The
+integrated first prompts measure 1,582.41 and 1,589.88 PP. The wider
+separate-process samples do not reproduce during steady execution in
+this scope. The prepared-phase timer and residency differ from the
+one-request corpus-walk protocol. The result qualifies the steady AR
+comparison and keeps the cause of the earlier outliers unresolved.
+
+All sixteen 128-token outputs match, including warmups. All commands,
+review and offline replay pass. Fifty-one hashes and both release scans
+verify. Plan
+`f90690a6132bb4644570ba74f36f655cad6392056d32adae26a8fef07d51b249`.
+Release SHA256 `f85deb458a2ab29f251c58ecad3ebf693e3a01d2047012352efbd14b552aa176`.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-ar-resident-repeat2k-20261211-r1/`.
+
 ### Matched Halo C1 release walk through 256K
 
 The integrated candidate `fb3c37da5` replays the December 5 physical corpus
@@ -2542,6 +2571,53 @@ The initial read-only SSH probe times out before a connection. Fresh
 admission and both masked build checks pass in the actual measurement window.
 See [frontier data](g01-spark-native-combined-q8-walk256k-2026-12-11.json)
 and `worktrees/g01-spark-serving/evidence/g01-spark-native-combined-q8-walk256k-20261211-r1/`.
+
+### Spark deep QSA refinement through 256K
+
+Original Antirez Q2, C1 AR, native RoPE, chunk2048 and TG128. The
+same-source ABBA switches only deep QSA refinement. The table shows
+PP/TG in tokens/s. OFF and ON are medians of two walks. The archived
+native column is one earlier matched walk.
+
+| Frontier | New tokens | Archived native PP / TG | Refinement OFF PP / TG | Refinement ON PP / TG |
+| ---: | ---: | ---: | ---: | ---: |
+| 8,192 | 8,192 | 2,370.96 / 28.79 | 2,350.03 / 28.46 | 2,357.58 / 28.52 |
+| 16,384 | 8,192 | 2,293.62 / 28.66 | 2,277.07 / 28.40 | 2,279.75 / 28.42 |
+| 32,768 | 16,384 | 2,237.26 / 26.98 | 2,202.54 / 27.97 | 2,207.24 / 27.98 |
+| 65,536 | 32,768 | 2,106.14 / 27.62 | 2,049.26 / 26.44 | 2,057.48 / 27.23 |
+| 131,072 | 65,536 | 1,957.54 / 27.13 | 1,830.40 / 26.96 | 1,829.57 / 26.93 |
+| 262,015 | 130,943 | 1,761.52 / 26.23 | 1,409.14 / 26.10 | 1,757.29 / 26.08 |
+
+At 262,015 positions the two paired PP changes are +24.65% and +24.77%.
+The ON median reaches 99.76% of the earlier native PP observation. TG
+changes by about −0.09% in each pair. The two 128K pairs change −0.22%
+and +0.13% PP. The 128K ON median remains 6.54% below the earlier native
+observation. This frontier ends before the first eligible 131,328-position
+tile. Median final-prefix restore/replay is 66.37 → 66.33 seconds and
+remains outside the PP and TG timers. The separate earlier native
+observation supplies a reference and has no repeated-trial spread.
+
+All four walks exit 0. Both pairs match all 768 output IDs and six
+prefill-logit hashes. The local replay also matches the archived native
+IDs and logits at all six frontiers. All 26 collection hashes and both
+external release scans verify. Plan
+`b6552ba9328b87b0aa4b80b847172f4ba2f90de85be0aa59152cac93e0932fe1`.
+[Raw rates, variance and receipt identities](g01-spark-deep-qsa-refine-walk256k-2026-12-11.json).
+
+The separate fixed-BF16 oracle matches published selection IDs and
+statuses at 131,328 and 261,888 positions, including a non-vector pitch,
+upstream and position faults, recovery and replay of the seven-node CUDA
+graph. Its numeric stage exits 0. The first Nsight attempt uses the
+installed version's default capture-end shutdown, so its program exits
+143 before the final output check. It releases cleanly. The repeat sets
+`--capture-range-end=stop` and retains all four device traces, including
+the exact carrier, retained filter, rescore and both selectors. Summed
+kernel time is 3.233 → 1.678 ms at 131,328 and 7.800 → 3.321 ms at
+261,888. These are isolated synthetic device times. Local SQLite replay
+matches all four trace hashes and stage counts. All 26 stage artifacts
+and both release scans verify. The product option remains opt-in pending
+a dispatch trace on the original model and its promotion check.
+See `worktrees/g01-spark-serving/evidence/g01-spark-deep-qsa-refine-oracle-trace-20261211-r2/`.
 
 ### Optional delegation during G01
 
