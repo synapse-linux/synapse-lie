@@ -1,3 +1,28 @@
+## December 12 — Qualify F32 key lookahead on original Q2 and Q4
+
+The private relink starts from `67bce4242` and replaces one attention
+object. All 45 other linked GPU objects and all 28 existing functions in
+the replaced object match in device bytes. The new leaf uses 114 VGPRs,
+38 SGPRs, 12,544 LDS bytes and no scratch. Its original control uses
+113 VGPRs and 37 SGPRs.
+
+Four paired C1 MTP comparisons per original model use physical PP2048,
+chunk2048, TG128 and native 4,096-position allocation with cache off.
+All 2,048 generated IDs and all draft, accept and decode-call counters
+are exact. Separate TG1 traces show 12 selected four-head launches per
+arm. Their attention sums decrease 139.491 → 132.795 ms on Q2 and
+137.700 → 131.461 ms on Q4. Median paired PP increases by 0.59% and
+0.40%, with three improving pairs each. The Q2 opening control and Q4
+opening candidate are slow outliers. Paired TG deltas stay within 0.65%.
+
+The frozen screen passes, as do the local replay, 141 sealed hashes and
+two empty release scans. Peak CPU temperature is 94.625 °C. The new leaf
+has short-MTP numerical and timing evidence. Automatic selection and
+adjacent, server and broader task scopes remain pending.
+Plan `4be9b3bc513e996a6fd86302893876cc78ac2c87fd9c3779266cc3bb304ad0c9`.
+Release `89e518f2bd7141108268055051b8f7ff494f4ff8121800d73ef1acbcf355e982`.
+Scope `evidence/g01-halo-dense-f32-score-prefetch-model2k-20261212-r1/`.
+
 ## December 11 — Measure the F32 attention score and value costs
 
 The gfx1151 synthetic four-head fixture compares the current F32
