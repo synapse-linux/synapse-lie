@@ -513,6 +513,43 @@ static int mtp_first_chunk_default() {
  CHECK(wide.heads_per_block == 4 && wide.launch.x == 6);
  return 0;
 }
+static int mtp_16k_prefill_default() {
+ constexpr unsigned chunk = 2048, frontier = 8192, capacity = 16384;
+ for (unsigned start = 0; start < capacity; start += chunk) {
+  const lie_qwen_attention_model_request request{chunk,start,24,2,256,4,capacity/128,
+      chunk,capacity,start!=0,false,true};
+  CHECK(lie_qwen_attention_mtp_f32_prefill_default(&request) == (start < frontier));
+  auto unqualified = request;
+  ++unqualified.start_pos;
+  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&unqualified));
+  unqualified = request;
+  unqualified.sparse = !request.sparse;
+  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&unqualified));
+ }
+ const lie_qwen_attention_model_request sparse{chunk,frontier-chunk,24,2,256,4,
+     capacity/128,chunk,capacity,true,false,true};
+ for (unsigned allocation : {capacity-1,capacity+1,32768u}) {
+  auto request = sparse;
+  request.context_capacity = allocation;
+  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ }
+ auto request = sparse;
+ --request.rows;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request = sparse;
+ request.last_only = true;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request = sparse;
+ request.ordinary_prefill = false;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request = sparse;
+ request.mask_words = frontier/128-1;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request = sparse;
+ request.kv_heads = 4;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ return 0;
+}
 static int grouped_softmax_default() {
  constexpr unsigned chunk = 2048, frontier = 65536, capacity = 67584, deep = 262144;
  for (bool q2 : {false,true})
@@ -577,6 +614,7 @@ static int grouped_softmax_default() {
 }
 int main() {
  CHECK(mtp_first_chunk_default() == 0);
+ CHECK(mtp_16k_prefill_default() == 0);
  CHECK(q8_merge_plan() == 0);
  CHECK(compact_decode_plan() == 0);
  CHECK(compact_decode_native_capacity() == 0);

@@ -90,6 +90,7 @@ bool lie_qwen_attention_q8_merge_default(uint32_t start_pos, bool antirez_q4, bo
 enum {
     F32_CHUNK_ROWS = 2048,
     F32_TRIPLE_FRONTIER = 8192,
+    F32_EARLY_CAPACITY = 16384,
     F32_FIRST_COMPACT_POSITION = 32768,
     F32_BITMAP_FRONTIER = 65536,
     F32_COMPACT_FRONTIER = 262144,
@@ -295,6 +296,11 @@ bool lie_qwen_attention_mtp_f32_prefill_default(const lie_qwen_attention_model_r
      * exact short allocation, with unchanged target and restored logits. */
     if (r->context_capacity == 2u * F32_CHUNK_ROWS)
         return r->start_pos == 0 && !r->sparse;
+    /* The 16K Q2/Q4 replay qualified the first dense chunk and three sparse chunks. */
+    if (r->context_capacity == F32_EARLY_CAPACITY) {
+        lie_qwen_attention_plan plan;
+        return f32_prefill_plan(r, true, F32_TRIPLE_FRONTIER, F32_TRIPLE_FRONTIER, &plan);
+    }
     return r->context_capacity == F32_COMPACT_FRONTIER + 129u &&
         r->start_pos <= F32_COMPACT_FRONTIER - F32_CHUNK_ROWS &&
         r->start_pos % F32_CHUNK_ROWS == 0;
@@ -362,7 +368,7 @@ bool lie_qwen_attention_f32_prefill_early_compact_route(const lie_qwen_attention
 }
 
 bool lie_qwen_attention_f32_bitmap_dpp_default(const lie_qwen_attention_model_request *r) {
-    return r && r->sparse && r->context_capacity == 16u * 1024u &&
+    return r && r->sparse && r->context_capacity == F32_EARLY_CAPACITY &&
         r->start_pos >= F32_CHUNK_ROWS && r->start_pos <= F32_TRIPLE_FRONTIER - F32_CHUNK_ROWS &&
         r->start_pos % F32_CHUNK_ROWS == 0;
 }
