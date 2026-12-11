@@ -256,7 +256,7 @@ if(NOT compact_decode_call_count EQUAL 2 OR
 endif()
 string(FIND "${paired_executor}" "const bool short_allocation = f32_request.context_capacity == 4096u;" dense_short)
 string(FIND "${paired_executor}" "const bool full_allocation = f32_request.context_capacity == 262273u;" dense_full)
-string(FIND "${paired_executor}" "const bool short_dense = short_allocation &&\n          (mtp_f32_prefill || lie_kernel_variant_enabled(false, dense_ar_override));" dense_ar_guard)
+string(FIND "${paired_executor}" "const bool short_dense = short_allocation &&\n          (mtp_f32_prefill || lie_kernel_variant_enabled(true, dense_ar_override));" dense_ar_guard)
 string(FIND "${paired_executor}" "short_dense || (mtp_f32_prefill && full_allocation), dense_override" dense_default)
 string(FIND "${paired_executor}" "(short_allocation || (full_allocation && mtp_f32_prefill))" dense_full_guard)
 string(FIND "${paired_executor}" "const bool full_tiles = short_dense &&" full_tiles_guard)
