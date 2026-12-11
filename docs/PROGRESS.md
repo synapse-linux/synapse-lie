@@ -1,3 +1,42 @@
+## December 11 — Verify Panel16 against the retained Q2 MTP task prompts
+
+The first task control receives the build-info GPU mask and exits before
+inference with `HIP device properties unavailable`. Both release scans
+are empty and the 19 artifact hashes verify. The retry binds the original
+inference environment by phase name and reserves two ephemeral loopback
+ports in its frozen plan.
+
+The two servers use `bc3c3d59a`, original Q2 MTP, capacity 262,273,
+YaRN2, chunk2048, max-active one and both inference caches off. Recall,
+structured arithmetic and typed tool-call output all pass with Panel16
+off and on. The physical inputs span 3,051–3,369 tokens. Each request
+computes two prefill calls and exercises MTP. Paired visible outputs,
+decoded tool values, finish reasons, token usage and draft/accept
+counters match. There are 17 proposals and 10 acceptances per arm.
+The local review matches the sealed review. All 36 artifact hashes,
+ephemeral port closure and two empty retirement scans verify.
+Plan `ace1d615dab187e95feabbc846768c80d64064867eb58501f9d18e899ef899e3`.
+Release `6b1e628d05ab3ed8e17340b60ff6fb0aaed3eae3796b7ebeea6ed2bd5cef886f`.
+Scope `evidence/g01-halo-q2-mtp-panel16-long-quality-20261211-r2/`.
+
+The source-composition check fails before `857bcbcd1` and passes
+after it. This commit selects Panel16 automatically within the
+qualified fused-GDN profile and retains the capacity, shape, state
+and C1 guards. The SSD identity records the selection for the
+eligible Q2 profile. Device dispatch of the rebuilt automatic path
+passes on original weights. Both automatic cases at capacities 4,096
+and 262,273 select 36 Panel16 recurrent and 36 input kernels. Both
+explicit opt-outs and the neighboring 16,384 automatic control select
+36 fused-half calls. At each paired capacity all frontier logits,
+135 serialized sections, 32 output IDs and MTP cycle counts match.
+The five profiles and masked preflight pass. The independent replay
+agrees with the sealed review, and both release scans are empty.
+Plan `7f45c268c4053520f9309a294bc138320b65547d79b7f28b2823d232c44856dd`.
+Release `54fa8f4d68872ccbfbb47fc5691111e12bd745ecf9398ddb73766ef5505cf136`.
+Scope `evidence/g01-halo-q2-mtp-panel16-default-oracle-20261211-r1/`.
+The dispatch proof is profiled. The paired unprofiled walk below
+supplies the performance evidence for the leaf.
+
 ## December 11 — Qualify the Q2 MTP Panel16 first chunk at release allocation
 
 `bc3c3d59a` extends the existing default-off C1 diagnostic to 262,273
