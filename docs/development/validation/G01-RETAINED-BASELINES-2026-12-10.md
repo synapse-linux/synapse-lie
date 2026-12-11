@@ -1426,6 +1426,28 @@ Release `8831cd34affbca503d60f865605023b04926cff052bff4d06495750c6f4892d5`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-residency-abba-20261211-r1/`.
 Replay `python3 review.py remote "$(cat plan.sha256)"` in the scope.
 
+#### Metadata-only Halo PLE page manifest through 32K
+
+The retained Q4 header hash binds the original BF16 table's 320-byte
+rows and its file range. The unchanged C17 n-gram planner maps the
+canonical 32K inputs to row IDs. The first four chunks contain all
+510,863 read offsets from the earlier four diagnostic processes.
+Each trace covers at least 98% of its corresponding unique row set.
+The manifest selects 256 distinct pages spread across the sorted
+page set of each 2,048-token chunk.
+
+A read-only `mincore` rehearsal uses a `PROT_NONE` mapping and checks
+the owner's file identity before and after the sample. It sees 255–256
+of 256 first-8K pages resident, 245 at 16K, and 210 at 32K. The 16
+snapshots take 9.27 ms in total. They are observations of cache
+state at one instant and do not load model rows. Use the same
+manifest outside normal benchmark timers to witness initial file
+residency in the next earlier/current comparison. Model allocation
+may change residency between the snapshot and actual execution.
+
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-residency-manifest-20261211-r1/`.
+Manifest SHA256 `8d14f2256d1f483f759de94b5b44ed5e664a2136ecccd327a01c1447a374a822`.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
@@ -5288,6 +5310,53 @@ phase throughput. Keep the aligned prefill gain independently.
 
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-paced-c1-decode-code-20261211-r1/`.
 Evidence `device-code.jsonl`, `device-code-full.jsonl` and `resource-usage.jsonl`.
+
+#### Spark matched Q4 direct decode restoration
+
+The retained current fixed-2K trace attributes 216.33 ms to gate/up
+and 87.90 ms to direct down across 1,536 calls each, 23.33% of the
+1,304.20 ms decode interval. An isolated bench relink embeds the
+earlier and current modules without recompiling either. Both module
+payloads and the three expected pairs of SM121 code hashes verify.
+The production grouped prefill launch is shared by the two arms.
+The private selector switches the direct single-row launches before
+graph capture. R1 stops at link time because the host lacks the build
+libraries. R2 relinks in the pinned GPU-masked build image and
+verifies both asset identities, container retirement and release.
+
+The bounded original Q4 C1 AR ABBA uses matched physical PP2048,
+chunk2048 and TG32. Each process runs one excluded warmup and two
+timed samples. Prefill logit hashes and all 256 measured output IDs
+agree with the original retained fixture. Host call witnesses
+confirm the selected direct route for every process.
+
+| Phase | Current median, tok/s | Retained direct median, tok/s | Paired changes |
+| --- | ---: | ---: | --- |
+| Prefill | 493.11 | 492.92 | +0.066%, −0.040% |
+| Decode | 25.562 | 25.900 | +1.168%, +1.672% |
+
+Separate traces reach 48 aligned grouped gate/up launches and 3,072
+direct decode launches on both paths. The disputed gate/up sum
+decreases 216.32 → 201.61 ms. Down decreases 88.11 → 87.23 ms.
+The decode device span decreases 1,305.41 → 1,280.21 ms. These
+sums exclude the unprofiled throughput samples. The restored direct
+code recovers a decode cost on this fixed-2K path. The earlier paced
+long-context loss still needs repetition with the normal build.
+Select the restored code only after source integration demonstrates
+the intended compiled path and holds the prefill and cohort gates.
+
+All commands and local replay pass. Peaks are 64.0 °C GPU and
+71.3 °C platform. Two retirement scans find empty owned groups and GPU
+clients. The keeper seals 38 stage files and the release verifies
+39 text hashes. The local replay independently verifies both raw
+SQLite hashes. Build plan
+`3b70036ddd89750d6c6bca3746294956546e39149b1b3d30515afb1d7b195edd`
+and workload plan
+`2e5f7d354374583601898ea9ec9ab34ccf5795f0f214ab1b9169872dfc9e2289`.
+Released registry
+`108e527f8175deaa4f938eab12898e14feb1efda04f6604ea27c3a5f7992b5b2`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-decode-restore-model2k-20261211-r1/`.
+Replay `python3 offline-review.py` from that scope.
 
 ### Spark original Q2 and Q4 long cohorts
 
