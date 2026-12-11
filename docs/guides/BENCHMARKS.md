@@ -123,6 +123,12 @@ no new checkpoint. PP/TG use whole owner-phase elapsed time, including readiness
 and orchestration; PP counts only new physical tokens. Per-call timers remain
 separate in job records.
 
+For a thermally paced diagnostic, set `LIE_BENCH_WALK_PAUSE_MS` to the
+desired pause between completed frontiers, up to 300,000 milliseconds.
+The core benchmark retains the checkpoint and records each actual wait
+as a `walk_pause` event. PP/TG exclude the pause. The full invocation
+includes it. Keep paced diagnostics distinct from continuous-run results.
+
 `--restore cache` with positive `--kv-cache-ram-mb` retains the previous
 `core-corpus-walk-v1` diagnostic. With row preparation, that route uses
 `prepared_phase_elapsed`: it includes the asynchronous row preparation from
