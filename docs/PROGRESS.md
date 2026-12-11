@@ -1,3 +1,31 @@
+## December 11 — Qualify the normal Spark original-Q4 C1 decode build
+
+`c469cfd5f` reproduces the retained single-row gate/up and F32 down
+instruction words, with identical grouped-prefill instructions to
+`b0e99e683` for the two reached kernels. The CUDA operand fixture
+matches all 7,040 BF16 activation and 28,160 F32 output words.
+
+On original Q4 C1 AR, the normal binaries use the same physical
+PP2048, chunk2048 and TG32 in both orders. Median PP is 492.12 →
+492.60 tok/s. The paired PP changes are +0.307% and −0.004%.
+Median TG is 25.623 → 25.932 tok/s, with +1.120% and +1.044% in the
+two pairs. Each measured sample matches the reference output IDs
+and prefill and decode logit hashes. Both timing guards pass.
+Separate CUDA traces confirm 1,536 launches of each direct function
+and 48 aligned grouped prefill launches on each binary. Gate/up
+time in the traces goes from 215.73 to 203.27 ms. Direct down goes
+from 87.86 to 88.48 ms. The full device decode span decreases by
+6.84 ms. The measured timings come from the unprofiled arms.
+
+The frozen review, 44 text hashes, two raw trace hashes and two
+independent empty retirement scans pass. Peak GPU and platform
+temperatures are 63.0 °C and 71.4 °C. The longer paced walk, original-Q4
+task quality and affected cohort checks remain separate evidence gates.
+Plan `e49669f24e4dee541020f690d0febe64ba4d5d6da0cfa0d33a7d1eb97ffbffcf`.
+Registry `1d124c5d6ae828ef3bde6bb37489068a4ea17b737670209e4a6d48062de00572`.
+Scope `evidence/g01-spark-q4-c1-source-model2k-20261211-r1/`.
+Run `python3 offline-review.py` in that scope to replay the review.
+
 ## December 11 — Repeat the paced Spark Q4 walk with the current default
 
 The original Q4 C1 AR repeat on `b0e99e683` uses the physical histories,
@@ -40,7 +68,8 @@ PP is 493.11 → 492.92 tok/s. All retained numeric witnesses agree.
 Both traces retain 48 grouped aligned prefill launches and 3,072
 direct decode launches. Direct gate/up time moves from 216.32 to
 201.61 ms. The diagnostic relink and model run both release cleanly.
-The normal source build and deeper decode still require verification.
+The subsequent normal build confirmation is recorded above. The
+deeper decode comparison uses a separate paced scope.
 
 The first masked relink exits 1 because the host has no development
 library links. The second uses the pinned build image with no GPU
