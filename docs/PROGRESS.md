@@ -1,3 +1,26 @@
+## December 11 — Select writable-page preparation in the Spark executor
+
+`77ab92b56` selects the measured capture transport for original Q2 C1
+snapshots at 8,192–32,768 positions, a 2,048-row prefill allocation and
+payloads up to 1 GiB. The matched walk uses physical chunk2048.
+The provider retains the GB10, KV8 and scalar text position guards.
+The original Q4 catalogue and checkpoint restore keep their serial
+transport. CUDA batch copy stays diagnostic. Capture bytes, state format,
+and the cache identity use the existing contracts.
+
+Six focused tests pass normally and with ASan/UBSan and leak detection.
+The host transfer fixture verifies the Q2 selector and serial override,
+non-GB10 and ordinary fallback, byte parity, and partial enqueue failure.
+The isolated CUDA 13.3 build passes for bench and server. The executor
+object links the Q2 capture entry point. Independent release verifies
+both binary hashes. The first collection had expected the bench JSON
+field `synthetic` in the server JSON. The corrected verifier accepted
+the same closed build without a rebuild.
+
+GPU ABBA through 262,015 positions is in progress under the normal
+selector, with the retained native binary and no diagnostic override.
+Plan `0f9b99600ea40c04b624541111012ba0a7e2cfe826d164b5e5acb80b743c2352`.
+
 ## December 11 — Recover Spark Q2 snapshot capture in the matched 64K walk
 
 Eight original-Q2 C1 AR walks use one CUDA 13.3 binary at `063b005dd`.
