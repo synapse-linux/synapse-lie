@@ -3577,6 +3577,7 @@ if(LIE_CUDA_KERNELS)
     add_library(lie_cuda_qsa_refine STATIC src/cuda_qsa_refine.c
       kernels/cuda/qsa_score_matrix_carrier_tile32x128.cu
       kernels/cuda/qsa_refine_candidates.cu
+      kernels/cuda/qsa_refine_compact_packed.cu
       kernels/cuda/qsa_refine_compact_vector4_retained.cu
       kernels/cuda/qsa_refine_select.cu)
     target_compile_features(lie_cuda_qsa_refine PRIVATE c_std_17)
