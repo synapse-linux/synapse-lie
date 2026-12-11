@@ -1,3 +1,37 @@
+## December 11 — Count expert reuse in narrow Q2 verification
+
+The host-only witness on `73770f3cc` compares the original Q2 at C1
+with the retained 8,192 physical input IDs, chunk2048, 16,384 positions,
+TG96 and cache disabled. Both width controls preserve all 96 output
+IDs from the retained device attribution. The witness reads the
+per-row top-ten IDs after the existing singleton MoE path consumes
+them. It uses eager execution for the observed speculative window.
+The host overlay leaves the compiled HIP device image byte-identical.
+
+| Reached width | Captured cycles | Mean unique per layer at 33 shared bases | Repeated selections | Mean unique at 14 previously fully accepted bases |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | 55 | 15.952 / 20 | 20.24% | 16.443 / 20 |
+| 3 | 44 | 21.104 / 30 | 29.65% | 22.076 / 30 |
+
+Across 33 matched bases and 48 layers, the first two rows' ordered
+top-ten IDs match in all 3,168 comparisons. The third row adds 5.15
+unique experts per layer on average against ten selections. The
+counts bound possible within-step weight reuse. Actual cache traffic
+and grouping overhead need a separate comparison. Adapt the existing
+IQ2 grouped gate/up launch at two and three rows while retaining
+per-row routing, Q2_K down and epilogue for the first candidate.
+
+The initial host link omitted source-specific compiler defines and
+failed its device-image identity check. The corrected link passes.
+The first runtime scope reads all 48 layers of one two-row cycle then
+exits 1 when the synchronous probe is reached during graph capture.
+Its 14 hashes and retirement verify. The retry limits eager execution
+to the observed verification windows, passes its reviewer and matches
+the local replay over 25 collected hashes. Both retirement scans pass.
+Plan `befa2cc7a41d4c7734e4b0fd13e4aee982a36284b1587b5bfdb9fbb2a2e8d4a7`.
+Release `c742cb81463f34dfbcccc626611281bc7150a4dbe0c33b0876d7ac933d78a786`.
+Replay `python3 evidence/g01-halo-q2-mtp-expert-union-model8k-20261211-r2/compare-histories.py`.
+
 ## December 11 — Isolate Q2 C1 MTP prefill GDN routing at 2K
 
 The shared-attention TG1 capture at physical PP2048 and capacity 4,096
