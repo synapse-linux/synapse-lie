@@ -19,6 +19,17 @@ the original failed tolerance. No original-model timing follows this
 failed gate.
 Scope `evidence/g01-spark-q4-mxfp4-mma-integrated-fixture-20261211-r1/`.
 
+The first-failure capture repeats the same mismatch and records the
+640 encoded weights and 640 BF16 inputs for synthetic pair 1,601,
+channel 685, expert 82. A wider independent sum gives −0.00127862254
+and rounds to the same BF16 word as the scalar result. The absolute
+products sum to 109.22342. That cancellation explains why the changed
+accumulation order matters on this synthetic output. The original
+default and numerical tolerance remain the reference. The corrected
+external verifier validates the diagnostic receipt and both empty
+retirement scans. Replay
+`python3 evidence/g01-spark-q4-mxfp4-mma-operands-capture-20261211-r1/review-operands.py`.
+
 ## December 11 — Test the original MXFP4 operand layout with BF16 matrix instructions
 
 On GB10, the isolated K640/N2560 fixture uses the existing BF16
