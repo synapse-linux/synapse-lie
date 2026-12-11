@@ -208,7 +208,7 @@ def main():
               for k in ("prefill_tps", "decode_tps")),
         ])
     section = report.split("#### Same-window Q4 C8 confirmation\n", 1)[1]
-    section = section.split("\n### ", 1)[0]
+    section = section.split("\n### ", 1)[0].split("\n#### ", 1)[0]
     markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
                      for line in section.splitlines() if line.startswith(("| AR", "| MTP"))]
     table = MatchedTable("g01-halo-q4-c8-table")
@@ -694,6 +694,54 @@ def main():
     if (table.rows[1:] != rows or markdown_rows != rows
             or any(data.name not in surface for surface in (readme, section, bench_html))):
         raise SystemExit("Current 256K table, README, report or Pages links differ from source")
+
+    data = validation / "g01-current-c8-qualification-2026-12-11.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Current C8 data differs between project and Pages")
+    c8 = json.loads(data.read_bytes())
+    if c8["protocol"] != dict(physical_prompt_per_user=8192, chunk=2048, output_per_user=128,
+                              users=8, rope="native", cache="off", order="ABBA"):
+        raise SystemExit("Current C8 data uses unexpected geometry")
+    rows = []
+    for model, case in c8["halo"].items():
+        if (len(set(case["input_hashes"])) != 8 or case["output_ids_match"] != 4096
+                or not case["exact_ar_mtp"] or set(case["cells"]) != {"ar", "mtp"}):
+            raise SystemExit(f"Current Halo C8 parity differs for {model}")
+        for mode, cell in case["cells"].items():
+            timing = cell["timing"]
+            if cell["exact_release_streams_per_arm"] != {mode + "-a": 8, mode + "-b": 8}:
+                raise SystemExit(f"Current Halo C8 release witnesses differ for {model}/{mode}")
+            for phase in ("prefill_tps", "decode_tps", "wall_tps"):
+                for arm in ("release", "integrated"):
+                    samples = timing[phase][arm + "_samples"]
+                    if len(samples) != 2 or abs(timing[phase][arm] - 2 / sum(1 / rate for rate in samples)) > 1e-10:
+                        raise SystemExit(f"Current Halo C8 aggregation differs for {model}/{mode}/{phase}")
+            rows.append([f"{model.upper()} {mode.upper()}",
+                         *(f'{timing["prefill_tps"][arm]:,.2f} / {timing["decode_tps"][arm]:.2f}'
+                           for arm in ("release", "integrated"))])
+    table = MatchedTable("g01-current-halo-c8-table")
+    table.feed(bench_html)
+    if table.rows[1:] != rows or len(rows) != 4:
+        raise SystemExit("Current Halo C8 table differs from source")
+    spark_c8 = c8["spark"]
+    if (spark_c8["id_matches"] != 4096 or not spark_c8["decode_counts_match"]
+            or [arm["aligned_gate_up"] for arm in spark_c8["arms"]] != [False, True, True, False]
+            or {arm["build"] for arm in spark_c8["arms"]} != {spark_c8["build_id"]}):
+        raise SystemExit("Current Spark Q4 C8 identity or parity differs from source")
+    rows = []
+    for field, label, places in (("median_per_user_pp", "Prefill per user", 2),
+                                 ("median_per_user_tg", "Decode per user", 3),
+                                 ("aggregate_end_to_end_tg", "Output over full request", 3)):
+        a0, b1, b2, a3 = [arm[field] for arm in spark_c8["arms"]]
+        metric = spark_c8["metrics"][field]
+        if (metric["control_median"] != median((a0, a3)) or metric["candidate_median"] != median((b1, b2))
+                or metric["paired_percent"] != [100 * (b1/a0 - 1), 100 * (b2/a3 - 1)]):
+            raise SystemExit(f"Current Spark Q4 C8 aggregation differs for {field}")
+        rows.append([label, f'{metric["control_median"]:.{places}f}', f'{metric["candidate_median"]:.{places}f}'])
+    table = MatchedTable("g01-current-spark-q4-c8-table")
+    table.feed(bench_html)
+    if table.rows[1:] != rows or any(data.name not in surface for surface in (readme, bench_html)):
+        raise SystemExit("Current Spark Q4 C8 table, README or Pages links differ from source")
     print("Release and development data, README, Pages tables and links agree")
 
 

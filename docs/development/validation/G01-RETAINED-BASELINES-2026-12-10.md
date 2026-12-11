@@ -634,6 +634,18 @@ with PLE wait and GPU activity aligned to frontier boundaries. One
 walk per build observes depth dependence. Repeated trials estimate
 variation at the same frontier.
 
+The sealed full-walk replay gives identical reported attention dispatch
+at all 128 Q4 AR frontiers and identical final host kernel plan records.
+This verifies the recorded route fields. Q4 AR issues 4,143,717 and
+4,143,713 buffered read calls, with a maximum difference of two calls
+at one frontier. Its median timed prefill increase is 172.69 ms. The
+generic preparation counter covers 99.988–99.999% of the prefill timer
+in these walks. It measures ticket observation across almost the whole
+prefill, so the numerical difference between those timers cannot isolate
+PLE wait. Use the private stage-ready and dependency-wait timestamps
+for that distinction. See `replay.py` in
+`worktrees/g01-halo-serving/evidence/g01-halo-q4-ar-full-walk-attribution-20261211-r1/`.
+
 All four model commands, masked preflight and the frozen review exit 0.
 Independent local replay reproduces the remote review. All 38 hashes
 and two empty retirement scans verify. Plan
@@ -1285,12 +1297,39 @@ the restricted runner. The original sandbox runs preserve four real-kernel
 `EPERM` failures and the LeakSanitizer ptrace failure. A read-only check on
 Halo returns `io_uring_disabled=0`. Neither check establishes model selection.
 
-The original-GGUF 8K replay rehearses an OFF/ON/ON/OFF comparison in the
-same binary with PP2048, TG128, full release allocation and zero replay.
-It checks exact archived output IDs and requires reached asynchronous
-batches in every enabled prefill chunk. The CPU reviewer fixture rejects
-an enabled arm with a missing ring. The model comparison is pending a
-fresh GPU window. The diagnostic remains separate from the normal client.
+The original-GGUF 8K replay runs OFF/ON/ON/OFF on the same binary with
+PP2048, TG128, full release allocation and zero replay. All 2,048 output
+IDs match the short-corpus reference. Both enabled arms execute 15,236
+asynchronous batches over 121,881 prepared rows, with 349,184 owned ring
+bytes and zero recorded failures. Both controls record zero async work.
+
+| Physical frontier | Buffered PLE blocked A0 / A3, ms | Async blocked B1 / B2, ms | PP gain, paired % |
+| ---: | ---: | ---: | ---: |
+| 2,048 | 962.99 / 478.17 | 142.90 / 282.13 | +57.51%, +12.64% |
+| 4,096 | 1,041.01 / 17.61 | 16.35 / <0.01 | +65.41%, +0.23% |
+| 6,144 | 985.52 / 26.86 | 19.79 / 10.42 | +60.30%, +2.48% |
+| 8,192 | 939.78 / 22.61 | 18.00 / 13.28 | +58.21%, +3.82% |
+
+Both pairs improve at every frontier. The large gains coincide with
+blocked waits removed from the first control. Its four owner-prefill
+deltas agree with the blocked-wait deltas within 8.90 ms. In the reverse
+pair the deviation reaches 50.62 ms. The raw TG pairs range from −1.82%
+to +2.68%. Preserve the measurements as diagnostic evidence. The repeat
+uses the first 32K tokens of the canonical release corpus, which differs
+from this short input, and keeps the normal launch path pending the
+longer prefill, decode and output check.
+
+The diagnostic's open path returns an error when async ring creation
+fails. A release selection requires a bounded equivalent buffered path
+when optional ring setup fails cleanly, with owned I/O retired before
+resources are reused. Existing failure and ownership semantics still
+apply after work is accepted. [Reader admission](../../../src/row_reader.c).
+
+All four commands, masked preflight, frozen review, local replay, 37
+hashes and the independent release verify. Plan
+`05de5849b73ce89b7f6bb6fd75f0174ed16147a4ca6651dd898c610959436c71`.
+Release `da40ea1ff581e6ea8e03318021a8e204cb8b2b9cbd7acaffe018b3bcb41267d0`.
+Model scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-async-model8k-20261211-r1/`.
 Build and preparation
 `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-async-observer-build-20261211-r1/`.
 Host tests
@@ -5092,6 +5131,16 @@ Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-core-paced256k-20261211
 Plan `0ae5dcbcf4e77d0e732155316b8da14d247ba6ee3cfdb28aab1cb613d32e32f0`.
 Released registry SHA256 `88ccb0e0e30fc319a224d87ed777fef7d814bd7e50771c26938ecffcbc526523`.
 
+The selected `b0e99e683` binary repeats all four paced frontiers with
+the retained physical history, timer boundary, 120-second pauses and
+85 °C guard. The frozen reviewer now compares all 512 emitted IDs to
+the earlier paced run. Host rehearsal replays all four references and
+detects a changed token at the last frontier. Plan
+`0dd581ac3cd2dec9a25aa0d730682cc33623bb1eb083e2a18ba94cce70aeed6d`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-default-paced256k-20261211-r1/`.
+This accepted run remains in progress. Its fixed-2048 gain comparisons
+retain their separate scope.
+
 ### Spark original Q2 and Q4 long cohorts
 
 One cold shared-core AR observation per cell on build `0032f15e9`,
@@ -5797,7 +5846,19 @@ arms reuse the R3 inputs, output budget and cooling guard. A disables
 aligned gate/up word loads and B leaves the normal selection enabled.
 The existing driver polling records optional SM clocks and board
 power along with the thermal guards. The throughput arms remain
-unprofiled. Source audit and prospective replay
+unprofiled. Per-user PP is 439.94 → 488.25 tok/s and per-user TG
+is 7.998 → 8.018 tok/s. The PP gain is 10.93% and 11.03% in the
+two orders. TG varies by +0.12% and +0.39%, with a 0.26% control
+spread. Full-request aggregate TG rises from 6.180 to 6.783 tok/s.
+All 4,096 output IDs and decode batch counts match. Median SM clock
+in the final 15 sampled seconds of each process is 2,392 MHz. Peak
+platform temperature is 82.0 °C. These measurements qualify the
+transport at C8 and leave the earlier cross-binary TG difference
+unattributed. All 36 hashes and two empty retirement scans verify.
+An initial SSH collection timeout precedes a successful retry on the
+same release. Release registry
+`fd79ddbcafe2c2a6cc2da9b47b29049d0a2aefa4c6f9795129c3a080da3cf10d`.
+Source audit and replay
 `worktrees/g01-spark-serving/evidence/g01-spark-q4-c8-gate-isolation-20261211-r1/`.
 
 #### Spark original Q4 MXFP4 down transport rejection
@@ -5997,6 +6058,34 @@ check. Both scopes need a fresh verified predecessor before admission.
 Neither rehearsal supplies model output or timing. Current build and
 reproducible preparation are in
 `worktrees/g01-halo-serving/evidence/g01-halo-combined-c8-build-20261211-r1/`.
+
+#### Current Halo Q4 C8 replay
+
+The current `67bce4242` replays the historical Q4 C8 workload on the same
+verified lossless row backing. It retains eight distinct 8,192-token
+prompts, chunk2048, TG128, native RoPE, 16,384 allocated positions and
+cache off. Each mode has two observations with harmonic aggregation.
+
+| Mode | Released PP / aggregate TG | Current PP / aggregate TG | Current end-to-end aggregate TG |
+| --- | ---: | ---: | ---: |
+| AR | 1,167.19 / 72.62 | 1,128.81 / 72.86 | 14.14 |
+| MTP | 1,194.54 / 71.17 | 1,187.82 / 71.13 | 14.65 |
+
+All 32 streams match their released witnesses and agree across AR and
+MTP. Current AR PP samples are 1,077.91 and 1,184.75 tok/s. The lower
+sample drives the 3.29% harmonic mean deficit against the separate
+release. Current AR TG samples are 72.65 and 73.06, against 72.23 and
+73.01 for the release. The earlier Q4 C8 decode outlier is absent.
+Current MTP is 2.37% below current AR in aggregate decode, similar to
+the retained release rates. It offers 667 drafts and accepts 344 in
+both arms. Whole-request throughput varies by +7.60% and −0.41%
+between AR and MTP in opposing orders.
+
+All four commands, local replay, 37 stage hashes and independent
+release pass. Plan
+`daecffb20baa81376b08b44e36ec91a07baa6b8905ace1860ff95e035085b252`.
+Release `505b67286ff6ec4f26581061267eac7ef9d1fd1865f7a326887ce46bb5a31719`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-combined-c8-8k-20261211-r1/`.
 
 ### Optional delegation during G01
 
