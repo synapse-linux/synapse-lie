@@ -85,6 +85,12 @@ IDs and finish reasons, including two responses that reach the token cap
 and an incomplete memo rewrite.
 [Matched Spark Q8 comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-q8-versus-native-at-fixed-2k).
 
+The same Spark builds run one matched original Q2 walk each through
+262,015 physical tokens. At that frontier the observed native and
+candidate prefill rates are 1,761.52 and 1,411.63 tok/s. All 768
+generated IDs match. The long-context performance gap remains open.
+[Matched Spark Q8 walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-q8-versus-native-through-256k).
+
 The PLE correction restores all 32 historical native output IDs for this
 Spark prompt.
 The combined Spark release-preset candidate completes three C1 samples

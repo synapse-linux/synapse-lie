@@ -2461,6 +2461,56 @@ All 41 collected hashes and both empty retirement scans verify.
 Release registry SHA256 `6b59f969bcabfdade8e0f65f47f6892086f5aa952b3f27e975dbf5fd501c4355`.
 See `worktrees/g01-spark-serving/evidence/g01-spark-native-combined-q8-fixed2048-20261211-r1/offline-review.json`.
 
+### Spark combined Q8 versus native through 256K
+
+The same native and combined executables run the original Antirez Q2
+six-frontier `corpus-walk-v2` at C1 AR, chunk2048 and TG128, with 262,144
+allocated positions and native RoPE. The physical ID hashes and appended
+token counts match at each frontier. Capture and restore or replay have
+their own clocks outside PP and TG. The table shows one consecutive walk
+per arm in native-then-candidate order.
+
+| Physical prompt | New tokens | PP native → candidate | TG native → candidate | PP change |
+| ---: | ---: | ---: | ---: | ---: |
+| 8,192 | 8,192 | 2,370.96 → 2,344.25 | 28.79 → 28.51 | -1.13% |
+| 16,384 | 8,192 | 2,293.62 → 2,274.78 | 28.66 → 28.34 | -0.82% |
+| 32,768 | 16,384 | 2,237.26 → 2,204.58 | 26.98 → 27.84 | -1.46% |
+| 65,536 | 32,768 | 2,106.14 → 2,055.69 | 27.62 → 27.15 | -2.40% |
+| 131,072 | 65,536 | 1,957.54 → 1,828.17 | 27.13 → 26.85 | -6.61% |
+| 262,015 | 130,943 | 1,761.52 → 1,411.63 | 26.23 → 26.02 | -19.86% |
+
+All 768 generated IDs and all six prefill-logit hashes match. At the final
+frontier the timed append costs 74.34 s natively and 92.76 s in the candidate.
+The preceding replay takes 63.24 s and 66.25 s respectively. The candidate
+also spends 2.37, 3.13 and 6.23 s capturing the three shorter snapshots,
+versus 0.04, 0.06 and 0.11 s in the native build. Capture and replay overhead
+add to wall time separately from the reported PP loss. The two commands
+take 290.72 and 327.94 s. One pair establishes the observed gap and leaves
+its repeatability and full attribution open.
+
+The archived and integrated histories diverge at `17b4c9f0b`. AArch64 call
+sites in the hashed native executable confirm its attention owner calls the
+matrix refinement path and has native full-warp scoring and the compact
+prefix selector as other branches. The hashed candidate calls the generic
+scorer and selector. The native refinement gate accepts 256-row aligned
+prefill from 131,328 physical positions through 262,144. Its linked
+implementation calls the tile32x128 carrier, retained vector4 compaction,
+rescore and guarded selectors. This threshold matches the steepest drop.
+Attribute the operator cost with a deep-context trace and restore the
+qualified refinement and arena ownership under an isolated comparison.
+The linked call sites establish eligibility. The current two runs have no
+device-level attribution. The final prefill interval has sampled GPU
+temperatures of 64–70 °C native and 62–72 °C candidate, with no sampled GPU
+utilization below 50%. GPU clock and power telemetry are absent.
+
+Both workloads and the independent release verify. All 18 collected hashes
+match. Plan `8c25e9f1690af92f6bf17e0ef09e46645b1e82a0690c230e3f714b4c875001ab`.
+Release registry SHA256 `3103f520c253086a388d7fe762adcced6d79085a1e993c18f890d5b4891b5b12`.
+The initial read-only SSH probe times out before a connection. Fresh
+admission and both masked build checks pass in the actual measurement window.
+See [frontier data](g01-spark-native-combined-q8-walk256k-2026-12-11.json)
+and `worktrees/g01-spark-serving/evidence/g01-spark-native-combined-q8-walk256k-20261211-r1/`.
+
 ### Optional delegation during G01
 
 The owner authorizes bounded read-only tasks on idle nodes served by LIE.

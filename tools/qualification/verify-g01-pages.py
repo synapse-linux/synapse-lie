@@ -162,6 +162,33 @@ def main():
     table.feed(bench_html)
     if markdown_rows != wanted or table.rows[1:] != wanted:
         raise SystemExit("Spark long replay tables differ from source")
+    combined_data = validation / "g01-spark-native-combined-q8-walk256k-2026-12-11.json"
+    if combined_data.read_bytes() != (args.pages / "data" / combined_data.name).read_bytes():
+        raise SystemExit("Matched Spark native versus combined walk data differs from source")
+    combined = json.loads(combined_data.read_bytes())
+    combined_rows = combined["frontiers"]
+    if ([row["frontier"] for row in combined_rows] != frontiers
+            or combined["samples_per_arm"] != 1 or combined["output_ids_matched"] != 768
+            or not all(row["output_ids_matched"] == 128 and row["logits_sha256_equal"]
+                       for row in combined_rows)):
+        raise SystemExit("Matched Spark walk geometry or output parity differs from source")
+    wanted = []
+    for row in combined_rows:
+        native, candidate = row["reference"], row["candidate"]
+        wanted.append([
+            f'{row["frontier"]:,}', f'{row["new_tokens"]:,}',
+            f'{native["prefill_tps"]:,.2f} → {candidate["prefill_tps"]:,.2f}',
+            f'{native["decode_tps"]:.2f} → {candidate["decode_tps"]:.2f}',
+            f'{row["prefill_delta_percent"]:+.2f}%',
+        ])
+    section = report.split("### Spark combined Q8 versus native through 256K\n", 1)[1]
+    section = section.split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith("| ") and line[2].isdigit()]
+    table = MatchedTable("g01-spark-native-long-table")
+    table.feed(bench_html)
+    if markdown_rows != wanted or table.rows[1:] != wanted:
+        raise SystemExit("Matched Spark native versus combined walk tables differ from source")
     cohorts = spark["cohort"]["widths"]
     exact = sum(row["exact_streams"] for row in cohorts.values())
     c1 = cohorts["c1"]
