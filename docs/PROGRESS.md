@@ -1,3 +1,36 @@
+## December 11 — Rebind and measure the original Q2 verifier gate grouping
+
+October's [R102/R103 gate-only experiment](development/MTP-PROMPT-LOOKUP-2026-10-18.md)
+already found bitwise gate/up component parity and a small greedy gain.
+The December diagnostic rebinds that idea in the current `73770f3cc`
+exact-vector verifier, using the existing IQ2 grouped device leaf and
+the C17 gate/down descriptors. Routing, the shared expert, fixed
+Q2_K down and epilogue still run one row at a time. The masked host
+relink passes and preserves the HIP device image exactly.
+
+All eight original-Q2 8K C1 requests share one binary, input, chunk2048,
+TG96 and cache-off mode. Two reversed pairs per depth switch only the
+gate-only route. The limits here refer to forced proposal depth. The
+detected logical verifier-width mix can still vary within a run.
+
+| Depth | Control PP | Grouped PP | Control TG | Grouped TG | Paired TG deltas |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 1397.67 | 1394.59 | 34.564 | 35.250 | +1.95%, +2.02% |
+| 3 | 1392.38 | 1391.49 | 34.260 | 35.140 | +2.49%, +2.64% |
+
+Every output ID matches the retained output. Decode calls and draft/accept
+counts are equal within each depth. Paired PP deltas range from -0.42% to
+-0.02%. The benchmark covers one input. Carry the candidate into actual GPU
+launch attribution, sampled and restore coverage, and a repeated prefill
+guard before any default change. The new comparison has no transport or
+server-concurrency result.
+
+All nine commands and the reviewer exit 0. External retirement and local
+verification of 61 hashes pass. The local and frozen reviews match bytewise.
+Plan `d0409c0924a03b24f8e2c4fb7c1641ec94e77693f7e087a8088f052951037fc9`.
+Release `9faa0ec02b8e4d01b247b00e5e57475540bb1ae7a4f6baaa6d1b64f6c8f18be4`.
+Evidence `evidence/g01-halo-q2-mtp-grouped-gate-model8k-20261211-r1/`.
+
 ## December 11 — Count expert reuse in narrow Q2 verification
 
 The host-only witness on `73770f3cc` compares the original Q2 at C1
