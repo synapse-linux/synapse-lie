@@ -5188,6 +5188,8 @@ Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-core-paced256k-20261211
 Plan `0ae5dcbcf4e77d0e732155316b8da14d247ba6ee3cfdb28aab1cb613d32e32f0`.
 Released registry SHA256 `88ccb0e0e30fc319a224d87ed777fef7d814bd7e50771c26938ecffcbc526523`.
 
+### Spark current default paced Q4 repeat through 256K
+
 The selected `b0e99e683` binary repeats all four paced frontiers with
 the retained physical history, timer boundary, 120-second pauses and
 85 °C guard. The frozen reviewer now compares all 512 emitted IDs to
@@ -5195,8 +5197,27 @@ the earlier paced run. Host rehearsal replays all four references and
 detects a changed token at the last frontier. Plan
 `0dd581ac3cd2dec9a25aa0d730682cc33623bb1eb083e2a18ba94cce70aeed6d`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-default-paced256k-20261211-r1/`.
-This accepted run remains in progress. Its fixed-2048 gain comparisons
-retain their separate scope.
+The run and offline review pass. All 512 IDs match the four retained
+streams. The first point starts cold and the other three restore with
+zero replay.
+
+| Physical prompt | Retained → current PP, tok/s | PP change | Retained → current AR TG, tok/s |
+| ---: | ---: | ---: | ---: |
+| 65,536 | 443.23 → 478.69 | +8.00% | 24.23 → 23.99 |
+| 131,072 | 429.04 → 460.67 | +7.37% | 24.37 → 23.99 |
+| 196,608 | 413.04 → 440.64 | +6.68% | 23.99 → 23.51 |
+| 262,015 | 373.36 → 393.76 | +5.46% | 23.77 → 23.30 |
+
+Whole invocation 1,046.19 s includes 360.01 s of measured pauses.
+Peak platform temperature is 81.3 °C. Peak GPU temperature is 72 °C
+and CUDA allocation is 82,946 MiB. All 13 hashes verify and two
+independent scans find empty owned groups and GPU clients.
+Registry `cae6ffa5619dd322796704f12154ce104a85fabd7a5687f8d7462621c21b26b7`.
+Replay `python3 replay.py` from the scope. There is one sample per
+frontier per binary, with the older run seeing a higher temperature.
+Keep the observed 1.0–2.0% lower TG open for a repeated comparison.
+This result qualifies the current paced C1 walk. The unpaced request,
+long-context cohorts and fixed-2048 gain comparisons have separate scope.
 
 ### Spark original Q2 and Q4 long cohorts
 
