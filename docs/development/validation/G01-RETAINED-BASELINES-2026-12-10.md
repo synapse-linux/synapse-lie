@@ -31,7 +31,7 @@ retain their measured commit and are distinct from the distributed release.
 | Halo original Q2 MTP, C1 TG128, native 4,096 positions | 1,754.68 / 35.30 | 1,397.32 / 35.31 on the retained December 5 repeat | 1,616.40 / 35.28 on `d94a84592` | Measured recovery remains below the historical repeat. Earlier output drift and quality differences require separate coverage. [Paired scope](#why-short-ar-prefill-trails-mtp). |
 | Halo original Q4 MTP, C1 TG128, native 4,096 positions | 1,855.47 / 32.31 | 1,469.05 / 33.69 on the retained December 5 repeat | 1,701.57 / 33.71 on `d94a84592` | Measured recovery remains below the historical repeat. The low single release row has a different allocation and timing scope. [Paired scope](#why-short-ar-prefill-trails-mtp). |
 | Spark original Q2 AR, C1 TG32 | 2,400.42 on the same-source native control before the C17 regression | No homogeneous fixed-2048 row from the older deployment. The published affine4 reference uses a different format and context. | 2,409.57 / 28.968 in the matched combined candidate. The same-window native arm is 2,410.07 / 29.153. | The original Q2 fixed-2048 path recovers the preregistered native speed guard. Wider qualification stays under SP12 and SP16–SP18. [Paired samples](g01-fixed2048-checkpoints-2026-12-10.json). |
-| Spark original Q4 AR, C1 TG32 | 141.77 / 25.867 on the pre-grouped candidate | Historical Q4 fixed-2048 publication remains unverified | 460.02 / 26.027 in the two-output gate/up candidate | The final paired gate/up gains are +14.01% and +13.81%. Both retain output IDs and logit hashes. Normal dispatch is verified separately. [Q4 qualification](#spark-original-q4-grouped-gateup-activation-reuse). |
+| Spark original Q4 AR, C1 TG32 | 141.77 / 25.867 on the pre-grouped candidate | Historical Q4 fixed-2048 publication remains unverified | 493.25 / 25.650 on the rebuilt aligned default `b0e99e683` | The immediate opt-out control is 444.39 / 25.627 with exact IDs and logit hashes. Both PP pairs improve. The [C8 replay](#spark-current-default-c1-and-c8-parity) verifies output parity at its own depths. [Fixed-2048 scope](#spark-original-q4_k-aligned-gateup-transport). |
 | Strix Point original Unsloth UD-Q4_K_XL, C1 TG128 | 479.881 / 10.440, three historical runs | Same retained Point publication | Live qualification pending | The gfx1150 cross-build and model receipts pass preflight. The resident router occupies the device. [Point scope](#point-current-source-cross-build). |
 
 The published Halo 256K walk and its 2K first row are covered in the
@@ -1749,6 +1749,20 @@ existing G01 work without adding a runtime dependency.
 [Catalog](https://github.com/lxe/inference-optimization/tree/eae24f705385ac425f33048988bb196db53dc083),
 [notice](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/NOTICE.md).
 
+Two transfers now have original-weight results. Grouping the Halo Q2
+gate/up work raises adaptive MTP decode from 34.509 to 35.194 tok/s with
+identical output IDs and acceptance counts. On Spark Q4, coalescing the
+MXFP4 down reads preserves logits and token IDs, but lowers PP2048 from
+491.78 to 485.59 tok/s. That change was reverted. The separate aligned
+Q4_K gate/up path gains 11% at fixed PP2048 and stays selected. Treat the
+fused GEMM crossover as an operator-specific hypothesis. Use the actual
+route-group histogram and device traffic to separate load, reconstruction
+and multiply costs on the current Q4_K and MXFP4 leaves before selecting
+another kernel change.
+[Halo adaptive timings](#halo-q2-adaptive-grouped-gateup) ·
+[Spark aligned gate/up](#spark-original-q4_k-aligned-gateup-transport) ·
+[Spark down transport rejection](#spark-original-q4-mxfp4-down-transport-rejection).
+
 | Technique | Application and next discriminator |
 | --- | --- |
 | Verify width priced by actual routed work | Record the unique expert count per layer, number of repeated routes, verified rows, draft and target GPU time, host waits, and committed tokens. Reuse the current 8K fixed-history Q2 widths two and three. Compare a grouped narrow IQ2/Q2_K path against the same AR reference before changing the adaptive controller. The current Q2 width-three cost already rises 8.44 ms in matched target kernels. [Expert grouping note](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/moe/unique-expert-dedup-token-grouping.md) · [HybridSpec](https://arxiv.org/abs/2611.04055v1) · [EVICT](https://arxiv.org/abs/2605.00342v2). |
@@ -1759,7 +1773,7 @@ existing G01 work without adding a runtime dependency.
 | Fused reconstruction versus a staged GEMM | Screen the crossover by rows assigned to each expert. The 2,048-token original Q4 trace has 22,528 routed and shared slots across 513 expert IDs in each layer. The resulting 43.9 rows per ID is a mean. Use the actual histogram and preserve route weights, decoded weight values and reduction order in a GB10 fixed-operand comparison. The catalog's thresholds depend on donor formats, shapes and GPUs. [Fused prefill GEMM](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/gemm-gemv/fused-dequant-tiled-prefill-gemm.md). |
 | GDN chunked WY prefill | Candidate at the already instrumented GDN boundary. Qualify against the original F32 recurrent state and end-to-end output before considering the extra grouped transforms. The catalog reports mixed outcomes by GPU and a small end-to-end gain in its Strata Halo example. The immediate 2K AR/MTP route repair has a narrower, already measured cause. [Catalog note](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/linear-attention-ssm/gdn-chunked-wy-tensor-core-prefill.md) · [FlashQLA](https://github.com/QwenLM/FlashQLA). |
 | Fixed-continuation verifier ceiling | Replay saved physical continuation IDs at the existing Q2 widths and measure verify plus commit. Keep the same frontier and account for restores outside the measured interval. Time the real draft and rejection paths separately. Report the committed tokens per cycle needed to beat the measured AR time and the maximum when every proposal matches. A low maximum points to target verifier cost. A high maximum with a slow real cycle calls for checking draft, acceptance, synchronization and rollback. Preserve original target outputs and keep this diagnostic separate from generation throughput. [Speculation ceiling](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/speculation-upside-oracle.md). |
-| Same-model MTP input audit | The Qwen3.8 Flash Next entry gives two checks for the original GGUF path, the effective RMSNorm scale and the grouping across hidden streams. LIE already validates the full hidden norm width and handles the scale convention in its affine4 loader. Trace those values independently through the reached GGUF loader and predictor at the first draft after cold load, restore and rollback. Use a matched activation and token fixture before changing the head. The reference observation uses a different pack and gives no independent original-weight activation parity. [Input-contract oracle](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/mtp-input-contract-oracle-check.md). |
+| Same-model MTP input audit | The Qwen3.8 Flash Next entry identifies the effective RMSNorm scale and hidden-stream grouping as separate checks. In the composed Halo `67bce4242` source, `src/models/qwen_gguf_catalog.c` binds `nextn.hnorm.weight` as F32 over the full hidden width times the stream count. `device_model.cpp` uploads those bytes verbatim. `Executor::MtpBody` runs one RMS group over that full dimension and one embedding group over the single-stream width. The affine4 loader's optional `1 + w` conversion is a separate format contract. Verify the GGUF's effective stored gamma and a matching predictor activation after cold load, restore and rollback. The reference observation uses a different pack and gives no independent original-weight activation parity. [Input-contract oracle](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/mtp-input-contract-oracle-check.md). |
 | Prefill overhead by shape and frontier | At 2K and the first slower continuation, keep physical inputs, chunk, policy and timer fixed. Separate Q2/Q4 routed gate/up and down, shared dense projections, GDN and attention, gathers, intermediate writes, and the wait on the critical path. Use same-size device traffic if a bandwidth bound is needed. The catalog's measured ceilings and launch costs come from other GPUs. Export cache, snapshot and replay time independently of PP. [Prefill attribution](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/prefill-glue-byte-floor-audit.md) · [Cross-engine controls](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/fair-cross-engine-benchmark-config.md). |
 
 DeepInfer's variable-length verification supports the cost-based
@@ -2003,6 +2017,68 @@ open outside the fixed-2,048 contract. Plan
 Release
 `ebc8a8a6fecc582f799bad3b81cb2b3f1823dd5d14f1630e86764d6d467d5caa`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-grouped-gate-ram8k-20261211-r2/`.
+
+#### Halo Q2 adaptive grouped gate/up
+
+The host relink on `8ad12acde` preserves the qualified HIP image and
+the adaptive proposal controller. C1 physical 8K, chunk2048, TG96,
+16,384 allocated positions and serving cache off are constant. The
+timed ABBA uses one warmup and two measured requests per process. Two
+separate original-model traces observe dispatch with the same input.
+
+| Metric | Serial | Grouped | Pair changes | Serial sample range |
+| --- | ---: | ---: | ---: | ---: |
+| Full-prompt PP, tok/s | 1,378.27 | 1,376.27 | −0.29%, −0.05% | 1.23% |
+| TG, tok/s | 34.509 | 35.194 | +2.12%, +1.86% | 0.14% |
+
+All 1,344 IDs match the retained AR continuation. Every request has
+54 decode calls, 61 proposals and 42 accepts. The candidate runs
+2,160 two-row and 384 three-row grouped IQ2 gates, replacing 5,472
+singleton gate launches. Both arms run 5,520 Rows4 down kernels.
+Gate/up plus map kernel sums move 250.35 → 237.45 ms. The two traces
+peak at 98.00 °C and the unprofiled arms at 89.50 °C. Only the
+unprofiled arms supply throughput. The matched dispatch and unchanged
+prefill within the control spread support selecting the grouped gate
+for this C1 device verifier, with the original singleton route for
+other tensor layouts, prefill, AR, host verification and cohorts.
+
+All commands and reviews pass, 53 sealed hashes verify and both
+independent retirement scans are empty.
+Plan `fa04b2024cc0ecb8990f96e596d4554acfa5c07b908544840a8ac264d085dad0`.
+Release `9f2c2c1c778dbc8f92cf5e509dedf3a679ba5662e3772aa4f34f1051b5a026e9`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-grouped-gate-adaptive8k-20261211-r1/`.
+
+#### Halo Q2 adaptive grouped gate/up normal build
+
+The normal `67bce4242` bench and server pass their GPU-masked build
+and identity checks. An ABBA on the same rebuilt bench compares the
+automatic selector (no override) with `LIE_DIAG_QWEN_Q2_MTP_GROUPED_GATE=0`.
+It uses the same physical Q2 8K C1 input, chunk2048, TG96, capacity
+16,384, adaptive MTP and cache off. Each timed arm uses an excluded
+warmup and two readings. The traces run separately.
+
+| Metric | Serial opt-out | Automatic | Paired changes | Serial sample range |
+| --- | ---: | ---: | ---: | ---: |
+| Full-prompt PP, tok/s | 1,379.66 | 1,377.33 | −0.45%, +0.03% | 1.42% |
+| TG, tok/s | 34.496 | 35.240 | +2.04%, +2.18% | 0.30% |
+
+The normal selector reaches the same 2,160 two-row and 384 three-row
+gate launches as the diagnostic. It replaces 5,472 singleton launches
+and preserves 5,520 Rows4 down kernels. Gate/up and map kernel sums
+move from 249.90 to 237.64 ms. All 1,344 IDs match the retained AR
+continuation and each request reports 54 calls, 61 proposals and 42
+acceptances. The unprofiled arms peak at 89.00 °C and the traces at
+98.125 °C. These results qualify the selected C1 geometry on this
+bench input. Server throughput, broader quality and the full release
+allocation require their own checks on the combined build.
+
+The frozen review, byte-identical local replay, 53 sealed hashes and
+both external retirement scans pass. Bench SHA256
+`717f7931f4e87560151584076866450ffcb95e394c7d4985e4a1a8ded07e0a08`.
+Plan `42e2c012bccad4d749aa41d8ad81e52881711f26b263669fabc7b4aadfb7ff8a`.
+Release `14eccc4f2f56c247d207869f551fcd307c14b0a13e3bd867f6276243f1277ccd`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-grouped-gate-default8k-20261211-r1/`.
+Replay `python3 review.py remote "$(cat plan.sha256)"` in that scope.
 
 #### Halo original Q2 prefill differs with MTP at 2K
 
@@ -5504,6 +5580,39 @@ Build plan `cff0ba7325b83f8b780827e172179395763a2e63e24b8829db1b8fd14db32ce0`.
 Device plan `263fc56a420021aa486803bd3ca9888e005df101d97eeb94eb4c5109ad8bd3e0`.
 Registry `569a0fb11bd8422d0d25875022a3ff0266c378889a2b93e26b8b306875dc697b`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-gate-word-loads-default-model2k-20261211-r1/`.
+
+#### Spark current default C1 and C8 parity
+
+The same sealed `b0e99e683` binary runs original Q4 at physical 8K
+and original Q2 at physical 32K with the public core, AR, chunk2048,
+TG128 per sequence, native RoPE and serving cache off. Each model uses
+one same-build singleton and one eight-sequence cohort. The frozen
+input hashes and archived emitted IDs bind the earlier matched
+histories for both widths.
+
+| Model and width | Median per-user PP | Median per-user TG | End-to-end aggregate tok/s | TTFT range, s |
+| --- | ---: | ---: | ---: | ---: |
+| Q4 8K C1 | 486.87 | 23.09 | 5.72 | 16.84 |
+| Q4 8K C8 | 483.51 | 7.39 | 6.64 | 106.57–137.07 |
+| Q2 32K C1 | 2,237.43 | 27.72 | 6.64 | 14.66 |
+| Q2 32K C8 | 2,249.14 | 8.39 | 7.72 | 110.21–117.60 |
+
+PP and TG are per-user phase rates. The aggregate divides the full
+cohort output by end-to-end wall time, including prompt processing.
+Each C8 arm reaches eight decode rows. All 2,304 generated IDs match
+their same-build singleton and the archived matched histories. The
+earlier Q4 C8 rate of 8.10 per-user TG and this 7.39 value come from
+separate single-process windows. They leave the Q4 C8 speed comparison
+open. The new receipt verifies functional parity and records native
+latencies. The aligned prefill fix retains its matched fixed-2048 gain.
+
+All four commands and independent replay pass. Thirty-one strong
+artifacts and 36 collected hashes verify. The keeper closes in 456.35 s
+with peak GPU 71.0 °C and platform ACPI 79.3 °C. Both external
+scans are empty and the original lock is reacquired and released.
+Plan `b602a705e59778eed99f732b50e2a9aabb2caad3cfee7fbd58a5dd535d1635b3`.
+Registry `b8b7eb9b5e9dadbe0961b7bac87bd35548e273563dbaf83a0432132bdeb356b6`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-current-aligned-cohort-20261211-r1/`.
 
 #### Spark original Q4 MXFP4 down transport rejection
 
