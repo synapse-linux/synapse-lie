@@ -423,5 +423,87 @@
       "prefill_tps": 1738.3372496962616
     },
     "pp_delta_percent": 24.732382064142456
+  },
+  "mid_context_confirmation": {
+    "source_build": "1c6e4702c43b78f5e6667ab35b7e5252b3b00bd8",
+    "candidate_bench_sha256": "fc3fadee50a849d4dccc1b2d41d4607548663718c2bfe0528cfd1e0207ab8486",
+    "plan_sha256": "fcd817a0068df1d2c594c20230405ae4aa6e8cdbaff5621316c93e94f343fb2d",
+    "review_sha256": "5d9e6ef6798956e451a1d74b093a763004ffe6bd743dcada79926969a6121f80",
+    "samples_per_arm": 2,
+    "exact_output_ids": 2048,
+    "exact_prefill_logit_hashes": 16,
+    "frontier": 131072,
+    "new_tokens": 65536,
+    "mode": "ar",
+    "concurrency": 1,
+    "chunk": 2048,
+    "output_tokens": 128,
+    "preset_commit": "604e2a104fa3e7f8c30d6331688485e6fe4b930c",
+    "candidate_trace": {
+      "plan_sha256": "4ed84551813f3b3cb7ebcc167d950ea9251b5015803b3e24aed5364c64a45e3f",
+      "review_sha256": "92eb2ae67da8f1791421b049b42fdcc10cc0fe8ada1b046345c3725c6a352c1e",
+      "native_score_qt16_calls": 1524,
+      "native_score_qt32_calls": 1548,
+      "native_register_selector_calls": 3072,
+      "exact_output_ids": 256,
+      "exact_prefill_logit_hashes": 2
+    },
+    "fixed2048_guard": {
+      "pp": [
+        0.7946022950781062,
+        -0.27778852179449753
+      ],
+      "tg": [
+        0.32298586514754035,
+        0.5371354280900187
+      ]
+    },
+    "comparisons": {
+      "combined": {
+        "control_pp_median": 1813.7193875655958,
+        "control_tg_median": 26.882091777421042,
+        "performance_gate": true,
+        "pp_median": 1933.27582546561,
+        "pp_pairs": [
+          6.418272927065405,
+          6.765806345760006
+        ],
+        "tg_median": 26.839505718557195,
+        "tg_pairs": [
+          -0.37680696867441466,
+          0.06072159297330071
+        ]
+      },
+      "score": {
+        "control_pp_median": 1813.7193875655958,
+        "control_tg_median": 26.882091777421042,
+        "performance_gate": true,
+        "pp_median": 1908.840475086914,
+        "pp_pairs": [
+          5.059291150134992,
+          5.43032113053683
+        ],
+        "tg_median": 26.85010428343095,
+        "tg_pairs": [
+          -0.2688518958162689,
+          0.03138324383549218
+        ]
+      },
+      "select": {
+        "control_pp_median": 1813.7193875655958,
+        "control_tg_median": 26.882091777421042,
+        "performance_gate": true,
+        "pp_median": 1836.7371603662018,
+        "pp_pairs": [
+          1.1090075951163403,
+          1.4296513825673651
+        ],
+        "tg_median": 26.810477005765385,
+        "tg_pairs": [
+          -0.44538035295141887,
+          -0.08681110729148456
+        ]
+      }
+    }
   }
 }
