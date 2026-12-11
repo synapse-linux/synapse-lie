@@ -593,6 +593,56 @@ def main():
             or any(data.name not in surface for surface in (readme, section, bench_html))
             or any(row[3] not in readme for row in rows[-2:])):
         raise SystemExit("Halo Q2 MTP continuation table, README or evidence links differ from source")
+
+    data = validation / "g01-halo-mtp-c1-8k-verifier-2026-12-11.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Halo 8K MTP verifier data differs between project and Pages")
+    verifier = json.loads(data.read_bytes())
+    if (verifier["protocol"] != dict(input_tokens=8192, chunk=2048, output_tokens=96,
+                                    context_capacity=16384, users=1, mode="MTP", order="ABBA",
+                                    warmups_per_process=1, measured_per_process=2, cache="off",
+                                    pp_scope="full prompt")
+            or [row["model"] for row in verifier["rows"]] != ["Q2", "Q4"]):
+        raise SystemExit("Halo 8K MTP verifier uses unexpected timing or workload geometry")
+
+    rows = []
+    for row in verifier["rows"]:
+        model = row["model"]
+        if not (row["output_ids_exact"] and row["mtp_counters_exact"] and row["grouped_device_dispatch"]):
+            raise SystemExit(f"Halo {model} 8K MTP verifier lost its correctness or device witness")
+        for field in ("pp", "tg"):
+            rate = row["rates"][field]
+            control, default = (rate[arm + "_samples"] for arm in ("control", "default"))
+            if len(control) != 4 or len(default) != 4 or min(control + default) <= 0:
+                raise SystemExit(f"Halo {model} 8K MTP verifier has incomplete {field} samples")
+            changes = [100 * (median(default[i:i+2]) / median(control[i:i+2]) - 1) for i in (0, 2)]
+            if (rate["control_median"] != median(control) or rate["default_median"] != median(default)
+                    or changes != rate["paired_change_pct"] or (field == "tg" and min(changes) <= 0)):
+                raise SystemExit(f"Halo {model} 8K MTP verifier has inconsistent {field} statistics")
+        pp, tg = (row["rates"][field] for field in ("pp", "tg"))
+        work = row["decode_work"]
+        output_tokens = verifier["protocol"]["output_tokens"]
+        if (work["decode_calls"] <= 0 or work["accepted"] <= 0 or work["accepted"] > work["drafted"]
+                or work["decode_calls"] + work["accepted"] != output_tokens):
+            raise SystemExit(f"Halo {model} 8K MTP verifier has inconsistent token accounting")
+        for arm in ("control", "default"):
+            elapsed = work[arm + "_decode_ns"]
+            samples = tg[arm + "_samples"]
+            if (len(elapsed) != len(samples) or min(elapsed) <= 0
+                    or any(abs(output_tokens * 1e9 / ns - rate) > 1e-10 for ns, rate in zip(elapsed, samples))):
+                raise SystemExit(f"Halo {model} 8K MTP verifier has inconsistent {arm} decode durations")
+        rows.append([model, f'{pp["control_median"]:,.2f} / {tg["control_median"]:.3f}',
+                     f'{pp["default_median"]:,.2f} / {tg["default_median"]:.3f}',
+                     " / ".join(f"{change:+.2f}%" for change in tg["paired_change_pct"])])
+    table = MatchedTable("g01-halo-mtp-c1-8k-table")
+    table.feed(bench_html)
+    section = readme.split("On Halo original Q2 and Q4 C1 adaptive MTP,", 1)[1]
+    section = section.split("In the same-window Halo Q4 C8 repeat", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith(("| Q2 |", "| Q4 |"))]
+    if (table.rows[1:] != rows or markdown_rows != rows
+            or any(data.name not in surface for surface in (section, report, bench_html))):
+        raise SystemExit("Halo 8K MTP verifier table, README, report or Pages links differ from source")
     print("Release and development data, README, Pages tables and links agree")
 
 

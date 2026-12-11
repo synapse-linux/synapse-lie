@@ -2122,6 +2122,31 @@ Plan `42e2c012bccad4d749aa41d8ad81e52881711f26b263669fabc7b4aadfb7ff8a`.
 Release `14eccc4f2f56c247d207869f551fcd307c14b0a13e3bd867f6276243f1277ccd`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-grouped-gate-default8k-20261211-r1/`.
 Replay `python3 review.py remote "$(cat plan.sha256)"` in that scope.
+The [paired verifier data](g01-halo-mtp-c1-8k-verifier-2026-12-11.json)
+also carries the separately qualified original Q4 samples, with one
+binary and its opt-out per model.
+
+#### Fixed-acceptance decode cost in the normal Halo builds
+
+Applying the [catalog's benchmark normalization](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/speculative-benchmark-normalization.md)
+to the normal 8K trials confirms the source of the measured speedup.
+Divide each retained `job` record's `decode_ns` by `decode_calls` and
+report the median of four measured requests per arm.
+
+| Original model | Calls / drafted / accepted per request in both arms | Control ms/call | Automatic ms/call | Change |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 | 54 / 61 / 42 | 51.536 | 50.447 | −2.11% |
+| Q4 | 53 / 57 / 43 | 57.753 | 53.253 | −7.79% |
+
+Each of the 16 measured requests emits 96 exact output IDs. Within each
+model, decode costs less at fixed acceptance and call count. These core
+call averages cover draft, verification and state updates together.
+Tagged traces separately establish grouped dispatch. For the remaining
+Halogen gap, compare draft, routed verification and state commit/repair
+with the same physical history and the same number of verified rows.
+The [catalog review](#inference-techniques-catalog-review) also records
+how to attribute the Spark Q2/Q4 prefill difference to shared and
+format-specific work using reached trace shapes.
 
 #### Halo original Q2 prefill differs with MTP at 2K
 
@@ -5668,6 +5693,38 @@ Plan `b602a705e59778eed99f732b50e2a9aabb2caad3cfee7fbd58a5dd535d1635b3`.
 Registry `b8b7eb9b5e9dadbe0961b7bac87bd35548e273563dbaf83a0432132bdeb356b6`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-current-aligned-cohort-20261211-r1/`.
 
+#### Spark matched Q4 8K C8 repeat
+
+The earlier parity binary `0032f15e95` and current `b0e99e683` use
+original Q4, the same 8,192 physical input IDs, chunk2048, eight users
+and AR TG128 with cache off. Each metric takes the median of two arm
+observations. The per-user rate first takes the median across users
+within an observation.
+
+| Metric, tok/s | Earlier control | Current | Paired changes |
+| --- | ---: | ---: | ---: |
+| Per-user PP | 455.84 | 486.14 | +7.36%, +5.93% |
+| Per-user TG | 8.053 | 7.954 | −1.55%, −0.91% |
+| Aggregate including prefill | 6.384 | 6.757 | +6.27%, +5.39% |
+
+Decode is slightly slower in both orders. The earlier 7.39 TG value
+from an unmatched window overstates the difference. More prefill
+throughput improves end-to-end goodput for this workload. The two
+controls differ by 0.44% PP and 0.95% TG. Both candidate arms start at
+44.5 °C, while the controls start at 42.8 and 43.8 °C. These runs do not
+isolate a causal change in decode, and the historical fixed-2048 gain
+comparisons remain separate.
+
+R1 retains an 85 °C stop on the last control. R2 exits before inference
+with the platform idle at 43.8 °C under a 43 °C start threshold. The
+completed R3 uses at least 120 seconds idle and at most 44.5 °C on
+entry with the original 85 °C stop. All four commands, all 4,096 IDs,
+eight-row dispatch, 37 hashes, and two independent retirement scans pass.
+Plan `fd64f2c41bc807c7031bc9d7521b6162a2b2524669e2391b422fb380bbcc029c`.
+Release registry `86a84fc86a317890a57d054af5ac355a0a1955eee44ae549d62ebaf5d75b628e`.
+Run `python3 replay.py` in
+`worktrees/g01-spark-serving/evidence/g01-spark-q4-c8-matched-20261211-r3/`.
+
 #### Spark original Q4 MXFP4 down transport rejection
 
 Commit `f1bfb9cc2` replaces the five byte reads per lane with one
@@ -6153,6 +6210,14 @@ failed to resolve libyaml. The repeat uses the same existing local
 dependency as the scheduler baseline. See
 `worktrees/g01-halo-serving/evidence/g01-combined-scheduler-host-20261210-r1/`.
 See `worktrees/g01-cold-prefill/evidence/g01-cold-prefill-region-cancel-host-20261210-r1/`.
+
+The current integrated source `a3838f4c3` repeats nine focused CTests five
+times each in the normal and ASan/UBSan/LeakSanitizer builds, with all
+90 invocations passing. The set covers owner policy, region cancellation,
+real fixture SSD reads, preparation retirement and the Chat/Responses HTTP
+generation paths with and without MTP. These are host contracts with GPU
+masked and synthetic providers. See
+`worktrees/g01-halo-serving/evidence/g01-combined-scheduler-current-host-20261211-r1/`.
 
 ### Real SSD hits alongside cold prefill
 

@@ -1,0 +1,164 @@
+{
+  "protocol": {
+    "input_tokens": 8192,
+    "chunk": 2048,
+    "output_tokens": 96,
+    "context_capacity": 16384,
+    "users": 1,
+    "mode": "MTP",
+    "order": "ABBA",
+    "warmups_per_process": 1,
+    "measured_per_process": 2,
+    "cache": "off",
+    "pp_scope": "full prompt"
+  },
+  "input_sha256": "86544731ce691ff0d1e64535328c74c6e002ea749eb43e309db0caf9b6d43dcf",
+  "rows": [
+    {
+      "model": "Q2",
+      "receipt": {
+        "source": "67bce42422d437b905edb7911216960a93a74fd5",
+        "binary_sha256": "717f7931f4e87560151584076866450ffcb95e394c7d4985e4a1a8ded07e0a08",
+        "plan_sha256": "42e2c012bccad4d749aa41d8ad81e52881711f26b263669fabc7b4aadfb7ff8a",
+        "review_sha256": "073143c65c4bb31f3495ddb1c775683a72e2d7590872c4cbbb591a32d32d5fbd",
+        "release_sha256": "14eccc4f2f56c247d207869f551fcd307c14b0a13e3bd867f6276243f1277ccd",
+        "scope": "g01-halo-q2-mtp-grouped-gate-default8k-20261211-r1"
+      },
+      "rates": {
+        "pp": {
+          "control_samples": [
+            1390.8344713601816,
+            1379.6891713928744,
+            1379.6323267891844,
+            1371.379973227298
+          ],
+          "default_samples": [
+            1383.4641285545497,
+            1374.671683824079,
+            1379.9914142264154,
+            1371.7974220341548
+          ],
+          "control_median": 1379.6607490910294,
+          "default_median": 1377.331549025247,
+          "paired_change_pct": [
+            -0.4471295672509812,
+            0.028227290880633582
+          ]
+        },
+        "tg": {
+          "control_samples": [
+            34.55420492534932,
+            34.53545260090253,
+            34.452468255627636,
+            34.45655154186277
+          ],
+          "default_samples": [
+            35.24596244916235,
+            35.25448645867959,
+            35.176857648382196,
+            35.234502022530336
+          ],
+          "control_median": 34.49600207138265,
+          "default_median": 35.24023223584634,
+          "paired_change_pct": [
+            2.041971884220195,
+            2.1801788471773387
+          ]
+        }
+      },
+      "decode_work": {
+        "control_decode_ns": [
+          2778243638,
+          2779752190,
+          2786447673,
+          2786117464
+        ],
+        "default_decode_ns": [
+          2723716231,
+          2723057677,
+          2729066961,
+          2724602151
+        ],
+        "decode_calls": 54,
+        "drafted": 61,
+        "accepted": 42
+      },
+      "output_ids_exact": true,
+      "mtp_counters_exact": true,
+      "grouped_device_dispatch": true
+    },
+    {
+      "model": "Q4",
+      "receipt": {
+        "source": "184907e74979fbf28b1ec1a59c8ef70a44c90b3c",
+        "binary_sha256": "ddfcaa03800128dcc864a16922c75d5e60d2fa46cdf63a5128c845ede68adff1",
+        "plan_sha256": "882721f4e4441e2b2b1e7b057b6f02c14fe798297eb9f183cfacf0399fc11d6f",
+        "review_sha256": "22e5d76dd9fe9e5b76637199d8f255acb86f445c93f32d9dbedd1f1239e5655e",
+        "release_sha256": "f78efb53338d4ac2b66039d02daa5e40960888e39b57fb9966251f5fac39537b",
+        "scope": "g01-halo-mtp-c1-q4-routed-default-model8k-20261211-r1"
+      },
+      "rates": {
+        "pp": {
+          "control_samples": [
+            1242.7926478461713,
+            1231.3265292303583,
+            1231.3881609437096,
+            1222.444938150341
+          ],
+          "default_samples": [
+            1235.3133364451628,
+            1222.4410597647993,
+            1231.567213791564,
+            1221.8361631766093
+          ],
+          "control_median": 1231.357345087034,
+          "default_median": 1227.0041367781816,
+          "paired_change_pct": [
+            -0.6614386654528404,
+            -0.017512280115372647
+          ]
+        },
+        "tg": {
+          "control_samples": [
+            31.363866906769527,
+            31.36275987206107,
+            31.37443552545427,
+            31.36204503030638
+          ],
+          "default_samples": [
+            34.016145986923654,
+            34.00227201410647,
+            34.04471015325682,
+            34.011166131553225
+          ],
+          "control_median": 31.363313389415296,
+          "default_median": 34.01365605923844,
+          "paired_change_pct": [
+            8.436275779435709,
+            8.478951452052641
+          ]
+        }
+      },
+      "decode_work": {
+        "control_decode_ns": [
+          3060847066,
+          3060955107,
+          3059816006,
+          3061024876
+        ],
+        "default_decode_ns": [
+          2822189205,
+          2823340745,
+          2819821334,
+          2822602425
+        ],
+        "decode_calls": 53,
+        "drafted": 57,
+        "accepted": 43
+      },
+      "output_ids_exact": true,
+      "mtp_counters_exact": true,
+      "grouped_device_dispatch": true
+    }
+  ]
+}

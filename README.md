@@ -201,10 +201,17 @@ The separate Q4 AR resident-model repeat measures 1,579.97 → 1,584.23
 tok/s PP at 2K from archived alpha to the integrated build. Six steady
 samples per arm use the prepared-phase timer with prefix reuse disabled.
 [Matched resident-model evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-ar-fixed-2k-repeat-with-a-resident-model).
-On Halo original Q4 C1 adaptive MTP at 8,192 physical input tokens, the
-grouped device verifier raises decode from 31.36 to 34.01 tok/s and
-preserves the original 96 AR output IDs.
-[Verifier evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#grouped-routed-work-in-the-halo-q4-verifier).
+On Halo original Q2 and Q4 C1 adaptive MTP, the grouped device verifier
+raises decode in both paired comparisons. Each model uses its own
+development binary, 8,192 physical input tokens, chunk2048 and TG96.
+PP times the entire prompt. Output IDs and speculative counters match.
+[Samples and verifier receipts](docs/development/validation/g01-halo-mtp-c1-8k-verifier-2026-12-11.json).
+
+| Original model | Control PP / TG | Automatic PP / TG | Paired TG changes |
+| --- | ---: | ---: | ---: |
+| Q2 | 1,379.66 / 34.496 | 1,377.33 / 35.240 | +2.04% / +2.18% |
+| Q4 | 1,231.36 / 31.363 | 1,227.00 / 34.014 | +8.44% / +8.48% |
+
 In the same-window Halo Q4 C8 repeat at 8K per user, aggregate AR TG
 measures 73.02 → 72.99 tok/s and MTP PP measures 1,190.67 → 1,190.31 tok/s.
 All 64 archived output streams are exact.
