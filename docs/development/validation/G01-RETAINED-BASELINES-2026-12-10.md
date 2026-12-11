@@ -2734,6 +2734,17 @@ continues serving. Point inference and the comparable performance run wait
 for a coordinated free window.
 Scope `worktrees/g01-halo-serving/evidence/g01-point-readiness-20261211-r7/`.
 
+The refreshed `a3838f4c3` bench and server each contain 32 nonempty HIP
+objects exclusively for `gfx1150`. Both masked builds and the architecture
+review pass. The new bench also loads in the same pinned Fedora 43 ROCm
+image on Point and reports `a3838f4c3`; the existing libcurl symbol-version
+warning remains. The container runs with no GPU devices, model mounts or
+network. The four shard identities and the archived 2,048-token input
+replay again match. `llama-router` still owns the live KFD client at PID
+2048. The original-weight Point run remains pending a coordinated handover.
+Build `worktrees/g01-halo-serving/evidence/g01-point-gfx1150-cross-build-20261211-r4/`.
+Runtime `worktrees/g01-halo-serving/evidence/g01-point-readiness-20261211-r25/`.
+
 ## Spark and Point
 
 Spark r7 at ~2400 PP refers to the native affine4/group32 64K sample
@@ -5796,6 +5807,17 @@ All eight requests, 64 archived output streams, 66 artifact hashes,
 offline review and two independent release scans verify.
 [Comparison data and receipt hashes](g01-halo-q4-c8-matched-2026-12-11.json).
 Raw scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-c8-matched-abba-20261211-r1/`.
+
+The historical C8 frontend has also been relinked against the current
+`67bce4242` integrated bench. The parent and relink have byte-identical
+HIP images (`e0dcba3701f94d0bfba68cf7d30bd99cef3135d60c4ffabd776c65e842b32804`)
+and matching GPU-masked build identity. The separate Q2 and Q4 manifests
+pass offline rehearsal on the exact archived inputs, geometry, flags and
+arm order. The Q4 runner retains its original read-only backing identity
+check. Both scopes need a fresh verified predecessor before admission.
+Neither rehearsal supplies model output or timing. Current build and
+reproducible preparation are in
+`worktrees/g01-halo-serving/evidence/g01-halo-combined-c8-build-20261211-r1/`.
 
 ### Optional delegation during G01
 
