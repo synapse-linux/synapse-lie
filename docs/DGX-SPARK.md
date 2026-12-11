@@ -26,6 +26,15 @@ The host contracts pass. Original Q4 numerical acceptance, AR throughput,
 embedded MTP and vision acceptance still require device qualification.
 This integration leaves the SP01–SP18 checklist below at its recorded status.
 
+The December 11 combined Q8 candidate retains the Q4-specific raw
+Q4_K/MXFP4 route. The admission policy disables Q2 expert packing and
+grouping for this layout. Both the joined shared gate/up and the packed
+shared down are also outside its selected path. Four existing host tests
+on the working branch pass three runs each in normal and sanitizer modes.
+The archived November 9 native benchmark supports the original Q2 trunk.
+The current Q4 path requires its own original-weight device evidence.
+See `evidence/g01-spark-original-q4-guard-host-20261211-r1/`.
+
 ## Performance gap analysis and roadmap — 2026-10-12
 
 This is the current performance work plan for `feature/qwen38-antirez-dgxspark`.

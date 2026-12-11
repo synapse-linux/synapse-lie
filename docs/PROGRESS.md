@@ -1,3 +1,34 @@
+## December 11 — Reproduce the Spark deep-context prefill gap
+
+The retained native `7382bac21` bench and combined `dd0a76796` build
+run the same six original-Q2 physical frontiers through 262,015 positions.
+The benchmark uses native RoPE, 262,144 allocated positions, C1 AR TG128
+and chunk2048. Each build contributes one walk. All 768 output IDs and
+all six prefill-logit hashes are exact.
+
+| Frontier | Native PP / TG | Candidate PP / TG | PP change |
+| ---: | ---: | ---: | ---: |
+| 131,072 | 1,957.54 / 27.13 | 1,828.17 / 26.85 | -6.61% |
+| 262,015 | 1,761.52 / 26.23 | 1,411.63 / 26.02 | -19.86% |
+
+Both use replay before the two deepest frontiers. At 262,015, replay
+takes 63.24 versus 66.25 s outside PP and TG. The candidate also spends
+more time capturing snapshots at earlier points. Both exit 0, the
+independent retirement passes, and all 18 collected hashes verify.
+
+Disassembly of the hashed binaries shows that the native attention owner
+calls matrix refinement, whereas the candidate uses the generic QSA
+scorer and selector. The native refinement gate accepts aligned 256-row
+prefill tiles from 131,328 positions. The compiled path calls the
+tile32x128 carrier, retained vector4 compaction and exact rescore.
+This is the leading source-level difference in the steepest regression
+band. A device trace and isolated same-source control remain necessary
+to attribute the elapsed time and qualify restoration.
+
+Plan `8c25e9f1690af92f6bf17e0ef09e46645b1e82a0690c230e3f714b4c875001ab`.
+Release registry SHA256 `3103f520c253086a388d7fe762adcced6d79085a1e993c18f890d5b4891b5b12`.
+Evidence `evidence/g01-spark-native-combined-q8-walk256k-20261211-r1/`.
+
 ## December 11 — Restore packed Q8 shared down at fixed 2K on Spark
 
 `dd0a76796` admits the original Q2 M2048/N2560/K640 shared-down projection
