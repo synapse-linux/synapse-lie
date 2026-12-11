@@ -1,3 +1,51 @@
+## December 11 — Measure the F32 attention score and value costs
+
+The gfx1151 synthetic four-head fixture compares the current F32
+short-prefill leaf with a timestamped copy. Across three input patterns,
+all 37,748,736 finite output words match bit for bit. Among 3,456
+sampled wave intervals, score and wave reduction account for 49.20%,
+softmax and rescale for 11.98%, and value accumulation for 38.83%.
+Those percentages describe sums of sampled intervals. They cannot be
+applied directly to the whole kernel or request wall time.
+
+A separate candidate issues the next packed K load during the current
+score calculation for complete tiles. It preserves F32 operations and
+the existing partial-tile handling. Four ABBA cycles give 10.819 →
+10.370 ms in the arm medians and a 3.81% median paired latency reduction.
+All eight pairs improve and all 37,748,736 finite words are bit-exact.
+LLVM confirms 113 → 114 VGPRs and 37 → 38 SGPRs, with 12,544 bytes of
+LDS and no private segment in either kernel. This is a synthetic screen.
+The ordinary selector needs a real-weight 2K comparison before promotion.
+
+The frozen reviews, 19 and 18 sealed hashes, and both retirement scans
+for each scope pass. Scope `evidence/g01-halo-dense-f32-stage-split-20261211-r1/`,
+release `3452f884e8c4a2c026ed655fe93b0d55f095b7e319b2ffcbd38ea19eae1a7a2f`.
+Score scope `evidence/g01-halo-dense-f32-score-prefetch-20261211-r1/`,
+release `fcab0654dbb3aeab21e69fb28940eb8e904e6395094ef21e1836ef6a09e499b4`.
+
+## December 11 — Attribute Halo Q4 variation through 32K to PLE wait
+
+Identical link-only observers on `fb3c37da5` and `67bce4242` keep
+the underlying original Q4 device images. The 32K C1 AR ABBA uses
+the same physical history, PP2048, chunk2048 and TG128. All 8,192
+output IDs match. Earlier-to-current prefill time grows 384 ms at
+24K and 681 ms at 26K in one pair. The measured PLE wait grows
+396 ms and 692 ms. In the reverse pair both effects change sign.
+After subtracting PLE wait and the observed stage tail, the four
+residuals at 24K and 26K are between −9.81 and +4.14 ms.
+
+Of 2,041,208 buffered reads, 235,844 take at least 1 ms. All but
+13 of those reads observe at least one missing page. The snapshots
+describe the file page cache at read time. They do not measure
+physical device service. The instrumentation is diagnostic. Keep
+the ordinary binaries as the throughput reference.
+
+The frozen review, local replay, 46 sealed hashes and both empty
+retirement scans pass. Peak CPU temperature is 91.375 °C.
+Plan `11fbc843dae32cd9eb3eedbff0972c8bd91ee26e8b756d32e209d17d627c744d`.
+Release `c035f178875bda22c33828cd9af655863a6c97c2769fad6ce6a3c96c5f961252`.
+Scope `evidence/g01-halo-q4-ple-residency-observed32k-20261211-r1/`.
+
 ## December 11 — Compare normal Q4 binaries with PLE residency snapshots
 
 The original Q4 C1 AR ABBA through 32K compares `fb3c37da5` and
