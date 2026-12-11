@@ -1,3 +1,43 @@
+## December 11 — Qualify the GDN reduction at Q4 C8 and shared Q2 C4
+
+Four original-model commands use the same staged candidate, chunk2048,
+TG128, native RoPE and cache off. At Q4 physical 8K, all eight C8
+sessions match the same-build C1 and archived direct-walk C1 for all
+1,024 IDs. The previous Q4 C8 first difference at output index 99 is
+absent. At Q2 physical 64K, all four C4 streams match the same-build C1,
+archived walk and previous C4 for all 512 IDs. Both singletons also
+match their archived 128 IDs. The run reaches the requested batch
+width in each cohort. These single observations serve numerical and
+execution qualification. The controlled fixed2048 rate comparison is
+separate.
+
+All 36 artifact hashes and both empty retirement scans pass. The local
+replay compares all arrays independently against the raw JSONL input
+hash and prior cohort. Plan
+`39d3dac67ae23ff17bb1b2e0871de38d7ca057ad8c423d7755eeb27726d8bcfc`.
+Released registry `5306ff02273eec14d12221edb1980664288f5c063bed041dca1ee989237b20da`.
+Replay `python3 evidence/g01-spark-sp18-gdn-ds4-cohorts-20261211-r1/replay.py`.
+
+`e059f4d7e` integrates the selector and registers a fixed-operand CUDA
+oracle for widths 2–8 on the feature branch. The host Q8 dispatcher
+CTest passes three times each in normal and sanitizer builds. The first
+masked compile builds the production bench but exits 1 on the fixture
+configuration. `LIE_QWEN4EXP_GPU_TESTS` requires `LIE_CORE_ONLY=ON`.
+Independent release passes. The retry separates the production bench
+from the core-only fixture build. Both binaries compile with GPUs
+masked. Ten text-artifact hashes, both binary identities and two empty
+retirement scans pass. The independent CUDA oracle and the original
+Q2/Q4 rate guard use the separate fixed2048 scope. SP18 stays open.
+Build plan `a5a0bcc4e9a7e9b83f5fc14266dbfa71794cbecdd73e17e38d2277bfc9419043`.
+Released registry `070575c30f8fe356eb94ad1a950e515ab113c81358548388f0617e63c9a18504`.
+
+The fixed2048 scope is admitted on the development Spark, supervisor
+PID 2424857/start 11575611. At the last status check the device oracle,
+all eight Q2 arms and all four Q4 C1 arms exit 0. Q4 C8 is in progress.
+Plan `0f3cd109f834167b7e042fc8c9163af82e638730cb9ea79ff505b3603d805fdf`.
+After terminal status, run `collect-release.py` and `replay.py` from
+`evidence/g01-spark-sp18-gdn-ds4-fixed2048-20261211-r1/`.
+
 ## December 11 — Recover Q4 cohort parity with the C1 GDN reduction
 
 The private rebind uses the existing DS4 raw Q8 four-warp reduction for
