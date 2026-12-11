@@ -9,8 +9,13 @@ extern "C" {
 #endif
 lie_status lie_cuda_qwen4exp_q4_gate_up_kernel(const lie_cuda_qwen4exp_q4_experts_args *, lie_error *);
 lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q4_experts_args *, lie_error *);
+typedef enum {
+    LIE_CUDA_Q4_GATE_UP_SINGLE,
+    LIE_CUDA_Q4_GATE_UP_PAIRED,
+    LIE_CUDA_Q4_GATE_UP_PAIRED_WORDS
+} lie_cuda_q4_gate_up_variant;
 lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(const lie_cuda_qwen4exp_q4_experts_args *,
-    const lie_cuda_expert_plan *, uint32_t max_items, bool two_outputs_per_warp, lie_error *);
+    const lie_cuda_expert_plan *, uint32_t max_items, lie_cuda_q4_gate_up_variant, lie_error *);
 typedef enum {
     LIE_CUDA_Q4_DOWN_SINGLE,
     LIE_CUDA_Q4_DOWN_PAIRED,

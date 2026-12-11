@@ -12,6 +12,8 @@
 static int queue;
 static lie_cuda_qwen4exp_q4_experts_args args;
 static unsigned calls, fail_at, pending;
+static lie_cuda_q4_gate_up_variant expected_gate_up = LIE_CUDA_Q4_GATE_UP_SINGLE;
+static lie_cuda_q4_down_variant expected_down = LIE_CUDA_Q4_DOWN_SINGLE;
 static struct { unsigned kind; lie_cuda_qwen4exp_q4_experts_args args; void *flag; } events[3];
 static void *allocated[24]; static unsigned allocations;
 static lie_cuda_span loan(uint64_t n) {
@@ -43,14 +45,14 @@ lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q4_experts_a
 }
 lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *p,
-    uint32_t max_items, bool two_outputs_per_warp, lie_error *e) {
-    assert(p->route_tile == 16u && max_items == 35u && !two_outputs_per_warp);
+    uint32_t max_items, lie_cuda_q4_gate_up_variant variant, lie_error *e) {
+    assert(p->route_tile == 16u && max_items == 35u && variant == expected_gate_up);
     return lie_cuda_qwen4exp_q4_gate_up_kernel(a, e);
 }
 lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *p,
     uint32_t max_items, lie_cuda_q4_down_variant variant, lie_error *e) {
-    assert(p->route_tile == 16u && max_items == 35u && variant == LIE_CUDA_Q4_DOWN_SINGLE);
+    assert(p->route_tile == 16u && max_items == 35u && variant == expected_down);
     return lie_cuda_qwen4exp_q4_down_kernel(a, e);
 }
 static void drain(void) {
@@ -84,6 +86,38 @@ static void refused(const lie_cuda_qwen4exp_q4_experts_args *a) {
     lie_cuda_qwen4exp_q4_experts_sizes z,before;memset(&z,0xa5,sizeof(z));memcpy(&before,&z,sizeof(z));
     assert(lie_cuda_qwen4exp_q4_experts_validate(a,&z,NULL)==LIE_INVALID&&!memcmp(&z,&before,sizeof(z)));
     assert(lie_cuda_qwen4exp_q4_experts_enqueue(a,NULL)==LIE_INVALID&&!calls&&!pending);
+}
+static void check_paired_word_route(void) {
+    lie_cuda_qwen4exp_q4_experts_args full = args;
+    full.rows = 2048;
+    full.output_f32 = 0;
+    lie_cuda_qwen4exp_q4_experts_sizes sizes;
+    assert(lie_cuda_qwen4exp_q4_experts_plan(&full, &sizes, NULL) == LIE_OK);
+    // The test observes the submission only. The queue never dereferences
+    // these synthetic device address ranges.
+    full.x = (lie_cuda_span){(void *)UINT64_C(0x20000000000), sizes.input_bytes};
+    full.expert_ids = (lie_cuda_span){(void *)UINT64_C(0x21000000000), sizes.id_bytes};
+    full.activations = (lie_cuda_span){(void *)UINT64_C(0x22000000000), sizes.activation_bytes};
+    full.output = (lie_cuda_span){(void *)UINT64_C(0x23000000000), sizes.output_bytes};
+    const lie_cuda_expert_plan plan = {.route_tile = 16u, .prefill = true};
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_GATE_UP_TWO_OUTPUTS", "1", 1) == 0);
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS", "1", 1) == 0);
+    assert(setenv("LIE_DIAG_SPARK_Q4_DOWN_MMA", "0", 1) == 0);
+    assert(setenv("LIE_DIAG_SPARK_Q4_GATE_UP_WORDS", "1", 1) == 0);
+    expected_gate_up = LIE_CUDA_Q4_GATE_UP_PAIRED_WORDS;
+    expected_down = LIE_CUDA_Q4_DOWN_PAIRED;
+    reset();
+    assert(lie_cuda_qwen4exp_q4_experts_enqueue_grouped(&full, &plan, 35u, NULL) == LIE_OK);
+    assert(calls == 3 && pending == 3);
+    pending = 0;
+    full.gate.encoded.data = (char *)full.gate.encoded.data + 2;
+    expected_gate_up = LIE_CUDA_Q4_GATE_UP_PAIRED;
+    reset();
+    assert(lie_cuda_qwen4exp_q4_experts_enqueue_grouped(&full, &plan, 35u, NULL) == LIE_OK);
+    assert(calls == 3 && pending == 3);
+    pending = 0;
+    expected_gate_up = LIE_CUDA_Q4_GATE_UP_SINGLE;
+    expected_down = LIE_CUDA_Q4_DOWN_SINGLE;
 }
 int main(void) {
     args=(lie_cuda_qwen4exp_q4_experts_args){.abi_version=LIE_CUDA_QWEN4EXP_Q4_EXPERTS_ABI,
@@ -125,6 +159,7 @@ int main(void) {
             LIE_BACKEND_FAILED && calls == f);
         drain();
     }
+    check_paired_word_route();
     args.output_f32 = 1u;
     reset();lie_cuda_span *all[]={&args.x,&args.gate.encoded,&args.up.encoded,&args.down.encoded,&args.expert_ids,&args.activations,&args.output,&args.status,&args.upstream_status};
     /* MXFP4 raw base is byte aligned; use short/extents/alias tests for it. */

@@ -34,7 +34,14 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_
     const bool paired_gate_up = a->rows == 2048 && !a->output_f32 && plan->prefill &&
         plan->route_tile == LIE_CUDA_EXPERT_Q4_ROUTE_TILE &&
         lie_kernel_variant_enabled(true, getenv("LIE_DIAG_SPARK_Q4_GROUPED_GATE_UP_TWO_OUTPUTS"));
-    s = lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(a, plan, max_items, paired_gate_up, e);
+    lie_cuda_q4_gate_up_variant gate_up = LIE_CUDA_Q4_GATE_UP_SINGLE;
+    if (paired_gate_up) {
+        const uintptr_t bases = (uintptr_t)a->gate.encoded.data | (uintptr_t)a->up.encoded.data;
+        const bool aligned_words = (bases & 15u) == 0 &&
+            lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_GATE_UP_WORDS"));
+        gate_up = aligned_words ? LIE_CUDA_Q4_GATE_UP_PAIRED_WORDS : LIE_CUDA_Q4_GATE_UP_PAIRED;
+    }
+    s = lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(a, plan, max_items, gate_up, e);
     if (s != LIE_OK) return s;
     lie_cuda_q4_down_variant down = LIE_CUDA_Q4_DOWN_SINGLE;
     if (a->rows == 2048 && !a->output_f32 && plan->prefill) {

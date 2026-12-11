@@ -18,14 +18,38 @@ __device__ __forceinline__ unsigned code_word(const unsigned char *p) {
     /* Four bounded bytes, also safe for the odd-aligned 17-byte MX blocks. */
     return (unsigned)p[0] | ((unsigned)p[1] << 8) | ((unsigned)p[2] << 16) | ((unsigned)p[3] << 24);
 }
+template<bool AlignedWords = false>
 __device__ __forceinline__ float4 q4_value4(const unsigned char *row, unsigned k) {
-    const unsigned char *b = row + (k / 256) * 144, *s = b + 4;
+    const unsigned char *b = row + (k / 256) * 144;
     const unsigned j = k % 256, g = j / 32;
-    const unsigned sc = g < 4 ? s[g] & 63u : (s[g + 4] & 15u) | ((s[g - 4] >> 6) << 4);
-    const unsigned mn = g < 4 ? s[g + 4] & 63u : (s[g + 4] >> 4) | ((s[g] >> 6) << 4);
-    const unsigned codes = code_word(b + 16 + (j / 64) * 32 + j % 32);
-    const float ds = __fmul_rn(__half2float(__ushort_as_half((unsigned)b[0] | ((unsigned)b[1] << 8))), (float)sc);
-    const float ms = __fmul_rn(__half2float(__ushort_as_half((unsigned)b[2] | ((unsigned)b[3] << 8))), (float)mn);
+    const unsigned char *qs = b + 16 + (j / 64) * 32 + j % 32;
+    unsigned sc, mn, codes;
+    unsigned short scale_half, minimum_half;
+    if constexpr (AlignedWords) {
+        // The aligned route borrows the same 16-byte header and four code
+        // bytes. Blocks and rows are multiples of 16, and k is a multiple of 4.
+        uint4 header;
+        asm volatile("ld.global.v4.b32 {%0,%1,%2,%3},[%4];"
+            : "=r"(header.x), "=r"(header.y), "=r"(header.z), "=r"(header.w) : "l"(b) : "memory");
+        asm volatile("ld.global.b32 %0,[%1];" : "=r"(codes) : "l"(qs) : "memory");
+        const unsigned shift = (g % 4) * 8;
+        const unsigned lo = (header.y >> shift) & 255u;
+        const unsigned hi = (header.z >> shift) & 255u;
+        const unsigned tail = (header.w >> shift) & 255u;
+        sc = g < 4 ? lo & 63u : (tail & 15u) | ((lo >> 6) << 4);
+        mn = g < 4 ? hi & 63u : (tail >> 4) | ((hi >> 6) << 4);
+        scale_half = (unsigned short)header.x;
+        minimum_half = (unsigned short)(header.x >> 16);
+    } else {
+        const unsigned char *s = b + 4;
+        sc = g < 4 ? s[g] & 63u : (s[g + 4] & 15u) | ((s[g - 4] >> 6) << 4);
+        mn = g < 4 ? s[g + 4] & 63u : (s[g + 4] >> 4) | ((s[g] >> 6) << 4);
+        scale_half = (unsigned short)((unsigned)b[0] | ((unsigned)b[1] << 8));
+        minimum_half = (unsigned short)((unsigned)b[2] | ((unsigned)b[3] << 8));
+        codes = code_word(qs);
+    }
+    const float ds = __fmul_rn(__half2float(__ushort_as_half(scale_half)), (float)sc);
+    const float ms = __fmul_rn(__half2float(__ushort_as_half(minimum_half)), (float)mn);
     float values[4];
     #pragma unroll
     for (unsigned i = 0; i < 4; ++i) {
@@ -172,7 +196,7 @@ __device__ __forceinline__ grouped_route read_route(const int *items, const int 
         if (i < route.live) route.pairs[i] = members[entry[1] + offset + i];
     return route;
 }
-template<unsigned GroupsPerItem, unsigned OutputsPerWarp>
+template<unsigned GroupsPerItem, unsigned OutputsPerWarp, bool AlignedWords = false>
 __global__ void gate_up_grouped(lie_cuda_qwen4exp_q4_experts_args a,
                                 const int *items, const int *counts, const int *members) {
     const bool upstream_fault = a.upstream_status.data && *(const unsigned *)a.upstream_status.data;
@@ -197,8 +221,8 @@ __global__ void gate_up_grouped(lie_cuda_qwen4exp_q4_experts_args a,
             float4 gv[OutputsPerWarp], uv[OutputsPerWarp];
             #pragma unroll
             for (unsigned output = 0; output < OutputsPerWarp; ++output) {
-                gv[output] = q4_value4(gate + output * warps * 1440, k);
-                uv[output] = q4_value4(up + output * warps * 1440, k);
+                gv[output] = q4_value4<AlignedWords>(gate + output * warps * 1440, k);
+                uv[output] = q4_value4<AlignedWords>(up + output * warps * 1440, k);
             }
             #pragma unroll
             for (int i = 0; i < (int)grouped_rows; ++i) if (i < route.live) {
@@ -363,12 +387,15 @@ extern "C" lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q
 }
 extern "C" lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *plan,
-    uint32_t max_items, bool two_outputs_per_warp, lie_error *e) {
+    uint32_t max_items, lie_cuda_q4_gate_up_variant variant, lie_error *e) {
     const auto stream = static_cast<cudaStream_t>(a->stream);
     const auto *items = static_cast<const int *>(plan->items.data);
     const auto *counts = static_cast<const int *>(plan->counts.data);
     const auto *members = static_cast<const int *>(plan->members.data);
-    if (two_outputs_per_warp)
+    if (variant == LIE_CUDA_Q4_GATE_UP_PAIRED_WORDS)
+        gate_up_grouped<baseline_groups_per_item, 2, true>
+            <<<dim3(80, max_items * baseline_groups_per_item), 128, 0, stream>>>(*a, items, counts, members);
+    else if (variant == LIE_CUDA_Q4_GATE_UP_PAIRED)
         gate_up_grouped<baseline_groups_per_item, 2>
             <<<dim3(80, max_items * baseline_groups_per_item), 128, 0, stream>>>(*a, items, counts, members);
     else if (plan->route_tile == LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE)
