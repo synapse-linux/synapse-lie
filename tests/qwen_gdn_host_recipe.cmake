@@ -13,6 +13,14 @@ set(LIE_HIP_ARCHITECTURE gfx1151)
 lie_variant_files(ON ON selected changed)
 string(JSON code GET "${changed}" "${executor}")
 string(JSON batch_code GET "${changed}" "${batch}")
+string(JSON engine_code GET "${changed}" "src/models/qwen38_flash_next/engine.cpp")
+foreach(guard "exec.lie_c1_q2_mtp_gdn_panel16 = options.decode_concurrency == 1 &&"
+              "lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_GDN_PANEL16\"))")
+  string(FIND "${engine_code}" "${guard}" at)
+  if(at LESS 0)
+    message(FATAL_ERROR "Q2 MTP Panel16 opt-in lost the guard ${guard}")
+  endif()
+endforeach()
 string(REGEX MATCHALL "lie_qwen_gdn_host_route_make\\(" calls "${code}")
 list(LENGTH calls count)
 if(NOT count EQUAL 1)
@@ -31,7 +39,8 @@ foreach(fragment "gdn_route.probe_convolved_f16" "DenseF16Route(l.ssm_in, n_toke
                  "(!session.mtp_enabled_ || share_mtp_prompt)"
                  "enable_packed_ssm && optimized_prompt && q4_fixed_prefill_position"
                  "true, std::getenv(\"LIE_DIAG_QWEN_Q2_GDN_PANEL16\")"
-                 "q2_panel_enabled && !session.mtp_enabled_"
+                 "const bool q2_mtp_first_panel = options_.lie_c1_q2_mtp_gdn_panel16 &&"
+                 "share_mtp_prompt && start_pos == 0 && session.max_context_ == 4096"
                  "((start_pos <= 6144 && start_pos % 2048 == 0) || q2_late_panel)"
                  "true, std::getenv(\"LIE_DIAG_QWEN_LATE_GDN_PANEL16\")"
                  "late_panel_enabled && !speculative"
@@ -59,7 +68,7 @@ if(panel_begin LESS 0 OR panel_end LESS panel_begin)
 endif()
 math(EXPR panel_length "${panel_end} - ${panel_begin}")
 string(SUBSTRING "${code}" ${panel_begin} ${panel_length} panel_code)
-set(q2_probe "const bool q2_panel = q2_panel_enabled && !session.mtp_enabled_ &&")
+set(q2_probe "const bool q2_panel = q2_panel_enabled && (!session.mtp_enabled_ || q2_mtp_first_panel) &&")
 set(q4_probe "const bool q4_late_panel = late_panel_position && start_pos < q4_panel_limit &&")
 string(FIND "${panel_code}" "${q2_probe}" q2_begin)
 string(FIND "${panel_code}" "${q4_probe}" q4_begin)
@@ -108,7 +117,7 @@ lie_variant_files(ON ON format_only changed)
 string(JSON code GET "${changed}" "${executor}")
 string(JSON batch_code GET "${changed}" "${batch}")
 if(code MATCHES "lie_qwen_gdn_host_route_make" OR
-   code MATCHES "q4_late_panel|late_residual_enabled" OR
+   code MATCHES "q4_late_panel|late_residual_enabled|lie_c1_q2_mtp_gdn_panel16" OR
    batch_code MATCHES "lie_qwen_gdn_host_route_make")
   message(FATAL_ERROR "Format-only source acquired selected GDN host route")
 endif()
