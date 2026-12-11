@@ -1,3 +1,26 @@
+## December 11 — Separate Spark phase-rate recovery from whole-walk time
+
+Four original Q2 C1 AR walks compare retained native `7382bac21` and the
+combined release preset from `1c6e4702c`. The same six physical frontiers
+run to 262,015 tokens, with native RoPE, chunk2048 and TG128. The matched
+PP median is 1,930.73 → 1,934.50 tok/s at 128K and 1,766.03 → 1,738.12
+at the final frontier. Final TG is 26.06 → 26.10. All 3,072 generated
+IDs and 24 prefill-logit hashes match the archive. Every tested frontier
+passes the frozen PP and TG median floors. All 26 artifact hashes, local
+replay and external retirement pass.
+
+Whole-walk median increases from 292.77 to 305.63 s. Median capture cost
+grows from 0.20 to 11.10 s across the three snapshot frontiers despite
+matching capture sizes. Restore and replay take 93.92 → 94.75 s.
+`7382bac21` has `cudaMemcpyBatchAsync` and writable destination prefault in
+its checkpoint transport, with separate bounds and a warm-buffer fallback.
+The current transfer submits one copy per component into pageable storage.
+The capture latency remains a confirmed end-to-end gap. Compare the
+qualified historical mechanisms separately on the current byte layout.
+
+Plan `6a124604a04ab6a0d8638324fca57f65e5c8b4c11fdb7c912f90d2c32bd0af63`.
+Replay `python3 evidence/g01-spark-combined-preset-native-walk256k-20261211-r1/offline-review.py`.
+
 ## December 11 — Localize the remaining Spark 128K prefill gap
 
 The retained native `7382bac21` bench and release-preset candidate run
