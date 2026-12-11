@@ -137,6 +137,9 @@ agreement with all 512 published output sequences. The warmed Q4 MTP
 repeat against the prior development build measures 1,660.25 versus
 1,656.52 tok/s PP at 2K. The single cold-start samples remain in the data.
 The same-binary short MTP replay with DPP score reduction measures 1,590.69 → 1,606.74 tok/s PP on Q2 and 1,671.44 → 1,693.11 tok/s PP on Q4.
+The subsequent four-head opt-in comparison reaches 1,617.91/35.35 tok/s
+on Q2 and 1,700.49/33.70 tok/s on Q4 at fixed 2K. All timed output IDs
+and speculative counts match. [Matched four-head evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#four-head-dense-f32-attention-at-fixed-2k).
 The separate Q4 AR resident-model repeat measures 1,579.97 → 1,584.23
 tok/s PP at 2K from archived alpha to the integrated build. Six steady
 samples per arm use the prepared-phase timer with prefix reuse disabled.

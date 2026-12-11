@@ -832,6 +832,29 @@ release `c17da5b58513b30606e4bdc8131783814efc2f092a31022f2c36ce809f2e2887`.
 The same-binary short MTP replay with DPP score reduction measures 1,590.69 → 1,606.74 tok/s PP on Q2 and 1,671.44 → 1,693.11 tok/s PP on Q4.
 The retained faster Q4 historical path still has a separate recovery gap.
 
+#### Four-head dense F32 attention at fixed 2K
+
+The paired workgroup change shares half K/V loads across four query heads
+while preserving the F32 operation order. The original Q2 and Q4 models
+use the same `93d388207` bench in both arms, PP2048, chunk2048, TG128, C1,
+capacity 4,096 and cache off. Two unprofiled pairs per model and separate
+TG1 traces record the exact three- and four-head launch geometries.
+
+| Model | Three heads PP / TG, tok/s | Four heads PP / TG, tok/s | Paired PP change | Attention sum |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 MTP | 1,611.29 / 35.357 | 1,617.91 / 35.352 | +0.30%, +0.52% | 146.653 → 138.622 ms |
+| Q4 MTP | 1,693.96 / 33.695 | 1,700.49 / 33.697 | +0.25%, +0.52% | 143.624 → 138.287 ms |
+
+All eight 128-token streams and all speculative counts match the retained
+reference. TG changes stay within 0.06% in each pair. The reviewer confirms
+twelve selected attention launches per trace. All 13 commands, 93 artifact
+hashes, local review replay and independent release pass. The four-head
+path remains opt-in pending checks on the rebuilt automatic selector.
+Historical MTP recovery and final task-quality qualification remain open.
+Plan `221e66a8646e58a871871b2fa49a5fd7cd99271bd1b758c26261f812d8f2b5c0`.
+Strong closure `df1f7cf466f220f28afeaf0e24b4cbfd6c441aa47f45c73e45fa2e95c851dbe6`.
+Release `90b7cbcb18cf59f084be5a94ce64459fc25f5984fcbbfdac43ffae2c5be2a78c`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-dpp-head-sharing-model2k-20261211-r1/`.
 
 ## Spark and Point
 
@@ -3068,6 +3091,16 @@ All four commands, 28 sealed stage hashes, replay of both device traces
 and independent release pass. Plan
 `be0de71077344af6ab03a8fcb78b6a7d7a38366a65b79f6fcc3107aa4d97c95a`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-default-device-20261211-r1/`.
+
+All 48 grouped down launches use a 640 × 7,684 grid of 128-thread blocks.
+With 22,528 routes, 513 expert IDs including the shared sentinel, and four
+routes per consumer group, at most 6,016 groups can contain work. At least
+1,067,520 blocks per launch therefore cover empty groups. This 21.7% lower
+bound describes launch geometry. A separate timing comparison is required
+to attribute any of the operator cost to it. An explicit four-route plan
+would use a conservative grid bound of 6,145 groups and require another
+50,688 bytes for route items. Keep existing group membership, reduction
+order and fault behavior in the fixture for that comparison.
 
 ### Halo seven decoders and eight cold prompts
 
