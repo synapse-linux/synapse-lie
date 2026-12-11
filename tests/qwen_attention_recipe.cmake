@@ -256,18 +256,19 @@ if(NOT compact_decode_call_count EQUAL 2 OR
 endif()
 string(FIND "${paired_executor}" "const bool short_allocation = f32_request.context_capacity == 4096u;" dense_short)
 string(FIND "${paired_executor}" "const bool full_allocation = f32_request.context_capacity == 262273u;" dense_full)
-string(FIND "${paired_executor}" "mtp_f32_prefill && (short_allocation || full_allocation), dense_override" dense_default)
+string(FIND "${paired_executor}" "const bool short_dense = short_allocation &&\n          (mtp_f32_prefill || lie_kernel_variant_enabled(false, dense_ar_override));" dense_ar_guard)
+string(FIND "${paired_executor}" "short_dense || (mtp_f32_prefill && full_allocation), dense_override" dense_default)
 string(FIND "${paired_executor}" "(short_allocation || (full_allocation && mtp_f32_prefill))" dense_full_guard)
-string(FIND "${paired_executor}" "const bool full_tiles = mtp_f32_prefill && short_allocation &&" full_tiles_guard)
+string(FIND "${paired_executor}" "const bool full_tiles = short_dense &&" full_tiles_guard)
 string(FIND "${paired_executor}" "lie_kernel_variant_enabled(true, full_tiles_override)" full_tiles_default)
 string(FIND "${paired_executor}" "const bool dense_dpp = full_tiles && lie_kernel_variant_enabled(true, dense_dpp_override);" dense_dpp_default)
 string(FIND "${paired_executor}" "if (dense_dpp) {\n          launch = lie_hip_qwen_attention_head_triple_dense_dpp;\n          static const char* dense_quad_override = std::getenv(\"LIE_DIAG_F32_DENSE_DPP_QUAD\");\n          if (lie_kernel_variant_enabled(true, dense_quad_override) &&\n              lie_qwen_attention_f32_quad_dense_plan(&f32_request, &f32_plan))\n            launch = lie_hip_qwen_attention_head_quad_dense_dpp;"
   dense_quad_gate)
-if(dense_short LESS 0 OR dense_full LESS 0 OR dense_default LESS 0 OR dense_full_guard LESS 0 OR
+if(dense_short LESS 0 OR dense_full LESS 0 OR dense_ar_guard LESS 0 OR dense_default LESS 0 OR dense_full_guard LESS 0 OR
    full_tiles_guard LESS 0 OR full_tiles_default LESS 0 OR dense_dpp_default LESS 0 OR dense_quad_gate LESS 0 OR
    NOT paired_executor MATCHES "full_tiles \\? lie_hip_qwen_attention_head_triple_dense_full_tiles" OR
    NOT paired_executor MATCHES "dense_finalized && !mask && !f32_request.start_pos")
-  message(FATAL_ERROR "Dense F32 MTP must stay scoped to the first qualified allocation chunk")
+  message(FATAL_ERROR "Dense F32 must stay scoped to the first qualified allocation chunk")
 endif()
 string(REGEX MATCHALL "hc_pack_requested, partition, compact_decode,[\n ]+attention_pack_requested" merge_calls "${paired_executor}")
 list(LENGTH merge_calls merge_call_count)
