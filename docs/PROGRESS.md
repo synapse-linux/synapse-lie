@@ -1,3 +1,52 @@
+## December 11 — Qualify the Halo MTP F32 prefill diagnostic at 16K allocation
+
+`f36ea9034` compares the default generic prefill with the same binary
+and `LIE_DIAG_QWEN_MTP_C1_F32_PREFILL=1`, on original Q2 and Q4 C1 MTP.
+Input IDs, PP2048, chunk2048, TG128 and restored frontiers match. At 8K,
+last-chunk PP is 1,132.93 → 1,349.03 on Q2 and 1,170.72 → 1,385.25 on Q4.
+TG is 34.510 → 34.529 and 33.265 → 33.394. All 32 MTP streams and the
+drafted/accepted counts agree at each model/frontier. Both models also
+match AR on the four retained physical inputs. Separate device traces
+show generic attention becoming dense F32 in the first chunk and sparse
+DPP for the three later chunks. In the 8K chunk the summed attention
+kernel times fall 673.50 → 381.64 ms and 670.71 → 377.83 ms.
+
+The local replay matches the remote review byte for byte. All 93 hashes
+and both independent release scans verify. The experiment leaves the
+normal MTP selector unchanged while the narrower automatic policy,
+cache compatibility and real server task checks remain open.
+Scope `evidence/g01-halo-mtp-f32-sparse-model8k-20261211-r1/`.
+Release `6b402db395d28439985f564b8e3e41feabf498639f084f7b347ae2f21135cf63`.
+
+## December 11 — Reduce sparse F32 attention on Halo
+
+`7ec0a90ac` applies DPP and cross-half permutations to the lane exchange
+inside the ordered F32 bitmap score reduction. The gfx1151 build keeps
+128 VGPRs and zero scratch. The fixed-operand fixture verifies 37,748,736
+finite words. Both archived Q2 EOS prompts preserve full logits and
+outputs across full and split-at-9,475 state runs. The numerical scope
+`evidence/g01-halo-bitmap-dpp-eos-20261211-r1/` verifies 73 hashes.
+
+The original-model C1 AR ABBA uses PP2048, chunk2048, TG128 and a 16K
+allocation. At the 8K frontier, incremental PP is 1,336.19 → 1,376.65 on
+Q2 and 1,357.02 → 1,399.94 on Q4. All 32 output streams match. Separate
+traces measure 430.50 → 381.46 ms Q2 and 427.99 → 376.38 ms Q4 in the
+last sparse attention group. The dense first chunk retains its kernel.
+Scope `evidence/g01-halo-bitmap-dpp-model8k-20261211-r1/`, 93 hashes,
+release `dc3b66027e72c6db5fa4985095c59f06d5e768c9adb99f03f9dfe3336ccf11b3`.
+
+`f36ea9034` selects the measured geometry through the normal entry on Halo.
+Three host tests pass normally and with ASan/UBSan. The rebuilt original
+Q2/Q4 AR clients reach the three sparse DPP chunks. Diagnostic opt-out
+and alternate allocation use the original bitmap reader. At the same
+16K allocation the MTP requests use generic attention with or without
+the bitmap opt-out. The original reviewer expected the AR path in MTP
+and exits 1. The offline replay verifies the actual leaves and exact
+output IDs within every matched arm. Last-chunk attention is 377.43 ms AR
+versus 676.67 ms MTP on Q2, and 375.42 versus 668.54 ms on Q4. These
+are traced kernel sums. The scope verifies 85 hashes and independent
+release. See `evidence/g01-halo-bitmap-dpp-default-device-20261211-r1/`.
+
 ## December 11 — Qualify the normal Q4 C1 grouped verifier
 
 `184907e74` enables grouped original Q4 experts for the one-sequence text
