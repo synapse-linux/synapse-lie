@@ -45,6 +45,27 @@ remains unattributed and the fixed2048 results answer a separate case.
 Independent replay verifies all 37 files and two empty retirement scans.
 Release registry `86a84fc86a317890a57d054af5ac355a0a1955eee44ae549d62ebaf5d75b628e`.
 
+## December 11 — Isolate the Spark Q4 gate/up transport at C8
+
+With `b0e99e683` fixed, four original Q4 C8 runs at physical 8K,
+chunk2048 and TG128 compare the aligned gate/up transport against its
+opt-out. Per-user PP is 439.94 → 488.25 tok/s and per-user TG is 7.998 →
+8.018 tok/s. The two PP gains are 10.93% and 11.03%. The two TG changes
+are +0.12% and +0.39%, with a 0.26% control spread. Aggregate output over
+the whole request improves from 6.180 to 6.783 tok/s. Both timer scopes
+retain the same 133 decode batches, 1,022 batched rows and two single
+calls per run. All 4,096 output IDs match. Median SM clock over the final
+sampled 15 seconds of each process is 2,392 MHz. Peak platform
+temperature is 82.0 °C. These measurements isolate the prefill transport
+at C8 and retain the earlier cross-binary TG difference as a separate
+unattributed observation.
+
+All 36 hashes and two empty retirement scans verify. The first collection
+attempt times out at SSH. The retry passes with the same released window.
+Plan `27ffcf20ed14367070aab1db28017e290e72e9687e02f2dd3ddfddc872cc1ba3`.
+Release registry `fd79ddbcafe2c2a6cc2da9b47b29049d0a2aefa4c6f9795129c3a080da3cf10d`.
+Replay `python3 evidence/g01-spark-q4-c8-gate-isolation-20261211-r1/replay.py`.
+
 ## December 11 — Verify C8 on the current Spark aligned default
 
 The same `b0e99e683` public-core bench that qualified fixed-2048

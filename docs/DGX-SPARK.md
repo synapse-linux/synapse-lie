@@ -896,6 +896,13 @@ prefill rises 6.384 → 6.757, and all 4,096 output IDs match. The small
 TG drop is still unattributed. [Current default evidence](PROGRESS.md#december-11--verify-c8-on-the-current-spark-aligned-default) ·
 [Matched repeat and scope](PROGRESS.md#december-11--preserve-the-incomplete-spark-q4-c8-comparison).
 
+The same-binary Q4 8K C8 comparison on `b0e99e683` isolates the
+aligned gate/up transport. Per-user PP improves from 439.94 to 488.25
+tok/s and per-user TG is 7.998 with the opt-out and 8.018 with the
+default. All 4,096 output IDs and the decode batch counts match.
+Whole-request aggregate TG improves from 6.180 to 6.783 tok/s.
+[Same-binary comparison](PROGRESS.md#december-11--isolate-the-spark-q4-gateup-transport-at-c8).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).
