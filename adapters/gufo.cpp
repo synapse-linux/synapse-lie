@@ -28,6 +28,7 @@
 #include "gufo_vision_tokenizer.hpp"
 #endif
 #include "lie/mtp.h"
+#include "lie/kernel_plan.h"
 #include "lie/sampling_observer.h"
 #include "lie/activation_observer.h"
 #include "gufo_terminal_observer.hpp"
@@ -805,7 +806,12 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
 #endif
         // Target then predictor descriptors are hashed in that order. Draft
         // bounds/concurrency affect the adaptive controller, never alias AR.
-        if(m->runtime->drafts)std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1",m->runtime->drafts);
+        if(m->runtime->drafts){
+            const bool grouped_target=lie_kernel_variant_enabled(
+                true,std::getenv("LIE_DIAG_QWEN_MTP_C1_Q4_ROUTED"));
+            std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s",
+                m->runtime->drafts,grouped_target?"":"/q4-routed-control-v1");
+        }
         // Changing numerical kernels must never restore an SSD prefix produced
         // by the format-only executor, even with identical original weights.
 #ifndef LIE_PROVIDER_NUMERICAL_ID

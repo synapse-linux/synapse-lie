@@ -25,8 +25,9 @@ endif()
 set(LIE_HIP_ARCHITECTURE gfx1151)
 lie_qwen_numerical_identity(ON guarded_identity)
 file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-mtp-guarded-batch-target-edits.json" guarded_hash)
+file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-mtp-c1-q4-routed-edits.json" q4_verify_hash)
 file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-c1-ssm-project-conv-edits.json" ssm_hash)
-if(NOT guarded_identity STREQUAL "${old_identity}/guarded-batch-${guarded_hash}/ssm-project-conv-c1-${ssm_hash}")
+if(NOT guarded_identity STREQUAL "${old_identity}/guarded-batch-${guarded_hash}/mtp-c1-q4-routed-${q4_verify_hash}/ssm-project-conv-c1-${ssm_hash}")
   message(FATAL_ERROR "Guarded decode and its selected SSM epilogue need distinct SSD identity")
 endif()
 set(engine src/models/qwen38_flash_next/engine.cpp)
@@ -40,6 +41,19 @@ if(cohort_resume LESS 0 OR cohort_call LESS 0 OR guarded_executor MATCHES "Exper
 endif()
 string(JSON guarded_engine GET "${guarded_changed}" "${engine}")
 string(JSON unguarded_engine GET "${before_changed}" "${engine}")
+string(FIND "${guarded_engine}"
+  "exec.lie_c1_grouped_q4_verify = options.decode_concurrency == 1 && m->HasMtp()"
+  q4_verify_admission)
+string(FIND "${guarded_executor}"
+  "return ForwardBody(session, n, 0, logits != nullptr, speculative,"
+  q4_verify_prefix)
+string(FIND "${guarded_executor}"
+  "!prefill_phase && !download_logits && n >= 2 && n <= 3 && MtpVectorExactPair()"
+  q4_verify_target)
+if(q4_verify_admission LESS 0 OR q4_verify_prefix LESS 0 OR q4_verify_target LESS 0 OR
+   unguarded_engine MATCHES "lie_c1_grouped_q4_verify")
+  message(FATAL_ERROR "Grouped Q4 verification must retain its C1 device and phase guards")
+endif()
 string(FIND "${guarded_engine}" "lie_qwen_mtp_length_batch_second_draft_mask(rows.data(), requests.size(), cohort_gate)" depth_call)
 string(FIND "${guarded_engine}" "false, std::getenv(\"LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT\")" depth_default)
 if(depth_call LESS 0 OR depth_default LESS 0 OR
