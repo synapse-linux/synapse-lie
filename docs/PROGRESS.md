@@ -1,3 +1,32 @@
+## December 11 — Reattribute the selected original-Q4 prefill kernels
+
+Replaying the sealed CUDA trace after the two-output gate/up and
+down selections gives a 4,440.88 ms device interval. The union of
+kernel activity is 4,404.80 ms. The two routed operators use 85.69%
+of that time. The 48 grouped Q4_K gate/up launches sum to 2,092.83 ms,
+the 48 grouped MXFP4 down launches sum to 1,681.60 ms and the 363
+`dense_register_prefill` launches sum to 276.13 ms. This updates the
+earlier stage ranking from before both variants were selected.
+
+The current down leaf uses scalar FP32 FMAs and a warp XOR reduction.
+Its 640 × 2,560 output shape and ten routed slots yield 3.221 TFLOP of
+useful arithmetic over the measured prompt, about 1.916 TFLOP/s at
+the measured kernel time. This estimate excludes any repeated work
+and says nothing about DRAM utilization. The trace has no traffic
+counters. The valid MXFP4 weights occupy 870,400 encoded bytes per
+expert. Multiply by actual workgroup assignments before estimating
+weight reads.
+
+A CPU enumeration checks all 4,096 wire scale/code pairs using the
+existing down leaf's formula. All 4,072 finite F32 values are exactly
+representable in BF16, including eight subnormal combinations. The
+other 24 produce nonfinite F32. This supports a bounded operand and
+matrix-instruction experiment for MXFP4 down. Subnormal handling,
+nonfinite rejection and the effect of changing accumulation order
+require device checks. The result does not cover Q4_K gate/up.
+`python3 evidence/g01-spark-q4-original-prefill-attribution-20261211-r1/review.py`
+reproduces the trace and the encoding census.
+
 ## December 11 — Verify the integrated GDN selector at long C2 frontiers
 
 The public CUDA bench at `e059f4d7e` reaches width two with original Q2
