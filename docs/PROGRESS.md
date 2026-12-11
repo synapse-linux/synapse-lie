@@ -1,3 +1,29 @@
+## December 11 — Check grouped original-Q4 prefill at the existing precision
+
+The original Q4 C1 trace attributes 67.21% of device prefill time to
+Q4_K gate/up and 28.06% to MXFP4 down. The standalone candidate reuses
+each decoded weight packet across up to four same-expert routes. Each
+route keeps its F32 FMA and reduction order, with the original encoded
+weights and BF16 input and output boundaries. The fixture covers the
+small and wide route planners as well as sentinel routes and partial
+groups. Three focused CPU contracts pass normally and under ASan/UBSan.
+
+On GB10 all 72,547,200 synthetic BF16 output words match the direct
+control. The invalid-pick and upstream fault cases suppress both grouped
+outputs at each row count. The 2,048-row CUDA-event samples for both
+routed stages, including route planning, are 331.210 → 123.845 ms and
+318.471 → 123.615 ms. The two leaves use 40 and 46 registers with no
+stack, shared memory or local memory. No real model was loaded. The
+normal runtime still uses the direct route. A C17 owner integration and
+matched original-Q4 correctness, task and timing comparisons come next.
+
+The first masked build compiles at `224b0794d`. The final fixture at
+`3da9317ae` also orders operand copies explicitly before launch. The
+synthetic comparison, hashes and independent two-scan release all pass.
+Plan `40e7ff669173482696933e8895fada6e2c1f90da186cd99ff82820bc8588230a`.
+Release registry `11ef5c3dc1f287921954ebcb84d9504368e80eac218fe8c8bc94c48ef7b8d22e`.
+See `evidence/g01-spark-q4-grouped-prefill-oracle-20261211-r1/`.
+
 ## December 11 — Select writable-page preparation in the Spark executor
 
 `77ab92b56` selects the measured capture transport for original Q2 C1

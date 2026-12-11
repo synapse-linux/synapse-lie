@@ -68,6 +68,12 @@ weight layout. [Device trace and limits](PROGRESS.md#december-11--qualify-initia
 See `evidence/g01-spark-original-q4-guard-host-20261211-r1/` and
 `evidence/g01-spark-original-q4-guard-model2k-20261211-r1/`.
 
+The standalone grouped gate/up and down comparison matches 72,547,200
+BF16 words on GB10 and suppresses writes after invalid routes and upstream
+faults. The paired synthetic times include route planning. Original-weight
+runtime selection, model quality and throughput remain separate gates.
+[Fixed-operand evidence](PROGRESS.md#december-11--check-grouped-original-q4-prefill-at-the-existing-precision).
+
 ## Performance gap analysis and roadmap — 2026-10-12
 
 This is the current performance work plan for `feature/qwen38-antirez-dgxspark`.
