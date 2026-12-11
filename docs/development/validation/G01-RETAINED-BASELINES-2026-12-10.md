@@ -875,9 +875,35 @@ dispatch difference originates in the prefill selector before speculation.
 The AR diagnostic in `d94a84592` uses the same dense four-head candidate
 within the short allocation. The numerical gate compares full frontier and
 continuation logit hashes on original Q2 and Q4, with both launch geometries
-observed. Then compare two unprofiled AR pairs with contemporaneous MTP on
-the same build. The full-allocation path needs its own qualification.
+observed. Both models reproduce all six first-frontier hashes and the three
+greedy or seeded continuation witnesses across fresh and restored state.
+The paired programs each dispatch 48 selected attention kernels. Separate
+TG1 controls verify twelve four-head calls in default short MTP, twelve
+three-head DPP calls with the override, and twelve full-allocation finalized
+calls at 262,273 positions. The 11 commands, 93 hashes, independent review
+replay and external release pass. The full-allocation AR path needs its
+own qualification.
 Source traces are in `worktrees/g01-halo-serving/evidence/g01-halo-dense-dpp-default-dispatch-20261211-r1/`.
+Numerical plan `89802c8a09b0921bafd0520127079c1c8f98d304cf44a9826c2c27fc037602c5`.
+Release `1f7f917d7284b99a6d98834860105f2f7e85b65118ba6fa6a47a2c508c98f62e`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-dpp-head-sharing-ar-oracle-20261211-r1/`.
+
+| Original model | AR control PP / TG | AR shared prefill PP / TG | MTP shared prefill PP / TG |
+| --- | ---: | ---: | ---: |
+| Q2 | 1,561.05 / 30.59 | 1,662.69 / 30.70 | 1,616.40 / 35.28 |
+| Q4 | 1,598.82 / 28.92 | 1,699.26 / 28.94 | 1,701.57 / 33.71 |
+
+The table gives median tokens/s for the same `d94a84592` binary, physical
+PP2048, chunk2048, TG128, C1, native 4,096 positions and cache off. Two
+AR pairs improve PP by 6.32% and 6.70% on Q2, and 6.15% and 6.42% on Q4.
+TG changes stay within 0.41% in those AR pairs. Both contemporaneous MTP
+samples per model use the same short attention kernel. All 12 timing streams
+match their respective archived 128 IDs and the MTP draft counts repeat.
+The old AR prefill deficit disappears on Q2 and falls to 0.14% on Q4.
+All 13 commands, 85 hashes, local replay and independent release pass.
+Plan `2514764106b4f96153df3439bca9dc277b546e537ee0528405169d29d4c0428f`.
+Release `81fb8bd3731585798aefb5411a363c0d71952ef6a477697792a1ccf1d678c703`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-dpp-head-sharing-ar-model2k-20261211-r1/`.
 
 ## Spark and Point
 
@@ -3124,6 +3150,27 @@ to attribute any of the operator cost to it. An explicit four-route plan
 would use a conservative grid bound of 6,145 groups and require another
 50,688 bytes for route items. Keep existing group membership, reduction
 order and fault behavior in the fixture for that comparison.
+
+With `6667b7eaa`, the paired `nsys` traces reach 6,145 groups through the
+compact plan and 7,684 through the existing plan. Each arm reaches 96 routed
+prefill kernels and 3,072 direct decode kernels. Gate/up device time changes
+2,725.482 → 2,710.308 ms, and MXFP4 down changes 3,049.330 → 3,019.838 ms.
+The original Q4 output IDs and prefill and decode logit hashes match the
+archive in both arms. The 2,047-row Q4 and original-Q2 controls pass with the
+compact flag enabled. All 28 artifact hashes and both release scans verify, and
+the downloaded SQLite traces reproduce the grid and timing sums.
+Plan `9e9778df2dc908bad38ffba85c3e36bffc795342c3f09adec6252ba092d424b4`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-compact-routes-device-20261211-r1/`.
+
+The unprofiled same-binary ABBA measures 316.478 → 318.007 PP and
+26.054 → 25.954 TG tok/s at fixed physical PP2048/chunk2048/TG32 with one
+excluded warmup per arm. All four output streams and the full logit hashes
+match the archive. Paired PP rises 0.329% and 0.638%. TG decreases 0.435%
+and 0.328%. The device trace retains the same direct decode path. Keep the
+compact choice opt-in and repeat the decode timing guard before promotion.
+All 20 stage hashes, the local timing replay and both release scans pass.
+Plan `e640a4216987a01870a9496de559d74a049a9874d336450f9ee08dc9d9fedb9a`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-compact-routes-model2k-20261211-r1/`.
 
 ### Halo seven decoders and eight cold prompts
 
