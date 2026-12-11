@@ -66,7 +66,8 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
     if (st != LIE_OK) return st;
 
     const int q4 = lie_qwen4exp_moe_q4_profile(a);
-    const uint32_t dense_mode = q4 ? LIE_CUDA_QMM_DECODE : a->mode;
+    const uint32_t router_mode = q4 ? LIE_CUDA_QMM_DECODE : a->mode;
+    const uint32_t dense_mode = q4 && lie_qwen4exp_moe_q4_shared_prefill(a) ? a->mode : router_mode;
     const uint32_t output_f32 = a->mode == LIE_CUDA_QMM_DECODE;
     lie_cuda_qwen4exp_router_args router = {
         .abi_version = LIE_CUDA_QWEN4EXP_ROUTER_ABI,
@@ -75,7 +76,7 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         .x = a->x, .router_logits = a->router_logits,
         .shared_logit = a->shared_logit, .logits = a->logits,
         .expert_ids = a->expert_ids, .weights = a->route_weights,
-        .mode=dense_mode,.q8_partials=a->q8_partials
+        .mode=router_mode,.q8_partials=a->q8_partials
     };
     st = lie_cuda_qwen4exp_router_enqueue(&router, e);
     if (st != LIE_OK) return st;

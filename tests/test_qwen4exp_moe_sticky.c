@@ -13,6 +13,7 @@ static uint32_t used;
 static uint32_t expected_rows=1u,expected_grouped,expected_decode,expected_fused,
     expected_packed,expected_kind,expected_q4,expected_q4_output_f32;
 static uint32_t expected_q4_tile = 16u, expected_q4_items = 1921u;
+static uint32_t expected_q4_shared_prefill;
 #define HAS_ROUTE (expected_grouped||expected_decode)
 
 static void step(int value) {
@@ -97,7 +98,8 @@ lie_status lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(
     const lie_cuda_qwen4exp_tensor_view *w,uint32_t rows,uint32_t stride,
     lie_cuda_span x,lie_cuda_span out,uint32_t output_f32,void *q,
     lie_cuda_span partials,uint32_t mode,lie_error *e) {
-    assert(mode==(!expected_q4&&expected_grouped?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE));
+    assert(mode==((!expected_q4&&expected_grouped)||expected_q4_shared_prefill
+                   ?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE));
     assert(!partials.data&&!partials.bytes);
     return lie_cuda_qwen4exp_dense_mm_enqueue(w,rows,stride,x,out,
         output_f32,q,e);
@@ -281,5 +283,21 @@ int main(void) {
     assert(lie_cuda_qwen4exp_moe_enqueue(&a, &e) == LIE_OK);
     assert(used == 8u && profile.moe[LIE_CUDA_QMM_PREFILL][1][0].direct == 2u);
     for (uint32_t i = 0; i < used; ++i) assert(order[i] == (int)i + 1);
+    assert(setenv("LIE_DIAG_SPARK_Q4_SHARED_Q8_PREFILL", "1", 1) == 0);
+    a.shared_gate.type = a.shared_up.type = a.shared_down.type = LIE_GGUF_Q8_0;
+    expected_q4_shared_prefill = 1u;
+    used = 0;
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a, &e) == LIE_OK);
+    assert(used == 8u && profile.moe[LIE_CUDA_QMM_PREFILL][1][0].direct == 3u);
+    for (uint32_t i = 0; i < used; ++i) assert(order[i] == (int)i + 1);
+    expected_q4_shared_prefill = expected_grouped = 0u;
+    a.route_members = a.route_items = a.route_counts = (lie_cuda_span){0};
+    a.rows = expected_rows = 2047u;
+    used = 0;
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a, &e) == LIE_OK && used == 7u);
+    a.mode = LIE_CUDA_QMM_DECODE;
+    a.rows = expected_rows = expected_q4_output_f32 = 1u;
+    used = 0;
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a, &e) == LIE_OK && used == 7u);
     return 0;
 }

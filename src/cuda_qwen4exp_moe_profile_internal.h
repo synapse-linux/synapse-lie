@@ -24,6 +24,12 @@ static inline int lie_qwen4exp_moe_uses_route_plan(const lie_cuda_qwen4exp_moe_a
     return lie_kernel_variant_enabled(LIE_SPARK_Q4_GROUPED_PREFILL,
         getenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL"));
 }
+static inline int lie_qwen4exp_moe_q4_shared_prefill(const lie_cuda_qwen4exp_moe_args *a) {
+    return a->mode == LIE_CUDA_QMM_PREFILL && a->rows == 2048u &&
+        a->shared_gate.type == LIE_GGUF_Q8_0 && a->shared_up.type == LIE_GGUF_Q8_0 &&
+        a->shared_down.type == LIE_GGUF_Q8_0 &&
+        lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_SHARED_Q8_PREFILL"));
+}
 static inline lie_cuda_expert_plan lie_qwen4exp_moe_route_plan(
     const lie_cuda_qwen4exp_moe_args *a, int q4) {
     uint32_t route_tile = 0u;
