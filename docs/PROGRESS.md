@@ -1,3 +1,21 @@
+## December 11 — Test the original MXFP4 operand layout with BF16 matrix instructions
+
+On GB10, the isolated K640/N2560 fixture uses the existing BF16
+matrix-instruction helper with original MXFP4 block geometry.
+Widths one through four match all 25,600 scalar-reference results
+for dyadic operands. Inactive slots stay unchanged. Nonfinite and
+subnormal cases each trigger the check without publishing the
+affected output. The masked build identity, device execution and
+independent artifact and retirement checks pass.
+
+The next original-model experiment needs full down output against
+the current scalar reduction, with a fallback for exceptional operands.
+The synthetic result gives no performance measurement or model-quality
+evidence. The released runtime still uses the scalar path.
+Scope `evidence/g01-spark-q4-mxfp4-mma-device-20261211-r1/`.
+Plan `9b370f4c1c1c7a8d3ad772e99c431325fcfd9fe88b3039602f3470647c308b06`.
+Registry `24004453ef71dbcb6281ea83df3b3292c214483810fcce15d22a1bde2f2cbde1`.
+
 ## December 11 — Reattribute the selected original-Q4 prefill kernels
 
 Replaying the sealed CUDA trace after the two-output gate/up and
