@@ -1260,6 +1260,45 @@ Scope `worktrees/g01-halo-serving/evidence/g01-halo-mtp-f32-sparse-model8k-20261
 Plan `204971a436484fee3a9fc28cdbb0300186f32b264c2730d5e94c4a4ffa1698f9`.
 Release `6b402db395d28439985f564b8e3e41feabf498639f084f7b347ae2f21135cf63`.
 
+`cbc66df95` enables exactly the measured dense first chunk and the
+three sparse chunks at the 16,384-position allocation. The host test
+reproduces the excluded path on the parent. The two host workspace
+configurations, the source contract, native ASan/UBSan/LeakSanitizer and
+the masked clients pass. The source change is included in the F32
+recipe digest used for SSD state compatibility.
+
+The first device scope exits after the profiler succeeds because the
+monitor incorrectly requires a server child receipt for it. The fixed
+scope verifies six original-model traces. Both default models select
+dense F32 followed by sparse DPP. Explicit opt-out and the adjacent
+allocation preserve generic attention. At 8,191 tokens the last
+2,047-row chunk also preserves generic attention. Default and opt-out
+match all output IDs and speculation counters. The last full chunk's
+attention sums are 671.44 → 378.68 ms Q2 and 673.78 → 374.92 ms Q4.
+
+Four server processes answer the fixed recall and late-correction tasks.
+The exact repeated prompt reuses 6,240 RAM tokens with zero prefill.
+The edited prompt with cache trim and alignment explicitly disabled
+has no compatible captured boundary and performs all 6,244 tokens of
+cold prefill. The frozen review fails that partial-hit criterion. The
+offline analysis verifies this miss and the preceding dispatch and
+quality cases. Independent release verifies 108 hashes and two empty
+scans.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-mtp-f32-16k-default-device-20261211-r2/`.
+Plan `41c3a8d50539802dbfe800083f2314aace38b08ed23b5261c664cb90c9e8ead3`.
+Release `60ec3abf02f3c4217dbb02a6ede1de7267c634b5f0e692a9f12ae43b6b340074`.
+
+R3 restores the default cache capture trim and alignment in the test.
+Both original Q2 and Q4 restore all 6,240 tokens with zero
+prefill for exact repeats. A later correction restores 6,144 tokens and
+computes 100 new ones. The full and partial paths agree across default
+and opt-out runs and satisfy the task answers. Four server processes and
+the frozen review exit zero. The independent replay matches exactly and
+all 54 artifact hashes and both release scans verify.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-mtp-f32-16k-default-cache-20261211-r3/`.
+Plan `67fd49422449b764800afe6bc60a0e177084ae65a479fc6535d58364e4a6f7fc`.
+Release `898292ee664b8e864473624eccf76059b93a55de1c7c90c09bc72ca247b687a1`.
+
 #### Related verifier path
 
 The composed LIE provider uses vector verification for ordinary greedy
@@ -3862,8 +3901,17 @@ tokens each.
 | 131,072 | 131,072 | Cold prefill | 387.61 | 24.24 |
 
 The 65,536-token prefix is replayed in 166.47 s before the 128K
-sample starts. The incomplete application log also contains a
-workspace-capacity error. Source inspection shows that a successful
+sample starts. Replaying the hash-verified rows recovers snapshots of
+255,097,016, 393,541,816 and 670,431,416 bytes at 8K, 16K and 32K.
+These three sizes fit 116,652,216 fixed bytes plus 16,900 bytes per token.
+That model projects 1,224,210,616 bytes at 65,536 tokens, above the
+native benchmark's fixed 1 GiB capture cap. The actual row records no
+retained state and selects replay. This explains the untimed repeated
+prefill before the thermal trip. A bounded shared-core comparison with
+an explicit snapshot budget can verify real reuse at that frontier.
+Replay `replay-snapshot-budget.py` in
+`worktrees/g01-spark-serving/evidence/g01-spark-gate-up-default-q4-cold256k-20261211-r1/`.
+The incomplete application log also contains a workspace-capacity error. Source inspection shows that a successful
 resize can leave this diagnostic set when a later interruption
 ends the benchmark. The recorded thermal trip determines
 the keeper exit. No complete 128K or 256K sample is available from
@@ -3899,6 +3947,26 @@ Plan `4008b8cf89601cc9f0619e72a950aa76b0489813700a71f1fe4ec6de897775d0`.
 A future thermal-safe incremental comparison needs explicit attribution
 of any cooldown, checkpoint or replay cost. The continuous cold 256K
 result and the long-context cohorts remain open.
+
+The `af8ce890a` shared-core 64K check admits an explicit 1.5 GiB
+snapshot budget and reconstructs physical IDs using the archived corpus
+and the model's metadata-only tokenizer. All six archived frontier hashes
+match. Original Q4 C1 AR uses a 262,144-position allocation, chunk2048
+and TG128. The cold 65,536-token point is 447.45 PP / 24.29 TG. The
+1,224,194,128-byte capture takes 10.809 s. The 67,584-token point restores
+65,536 tokens in 63.77 ms and computes the 2,048-token suffix at 434.28 PP /
+24.62 TG with zero replay. Capture and restore are outside PP/TG.
+Complete wall time is 184.24 s. At 64K all 128 output IDs equal the
+prior native Q4 witness. The distinct timer contracts preclude a rate
+comparison to that native run. Maximum platform temperature is 81.7 °C,
+GPU peak is 72 °C and peak owned CUDA allocation is 78,540 MiB.
+Independent release and local replay verify 13 hashes. This proves the
+64K replay can be avoided with the measured checkpoint. A longer
+checkpoint chain must qualify its actual state sizes, pauses and output
+integrity under the existing thermal limit.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-core-snapshot64k-20261211-r1/`.
+Plan `6977be668b4073b95961f39acb6f6c43325e7f361e77be9360ad345dfb13a1ea`.
+Released registry SHA256 `1376def9acb2c6d1b2782064e2abcd876793e5ba1bfdcc17955e48874c13b8f1`.
 
 ### Spark original Q4 C1 device guard
 
@@ -4253,10 +4321,11 @@ Point's [historical gfx1150 baseline](../../benchmarks/models/qwen3.8-flash-next
 is PP 479.881 and TG 10.440, C1 PP2048/TG128, Unsloth UD-Q4_K_XL. The later
 cross-platform branch retains a masked build for original Antirez Qwen on
 gfx1150. Its model identity and evidence scope differ from the historical
-run. The latest read-only Point verification (`g01-point-readonly-connectivity-20261211-r1`)
-fails before authentication with `No route to host` (exit 255). The editing host's
-route resolves via wlan0 and the neighbor entry is FAILED. Retry when connectivity
-is restored and keep the matched gate open.
+run. An earlier Point check fails with `No route to host` (exit 255).
+The December 11 recheck reaches the host and identifies `llama-router.service`
+with live `llama-server` GPU client PID 2048. The matched gate awaits a
+free GPU window. The user router continues serving.
+See `worktrees/g01-halo-serving/evidence/g01-point-readiness-20261211-r8/`.
 
 ## Halo server scheduler qualification
 
