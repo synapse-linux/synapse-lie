@@ -1074,6 +1074,19 @@ contains WMMA and device-side publication. Symbol counts and instructions
 show available implementation shapes. The 0.22.4 selection and latency on
 these prompts remain unmeasured.
 
+The follow-up REA replay records the public Linux/amd64 0.23.1 Flash Next
+ELF SHA256 `4b615a869d849f2cdfabaf7c12150c7fe8c9a6d44725510a5bcc29a071dda7cb`
+as `ev_ec5854d54852edd7d02e1088824133b583d1ec56838f7ee758695c3b18a4c189`.
+All 642 distinct 0.22.4 symbols sampled across ten families have a byte
+match in a 0.23.1 device object. The dense and sparse attention leaves
+reached in the 0.21.0 profile also have byte-identical bodies in 0.23.1.
+The historical grouped AR ring bodies lack byte matches. Each result
+describes the shipped binary. Runtime selection on 0.23.1 is still open.
+Its GGUF parser's upper type bound also excludes MXFP4 type 39. Reads of
+the retained native Halogen assets on Halo returned EIO.
+Replay `python3 replay.py` in
+`worktrees/g01-halo-serving/evidence/g01-halogen-rea-20261211-r2/`.
+
 The retained same-Halogen 0.21.0 grouped-kernel AR A/B isolates a
 7.9–8.0% gain, about 2 ms per token at equal history. The matched traces
 drop 1,286 → 662 dispatches per token. Kernel time falls about 1.24 ms
@@ -1083,18 +1096,29 @@ two profiled requests. The cross-engine 8K profiles also account for about
 step in the Halogen checkpoint. Payload differs from measured DRAM
 traffic. LIE Q2's routed kernels are faster than Halogen's on that trace.
 The common components and launch structure explain more of the recorded
-AR gap than the routed Q2 experts do.
+AR gap than the routed Q2 experts do. The short grouped AR traces match
+output IDs. The longer unprofiled same-Halogen grouping trial first
+diverges at token 99.
 
-For prefill, the retained same-physical-input 8K traces already run
-2,048-token chunks and disable cache reuse. Halogen selects different
-first-chunk and sparse attention leaves. On the final chunk, the Halogen
-on-arm sparse attention leaf takes about 63 ms plus about 18 ms for its
-indexer, selector and KV gathers. Older LIE Q2/Q4 scalar attention alone
-takes around 670 ms on that chunk. Checkpoint precision, attention
-contracts and buckets differ. The gap directs work toward matched
-later-chunk attention on current LIE rather than assigning a
-transferable speedup. The current short-default repair above qualifies
-only the first 2K.
+For prefill, the same-physical-input 8K traces run 2,048-token chunks
+with prefix reuse disabled. Halogen 0.21.0 selects different first-chunk
+and sparse attention leaves. The replay compares kernel sums in ms.
+
+| Chunk ends at | LIE Q2 F32 | LIE Q4 F32 | Halogen attention |
+| ---: | ---: | ---: | ---: |
+| 2,048 | 214.75 | 215.41 | 36.02 |
+| 4,096 | 418.74 | 418.41 | 61.99 |
+| 6,144 | 425.76 | 421.57 | 62.84 |
+| 8,192 | 427.46 | 424.53 | 63.23 |
+
+LIE is `ab45d3baf` with its ordinary device image and a host observer.
+On the last chunk Halogen adds 18.06 ms for index, selection, mask and KV
+staging. The LIE attention helpers add 7.32 ms Q2 and 7.38 ms Q4.
+The reached Halogen leaves use BF16 matrix instructions and F32
+accumulation. The sparse leaf consumes staged KV tiles and a selected-tile
+mask. Checkpoint precision, arithmetic and attention contracts differ.
+The data motivate an ordered F32 sparse candidate on original LIE weights.
+The earlier short-default repair qualifies only the first 2K.
 
 The composed LIE provider uses vector verification for ordinary greedy
 chains of two or three rows and permits up to eight with experimental
@@ -1253,6 +1277,29 @@ the label. The corrected read-only collection succeeds without repeating
 GPU work. Scope `worktrees/g01-halo-serving/evidence/g01-halo-mtp-c1-q4-routed-model8k-20261211-r1/`.
 Plan `ec858fc45ac6bc62c8b9bb43be24b2ba6749ae243f043f681078b6e6514cb2c7`.
 Release `1a0d891f5d2f29a48d09c0445ff89edcb39dcd61e459786f9267f3e591a2a947`.
+
+The ordinary HTTP server from the same source and Q4 weights then compares
+AR, adaptive MTP control and adaptive MTP with the opt-in grouping.
+Each process serves a warmup and two opposite orders of the ten pinned
+Halogen prompts plus three repetition controls. The means of per-prompt
+median executor TG on the ten original prompts are 28.763 AR,
+35.368 adaptive MTP control and 38.875 grouped MTP tok/s. That is a 9.92%
+gain over the MTP control and a 35.16% gain over AR on this workload.
+The per-case gains over MTP control across all 13 cases span 7.41–13.93%.
+Mean executor PP on the ten upstream prompts is 190.14 → 190.25 tok/s.
+These are short rendered HTTP prompts and the fixed-2K prefill baselines
+above apply to a different workload. All 13 cases preserve exact HTTP
+message, completion length and finish across AR and both MTP arms.
+Proposals, acceptances and decode-call counts match between MTP arms.
+
+Both masked preflights, the three serving workloads and the frozen
+review pass. Offline review reproduces the remote result over 44
+artifact hashes. Two external scans verify release and empty KFD.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-mtp-c1-q4-routed-serving-20261211-r1/`.
+Plan `28febd791a4679876e4f2356256170e906b7b30144390f5ed2f3144165a82bcd`.
+Release `59c3a7e6d5f1d149e5b686141befcb1e9ec7d7194136f777028514f70c5f7fba`.
+The next qualification uses normal selection and excludes unsupported
+target modes before changing the default.
 
 ### Spark common Q8 paths and routed Q4 attribution
 
