@@ -849,6 +849,17 @@ decode cuts and all 512 C4 output IDs to the matched C1 values. SP18
 remains open for integrated numerical and performance acceptance.
 [Matched intervention](PROGRESS.md#december-11--recover-q4-cohort-parity-with-the-c1-gdn-reduction).
 
+The integrated public bench at `e059f4d7e` restores all 512 Q4 C4
+output IDs at 16K and preserves all 1,024 Q2 C8 IDs at 32K. The
+earlier diagnostic bridge also verifies Q4 C8 at 8K and Q2 C4 at
+64K. The CUDA operand oracle passes widths 2–8, and the original
+fixed2048 guard passes both Q2 cohorts and Q4 C8. The first Q4 C1
+comparison has a slow initial candidate. A reversed-order run with
+resident weights gives 459.787 → 460.081 PP and 25.980 → 25.961 TG,
+within the frozen limits. Integrated long C2 and the remaining
+SP16–SP18 qualification are pending.
+[Integrated replay](PROGRESS.md#december-11--retest-q4-c4-and-q2-c8-with-the-integrated-gdn-selector).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).

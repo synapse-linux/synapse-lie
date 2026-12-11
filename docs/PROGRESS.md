@@ -1,3 +1,19 @@
+## December 11 — Retest Q4 C4 and Q2 C8 with the integrated GDN selector
+
+The public bench at `e059f4d7e` runs original Q4 C1/C4 with 16,384
+physical tokens and Q2 C1/C8 with 32,768. Both reach the configured
+decode width. All 512 Q4 cohort IDs and 1,024 Q2 cohort IDs match
+both their same-build and archived C1 controls. The historical Q4
+divergences at indices 81 and 117 are absent. Q2 C8 also matches
+the previous C8 build. All four commands, 37 collected hashes and
+the offline replay pass. A read-only observation times out. The
+repeat observes the same keeper and one owned GPU client. The
+completed run releases with two empty external scans.
+
+Plan `1bbe5af0b6814c17efe5758f651961e8e13fc61abbfff94f7c24c84d81a5ec98`.
+Released registry `1bad419ff38fe36f2ec7aa69fb44424fc8dce19f5baeed354d8233dfe2f0e4bd`.
+Replay `python3 evidence/g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1/replay.py`.
+
 ## December 11 — Qualify the GDN reduction at Q4 C8 and shared Q2 C4
 
 Four original-model commands use the same staged candidate, chunk2048,
@@ -43,6 +59,20 @@ The 94 text hashes, including 89 sealed stage files, and both empty
 retirement scans pass. Released registry
 `5333769216b97a6d07c53b7b0b15e84085f107d5af5cdf6969bc0d5e183790ad`.
 Replay `python3 evidence/g01-spark-sp18-gdn-ds4-fixed2048-20261211-r1/replay.py`.
+
+The resident Q4 C1 follow-up reverses the earlier first arm and uses
+one warmup and three measured samples per process. Original input,
+physical PP2048, chunk2048, TG32 and cache-off execution are unchanged.
+After excluding four warmups the six samples per arm give PP
+459.787 → 460.081 and TG 25.980 → 25.961 tok/s. The two PP pairs
+change −0.045% and +0.017%. TG changes +0.034% and −0.225%.
+All 512 IDs across warmups and measured jobs match. The rates meet
+both frozen limits. The earlier slow process remains in the record.
+Independent replay, 30 verified files including 25 sealed artifacts,
+and two empty release scans pass.
+Plan `bddee5faf147b6c708ed6292f4781bf63d51587f10a930a0c416d1e8b6d2cdaa`.
+Released registry `daca2914c92bf586c867d62e07a543cc10818dc240021a7a89c8c8b6f20a38ab`.
+Replay `python3 evidence/g01-spark-sp18-q4-gdn-resident2k-20261211-r1/replay.py`.
 
 ## December 11 — Recover Q4 cohort parity with the C1 GDN reduction
 
