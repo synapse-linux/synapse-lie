@@ -360,6 +360,13 @@ bool lie_qwen_attention_f32_prefill_early_compact_route(const lie_qwen_attention
     *compact_bytes = bytes;
     return true;
 }
+
+bool lie_qwen_attention_f32_bitmap_dpp_default(const lie_qwen_attention_model_request *r) {
+    return r && r->sparse && r->context_capacity == 16u * 1024u &&
+        r->start_pos >= F32_CHUNK_ROWS && r->start_pos <= F32_TRIPLE_FRONTIER - F32_CHUNK_ROWS &&
+        r->start_pos % F32_CHUNK_ROWS == 0;
+}
+
 bool lie_qwen_attention_f32_prefill_compact_route(const lie_qwen_attention_model_request *r,
         bool enable_three_heads, uint32_t compact_heads,
         uint32_t selected_blocks, size_t available_bytes, lie_qwen_attention_plan *out,

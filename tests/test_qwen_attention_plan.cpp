@@ -343,6 +343,13 @@ static int f32_compact_route() {
  for (unsigned start = 0; start < 8192; start += chunk) {
   const lie_qwen_attention_model_request request{chunk,start,24,2,256,4,short_capacity/128,
       chunk,short_capacity,start!=0,false,true};
+  CHECK(lie_qwen_attention_f32_bitmap_dpp_default(&request)==request.sparse);
+  auto unqualified = request;
+  unqualified.start_pos += 1;
+  CHECK(!lie_qwen_attention_f32_bitmap_dpp_default(&unqualified));
+  unqualified = request;
+  unqualified.context_capacity *= 2;
+  CHECK(!lie_qwen_attention_f32_bitmap_dpp_default(&unqualified));
   const unsigned default_heads = lie_qwen_attention_f32_compact_default_heads(start,true);
   CHECK(default_heads==3);
   lie_qwen_attention_plan ordinary{}, measured{};
@@ -366,6 +373,9 @@ static int f32_compact_route() {
         &measured,&measured_bytes));
   CHECK(measured.heads_per_block==3&&measured_bytes==(request.sparse?workspace_bytes:0));
  }
+ lie_qwen_attention_model_request later{chunk,8192,24,2,256,4,short_capacity/128,
+      chunk,short_capacity,true,false,true};
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_default(&later));
  for (unsigned start = 0; start < compact_limit; start += chunk) {
   const lie_qwen_attention_model_request r{chunk,start,24,2,256,4,(start+chunk)/128,
       chunk,compact_limit,start!=0,false,true};

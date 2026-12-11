@@ -88,6 +88,10 @@ bool lie_hip_qwen_attention_head_triple(const lie_qwen_attention_plan* plan,
                const float* q, const void* keys, const void* values,
                const uint32_t* mask, uint32_t mask_words, float* out,
                const uint32_t* start_pos, void* stream);
+bool lie_hip_qwen_attention_head_triple_bitmap_dpp(const lie_qwen_attention_plan* plan,
+                const float* q, const void* keys, const void* values,
+                const uint32_t* mask, uint32_t mask_words, float* out,
+                const uint32_t* start_pos, void* stream);
 bool lie_hip_qwen_attention_head_triple_dense_finalized(const lie_qwen_attention_plan* plan,
                const float* query, const void* keys, const void* values,
                const uint32_t* mask, uint32_t mask_words, float* output,

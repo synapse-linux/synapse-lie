@@ -155,10 +155,10 @@ extern "C" bool lie_hip_qwen_attention_head_pair(const lie_qwen_attention_plan* 
       mask, mask_words, out, start_pos);
   return true;
 }
-extern "C" bool lie_hip_qwen_attention_head_triple(const lie_qwen_attention_plan* plan,
+static bool EnqueueHeadTriple(const lie_qwen_attention_plan* plan,
                const float* q, const void* keys, const void* values,
                const uint32_t* mask, uint32_t mask_words, float* out,
-               const uint32_t* start_pos, void* stream) {
+               const uint32_t* start_pos, void* stream, bool qualified_bitmap_dpp) {
   if (!plan || !q || !keys || !values || !out || !start_pos ||
       plan->sparse != (mask != nullptr) || (mask && !mask_words) ||
       plan->heads_per_block != 3 || plan->launch.x != 8 || plan->launch.y != 2048 ||
@@ -171,18 +171,33 @@ extern "C" bool lie_hip_qwen_attention_head_triple(const lie_qwen_attention_plan
   const auto* value_data = static_cast<const __half*>(values);
 #if defined(LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151) && LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151
   if (mask) {
-    static const bool bitmap_dpp =
-        lie_kernel_variant_enabled(false, std::getenv("LIE_DIAG_F32_BITMAP_DPP"));
-    if (bitmap_dpp) {
+    static const char* override_bitmap_dpp = std::getenv("LIE_DIAG_F32_BITMAP_DPP");
+    if (lie_kernel_variant_enabled(qualified_bitmap_dpp, override_bitmap_dpp)) {
       hipLaunchKernelGGL(AttentionScalarHeadTripleBitmapDpp, grid, threads, 0, handle,
           q, key_data, value_data, mask, mask_words, out, start_pos);
       return true;
     }
   }
+#else
+  (void)qualified_bitmap_dpp;
 #endif
   hipLaunchKernelGGL(AttentionScalarHeadTriple, grid, threads, 0, handle,
       q, key_data, value_data, mask, mask_words, out, start_pos);
   return true;
+}
+
+extern "C" bool lie_hip_qwen_attention_head_triple(const lie_qwen_attention_plan* plan,
+               const float* q, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* out,
+               const uint32_t* start_pos, void* stream) {
+  return EnqueueHeadTriple(plan, q, keys, values, mask, mask_words, out, start_pos, stream, false);
+}
+
+extern "C" bool lie_hip_qwen_attention_head_triple_bitmap_dpp(const lie_qwen_attention_plan* plan,
+               const float* q, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* out,
+               const uint32_t* start_pos, void* stream) {
+  return EnqueueHeadTriple(plan, q, keys, values, mask, mask_words, out, start_pos, stream, true);
 }
 
 enum class DenseHeadGroup { finalized, full_tiles, dpp, quad_dpp };
