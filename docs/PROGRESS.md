@@ -1,3 +1,23 @@
+## December 12 — Complete the retained SP16 ring response
+
+The original Q2 C1 AR pair reuses the physical 2,048-token SPSC input
+with chunk 2048, cache off and a cap of 2,047. The native `7382bac21`
+and current `c469cfd5f` builds both stop naturally after 1,238 tokens.
+Every emitted ID matches, including the first 1,024 IDs from the earlier
+truncated run. The answer completes the reader, writer and wraparound
+examples. The code uses acquire for the peer cursor and release to
+publish its own cursor. The prose later contradicts the peer-cursor
+ordering, and its blanket claims about lock-free atomics and x86
+instructions need qualification. Both builds share these limitations.
+
+The workload and independent replay exit 0. All 18 file hashes and
+two empty release scans verify. Plan
+`1924679e7a072dec33fc13c22d2babbabe68b1839c6f4c1450c6a1abfd6dfcc6`,
+released registry
+`c2762d60b732d86d5f329578f03ebcb8441db108bfb75018a10604c2ff42be93`.
+Scope `evidence/g01-spark-sp16-ring-eos-20261212-r1/`. The library
+ordering and missing memo rewrite still limit SP16 qualification.
+
 ## December 12 — Qualify two deeper original Q2 cohorts
 
 The normal Spark build `c469cfd5f` runs the original Q2 GGUF with native
