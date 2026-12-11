@@ -33,6 +33,21 @@ kernel timing in this audit. Isolate the older direct decode code at
 fixed input and output while keeping current aligned prefill.
 Scope `evidence/g01-spark-q4-paced-c1-decode-code-20261211-r1/`.
 
+The same-binary fixed-PP2048/chunk2048/TG32 original-Q4 C1 comparison
+selects the exact earlier direct kernels. Median TG improves
+25.562 → 25.900 tok/s with +1.168% and +1.672% in the two pairs.
+PP is 493.11 → 492.92 tok/s. All retained numeric witnesses agree.
+Both traces retain 48 grouped aligned prefill launches and 3,072
+direct decode launches. Direct gate/up time moves from 216.32 to
+201.61 ms. The diagnostic relink and model run both release cleanly.
+The normal source build and deeper decode still require verification.
+
+The first masked relink exits 1 because the host has no development
+library links. The second uses the pinned build image with no GPU
+access and validates the three pairs of original SASS hashes.
+Model plan `2e5f7d354374583601898ea9ec9ab34ccf5795f0f214ab1b9169872dfc9e2289`.
+Scope `evidence/g01-spark-q4-decode-restore-model2k-20261211-r1/`.
+
 ## December 11 — Preserve the incomplete Spark Q4 C8 comparison
 
 The paired scope runs original Q4 C8 at the historical 8,192 physical
