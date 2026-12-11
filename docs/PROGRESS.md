@@ -1,3 +1,17 @@
+## December 11 — Spark cold original Q4 at 256K stops at the thermal limit
+
+The `af8ce890a` default bench starts one cold original-Q4 C1 AR request
+with 262,015 physical tokens, chunk2048 and TG128. The keeper stops it
+after 267.79 s when two platform readings reach 85.2 °C against the
+85.0 °C limit. The GPU is 73 °C at the trip and peaks at 74 °C.
+The keeper exits 125 and the workload receives SIGTERM during prefill.
+No PP/TG sample completes. Local replay verifies 10 collected files and
+250 thermal samples. The independent release verifier sees no owned
+processes or GPU clients across both scans. Preserve the earlier complete
+128K row under its original protocol.
+Scope `evidence/g01-spark-gate-up-default-q4-cold256k-20261211-r1/`.
+Plan `4008b8cf89601cc9f0619e72a950aa76b0489813700a71f1fe4ec6de897775d0`.
+
 ## December 11 — Reuse activations in original Q4 grouped gate/up
 
 `19aefa709` reuses a BF16 activation packet for two Q4_K output rows in
