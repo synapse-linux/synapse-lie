@@ -1660,6 +1660,35 @@ Release `c742cb81463f34dfbcccc626611281bc7150a4dbe0c33b0876d7ac933d78a786`.
 Replay `python3 evidence/g01-halo-q2-mtp-expert-union-model8k-20261211-r2/compare-histories.py`
 from `worktrees/g01-halo-serving`.
 
+#### Halo Q2 gate-only grouping in the current verifier
+
+The October [R102/R103 comparison](../MTP-PROMPT-LOOKUP-2026-10-18.md)
+already qualified the older gate-only component and exact greedy scope.
+The current private host rebind uses the same grouped device leaf on the
+exact 2–3 row verifier. The original per-row router, shared expert, fixed
+Q2_K down and epilogue are held fixed. The masked relink keeps the original
+HIP image hash `23799bd24aaf5e6f8cf7765b537f84b0f3a07966ad40fc2f7c01b711e0a13420`.
+
+The eight same-binary runs use the previous physical 8K input, C1,
+chunk2048, TG96, capacity 16,384 and cache off. Width labels below are
+configured proposal depths. Launched verification width depends on the
+cycle. All 768 IDs match the retained output. Every pair preserves the
+draft, accepted-token and decode-call counts.
+
+| Depth | Median control PP | Median grouped PP | Median control TG | Median grouped TG | Paired TG deltas |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 1397.67 | 1394.59 | 34.564 | 35.250 | +1.95%, +2.02% |
+| 3 | 1392.38 | 1391.49 | 34.260 | 35.140 | +2.49%, +2.64% |
+
+Paired PP deltas range from -0.42% to -0.02%. Repeat the prefill
+guard and verify selected kernel dispatch, sampling and state restore
+before promoting. The historical R103 improvement and this one-input
+comparison are distinct receipts. Both reviewers and all 61 hashes
+pass independently of the two empty retirement scans.
+Plan `d0409c0924a03b24f8e2c4fb7c1641ec94e77693f7e087a8088f052951037fc9`.
+Release `9faa0ec02b8e4d01b247b00e5e57475540bb1ae7a4f6baaa6d1b64f6c8f18be4`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-grouped-gate-model8k-20261211-r1/`.
+
 #### Halo original Q2 prefill differs with MTP at 2K
 
 The earlier PP2048/TG128 comparison records 1,662.69 AR and 1,616.40
@@ -4340,8 +4369,66 @@ in the same worktree to regenerate the follow-up probes. The private overlay
 preserves the controls and captures HC partials, GDN boundaries, FFN input,
 ordered routing and FP32 expert results at layer 10. C17 syntax checks and the
 normal/ASan/UBSan/LeakSanitizer host copy fixture pass. The first sandboxed
-sanitizer run records the ptrace limitation. The CUDA build and matched device
-comparison are pending.
+sanitizer run records the ptrace limitation.
+
+#### Q4 first layer-10 drift at the GDN output projection
+
+The masked build and same-history C1/C4 replay both pass. The typed
+offline review independently verifies all 34 receipt hashes and retains
+all 640 output IDs, widths, first-decode logits and earlier control cuts
+from the previous witness. The three joined rows agree with one another.
+The width-one row remains exact to C1. At zero-based layer 10, the
+incoming HC partials and GDN input, packed projection and recurrent
+value output agree bitwise. The first changed cut is the dense GDN
+output projection at two of 2,560 BF16 words (maximum 0.00048828125).
+The residual after GDN differs at one word and the FFN input at 13.
+Ordered expert IDs and FP32 route weights remain equal. The residual
+after the FFN differs at 530 words. There is amplification within the
+layer even with the same expert selection.
+
+The Q8 dispatcher for N2560/K6144 in this release build selects the DS4
+four-warp leaf for one row and a Spark split-K leaf for the joined rows.
+The DS4 source already has row-batched entry points with separate
+accumulators. Candidate scope is decode with contiguous BF16 input and
+BF16 output at widths 2–8 for that shape. The local C17 test covers
+selection, prefill, F32 output, shape, alignment and stride exclusions.
+The planned device comparison will distinguish a projection-order
+effect from any remaining later divergence. No throughput is measured
+by the eager diagnostics.
+
+Original stage-witness build plan
+`938c6e49f7b5c491fc7803f95f10e47c303447351fe7c90273a157dbd3b37579`.
+Replay plan `c97186772f8444c2a70a5b011b7cd47de9a17c1f8f0e35807ac90b6ef60d6349`.
+Released registry `26cbe6d29a49f2be57be7475b550504fd4f38bdfd7d4c2e235808da592f25541`.
+Replay `python3 evidence/g01-spark-sp18-q4-stage-replay-20261211-r2/review-layer10.py evidence/g01-spark-sp18-q4-layer10-replay-20261211-r1`
+from `worktrees/g01-spark-serving`.
+
+#### Q4 first-decode and continuation parity with one reduction order
+
+The private intervention changes only the N2560/K6144 contiguous BF16
+decode selection to admit the existing raw DS4 four-warp Q8 path at
+widths two through eight. The normal and sanitized C17 fixtures check
+the width-one control and reject unsupported phase, F32 output for
+the additional widths, stride, alignment and nearby shapes. A separate
+masked CUDA build passes with the same core preset and capture overlay.
+
+The two original Q4 C1/C4 16K commands and reviewers pass. C1 matches
+its earlier 128 output IDs, first-decode logits and controls. All four
+C4 rows match C1 at all 66 first-decode cuts, with widths 1/2/3/4, and
+all four 128-ID sequences now match C1. The control reported a C4 peer
+split at output index 81 and a first split from C1 at index 117 for
+the other three rows. This corrects the retained first-decode and
+continuation case. The eager first-decode instrument supplies no
+throughput result. Qualify integrated Q4 and shared Q2 shapes with
+guards, broader cohorts and an uninstrumented comparison before default
+selection. Both external release scans and all 34 receipt hashes pass.
+
+Intervention build plan
+`9344ddfffa3a187855adaec36bd1ce60a39af00d162a9c7dcc5ee7cc8746d8c4`.
+Replay plan `d1dbea0adf43377a2e2cc459892d12df85d22638a7c378f36df094b012d99d48`.
+Released registry `662718ba28bdae5ba7791b2c514746d5a8eb484ae06f33d7abbf8a666caa5850`.
+Replay `python3 evidence/g01-spark-sp18-q4-stage-replay-20261211-r2/review-layer10.py evidence/g01-spark-sp18-q4-gdn-ds4-replay-20261211-r1 --match-gdn-ds4`
+from `worktrees/g01-spark-serving`.
 
 ### Spark original Q4 C1 device guard
 
