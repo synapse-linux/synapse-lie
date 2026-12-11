@@ -52,6 +52,18 @@ Plan `732bd0bd865cf3504717b59532c53cea35c90c8c74db0d7c296db5c89213f997`.
 Release `2d890158d0175b95814990dc13f946d7139f83f70dff45c5692c8b5b1a1ed4e3`.
 Scope `evidence/g01-halo-q2-mtp-prefill-hc-default-oracle-20261211-r1/`.
 
+With HC active in both arms, the independent Panel16 continuation
+comparison raises median 4K PP from 1,317.26 to 1,329.68 tok/s
+(+0.84% and +1.04% in the two pairs). Both TG and first-chunk rate
+guards pass. All 1,024 timed output IDs, MTP counters and the separate
+full 4K state/logit and 32-ID restore probes agree. The candidate
+uses 36 Panel16 recurrent and 36 input launches in the second chunk.
+First-chunk kernel counts and the 46 HC calls match across arms.
+Offline review, 56 sealed hashes and both release scans pass.
+Plan `3a4eda8f391cbf962d63ec5d731283b0ece6afd705376ce474f309031929c38b`.
+Release `151eebeffa48c93d440dc955dbbad91dd2c590d60b94c10d804698179daae868`.
+Scope `evidence/g01-halo-q2-mtp-prefill-gdn-20261211-r1/`.
+
 ## December 11 — Verify Panel16 against the retained Q2 MTP task prompts
 
 The first task control receives the build-info GPU mask and exits before
