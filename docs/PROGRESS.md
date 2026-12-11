@@ -1,3 +1,32 @@
+## December 11 — Qualify the Q2 MTP Panel16 first chunk at release allocation
+
+`bc3c3d59a` extends the existing default-off C1 diagnostic to 262,273
+allocated positions. The source composition check fails on the parent,
+passes with the added allocation, and verifies the format-only build
+exclusion. Both HIP clients build with GPUs masked.
+
+At 262,273 positions with YaRN2, the original-Q2 numerical witness
+replaces 36 fused-half GDN launches with 36 Panel16 launches and 36
+Panel16 input projections. Across the two arms all 248,320 F32 logits,
+135 state sections, 32 output IDs and the 18 proposed / 12 accepted
+tokens match. The local review matches the sealed review byte for byte.
+Both profile commands, 27 files and independent release pass.
+Plan `d7a89ca389cf01a76330f12143ba6bbab6fdf4288d676f8ccd54beeccbfad4d1`.
+Release `89dd9909f8dd668c01adda9154df786e0e75b9e72d8cf50523e9579dc6be64eb`.
+
+The cache-off corpus-walk-core repeats through 8K with the same
+allocation, chunk2048 and TG128. Each arm uses a temporary checkpoint
+with zero prefix replay. All 3,072 generated IDs match across the two
+AR anchors and four MTP arms. At physical 2K the candidate increases
+prefill from 1,580.93 to 1,601.45 tok/s, with +1.06% and +1.54% in
+the two paired orders. Later increments change −0.21% to +0.19%.
+The first-chunk switch stays diagnostic pending task quality and
+qualification beyond this scope. All six commands, 49 collection
+hashes, offline replay and two retirement scans pass.
+Plan `a714ae772c23f489f2a923c3a5a4677d3c3d841a3bd511d644ed115185e638c5`.
+Release `a82858b3bad3bd810b66ba261d250d5c85da3f04f42eb795941389ad8219a056`.
+Scope `evidence/g01-halo-q2-mtp-panel16-long-walk8k-20261211-r1/`.
+
 ## December 11 — Verify the grouped IQ2 launches and sampled width cap
 
 The greedy profile is independent of the unprofiled gate-only pairs.
