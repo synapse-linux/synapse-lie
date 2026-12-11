@@ -77,6 +77,7 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · native versus guarded release preset | 32 | 2,386.49 / 29.213 | 2,374.31 / 28.940 |
 | Spark Antirez Q2 AR · packed shared down with joined gate/up | 32 | 2,400.26 / 29.018 | 2,404.29 / 28.963 |
 | Spark Antirez Q2 AR · native versus combined Q8 candidate | 32 | 2,410.07 / 29.153 | 2,409.57 / 28.968 |
+| Spark Antirez Q4 AR · exact grouped prefill candidate | 32 | 141.77 / 25.867 | 316.82 / 26.230 |
 
 The combined Q8 candidate matches all 256 output IDs in the 2K comparison.
 Median prefill is within 0.02% of the native build and median decode is
@@ -84,6 +85,11 @@ Median prefill is within 0.02% of the native build and median decode is
 IDs and finish reasons, including two responses that reach the token cap
 and an incomplete memo rewrite.
 [Matched Spark Q8 comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-q8-versus-native-at-fixed-2k).
+
+The original Q4 grouping comparison uses one resident warmup before each
+of four same-binary trials. The 2K prefill and decode logit hashes and
+all generated IDs match the archived Q4 control.
+[Matched Spark Q4 comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#grouped-q4-original-weight-comparison-at-2k).
 
 The same Spark builds run one matched original Q2 walk each through
 262,015 physical tokens. At that frontier the observed native and
