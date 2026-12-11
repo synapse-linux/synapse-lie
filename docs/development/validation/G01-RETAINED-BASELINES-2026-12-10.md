@@ -2616,8 +2616,66 @@ kernel time is 3.233 → 1.678 ms at 131,328 and 7.800 → 3.321 ms at
 261,888. These are isolated synthetic device times. Local SQLite replay
 matches all four trace hashes and stage counts. All 26 stage artifacts
 and both release scans verify. The product option remains opt-in pending
-a dispatch trace on the original model and its promotion check.
+qualification of the default preset.
 See `worktrees/g01-spark-serving/evidence/g01-spark-deep-qsa-refine-oracle-trace-20261211-r2/`.
+
+The original-model CUDA trace uses the same Q2 ON binary, physical input
+and output budget at frontier 262,015. It starts from empty to capture
+the whole path. All 128 output IDs and the prefill-logit hash agree with
+the matched campaign. Matrix carrier, retained vector4 compaction, rescore,
+fallback selector and fast selector each launch 6,132 times in that order
+on one stream during prefill. The counts cover 511 full tiles across 12
+attention layers. The benchmark exits 0. The sealed reviewer exits 1
+because it expects 127 single-row embeddings. The trace also includes
+the untimed final-frontier forward. The offline review verifies the
+101,122,048-byte SQLite SHA256
+`010040d4effe5c6c41c716428fedb54e91516f78658d4b805a6fab9f1f37e1ae`
+and all 128 embeddings. Independent retirement checks pass. The trace
+does not supply throughput numbers. Run
+`python3 evidence/g01-spark-deep-qsa-refine-model-trace-20261211-r1/replay-dispatch.py`
+in `worktrees/g01-spark-serving`.
+
+### Spark original Q4 C1 device guard
+
+Two same-source `dd0a76796` builds run original Antirez Q4 on the
+development Spark at physical PP2048, chunk2048, C1 AR and TG32.
+They agree on all 32 output IDs. Both report 48 direct routed prefill
+enqueues, zero packed expert bytes, no grouped route and no FP8 staging.
+One control and one candidate measure 141.40/23.15 and 142.35/25.57
+PP/TG tok/s, respectively. Neither a repeated timing comparison nor a
+historical Q4 receipt is available here. The C17 Q4 MoE uses the ungrouped
+routed leaf and decode-mode dense projections during prefill. Profile both
+groups to assign the cost.
+
+Both workloads, 18 hashes, two retirement scans and local replay pass.
+Plan `14d94578c79606a47a86e2343bee5ab9c2b8756082a266770a75a4d6e35b56e5`.
+Run `python3 evidence/g01-spark-original-q4-guard-model2k-20261211-r1/offline-review.py`
+in `worktrees/g01-spark-serving`.
+
+### Halo seven decoders and eight cold prompts
+
+The original Q2 server runs two AR and two MTP cases with the cold-exclusive
+policy. Each case completes eight requests and returns HTTP 429 to request
+nine. The two MTP traces preserve FIFO order, no decode dispatch while an
+exclusive owner holds the prefill, eight decode rows, and retirement of all
+eight requests. The late cold prompt spans four chunks. Each of the eight
+all-cold prompts also spans four chunks.
+
+| Case | Recorded events | Dropped events | Lossless scheduling check |
+| --- | ---: | ---: | --- |
+| Seven decoding, then cold, AR | 203 | 59 | Pending |
+| Eight cold, AR | 241 | 61 | Pending |
+| Seven decoding, then cold, MTP | 168 | 0 | Pass |
+| Eight cold, MTP | 208 | 0 | Pass |
+
+The footer's record counter includes attempted writes. The frozen review
+exits 1 for the AR losses. The scheduler ring loses events when its 128
+entries are pending. The initial local collector also exits 1 because it
+retains the predecessor label. The corrected collector verifies all 190
+hashes. The isolated replay passes both complete MTP traces. Independent
+retirement passes and the node is released. Repeat only the two AR cells
+with a qualification-only trace consumer that proves zero drops.
+See `worktrees/g01-halo-serving/evidence/g01-halo-serving-cold8-late1-20261211-r1/offline-review.json`.
 
 ### Optional delegation during G01
 
@@ -2630,6 +2688,10 @@ endpoint before it can take a delegated task. The development Spark is
 assigned to G01 builds and qualification. The probes are in
 `worktrees/eco-p00-roadmap/evidence/g01-lie-worker-availability-20261211-r1/`
 and `g01-lie-worker-availability-20261211-r2/` in the same evidence directory.
+The later R3 reference-Spark probe confirms `sudo -n true` and finds no
+loopback listener on ports 8000, 8080, 3000 or 19880. An eligible existing
+LIE service must be reachable before assigning a delegated request there.
+Evidence `worktrees/eco-p00-roadmap/evidence/g01-lie-worker-availability-20261211-r3/`.
 
 After confirming Halo's latest release and empty KFD scans, an isolated
 loopback LIE server executes one read-only Chat Completions task on original
@@ -2648,6 +2710,24 @@ Release SHA256 `2b36ed91736b0265d76c71e83faba7207a0459681f1650c84ee4d7ce2db595fd
 See `worktrees/g01-halo-serving/evidence/g01-halo-lie-worker-20261211-r1/`.
 The temporary server retires within this scope. Check current readiness
 and ownership before each later delegation.
+
+After the scheduler window closes on Halo, a second bounded task asks the
+same model to assess the incomplete eight-cold AR trace. The R2 input
+mistakenly calls 302 events retained. The source counts 302 attempted, of
+which 241 were retained and 61 dropped. R3 corrects the input to those
+three numbers. The response gives 20.25% and says AR exclusivity is
+unproven. It reaches the 256-token cap, leaves its JSON incomplete and
+suggests matching AR event IDs against the independent MTP run. That
+comparison cannot test a property of the missing AR events. The review
+exits 1 and the answer provides no scheduling evidence. The owner-side
+review uses the original traces with zero drops required.
+
+Both temporary servers retire. R3 verifies all 24 collected hashes and
+two external scans with no owned process or KFD client. Plan
+`eda2aa34a36e2f52435fac8ac9fe389c274722b13771fde6c1521be28d1a231f`.
+Release SHA256 `c273f0a2f95d853e4888bb5787e408bc3ad520b843143b52c059f084b59b0a52`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-lie-worker-20261211-r2/`
+and `g01-halo-lie-worker-20261211-r3/`.
 
 ### Spark original-weight precision and the historical SP12 experiments
 
