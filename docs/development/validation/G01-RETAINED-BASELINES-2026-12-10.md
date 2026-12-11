@@ -393,6 +393,38 @@ review `b07622a9ad9423defe079e0bf0eda31b7b25e7335f67ff82a54230ea92ec3129`,
 43-artifact strong closure `09f7403b86450cd8e643cb664747507d0d82c05f1e2899e0ec39d31bb90b0f1a`,
 release `36f306fa7da293ec3d914f186d9a5f9ee9a31f289657c2bbe92d383e204c289b`.
 
+### Q4 AR integrated fixed-2K repeat
+
+The archived alpha binary and integrated `fb3c37da5` run the same first
+2,048 published physical tokens with chunk2048, C1 AR TG128, YaRN2 and
+262,273 allocated positions. Both retain disabled serving cache and the
+same flags. A separate process for each build supplies an excluded
+warmup. Three measured pairs use alpha/integrated, integrated/alpha,
+then alpha/integrated order. All eight output streams are exact.
+
+| Arm | PP median, tok/s | PP range | TG median, tok/s | TG range |
+|---|---:|---:|---:|---:|
+| Archived alpha | 1,034.20 | 910.34–1,249.19 | 24.09 | 22.40–24.69 |
+| Integrated | 1,053.30 | 967.38–1,576.39 | 28.53 | 23.60–28.54 |
+
+Paired PP changes are +15.70%, −6.46% and +26.19%. Paired TG changes
+are +27.41%, −2.01% and +15.53%. The frozen repeatable-loss test
+requires all three PP pairs at or below −3% and is not met. The alpha
+warmup reaches 1,572.66 PP. The integrated warmup reaches 961.51 PP.
+This confirms wide single-process variability across both binaries.
+
+Observed per-process I/O is 71.7–74.8 GB on measured commands. Whole-command
+kswapd scan deltas range from 251,319 to 700,239 pages with zero direct-scan
+deltas. The observations include model load and decode. They do not attribute
+the timed PP loss to reclaim. The next discriminator retains one model per
+process across first and steady PP2048 requests, with prefix reuse disabled.
+
+All commands and the offline replay exit 0. All 83 artifact hashes and both
+external release scans verify. Plan
+`f929509fc80f1910fcfecb420b56c659fd39ef155c0b5a6f9dd64c819fab3882`.
+Release SHA256 `6d74dab09b1a2ec7d00ef3257d14634575ac822cf004e6537fcf7b27c567cd74`.
+See `worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-ar-integrated-repeat2k-20261211-r1/`.
+
 ### Matched Halo C1 release walk through 256K
 
 The integrated candidate `fb3c37da5` replays the December 5 physical corpus
