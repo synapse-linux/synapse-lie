@@ -1,3 +1,18 @@
+## December 11 — Exact Q4 down transport screen fails the speed guard
+
+The experimental `f1bfb9cc2` leaf uses a coalesced warp read of the
+original MXFP4 byte stream and preserves the F32 reduction. The host
+selector checks pass normally and with ASan/UBSan with leak detection
+disabled for ptrace. The CUDA fixture matches 72,547,200 BF16 words.
+On original Q4 fixed PP2048, chunk2048 and TG32 C1 AR, prefill changes
+from 491.78 to 485.59 tok/s. Both pairs lose 1.27–1.30%. Decode medians
+are 25.579 and 25.588 tok/s. Logits and output IDs match. The trace
+reaches 48 candidate launches and measures an added 58.22 ms in the
+down family. All collected hashes and both release scans pass. The
+revert `d7579a847` returns the branch to the verified prefill source.
+Scope `evidence/g01-spark-q4-down-word-loads-model2k-20261211-r1/`.
+Registry `09ec486f6f63697188c9ae37fbc3e129b16e5e5cec7cb0a64c6cf86258484e62`.
+
 ## December 11 — Spark original Q4 aligned gate/up default verified
 
 The rebuilt bench at `b0e99e683` selects the exact aligned Q4_K leaf on
