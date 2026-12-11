@@ -141,6 +141,11 @@ endif()
 option(LIE_SPARK_Q8_QSA_PREFILL "Qualify packed original-Q8 QSA fixed2048 prefill" OFF)
 option(LIE_SPARK_Q8_QSA_OUTPUT_PREFILL "Qualify guarded packed original-Q8 QSA output prefill" OFF)
 option(LIE_SPARK_Q8_SHARED_DOWN_PREFILL "Qualify guarded packed original-Q8 shared down fixed2048 prefill" OFF)
+option(LIE_SPARK_Q4_GROUPED_PREFILL "Select grouped original-Q4 fixed2048 prefill on DGX Spark" OFF)
+if(LIE_SPARK_Q4_GROUPED_PREFILL AND (NOT LIE_CUDA_KERNELS OR
+   NOT LIE_TARGET_PLATFORM STREQUAL "dgx-spark"))
+  message(FATAL_ERROR "Grouped original-Q4 prefill requires DGX Spark CUDA")
+endif()
 option(LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC "Qualify lossless F32 router and GDN decode views" OFF)
 if(LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC AND (NOT LIE_CUDA_KERNELS OR
    NOT LIE_TARGET_PLATFORM STREQUAL "dgx-spark"))
@@ -1928,6 +1933,8 @@ if(BUILD_TESTING)
   target_include_directories(test-qwen4exp-moe-route-plan PRIVATE include)
   target_compile_features(test-qwen4exp-moe-route-plan PRIVATE c_std_17)
   target_compile_options(test-qwen4exp-moe-route-plan PRIVATE -UNDEBUG)
+  target_compile_definitions(test-qwen4exp-moe-route-plan PRIVATE
+    LIE_SPARK_Q4_GROUPED_PREFILL=$<BOOL:${LIE_SPARK_Q4_GROUPED_PREFILL}>)
   target_link_libraries(test-qwen4exp-moe-route-plan PRIVATE m)
   target_link_libraries(test-qwen4exp-moe-route-plan PRIVATE lie_cuda_qwen4exp_q4_experts_contract)
   add_executable(test-cuda-qwen4exp-q4-experts tests/test_cuda_qwen4exp_q4_experts.c
@@ -2941,6 +2948,8 @@ add_library(lie_cuda_qwen4exp_router_contract STATIC src/cuda_qwen4exp_router_co
 target_include_directories(lie_cuda_qwen4exp_router_contract PUBLIC include)
 add_library(lie_cuda_qwen4exp_moe_contract STATIC src/cuda_qwen4exp_moe_contract.c)
 target_include_directories(lie_cuda_qwen4exp_moe_contract PUBLIC include)
+target_compile_definitions(lie_cuda_qwen4exp_moe_contract PRIVATE
+  LIE_SPARK_Q4_GROUPED_PREFILL=$<BOOL:${LIE_SPARK_Q4_GROUPED_PREFILL}>)
 add_library(lie_cuda_qwen4exp_q4_experts_contract STATIC src/cuda_qwen4exp_q4_experts_contract.c)
 target_include_directories(lie_cuda_qwen4exp_q4_experts_contract PUBLIC include)
 target_compile_features(lie_cuda_qwen4exp_q4_experts_contract PUBLIC c_std_17)

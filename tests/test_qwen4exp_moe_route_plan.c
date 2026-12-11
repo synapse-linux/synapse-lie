@@ -163,6 +163,9 @@ int main(void) {
     args.mode = LIE_CUDA_QMM_PREFILL;
     assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL") == 0);
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.pairs == (LIE_SPARK_Q4_GROUPED_PREFILL ? 2048u * 11u : 0u));
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL", "0", 1) == 0);
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
     assert(!sizes.route_plan.pairs);
     assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL", "1", 1) == 0);
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);

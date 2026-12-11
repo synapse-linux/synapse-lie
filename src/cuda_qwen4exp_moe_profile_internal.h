@@ -3,7 +3,12 @@
 #define LIE_CUDA_QWEN4EXP_MOE_PROFILE_INTERNAL_H
 #include "lie/cuda_qwen4exp_moe.h"
 #include "lie/cuda_qwen4exp_q4_experts.h"
+#include "lie/kernel_plan.h"
 #include <stdlib.h>
+
+#ifndef LIE_SPARK_Q4_GROUPED_PREFILL
+#define LIE_SPARK_Q4_GROUPED_PREFILL 0
+#endif
 
 enum { LIE_QWEN4EXP_MOE_ROUTES = 11u, LIE_QWEN4EXP_MOE_EXPERTS = 513u,
        LIE_QWEN4EXP_Q4_PREFILL_ROUTE_TILE = 16u };
@@ -16,8 +21,8 @@ static inline int lie_qwen4exp_moe_uses_route_plan(const lie_cuda_qwen4exp_moe_a
     const int prefill = a->mode == LIE_CUDA_QMM_PREFILL;
     if (!q4) return prefill || a->decode_launch.abi_version;
     if (!prefill || a->rows != 2048u) return 0;
-    const char *value = getenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL");
-    return value && value[0] == '1' && value[1] == '\0';
+    return lie_kernel_variant_enabled(LIE_SPARK_Q4_GROUPED_PREFILL,
+        getenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL"));
 }
 static inline lie_cuda_expert_plan lie_qwen4exp_moe_route_plan(
     const lie_cuda_qwen4exp_moe_args *a, int q4) {
