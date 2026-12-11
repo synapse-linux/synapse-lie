@@ -1,3 +1,32 @@
+## December 11 — Account for the remaining short Halo attention gap
+
+Offline replay of the archived TG1 traces closes the historical-to-integrated
+prefill device deltas at 129.92 ms on Q2 and 129.02 ms on Q4. The replaced
+attention leaf accounts for 122.17 and 120.06 ms. The subsequently qualified
+four-head F32 leaf takes 138.62 and 138.29 ms in its separate comparison.
+Matching the historical mixed-precision leaf would take another reduction of
+69.7% and 70.0% at that boundary.
+
+The selected historical gfx1151 function contains twelve static
+`v_wmma_f32_16x16x16_f16` instructions. The selected four-head F32 function
+contains 72 scalar FMA, 32 DPP-encoded add and 80 LDS permutation instructions
+in its static body. Both have zero private segment allocation. The raw counts
+cover all branches of each function. The historical matrix route stages the
+query and the value-weight operand in F16. Keep the existing F32 qualification.
+
+At the reached shape, a move from four to six heads per group reduces the
+source K packet requests by one third. Even a calculation that scales the
+entire measured leaf by that ratio gives about 92 ms versus the historical
+42 ms. This is a conditional calculation. The trace has no physical byte
+counters. The next discriminator measures score construction and value
+accumulation separately on identical operands, and prices measured traffic
+before targeting either component. No selector changed.
+
+Scope `evidence/g01-halo-dense-f32-gap-budget-20261211-r1/`. The replays bind
+the sealed trace and binary hashes. The broad ISA script lacked its YAML
+parser and skipped metadata. The symbol-specific replay checks metadata
+directly with llvm-readelf and recognizes DPP encodings on vector additions.
+
 ## December 11 — Verify HIP memory accounting and the Qwen weight upload path
 
 The .157 runtime reports 120 GiB total and 119.996 GiB free through
