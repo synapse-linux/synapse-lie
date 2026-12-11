@@ -1448,6 +1448,20 @@ may change residency between the snapshot and actual execution.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-residency-manifest-20261211-r1/`.
 Manifest SHA256 `8d14f2256d1f483f759de94b5b44ed5e664a2136ecccd327a01c1447a374a822`.
 
+The catalog describes two distinct uses of filesystem residency. Strata
+uses it to select read concurrency. The Qwen3.8 qfnx case fills the page
+cache and measures PLE gathers after pre-warm. For this G01 comparison,
+first measure the normal build pair with passive residency samples before
+and after each arm. This keeps the earlier and current builds on the same
+storage protocol and exposes residual cache-state differences. If cold
+row service remains material in matched samples, compare a bounded hint
+for the current chunk's exact pages with the existing buffered reader.
+Report load, hint and blocked time separately along with memory pressure.
+The donor's thread counts, timing gains and full-table warm-up do not
+establish suitable settings for the original BF16 table on Halo.
+[Residency-sensitive readers](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/offload-memory/mincore-residency-adaptive-stager-threads.md) ·
+[PLE page-cache pre-warm](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/offload-memory/background-page-cache-prewarm-mmapped-tables.md).
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
@@ -2111,6 +2125,24 @@ That difference occurs before commit and may reflect different routes
 or host waits for the proposed rows. The live depth-three result gives
 no reason to force depth three. Retain the measured grouped-gate lead
 and isolate target costs on matched inputs before changing policy.
+
+As a prioritization exercise, apply the catalog's cost model to the
+faster closing AR sample (32.524 ms per cycle). A 1.50× rate on this
+input would be 46.120 tok/s. The live times would need 2.287 committed
+tokens per cycle with two rows or 3.071 with three rows, above the
+respective row caps. At observed commitment rates, cycle time would
+need to fall from 49.590 to 37.170 ms and from 66.580 to 45.251 ms.
+The fixed-proposal two-row replay reaches 42.601 tok/s even with every
+row committed. The three-row replay reaches 53.400 tok/s without
+proposal cost. Measure target-time and per-cycle state costs before
+trying a different proposal policy. These calculations are conditional
+on the faster AR sample and apply to one 8K diagnostic, with the run-order
+spread above. They do not set a release threshold. Derive them from
+`offline-review.json` in the scope below using `wall_mean_ns`, `cycles`
+and the 96 emitted tokens per arm. Cycle budget in milliseconds is
+`1000 * (tokens / cycles) / target_tps`.
+[Per-step draft cost model](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/cost-model-per-step-draft-length.md) ·
+[Verify-width discontinuities](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/verify-block-length-at-tile-stairs.md).
 
 All six arms reproduce the archived 96 IDs. The frozen and local reviews
 match, 49 sealed hashes and two empty retirement scans pass. The local
@@ -5357,6 +5389,30 @@ Released registry
 `108e527f8175deaa4f938eab12898e14feb1efda04f6604ea27c3a5f7992b5b2`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-decode-restore-model2k-20261211-r1/`.
 Replay `python3 offline-review.py` from that scope.
+
+#### Spark normal build with restored Q4 C1 decode
+
+`feature/g01-spark-serving@c469cfd5f` selects the restored code for
+ungrouped original-Q4 single-row decode only. The existing host dispatch
+fixtures pass in normal and sanitizer builds. The first LeakSanitizer
+attempt fails under the sandbox tracer. A retry with leak detection
+enabled passes. The bench, server and fixed-operand fixture build with
+GPUs masked on Spark. Relocations verify the C17 route and launcher.
+The compiled single-row gate/up and F32 down kernels reproduce the
+earlier SM121 instruction words exactly. The aligned grouped gate/up
+and two-output grouped down instruction words match the newer control.
+These are static comparisons of four named functions. The original
+request and the device fixture still need to execute the new build.
+
+Bench SHA256 `79fa1bdc498fb1be487ca0d989545b9f9792a9554e5f2b76cd8a0c2daaf94fa0`.
+Plan `14adb62deadcf69b1619e64c1fa6568bc5acbb3b3e1c1e3181167b5664f5691c`.
+Build exit 0. Thirteen files and both independent release scans verify.
+Registry `db6889a27cbd336fe2dccf55019995d76a0ef9f902847d7e3630885d7f407d98`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-c1-source-build-20261211-r1/`.
+The independent receipt and grouped instruction comparison are in
+`post-release.json` and `grouped-sass-comparison.json`. Resume with the
+device fixture's `--decode-c1` case and a normal-binary original Q4 AR
+C1 comparison at PP2048, chunk2048 and TG32 before the paced walk.
 
 ### Spark original Q2 and Q4 long cohorts
 
