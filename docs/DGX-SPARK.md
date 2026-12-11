@@ -828,6 +828,14 @@ whole-prompt timing. The incremental 128K point, 256K and long-context
 cohorts remain open.
 [Q4 measurements and retirement](PROGRESS.md#december-11--qualify-cold-original-q4-at-128k-on-spark).
 
+A later paced shared-core Q4 C1 walk reaches 262,015 tokens with zero
+prefix replay. The original Q2/Q4 cold cohort campaign reaches C2/C4/C8
+on both checkpoints. Q2 matches all 14 archived outputs. Q4 C4 at 16K
+has a peer divergence at index 81, and Q4 C8 at 8K agrees across peers
+while differing at index 99 from archived C1. SP18 stays open pending
+the numeric diagnosis and integrated acceptance.
+[Long-cohort evidence](PROGRESS.md#december-11--qualify-original-q2q4-long-context-cohort-execution).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).

@@ -1,3 +1,35 @@
+## December 11 — Qualify original Q2/Q4 long-context cohort execution
+
+One cold shared-core AR observation per cell on build `0032f15e9`,
+native RoPE, chunk2048 and TG128. The PP and TG columns are medians over
+users. Aggregate TG divides all generated tokens by the full sample
+wall time. TTFT includes scheduler wait and the prompt computation.
+All cells demonstrably reach their requested decode batch width.
+The archive C1 comparison matches the physical prompt and the output
+limit. Its native corpus-walk transport and allocation differ.
+
+| Model | Users | Physical prompt per user | PP per user (tok/s) | TG per user (tok/s) | Aggregate end-to-end TG (tok/s) | TTFT range (s) | Peak CUDA (MiB) | Match user 1 | Match archived C1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Q2 | C2 | 131,072 | 1,962.68 | 15.90 | 1.81 | 132.39–133.65 | 63,612 | 2/2 | 2/2 |
+| Q2 | C4 | 65,536 | 2,133.58 | 11.82 | 3.82 | 120.10–123.55 | 63,031 | 4/4 | 4/4 |
+| Q2 | C8 | 32,768 | 2,245.16 | 8.39 | 7.71 | 110.49–117.90 | 64,441 | 8/8 | 8/8 |
+| Q4 | C2 | 32,768 | 450.02 | 14.99 | 1.66 | 141.07–145.72 | 83,719 | 2/2 | 2/2 |
+| Q4 | C4 | 16,384 | 454.88 | 11.06 | 3.27 | 131.17–144.97 | 84,275 | 1/4 | 0/4 |
+| Q4 | C8 | 8,192 | 456.25 | 7.46 | 6.33 | 112.58–144.74 | 85,071 | 8/8 | 0/8 |
+
+All six commands exit 0. The final review exits 1 on Q4 C4 peer parity.
+For its common 81-token generated history, user 1 next emits ID 271 and
+users 2–4 emit ID 198. Those three match the archived C1 through token
+index 116. The Q4 C8 peers agree with one another and first differ
+from the archive at index 99. Q2 preserves all 14 archived streams.
+The native exporter produces CSV, SVG and PNG for five cells. It
+rejects the Q4 C4 drift. Retain the six raw logs and the original
+failure. These observations leave SP18 open.
+
+All 49 file hashes and both release scans pass. The original-window
+logs, native exports and the offline review are in
+`evidence/g01-spark-sp18-long-cohorts-20261211-r1/`. The masked witness build is a separate scope.
+
 ## December 11 — Qualify the paced original Q4 checkpoint walk through 256K
 
 Development bench `0032f15e9` on original Q4, C1 AR, native RoPE, chunk2048 and TG128. The first point starts cold. The other points restore the full prefix with zero replay. The 120 s diagnostic waits occur after job retirement. PP/TG time the new suffix and decode. The complete invocation includes checkpoint capture, restore and pause durations.
