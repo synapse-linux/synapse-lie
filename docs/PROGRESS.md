@@ -1,3 +1,60 @@
+## December 11 — Recover Q4 cohort parity with the C1 GDN reduction
+
+The private rebind uses the existing DS4 raw Q8 four-warp reduction for
+the N2560/K6144 contiguous BF16 projection at decode widths 2–8.
+It uses the same kernel family as the width-one control and preserves
+the guarded launch. The C17 selector fixture covers the admitted widths,
+neighbor shape, stride, alignment, F32 output and prefill exclusions.
+The masked build and external container/lease verification pass.
+
+The original Q4 C1/C4 16K replay reaches the same first-decode widths
+1/2/3/4. The C1 output IDs, logits and all captured tensors match the
+control. Each C4 row matches C1 at all 66 first-decode cuts, including
+the layer-0 and layer-10 GDN projections and final BF16 logits. All
+512 C4 output IDs match the respective C1 positions. The control had
+its first C4 peer split at generated index 81, and three streams first
+split from C1 at index 117. This isolates a causal projection-path
+change for the retained fixture. Both runtime commands, review, 34
+hashes and independent retirement verification pass. Shape coverage,
+Q2 exclusion or qualification, varied original Q4 cohorts and repeated
+uninstrumented timing are still required before default selection.
+
+Build plan `9344ddfffa3a187855adaec36bd1ce60a39af00d162a9c7dcc5ee7cc8746d8c4`.
+Replay plan `d1dbea0adf43377a2e2cc459892d12df85d22638a7c378f36df094b012d99d48`.
+Released registry `662718ba28bdae5ba7791b2c514746d5a8eb484ae06f33d7abbf8a666caa5850`.
+Replay `python3 evidence/g01-spark-sp18-q4-stage-replay-20261211-r2/review-layer10.py evidence/g01-spark-sp18-q4-gdn-ds4-replay-20261211-r1 --match-gdn-ds4`.
+
+## December 11 — Identify the Q4 cohort GDN output projection split
+
+At physical 16,385, the original-Q4 replay reproduces all 640 output IDs,
+the reached widths 1/2/3/4, the original stage hashes and the first-decode
+BF16 logits. The first changed layer-10 boundary is GDN's dense output
+projection. Incoming HC partials, input, packed projection and recurrent
+value output agree. Width one stays exact. Each joined row differs by
+two of 2,560 BF16 words (max 0.00048828125). After GDN write-back, one
+residual word and one FP32 HC partial differ. The FFN input changes in
+13 of 2,560 words. All ordered expert IDs and route weights remain equal
+at this layer. The change reaches 530 of 10,240 words in its output
+residual and 245,024 of 248,320 BF16 logits at the head.
+
+For `ssm_out.weight` at N2560/K6144, the release Q8 dispatcher selects the
+source DS4 four-warp matvec at width one and the Spark split-K path at
+larger widths. The corresponding guarded DS4 template already keeps a
+separate accumulator and the same K traversal and warp reduction for
+each row. A private candidate preserves that dispatch for contiguous
+BF16-output decode at widths two through eight. The C17 host selection
+checks pass. The original weights and reduction for width one stay the
+controls. The subsequent original-model replay above isolates the effect
+of that change on the retained failure. Additional guards, numeric cases
+and throughput acceptance remain pending.
+
+The masked build, both replay commands, runtime review and typed offline
+review exit 0. The independent verifier checks 34 hashes and two empty
+retirement scans. Only the sampled forward uses eager copies. SP18 is open.
+Plan `c97186772f8444c2a70a5b011b7cd47de9a17c1f8f0e35807ac90b6ef60d6349`.
+Released registry `26cbe6d29a49f2be57be7475b550504fd4f38bdfd7d4c2e235808da592f25541`.
+Replay `python3 evidence/g01-spark-sp18-q4-stage-replay-20261211-r2/review-layer10.py evidence/g01-spark-sp18-q4-layer10-replay-20261211-r1`.
+
 ## December 11 — Resolve the first Q4 C4 residual drift to layer 10
 
 The original Q4 C1 and staggered C4 arms replay the same 16,384
@@ -38,8 +95,8 @@ cuts for HC partials, recurrent outputs, the FFN input, ordered expert IDs,
 route weights and FP32 expert outputs. Four host translation units pass
 strict C17 syntax checks. Row selection, output size and file-ownership
 fixtures pass normally and with ASan, UBSan and LeakSanitizer. The initial
-sandboxed LeakSanitizer run fails under ptrace. CUDA build and original-model
-execution for this follow-up remain pending.
+sandboxed LeakSanitizer run fails under ptrace. The subsequent CUDA build
+and original-model result are recorded above.
 
 ## December 11 — Locate the first Q4 C4 drift at joined decode
 

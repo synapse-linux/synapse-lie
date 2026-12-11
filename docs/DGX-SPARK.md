@@ -841,6 +841,13 @@ logit hashes. The first changed residual is after recurrent layer 10 (zero-based
 at 530 of 10,240 BF16 words. The width-one control remains exact. The layer-0
 GDN projection has one changed BF16 word, and its residual is still exact.
 [Matched stage witness](PROGRESS.md#december-11--resolve-the-first-q4-c4-residual-drift-to-layer-10).
+The focused layer-10 replay localizes its first change to the GDN Q8 output
+projection at two BF16 words. Its recurrent outputs and all ordered expert
+IDs and weights at that layer match. A private device comparison reuses
+the C1 DS4 reduction in the exact cohort shape. It restores all 66 first
+decode cuts and all 512 C4 output IDs to the matched C1 values. SP18
+remains open for integrated numerical and performance acceptance.
+[Matched intervention](PROGRESS.md#december-11--recover-q4-cohort-parity-with-the-c1-gdn-reduction).
 
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
