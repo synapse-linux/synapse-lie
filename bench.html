@@ -304,6 +304,17 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     </tbody>
   </table></div>
   <p>Whole invocation 1090.27 s includes 360.01 s of measured pauses. Peak platform temperature 83.9 °C, GPU 74 °C and CUDA allocation 82,946 MiB. PP/TG exclude checkpoint operations and pauses. The first 64K and 128K output streams match their retained references. <a href="data/g01-spark-q4-paced-2026-12-11.json">Measurements and release receipts</a>.</p>
+  <h3 id="g01-spark-q4-paced-decode">Matched development builds</h3>
+  <p>All three builds use the same physical history, chunk2048, TG128 and pauses. PP / TG are incremental rates in tokens/s. Each cell has one sample. The <code>c469cfd5f</code> build matches all 512 output IDs across the four points.</p>
+  <div class="suite-map-table"><table id="g01-spark-q4-paced-decode-table">
+    <thead><tr><th scope="col">Physical prompt</th><th scope="col">0032f15e95 PP / TG</th><th scope="col">b0e99e683 PP / TG</th><th scope="col">c469cfd5f PP / TG</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">65,536</th><td data-label="0032f15e95 PP / TG">443.23 / 24.23</td><td data-label="b0e99e683 PP / TG">478.69 / 23.99</td><td data-label="c469cfd5f PP / TG">478.56 / 24.30</td></tr>
+      <tr><th scope="row">131,072</th><td data-label="0032f15e95 PP / TG">429.04 / 24.37</td><td data-label="b0e99e683 PP / TG">460.67 / 23.99</td><td data-label="c469cfd5f PP / TG">461.04 / 24.28</td></tr>
+      <tr><th scope="row">196,608</th><td data-label="0032f15e95 PP / TG">413.04 / 23.99</td><td data-label="b0e99e683 PP / TG">440.64 / 23.51</td><td data-label="c469cfd5f PP / TG">440.65 / 23.84</td></tr>
+      <tr><th scope="row">262,015</th><td data-label="0032f15e95 PP / TG">373.36 / 23.77</td><td data-label="b0e99e683 PP / TG">393.76 / 23.30</td><td data-label="c469cfd5f PP / TG">393.71 / 23.53</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-spark-long-cohorts">
