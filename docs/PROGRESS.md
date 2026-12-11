@@ -1,3 +1,20 @@
+## December 11 — Qualify the paced original Q4 checkpoint walk through 256K
+
+Development bench `0032f15e9` on original Q4, C1 AR, native RoPE, chunk2048 and TG128. The first point starts cold. The other points restore the full prefix with zero replay. The 120 s diagnostic waits occur after job retirement. PP/TG time the new suffix and decode. The complete invocation includes checkpoint capture, restore and pause durations.
+
+| Physical prompt | New tokens in PP | Restored tokens | PP (tok/s) | AR TG (tok/s) | First token (s) | Restore (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 65,536 | 65,536 | 0 | 443.23 | 24.23 | 158.73 | 0.00 |
+| 131,072 | 65,536 | 65,536 | 429.04 | 24.37 | 174.06 | 81.25 |
+| 196,608 | 65,536 | 131,072 | 413.04 | 23.99 | 189.77 | 103.41 |
+| 262,015 | 65,407 | 196,608 | 373.36 | 23.77 | 175.47 | 110.51 |
+
+Whole invocation 1090.27 s includes 360.01 s of measured pauses. Peak platform temperature 83.9 °C, GPU 74 °C and CUDA allocation 82,946 MiB. Both retained output references match. Build and model identities,
+raw observations and release checks are in `evidence/g01-spark-q4-core-paced256k-20261211-r1/`.
+The masked build archive included extra documentation and took longer to
+transfer. The compiled changes are limited to the benchmark and its fixture.
+Long-context concurrent cohorts and the continuous 256K thermal scope remain open.
+
 ## December 11 — Restore a 64K original Q4 checkpoint through the shared core
 
 The `af8ce890a` Spark bench captures 1,224,194,128 bytes at 65,536
