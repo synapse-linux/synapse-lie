@@ -195,6 +195,13 @@ Q2 and Q4 C2/C4/C8. The integrated and diagnostic builds are identified
 per row. SP18 is still open.
 [Historical cohort data](docs/development/validation/g01-spark-long-cohorts-2026-12-11.json)
 and [cohort replays](docs/development/validation/g01-spark-gdn-cohort-parity-2026-12-11.json).
+
+The deeper original Q2 replay reaches C4 at **131,072** and C2 at **262,015**
+physical tokens per user, with per-user PP/TG of **1,966.69 / 11.95** and
+**1,632.77 / 15.30**, respectively. All 768 output IDs match the two retained
+C1 runs. Each rate comes from one cold cohort.
+See the [deep Q2 replay](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q2-deep-c4-and-c2-cohorts).
+
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP

@@ -6021,6 +6021,34 @@ and `python3 evidence/g01-spark-sp18-gdn-ds4-c2-20261211-r1/replay.py`
 from `worktrees/g01-spark-serving`. Rebuild the six exported rows with
 `python3 evidence/g01-spark-sp18-gdn-ds4-c2-20261211-r1/cohort-data.py`.
 
+### Spark original Q2 deep C4 and C2 cohorts
+
+The normal `c469cfd5f` bench loads the original Antirez Q2 weights and
+executes cold AR with native RoPE, chunk2048, TG128 and cache off.
+Both cases reach the full requested decode width. All 768 emitted IDs
+match across peers and agree with two sealed original Q2 C1 runs over
+the exact same physical prefixes. Those C1 references use incremental
+prefill, so the numerical comparison does not imply a same-timer speed
+comparison. The two cohort rows each describe one cold run.
+
+| Users | Physical prompt per user | PP per user (tok/s) | TG per user (tok/s) | End-to-end TG (tok/s) | TTFT range (s) | Peak CUDA (MiB) | IDs matching C1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C4 | 131,072 | 1,966.69 | 11.95 | 1.84 | 263.60–267.49 | 67,679 | 512/512 |
+| C2 | 262,015 | 1,632.77 | 15.30 | 0.78 | 318.36–321.00 | 68,193 | 256/256 |
+
+The first arm peaks at 81.9 °C platform and 74 °C GPU. The second peaks at
+80.0 °C platform and 73 °C GPU. Both workloads, the frozen review, the
+22 collected file hashes and the independent replay pass. Release proves
+the original lock and two empty owned-process and CUDA-client scans. The
+992.90-second scope includes cooling before both arms. This extends SP18
+coverage and retains the other tracked SP acceptance gates.
+[Samples and references](g01-spark-gdn-cohort-parity-2026-12-11.json).
+Plan `c7155f8fe5d090a342214e1614a8a1cc5f4098c9d3c6ca8cec06e5d00e0e5229`.
+Strong collection `c0e617ee556e3e2a0626d06e120e41739dee973da7096f4ea749155748b2c98a`.
+Registry `a1e799b95c8adb08d0e84effb186a1f96ba5e7e0dd5016cf2b9da4fdb9c23765`.
+Replay `python3 replay.py` in
+`worktrees/g01-spark-serving/evidence/g01-spark-sp18-q2-deep-cohorts-20261212-r1/`.
+
 ### Spark original Q4 C1 device guard
 
 Two same-source `dd0a76796` builds run original Antirez Q4 on the

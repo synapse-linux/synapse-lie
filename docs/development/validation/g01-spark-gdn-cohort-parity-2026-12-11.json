@@ -1,4 +1,72 @@
 {
+  "deep_q2": {
+    "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+    "c1_witness_sha256": [
+      "cefcb473886ddf0d2ae12cea6653ce0f78ceb8799f814ec413647ffc7d28087c",
+      "300c68db1f2925a9b082f563136ea4a9d1802529aa47c8af3d907f9379f08722"
+    ],
+    "cases": {
+      "q2-128k-c4": {
+        "aggregate_total_tg": 1.8414107005291889,
+        "exact_c1": true,
+        "exact_ids": 512,
+        "first_differences": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpu_peak_c": 74.0,
+        "peak_cuda_mib": 67679,
+        "platform_peak_c": 81.9,
+        "pp": 1966.686068531678,
+        "prompt": 131072,
+        "tg": 11.945624752946994,
+        "ttft_ms": [
+          263602.324449,
+          264919.153954,
+          266207.187989,
+          267493.098242
+        ],
+        "width": 4
+      },
+      "q2-256k-c2": {
+        "aggregate_total_tg": 0.7772830795567282,
+        "exact_c1": true,
+        "exact_ids": 256,
+        "first_differences": [
+          null,
+          null
+        ],
+        "gpu_peak_c": 73.0,
+        "peak_cuda_mib": 68193,
+        "platform_peak_c": 80.0,
+        "pp": 1632.774683835473,
+        "prompt": 262015,
+        "tg": 15.295680769193421,
+        "ttft_ms": [
+          318361.152536,
+          320996.072978
+        ],
+        "width": 2
+      }
+    },
+    "complete": true,
+    "exact_c1": true,
+    "exit": 0,
+    "initial_platform_max_c": 44.5,
+    "input_sha256": {
+      "q2-128k-c4": "e82766580fd06f8535d300a96835d9b96ab4d4ec3ed7643377c3cc5176f6a079",
+      "q2-256k-c2": "cb20287bfe7fa9b3d6879d2cb486a7abbdf8f814a020aaa0c624e3d79808b3ac"
+    },
+    "min_cooling_s": 120,
+    "plan_sha256": "c7155f8fe5d090a342214e1614a8a1cc5f4098c9d3c6ca8cec06e5d00e0e5229",
+    "reason": null,
+    "registry_sha256": "a1e799b95c8adb08d0e84effb186a1f96ba5e7e0dd5016cf2b9da4fdb9c23765",
+    "retained_c1_build": "1c6e4702c43b78f5e6667ab35b7e5252b3b00bd8",
+    "strong_sha256": "c0e617ee556e3e2a0626d06e120e41739dee973da7096f4ea749155748b2c98a",
+    "verified_files": 22
+  },
   "phase": "development",
   "platform": "DGX Spark",
   "protocol": {
