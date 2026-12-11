@@ -101,6 +101,12 @@ static void ds4_decode_policy(void) {
         .mode=LIE_CUDA_QMM_DECODE,.x={(void *)(uintptr_t)0x100000u,12288u}};
     assert(lie_cuda_q8_0_mm_ds4_decode_warps(&a)==4u);
     assert(lie_cuda_q8_0_mm_ds4_decode_selected(&a)==4u);
+    for(uint32_t rows=2;rows<=8;++rows){a.m=rows;assert(lie_cuda_q8_0_mm_ds4_decode_selected(&a)==4u);}
+    a.m=9u;assert(!lie_cuda_q8_0_mm_ds4_decode_selected(&a));
+    a.m=4u;a.input_stride=6148u;assert(!lie_cuda_q8_0_mm_ds4_decode_selected(&a));
+    a.input_stride=6144u;a.output_f32=1u;assert(!lie_cuda_q8_0_mm_ds4_decode_selected(&a));
+    a.output_f32=0u;a.mode=LIE_CUDA_QMM_PREFILL;assert(!lie_cuda_q8_0_mm_ds4_decode_selected(&a));
+    a.mode=LIE_CUDA_QMM_DECODE;a.m=1u;
     a.n=16384u;a.k=a.input_stride=2560u;
     assert(!lie_cuda_q8_0_mm_ds4_decode_selected(&a));
     a.n=320u;a.k=a.input_stride=10240u;
