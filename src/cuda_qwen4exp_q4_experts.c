@@ -48,11 +48,8 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_
         const bool standard_routes = plan->route_tile == LIE_CUDA_EXPERT_Q4_ROUTE_TILE;
         if (standard_routes && lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_DOWN_MMA")))
             down = LIE_CUDA_Q4_DOWN_MMA;
-        else if (lie_kernel_variant_enabled(standard_routes, getenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS"))) {
-            const bool aligned_words = standard_routes && ((uintptr_t)a->down.encoded.data & 3u) == 0 &&
-                lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_DOWN_WORDS"));
-            down = aligned_words ? LIE_CUDA_Q4_DOWN_PAIRED_WORDS : LIE_CUDA_Q4_DOWN_PAIRED;
-        }
+        else if (lie_kernel_variant_enabled(standard_routes, getenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS")))
+            down = LIE_CUDA_Q4_DOWN_PAIRED;
     }
     return lie_cuda_qwen4exp_q4_down_grouped_kernel(a, plan, max_items, down, e);
 }

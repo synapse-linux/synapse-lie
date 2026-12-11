@@ -87,14 +87,7 @@ static void refused(const lie_cuda_qwen4exp_q4_experts_args *a) {
     assert(lie_cuda_qwen4exp_q4_experts_validate(a,&z,NULL)==LIE_INVALID&&!memcmp(&z,&before,sizeof(z)));
     assert(lie_cuda_qwen4exp_q4_experts_enqueue(a,NULL)==LIE_INVALID&&!calls&&!pending);
 }
-static void check_grouped_submission(const lie_cuda_qwen4exp_q4_experts_args *a,
-                                     const lie_cuda_expert_plan *plan) {
-    reset();
-    assert(lie_cuda_qwen4exp_q4_experts_enqueue_grouped(a, plan, 35u, NULL) == LIE_OK);
-    assert(calls == 3 && pending == 3);
-    pending = 0;
-}
-static void check_paired_word_routes(void) {
+static void check_paired_word_route(void) {
     lie_cuda_qwen4exp_q4_experts_args full = args;
     full.rows = 2048;
     full.output_f32 = 0;
@@ -111,29 +104,24 @@ static void check_paired_word_routes(void) {
     assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS", "1", 1) == 0);
     assert(setenv("LIE_DIAG_SPARK_Q4_DOWN_MMA", "0", 1) == 0);
     assert(unsetenv("LIE_DIAG_SPARK_Q4_GATE_UP_WORDS") == 0);
-    assert(unsetenv("LIE_DIAG_SPARK_Q4_DOWN_WORDS") == 0);
     expected_gate_up = LIE_CUDA_Q4_GATE_UP_PAIRED_WORDS;
     expected_down = LIE_CUDA_Q4_DOWN_PAIRED;
-    check_grouped_submission(&full, &plan);
+    reset();
+    assert(lie_cuda_qwen4exp_q4_experts_enqueue_grouped(&full, &plan, 35u, NULL) == LIE_OK);
+    assert(calls == 3 && pending == 3);
+    pending = 0;
     assert(setenv("LIE_DIAG_SPARK_Q4_GATE_UP_WORDS", "0", 1) == 0);
     expected_gate_up = LIE_CUDA_Q4_GATE_UP_PAIRED;
-    check_grouped_submission(&full, &plan);
+    reset();
+    assert(lie_cuda_qwen4exp_q4_experts_enqueue_grouped(&full, &plan, 35u, NULL) == LIE_OK);
+    assert(calls == 3 && pending == 3);
+    pending = 0;
     assert(unsetenv("LIE_DIAG_SPARK_Q4_GATE_UP_WORDS") == 0);
     full.gate.encoded.data = (char *)full.gate.encoded.data + 2;
-    check_grouped_submission(&full, &plan);
-
-    assert(setenv("LIE_DIAG_SPARK_Q4_DOWN_WORDS", "1", 1) == 0);
-    full.down.encoded.data = (char *)full.down.encoded.data + 4;
-    expected_down = LIE_CUDA_Q4_DOWN_PAIRED_WORDS;
-    check_grouped_submission(&full, &plan);
-    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS", "0", 1) == 0);
-    expected_down = LIE_CUDA_Q4_DOWN_SINGLE;
-    check_grouped_submission(&full, &plan);
-    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS", "1", 1) == 0);
-    full.down.encoded.data = (char *)full.down.encoded.data + 2;
-    expected_down = LIE_CUDA_Q4_DOWN_PAIRED;
-    check_grouped_submission(&full, &plan);
-    assert(unsetenv("LIE_DIAG_SPARK_Q4_DOWN_WORDS") == 0);
+    reset();
+    assert(lie_cuda_qwen4exp_q4_experts_enqueue_grouped(&full, &plan, 35u, NULL) == LIE_OK);
+    assert(calls == 3 && pending == 3);
+    pending = 0;
     expected_gate_up = LIE_CUDA_Q4_GATE_UP_SINGLE;
     expected_down = LIE_CUDA_Q4_DOWN_SINGLE;
 }
@@ -177,7 +165,7 @@ int main(void) {
             LIE_BACKEND_FAILED && calls == f);
         drain();
     }
-    check_paired_word_routes();
+    check_paired_word_route();
     args.output_f32 = 1u;
     reset();lie_cuda_span *all[]={&args.x,&args.gate.encoded,&args.up.encoded,&args.down.encoded,&args.expert_ids,&args.activations,&args.output,&args.status,&args.upstream_status};
     /* MXFP4 raw base is byte aligned; use short/extents/alias tests for it. */
