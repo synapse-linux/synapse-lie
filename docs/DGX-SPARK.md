@@ -28,6 +28,15 @@ leaves. SP17 and SP18 stay open for their remaining quality and serving
 cases.
 [Matched 128K measurements](PROGRESS.md#december-11--localize-the-remaining-spark-128k-prefill-gap).
 
+The December 11 development build `3f483474d` completes the SP18 short
+cohort screen on original Q2 and Q4 through the shared core at C1/C2/C4/C8.
+Each of the two samples per width uses PP2048, chunk2048, TG32 and 4,096
+positions with cache disabled. All 60 output streams match the model-specific
+archived AR output. At C8, aggregate output including prefill is 24.70 tok/s
+on Q2 and 5.71 tok/s on Q4. The average decode batch contains 6.86 rows on
+both models. This screen closes the short cohort observation. The remaining
+long-context cohort and integrated acceptance gates stay open.
+
 ## Original Antirez Q4 AR integration
 
 The existing Q2 and Q4 catalogue validators admit the same 48-layer trunk
