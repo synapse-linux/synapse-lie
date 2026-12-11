@@ -30,9 +30,10 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_
     const lie_cuda_expert_plan *plan, uint32_t max_items, lie_error *e) {
     lie_status s = clear_status(a, e);
     if (s != LIE_OK) return s;
+    /* Reuse the activation only on the qualified grouped BF16 full chunk. */
     const bool paired_gate_up = a->rows == 2048 && !a->output_f32 && plan->prefill &&
         plan->route_tile == LIE_CUDA_EXPERT_Q4_ROUTE_TILE &&
-        lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_GROUPED_GATE_UP_TWO_OUTPUTS"));
+        lie_kernel_variant_enabled(true, getenv("LIE_DIAG_SPARK_Q4_GROUPED_GATE_UP_TWO_OUTPUTS"));
     s = lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(a, plan, max_items, paired_gate_up, e);
     if (s != LIE_OK) return s;
     const bool two_outputs_per_warp = a->rows == 2048 && !a->output_f32 && plan->prefill &&
