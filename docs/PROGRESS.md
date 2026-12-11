@@ -1,3 +1,38 @@
+## December 11 — Verify restored Spark Q4 decode on cold HTTP requests
+
+Two private original-Q4 C1 AR servers use the normal `b0e99e683` and
+`c469cfd5f` binaries and the same three cold input requests. The
+late-correction, ordered-total and typed tool-result graders pass on
+both servers. Each build matches the earlier sealed task witness for
+physical prompt, all 119 emitted IDs, finish reasons and task grades.
+The local replay regrades the raw responses and checks the physical
+input and output IDs. All 21 text hashes, the raw archive and both
+independent retirement scans verify.
+
+Plan `407ae5b80aa0cd0a8fbe89679df09b2f2e9ec21de7431f9698889cf2c944f66f`.
+Registry `e8be65f2def5580d1e226b22fc74043517824f661dd8fa2594596dca96b5fc91`.
+Scope `evidence/g01-spark-q4-c1-source-task-quality-20261211-r1/`.
+Run `python3 offline-review.py` in the scope to regrade the responses.
+
+## December 11 — Verify restored Spark Q4 decode through 256K
+
+The `c469cfd5f` normal binary replays the original Q4 C1 AR history,
+chunk2048, TG128 and three 120-second pauses used by the aligned
+`b0e99e683` build. All 512 output IDs match both retained references.
+The three continuation points restore without replay. At the final
+262,015-token point, PP is 393.76 → 393.71 tok/s and TG is 23.300 →
+23.534 tok/s. Across four frontiers, PP changes by at most 0.081%
+and TG increases 1.00–1.41%. The last TG is 0.98% below the earlier
+`0032f15e95` observation, which had lower prefill at 373.36 tok/s.
+Each build contributes one sample per frontier.
+
+The runner, local replay, 13 collected hashes and two empty retirement
+scans pass. Peak platform is 79.8 °C and CUDA memory 82,946 MiB.
+Plan `1454d834b6b129e23327076d649793200d00a46fb223dd141c9f800ad4c742b4`.
+Released registry `168fa984e11284e778b338cff1a1d0f741f3faac7dd112ea635e1ada17c66780`.
+Scope `evidence/g01-spark-q4-c1-source-paced256k-20261211-r1/`.
+Run `python3 replay.py` then `python3 compare-paced.py` in the scope.
+
 ## December 11 — Qualify the normal Spark original-Q4 C1 decode build
 
 `c469cfd5f` reproduces the retained single-row gate/up and F32 down

@@ -908,6 +908,19 @@ default. All 4,096 output IDs and the decode batch counts match.
 Whole-request aggregate TG improves from 6.180 to 6.783 tok/s.
 [Same-binary comparison](PROGRESS.md#december-11--isolate-the-spark-q4-gateup-transport-at-c8).
 
+The December 11 `c469cfd5f` normal build restores the measured direct
+Q4 C1 decode route. The fixed PP2048/chunk2048/TG32 comparison gains
+1.04–1.12% TG with exact IDs and logit hashes. The SP18 paced replay at
+the four retained frontiers through 262,015 tokens preserves 512 IDs
+and zero replay. At the final frontier PP/TG are 393.71/23.53 tok/s.
+That is one sample per build and frontier. The three original-Q4 C1
+HTTP tasks also pass with 119 exact output IDs. These results cover the
+stated original-Q4 scopes. The SP16, SP17 and SP18 checkboxes retain
+their broader acceptance requirements.
+[Fixed-2K qualification](PROGRESS.md#december-11--qualify-the-normal-spark-original-q4-c1-decode-build) ·
+[Paced replay](PROGRESS.md#december-11--verify-restored-spark-q4-decode-through-256k) ·
+[HTTP task replay](PROGRESS.md#december-11--verify-restored-spark-q4-decode-on-cold-http-requests).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).
