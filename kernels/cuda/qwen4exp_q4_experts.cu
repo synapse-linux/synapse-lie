@@ -51,6 +51,33 @@ __device__ __forceinline__ float reduce(float v) {
     for (unsigned d = 16; d; d >>= 1) v = __fadd_rn(v, __shfl_xor_sync(0xffffffffu, v, d));
     return v;
 }
+__device__ __forceinline__ void store_gate_up(lie_cuda_qwen4exp_q4_experts_args a,
+                                              unsigned pair, unsigned row, int id,
+                                              float gate, float up) {
+    float value = 0.f;
+    if (id < 0 || id > 512) atomicOr((unsigned *)a.status.data, (unsigned)LIE_Q4_EXPERT_ID);
+    else if (id != 512) {
+        value = swiglu(gate, up, a.swiglu_limit);
+        if (!isfinite(gate) || !isfinite(up) || !isfinite(value) ||
+            !isfinite(__bfloat162float(__float2bfloat16_rn(value)))) {
+            atomicOr((unsigned *)a.status.data, (unsigned)LIE_Q4_EXPERT_NUMERIC);
+            value = 0.f;
+        }
+    }
+    ((B *)a.activations.data)[(size_t)pair * 640 + row] = __float2bfloat16_rn(value);
+}
+template<bool F32>
+__device__ __forceinline__ void store_down(lie_cuda_qwen4exp_q4_experts_args a,
+                                          unsigned pair, unsigned row, int id, float value) {
+    if (id < 0 || id > 512) atomicOr((unsigned *)a.status.data, (unsigned)LIE_Q4_EXPERT_ID);
+    if (!isfinite(value) || (!F32 && !isfinite(__bfloat162float(__float2bfloat16_rn(value))))) {
+        atomicOr((unsigned *)a.status.data, (unsigned)LIE_Q4_EXPERT_NUMERIC);
+        value = 0.f;
+    }
+    const size_t at = (size_t)pair * 2560 + row;
+    if constexpr (F32) ((float *)a.output.data)[at] = value;
+    else ((B *)a.output.data)[at] = __float2bfloat16_rn(value);
+}
 __global__ void gate_up(lie_cuda_qwen4exp_q4_experts_args a) {
     const unsigned row = blockIdx.x * 4 + threadIdx.x / 32, lane = threadIdx.x & 31;
     const unsigned token = blockIdx.z, slot = blockIdx.y;
@@ -76,17 +103,7 @@ __global__ void gate_up(lie_cuda_qwen4exp_q4_experts_args a) {
         }
         g = reduce(g); u = reduce(u);
     }
-    if (!lane) {
-        float value = 0.f;
-        if (id < 0 || id > 512) atomicOr((unsigned *)a.status.data, (unsigned)LIE_Q4_EXPERT_ID);
-        else if (id != 512) {
-            value = swiglu(g, u, a.swiglu_limit);
-            if (!isfinite(g) || !isfinite(u) || !isfinite(value) || !isfinite(__bfloat162float(__float2bfloat16_rn(value)))) {
-                atomicOr((unsigned *)a.status.data, (unsigned)LIE_Q4_EXPERT_NUMERIC); value = 0.f;
-            }
-        }
-        ((B *)a.activations.data)[((size_t)token * 11 + slot) * 640 + row] = __float2bfloat16_rn(value);
-    }
+    if (!lane) store_gate_up(a, token * 11 + slot, row, id, g, u);
 }
 template<bool F32> __global__ void down(lie_cuda_qwen4exp_q4_experts_args a) {
     if (*(const unsigned *)a.status.data) return;
@@ -105,14 +122,98 @@ template<bool F32> __global__ void down(lie_cuda_qwen4exp_q4_experts_args a) {
         }
         value = reduce(value);
     }
-    if (!lane) {
-        if (id < 0 || id > 512) atomicOr((unsigned *)a.status.data, (unsigned)LIE_Q4_EXPERT_ID);
-        if (!isfinite(value) || (!F32 && !isfinite(__bfloat162float(__float2bfloat16_rn(value))))) {
-            atomicOr((unsigned *)a.status.data, (unsigned)LIE_Q4_EXPERT_NUMERIC); value = 0.f;
+    if (!lane) store_down<F32>(a, token * 11 + slot, row, id, value);
+}
+
+/* Partition each existing 16-route item into groups of four. Keep one
+ * warp per output row and the original lane and reduction order for every
+ * token. Decode each weight packet once before the four independent FMAs. */
+constexpr unsigned grouped_tile = 16, grouped_rows = 4;
+struct grouped_route {
+    int expert, live;
+    unsigned pairs[grouped_rows];
+};
+__device__ __forceinline__ grouped_route read_route(const int *items, const int *counts,
+                                                    const int *members) {
+    grouped_route route{};
+    const unsigned item = blockIdx.y / (grouped_tile / grouped_rows);
+    const unsigned offset = (blockIdx.y % (grouped_tile / grouped_rows)) * grouped_rows;
+    if (item >= (unsigned)counts[0]) return route;
+    const int *entry = items + (size_t)item * 3;
+    route.live = min((int)grouped_rows, entry[2] - (int)offset);
+    route.expert = entry[0];
+    #pragma unroll
+    for (int i = 0; i < (int)grouped_rows; ++i)
+        if (i < route.live) route.pairs[i] = members[entry[1] + offset + i];
+    return route;
+}
+__global__ void gate_up_grouped(lie_cuda_qwen4exp_q4_experts_args a,
+                                const int *items, const int *counts, const int *members) {
+    const bool upstream_fault = a.upstream_status.data && *(const unsigned *)a.upstream_status.data;
+    if (upstream_fault || counts[2]) {
+        if (!blockIdx.x && !blockIdx.y && !threadIdx.x)
+            atomicOr((unsigned *)a.status.data, upstream_fault ? (unsigned)LIE_Q4_EXPERT_UPSTREAM :
+                                                                 (unsigned)LIE_Q4_EXPERT_ID);
+        return;
+    }
+    const grouped_route route = read_route(items, counts, members);
+    if (route.live <= 0) return;
+    const unsigned row = blockIdx.x * 4 + threadIdx.x / 32, lane = threadIdx.x & 31;
+    float g[grouped_rows]{}, u[grouped_rows]{};
+    if (route.expert < 512) {
+        const unsigned char *gate = (const unsigned char *)a.gate.encoded.data +
+                                     ((size_t)route.expert * 640 + row) * 1440;
+        const unsigned char *up = (const unsigned char *)a.up.encoded.data +
+                                   ((size_t)route.expert * 640 + row) * 1440;
+        for (unsigned k = lane * 4; k < 2560; k += 128) {
+            const float4 gv = q4_value4(gate, k), uv = q4_value4(up, k);
+            #pragma unroll
+            for (int i = 0; i < (int)grouped_rows; ++i) if (i < route.live) {
+                const B *x = (const B *)a.x.data + (size_t)(route.pairs[i] / 11) * a.input_stride;
+                const uint2 v = lie_bf16_vector::load4(x + k);
+                #pragma unroll
+                for (unsigned j = 0; j < 4; ++j) {
+                    const float xv = lie_bf16_vector::component(v, j);
+                    g[i] = __fmaf_rn(lie_bf16_vector::component(gv, j), xv, g[i]);
+                    u[i] = __fmaf_rn(lie_bf16_vector::component(uv, j), xv, u[i]);
+                }
+            }
         }
-        const size_t at = ((size_t)token * 11 + slot) * 2560 + row;
-        if constexpr (F32) ((float *)a.output.data)[at] = value;
-        else ((B *)a.output.data)[at] = __float2bfloat16_rn(value);
+    }
+    #pragma unroll
+    for (int i = 0; i < (int)grouped_rows; ++i) if (i < route.live) {
+        const float gate = reduce(g[i]), up = reduce(u[i]);
+        if (!lane) store_gate_up(a, route.pairs[i], row, route.expert, gate, up);
+    }
+}
+
+__global__ void down_grouped(lie_cuda_qwen4exp_q4_experts_args a,
+                             const int *items, const int *counts, const int *members) {
+    if (*(const unsigned *)a.status.data) return;
+    const grouped_route route = read_route(items, counts, members);
+    if (route.live <= 0) return;
+    const unsigned row = blockIdx.x * 4 + threadIdx.x / 32, lane = threadIdx.x & 31;
+    float value[grouped_rows]{};
+    if (route.expert < 512) {
+        const unsigned char *w = (const unsigned char *)a.down.encoded.data +
+                                  ((size_t)route.expert * 2560 + row) * 340;
+        for (unsigned k = lane * 4; k < 640; k += 128) {
+            const float4 wv = mx_value4(w, k);
+            #pragma unroll
+            for (int i = 0; i < (int)grouped_rows; ++i) if (i < route.live) {
+                const B *x = (const B *)a.activations.data + (size_t)route.pairs[i] * 640;
+                const uint2 v = lie_bf16_vector::load4(x + k);
+                #pragma unroll
+                for (unsigned j = 0; j < 4; ++j)
+                    value[i] = __fmaf_rn(lie_bf16_vector::component(wv, j),
+                                         lie_bf16_vector::component(v, j), value[i]);
+            }
+        }
+    }
+    #pragma unroll
+    for (int i = 0; i < (int)grouped_rows; ++i) if (i < route.live) {
+        const float result = reduce(value[i]);
+        if (!lane) store_down<false>(a, route.pairs[i], row, route.expert, result);
     }
 }
 lie_status launched(lie_error *e) {
@@ -130,5 +231,21 @@ extern "C" lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q
     const dim3 grid(640, 11, a->rows);
     if (a->output_f32) down<true><<<grid, 128, 0, (cudaStream_t)a->stream>>>(*a);
     else down<false><<<grid, 128, 0, (cudaStream_t)a->stream>>>(*a);
+    return launched(e);
+}
+extern "C" lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(
+    const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *plan,
+    uint32_t max_items, lie_error *e) {
+    gate_up_grouped<<<dim3(160, max_items * (grouped_tile / grouped_rows)), 128, 0,
+        static_cast<cudaStream_t>(a->stream)>>>(*a, static_cast<const int *>(plan->items.data),
+        static_cast<const int *>(plan->counts.data), static_cast<const int *>(plan->members.data));
+    return launched(e);
+}
+extern "C" lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(
+    const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *plan,
+    uint32_t max_items, lie_error *e) {
+    down_grouped<<<dim3(640, max_items * (grouped_tile / grouped_rows)), 128, 0,
+        static_cast<cudaStream_t>(a->stream)>>>(*a, static_cast<const int *>(plan->items.data),
+        static_cast<const int *>(plan->counts.data), static_cast<const int *>(plan->members.data));
     return launched(e);
 }
