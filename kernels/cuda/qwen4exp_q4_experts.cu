@@ -190,35 +190,63 @@ __global__ void gate_up_grouped(lie_cuda_qwen4exp_q4_experts_args a,
     }
 }
 
-template<unsigned GroupsPerItem>
+/* Adjacent output groups consume the same activations. Each output
+ * keeps the original lane assignment, FMA order and warp reduction. */
+template<unsigned GroupsPerItem, unsigned OutputsPerWarp>
 __global__ void down_grouped(lie_cuda_qwen4exp_q4_experts_args a,
                              const int *items, const int *counts, const int *members) {
     if (*(const unsigned *)a.status.data) return;
     const grouped_route route = read_route<GroupsPerItem>(items, counts, members);
     if (route.live <= 0) return;
-    const unsigned row = blockIdx.x * 4 + threadIdx.x / 32, lane = threadIdx.x & 31;
-    float value[grouped_rows]{};
+    constexpr unsigned warps = 4;
+    const unsigned row = blockIdx.x * (warps * OutputsPerWarp) + threadIdx.x / 32;
+    const unsigned lane = threadIdx.x & 31;
+    float value[OutputsPerWarp][grouped_rows]{};
     if (route.expert < 512) {
         const unsigned char *w = (const unsigned char *)a.down.encoded.data +
                                   ((size_t)route.expert * 2560 + row) * 340;
         for (unsigned k = lane * 4; k < 640; k += 128) {
-            const float4 wv = mx_value4(w, k);
+            float4 weights[OutputsPerWarp];
+            #pragma unroll
+            for (unsigned output = 0; output < OutputsPerWarp; ++output)
+                weights[output] = mx_value4(w + output * warps * 340, k);
             #pragma unroll
             for (int i = 0; i < (int)grouped_rows; ++i) if (i < route.live) {
                 const B *x = (const B *)a.activations.data + (size_t)route.pairs[i] * 640;
-                const uint2 v = lie_bf16_vector::load4(x + k);
+                const uint2 activation = lie_bf16_vector::load4(x + k);
                 #pragma unroll
-                for (unsigned j = 0; j < 4; ++j)
-                    value[i] = __fmaf_rn(lie_bf16_vector::component(wv, j),
-                                         lie_bf16_vector::component(v, j), value[i]);
+                for (unsigned j = 0; j < 4; ++j) {
+                    const float component = lie_bf16_vector::component(activation, j);
+                    #pragma unroll
+                    for (unsigned output = 0; output < OutputsPerWarp; ++output)
+                        value[output][i] = __fmaf_rn(lie_bf16_vector::component(weights[output], j),
+                                                     component, value[output][i]);
+                }
             }
         }
     }
     #pragma unroll
-    for (int i = 0; i < (int)grouped_rows; ++i) if (i < route.live) {
-        const float result = reduce(value[i]);
-        if (!lane) store_down<false>(a, route.pairs[i], row, route.expert, result);
+    for (unsigned output = 0; output < OutputsPerWarp; ++output) {
+        #pragma unroll
+        for (int i = 0; i < (int)grouped_rows; ++i) if (i < route.live) {
+            const float result = reduce(value[output][i]);
+            if (!lane) store_down<false>(a, route.pairs[i], row + output * warps, route.expert, result);
+        }
     }
+}
+template<unsigned OutputsPerWarp>
+void launch_grouped_down(const lie_cuda_qwen4exp_q4_experts_args &a,
+                         const lie_cuda_expert_plan &plan, unsigned max_items) {
+    const auto stream = static_cast<cudaStream_t>(a.stream);
+    const auto *items = static_cast<const int *>(plan.items.data);
+    const auto *counts = static_cast<const int *>(plan.counts.data);
+    const auto *members = static_cast<const int *>(plan.members.data);
+    constexpr unsigned x_blocks = 640 / OutputsPerWarp;
+    if (plan.route_tile == LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE)
+        down_grouped<1, OutputsPerWarp><<<dim3(x_blocks, max_items), 128, 0, stream>>>(a, items, counts, members);
+    else
+        down_grouped<baseline_groups_per_item, OutputsPerWarp>
+            <<<dim3(x_blocks, max_items * baseline_groups_per_item), 128, 0, stream>>>(a, items, counts, members);
 }
 lie_status launched(lie_error *e) {
     cudaError_t c = cudaGetLastError();
@@ -253,15 +281,8 @@ extern "C" lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(
 }
 extern "C" lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *plan,
-    uint32_t max_items, lie_error *e) {
-    const auto stream = static_cast<cudaStream_t>(a->stream);
-    const auto *items = static_cast<const int *>(plan->items.data);
-    const auto *counts = static_cast<const int *>(plan->counts.data);
-    const auto *members = static_cast<const int *>(plan->members.data);
-    if (plan->route_tile == LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE)
-        down_grouped<1><<<dim3(640, max_items), 128, 0, stream>>>(*a, items, counts, members);
-    else
-        down_grouped<baseline_groups_per_item><<<dim3(640, max_items * baseline_groups_per_item), 128, 0, stream>>>(
-            *a, items, counts, members);
+    uint32_t max_items, bool two_outputs_per_warp, lie_error *e) {
+    if (two_outputs_per_warp) launch_grouped_down<2>(*a, *plan, max_items);
+    else launch_grouped_down<1>(*a, *plan, max_items);
     return launched(e);
 }

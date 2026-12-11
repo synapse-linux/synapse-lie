@@ -1,7 +1,9 @@
 /* SPDX-License-Identifier: MIT */
 #include "cuda_qwen4exp_q4_experts_internal.h"
+#include "lie/kernel_plan.h"
 #include <cuda_runtime_api.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 static lie_status clear_status(const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
     lie_cuda_qwen4exp_q4_experts_sizes z;
@@ -30,5 +32,7 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_
     if (s != LIE_OK) return s;
     s = lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(a, plan, max_items, e);
     if (s != LIE_OK) return s;
-    return lie_cuda_qwen4exp_q4_down_grouped_kernel(a, plan, max_items, e);
+    const bool two_outputs_per_warp = a->rows == 2048 && !a->output_f32 &&
+        lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS"));
+    return lie_cuda_qwen4exp_q4_down_grouped_kernel(a, plan, max_items, two_outputs_per_warp, e);
 }

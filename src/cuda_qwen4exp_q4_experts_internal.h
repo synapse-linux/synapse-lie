@@ -3,6 +3,7 @@
 #define LIE_CUDA_QWEN4EXP_Q4_EXPERTS_INTERNAL_H
 #include "lie/cuda_qwen4exp_q4_experts.h"
 #include "lie/cuda_experts.h"
+#include <stdbool.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -11,7 +12,7 @@ lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q4_experts_a
 lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(const lie_cuda_qwen4exp_q4_experts_args *,
     const lie_cuda_expert_plan *, uint32_t max_items, lie_error *);
 lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(const lie_cuda_qwen4exp_q4_experts_args *,
-    const lie_cuda_expert_plan *, uint32_t max_items, lie_error *);
+    const lie_cuda_expert_plan *, uint32_t max_items, bool two_outputs_per_warp, lie_error *);
 /* The caller has validated the route loans and enqueued their plan on this stream. */
 lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_q4_experts_args *,
     const lie_cuda_expert_plan *, uint32_t max_items, lie_error *);
