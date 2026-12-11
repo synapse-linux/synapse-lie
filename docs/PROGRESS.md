@@ -1,3 +1,62 @@
+## December 11 — Attribute the 6K and 8K Q2 MTP continuation gap
+
+The marker relink preserves the device image of the integrated
+`e16f2c7e5` bench. Four original Q2 AR/MTP profiles through 8K use
+physical PP2048/TG128, YaRN2 and 262,273 positions. The 2,048
+generated IDs match the retained unprofiled walk.
+
+At 6K the additional MTP cost is 28.79 ms in the owner interval and
+27.80 ms of GPU kernel/copy union. At 8K those values are 34.68 ms
+and 35.12 ms. HC adds 13.51 and 14.43 ms respectively, recurrent
+kernels 5.77 and 6.52 ms, and attention 0.52 and 2.38 ms.
+The generic input and recurrence replace Panel16 at these
+frontiers. MTP also bypasses the HC half-residual resume. At 4K the
+current selectors reduce the owner gap to 0.53 ms in the profiles.
+
+The R1 freezer failed local validation because it retained the
+prior HTTP runner's port scope. R2 passes all commands, the exact
+local review replay, all 57 artifact hashes and both empty scans.
+Scope `evidence/g01-halo-q2-mtp-prefill-integrated-frontier8k-20261211-r2/`.
+Plan `2173a3a5ebd2c3fe328b2032486015ace4bf5758be99b9f02e58d224534a5f4d`.
+Release `547c8dc44f67d588c769db77c4b127ca254b6f29b907f8eea9d8798d374cb543`.
+
+The `f27bd5946` build adds independent HC and Panel16 diagnostics for
+the full third and fourth chunks. Source composition, host scope
+checks and GPU-masked bench and server builds pass. The original Q2
+oracle compares control, HC only, Panel16 only and both after restore
+and compares both versus control on a live prefix. The corresponding
+device paths reach 46 HC resume launches and 36 each Panel16 input
+and recurrence launches in each late chunk. All six arms match full
+logits, 135 serialized sections and 32 output IDs with the same MTP
+counters at 8K. Both reviewers, 55 seals and retirement checks pass.
+Scope `evidence/g01-halo-q2-mtp-prefill-late-oracle-20261211-r1/`.
+
+The same-binary unprofiled ABBA enables both diagnostics and
+preserves the physical 8K C1 corpus walk, PP2048/TG128, YaRN2
+and 262,273 allocated positions. Median MTP PP improves
+1,293.96 → 1,319.83 tok/s at 6K and 1,300.00 → 1,325.45 tok/s
+at 8K. Both values are within 0.28% of their AR anchors.
+The two control frontiers and all TG guard ranges pass.
+All 3,072 generator IDs and MTP counters agree. The sealed and
+offline reviews, 49 artifact hashes and retirement scans pass.
+Scope `evidence/g01-halo-q2-mtp-prefill-late-walk8k-20261211-r1/`.
+
+Three paired HTTP checks pass on the same binary with both
+later-chunk selectors toggled. The prompts contain 8,811–9,129
+physical tokens. Each computes five cold prefill chunks and
+preserves the answer, structured tool arguments when present,
+finish reason, usage and MTP counters. All 36 sealed hashes,
+both reviewers and independent retirement pass.
+Scope `evidence/g01-halo-q2-mtp-prefill-late-quality-20261211-r1/`.
+Release `04c9921787707ed16b74aa19083241063cfeae6b97debfc57fbe3244284fadc7`.
+
+Source `8ad12acde` selects the two qualified continuations by default
+in the original Q2 C1 full-chunk release-allocation scope. Source
+composition and host shape tests pass and both opt-outs remain.
+The new GPU-masked build and subsequent device dispatch proof have
+their own scopes `evidence/g01-halo-q2-mtp-prefill-late-default-build-20261211-r1/`
+and `evidence/g01-halo-q2-mtp-prefill-late-default-oracle-20261211-r1/`.
+
 ## December 11 — Qualify the integrated Q2 MTP continuation at 4K
 
 The rebuilt `e16f2c7e5` clients pass the GPU-masked build identity.
