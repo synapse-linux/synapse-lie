@@ -75,10 +75,15 @@
       }
     };
 #elif defined(LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT)
+#if defined(LIE_QWEN_ATTENTION_GROUP_FULL_TILES)
+  const auto tile_step = [&]<bool full_tile>(std::uint32_t tile) {
+#else
   const auto tile_step = [&](std::uint32_t tile) {
+    constexpr bool full_tile = false;
+#endif
     const auto dense_key = [&](std::uint32_t key_lane) {
       const std::uint32_t key = tile + wave * kWave + key_lane;
-      return key < n_kv ? key : n_kv;
+      return full_tile || key < n_kv ? key : n_kv;
     };
 #else
   const auto tile_step = [&]() {
@@ -98,8 +103,13 @@
 #else
       const auto key = keys[wave * kWave + kk];
 #endif
+#if defined(LIE_QWEN_ATTENTION_GROUP_FULL_TILES)
+      const bool valid_key = full_tile || key < n_kv;
+#else
+      const bool valid_key = key < n_kv;
+#endif
       float dot[kGroup] = {};
-      if (key < n_kv) {
+      if (valid_key) {
         float packet[kLaneValues];
         LoadValues(k_head + std::size_t{key} * kKvStride, lane, packet);
         // The qualified gfx1151 scalar body reassociates this dot under
@@ -117,7 +127,7 @@
 #pragma unroll
       for (std::uint32_t h = 0; h < kGroup; ++h) {
         dot[h] = scalar::WaveSum(dot[h]);
-        if (lane == kk) score[h] = key < n_kv ? dot[h] * scale : -INFINITY;
+        if (lane == kk) score[h] = valid_key ? dot[h] * scale : -INFINITY;
       }
     }
 #if defined(LIE_QWEN_ATTENTION_GROUP_SIX)
@@ -229,9 +239,17 @@
 #if defined(LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT)
   // Visit the same ordered dense keys and tail sentinel without publishing
   // a shared index array before each tile.
+#if defined(LIE_QWEN_ATTENTION_GROUP_FULL_TILES)
+  const std::uint32_t full_end = n_kv / kTile * kTile;
+  for (std::uint32_t tile = 0; tile < full_end; tile += kTile)
+    tile_step.template operator()<true>(tile);
+  if (full_end < n_kv)
+    tile_step.template operator()<false>(full_end);
+#else
   for (std::uint32_t tile = 0; tile < n_kv; tile += kTile) {
     tile_step(tile);
   }
+#endif
 #else
   constexpr std::uint32_t split = 0;
   constexpr std::uint32_t splits = 1;

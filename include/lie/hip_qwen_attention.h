@@ -92,6 +92,11 @@ bool lie_hip_qwen_attention_head_triple_dense_finalized(const lie_qwen_attention
                const float* query, const void* keys, const void* values,
                const uint32_t* mask, uint32_t mask_words, float* output,
                const uint32_t* position, void* stream);
+/* Same dense contract, with a separate loop for complete causal tiles. */
+bool lie_hip_qwen_attention_head_triple_dense_full_tiles(const lie_qwen_attention_plan* plan,
+               const float* query, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* output,
+               const uint32_t* position, void* stream);
 
 /* Enqueues mask packing and sparse attention on the same stream. The
  * workspace is borrowed until both stages retire. */

@@ -258,7 +258,11 @@ string(FIND "${paired_executor}" "const bool short_allocation = f32_request.cont
 string(FIND "${paired_executor}" "const bool full_allocation = f32_request.context_capacity == 262273u;" dense_full)
 string(FIND "${paired_executor}" "mtp_f32_prefill && (short_allocation || full_allocation), dense_override" dense_default)
 string(FIND "${paired_executor}" "(short_allocation || (full_allocation && mtp_f32_prefill))" dense_full_guard)
+string(FIND "${paired_executor}" "const bool full_tiles = mtp_f32_prefill && short_allocation &&" full_tiles_guard)
+string(FIND "${paired_executor}" "lie_kernel_variant_enabled(true, full_tiles_override)" full_tiles_default)
 if(dense_short LESS 0 OR dense_full LESS 0 OR dense_default LESS 0 OR dense_full_guard LESS 0 OR
+   full_tiles_guard LESS 0 OR full_tiles_default LESS 0 OR
+   NOT paired_executor MATCHES "full_tiles \\? lie_hip_qwen_attention_head_triple_dense_full_tiles" OR
    NOT paired_executor MATCHES "dense_finalized && !mask && !f32_request.start_pos")
   message(FATAL_ERROR "Dense F32 MTP must stay scoped to the first qualified allocation chunk")
 endif()

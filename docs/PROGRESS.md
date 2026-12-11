@@ -1,3 +1,54 @@
+## December 11 — Attribute the retained short MTP gap on Halo
+
+The retained November executable and integrated `fb3c37da5` run original
+Q2 and Q4 C1 MTP in one window with exactly 2,048 physical IDs, chunk2048,
+TG128, native RoPE, capacity 4,096 and cache off. Each model contributes
+two orders. Q2 historical PP is 1,552.81 / 1,759.42 versus integrated
+1,587.27 / 1,589.46. Q4 is 1,855.57 / 1,855.32 versus 654.03 / 1,663.93.
+The Q4 integrated low sample remains in the evidence. Both Q4 integrated
+samples have flat system-wide direct and background reclaim counters.
+Each binary repeats its own output. Across binaries the fixed stream
+differs at 117 of 128 Q2 IDs and 16 of 128 Q4 IDs.
+
+Separate TG1 captures compare the device interval from physical prefill
+embedding to the next decode embedding. There are 48 routed layers in
+each interval. Q2 device span is 1,187.42 → 1,317.34 ms. Q4 is
+1,120.91 → 1,249.92 ms. The replaced attention leaf accounts for
+41.98 → 164.15 ms on Q2 and 41.51 → 161.57 ms on Q4 across 12 launches.
+The other attention family is nearly unchanged. This isolates most of
+the measured device gap while leaving the slow individual Q4 PP sample
+unexplained. The first-chunk F32 correctness guard stays in place.
+All 14 commands, 98 stage hashes, local replay and independent release
+pass. Plan `0a924e8d0b8b8be172e0ffa27f026bb218937915683dafa3b826f0bac1d6acff`.
+Evidence `evidence/g01-halo-mtp-historic-matched2k-20261211-r1/`.
+
+The full-tile diagnostic specializes the existing F32 kernel at complete
+256-key tiles and retains the partial tile path. At the first 2,048 rows,
+1,837,056 of 2,098,176 valid query/key pairs fall in complete tiles. Key
+addresses, product order, softmax reductions and weighted sums are
+preserved. The standalone gfx1151 fixture verifies 37,748,736 finite
+output words bit for bit across three deterministic patterns, including
+every causal tail. The kernel uses 94 VGPRs and 31 SGPRs versus 92 and 21
+in the control, with equal 11,456-byte LDS and no spills. The first
+fixture link omitted the C++ standard library. The corrected build,
+GPU-masked identity, synthetic GPU execution and two external retirement
+scans pass. Plan `cb88321795df95a43eee0227c3b09af9af51a9275f7bb6f7a3d9a66390681a45`.
+See `evidence/g01-halo-dense-full-tiles-oracle-20261211-r1/`.
+
+The same-binary original-model comparison passes in both orders. Paired
+PP changes are +0.04% and +0.24% on Q2, and +0.25% and +0.34% on Q4.
+The separate TG1 traces measure 163.87 → 160.47 ms and 162.39 → 159.28 ms
+for the 12 attention launches. All eight streams reproduce the integrated
+reference and preserve the MTP proposal and acceptance counts. TG changes
+stay between −0.14% and +0.19%. The 13 commands, all 93 stage hashes,
+local review replay and independent release pass. Plan
+`6fd18d9f9fb099e0693c7d7ec8600c7d79778dcdefb12f69503037f948216b39`.
+See `evidence/g01-halo-dense-full-tiles-model2k-20261211-r1/`.
+
+The automatic provider selects the measured loop only on the qualified
+first dense MTP block with 4,096 positions. The rest of the historical
+short prefill gap remains open.
+
 ## December 11 — Confirm the Halo Q4 C8 release comparison
 
 The original December 5 and integrated `fb3c37da5` binaries use the
