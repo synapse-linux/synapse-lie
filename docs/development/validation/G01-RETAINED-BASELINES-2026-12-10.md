@@ -856,6 +856,29 @@ Strong closure `df1f7cf466f220f28afeaf0e24b4cbfd6c441aa47f45c73e45fa2e95c851dbe6
 Release `90b7cbcb18cf59f084be5a94ce64459fc25f5984fcbbfdac43ffae2c5be2a78c`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-dpp-head-sharing-model2k-20261211-r1/`.
 
+#### Why short AR prefill trails MTP
+
+The paired short AR and MTP selector traces on `b0b27a96e` use the same
+2,048 physical IDs, chunk size, context allocation and cache policy.
+Before the first generated token, both modes reach the same 12 attention
+layers with different F32 leaves. AR selects `AttentionScalarHeadTriple`.
+The MTP-only prefill guard selects `AttentionScalarHeadTripleDenseDpp`.
+
+| Original model | AR attention sum, ms | MTP attention sum, ms |
+| --- | ---: | ---: |
+| Q2 | 214.707 | 142.622 |
+| Q4 | 211.614 | 143.430 |
+
+These are sums of the selected attention kernels in separate TG1 traces.
+The throughput comparison requires matched unprofiled runs. The measured
+dispatch difference originates in the prefill selector before speculation.
+The AR diagnostic in `d94a84592` uses the same dense four-head candidate
+within the short allocation. The numerical gate compares full frontier and
+continuation logit hashes on original Q2 and Q4, with both launch geometries
+observed. Then compare two unprofiled AR pairs with contemporaneous MTP on
+the same build. The full-allocation path needs its own qualification.
+Source traces are in `worktrees/g01-halo-serving/evidence/g01-halo-dense-dpp-default-dispatch-20261211-r1/`.
+
 ## Spark and Point
 
 Spark r7 at ~2400 PP refers to the native affine4/group32 64K sample
