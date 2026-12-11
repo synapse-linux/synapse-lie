@@ -107,6 +107,15 @@ __launch_bounds__(256) __global__ void AttentionScalarHeadTriple(
 }
 
 #if defined(LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151) && LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151
+__launch_bounds__(256) __global__ void AttentionScalarHeadTripleBitmapDpp(
+    const float* q, const __half* k_cache, const __half* v_cache,
+    const std::uint32_t* mask, std::uint32_t mask_words, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM
+}
+
 __launch_bounds__(256) __global__ void AttentionScalarHeadTripleDenseFinalized(
     const float* q, const __half* k_cache, const __half* v_cache, float* out,
     const std::uint32_t* start_pos) {

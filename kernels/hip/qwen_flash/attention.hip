@@ -164,10 +164,24 @@ extern "C" bool lie_hip_qwen_attention_head_triple(const lie_qwen_attention_plan
       plan->heads_per_block != 3 || plan->launch.x != 8 || plan->launch.y != 2048 ||
       plan->launch.z != 1 || plan->launch.threads != 256)
     return false;
-  hipLaunchKernelGGL(AttentionScalarHeadTriple, dim3(plan->launch.x, plan->launch.y),
-      dim3(plan->launch.threads), 0, static_cast<hipStream_t>(stream),
-      q, static_cast<const __half*>(keys), static_cast<const __half*>(values),
-      mask, mask_words, out, start_pos);
+  const dim3 grid(plan->launch.x, plan->launch.y);
+  const dim3 threads(plan->launch.threads);
+  const auto handle = static_cast<hipStream_t>(stream);
+  const auto* key_data = static_cast<const __half*>(keys);
+  const auto* value_data = static_cast<const __half*>(values);
+#if defined(LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151) && LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151
+  if (mask) {
+    static const bool bitmap_dpp =
+        lie_kernel_variant_enabled(false, std::getenv("LIE_DIAG_F32_BITMAP_DPP"));
+    if (bitmap_dpp) {
+      hipLaunchKernelGGL(AttentionScalarHeadTripleBitmapDpp, grid, threads, 0, handle,
+          q, key_data, value_data, mask, mask_words, out, start_pos);
+      return true;
+    }
+  }
+#endif
+  hipLaunchKernelGGL(AttentionScalarHeadTriple, grid, threads, 0, handle,
+      q, key_data, value_data, mask, mask_words, out, start_pos);
   return true;
 }
 
