@@ -891,6 +891,15 @@ compatibility observation on the integrated GDN build. It leaves the
 remaining SP16–SP18 qualification open.
 [Integrated replay](PROGRESS.md#december-11--retest-q4-c4-and-q2-c8-with-the-integrated-gdn-selector).
 
+The December 12 normal `c469cfd5f` build extends the original Q2 replay
+to C4 at 131,072 physical tokens and C2 at 262,015. Both reach the full
+requested decode width. All 768 IDs match two archived C1 walks on the
+same physical histories. Median per-user PP/TG is 1,966.69/11.95 and
+1,632.77/15.30, with sampled CUDA peaks of 67,679 MiB and 68,193 MiB.
+Each rate comes from one cold cohort. Both cases and independent release
+pass. The remaining SP16–SP18 qualification stays open.
+[Deep cohort replay](PROGRESS.md#december-12--qualify-two-deeper-original-q2-cohorts).
+
 The later `b0e99e683` aligned default retains exact C1 and C8 output
 on Q4 at physical 8K and Q2 at physical 32K. Both cohorts select eight
 decode rows. Median per-user PP/TG at C8 is 483.51/7.39 and

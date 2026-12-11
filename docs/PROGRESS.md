@@ -1,3 +1,23 @@
+## December 12 — Qualify two deeper original Q2 cohorts
+
+The normal Spark build `c469cfd5f` runs the original Q2 GGUF with native
+RoPE, chunk2048, TG128 and cache off. C4 at 131,072 physical tokens and
+C2 at 262,015 reach their requested decode widths. All 768 IDs agree
+across peers and with both sealed earlier C1 walks, which supply the exact
+physical prompt and output anchors. The cohort requests prefill the whole
+prompt cold. The C1 references use incremental walks.
+
+| Physical tokens per user | Users | PP / TG per user (tok/s) | Full-request output (tok/s) | Peak CUDA | Peak platform |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 131,072 | 4 | 1,966.69 / 11.95 | 1.84 | 67,679 MiB | 81.9 °C |
+| 262,015 | 2 | 1,632.77 / 15.30 | 0.78 | 68,193 MiB | 80.0 °C |
+
+Each row is one cohort sample. The frozen review, 22 collected file hashes,
+local replay and two empty retirement scans pass. The original lock is
+reacquired and released in the independent check. Registry
+`a1e799b95c8adb08d0e84effb186a1f96ba5e7e0dd5016cf2b9da4fdb9c23765`.
+Scope `evidence/g01-spark-sp18-q2-deep-cohorts-20261212-r1/`.
+
 ## December 11 — Check the restored Q4 C1 kernel build at C8
 
 Original Q4 at physical 8K C8, chunk2048 and TG128 AR compares the
