@@ -1,3 +1,22 @@
+## December 11 — Validate the Spark checkpoint capture candidate on the host
+
+The current C17 checkpoint owner restores the historical writable-page
+preparation and CUDA batch copy as independently selectable diagnostics.
+`LIE_DIAG_SPARK_CHECKPOINT_CAPTURE` accepts `serial`, `prefault`, `batch`
+and `combined`. The default remains serial while the comparison is open.
+The capture guard requires GB10, KV8, native RoPE axes, a bounded payload
+and no more than 2,048 prefill rows. Batch copy requires CUDA 13.3 or later.
+The byte layout stays unchanged. Restore submits serial copies and publishes
+the new history only after successful synchronization. A failed enqueue
+attempts to drain previously submitted copies before returning its error.
+
+All five focused CTests pass both normally and with ASan/UBSan and leak
+detection. The deferred-copy fixtures check full payload parity with the
+older-SDK serial fallback and the newer-SDK batched path, late extent
+rejection before submission, and partially accepted copy failure. These
+are host-only checks. See `evidence/g01-spark-checkpoint-transport-host-20261211-r3/`.
+The matched original-model capture comparison on `.158` is still open.
+
 ## December 11 — Separate Spark phase-rate recovery from whole-walk time
 
 Four original Q2 C1 AR walks compare retained native `7382bac21` and the
