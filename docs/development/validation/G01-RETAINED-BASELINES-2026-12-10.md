@@ -1380,6 +1380,52 @@ Release `5ea4db891d44792688e1837be4558eed48bd4c557e7dc1db4e15353a17751936`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-async-canonical32k-20261211-r1/`.
 Replay `python3 review.py remote "$(cat plan.sha256)"` from that scope.
 
+#### Q4 filesystem residency in the two integrated Halo builds
+
+The private observer relinks the same existing residency and dependency
+objects against `fb3c37da5` and `67bce4242`. Both sides retain the
+original client identity and the exact device image of their respective
+builds. All six CPU fixture cases pass normally and with ASan, UBSan and
+LeakSanitizer. The initial restricted LeakSanitizer run fails on ptrace.
+The branch comparison shows no changes in the owned row reader, stage
+or Qwen storage binding between the two revisions.
+
+ABBA visits the canonical 2K, 4K, 6K and 8K frontiers, using PP2048/TG128,
+C1 AR, full release allocation and zero continuation replay. The archived
+comparison had a 19.38%, 17.39% and 14.03% current-build PP loss at
+4K, 6K and 8K. Both diagnostic builds use the original Q4 GGUF and
+buffered I/O. Each `mincore` result describes the requested bytes
+immediately before a `pread`. No payload is touched by the probe.
+
+| Arm in order | Reads with all pages resident | Blocked PLE, s | Diagnostic PP, tok/s |
+| --- | ---: | ---: | ---: |
+| Earlier A0 | 50.50% | 3.181 | 913.07 |
+| Current B1 | 97.34% | 0.199 | 1,358.47 |
+| Current B2 | 98.77% | 0.071 | 1,385.01 |
+| Earlier A3 | 99.46% | 0.022 | 1,397.27 |
+
+Across 510,863 read observations, 63,906 of 63,907 calls lasting
+at least 1 ms saw at least one missing page. At 8K the reverse pair
+has zero observed blocked PLE time in both arms. PP there is
+1,347.60 earlier and 1,346.10 current. At 4K and 6K the reverse pair
+differs by 0.23% and 0.10% PP. Across all paired frontiers, the
+largest difference left after subtracting blocked wait and the observed
+stage tail is 15.89 ms per chunk. The probe adds work and the page
+state is observational. These measurements place the early-frontier
+variation at missing-page service. The old 4K–8K gap does not recur
+at comparable observed page residency. A matched unprofiled
+comparison and the deeper frontiers remain open. The observations
+give no split between SSD service, decompression and filesystem waits.
+[Linux residency snapshot semantics](https://man7.org/linux/man-pages/man2/mincore.2.html).
+
+Both masked preflights, four model commands, frozen review and identical
+offline replay pass. All 2,048 output IDs are exact, 46 hashes verify
+and both release scans find no owned process or KFD client. Plan
+`58d97ddb765b1be09bfc056640adf81098410fd00d0c880f8156aa42026c2c91`.
+Release `8831cd34affbca503d60f865605023b04926cff052bff4d06495750c6f4892d5`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-residency-abba-20261211-r1/`.
+Replay `python3 review.py remote "$(cat plan.sha256)"` in the scope.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
@@ -5218,6 +5264,30 @@ frontier per binary, with the older run seeing a higher temperature.
 Keep the observed 1.0–2.0% lower TG open for a repeated comparison.
 This result qualifies the current paced C1 walk. The unpaced request,
 long-context cohorts and fixed-2048 gain comparisons have separate scope.
+
+#### Spark Q4 direct decode device-code comparison
+
+Read-only inspection verifies both paced bench SHA256 identities and
+extracts SM121 code for ordinary Q4 gate/up and the two direct MXFP4
+down output variants. Their instruction counts are 432, 200 and 200
+in both binaries. All three code hashes change. Gate/up moves from
+43 to 40 allocated registers and the two down variants from 34 to
+36. The disassembly shows changed register assignments and
+instruction scheduling. The detectors see zero stack, shared and
+local bytes for these functions in both builds.
+
+The source diff retains directly decoded values and the ordered down
+accumulation. It factors the down leaf during the matrix experiment
+and adds aligned-word prefill specializations in the same CUDA file.
+The separate Q8 GDN selector preserves its former singleton result.
+Neither source inspection nor the disassembly quantifies the kernel
+time. A fair attribution uses identical prefill and generated histories
+with just the direct decode kernel restored or constrained to its
+earlier code, then observes the reached symbols, kernel time and
+phase throughput. Keep the aligned prefill gain independently.
+
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-paced-c1-decode-code-20261211-r1/`.
+Evidence `device-code.jsonl`, `device-code-full.jsonl` and `resource-usage.jsonl`.
 
 ### Spark original Q2 and Q4 long cohorts
 
