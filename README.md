@@ -150,6 +150,12 @@ All output IDs and prefill-logit hashes match at six physical frontiers.
 [Deep QSA preset data](docs/development/validation/g01-spark-deep-qsa-refine-walk256k-2026-12-11.json).
 [Combined Spark evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 [Spark cohort and long-walk data](docs/development/validation/g01-spark-qualification-2026-12-10.json).
+The current Spark Q2 and Q4 development build completes fixed PP2048, chunk2048
+and TG32 at C1, C2, C4 and C8. The C1 per-user PP/TG medians are
+2,399.03 / 28.90 on Q2 and 399.89 / 25.29 on Q4. At C8 whole-sample output
+rates including prompt processing are 24.70 tok/s on Q2 and 5.71 tok/s on Q4.
+All 60 output streams match the archived reference for their model.
+[Spark fixed-2K cohort data](docs/development/validation/g01-spark-fixed2048-cohorts-2026-12-11.json).
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP

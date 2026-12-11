@@ -369,6 +369,38 @@ def main():
     examples = bench_html.split('id="examples"', 1)[1].split("</section>", 1)[0]
     if "--suite corpus-walk " not in examples or "--ctx-max 8192" not in examples:
         raise SystemExit("Benchmark example disagrees with the alpha walk interface")
+    data = validation / "g01-spark-fixed2048-cohorts-2026-12-11.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Spark fixed-2K cohort data differs from source")
+    cohort = json.loads(data.read_bytes())
+    expected_scope = dict(inputs=2048, chunk=2048, output_per_user=32, context_capacity=4096,
+                          mode="AR", cache="off", samples_per_width=2)
+    if any(cohort.get(key) != value for key, value in expected_scope.items()):
+        raise SystemExit("Spark fixed-2K cohort measurement scope differs from source")
+    rows = []
+    for model in ("q2", "q4"):
+        for width in (1, 2, 4, 8):
+            run = cohort["metrics"][f"{model}-c{width}"]
+            if run["exact"] != 2 * width or run["exact_archived"] != run["exact"]:
+                raise SystemExit("Spark fixed-2K cohort output coverage differs from source")
+            keys = ("per_user_pp", "per_user_tg", "overall_output_tps", "ttft_median_ms")
+            rows.append([model.upper(), str(width), *(f"{run[key]:,.2f}" for key in keys),
+                         f'{run["exact"]}/{run["expected"]}'])
+    table = MatchedTable("g01-spark-fixed2048-cohort-table")
+    table.feed(bench_html)
+    section = report.split("#### Current Spark Q2/Q4 fixed-2K cohorts\n", 1)[1]
+    section = section.split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith(("| Q2 ", "| Q4 "))]
+    if (table.rows[1:] != rows or markdown_rows != rows
+            or any(data.name not in surface for surface in (readme, section, bench_html))):
+        raise SystemExit("Spark fixed-2K cohort table or evidence link differs from source")
+    for row in (rows[0], rows[4]):
+        if f"{row[2]} / {row[3]}" not in readme:
+            raise SystemExit("Spark fixed-2K cohort C1 summary differs from source")
+    for row in (rows[3], rows[7]):
+        if f"{row[4]} tok/s" not in readme:
+            raise SystemExit("Spark fixed-2K cohort C8 summary differs from source")
     print("Release and development data, README, Pages tables and links agree")
 
 

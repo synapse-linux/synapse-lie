@@ -1228,6 +1228,32 @@ Scope `worktrees/g01-halo-serving/evidence/g01-halo-mtp-width-warm-20261211-r1/`
 Plan `e314c1380522febbd56ce37504bd3b51bd625595cd57b8b26abc82c46b1e26c7`.
 Release `f4570a8a340244854c8ffbe4aa056de85ca01413c0e6f8013bdbf558288bc1e9`.
 
+#### Grouped routed work in the Halo Q4 verifier
+
+At `3c50df754` both arms run the same binary on the retained 8,192 physical
+input IDs, chunk2048, C1, forced MTP depth three, TG96 and cache disabled.
+Two timed requests per process follow one warmup in the four ABBA processes.
+Whole-prompt PP is 1,229.84 → 1,226.70 tok/s. Per-pair PP changes are −0.66%
+and +0.02%. Native TG is 29.326 → 32.624 tok/s, with +11.24% in each pair.
+All streams match the 96 original AR IDs. Each timed and traced request
+records 89 proposals and 50 acceptances. The opt-in is still experimental.
+
+The two separately profiled requests verify the hardware path. After the
+four prefill chunks, independent Q4_K gate/up launches fall from 6,540 to
+108 and grouped gate/up launches rise from 49 to 4,321. Together those
+families sum 547.87 → 456.16 ms. MXFP4 down falls from 6,569 to 2,297
+launches and 287.58 → 230.94 ms. The small GEMM family falls from 438.33
+to 329.95 ms, including the grouped router. These device sums include
+the reached decode work and are distinct from the native PP and TG timers.
+
+All eight scope phases exit 0. Local review reproduces the remote result
+over 53 verified artifact hashes and independent retirement verifies the
+release. The first collection call used a path where the collector expects
+the label. The corrected read-only collection succeeds without repeating
+GPU work. Scope `worktrees/g01-halo-serving/evidence/g01-halo-mtp-c1-q4-routed-model8k-20261211-r1/`.
+Plan `ec858fc45ac6bc62c8b9bb43be24b2ba6749ae243f043f681078b6e6514cb2c7`.
+Release `1a0d891f5d2f29a48d09c0445ff89edcb39dcd61e459786f9267f3e591a2a947`.
+
 ### Spark common Q8 paths and routed Q4 attribution
 
 The two original Antirez GGUFs on the development Spark have the same
@@ -1379,6 +1405,35 @@ Plan `a7e67e684cfab9a485877427f3464f87fb26914574765f7ff69b4f787a33058a`.
 Registry after external verification
 `c093231bde67f16bf8f7b96e4fbdc7feb6efc03e5622258daa723e0d8d02b5ee`.
 
+#### Current Spark Q2/Q4 fixed-2K cohorts
+
+The original Q2 and Q4 weights run on development build `3f483474d` through
+the shared-core bench with 2,048 physical IDs per user, chunk2048, TG32,
+4,096 positions, AR and cache disabled. Two samples per width have the same
+prompt input across models and users. PP and TG below are medians of
+per-user executor rates. Aggregate output rates include prompt processing.
+
+| Model | Users | PP per user | TG per user | Aggregate output/s | Median first token (ms) | Exact outputs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 1 | 2,399.03 | 28.90 | 16.23 | 859.29 | 2/2 |
+| Q2 | 2 | 2,464.40 | 17.22 | 17.49 | 1,390.00 | 4/4 |
+| Q2 | 4 | 2,557.28 | 13.49 | 21.85 | 2,242.32 | 8/8 |
+| Q2 | 8 | 2,551.06 | 9.58 | 24.70 | 4,025.17 | 16/16 |
+| Q4 | 1 | 399.89 | 25.29 | 5.00 | 5,135.31 | 2/2 |
+| Q4 | 2 | 404.53 | 15.53 | 5.17 | 7,778.23 | 4/4 |
+| Q4 | 4 | 406.64 | 12.26 | 5.54 | 12,858.90 | 8/8 |
+| Q4 | 8 | 404.37 | 8.64 | 5.71 | 23,219.48 | 16/16 |
+
+All 60 streams equal their archived model-specific AR output IDs. At C8
+both models record 254 batched rows over 37 dispatches and two singleton
+calls per sample. Peak tracked GPU allocation is 84,403 MiB. The keeper
+records at most 70 °C GPU temperature and the independent release checks
+find both the GPU and owned process groups empty. Local replay verifies 41
+text hashes, including 36 stage artifacts, and reproduces the eight cells.
+SP18 still needs long-context cohort and final campaign evidence.
+Plan `44ebacb04fc88258fbbef27a396fe1b5c99513ca6d4884ab327968b0d3e903af`.
+[Sample data and receipt identity](g01-spark-fixed2048-cohorts-2026-12-11.json).
+
 ### Point current-source cross-build
 
 The read-only Point probe returns SSH exit 255 with no route and a failed
@@ -1392,6 +1447,18 @@ No inference was executed. Current Point weight loading, real dispatch,
 memory, output and measured rates remain open.
 Scope `worktrees/g01-halo-serving/evidence/g01-point-gfx1150-cross-build-20261211-r3/`.
 See `architecture-review.json` for hashes.
+
+The subsequent SSH probe reaches Point on the historical kernel. All four
+baseline UD-Q4_K_XL shards retain their devices, inodes, byte counts and
+modification times. An offline replay recovers the 2,048 physical IDs, the
+128-token witnesses and the C1 median 479.881 PP / 10.440 TG. The historical
+Fedora 43 ROCm image loads the new `gfx1150` bench with a private, hash-checked
+library bundle and GPUs masked. The loader warns about libcurl symbol version
+information and `--build-info` exits 0. The original lease is available,
+while the active router's `llama-server` is a live KFD client. The router
+continues serving. Point inference and the comparable performance run wait
+for a coordinated free window.
+Scope `worktrees/g01-halo-serving/evidence/g01-point-readiness-20261211-r7/`.
 
 ## Spark and Point
 
