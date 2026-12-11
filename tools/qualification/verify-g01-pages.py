@@ -462,6 +462,32 @@ def main():
                    for field in ("wall_seconds", "pause_seconds"))):
         raise SystemExit("Paced Spark Q4 table, timing summary or evidence link differs from source")
 
+    comparison = paced["matched_decode_comparison"]
+    compared = comparison["rows"]
+    builds = comparison["builds"]
+    protocol = comparison["protocol"]
+    if ([row["frontier"] for row in compared] != frontiers or len(builds) != 3
+            or len({build["build"] for build in builds}) != 3 or builds[0]["build"] != paced["build"]
+            or comparison["samples_per_build_per_frontier"] != 1 or comparison["output_ids_identical"] != 512
+            or protocol["tokens_sha256"] != paced["input_sha256"] or not protocol["zero_replay"]
+            or (protocol["mode"], protocol["users"], protocol["chunk"], protocol["output"]) != ("AR", 1, 2048, 128)
+            or any(build["peak_platform_c"] >= protocol["thermal_limit_c"] for build in builds)):
+        raise SystemExit("Restored Spark Q4 paced scope differs from the original history")
+    rows = []
+    for row, original in zip(compared, samples, strict=True):
+        rates = list(zip(row["pp"], row["tg"], strict=True))
+        if len(rates) != len(builds) or rates[0] != (original["pp"], original["tg"]):
+            raise SystemExit("Restored Spark Q4 paced comparison loses its earlier sample")
+        rows.append([f'{row["frontier"]:,}', *(f'{pp:.2f} / {tg:.2f}' for pp, tg in rates)])
+    table = MatchedTable("g01-spark-q4-paced-decode-table")
+    table.feed(bench_html)
+    section = report.split("### Spark restored single-row decode through 256K\n", 1)[1].split("\n### ", 1)[0]
+    markdown_rows = [[cell.strip() for cell in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith("| ") and line[2].isdigit()]
+    if (table.rows[1:] != rows or markdown_rows != rows or f'{rows[-1][-1]} tok/s' not in readme
+            or builds[-1]["build"][:9] not in readme or data.name not in section):
+        raise SystemExit("Restored Spark Q4 paced comparison differs between the report, README and Pages")
+
     data = validation / "g01-spark-long-cohorts-2026-12-11.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
         raise SystemExit("Spark long cohort data differs between project and Pages")

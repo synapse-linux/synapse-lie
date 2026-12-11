@@ -17,6 +17,7 @@ feeds the development table in README and the Pages preview.
 | Halo first-chunk F32 DPP | All 37,748,736 finite oracle words match. All eight real-model fixed-2K Q2/Q4 MTP streams preserve their 128 token IDs and their speculation counts against the current F32 control. [Matched scope](#same-window-short-mtp-attribution-against-the-retained-binary). | Final task quality across the affected release matrix remains open. The faster November binary produces different IDs with the same model inputs. Both streams repeat within each build. The differences leave the task-quality direction unresolved. |
 | Spark original Q2 C1 AR | The 128K-range and deep-context comparisons each pass three paired tasks covering late correction, arithmetic and typed tool arguments. The pairs match all 119 and 103 IDs, respectively. The final checkpoint transport walk preserves 3,072 generated IDs and 24 prefill-logit hashes against the native reference up to 262,015 positions. The four SP16 prompts also match all 2,259 IDs at the expanded cap. [Task checks](#spark-matched-128k-device-attribution) · [Checkpoint walk](g01-spark-auto-checkpoint-walk256k-2026-12-11.json) · [SP16](#spark-sp12-and-retained-sp16-inputs). | The extended ring answer still truncates. The library ordering error and missing memo rewrite appear in both builds. Representative release task quality and the remaining SP16–SP18 cases stay open. |
 | Spark original Q4 grouped prefill and Point | The grouped Q4 path keeps original Q4_K and MXFP4 weights with the current F32 dot-product order and BF16 boundaries. The GPU fixture matches 72,547,200 synthetic BF16 words. Original-weight logits and output IDs also match. Both server arms pass three tasks with all 119 emitted IDs matching. Paired device traces confirm automatic selection in the local Spark release preset at 2,048 prefill rows. [Matched Spark Q4 tests](#grouped-q4-original-weight-comparison-at-2k). | Additional Spark Q4 workload checks and Point live qualification remain open. |
+| Spark restored Q4 C1 decode | The normal binaries pass three original-weight HTTP tasks per arm and match the earlier witness for all 119 output IDs, physical inputs, task scores and finish reasons. [Normal server replay](#spark-restored-q4-c1-decode-on-original-model-http). | Broader SP16 workloads, final C8 comparison and the independent Point gate remain separate. |
 
 ## Fixed-2048 recovery and release references
 
@@ -961,6 +962,43 @@ release `c17da5b58513b30606e4bdc8131783814efc2f092a31022f2c36ce809f2e2887`.
 The same-binary short MTP replay with DPP score reduction measures 1,590.69 → 1,606.74 tok/s PP on Q2 and 1,671.44 → 1,693.11 tok/s PP on Q4.
 The retained faster Q4 historical path still has a separate recovery gap.
 
+#### Halo F32 attention stage costs and key-load lookahead
+
+The December 11 synthetic gfx1151 fixture reproduces the four-head dense
+F32 2,048-row geometry with three input patterns. The timed copy matches
+37,748,736 finite output words. Across 3,456 sampled wave intervals, the
+score and wave reduction, softmax and rescale, and value accumulation take
+49.20%, 11.98%, and 38.83% of the recorded intervals. Across 3,072 complete
+tiles, the median stage times are 11.34, 2.00, and 9.02 µs. Tail tiles have a
+different split. These are sample-weighted issue intervals and are separate
+from both the HIP event timer and full model wall time.
+
+A second fixture issues the next packed K load during the current score
+calculation only for complete tiles. It preserves F32 operations and the
+partial-tile path. All 37,748,736 finite output words match bit for bit.
+Across four ABBA cycles, the control and candidate event medians are
+10.819 and 10.370 ms. The median paired latency change is −3.81%. All eight
+pairs improve, seven by 3.25–4.45% and the opening pair by 16.34%. LLVM
+reports 113 → 114 VGPRs and 37 → 38 SGPRs with 12,544 LDS bytes and no
+private segment in either leaf. The compiled object contains a changed
+load and wait schedule. The fixture establishes an operator-level result.
+If the gain scaled to the roughly 138 ms traced real-model attention sum,
+it would save around 5 ms, roughly 0.4% of the whole 2K prompt. The required
+follow-up is a same-binary original Q2 and Q4 ABBA with unchanged numerical
+precision, matched output IDs and separate dispatch traces.
+
+Both frozen reviews and local replays pass, with 19 and 18 sealed hashes
+and two empty external scans per release. Stage scope
+`worktrees/g01-halo-serving/evidence/g01-halo-dense-f32-stage-split-20261211-r1/`,
+plan `f3e261595b173f3a507f73e331a060597784666ea0a80f0c562473ae8917f95d`,
+release `3452f884e8c4a2c026ed655fe93b0d55f095b7e319b2ffcbd38ea19eae1a7a2f`.
+Lookahead scope
+`worktrees/g01-halo-serving/evidence/g01-halo-dense-f32-score-prefetch-20261211-r1/`,
+plan `f76812d887a63387485c555b9eaca7c2a97923627f1c8e3816d9b72f9e704006`,
+release `fcab0654dbb3aeab21e69fb28940eb8e904e6395094ef21e1836ef6a09e499b4`.
+The local `selected-isa.json` binds the two disassemblies to the frozen ELF.
+Replay `python3 review.py remote "$(cat plan.sha256)"` in either scope.
+
 #### Four-head dense F32 attention at fixed 2K
 
 The paired workgroup change shares half K/V loads across four query heads
@@ -1498,6 +1536,41 @@ Release `b9d0af49fa0760a39c5c36a9deb56180dc7cd7e648c2bae8c3a7ebecad559570`.
 Registry `7f6c98e837d08e560365e9dfba8fe0415a5451ea86eaa4cf0013362b287efbde`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-residency-normal32k-20261211-r1/`.
 Replay `python3 review.py remote "$(cat plan.sha256)"` in the scope.
+
+#### Halo Q4 read-side PLE attribution through 32K
+
+The December 11 Q4 ABBA at the same physical frontiers uses identical
+link-only read and dependency observers on the earlier and current
+bench executables. Each retains its original HIP image. All 8,192
+output IDs match. Signs below are current minus earlier. The PLE
+tail column captures the remaining measured stage after PLE readiness.
+
+| Pair | Physical frontier | Prefill delta (ms) | Blocked PLE delta (ms) | PLE tail delta (ms) | Remainder (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Earlier then current | 24,576 | +384.25 | +395.55 | −2.39 | −8.91 |
+| Earlier then current | 26,624 | +680.69 | +692.45 | −1.94 | −9.81 |
+| Current then earlier | 24,576 | −69.77 | −73.95 | +2.29 | +1.89 |
+| Current then earlier | 26,624 | −139.98 | −144.17 | +0.04 | +4.14 |
+
+Of 2,041,208 buffered reads, 235,844 last at least 1 ms. Of those,
+235,831 see at least one missing page immediately before the read.
+Across all 32 paired frontiers, the median absolute attribution
+remainder is 8.12 ms in the first pair and 4.27 ms in the second.
+The maximum remainders are 68.02 and 10.42 ms. The deep-chunk
+slowdown reverses with the measured PLE wait. These observations
+explain the varying critical path and the limitation of the passive
+boundary samples. The observers add work, so use the unprofiled
+ABBA for performance. The source of the missing-page service time
+below the reader remains unresolved by these observations.
+
+The frozen review, local replay, 46 sealed hashes and both empty
+retirement scans pass. Peak CPU temperature is 91.375 °C. Plan
+`11fbc843dae32cd9eb3eedbff0972c8bd91ee26e8b756d32e209d17d627c744d`.
+Strong closure `e2e2c6966ebcdbb2ae55c466035aaf39fe80ef7cc4ee29e89c76f021a56fd19f`.
+Release `c035f178875bda22c33828cd9af655863a6c97c2769fad6ce6a3c96c5f961252`.
+Registry `b0e9a5f664e4eca5e65e05f32d7edc1d7314eb293c3f5ff307b51906b4e93ec6`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-residency-observed32k-20261211-r1/`.
+Run `python3 attribution.py` in that scope after the local replay.
 
 ### Halo decode on the pinned Halogen prompt suite
 
@@ -2049,6 +2122,39 @@ another kernel change.
 [Halo adaptive timings](#halo-q2-adaptive-grouped-gateup) ·
 [Spark aligned gate/up](#spark-original-q4_k-aligned-gateup-transport) ·
 [Spark down transport rejection](#spark-original-q4-mxfp4-down-transport-rejection).
+
+The catalog is useful as a source of discriminating experiments. Three
+checks apply directly to the remaining G01 evidence:
+
+- **Q2 MTP.** Evaluate each verification width on matched output IDs
+  using total cycle time and committed tokens. The real Q2 target replay
+  already shows how full acceptance can make the three-row path faster
+  while the actual three-row policy loses throughput. Audit predictor
+  inputs at the first proposal after cold start, exact restore and
+  rejection before altering the depth policy. Use the same GGUF's
+  effective RMS scale and an independent FP32 activation check to
+  separate a state or input mismatch from intrinsic acceptance.
+  [Local replay](#halo-q2-target-only-verifier-replay) ·
+  [Predictor input check](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/mtp-input-contract-oracle-check.md).
+- **Halo Q4 long prefill.** The catalog's staged-reader notes reinforce
+  measuring the file-page state where it matters. At 24K and 26K the
+  matched LIE differences follow the blocked PLE wait in both orders.
+  Use the known upcoming row ranges to price any bounded staging test.
+  Record the warmup time, peak shared memory pressure, and read wait
+  separately from prompt throughput. A full table warmup or the donor's
+  fixed I/O thread counts need independent capacity and timing evidence.
+  [Local read-side measurement](#halo-q4-read-side-ple-attribution-through-32k) ·
+  [Catalog residency note](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/offload-memory/mincore-residency-adaptive-stager-threads.md) ·
+  [Catalog PLE warmup note](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/offload-memory/background-page-cache-prewarm-mmapped-tables.md).
+- **Halo 2K attention.** Check compiled loads, waits, and register
+  pressure before attributing an overlap benefit. The local four-head
+  F32 fixture now measures a 3.81% median paired latency reduction with
+  exact output words when it looks ahead by one packed key. Carry this
+  result only to a short original-weight A/B at the same precision and
+  with exact generation checks. The H200 FP8 results cover a different
+  device, attention geometry and execution phase.
+  [Local F32 screen](#halo-f32-attention-stage-costs-and-key-load-lookahead) ·
+  [Catalog rejected variants](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/attention-kernels/verify-attention-negative-results.md).
 
 | Technique | Application and next discriminator |
 | --- | --- |
@@ -5409,10 +5515,9 @@ direct decode launches on both paths. The disputed gate/up sum
 decreases 216.32 → 201.61 ms. Down decreases 88.11 → 87.23 ms.
 The decode device span decreases 1,305.41 → 1,280.21 ms. These
 sums exclude the unprofiled throughput samples. The restored direct
-code recovers a decode cost on this fixed-2K path. The earlier paced
-long-context loss still needs repetition with the normal build.
-Select the restored code only after source integration demonstrates
-the intended compiled path and holds the prefill and cohort gates.
+code recovers a decode cost on this fixed-2K path. The normal build
+and its longer replay are recorded below. Cohort acceptance has its
+own scope.
 
 All commands and local replay pass. Peaks are 64.0 °C GPU and
 71.3 °C platform. Two retirement scans find empty owned groups and GPU
@@ -5438,8 +5543,8 @@ GPUs masked on Spark. Relocations verify the C17 route and launcher.
 The compiled single-row gate/up and F32 down kernels reproduce the
 earlier SM121 instruction words exactly. The aligned grouped gate/up
 and two-output grouped down instruction words match the newer control.
-These are static comparisons of four named functions. The original
-request and the device fixture still need to execute the new build.
+These are static comparisons of four named functions. The device
+fixture and original-weight execution are recorded separately below.
 
 Bench SHA256 `79fa1bdc498fb1be487ca0d989545b9f9792a9554e5f2b76cd8a0c2daaf94fa0`.
 Plan `14adb62deadcf69b1619e64c1fa6568bc5acbb3b3e1c1e3181167b5664f5691c`.
@@ -5479,6 +5584,54 @@ are 63.0 °C and 71.4 °C. Plan
 Released registry `1d124c5d6ae828ef3bde6bb37489068a4ea17b737670209e4a6d48062de00572`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-c1-source-model2k-20261211-r1/`.
 Replay `python3 offline-review.py` in the scope.
+
+### Spark restored single-row decode through 256K
+
+`c469cfd5f` repeats the four original-Q4 C1 AR frontiers of `0032f15e95`
+and `b0e99e683` with the same physical inputs, chunk2048, TG128 and
+three 120-second pauses. All 512 output IDs match the two references.
+The first request starts cold, and the other three restore without
+prefix replay. PP/TG use incremental phase timers. There is one
+sample per frontier per build.
+
+| Physical prompt | Earlier PP / TG | Aligned PP / TG | Restored decode PP / TG |
+| ---: | ---: | ---: | ---: |
+| 65,536 | 443.23 / 24.23 | 478.69 / 23.99 | 478.56 / 24.30 |
+| 131,072 | 429.04 / 24.37 | 460.67 / 23.99 | 461.04 / 24.28 |
+| 196,608 | 413.04 / 23.99 | 440.64 / 23.51 | 440.65 / 23.84 |
+| 262,015 | 373.36 / 23.77 | 393.76 / 23.30 | 393.71 / 23.53 |
+
+Against `b0e99e683`, PP varies by no more than 0.081% and TG increases
+1.00–1.41%. The final TG is still 0.98% below `0032f15e95`. A single
+observation per build at each frontier leaves the residual within an
+unknown long-run spread. The complete invocation is 1,047.47 s,
+including 360.00 s of pauses. Peak platform and GPU temperatures are
+79.8 °C and 71 °C. Peak CUDA allocation is 82,946 MiB. The runner,
+offline replay, 13 hashes and both empty release scans pass.
+[Matched rates and identities](g01-spark-q4-paced-2026-12-11.json).
+
+Plan `1454d834b6b129e23327076d649793200d00a46fb223dd141c9f800ad4c742b4`.
+Registry `168fa984e11284e778b338cff1a1d0f741f3faac7dd112ea635e1ada17c66780`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-c1-source-paced256k-20261211-r1/`.
+Run `python3 replay.py` then `python3 compare-paced.py` from that scope.
+
+#### Spark restored Q4 C1 decode on original-model HTTP
+
+Normal servers `b0e99e683` and `c469cfd5f` each receive three fixed
+cold original-Q4 prompts over private loopback. The server uses C1,
+AR, native RoPE, chunk2048 and cold-exclusive admission, with serving
+cache disabled. The tasks check a late correction, an ordered total
+and a typed tool result. All three pass on each arm. The emitted 119
+IDs per arm, physical inputs, task scores and finishes match the
+earlier sealed task witness. Local replay regrades the raw responses
+and checks retired-request records. All 21 text hashes, the raw
+request archive and both independent retirement scans pass. This is
+task evidence for the three requests covered here.
+
+Plan `407ae5b80aa0cd0a8fbe89679df09b2f2e9ec21de7431f9698889cf2c944f66f`.
+Registry `e8be65f2def5580d1e226b22fc74043517824f661dd8fa2594596dca96b5fc91`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-c1-source-task-quality-20261211-r1/`.
+Run `python3 offline-review.py` from the scope.
 
 ### Spark original Q2 and Q4 long cohorts
 

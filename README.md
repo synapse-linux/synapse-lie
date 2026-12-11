@@ -181,6 +181,12 @@ A paced shared-core run reaches 262,015 tokens with zero prefix replay and
 1090.27 s including 360.01 s of pauses. The 64K and 128K output
 streams match their retained Q4 references.
 [Paced Spark Q4 data](docs/development/validation/g01-spark-q4-paced-2026-12-11.json).
+The normal Spark Q4 build `c469cfd5f` repeats the four paced frontiers.
+At 262,015 tokens, incremental PP/TG are **393.71 / 23.53 tok/s**.
+Against the aligned build, TG improves 1.00–1.41% across the four
+frontiers while PP stays within 0.081%. All 512 output IDs match the
+two earlier builds. Each build contributes one sample per frontier.
+[Matched paced comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-restored-single-row-decode-through-256k).
 Long-context Spark cohorts reach C8 on both original checkpoints.
 The historical Q4 C4 and C8 failures led to a correction in the GDN
 decode projection. The corrected development replays match all 3,584
