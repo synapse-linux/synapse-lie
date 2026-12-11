@@ -33,6 +33,18 @@ input and binaries, permits a start at or below 44.5 °C after at least
 R3 `evidence/g01-spark-q4-c8-matched-20261211-r3/`, plan
 `fd64f2c41bc807c7031bc9d7521b6162a2b2524669e2391b422fb380bbcc029c`.
 
+R3 completes all four arms, reaches eight decode rows and preserves
+all 4,096 output IDs. Per-user median PP is 455.84 → 486.14 tok/s
+with paired changes +7.36% and +5.93%. Per-user median TG is 8.053 →
+7.954 tok/s, with paired changes −1.55% and −0.91%. The end-to-end
+aggregate including prefill is 6.384 → 6.757 tok/s. The two control TG
+observations differ by 0.95%. Candidate arms start at 44.5 °C and controls
+at 42.8 and 43.8 °C. Both binaries include the earlier GDN parity path
+under different implementation scopes. The small decode difference
+remains unattributed and the fixed2048 results answer a separate case.
+Independent replay verifies all 37 files and two empty retirement scans.
+Release registry `86a84fc86a317890a57d054af5ac355a0a1955eee44ae549d62ebaf5d75b628e`.
+
 ## December 11 — Verify C8 on the current Spark aligned default
 
 The same `b0e99e683` public-core bench that qualified fixed-2048

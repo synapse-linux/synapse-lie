@@ -890,8 +890,11 @@ The later `b0e99e683` aligned default retains exact C1 and C8 output
 on Q4 at physical 8K and Q2 at physical 32K. Both cohorts select eight
 decode rows. Median per-user PP/TG at C8 is 483.51/7.39 and
 2,249.14/8.39 with 2,304 matching output IDs and 36 independently checked
-files. The Q4 C8 rate difference against the earlier 8.10 receipt needs
-a matched repeated comparison. [Current default evidence](PROGRESS.md#december-11--verify-c8-on-the-current-spark-aligned-default).
+files. A matched Q4 8K C8 ABBA repeat measures 455.84 → 486.14 PP
+and 8.053 → 7.954 TG per user. Whole-request aggregate tok/s including
+prefill rises 6.384 → 6.757, and all 4,096 output IDs match. The small
+TG drop is still unattributed. [Current default evidence](PROGRESS.md#december-11--verify-c8-on-the-current-spark-aligned-default) ·
+[Matched repeat and scope](PROGRESS.md#december-11--preserve-the-incomplete-spark-q4-c8-comparison).
 
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
