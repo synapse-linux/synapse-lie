@@ -1,3 +1,41 @@
+## December 11 — Qualify automatic grouped original-Q4 prefill on Spark
+
+The `dgx-spark-cuda-release` preset selects grouped prefill for original
+Q4_K/MXFP4 at 2,048 rows. `LIE_DIAG_SPARK_Q4_GROUPED_PREFILL=0` keeps the
+direct comparison. Host and sanitizer contracts verify the override and
+the route loans, and a separate host compile exercises the enabled default.
+The masked bench and server build at `8d5c7f53b` verifies the release setting.
+An initial SSH timeout stops before stage. The repeat live probe verifies
+the same release and the fresh build closes normally.
+
+The separate paired original-Q4 CUDA traces use one binary, the archived
+2,048 physical IDs, chunk2048, C1 AR, TG32 and zero reused tokens.
+Both preserve all archived output IDs and prefill and decode logit hashes.
+The default trace executes 48 grouped gate/up and 48 grouped down kernels.
+Both traces execute 3,072 direct routed decode kernels. A 2,047-row Q4
+control uses direct prefill, and original Q2 retains its own grouped
+prefill and archived output IDs.
+
+| Device prefill | Direct, ms | Automatic, ms |
+| --- | ---: | ---: |
+| Routed Q4_K gate/up | 9,882.83 | 2,841.25 |
+| Routed MXFP4 down | 4,194.82 | 3,178.14 |
+| Grouped route planning | 0.00 | 0.84 |
+| All kernels | 14,813.10 | 6,733.52 |
+| First prefill embedding to first decode embedding | 14,850.37 | 6,767.25 |
+
+MXFP4 down now accounts for 47.20% of device prefill kernel time.
+The measured kernel intervals are disjoint. The figures come from the
+profiled device interval. The unprofiled ABBA throughput remains the
+separate rate comparison below. No memory-bandwidth counter was collected.
+
+All four commands and the 28 sealed stage hashes pass. The independent
+release and local replay of both SQLite traces pass. Plan
+`be0de71077344af6ab03a8fcb78b6a7d7a38366a65b79f6fcc3107aa4d97c95a`.
+Release registry
+`cc1456a0f57d045c0122a17db289e18c462c3bfcd563a560291a98fd862b9002`.
+Replay `python3 evidence/g01-spark-q4-grouped-default-device-20261211-r1/offline-attribution.py`.
+
 ## December 11 — Measure the grouped original-Q4 route through the core
 
 C17 reuses the admitted route-plan loans for both routed expert kernels

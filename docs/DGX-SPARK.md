@@ -70,13 +70,17 @@ See `evidence/g01-spark-original-q4-guard-host-20261211-r1/` and
 
 The grouped gate/up and down comparison matches 72,547,200 synthetic
 BF16 words on GB10 and suppresses writes after invalid routes and upstream
-faults. The admitted C17 route selects both grouped kernels with
-`LIE_DIAG_SPARK_Q4_GROUPED_PREFILL=1` at 2,048 prefill rows. At physical
+faults. The Spark release preset selects both grouped kernels at 2,048
+prefill rows. The direct override and the 2,047-row control use the
+ordinary direct route. At physical
 PP2048/chunk2048/TG32, same-binary ABBA on original Q4 reaches
 316.82/26.230 PP/TG tok/s from 141.77/25.867. Both arms match the retained
 logit hashes and generated IDs with equal resident weight bytes. This
 diagnostic runs original Q4 independently of the Q2 SP assessment.
 [Matched original-weight comparison](PROGRESS.md#december-11--measure-the-grouped-original-q4-route-through-the-core).
+The paired device traces confirm both selected CUDA kernels and identify
+MXFP4 down as 47.20% of remaining device prefill kernel time.
+[Default dispatch](PROGRESS.md#december-11--qualify-automatic-grouped-original-q4-prefill-on-spark).
 
 ## Performance gap analysis and roadmap — 2026-10-12
 
