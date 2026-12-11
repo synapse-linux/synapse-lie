@@ -1,3 +1,21 @@
+## December 11 — Verify C8 on the current Spark aligned default
+
+The same `b0e99e683` public-core bench that qualified fixed-2048
+aligned prefill runs Q4 at physical 8K and Q2 at physical 32K. All
+2,304 output IDs match the respective same-build C1 and the retained
+histories. Both C8 arms reach eight decode rows. Median per-user
+PP/TG is 483.51/7.39 on Q4 and 2,249.14/8.39 on Q2, versus same-build
+C1 at 486.87/23.09 and 2,237.43/27.72. Cold TTFT spans 106.57–137.07 s
+and 110.21–117.60 s at C8. The earlier Q4 C8 TG is 8.10 in a separate
+window. This comparison verifies output parity and leaves the Q4
+C8 rate discrepancy to a matched repeated comparison.
+
+All four commands, 31 sealed artifacts, 36 collected hashes and
+both external retirement scans pass. The independent replay agrees.
+Plan `b602a705e59778eed99f732b50e2a9aabb2caad3cfee7fbd58a5dd535d1635b3`.
+Registry `b8b7eb9b5e9dadbe0961b7bac87bd35548e273563dbaf83a0432132bdeb356b6`.
+Scope `evidence/g01-spark-current-aligned-cohort-20261211-r1/`.
+
 ## December 11 — Exact Q4 down transport screen fails the speed guard
 
 The experimental `f1bfb9cc2` leaf uses a coalesced warp read of the

@@ -875,9 +875,23 @@ earlier diagnostic bridge also verifies Q4 C8 at 8K and Q2 C4 at
 fixed2048 guard passes both Q2 cohorts and Q4 C8. The first Q4 C1
 comparison has a slow initial candidate. A reversed-order run with
 resident weights gives 459.787 → 460.081 PP and 25.980 → 25.961 TG,
-within the frozen limits. Integrated long C2 and the remaining
-SP16–SP18 qualification are pending.
+within the frozen limits. The same integrated `e059f4d7e` C2 receipt
+compares the original Q4 at physical 32K and original Q2 at physical
+128K against same-build C1. Every one of the 768 emitted IDs matches
+its corresponding C1 history. Per-user median PP/TG at C2 is
+449.93/14.98 for Q4 and 1,960.82/15.63 for Q2. Both cohorts reach two
+rows, and the independent review verifies 37 files. The corresponding
+C1 rates are 451.81/24.80 and 2,042.31/26.72. This is a fixed-depth
+compatibility observation on the integrated GDN build. It leaves the
+remaining SP16–SP18 qualification open.
 [Integrated replay](PROGRESS.md#december-11--retest-q4-c4-and-q2-c8-with-the-integrated-gdn-selector).
+
+The later `b0e99e683` aligned default retains exact C1 and C8 output
+on Q4 at physical 8K and Q2 at physical 32K. Both cohorts select eight
+decode rows. Median per-user PP/TG at C8 is 483.51/7.39 and
+2,249.14/8.39 with 2,304 matching output IDs and 36 independently checked
+files. The Q4 C8 rate difference against the earlier 8.10 receipt needs
+a matched repeated comparison. [Current default evidence](PROGRESS.md#december-11--verify-c8-on-the-current-spark-aligned-default).
 
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
