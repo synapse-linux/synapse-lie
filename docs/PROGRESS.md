@@ -1,3 +1,41 @@
+## December 11 — Measure the grouped original-Q4 route through the core
+
+C17 reuses the admitted route-plan loans for both routed expert kernels
+in the existing MoE path. The diagnostic selects only original Q4 at
+2,048 prefill rows. Router, separate Q8 expert, decode mode, and model
+bytes retain their measured paths. Four host contract tests pass normally
+and with ASan/UBSan. The CUDA-masked bench and server build at `953b874a2`
+links the grouped leaf from the MoE owner.
+
+The same binary runs original Q4 C1 AR at physical PP2048, chunk2048,
+TG32, native RoPE, capacity 4,096 and zero reused tokens. One warmup
+precedes each ABBA sample. Median PP/TG changes from 141.77/25.867 to
+316.82/26.230 tok/s. The two PP gains are +126.13% and +120.89%.
+The owner submits both grouped operators in prefill. Host counters report
+96 grouped prefill enqueues including warmups, equivalent direct
+decode enqueues and graph captures, and identical resident weight
+bytes. Both arms match the archived prefill and decode logit hashes and
+all 128 generated IDs. The diagnostic remains opt-in.
+
+All four commands, 25 artifact hashes, offline review and independent
+release pass. Plan
+`71cdfc9655360f105624fb0cf655ecbf2d7e0a710a005c2b4a63e640f538e3e3`.
+Release registry
+`6986245004d43cb5635b1fd3f6985683a90da43d07d5fefea77ef9ec1b4d1b0c`.
+See `evidence/g01-spark-q4-grouped-model2k-20261211-r1/`.
+
+The same-source loopback server comparison verifies three original-Q4
+tasks at 3,393–3,733 physical prompt tokens. Each pair computes the full
+prompt with chunk2048 and no cache reuse. Both arms pass late correction,
+an ordered ledger sum and typed tool arguments. All 119 emitted IDs
+and finish reasons match. The tool case checks the returned call.
+All 21 artifact hashes, the raw archive, offline regrading and two
+independent release scans pass. Plan
+`a2117de24f98dc6b7fe1ac4f7a182b1057c6f763106687a7c86cd64dfb3af273`.
+Release registry
+`a3b57e87b195dfa5f17d09ac96b5330a32fd9e1539e25e6e6693479975d098e8`.
+Replay `python3 evidence/g01-spark-q4-grouped-task-quality-20261211-r1/offline-review.py`.
+
 ## December 11 — Check grouped original-Q4 prefill at the existing precision
 
 The original Q4 C1 trace attributes 67.21% of device prefill time to
