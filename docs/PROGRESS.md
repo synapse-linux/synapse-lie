@@ -1,3 +1,27 @@
+## December 11 — G01 matched AR/MTP and Halogen analysis
+
+The rebuilt Halo short default reaches the same four-head F32 attention
+path for AR and MTP. The original-Q2/Q4 oracle and unprofiled pairs confirm
+exact AR logits for this change and 6.15–6.70% higher PP at fixed physical
+2K. The first 2K with a long allocation still exposes a 51–52 ms AR
+attention disadvantage. The masked build of the guarded long diagnostic
+passes. Device and original-model acceptance for that diagnostic remain
+open.
+
+On the ten pinned Halogen prompts, the original LIE Q2 and Q4 decode gains
+are 1.211× and 1.171× with matching text, lengths and finishes. A separate
+lookup comparison on six prompts per model finds under 1% in three
+mixed cases. The older Halogen 8K archive verifies 1.654× with lookup off
+and exact IDs. REA and LLVM inspection connect the retained evidence to
+the 0.21.0 ELF and inventory the newest 0.22.4 Flash Next binary.
+[Sources, numerical scope and next probes](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#what-halogens-faster-path-changes).
+
+On Spark, the two Antirez variants match in metadata and sampled bytes
+for 1,109 shared tensors beyond the routed experts. The guarded shared
+Q8 prefill control builds masked and releases independently. The bulk
+of the profiled original-Q4 prefill still runs in Q4_K and MXFP4 routed
+experts. [Attribution and limits](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-common-q8-paths-and-routed-q4-attribution).
+
 ## December 10 — G01 recovery and cold-prefill server checks
 
 The same committed Halo build improves the original Q2/Q4 C1 MTP first

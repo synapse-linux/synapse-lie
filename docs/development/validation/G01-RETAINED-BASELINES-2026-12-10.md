@@ -905,6 +905,179 @@ Plan `2514764106b4f96153df3439bca9dc277b546e537ee0528405169d29d4c0428f`.
 Release `81fb8bd3731585798aefb5411a363c0d71952ef6a477697792a1ccf1d678c703`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-dpp-head-sharing-ar-model2k-20261211-r1/`.
 
+### Rebuilt short default and long-allocation AR control
+
+`195fc3b1d` selects the shared short leaf for both AR and MTP. The first
+masked build ended with exit 143. The retry built both clients and passed
+the masked build-identity checks. The rebuilt bench launches 12 four-head
+attention kernels on each short default arm, and 12 three-head kernels
+in the short AR opt-out. The device prefill interval is 1,260.18 ms AR
+and 1,281.37 ms MTP on Q2, and 1,222.59 and 1,222.51 ms on Q4.
+Separate TG1 captures, 93 hashes, independent review and both retirement
+scans pass. Timed AR/MTP throughput above comes from the earlier
+unprofiled same-binary comparison.
+
+The physical first 2,048 tokens with 262,273 allocated positions and
+YaRN2 still dispatch different leaves. Attention across 12 calls takes
+214.56 ms AR versus 162.27 ms MTP on Q2 and 213.51 versus 162.38 ms
+on Q4. These first-block results leave later frontiers unqualified.
+`ab45d3baf` adds an opt-in AR control for this exact long allocation
+and first block. The two launcher contracts and source-composition check
+pass on host. The masked build and both client identities pass. Actual
+device selection, full frontier and restored logits, and unprofiled timing
+remain open for the new control.
+
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-dpp-shared-short-default-dispatch-20261211-r1/`.
+Plan `c659ab732d4d561ef444ea524ca1c3e3367b143f82080903428e0a1cb27364c8`.
+Release `db7dd33939163bd2600d8f78c1eb41a25d87f896ed43238c6fea945b8d2b6add`.
+
+### Halo decode on the pinned Halogen prompt suite
+
+The normal LIE server at `195fc3b1d` runs the ten original prompts from the
+[pinned Halogen suite](https://github.com/peonist-ai/halogen-flash-server/blob/3accdc2f8e4d51df32df33c88fec21e7a3643e82/tools/eval-prompts.json).
+Each model and mode serves two opposing prompt orders at C1, greedy
+thinking off, cache off, 4,096 positions and a 256-token limit. The rates
+are the means of per-prompt median synchronous executor TG in tokens/s.
+
+| Model | AR | MTP | MTP / AR | Exact text, token count and finish |
+| --- | ---: | ---: | ---: | ---: |
+| Antirez Q2 | 31.49 | 38.11 | 1.211× | 10/10 |
+| Antirez Q4 | 29.64 | 34.69 | 1.171× | 10/10 |
+
+Across those requests Q2 emits 1.883 tokens per measured MTP decode
+call at 49.71 ms per call, versus 31.75 ms in AR. Q4 emits 1.971 at
+57.39 ms per call, versus 33.74 ms in AR. Draft acceptance is 77.17%
+and 80.11% respectively. The standard MTP verifier cycle therefore
+spends more per call even as it reduces calls. The engine timing covers
+the whole measured call and does not attribute that cost to a particular
+kernel. The two longer repetition controls reach 49.59–50.50 TG on Q2
+and 40.94–44.64 on Q4 with matched text within each model. Their text
+reconstructs the published workload shapes and is treated separately from
+the ten pinned prompts.
+
+[Halogen 0.20.7](https://peonist.ai/halogen/docs/performance/#0207-both-checkpoints)
+publishes 41.07 → 74.57 TG (1.816×) for v2 and 41.63 → 74.81
+(1.797×) for ht43 in its same-release single-request comparison.
+Halogen uses its own checkpoints and combines its draft head with prompt
+lookup. LIE runs its standard draft policy with lookup disabled and
+original GGUFs here. Local access to both Halogen main/draft asset pairs
+returned I/O errors, so the comparison uses Halogen's published rates.
+Use a separate same-binary lookup arm to measure its contribution in LIE
+before assigning the remaining difference to verification or kernels.
+
+All commands, review replay, 54 stage hashes and two external retirement
+scans pass. Plan
+`91468ee58435f638490be7e1f936b3edbcb8d7270ad048e752b483049fe07558`.
+Release `4d79dae55a9dbe02a8d0869b0812e1f9f43afbe6540a52f3c2ef8a3844e19102`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-halogen-prompts-20261211-r1/`.
+
+### What Halogen's faster path changes
+
+The LIE lookup follow-up runs the same original Q2 and Q4 weights and the
+same binary in both settings. The code, proof and prose samples gain
+0.20–0.87% across the two models. The reconstructed word-repeat sample
+gains 3.13–3.21%. The exact 19-token red sample gains 11.23–12.35%.
+All 12 model/case cells preserve text, token count and finish reason.
+This tests the observed benefit on these cases. It leaves lookup
+selection and potential benefit on longer copy-heavy work open.
+Plan `d909f4af780611736917f2398fdfee6fa67981e808109a6cce5b478ec0fe8275`,
+54 hashes, offline review replay and two independent release scans.
+Release `bf614217855b5e4f5c3f08a16c73a7be44a7f8ad85f9785ec77448715d15bfdc`.
+
+The retained Halogen 0.21.0 ABBA keeps its v2 checkpoint, an exact
+8,192-token input and cache off. With `HALOGEN_PLD=0`, AR 38.88 rises
+to MTP 64.31 tok/s (1.654×) with the same 131 output IDs including
+three untimed seed tokens. Both MTP arms record 55 speculative rounds,
+one serial counter, and 74 accepted out of 100 neural proposals, with
+zero copy and grammar proposals. This uses a different prompt and model
+from the ten-prompt LIE test. It establishes a 65.39% MTP uplift in this
+case with lookup disabled. The archive is
+`worktrees/q4-deepseek41-integration/evidence/halo-halogen-flash-private-prefill-mtp-20261202-r7/`.
+[Published confidence gates and verify policy](https://peonist.ai/halogen/docs/FLAGS/).
+
+REA binds the measured 0.21.0 Flash Next ELF to
+`ev_cd8b90c14696c556a13b4289091e458dbdfa6f5149b0fdb7a8948126b4be3ef8`
+and the 0.22.4 Flash Next ELF from the public Linux/amd64 image to
+`ev_ad9efb819721d17c6572305fb0a5aa481a141391c71ef655785efadf4b408d5e`.
+The 0.22.4 manifest SHA256 is
+`c91a93e828ea74f319bb2cab0906e50f9dc757508bb3fb88c2efaf67fc766090`.
+The configured deep native provider is unavailable. Separate LLVM
+disassembly and offload symbol inspection find 25 → 50 `k_ht_ring_q`
+variants, 36 → 144 routed down GEMV variants and 90 → 360 routed gate/up
+variants in the first gfx1151 code object. Sampled kernels contain
+FP16/BF16 packed dot products and FP32 accumulation, and the ring sample
+contains WMMA and device-side publication. Symbol counts and instructions
+show available implementation shapes. The 0.22.4 selection and latency on
+these prompts remain unmeasured.
+
+The retained same-Halogen 0.21.0 grouped-kernel AR A/B isolates a
+7.9–8.0% gain, about 2 ms per token at equal history. The matched traces
+drop 1,286 → 662 dispatches per token. Kernel time falls about 1.24 ms
+per token and the interval outside executed kernels about 1.25 ms in the
+two profiled requests. The cross-engine 8K profiles also account for about
+2.71 GB less logical dense, HC and vocabulary-head weight payload per AR
+step in the Halogen checkpoint. Payload differs from measured DRAM
+traffic. LIE Q2's routed kernels are faster than Halogen's on that trace.
+The common components and launch structure explain more of the recorded
+AR gap than the routed Q2 experts do.
+
+For prefill, the retained same-physical-input 8K traces already run
+2,048-token chunks and disable cache reuse. Halogen selects different
+first-chunk and sparse attention leaves. On the final chunk, the Halogen
+on-arm sparse attention leaf takes about 63 ms plus about 18 ms for its
+indexer, selector and KV gathers. Older LIE Q2/Q4 scalar attention alone
+takes around 670 ms on that chunk. Checkpoint precision, attention
+contracts and buckets differ. The gap directs work toward matched
+later-chunk attention on current LIE rather than assigning a
+transferable speedup. The current short-default repair above qualifies
+only the first 2K.
+
+The composed LIE provider uses vector verification for ordinary greedy
+chains of two or three rows and permits up to eight with experimental
+lookup. Several single-row decode optimizations require
+`!session.mtp_enabled_` in the executor, even in an MTP session's
+one-row fallback. Wider verification, rejected rows and fallback can
+therefore pay different costs. This is a source restriction, with
+device timing per width still open. Measure the target, predictor and
+rollback on the same token history, then qualify shared numerical leaves
+where the state and arithmetic contracts agree.
+
+REA inventories, ISA samples and the replay of the retained and new
+measurements live in
+`worktrees/g01-halo-serving/evidence/g01-halogen-rea-20261211-r1/`.
+The lookup experiment is in
+`worktrees/g01-halo-serving/evidence/g01-halo-halogen-lookup-20261211-r1/`.
+
+### Spark common Q8 paths and routed Q4 attribution
+
+The two original Antirez GGUFs on the development Spark have the same
+tensor names. All 1,109 non-routed tensors match in type, shape and the
+first 32 data bytes. This sample leaves full tensor byte identity
+unverified. Of the 147 routed tensors, 96 change IQ2_XXS to Q4_K,
+48 change Q2_K to MXFP4 and three retain their type.
+
+The Q4 MoE dispatcher requests decode kernels for the shared Q8 gate,
+up and down projections even on prefill. `d40d9f93f` adds an opt-in
+shared prefill selector for the fixed 2,048-row Q4 shape. It leaves the
+router arithmetic, routed experts and decode unchanged. The focused host
+checks pass with and without sanitizers. The masked CUDA bench and server
+builds, independent release and both empty scans pass. The original-model
+device path and quality gates remain open for this change.
+
+The default original-Q4 fixed-2K CUDA trace sums 6,452.079 ms of prefill
+kernels, including 78.983 ms in those three shared Q8 projections and
+5,774.812 ms across routed Q4_K gate/up and MXFP4 down. The grouped
+routed kernels unpack four weight values per lane, perform scalar FP32
+multiply-adds and reduce within each warp. Investigate that larger
+operator family separately from reuse of shared dense paths. Preserve
+the weight formats and route contract, and establish numerical checks
+before timing any alternative accumulation path.
+
+Tensor sample and host checks are in
+`worktrees/g01-spark-serving/evidence/g01-spark-q4-common-q8-prefill-host-20261211-r1/`.
+The fixed-2K device attribution is in
+`worktrees/g01-spark-serving/evidence/g01-spark-q4-compact-routes-device-20261211-r1/offline-attribution.json`.
+
 ## Spark and Point
 
 Spark r7 at ~2400 PP refers to the native affine4/group32 64K sample
