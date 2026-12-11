@@ -151,6 +151,19 @@ All 64 archived output streams are exact.
 [Results and receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md)
 · [checkpoint data](docs/development/validation/g01-fixed2048-checkpoints-2026-12-10.json).
 
+### Halo shared short prefill
+
+Same-binary medians in tokens/s at PP2048, chunk2048, TG128, C1, native
+4,096-position allocation and cache off. The paired AR control and shared
+prefill comparisons match full logits and generated IDs.
+
+| Original model | AR control PP / TG | AR shared prefill PP / TG | MTP shared prefill PP / TG |
+| --- | ---: | ---: | ---: |
+| Q2 | 1,561.05 / 30.59 | 1,662.69 / 30.70 | 1,616.40 / 35.28 |
+| Q4 | 1,598.82 / 28.92 | 1,699.26 / 28.94 | 1,701.57 / 33.71 |
+
+[Matched AR and MTP evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#why-short-ar-prefill-trails-mtp).
+
 ## Qualified Halo execution paths
 
 For AR C1 on the original Antirez Q2 and Q4 models, this provider

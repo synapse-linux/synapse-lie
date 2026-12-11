@@ -5,6 +5,7 @@ import argparse
 from html.parser import HTMLParser
 import json
 from pathlib import Path
+from statistics import median
 
 
 class MatchedTable(HTMLParser):
@@ -115,6 +116,36 @@ def main():
         dpp_rates = " → ".join(f"{rate:,.2f}" for rate in dpp[model]["pp_tps"])
         if any(f"{dpp_rates} tok/s PP on {model.upper()}" not in text for text in (summary, page.read_text())):
             raise SystemExit("Halo DPP summary differs from source")
+    shared = checks["runtime_checks"]["halo_shared_short_prefill"]
+    scope = {"input_tokens": 2048, "prefill_chunk": 2048, "output_tokens": 128,
+             "context_capacity": 4096, "concurrency": 1, "cache": "off"}
+    if not shared["exact_ar_logits_and_tokens"] or any(shared[key] != value for key, value in scope.items()):
+        raise SystemExit("Halo shared short-prefill scope or numeric gate differs from source")
+    wanted = []
+    for model in ("q2", "q4"):
+        result = shared["cases"][model]
+        row = [model.upper()]
+        for arm in ("control", "candidate", "mtp"):
+            samples = result["arms"][arm]
+            if len(samples) != 2 or not all(sample["token_ids_match"] for sample in samples):
+                raise SystemExit(f"Incomplete paired Halo timing evidence for {model}/{arm}")
+            rates = {phase: median(sample[phase] for sample in samples) for phase in ("pp", "tg")}
+            if result["median"][arm] != rates:
+                raise SystemExit(f"Halo shared short-prefill median differs for {model}/{arm}")
+            row.append(f'{rates["pp"]:,.2f} / {rates["tg"]:.2f}')
+        wanted.append(row)
+    readme = summary.split("### Halo shared short prefill\n", 1)[1]
+    report_path = validation / "G01-RETAINED-BASELINES-2026-12-10.md"
+    short_report = report_path.read_text().split("#### Why short AR prefill trails MTP\n", 1)[1].split("\n## ", 1)[0]
+    for text in (readme, short_report):
+        rows = [[cell.strip() for cell in line.strip("|").split("|")]
+                for line in text.splitlines() if line.startswith(("| Q2 |", "| Q4 |"))]
+        if [row for row in rows if len(row) == 4] != wanted:
+            raise SystemExit("Halo shared short-prefill documentation table differs from source")
+    table = MatchedTable("g01-halo-shared-short-table")
+    table.feed(bench_html)
+    if table.rows[1:] != wanted:
+        raise SystemExit("Halo shared short-prefill Pages table differs from source")
     data = validation / "g01-halo-c1-integrated-walk256k-2026-12-10.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
         raise SystemExit("Matched 256K development data differs from source")
