@@ -16,7 +16,7 @@ feeds the development table in README and the Pages preview.
 | Halo original Q2 and Q4 serving | Three assertions pass for each control and candidate in AR and MTP. The 24 outputs cover exact recall, arithmetic and typed tool arguments on matching uncached inputs. The local grader reproduces all 24 passes. Evidence `worktrees/g01-halo-serving/evidence/g01-halo-serving-quality-20261210-r2/`. | These are bounded serving fixtures for the combined build. The newer DPP attention change has separate numerical and fixed-generation evidence. |
 | Halo first-chunk F32 DPP | All 37,748,736 finite oracle words match. All eight real-model fixed-2K Q2/Q4 MTP streams preserve their 128 token IDs and their speculation counts against the current F32 control. [Matched scope](#same-window-short-mtp-attribution-against-the-retained-binary). | Final task quality across the affected release matrix remains open. The faster November binary produces different IDs with the same model inputs. Both streams repeat within each build. The differences leave the task-quality direction unresolved. |
 | Spark original Q2 C1 AR | The 128K-range and deep-context comparisons each pass three paired tasks covering late correction, arithmetic and typed tool arguments. The pairs match all 119 and 103 IDs, respectively. The final checkpoint transport walk preserves 3,072 generated IDs and 24 prefill-logit hashes against the native reference up to 262,015 positions. [Task checks](#spark-matched-128k-device-attribution) · [Checkpoint walk](g01-spark-auto-checkpoint-walk256k-2026-12-11.json). | The four retained language prompts also match between native and optimized Q2, with two token-cap stops and one incomplete rewrite in both arms. Representative release task quality and the remaining SP16–SP18 cases stay open. |
-| Spark original Q4 grouped prefill and Point | The grouped Q4 candidate keeps original Q4_K and MXFP4 weights with the current F32 dot-product order and BF16 boundaries. The GPU fixture matches 72,547,200 synthetic BF16 words. Original-weight logits and output IDs also match. Both server arms pass three tasks with all 119 emitted IDs matching. [Matched Spark Q4 tests](#grouped-q4-original-weight-comparison-at-2k). | Default-selection and additional Spark Q4 workload checks remain open. Point live qualification remains pending. |
+| Spark original Q4 grouped prefill and Point | The grouped Q4 path keeps original Q4_K and MXFP4 weights with the current F32 dot-product order and BF16 boundaries. The GPU fixture matches 72,547,200 synthetic BF16 words. Original-weight logits and output IDs also match. Both server arms pass three tasks with all 119 emitted IDs matching. Paired device traces confirm automatic selection in the local Spark release preset at 2,048 prefill rows. [Matched Spark Q4 tests](#grouped-q4-original-weight-comparison-at-2k). | Additional Spark Q4 workload checks and Point live qualification remain open. |
 
 ## Halo: release, repeat and original geometry
 
@@ -3052,6 +3052,22 @@ records. The collection verifies 21 hashes and a compressed archive.
 Both external release scans pass. Plan
 `a2117de24f98dc6b7fe1ac4f7a182b1057c6f763106687a7c86cd64dfb3af273`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-task-quality-20261211-r1/`.
+
+The local Spark release preset at `8d5c7f53b` selects both grouped
+operators at 2,048 prefill rows. On one traced original-Q4 binary, the
+48 gate/up launches sum to 9,882.83 → 2,841.25 ms and the 48 down
+launches sum to 4,194.82 → 3,178.14 ms. Grouped route planning accounts
+for 0.84 ms. First prefill embedding to first decode embedding is
+14,850.37 → 6,767.25 ms. Each trace executes 3,072 direct routed decode
+kernels, with identical archived output IDs and logit hashes. The Q4
+2,047-row control uses direct prefill. The Q2 control retains its
+original output IDs. At 2,048 rows MXFP4 down accounts for 47.20% of
+the remaining prefill kernel time. Timings in this paragraph use the
+profiled device interval. The rate table uses the earlier unprofiled ABBA.
+All four commands, 28 sealed stage hashes, replay of both device traces
+and independent release pass. Plan
+`be0de71077344af6ab03a8fcb78b6a7d7a38366a65b79f6fcc3107aa4d97c95a`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-default-device-20261211-r1/`.
 
 ### Halo seven decoders and eight cold prompts
 

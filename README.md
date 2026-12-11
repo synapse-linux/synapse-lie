@@ -88,7 +88,9 @@ and an incomplete memo rewrite.
 
 The original Q4 grouping comparison uses one resident warmup before each
 of four same-binary trials. The 2K prefill and decode logit hashes and
-all generated IDs match the archived Q4 control.
+all generated IDs match the archived Q4 control. Separate device traces
+verify that the local Spark release preset selects both grouped operators
+at 2,048 prefill rows.
 [Matched Spark Q4 comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#grouped-q4-original-weight-comparison-at-2k).
 
 The same Spark builds run one matched original Q2 walk each through
