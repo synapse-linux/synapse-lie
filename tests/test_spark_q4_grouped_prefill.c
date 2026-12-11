@@ -166,16 +166,35 @@ static bool within_down_tolerance(float expected, float actual) {
         fabsf(expected - actual) <= 1e-5f + 0.008f * fabsf(expected);
 }
 
-static void compare_mma(lie_cuda_span reference, lie_cuda_span grouped, const int32_t *ids,
-                        int32_t fallback_expert) {
-    uint16_t *a = malloc(reference.bytes), *b = malloc(grouped.bytes);
-    REQUIRE(a && b && reference.bytes == grouped.bytes);
-    CUDA(cudaMemcpy(a, reference.data, reference.bytes, cudaMemcpyDeviceToHost));
+static void report_mma_operands(const lie_cuda_qwen4exp_q4_experts_args *reference,
+                                size_t pair, size_t channel, int32_t expert) {
+    uint8_t weights[WIDTH / 32 * 17];
+    uint16_t activation[WIDTH];
+    const uint8_t *encoded = reference->down.encoded.data;
+    const uint16_t *activations = reference->activations.data;
+    fprintf(stderr, "Q4 MMA operands pair=%zu channel=%zu expert=%d\n", pair, channel, expert);
+    if (expert < 0 || expert >= EXPERTS) return;
+    CUDA(cudaMemcpy(weights, encoded + ((size_t)expert * HIDDEN + channel) * sizeof(weights),
+                    sizeof(weights), cudaMemcpyDeviceToHost));
+    CUDA(cudaMemcpy(activation, activations + pair * WIDTH,
+                    sizeof(activation), cudaMemcpyDeviceToHost));
+    fputs("MXFP4 ", stderr);
+    for (size_t i = 0; i < sizeof(weights); ++i) fprintf(stderr, "%02x", weights[i]);
+    fputs("\nBF16 ", stderr);
+    for (size_t i = 0; i < WIDTH; ++i) fprintf(stderr, "%04x", activation[i]);
+    fputc('\n', stderr);
+}
+
+static void compare_mma(const lie_cuda_qwen4exp_q4_experts_args *reference,
+                        lie_cuda_span grouped, const int32_t *ids, int32_t fallback_expert) {
+    uint16_t *a = malloc(reference->output.bytes), *b = malloc(grouped.bytes);
+    REQUIRE(a && b && reference->output.bytes == grouped.bytes);
+    CUDA(cudaMemcpy(a, reference->output.data, reference->output.bytes, cudaMemcpyDeviceToHost));
     CUDA(cudaMemcpy(b, grouped.data, grouped.bytes, cudaMemcpyDeviceToHost));
     REQUIRE(!within_down_tolerance(1.f, .98f) && !within_down_tolerance(0.f, NAN));
     uint64_t distinct = 0, fallback_words = 0;
     float max_abs = 0;
-    for (size_t i = 0; i < reference.bytes / 2; ++i) {
+    for (size_t i = 0; i < grouped.bytes / 2; ++i) {
         const int32_t expert = ids[i / HIDDEN];
         if (expert == EXPERTS) REQUIRE(a[i] == 0 && b[i] == 0);
         if (expert == fallback_expert && i % HIDDEN < 16) {
@@ -186,6 +205,7 @@ static void compare_mma(lie_cuda_span reference, lie_cuda_span grouped, const in
         if (!within_down_tolerance(expect, actual)) {
             fprintf(stderr, "Q4 MMA word %zu differs: %04x versus %04x (%g versus %g)\n",
                 i, a[i], b[i], expect, actual);
+            report_mma_operands(reference, i / HIDDEN, i % HIDDEN, expert);
             exit(1);
         }
         distinct += a[i] != b[i];
@@ -194,7 +214,7 @@ static void compare_mma(lie_cuda_span reference, lie_cuda_span grouped, const in
     if (fallback_expert >= 0) REQUIRE(fallback_words >= 16);
     printf("{\"checked_down_words\":%llu,\"different_words\":%llu,"
            "\"exact_fallback_words\":%llu,\"max_abs\":%.9g}\n",
-        (unsigned long long)(reference.bytes / 2), (unsigned long long)distinct,
+        (unsigned long long)(grouped.bytes / 2), (unsigned long long)distinct,
         (unsigned long long)fallback_words, max_abs);
     free(b);
     free(a);
@@ -252,7 +272,7 @@ static void run(const lie_cuda_qwen4exp_q4_experts_args *weights, unsigned rows,
     CUDA(cudaMemcpy(&status, grouped.status.data, sizeof(status), cudaMemcpyDeviceToHost));
     REQUIRE(status == 0);
     uint64_t words = compare(direct.activations, grouped.activations, ids, WIDTH);
-    if (mma) compare_mma(direct.output, grouped.output, ids, -1);
+    if (mma) compare_mma(&direct, grouped.output, ids, -1);
     else words += compare(direct.output, grouped.output, ids, HIDDEN);
     printf("{\"rows\":%u,\"exact_bf16_words\":%llu}\n", rows, (unsigned long long)words);
 
@@ -270,7 +290,7 @@ static void run(const lie_cuda_qwen4exp_q4_experts_args *weights, unsigned rows,
         REQUIRE(status == 0);
         CUDA(cudaMemcpy(&status, grouped.status.data, sizeof(status), cudaMemcpyDeviceToHost));
         REQUIRE(status == 0);
-        compare_mma(direct.output, grouped.output, ids, ids[0]);
+        compare_mma(&direct, grouped.output, ids, ids[0]);
     }
 
     if (rows == 2048 && !mma) {
