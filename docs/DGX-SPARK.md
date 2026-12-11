@@ -15,6 +15,16 @@ IDs across six frontiers. Broader scale acceptance remains open. See the
 [G01 receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 Expanded IQ2 remains disabled. SP18 is open.
 
+For original Q4 C1 at 2,048 physical prompt tokens, the grouped
+MXFP4 down path with two output rows per warp measures 403.74 PP
+against 318.93 for one output per warp on the same binary. The
+comparison preserves output IDs and logit hashes. Both settings
+pass the same three cold serving tasks. The rebuilt development
+preset selects the variant for grouped 2,048-row prefill with the
+standard route tile. This scope leaves the fixed
+SP12 and SP16–SP18 acceptance gates open.
+[Matched Q4 evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-mxfp4-down-at-fixed-2k).
+
 ## Performance gap analysis and roadmap — 2026-10-12
 
 This is the current performance work plan for `feature/qwen38-antirez-dgxspark`.

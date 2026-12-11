@@ -79,6 +79,7 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · native versus combined Q8 candidate | 32 | 2,410.07 / 29.153 | 2,409.57 / 28.968 |
 | Spark Antirez Q4 AR · exact grouped prefill candidate | 32 | 141.77 / 25.867 | 316.82 / 26.230 |
 | Spark Antirez Q4 AR · shared Q8 matrix prefill | 32 | 316.33 / 26.099 | 319.06 / 26.131 |
+| Spark Antirez Q4 AR · two outputs per warp in grouped MXFP4 down | 32 | 318.93 / 25.968 | 403.74 / 26.047 |
 
 The combined Q8 candidate matches all 256 output IDs in the 2K comparison.
 Median prefill is within 0.02% of the native build and median decode is
@@ -101,6 +102,15 @@ changed floating-point order produces different logit hashes. A separate
 device check verifies automatic dispatch in the guarded grouped
 2,048-row path.
 [Shared Q8 timing and qualification](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-common-q8-paths-and-routed-q4-attribution).
+
+The grouped MXFP4 down comparison reuses each activation vector across
+two output rows per warp. Both original-Q4 AR pairs gain 26.38–26.66%
+PP with the same generated IDs and logit hashes. The local timing and
+trace replay passes after the remote collector's finalizer error.
+Both arms pass three cold serving tasks. The rebuilt development
+preset selects the variant for grouped 2,048-row prefill with
+the standard route tile.
+[Original Q4 results and release receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-mxfp4-down-at-fixed-2k).
 
 The same Spark builds run one matched original Q2 walk each through
 262,015 physical tokens. At that frontier the observed native and

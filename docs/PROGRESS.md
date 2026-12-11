@@ -1,3 +1,23 @@
+## December 11 — Fixed-depth Halo verification and Spark grouped MXFP4 down
+
+The current Halo observer retains the original device image. C1 AR
+and forced MTP depth two and three produce the same 96 IDs per model
+at 8,192 physical input tokens. Matched fully accepted cycles
+attribute most of the extra target time to routed experts and HC
+work. The unprofiled comparison gives 34.57 versus 34.31 TG on Q2
+and 31.85 versus 29.32 on Q4. Automatic MTP selection stays in place.
+[Native and profiled receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#current-provider-fixed-width-verification-at-8k).
+
+On Spark original Q4 C1 at fixed PP2048, the grouped MXFP4 down
+candidate raises PP from 318.93 to 403.74 tok/s with matching IDs
+and logit hashes. The remote closure writer fails after the timing
+and trace review. External release and independent local replay
+verify the collected data. Both settings pass all three server tasks.
+The rebuilt development preset at `3f483474d` selects the two-output
+kernel for the qualified grouped prefill. Device replay verifies the
+default and four fallback controls.
+[Timing and failure evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-mxfp4-down-at-fixed-2k).
+
 ## December 11 — G01 matched AR/MTP and Halogen analysis
 
 The rebuilt Halo short default reaches the same four-head F32 attention

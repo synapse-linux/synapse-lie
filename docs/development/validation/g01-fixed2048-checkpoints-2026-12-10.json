@@ -449,6 +449,30 @@
       "logit_hashes_exact": false,
       "automatic_dispatch_commit": "d6941f6874cbd2901d4a8b9e41ed22c733b1764c",
       "automatic_dispatch_plan": "bdcc95f09bf6c163e4091baf56c714cbfeddaa8bf660a96e6fc96dea3801961e"
+    },
+    {
+      "case": "Spark Antirez Q4 AR · two outputs per warp in grouped MXFP4 down",
+      "tg_tokens": 32,
+      "control": [
+        318.92781145608836,
+        25.96797732846481
+      ],
+      "candidate": [
+        403.7404869672981,
+        26.04676723127369
+      ],
+      "control_build_id": "47aa5a7e4048351dd62f4f1b93fe4f5bc5f6c0eb",
+      "candidate_commit": "47aa5a7e4048351dd62f4f1b93fe4f5bc5f6c0eb",
+      "plan": "901cacc4b1b05cef975eb8550258d99f1422c57817d367645d265d80250dfffa",
+      "order": "ABBA",
+      "aggregation": "median of four measured requests per setting after one warmup per process",
+      "output_ids_exact": true,
+      "logit_hashes_exact": true,
+      "finalizer_exit": 1,
+      "independent_release_and_offline_replay_passed": true,
+      "quality_plan": "b69ced158c22632a427f127c654f7f0a83b64b877453f92a7af6d8c5b46f8e9f",
+      "automatic_dispatch_commit": "3f483474d1311bba4bd35818550fd78f7bf19632",
+      "automatic_dispatch_plan": "a7e67e684cfab9a485877427f3464f87fb26914574765f7ff69b4f787a33058a"
     }
   ],
   "runtime_checks": {

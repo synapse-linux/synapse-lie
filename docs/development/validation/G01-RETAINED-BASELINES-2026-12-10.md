@@ -1161,6 +1161,73 @@ and `56cf5c3f546802b099363e9d89530602e1e468b6ff4777516de41367c7f00e61`.
 The replay output SHA256 is
 `92dada6275e6ab69da1fde07ea2f5474707e4a5d8792c00fede1f23fbfe14db1`.
 
+#### Current provider fixed-width verification at 8K
+
+The `ab45d3baf` C1 observer changes only host marker ranges. The
+packaged HIP image is byte-identical to the ordinary bench and the
+GPU-masked build identity matches. The first local build-info probe
+could not resolve `libglog.so.2`. Verification succeeds with the
+retained local SDK library path. The native Halo build-info also
+passes.
+
+The six device arms use the archived 8,192 physical input IDs, four
+2,048-token prefill chunks, a 16,384-token capacity, 96 output tokens
+and cache disabled. Q2 and Q4 each match all 96 generated IDs across
+AR, forced depth two and forced depth three. Embedding geometry and
+per-cycle positions verify the actual widths reached. Match cycles
+by their base position and identical preceding IDs. The pairs below
+also require every row accepted in both cycles. These are profiled
+durations, with a separate unprofiled throughput check.
+
+| Model | Matched bases | Median target GPU time, two → three rows (ms) | Mean added routed-expert kernels (ms) | Mean added HC and small GEMM kernels (ms) | Mean added dense Q8 matvec kernels (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 14 | 43.57 → 51.96 | 3.76 | 2.69 | 0.69 |
+| Q4 | 15 | 48.54 → 60.77 | 5.75 | 3.39 | 1.23 |
+
+The full target family sums reconcile mean additions of 8.44 ms
+and 12.12 ms. Mean wall time rises by 12.22 ms and 26.17 ms,
+respectively, of which 1.50 ms and 10.30 ms fall outside the union of
+traced GPU kernels and copies. Q4 width-three needs further
+attribution for those intervals. In the separate rejected cycles,
+median recurrent restore kernel time is 1.04–1.32 ms. The singleton
+MTP observations number one or two per arm and include startup or
+budget-bound cycles. Keep these out of steady single-row comparisons.
+
+The six profiles and reviewer exit 0. The independent scope checks
+retire all owned groups and GPU clients in two scans. The archive
+verifies 79 hashes, and the local reviewer reproduces the remote
+result byte for byte.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-mtp-width-device-20261211-r1/`.
+Plan `c830e119ba72aa1dc0bde6a619d2477964b2581a3590122c24fcf404bf1385a6`.
+Release `bd8e17acaf2c929c9436220032bf30ac9acc34301156ec5bbaf1407ede13fca8`.
+Run `python3 target-family-replay.py` from the scope for the exact
+family reconciliation.
+
+The uninstrumented bench uses the same fixed input, settings and
+ordinary device image. Each process runs one excluded warmup and two
+timed requests. Q2 uses ABBA, and Q4 uses BAAB. All 24 output streams
+match their corresponding AR witness. Prefill below measures the
+complete 8,192-token prompt.
+
+| Model | Prefill, depth two → three (tok/s) | Decode, depth two → three (tok/s) | Paired decode differences | Accepted/drafted, depth two → three |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 | 1,182.31 → 1,179.49 | 34.57 → 34.31 | −0.68%, −0.97% | 40/55 → 50/89 |
+| Q4 | 1,224.78 → 1,223.52 | 31.85 → 29.32 | −7.91%, −7.93% | 42/52 → 50/89 |
+
+This input does not benefit from forcing depth three. Retain the
+existing automatic selection policy. Improve the reached routed and
+HC work and measure the extra host intervals in Q4 before making any
+policy change. The measurements compare forced settings at one
+history. Automatic depth selection across other workloads remains a
+separate check.
+
+The eight trial processes and reviewer exit 0. Peak CPU temperature
+is 88.63 °C. Local review reproduces the remote result over 61
+verified hashes. Independent release passes.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-mtp-width-warm-20261211-r1/`.
+Plan `e314c1380522febbd56ce37504bd3b51bd625595cd57b8b26abc82c46b1e26c7`.
+Release `f4570a8a340244854c8ffbe4aa056de85ca01413c0e6f8013bdbf558288bc1e9`.
+
 ### Spark common Q8 paths and routed Q4 attribution
 
 The two original Antirez GGUFs on the development Spark have the same
@@ -1241,6 +1308,76 @@ Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-common-q8-prefill-defau
 Plan `bdcc95f09bf6c163e4091baf56c714cbfeddaa8bf660a96e6fc96dea3801961e`.
 Registry after external verification
 `68138b4b05c601cc29915884602133b251a90faac3105b7d19bd422b9a1880fa`.
+
+#### Spark original Q4 grouped MXFP4 down at fixed 2K
+
+The grouped down kernel at `47aa5a7e4` can consume the same
+activation vector for two output rows in each warp. Each output
+retains its four-value lane mapping, ordered FMA accumulation and
+XOR reduction. The original MXFP4 and BF16 data formats are used
+throughout. The diagnostic applies to the grouped 2,048-row BF16
+prefill. Three host tests pass normally and with ASan/UBSan. The
+first sanitized invocation encounters a LeakSanitizer tracing
+restriction. The native retry passes with LeakSanitizer enabled.
+
+The locally rebuilt Spark preset uses the same original Q4 weights,
+2,048 physical IDs and chunk, C1 AR, 32 outputs and zero reused
+tokens in both conditions. One excluded warmup and two timed
+requests per process yield four measured samples per setting.
+
+| Mode | PP median (tok/s) | TG median (tok/s) |
+| --- | ---: | ---: |
+| One output per warp | 318.93 | 25.968 |
+| Two outputs per warp | 403.74 | 26.047 |
+
+PP rises by 26.38% and 26.66% in the opposite-order pairs. TG changes
+by +1.05% and −0.35%. All 14 output ID streams and prefill and decode
+logit hashes match the qualified Q4 witness. The two separate traces
+keep 48 grouped down launches and halve each X grid from 640 to 320.
+Summed down time falls from 3,042.02 to 1,674.86 ms. Prefill device
+span falls from 6,434.26 to 5,062.96 ms, with 3,072 direct routed
+decode calls per arm.
+
+All six workloads finish, and the original review records the timing,
+device and numeric results. The final closure writer raises
+`NameError` on an undefined plan digest after that review. The
+external verifier confirms retirement and release in two scans.
+The local replay validates 38 collected text hashes and re-derives
+the timing and geometry from both SQLite traces verified against the
+review hashes. The original finalizer failure is retained. The local
+replay does not recreate a remote strong-collection receipt.
+
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-down-two-outputs-model2k-20261211-r1/`.
+Plan `901cacc4b1b05cef975eb8550258d99f1422c57817d367645d265d80250dfffa`.
+Registry after external verification
+`357e7bfcb23c6d27cb33f27beab040f8b8292d1b1d2f5e0a54bab8f89a1a49fc`.
+Run `python3 offline-review.py` in the scope to reproduce the result.
+
+Two sequential same-binary Q4 servers then pass late correction,
+an ordered total and typed tool arguments on identical cold prompts.
+The output IDs and finish reasons agree across all three tasks.
+The release verifies 21 collected text artifacts. Independent local
+replay regrades the archived request and response data.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-down-two-outputs-quality-20261211-r1/`.
+Plan `b69ced158c22632a427f127c654f7f0a83b64b877453f92a7af6d8c5b46f8e9f`.
+
+The rebuilt `3f483474d` bench selects the two-output path by default
+on the qualified original-Q4 grouped prefill. The 48 down kernels use
+320 × 7,684 blocks without an override. Explicit opt-out selects
+640 × 7,684, and the optional compact route uses 640 × 6,145 without
+the new mapping. The 2,047-row Q4 request takes the direct path, and
+the original Q2 control reproduces its 32 IDs. Full Q4 trace arms
+match the qualified output IDs and logit hashes. The CUDA traces
+verify dispatch. The unprofiled comparison above supplies the rates.
+
+All five commands and the finalizer pass. The first verification
+connection times out after the keeper records child exit 0.
+The read-only retry verifies retirement and release, and local replay
+checks 34 collected text hashes and three raw CUDA databases.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-down-two-outputs-default-device-20261211-r1/`.
+Plan `a7e67e684cfab9a485877427f3464f87fb26914574765f7ff69b4f787a33058a`.
+Registry after external verification
+`c093231bde67f16bf8f7b96e4fbdc7feb6efc03e5622258daa723e0d8d02b5ee`.
 
 ### Point current-source cross-build
 
