@@ -42,6 +42,12 @@ int main(void) {
   assert(!lie_qwen_hc_moe_half_resume_mtp_default(4096, 2048, 262273));
   assert(!lie_qwen_hc_moe_half_resume_mtp_default(2048, 2047, 262273));
   assert(!lie_qwen_hc_moe_half_resume_mtp_default(2048, 2048, 16384));
+  assert(lie_qwen_q2_mtp_later_full_chunk(4096, 2048, 262273));
+  assert(lie_qwen_q2_mtp_later_full_chunk(6144, 2048, 262273));
+  assert(!lie_qwen_q2_mtp_later_full_chunk(2048, 2048, 262273));
+  assert(!lie_qwen_q2_mtp_later_full_chunk(8192, 2048, 262273));
+  assert(!lie_qwen_q2_mtp_later_full_chunk(4096, 2047, 262273));
+  assert(!lie_qwen_q2_mtp_later_full_chunk(4096, 2048, 16384));
   lie_qwen_hc_moe_next_binding b={.rows=2048,.hidden=2560,.streams=4,
                                 .used=10,.parts=3,.gate_stride=513};
   assert(lie_qwen_hc_moe_register_even_shape(&b));
