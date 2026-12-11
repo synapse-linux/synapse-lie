@@ -65,7 +65,30 @@ retains four isolated device traces. Summed kernel time is 3.233 →
 1.678 ms at 131,328 positions and 7.800 → 3.321 ms at 261,888.
 Local SQLite replay and independent release pass. Evidence
 `evidence/g01-spark-deep-qsa-refine-oracle-trace-20261211-r2/`.
-The original-model dispatch witness and default promotion remain open.
+The original-model CUDA trace reaches 262,015 positions with identical
+prefill logits and all 128 output IDs equal to the paired measurement.
+The five refinement kernels each launch 6,132 times, on one stream and
+within prefill. The matrix carrier covers the expected grids for 511
+eligible tiles across 12 attention layers. Inference exits 0. The sealed
+review exits 1 because it expects 127 single-row embeddings and omits the
+untimed final-frontier forward. The offline replay verifies the released
+SQLite hash and all 128 embeddings. Independent retirement passes.
+Evidence `evidence/g01-spark-deep-qsa-refine-model-trace-20261211-r1/`.
+Default-preset qualification remains open.
+
+## December 11 — Qualify initial Spark Q4 original-weight admission
+
+The two same-source `dd0a76796` builds accept the original Antirez Q4
+on CUDA. Fixed physical PP2048/chunk2048, C1 AR and TG32 give
+141.40/23.15 and 142.35/25.57 PP/TG tok/s, one run per arm. All 32 IDs
+agree. Host dispatch reports 48 ungrouped routed prefill enqueues in
+both builds, with zero packed Q2 expert bytes and FP8 stages. The
+offline review verifies 18 hashes and the independent release finds no
+owned process or CUDA client in two scans. The raw Q4 MoE uses
+decode-mode shared dense projections and an ungrouped routed leaf
+during prefill. Measure their device costs separately. This initial
+guard has no historical original-Q4 comparator.
+Evidence `evidence/g01-spark-original-q4-guard-model2k-20261211-r1/`.
 
 ## December 11 — Restore packed Q8 shared down at fixed 2K on Spark
 

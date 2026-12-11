@@ -11,9 +11,10 @@ The December 11 deep-context comparison restores the original Antirez Q2
 C1 prefill rate near 256K through an opt-in QSA path. Same-source ABBA
 median PP at 262,015 positions rises from 1,409.14 to 1,757.29 tok/s.
 Both pairs preserve every output and prefill-logit hash. The 128K band
-falls outside the restored dispatch envelope. SP17 default selection,
-the original-model device trace and the remaining SP18 matrix stay open.
-[Matched measurements and CUDA oracle](PROGRESS.md#december-11--reproduce-the-spark-deep-context-prefill-gap).
+falls outside the restored dispatch envelope. The original-model trace
+verifies all five refinement kernels during prefill. SP17 default
+selection and the remaining SP18 matrix stay open.
+[Matched measurements, CUDA oracle and device dispatch](PROGRESS.md#december-11--reproduce-the-spark-deep-context-prefill-gap).
 
 ## Original Antirez Q4 AR integration
 
@@ -30,8 +31,9 @@ Q4 leaf shares the router, BF16 activation, Q8 shared expert and hyper-connectio
 writeback with the rest of the C17 runtime. The exact source pin and wire
 codec are recorded in [DS4 provenance](../third_party/ds4-spark-top5/README.md).
 
-The host contracts pass. Original Q4 numerical acceptance, AR throughput,
-embedded MTP and vision acceptance still require device qualification.
+The host contracts and initial original-Q4 C1 AR device guard pass.
+Broader numerical acceptance, a repeated AR performance comparison,
+embedded MTP and vision still require qualification.
 This integration leaves the SP01–SP18 checklist below at its recorded status.
 
 The December 11 combined Q8 candidate retains the Q4-specific raw
@@ -40,8 +42,16 @@ grouping for this layout. Both the joined shared gate/up and the packed
 shared down are also outside its selected path. Four existing host tests
 on the working branch pass three runs each in normal and sanitizer modes.
 The archived November 9 native benchmark supports the original Q2 trunk.
-The current Q4 path requires its own original-weight device evidence.
-See `evidence/g01-spark-original-q4-guard-host-20261211-r1/`.
+On the development Spark, both `dd0a76796` builds complete one run on the
+same original Q4, with fixed physical PP2048, chunk2048 and TG32. All 32
+output IDs match. Both report 48 direct routed prefill enqueues and zero
+packed expert bytes and FP8 stages. Control PP/TG are 141.40/23.15 tok/s
+and candidate PP/TG are 142.35/25.57 tok/s. The single measurements
+establish working dispatch and expose the slow ungrouped prefill path.
+They have no matched historical Q4 baseline. Profile routed experts and
+shared dense projections separately before attributing the cost.
+See `evidence/g01-spark-original-q4-guard-host-20261211-r1/` and
+`evidence/g01-spark-original-q4-guard-model2k-20261211-r1/`.
 
 ## Performance gap analysis and roadmap — 2026-10-12
 
