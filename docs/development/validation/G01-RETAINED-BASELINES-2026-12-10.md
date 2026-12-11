@@ -1112,6 +1112,55 @@ measurements live in
 The lookup experiment is in
 `worktrees/g01-halo-serving/evidence/g01-halo-halogen-lookup-20261211-r1/`.
 
+#### Target width and rejection cost
+
+The 20 matched requests per model from the ten-prompt test save 2,402
+executor calls on Q2 and 2,522 on Q4 with MTP. At the observed mean AR
+call cost those savings are 76.26 s and 85.10 s. MTP's mean call cost
+adds back 48.83 s and 61.45 s, respectively, yielding net savings of
+27.43 s and 23.65 s. This accounting closes against the recorded decode
+times. The pooled rate ratios are 1.203× and 1.159×. The table above
+uses the mean of per-prompt medians.
+
+The December 1 original Q2 C1 observer at `b324f5b46` provides an
+independent device breakdown at 8,192 physical input tokens and 32
+generated tokens. Both arms emit the same 32 IDs. The replay derives
+each target width from the embedding grid, assigns device activity by
+HIP submission correlation and reconciles the recorded draft counts.
+
+| Target and outcome | Cycles | Median wall ms | Median target kernel ms | Median predictor kernel ms | Median commit kernel ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR, one row | 32 | 36.75 | 33.72 | 0.00 | 0.00 |
+| MTP, one row | 2 | 48.74 | 34.77 | 1.64 | 0.00 |
+| MTP, two rows, accepted | 13 | 50.63 | 43.46 | 2.40 | 0.02 |
+| MTP, two rows, recurrent restore | 4 | 62.26 | 44.88 | 2.22 | 1.07 |
+
+Relative to the 13 accepted cycles, the four restore cycles add 14.15
+ms of mean wall time. The union of kernel and memory-copy intervals
+inside each cycle accounts for 2.32 ms of that difference. The
+remaining 11.83 ms is outside the recorded device intervals. Trace
+overhead, history differences and host work may contribute. In the
+current composed source, greedy speculative commit downloads the
+selected logits row and drains the stream in `Executor::Rollback`
+even when all rows are accepted. The lookahead path can scan the row
+and catch up the predictor. These are candidate costs for the next
+measurement.
+
+Probe a fixed history on the current provider with ordinary AR,
+singleton MTP fallback and matched greedy verification at widths two
+and three. Use the existing fixed-depth control, verify actual widths,
+and record keep/reject, draft head, target, restore, frontier download
+and host intervals. Match output IDs at the compared boundaries. This
+historical TG32 trace reaches width two only. Q4 and current-device
+cost remain open. Use a separate unprofiled comparison for throughput.
+
+Replay with `python3 evidence/g01-halo-mtp-cycle-accounting-20261211-r1/replay.py`
+from `worktrees/g01-halo-serving`. The two source plans are
+`91468ee58435f638490be7e1f936b3edbcb8d7270ad048e752b483049fe07558`
+and `56cf5c3f546802b099363e9d89530602e1e468b6ff4777516de41367c7f00e61`.
+The replay output SHA256 is
+`92dada6275e6ab69da1fde07ea2f5474707e4a5d8792c00fede1f23fbfe14db1`.
+
 ### Spark common Q8 paths and routed Q4 attribution
 
 The two original Antirez GGUFs on the development Spark have the same
@@ -1185,7 +1234,8 @@ Q4 output IDs match. Opt-out, Q4 with 2,047 physical tokens and the
 original Q2 control stay outside the new dispatch. The external release
 verifies 29 collected text and metadata artifacts and two retirement
 scans. Both archived device trace files hash-match their sealed
-collection. The instrumented check establishes selection and numeric
+collection. A local SQLite replay recovers the same dispatch counts.
+The instrumented check establishes selection and numeric
 scope. Use the separate warmed comparison for throughput.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-common-q8-prefill-default-device-20261211-r1/`.
 Plan `bdcc95f09bf6c163e4091baf56c714cbfeddaa8bf660a96e6fc96dea3801961e`.
