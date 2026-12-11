@@ -2033,6 +2033,96 @@ Plan `4add72d89a628c2487b8e3d751db2a4f85fda0f9081cb061a0a7114e9ccc7b0b`.
 Release `a23cab3627daecd17ba7943dda08833a5d9b92303b55fe77b1346eb23af7f6ae`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-integrated-quality-20261211-r1/`.
 
+#### Halo Q2 prefill attribution at the 6K and 8K frontiers
+
+The host observation build preserves the HIP device image of the
+`e16f2c7e5` bench. The original fixed-input AR/MTP profiles verify
+2,048 output IDs at 2K, 4K, 6K and 8K. Each continuation has one
+2,048-token prefill call after restoring the preceding exact state.
+The median profiler intervals and correlated kernel sums are below.
+
+| Frontier | MTP minus AR prefill interval (ms) | GPU activity union delta (ms) | HC kernel sum delta (ms) | Recurrent kernel sum delta (ms) | Attention kernel sum delta (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 4,096 | +0.53 | +0.28 | +0.82 | +0.16 | +0.51 |
+| 6,144 | +28.79 | +27.80 | +13.51 | +5.77 | +0.52 |
+| 8,192 | +34.68 | +35.12 | +14.43 | +6.52 | +2.38 |
+
+At 6K and 8K MTP uses the HC issue-fence and GDN fused-half leaves.
+AR keeps residual-resume and Panel16. The generic dense input
+projections also change. The matched 4K selectors avoid these
+substitutions at the second chunk. The profile separates snapshot
+restore from PP. Host synchronization overlaps device work.
+The unprofiled walk supplies throughput and the interval union
+supplies elapsed device activity. R1 local validation rejected a stale HTTP port
+scope before remote submission. R2 uses the no-service runner scope.
+Both reviewers, 57 seals and both retirement scans pass.
+Plan `2173a3a5ebd2c3fe328b2032486015ace4bf5758be99b9f02e58d224534a5f4d`.
+Release `547c8dc44f67d588c769db77c4b127ca254b6f29b907f8eea9d8798d374cb543`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-integrated-frontier8k-20261211-r2/`.
+
+Runtime `f27bd5946` adds independent off-by-default experiments
+for HC and Panel16 when the full third or fourth chunk is submitted
+to the original Q2 C1 MTP path at the release allocation. Source
+composition and host geometry tests pass. Each opt-in records its
+own SSD numerical identity. Live and restored state, dispatch and
+matched throughput qualification are separate.
+
+The masked rebuild passes the public bench and server identities.
+The same-build original Q2 device oracle runs six arms. It compares
+HC only, Panel16 only, both and control after exact restoration of the
+6K state. It also compares combined and control with live prefixes.
+At 6K and 8K, the HC variants reach 46 resume launches per chunk and
+the Panel16 variants reach 36 input and 36 recurrent launches per
+chunk. All six full 8K logits, 135 serialized sections, 32 output IDs
+and speculation counters match. Both reviewers, 55 sealed hashes and
+two empty release scans pass.
+Plan `5a4fd8b03f65917643e48e40bdf02556a1624ed11d36b297c68f5e9559335422`.
+Release `385c64882b19f8cc7ab88367404064ad6eafdf9b5582a8d5dc752b79b01e7f8b`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-late-oracle-20261211-r1/`.
+
+The unprofiled same-binary ABBA toggles both later-chunk selectors
+together. The baseline uses the qualified 2K and 4K paths. All cases
+use the original Q2, physical PP2048/TG128, C1, YaRN2 and 262,273
+allocated positions. Each warm-prefix step restores the exact state
+with no replay. PP is the incremental computed block. Restore is
+outside the PP interval.
+
+| Frontier | AR PP | Control MTP PP | Combined MTP PP | Paired MTP PP change | AR TG | Combined MTP TG |
+| ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| 2,048 | 1,551.45 | 1,601.90 | 1,602.16 | −0.03%, +0.06% | 30.318 | 35.593 |
+| 4,096 | 1,328.13 | 1,326.65 | 1,325.70 | −0.08%, −0.06% | 30.245 | 34.005 |
+| 6,144 | 1,320.86 | 1,293.96 | 1,319.83 | +1.94%, +2.06% | 30.282 | 35.616 |
+| 8,192 | 1,329.15 | 1,300.00 | 1,325.45 | +2.05%, +1.87% | 30.437 | 33.800 |
+
+Rates are medians, in tokens/s. At the two affected frontiers
+the candidate is within 0.28% of the AR anchors. Every paired
+PP/TG guard, all 3,072 output IDs and the matched MTP counters
+pass. Both reviewers, 49 sealed hashes and two empty retirement
+scans pass. This qualifies the measured geometries and input.
+Plan `49cdea58cc80b854e5202b0cf09e5cc4e216937b6db8b695d411cf8c09902501`.
+Release `ed62dc5020c116683346797ea0a5c58f05dd9dd8145dc1ef2b6ee8c5f611d8f5`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-late-walk8k-20261211-r1/`.
+
+The paired normal HTTP servers use the same binary and request
+payloads, with both later-chunk selectors off and on. They run exact
+recall, structured arithmetic and typed
+tool-call rendering at 8,811, 8,822 and 9,129 prompt tokens. Each
+scored request has five cold prefill calls, zero reused tokens and
+the expected output. Both arms match the rendered response, finish
+reason, token usage and MTP counters. All 36 hashes match and the
+independent release check records two empty scans.
+Plan `1bc521e9d80e07a3882e2f7d3b9073d8ca9a38890e31f16aa187bdca592a7b08`.
+Release `04c9921787707ed16b74aa19083241063cfeae6b97debfc57fbe3244284fadc7`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-late-quality-20261211-r1/`.
+
+The local source selection `8ad12acde` enables both qualified
+continuations by default in the measured geometry and retains
+their independent diagnostic opt-outs. The Q2 cache policy
+identifies each selected path. The default source composition and
+host shape checks pass. The model evidence above is for the
+same-variant toggles in `f27bd5946`. Automatic dispatch in the
+rebuilt default client requires the separate original-weight oracle.
+
 ### Spark common Q8 paths and routed Q4 attribution
 
 The two original Antirez GGUFs on the development Spark have the same
@@ -5011,6 +5101,48 @@ behavior inside the model, output parity and PP remain open.
 Plan `9b370f4c1c1c7a8d3ad772e99c431325fcfd9fe88b3039602f3470647c308b06`.
 Registry `24004453ef71dbcb6281ea83df3b3292c214483810fcce15d22a1bde2f2cbde1`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-mxfp4-mma-device-20261211-r1/`.
+
+The integrated diagnostic `06a5f1e7c` offers the matrix leaf only
+for the original-Q4 grouped 2,048-row BF16 prefill, with a scalar
+fallback for unsupported operands and an unchanged default selector.
+Two focused host contracts pass normally and with ASan/UBSan.
+The GPU-masked bench, server and integrated fixture compile. The
+sealed PTX has the new symbol and its BF16 matrix instruction.
+The build and two retirement scans pass. Build plan
+`320a063143596821d7146aa2cc7d71235d88410b0244cbf060fc166d3f27f1e1`.
+
+The integrated fixture fails the predeclared mixed tolerance before
+the exceptional-operand checks. At word 4,099,245, the scalar BF16
+reference is `baa8` (−0.0012817383) and the matrix result is `baab`
+(−0.0013046265). Absolute error is about 0.00002289 versus a bound
+of 0.00002025. Separate read-only trace verification sees both the
+scalar and 40-block matrix launch. The fail-fast result identifies
+one failing value and leaves the rest of the distribution unknown.
+Both retirement scans pass. The candidate stays opt-in. Before another
+model timing run, diagnose dot-product cancellation against wider
+accumulation on the same captured operands. Keep the original bound
+for the failed test. Device plan
+`f33d27f2bdb54d75ed8b758cb5e7df5798a4b331fcbee1472339e5b668cc482a`.
+Registry `c1c9dd5e394c4ad76fe92b2efa5abe67d48f0e9eb66ed077d9ec05f59f7917da`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-mxfp4-mma-integrated-fixture-20261211-r1/`.
+
+The repeat captures all 640 synthetic MXFP4 weights and BF16 inputs
+behind that same first failure, for pair 1,601, channel 685 and
+expert 82. The independently summed dot is −0.00127862254 and
+rounds to `baa8`. Replaying the scalar lane order also rounds to
+`baa8`. The absolute products sum to 109.22342, roughly 85,423 times
+the magnitude of their signed sum. This confirms severe cancellation
+for this output. The matrix result is farther from the wider sum.
+Other output errors and the frequency on original model inputs remain
+unmeasured. The capture intentionally preserves the fixture's exit 1.
+The scope wrapper exits 0 after validating the reproduced failure and
+its operands. The initial external reader expected the old success
+schema. The corrected reader verifies all sealed hashes and two empty
+retirement scans.
+Plan `6c4cecd1087b06e222cdc0cb2a37193ebc2935b9e2ae3dd343108106377dcf9b`.
+Registry `8374aca77ec6bc6089f0c0091e380fc83cc182ddc3a1c5b906cf9eabff44f78d`.
+Replay `python3 evidence/g01-spark-q4-mxfp4-mma-operands-capture-20261211-r1/review-operands.py`
+from `worktrees/g01-spark-serving`.
 
 ### Halo seven decoders and eight cold prompts
 
