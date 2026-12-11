@@ -401,5 +401,127 @@
     },
     "plan_sha256": "27ffcf20ed14367070aab1db28017e290e72e9687e02f2dd3ddfddc872cc1ba3",
     "registry_sha256": "fd79ddbcafe2c2a6cc2da9b47b29049d0a2aefa4c6f9795129c3a080da3cf10d"
+  },
+  "spark_restored_c1_code": {
+    "arms": [
+      {
+        "aggregate_end_to_end_tg": 6.790050314242724,
+        "build": "b0e99e683edf72c6a96f900fad2ea07e7f07f49f",
+        "ids_match": 1024,
+        "initial_platform_c": 43.8,
+        "median_per_user_pp": 489.13460875002113,
+        "median_per_user_tg": 7.9954375631051136,
+        "name": "a0",
+        "ttft_ms": [
+          104949.393756,
+          109188.943093,
+          113465.789186,
+          117747.709656,
+          122036.582948,
+          126340.883243,
+          130650.588476,
+          134982.742398
+        ],
+        "width": 8
+      },
+      {
+        "aggregate_end_to_end_tg": 6.789431487095057,
+        "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+        "ids_match": 1024,
+        "initial_platform_c": 44.4,
+        "median_per_user_pp": 488.671661264765,
+        "median_per_user_tg": 8.032441943024207,
+        "name": "b1",
+        "ttft_ms": [
+          104991.805636,
+          109247.81818,
+          113532.546192,
+          117821.61871,
+          122113.042822,
+          126423.775817,
+          130738.924801,
+          135065.851781
+        ],
+        "width": 8
+      },
+      {
+        "aggregate_end_to_end_tg": 6.792353915738802,
+        "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+        "ids_match": 1024,
+        "initial_platform_c": 44.1,
+        "median_per_user_pp": 488.88020949720556,
+        "median_per_user_tg": 8.011983222192644,
+        "name": "b2",
+        "ttft_ms": [
+          104887.501795,
+          109143.683048,
+          113417.66333,
+          117703.900519,
+          122005.792296,
+          126308.193769,
+          130629.328676,
+          134963.349291
+        ],
+        "width": 8
+      },
+      {
+        "aggregate_end_to_end_tg": 6.787467518278897,
+        "build": "b0e99e683edf72c6a96f900fad2ea07e7f07f49f",
+        "ids_match": 1024,
+        "initial_platform_c": 43.8,
+        "median_per_user_pp": 488.4312773661436,
+        "median_per_user_tg": 8.024654466204549,
+        "name": "a3",
+        "ttft_ms": [
+          104984.515707,
+          109242.887604,
+          113514.728565,
+          117817.319781,
+          122136.369765,
+          126444.085404,
+          130760.730557,
+          135095.245945
+        ],
+        "width": 8
+      }
+    ],
+    "builds": {
+      "candidate": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+      "control": "b0e99e683edf72c6a96f900fad2ea07e7f07f49f"
+    },
+    "file_count": 37,
+    "id_matches": 4096,
+    "input_hash": "ca69c07c9e3a9d31843c92ed36077c78bc3c758fec884ebd06b5c6b3f794f5f2",
+    "metrics": {
+      "aggregate_end_to_end_tg": {
+        "candidate_median": 6.790892701416929,
+        "control_median": 6.788758916260811,
+        "control_range_percent": 0.03805242466166092,
+        "paired_percent": [
+          -0.009113734346988256,
+          0.0719914673145361
+        ]
+      },
+      "median_per_user_pp": {
+        "candidate_median": 488.7759353809853,
+        "control_median": 488.78294305808237,
+        "control_range_percent": 0.14399802315490096,
+        "paired_percent": [
+          -0.09464623377175574,
+          0.09191305959823648
+        ]
+      },
+      "median_per_user_tg": {
+        "candidate_median": 8.022212582608425,
+        "control_median": 8.010046014654831,
+        "control_range_percent": 0.3654196892769912,
+        "paired_percent": [
+          0.46281869662581077,
+          -0.1579039205397481
+        ]
+      }
+    },
+    "plan_sha256": "82e21dc7ffc77210dadf0d335d8e12aaa1fa5d56df5790ea39e187ed7f7a73b7",
+    "registry_sha256": "121806d9401249d76291ced265c27b051633a83d30acd590c6505b3aa5fe8024"
   }
 }

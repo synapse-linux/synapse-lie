@@ -241,6 +241,13 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">Output over full request</th><td data-label="Transport opt-out">6.180</td><td data-label="Aligned transport">6.783</td></tr>
   </tbody></table></div>
   <p>All 4,096 output IDs and decode batch counts match. <a href="data/g01-current-c8-qualification-2026-12-11.json">Paired samples, clocks and receipt identities</a>.</p>
+  <h3>C8 control for the restored C1 decode kernel</h3>
+  <p>The normal <code>b0e99e683</code> and <code>c469cfd5f</code> builds run the same physical Q4 prompts with the aligned prefill path. All four arms reach eight rows and match 4,096 reference output IDs. The two per-user decode changes are +0.46% and −0.16%.</p>
+  <div class="suite-map-table"><table id="g01-spark-restored-c1-c8-table"><thead><tr><th scope="col">Rate, tok/s</th><th scope="col">Earlier build</th><th scope="col">Restored C1 code</th></tr></thead><tbody>
+    <tr><th scope="row">Prefill per user</th><td data-label="Earlier build">488.783</td><td data-label="Restored C1 code">488.776</td></tr>
+    <tr><th scope="row">Decode per user</th><td data-label="Earlier build">8.010</td><td data-label="Restored C1 code">8.022</td></tr>
+    <tr><th scope="row">Output over full request</th><td data-label="Earlier build">6.789</td><td data-label="Restored C1 code">6.791</td></tr>
+  </tbody></table></div>
 </section>
 <section class="manual-section" aria-labelledby="g01-spark-fixed2048-cohorts">
   <h2 id="g01-spark-fixed2048-cohorts">Spark Q2 and Q4 at fixed 2K with one to eight users</h2>
