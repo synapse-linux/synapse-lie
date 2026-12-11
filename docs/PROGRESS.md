@@ -42,8 +42,15 @@ one decode sequence, a full second chunk and 262,273 allocated
 positions. The ordinary lazy-target and original expert-format
 checks remain at the launch site. The SSD identity records the
 selected HC policy. Both source composition checks and the normal
-and ASan/UBSan host policy checks pass. The rebuilt automatic and
-opt-out cases have a separate real-weight dispatch gate.
+and ASan/UBSan host policy checks pass. The masked build verifies both
+client identities. The rebuilt automatic path launches 46 half residual
+resume kernels in the second chunk. The explicit opt-out launches zero.
+Both live and restored prefixes reproduce the same full logits, state
+sections and 32-token trajectory in all four cases. The sealed and
+offline reviews, 41 artifact hashes and both release scans pass.
+Plan `732bd0bd865cf3504717b59532c53cea35c90c8c74db0d7c296db5c89213f997`.
+Release `2d890158d0175b95814990dc13f946d7139f83f70dff45c5692c8b5b1a1ed4e3`.
+Scope `evidence/g01-halo-q2-mtp-prefill-hc-default-oracle-20261211-r1/`.
 
 ## December 11 — Verify Panel16 against the retained Q2 MTP task prompts
 
