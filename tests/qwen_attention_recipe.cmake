@@ -26,8 +26,9 @@ set(LIE_HIP_ARCHITECTURE gfx1151)
 lie_qwen_numerical_identity(ON guarded_identity)
 file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-mtp-guarded-batch-target-edits.json" guarded_hash)
 file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-mtp-c1-q4-routed-edits.json" q4_verify_hash)
+file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-mtp-c1-q2-gate-edits.json" q2_gate_hash)
 file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-c1-ssm-project-conv-edits.json" ssm_hash)
-if(NOT guarded_identity STREQUAL "${old_identity}/guarded-batch-${guarded_hash}/mtp-c1-q4-routed-${q4_verify_hash}/ssm-project-conv-c1-${ssm_hash}")
+if(NOT guarded_identity STREQUAL "${old_identity}/guarded-batch-${guarded_hash}/mtp-c1-q4-routed-${q4_verify_hash}/mtp-c1-q2-gate-${q2_gate_hash}/ssm-project-conv-c1-${ssm_hash}")
   message(FATAL_ERROR "Guarded decode and its selected SSM epilogue need distinct SSD identity")
 endif()
 set(engine src/models/qwen38_flash_next/engine.cpp)
@@ -53,6 +54,26 @@ string(FIND "${guarded_executor}"
 if(q4_verify_admission LESS 0 OR q4_verify_prefix LESS 0 OR q4_verify_target LESS 0 OR
    unguarded_engine MATCHES "lie_c1_grouped_q4_verify")
   message(FATAL_ERROR "Grouped Q4 verification must retain its C1 device and phase guards")
+endif()
+foreach(q2_gate_needle IN ITEMS
+    "options_.lie_c1_grouped_q2_gate_verify && speculative"
+    "grouped_mtp_q2_gate && native_q2_gate(l.ffn_gate_exps) && native_q2_gate(l.ffn_up_exps)"
+    "l.ffn_down_exps.type == GgmlType::kQ2_K && l.ffn_down_exps.cols == 768"
+    "RoutedExpertStop::kBeforeGate"
+    "RoutedExpertStop::kGateReady")
+  string(FIND "${guarded_executor}" "${q2_gate_needle}" q2_gate_offset)
+  if(q2_gate_offset LESS 0)
+    message(FATAL_ERROR "Grouped Q2 gate lost its original device verifier contract: ${q2_gate_needle}")
+  endif()
+endforeach()
+string(FIND "${guarded_engine}"
+  "exec.lie_c1_grouped_q2_gate_verify = options.decode_concurrency == 1 && m->HasMtp()"
+  q2_gate_admission)
+string(FIND "${guarded_engine}"
+  "true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_GROUPED_GATE\")" q2_gate_default)
+if(q2_gate_admission LESS 0 OR q2_gate_default LESS 0 OR
+   unguarded_engine MATCHES "lie_c1_grouped_q2_gate_verify")
+  message(FATAL_ERROR "Grouped Q2 gate must retain C1 scope, default selection and opt-out")
 endif()
 string(FIND "${guarded_engine}" "lie_qwen_mtp_length_batch_second_draft_mask(rows.data(), requests.size(), cohort_gate)" depth_call)
 string(FIND "${guarded_engine}" "false, std::getenv(\"LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT\")" depth_default)

@@ -798,7 +798,7 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
         fds.reserve(file_count);
         for(size_t i=0;i<file_count;++i)
             fds.push_back(lie_model_files_descriptor(m->runtime->state_files,i));
-        char device[1024],policy[2048],mtp_policy[128]={};if(!lie_gufo_device_identity(device,sizeof(device)))return error(e,LIE_INVALID,"SSD device identity unavailable");
+        char device[1024],policy[2048],mtp_policy[192]={};if(!lie_gufo_device_identity(device,sizeof(device)))return error(e,LIE_INVALID,"SSD device identity unavailable");
 #ifdef LIE_DS4_RUNTIME_CACHE
         const char *format="ds4-qwen-payload-v2/full-index/eager-pool";
 #else
@@ -821,10 +821,17 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_PANEL16"));
             const bool late_hc=resumed_hc &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_HC"));
-            std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s",
+            const bool serial_q2_gate=LIE_QWEN_Q2_OPTIMIZED &&
+                std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
+                m->runtime->state_quant==2 && m->runtime->width==1 &&
+                !lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_GROUPED_GATE"));
+            const int length=std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s%s",
                 m->runtime->drafts,grouped_target?"":"/q4-routed-control-v1",
+                serial_q2_gate?"/q2-serial-gate-v1":"",
                 late_panel?"/q2-prompt-panel16-v3":panel16?"/q2-prompt-panel16-v2":"",
                 late_hc?"/q2-prompt-hc-v2":resumed_hc?"/q2-prompt-hc-v1":"");
+            if(length<0||static_cast<size_t>(length)>=sizeof(mtp_policy))
+                return error(e,LIE_INVALID,"SSD MTP policy identity overflow");
         }
         // Changing numerical kernels must never restore an SSD prefix produced
         // by the format-only executor, even with identical original weights.
