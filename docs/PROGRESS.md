@@ -1,3 +1,41 @@
+## December 11 — Verify automatic 16K MTP prefill dispatch
+
+`cbc66df95` selects the measured F32 route at 16,384 allocated positions
+for complete chunks through 8,192 physical tokens. Existing short and
+long allocation guards remain active. The new host fixture fails on the
+parent, then passes in both workspace configurations. The source
+contract passes. The three CPU fixtures pass with ASan, UBSan and
+LeakSanitizer in the native run. The initial sandbox run retains the
+LeakSanitizer ptrace failure. Both GPU-masked clients link successfully.
+
+The initial device scope exits after a successful profiler command
+because its monitor requires a server child receipt. R2 requires that
+receipt only for the owned server phases and verifies all six traces.
+Default Q2/Q4 runs dispatch the dense reader and three sparse DPP chunks.
+Explicit opt-out and the adjacent allocation use generic attention.
+The 8,191-token control uses generic attention only on the short final
+chunk. The paired output IDs and draft and accept counters agree. The
+8K attention sums are 671.44 → 378.68 ms Q2 and 673.78 → 374.92 ms Q4.
+These are traced kernel sums. The prior incremental PP comparison is
+reported separately.
+
+All twelve HTTP cases return their expected text. Both arms restore the
+full 6,240-token prompt with zero prefill calls. The edited prompt misses
+because this fixture requests zero trim and no alignment, leaving no
+stable earlier boundary. The frozen partial-hit review correctly fails.
+The independent offline review reproduces the traced geometry and the
+actual miss, and verifies all 108 hashes and the independent release.
+R3 restores the default aligned cache capture and checks the four
+server arms again. Exact repeats restore 6,240 tokens and execute no
+prefill. Edited prompts restore 6,144 and compute exactly 100 tokens.
+All twelve answers match their expected text and both selector arms
+agree. Frozen review and local replay match. All 54 hashes and both
+independent release scans pass.
+Scopes `evidence/g01-halo-mtp-f32-16k-default-device-20261211-r1/`,
+`evidence/g01-halo-mtp-f32-16k-default-device-20261211-r2/` and
+`evidence/g01-halo-mtp-f32-16k-default-cache-20261211-r3/`.
+Latest release `898292ee664b8e864473624eccf76059b93a55de1c7c90c09bc72ca247b687a1`.
+
 ## December 11 — Qualify the Halo MTP F32 prefill diagnostic at 16K allocation
 
 `f36ea9034` compares the default generic prefill with the same binary
