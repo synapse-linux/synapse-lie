@@ -233,7 +233,22 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
       <tr><th scope="row">131,072</th><td data-label="Input tokens in timer">131,072</td><td data-label="Prefill scope">Cold prefill</td><td data-label="PP (tok/s)">387.61</td><td data-label="AR TG (tok/s)">24.24</td></tr>
     </tbody>
   </table></div>
-  <p>A platform thermal stop left the 128K incremental point and the 256K point unmeasured. <a href="data/g01-spark-q4-context-2026-12-11.json">Measurements and receipt identities</a>.</p>
+  <p>A platform thermal stop ended this unpaced walk before its 128K incremental point. The paced scope below uses separate sample boundaries. <a href="data/g01-spark-q4-context-2026-12-11.json">Measurements and receipt identities</a>.</p>
+</section>
+
+<section class="manual-section" aria-labelledby="g01-spark-q4-paced">
+  <h2 id="g01-spark-q4-paced">Spark original Q4 paced walk through 256K</h2>
+  <p>Development bench <code>0032f15e9</code>, one user, AR, chunk2048 and TG128. The first point starts cold. Later points restore the prefix with zero replay. The diagnostic pauses occur between completed requests.</p>
+  <div class="suite-map-table"><table id="g01-spark-q4-paced-table">
+    <thead><tr><th scope="col">Physical prompt</th><th scope="col">New tokens in PP</th><th scope="col">Restored tokens</th><th scope="col">PP (tok/s)</th><th scope="col">AR TG (tok/s)</th><th scope="col">First token (s)</th><th scope="col">Restore (ms)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">65,536</th><td data-label="New tokens in PP">65,536</td><td data-label="Restored tokens">0</td><td data-label="PP (tok/s)">443.23</td><td data-label="AR TG (tok/s)">24.23</td><td data-label="First token (s)">158.73</td><td data-label="Restore (ms)">0.00</td></tr>
+      <tr><th scope="row">131,072</th><td data-label="New tokens in PP">65,536</td><td data-label="Restored tokens">65,536</td><td data-label="PP (tok/s)">429.04</td><td data-label="AR TG (tok/s)">24.37</td><td data-label="First token (s)">174.06</td><td data-label="Restore (ms)">81.25</td></tr>
+      <tr><th scope="row">196,608</th><td data-label="New tokens in PP">65,536</td><td data-label="Restored tokens">131,072</td><td data-label="PP (tok/s)">413.04</td><td data-label="AR TG (tok/s)">23.99</td><td data-label="First token (s)">189.77</td><td data-label="Restore (ms)">103.41</td></tr>
+      <tr><th scope="row">262,015</th><td data-label="New tokens in PP">65,407</td><td data-label="Restored tokens">196,608</td><td data-label="PP (tok/s)">373.36</td><td data-label="AR TG (tok/s)">23.77</td><td data-label="First token (s)">175.47</td><td data-label="Restore (ms)">110.51</td></tr>
+    </tbody>
+  </table></div>
+  <p>Whole invocation 1090.27 s includes 360.01 s of measured pauses. Peak platform temperature 83.9 °C, GPU 74 °C and CUDA allocation 82,946 MiB. PP/TG exclude checkpoint operations and pauses. The first 64K and 128K output streams match their retained references. <a href="data/g01-spark-q4-paced-2026-12-11.json">Measurements and release receipts</a>.</p>
 </section>
 
 <section class="manual-section" id="graphs"><p class="manual-kicker">Graph option</p><h2>Graphs belong to the run.</h2><p>Add <code>--graphs NEW-DIRECTORY</code> to a supported measurement suite. After a complete run, the native C reporter reads the just-written JSONL and creates <code>summary.csv</code>, <code>summary.json</code>, <code>benchmark.svg</code> and <code>benchmark.png</code>. <code>--compare REFERENCE-JSONL</code> adds a matched peer and requires <code>--graphs</code>.</p><p>The existing <code>--suite report</code> path is an offline re-export utility for completed evidence; it does not measure a model and is not part of the normal benchmark flow. The <code>state</code> correctness suite does not generate PP/TG plots. A graph export failure returns nonzero while leaving raw JSONL intact.</p></section>
