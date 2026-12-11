@@ -1,3 +1,28 @@
+## December 11 — Halo Q4 PLE storage and Q2 verifier accounting
+
+Original Q4 C1 AR traces at the release allocation (262,273 positions,
+YaRN2, PP2048/TG128 through 8K) show device gaps up to 1.06 s before
+PLE row consumption. Kernel time stays near 1.57 s in the slow and
+fast 6K/8K arms. The owner PP timer is within 5.60 ms of the device
+span. The host samples place I/O pressure inside the slow spans.
+Scope `evidence/g01-halo-q4-ar-prefill-attribution-20261211-r1/`.
+
+A same-binary ABBA exposes the existing verified PLE backing in the
+two middle arms. It preserves all 2,048 output IDs. At 4K both PP pairs
+lose 6.55–7.63%, and at 6K both lose 2.17–6.07%. At 2K the two control
+values are 893.08 and 1,582.68 PP. This test leaves original GGUF as
+the release reference. Per-chunk PLE reader attribution is still open.
+All 37 sealed hashes, local review and both external scans pass.
+Scope `evidence/g01-halo-q4-ar-verified-ple-backing-20261211-r1/`.
+Release `e86e3c3061056e2d6fb2a89b468f1229ba71655be4702ed0e153e833afd84518`.
+
+The paired 8K verifier replay compares fully accepted MTP cycles with
+successive AR steps at the exact same base. At width three, pooled
+serial/MTP times are 1.584× for Q2 (14 bases) and 1.265× for Q4 (15).
+The separate unprofiled workload runs slower at forced depth three.
+Keep the automatic policy. Replay
+`python3 evidence/g01-halo-mtp-width-device-20261211-r1/accepted-window-replay.py`.
+
 ## December 11 — Attribute the 6K and 8K Q2 MTP continuation gap
 
 The marker relink preserves the device image of the integrated
