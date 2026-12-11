@@ -251,13 +251,13 @@ bool lie_qwen_attention_head_pair_prefill_plan(const lie_qwen_attention_model_re
 }
 static size_t compact_workspace(const lie_qwen_attention_plan *plan,
         uint32_t first_position, uint32_t selected_blocks, size_t available_bytes,
-        uint32_t frontier) {
+        uint32_t first_eligible_position, uint32_t frontier) {
     const size_t required = (size_t)F32_CHUNK_ROWS *
         (LIE_QWEN_ATTENTION_COMPACT_BLOCKS + 1u) * sizeof(uint32_t);
     if (!plan || !plan->sparse || plan->heads_per_block != 2 ||
         plan->launch.x != 12 || plan->launch.y != F32_CHUNK_ROWS || plan->launch.z != 1 ||
         plan->launch.threads != 256 || first_position % F32_CHUNK_ROWS != 0 ||
-        first_position < F32_FIRST_COMPACT_POSITION || first_position > frontier - F32_CHUNK_ROWS ||
+        first_position < first_eligible_position || first_position > frontier - F32_CHUNK_ROWS ||
         !selected_blocks || selected_blocks > LIE_QWEN_ATTENTION_COMPACT_BLOCKS ||
         available_bytes < required) {
         return 0;
@@ -268,7 +268,7 @@ static size_t compact_workspace(const lie_qwen_attention_plan *plan,
 size_t lie_qwen_attention_head_pair_compact_workspace(const lie_qwen_attention_plan *plan,
         uint32_t first_position, uint32_t selected_blocks, size_t available_bytes) {
     return compact_workspace(plan, first_position, selected_blocks, available_bytes,
-                             F32_BITMAP_FRONTIER);
+                             F32_FIRST_COMPACT_POSITION, F32_BITMAP_FRONTIER);
 }
 
 bool lie_qwen_attention_f32_compact_four_default(uint32_t first_position) {
@@ -331,13 +331,31 @@ bool lie_qwen_attention_f32_prefill_compact_model_route(const lie_qwen_attention
     if (!f32_prefill_plan(r, enable_three_heads, three_head_frontier, frontier, &plan))
         return false;
     const size_t bytes = compact_workspace(&plan, r->start_pos, selected_blocks,
-                                           available_bytes, frontier);
+                                           available_bytes, F32_FIRST_COMPACT_POSITION, frontier);
     if (deep && !bytes)
         return false;
     if (bytes) {
         plan.heads_per_block = compact_heads;
         plan.launch.x = r->heads / plan.heads_per_block;
     }
+    *out = plan;
+    *compact_bytes = bytes;
+    return true;
+}
+
+bool lie_qwen_attention_f32_prefill_early_compact_route(const lie_qwen_attention_model_request *r,
+        uint32_t selected_blocks, size_t available_bytes, lie_qwen_attention_plan *out,
+        size_t *compact_bytes) {
+    lie_qwen_attention_plan plan;
+    if (!out || !compact_bytes || !f32_prefill_plan(r, false, F32_TRIPLE_FRONTIER,
+                                                    F32_TRIPLE_FRONTIER, &plan))
+        return false;
+    const size_t bytes = compact_workspace(&plan, r->start_pos, selected_blocks, available_bytes,
+                                           F32_CHUNK_ROWS, F32_TRIPLE_FRONTIER);
+    if (!bytes)
+        return false;
+    plan.heads_per_block = 3;
+    plan.launch.x = r->heads / plan.heads_per_block;
     *out = plan;
     *compact_bytes = bytes;
     return true;

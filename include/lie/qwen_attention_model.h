@@ -50,6 +50,10 @@ bool lie_qwen_attention_f32_prefill_compact_route(const lie_qwen_attention_model
 bool lie_qwen_attention_f32_prefill_compact_model_route(const lie_qwen_attention_model_request*,
     bool enable_three_heads, bool bitmap_through_32k, uint32_t compact_heads,
     uint32_t selected_blocks, size_t available_bytes, lie_qwen_attention_plan*, size_t* compact_bytes);
+/* Diagnostic compact reader for the original three-head sparse shape at
+ * the 4K, 6K and 8K frontiers, with the same ordered F32 arithmetic. */
+bool lie_qwen_attention_f32_prefill_early_compact_route(const lie_qwen_attention_model_request*,
+    uint32_t selected_blocks, size_t available_bytes, lie_qwen_attention_plan*, size_t* compact_bytes);
 /* The wider compact route is qualified on whole chunks from 32K to 256K. */
 bool lie_qwen_attention_f32_compact_four_default(uint32_t first_position);
 uint32_t lie_qwen_attention_f32_compact_default_heads(uint32_t first_position, bool antirez_q2);

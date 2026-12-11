@@ -356,6 +356,15 @@ static int f32_compact_route() {
   CHECK(ordinary.sparse==measured.sparse&&ordinary.launch.x==measured.launch.x&&
         ordinary.launch.y==measured.launch.y&&ordinary.launch.z==measured.launch.z&&
         ordinary.launch.threads==measured.launch.threads);
+  CHECK(lie_qwen_attention_f32_prefill_early_compact_route(&request,512,workspace_bytes,
+        &measured,&measured_bytes)==request.sparse);
+  CHECK(measured.heads_per_block==3&&measured.launch.x==ordinary.launch.x);
+  CHECK(measured_bytes==(request.sparse?workspace_bytes:0));
+  CHECK(!lie_qwen_attention_f32_prefill_early_compact_route(&request,512,workspace_bytes-1,
+        &measured,&measured_bytes));
+  CHECK(!lie_qwen_attention_f32_prefill_early_compact_route(&request,513,workspace_bytes,
+        &measured,&measured_bytes));
+  CHECK(measured.heads_per_block==3&&measured_bytes==(request.sparse?workspace_bytes:0));
  }
  for (unsigned start = 0; start < compact_limit; start += chunk) {
   const lie_qwen_attention_model_request r{chunk,start,24,2,256,4,(start+chunk)/128,
@@ -368,6 +377,8 @@ static int f32_compact_route() {
   lie_qwen_attention_plan plan{};
   std::size_t bytes{};
   CHECK(lie_qwen_attention_f32_prefill_route(&r,true,512,workspace_bytes,&plan,&bytes));
+  if (start >= 8192)
+   CHECK(!lie_qwen_attention_f32_prefill_early_compact_route(&r,512,workspace_bytes,&plan,&bytes));
   CHECK(plan.heads_per_block==(start<8192?3u:2u));
   CHECK(bytes==(start>=32768?workspace_bytes:0u));
   const auto control = plan;
