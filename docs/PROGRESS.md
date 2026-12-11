@@ -1,3 +1,29 @@
+## December 11 — Qualify adaptive Q2 grouped gate/up
+
+At physical 8K C1, chunk2048 and TG96, the `8ad12acde` diagnostic
+raises median TG 34.509 → 35.194 tok/s, with +2.12% and +1.86% in the
+two unprofiled pairs. PP varies within the serial sample spread.
+All 1,344 IDs, 54 calls, 61 proposals and 42 accepts per request match.
+The paired traces reach 2,160 two-row and 384 three-row grouped IQ2
+gate launches, removing 5,472 singleton launches and retaining all
+5,520 Rows4 down kernels. All 53 hashes and release scans verify.
+Scope `evidence/g01-halo-q2-mtp-grouped-gate-adaptive8k-20261211-r1/`.
+Release `9f2c2c1c778dbc8f92cf5e509dedf3a679ba5662e3772aa4f34f1051b5a026e9`.
+
+Source `67bce4242` selects the measured geometry in the original-Q2
+C1 device verifier. The CMake source checks pass for selection, the
+legacy alternatives and state identity isolation. The normal rebuild
+also passes its bench and server build-info checks. The bench ABBA
+at the same physical 8K moves TG from 34.496 to 35.240 tok/s with
+paired gains of +2.04% and +2.18%. PP changes from 1,379.66 to
+1,377.33 tok/s within the 1.42% serial spread. The automatic path
+reaches the grouped two-row and three-row device leaves. Output IDs,
+speculation counts and down-projection launches match. The frozen
+review, independent replay, 53 sealed hashes and two empty retirement
+scans pass. Broader release-allocation and server checks remain open.
+Scope `evidence/g01-halo-q2-mtp-grouped-gate-default8k-20261211-r1/`.
+Release `14eccc4f2f56c247d207869f551fcd307c14b0a13e3bd867f6276243f1277ccd`.
+
 ## December 11 — Attribute Halo Q4 variation to prepared-row wait
 
 The R3 same-HIP-image observer measures the C17 row staging path on
