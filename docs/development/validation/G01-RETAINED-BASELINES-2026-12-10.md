@@ -31,7 +31,7 @@ retain their measured commit and are distinct from the distributed release.
 | Halo original Q2 MTP, C1 TG128, native 4,096 positions | 1,754.68 / 35.30 | 1,397.32 / 35.31 on the retained December 5 repeat | 1,616.40 / 35.28 on `d94a84592` | Measured recovery remains below the historical repeat. Earlier output drift and quality differences require separate coverage. [Paired scope](#why-short-ar-prefill-trails-mtp). |
 | Halo original Q4 MTP, C1 TG128, native 4,096 positions | 1,855.47 / 32.31 | 1,469.05 / 33.69 on the retained December 5 repeat | 1,701.57 / 33.71 on `d94a84592` | Measured recovery remains below the historical repeat. The low single release row has a different allocation and timing scope. [Paired scope](#why-short-ar-prefill-trails-mtp). |
 | Spark original Q2 AR, C1 TG32 | 2,400.42 on the same-source native control before the C17 regression | No homogeneous fixed-2048 row from the older deployment. The published affine4 reference uses a different format and context. | 2,409.57 / 28.968 in the matched combined candidate. The same-window native arm is 2,410.07 / 29.153. | The original Q2 fixed-2048 path recovers the preregistered native speed guard. Wider qualification stays under SP12 and SP16–SP18. [Paired samples](g01-fixed2048-checkpoints-2026-12-10.json). |
-| Spark original Q4 AR, C1 TG32 | 141.77 / 25.867 on the pre-grouped candidate | Historical Q4 fixed-2048 publication remains unverified | 493.25 / 25.650 on the rebuilt aligned default `b0e99e683` | The immediate opt-out control is 444.39 / 25.627 with exact IDs and logit hashes. Both PP pairs improve. The [C8 replay](#spark-current-default-c1-and-c8-parity) verifies output parity at its own depths. [Fixed-2048 scope](#spark-original-q4_k-aligned-gateup-transport). |
+| Spark original Q4 AR, C1 TG32 | 141.77 / 25.867 on the pre-grouped candidate | Historical Q4 fixed-2048 publication remains unverified | 492.60 / 25.932 on `c469cfd5f`, against 492.12 / 25.623 in the same window on `b0e99e683` | Both TG pairs recover at least 1.04% with exact IDs and logits. The prior aligned gate/up opt-out measures the separate PP gain. Paced continuation and final-build cohorts have their own acceptance. [Normal-build comparison](#spark-matched-normal-q4-c1-decode-at-fixed-2k) · [Earlier prefill pairing](#spark-original-q4_k-aligned-gateup-transport). |
 | Strix Point original Unsloth UD-Q4_K_XL, C1 TG128 | 479.881 / 10.440, three historical runs | Same retained Point publication | Live qualification pending | The gfx1150 cross-build and model receipts pass preflight. The resident router occupies the device. [Point scope](#point-current-source-cross-build). |
 
 The published Halo 256K walk and its 2K first row are covered in the
@@ -5410,9 +5410,38 @@ Build exit 0. Thirteen files and both independent release scans verify.
 Registry `db6889a27cbd336fe2dccf55019995d76a0ef9f902847d7e3630885d7f407d98`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-c1-source-build-20261211-r1/`.
 The independent receipt and grouped instruction comparison are in
-`post-release.json` and `grouped-sass-comparison.json`. Resume with the
-device fixture's `--decode-c1` case and a normal-binary original Q4 AR
-C1 comparison at PP2048, chunk2048 and TG32 before the paced walk.
+`post-release.json` and `grouped-sass-comparison.json`.
+
+#### Spark matched normal Q4 C1 decode at fixed 2K
+
+The compiled fixture's `--decode-c1` case matches all 7,040 BF16
+activation and 28,160 F32 output words against the existing direct
+path. It runs before inference. The two normal binaries use original
+Q4 C1 AR, the same physical PP2048, chunk2048 and TG32, and default
+dispatch. Each process runs one excluded warmup and two timed samples.
+
+| Phase | Control median, tok/s | Restored median, tok/s | Paired changes |
+| --- | ---: | ---: | --- |
+| Prefill | 492.12 | 492.60 | +0.307%, −0.004% |
+| Decode | 25.623 | 25.932 | +1.120%, +1.044% |
+
+Each pair passes the frozen −1.0% PP floor and +0.5% TG floor. All
+256 measured IDs and the prefill and decode logit hashes agree with
+the retained witness. The separate traces reach 48 aligned grouped
+prefill launches and 1,536 launches of each named direct kernel per
+build. Actual gate/up time is 215.73 → 203.27 ms. Direct down time is
+87.86 → 88.48 ms. The total device decode interval is 1,293.35 →
+1,286.51 ms. The traced intervals and the unprofiled TG ratios serve
+different measurement purposes. Broader task quality, cohorts and
+the paced continuation through 262,015 tokens are separate checks.
+
+The frozen review, 44 text hashes, two raw trace hashes and two empty
+independent retirement scans pass. Peak GPU and platform temperatures
+are 63.0 °C and 71.4 °C. Plan
+`e49669f24e4dee541020f690d0febe64ba4d5d6da0cfa0d33a7d1eb97ffbffcf`.
+Released registry `1d124c5d6ae828ef3bde6bb37489068a4ea17b737670209e4a6d48062de00572`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-c1-source-model2k-20261211-r1/`.
+Replay `python3 offline-review.py` in the scope.
 
 ### Spark original Q2 and Q4 long cohorts
 
