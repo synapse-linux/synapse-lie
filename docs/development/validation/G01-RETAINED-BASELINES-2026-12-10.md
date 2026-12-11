@@ -2680,7 +2680,20 @@ The local gate rehearsal passes the previous comparison and rejects
 four injected output, restore, prefill and decode faults. The new
 comparison uses plan
 `8934276bd4cf5e34da6f8fc438d958afb7e4b4ceafc6456c070a245e6c76c76d`.
-The preset's final selection awaits its result and release verification.
+All four walks pass. The offline replay verifies 26 hashes and exact
+native output IDs and prefill logits at every tested frontier. From
+control to refinement, median PP at 262,015 positions rises from
+1,393.65 to 1,738.34 tok/s (+24.73%), and median TG changes from
+26.151 to 26.108 tok/s. The two PP pairs gain 24.74% and 24.73%. At
+131,072 positions the changes are −0.20% and +0.01%. The two independent
+process and GPU scans pass. All frozen thresholds pass.
+
+`ccad66c5c` enables the option in `dgx-spark-cuda-release`. The control
+and tested candidate build settings differ only in that option. The
+generic CMake default remains OFF. Runtime selection requires the
+qualified GB10, Q2, C1, KV8, depth and tile conditions with sufficient
+workspace. The residual 128K gap and broader quality and serving
+qualification remain open.
 Evidence is in `worktrees/g01-spark-serving/evidence/g01-spark-preset-qsa-walk256k-20261211-r1/`.
 
 ### Spark original Q4 C1 device guard
@@ -2774,6 +2787,47 @@ Use the uninstrumented policy measurements for latency and throughput.
 Run `python3 evidence/g01-halo-serving-cold8-late1-20261211-r2/replay-ar.py`
 in `worktrees/g01-halo-serving`.
 
+### Halo original 8K C8 release protocol
+
+The Q2 and Q4 December 5 cohort plans and their release and
+strong-closure links verify. The same 1,585,993-byte corpus yields all
+eight 8,192-ID slices of the published C8 report. The SHA256 of the
+historical frontend source matches both plans. Its cohort arguments
+are specific to that historical benchmark client.
+
+The pinned frontend relinks against the integrated `fb3c37da5` core and
+passes masked build identity. Its embedded HIP image is byte-identical to
+that of the corresponding integrated benchmark client. The Q2 replay
+uses the original four measurements with the standard shared core and the
+historical timer boundaries. The cold-exclusive HTTP server policy has
+separate original-model checks.
+
+All four Q2 commands, independent review and external release pass.
+All 37 stage hashes and 32 per-user output streams match their
+respective witnesses. Values use the historical harmonic aggregation.
+
+| Q2 C8, 8K | Release PP / aggregate TG | Integrated PP / aggregate TG | PP change | TG change |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 1,083.65 / 88.38 | 1,136.00 / 88.59 | +4.83% | +0.23% |
+| MTP | 1,153.84 / 79.99 | 1,148.87 / 80.09 | −0.43% | +0.12% |
+
+Two samples per mode. The AR release PP samples span
+1,015.93–1,161.04 tok/s, which includes both integrated samples.
+MTP remains slower than AR in aggregate TG under this workload.
+Plan `457df497cc2d6209d1a4e08dd786febb6787495631cecef079ac8c3fe7d63696`.
+Release SHA256 `e07cba3df0d9bbd5b209942a021398ec55fa2bb102de39d580b1d342db05ec57`.
+
+The original Q4 lossless row backing already exists. Its 102,400,491,520
+bytes and sealed source and data identities agree with the historical
+layout. The first metadata probe used the wrong receipt size. The
+corrected 256-byte check passes. The Q4 follow-up checks its pinned
+backing before model admission. The Q4 plan
+`effb21f1aae7e1ddfb5a95acefd02e5b17e0c056bba91a560951f279411b9eaf`
+uses the original Q4 four-run comparison. Its result is pending.
+
+See `worktrees/g01-halo-serving/evidence/g01-halo-release-c8-receipt-discovery-20261211-r1/`
+and `worktrees/g01-halo-serving/evidence/g01-halo-q2-integrated-c8-8k-20261211-r1/`.
+
 ### Optional delegation during G01
 
 The owner authorizes bounded read-only tasks on idle nodes served by LIE.
@@ -2825,6 +2879,22 @@ two external scans with no owned process or KFD client. Plan
 Release SHA256 `c273f0a2f95d853e4888bb5787e408bc3ad520b843143b52c059f084b59b0a52`.
 See `worktrees/g01-halo-serving/evidence/g01-halo-lie-worker-20261211-r2/`
 and `g01-halo-lie-worker-20261211-r3/`.
+
+R4 uses the idle interval on Halo after the Q2 C8 release. The original
+Q2 model reviews only the Spark QSA ABBA summary and returns the deep PP
+gain (24.73%), no demonstrated benefit at 131,072 and insufficient
+evidence for quality across other workloads. It uses no tools or files.
+The answer stops after 37 completion tokens and the independent reviewer
+verifies all three fields, all 24 stage hashes and two empty retirement
+scans. The server is closed before the next Halo benchmark scope.
+Plan `88b7d45f7c78c7474aacb44f8a349401c3dfdf5941a6e2bf266fb77302a17c9e`.
+Release SHA256 `ee378d634bf33b102efed66d72f2ec18ad012fc45b5ea2c9f44028bdecf9cc73`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-lie-worker-20261211-r4/`.
+
+At 02:12 UTC a fresh reference Spark check confirms noninteractive sudo
+and the same TCP listeners as the earlier loopback check. There is still
+no reachable existing LIE endpoint identified for that node. Evidence
+`worktrees/eco-p00-roadmap/evidence/g01-lie-worker-availability-20261211-r4/`.
 
 ### Spark original-weight precision and the historical SP12 experiments
 
