@@ -1,3 +1,26 @@
+## December 11 — Qualify the normal Q4 C1 grouped verifier
+
+`184907e74` enables grouped original Q4 experts for the one-sequence text
+device verifier at two or three causal rows. Host verification, cohorts,
+steering, vision and diagnostic prompt lookup retain their existing
+routes. The changed recipe is included in the Gufo SSD numerical identity.
+The diagnostic opt-out has its own marker.
+
+The same build at 8,192 physical input tokens, chunk 2,048, C1, adaptive
+MTP, TG96 and cache off measures 31.363 → 34.014 tok/s in decode.
+Paired gains are 8.44% and 8.48%. Whole input prefill is
+1,231.36 → 1,227.00 tok/s. All ordinary streams match the original
+96-ID AR witness and keep 57 proposals, 43 acceptances and 53 calls.
+
+The separate ordinary traces verify 42 → 2,778 grouped gate/up launches
+and 5,297 → 65 independent gate/up launches after prefill. Both
+host-check traces retain 42 grouped and 5,297 independent launches with
+matching output and speculative counters. The source contracts, masked
+clients, 69 artifact hashes, offline review and independent release pass.
+Plan `882721f4e4441e2b2b1e7b057b6f02c14fe798297eb9f183cfacf0399fc11d6f`.
+Release `f78efb53338d4ac2b66039d02daa5e40960888e39b57fb9966251f5fac39537b`.
+See `evidence/g01-halo-mtp-c1-q4-routed-default-model8k-20261211-r1/`.
+
 ## December 11 — Reuse dense F32 attention K/V loads across four heads
 
 The narrow candidate changes the query-head grouping from three to
