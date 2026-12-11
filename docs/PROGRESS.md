@@ -1,3 +1,33 @@
+## December 11 — Restore a 64K original Q4 checkpoint through the shared core
+
+The `af8ce890a` Spark bench captures 1,224,194,128 bytes at 65,536
+physical tokens with a bounded 1.5 GiB temporary snapshot allowance.
+Core C1 AR, chunk2048 and TG128 measure 447.45 PP / 24.29 TG on the
+cold prompt. The 67,584-token point restores all 65,536 tokens in 63.77 ms
+and computes only its 2,048-token suffix at 434.28 PP / 24.62 TG, with
+zero replay. Capture takes 10.809 s outside the sample's PP/TG intervals.
+Total wall time is 184.24 s. The tokenizer replay matches all six stored
+physical corpus hashes, and the 128 IDs at 64K match the earlier native
+Q4 witness. Independent local review verifies 13 files and both release
+scans. Platform maximum 81.7 °C, GPU maximum 72 °C, peak owned allocation
+78,540 MiB. The measurement does not qualify 128K/256K or an extended
+continuation under the same temperature limit.
+Scope `evidence/g01-spark-q4-core-snapshot64k-20261211-r1/`.
+Plan `6977be668b4073b95961f39acb6f6c43325e7f361e77be9360ad345dfb13a1ea`.
+
+## December 11 — Attribute the 64K Q4 replay to the snapshot cap
+
+The released incremental Q4 trace records three successful checkpoint
+restores with size growing by exactly 16,900 bytes per token across the
+8K, 16K and 32K boundaries. Extrapolating the observed layout to 65,536
+physical tokens gives 1,224,210,616 bytes, which exceeds the native walk's
+fixed 1 GiB capture budget. The actual 65,536-token boundary retains zero
+bytes and replays the prefix in 166.47 s. The separate continuous cold
+256K run starts at 41.7 °C maximum platform temperature and hits the
+85.0 °C limit without replay. A bounded shared-core snapshot check can
+verify the replay remedy while the continuous thermal limit stays in force.
+See `evidence/g01-spark-gate-up-default-q4-cold256k-20261211-r1/snapshot-budget-replay.json`.
+
 ## December 11 — Spark cold original Q4 at 256K stops at the thermal limit
 
 The `af8ce890a` default bench starts one cold original-Q4 C1 AR request
