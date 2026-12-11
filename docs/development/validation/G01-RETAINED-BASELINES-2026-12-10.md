@@ -797,6 +797,33 @@ the independent release. Plan
 `ee09eb392c2b9fa1528f0ecf5aa94659cc377521a38a0e1df063dbc132b1a822`.
 Most of the short historical gap remains open.
 
+#### Same-order F32 score reduction in short MTP
+
+The gfx1151 DPP leaf retains the F32 XOR butterfly and softmax order. Its
+fixed-operands comparison preserves all 37,748,736 finite output words.
+The matched PP2048, chunk2048, C1 MTP, capacity 4,096 comparison uses TG128
+and cache off. Each model has two pairs. All generated IDs and MTP
+proposal and acceptance counts match. Attention sums use separate TG1
+traces across the 12 reached launches.
+
+| Model | Median PP, tok/s | Attention kernel sum, ms |
+| --- | ---: | ---: |
+| Q2 MTP | 1,590.69 → 1,606.74 | 160.616 → 144.577 |
+| Q4 MTP | 1,671.44 → 1,693.11 | 160.423 → 143.564 |
+
+All 13 commands, 93 artifact hashes and independent release pass. Plan
+`e3e236b82d0c8d0acbc28964a353d3af4b0bcd2ca5b759e484678b8a88d24f3f`.
+The masked build of `b0b27a96e` selects 12 DPP launches in short Q2 and
+Q4 MTP with no overrides. The short AR and full-allocation YaRN2 MTP
+controls select zero DPP launches. Both short MTP first IDs match
+the archive. All six traces, 61 artifact hashes and independent release
+pass. Plan `5d6f8a3338cd7b7ac053b093ebf5951369149fc884cc9512cb61d1a80566ce1c` and
+release `c17da5b58513b30606e4bdc8131783814efc2f092a31022f2c36ce809f2e2887`.
+
+The same-binary short MTP replay with DPP score reduction measures 1,590.69 → 1,606.74 tok/s PP on Q2 and 1,671.44 → 1,693.11 tok/s PP on Q4.
+The retained faster Q4 historical path still has a separate recovery gap.
+
+
 ## Spark and Point
 
 Spark r7 at ~2400 PP refers to the native affine4/group32 64K sample

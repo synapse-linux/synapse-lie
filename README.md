@@ -128,6 +128,7 @@ records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP
 repeat against the prior development build measures 1,660.25 versus
 1,656.52 tok/s PP at 2K. The single cold-start samples remain in the data.
+The same-binary short MTP replay with DPP score reduction measures 1,590.69 → 1,606.74 tok/s PP on Q2 and 1,671.44 → 1,693.11 tok/s PP on Q4.
 The separate Q4 AR resident-model repeat measures 1,579.97 → 1,584.23
 tok/s PP at 2K from archived alpha to the integrated build. Six steady
 samples per arm use the prepared-phase timer with prefix reuse disabled.

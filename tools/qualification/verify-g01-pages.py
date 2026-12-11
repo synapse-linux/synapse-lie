@@ -105,6 +105,16 @@ def main():
     halo_rates = f'{halo["first_pp_control"]:,.2f} to {halo["first_pp_candidate"]:,.2f} tok/s'
     if halo_rates not in page.read_text():
         raise SystemExit("Halo same-binary first-chunk summary differs from source")
+    dpp = checks["runtime_checks"]["halo_short_mtp_dpp"]
+    cases = {f"trace-{model}-{mode}-{capacity}": (12 if mode == "mtp" and capacity == 4096 else 0)
+             for model in ("q2", "q4") for mode, capacity in (("ar", 4096), ("mtp", 4096), ("mtp", 262273))}
+    if (not dpp["output_and_speculation_exact"] or dpp["exact_fixture_words"] != 37748736
+            or {key: value["dpp_calls"] for key, value in dpp["cases"].items()} != cases):
+        raise SystemExit("Halo DPP parity or automatic dispatch differs from source")
+    for model in ("q2", "q4"):
+        dpp_rates = " → ".join(f"{rate:,.2f}" for rate in dpp[model]["pp_tps"])
+        if any(f"{dpp_rates} tok/s PP on {model.upper()}" not in text for text in (summary, page.read_text())):
+            raise SystemExit("Halo DPP summary differs from source")
     data = validation / "g01-halo-c1-integrated-walk256k-2026-12-10.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
         raise SystemExit("Matched 256K development data differs from source")
