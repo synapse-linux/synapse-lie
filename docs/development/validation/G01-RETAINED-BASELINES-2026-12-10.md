@@ -1178,6 +1178,88 @@ Scope `worktrees/g01-halo-serving/evidence/g01-halo-early-sparse-f32-model8k-202
 Plan `ecd67e2171ee88cafad350466294c08c6bef334a7826c334b4e8df95f3d1b8db`.
 Release `c644e321c0fb92ce2f5dbaadc992ff72b9eab498d506f6a8cf172fedb9362909`.
 
+#### Ordered DPP reduction in the Halo bitmap reader
+
+`7ec0a90ac` replaces the lane exchange in the score sum with DPP and
+cross-half permutation. The XOR order and F32 arithmetic are retained.
+The compiled gfx1151 benchmark retains 128 VGPRs, zero scratch and the
+same LDS and barrier metadata. Static `bpermute` sites fall from 185 to
+125 and the new kernel has 48 DPP and 12 permutation sites.
+
+The GPU fixture agrees on 37,748,736 finite words. The saved and canonical
+original-Q2 EOS witnesses both preserve full logits, first argmax 760 and
+all 16-token streams across the full and split-at-9,475 runs. The review
+checks fresh, restored and capture-only frontiers. All 73 hashes verify.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-bitmap-dpp-eos-20261211-r1/`.
+Release `28afe8914609d3f5baac83298be85073524d5d82f12750551c75e77de83eb68c`.
+
+The original Q2/Q4 C1 AR ABBA uses four successive PP2048 windows with
+TG128, native RoPE, a 16K allocation and verified temporary checkpoints.
+All 32 output streams match. Separate traces confirm 12 new bitmap leaves
+in each sparse chunk and the original dense leaf in the first chunk.
+
+| Frontier | Q2 incremental PP control → DPP | Q4 incremental PP control → DPP |
+| ---: | ---: | ---: |
+| 4,096 | 1,346.40 → 1,390.69 | 1,368.78 → 1,418.62 |
+| 6,144 | 1,339.90 → 1,381.35 | 1,362.35 → 1,409.85 |
+| 8,192 | 1,336.19 → 1,376.65 | 1,357.02 → 1,399.94 |
+
+At 8K the traced attention leaves sum to 430.50 → 381.46 ms Q2 and
+427.99 → 376.38 ms Q4. The end-to-end TG changes across pairs remain
+within 0.43%. The release and local replay verify 93 hashes.
+`f36ea9034` restricts automatic selection to the qualified 16K allocation
+and three early sparse frontiers after bitmap admission. The rebuilt AR
+entry points reach that path and the exclusion controls preserve the
+original bitmap reader. At the same allocation MTP still uses generic
+attention. The frozen reviewer assumed it would reach the bitmap reader
+and exits 1. Offline replay verifies actual dispatch, exact paired IDs,
+85 hashes and independent release. Last-chunk attention is 377.43 ms AR
+versus 676.67 ms MTP on Q2 and 375.42 versus 668.54 ms on Q4. These traces
+establish a prefill route difference and motivate the matched MTP test.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-bitmap-dpp-model8k-20261211-r1/`.
+Release `dc3b66027e72c6db5fa4985095c59f06d5e768c9adb99f03f9dfe3336ccf11b3`.
+Normal-entry scope `worktrees/g01-halo-serving/evidence/g01-halo-bitmap-dpp-default-device-20261211-r1/`.
+Release `62decf81a9fa15c307fe7094e94a9fa7822447192acbb1e51de7c2ac626139aa`.
+
+#### Restore the F32 prefill route in Halo C1 MTP
+
+At 16,384 allocated positions the automatic MTP helper rejects every
+chunk, although the F32 route is qualified separately at the short
+4,096-position and long 262,273-position allocations. A same-binary
+`f36ea9034` ABBA compares generic MTP with
+`LIE_DIAG_QWEN_MTP_C1_F32_PREFILL=1`. All eight timed requests use
+original weights, the same physical corpus IDs, C1, PP2048/chunk2048 and
+TG128. Later chunks restore a temporary checkpoint and perform zero
+replay. Persistent prefix caching is disabled.
+
+| Frontier | Q2 PP generic → F32 | Q4 PP generic → F32 |
+| ---: | ---: | ---: |
+| 2,048 | 1,399.43 → 1,513.59 | 1,457.52 → 1,582.97 |
+| 4,096 | 1,154.95 → 1,362.40 | 1,194.64 → 1,417.08 |
+| 6,144 | 1,135.76 → 1,352.92 | 1,177.51 → 1,405.32 |
+| 8,192 | 1,132.93 → 1,349.03 | 1,170.72 → 1,385.25 |
+
+At 8K both paired PP changes are positive, +18.75% and +19.40% on Q2
+and +19.71% and +16.94% on Q4. Median TG is 34.510 → 34.529 and
+33.265 → 33.394 respectively. All 32 MTP output streams match per
+model/frontier and have the same counts of draft and accepted tokens.
+The retained AR pair has identical output IDs at the same four inputs
+for each model. These fixed-input checks establish output identity for
+the scope. Real tasks and fresh or persistent-cache continuation are
+separate quality gates.
+
+The four separate TG32 traces show twelve dense F32 kernels in chunk
+one and twelve sparse DPP kernels in each later candidate chunk. The
+8K attention sum falls 673.50 → 381.64 ms on Q2 and 670.71 → 377.83 ms
+on Q4. The control traces show twelve generic leaves per chunk. Replay
+matches the frozen reviewer byte for byte. All 93 artifact hashes and
+both independent release scans pass. The candidate is diagnostic. The
+next decision is whether to qualify a bounded 16,384-position automatic
+selector and preserve the existing short and long guards.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-mtp-f32-sparse-model8k-20261211-r1/`.
+Plan `204971a436484fee3a9fc28cdbb0300186f32b264c2730d5e94c4a4ffa1698f9`.
+Release `6b402db395d28439985f564b8e3e41feabf498639f084f7b347ae2f21135cf63`.
+
 #### Related verifier path
 
 The composed LIE provider uses vector verification for ordinary greedy
@@ -1531,6 +1613,38 @@ Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-down-two-output
 Plan `a7e67e684cfab9a485877427f3464f87fb26914574765f7ff69b4f787a33058a`.
 Registry after external verification
 `c093231bde67f16bf8f7b96e4fbdc7feb6efc03e5622258daa723e0d8d02b5ee`.
+
+#### Spark original Q4 grouped gate/up activation reuse
+
+`19aefa709` consumes each BF16 activation packet for two Q4_K output rows
+in one warp while retaining the per-row FMA and reduction order. It retains
+the qualified grouped MXFP4 down path. The three host tests pass normally
+and with ASan, UBSan and LeakSanitizer. The first masked build failed in
+CMake because the native test target requires a core-only configuration.
+A separately configured fixture builds successfully. GPU fixed operands
+confirm 72,547,200 exact BF16 words and both fault guards.
+
+The original Q4 C1 AR ABBA uses fixed physical PP2048, chunk2048 and TG32
+at allocation 4,096. Prefill rises from 403.87 to 460.02 tok/s in the
+unprofiled comparison. The two paired gains are 14.01% and 13.81%.
+Decode medians are 26.026 and 26.027 tok/s. All output IDs and logit hashes
+match. Separate CUDA traces confirm 48 gate/up launches and X-grid 160
+to 80. Their time falls from 2,729.76 to 2,091.46 ms. The down shape and
+3,072 direct decode dispatches stay fixed. Independent release and replay
+verify 39 text artifacts and both SQLite traces.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-gate-up-two-outputs-model2k-20261211-r1/`.
+Plan `7ad765ef8ed8c543c11b76e562f2dc0da3913d1581c9d1cd620879610fc80c9c`.
+
+The candidate and control pass all three fixed original-Q4 server cases
+with identical output IDs. `af8ce890a` selects the two-output gate/up
+path for the qualified full grouped BF16 chunk. The rebuilt model entry
+point confirms grid 80 with the default and grid 160 with explicit opt-out.
+The compact route, partial Q4 shape and original Q2 exclusion controls pass.
+Independent replay verifies 34 text hashes and three raw CUDA traces.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-gate-up-two-outputs-quality-20261211-r1/`.
+Plan `c23afd5fc66470f1569643932b7af0409168c1543c6ebc28c8da3a71c369bf9d`.
+Normal-entry scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-gate-up-default-device-20261211-r1/`.
+Plan `d9b269cab9acab494355df803748fc69bd055ecb871ae3849a286b6c99726f57`.
 
 #### Current Spark Q2/Q4 fixed-2K cohorts
 
@@ -3769,6 +3883,22 @@ Plan `2ba3f9bc370743f02a0f7b131a992aaa958bf3d9e263b56874eb9dc67fea6635`.
 The 128K row times the whole prompt. The 128K incremental point, 256K
 and long-context cohorts remain open.
 [Matched scope and receipts](g01-spark-q4-context-2026-12-11.json).
+
+The later `af8ce890a` default repeats the approach on one cold original-Q4
+request with 262,015 physical IDs, 262,144 positions, C1 AR, chunk2048 and
+TG128. This avoids replay of earlier frontiers. After 267.79 s two platform
+sensors reach 85.2 °C against the 85.0 °C limit. The GPU is 73 °C at the
+trip and peaks at 74 °C. The keeper exits 125, the child receives SIGTERM,
+and the bench records an interrupted prefill with no completed sample.
+Peak owned CUDA allocation is 80,086 MiB. Offline review verifies ten
+file hashes and 250 thermal samples. Independent retirement scans are
+empty and the release registry SHA is
+`8f33ccbdf496cb6d08f06ef2673f15fc40efb33a78e6f869bab495bb702eae9b`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-gate-up-default-q4-cold256k-20261211-r1/`.
+Plan `4008b8cf89601cc9f0619e72a950aa76b0489813700a71f1fe4ec6de897775d0`.
+A future thermal-safe incremental comparison needs explicit attribution
+of any cooldown, checkpoint or replay cost. The continuous cold 256K
+result and the long-context cohorts remain open.
 
 ### Spark original Q4 C1 device guard
 

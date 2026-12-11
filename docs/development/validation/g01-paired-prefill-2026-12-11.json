@@ -1,0 +1,68 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "chunk": 2048,
+  "concurrency": 1,
+  "mode": "AR",
+  "rows": [
+    {
+      "platform": "Strix Halo",
+      "model": "Q2",
+      "frontier": 8192,
+      "prefill_tokens": 2048,
+      "output": 128,
+      "allocation": 16384,
+      "control_pp": 1336.1858506214953,
+      "candidate_pp": 1376.6500305103386,
+      "paired_pp_pct": [
+        2.9605161155106696,
+        3.0962778116776057
+      ],
+      "control_tg": 30.836668145073823,
+      "candidate_tg": 30.770862424244257,
+      "output_ids_exact": true,
+      "measured_build": "7ec0a90ac",
+      "selected_build": "f36ea9034",
+      "plan_sha256": "b7c13d4695002a66f50508ecc1b43de90ee618ac2f3aa43e15e39bda08a16f17"
+    },
+    {
+      "platform": "Strix Halo",
+      "model": "Q4",
+      "frontier": 8192,
+      "prefill_tokens": 2048,
+      "output": 128,
+      "allocation": 16384,
+      "control_pp": 1357.018271329072,
+      "candidate_pp": 1399.9432250429486,
+      "paired_pp_pct": [
+        3.182408227095279,
+        3.1439683526105044
+      ],
+      "control_tg": 28.94294220035306,
+      "candidate_tg": 28.963015783978356,
+      "output_ids_exact": true,
+      "measured_build": "7ec0a90ac",
+      "selected_build": "f36ea9034",
+      "plan_sha256": "b7c13d4695002a66f50508ecc1b43de90ee618ac2f3aa43e15e39bda08a16f17"
+    },
+    {
+      "platform": "DGX Spark",
+      "model": "Q4",
+      "frontier": 2048,
+      "prefill_tokens": 2048,
+      "output": 32,
+      "allocation": 4096,
+      "control_pp": 403.8681084224467,
+      "candidate_pp": 460.0155524538261,
+      "paired_pp_pct": [
+        14.010864450603666,
+        13.805496451012388
+      ],
+      "control_tg": 26.02627777981037,
+      "candidate_tg": 26.027123151133658,
+      "output_ids_exact": true,
+      "measured_build": "19aefa709",
+      "selected_build": "af8ce890a",
+      "plan_sha256": "7ad765ef8ed8c543c11b76e562f2dc0da3913d1581c9d1cd620879610fc80c9c"
+    }
+  ]
+}

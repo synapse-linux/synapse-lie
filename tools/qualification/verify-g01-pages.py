@@ -427,6 +427,25 @@ def main():
             or any(data.name not in surface for surface in (readme, section, bench_html))
             or any(f"{row[3]} / {row[4]} tok/s" not in readme for row in q4_rows[-2:])):
         raise SystemExit("Spark Q4 context table, README or evidence links differ from source")
+
+    data = validation / "g01-paired-prefill-2026-12-11.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Paired prefill data differs between project and Pages")
+    paired = json.loads(data.read_bytes())
+    if (paired["chunk"], paired["concurrency"], paired["mode"]) != (2048, 1, "AR"):
+        raise SystemExit("Paired prefill protocol differs from source")
+    rows = []
+    for sample in paired["rows"]:
+        if not sample["output_ids_exact"] or min(sample["paired_pp_pct"]) <= 0:
+            raise SystemExit("Unqualified result in paired prefill table")
+        rows.append([f'{sample["platform"]} {sample["model"]}', f'{sample["frontier"]:,}',
+                     f'{sample["control_pp"]:,.2f} → {sample["candidate_pp"]:,.2f}',
+                     f'{sample["control_tg"]:,.2f} → {sample["candidate_tg"]:,.2f}'])
+    table = MatchedTable("g01-paired-prefill-table")
+    table.feed(bench_html)
+    if (table.rows[1:] != rows or any(row[2] not in readme for row in rows)
+            or any(data.name not in surface for surface in (readme, bench_html))):
+        raise SystemExit("Paired prefill table, README or evidence links differ from source")
     print("Release and development data, README, Pages tables and links agree")
 
 

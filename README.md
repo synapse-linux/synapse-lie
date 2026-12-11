@@ -182,6 +182,11 @@ In the same-window Halo Q4 C8 repeat at 8K per user, aggregate AR TG
 measures 73.02 → 72.99 tok/s and MTP PP measures 1,190.67 → 1,190.31 tok/s.
 All 64 archived output streams are exact.
 [Matched Q4 C8 data](docs/development/validation/g01-halo-q4-c8-matched-2026-12-11.json).
+Two later C1 AR comparisons use PP2048 and equal inputs in each pair.
+At the 8K Halo frontier, incremental PP rises 1,336.19 → 1,376.65 tok/s
+on Q2 and 1,357.02 → 1,399.94 tok/s on Q4 with TG128. On Spark Q4, the fixed
+2K comparison with TG32 measures 403.87 → 460.02 tok/s PP. Output IDs match
+within each comparison. [Matched prefill data](docs/development/validation/g01-paired-prefill-2026-12-11.json).
 [Results and receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md)
 · [checkpoint data](docs/development/validation/g01-fixed2048-checkpoints-2026-12-10.json).
 
