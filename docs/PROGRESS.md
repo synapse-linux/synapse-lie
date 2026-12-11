@@ -90,6 +90,25 @@ during prefill. Measure their device costs separately. This initial
 guard has no historical original-Q4 comparator.
 Evidence `evidence/g01-spark-original-q4-guard-model2k-20261211-r1/`.
 
+The original Q4 C1 device trace uses the same candidate and physical IDs.
+All 32 generated IDs and prefill logits match the unprofiled guard.
+Between the 2,048-row embedding and the first decode embedding, 48
+routed Q4_K gate/up launches take 9,605.62 ms and 48 MXFP4 down
+launches take 4,010.96 ms. Together they account for 95.27% of the
+14,292.64 ms kernel total. Shared Q8 gate/up and down take 78.93 ms
+combined, with 3.47 ms for their activation and publication. The remaining
+kernels take 593.65 ms. The two routed leaves launch one block group per
+token and routed slot. A grouped gate/up prefill on the original packed
+weights is the first candidate to compare. Hardware memory traffic and
+throughput of any replacement remain unmeasured.
+
+The initial keeper runs without descendant tracking and aborts with exit
+125 while Nsight starts its child. The first release scan still sees a
+client. The repeat release check passes, and the next attempt uses the
+existing process-tree gate. The profile, all 11 stage hashes, offline
+SQLite replay and two retirement scans pass.
+Evidence `evidence/g01-spark-original-q4-pp2048-device-20261211-r2/`.
+
 ## December 11 — Restore packed Q8 shared down at fixed 2K on Spark
 
 `dd0a76796` admits the original Q2 M2048/N2560/K640 shared-down projection

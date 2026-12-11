@@ -48,8 +48,11 @@ output IDs match. Both report 48 direct routed prefill enqueues and zero
 packed expert bytes and FP8 stages. Control PP/TG are 141.40/23.15 tok/s
 and candidate PP/TG are 142.35/25.57 tok/s. The single measurements
 establish working dispatch and expose the slow ungrouped prefill path.
-They have no matched historical Q4 baseline. Profile routed experts and
-shared dense projections separately before attributing the cost.
+They have no matched historical Q4 baseline. A separate original-Q4 CUDA
+trace attributes 95.27% of the kernel time to routed Q4_K gate/up and
+MXFP4 down. The shared Q8 projections use 78.93 ms of the 14,292.64 ms
+kernel budget. Prioritize a grouped gate/up prefill over the original
+weight layout. [Device trace and limits](PROGRESS.md#december-11--qualify-initial-spark-q4-original-weight-admission).
 See `evidence/g01-spark-original-q4-guard-host-20261211-r1/` and
 `evidence/g01-spark-original-q4-guard-model2k-20261211-r1/`.
 
