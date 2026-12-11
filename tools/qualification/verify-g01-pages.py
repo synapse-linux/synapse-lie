@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Verify release and fixed2048 development datasets across docs and Pages."""
+"""Verify release and matched development datasets across docs and Pages."""
 import argparse
 from html.parser import HTMLParser
 import json
@@ -148,6 +148,37 @@ def main():
         raise SystemExit("Resident Q4 AR summary differs from source")
     if f'{page.name}#g01-c1-walk256k' not in bench_html:
         raise SystemExit("Benchmark manual is missing the 256K replay link")
+    halo_c8_data = validation / "g01-halo-q4-c8-matched-2026-12-11.json"
+    if halo_c8_data.read_bytes() != (args.pages / "data" / halo_c8_data.name).read_bytes():
+        raise SystemExit("Halo Q4 C8 confirmation data differs between project and Pages")
+    halo_c8 = json.loads(halo_c8_data.read_bytes())
+    if (halo_c8["users"] != 8 or halo_c8["physical_prompt_tokens_per_user"] != 8192
+            or halo_c8["chunk"] != 2048 or halo_c8["output_tokens_per_user"] != 128
+            or halo_c8["samples_per_arm_mode"] != 2 or halo_c8["exact_archived_output_streams"] != 64):
+        raise SystemExit("Halo Q4 C8 geometry or output parity differs from source")
+    wanted = []
+    for mode in ("ar", "mtp"):
+        timing = halo_c8["modes"][mode]["timing"]
+        wanted.append([
+            mode.upper(),
+            *(f'{timing["prefill_tps"][arm]:,.2f} / {timing["decode_tps"][arm]:.2f}'
+              for arm in ("release", "integrated")),
+            *(f'{timing[k]["delta_pct"]:+.2f}%'.replace("-", "−")
+              for k in ("prefill_tps", "decode_tps")),
+        ])
+    section = report.split("#### Same-window Q4 C8 confirmation\n", 1)[1]
+    section = section.split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith(("| AR", "| MTP"))]
+    table = MatchedTable("g01-halo-q4-c8-table")
+    table.feed(bench_html)
+    if markdown_rows != wanted or table.rows[1:] != wanted:
+        raise SystemExit("Halo Q4 C8 confirmation tables differ from source")
+    ar_tg = halo_c8["modes"]["ar"]["timing"]["decode_tps"]
+    mtp_pp = halo_c8["modes"]["mtp"]["timing"]["prefill_tps"]
+    readme = (base / "README.md").read_text()
+    if any(f'{row["release"]:,.2f} → {row["integrated"]:,.2f}' not in readme for row in (ar_tg, mtp_pp)):
+        raise SystemExit("Halo Q4 C8 confirmation summary differs from source")
     data = validation / "g01-spark-qualification-2026-12-10.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
         raise SystemExit("Spark qualification data differs between project and Pages")
@@ -218,6 +249,12 @@ def main():
     table.feed(bench_html)
     if markdown_rows != wanted or table.rows[1:] != wanted:
         raise SystemExit("Spark deep QSA tables differ from source")
+    preset = refine["release_preset_confirmation"]
+    preset_rates = " → ".join(f'{preset[arm]["prefill_tps"]:,.2f}' for arm in ("control", "candidate"))
+    if (preset["frontier"] != frontiers[-1] or preset["samples_per_arm"] != 2
+            or not preset["exact_output_and_prefill_logits"]
+            or any(preset_rates not in version for version in (readme, bench_html))):
+        raise SystemExit("Spark release preset summary differs from source")
     cohorts = spark["cohort"]["widths"]
     exact = sum(row["exact_streams"] for row in cohorts.values())
     c1 = cohorts["c1"]

@@ -1,0 +1,146 @@
+{
+  "schema": "synapse-lie.g01.halo-q4-c8-matched.v1",
+  "source_date": "2026-12-11",
+  "model": "Qwen3.8 Flash Next Antirez Q4",
+  "platform": "Strix Halo",
+  "protocol": "same-window direct shared-core cohort",
+  "users": 8,
+  "physical_prompt_tokens_per_user": 8192,
+  "chunk": 2048,
+  "output_tokens_per_user": 128,
+  "allocated_context": 16384,
+  "samples_per_arm_mode": 2,
+  "metric_unit": "tok/s",
+  "metric_aggregation": "harmonic mean; decode throughput is aggregate",
+  "use_of_lossless_row_backing": true,
+  "kv_reuse": false,
+  "exact_archived_output_streams": 64,
+  "plan_sha256": "58153ba128d389f7c331a8e8fabd7706d582d15b7ec64bb84a7f572d34fabafd",
+  "review_sha256": "4855ed412cb1e77741a8fc01d558e769975f4e203a0475ac84cc526b4da6b746",
+  "release_sha256": "3e9761033cbd3372c65784a3c9e2c58c8a357d0f9989b5633b9008b40600b7f5",
+  "build_hashes": {
+    "release": "2fa3de3abf39fad3240cfaac9a736b2e33fbea770b121ad74681f92b30fe0f5e",
+    "integrated": "b2e7b458c9ec60759eed46f0dc9c788f2625bf7312b26af8cba93facb0d4db7b"
+  },
+  "source_build": "fb3c37da532e3163dabe7f7f5b4b1cb05ca36641",
+  "modes": {
+    "ar": {
+      "timing": {
+        "prefill_tps": {
+          "release": 1192.7457486321155,
+          "integrated": 1189.22634227305,
+          "delta_pct": -0.2950676087591697,
+          "paired_pct": [
+            -0.5386286251243266,
+            -0.052340096193126406
+          ]
+        },
+        "decode_tps": {
+          "release": 73.01637677465828,
+          "integrated": 72.99243292156058,
+          "delta_pct": -0.03279244212788246,
+          "paired_pct": [
+            -0.11370562431878284,
+            0.0481032000095194
+          ]
+        },
+        "wall_tps": {
+          "release": 14.781814540350059,
+          "integrated": 14.745398596127673,
+          "delta_pct": -0.24635638691704598,
+          "paired_pct": [
+            -0.457942232536257,
+            -0.035310707810420894
+          ]
+        }
+      },
+      "order": [
+        "release-a",
+        "integrated-a",
+        "integrated-b",
+        "release-b"
+      ],
+      "samples": {
+        "release-a": {
+          "prefill_tps": 1197.7194486345195,
+          "decode_tps": 73.08344613738265,
+          "wall_tps": 14.832191718586367
+        },
+        "integrated-a": {
+          "prefill_tps": 1191.2681888354928,
+          "decode_tps": 73.00034614867846,
+          "wall_tps": 14.764268848696215
+        },
+        "integrated-b": {
+          "prefill_tps": 1187.1914832281188,
+          "decode_tps": 72.98452140984212,
+          "wall_tps": 14.726576518230232
+        },
+        "release-b": {
+          "prefill_tps": 1187.8131857921571,
+          "decode_tps": 72.94943039943128,
+          "wall_tps": 14.731778413461088
+        }
+      }
+    },
+    "mtp": {
+      "timing": {
+        "prefill_tps": {
+          "release": 1190.667969037481,
+          "integrated": 1190.30519835543,
+          "delta_pct": -0.030467829108071776,
+          "paired_pct": [
+            0.08371990089648396,
+            -0.1443938801358957
+          ]
+        },
+        "decode_tps": {
+          "release": 71.2095184672383,
+          "integrated": 71.16200961494305,
+          "delta_pct": -0.06671699699403177,
+          "paired_pct": [
+            0.013741172002301738,
+            -0.14684466613441582
+          ]
+        },
+        "wall_tps": {
+          "release": 14.677604459784655,
+          "integrated": 14.672754972746757,
+          "delta_pct": -0.03304004445129349,
+          "paired_pct": [
+            0.06670577277136935,
+            -0.13253297834359135
+          ]
+        }
+      },
+      "order": [
+        "integrated-a",
+        "release-a",
+        "release-b",
+        "integrated-b"
+      ],
+      "samples": {
+        "integrated-a": {
+          "prefill_tps": 1191.6722160109337,
+          "decode_tps": 71.30876936835634,
+          "wall_tps": 14.691402001225683
+        },
+        "release-a": {
+          "prefill_tps": 1190.6753837596511,
+          "decode_tps": 71.29897205397053,
+          "wall_tps": 14.681608520806613
+        },
+        "release-b": {
+          "prefill_tps": 1190.6605544076583,
+          "decode_tps": 71.1202890609417,
+          "wall_tps": 14.673602582192855
+        },
+        "integrated-b": {
+          "prefill_tps": 1188.9413134339015,
+          "decode_tps": 71.01585270991633,
+          "wall_tps": 14.654155219660373
+        }
+      }
+    }
+  }
+}

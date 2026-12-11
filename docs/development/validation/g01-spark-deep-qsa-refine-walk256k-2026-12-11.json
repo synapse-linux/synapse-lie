@@ -404,5 +404,24 @@
   "release_registry_sha256": "b88fa0246390f8cc706147aa8d854c57507d0aca0d9c467c4211426fcdb46ea1",
   "rope_scaling": "native",
   "samples_per_arm": 2,
-  "scope": "Same-source original Q2 AR on Spark with QSA refinement as the only switch. Native is the separately measured matching earlier walk. Capture and replay are outside PP/TG."
+  "scope": "Same-source original Q2 AR on Spark with QSA refinement as the only switch. Native is the separately measured matching earlier walk. Capture and replay are outside PP/TG.",
+  "release_preset_confirmation": {
+    "source_build": "0d9fdf585c4c2d776fe097ce68f14f36799ace7a",
+    "candidate_bench_sha256": "cb5c92c9c4cab75cd2d3a1a13ac519006ede5852c899e5907075f158e6bcd75b",
+    "promotion_commit": "ccad66c5c",
+    "plan_sha256": "8934276bd4cf5e34da6f8fc438d958afb7e4b4ceafc6456c070a245e6c76c76d",
+    "review_sha256": "0609896bef889caf6414c2d151fa6180821e117720161656563b246f90b54bd1",
+    "samples_per_arm": 2,
+    "exact_output_and_prefill_logits": true,
+    "frontier": 262015,
+    "control": {
+      "decode_tps": 26.15078097907574,
+      "prefill_tps": 1393.6535332118792
+    },
+    "candidate": {
+      "decode_tps": 26.108371852926176,
+      "prefill_tps": 1738.3372496962616
+    },
+    "pp_delta_percent": 24.732382064142456
+  }
 }

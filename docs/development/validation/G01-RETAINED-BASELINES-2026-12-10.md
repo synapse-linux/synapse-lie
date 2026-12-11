@@ -2718,6 +2718,39 @@ before a matched 128K run. Keep the existing 2K and deep-prefill
 controls. Task-quality acceptance for the deep default still needs
 original-model tasks that exercise its eligible band.
 
+The scorer and selector are restored from the native source in local
+commit `1c6e4702c`, under independent build switches. Four host contracts
+pass three times in normal and sanitizer modes. LeakSanitizer cannot
+run under the first sandboxed invocation. The untraced repeat uses
+leak detection and passes. The four masked bench and server compositions
+and fixed-operand CUDA fixture build and independently release.
+
+The fixture verifies ten cases and 40 graph replays. Both leaves match
+the generic control for all score words, selected IDs, counts, statuses
+and tail guards. Tests independently vary the context, use an odd pitch,
+and verify ties, upstream and position faults. All six stage hashes
+and both release scans pass. The model timing gate remains separate.
+
+The first original-model runner reaches four successful masked checks
+and stops before inference on an undefined timer reference. The
+independent release verifies two empty scans. R2 corrects the runner
+and retains the same benchmark and binary identities. Its twelve
+model commands include four fixed2048 sentinel runs and two
+reverse-order four-arm corpus walks to 128K.
+
+See `worktrees/g01-spark-serving/evidence/g01-spark-native-qsa128k-build-20261211-r1/`,
+`g01-spark-native-qsa128k-oracle-20261211-r1/` and
+`g01-spark-native-qsa128k-model-20261211-r2/` in that evidence directory.
+
+Three long task prompts are staged for separate deep-QSA OFF/ON quality
+qualification using the already built release-preset servers. They check
+late correction, ordered ledger recall and typed tool arguments. The
+checker requires matched physical input IDs, zero cache reuse,
+more than 64 prefill chunks and independent expected answers for each
+arm. Local rehearsal checks refusal of answer regressions, different
+physical inputs and two failing arms. This preparation runs no model.
+See `worktrees/g01-spark-serving/evidence/g01-spark-deep-qsa-task-quality-20261211-r1/`.
+
 ### Spark original Q4 C1 device guard
 
 Two same-source `dd0a76796` builds run original Antirez Q4 on the
@@ -2863,6 +2896,27 @@ Release SHA256 `b7f1ee36ce60d9776625e5154f093b8820793401ff3d224e8f45bf04f10f0e1a
 See `worktrees/g01-halo-serving/evidence/g01-halo-release-c8-receipt-discovery-20261211-r1/`
 and the `g01-halo-q2-integrated-c8-8k-20261211-r1` and
 `g01-halo-q4-integrated-c8-8k-20261211-r1` folders in the same evidence directory.
+
+#### Same-window Q4 C8 confirmation
+
+The pinned release executable and `fb3c37da5` run together on Halo with
+the same frontend, inputs and flags. The AR order is release, integrated,
+integrated, release. MTP reverses it. Both use the same lossless row backing.
+The harmonic means summarize two samples per arm and mode.
+
+| Mode | Release PP / aggregate TG | Integrated PP / aggregate TG | PP change | TG change |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 1,192.75 / 73.02 | 1,189.23 / 72.99 | −0.30% | −0.03% |
+| MTP | 1,190.67 / 71.21 | 1,190.31 / 71.16 | −0.03% | −0.07% |
+
+The two matched AR TG changes are −0.11% and +0.05%. The two MTP PP
+changes are +0.08% and −0.14%. The earlier lower results do not repeat
+in this direct comparison. The host VM counters again indicate background
+reclaim and cannot attribute the earlier low sample to a specific cause.
+All eight requests, 64 archived output streams, 66 artifact hashes,
+offline review and two independent release scans verify.
+[Comparison data and receipt hashes](g01-halo-q4-c8-matched-2026-12-11.json).
+Raw scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-c8-matched-abba-20261211-r1/`.
 
 ### Optional delegation during G01
 
