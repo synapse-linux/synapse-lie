@@ -5913,6 +5913,34 @@ MTP remains slower than AR in aggregate TG under this workload.
 Plan `457df497cc2d6209d1a4e08dd786febb6787495631cecef079ac8c3fe7d63696`.
 Release SHA256 `e07cba3df0d9bbd5b209942a021398ec55fa2bb102de39d580b1d342db05ec57`.
 
+#### Current Halo Q2 C8 replay
+
+The latest `67bce4242` uses the retained frontend relink and matches its
+parent HIP image. Both modes use eight distinct physical 8,192-token
+prompts, chunk2048, TG128, 16,384 allocated positions, native RoPE and
+cache off. Each table cell is the harmonic mean of two observations.
+
+| Mode | Released PP / aggregate TG | Current PP / aggregate TG | Current end-to-end aggregate TG |
+| --- | ---: | ---: | ---: |
+| AR | 1,083.65 / 88.38 | 1,127.20 / 89.27 | 14.65 |
+| MTP | 1,153.84 / 79.99 | 1,144.50 / 80.20 | 14.56 |
+
+All 32 output streams match the corresponding released outputs, and
+AR and MTP agree throughout. MTP aggregate decode is 10.16% slower than
+same-build AR, close to the already observed release pattern. MTP
+offers 686 drafts and accepts 330 in each run. Its 92 batches and seven
+single rows take 12.72–12.82 s in the aggregate decode timer. AR uses 133
+batches and two single rows in 11.46–11.48 s. Dividing the aggregate
+timer by the total dispatch count gives 128.45–129.48 ms for MTP and
+84.88–85.05 ms for AR. These are elapsed decode averages over the mixed
+dispatches. Separate verifier, predictor and state costs before choosing
+a C8 change. Preserve the release-matched timer and the current C1 gains.
+
+All commands, review replay, 37 stage hashes and independent retirement
+pass. Plan `5eff0b91c7ffd40822a6dcb39b8ccc2500427ec7971355989c25ef2642502ee6`.
+Release `5c6a36fa8d5664ed324d451247a6d364145fa8e44b944c5c653f90546d4b2634`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-combined-c8-8k-20261211-r1/`.
+
 The original Q4 lossless row backing already exists. Its 102,400,491,520
 bytes and sealed source and data identities agree with the historical
 layout. The first metadata probe used the wrong receipt size. The
