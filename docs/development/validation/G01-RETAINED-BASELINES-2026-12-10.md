@@ -1605,14 +1605,17 @@ The public catalog at `eae24f705385ac425f33048988bb196db53dc083` indexes
 CC0 designation covers its original material. Upstream code and
 models retain their own terms. The following entries inform the
 existing G01 work without adding a runtime dependency.
-[Catalog](https://github.com/lxe/inference-optimization/tree/eae24f705385ac425f33048988bb196db53dc083) ·
-[Notice](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/NOTICE.md).
+[Catalog](https://github.com/lxe/inference-optimization/tree/eae24f705385ac425f33048988bb196db53dc083),
+[notice](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/NOTICE.md).
 
 | Technique | Application and next discriminator |
 | --- | --- |
 | Verify width priced by actual routed work | Record the unique expert count per layer, number of repeated routes, verified rows, draft and target GPU time, host waits, and committed tokens. Reuse the current 8K fixed-history Q2 widths two and three. Compare a grouped narrow IQ2/Q2_K path against the same AR reference before changing the adaptive controller. The current Q2 width-three cost already rises 8.44 ms in matched target kernels. [Expert grouping note](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/moe/unique-expert-dedup-token-grouping.md) · [HybridSpec](https://arxiv.org/abs/2611.04055v1) · [EVICT](https://arxiv.org/abs/2605.00342v2). |
-| Recurrent state replay | Measure state-write traffic and accepted/rejected tails before changing the GDN rollback contract. A scoped replay could keep committed state read-only during verification and apply the accepted updates once. Check conv, PLE, KV/index frontiers and the predictor along with full logits. The published implementation and gains do not qualify Halo C1. [ReplaySSM](https://arxiv.org/abs/2610.13778v1). |
+| Recurrent state replay | Keep committed state read-only during verification and apply only accepted updates. First price ongoing snapshots and copies as well as restore kernels. The retained Halo traces put the visible restore kernels at 0.52–1.02% of the profiled request decode time. State replay needs a separate cost comparison and forced rejection coverage for GDN/conv, PLE, KV/index frontiers and the predictor. [ReplaySSM](https://arxiv.org/abs/2610.13778v1). |
 | Time a whole verification cycle at fixed acceptance | For each paired request keep physical input, output IDs, committed tokens per cycle, draft/accept counts and stop behavior. Report latency by reached width, including draft, target and commit. At the observed Q2 mix of 1.883 tokens per measured call and the AR suite rate of 31.49, a 1.50× target at that same acceptance would need about 39.9 ms per cycle, versus 49.71 ms observed. That is a budget estimate from the reported means. [Benchmark normalization note](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/speculative-benchmark-normalization.md). |
+| Predictor K/V from accepted backbone hidden rows | The catalog’s same-model case makes predictor-state refresh a testable cause of lost acceptance. LIE already has a K/V-only replay composition in `adapters/gufo-state/qwen-mtp-cache-replay-candidate-edits.json`. Compare the first draft after cold and restored prefill and after a rejected second proposal to determine whether there is a gap. Check source, position and exact hidden-row identity before considering changes to the draft head. The qfnx receipts use different weights, hardware and timing conditions. [Native MTP note](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/native-mtp-chained-self-speculation.md). |
+| MoE bytes by executed route plan | For Spark Q4, derive bytes from the actual grouped Q4_K gate/up and MXFP4 down jobs at PP2048, including separate groups that reread an expert. Compare the latest two-output leaves with the retained replay and keep the shared Q8 path fixed. Earlier compact scheduling reduced the launched grid from 7,684 to 6,145 groups and raised end-to-end PP by only 0.48%. Use kernel time and observed traffic before promoting further route-packing experiments. [Timed route accounting](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/price-moe-floor-from-timed-routing-bytes.md). |
+| Fused reconstruction versus a staged GEMM | Screen the crossover by rows assigned to each expert. The 2,048-token original Q4 trace has 22,528 routed and shared slots across 513 expert IDs in each layer. The resulting 43.9 rows per ID is a mean. Use the actual histogram and preserve route weights, decoded weight values and reduction order in a GB10 fixed-operand comparison. The catalog's thresholds depend on donor formats, shapes and GPUs. [Fused prefill GEMM](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/gemm-gemv/fused-dequant-tiled-prefill-gemm.md). |
 | GDN chunked WY prefill | Candidate at the already instrumented GDN boundary. Qualify against the original F32 recurrent state and end-to-end output before considering the extra grouped transforms. The catalog reports mixed outcomes by GPU and a small end-to-end gain in its Strata Halo example. The immediate 2K AR/MTP route repair has a narrower, already measured cause. [Catalog note](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/linear-attention-ssm/gdn-chunked-wy-tensor-core-prefill.md) · [FlashQLA](https://github.com/QwenLM/FlashQLA). |
 
 DeepInfer's variable-length verification supports the cost-based
@@ -1688,6 +1691,60 @@ pass independently of the two empty retirement scans.
 Plan `d0409c0924a03b24f8e2c4fb7c1641ec94e77693f7e087a8088f052951037fc9`.
 Release `9faa0ec02b8e4d01b247b00e5e57475540bb1ae7a4f6baaa6d1b64f6c8f18be4`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-grouped-gate-model8k-20261211-r1/`.
+
+The paired device scopes confirm that the gate-only change replaces
+5,280 singleton launches with 2,640 grouped width-two launches and
+6,432 singleton launches with 48 width-two plus 2,112 width-three
+launches at the two configured greedy depths. Q2_K Rows4 down remains
+at 5,328 and 6,480 calls and recurrent rollback counts match. Including
+group-map work, gate kernel sums are 244.29 → 232.62 ms and 281.65 →
+262.59 ms. These are profiled sums. All four ID streams, MTP counters,
+45 hashes and both release scans agree. Plan
+`2bddcad38b8b7944771267a16197dddbab869fb871bfeb10c5868cd49eb659e5`.
+Release `0baa3bb34371a9c3f902423320193e8e03739f03a06fcfc70bb75cf7450a10f7`.
+
+Seeded sampling at temperature 0.6, top-p 0.95 and seed 60261211
+preserves the output and all counters in both pairs, with 756 matching
+GDN rollback launches. Both requested depths reach 2,256 grouped
+width-two launches each. The frozen review exits 1 on missing width
+three. The original provider caps this sampled non-lookup route at
+width two. The offline replay verifies 45 hashes and qualifies the
+reached width only. The original failure and both external scans are
+retained. Plan
+`7727e608d943e74a0bfd27167afd2af1ae8116f66f85b2b121af6889b6384b59`.
+Release `56a9d06905e97f85d87085bed940156c3419766d6a38eb291fbeb04505a9a620`.
+Replay `python3 evidence/g01-halo-q2-mtp-grouped-gate-sampled8k-20261211-r1/verify-sampled-cap.py`
+from `worktrees/g01-halo-serving`.
+
+The local CSV replay checks all 45 sealed hashes and uses the decode
+duration of the same profiled job as the denominator.
+
+| Greedy depth and gate | GDN restore launches | Restore sum, ms | Profiled decode, ms | Ratio |
+| --- | ---: | ---: | ---: | ---: |
+| 2, serial | 540 | 14.998 | 2,882.70 | 0.520% |
+| 2, grouped | 540 | 14.893 | 2,819.77 | 0.528% |
+| 3, serial | 936 | 29.035 | 2,923.17 | 0.993% |
+| 3, grouped | 936 | 29.086 | 2,858.99 | 1.017% |
+
+These sums cover the explicit `RestoreGdnStateKernel` launches.
+Writes folded into GDN, PLE and convolution bookkeeping, device copies
+and host waits still need attribution. Use the unprofiled pairs for TG.
+Replay `python3 evidence/g01-halo-q2-mtp-grouped-gate-device8k-20261211-r1/rollback-time.py`
+from `worktrees/g01-halo-serving`.
+
+The original Q2 dynamic-chunk RAM probe stops in the serial control.
+After a valid 8,192-token hit, the 4,096-chunk cold case computes 8,192
+tokens in three provider calls against the fixture's expectation of two.
+The same fixed-chunk continuation then passes with the serial and grouped
+gates. Both compute 8,192 cold tokens in four calls and restore all 8,192
+in the next repetition with zero prefill calls. All 384 IDs and all MTP
+counters match. The replay matches the frozen review and verifies 25
+artifact hashes and two retirement scans. Dynamic-chunk behavior remains
+open outside the fixed-2,048 contract. Plan
+`a10f6e22bf02a85d29a5233fcc7df6e01eeed6a8c9d3546ae24503195cba524c`.
+Release
+`ebc8a8a6fecc582f799bad3b81cb2b3f1823dd5d14f1630e86764d6d467d5caa`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-grouped-gate-ram8k-20261211-r2/`.
 
 #### Halo original Q2 prefill differs with MTP at 2K
 
@@ -4429,6 +4486,31 @@ Replay plan `d1dbea0adf43377a2e2cc459892d12df85d22638a7c378f36df094b012d99d48`.
 Released registry `662718ba28bdae5ba7791b2c514746d5a8eb484ae06f33d7abbf8a666caa5850`.
 Replay `python3 evidence/g01-spark-sp18-q4-stage-replay-20261211-r2/review-layer10.py evidence/g01-spark-sp18-q4-gdn-ds4-replay-20261211-r1 --match-gdn-ds4`
 from `worktrees/g01-spark-serving`.
+
+The subsequent original Q4 C1/C8 check at physical 8K restores all 1,024
+C8 output IDs to the same-build C1 and archived walk, covering the old
+failure at index 99. The shared Q2 C1/C4 check at physical 64K retains
+all 512 C4 output IDs against both C1 references and the previous C4.
+In both cohorts the requested batch width is reached. The four commands
+and reviewers pass with all 36 hashes and two empty retirement scans.
+The selector and the shape/guard regression are committed as `e059f4d7e`.
+Normal and ASan/UBSan C17 dispatch tests pass three times each. The first
+masked production bench builds but the fixture configuration exits 1
+because its CMake switch requires a separate core-only build. The retry
+uses separate build directories and retains both receipts. This cohort
+scope provides single numerical observations. The repeated fixed2048
+guard remains separate. Plan
+`39d3dac67ae23ff17bb1b2e0871de38d7ca057ad8c423d7755eeb27726d8bcfc`.
+Released registry `5306ff02273eec14d12221edb1980664288f5c063bed041dca1ee989237b20da`.
+Replay `python3 evidence/g01-spark-sp18-gdn-ds4-cohorts-20261211-r1/replay.py`
+from `worktrees/g01-spark-serving`.
+
+The GPU-masked rebuild finishes both targets with the fixture configured
+as core-only. The independent release verifies all ten text artifacts,
+both binary identities and two empty retirement scans. Build plan
+`a5a0bcc4e9a7e9b83f5fc14266dbfa71794cbecdd73e17e38d2277bfc9419043`.
+Registry after release
+`070575c30f8fe356eb94ad1a950e515ab113c81358548388f0617e63c9a18504`.
 
 ### Spark original Q4 C1 device guard
 
