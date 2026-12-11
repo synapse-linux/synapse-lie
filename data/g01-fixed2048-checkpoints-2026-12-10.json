@@ -411,6 +411,23 @@
       "plan": "c0823504cd62e6721884e4fb53dfbe3cdd732a0b9cab1335d46cd6bcca988ab2",
       "order": "ABBA and BAAB",
       "aggregation": "median of four samples per arm"
+    },
+    {
+      "case": "Spark Antirez Q4 AR · exact grouped prefill candidate",
+      "tg_tokens": 32,
+      "control": [
+        141.77,
+        25.867
+      ],
+      "candidate": [
+        316.82,
+        26.23
+      ],
+      "control_build_id": "953b874a27940d4ac67a51f74e57befed1c64ab4",
+      "candidate_commit": "953b874a27940d4ac67a51f74e57befed1c64ab4",
+      "plan": "71cdfc9655360f105624fb0cf655ecbf2d7e0a710a005c2b4a63e640f538e3e3",
+      "order": "ABBA",
+      "aggregation": "median of two timed samples per arm; one warmup per process"
     }
   ],
   "runtime_checks": {
