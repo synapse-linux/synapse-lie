@@ -1,3 +1,38 @@
+## December 11 — Attribute Halo Q4 variation to prepared-row wait
+
+The R3 same-HIP-image observer measures the C17 row staging path on
+four original Q4 AR corpus walks. Across the eight matched storage
+comparisons, the change in prefill time agrees with the change in
+measured PLE wait within 2.33–17.59 ms. For the first chunk, original
+GGUF waits 848.14 and 985.34 ms. The two verified backing arms wait
+158.41 and less than 0.01 ms. Later chunks gain in one pair and lose in
+the other. Keep the published original-GGUF reference.
+
+R1 measured the unused demand-reader branch and lost the target-specific
+host define. R2 linked the uninstrumented stage object and was stopped.
+The initial R2 retirement retained a transient KFD entry. Its separate
+late release passes independent verification and preserves the original
+failure and 26 hashes. R3 verifies all four requests, all 2,048 IDs,
+both reviews, 37 hashes and both release scans.
+Scopes `evidence/g01-halo-q4-ple-reader-timing-20261211-r{1,2,3}/`.
+R3 release `8e7b6392396cb6c84749a3d253c1500444c9daaa5606008bd6ef27255e48bc25`.
+
+## December 11 — Measure target-only Halo Q2 verification
+
+The private host relink of `8ad12acde` preserves its HIP image. At the
+retained 8,192 physical Q2 input IDs, chunk2048 and TG96, the real
+verifier commits exact AR continuation IDs at widths two and three.
+Per-cycle target-only costs are 46.95 and 56.18 ms with the supplied
+proposals. Live MTP costs 49.59 and 66.58 ms and delivers 34.57 and
+31.34 tok/s. The two AR controls deliver 25.53 and 30.74 tok/s.
+The fixed-proposal rates describe full acceptance without neural
+proposal cost. They are diagnostic bounds with AR run-order variation.
+Keep the automatic policy. Both reviews, 49 sealed hashes and two
+empty retirement scans pass. All six 96-ID streams match the archived
+AR reference.
+Scope `evidence/g01-halo-q2-mtp-target-replay8k-20261211-r1/`.
+Release `397a21ec49daf97f0853e7630850f156ce34f5fa3273d7dd2baf872bed8a4dff`.
+
 ## December 11 — Halo Q4 PLE storage and Q2 verifier accounting
 
 Original Q4 C1 AR traces at the release allocation (262,273 positions,
