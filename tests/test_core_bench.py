@@ -226,6 +226,49 @@ class CoreBench(unittest.TestCase):
                                     else all(j['checkpoint_replay_ns'] == 0 for j in jobs))
                     self.assertEqual(rows[-1], {'event': 'complete', 'exit_code': 0})
 
+    def test_core_walk_records_pause_between_retired_points(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-walk-pause-') as tmp:
+            root = Path(tmp)
+            source = root / 'tokens.json'
+            source.write_text(json.dumps([i % 200 for i in range(384)]))
+            command = [BINARY, '--suite', 'corpus-walk-core', '--model', ':fixture:',
+                       '--tokens-file', str(source), '--ctx-start', '128', '--ctx-max', '384',
+                       '--step-incr', '128', '--ctx-alloc', '512', '--prefill-chunk', '128',
+                       '--gen-tokens', '16']
+            env = dict(os.environ)
+            for key in ('LIE_BENCH_WALK_PAUSE_MS', 'LIE_BENCH_SNAPSHOT_MAX_BYTES',
+                        'LIE_BENCH_DISABLE_SNAPSHOT', 'LIE_BENCH_FORCE_SNAPSHOT'):
+                env.pop(key, None)
+            references = []
+            for paced in (False, True):
+                if paced:
+                    env['LIE_BENCH_WALK_PAUSE_MS'] = '40'
+                output = root / f'{paced}.jsonl'
+                completed = subprocess.run(command + ['--output', str(output)], env=env,
+                                           capture_output=True, text=True, timeout=15)
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+                rows = [json.loads(line) for line in output.read_text().splitlines()]
+                events = [row['event'] for row in rows if row['event'] in ('walk_point', 'walk_pause')]
+                self.assertEqual(events, ['walk_point', 'walk_pause', 'walk_point', 'walk_pause', 'walk_point']
+                                 if paced else ['walk_point'] * 3)
+                self.assertEqual(rows[0].get('between_frontiers_pause_ms'), 40 if paced else None)
+                for pause in (row for row in rows if row['event'] == 'walk_pause'):
+                    self.assertFalse(pause['interrupted'])
+                    self.assertGreaterEqual(pause['elapsed_ns'], 40_000_000)
+                    self.assertEqual(pause['elapsed_ns'], pause['end_monotonic_ns'] - pause['begin_monotonic_ns'])
+                    self.assertEqual(pause['prompt_tokens'], 128 * (pause['after_point'] + 1))
+                points = [row for row in rows if row['event'] == 'walk_point']
+                self.assertEqual([row['restore_method'] for row in points], ['none', 'snapshot', 'snapshot'])
+                self.assertEqual([row['cached_tokens'] for row in points], [0, 128, 256])
+                references.append([row['output_ids'] for row in rows if row['event'] == 'job'])
+            self.assertEqual(references[0], references[1])
+            env['LIE_BENCH_WALK_PAUSE_MS'] = '300001'
+            invalid = root / 'invalid.jsonl'
+            refused = subprocess.run(command + ['--output', str(invalid)], env=env,
+                                     capture_output=True, text=True, timeout=15)
+            self.assertEqual(refused.returncode, 2, refused.stderr)
+            self.assertFalse(invalid.exists())
+
     def test_core_walk_oversize_and_failed_transfers_are_explicit(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-checkpoint-fail-') as tmp:
             root = Path(tmp); source = root / 'tokens.json'
