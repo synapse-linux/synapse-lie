@@ -1,0 +1,74 @@
+{
+  "bench_sha256": "65185d193ce1f45d0da3ef88a3414ce14cd734800c81a865ad24d2f60f6b7327",
+  "build": "3f483474d1311bba4bd35818550fd78f7bf19632",
+  "chunk": 2048,
+  "cold": {
+    "collected_files": 13,
+    "exit_code": 0,
+    "peak_gpu_c": 74.0,
+    "peak_owned_cuda_mib": 80708,
+    "plan_sha256": "2ba3f9bc370743f02a0f7b131a992aaa958bf3d9e263b56874eb9dc67fea6635",
+    "release_registry_sha256": "e637793cf828889d8363a5d54b9267b428f028d8a4973f0bf86a1b15b8ac030f",
+    "wall_seconds": 355.138376023
+  },
+  "corpus_sha256": "6c613b22e4e44e5dfdeb76d81b6bc61b3de3a6714d83542c7fc6b9080761e8ab",
+  "ctx_alloc": 262144,
+  "mode": "AR",
+  "model": "Qwen3.8 Flash Next Antirez Q4",
+  "output": 128,
+  "platform": "DGX Spark GB10",
+  "rope": "native",
+  "rows": [
+    {
+      "decode_tps": 22.3181954805077,
+      "frontier": 8192,
+      "input_timed": 8192,
+      "kind": "incremental-walk",
+      "prefill_tps": 395.6075092092167
+    },
+    {
+      "decode_tps": 23.28433818577128,
+      "frontier": 16384,
+      "input_timed": 8192,
+      "kind": "incremental-walk",
+      "prefill_tps": 397.81156248997206
+    },
+    {
+      "decode_tps": 24.791676765199494,
+      "frontier": 32768,
+      "input_timed": 16384,
+      "kind": "incremental-walk",
+      "prefill_tps": 395.11750251937724
+    },
+    {
+      "decode_tps": 24.162157605197603,
+      "frontier": 65536,
+      "input_timed": 32768,
+      "kind": "incremental-walk",
+      "prefill_tps": 390.5534230128907
+    },
+    {
+      "decode_tps": 24.24345592544609,
+      "frontier": 131072,
+      "input_timed": 131072,
+      "kind": "cold-prefill",
+      "prefill_tps": 387.60787685146533
+    }
+  ],
+  "schema": "synapse-lie.g01.spark-q4-context.v1",
+  "unmeasured": [
+    "128K incremental extension",
+    "262015-token frontier",
+    "long-context concurrent cohorts"
+  ],
+  "users": 1,
+  "walk": {
+    "collected_files": 10,
+    "exit_code": 125,
+    "plan_sha256": "e9de33ef45c4ae246840cc4b3746466884381a639b42c5f88da768195de8ead7",
+    "release_registry_sha256": "c4fb403aba2d4d30ec185b96f8b7e9c726792f0c07c2eadc28c455cc73448e98",
+    "replay_to_128k_seconds": 166.472033868,
+    "thermal_limit_c": 85.0,
+    "thermal_sensor": "acpitz"
+  }
+}

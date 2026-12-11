@@ -1358,8 +1358,28 @@ artifact hashes. Two external scans verify release and empty KFD.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-mtp-c1-q4-routed-serving-20261211-r1/`.
 Plan `28febd791a4679876e4f2356256170e906b7b30144390f5ed2f3144165a82bcd`.
 Release `59c3a7e6d5f1d149e5b686141befcb1e9ec7d7194136f777028514f70c5f7fba`.
-The next qualification uses normal selection and excludes unsupported
-target modes before changing the default.
+
+The normal selector at `184907e74` uses that grouped path for the C1
+text device verifier at two or three rows. At physical 8K, chunk2048,
+cache off and TG96, the adaptive A/B reaches 31.363 → 34.014 TG
+(+8.44% and +8.48% in the two pairs). Whole-prompt PP is
+1,231.36 → 1,227.00 (−0.66% and −0.02% in the pairs). All ordinary runs
+match the original 96 AR IDs, with 57 proposals, 43 acceptances and
+53 decode calls in each.
+
+Separate traces show 42 → 2,778 grouped Q4_K gate/up launches and
+5,297 → 65 independent gate/up launches after prefill. For host checks,
+both settings retain the same 42 grouped and 5,297 independent launches
+with matching output and speculative counters. The source gate restricts
+admission to one text sequence and excludes prompt lookup and vision.
+Live SSD reuse and broader modes have separate coverage. The recipe and
+the diagnostic opt-out contribute to the SSD numerical identity.
+
+The two source contracts, masked clients, 69 artifact hashes, offline
+review and independent release pass. Scope
+`worktrees/g01-halo-serving/evidence/g01-halo-mtp-c1-q4-routed-default-model8k-20261211-r1/`.
+Plan `882721f4e4441e2b2b1e7b057b6f02c14fe798297eb9f183cfacf0399fc11d6f`.
+Release `f78efb53338d4ac2b66039d02daa5e40960888e39b57fb9966251f5fac39537b`.
 
 ### Spark common Q8 paths and routed Q4 attribution
 
@@ -3709,6 +3729,46 @@ The four commands, all 26 artifact hashes, offline review and
 independent release pass. Plan `0f9b99600ea40c04b624541111012ba0a7e2cfe826d164b5e5acb80b743c2352`.
 [Paired rates and receipt identities](g01-spark-auto-checkpoint-walk256k-2026-12-11.json).
 
+
+### Spark original Q4 long-context admission
+
+The current `3f483474d` C1 bench walks the original Q4 weights on the
+retained SP18 physical corpus, native RoPE, chunk2048 and TG128. At the
+128K point the keeper stops the workload with exit 125 when two
+platform sensors reach 85 °C. The GPU is 74 °C at the trip and peaks at
+75 °C. Four frontiers finish with finite logits and all 128 output
+tokens each.
+
+| Frontier | Input tokens in timer | Prefill scope | PP | AR TG |
+| ---: | ---: | --- | ---: | ---: |
+| 8,192 | 8,192 | Corpus walk | 395.61 | 22.32 |
+| 16,384 | 8,192 | Corpus walk | 397.81 | 23.28 |
+| 32,768 | 16,384 | Corpus walk | 395.12 | 24.79 |
+| 65,536 | 32,768 | Corpus walk | 390.55 | 24.16 |
+| 131,072 | 131,072 | Cold prefill | 387.61 | 24.24 |
+
+The 65,536-token prefix is replayed in 166.47 s before the 128K
+sample starts. The incomplete application log also contains a
+workspace-capacity error. Source inspection shows that a successful
+resize can leave this diagnostic set when a later interruption
+ends the benchmark. The recorded thermal trip determines
+the keeper exit. No complete 128K or 256K sample is available from
+this window.
+
+Two independent empty scans and 10 collected file hashes verify.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-current-q4-walk256k-20261211-r1/`.
+Plan `e9de33ef45c4ae246840cc4b3746466884381a639b42c5f88da768195de8ead7`.
+The cold 128K request uses the same physical prefix, allocation, chunk
+and output limit. It starts with the platform sensors below 44 °C and
+completes without earlier frontiers or replay. It returns 128 IDs
+with finite logits. The workload takes 355.14 s, reaches 80,708 MiB
+of owned CUDA allocation and peaks at 74 °C on the GPU. The 13 files,
+offline replay, native CSV/SVG/PNG export and independent release pass.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-current-q4-cold128k-20261211-r1/`.
+Plan `2ba3f9bc370743f02a0f7b131a992aaa958bf3d9e263b56874eb9dc67fea6635`.
+The 128K row times the whole prompt. The 128K incremental point, 256K
+and long-context cohorts remain open.
+[Matched scope and receipts](g01-spark-q4-context-2026-12-11.json).
 
 ### Spark original Q4 C1 device guard
 

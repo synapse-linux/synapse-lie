@@ -401,6 +401,32 @@ def main():
     for row in (rows[3], rows[7]):
         if f"{row[4]} tok/s" not in readme:
             raise SystemExit("Spark fixed-2K cohort C8 summary differs from source")
+
+    data = validation / "g01-spark-q4-context-2026-12-11.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Spark Q4 context data differs between project and Pages")
+    context = json.loads(data.read_bytes())
+    marks = [(row["frontier"], row["input_timed"], row["kind"]) for row in context["rows"]]
+    walk = "incremental-walk"
+    cold = "cold-prefill"
+    if (marks != [(8192, 8192, walk), (16384, 8192, walk), (32768, 16384, walk),
+                  (65536, 32768, walk), (131072, 131072, cold)]
+            or context["walk"]["exit_code"] != 125 or context["cold"]["exit_code"] != 0
+            or context["chunk"] != 2048 or context["output"] != 128):
+        raise SystemExit("Spark Q4 timings mix incomplete or incompatible scopes")
+    q4_rows = [[f'{row["frontier"]:,}', f'{row["input_timed"]:,}',
+                "Corpus walk" if row["kind"] == walk else "Cold prefill",
+                f'{row["prefill_tps"]:.2f}', f'{row["decode_tps"]:.2f}'] for row in context["rows"]]
+    q4_table = MatchedTable("g01-spark-q4-context-table")
+    q4_table.feed(bench_html)
+    section = report.split("### Spark original Q4 long-context admission\n", 1)[1]
+    section = section.split("\n### ", 1)[0]
+    markdown_rows = [[cell.strip() for cell in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith("| ") and line[2].isdigit()]
+    if (q4_table.rows[1:] != q4_rows or markdown_rows != q4_rows
+            or any(data.name not in surface for surface in (readme, section, bench_html))
+            or any(f"{row[3]} / {row[4]} tok/s" not in readme for row in q4_rows[-2:])):
+        raise SystemExit("Spark Q4 context table, README or evidence links differ from source")
     print("Release and development data, README, Pages tables and links agree")
 
 

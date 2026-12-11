@@ -156,6 +156,11 @@ and TG32 at C1, C2, C4 and C8. The C1 per-user PP/TG medians are
 rates including prompt processing are 24.70 tok/s on Q2 and 5.71 tok/s on Q4.
 All 60 output streams match the archived reference for their model.
 [Spark fixed-2K cohort data](docs/development/validation/g01-spark-fixed2048-cohorts-2026-12-11.json).
+On original Q4 C1 AR, the Spark context walk reaches 65,536 tokens
+at 390.55 / 24.16 tok/s on its final increment. A separate cold
+131,072-token request reaches 387.61 / 24.24 tok/s. The incremental
+128K point and the 256K point remain unmeasured after a platform thermal
+stop. [Spark Q4 context data](docs/development/validation/g01-spark-q4-context-2026-12-11.json).
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP
@@ -169,6 +174,10 @@ The separate Q4 AR resident-model repeat measures 1,579.97 → 1,584.23
 tok/s PP at 2K from archived alpha to the integrated build. Six steady
 samples per arm use the prepared-phase timer with prefix reuse disabled.
 [Matched resident-model evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-ar-fixed-2k-repeat-with-a-resident-model).
+On Halo original Q4 C1 adaptive MTP at 8,192 physical input tokens, the
+grouped device verifier raises decode from 31.36 to 34.01 tok/s and
+preserves the original 96 AR output IDs.
+[Verifier evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#grouped-routed-work-in-the-halo-q4-verifier).
 In the same-window Halo Q4 C8 repeat at 8K per user, aggregate AR TG
 measures 73.02 → 72.99 tok/s and MTP PP measures 1,190.67 → 1,190.31 tok/s.
 All 64 archived output streams are exact.
