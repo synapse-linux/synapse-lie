@@ -6,10 +6,12 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <signal.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
+#include <time.h>
 #include <unistd.h>
 
 static char root[2400];
@@ -59,6 +61,29 @@ static size_t count(json_object *rows,const char *kind){
   size_t n=0;for(size_t i=0;i<json_object_array_length(rows);++i)
     n+=!strcmp(nb_string(json_object_array_get_idx(rows,i),"event"),kind);
   return n;
+}
+static void interrupted_walk(char *bench,char *corpus){
+  const char *name="interrupted.jsonl";
+  char output[2600];path(output,name);
+  char *args[]={bench,"--suite","corpus-walk","-m",":progress-timeout:",
+    "--prompt-file",corpus,"--ctx-start","128","--ctx-max","128",
+    "--ctx-alloc","512","--prefill-chunk","4","--gen-tokens","16","--output",output,NULL};
+  pid_t pid=fork();require(pid>=0,"interrupted walk fork");
+  if(!pid){execv(bench,args);_exit(127);}
+  bool started=false;
+  for(unsigned attempt=0;attempt<500&&!started;++attempt){
+    started=access(output,F_OK)==0&&contains(name,"\"event\":\"sample_begin\"");
+    if(!started){const struct timespec delay={0,10000000};nanosleep(&delay,NULL);}
+  }
+  require(kill(pid,SIGTERM)==0,"interrupt owned walk");
+  int status;while(waitpid(pid,&status,0)<0)require(errno==EINTR,"interrupted walk wait");
+  require(started&&WIFEXITED(status)&&WEXITSTATUS(status)==1,"interrupted walk exit");
+  json_object *rows=load(output);
+  require(count(rows,"sample")==0&&count(rows,"failed")==1&&
+      !strcmp(nb_string(nth(rows,"failed",0),"error"),"Benchmark interrupted")&&
+      !strcmp(nb_string(nth(rows,"failed",0),"last_error"),"prefill failed"),
+      "terminal event distinguishes an interruption from a backend failure");
+  json_object_put(rows);
 }
 static void write_rows(const char *p,json_object *rows){
   FILE *f=fopen(p,"wx");require(f!=NULL,"mutation output");
@@ -137,6 +162,7 @@ int main(int argc,char **argv){
   char corpus[2600],auto_out[2600],replay_out[2600],eos_out[2600],failed[2600];
   path(corpus,"corpus.txt");path(auto_out,"auto.jsonl");path(replay_out,"replay.jsonl");path(eos_out,"eos.jsonl");path(failed,"failure.jsonl");
   char text[2048];memset(text,'x',sizeof(text));save("corpus.txt",text,sizeof(text));
+  interrupted_walk(argv[1],corpus);
   char modern_c1[2600],modern_c2[2600],modern_c4[2600],modern_mul[2600];
   path(modern_c1,"corpus-c1.jsonl");path(modern_c2,"corpus-c2.jsonl");
   path(modern_c4,"corpus-c4.jsonl");path(modern_mul,"corpus-mul.jsonl");

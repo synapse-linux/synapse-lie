@@ -332,8 +332,14 @@ static lie_status workspace_ensure(lie_cuda_qwen4exp_runtime *r,
     lie_status s=workspace_require_budget(r,layout->total_bytes,e);
     if(s!=LIE_OK)return s;
     if(r->workspace) {
-        s=lie_cuda_qwen4exp_workspace_require_layout(r->workspace,layout,e);
-        if(s!=LIE_BUFFER_SMALL)return s;
+        /* Insufficient capacity is an expected restart of this arena. Keep
+         * its diagnostic out of the caller's error after successful growth. */
+        lie_error fit_error={0};
+        s=lie_cuda_qwen4exp_workspace_require_layout(r->workspace,layout,&fit_error);
+        if(s!=LIE_BUFFER_SMALL) {
+            if(s!=LIE_OK&&e) *e=fit_error;
+            return s;
+        }
         s=graph_cache_clear(r,e);if(s!=LIE_OK)return s;
         s=lie_cuda_qwen4exp_workspace_close(&r->workspace,e);if(s!=LIE_OK)return s;
         r->workspace_bytes=0;

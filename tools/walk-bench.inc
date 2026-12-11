@@ -226,7 +226,7 @@ done:
     if(w){for(unsigned i=0;i<c->size_count;++i)free(w[i].ids);free(w);}
     EVP_MD_CTX_free(prefix);EVP_MD_CTX_free(digest_ctx);
     free(logits);free(corpus.ids);
-    json_object *last=event(code?"failed":"complete");num(last,"exit_code",code);if(code)str(last,"error",e.message);
+    json_object *last=terminal_event(code,&e);
     bool written=emit(f,last);if(fclose(f)||!written)code=1;
     if(!code&&c->csv)code=lie_bench_csv(c->output,c->csv,c->compare);
     if(!code&&c->graphs)code=lie_bench_graphs(c->output,c->graphs,c->compare);
