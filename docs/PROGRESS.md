@@ -1,3 +1,54 @@
+## December 11 — Isolate Q2 C1 MTP prefill GDN routing at 2K
+
+The shared-attention TG1 capture at physical PP2048 and capacity 4,096
+shows Q2 AR → MTP device span 1,260.18 → 1,281.37 ms. The same attention
+leaf accounts for 138.77 → 137.11 ms. The GDN and input projection
+switch from Panel16 to fused-half and generic projection, adding
+16.14 ms. On Q4 the device span stays 1,222.59 → 1,222.51 ms and
+Panel16 remains selected. Replay
+`python3 evidence/g01-halo-dense-dpp-shared-short-default-dispatch-20261211-r1/attribute.py`.
+
+The default-off diagnostic at `73770f3cc` enables the existing Panel16
+route on the first full original-Q2 lazy target chunk at C1 and
+capacity 4,096. Its SSD identity is distinct from the ordinary path.
+Seven host composition checks and both masked client identities pass.
+The same-build original-model oracle verifies 36 Panel16 and 36
+Panel16 input launches in the ON arm and 36 fused-half GDN launches in
+OFF. The two affected families total 156.35 → 139.26 ms in separate
+traces. Both arms match all 248,320 F32 frontier logits, 135 typed
+state sections, 32 generated IDs and 18 proposed / 13 accepted tokens.
+
+The first oracle request prints state and exits 1 after the fixture
+exceeds the provider's per-call verified-output reservation. The retry
+reads the actual admissible width and passes. Both windows release
+independently, with 15 and 27 collected hashes. The retry's local review
+replays byte for byte. The first throughput wrapper also exits 2
+before GPU work because corpus-walk disallows in-process warmups or
+multiple repetitions. Its 13 artifacts and release verify. The
+corrected performance case uses one sample per process and matched
+orders with AR anchors.
+
+| Original Q2 C1 PP2048, chunk2048, TG128, cache off | PP tok/s | TG tok/s |
+| --- | ---: | ---: |
+| AR, two anchors | 1,661.18 | 30.684 |
+| Adaptive MTP, Panel16 off | 1,614.23 | 35.339 |
+| Adaptive MTP, Panel16 on | 1,639.12 | 35.320 |
+
+Unprofiled PP improves 1.32–1.74% in four pairs with opposing orders.
+TG changes range from −0.15% to +0.10%. All ten 128-ID streams match.
+Every MTP arm runs 71 decode calls with 78 proposals and 57 acceptances.
+The numerical and timing evidence applies to the scoped first chunk.
+Keep the diagnostic pending qualification of the release allocation,
+longer prefixes and task quality. All 73 timing collection hashes,
+byte-identical local review and both external retirement scans pass.
+Plan `5014ef74a24e94be4e7bc8c94b3cf33051d6378395bf17de07694b3daa385a75`.
+Release `87a040f9a9b21f227b83180e561e601173b0bcea1c85aa26b22c5f6b1eff10ce`.
+
+Scopes `evidence/g01-halo-q2-mtp-panel16-oracle-20261211-r1/`,
+`evidence/g01-halo-q2-mtp-panel16-oracle-20261211-r2/`,
+`evidence/g01-halo-q2-mtp-panel16-model2k-20261211-r1/` and
+`evidence/g01-halo-q2-mtp-panel16-model2k-20261211-r2/`.
+
 ## December 11 — Account for the remaining short Halo attention gap
 
 Offline replay of the archived TG1 traces closes the historical-to-integrated
