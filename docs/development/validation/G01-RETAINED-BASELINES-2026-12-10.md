@@ -736,6 +736,67 @@ and records a flat model result. Preserve that finding before reusing
 the operator. See
 `worktrees/g01-halo-first-chunk/evidence/g01-halo-short-mtp-stage-audit-20261210-r1/`.
 
+#### Same-window short MTP attribution against the retained binary
+
+The original Q2 and Q4 weights use identical physical PP2048, chunk2048,
+TG128, C1, native RoPE, capacity 4,096 and cache off. Two orders compare
+the retained November executable with `fb3c37da5`. Q2 PP pairs are
+1,552.81 → 1,587.27 and 1,759.42 → 1,589.46. Q4 PP pairs are
+1,855.57 → 654.03 and 1,855.32 → 1,663.93. Both Q4 integrated samples
+have flat system-wide direct and background reclaim counters. The Q4 low
+sample stays visible as unexplained variation. Output is repeatable within
+each binary. Against the archived November stream the integrated binary
+differs at 117 Q2 and 16 Q4 positions out of 128.
+
+| Original MTP | Device interval before → after | Replaced attention leaf before → after |
+| --- | ---: | ---: |
+| Q2 | 1,187.42 → 1,317.34 ms | 41.98 → 164.15 ms |
+| Q4 | 1,120.91 → 1,249.92 ms | 41.51 → 161.57 ms |
+
+Each separate TG1 trace spans physical prefill embedding through the start
+of decode embedding. It contains 48 routed layers and 12 launches of the
+replaced attention leaf. Other device work and idle time account for about
+8–9 ms of each increase. No measured memory bandwidth verdict follows
+from these traces. All 14 commands, 98 stage hashes and both release scans
+pass. The local replay matches the sealed review. Plan
+`0a924e8d0b8b8be172e0ffa27f026bb218937915683dafa3b826f0bac1d6acff`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-mtp-historic-matched2k-20261211-r1/`.
+
+The complete-tile F32 diagnostic moves the per-key bound out of the
+provably full 256-key loop. Q and softmax remain F32. Key/value packets,
+dot product order, accumulations and the partial tile path are retained.
+At 2,048 rows, 87.55% of valid row/key pairs are in full tiles. The
+standalone gfx1151 oracle compares 37,748,736 finite words exactly across
+three patterns and all tail lengths. Static LDS remains 11,456 bytes
+with zero spills. The source change increases VGPRs from 92 to 94 and
+SGPRs from 21 to 31. The first fixture link fails on missing C++ library
+symbols and the corrected invocation passes. The synthetic window closes
+with 18 artifact hashes and two empty retirement scans. Plan
+`cb88321795df95a43eee0227c3b09af9af51a9275f7bb6f7a3d9a66390681a45`.
+The original-model scope uses one binary with the complete-tile loop OFF
+or ON. Every stream matches the integrated reference, including proposal
+and acceptance counts. Both orders improve PP on each model, at +0.04%
+and +0.24% on Q2 and +0.25% and +0.34% on Q4. The 12 selected attention
+launches take 163.87 → 160.47 ms and 162.39 → 159.28 ms in the separate
+traces. TG changes stay within 0.19%. All 13 commands, 93 stage hashes,
+local replay and independent release pass. Plan
+`6fd18d9f9fb099e0693c7d7ec8600c7d79778dcdefb12f69503037f948216b39`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-dense-full-tiles-model2k-20261211-r1/`.
+
+`57132a7b4` selects the measured loop by default only for the first
+dense MTP chunk with 4,096 positions. The repository's host attention
+launch and source contracts pass in normal and sanitizer modes for the
+diagnostic build. The final source composition checks pass. The rebuilt
+normal entry point confirms 12 complete-tile launches in both short MTP
+traces, with the same first emitted ID. Short AR and long-allocation MTP
+have zero complete-tile launches. The R1 long control uses native RoPE
+and correctly refuses the allocation before inference. The two valid Q2
+traces from R1 are replayed independently. R2 uses YaRN2 for the long
+controls and verifies the four remaining cells, 45 artifact hashes and
+the independent release. Plan
+`ee09eb392c2b9fa1528f0ecf5aa94659cc377521a38a0e1df063dbc132b1a822`.
+Most of the short historical gap remains open.
+
 ## Spark and Point
 
 Spark r7 at ~2400 PP refers to the native affine4/group32 64K sample
@@ -2772,6 +2833,59 @@ and verifies the raw input and output witnesses. Plan
 `51253de3a8663f05be7b3505c0ef48522b37bf988834e2b4f98a8c3e45dd2295`.
 Run `python3 evidence/g01-spark-deep-qsa-task-quality-20261211-r2/offline-review.py`
 from the Spark worktree. This sample covers the three stated tasks.
+
+The corresponding scorer and selector experiment uses three physical inputs
+of 113,745, 113,757 and 114,085 tokens in the eligible band. The two
+`1c6e4702c` servers vary only the two native leaf options. Each passes the
+late correction, ordered ledger sum and typed tool argument checks with
+the same input IDs and no reuse. All 119 output IDs and finish reasons
+match. Independent release verifies 17 stage hashes and the private raw
+archive. Local regrading agrees with all six sealed verdicts. Plan
+`7d4e6445a4cb27409b78572779dec8d2c8e77323721badf5257f379fe9536a9c`.
+Run `python3 evidence/g01-spark-native-qsa128k-task-quality-20261211-r1/offline-review.py`
+from the Spark worktree.
+
+### Spark combined preset versus native through 256K
+
+Two walks per arm in ABBA order compare retained native `7382bac21` and
+the measured combined `1c6e4702c` preset. The arms use the same physical
+prefixes, original Q2 weights, native RoPE, chunk2048 and TG128. All
+3,072 generated IDs and 24 prefill-logit hashes match the archive.
+Each pair uses the same snapshot or replay policy at every frontier.
+
+| Physical frontier | Native PP / TG | Combined PP / TG | PP change |
+| ---: | ---: | ---: | ---: |
+| 8,192 | 2,345.38 / 28.60 | 2,328.37 / 28.41 | -0.73% |
+| 16,384 | 2,292.88 / 28.47 | 2,258.51 / 28.36 | -1.50% |
+| 32,768 | 2,228.77 / 28.11 | 2,181.63 / 27.90 | -2.11% |
+| 65,536 | 2,114.28 / 27.50 | 2,094.75 / 27.11 | -0.92% |
+| 131,072 | 1,930.73 / 26.90 | 1,934.50 / 26.82 | +0.20% |
+| 262,015 | 1,766.03 / 26.06 | 1,738.12 / 26.10 | -1.58% |
+
+The frozen PP and TG median floors are −3% and −2%. Both rates meet
+their floors at every tested point. Median whole-walk time is
+292.77 → 305.63 s (+4.39%). Median saved-state capture
+takes 0.20 → 11.10 s. Restore and replay take 93.92 → 94.75 s.
+Capture uses the same byte extents at 8K, 16K and 32K. In the first pair,
+the 32K capture of 670,431,416 bytes takes 96.68 → 5,032.51 ms. The
+individual phase timers keep capture and replay outside PP and TG.
+The end-to-end checkpoint regression remains open.
+
+Source comparison against `7382bac21` identifies two missing transport
+paths in `src/cuda_qwen_checkpoint.c`. The retained build has ordered
+`cudaMemcpyBatchAsync` on the eligible toolkit and device, plus a bounded
+fresh-destination write-prefault path with an ordinary warm-buffer fallback.
+The current build copies the component list serially into pageable host
+storage. The prior retained prefault experiments reproduce expensive cold
+reads and show byte-exact results when preparing writable pages first.
+Isolate prefault and batch copy on the current source, preserving the
+state layout, completed-frontier checks, buffers and error retirement.
+
+All four commands, 26 hashes and the two independent retirement scans pass.
+Plan `6a124604a04ab6a0d8638324fca57f65e5c8b4c11fdb7c912f90d2c32bd0af63`.
+Replay `python3 evidence/g01-spark-combined-preset-native-walk256k-20261211-r1/offline-review.py`
+from the Spark worktree. The [data](g01-spark-deep-qsa-refine-walk256k-2026-12-11.json)
+include both paired orders and all separate walk timers.
 
 ### Spark original Q4 C1 device guard
 

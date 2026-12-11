@@ -267,6 +267,28 @@ def main():
             or trace["exact_output_ids"] != 256 or trace["exact_prefill_logit_hashes"] != 2
             or any(mid_rates not in version for version in (readme, bench_html))):
         raise SystemExit("Spark 128K candidate summary differs from source")
+    final = refine["combined_native_confirmation"]
+    rows = final["frontiers"]
+    if (final["samples_per_arm"] != 2 or final["output_ids_matched"] != 3072
+            or final["prefill_logit_hashes_matched"] != 24
+            or [row["frontier"] for row in rows] != frontiers
+            or not final["qualification_gate_passed"]
+            or not all(row["passes"] and row["exact_pair"] and row["same_checkpoint_policy"] for row in rows)):
+        raise SystemExit("Spark combined preset scope or parity differs from source")
+    wanted = [[f'{row["frontier"]:,}',
+               *(f'{row["medians"][arm]["prefill_tps"]:,.2f} / {row["medians"][arm]["decode_tps"]:.2f}'
+                 for arm in ("reference", "candidate")), f'{row["pp_median_delta"]:+.2f}%'] for row in rows]
+    section = report.split("### Spark combined preset versus native through 256K\n", 1)[1]
+    section = section.split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith("| ") and line[2].isdigit()]
+    table = MatchedTable("g01-spark-combined-preset-table")
+    table.feed(bench_html)
+    wall = " → ".join(f'{final["walk_timing_medians"][arm]["wall_seconds"]:.2f}'
+                      for arm in ("reference", "candidate"))
+    if (markdown_rows != wanted or table.rows[1:] != wanted
+            or any(wall not in surface for surface in (readme, section, bench_html))):
+        raise SystemExit("Spark combined preset tables or whole-walk time differs from source")
     cohorts = spark["cohort"]["widths"]
     exact = sum(row["exact_streams"] for row in cohorts.values())
     c1 = cohorts["c1"]
