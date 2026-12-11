@@ -1,3 +1,24 @@
+## December 11 — Recheck the retained SP16 prompts above the old cap
+
+The original Q2 C1 native `7382bac21` and current `3f483474d` clients
+replay all four frozen physical 2,048-ID prompts, chunk 2,048, natural EOS,
+with a 1,024-token cap. All 2,259 returned IDs and all finish reasons match
+per build. The prior 512-cap streams are exact prefixes.
+
+The ring reaches 1,024 and still truncates after both producer and
+consumer code examples. The library response finishes at 746 and gives
+a practical merge, with a contradictory example about sequential sorted
+insertion. The forecast passes at 479. The memo still stops after the
+exact ten-token quote without a rewrite. These limits are shared by both
+builds, so this is bounded non-regression evidence. Broader SP16 quality
+acceptance remains open.
+
+All eight commands, 45 artifact hashes, offline replay and two independent
+release scans pass. The first collection call's SSH quoting error is
+preserved. The corrected collector does not repeat inference. Plan
+`4ba8ec1a29a7a4bf6dbafd19030c5f39871a18cdae980ce30990a84048f0112d`.
+See `evidence/g01-spark-sp16-retained-quality-1024-20261211-r1/`.
+
 ## December 11 — Compact original-Q4 grouped route items on Spark
 
 `6667b7eaa` gives each original-Q4 prefill consumer group its own route item

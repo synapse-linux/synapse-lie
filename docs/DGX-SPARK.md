@@ -803,6 +803,15 @@ responses match. The existing task limitations are also reproduced. Long
 contexts, cohort behavior and Q4 qualification remain open.
 [Matched runs and quality](PROGRESS.md#december-11--restore-packed-q8-shared-down-at-fixed-2k-on-spark).
 
+The latest default `3f483474d` and the retained native `7382bac21` also
+match all 2,259 IDs on the four original SP16 cases with a 1,024-token cap.
+All earlier streams are exact prefixes. The ring still truncates, the
+library completes at 746 with a shared ordering error, the forecast
+passes, and the quote-only output stops before the rewrite. The current
+paired evidence supports scoped non-regression while those absolute
+quality limits remain open.
+[Expanded-cap evidence](PROGRESS.md#december-11--recheck-the-retained-sp16-prompts-above-the-old-cap).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).
