@@ -1,3 +1,50 @@
+## December 11 — Attribute the Q2 MTP continuation gap at 4K
+
+Four original-weight AR/MTP profiles use the release allocation of
+262,273 positions, YaRN2, two 2,048-token chunks and TG128. The second
+chunk starts after a verified snapshot restore with zero prefix replay.
+The host-only marker build retains the original HIP image. All 1,024
+generated IDs match the archived unprofiled walk.
+
+At 4K the median owner prefill interval grows from 1,568.17 to 1,595.92
+ms. The executor marker grows 29.16 ms and the union of submitted device
+operations grows 29.50 ms. Host synchronization overlaps device work.
+Snapshot restore changes from 5.48 to 5.50 ms and falls outside PP.
+The attention family changes by 1.05 ms. MTP bypasses the Q2 half
+residual resume path. The HC family grows by 12.67 ms and the change
+from Panel16 input and recurrence to the generic input and fused-half
+recurrence accounts for another 17.51 ms in kernel sums. The two
+changes have separate selectors. At 2K the distinct dense-finalized
+attention choice saves 51.29 ms in the MTP trace.
+
+The four profiles, masked identity, independent replay, 57 sealed
+artifact hashes and both empty external scans pass. The samples are for
+attribution. Use the earlier unprofiled walk for throughput.
+Plan `515bf1bbb4ccbcd71a8f997ac29a949cd8e4ed2114bd544d0a840c33b7ab0af9`.
+Release `5747565eeedf14efd5127bab0937b98e0deb5e92a1314efa5b47a47aa2a9dd5e`.
+Scope `evidence/g01-halo-q2-mtp-prefill-frontier4k-20261211-r1/`.
+
+A same-binary HC-only comparison uses the unchanged HIP image and a
+private host selector. At the second chunk Q2 MTP PP changes from
+1,303.90 to 1,315.60 tok/s (+0.61% and +1.19% in the two pairs). TG is
+33.99 to 34.01 tok/s. The first chunk stays within its frozen guard.
+All 1,024 timed output IDs, draft and accepted counts, and decode calls
+match. The paired complete logit, serialized state and 32-token
+witnesses match after a real restore. The trace observes 46 half
+residual resume launches only in the candidate's second chunk.
+All 56 sealed hashes, local replay and independent release pass.
+Plan `9b7500b0689bd0a23be0ae9c3135d59eed64ed7c3692b62cdd762774c29fd03a`.
+Release `ad768619d5cc44027528d516ee71415ba5cf7e9769e7d5d9a3512993b690ccc7`.
+Scope `evidence/g01-halo-q2-mtp-prefill-hc-20261211-r1/`.
+
+`bd7b87229` binds automatic selection to the guarded gfx1151 provider,
+one decode sequence, a full second chunk and 262,273 allocated
+positions. The ordinary lazy-target and original expert-format
+checks remain at the launch site. The SSD identity records the
+selected HC policy. Both source composition checks and the normal
+and ASan/UBSan host policy checks pass. The rebuilt automatic and
+opt-out cases have a separate real-weight dispatch gate.
+
 ## December 11 — Verify Panel16 against the retained Q2 MTP task prompts
 
 The first task control receives the build-info GPU mask and exits before
