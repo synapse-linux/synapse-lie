@@ -1,3 +1,28 @@
+## December 11 — Verify HIP memory accounting and the Qwen weight upload path
+
+The .157 runtime reports 120 GiB total and 119.996 GiB free through
+`hipMemGetInfo`. DRM reports a 512 MiB VRAM aperture and approximately
+124.93 GiB of GTT, while Linux reports 124.93 GiB of host memory.
+The HIP heap limit is the observed device budget for this run.
+
+On original Q2 and Q4 C1 AR, the compiled prefill trace witnesses 3,247
+and 5,119 host-to-device copies before the first embedding. All correlate
+with `hipMemcpyAsync`. Each trace has 16 transfer streams and 22 pinned
+allocations. No `hipHostRegister` call is observed in this startup scope.
+The composed Qwen loader copies into device storage from the separate
+C17 pinned upload pipeline. See `kernels/hip/weight_upload.cpp` and
+`src/weight_upload.c`.
+
+The frozen reviewer expected a copy-size column that this ROCm CSV does
+not export. It exits 1 after the four device and preflight phases exit 0.
+Offline review verifies API identities, directions and correlation IDs
+against the collected raw traces. Copy counts are observed. Byte totals
+and a changed BIOS configuration remain unmeasured. All 39 hashes and
+both independent release scans verify.
+Scope `evidence/g01-halo-hip-memory-admission-20261211-r1/`.
+Plan `92690df4fc42aa76cdee3ca2357afb42ade8f1ae032cdbddbe90c387f548c878`.
+Release `a7d1a4ca329028a2e44e357c154a5c549f91a41f6d70889da3114e4443954709`.
+
 ## December 11 — Verify automatic 16K MTP prefill dispatch
 
 `cbc66df95` selects the measured F32 route at 16,384 allocated positions
