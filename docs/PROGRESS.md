@@ -1,3 +1,28 @@
+## December 11 — Qualify the integrated Q2 MTP continuation at 4K
+
+The rebuilt `e16f2c7e5` clients pass the GPU-masked build identity.
+On original Q2, the device witness finds 36 Panel16 recurrent and
+36 input launches per chunk with the automatic policy and zero
+with its opt-out. Both policies reach 46 HC resume launches.
+Live and restored runs match full logits, 135 serialized sections
+and 32 output IDs. Both verifiers and all 41 artifact hashes pass.
+Scope `evidence/g01-halo-q2-mtp-prefill-gdn-default-oracle-20261211-r1/`.
+
+The combined C1 MTP comparison uses control `857bcbcd1`, candidate
+`e16f2c7e5`, PP2048/TG128, YaRN2 and 262,273 allocated positions.
+The second-block median PP improves from 1,298.57 to 1,320.10 tok/s
+(+1.49% and +1.83% paired). The AR anchor is 1,325.22 tok/s.
+All throughput guards at 2K, 4K, 6K and 8K pass, and all 3,072 IDs
+and matched MTP counters agree. The 6K and 8K PP anchors are still
+2.27% and 2.17% below AR. The paired HTTP check passes recall,
+structured arithmetic and typed tool output. Those cases reach
+4,491–4,809 prompt tokens in three cold prefill calls each.
+All responses, usage and MTP counters match across the two servers.
+Both offline reviews, the 54 and 41 respective seals and empty
+retirement scans match.
+Scopes `evidence/g01-halo-q2-mtp-prefill-integrated-walk8k-20261211-r1/`
+and `evidence/g01-halo-q2-mtp-prefill-integrated-quality-20261211-r1/`.
+
 ## December 11 — Attribute the Q2 MTP continuation gap at 4K
 
 Four original-weight AR/MTP profiles use the release allocation of
