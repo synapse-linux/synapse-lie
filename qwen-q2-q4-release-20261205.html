@@ -77,6 +77,7 @@
       </div>
       <p>Each mode has one run per build. All 512 output sequences match the release. Q4 MTP prefill at 2K measured 883.13 tok/s here and 1,573.43 tok/s in the previous full-allocation MTP run. <a href="data/g01-halo-c1-integrated-walk256k-2026-12-10.json">Integrated frontiers, build and proof identities (JSON)</a> · <a href="data/g01-halo-c1-walk256k-2026-12-10.json">Earlier four-mode walk (JSON)</a></p>
       <p>The warmed Q4 MTP repeat measures 1,660.25 to 1,656.52 tok/s PP at 2K across the prior and integrated builds. Both pairs differ by less than 0.27% and preserve outputs and draft counts. The integrated JSON includes the individual samples.</p>
+      <p>The separate Q4 AR resident-model repeat measures 1,579.97 → 1,584.23 tok/s PP at 2K from archived alpha to the integrated build. Six steady samples per arm use the prepared-phase timer with prefix reuse disabled. All 16 outputs match, including the first prompt of each process.</p>
       <p id="g01-halo-first-chunk-repeat">A later Q2 MTP repeat through 32K with the full allocation isolates the first-chunk change. First-block PP rises from 1,512.23 to 1,580.88 tok/s. All paired differences beyond 8K stay within 0.50% in that repeat, with exact output IDs. <a href="data/g01-fixed2048-checkpoints-2026-12-10.json">Separate run and proof identities (JSON)</a></p>
     </section>
     <section class="manual-section" aria-labelledby="agreement">

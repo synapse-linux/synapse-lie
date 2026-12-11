@@ -101,7 +101,26 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">131,072</th><td data-label="New tokens">65,536</td><td data-label="PP native → candidate">1,957.54 → 1,828.17</td><td data-label="TG native → candidate">27.13 → 26.85</td><td data-label="PP change">-6.61%</td></tr>
     <tr><th scope="row">262,015</th><td data-label="New tokens">130,943</td><td data-label="PP native → candidate">1,761.52 → 1,411.63</td><td data-label="TG native → candidate">26.23 → 26.02</td><td data-label="PP change">-19.86%</td></tr>
   </tbody></table></div>
-  <p>All 768 generated IDs and six prefill-logit hashes match. At 262,015 tokens, prefix replay takes 63.24 s on native and 66.25 s on the candidate. The prefill gap remains open at deep context. <a href="data/g01-spark-native-combined-q8-walk256k-2026-12-11.json">Download results and comparison identities</a>.</p>
+  <p>All 768 generated IDs and six prefill-logit hashes match. At 262,015 tokens, prefix replay takes 63.24 s on native and 66.25 s on the candidate. The <a href="#g01-spark-qsa-long">opt-in refinement comparison</a> repeats the deep-context case with the recovered path. <a href="data/g01-spark-native-combined-q8-walk256k-2026-12-11.json">Download results and comparison identities</a>.</p>
+</section>
+
+<section class="manual-section" aria-labelledby="g01-spark-qsa-long">
+  <h2 id="g01-spark-qsa-long">Spark deep QSA refinement through 256K</h2>
+  <p>Original Antirez Q2, C1 AR, native RoPE, chunk2048 and TG128. OFF and ON are medians of two walks on the same source. The earlier native column contains one matched walk. PP/TG are in tokens/s and exclude capture and replay.</p>
+  <div class="suite-map-table">
+  <table id="g01-spark-qsa-long-table">
+    <thead><tr><th scope="col">Frontier</th><th scope="col">New tokens</th><th scope="col">Archived native PP / TG</th><th scope="col">Refinement OFF PP / TG</th><th scope="col">Refinement ON PP / TG</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">8,192</th><td data-label="New tokens">8,192</td><td data-label="Archived native PP / TG">2,370.96 / 28.79</td><td data-label="Refinement OFF PP / TG">2,350.03 / 28.46</td><td data-label="Refinement ON PP / TG">2,357.58 / 28.52</td></tr>
+    <tr><th scope="row">16,384</th><td data-label="New tokens">8,192</td><td data-label="Archived native PP / TG">2,293.62 / 28.66</td><td data-label="Refinement OFF PP / TG">2,277.07 / 28.40</td><td data-label="Refinement ON PP / TG">2,279.75 / 28.42</td></tr>
+    <tr><th scope="row">32,768</th><td data-label="New tokens">16,384</td><td data-label="Archived native PP / TG">2,237.26 / 26.98</td><td data-label="Refinement OFF PP / TG">2,202.54 / 27.97</td><td data-label="Refinement ON PP / TG">2,207.24 / 27.98</td></tr>
+    <tr><th scope="row">65,536</th><td data-label="New tokens">32,768</td><td data-label="Archived native PP / TG">2,106.14 / 27.62</td><td data-label="Refinement OFF PP / TG">2,049.26 / 26.44</td><td data-label="Refinement ON PP / TG">2,057.48 / 27.23</td></tr>
+    <tr><th scope="row">131,072</th><td data-label="New tokens">65,536</td><td data-label="Archived native PP / TG">1,957.54 / 27.13</td><td data-label="Refinement OFF PP / TG">1,830.40 / 26.96</td><td data-label="Refinement ON PP / TG">1,829.57 / 26.93</td></tr>
+    <tr><th scope="row">262,015</th><td data-label="New tokens">130,943</td><td data-label="Archived native PP / TG">1,761.52 / 26.23</td><td data-label="Refinement OFF PP / TG">1,409.14 / 26.10</td><td data-label="Refinement ON PP / TG">1,757.29 / 26.08</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The two PP changes at the final frontier are +24.65% and +24.77%. Each pair preserves 768 output IDs and all six prefill-logit hashes. The option remains under development qualification. <a href="data/g01-spark-deep-qsa-refine-walk256k-2026-12-11.json">All samples and receipt identities</a>.</p>
 </section>
 <section class="manual-section" id="graphs"><p class="manual-kicker">Graph option</p><h2>Graphs belong to the run.</h2><p>Add <code>--graphs NEW-DIRECTORY</code> to a supported measurement suite. After a complete run, the native C reporter reads the just-written JSONL and creates <code>summary.csv</code>, <code>summary.json</code>, <code>benchmark.svg</code> and <code>benchmark.png</code>. <code>--compare REFERENCE-JSONL</code> adds a matched peer and requires <code>--graphs</code>.</p><p>The existing <code>--suite report</code> path is an offline re-export utility for completed evidence; it does not measure a model and is not part of the normal benchmark flow. The <code>state</code> correctness suite does not generate PP/TG plots. A graph export failure returns nonzero while leaving raw JSONL intact.</p></section>
 <section class="manual-section" id="options"><p class="manual-kicker">Detailed option lookup</p><h2>Current benchmark options, grouped by purpose.</h2><p>The corpus walk is above. The tables below document current flags, including specialized diagnostic paths retained in this build. <code>--help</code> on the installed binary is authoritative.</p><label class="reference-search-label" for="option-search">Search bench options</label><input id="option-search" class="reference-search" type="search" placeholder="For example: --users, corpus, graphs, cache" autocomplete="off"><p id="option-search-status" class="reference-search-status" role="status" aria-live="polite"></p></section>

@@ -1,0 +1,408 @@
+{
+  "build_id": "94775a8d19bff787d4c4a5fb735982dace75eaff",
+  "candidate_sha256": "b5cb3314d552660785e0ed55091bc431533c497ab00de62929b38151400b785a",
+  "chunk": 2048,
+  "collection_hashes": 26,
+  "concurrency": 1,
+  "context_capacity": 262144,
+  "control_sha256": "28b9c3535bfa7440e30f5bfeb90ceb3de6b0664554e752de5b3fabdee6e6c809",
+  "corpus_sha256": "6c613b22e4e44e5dfdeb76d81b6bc61b3de3a6714d83542c7fc6b9080761e8ab",
+  "frontiers": [
+    {
+      "control": {
+        "capture_ns": 2080702956.5,
+        "decode_tps": 28.46417368765241,
+        "prefill_tps": 2350.031716188336,
+        "restore_ns": 0.0
+      },
+      "frontier": 8192,
+      "native_pp": 2370.956035615477,
+      "native_tg": 28.787029368444372,
+      "new_tokens": 8192,
+      "paired_pp_change_pct": [
+        0.2582279282100419,
+        0.38375987589669425
+      ],
+      "paired_tg_change_pct": [
+        -0.02470181711746733,
+        0.4352351110697983
+      ],
+      "refine": {
+        "capture_ns": 1989377131.5,
+        "decode_tps": 28.522437438248218,
+        "prefill_tps": 2357.5755978622274,
+        "restore_ns": 0.0
+      },
+      "samples": {
+        "control": {
+          "capture_ns": [
+            1941075795,
+            2220330118
+          ],
+          "decode_tps": [
+            28.535359240398723,
+            28.392988134906094
+          ],
+          "prefill_tps": [
+            2349.3575155333197,
+            2350.7059168433525
+          ],
+          "restore_ns": [
+            0,
+            0
+          ]
+        },
+        "refine": {
+          "capture_ns": [
+            1887812707,
+            2090941556
+          ],
+          "decode_tps": [
+            28.528310488145348,
+            28.51656438835109
+          ],
+          "prefill_tps": [
+            2355.424212771928,
+            2359.7269829525267
+          ],
+          "restore_ns": [
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "control": {
+        "capture_ns": 3497416853.5,
+        "decode_tps": 28.3977507052712,
+        "prefill_tps": 2277.0687964280123,
+        "restore_ns": 52089034.0
+      },
+      "frontier": 16384,
+      "native_pp": 2293.6207753840376,
+      "native_tg": 28.659946947881195,
+      "new_tokens": 8192,
+      "paired_pp_change_pct": [
+        0.12916597811603037,
+        0.10635692169917998
+      ],
+      "paired_tg_change_pct": [
+        0.10698602593990358,
+        0.0444943253150587
+      ],
+      "refine": {
+        "capture_ns": 3452499671.0,
+        "decode_tps": 28.419269226052702,
+        "prefill_tps": 2279.749809521353,
+        "restore_ns": 52868176.0
+      },
+      "samples": {
+        "control": {
+          "capture_ns": [
+            3539850159,
+            3454983548
+          ],
+          "decode_tps": [
+            28.429801435141396,
+            28.365699975401
+          ],
+          "prefill_tps": [
+            2272.7184478850218,
+            2281.419144971003
+          ],
+          "restore_ns": [
+            48291904,
+            55886164
+          ]
+        },
+        "refine": {
+          "capture_ns": [
+            3455258257,
+            3449741085
+          ],
+          "decode_tps": [
+            28.460217349879457,
+            28.378321102225947
+          ],
+          "prefill_tps": [
+            2275.654026898056,
+            2283.84559214465
+          ],
+          "restore_ns": [
+            58055412,
+            47680940
+          ]
+        }
+      }
+    },
+    {
+      "control": {
+        "capture_ns": 5989697288.0,
+        "decode_tps": 27.96970503609574,
+        "prefill_tps": 2202.536368994033,
+        "restore_ns": 57445419.5
+      },
+      "frontier": 32768,
+      "native_pp": 2237.2627997658947,
+      "native_tg": 26.977392611988964,
+      "new_tokens": 16384,
+      "paired_pp_change_pct": [
+        0.13262042095931736,
+        0.2943616158318729
+      ],
+      "paired_tg_change_pct": [
+        -0.16616642119057223,
+        0.27182715432834126
+      ],
+      "refine": {
+        "capture_ns": 5557192071.0,
+        "decode_tps": 27.98447439254533,
+        "prefill_tps": 2207.2381733124894,
+        "restore_ns": 57104734.5
+      },
+      "samples": {
+        "control": {
+          "capture_ns": [
+            5831995690,
+            6147398886
+          ],
+          "decode_tps": [
+            27.97296592831581,
+            27.96644414387567
+          ],
+          "prefill_tps": [
+            2203.0470691197293,
+            2202.0256688683376
+          ],
+          "restore_ns": [
+            56980154,
+            57910685
+          ]
+        },
+        "refine": {
+          "capture_ns": [
+            6077143817,
+            5037240325
+          ],
+          "decode_tps": [
+            27.926484251931868,
+            28.042464533158793
+          ],
+          "prefill_tps": [
+            2205.9687594167276,
+            2208.507587208251
+          ],
+          "restore_ns": [
+            57314598,
+            56894871
+          ]
+        }
+      }
+    },
+    {
+      "control": {
+        "capture_ns": 14865.5,
+        "decode_tps": 26.439078937670928,
+        "prefill_tps": 2049.256836307392,
+        "restore_ns": 75523021.0
+      },
+      "frontier": 65536,
+      "native_pp": 2106.135860879282,
+      "native_tg": 27.624532076899634,
+      "new_tokens": 32768,
+      "paired_pp_change_pct": [
+        0.4407798474843183,
+        0.36189707352669576
+      ],
+      "paired_tg_change_pct": [
+        5.618495462486117,
+        0.46072791048668016
+      ],
+      "refine": {
+        "capture_ns": 14239.5,
+        "decode_tps": 27.226015212394707,
+        "prefill_tps": 2057.4809789483033,
+        "restore_ns": 78510302.0
+      },
+      "samples": {
+        "control": {
+          "capture_ns": [
+            15090,
+            14641
+          ],
+          "decode_tps": [
+            25.7911606941062,
+            27.086997181235656
+          ],
+          "prefill_tps": [
+            2048.4627523447957,
+            2050.050920269988
+          ],
+          "restore_ns": [
+            77494046,
+            73551996
+          ]
+        },
+        "refine": {
+          "capture_ns": [
+            14463,
+            14016
+          ],
+          "decode_tps": [
+            27.24023588742706,
+            27.21179453736235
+          ],
+          "prefill_tps": [
+            2057.4919633403542,
+            2057.4699945562525
+          ],
+          "restore_ns": [
+            82994417,
+            74026187
+          ]
+        }
+      }
+    },
+    {
+      "control": {
+        "capture_ns": 15664.5,
+        "decode_tps": 26.963918111821975,
+        "prefill_tps": 1830.3998916322153,
+        "restore_ns": 30702780910.0
+      },
+      "frontier": 131072,
+      "native_pp": 1957.5378481063428,
+      "native_tg": 27.12718691897122,
+      "new_tokens": 65536,
+      "paired_pp_change_pct": [
+        -0.22003130810290816,
+        0.13017209628884974
+      ],
+      "paired_tg_change_pct": [
+        -0.126782027262895,
+        -0.15280137863309395
+      ],
+      "refine": {
+        "capture_ns": 14016.0,
+        "decode_tps": 26.926228902069298,
+        "prefill_tps": 1829.5739681470766,
+        "restore_ns": 30392389034.0
+      },
+      "samples": {
+        "control": {
+          "capture_ns": [
+            15329,
+            16000
+          ],
+          "decode_tps": [
+            26.995514267172524,
+            26.932321956471426
+          ],
+          "prefill_tps": [
+            1832.41702068424,
+            1828.3827625801905
+          ],
+          "restore_ns": [
+            31049510551,
+            30356051269
+          ]
+        },
+        "refine": {
+          "capture_ns": [
+            14368,
+            13664
+          ],
+          "decode_tps": [
+            26.96128880691456,
+            26.891168997224035
+          ],
+          "prefill_tps": [
+            1828.3851295437282,
+            1830.762806750425
+          ],
+          "restore_ns": [
+            30366103160,
+            30418674908
+          ]
+        }
+      }
+    },
+    {
+      "control": {
+        "capture_ns": 0.0,
+        "decode_tps": 26.102122084580024,
+        "prefill_tps": 1409.142852112932,
+        "restore_ns": 66371725527.5
+      },
+      "frontier": 262015,
+      "native_pp": 1761.524562240327,
+      "native_tg": 26.22911426552403,
+      "new_tokens": 130943,
+      "paired_pp_change_pct": [
+        24.647065387441856,
+        24.765015686190097
+      ],
+      "paired_tg_change_pct": [
+        -0.0876994520665475,
+        -0.08732696403862539
+      ],
+      "refine": {
+        "capture_ns": 0.0,
+        "decode_tps": 26.079279260564746,
+        "prefill_tps": 1757.2861839750872,
+        "restore_ns": 66333940182.5
+      },
+      "samples": {
+        "control": {
+          "capture_ns": [
+            0,
+            0
+          ],
+          "decode_tps": [
+            26.112650884144838,
+            26.091593285015207
+          ],
+          "prefill_tps": [
+            1409.2656199414787,
+            1409.020084284385
+          ],
+          "restore_ns": [
+            66319575421,
+            66423875634
+          ]
+        },
+        "refine": {
+          "capture_ns": [
+            0,
+            0
+          ],
+          "decode_tps": [
+            26.089750232399393,
+            26.068808288730096
+          ],
+          "prefill_tps": [
+            1756.6082387711929,
+            1757.9641291789817
+          ],
+          "restore_ns": [
+            66353535123,
+            66314345242
+          ]
+        }
+      }
+    }
+  ],
+  "native_build_id": "spark-sharedpair-7382bac21",
+  "native_plan_sha256": "8c25e9f1690af92f6bf17e0ef09e46645b1e82a0690c230e3f714b4c875001ab",
+  "native_samples": 1,
+  "native_sha256": "37ae0cef7729f9d4a4255307f84fe15623f4713fdfe8911a8170701786cd91af",
+  "output_ids_matched_per_pair": 768,
+  "output_tokens": 128,
+  "plan_sha256": "b6552ba9328b87b0aa4b80b847172f4ba2f90de85be0aa59152cac93e0932fe1",
+  "prefill_logit_hashes_matched_per_pair": 6,
+  "release_registry_sha256": "b88fa0246390f8cc706147aa8d854c57507d0aca0d9c467c4211426fcdb46ea1",
+  "rope_scaling": "native",
+  "samples_per_arm": 2,
+  "scope": "Same-source original Q2 AR on Spark with QSA refinement as the only switch. Native is the separately measured matching earlier walk. Capture and replay are outside PP/TG."
+}
