@@ -1,10 +1,37 @@
+## December 11 — Recover Spark Q2 snapshot capture in the matched 64K walk
+
+Eight original-Q2 C1 AR walks use one CUDA 13.3 binary at `063b005dd`.
+Serial capture, page preparation, batch copy and both together run once in
+each order. Each walk uses the same four physical frontiers from 8,192 to
+65,536 tokens, a 262,144-position allocation, native RoPE, chunk2048 and
+TG128. All 4,096 generated IDs and 32 prefill-logit hashes match the
+archived native witness. Snapshot extents and restore methods agree.
+
+| Capture transport | Three captures, median s | Restore, median s | Whole command, median s |
+| --- | ---: | ---: | ---: |
+| Serial | 11.521 | 0.194 | 92.200 |
+| Writable-page preparation | 0.203 | 0.185 | 81.305 |
+| CUDA batch copy | 4.910 | 0.190 | 85.877 |
+| Page preparation and batch copy | 0.199 | 0.191 | 80.907 |
+
+Page preparation accounts for nearly all the recovery. Adding batch copy
+saves about 4 ms over all three captures. The two samples per mode leave
+that difference within observed variation. Page preparation alone is the
+candidate for automatic selection under the measured guard. The selector
+and a normal-entry repeated comparison through 256K are pending.
+
+All eight commands, 41 artifact hashes, offline replay and independent
+release with two empty owned-process and GPU scans pass. Plan
+`843ac923e09ef4f334e49f4b77cb106bb0ddfa075be7ef5b089e2e1a7aa37e60`.
+Replay `python3 evidence/g01-spark-checkpoint-transport-walk64k-20261211-r1/offline-review.py`.
+
 ## December 11 — Validate the Spark checkpoint capture candidate on the host
 
 The current C17 checkpoint owner restores the historical writable-page
 preparation and CUDA batch copy as independently selectable diagnostics.
 `LIE_DIAG_SPARK_CHECKPOINT_CAPTURE` accepts `serial`, `prefault`, `batch`
 and `combined`. The default remains serial while the comparison is open.
-The capture guard requires GB10, KV8, native RoPE axes, a bounded payload
+The capture guard requires GB10, KV8, scalar text positions, a bounded payload
 and no more than 2,048 prefill rows. Batch copy requires CUDA 13.3 or later.
 The byte layout stays unchanged. Restore submits serial copies and publishes
 the new history only after successful synchronization. A failed enqueue
