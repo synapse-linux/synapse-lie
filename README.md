@@ -83,6 +83,7 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q4 AR · shared Q8 matrix prefill | 32 | 316.33 / 26.099 | 319.06 / 26.131 |
 | Spark Antirez Q4 AR · two outputs per warp in grouped MXFP4 down | 32 | 318.93 / 25.968 | 403.74 / 26.047 |
 | Spark Antirez Q4 AR · aligned grouped Q4_K gate/up default | 32 | 444.39 / 25.627 | 493.25 / 25.650 |
+| Spark Antirez Q4 AR · restored single-row decode | 32 | 492.12 / 25.623 | 492.60 / 25.932 |
 
 The combined Q8 candidate matches all 256 output IDs in the 2K comparison.
 Median prefill is within 0.02% of the native build and median decode is
@@ -97,6 +98,11 @@ all generated IDs match the archived Q4 control. Separate device traces
 verify that the local Spark release preset selects both grouped operators
 at 2,048 prefill rows.
 [Matched Spark Q4 comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#grouped-q4-original-weight-comparison-at-2k).
+
+The normal Spark Q4 development build restores the measured single-row
+decode kernels. Both fixed-2K pairs gain 1.04–1.12% TG with exact output
+IDs and logit hashes. Prefill changes by −0.004% and +0.307%.
+[Matched decode comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-matched-normal-q4-c1-decode-at-fixed-2k).
 
 The shared Q8 comparison measures original Q4 AR using the grouped path
 in both settings. The prefill gain is 0.86–0.99% across the two pairs.

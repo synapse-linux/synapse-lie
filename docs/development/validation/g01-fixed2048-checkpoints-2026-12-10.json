@@ -495,6 +495,36 @@
       "independent_release_and_offline_replay_passed": true,
       "candidate_artifact_sha256": "a12f124b61b35ac1685b318d2698bc829be385947dfeaaf707de2f906df9580a",
       "registry_sha256": "569a0fb11bd8422d0d25875022a3ff0266c378889a2b93e26b8b306875dc697b"
+    },
+    {
+      "case": "Spark Antirez Q4 AR · restored single-row decode",
+      "tg_tokens": 32,
+      "control": [
+        492.1153860132761,
+        25.623249064275804
+      ],
+      "candidate": [
+        492.6028377906116,
+        25.93245751228759
+      ],
+      "control_build_id": "b0e99e683edf72c6a96f900fad2ea07e7f07f49f",
+      "candidate_commit": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+      "plan": "e49669f24e4dee541020f690d0febe64ba4d5d6da0cfa0d33a7d1eb97ffbffcf",
+      "order": "ABBA",
+      "aggregation": "median of four measured requests per build after one warmup per process",
+      "paired_pp_pct": [
+        0.30710843194650117,
+        -0.004348060882708449
+      ],
+      "paired_tg_pct": [
+        1.1196231467482942,
+        1.0444185905794434
+      ],
+      "output_ids_exact": true,
+      "logit_hashes_exact": true,
+      "independent_release_and_offline_replay_passed": true,
+      "candidate_artifact_sha256": "79fa1bdc498fb1be487ca0d989545b9f9792a9554e5f2b76cd8a0c2daaf94fa0",
+      "registry_sha256": "1d124c5d6ae828ef3bde6bb37489068a4ea17b737670209e4a6d48062de00572"
     }
   ],
   "runtime_checks": {

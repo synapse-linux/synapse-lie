@@ -1462,6 +1462,43 @@ establish suitable settings for the original BF16 table on Halo.
 [Residency-sensitive readers](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/offload-memory/mincore-residency-adaptive-stager-threads.md) ·
 [PLE page-cache pre-warm](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/offload-memory/background-page-cache-prewarm-mmapped-tables.md).
 
+#### Normal Halo Q4 ABBA with residency snapshots through 32K
+
+This ABBA compares `fb3c37da5` and `67bce4242` with the original
+executables, weights, physical histories, PP2048, chunk2048 and TG128
+AR C1. It samples 256 planned PLE pages for each chunk before and
+after each process. The samples neither read model payload nor add
+work to the inference executable. All 8,192 output IDs match the
+retained histories and all continuation frontiers restore without
+replay. CPU peaks at 91.5 °C.
+
+| Pair | Earlier PP, tok/s | Current PP, tok/s | Aggregate gain | 2K change | 24K change | 26K change | 32K change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Earlier then current | 1,017.33 | 1,120.10 | +10.10% | −27.22% | +43.89% | +32.29% | +26.00% |
+| Current then earlier | 1,130.58 | 1,146.60 | +1.42% | +24.32% | −27.69% | −24.99% | +24.18% |
+
+Aggregate PP divides the 32,768 physical input tokens by the sum of
+the measured incremental prefill times. Ten of 32 paired initial
+samples fall within the frozen eight-page difference. In the reverse
+pair the 24K chunk has 254 versus 255 resident sampled pages before
+the processes and 253 versus 254 afterward. At 26K those counts are
+256 versus 255 beforehand and 254 versus 256 afterward. The large
+losses in these two cases persist despite similar boundary samples.
+Those samples cannot see the service of individual rows within a
+process. They also leave most pages outside the sample. This result
+therefore leaves the cause of the deep-chunk losses open. Repeat the
+actual row and dependency observations at the requested depth, as a
+separate diagnostic, to measure how much of the difference lies in
+blocked PLE time and how much remains elsewhere.
+
+All phases and the frozen and local review pass. All 76 sealed hashes
+and both independent empty retirement scans verify. Plan
+`6362be0c0d8d42c085c952b23ce7d98b663724deccac089d34e61ac1247ea246`.
+Release `b9d0af49fa0760a39c5c36a9deb56180dc7cd7e648c2bae8c3a7ebecad559570`.
+Registry `7f6c98e837d08e560365e9dfba8fe0415a5451ea86eaa4cf0013362b287efbde`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-residency-normal32k-20261211-r1/`.
+Replay `python3 review.py remote "$(cat plan.sha256)"` in the scope.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
