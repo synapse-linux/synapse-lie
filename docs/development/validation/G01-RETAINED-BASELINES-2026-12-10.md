@@ -5262,8 +5262,28 @@ Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-gate-word-loads-quality
 The local source selection `b0e99e683` enables the aligned leaf for
 the qualified original Q4 grouped prefill when both bases meet the
 alignment contract. Host normal and ASan/UBSan tests cover automatic
-selection, the opt-out and the unaligned fallback. The build and
-device dispatch of the new default are separate from the experiment.
+selection, the opt-out and the unaligned fallback. The masked rebuild
+and independent release verify the bench SHA256
+`a12f124b61b35ac1685b318d2698bc829be385947dfeaaf707de2f906df9580a`.
+The rebuilt bench is then checked at the same physical PP2048, chunk2048,
+AR C1 and TG32. The normal arm runs without diagnostic environment overrides.
+The control specifies the aligned-transport opt-out alone.
+
+| Metric | Explicit opt-out | Rebuilt default |
+| --- | ---: | ---: |
+| Unprofiled PP, median tok/s | 444.39 | 493.25 |
+| Unprofiled TG, median tok/s | 25.627 | 25.650 |
+| Gate/up kernel sum in the device trace, ms | 2,274.42 | 1,816.90 |
+| Down kernel sum in the device trace, ms | 1,678.79 | 1,681.26 |
+
+The unprofiled ABBA again verifies the exact archived logits and token IDs.
+Paired PP gains are 10.99% and 10.78%. Separate captures show zero and 48
+aligned prefill launches, with 3,072 direct decode launches per arm.
+All 39 text hashes, two raw trace hashes and two empty retirement scans pass.
+Build plan `cff0ba7325b83f8b780827e172179395763a2e63e24b8829db1b8fd14db32ce0`.
+Device plan `263fc56a420021aa486803bd3ca9888e005df101d97eeb94eb4c5109ad8bd3e0`.
+Registry `569a0fb11bd8422d0d25875022a3ff0266c378889a2b93e26b8b306875dc697b`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-gate-word-loads-default-model2k-20261211-r1/`.
 
 ### Halo seven decoders and eight cold prompts
 

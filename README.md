@@ -80,6 +80,7 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q4 AR · exact grouped prefill candidate | 32 | 141.77 / 25.867 | 316.82 / 26.230 |
 | Spark Antirez Q4 AR · shared Q8 matrix prefill | 32 | 316.33 / 26.099 | 319.06 / 26.131 |
 | Spark Antirez Q4 AR · two outputs per warp in grouped MXFP4 down | 32 | 318.93 / 25.968 | 403.74 / 26.047 |
+| Spark Antirez Q4 AR · aligned grouped Q4_K gate/up default | 32 | 444.39 / 25.627 | 493.25 / 25.650 |
 
 The combined Q8 candidate matches all 256 output IDs in the 2K comparison.
 Median prefill is within 0.02% of the native build and median decode is
@@ -111,6 +112,11 @@ Both arms pass three cold serving tasks. The rebuilt development
 preset selects the variant for grouped 2,048-row prefill with
 the standard route tile.
 [Original Q4 results and release receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-mxfp4-down-at-fixed-2k).
+
+The rebuilt aligned gate/up default uses the same original Q4 weights
+and reduction as the opt-out. The two fixed-2K pairs gain 10.78–10.99%
+prefill, with matching logits, output IDs and decode dispatch.
+[Matched stage and timing evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4_k-aligned-gateup-transport).
 
 The same Spark builds run one matched original Q2 walk each through
 262,015 physical tokens. At that frontier the observed native and
