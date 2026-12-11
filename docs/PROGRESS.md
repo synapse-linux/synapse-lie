@@ -17,9 +17,18 @@ both binary hashes. The first collection had expected the bench JSON
 field `synthetic` in the server JSON. The corrected verifier accepted
 the same closed build without a rebuild.
 
-GPU ABBA through 262,015 positions is in progress under the normal
-selector, with the retained native binary and no diagnostic override.
-Plan `0f9b99600ea40c04b624541111012ba0a7e2cfe826d164b5e5acb80b743c2352`.
+GPU ABBA through 262,015 positions passes under the normal selector.
+All 3,072 generated IDs and 24 prefill-logit hashes match `7382bac21`.
+The final PP/TG changes from 1,765.52/26.18 to 1,735.99/26.05 and all
+six frontiers pass the frozen rate bounds. Median whole-walk time is
+292.06 → 295.77 s (+1.27%). Median capture is 0.20 → 0.21 s and restore
+or replay is 93.90 → 94.73 s. This recovers the checkpoint capture gap
+within the predefined whole-walk and capture ceilings.
+
+All four commands, 26 artifact hashes, offline review and two independent
+release scans pass. Plan
+`0f9b99600ea40c04b624541111012ba0a7e2cfe826d164b5e5acb80b743c2352`.
+Replay `python3 evidence/g01-spark-checkpoint-auto-native-walk256k-20261211-r1/offline-review.py`.
 
 ## December 11 — Recover Spark Q2 snapshot capture in the matched 64K walk
 
