@@ -3,6 +3,7 @@
 #ifndef LIE_HIP_QWEN_ATTENTION_SCALAR_HEAD_TRIPLE_HPP
 #define LIE_HIP_QWEN_ATTENTION_SCALAR_HEAD_TRIPLE_HPP
 #include <hip/hip_runtime.h>
+#include "q8_native_math.hpp"
 #include "scalar.hpp"
 #include <cmath>
 
@@ -118,19 +119,27 @@ __launch_bounds__(256) __global__ void AttentionScalarHeadTripleDenseFinalized(
 #undef LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT
 }
 
-__launch_bounds__(256) __global__ void AttentionScalarHeadTripleDenseFullTiles(
-    const float* q, const __half* k_cache, const __half* v_cache, float* out,
-    const std::uint32_t* start_pos) {
 #define LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT 1
 #define LIE_QWEN_ATTENTION_GROUP_READLANE 1
 #define LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE 1
 #define LIE_QWEN_ATTENTION_GROUP_FULL_TILES 1
+__launch_bounds__(256) __global__ void AttentionScalarHeadTripleDenseFullTiles(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
 #include "attention_scalar_head_triple_body.inc"
+}
+
+__launch_bounds__(256) __global__ void AttentionScalarHeadTripleDenseDpp(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM
+}
 #undef LIE_QWEN_ATTENTION_GROUP_FULL_TILES
 #undef LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE
 #undef LIE_QWEN_ATTENTION_GROUP_READLANE
 #undef LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT
-}
 #endif
 
 // Use the same mask order and shared-stream compaction as the two-head reader.

@@ -126,7 +126,12 @@
       }
 #pragma unroll
       for (std::uint32_t h = 0; h < kGroup; ++h) {
+#if defined(LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM)
+        // The native helper preserves XOR offsets 16, 8, 4, 2, 1 in F32.
+        dot[h] = lie::qwen_hip::vector::native_q8::warp_reduce_sum<32>(dot[h]);
+#else
         dot[h] = scalar::WaveSum(dot[h]);
+#endif
         if (lane == kk) score[h] = valid_key ? dot[h] * scale : -INFINITY;
       }
     }

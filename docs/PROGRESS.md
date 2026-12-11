@@ -1,3 +1,33 @@
+## December 11 — Keep the F32 butterfly and remove its LDS score permutes
+
+The short original-Q2/Q4 MTP prefill uses the established gfx1151 F32
+dot-product order. The new leaf replaces the score's five wave shuffles
+with the native cross-row and row-XOR operations already used by the Q8
+kernel helper. Products, XOR order, softmax and V accumulation stay the
+same. The full-tile and partial-tile key address rules are shared.
+
+The fixed-operands fixture preserves all 37,748,736 finite words. The
+same-binary comparison uses physical PP2048, chunk2048, TG128, C1,
+capacity 4,096 and cache off. All eight streams reproduce the archived
+output IDs and exact speculative counts. The separate TG1 traces locate
+the change to the 12 candidate attention calls.
+
+| Model | Paired PP changes | Attention kernel sum |
+| --- | ---: | ---: |
+| Q2 MTP | +0.65% and +1.37% | 160.616 → 144.577 ms |
+| Q4 MTP | +0.95% and +1.65% | 160.423 → 143.564 ms |
+
+TG changes stay within 0.16%. Both leaves use 94 VGPR and 11,456 bytes
+of LDS with no private segment. All 13 commands, 93 artifact hashes,
+local replay and independent release pass. Plan
+`e3e236b82d0c8d0acbc28964a353d3af4b0bcd2ca5b759e484678b8a88d24f3f`.
+See `evidence/g01-halo-dense-dpp-model2k-20261211-r1/`.
+
+The normal selector uses DPP only within the qualified first short MTP
+prefill gate. The diagnostic override retains the full-tile control.
+Automatic dispatch verification and the remaining historical prefill gap
+are still open.
+
 ## December 11 — Attribute the retained short MTP gap on Halo
 
 The retained November executable and integrated `fb3c37da5` run original
