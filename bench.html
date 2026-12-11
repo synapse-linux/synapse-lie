@@ -69,6 +69,17 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p><a href="data/g01-halo-mtp-c1-8k-verifier-2026-12-11.json">Download samples and verifier receipts</a>.</p>
 </section>
+<section class="manual-section" id="g01-halo-c1-current-walk">
+  <h2>Halo Q2 and Q4 C1 through 256K</h2>
+  <p>Each rate is December 5 published → December 10 integrated → current development build. All three use the original weights, physical corpus, PP2048, TG128, YaRN2 and 262,273 allocated positions. Incremental PP and TG exclude temporary checkpoint work. The last column reports median differences across depth against December 10.</p>
+  <div class="suite-map-table"><table id="g01-halo-c1-current-walk-table"><thead><tr><th scope="col">Model and mode</th><th scope="col">PP at 2K</th><th scope="col">PP at 64K</th><th scope="col">PP at 256K</th><th scope="col">TG at 256K</th><th scope="col">Median PP / TG vs earlier</th></tr></thead><tbody>
+    <tr><th scope="row">Q2 AR</th><td data-label="PP at 2K">1,391.54 → 1,565.11 → 1,557.04</td><td data-label="PP at 64K">1,086.80 → 1,257.55 → 1,135.02</td><td data-label="PP at 256K">1,035.80 → 1,115.30 → 1,128.91</td><td data-label="TG at 256K">29.79 → 29.77 → 29.79</td><td data-label="Median PP / TG vs earlier">-2.72% / +0.05%</td></tr>
+    <tr><th scope="row">Q2 MTP</th><td data-label="PP at 2K">1,513.68 → 1,578.43 → 1,590.46</td><td data-label="PP at 64K">1,312.29 → 1,310.27 → 1,292.25</td><td data-label="PP at 256K">1,183.04 → 1,177.70 → 1,164.11</td><td data-label="TG at 256K">42.31 → 42.28 → 43.39</td><td data-label="Median PP / TG vs earlier">-1.26% / +2.67%</td></tr>
+    <tr><th scope="row">Q4 AR</th><td data-label="PP at 2K">881.06 → 1,584.45 → 1,526.38</td><td data-label="PP at 64K">839.39 → 814.07 → 772.66</td><td data-label="PP at 256K">727.35 → 732.86 → 734.29</td><td data-label="TG at 256K">28.17 → 28.11 → 27.59</td><td data-label="Median PP / TG vs earlier">-6.15% / -0.18%</td></tr>
+    <tr><th scope="row">Q4 MTP</th><td data-label="PP at 2K">456.01 → 883.13 → 837.58</td><td data-label="PP at 64K">737.77 → 825.07 → 805.26</td><td data-label="PP at 256K">725.07 → 708.01 → 740.75</td><td data-label="TG at 256K">38.21 → 38.22 → 42.21</td><td data-label="Median PP / TG vs earlier">-0.10% / +9.90%</td></tr>
+  </tbody></table></div>
+  <p>Rates are in tokens/s. All 512 output streams match both references. One walk per build supplies these samples. <a href="data/g01-halo-c1-current-walk256k-2026-12-11.json">Download all frontiers and receipt identities</a>.</p>
+</section>
 <section class="manual-section" id="g01-development-checks">
   <p class="manual-kicker">Development evidence · December 10–11, 2026</p>
   <h2>Matched fixed-2K checkpoints</h2>
