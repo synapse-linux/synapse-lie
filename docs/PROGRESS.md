@@ -133,6 +133,27 @@ Plan `8934276bd4cf5e34da6f8fc438d958afb7e4b4ceafc6456c070a245e6c76c76d`.
 Replay `python3 evidence/g01-spark-preset-qsa-walk256k-20261211-r1/offline-review.py`
 from this worktree.
 
+### Deep QSA task quality
+
+Matched original Q2 C1 AR servers at `0d9fdf585` with refinement OFF and
+ON each answer all three expected results. The tasks check a late fact
+correction, an ordered sum across ledger records and typed tool arguments.
+Each pair uses the same physical input, at 243,062, 243,074 or 243,402
+tokens. The requests compute the whole prompt with chunk2048 and zero
+cache reuse. All 103 generated IDs and all finish reasons match. The
+typed tool call remains a result of the request and executes no tool.
+
+R1 fails before inference when the server cannot load `libllhttp.so`
+outside its build container. Independent release passes. R2 loads the
+rehashed library from the prior membership run. Both masked checks,
+six requests, collection, the independent release and local review pass.
+The verifier checks 17 stage hashes and the compressed private archive.
+Plan `51253de3a8663f05be7b3505c0ef48522b37bf988834e2b4f98a8c3e45dd2295`.
+Release registry `b687ef6ead535b5d33f4df60c34451a478290be13ac1706514f8b5842a52f2c8`.
+Replay `python3 evidence/g01-spark-deep-qsa-task-quality-20261211-r2/offline-review.py`
+from this worktree. Generalization beyond the three matched tasks remains
+open.
+
 ## December 11 — Reproduce the Spark deep-context prefill gap
 
 The retained native `7382bac21` bench and combined `dd0a76796` build
