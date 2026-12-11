@@ -40,7 +40,7 @@ foreach(fragment "gdn_route.probe_convolved_f16" "DenseF16Route(l.ssm_in, n_toke
                  "enable_packed_ssm && optimized_prompt && q4_fixed_prefill_position"
                  "true, std::getenv(\"LIE_DIAG_QWEN_Q2_GDN_PANEL16\")"
                  "const bool q2_mtp_first_panel = options_.lie_c1_q2_mtp_gdn_panel16 &&"
-                 "share_mtp_prompt && start_pos == 0 && session.max_context_ == 4096"
+                 "share_mtp_prompt && start_pos == 0 &&\n        (session.max_context_ == 4096 || session.max_context_ == 262273)"
                  "((start_pos <= 6144 && start_pos % 2048 == 0) || q2_late_panel)"
                  "true, std::getenv(\"LIE_DIAG_QWEN_LATE_GDN_PANEL16\")"
                  "late_panel_enabled && !speculative"
