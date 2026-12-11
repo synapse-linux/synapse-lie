@@ -813,9 +813,13 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
                 std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
                 m->runtime->state_quant==2 && m->runtime->width==1 && m->runtime->chunk==2048 &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_GDN_PANEL16"));
-            std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s",
+            const bool resumed_hc=LIE_QWEN_Q2_OPTIMIZED &&
+                std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
+                m->runtime->state_quant==2 && m->runtime->width==1 && m->runtime->chunk==2048 &&
+                lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC"));
+            std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s",
                 m->runtime->drafts,grouped_target?"":"/q4-routed-control-v1",
-                panel16?"/q2-prompt-panel16-diagnostic-v1":"");
+                panel16?"/q2-prompt-panel16-diagnostic-v1":"",resumed_hc?"/q2-prompt-hc-v1":"");
         }
         // Changing numerical kernels must never restore an SSD prefix produced
         // by the format-only executor, even with identical original weights.

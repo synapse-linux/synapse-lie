@@ -21,6 +21,13 @@ foreach(guard "exec.lie_c1_q2_mtp_gdn_panel16 = options.decode_concurrency == 1 
     message(FATAL_ERROR "Q2 MTP Panel16 selection lost the guard ${guard}")
   endif()
 endforeach()
+foreach(guard "exec.lie_c1_q2_mtp_prefill_hc = options.decode_concurrency == 1 &&"
+              "lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC\"))")
+  string(FIND "${engine_code}" "${guard}" at)
+  if(at LESS 0)
+    message(FATAL_ERROR "Q2 MTP prefill HC selection lost ${guard}")
+  endif()
+endforeach()
 string(REGEX MATCHALL "lie_qwen_gdn_host_route_make\\(" calls "${code}")
 list(LENGTH calls count)
 if(NOT count EQUAL 1)
@@ -37,6 +44,9 @@ foreach(fragment "gdn_route.probe_convolved_f16" "DenseF16Route(l.ssm_in, n_toke
                  "allow_q4_fixed_continuation && start_pos <= 6144"
                  "const bool optimized_prompt = prefill_phase && !speculative &&"
                  "(!session.mtp_enabled_ || share_mtp_prompt)"
+                 "options_.lie_c1_q2_mtp_prefill_hc && share_mtp_prompt"
+                 "lie_qwen_hc_moe_half_resume_mtp_default(start_pos, n, session.max_context_)"
+                 "retain_q2_residual && !speculative && !correction_hidden"
                  "enable_packed_ssm && optimized_prompt && q4_fixed_prefill_position"
                  "true, std::getenv(\"LIE_DIAG_QWEN_Q2_GDN_PANEL16\")"
                  "const bool q2_mtp_first_panel = options_.lie_c1_q2_mtp_gdn_panel16 &&"

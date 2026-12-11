@@ -663,7 +663,8 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-q2-prefill-deferred-residual-edits.json)
       if(guarded_batch)
         list(APPEND manifests qwen-q4-wide-mxfp4-rows4-edits.json
-                              qwen-q2-iq2-cohort-gate-edits.json)
+                              qwen-q2-iq2-cohort-gate-edits.json
+                              qwen-q2-mtp-prefill-hc-edits.json)
       endif()
     endif()
     if(q2_optimized AND guarded_batch AND NOT LIE_QWEN_MTP_GROUPED_GATE_CANDIDATE)

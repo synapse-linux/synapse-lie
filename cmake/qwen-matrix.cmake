@@ -109,6 +109,7 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q4-route-wait-edits.json
   adapters/gufo-state/qwen-q4-compact-final-edits.json
   adapters/gufo-state/qwen-q2-prefill-deferred-residual-edits.json
+  adapters/gufo-state/qwen-q2-mtp-prefill-hc-edits.json
   adapters/gufo-state/qwen-q4-prefill-epilogue-edits.json
   adapters/gufo-state/qwen-q4-gate-ds-edits.json
   adapters/gufo-state/qwen-q4-gdn-packed-boundary-edits.json

@@ -102,7 +102,7 @@ static inline bool lie_qwen_hc_moe_register_even_enabled(
   return lie_kernel_variant_enabled(qualified_default, override);
 }
 /* R332's complete 2K..256K physical-frontier envelope; not a fitted cutoff.
- * The caller separately supplies ordinary-prefill/no-MTP/no-steering semantics.
+ * The caller separately supplies ordinary-prefill and steering eligibility.
  * Context eligibility never substitutes for the borrowed-span validation. */
 static inline bool lie_qwen_hc_moe_register_even_context_allowed(
     uint32_t prefix, uint32_t rows, uint32_t capacity) {
@@ -115,5 +115,10 @@ static inline bool lie_qwen_hc_moe_half_resume_default(
   const lie_kernel_context_scope scope = {2048, 262144};
   return rows == 2048 && prefix % 2048 == 0 &&
       lie_kernel_context_allowed(&scope, prefix, rows, capacity);
+}
+/* Original Q2 C1 lazy MTP with release allocation and a restored first chunk. */
+static inline bool lie_qwen_hc_moe_half_resume_mtp_default(
+    uint32_t prefix, uint32_t rows, uint32_t capacity) {
+  return prefix == 2048 && rows == 2048 && capacity == 262273;
 }
 #endif
