@@ -1071,6 +1071,17 @@ Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-long-ar-q4-walk8k-2026
 Plan `9632c8d3ef6b81753fef46fdede2f0a5d8915bcc234cd1333ef26725586d20cb`.
 Release `c04513ee91d20f1ccd1299769ba861963ae2ce90fe9f3748d1962ce954f1943c`.
 
+A sealed job-level replay over all 16 requests puts the large 6K and 8K
+differences inside the prepared prefill timer. The ranges across arms are
+1,167.11 and 1,094.61 ms. The maximum combined checkpoint capture and
+restore durations are 27.12 and 9.57 ms. No checkpoint replays any token.
+The slow cases also have exact output sequences. The VM counters cover
+whole processes. Attribute the remaining spread with time-correlated
+memory events and device timestamps at each affected prefill, while
+keeping checkpoint work outside the timer.
+Replay `python3 evidence/g01-halo-q4-ar-checkpoint-timing-replay-20261211-r1/compare-frontier-latency.py`
+in `worktrees/g01-halo-serving`.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
@@ -5284,6 +5295,47 @@ Build plan `cff0ba7325b83f8b780827e172179395763a2e63e24b8829db1b8fd14db32ce0`.
 Device plan `263fc56a420021aa486803bd3ca9888e005df101d97eeb94eb4c5109ad8bd3e0`.
 Registry `569a0fb11bd8422d0d25875022a3ff0266c378889a2b93e26b8b306875dc697b`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-gate-word-loads-default-model2k-20261211-r1/`.
+
+#### Spark original Q4 MXFP4 down transport rejection
+
+Commit `f1bfb9cc2` replaces the five byte reads per lane with one
+coalesced warp read per encoded K group and redistributes the same
+scale and code bytes. It preserves the accumulator and the reduction
+order. Selection requires the 2,048-row grouped BF16 prefill, the
+standard route tile and a four-byte-aligned down weight loan. The host
+fixture checks opt-in selection, the alignment fallback and the paired
+route opt-out. Host CTests and ASan/UBSan pass. LeakSanitizer could
+not run under ptrace. The original sanitizer error is retained.
+
+The SM121 PTX comparison counts 10 → 0 static byte loads and seven
+indexed shuffle instructions in the new leaf. Both leaves keep 32
+explicit FP32 FMA and 40 butterfly shuffles. The synthetic CUDA fixture
+matches all 72,547,200 BF16 words against direct scalar execution and
+both sticky-error controls pass. A local replay confirms five aligned
+down launches. Build plan `305423c84f99b978e7faf1274ef2aad4399e54669cabba3a2c338cd6a903ab22`.
+Fixture plan `284cda5e747c113297fc1d4b548b2efb599494b9789bb879a7af2471af926422`.
+
+Original Antirez Q4 on the same rebuilt binary uses physical PP2048,
+chunk2048, TG32 and C1 AR. The unprofiled ABBA holds the accepted gate/up
+default fixed. There are four timed samples per arm after warmups.
+
+| Metric | Retained scalar | Coalesced down reads |
+| --- | ---: | ---: |
+| Median prefill, tok/s | 491.78 | 485.59 |
+| Median decode, tok/s | 25.579 | 25.588 |
+| Down kernel sum in a separate trace, ms | 1,676.10 | 1,734.32 |
+
+Paired PP falls 1.27% and 1.30%. Full logit hashes and all generated
+IDs match the archived reference. The candidate reaches all 48 aligned
+down launches and both arms keep 3,072 direct decode launches. Device
+time rises by 58.22 ms in the affected kernel family. The instructions
+alone leave the stall source undetermined. The independent regrade checks
+39 text hashes, two raw traces and two empty retirement scans. The runtime
+experiment is reverted at `d7579a847`. The source and measured receipts
+remain available for comparison with a different hypothesis.
+Plan `c2ed632251ee21a22a1570f5a010ccc2105247f5dae56cab4d3284f57a7bc994`.
+Registry `09ec486f6f63697188c9ae37fbc3e129b16e5e5cec7cb0a64c6cf86258484e62`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-down-word-loads-model2k-20261211-r1/`.
 
 ### Halo seven decoders and eight cold prompts
 
