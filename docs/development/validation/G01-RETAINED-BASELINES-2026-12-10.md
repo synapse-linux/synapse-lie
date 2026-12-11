@@ -1898,6 +1898,55 @@ Plan `7f45c268c4053520f9309a294bc138320b65547d79b7f28b2823d232c44856dd`.
 Release `54fa8f4d68872ccbfbb47fc5691111e12bd745ecf9398ddb73766ef5505cf136`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-panel16-default-oracle-20261211-r1/`.
 
+#### Halo Q2 release-geometry continuation attribution
+
+Four profiles in AR/MTP/MTP/AR order use the same release allocation, first
+4,096 physical IDs, chunk2048 and TG128. The relink adds only host markers
+around the prefill entry. The HIP device image matches the regular build.
+The second call restores 2,048 tokens, replays zero and computes the next
+2,048. All 1,024 output IDs match the archived unprofiled walk.
+
+| Second chunk, median of two profiles per mode | AR (ms) | MTP (ms) | MTP minus AR (ms) |
+| --- | ---: | ---: | ---: |
+| Whole owner prefill interval | 1,568.17 | 1,595.92 | +27.76 |
+| Device operation union inside the executor marker | 1,559.35 | 1,588.85 | +29.50 |
+| Attention kernels | 444.04 | 445.09 | +1.05 |
+| Hyperconnection kernels | 286.02 | 298.69 | +12.67 |
+| Selected GDN input and recurrence kernels | 138.53 | 156.03 | +17.51 |
+| Routed-expert kernels | 376.41 | 375.13 | −1.29 |
+| Snapshot restore outside PP | 5.48 | 5.50 | +0.02 |
+
+The profiler captures overlapped host waits and device work. Kernel
+groups report sums and can overlap. MTP's HC selector excludes the
+AR half residual resume path. Its GDN selector qualifies Panel16 for
+the first chunk and uses the generic input plus fused-half recurrence
+for the second. At 2K a separate selector gives MTP the dense-finalized
+attention leaf. Its attention time is 163.99 ms against 215.27 ms for
+the AR leaf. These traces establish the reached paths and their cost
+in the profiled runs. Unprofiled tests qualify any throughput gain.
+
+The four commands, masked identity, all 57 sealed hashes, local replay
+and both release scans pass. The offline symbol review preserves the
+original reviewer and disambiguates anonymous-namespace kernel names.
+Plan `515bf1bbb4ccbcd71a8f997ac29a949cd8e4ed2114bd544d0a840c33b7ab0af9`.
+Release `5747565eeedf14efd5127bab0937b98e0deb5e92a1314efa5b47a47aa2a9dd5e`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-frontier4k-20261211-r1/`.
+
+The HC-only candidate reuses the admitted original-Q2 residual
+resume operation without changing the HIP device image. The unprofiled
+OFF/ON/ON/OFF walk gives second-chunk median PP 1,303.90 → 1,315.60
+tok/s. The two pair gains are +0.61% and +1.19%. TG changes 33.99 →
+34.01 tok/s. The first chunk passes the frozen timing guard. All 1,024
+output IDs and speculative counters match. The direct after-restore
+witness matches the complete logits, 135 serialized state sections and
+32-token continuation. It observes 46 half residual resume calls in
+the second chunk on the candidate and zero on the control. Offline
+replay, all 56 seals and release pass. GDN selection remains a separate
+unresolved contribution at this frontier.
+Plan `9b7500b0689bd0a23be0ae9c3135d59eed64ed7c3692b62cdd762774c29fd03a`.
+Release `ad768619d5cc44027528d516ee71415ba5cf7e9769e7d5d9a3512993b690ccc7`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-hc-20261211-r1/`.
+
 ### Spark common Q8 paths and routed Q4 attribution
 
 The two original Antirez GGUFs on the development Spark have the same
@@ -4831,6 +4880,38 @@ compact choice opt-in and repeat the decode timing guard before promotion.
 All 20 stage hashes, the local timing replay and both release scans pass.
 Plan `e640a4216987a01870a9496de559d74a049a9874d336450f9ee08dc9d9fedb9a`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-compact-routes-model2k-20261211-r1/`.
+
+#### Spark original Q4 stage costs after both two-output selections
+
+The newer trace at the selected `af8ce890a` gate/up route changes the
+ranking. At original Q4 PP2048, the first prefill-to-first-decode
+embedding interval is 4,440.88 ms, with 4,404.80 ms of kernel activity.
+The sealed SQLite hash and selected dispatch counts verify.
+
+| Actual operator | Launches | Kernel time (ms) | Share of kernel time |
+| --- | ---: | ---: | ---: |
+| Q4_K grouped gate/up | 48 | 2,092.83 | 47.51% |
+| MXFP4 grouped down | 48 | 1,681.60 | 38.18% |
+| Dense register prefill | 363 | 276.13 | 6.27% |
+| Remaining 41 kernel symbols | 1,925 | 354.23 | 8.04% |
+
+MXFP4 down decodes original 17-byte blocks, uses BF16 activations and
+executes scalar FP32 FMAs. For a 640 × 2,560 expert and ten routed
+slots, the useful rate is approximately 1.916 TFLOP/s in this phase.
+This calculation charges the work once per valid route and makes no
+claim about DRAM traffic. A CPU check of all 4,096 wire scale/code
+pairs finds 4,072 finite weights exactly representable in BF16, including
+eight subnormal combinations. The other 24 are nonfinite in the existing
+F32 decoder. A blocked BF16 matrix-instruction experiment for MXFP4 down
+can therefore preserve finite weight values, subject to subnormal
+handling and the existing failure path. Compare the changed reduction
+order to full operands before measuring original-model output or speed.
+Q4_K gate/up has a different scale-and-minimum contract and a larger
+measured cost. Qualify its operand delivery independently. Obtain actual
+route-group counts and a device traffic witness before pricing bandwidth.
+
+Replay `python3 evidence/g01-spark-q4-original-prefill-attribution-20261211-r1/review.py`
+in `worktrees/g01-spark-serving`.
 
 ### Halo seven decoders and eight cold prompts
 
