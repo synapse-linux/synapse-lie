@@ -1120,6 +1120,39 @@ mask. Checkpoint precision, arithmetic and attention contracts differ.
 The data motivate an ordered F32 sparse candidate on original LIE weights.
 The earlier short-default repair qualifies only the first 2K.
 
+#### Early sparse F32 binding control
+
+`e805a549b` ran two orders of the same original Q2 and Q4 C1,
+8,192-ID corpus walk with PP2048/TG128, native RoPE, 16,384 positions and
+temporary snapshot restore. All 32 continuations matched their
+corresponding 128-ID witness. The two candidate device profiles each
+reached 12 baseline three-head attention leaves per chunk and zero
+compaction launches. The PP differences are consequently both-arm
+fallback variation. The 8K medians are 1,334.93 → 1,333.71 Q2 and
+1,361.30 → 1,357.28 Q4 tok/s. All commands pass. The reviewer
+summarizes reached leaves and the trace shows the experiment missed
+its candidate execution criterion.
+
+The diagnostic guard used a compilation macro defined only on
+`attention.hip`. It compiled out of the host executor despite source
+composition passing. The missing selector string in the built client
+confirms that diagnosis. `a58d88327` uses the composed F32 head-pair
+marker verified for the optimized gfx1151 build. The retry requires
+the compiled selector in both clients and proof of the compact reader
+and mask-compaction dispatches on all three sparse chunks.
+
+The first scope verifies 77 artifact hashes, replays its review and
+passes the two external retirement scans. Plan
+`c7d20e274e7d9c8c1e37c480dc27ec1c9cc26e77240d6ea13da0cd6f0c5023cb`.
+Release `08812c06ca2a2ee804d48edfb482f2c401a09688b80be6b4ba90a313ec2c0dc7`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-early-sparse-f32-model8k-20261211-r1/`.
+The original saved and canonical EOS inputs were recovered from the
+October run. Their file and physical-ID hashes verify. The live replay
+against the corrected route remains open.
+[October numerical witness](q2-eos-f32-attention-gpu-2026-10-10.json).
+
+#### Related verifier path
+
 The composed LIE provider uses vector verification for ordinary greedy
 chains of two or three rows and permits up to eight with experimental
 lookup. Several single-row decode optimizations require
