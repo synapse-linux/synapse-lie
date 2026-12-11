@@ -1,3 +1,16 @@
+## December 11 — Spark original Q4 aligned gate/up default verified
+
+The rebuilt bench at `b0e99e683` selects the exact aligned Q4_K leaf on
+.158 without diagnostic environment overrides. The explicit opt-out
+uses the scalar byte loads with the same grouping and reduction. The
+physical PP2048, chunk2048, TG32 C1 AR repeat records PP 444.39 to 493.25
+tok/s and TG 25.627 to 25.650 tok/s. All logits and output IDs match the
+archived witness. Both device traces verify 3,072 direct decode launches.
+The normal arm reaches 48 aligned prefill launches, against zero with
+the opt-out. Regrade, 39 text hashes, two raw trace hashes and independent
+release scans pass. Registry `569a0fb11bd8422d0d25875022a3ff0266c378889a2b93e26b8b306875dc697b`.
+Evidence `evidence/g01-spark-q4-gate-word-loads-default-model2k-20261211-r1/`.
+
 ## December 11 — Use aligned Q4_K loads in the grouped original-Q4 prefill
 
 The `6732ced5d` gate/up variant transports the original 16-byte Q4_K
