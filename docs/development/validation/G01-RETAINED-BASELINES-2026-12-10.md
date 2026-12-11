@@ -94,6 +94,36 @@ packed V measured 1702.52 PP / 26.11 TG AR, with all 128 generated IDs
 matching the ordinary-V arms. The December 5 C8 with lossless packed Q4
 and the 256K original-layout C1 walk use different backing and policies.
 
+### Halo remaining short-attention service time
+
+The matched historical-to-integrated TG1 traces close at 129.92 ms of extra
+device span on Q2 and 129.02 ms on Q4. The replaced attention leaves account
+for 122.17 and 120.06 ms. Other busy work adds 8.26 and 10.82 ms. Idle time
+decreases by 0.51 and 1.86 ms. These are first-chunk device measurements.
+
+The later four-head F32 candidate measures 138.62 ms on Q2 and 138.29 ms on Q4
+across the twelve reached launches. The corresponding historical values are
+41.98 and 41.51 ms. Closing that leaf gap requires a further 69.7% and 70.0%
+reduction. The selected historical binary uses F16-input WMMA with F32
+accumulation. The F32 candidate uses scalar FMA, DPP and LDS permutations.
+The selected gfx1151 symbols and code-object metadata replay from the pinned
+executables. These instructions are static counts. The original prompt and
+model stayed fixed and the historical and integrated token streams differ.
+
+For 2,048 queries, 24 query heads, two KV heads and D256, six heads per group
+reduces the source K packet requests by one third from the four-head path.
+Scaling the entire measured leaf by that ratio would still take about 92 ms.
+This estimate assumes time proportional to the source request count. Physical
+DRAM traffic and the binding resource remain unmeasured. Use matched
+score and value-accumulation attribution for the next exact F32 experiment.
+
+Replay in `worktrees/g01-halo-serving/evidence/g01-halo-dense-f32-gap-budget-20261211-r1/`.
+The generic ISA audit skipped metadata because its YAML module was unavailable.
+The selected-symbol replay reads the metadata directly and checks the actual
+DPP arithmetic mnemonics. The two output SHA256 values are
+`a3c0676a46bdaa356c55324b37681ed26b527353ca906748db43ec53099a2769` and
+`4050de10f212e8dae9f29ea0e9606906039ea4d223300ed2c588bf449e948823`.
+
 ### Halo HIP memory and weight upload admission
 
 On the retained .157 firmware and driver, `hipMemGetInfo` reports
