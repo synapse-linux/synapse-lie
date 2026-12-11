@@ -2514,14 +2514,32 @@ and `worktrees/g01-spark-serving/evidence/g01-spark-native-combined-q8-walk256k-
 ### Optional delegation during G01
 
 The owner authorizes bounded read-only tasks on idle nodes served by LIE.
-The December 11 readiness check uses HTTP GET on loopback through SSH.
-The expected port 8000 refuses on both reference Spark and Halo. Alternate
-listeners return a redirect or 404, or fail to respond. On the reference
-Spark, the second isolated `sudo -n true` check succeeds after one SSH
-timeout. The reference Spark needs a reachable LIE service before it can
-take a delegated task. The read-only probe stops at readiness while the
-development Spark is reserved for G01 work.
-See `worktrees/eco-p00-roadmap/evidence/g01-lie-worker-availability-20261211-r1/`.
+The December 11 loopback probes use HTTP GET through SSH. Port 8000
+refuses on both reference Spark and Halo. The alternate listeners checked
+return redirects, 404s or timeouts. Noninteractive sudo succeeds on the
+reference Spark. Its frozen deployment needs a reachable existing LIE
+endpoint before it can take a delegated task. The development Spark is
+assigned to G01 builds and qualification. The probes are in
+`worktrees/eco-p00-roadmap/evidence/g01-lie-worker-availability-20261211-r1/`
+and `g01-lie-worker-availability-20261211-r2/` in the same evidence directory.
+
+After confirming Halo's latest release and empty KFD scans, an isolated
+loopback LIE server executes one read-only Chat Completions task on original
+Antirez Q2. It receives the fixed Spark timing summary with no tools or
+workspace access. The answer reports PP changes of −6.61% at 131,072 and
+−19.86% at 262,015 positions. Both agree with independently recomputed
+values. It recommends profiling operator occupancy and memory behavior
+before assigning cause. The answer is a second analysis of existing results.
+The benchmark receipts remain the evidence for G01.
+
+Masked preflight, the Q2 request, server shutdown, frozen review and local
+replay all exit 0. All 24 collected hashes and two external retirement
+scans verify. Plan
+`428b8957901341b76428a0d6cccfed7fd3053b55f84e1cfb1697a0d1f9322a72`.
+Release SHA256 `2b36ed91736b0265d76c71e83faba7207a0459681f1650c84ee4d7ce2db595fd`.
+See `worktrees/g01-halo-serving/evidence/g01-halo-lie-worker-20261211-r1/`.
+The temporary server retires within this scope. Check current readiness
+and ownership before each later delegation.
 
 ### Spark original-weight precision and the historical SP12 experiments
 
