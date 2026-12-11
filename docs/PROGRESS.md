@@ -1,3 +1,31 @@
+## December 11 — Reuse activations in original Q4 grouped gate/up
+
+`19aefa709` reuses a BF16 activation packet for two Q4_K output rows in
+one warp and keeps the original lane, arithmetic and reduction order for
+each row. Fixed operands reproduce 72,547,200 exact words and both fault
+guards. The initial masked build failed because the GPU fixture requires
+a core-only CMake configuration. The corrected build separates the client
+and fixture configurations.
+
+At fixed physical PP2048, chunk2048 and TG32, C1 AR, the original Q4
+ABBA improves 403.87 → 460.02 PP and records 26.026 → 26.027 TG.
+Both pairs improve PP by 14.01% and 13.81%. All generated IDs and logits
+match. The 48 gate/up launches sum to 2,729.76 → 2,091.46 ms. Decode retains
+3,072 direct routed calls in both traces. All three original-Q4 server
+quality cases pass with the same IDs in both arms. These scopes are
+`evidence/g01-spark-q4-gate-up-two-outputs-model2k-20261211-r1/` and
+`evidence/g01-spark-q4-gate-up-two-outputs-quality-20261211-r1/`.
+
+The rebuilt `af8ce890a` selects the two-output gate/up kernels for the
+qualified full grouped BF16 chunk. Normal dispatch reaches X grid 80,
+explicit opt-out reaches 160, and the compact, partial Q4 and original
+Q2 controls preserve their paths. The review replays 34 text hashes and
+three raw traces. Independent release passes both scans. See
+`evidence/g01-spark-q4-gate-up-default-device-20261211-r1/` and plan
+`d9b269cab9acab494355df803748fc69bd055ecb871ae3849a286b6c99726f57`.
+The long-context and concurrent Q4 experiments retain their earlier
+measurements until repeated on this build.
+
 ## December 11 — Qualify cold original Q4 at 128K on Spark
 
 The original Q4 C1 AR corpus walk at `3f483474d`, native RoPE, chunk2048

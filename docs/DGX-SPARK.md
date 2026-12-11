@@ -91,6 +91,14 @@ The paired device traces confirm both selected CUDA kernels and identify
 MXFP4 down as 47.20% of remaining device prefill kernel time.
 [Default dispatch](PROGRESS.md#december-11--qualify-automatic-grouped-original-q4-prefill-on-spark).
 
+The later matched original Q4 C1 AR comparison at PP2048/chunk2048/TG32
+reuses the BF16 activation within grouped Q4_K gate/up. It measures
+403.87 → 460.02 PP and 26.026 → 26.027 TG with exact IDs and logit hashes.
+The same build passes three server quality cases. `af8ce890a` selects
+the qualified kernel in the normal grouped 2,048-row BF16 path. The rebuilt
+client confirms selection and four exclusion controls on GB10.
+[Timing, quality and normal dispatch](PROGRESS.md#december-11--reuse-activations-in-original-q4-grouped-gateup).
+
 ## Performance gap analysis and roadmap — 2026-10-12
 
 This is the current performance work plan for `feature/qwen38-antirez-dgxspark`.
