@@ -155,6 +155,23 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </table></div>
   <p>All 3,072 generated IDs and 24 prefill-logit hashes match. Median whole-walk time is 292.77 → 305.63 s. Median capture time is 0.20 → 11.10 s. <a href="data/g01-spark-deep-qsa-refine-walk256k-2026-12-11.json">Paired samples, identity and timing definitions</a>.</p>
 </section>
+<section class="manual-section" aria-labelledby="g01-spark-auto-capture">
+  <h2 id="g01-spark-auto-capture">Spark automatic checkpoint capture through 256K</h2>
+  <p>Original Antirez Q2, C1 AR, native RoPE, chunk2048 and TG128. Each rate is the median of two walks. The automatic preset prepares destination pages for the three saved checkpoints up to 32,768 tokens.</p>
+  <div class="suite-map-table"><table id="g01-spark-auto-capture-table">
+    <thead><tr><th scope="col">Physical frontier</th><th scope="col">Native PP / TG</th><th scope="col">Automatic PP / TG</th><th scope="col">PP change</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">8,192</th><td data-label="Native PP / TG">2,354.27 / 28.57</td><td data-label="Automatic PP / TG">2,325.09 / 28.38</td><td data-label="PP change">-1.24%</td></tr>
+      <tr><th scope="row">16,384</th><td data-label="Native PP / TG">2,284.09 / 28.42</td><td data-label="Automatic PP / TG">2,257.29 / 28.29</td><td data-label="PP change">-1.17%</td></tr>
+      <tr><th scope="row">32,768</th><td data-label="Native PP / TG">2,226.55 / 27.99</td><td data-label="Automatic PP / TG">2,179.78 / 27.84</td><td data-label="PP change">-2.10%</td></tr>
+      <tr><th scope="row">65,536</th><td data-label="Native PP / TG">2,105.78 / 27.49</td><td data-label="Automatic PP / TG">2,095.41 / 27.05</td><td data-label="PP change">-0.49%</td></tr>
+      <tr><th scope="row">131,072</th><td data-label="Native PP / TG">1,946.06 / 27.01</td><td data-label="Automatic PP / TG">1,936.00 / 26.82</td><td data-label="PP change">-0.52%</td></tr>
+      <tr><th scope="row">262,015</th><td data-label="Native PP / TG">1,765.52 / 26.18</td><td data-label="Automatic PP / TG">1,735.99 / 26.05</td><td data-label="PP change">-1.67%</td></tr>
+    </tbody>
+  </table></div>
+  <p>Median whole-walk time is 292.06 → 295.77 s (+1.27%). Median capture time is 0.20 → 0.21 s. All 3,072 generated IDs and 24 prefill-logit hashes match. <a href="data/g01-spark-auto-checkpoint-walk256k-2026-12-11.json">Paired samples, identity and timing definitions</a>.</p>
+</section>
+
 <section class="manual-section" id="graphs"><p class="manual-kicker">Graph option</p><h2>Graphs belong to the run.</h2><p>Add <code>--graphs NEW-DIRECTORY</code> to a supported measurement suite. After a complete run, the native C reporter reads the just-written JSONL and creates <code>summary.csv</code>, <code>summary.json</code>, <code>benchmark.svg</code> and <code>benchmark.png</code>. <code>--compare REFERENCE-JSONL</code> adds a matched peer and requires <code>--graphs</code>.</p><p>The existing <code>--suite report</code> path is an offline re-export utility for completed evidence; it does not measure a model and is not part of the normal benchmark flow. The <code>state</code> correctness suite does not generate PP/TG plots. A graph export failure returns nonzero while leaving raw JSONL intact.</p></section>
 <section class="manual-section" id="options"><p class="manual-kicker">Detailed option lookup</p><h2>Current benchmark options, grouped by purpose.</h2><p>The corpus walk is above. The tables below document current flags, including specialized diagnostic paths retained in this build. <code>--help</code> on the installed binary is authoritative.</p><label class="reference-search-label" for="option-search">Search bench options</label><input id="option-search" class="reference-search" type="search" placeholder="For example: --users, corpus, graphs, cache" autocomplete="off"><p id="option-search-status" class="reference-search-status" role="status" aria-live="polite"></p></section>
           <section class="manual-section option-section" id="direct-options"><p class="manual-kicker">Direct benchmarks</p><h2>Direct executor suites</h2><p><code>single</code>, <code>multi</code>, <code>fresh</code>, <code>loading</code> and <code>memory</code> use the GPU executor without HTTP. The binary defaults to <code>corpus-walk</code>. These suites are explicit diagnostic selections. The latter two are diagnostics: <code>loading</code> is affected by OS file cache, while <code>memory</code> is not an allocation-exact HIP peak.</p><details class="option-disclosure"><summary>Show direct benchmark settings <span aria-hidden="true">⌄</span></summary><div class="option-table-wrap"><table class="option-table"><thead><tr><th>Option</th><th>What it controls</th></tr></thead><tbody>
