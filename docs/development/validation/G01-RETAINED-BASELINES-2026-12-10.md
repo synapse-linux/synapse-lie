@@ -1150,6 +1150,68 @@ Plan `24b1baa6f9ae0268e6d1b819a018a8f15945d06d4eee9b10b4cc4d5eae0cf193`.
 Release `e86e3c3061056e2d6fb2a89b468f1229ba71655be4702ed0e153e833afd84518`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ar-verified-ple-backing-20261211-r1/`.
 
+#### Halo Q4 prepared PLE instrumentation and retirement
+
+R1 attached probes to the demand-reader branch. The core walk consumes
+prepared rows and the frozen reviewer found zero records on its first
+arm. The host relink also omitted the n-gram translation unit's
+`LIE_HIP_ARCHITECTURE=gfx1151` definition, so both attempted backing
+arms selected the raw GGUF. All four commands exited zero. The failed
+review, 37 hashes and independent release are preserved. Release
+`536483a0d583568bf0b0c51f855779d93d5fd589b434d16a988c41802066dfae`.
+
+R2 placed the probe in the bench-side static archive. The resulting
+binary was identical to the control because the link resolved
+`row_stage.c.o` from the provider's `libgufo_core.a` earlier. The run
+was started before that host identity comparison was enforced. An
+identity-checked request asked the owned keeper to stop. The original
+strong closure preserves a KFD client in its first retirement scan.
+The second scan was empty and the initial window recorded no release.
+Under the original registry lock, the separate late retirement passed
+26 artifact hashes, unchanged input metadata and two new empty scans
+including the supervisor. It appended a release for this admission
+while preserving the failed closure and all original bytes. An
+independent verifier confirmed the resulting release. Its scope is
+retirement only. Original strong closure
+`3b7b9a50527b3e0d4f0d69e0f5abbc5c8c399f0ea436ff052576b61b7bb9559c`.
+Late release `07b2678c42ce7988c22f903a9b628bb4bf44bbbed336823321cc865548b1fdd7`.
+
+R3 retains the original n-gram object and relinks the resolved provider
+archive. The binary must carry the expected timing marker and differ
+from the control, the link map must select the instrumented C17
+object, and the HIP image and masked identity must match. This gives
+separate queue, ready, dependency wait, copy and reader byte counters
+for each prepared chunk. Reader bytes count read returns rather than
+physical device traffic.
+Plan `347eba4e620f07346531c47b399e6832fa00e32bc18596233008a48162425d30`.
+Scopes `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-reader-timing-20261211-r{1,2,3}/`.
+
+| Physical frontier | GGUF PLE wait A0 / A3, ms | Backing PLE wait B1 / B2, ms | GGUF / backing median PP, tok/s |
+| ---: | ---: | ---: | ---: |
+| 2,048 | 848.14 / 985.34 | 158.41 / <0.01 | 933.26 / 1,504.64 |
+| 4,096 | 6.59 / 950.68 | 137.85 / <0.01 | 1,072.33 / 1,266.99 |
+| 6,144 | 37.93 / 375.18 | 135.00 / <0.01 | 1,167.83 / 1,253.30 |
+| 8,192 | 55.23 / 582.99 | 125.43 / <0.01 | 1,119.25 / 1,261.65 |
+
+For all eight matched differences, the change in owner prefill time
+agrees with the change in measured PLE wait within 2.33–17.59 ms.
+Copy takes 0.90–2.04 ms per chunk. The stage sees 32,768 row slots per
+chunk and the same 29,103–32,055 unique rows at each frontier across
+arms. All four processes use the selected buffered reader. The three
+continuations improve in one pair and slow down in the other. The
+backing is useful for some observed storage states. The stable finding
+is that the prefill variation follows the prepared-row wait. The
+reader counters alone give no physical SSD traffic or filesystem page
+residency. Use the original GGUF for published comparisons, and carry
+explicit reader timing when estimating the remaining Q4 compute gap.
+
+All four commands and frozen review exit zero. The local review matches
+byte for byte and validates all 2,048 output IDs against the archive.
+Peak CPU temperature is 86.25 °C. All 37 artifacts verify and two
+external scans show empty owned groups and KFD.
+Release `8e7b6392396cb6c84749a3d253c1500444c9daaa5606008bd6ef27255e48bc25`.
+Replay `python3 review.py remote "$(cat plan.sha256)"` from the R3 scope.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
@@ -1747,6 +1809,56 @@ to measure the verifier ceiling and commit cost without that selection.
 The replay verifies the sealed reviewer hash and exact ID streams.
 Run `python3 evidence/g01-halo-mtp-width-device-20261211-r1/accepted-window-replay.py`
 in `worktrees/g01-halo-serving`.
+
+#### Halo Q2 target-only verifier replay
+
+The private observer relinks the `8ad12acde` bench with an identical HIP
+image. It supplies the retained original-Q2 AR continuation to the
+normal C1 target and commit path. The current target still selects the
+anchor and verifies the subsequent proposals. The diagnostic rejects
+any mismatch or partial acceptance. It skips predictor preparation and
+the post-commit predictor lookahead. Both live MTP controls retain those
+stages. Six process arms use the same 8,192 physical input IDs, four
+2,048-token prefill chunks, 16,384 positions, TG96 and cache off.
+
+| Arm | Cycles | Mean prepare ms | Mean target ms | Mean finish ms | Mean whole cycle ms | Decode tok/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR opening | 96 | 0.003 | 39.150 | 0.006 | 39.159 | 25.525 |
+| Fixed proposals, two rows | 48 | 0.056 | 46.751 | 0.140 | 46.948 | 42.597 |
+| Live MTP, depth two | 56 | 0.059 | 46.429 | 3.102 | 49.590 | 34.566 |
+| Fixed proposals, three rows | 32 | 0.054 | 55.950 | 0.176 | 56.180 | 53.394 |
+| Live MTP, depth three | 46 | 2.249 | 60.661 | 3.670 | 66.580 | 31.337 |
+| AR closing | 96 | 0.001 | 32.522 | <0.001 | 32.524 | 30.744 |
+
+The target timer covers the existing forward call including waits.
+The finish timer covers target checks, state commit and, for the live
+arms, any predictor lookahead. All fixed cycles use GPU verification
+and commit every row. The best-case fixed output rate reaches 42.60
+and 53.40 tok/s from the cycle timers. Those rates assume the provided
+AR continuations and zero neural proposal cost. The opening and
+closing AR controls differ by about 20.4% in throughput. Relative to
+the faster end, the live two- and three-row arms need about 1.52 and
+2.05 committed tokens per cycle to match AR. They deliver 1.71 and
+2.09, respectively. These are single-prompt cost bounds with observable
+run-order variance.
+
+In the live depth-three arm, the target interval averages 55.46 ms
+for the 18 three-row cycles with full acceptance. It averages
+64.41–66.65 ms for the 26 three-row cycles with partial acceptance.
+That difference occurs before commit and may reflect different routes
+or host waits for the proposed rows. The live depth-three result gives
+no reason to force depth three. Retain the measured grouped-gate lead
+and isolate target costs on matched inputs before changing policy.
+
+All six arms reproduce the archived 96 IDs. The frozen and local reviews
+match, 49 sealed hashes and two empty retirement scans pass. The local
+negative controls reject partial commit, host verifier selection and
+an altered output ID. Peak CPU temperature is 83.25 °C. These are
+private cycle diagnostics.
+Plan `28efab99a40f48fbacbdb6bacb8720ecfce97add34a94ca08682fdd7cc4c2e1c`.
+Release `397a21ec49daf97f0853e7630850f156ce34f5fa3273d7dd2baf872bed8a4dff`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-target-replay8k-20261211-r1/`.
+Replay `python3 review.py remote "$(cat plan.sha256)"` from that scope.
 
 #### Transfer to Spark and prefill controls
 
