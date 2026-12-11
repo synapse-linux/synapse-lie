@@ -812,6 +812,14 @@ paired evidence supports scoped non-regression while those absolute
 quality limits remain open.
 [Expanded-cap evidence](PROGRESS.md#december-11--recheck-the-retained-sp16-prompts-above-the-old-cap).
 
+SP18's original-Q4 C1 walk at `3f483474d` completes through 65,536
+physical tokens. A platform thermal trip ends the later extension.
+The cooled, separately admitted 131,072-token cold request completes at
+387.61 PP and 24.24 TG tok/s with finite logits and 128 IDs. This uses
+whole-prompt timing. The incremental 128K point, 256K and long-context
+cohorts remain open.
+[Q4 measurements and retirement](PROGRESS.md#december-11--qualify-cold-original-q4-at-128k-on-spark).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).

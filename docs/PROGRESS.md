@@ -1,3 +1,30 @@
+## December 11 — Qualify cold original Q4 at 128K on Spark
+
+The original Q4 C1 AR corpus walk at `3f483474d`, native RoPE, chunk2048
+and TG128 completes 8K, 16K, 32K and 64K. The 64K increment measures
+390.55 / 24.16 tok/s. The next frontier first replays the 65,536-token
+prefix in 166.47 s. During the 128K extension, two platform sensors
+reach 85 °C and the keeper exits 125. Both release scans pass. The
+incomplete trace and ten retrieved file hashes are preserved in
+`evidence/g01-spark-current-q4-walk256k-20261211-r1/`.
+
+The separate cold 131,072-token request starts with platform sensors
+below 44 °C and completes with 387.61 / 24.24 tok/s, 128 generated IDs
+and finite logits. Total time is 355.14 s, peak owned CUDA allocation
+80,708 MiB and peak GPU temperature 74 °C. All 13 hashes, offline
+review and release pass. Native report export writes CSV, JSON, SVG
+and PNG in `evidence/g01-spark-current-q4-cold128k-20261211-r1/native-report/`.
+Plan `2ba3f9bc370743f02a0f7b131a992aaa958bf3d9e263b56874eb9dc67fea6635`.
+The 128K result is whole-prompt PP. Incremental 128K, 256K and the
+long-context cohorts remain open under SP18.
+
+The terminal diagnostic now distinguishes a signal interruption
+from an earlier backend message. A successful workspace resize keeps
+its expected fit failure local to the resize probe. Three focused
+host checks and their ASan/UBSan counterparts pass, including the
+synthetic mid-prefill SIGTERM. CUDA runtime syntax was checked against
+type-only stubs. Both Spark GPU scopes used the earlier binary.
+
 ## December 11 — Recheck the retained SP16 prompts above the old cap
 
 The original Q2 C1 native `7382bac21` and current `3f483474d` clients
