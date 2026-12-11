@@ -1,3 +1,32 @@
+## December 11 — Localize the remaining Spark 128K prefill gap
+
+The retained native `7382bac21` bench and release-preset candidate run
+the same original Q2 C1 AR workload under Nsight. Both replay the
+65,536-token prefix before timing the next 65,536 tokens, with native
+RoPE, chunk2048 and TG128. Both verify the physical IDs, 512 generated
+IDs across the two arms and four prefill-logit hashes. The CUDA reader
+expands the embedding sequence to isolate the timed append.
+
+| Timed 64K-to-128K append | Native | Preset candidate | Increase |
+| --- | ---: | ---: | ---: |
+| QSA scoring kernel sum | 4.152 s | 6.133 s | 1.981 s |
+| QSA selector kernel sum | 1.021 s | 1.502 s | 0.481 s |
+| Device window span | 33.653 s | 36.328 s | 2.675 s |
+
+The native binary launches 1,524 full-warp QT16 scorers, 1,548 QT32
+scorers and 3,072 register emit64 selectors. The preset uses 3,072
+generic scorers and 3,072 other selectors. Their combined additional
+kernel time is 2.461 s, or 92% of the difference in device-window span.
+This attribution uses profiled times. The next comparison restores
+the historical full-warp scorer and register selector independently,
+with fixed operands and their original phase and geometry guards.
+
+Both profiled commands, the independent release check, four raw profile
+hashes and all 19 stage hashes pass. The local SQLite replay reproduces
+the sealed device report. Plan
+`d08f0aa172c3f9ab1b7b2b999466cd88a7edc9d357062792682c35ccc795af80`.
+See `evidence/g01-spark-128k-native-preset-trace-20261211-r1/offline-review.json`.
+
 ## December 11 — Enable deep QSA in the Spark release preset
 
 The original Q2 preset comparison builds control and candidate from
