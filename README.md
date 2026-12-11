@@ -116,6 +116,10 @@ The complete preset against the retained native binary measures 1,766.03 →
 1,738.12 tok/s prefill at 262,015 tokens, with exact output IDs and prefill
 logits. Median whole-walk time is 292.77 → 305.63 s. Snapshot capture
 accounts for 10.90 s of the additional time.
+With automatic checkpoint capture, a new native comparison measures
+292.06 → 295.77 s for the whole walk and 0.20 → 0.21 s for capture.
+All output IDs and prefill-logit hashes match at six physical frontiers.
+[Automatic capture data](docs/development/validation/g01-spark-auto-checkpoint-walk256k-2026-12-11.json).
 [Deep QSA preset data](docs/development/validation/g01-spark-deep-qsa-refine-walk256k-2026-12-11.json).
 [Combined Spark evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 [Spark cohort and long-walk data](docs/development/validation/g01-spark-qualification-2026-12-10.json).

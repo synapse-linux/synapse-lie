@@ -289,6 +289,34 @@ def main():
     if (markdown_rows != wanted or table.rows[1:] != wanted
             or any(wall not in surface for surface in (readme, section, bench_html))):
         raise SystemExit("Spark combined preset tables or whole-walk time differs from source")
+    auto_data = validation / "g01-spark-auto-checkpoint-walk256k-2026-12-11.json"
+    if auto_data.read_bytes() != (args.pages / "data" / auto_data.name).read_bytes():
+        raise SystemExit("Spark automatic checkpoint data differs between project and Pages")
+    auto = json.loads(auto_data.read_bytes())
+    rows = auto["paired_frontier_rates"]
+    if (not auto["qualified"] or auto["protocol"]["capture_override"] is not None
+            or auto["protocol"]["snapshot_frontiers"] != [8192, 16384, 32768]
+            or auto["protocol"]["repetitions_per_arm"] != 2
+            or auto["exact_output_ids"] != 3072 or auto["exact_prefill_logits"] != 24
+            or [row["frontier"] for row in rows] != frontiers
+            or not all(row["passes"] and row["exact_pair"] and row["same_checkpoint_policy"] for row in rows)):
+        raise SystemExit("Spark automatic checkpoint scope or parity differs from source")
+    wanted = [[f'{row["frontier"]:,}',
+               *(f'{row["medians"][arm]["prefill_tps"]:,.2f} / {row["medians"][arm]["decode_tps"]:.2f}'
+                 for arm in ("reference", "candidate")), f'{row["pp_median_delta"]:+.2f}%'] for row in rows]
+    section = report.split("### Spark automatic checkpoint capture through 256K\n", 1)[1]
+    section = section.split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith("| ") and line[2].isdigit()]
+    table = MatchedTable("g01-spark-auto-capture-table")
+    table.feed(bench_html)
+    timings = auto["timing_medians_ns"]
+    for metric in ("wall_ns", "capture_ns"):
+        times = " → ".join(f'{timings[arm][metric] / 1e9:.2f}' for arm in ("control", "candidate"))
+        if any(times not in surface for surface in (readme, section, bench_html)):
+            raise SystemExit("Spark automatic checkpoint timing differs from source")
+    if markdown_rows != wanted or table.rows[1:] != wanted:
+        raise SystemExit("Spark automatic checkpoint tables differ from source")
     cohorts = spark["cohort"]["widths"]
     exact = sum(row["exact_streams"] for row in cohorts.values())
     c1 = cohorts["c1"]

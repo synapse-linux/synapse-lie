@@ -2887,6 +2887,38 @@ Replay `python3 evidence/g01-spark-combined-preset-native-walk256k-20261211-r1/o
 from the Spark worktree. The [data](g01-spark-deep-qsa-refine-walk256k-2026-12-11.json)
 include both paired orders and all separate walk timers.
 
+### Spark automatic checkpoint capture through 256K
+
+Two walks per arm compare the retained native `7382bac21` with
+`77ab92b56` through the public corpus-walk entry point. The preset uses
+automatic writable-page preparation for eligible original-Q2 captures.
+The walks use the same physical Q2 C1 AR prefixes, capacity 262,144,
+native RoPE, chunk2048 and TG128. The snapshot budget is 1 GiB.
+The three captured frontiers are 8,192, 16,384 and 32,768 positions.
+
+| Physical frontier | Native PP / TG | Automatic PP / TG | PP change |
+| ---: | ---: | ---: | ---: |
+| 8,192 | 2,354.27 / 28.57 | 2,325.09 / 28.38 | -1.24% |
+| 16,384 | 2,284.09 / 28.42 | 2,257.29 / 28.29 | -1.17% |
+| 32,768 | 2,226.55 / 27.99 | 2,179.78 / 27.84 | -2.10% |
+| 65,536 | 2,105.78 / 27.49 | 2,095.41 / 27.05 | -0.49% |
+| 131,072 | 1,946.06 / 27.01 | 1,936.00 / 26.82 | -0.52% |
+| 262,015 | 1,765.52 / 26.18 | 1,735.99 / 26.05 | -1.67% |
+
+The full-invocation medians are 292.06 → 295.77 s (+1.27%). Snapshot capture
+takes 0.20 → 0.21 s and restore or replay takes 93.90 → 94.73 s. The previous
+serial-capture preset measured 11.10 s for capture in its separate paired
+scope. All 3,072 output IDs and 24 prefill-logit hashes match the native
+archive. Every frontier passes the −3% PP and −2% TG floors. Both
+candidate captures are below 0.50 s and the whole-walk median is within
+the preregistered +2% ceiling. Peak throughput and cohort support have
+their own acceptance cases.
+
+The four commands, all 26 artifact hashes, offline review and
+independent release pass. Plan `0f9b99600ea40c04b624541111012ba0a7e2cfe826d164b5e5acb80b743c2352`.
+[Paired rates and receipt identities](g01-spark-auto-checkpoint-walk256k-2026-12-11.json).
+
+
 ### Spark original Q4 C1 device guard
 
 Two same-source `dd0a76796` builds run original Antirez Q4 on the
