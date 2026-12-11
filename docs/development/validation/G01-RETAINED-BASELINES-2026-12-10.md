@@ -1630,6 +1630,18 @@ acceptance, cancellation and ownership. Evaluate them after the
 same-history stage data identifies the wait or repeated work.
 [DeepInfer deployment Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md#speculative-decoding).
 
+The clearest transfer is expert grouping. The LIE probe below finds
+20.24–29.65% repeated routed selections and the gate-only experiment
+gains 1.95–2.64% TG in paired samples. Larger donor gains depend on
+their verification widths, layouts and workload. The next comparison
+should price the full verifier cycle using the retained fixed 8K IDs,
+including the marginal cost of the third row and the cycles that
+commit fewer than three rows. Keep AR and the adaptive controller as
+controls. Budget changes to GDN rollback from measured snapshot
+writes and waits, in addition to the explicit restore kernels.
+[Multi-row decode verification](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/verify-on-multitoken-decode-kernels.md) ·
+[ReplaySSM analysis](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/linear-attention-ssm/replay-ssm-verify-rollback.md).
+
 #### Halo Q2 routed expert reuse at verification widths two and three
 
 The host-only witness on `73770f3cc` uses the retained 8,192 physical
@@ -1971,6 +1983,55 @@ empty release scans. The two measured gains use separate controls.
 Plan `3a4eda8f391cbf962d63ec5d731283b0ece6afd705376ce474f309031929c38b`.
 Release `151eebeffa48c93d440dc955dbbad91dd2c590d60b94c10d804698179daae868`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-gdn-20261211-r1/`.
+
+The rebuilt `e16f2c7e5` bench and server pass masked build identity.
+The automatic device proof uses the same original Q2 and live and
+restored prefixes. It observes 36 Panel16 recurrent and 36 input
+launches per chunk. The Panel16 opt-out observes zero of both.
+All four arms retain 46 HC resume launches and match full logits,
+135 serialized sections and the 32-token trajectory. The local and
+frozen reviews match, with 41 artifact hashes and two empty retirement
+scans. Plan `e2081b9edd034947d1d11ca50768b78d8a32b93d4ba7f120b4df87561d0170a1`.
+Release `410ed64063fd9468683081bdec9e34831796c42d239860d92ff4c46fbc3454b0`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-gdn-default-oracle-20261211-r1/`.
+
+The unprofiled combined comparison uses the first-chunk-only
+`857bcbcd1` bench as the MTP control and the rebuilt `e16f2c7e5`
+bench as the MTP candidate. The same candidate binary supplies both
+AR anchors. All runs use C1, original Q2, the same physical IDs,
+PP2048/TG128, YaRN2 and 262,273 allocated positions. Incremental
+checkpoint restore happens outside the PP and TG timers.
+
+| Frontier | AR PP | Control MTP PP | Combined MTP PP | Paired MTP PP change | AR TG | Combined MTP TG |
+| ---: | ---: | ---: | ---: | --- | ---: | ---: |
+| 2,048 | 1,550.53 | 1,603.50 | 1,596.55 | −0.76%, −0.10% | 30.246 | 35.594 |
+| 4,096 | 1,325.22 | 1,298.57 | 1,320.10 | +1.49%, +1.83% | 30.180 | 34.005 |
+| 6,144 | 1,318.72 | 1,294.13 | 1,288.76 | −0.82%, −0.01% | 30.256 | 35.623 |
+| 8,192 | 1,324.72 | 1,298.13 | 1,296.00 | −0.47%, +0.14% | 30.380 | 33.819 |
+
+Rates are medians, in tokens/s. All per-pair throughput guards,
+3,072 output IDs and the matched MTP counters pass. The combined
+repair brings the second block near its AR anchor. The third and
+fourth blocks remain 2.27% and 2.17% below their AR anchors.
+Both reviewers, 54 sealed artifacts and two empty retirement scans
+pass. Bench SHA256
+`369e7fd7107f49ec54183001dfc9947d08745d3272d5ee378d88d36f2a2d41bc`.
+Plan `af12049a981587b1d143c30ef0e2168d8148ed3927dc7450df6ee965dfdbd8b6`.
+Release `be8bc7b95cc07d9d6fa74103ffcd9fcf9807e5991af32d0c8a7a4e14a23c20fd`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-integrated-walk8k-20261211-r1/`.
+
+The corresponding two normal HTTP servers pass exact recall,
+structured arithmetic and typed tool-call checks at 4,491, 4,502 and
+4,809 physical prompt tokens. Each request computes three prefill
+chunks from cold with zero reused tokens. Both arms return the same
+answers, finish reasons, reported token usage and MTP counters.
+The inventory tool is rendered as structured arguments and remains
+unexecuted. Both reviewers and all 41 hashes match. Two empty scans
+verify retirement. This covers the reached server prompts and the
+guarded Q2 MTP path.
+Plan `4add72d89a628c2487b8e3d751db2a4f85fda0f9081cb061a0a7114e9ccc7b0b`.
+Release `a23cab3627daecd17ba7943dda08833a5d9b92303b55fe77b1346eb23af7f6ae`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-integrated-quality-20261211-r1/`.
 
 ### Spark common Q8 paths and routed Q4 attribution
 
@@ -4937,6 +4998,19 @@ route-group counts and a device traffic witness before pricing bandwidth.
 
 Replay `python3 evidence/g01-spark-q4-original-prefill-attribution-20261211-r1/review.py`
 in `worktrees/g01-spark-serving`.
+
+The isolated GB10 device oracle uses the existing BF16 matrix-instruction
+helper with original MXFP4 block geometry, K640/N2560, and one through
+four active rows. The synthetic dyadic fixture matches 25,600 scalar
+outputs and leaves inactive output slots unchanged. It rejects the
+nonfinite and subnormal operand test cases before publishing results.
+The masked preflight and reviewed device command exit zero and both
+external retirement scans pass. The fixture establishes operand
+delivery for these synthetic inputs. Real-activation error, fallback
+behavior inside the model, output parity and PP remain open.
+Plan `9b370f4c1c1c7a8d3ad772e99c431325fcfd9fe88b3039602f3470647c308b06`.
+Registry `24004453ef71dbcb6281ea83df3b3292c214483810fcce15d22a1bde2f2cbde1`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-mxfp4-mma-device-20261211-r1/`.
 
 ### Halo seven decoders and eight cold prompts
 
