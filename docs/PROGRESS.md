@@ -1,3 +1,25 @@
+## December 11 — Locate the first Q4 C4 drift at joined decode
+
+The private follow-up captures direct greedy and cohort BF16 logits at
+the end of the same original Q4 16K prefill and for its first three
+decode forwards. At physical position 16,384 all five rows are
+bit-identical. At 16,385 the C4 provider reaches widths 1, 2, 3 and 4
+as rows join. Slot 0 still equals C1. Slots 1–3 agree with one another
+and differ from C1 in 245,024 of 248,320 BF16 words, with relative L2
+distance 0.15472 and maximum absolute error 3.27344. All rows still
+emit 9039. At 16,386 slot 0 also reaches width two and its row still
+equals C1. By 16,387 both groups differ from C1. The existing first
+emitted split at output index 81 replays.
+
+The first difference is visible in the forward when rows join
+decode. Compare the first affected layer and its GDN and QSA boundaries
+at physical position 16,385 using the same two schedules. The workload
+and independent release verify 29 hashes and two empty retirement
+scans. These captures have no throughput scope.
+Plan `50040e13122b42c3351a748c310efddde94275320a8ae95d3e500e8a26fd8da7`.
+Released registry `ac4a4f1b8ca9954c147859151b5f93af719057674830bd77849052d7e90c4d4a`.
+Replay `python3 evidence/g01-spark-sp18-q4-early-replay-20261211-r1/replay.py`.
+
 ## December 11 — Locate Q4 C4 drift before GPU sampling
 
 The original Q4 C4 diagnosis reproduces all 512 emitted IDs of the
@@ -15,7 +37,7 @@ C1 request produces no witness and the frozen review exits 1. The
 separate C4 probe verifies all 15 receipt hashes, the raw BF16 captures
 and both release scans. See
 `evidence/g01-spark-sp18-q4-logit-replay-20261211-r2/`.
-The next diagnostic covers direct greedy and cohort sampling at the
+The follow-up above covers direct greedy and cohort sampling at the
 end of prefill, the first three decode forwards and the known mismatch.
 Neither build changes production selection or supports a throughput claim.
 
