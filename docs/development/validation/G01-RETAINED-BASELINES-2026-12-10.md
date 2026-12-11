@@ -18,6 +18,27 @@ feeds the development table in README and the Pages preview.
 | Spark original Q2 C1 AR | The 128K-range and deep-context comparisons each pass three paired tasks covering late correction, arithmetic and typed tool arguments. The pairs match all 119 and 103 IDs, respectively. The final checkpoint transport walk preserves 3,072 generated IDs and 24 prefill-logit hashes against the native reference up to 262,015 positions. The four SP16 prompts also match all 2,259 IDs at the expanded cap. [Task checks](#spark-matched-128k-device-attribution) · [Checkpoint walk](g01-spark-auto-checkpoint-walk256k-2026-12-11.json) · [SP16](#spark-sp12-and-retained-sp16-inputs). | The extended ring answer still truncates. The library ordering error and missing memo rewrite appear in both builds. Representative release task quality and the remaining SP16–SP18 cases stay open. |
 | Spark original Q4 grouped prefill and Point | The grouped Q4 path keeps original Q4_K and MXFP4 weights with the current F32 dot-product order and BF16 boundaries. The GPU fixture matches 72,547,200 synthetic BF16 words. Original-weight logits and output IDs also match. Both server arms pass three tasks with all 119 emitted IDs matching. Paired device traces confirm automatic selection in the local Spark release preset at 2,048 prefill rows. [Matched Spark Q4 tests](#grouped-q4-original-weight-comparison-at-2k). | Additional Spark Q4 workload checks and Point live qualification remain open. |
 
+## Fixed-2048 recovery and release references
+
+Each row states its timer and workload. Use the single-window pairs in
+its linked evidence for causal change and spread. Development checkpoints
+retain their measured commit and are distinct from the distributed release.
+
+| Fixed prompt and mode | Earlier reference PP / TG | Published or retained release PP / TG | Verified recovery PP / TG | Decision |
+| --- | ---: | ---: | ---: | --- |
+| Halo original Q2 AR, C1 TG128, native 4,096 positions | 1,612.94 / 27.92 | 1,553.67 / 30.66 on the retained December 5 repeat | 1,662.69 / 30.70 on `d94a84592` | Both same-build AR pairs improve and retain their output IDs. Historical timing varies. [Paired scope](#why-short-ar-prefill-trails-mtp). |
+| Halo original Q4 AR, C1 TG128, native 4,096 positions | 1,290.98 / 26.32 | 1,599.27 / 28.98 on the retained December 5 repeat | 1,699.26 / 28.94 on `d94a84592` | Both same-build AR pairs improve and retain their output IDs. The 1,852 PP observation belongs to the separate YaRN2 allocation. [Paired scope](#why-short-ar-prefill-trails-mtp). |
+| Halo original Q2 MTP, C1 TG128, native 4,096 positions | 1,754.68 / 35.30 | 1,397.32 / 35.31 on the retained December 5 repeat | 1,616.40 / 35.28 on `d94a84592` | Measured recovery remains below the historical repeat. Earlier output drift and quality differences require separate coverage. [Paired scope](#why-short-ar-prefill-trails-mtp). |
+| Halo original Q4 MTP, C1 TG128, native 4,096 positions | 1,855.47 / 32.31 | 1,469.05 / 33.69 on the retained December 5 repeat | 1,701.57 / 33.71 on `d94a84592` | Measured recovery remains below the historical repeat. The low single release row has a different allocation and timing scope. [Paired scope](#why-short-ar-prefill-trails-mtp). |
+| Spark original Q2 AR, C1 TG32 | 2,400.42 on the same-source native control before the C17 regression | No homogeneous fixed-2048 row from the older deployment. The published affine4 reference uses a different format and context. | 2,409.57 / 28.968 in the matched combined candidate. The same-window native arm is 2,410.07 / 29.153. | The original Q2 fixed-2048 path recovers the preregistered native speed guard. Wider qualification stays under SP12 and SP16–SP18. [Paired samples](g01-fixed2048-checkpoints-2026-12-10.json). |
+| Spark original Q4 AR, C1 TG32 | 141.77 / 25.867 on the pre-grouped candidate | Historical Q4 fixed-2048 publication remains unverified | 460.02 / 26.027 in the two-output gate/up candidate | The final paired gate/up gains are +14.01% and +13.81%. Both retain output IDs and logit hashes. Normal dispatch is verified separately. [Q4 qualification](#spark-original-q4-grouped-gateup-activation-reuse). |
+| Strix Point original Unsloth UD-Q4_K_XL, C1 TG128 | 479.881 / 10.440, three historical runs | Same retained Point publication | Live qualification pending | The gfx1150 cross-build and model receipts pass preflight. The resident router occupies the device. [Point scope](#point-current-source-cross-build). |
+
+The published Halo 256K walk and its 2K first row are covered in the
+[matched long-allocation comparison](#matched-halo-c1-release-walk-through-256k).
+Paired diagnostic improvements at 8K and the Spark 64K checkpoint use
+separate timer and capacity definitions.
+
 ## Halo: release, repeat and original geometry
 
 The December 5 release plots are one walk per model and mode with 262,273
@@ -72,6 +93,31 @@ separate eight-pair Plane128 experiment at 4,096 positions: automatic
 packed V measured 1702.52 PP / 26.11 TG AR, with all 128 generated IDs
 matching the ordinary-V arms. The December 5 C8 with lossless packed Q4
 and the 256K original-layout C1 walk use different backing and policies.
+
+### Halo HIP memory and weight upload admission
+
+On the retained .157 firmware and driver, `hipMemGetInfo` reports
+128,849,018,880 total and 128,844,787,712 free bytes. The DRM aperture is
+536,870,912 bytes. DRM GTT and Linux `MemTotal` are each 134,145,544,192
+bytes. The heap and aperture report distinct resources on this host.
+
+Two PP2048, chunk2048, TG32 original Q2/Q4 C1 AR diagnostic traces use the
+`cbc66df95` bench. Before the first embedding, 3,247 Q2 and 5,119 Q4
+host-to-device records correlate with `hipMemcpyAsync`. Both traces
+show 16 transfer streams, 22 pinned allocations and zero host-register
+calls. The composed `DeviceModel::LieUpload` selects device allocations
+and the C17 upload owner. The HIP leaf uses `hipHostMalloc` and asynchronous
+host-to-device transfer. This is runtime evidence for the current model
+loader under the checked configuration. Transfer volumes and BIOS
+sensitivity remain unmeasured.
+
+The projected copy-size field is absent from the raw ROCm CSV. The
+frozen review exits 1. The preserved API and copy correlation IDs allow
+an offline replay of direction and call counts. Both GPU workloads and
+the HIP probe exit zero. The independent release and 39 hashes verify.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-hip-memory-admission-20261211-r1/`.
+Plan `92690df4fc42aa76cdee3ca2357afb42ade8f1ae032cdbddbe90c387f548c878`.
+Release `a7d1a4ca329028a2e44e357c154a5c549f91a41f6d70889da3114e4443954709`.
 
 ### Attribution and bounded recovery
 
