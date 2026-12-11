@@ -59,10 +59,9 @@ __device__ __forceinline__ float4 q4_value4(const unsigned char *row, unsigned k
     return make_float4(values[0], values[1], values[2], values[3]);
 }
 template<unsigned Count>
-__device__ __forceinline__ void mx_values(const unsigned char *row, unsigned k,
+__device__ __forceinline__ void mx_values(unsigned exponent, unsigned k,
                                           unsigned codes, float (&values)[Count]) {
-    const unsigned char *b = row + (k / 32) * 17;
-    const unsigned bits = b[0] < 2 ? 0x00200000u << b[0] : ((unsigned)b[0] - 1u) << 23;
+    const unsigned bits = exponent < 2 ? 0x00200000u << exponent : (exponent - 1u) << 23;
     #pragma unroll
     for (unsigned i = 0; i < Count; ++i) {
         const unsigned code = (codes >> (i * 8 + (k % 32 / 16) * 4)) & 15u, mag = code & 7u;
@@ -71,9 +70,32 @@ __device__ __forceinline__ void mx_values(const unsigned char *row, unsigned k,
     }
 }
 __device__ __forceinline__ float4 mx_value4(const unsigned char *row, unsigned k) {
-    const unsigned char *codes = row + (k / 32) * 17 + 1 + k % 16;
+    const unsigned char *block = row + (k / 32) * 17;
+    const unsigned char *codes = block + 1 + k % 16;
     float values[4];
-    mx_values(row, k, code_word(codes), values);
+    mx_values(block[0], k, code_word(codes), values);
+    return make_float4(values[0], values[1], values[2], values[3]);
+}
+__device__ __forceinline__ float4 mx_value4_grouped_words(const unsigned char *row,
+                                                         unsigned k, unsigned lane) {
+    // At each K iteration, 17 lanes load exactly four 17-byte blocks.
+    // Row and iteration strides preserve the host-checked 4-byte alignment.
+    const unsigned char *group = row + (k / 128) * 68;
+    unsigned word = 0;
+    if (lane < 17) {
+        const unsigned char *source = group + lane * 4;
+        asm volatile("ld.global.b32 %0,[%1];" : "=r"(word) : "l"(source) : "memory");
+    }
+    const unsigned exponent_offset = (lane / 8) * 17;
+    const unsigned code_offset = exponent_offset + 1 + k % 16;
+    const unsigned exponent_word = __shfl_sync(0xffffffffu, word, exponent_offset / 4);
+    const unsigned lo = __shfl_sync(0xffffffffu, word, code_offset / 4);
+    // The final code word starts at byte 64, so it needs no following word.
+    const unsigned code_shift = (code_offset % 4) * 8;
+    const unsigned hi = __shfl_sync(0xffffffffu, word, code_offset / 4 + (code_shift != 0));
+    const unsigned exponent = (exponent_word >> ((exponent_offset % 4) * 8)) & 255u;
+    float values[4];
+    mx_values(exponent, k, __funnelshift_r(lo, hi, code_shift), values);
     return make_float4(values[0], values[1], values[2], values[3]);
 }
 __device__ __forceinline__ bool unsupported_bf16(unsigned bits) {
@@ -82,9 +104,10 @@ __device__ __forceinline__ bool unsupported_bf16(unsigned bits) {
 }
 __device__ __forceinline__ unsigned mx_bf16_pair(const unsigned char *row, unsigned k,
                                                  bool &fallback) {
-    const unsigned char *codes = row + (k / 32) * 17 + 1 + k % 16;
+    const unsigned char *block = row + (k / 32) * 17;
+    const unsigned char *codes = block + 1 + k % 16;
     float values[2];
-    mx_values(row, k, (unsigned)codes[0] | ((unsigned)codes[1] << 8), values);
+    mx_values(block[0], k, (unsigned)codes[0] | ((unsigned)codes[1] << 8), values);
     const unsigned a = __float_as_uint(values[0]), b = __float_as_uint(values[1]);
     fallback |= ((a | b) & 0xffffu) || unsupported_bf16(a >> 16) || unsupported_bf16(b >> 16);
     return (a >> 16) | (b & 0xffff0000u);
@@ -252,15 +275,18 @@ __global__ void gate_up_grouped(lie_cuda_qwen4exp_q4_experts_args a,
 
 /* Adjacent output groups consume the same activations. Each output
  * keeps the original lane assignment, FMA order and warp reduction. */
-template<unsigned GroupsPerItem, unsigned OutputsPerWarp>
+template<unsigned GroupsPerItem, unsigned OutputsPerWarp, bool AlignedWords = false>
 __global__ void down_grouped(lie_cuda_qwen4exp_q4_experts_args a,
                              const int *items, const int *counts, const int *members) {
-    if (*(const unsigned *)a.status.data) return;
+    const unsigned lane = threadIdx.x & 31;
+    if constexpr (AlignedWords) {
+        const unsigned status = lane == 0 ? *(const unsigned *)a.status.data : 0;
+        if (__shfl_sync(0xffffffffu, status, 0)) return;
+    } else if (*(const unsigned *)a.status.data) return;
     const grouped_route route = read_route<GroupsPerItem>(items, counts, members);
     if (route.live <= 0) return;
     constexpr unsigned warps = 4;
     const unsigned row = blockIdx.x * (warps * OutputsPerWarp) + threadIdx.x / 32;
-    const unsigned lane = threadIdx.x & 31;
     float value[OutputsPerWarp][grouped_rows]{};
     if (route.expert < 512) {
         const unsigned char *w = (const unsigned char *)a.down.encoded.data +
@@ -268,8 +294,11 @@ __global__ void down_grouped(lie_cuda_qwen4exp_q4_experts_args a,
         for (unsigned k = lane * 4; k < 640; k += 128) {
             float4 weights[OutputsPerWarp];
             #pragma unroll
-            for (unsigned output = 0; output < OutputsPerWarp; ++output)
-                weights[output] = mx_value4(w + output * warps * 340, k);
+            for (unsigned output = 0; output < OutputsPerWarp; ++output) {
+                const unsigned char *output_row = w + output * warps * 340;
+                if constexpr (AlignedWords) weights[output] = mx_value4_grouped_words(output_row, k, lane);
+                else weights[output] = mx_value4(output_row, k);
+            }
             #pragma unroll
             for (int i = 0; i < (int)grouped_rows; ++i) if (i < route.live) {
                 const B *x = (const B *)a.activations.data + (size_t)route.pairs[i] * 640;
@@ -412,6 +441,10 @@ extern "C" lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(
         down_grouped_mma<<<dim3(40, max_items * baseline_groups_per_item), 128, 0,
                            (cudaStream_t)a->stream>>>(*a, (const int *)plan->items.data,
                            (const int *)plan->counts.data, (const int *)plan->members.data);
+    else if (variant == LIE_CUDA_Q4_DOWN_PAIRED_WORDS)
+        down_grouped<baseline_groups_per_item, 2, true>
+            <<<dim3(320, max_items * baseline_groups_per_item), 128, 0, (cudaStream_t)a->stream>>>(
+                *a, (const int *)plan->items.data, (const int *)plan->counts.data, (const int *)plan->members.data);
     else if (variant == LIE_CUDA_Q4_DOWN_PAIRED) launch_grouped_down<2>(*a, *plan, max_items);
     else launch_grouped_down<1>(*a, *plan, max_items);
     return launched(e);
