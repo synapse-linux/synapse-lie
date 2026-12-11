@@ -1,3 +1,32 @@
+## December 12 — Compare automatic F32 lookahead and audit the Q4 control
+
+The normal `8087834f4` binary compares automatic short-MTP lookahead with
+its diagnostic opt-out. The short F32 leaf appears 12 times for each model.
+It appears zero times in AR, the 4,097-position capacity, the 2,047-token
+tail and the 262,273-position YaRN control. The separate device sums
+decrease 140.40 → 134.95 ms on Q2 and 136.23 → 130.31 ms on Q4.
+With physical PP2048 and TG128, paired median PP changes by +0.325% and
++0.171%. TG changes by +0.058% and −0.354%. The same-binary arms produce
+identical IDs and speculative counters, including the snapshot continuations.
+
+The frozen reviewer exits 1 at Q4 output token 69 against the archived
+2K stream. Both current arms diverge at that same token. The archived
+commands enabled wide Q4 routed paths and fused GDN through environment
+overrides. The default commands leave them unset. The traces verify a
+change from Q4 grouped gate/up and wide down to different routed kernels.
+This leaves the archive gate open. A second mismatch in the reviewer
+expects `auto` for the emitted `snapshot-auto` label. The supplemental
+audit verifies snapshot reuse of 2,048 tokens with zero replay.
+
+All 181 sealed file hashes and the independent release verify. Run
+`python3 paired-audit.py` under
+`evidence/g01-halo-score-prefetch-default-20261212-r1/` to reproduce the
+same-binary result. Plan
+`d3fc2f70c65879b983ffe3aa74ba8230459bcd6cd988f738e86ad28db39fd806`,
+release `2ccd4dc8e48c157a7ac0d39c666d7436f35b0d015aef747c3615dd84e5c078f5`.
+Compare the archived Q4 overrides and current defaults on the same
+normal binary with lookahead held fixed to isolate the configuration gap.
+
 ## December 12 — Qualify F32 key lookahead on original Q2 and Q4
 
 The private relink starts from `67bce4242` and replaces one attention
