@@ -1,0 +1,199 @@
+{
+  "binary_sha256": "65185d193ce1f45d0da3ef88a3414ce14cd734800c81a865ad24d2f60f6b7327",
+  "build_id": "3f483474d1311bba4bd35818550fd78f7bf19632",
+  "cache": "off",
+  "chunk": 2048,
+  "closure": {
+    "all_ids_equal_archived": 60,
+    "collection_hashes": 36,
+    "external_release_scans": 2,
+    "minimum_system_available_bytes": 36309577728,
+    "peak_gpu_c": 70.0,
+    "peak_gpu_memory_mib": 84403.0,
+    "text_hashes": 41
+  },
+  "context_capacity": 4096,
+  "inputs": 2048,
+  "metrics": {
+    "q2-c1": {
+      "batched_tg_samples": [
+        null,
+        null
+      ],
+      "dispatch_width_samples": [
+        1,
+        1
+      ],
+      "exact": 2,
+      "exact_archived": 2,
+      "expected": 2,
+      "overall_output_tps": 16.22676000392893,
+      "per_user_pp": 2399.0320586820935,
+      "per_user_tg": 28.895997191637925,
+      "ttft_median_ms": 859.2852265,
+      "wall_tg_samples": [
+        16.14200662369889,
+        16.311513384158967
+      ]
+    },
+    "q2-c2": {
+      "batched_tg_samples": [
+        null,
+        null
+      ],
+      "dispatch_width_samples": [
+        2.0,
+        2.0
+      ],
+      "exact": 4,
+      "exact_archived": 4,
+      "expected": 4,
+      "overall_output_tps": 17.488448762962012,
+      "per_user_pp": 2464.4018685182605,
+      "per_user_tg": 17.215016351112354,
+      "ttft_median_ms": 1390.002344,
+      "wall_tg_samples": [
+        16.851884212004332,
+        18.12501331391969
+      ]
+    },
+    "q2-c4": {
+      "batched_tg_samples": [
+        null,
+        null
+      ],
+      "dispatch_width_samples": [
+        3.8181818181818183,
+        3.8181818181818183
+      ],
+      "exact": 8,
+      "exact_archived": 8,
+      "expected": 8,
+      "overall_output_tps": 21.850626329346525,
+      "per_user_pp": 2557.276789497037,
+      "per_user_tg": 13.488421841939978,
+      "ttft_median_ms": 2242.3220935,
+      "wall_tg_samples": [
+        21.446085103501602,
+        22.255167555191452
+      ]
+    },
+    "q2-c8": {
+      "batched_tg_samples": [
+        null,
+        null
+      ],
+      "dispatch_width_samples": [
+        6.864864864864865,
+        6.864864864864865
+      ],
+      "exact": 16,
+      "exact_archived": 16,
+      "expected": 16,
+      "overall_output_tps": 24.70234439340266,
+      "per_user_pp": 2551.058555680256,
+      "per_user_tg": 9.575629995146386,
+      "ttft_median_ms": 4025.1676275,
+      "wall_tg_samples": [
+        24.340691551138647,
+        25.06399723566668
+      ]
+    },
+    "q4-c1": {
+      "batched_tg_samples": [
+        null,
+        null
+      ],
+      "dispatch_width_samples": [
+        1,
+        1
+      ],
+      "exact": 2,
+      "exact_archived": 2,
+      "expected": 2,
+      "overall_output_tps": 5.00114514281859,
+      "per_user_pp": 399.88583059245593,
+      "per_user_tg": 25.28911499449997,
+      "ttft_median_ms": 5135.3080555,
+      "wall_tg_samples": [
+        4.959017106593487,
+        5.043273179043694
+      ]
+    },
+    "q4-c2": {
+      "batched_tg_samples": [
+        null,
+        null
+      ],
+      "dispatch_width_samples": [
+        2.0,
+        2.0
+      ],
+      "exact": 4,
+      "exact_archived": 4,
+      "expected": 4,
+      "overall_output_tps": 5.174744847936211,
+      "per_user_pp": 404.52726075120995,
+      "per_user_tg": 15.529335521371681,
+      "ttft_median_ms": 7778.233819499999,
+      "wall_tg_samples": [
+        5.085158917329481,
+        5.2643307785429405
+      ]
+    },
+    "q4-c4": {
+      "batched_tg_samples": [
+        null,
+        null
+      ],
+      "dispatch_width_samples": [
+        3.8181818181818183,
+        3.8181818181818183
+      ],
+      "exact": 8,
+      "exact_archived": 8,
+      "expected": 8,
+      "overall_output_tps": 5.542467349496198,
+      "per_user_pp": 406.6370172871253,
+      "per_user_tg": 12.259400000849448,
+      "ttft_median_ms": 12858.8958735,
+      "wall_tg_samples": [
+        5.512939421192226,
+        5.57199527780017
+      ]
+    },
+    "q4-c8": {
+      "batched_tg_samples": [
+        null,
+        null
+      ],
+      "dispatch_width_samples": [
+        6.864864864864865,
+        6.864864864864865
+      ],
+      "exact": 16,
+      "exact_archived": 16,
+      "expected": 16,
+      "overall_output_tps": 5.712393105700601,
+      "per_user_pp": 404.36585816234265,
+      "per_user_tg": 8.637674257519606,
+      "ttft_median_ms": 23219.484008,
+      "wall_tg_samples": [
+        5.671563279540068,
+        5.753222931861133
+      ]
+    }
+  },
+  "mode": "AR",
+  "output_per_user": 32,
+  "physical_ids_sha256": "06ad3542b11aa1b7dc54557758c2e5d2ca1c67dc964361e7378e37f403084744",
+  "plan_sha256": "44ebacb04fc88258fbbef27a396fe1b5c99513ca6d4884ab327968b0d3e903af",
+  "rates": {
+    "overall_output_tps": "All cohort outputs divided by elapsed sample time including prompt processing",
+    "per_user_pp": "Median of per-user executor prefill rates",
+    "per_user_tg": "Median of per-user executor decode rates",
+    "ttft_median_ms": "Median core time to first output across cohort members"
+  },
+  "samples_per_width": 2,
+  "schema": "synapse-lie.g01.spark-fixed2048-cohorts.v1"
+}
