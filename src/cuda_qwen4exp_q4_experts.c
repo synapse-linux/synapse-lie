@@ -38,7 +38,7 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_
     if (paired_gate_up) {
         const uintptr_t bases = (uintptr_t)a->gate.encoded.data | (uintptr_t)a->up.encoded.data;
         const bool aligned_words = (bases & 15u) == 0 &&
-            lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_GATE_UP_WORDS"));
+            lie_kernel_variant_enabled(true, getenv("LIE_DIAG_SPARK_Q4_GATE_UP_WORDS"));
         gate_up = aligned_words ? LIE_CUDA_Q4_GATE_UP_PAIRED_WORDS : LIE_CUDA_Q4_GATE_UP_PAIRED;
     }
     s = lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(a, plan, max_items, gate_up, e);
