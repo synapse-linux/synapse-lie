@@ -43,6 +43,12 @@ lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q4_experts_a
     lie_cuda_qwen4exp_q4_experts_sizes z;assert(lie_cuda_qwen4exp_q4_experts_validate(a,&z,e)==LIE_OK);
     return submit(3,a,NULL);
 }
+lie_status lie_cuda_qwen4exp_q4_decode_c1_kernels(
+    const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
+    assert(a->rows == 1 && a->output_f32 == 1);
+    lie_status s = lie_cuda_qwen4exp_q4_gate_up_kernel(a, e);
+    return s == LIE_OK ? lie_cuda_qwen4exp_q4_down_kernel(a, e) : s;
+}
 lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *p,
     uint32_t max_items, lie_cuda_q4_gate_up_variant variant, lie_error *e) {
@@ -157,6 +163,21 @@ int main(void) {
         }
     }
     for(unsigned f=1;f<=3;++f){reset();fail_at=f;assert(lie_cuda_qwen4exp_q4_experts_enqueue(&args,NULL)==LIE_BACKEND_FAILED&&calls==f);drain();}
+    lie_cuda_qwen4exp_q4_experts_args c1 = args;
+    reset();
+    assert(lie_cuda_qwen4exp_q4_experts_enqueue_decode_c1(&c1, NULL) == LIE_INVALID && !calls);
+    c1.rows = 1;
+    c1.output_f32 = 0;
+    assert(lie_cuda_qwen4exp_q4_experts_enqueue_decode_c1(&c1, NULL) == LIE_INVALID && !calls);
+    c1.output_f32 = 1;
+    for (unsigned f = 1; f <= 3; ++f) {
+        reset(); fail_at = f;
+        assert(lie_cuda_qwen4exp_q4_experts_enqueue_decode_c1(&c1, NULL) == LIE_BACKEND_FAILED && calls == f);
+        drain();
+    }
+    reset();
+    assert(lie_cuda_qwen4exp_q4_experts_enqueue_decode_c1(&c1, NULL) == LIE_OK && calls == 3 && pending == 3);
+    drain();
     args.output_f32 = 0u;
     const lie_cuda_expert_plan plan = {.route_tile = 16u};
     for (unsigned f = 1; f <= 3; ++f) {

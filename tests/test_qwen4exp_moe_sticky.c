@@ -148,6 +148,15 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue(
     return LIE_OK;
 }
 
+static unsigned c1_q4_decode_calls;
+
+lie_status lie_cuda_qwen4exp_q4_experts_enqueue_decode_c1(
+    const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
+    assert(a->rows == 1 && a->output_f32 == 1);
+    ++c1_q4_decode_calls;
+    return lie_cuda_qwen4exp_q4_experts_enqueue(a, e);
+}
+
 lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *plan,
     uint32_t max_items, lie_error *e) {
@@ -307,6 +316,13 @@ int main(void) {
     a.mode = LIE_CUDA_QMM_DECODE;
     a.rows = expected_rows = expected_q4_output_f32 = 1u;
     used = 0;
+    assert(c1_q4_decode_calls == 0);
     assert(lie_cuda_qwen4exp_moe_enqueue(&a, &e) == LIE_OK && used == 7u);
+    assert(c1_q4_decode_calls == 1);
+    a.mode = LIE_CUDA_QMM_PREFILL;
+    expected_q4_output_f32 = 0;
+    used = 0;
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a, &e) == LIE_OK && used == 7u);
+    assert(c1_q4_decode_calls == 1);
     return 0;
 }

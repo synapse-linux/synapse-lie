@@ -26,6 +26,13 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue(const lie_cuda_qwen4exp_q4_exper
     return lie_cuda_qwen4exp_q4_down_kernel(a, e);
 }
 
+lie_status lie_cuda_qwen4exp_q4_experts_enqueue_decode_c1(
+    const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
+    if (!a || a->rows != 1 || a->output_f32 != 1) return LIE_INVALID;
+    const lie_status s = clear_status(a, e);
+    return s == LIE_OK ? lie_cuda_qwen4exp_q4_decode_c1_kernels(a, e) : s;
+}
+
 lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_q4_experts_args *a,
     const lie_cuda_expert_plan *plan, uint32_t max_items, lie_error *e) {
     lie_status s = clear_status(a, e);

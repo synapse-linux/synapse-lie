@@ -94,8 +94,13 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
 
     if (q4) {
         const lie_cuda_qwen4exp_q4_experts_args routed = lie_qwen4exp_moe_q4_experts(a);
-        st = grouped ? lie_cuda_qwen4exp_q4_experts_enqueue_grouped(&routed, &route_plan,
-            sizes.route_plan.max_items, e) : lie_cuda_qwen4exp_q4_experts_enqueue(&routed, e);
+        if (grouped)
+            st = lie_cuda_qwen4exp_q4_experts_enqueue_grouped(&routed, &route_plan,
+                sizes.route_plan.max_items, e);
+        else if (a->mode == LIE_CUDA_QMM_DECODE && a->rows == 1)
+            st = lie_cuda_qwen4exp_q4_experts_enqueue_decode_c1(&routed, e);
+        else
+            st = lie_cuda_qwen4exp_q4_experts_enqueue(&routed, e);
     } else {
         lie_cuda_qwen4exp_gate_up_args gate_up = {
             .abi_version = LIE_CUDA_QWEN4EXP_GATE_UP_ABI,

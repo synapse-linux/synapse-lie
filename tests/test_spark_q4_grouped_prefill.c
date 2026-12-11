@@ -325,13 +325,61 @@ static void run(const lie_cuda_qwen4exp_q4_experts_args *weights, unsigned rows,
     for (size_t i = 0; i < sizeof(loans) / sizeof(*loans); ++i) if (loans[i].data) CUDA(cudaFree(loans[i].data));
 }
 
+static void check_decode_c1(const lie_cuda_qwen4exp_q4_experts_args *weights) {
+    lie_cuda_qwen4exp_q4_experts_args direct = *weights;
+    direct.rows = direct.output_f32 = 1;
+    lie_cuda_qwen4exp_q4_experts_sizes sizes;
+    REQUIRE(lie_cuda_qwen4exp_q4_experts_plan(&direct, &sizes, NULL) == LIE_OK);
+    direct.x = allocate(sizes.input_bytes);
+    direct.expert_ids = allocate(sizes.id_bytes);
+    direct.activations = allocate(sizes.activation_bytes);
+    direct.output = allocate(sizes.output_bytes);
+    direct.status = allocate(sizes.status_bytes);
+    fill_activations(direct.x);
+    int32_t *ids = fill_ids(direct.expert_ids, 1);
+    lie_cuda_qwen4exp_q4_experts_args candidate = direct;
+    candidate.activations = allocate(sizes.activation_bytes);
+    candidate.output = allocate(sizes.output_bytes);
+    candidate.status = allocate(sizes.status_bytes);
+    lie_error error = {0};
+    check_status(lie_cuda_qwen4exp_q4_experts_enqueue(&direct, &error), &error);
+    check_status(lie_cuda_qwen4exp_q4_experts_enqueue_decode_c1(&candidate, &error), &error);
+    CUDA(cudaStreamSynchronize(direct.stream));
+    uint32_t direct_status, candidate_status;
+    CUDA(cudaMemcpy(&direct_status, direct.status.data, sizeof(direct_status), cudaMemcpyDeviceToHost));
+    CUDA(cudaMemcpy(&candidate_status, candidate.status.data, sizeof(candidate_status), cudaMemcpyDeviceToHost));
+    REQUIRE(!direct_status && !candidate_status);
+    const uint64_t activation_words = compare(direct.activations, candidate.activations, ids, WIDTH);
+    float *expected = malloc(sizes.output_bytes), *actual = malloc(sizes.output_bytes);
+    REQUIRE(expected && actual);
+    CUDA(cudaMemcpy(expected, direct.output.data, sizes.output_bytes, cudaMemcpyDeviceToHost));
+    CUDA(cudaMemcpy(actual, candidate.output.data, sizes.output_bytes, cudaMemcpyDeviceToHost));
+    REQUIRE(memcmp(expected, actual, sizes.output_bytes) == 0);
+    bool nonzero = false;
+    for (size_t i = 0; i < sizes.output_bytes / sizeof(*actual); ++i) {
+        REQUIRE(isfinite(actual[i]));
+        if (ids[i / HIDDEN] == EXPERTS) REQUIRE(actual[i] == 0);
+        nonzero |= actual[i] != 0;
+    }
+    REQUIRE(nonzero);
+    printf("{\"decode_c1_activation_words\":%llu,\"decode_c1_f32_outputs\":%llu}\n",
+           (unsigned long long)activation_words, (unsigned long long)(sizes.output_bytes / sizeof(float)));
+    free(actual);
+    free(expected);
+    free(ids);
+    const lie_cuda_span loans[] = {direct.x, direct.expert_ids, direct.status, direct.activations,
+        direct.output, candidate.status, candidate.activations, candidate.output};
+    for (size_t i = 0; i < sizeof(loans) / sizeof(*loans); ++i) CUDA(cudaFree(loans[i].data));
+}
+
 int main(int argc, char **argv) {
     if (argc == 2 && !strcmp(argv[1], "--build-info")) {
         puts("{\"engine\":\"spark-q4-grouped-prefill\",\"synthetic\":true}");
         return 0;
     }
     const bool mma = argc == 2 && !strcmp(argv[1], "--mma-numerics");
-    REQUIRE(argc == 1 || mma);
+    const bool decode_c1 = argc == 2 && !strcmp(argv[1], "--decode-c1");
+    REQUIRE(argc == 1 || mma || decode_c1);
     if (mma) REQUIRE(setenv("LIE_DIAG_SPARK_Q4_DOWN_MMA", "1", 1) == 0);
     int devices = 0;
     if (cudaGetDeviceCount(&devices) != cudaSuccess || !devices) return 77;
@@ -350,8 +398,12 @@ int main(int argc, char **argv) {
     fill_weights(weights.up.encoded, 1, 739, false);
     fill_weights(weights.down.encoded, 0, 1337, mma);
     CUDA(cudaDeviceSynchronize());
-    if (!mma) run(&weights, 13, false);
-    run(&weights, 2048, mma);
+    if (decode_c1) {
+        check_decode_c1(&weights);
+    } else {
+        if (!mma) run(&weights, 13, false);
+        run(&weights, 2048, mma);
+    }
     CUDA(cudaFree(weights.down.encoded.data));
     CUDA(cudaFree(weights.up.encoded.data));
     CUDA(cudaFree(weights.gate.encoded.data));

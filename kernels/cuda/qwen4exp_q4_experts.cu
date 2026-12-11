@@ -58,6 +58,24 @@ __device__ __forceinline__ float4 q4_value4(const unsigned char *row, unsigned k
     }
     return make_float4(values[0], values[1], values[2], values[3]);
 }
+// Keep the direct C1 load and conversion sequence qualified on GB10 separate
+// from the grouped prefill transport. Both read the same Q4_K wire format.
+__device__ __forceinline__ float4 q4_value4_decode_c1(const unsigned char *row, unsigned k) {
+    const unsigned char *b = row + (k / 256) * 144, *s = b + 4;
+    const unsigned j = k % 256, g = j / 32;
+    const unsigned sc = g < 4 ? s[g] & 63u : (s[g + 4] & 15u) | ((s[g - 4] >> 6) << 4);
+    const unsigned mn = g < 4 ? s[g + 4] & 63u : (s[g + 4] >> 4) | ((s[g] >> 6) << 4);
+    const unsigned codes = code_word(b + 16 + (j / 64) * 32 + j % 32);
+    const float ds = __fmul_rn(__half2float(__ushort_as_half((unsigned)b[0] | ((unsigned)b[1] << 8))), (float)sc);
+    const float ms = __fmul_rn(__half2float(__ushort_as_half((unsigned)b[2] | ((unsigned)b[3] << 8))), (float)mn);
+    float values[4];
+    #pragma unroll
+    for (unsigned i = 0; i < 4; ++i) {
+        const unsigned code = (codes >> (i * 8 + (g & 1) * 4)) & 15u;
+        values[i] = __fsub_rn(__fmul_rn(ds, (float)code), ms);
+    }
+    return make_float4(values[0], values[1], values[2], values[3]);
+}
 template<unsigned Count>
 __device__ __forceinline__ void mx_values(const unsigned char *row, unsigned k,
                                           unsigned codes, float (&values)[Count]) {
@@ -74,6 +92,19 @@ __device__ __forceinline__ float4 mx_value4(const unsigned char *row, unsigned k
     const unsigned char *codes = row + (k / 32) * 17 + 1 + k % 16;
     float values[4];
     mx_values(row, k, code_word(codes), values);
+    return make_float4(values[0], values[1], values[2], values[3]);
+}
+__device__ __forceinline__ float4 mx_value4_decode_c1(const unsigned char *row, unsigned k) {
+    const unsigned char *b = row + (k / 32) * 17;
+    const unsigned codes = code_word(b + 1 + k % 16);
+    const unsigned bits = b[0] < 2 ? 0x00200000u << b[0] : ((unsigned)b[0] - 1u) << 23;
+    float values[4];
+    #pragma unroll
+    for (unsigned i = 0; i < 4; ++i) {
+        const unsigned code = (codes >> (i * 8 + (k % 32 / 16) * 4)) & 15u, mag = code & 7u;
+        const int doubled = mag < 2 ? (int)mag : (int)((2u + (mag & 1u)) << ((mag >> 1) - 1));
+        values[i] = __fmul_rn(__uint_as_float(bits), (float)(code & 8u ? -doubled : doubled));
+    }
     return make_float4(values[0], values[1], values[2], values[3]);
 }
 __device__ __forceinline__ bool unsupported_bf16(unsigned bits) {
@@ -132,7 +163,8 @@ __device__ __forceinline__ void store_down(lie_cuda_qwen4exp_q4_experts_args a,
     if constexpr (F32) ((float *)a.output.data)[at] = value;
     else ((B *)a.output.data)[at] = __float2bfloat16_rn(value);
 }
-__global__ void gate_up(lie_cuda_qwen4exp_q4_experts_args a) {
+template<bool DecodeC1>
+__device__ __forceinline__ void gate_up_direct(lie_cuda_qwen4exp_q4_experts_args a) {
     const unsigned row = blockIdx.x * 4 + threadIdx.x / 32, lane = threadIdx.x & 31;
     const unsigned token = blockIdx.z, slot = blockIdx.y;
     if (a.upstream_status.data && *(const unsigned *)a.upstream_status.data) {
@@ -147,7 +179,8 @@ __global__ void gate_up(lie_cuda_qwen4exp_q4_experts_args a) {
         const B *x = (const B *)a.x.data + (size_t)token * a.input_stride;
         for (unsigned k = lane * 4; k < 2560; k += 128) {
             const uint2 v = lie_bf16_vector::load4(x + k);
-            const float4 gv = q4_value4(gate, k), uv = q4_value4(up, k);
+            const float4 gv = DecodeC1 ? q4_value4_decode_c1(gate, k) : q4_value4(gate, k);
+            const float4 uv = DecodeC1 ? q4_value4_decode_c1(up, k) : q4_value4(up, k);
             #pragma unroll
             for (unsigned j = 0; j < 4; ++j) {
                 const float xv = lie_bf16_vector::component(v, j);
@@ -159,7 +192,14 @@ __global__ void gate_up(lie_cuda_qwen4exp_q4_experts_args a) {
     }
     if (!lane) store_gate_up(a, token * 11 + slot, row, id, g, u);
 }
-template<bool F32> __global__ void down(lie_cuda_qwen4exp_q4_experts_args a) {
+__global__ void gate_up(lie_cuda_qwen4exp_q4_experts_args a) {
+    gate_up_direct<false>(a);
+}
+__global__ void gate_up_decode_c1(lie_cuda_qwen4exp_q4_experts_args a) {
+    gate_up_direct<true>(a);
+}
+template<bool F32, bool DecodeC1>
+__device__ __forceinline__ void down_direct(lie_cuda_qwen4exp_q4_experts_args a) {
     if (*(const unsigned *)a.status.data) return;
     const unsigned row = blockIdx.x * 4 + threadIdx.x / 32, lane = threadIdx.x & 31;
     const unsigned token = blockIdx.z, slot = blockIdx.y;
@@ -168,9 +208,27 @@ template<bool F32> __global__ void down(lie_cuda_qwen4exp_q4_experts_args a) {
     if (id >= 0 && id < 512) {
         const unsigned char *w = (const unsigned char *)a.down.encoded.data + ((size_t)id * 2560 + row) * 340;
         const B *x = (const B *)a.activations.data + ((size_t)token * 11 + slot) * 640;
-        value = down_row(w, x, lane);
+        if constexpr (DecodeC1) {
+            for (unsigned k = lane * 4; k < 640; k += 128) {
+                const uint2 v = lie_bf16_vector::load4(x + k);
+                const float4 wv = mx_value4_decode_c1(w, k);
+                #pragma unroll
+                for (unsigned j = 0; j < 4; ++j)
+                    value = __fmaf_rn(lie_bf16_vector::component(wv, j),
+                                      lie_bf16_vector::component(v, j), value);
+            }
+            value = reduce(value);
+        } else {
+            value = down_row(w, x, lane);
+        }
     }
     if (!lane) store_down<F32>(a, token * 11 + slot, row, id, value);
+}
+template<bool F32> __global__ void down(lie_cuda_qwen4exp_q4_experts_args a) {
+    down_direct<F32, false>(a);
+}
+__global__ void down_decode_c1(lie_cuda_qwen4exp_q4_experts_args a) {
+    down_direct<true, true>(a);
 }
 
 /* Partition each route item into groups of four. Reuse each weight packet
@@ -383,6 +441,15 @@ extern "C" lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q
     const dim3 grid(640, 11, a->rows);
     if (a->output_f32) down<true><<<grid, 128, 0, (cudaStream_t)a->stream>>>(*a);
     else down<false><<<grid, 128, 0, (cudaStream_t)a->stream>>>(*a);
+    return launched(e);
+}
+extern "C" lie_status lie_cuda_qwen4exp_q4_decode_c1_kernels(
+    const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
+    const auto stream = static_cast<cudaStream_t>(a->stream);
+    gate_up_decode_c1<<<dim3(160, 11), 128, 0, stream>>>(*a);
+    const lie_status status = launched(e);
+    if (status != LIE_OK) return status;
+    down_decode_c1<<<dim3(640, 11), 128, 0, stream>>>(*a);
     return launched(e);
 }
 extern "C" lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(
