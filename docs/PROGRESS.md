@@ -1,3 +1,27 @@
+## December 11 — Reuse dense F32 attention K/V loads across four heads
+
+The narrow candidate changes the query-head grouping from three to
+four for the first 2,048-row MTP chunk at a 4,096-position allocation.
+This reduces workgroups per query row from eight to six. Half K/V and
+the F32 product, reduction, softmax and value accumulation order follow
+the same code as the three-head DPP control. The original weights and
+the request-side cache state use the existing paths.
+
+The gfx1151 synthetic comparison matches all 37,748,736 finite words
+across three patterns and every causal tail. The paired HIP-event
+samples are 12.014 → 10.936 ms and 11.292 → 10.861 ms. The candidate
+uses 113 VGPRs and 12,544 LDS bytes versus 94 and 11,456 in the
+control, with zero private memory in both. The fixed-operand review,
+18 artifact hashes and independent release pass. Plan
+`2c9962a9299de62d756f899f344a8480daebd4c59670992caf3c3a217fc02b60`.
+See `evidence/g01-halo-dense-dpp-head-sharing-oracle-20261211-r1/`.
+
+`93d388207` wires the measured geometry through the C17 planner and
+`LIE_DIAG_F32_DENSE_DPP_QUAD`. Both attention launcher contracts pass
+normally and with ASan/UBSan. The source-composition check confirms the
+diagnostic stays within the first short dense DPP gate. Original-model
+rate and output comparisons remain open.
+
 ## December 11 — Keep the F32 butterfly and remove its LDS score permutes
 
 The short original-Q2/Q4 MTP prefill uses the established gfx1151 F32
