@@ -219,6 +219,27 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>Median whole-walk time is 292.06 → 295.77 s (+1.27%). Median capture time is 0.20 → 0.21 s. All 3,072 generated IDs and 24 prefill-logit hashes match. <a href="data/g01-spark-auto-checkpoint-walk256k-2026-12-11.json">Paired samples, identity and timing definitions</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-current-halo-c8">
+  <h2 id="g01-current-halo-c8">Current Halo C8 at physical 8K</h2>
+  <p>Original Q2 and Q4, eight distinct 8,192-token prompts, chunk2048 and TG128. Each rate is a harmonic mean of two observations. TG measures the aggregate decode phase.</p>
+  <div class="suite-map-table"><table id="g01-current-halo-c8-table"><thead><tr><th scope="col">Model and mode</th><th scope="col">Released PP / TG</th><th scope="col">Current PP / TG</th></tr></thead><tbody>
+    <tr><th scope="row">Q2 AR</th><td data-label="Released PP / TG">1,083.65 / 88.38</td><td data-label="Current PP / TG">1,127.20 / 89.27</td></tr>
+    <tr><th scope="row">Q2 MTP</th><td data-label="Released PP / TG">1,153.84 / 79.99</td><td data-label="Current PP / TG">1,144.50 / 80.20</td></tr>
+    <tr><th scope="row">Q4 AR</th><td data-label="Released PP / TG">1,167.19 / 72.62</td><td data-label="Current PP / TG">1,128.81 / 72.86</td></tr>
+    <tr><th scope="row">Q4 MTP</th><td data-label="Released PP / TG">1,194.54 / 71.17</td><td data-label="Current PP / TG">1,187.82 / 71.13</td></tr>
+  </tbody></table></div>
+  <p>Rates are in tokens/s. All 32 outputs per model match the retained release. <a href="data/g01-current-c8-qualification-2026-12-11.json">Samples and receipt identities</a>.</p>
+</section>
+<section class="manual-section" aria-labelledby="g01-current-spark-q4-c8">
+  <h2 id="g01-current-spark-q4-c8">Spark Q4 aligned prefill at 8K C8</h2>
+  <p>The same binary runs all four arms on original Q4 at physical 8K, chunk2048 and AR TG128. Per-user rates measure their respective phases. The full request includes prefill.</p>
+  <div class="suite-map-table"><table id="g01-current-spark-q4-c8-table"><thead><tr><th scope="col">Rate, tok/s</th><th scope="col">Transport opt-out</th><th scope="col">Aligned transport</th></tr></thead><tbody>
+    <tr><th scope="row">Prefill per user</th><td data-label="Transport opt-out">439.94</td><td data-label="Aligned transport">488.25</td></tr>
+    <tr><th scope="row">Decode per user</th><td data-label="Transport opt-out">7.998</td><td data-label="Aligned transport">8.018</td></tr>
+    <tr><th scope="row">Output over full request</th><td data-label="Transport opt-out">6.180</td><td data-label="Aligned transport">6.783</td></tr>
+  </tbody></table></div>
+  <p>All 4,096 output IDs and decode batch counts match. <a href="data/g01-current-c8-qualification-2026-12-11.json">Paired samples, clocks and receipt identities</a>.</p>
+</section>
 <section class="manual-section" aria-labelledby="g01-spark-fixed2048-cohorts">
   <h2 id="g01-spark-fixed2048-cohorts">Spark Q2 and Q4 at fixed 2K with one to eight users</h2>
   <p>Development build <code>3f483474d</code>, AR, PP2048, chunk2048 and TG32 per user. Two cohort samples per width, cache disabled. Aggregate output rates include prompt processing.</p>
