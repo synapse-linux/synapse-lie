@@ -1236,6 +1236,25 @@ rises after the first chunk. Keep that depth effect in the device analysis.
 Run `python3 evidence/g01-halo-q4-ple-wait-analysis-20261211-r1/replay.py`
 in `worktrees/g01-halo-serving` to reproduce the decomposition.
 
+The private Q4 observer now links the existing bounded `io_uring` reader to
+`67bce4242`. The link map identifies the instrumented reader and stage
+objects and the normal C1 client's HIP image matches byte for byte. The
+22 row fixtures pass normally and with ASan, UBSan and LeakSanitizer outside
+the restricted runner. The original sandbox runs preserve four real-kernel
+`EPERM` failures and the LeakSanitizer ptrace failure. A read-only check on
+Halo returns `io_uring_disabled=0`. Neither check establishes model selection.
+
+The original-GGUF 8K replay rehearses an OFF/ON/ON/OFF comparison in the
+same binary with PP2048, TG128, full release allocation and zero replay.
+It checks exact archived output IDs and requires reached asynchronous
+batches in every enabled prefill chunk. The CPU reviewer fixture rejects
+an enabled arm with a missing ring. The model comparison is pending a
+fresh GPU window. The diagnostic remains separate from the normal client.
+Build and preparation
+`worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-async-observer-build-20261211-r1/`.
+Host tests
+`worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-async-host-20261211-r1/`.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
