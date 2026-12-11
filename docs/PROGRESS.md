@@ -1,3 +1,22 @@
+## December 11 — Compare normal Q4 binaries with PLE residency snapshots
+
+The original Q4 C1 AR ABBA through 32K compares `fb3c37da5` and
+`67bce4242` with PP2048, chunk2048 and TG128. All 8,192 output IDs
+are exact and all continuation frontiers restore without replay.
+Aggregate PP improves 1,017.33 → 1,120.10 in the first pair and
+1,130.58 → 1,146.60 tok/s in the reverse pair. The reverse pair has
+24K and 26K losses of 27.69% and 24.99% with near-identical sampled
+page residency before and after the processes. A boundary sample
+does not identify the timed row-service cost. The next diagnostic
+measures actual per-read residency and blocked PLE time through
+those same frontiers.
+
+Both reviews, 76 sealed hashes and both empty external scans pass.
+Peak CPU temperature is 91.5 °C.
+Plan `6362be0c0d8d42c085c952b23ce7d98b663724deccac089d34e61ac1247ea246`.
+Release `b9d0af49fa0760a39c5c36a9deb56180dc7cd7e648c2bae8c3a7ebecad559570`.
+Scope `evidence/g01-halo-q4-ple-residency-normal32k-20261211-r1/`.
+
 ## December 11 — Qualify adaptive Q2 grouped gate/up
 
 At physical 8K C1, chunk2048 and TG96, the `8ad12acde` diagnostic
