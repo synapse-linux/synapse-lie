@@ -2789,6 +2789,20 @@ replay again match. `llama-router` still owns the live KFD client at PID
 Build `worktrees/g01-halo-serving/evidence/g01-point-gfx1150-cross-build-20261211-r4/`.
 Runtime `worktrees/g01-halo-serving/evidence/g01-point-readiness-20261211-r25/`.
 
+R26 confirms on the same host and kernel that the router still owns
+KFD PID 2048. The current native `synapse-lie-bench-report` replays the
+unaltered historical five-width archive and separately compares its
+C1 and C8 records, including physical token hashes, complete output,
+phase timers and the measured samples. Both comparison cells are exact.
+The negative C8 control changes one physical ID and recomputes the input
+hash. The report rejects it for a physical input mismatch. The historical
+C8 aggregate TG median is 32.837 tok/s, equivalent to 4.105 per user over
+that shared decode interval. Use the filtered historical JSONL for the
+same-suite C1/C8 qualification after Point ownership is available. Model
+load and memory estimates remain separate from throughput and measured
+host/device memory. Evidence
+`worktrees/g01-halo-serving/evidence/g01-point-readiness-20261211-r26/`.
+
 ## Spark and Point
 
 Spark r7 at ~2400 PP refers to the native affine4/group32 64K sample
@@ -5724,6 +5738,26 @@ Plan `fd64f2c41bc807c7031bc9d7521b6162a2b2524669e2391b422fb380bbcc029c`.
 Release registry `86a84fc86a317890a57d054af5ac355a0a1955eee44ae549d62ebaf5d75b628e`.
 Run `python3 replay.py` in
 `worktrees/g01-spark-serving/evidence/g01-spark-q4-c8-matched-20261211-r3/`.
+
+The follow-up verifies both frozen source archives against the build
+receipts for the two timed binaries. The build option lists differ
+only in build ID. The GDN projection source and CUDA Q8 kernel are
+byte-identical. Their C17 shape selectors differ by a comment. All
+four R3 arms issue 133 batches with 1,022 batched rows and two single
+calls. The parity binary still contains stage-capture hooks in other
+translation units, while the current binary changes the Q4 prefill
+transport. This rules out a changed GDN selector as the direct A/B
+variable. Neither source equivalence at that boundary nor equal batch
+counts establish equal execution timing.
+
+Plan `27ffcf20ed14367070aab1db28017e290e72e9687e02f2dd3ddfddc872cc1ba3`
+isolates the prefill transport on the same `b0e99e683` binary. All four
+arms reuse the R3 inputs, output budget and cooling guard. A disables
+aligned gate/up word loads and B leaves the normal selection enabled.
+The existing driver polling records optional SM clocks and board
+power along with the thermal guards. The throughput arms remain
+unprofiled. Source audit and prospective replay
+`worktrees/g01-spark-serving/evidence/g01-spark-q4-c8-gate-isolation-20261211-r1/`.
 
 #### Spark original Q4 MXFP4 down transport rejection
 
