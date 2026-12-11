@@ -121,7 +121,7 @@ static inline bool lie_qwen_hc_moe_half_resume_mtp_default(
     uint32_t prefix, uint32_t rows, uint32_t capacity) {
   return prefix == 2048 && rows == 2048 && capacity == 262273;
 }
-/* Geometry for the independent HC and GDN continuation diagnostics. */
+/* Qualified third and fourth chunks for original Q2 C1 lazy MTP. */
 static inline bool lie_qwen_q2_mtp_later_full_chunk(
     uint32_t prefix, uint32_t rows, uint32_t capacity) {
   return (prefix == 4096 || prefix == 6144) && rows == 2048 && capacity == 262273;
