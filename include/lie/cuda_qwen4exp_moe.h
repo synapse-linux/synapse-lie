@@ -58,7 +58,8 @@ typedef struct {
  * stream. Router and shared dense matrices retain their original supported
  * GGUF encoding (Q8_0/F32/F16/BF16); routed gate/up use original IQ2_XXS and
  * routed down uses original Q2_K. Original Q4_K gate/up and MXFP4 down
- * instead use direct routing, F32 routers and a separate Q8_0 shared expert.
+ * use F32 routers and a separate Q8_0 shared expert. Q4 decode uses direct
+ * routing. Q4 prefill may admit grouped routes at qualified shapes.
  * Both routed profiles use BF16 inputs and preserve the source encodings.
  * All buffers are
  * caller-owned, no allocation or synchronization occurs, and every loan must

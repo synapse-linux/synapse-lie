@@ -2,6 +2,7 @@
 /* HOST deferred-queue/contract fixture, no model data or numerical oracle. */
 #include "lie/cuda_qwen4exp_q4_experts.h"
 #include "lie/cuda_qwen4exp_moe.h"
+#include "../src/cuda_qwen4exp_q4_experts_internal.h"
 #include <cuda_runtime_api.h>
 #include <assert.h>
 #include <math.h>
@@ -39,6 +40,18 @@ lie_status lie_cuda_qwen4exp_q4_gate_up_kernel(const lie_cuda_qwen4exp_q4_expert
 lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q4_experts_args *a,lie_error *e) {
     lie_cuda_qwen4exp_q4_experts_sizes z;assert(lie_cuda_qwen4exp_q4_experts_validate(a,&z,e)==LIE_OK);
     return submit(3,a,NULL);
+}
+lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(
+    const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *p,
+    uint32_t max_items, lie_error *e) {
+    assert(p->route_tile == 16u && max_items == 35u);
+    return lie_cuda_qwen4exp_q4_gate_up_kernel(a, e);
+}
+lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(
+    const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *p,
+    uint32_t max_items, lie_error *e) {
+    assert(p->route_tile == 16u && max_items == 35u);
+    return lie_cuda_qwen4exp_q4_down_kernel(a, e);
 }
 static void drain(void) {
     for(unsigned i=0;i<pending;++i) {
@@ -104,6 +117,15 @@ int main(void) {
         }
     }
     for(unsigned f=1;f<=3;++f){reset();fail_at=f;assert(lie_cuda_qwen4exp_q4_experts_enqueue(&args,NULL)==LIE_BACKEND_FAILED&&calls==f);drain();}
+    args.output_f32 = 0u;
+    const lie_cuda_expert_plan plan = {.route_tile = 16u};
+    for (unsigned f = 1; f <= 3; ++f) {
+        reset(); fail_at = f;
+        assert(lie_cuda_qwen4exp_q4_experts_enqueue_grouped(&args, &plan, 35u, NULL) ==
+            LIE_BACKEND_FAILED && calls == f);
+        drain();
+    }
+    args.output_f32 = 1u;
     reset();lie_cuda_span *all[]={&args.x,&args.gate.encoded,&args.up.encoded,&args.down.encoded,&args.expert_ids,&args.activations,&args.output,&args.status,&args.upstream_status};
     /* MXFP4 raw base is byte aligned; use short/extents/alias tests for it. */
     for(unsigned i=0;i<9;++i) {

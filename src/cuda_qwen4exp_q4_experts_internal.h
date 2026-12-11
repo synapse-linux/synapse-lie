@@ -12,6 +12,9 @@ lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(const lie_cuda_qwen4exp_q
     const lie_cuda_expert_plan *, uint32_t max_items, lie_error *);
 lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(const lie_cuda_qwen4exp_q4_experts_args *,
     const lie_cuda_expert_plan *, uint32_t max_items, lie_error *);
+/* The caller has validated the route loans and enqueued their plan on this stream. */
+lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_q4_experts_args *,
+    const lie_cuda_expert_plan *, uint32_t max_items, lie_error *);
 #ifdef __cplusplus
 }
 #endif

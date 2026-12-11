@@ -120,15 +120,18 @@ lie_status lie_cuda_qwen4exp_moe_plan(
               a->decode_launch.device)
         return invalid(e,"Empty Qwen4Exp MoE decode launch must be all zero");
     const int q4 = lie_qwen4exp_moe_q4_profile(a);
+    const int grouped = lie_qwen4exp_moe_uses_route_plan(a, q4);
     if (q4 && (a->shared_expert_fused || a->decode_launch.abi_version ||
         a->packed_gate_up.data || a->packed_down.data ||
         a->router.type != LIE_GGUF_F32 || a->shared_router.type != LIE_GGUF_F32 ||
         a->shared_gate.type != LIE_GGUF_Q8_0 || a->shared_up.type != LIE_GGUF_Q8_0 ||
-        a->shared_down.type != LIE_GGUF_Q8_0 ||
-        a->route_members.data || a->route_members.bytes || a->route_items.data || a->route_items.bytes ||
+        a->shared_down.type != LIE_GGUF_Q8_0))
+        return invalid(e, "Q4 MoE requires original routed weights, F32 routers and separate Q8_0 shared weights");
+    if (q4 && !grouped &&
+        (a->route_members.data || a->route_members.bytes || a->route_items.data || a->route_items.bytes ||
         a->route_counts.data || a->route_counts.bytes || a->route_rank.data || a->route_rank.bytes ||
         a->route_hist.data || a->route_hist.bytes))
-        return invalid(e, "Q4 MoE requires direct routes, F32 routers and separate Q8_0 shared weights");
+        return invalid(e, "Direct Q4 MoE cannot borrow grouped route scratch");
     const uint64_t router_dims[2] = {HIDDEN, ROUTED};
     const uint64_t shared_router_dims[1] = {HIDDEN};
     const uint64_t gate_dims[3] = {HIDDEN, WIDTH, ROUTED};
@@ -200,23 +203,8 @@ lie_status lie_cuda_qwen4exp_moe_plan(
         !mul_u64(packed_logits_bytes, 4u, &packed_logits_bytes))
         return invalid(e, "Qwen4Exp MoE router extent overflows");
     lie_cuda_expert_plan_sizes route_plan_sizes = {0};
-    if (!q4 && (a->mode==LIE_CUDA_QMM_PREFILL || a->decode_launch.abi_version)) {
-        lie_cuda_expert_plan route_plan = {
-            .abi_version = LIE_CUDA_EXPERT_ABI,
-            .struct_bytes = sizeof(route_plan),
-            .rows = a->rows,
-            .slots = ROUTES,
-            .experts = ROUTED + 1u,
-            .prefill = a->mode==LIE_CUDA_QMM_PREFILL,
-            .stream = a->stream,
-            .picks = a->expert_ids,
-            .members = a->route_members,
-            .items = a->route_items,
-            .counts = a->route_counts,
-            .rank = a->route_rank,
-            .hist = a->route_hist,
-            .route_tile = 0u
-        };
+    if (grouped) {
+        const lie_cuda_expert_plan route_plan = lie_qwen4exp_moe_route_plan(a, q4);
         lie_status route_status = lie_cuda_expert_plan_layout(
             &route_plan, &route_plan_sizes, e);
         if (route_status != LIE_OK) return route_status;
@@ -308,23 +296,9 @@ lie_status lie_cuda_qwen4exp_moe_validate(
         lie_cuda_qwen4exp_q4_experts_sizes sizes;
         st = lie_cuda_qwen4exp_q4_experts_validate(&routed, &sizes, e);
         if (st != LIE_OK) return st;
-    } else if (s.route_plan.pairs) {
-        lie_cuda_expert_plan route_plan = {
-            .abi_version = LIE_CUDA_EXPERT_ABI,
-            .struct_bytes = sizeof(route_plan),
-            .rows = a->rows,
-            .slots = ROUTES,
-            .experts = ROUTED + 1u,
-            .prefill = a->mode==LIE_CUDA_QMM_PREFILL,
-            .stream = a->stream,
-            .picks = a->expert_ids,
-            .members = a->route_members,
-            .items = a->route_items,
-            .counts = a->route_counts,
-            .rank = a->route_rank,
-            .hist = a->route_hist,
-            .route_tile = 0u
-        };
+    }
+    if (s.route_plan.pairs) {
+        const lie_cuda_expert_plan route_plan = lie_qwen4exp_moe_route_plan(a, q4);
         lie_cuda_expert_plan_sizes route_sizes;
         st = lie_cuda_expert_plan_validate(&route_plan, &route_sizes, e);
         if (st != LIE_OK) return st;

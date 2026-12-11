@@ -2,15 +2,14 @@
 #include "lie/cuda_qwen4exp_moe.h"
 #include "cuda_qwen4exp_moe_internal.h"
 #include "cuda_qwen4exp_moe_profile_internal.h"
+#include "cuda_qwen4exp_q4_experts_internal.h"
 #if LIE_SPARK_Q8_SHARED_DOWN_PREFILL
 #include "cuda_spark_q8_qsa_prefill.h"
 #endif
 
-static lie_status record_moe(const lie_cuda_qwen4exp_moe_args *a,lie_status s) {
+static lie_status record_moe(const lie_cuda_qwen4exp_moe_args *a, unsigned grouped, lie_status s) {
     lie_qwen4exp_dispatch_profile *p=a->gate_experts.profile;
     if(s==LIE_OK&&p) {
-        const unsigned grouped=!lie_qwen4exp_moe_q4_profile(a) &&
-            (a->mode==LIE_CUDA_QMM_PREFILL||a->decode_launch.abi_version);
         lie_qwen4exp_profile_count *n=&p->moe[a->mode][grouped][!!a->shared_expert_fused];
         lie_qwen4exp_profile_increment(p->capturing?&n->captured:&n->direct);
         if(a->packed_gate_up.data) {
@@ -81,33 +80,20 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
     st = lie_cuda_qwen4exp_router_enqueue(&router, e);
     if (st != LIE_OK) return st;
 
-    const uint32_t grouped_prefill = !q4 && a->mode==LIE_CUDA_QMM_PREFILL;
-    const uint32_t grouped_decode = !q4 && !grouped_prefill && a->decode_launch.abi_version;
+    const unsigned grouped = !!sizes.route_plan.pairs;
+    const uint32_t grouped_prefill = grouped && a->mode == LIE_CUDA_QMM_PREFILL;
+    const uint32_t grouped_decode = grouped && !grouped_prefill;
     lie_cuda_expert_plan route_plan = {0};
-    if (grouped_prefill || grouped_decode) {
-        route_plan = (lie_cuda_expert_plan){
-            .abi_version = LIE_CUDA_EXPERT_ABI,
-            .struct_bytes = sizeof(route_plan),
-            .rows = a->rows,
-            .slots = 11u,
-            .experts = 513u,
-            .prefill = grouped_prefill,
-            .stream = a->stream,
-            .picks = a->expert_ids,
-            .members = a->route_members,
-            .items = a->route_items,
-            .counts = a->route_counts,
-            .rank = a->route_rank,
-            .hist = a->route_hist,
-            .route_tile = 0u
-        };
+    if (grouped) {
+        route_plan = lie_qwen4exp_moe_route_plan(a, q4);
         st = lie_cuda_experts_route_enqueue(&route_plan, e);
         if (st != LIE_OK) return st;
     }
 
     if (q4) {
         const lie_cuda_qwen4exp_q4_experts_args routed = lie_qwen4exp_moe_q4_experts(a);
-        st = lie_cuda_qwen4exp_q4_experts_enqueue(&routed, e);
+        st = grouped ? lie_cuda_qwen4exp_q4_experts_enqueue_grouped(&routed, &route_plan,
+            sizes.route_plan.max_items, e) : lie_cuda_qwen4exp_q4_experts_enqueue(&routed, e);
     } else {
         lie_cuda_qwen4exp_gate_up_args gate_up = {
             .abi_version = LIE_CUDA_QWEN4EXP_GATE_UP_ABI,
@@ -167,10 +153,10 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         st = lie_cuda_qwen4exp_expert_enqueue_view_sticky(&a->down_experts, &down, e);
         if (st != LIE_OK) return st;
     }
-    if(a->shared_expert_fused)return record_moe(a,LIE_OK);
+    if(a->shared_expert_fused)return record_moe(a,grouped,LIE_OK);
     st = shared_down_enqueue(a,dense_mode,output_f32,e);
     if (st != LIE_OK) return st;
     st=lie_cuda_qwen4exp_moe_pack_shared_enqueue(a->shared_down_output,
         a->expert_outputs, a->rows, output_f32, a->stream, e);
-    return record_moe(a,st);
+    return record_moe(a,grouped,st);
 }

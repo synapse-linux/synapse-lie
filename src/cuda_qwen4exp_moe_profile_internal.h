@@ -3,9 +3,32 @@
 #define LIE_CUDA_QWEN4EXP_MOE_PROFILE_INTERNAL_H
 #include "lie/cuda_qwen4exp_moe.h"
 #include "lie/cuda_qwen4exp_q4_experts.h"
+#include <stdlib.h>
+
+enum { LIE_QWEN4EXP_MOE_ROUTES = 11u, LIE_QWEN4EXP_MOE_EXPERTS = 513u,
+       LIE_QWEN4EXP_Q4_PREFILL_ROUTE_TILE = 16u };
+
 static inline int lie_qwen4exp_moe_q4_profile(const lie_cuda_qwen4exp_moe_args *a) {
     return a && a->gate_experts.type == LIE_GGUF_Q4_K && a->up_experts.type == LIE_GGUF_Q4_K &&
         a->down_experts.type == LIE_GGUF_MXFP4;
+}
+static inline int lie_qwen4exp_moe_uses_route_plan(const lie_cuda_qwen4exp_moe_args *a, int q4) {
+    const int prefill = a->mode == LIE_CUDA_QMM_PREFILL;
+    if (!q4) return prefill || a->decode_launch.abi_version;
+    if (!prefill || a->rows != 2048u) return 0;
+    const char *value = getenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL");
+    return value && value[0] == '1' && value[1] == '\0';
+}
+static inline lie_cuda_expert_plan lie_qwen4exp_moe_route_plan(
+    const lie_cuda_qwen4exp_moe_args *a, int q4) {
+    return (lie_cuda_expert_plan){
+        .abi_version = LIE_CUDA_EXPERT_ABI, .struct_bytes = sizeof(lie_cuda_expert_plan),
+        .rows = a->rows, .slots = LIE_QWEN4EXP_MOE_ROUTES, .experts = LIE_QWEN4EXP_MOE_EXPERTS,
+        .prefill = a->mode == LIE_CUDA_QMM_PREFILL, .stream = a->stream, .picks = a->expert_ids,
+        .members = a->route_members, .items = a->route_items, .counts = a->route_counts,
+        .rank = a->route_rank, .hist = a->route_hist,
+        .route_tile = q4 ? LIE_QWEN4EXP_Q4_PREFILL_ROUTE_TILE : 0u
+    };
 }
 static inline lie_cuda_qwen4exp_q4_experts_args lie_qwen4exp_moe_q4_experts(const lie_cuda_qwen4exp_moe_args *a) {
     return (lie_cuda_qwen4exp_q4_experts_args){.abi_version = LIE_CUDA_QWEN4EXP_Q4_EXPERTS_ABI,

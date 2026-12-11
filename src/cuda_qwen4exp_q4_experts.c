@@ -3,7 +3,7 @@
 #include <cuda_runtime_api.h>
 #include <stdio.h>
 
-lie_status lie_cuda_qwen4exp_q4_experts_enqueue(const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
+static lie_status clear_status(const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
     lie_cuda_qwen4exp_q4_experts_sizes z;
     lie_status s = lie_cuda_qwen4exp_q4_experts_validate(a, &z, e);
     if (s != LIE_OK) return s;
@@ -13,7 +13,22 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue(const lie_cuda_qwen4exp_q4_exper
             "CUDA Q4 expert status clear failed (%s). Drain the queue.", cudaGetErrorString(c));
         return LIE_BACKEND_FAILED;
     }
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_q4_experts_enqueue(const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
+    lie_status s = clear_status(a, e);
+    if (s != LIE_OK) return s;
     s = lie_cuda_qwen4exp_q4_gate_up_kernel(a, e);
     if (s != LIE_OK) return s;
     return lie_cuda_qwen4exp_q4_down_kernel(a, e);
+}
+
+lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_q4_experts_args *a,
+    const lie_cuda_expert_plan *plan, uint32_t max_items, lie_error *e) {
+    lie_status s = clear_status(a, e);
+    if (s != LIE_OK) return s;
+    s = lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(a, plan, max_items, e);
+    if (s != LIE_OK) return s;
+    return lie_cuda_qwen4exp_q4_down_grouped_kernel(a, plan, max_items, e);
 }

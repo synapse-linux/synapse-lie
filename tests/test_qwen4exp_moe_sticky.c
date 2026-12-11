@@ -4,6 +4,7 @@
 #include "lie/cuda_qwen4exp_q4_experts.h"
 #include <assert.h>
 #include <stdint.h>
+#include <stdlib.h>
 
 static const void *stream = (const void *)(uintptr_t)0x1000;
 static const void *status = (const void *)(uintptr_t)0x2000;
@@ -25,7 +26,9 @@ lie_status lie_cuda_qwen4exp_moe_validate(
     assert(a && z && a->rows == expected_rows && a->stream == stream);
     if(HAS_ROUTE)
         assert(a->route_members.data&&a->route_items.data&&a->route_counts.data);
-    *z = (lie_cuda_qwen4exp_moe_sizes){.status_bytes = sizeof(uint32_t)};
+    *z = (lie_cuda_qwen4exp_moe_sizes){.status_bytes = sizeof(uint32_t),
+        .route_plan = {.pairs = HAS_ROUTE ? a->rows * 11u : 0u,
+                       .max_items = HAS_ROUTE ? 1921u : 0u}};
     return LIE_OK;
 }
 
@@ -43,7 +46,7 @@ lie_status lie_cuda_experts_route_enqueue(
     (void)e;
     assert(HAS_ROUTE&&a);
     assert(a->rows==expected_rows&&a->slots==11&&a->experts==513&&
-        a->prefill==expected_grouped&&a->route_tile==0&&a->stream==stream);
+        a->prefill==expected_grouped&&a->route_tile==(expected_q4 ? 16u : 0u)&&a->stream==stream);
     assert(a->picks.data==(void *)(uintptr_t)0x300a);
     assert(a->members.data==(void *)(uintptr_t)0x3100);
     assert(a->items.data==(void *)(uintptr_t)0x3200);
@@ -83,7 +86,7 @@ lie_status lie_cuda_qwen4exp_dense_mm_enqueue(
     else if (out.data == (void *)(uintptr_t)0x3020) step(HAS_ROUTE?5:4);
     else if (out.data == (void *)(uintptr_t)0x3050) {
         assert(output_f32 == (expected_q4 ? expected_q4_output_f32 : !expected_grouped));
-        step(expected_q4 ? 6 : (HAS_ROUTE ? 8 : 7));
+        step(expected_q4 ? 6 + HAS_ROUTE : (HAS_ROUTE ? 8 : 7));
     }
     else assert(!"unexpected dense projection destination");
     return LIE_OK;
@@ -93,7 +96,7 @@ lie_status lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(
     const lie_cuda_qwen4exp_tensor_view *w,uint32_t rows,uint32_t stride,
     lie_cuda_span x,lie_cuda_span out,uint32_t output_f32,void *q,
     lie_cuda_span partials,uint32_t mode,lie_error *e) {
-    assert(mode==(expected_grouped?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE));
+    assert(mode==(!expected_q4&&expected_grouped?LIE_CUDA_QMM_PREFILL:LIE_CUDA_QMM_DECODE));
     assert(!partials.data&&!partials.bytes);
     return lie_cuda_qwen4exp_dense_mm_enqueue(w,rows,stride,x,out,
         output_f32,q,e);
@@ -138,8 +141,16 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue(
     assert(a->expert_ids.data == (void *)(uintptr_t)0x300a);
     assert(a->activations.data == (void *)(uintptr_t)0x300c);
     assert(a->output.data == (void *)(uintptr_t)0x3060);
-    step(2);
+    step(2 + HAS_ROUTE);
     return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(
+    const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *plan,
+    uint32_t max_items, lie_error *e) {
+    assert(expected_q4 && expected_grouped && max_items == 1921u);
+    assert(plan->picks.data == a->expert_ids.data && plan->route_tile == 16u);
+    return lie_cuda_qwen4exp_q4_experts_enqueue(a, e);
 }
 
 lie_status lie_cuda_qwen4exp_moe_pack_shared_enqueue(
@@ -150,7 +161,7 @@ lie_status lie_cuda_qwen4exp_moe_pack_shared_enqueue(
     assert(outputs.data == (void *)(uintptr_t)0x3060);
     assert(rows == expected_rows && q == stream);
     assert(output_f32 == (expected_q4 ? expected_q4_output_f32 : !expected_grouped));
-    step(expected_q4 ? 7 : (HAS_ROUTE ? 9 : 8));
+    step(expected_q4 ? 7 + HAS_ROUTE : (HAS_ROUTE ? 9 : 8));
     return LIE_OK;
 }
 
@@ -251,5 +262,16 @@ int main(void) {
         assert(used == 7u);
         for (uint32_t i = 0; i < used; ++i) assert(order[i] == (int)i + 1);
     }
+    a.mode = LIE_CUDA_QMM_PREFILL;
+    a.rows = expected_rows = 2048u;
+    expected_grouped = 1u;
+    a.route_members = (lie_cuda_span){(void *)(uintptr_t)0x3100, 1};
+    a.route_items = (lie_cuda_span){(void *)(uintptr_t)0x3200, 1};
+    a.route_counts = (lie_cuda_span){(void *)(uintptr_t)0x3300, 1};
+    profile = (lie_qwen4exp_dispatch_profile){0};
+    used = 0;
+    assert(lie_cuda_qwen4exp_moe_enqueue(&a, &e) == LIE_OK);
+    assert(used == 8u && profile.moe[LIE_CUDA_QMM_PREFILL][1][0].direct == 1u);
+    for (uint32_t i = 0; i < used; ++i) assert(order[i] == (int)i + 1);
     return 0;
 }

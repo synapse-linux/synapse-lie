@@ -117,9 +117,7 @@ static void launch(const lie_cuda_qwen4exp_q4_experts_args *a,
         return;
     }
     check_status(lie_cuda_experts_route_enqueue(plan, &error), &error);
-    CUDA(cudaMemsetAsync(a->status.data, 0, sizeof(uint32_t), a->stream));
-    check_status(lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(a, plan, max_items, &error), &error);
-    check_status(lie_cuda_qwen4exp_q4_down_grouped_kernel(a, plan, max_items, &error), &error);
+    check_status(lie_cuda_qwen4exp_q4_experts_enqueue_grouped(a, plan, max_items, &error), &error);
 }
 
 static float timed(const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *plan,
