@@ -1,0 +1,380 @@
+{
+  "bench_sha256": "d3b7971d7e4117bbe45defbb7ffa35e893af116d2d7d41625f01028d5426d78b",
+  "build_id": "8ad12acdeeb1aab17e4311f84441bb1813ed6e2e",
+  "evidence": {
+    "automatic_dispatch": {
+      "plan_sha256": "ddc3c254c0eace8f0bb1a59569aff82c9ee04f5f152c31aa43654452e87be714",
+      "release_sha256": "5033fbb13c90b3b04a7161c3d5571faf8a4fa8fc692054c1c3ee69669f773b28",
+      "review_sha256": "74ca346e7b2f2b1010c6307a8425fee8b4c8109fac94b326f319eea15cbb15d8",
+      "scope": "g01-halo-q2-mtp-prefill-late-default-oracle-20261211-r1",
+      "sealed_files": 55,
+      "strong_sha256": "d0cc2ecdc572daae948362ccf86e1ec4e9db787dc3dfe0f8ef9ac3334415f898"
+    },
+    "diagnostic_http_quality": {
+      "plan_sha256": "1bc521e9d80e07a3882e2f7d3b9073d8ca9a38890e31f16aa187bdca592a7b08",
+      "release_sha256": "04c9921787707ed16b74aa19083241063cfeae6b97debfc57fbe3244284fadc7",
+      "review_sha256": "67ef3587df17ba39c53fc601e735ab34a97008cc10ac4f9c15feae6725b9c172",
+      "scope": "g01-halo-q2-mtp-prefill-late-quality-20261211-r1",
+      "sealed_files": 36,
+      "strong_sha256": "7300f61f9fce2c373c2f29ea8f1d892db785d91c33964f45477c1c55ababae4b"
+    },
+    "walk": {
+      "plan_sha256": "4401dfd32a6c29baaa183649ca59354213e592f9ed4675da9adea8e23787f866",
+      "release_sha256": "c4bef4ada60c9382e7a117da4bc019d5e0c096936a86a3426dd3372060fb3f06",
+      "review_sha256": "9c57dbe1f6dff0278e4b4208949ebd5d25ecbb8fa86716880f531ff8c68ad49d",
+      "scope": "g01-halo-q2-mtp-prefill-late-default-walk8k-20261211-r1",
+      "sealed_files": 49,
+      "strong_sha256": "ae500e3721b5c3129614a4e625bb4dc665a9236712aa7faa1ba00bddbb55ba14"
+    }
+  },
+  "model": "Qwen3.8 Flash Next Antirez Q2",
+  "output_ids_exact": 3072,
+  "platform": "Strix Halo gfx1151",
+  "protocol": {
+    "benchmark_restore": "snapshot",
+    "chunk": 2048,
+    "context_capacity": 262273,
+    "output": 128,
+    "prefix_cache": "off",
+    "prefix_replayed_tokens": 0,
+    "repeats_per_arm": 2,
+    "restore_inside_pp": false,
+    "rope_scaling": "yarn2",
+    "suite": "corpus-walk-core",
+    "users": 1
+  },
+  "retained_state_sha256": "b70d696527bafb91d796254e8a71ff45567698d98a42482a3f9c4fbdfd4c5906",
+  "rows": [
+    {
+      "all_ids_exact": true,
+      "frontier": 2048,
+      "mtp_counters_exact": true,
+      "new_prompt_tokens": 2048,
+      "rates": {
+        "pp": {
+          "medians": {
+            "ar": 1552.3714636840048,
+            "mtp-off": 1598.6211000004337,
+            "mtp-on": 1601.486478636269
+          },
+          "mtp_pair_percent": [
+            0.05652279576680019,
+            0.3023066635745142
+          ]
+        },
+        "tg": {
+          "medians": {
+            "ar": 30.26171497413936,
+            "mtp-off": 35.622601303448135,
+            "mtp-on": 35.54514977956445
+          },
+          "mtp_pair_percent": [
+            -0.18238371793862784,
+            -0.2524347949848127
+          ]
+        }
+      },
+      "samples": {
+        "ar": [
+          {
+            "accepted": 0,
+            "calls": 128,
+            "drafted": 0,
+            "pp": 1556.1559941921128,
+            "tg": 30.2289200335379
+          },
+          {
+            "accepted": 0,
+            "calls": 128,
+            "drafted": 0,
+            "pp": 1548.5869331758968,
+            "tg": 30.294509914740818
+          }
+        ],
+        "mtp-off": [
+          {
+            "accepted": 60,
+            "calls": 68,
+            "drafted": 83,
+            "pp": 1600.8857638396726,
+            "tg": 35.609207483573066
+          },
+          {
+            "accepted": 60,
+            "calls": 68,
+            "drafted": 83,
+            "pp": 1596.3564361611948,
+            "tg": 35.635995123323205
+          }
+        ],
+        "mtp-on": [
+          {
+            "accepted": 60,
+            "calls": 68,
+            "drafted": 83,
+            "pp": 1601.7906292304274,
+            "tg": 35.544262087036046
+          },
+          {
+            "accepted": 60,
+            "calls": 68,
+            "drafted": 83,
+            "pp": 1601.1823280421106,
+            "tg": 35.54603747209285
+          }
+        ]
+      }
+    },
+    {
+      "all_ids_exact": true,
+      "frontier": 4096,
+      "mtp_counters_exact": true,
+      "new_prompt_tokens": 2048,
+      "rates": {
+        "pp": {
+          "medians": {
+            "ar": 1326.992480273686,
+            "mtp-off": 1325.9032855150208,
+            "mtp-on": 1325.450142309027
+          },
+          "mtp_pair_percent": [
+            -0.014432447834755724,
+            -0.05392787253419851
+          ]
+        },
+        "tg": {
+          "medians": {
+            "ar": 30.18339058434319,
+            "mtp-off": 34.010321180291704,
+            "mtp-on": 33.96196874286575
+          },
+          "mtp_pair_percent": [
+            -0.037730176693506756,
+            -0.24642628974346215
+          ]
+        }
+      },
+      "samples": {
+        "ar": [
+          {
+            "accepted": 0,
+            "calls": 128,
+            "drafted": 0,
+            "pp": 1330.8404387205442,
+            "tg": 30.144071358869436
+          },
+          {
+            "accepted": 0,
+            "calls": 128,
+            "drafted": 0,
+            "pp": 1323.1445218268275,
+            "tg": 30.222709809816944
+          }
+        ],
+        "mtp-off": [
+          {
+            "accepted": 54,
+            "calls": 74,
+            "drafted": 78,
+            "pp": 1326.1699538029475,
+            "tg": 33.980446181082165
+          },
+          {
+            "accepted": 54,
+            "calls": 74,
+            "drafted": 78,
+            "pp": 1325.6366172270943,
+            "tg": 34.040196179501244
+          }
+        ],
+        "mtp-on": [
+          {
+            "accepted": 54,
+            "calls": 74,
+            "drafted": 78,
+            "pp": 1325.9785550161646,
+            "tg": 33.9676252986968
+          },
+          {
+            "accepted": 54,
+            "calls": 74,
+            "drafted": 78,
+            "pp": 1324.9217296018894,
+            "tg": 33.956312187034705
+          }
+        ]
+      }
+    },
+    {
+      "all_ids_exact": true,
+      "frontier": 6144,
+      "mtp_counters_exact": true,
+      "new_prompt_tokens": 2048,
+      "rates": {
+        "pp": {
+          "medians": {
+            "ar": 1320.89602679375,
+            "mtp-off": 1293.3205662008331,
+            "mtp-on": 1319.6161851136676
+          },
+          "mtp_pair_percent": [
+            1.8986856250883921,
+            2.168049696242913
+          ]
+        },
+        "tg": {
+          "medians": {
+            "ar": 30.26776943173263,
+            "mtp-off": 35.639128067128354,
+            "mtp-on": 35.56622081676993
+          },
+          "mtp_pair_percent": [
+            -0.13825851600882677,
+            -0.2708412383761294
+          ]
+        }
+      },
+      "samples": {
+        "ar": [
+          {
+            "accepted": 0,
+            "calls": 128,
+            "drafted": 0,
+            "pp": 1322.0960718992512,
+            "tg": 30.23361656055417
+          },
+          {
+            "accepted": 0,
+            "calls": 128,
+            "drafted": 0,
+            "pp": 1319.695981688249,
+            "tg": 30.301922302911095
+          }
+        ],
+        "mtp-off": [
+          {
+            "accepted": 59,
+            "calls": 69,
+            "drafted": 82,
+            "pp": 1295.0603892002873,
+            "tg": 35.627878238329224
+          },
+          {
+            "accepted": 59,
+            "calls": 69,
+            "drafted": 82,
+            "pp": 1291.5807432013787,
+            "tg": 35.65037789592748
+          }
+        ],
+        "mtp-on": [
+          {
+            "accepted": 59,
+            "calls": 69,
+            "drafted": 82,
+            "pp": 1319.6495146462469,
+            "tg": 35.57861966259148
+          },
+          {
+            "accepted": 59,
+            "calls": 69,
+            "drafted": 82,
+            "pp": 1319.582855581088,
+            "tg": 35.55382197094838
+          }
+        ]
+      }
+    },
+    {
+      "all_ids_exact": true,
+      "frontier": 8192,
+      "mtp_counters_exact": true,
+      "new_prompt_tokens": 2048,
+      "rates": {
+        "pp": {
+          "medians": {
+            "ar": 1327.8878013221747,
+            "mtp-off": 1298.7767440686175,
+            "mtp-on": 1326.5194164996446
+          },
+          "mtp_pair_percent": [
+            1.8879233641270643,
+            2.385188881146094
+          ]
+        },
+        "tg": {
+          "medians": {
+            "ar": 30.346676447414417,
+            "mtp-off": 33.819094743979285,
+            "mtp-on": 33.76615728401909
+          },
+          "mtp_pair_percent": [
+            -0.06374583292730884,
+            -0.2491608893705255
+          ]
+        }
+      },
+      "samples": {
+        "ar": [
+          {
+            "accepted": 0,
+            "calls": 128,
+            "drafted": 0,
+            "pp": 1330.4105469538172,
+            "tg": 30.297907001553458
+          },
+          {
+            "accepted": 0,
+            "calls": 128,
+            "drafted": 0,
+            "pp": 1325.3650556905325,
+            "tg": 30.39544589327538
+          }
+        ],
+        "mtp-off": [
+          {
+            "accepted": 52,
+            "calls": 76,
+            "drafted": 74,
+            "pp": 1301.359514653394,
+            "tg": 33.79067253964676
+          },
+          {
+            "accepted": 52,
+            "calls": 76,
+            "drafted": 74,
+            "pp": 1296.1939734838409,
+            "tg": 33.84751694831181
+          }
+        ],
+        "mtp-on": [
+          {
+            "accepted": 52,
+            "calls": 76,
+            "drafted": 74,
+            "pp": 1325.928184981826,
+            "tg": 33.76913239398463
+          },
+          {
+            "accepted": 52,
+            "calls": 76,
+            "drafted": 74,
+            "pp": 1327.1106480174633,
+            "tg": 33.763182174053554
+          }
+        ]
+      }
+    }
+  ],
+  "schema": "synapse-lie.g01.halo-q2-mtp-continuation.v1",
+  "thresholds": {
+    "pp": {
+      "2048": -1.5,
+      "4096": -1.5,
+      "6144": 0.6,
+      "8192": 0.6
+    },
+    "tg": -1.5
+  },
+  "tokens_sha256": "86544731ce691ff0d1e64535328c74c6e002ea749eb43e309db0caf9b6d43dcf"
+}

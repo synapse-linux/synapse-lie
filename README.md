@@ -180,6 +180,13 @@ records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP
 repeat against the prior development build measures 1,660.25 versus
 1,656.52 tok/s PP at 2K. The single cold-start samples remain in the data.
+On Halo with original Q2 and YaRN2, the local development build
+reaches 1,319.62 / 35.566 tok/s at 6K and 1,326.52 / 33.766 tok/s at 8K
+with automatic MTP. PP times each new 2,048-token block and
+excludes snapshot restore. The same-binary opt-out comparison
+keeps output IDs and speculative counters exact.
+[Matched Halo Q2 continuation data](docs/development/validation/g01-halo-q2-mtp-continuation-2026-12-11.json).
+
 The same-binary short MTP replay with DPP score reduction measures 1,590.69 → 1,606.74 tok/s PP on Q2 and 1,671.44 → 1,693.11 tok/s PP on Q4.
 The subsequent four-head opt-in comparison reaches 1,617.91/35.35 tok/s
 on Q2 and 1,700.49/33.70 tok/s on Q4 at fixed 2K. All timed output IDs

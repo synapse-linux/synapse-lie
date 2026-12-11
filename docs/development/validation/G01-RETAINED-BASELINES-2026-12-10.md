@@ -1642,6 +1642,29 @@ writes and waits, in addition to the explicit restore kernels.
 [Multi-row decode verification](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/verify-on-multitoken-decode-kernels.md) ·
 [ReplaySSM analysis](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/linear-attention-ssm/replay-ssm-verify-rollback.md).
 
+The December 11 source check adds a transport candidate for Spark Q4. The
+catalog's storage-order loads trace to TensorFold 1.1.9 on GB10, with Kolibri-1
+block-FP8 experts. LIE's original MXFP4 down leaf reads four consecutive
+17-byte blocks in each warp K iteration. With a four-byte-aligned loan, 17
+consecutive word loads cover those same 68 bytes. A CPU address replay across
+all eight aligned base phases and five K iterations reconstructs all 1,280
+lane operand pairs inside the row. The source model counts 575 per-instruction
+sector incidences for the exponent and four byte reads, versus 120 for one
+coalesced warp read per iteration. These counts describe the source addresses.
+Measure the compiled loads, shuffles and GPU traffic before assigning a cost.
+Keep the original FP32 accumulation order, BF16 output rounding and scalar
+fallback. The existing matrix approximation failed on captured real operands.
+Replay `python3 evidence/g01-spark-q4-down-sector-audit-20261211-r1/check-addresses.py`
+in `worktrees/g01-spark-serving`.
+[Catalog entry](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/low-level-gpu/sector-aware-shared-memory-staging.md) ·
+[TensorFold release](https://github.com/ashhart/TensorFold/releases/tag/v1.1.9).
+
+For small measured gains, calibrate the floor with same-binary A/A samples
+on the actual target and repeat independently. The catalog's H200 allocation
+study motivates that control. GPU-specific thresholds stay with their receipts.
+[A/A calibration](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/aa-calibrated-keep-rule.md) ·
+[Transfer failures](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/lab-to-engine-transfer-pitfalls.md).
+
 #### Halo Q2 routed expert reuse at verification widths two and three
 
 The host-only witness on `73770f3cc` uses the retained 8,192 physical
@@ -2119,9 +2142,39 @@ The local source selection `8ad12acde` enables both qualified
 continuations by default in the measured geometry and retains
 their independent diagnostic opt-outs. The Q2 cache policy
 identifies each selected path. The default source composition and
-host shape checks pass. The model evidence above is for the
-same-variant toggles in `f27bd5946`. Automatic dispatch in the
-rebuilt default client requires the separate original-weight oracle.
+host shape checks pass. In the rebuilt `8ad12acde` client, both late
+selectors are absent from the environment in the automatic arms. On
+original weights the late chunks each reach 46 HC resume calls and
+36 each Panel16 input and recurrent calls. The two independent
+opt-outs still isolate the planned leaves. All six full-logit, state
+and continuation witnesses equal the retained `f27bd5946` digest.
+Both external release scans and all 55 artifact hashes verify.
+Plan `ddc3c254c0eace8f0bb1a59569aff82c9ee04f5f152c31aa43654452e87be714`.
+Release `5033fbb13c90b3b04a7161c3d5571faf8a4fa8fc692054c1c3ee69669f773b28`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-late-default-oracle-20261211-r1/`.
+
+#### Halo Q2 automatic MTP continuation comparison
+
+The rebuilt `8ad12acde` normal selection and explicit opt-outs are
+compared in an unprofiled same-binary ABBA, with two AR anchors.
+The original Antirez Q2 workload uses YaRN2, 262,273 allocated
+positions, C1 and physical PP2048/TG128. The PP rate times the
+increment after exact snapshot restoration. Each rate is a median
+in tokens/s.
+
+| Physical frontier | AR PP / TG | MTP with opt-outs PP / TG | MTP automatic PP / TG |
+| ---: | ---: | ---: | ---: |
+| 2,048 | 1,552.37 / 30.262 | 1,598.62 / 35.623 | 1,601.49 / 35.545 |
+| 4,096 | 1,326.99 / 30.183 | 1,325.90 / 34.010 | 1,325.45 / 33.962 |
+| 6,144 | 1,320.90 / 30.268 | 1,293.32 / 35.639 | 1,319.62 / 35.566 |
+| 8,192 | 1,327.89 / 30.347 | 1,298.78 / 33.819 | 1,326.52 / 33.766 |
+
+All PP/TG guards, 3,072 output IDs and the matched MTP counters
+pass. Both reviewers and all 49 artifact seals agree. The independent
+release confirms two empty scans. [Samples and receipt identities](g01-halo-q2-mtp-continuation-2026-12-11.json).
+Plan `4401dfd32a6c29baaa183649ca59354213e592f9ed4675da9adea8e23787f866`.
+Release `c4bef4ada60c9382e7a117da4bc019d5e0c096936a86a3426dd3372060fb3f06`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-late-default-walk8k-20261211-r1/`.
 
 ### Spark common Q8 paths and routed Q4 attribution
 
@@ -5143,6 +5196,74 @@ Plan `6c4cecd1087b06e222cdc0cb2a37193ebc2935b9e2ae3dd343108106377dcf9b`.
 Registry `8374aca77ec6bc6089f0c0091e380fc83cc182ddc3a1c5b906cf9eabff44f78d`.
 Replay `python3 evidence/g01-spark-q4-mxfp4-mma-operands-capture-20261211-r1/review-operands.py`
 from `worktrees/g01-spark-serving`.
+
+#### Spark original Q4_K aligned gate/up transport
+
+The grouped gate/up stage represents 47.51% of the retained Q4 PP2048
+kernel time. Commit `6732ced5d` screens a transport-only change for the
+standard paired-output BF16 prefill. The grouped shape, encoded weights,
+scalar FMA sequence, warp reduction and output rounding are preserved.
+The experimental variant requires both encoded bases to be 16-byte
+aligned. The C17 test verifies selection and the 2-byte-aligned fallback
+with the diagnostic flag set. Normal and ASan/UBSan contracts pass.
+
+The sealed SM121 PTX shows 56 → 0 static byte-load instructions and
+zero → four vector 128-bit header loads. The retained and rebuilt
+controls have the same examined opcode counts. All three have 96
+explicit round-to-nearest F32 FMAs and 80 warp-reduction shuffles.
+The instruction counts describe the code, before dynamic execution.
+Replay `python3 evidence/g01-spark-q4-gate-word-loads-20261211-r1/ptx-compare.py`
+from `worktrees/g01-spark-serving`.
+
+The fixed-operand device proof matches 72,547,200 BF16 words against
+direct scalar execution. It also checks both guard failures and
+verifies five actual launches of the aligned variant within the
+2,048-row synthetic test. Independent artifact and release checks
+pass. The 13-row synthetic control uses the existing general route.
+Build plan `ed971c510f5afdf07b5779637738d875f77f80fc1d4fe50a08a266d634196ec6`.
+Device plan `a1509425547b7401278840690f75d25d1edfbb9a9785b31eec1cf910eaa8f630`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-gate-word-loads-fixture-20261211-r1/`.
+
+The original Q4 C1 comparison uses the same public-bench binary with the
+standard paired gate/up and paired MXFP4 down geometry in both arms. Raw
+physical PP2048, chunk2048 and TG32 are held fixed. Four timing processes
+run in ABBA order with one excluded warmup and two retained repetitions
+per process. Separate device captures verify all 48 aligned gate/up
+launches in the candidate and zero in the control. Both use 3,072 direct
+expert decode launches. Full prefill and decode logit hashes and output
+IDs match the archived Q4 witness.
+
+| Metric | Paired control | Aligned loads |
+| --- | ---: | ---: |
+| Unprofiled PP, median tok/s | 442.71 | 491.94 |
+| Unprofiled TG, median tok/s | 25.670 | 25.592 |
+| Gate/up kernel sum in the device trace, ms | 2,276.67 | 1,817.28 |
+| Down kernel sum in the device trace, ms | 1,673.68 | 1,681.59 |
+
+Paired PP gains are 11.21% and 11.01%. The two TG differences
+of −0.36% and −0.27% pass the frozen −1% guard. The trace attributes
+459.40 ms to gate/up. It uses separate requests from the throughput
+comparison. Independent replay verifies 39 text hashes and two raw
+traces. Both external retirement scans pass.
+Plan `e899a18d08d4124e3550ad75b5ab6619c92b5dcf2ee229668b472841a171668b`.
+Registry `f2ea14e6d8561935847f604bc1747d9059fb58563917463079b85db551c7c0b2`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-gate-word-loads-model2k-20261211-r1/`.
+
+The separate paired normal HTTP servers pass the late correction,
+ordered total and tool-result tasks at 3,393, 3,405 and 3,733
+physical prompt tokens. Every request starts cold, reaches one
+full chunk, and matches all 119 emitted IDs across the two arms.
+The independent regrade reads the sealed raw requests and outputs.
+All 17 artifacts and two empty retirement scans verify.
+Plan `61c14a5e34b438e66c2d3108454574f2d5a93318b6bb81e1df6040f318866795`.
+Registry `775df62b5c764adf38ad531190a181dc2c4f738f87e73f49ba72b1bc6a0553d7`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-gate-word-loads-quality-20261211-r1/`.
+
+The local source selection `b0e99e683` enables the aligned leaf for
+the qualified original Q4 grouped prefill when both bases meet the
+alignment contract. Host normal and ASan/UBSan tests cover automatic
+selection, the opt-out and the unaligned fallback. The build and
+device dispatch of the new default are separate from the experiment.
 
 ### Halo seven decoders and eight cold prompts
 

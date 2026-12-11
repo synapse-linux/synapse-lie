@@ -550,6 +550,49 @@ def main():
     if (table.rows[1:] != rows or any(row[2] not in readme for row in rows)
             or any(data.name not in surface for surface in (readme, bench_html))):
         raise SystemExit("Paired prefill table, README or evidence links differ from source")
+    data = validation / "g01-halo-q2-mtp-continuation-2026-12-11.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Halo Q2 MTP continuation data differs between project and Pages")
+    continuation = json.loads(data.read_bytes())
+    protocol = continuation["protocol"]
+    if (protocol != dict(suite="corpus-walk-core", context_capacity=262273, chunk=2048, output=128,
+                         users=1, repeats_per_arm=2, rope_scaling="yarn2", prefix_cache="off",
+                         benchmark_restore="snapshot", prefix_replayed_tokens=0, restore_inside_pp=False)
+            or continuation["output_ids_exact"] != 3072
+            or [row["frontier"] for row in continuation["rows"]] != [2048, 4096, 6144, 8192]):
+        raise SystemExit("Halo Q2 MTP continuation workload or parity scope differs from source")
+    rows = []
+    for row in continuation["rows"]:
+        frontier = row["frontier"]
+        if (row["new_prompt_tokens"] != 2048 or not row["all_ids_exact"] or not row["mtp_counters_exact"]):
+            raise SystemExit(f"Halo Q2 continuation at {frontier} lost its parity witness")
+        formatted = [f"{frontier:,}"]
+        for arm in ("ar", "mtp-off", "mtp-on"):
+            samples = row["samples"][arm]
+            if len(samples) != 2:
+                raise SystemExit(f"Halo Q2 continuation at {frontier} is missing paired samples")
+            pp, tg = (median(sample[phase] for sample in samples) for phase in ("pp", "tg"))
+            if (pp, tg) != tuple(row["rates"][phase]["medians"][arm] for phase in ("pp", "tg")):
+                raise SystemExit(f"Halo Q2 continuation at {frontier} has inconsistent medians")
+            formatted.append(f"{pp:,.2f} / {tg:.3f}")
+        for phase in ("pp", "tg"):
+            changes = [100 * (candidate[phase] / control[phase] - 1) for candidate, control in
+                       zip(row["samples"]["mtp-on"], row["samples"]["mtp-off"], strict=True)]
+            bound = continuation["thresholds"][phase]
+            minimum = bound[str(frontier)] if phase == "pp" else bound
+            if changes != row["rates"][phase]["mtp_pair_percent"] or min(changes) < minimum:
+                raise SystemExit(f"Halo Q2 continuation at {frontier} did not pass the rate guard")
+        rows.append(formatted)
+    table = MatchedTable("g01-halo-q2-mtp-continuation-table")
+    table.feed(bench_html)
+    section = report.split("#### Halo Q2 automatic MTP continuation comparison\n", 1)[1]
+    section = section.split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith("| ") and line[2].isdigit()]
+    if (table.rows[1:] != rows or markdown_rows != rows
+            or any(data.name not in surface for surface in (readme, section, bench_html))
+            or any(row[3] not in readme for row in rows[-2:])):
+        raise SystemExit("Halo Q2 MTP continuation table, README or evidence links differ from source")
     print("Release and development data, README, Pages tables and links agree")
 
 
