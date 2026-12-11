@@ -4512,6 +4512,39 @@ both binary identities and two empty retirement scans. Build plan
 Registry after release
 `070575c30f8fe356eb94ad1a950e515ab113c81358548388f0617e63c9a18504`.
 
+### Spark fixed-2K GDN correction guard
+
+The fixed-2K scope qualifies the original BF16 operands at widths 2–8
+with four-warp Q8 decode, including CUDA graph replay and the sticky
+guard. The unprofiled original Q2/Q4 runs use physical PP2048,
+chunk2048, capacity 4,096, C1/C8 AR TG32 and cache off. The candidate
+and control use the same timed client with the reduction selection as
+the only runtime source change. All 2,304 generated IDs match.
+
+| Model and cohort | Median PP control → candidate | Median TG control → candidate | Programmed rate bounds |
+| --- | ---: | ---: | --- |
+| Q2 C1 | 2,386.29 → 2,374.68 | 28.844 → 28.760 | Pass |
+| Q2 C8 | 2,548.73 → 2,542.41 | 9.568 → 9.494 | Pass |
+| Q4 C1 | 455.31 → 442.49 | 25.545 → 24.105 | Fail |
+| Q4 C8 | 463.79 → 463.98 | 8.687 → 8.623 | Pass |
+
+Rates are per job, in token/s. The short C8 aggregate counters prove a
+peak-width lower bound of seven in every arm. The earlier cohort replay
+proves that width eight is reached. The two Q4 C1 pairs differ in
+direction. PP changes −5.96% and +0.28%. TG changes −11.91% and +0.63%.
+The first candidate is slow in both phases. All four C1 runs execute 32
+singleton calls and their starting platform temperatures are 49.0–49.3 C.
+The narrow cohort selector excludes C1. Repeat Q4 C1 with resident
+weights and reversed process order before attributing the slowdown.
+The scope exits 0 and the rate verdict remains failed. The independent
+replay verifies 94 total files, including 89 sealed hashes, and both
+retirement scans pass. Plan
+`0f3cd109f834167b7e042fc8c9163af82e638730cb9ea79ff505b3603d805fdf`.
+Released registry
+`5333769216b97a6d07c53b7b0b15e84085f107d5af5cdf6969bc0d5e183790ad`.
+Replay `python3 evidence/g01-spark-sp18-gdn-ds4-fixed2048-20261211-r1/replay.py`
+from `worktrees/g01-spark-serving`.
+
 ### Spark original Q4 C1 device guard
 
 Two same-source `dd0a76796` builds run original Antirez Q4 on the
