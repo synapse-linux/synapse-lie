@@ -496,6 +496,41 @@ def main():
             or "SP18" not in section or "review exits 1" not in section):
         raise SystemExit("Spark long cohort table, failure or evidence links differ from source")
 
+    data = validation / "g01-spark-gdn-cohort-parity-2026-12-11.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Corrected Spark cohort data differs between project and Pages")
+    corrected = json.loads(data.read_bytes())
+    samples = corrected["rows"]
+    expected = [("q2-c4", 65536), ("q2-c8", 32768), ("q4-c4", 16384), ("q4-c8", 8192)]
+    if ([(row["name"], row["physical_prompt"]) for row in samples] != expected
+            or corrected["protocol"] != dict(suite="core", mode="ar", chunk=2048, output_per_user=128,
+                                             rope_scaling="native", cache="off", samples_per_case=1)
+            or sum(row["output_ids"] for row in samples) != 3072):
+        raise SystemExit("Corrected Spark cohort data has unexpected workload geometry")
+    rows = []
+    for row in samples:
+        model, users = row["name"].upper().split("-")
+        count = int(users[1:])
+        if (row["scope"] not in corrected["receipts"] or row["reached_width"] != count
+                or row["output_ids"] != count * 128
+                or row["same_build_c1_differences"] != [None] * count
+                or row["archived_c1_differences"] != [None] * count):
+            raise SystemExit(f"Corrected Spark cohort {row['name']} lost its parity witness")
+        first = row["first_token_ms"]
+        rows.append([model, users, f'{row["physical_prompt"]:,}', f'{row["median_pp"]:,.2f}',
+                     f'{row["median_tg"]:.2f}', f'{row["aggregate_end_to_end_tg"]:.2f}',
+                     f'{min(first)/1000:.2f}–{max(first)/1000:.2f}',
+                     f'{row["output_ids"]:,}/{row["output_ids"]:,}'])
+    table = MatchedTable("g01-spark-gdn-cohort-table")
+    table.feed(bench_html)
+    section = report.split("### Spark corrected long-cohort replay\n", 1)[1].split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith(("| Q2 ", "| Q4 "))]
+    if (table.rows[1:] != rows or markdown_rows != rows
+            or any(data.name not in surface for surface in (readme, section, bench_html))
+            or "SP18 remains open" not in section):
+        raise SystemExit("Corrected Spark cohort table, scope or evidence links differ from source")
+
     data = validation / "g01-paired-prefill-2026-12-11.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
         raise SystemExit("Paired prefill data differs between project and Pages")

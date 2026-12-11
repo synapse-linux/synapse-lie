@@ -1823,6 +1823,49 @@ and `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-panel16-model2k-2026121
 Replay `python3 evidence/g01-halo-dense-dpp-shared-short-default-dispatch-20261211-r1/attribute.py`
 from `worktrees/g01-halo-serving`.
 
+#### Halo Q2 Panel16 at release allocation
+
+`bc3c3d59a` extends the existing default-off first-chunk diagnostic
+to the release allocation of 262,273 positions. The pinned source test
+fails without that guard and passes after the change. The two HIP
+clients build and report their identity with GPUs masked.
+
+The original-model C1 YaRN2 profile changes 36 fused-half GDN
+launches to 36 Panel16 launches and 36 Panel16 input projections.
+All 248,320 F32 logits, 135 state sections, 32 output IDs and the
+18 proposed / 12 accepted tokens match. The local review matches the
+sealed review. Both profile commands, 27 hashes and independent
+release pass. Plan
+`d7a89ca389cf01a76330f12143ba6bbab6fdf4288d676f8ccd54beeccbfad4d1`.
+Release
+`89dd9909f8dd668c01adda9154df786e0e75b9e72d8cf50523e9579dc6be64eb`.
+
+The separate unprofiled corpus walk uses two AR anchors and four
+adaptive MTP arms in ABBA order. It retains release corpus IDs,
+chunk2048, TG128, YaRN2 and 262,273 allocated positions. Each PP
+measurement covers 2,048 new tokens. All later frontiers restore
+temporary checkpoints without replay. PP/TG exclude checkpoint
+time. Both inference caches remain disabled.
+
+| Physical frontier | AR PP / TG | MTP off PP / TG | MTP Panel16 PP / TG | Paired PP change |
+| ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1,556.04 / 30.02 | 1,580.93 / 35.11 | 1,601.45 / 35.61 | +1.06%, +1.54% |
+| 4,096 | 1,331.15 / 30.18 | 1,299.26 / 33.81 | 1,299.11 / 34.01 | −0.21%, +0.19% |
+| 6,144 | 1,322.72 / 30.28 | 1,295.46 / 35.51 | 1,293.71 / 35.63 | −0.14%, −0.13% |
+| 8,192 | 1,329.53 / 30.11 | 1,300.52 / 33.82 | 1,298.81 / 33.83 | −0.05%, −0.21% |
+
+Rates are token/s. All 3,072 output IDs and all same-frontier MTP
+counters agree. The first pair's 2K TG improves 2.93%, while the
+second changes −0.02%. PP gains are confined to the first block in
+this scope. At 4–8K MTP prefill remains below the AR anchors. Retain
+the default-off selector until real-task quality checks and wider
+qualification. All commands, byte-identical review replay, 49 hashes
+and both release scans pass. Plan
+`a714ae772c23f489f2a923c3a5a4677d3c3d841a3bd511d644ed115185e638c5`.
+Release
+`a82858b3bad3bd810b66ba261d250d5c85da3f04f42eb795941389ad8219a056`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-panel16-long-walk8k-20261211-r1/`.
+
 ### Spark common Q8 paths and routed Q4 attribution
 
 The two original Antirez GGUFs on the development Spark have the same
@@ -4543,6 +4586,58 @@ retirement scans pass. Plan
 Released registry
 `5333769216b97a6d07c53b7b0b15e84085f107d5af5cdf6969bc0d5e183790ad`.
 Replay `python3 evidence/g01-spark-sp18-gdn-ds4-fixed2048-20261211-r1/replay.py`
+from `worktrees/g01-spark-serving`.
+
+The Q4 C1 follow-up uses the same original model, binaries and fixed
+PP2048/chunk2048/TG32 inputs. The control now runs first and last. Each
+of four processes excludes its first request and collects three further
+requests with resident weights and both inference caches off.
+
+| Metric | Resident control median | Resident candidate median | Change in each pair |
+| --- | ---: | ---: | ---: |
+| PP tok/s | 459.787 | 460.081 | −0.045%, +0.017% |
+| TG tok/s | 25.980 | 25.961 | +0.034%, −0.225% |
+
+Both rate limits pass. The four recorded warmups yield 459.03–459.99
+PP and 25.698–25.785 TG. All 512 output IDs match the archived C1
+sequence. The earlier slow first candidate is preserved, and its
+cause remains unassigned. The resident samples and repeated first
+requests bound Q4 C1 variance for this comparison. All four commands,
+30 collected hashes including 25 sealed files, independent replay and
+two release scans pass. Plan
+`bddee5faf147b6c708ed6292f4781bf63d51587f10a930a0c416d1e8b6d2cdaa`.
+Released registry `daca2914c92bf586c867d62e07a543cc10818dc240021a7a89c8c8b6f20a38ab`.
+Replay `python3 evidence/g01-spark-sp18-q4-gdn-resident2k-20261211-r1/replay.py`
+from `worktrees/g01-spark-serving`.
+
+### Spark corrected long-cohort replay
+
+The public bench at `e059f4d7e` runs original Q4 C1/C4 at 16,384
+physical tokens and original Q2 C1/C8 at 32,768. It reaches width four
+and eight and matches all 512 and 1,024 cohort output IDs against both
+C1 controls. The Q4 divergence at indices 81 and 117 is absent. The
+Q2 cohort also matches the previous C8 build. All four commands,
+37 file hashes, the independent replay and both empty retirement scans
+pass. The first status query times out. The second observes the same
+running keeper and one owned GPU client. The work completes and
+releases without a retry.
+
+The table also includes the earlier diagnostic build with the same
+reduction. Each row represents one cold AR cohort with chunk2048,
+TG128, native RoPE and cache off. PP/TG are per-user medians and
+end-to-end TG includes prefill and queueing.
+
+| Model | Users | Physical prompt per user | PP tok/s | TG tok/s | End-to-end TG tok/s | TTFT range (s) | IDs matching C1 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 | C4 | 65,536 | 2,133.37 | 11.28 | 3.80 | 120.11–123.54 | 512/512 |
+| Q2 | C8 | 32,768 | 2,244.70 | 8.28 | 7.70 | 110.44–117.84 | 1,024/1,024 |
+| Q4 | C4 | 16,384 | 454.55 | 11.72 | 3.29 | 130.81–144.61 | 512/512 |
+| Q4 | C8 | 8,192 | 444.53 | 8.10 | 6.23 | 114.67–148.71 | 1,024/1,024 |
+
+SP18 remains open. See [measurements and receipts](g01-spark-gdn-cohort-parity-2026-12-11.json).
+Integrated plan `1bbe5af0b6814c17efe5758f651961e8e13fc61abbfff94f7c24c84d81a5ec98`.
+Released registry `1bad419ff38fe36f2ec7aa69fb44424fc8dce19f5baeed354d8233dfe2f0e4bd`.
+Replay `python3 evidence/g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1/replay.py`
 from `worktrees/g01-spark-serving`.
 
 ### Spark original Q4 C1 device guard

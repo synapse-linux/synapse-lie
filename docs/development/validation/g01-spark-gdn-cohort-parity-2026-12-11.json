@@ -1,0 +1,211 @@
+{
+  "phase": "development",
+  "platform": "DGX Spark",
+  "protocol": {
+    "cache": "off",
+    "chunk": 2048,
+    "mode": "ar",
+    "output_per_user": 128,
+    "rope_scaling": "native",
+    "samples_per_case": 1,
+    "suite": "core"
+  },
+  "receipts": {
+    "g01-spark-sp18-gdn-ds4-cohorts-20261211-r1": {
+      "binary_sha256": "f37b338f01149b8c84eb8b6a3b91dfc8799498ec9330719badfa847ef780acb4",
+      "build": "0032f15e95f6c2c53b16628152cec383f3de1422-sp18-q4-layer10-gdn-ds4",
+      "plan_sha256": "39d3dac67ae23ff17bb1b2e0871de38d7ca057ad8c423d7755eeb27726d8bcfc",
+      "release_registry_sha256": "5306ff02273eec14d12221edb1980664288f5c063bed041dca1ee989237b20da",
+      "verified_files": 36
+    },
+    "g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1": {
+      "binary_sha256": "b93395b283953ccde296cadbaf218f387b2d11ceb6a51d5006ad4012689ce316",
+      "build": "e059f4d7ee2d11a298c72cbd4914a3e7f27c6ee4",
+      "plan_sha256": "1bbe5af0b6814c17efe5758f651961e8e13fc61abbfff94f7c24c84d81a5ec98",
+      "release_registry_sha256": "1bad419ff38fe36f2ec7aa69fb44424fc8dce19f5baeed354d8233dfe2f0e4bd",
+      "verified_files": 37
+    }
+  },
+  "rows": [
+    {
+      "aggregate_end_to_end_tg": 3.800045586336944,
+      "archived_c1_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "context_capacity": 65665,
+      "first_token_ms": [
+        120108.121412,
+        121237.211596,
+        122382.277127,
+        123542.287214
+      ],
+      "input_sha256": "95f8b80ea737e0c94d590e4622d98238b68445280557fe69f48b0efa3cad074c",
+      "median_pp": 2133.3692239648217,
+      "median_tg": 11.276098484057023,
+      "name": "q2-c4",
+      "output_ids": 512,
+      "physical_prompt": 65536,
+      "prior_cohort_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "raw_trace_sha256": "40e28e4c0fc40c203ad35f3db74f9b060c219e32094903a8fab62d09915beeb0",
+      "reached_width": 4,
+      "same_build_c1_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "scope": "g01-spark-sp18-gdn-ds4-cohorts-20261211-r1"
+    },
+    {
+      "aggregate_end_to_end_tg": 7.696992778033415,
+      "archived_c1_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "context_capacity": 32897,
+      "first_token_ms": [
+        110443.466288,
+        111457.453925,
+        112498.185396,
+        113558.098937,
+        114617.340767,
+        115680.053263,
+        116755.259308,
+        117835.824896
+      ],
+      "input_sha256": "e65f0bf98a42f487c68860365bc9c814bbfdae43a03d3f20c4183ca6ed337c24",
+      "median_pp": 2244.70008030848,
+      "median_tg": 8.282574547471725,
+      "name": "q2-c8",
+      "output_ids": 1024,
+      "physical_prompt": 32768,
+      "prior_cohort_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "raw_trace_sha256": "e77947370a8bdf037bd88cc98b1651a7d9b813bf9b912b88cafcd30f9be15640",
+      "reached_width": 8,
+      "same_build_c1_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "scope": "g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1"
+    },
+    {
+      "aggregate_end_to_end_tg": 3.293822849886512,
+      "archived_c1_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "context_capacity": 16513,
+      "first_token_ms": [
+        130808.144961,
+        135385.881404,
+        139979.345707,
+        144610.738797
+      ],
+      "input_sha256": "9c5010f0319f7aa269207cc6c65828c267a332b2e4e92fed2afe839a17026d1c",
+      "median_pp": 454.5526486991954,
+      "median_tg": 11.724591676052928,
+      "name": "q4-c4",
+      "output_ids": 512,
+      "physical_prompt": 16384,
+      "prior_cohort_differences": [
+        81,
+        117,
+        117,
+        117
+      ],
+      "raw_trace_sha256": "f7fb7e5e31712dfd5594ebf808dcfbe1643e83b7a5fd9ebc00d6f70e8459ddfb",
+      "reached_width": 4,
+      "same_build_c1_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "scope": "g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1"
+    },
+    {
+      "aggregate_end_to_end_tg": 6.230986382518825,
+      "archived_c1_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "context_capacity": 8321,
+      "first_token_ms": [
+        114666.943626,
+        119224.156603,
+        124091.983015,
+        128973.373891,
+        133840.820676,
+        138741.374612,
+        143932.989012,
+        148714.380901
+      ],
+      "input_sha256": "ca69c07c9e3a9d31843c92ed36077c78bc3c758fec884ebd06b5c6b3f794f5f2",
+      "median_pp": 444.5260581479681,
+      "median_tg": 8.100882482003822,
+      "name": "q4-c8",
+      "output_ids": 1024,
+      "physical_prompt": 8192,
+      "prior_cohort_differences": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "raw_trace_sha256": "37f3a8431f68eb30116b2922bf7e4842697f209c84b705ca9e913d7ee9fcd918",
+      "reached_width": 8,
+      "same_build_c1_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "scope": "g01-spark-sp18-gdn-ds4-cohorts-20261211-r1"
+    }
+  ]
+}
