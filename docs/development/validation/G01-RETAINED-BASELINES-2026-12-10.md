@@ -999,6 +999,44 @@ release `fcab0654dbb3aeab21e69fb28940eb8e904e6395094ef21e1836ef6a09e499b4`.
 The local `selected-isa.json` binds the two disassemblies to the frozen ELF.
 Replay `python3 review.py remote "$(cat plan.sha256)"` in either scope.
 
+#### Halo original Q2 and Q4 F32 key lookahead at 2K
+
+The private relink of `67bce4242` adds one four-head F32 device function.
+All 45 other device objects and all 28 existing functions in the replaced
+object match the retained build in device bytes. The new kernel issues a
+packed key load one iteration early only for fully valid tiles. It leaves
+the numerical order and partial tile path intact. The linked candidate
+uses 114 VGPRs and 38 SGPRs against 113 and 37 for the control. Both use
+12,544 LDS bytes and zero private memory.
+
+Each original checkpoint uses one 2,048-ID prompt, C1 MTP, chunk2048,
+TG128, native RoPE, capacity 4,096 and cache off. Each model has four
+unprofiled pairs across opposite ABBA orders. Separate TG1 traces verify
+12 expected four-head launches and exclude the opposite leaf in each arm.
+
+| Original model | Control → lookahead median PP, tok/s | Control → lookahead median TG, tok/s | Paired PP changes | Attention sum |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 MTP | 1,640.09 → 1,646.33 | 36.064 → 36.008 | +14.23%, +0.56%, +0.61%, −0.35% | 139.491 → 132.795 ms |
+| Q4 MTP | 1,700.84 → 1,707.58 | 37.016 → 37.016 | −21.24%, +0.52%, +0.71%, +0.29% | 137.700 → 131.461 ms |
+
+The median of the paired PP deltas is +0.59% and +0.40%. The first Q2
+control and first Q4 candidate are slow outliers in opposite directions.
+Keep them in the reported distribution. The attention device sums improve
+4.80% and 4.53%. All 2,048 IDs are exact against the retained continuation
+and all draft, accept and decode-call counts match by arm. TG changes stay
+within 0.65%. The frozen screen passes for this shape. Before any automatic
+selection, cover the actual default selector, AR and adjacent guard cases,
+state/recovery and bounded original-weight task quality. This run measures
+the short MTP path with the four-head geometry explicitly selected.
+
+All phases and the byte-identical local review pass. The 141 sealed hashes
+and two independent empty scans verify. Peak CPU temperature is 94.625 °C.
+Plan `4be9b3bc513e996a6fd86302893876cc78ac2c87fd9c3779266cc3bb304ad0c9`.
+Release `89e518f2bd7141108268055051b8f7ff494f4ff8121800d73ef1acbcf355e982`.
+Registry `45a5ef95d5319193000ca637b62f7b842ca475bf587693c35ed861afce43b988`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-f32-score-prefetch-model2k-20261212-r1/`.
+Replay `python3 review.py remote "$(cat plan.sha256)"` in the scope.
+
 #### Four-head dense F32 attention at fixed 2K
 
 The paired workgroup change shares half K/V loads across four query heads

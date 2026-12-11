@@ -768,6 +768,32 @@ def main():
     table.feed(bench_html)
     if table.rows[1:] != rows or any(data.name not in surface for surface in (readme, bench_html)):
         raise SystemExit("Current Spark Q4 C8 table, README or Pages links differ from source")
+    restored = c8["spark_restored_c1_code"]
+    arms = restored["arms"]
+    earlier = restored["builds"]["control"]
+    candidate = restored["builds"]["candidate"]
+    if (restored["input_hash"] != spark_c8["input_hash"] or restored["id_matches"] != 4096
+            or earlier != spark_c8["build_id"] or earlier == candidate
+            or [arm["name"] for arm in arms] != ["a0", "b1", "b2", "a3"]
+            or [arm["build"] for arm in arms] != [earlier, candidate, candidate, earlier]
+            or any(arm["width"] != 8 or arm["ids_match"] != 1024 for arm in arms)):
+        raise SystemExit("Restored Spark C1 code C8 control differs from source")
+    rows = []
+    for field, label in (("median_per_user_pp", "Prefill per user"),
+                         ("median_per_user_tg", "Decode per user"),
+                         ("aggregate_end_to_end_tg", "Output over full request")):
+        a0, b1, b2, a3 = [arm[field] for arm in arms]
+        metric = restored["metrics"][field]
+        if (metric["control_median"] != median((a0, a3)) or metric["candidate_median"] != median((b1, b2))
+                or metric["paired_percent"] != [100 * (b1/a0 - 1), 100 * (b2/a3 - 1)]):
+            raise SystemExit(f"Restored Spark C1 code C8 aggregation differs for {field}")
+        rows.append([label, f'{metric["control_median"]:.3f}', f'{metric["candidate_median"]:.3f}'])
+    table = MatchedTable("g01-spark-restored-c1-c8-table")
+    table.feed(bench_html)
+    section = report.split("#### Spark restored Q4 C1 kernel build at C8\n", 1)[1].split("\n#### ", 1)[0]
+    if (table.rows[1:] != rows or any(rate not in section for row in rows for rate in row[1:])
+            or any(rate not in readme for row in rows[:2] for rate in row[1:])):
+        raise SystemExit("Restored Spark C1 code C8 table differs between the report, README and Pages")
     print("Release and development data, README, Pages tables and links agree")
 
 

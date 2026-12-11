@@ -228,6 +228,10 @@ PP times the entire prompt. Output IDs and speculative counters match.
 
 At physical 8K C8, the current Halo Q2/Q4 replay preserves all 32 output streams per model. Aggregate decode is 89.27 AR / 80.20 MTP tok/s for Q2 and 72.86 AR / 71.13 MTP tok/s for Q4. The same-binary Spark Q4 transport comparison improves per-user PP from 439.94 to 488.25 and measures per-user TG of 7.998 and 8.018. See the [C8 measurements and receipt identities](docs/development/validation/g01-current-c8-qualification-2026-12-11.json) for the distinct timer scopes.
 
+The separate Spark Q4 C8 control after restoring the C1 decode kernel
+measures **488.783 → 488.776 PP** and **8.010 → 8.022 TG** per user. All
+4,096 output IDs match. The two decode timing pairs change in opposite directions.
+
 In the same-window Halo Q4 C8 repeat at 8K per user, aggregate AR TG
 measures 73.02 → 72.99 tok/s and MTP PP measures 1,190.67 → 1,190.31 tok/s.
 All 64 archived output streams are exact.
