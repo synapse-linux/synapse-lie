@@ -4067,7 +4067,9 @@ Released registry SHA256 `88ccb0e0e30fc319a224d87ed777fef7d814bd7e50771c26938ecf
 ### Spark original Q2 and Q4 long cohorts
 
 One cold shared-core AR observation per cell on build `0032f15e9`,
-native RoPE, chunk2048 and TG128. The PP and TG columns are medians over
+native RoPE, chunk2048 and TG128. The bench inherits the core's FAIR
+schedule. The HTTP server's cold-exclusive policy is a separate scope.
+The PP and TG columns are medians over
 users. Aggregate TG divides all generated tokens by the full sample
 wall time. TTFT includes scheduler wait and the prompt computation.
 All cells demonstrably reach their requested decode batch width.
@@ -4098,6 +4100,28 @@ external release scans verify. Plan `0771ae8874c444c72227a9ca52e68aa88c900bc3d8f
 Released registry SHA256 `a8ef7e72bd82f12de973d0971ef11fc8e7f20d4d1833d809b4444e960dfabd0a`.
 [Per-user timings and release evidence](g01-spark-long-cohorts-2026-12-11.json).
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-sp18-long-cohorts-20261211-r1/`.
+
+#### Q4 C4 matches the prior failure before the sampler
+
+The diagnostic with plan
+`0a0a57fff3d33beed7076ebe8e4b973443126ea20f1e31ee0c43d783b8dd219c`
+reproduces all 512 outputs of the prior sample. At the first peer mismatch,
+physical position 16,465, all four slots received the same 81 generated
+IDs. Slot 0 scores token 271 at 22.125 and token 198 at 22.000. Slots 1–3
+all score token 198 at 22.250 and token 271 at 22.125. The final BF16 rows
+differ in 242,041 of 248,320 words, with relative L2 distance 0.07336.
+The GPU produces the argmax of each captured row. The next witness
+examines the prefill frontier and first decode calls to determine when the
+rows first differ. The later position 16,501 has different histories and
+cannot establish a new same-history divergence.
+
+The first diagnostic's successful C1 request takes direct greedy argmax
+and bypasses the initial capture hook. Its review exits 1 before C4.
+The second diagnostic's C4 command and review exit 0. All 15 collected
+hashes, the eight raw BF16 rows and both release scans verify. The
+release registry SHA256 is
+`623e0676c992b53d6d4c42ab051f4a247afcaa10a91256f1688bec8c73fdf753`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-logit-replay-20261211-r2/`.
 
 ### Spark original Q4 C1 device guard
 
