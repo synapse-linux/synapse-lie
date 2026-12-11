@@ -1,3 +1,29 @@
+## December 11 — Preserve the incomplete Spark Q4 C8 comparison
+
+The paired scope runs original Q4 C8 at the historical 8,192 physical
+IDs, chunk2048 and TG128. The control is the earlier GDN parity binary
+and the candidate is the current aligned default. The first three arms
+reach eight decode rows and match all 3,072 retained output IDs.
+
+| Completed arm | Per-user median PP | Per-user median TG |
+| --- | ---: | ---: |
+| First control | 456.17 | 8.071 |
+| First candidate | 487.90 | 8.009 |
+| Second candidate | 488.16 | 7.926 |
+
+The final control reaches the 85 °C platform guard and exits without a
+completed sample. The keeper exits 125. Independent release verifies the
+original lock, unchanged model metadata and two empty retirement scans.
+All 33 collected files are retained. The incomplete comparison leaves
+the C8 decode difference unqualified. R2 requires at most 43 °C and 90
+seconds of cooling before each arm, with the original 85 °C stop limit.
+It uses the same model, binaries, timer, input, and ABBA order.
+
+R1 `evidence/g01-spark-q4-c8-matched-20261211-r1/`, plan
+`b3f7fede95c38b60ff72c8d419f26649ffc45eba60ac98f5230cf8ab72a648c4`.
+R2 `evidence/g01-spark-q4-c8-matched-20261211-r2/`, plan
+`485cb4158326f91e8e52d392946903452ed3fa73b8f709f2985866cd8a2ebf93`.
+
 ## December 11 — Verify C8 on the current Spark aligned default
 
 The same `b0e99e683` public-core bench that qualified fixed-2048
