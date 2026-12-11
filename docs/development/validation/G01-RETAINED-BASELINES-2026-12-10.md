@@ -1148,8 +1148,35 @@ Release `08812c06ca2a2ee804d48edfb482f2c401a09688b80be6b4ba90a313ec2c0dc7`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-early-sparse-f32-model8k-20261211-r1/`.
 The original saved and canonical EOS inputs were recovered from the
 October run. Their file and physical-ID hashes verify. The live replay
-against the corrected route remains open.
+against the corrected route is prepared and remains unrun.
 [October numerical witness](q2-eos-f32-attention-gpu-2026-10-10.json).
+
+The repeat at `a58d88327` verifies the compiled selector in the bench
+and server. Both device traces actually launch 12 compact readers and
+12 mask compactors per sparse chunk. The first chunk retains its 12
+baseline attention launches. All 32 output-ID streams are exact.
+
+| Frontier | Q2 incremental PP control → compact | Q4 incremental PP control → compact |
+| ---: | ---: | ---: |
+| 4,096 | 1,352.48 → 1,347.95 | 1,372.58 → 1,369.46 |
+| 6,144 | 1,343.66 → 1,342.77 | 1,364.95 → 1,366.20 |
+| 8,192 | 1,338.53 → 1,337.75 | 1,358.44 → 1,359.43 |
+
+Across both orderings the sparse PP changes range from −0.62% to
++0.22%, with different signs by model or depth. The last compact
+attention leaves sum to 427.43 ms Q2 and 422.20 ms Q4. The corresponding
+mask compactors add 0.84 and 0.82 ms. The compact route still spends
+over 419 ms per sparse chunk in the reader on both originals. Its
+separate preprocessing accounts for less than 1 ms per sparse chunk.
+Keep this route opt-in. The next attribution should isolate data
+reuse and synchronization inside an ordered F32 attention tile.
+The prepared EOS replay is required before a future default change.
+
+The repeat verifies 77 artifact hashes, reproduces its review offline
+and passes two external release scans.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-early-sparse-f32-model8k-20261211-r2/`.
+Plan `ecd67e2171ee88cafad350466294c08c6bef334a7826c334b4e8df95f3d1b8db`.
+Release `c644e321c0fb92ce2f5dbaadc992ff72b9eab498d506f6a8cf172fedb9362909`.
 
 #### Related verifier path
 
