@@ -24,6 +24,15 @@ R1 `evidence/g01-spark-q4-c8-matched-20261211-r1/`, plan
 R2 `evidence/g01-spark-q4-c8-matched-20261211-r2/`, plan
 `485cb4158326f91e8e52d392946903452ed3fa73b8f709f2985866cd8a2ebf93`.
 
+R2 exits 1 before the first model command. Platform sensors settle at
+43.8 °C through the final ten observations, above the 43 °C start gate.
+No GPU client or thermal violation is observed. The independent release
+verifies both empty scans and all seven files. R3 uses the same ABBA
+input and binaries, permits a start at or below 44.5 °C after at least
+120 seconds idle and retains the original 85 °C stop guard.
+R3 `evidence/g01-spark-q4-c8-matched-20261211-r3/`, plan
+`fd64f2c41bc807c7031bc9d7521b6162a2b2524669e2391b422fb380bbcc029c`.
+
 ## December 11 — Verify C8 on the current Spark aligned default
 
 The same `b0e99e683` public-core bench that qualified fixed-2048
