@@ -129,13 +129,21 @@ __launch_bounds__(256) __global__ void AttentionScalarHeadTripleDenseFullTiles(
 #include "attention_scalar_head_triple_body.inc"
 }
 
+#define LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM 1
 __launch_bounds__(256) __global__ void AttentionScalarHeadTripleDenseDpp(
     const float* q, const __half* k_cache, const __half* v_cache, float* out,
     const std::uint32_t* start_pos) {
-#define LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM 1
 #include "attention_scalar_head_triple_body.inc"
-#undef LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM
 }
+
+__launch_bounds__(256) __global__ void AttentionScalarHeadQuadDenseDpp(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_FOUR 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_FOUR
+}
+#undef LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM
 #undef LIE_QWEN_ATTENTION_GROUP_FULL_TILES
 #undef LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE
 #undef LIE_QWEN_ATTENTION_GROUP_READLANE

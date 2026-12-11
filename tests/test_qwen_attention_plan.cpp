@@ -460,22 +460,36 @@ static int mtp_first_chunk_default() {
  const lie_qwen_attention_model_request qualified{
      chunk,0,24,2,256,4,capacity/128,chunk,capacity,false,false,true};
  CHECK(lie_qwen_attention_mtp_f32_prefill_default(&qualified));
+ lie_qwen_attention_plan wide{};
+ CHECK(lie_qwen_attention_f32_quad_dense_plan(&qualified, &wide));
+ CHECK(wide.heads_per_block == 4 && !wide.sparse &&
+       wide.launch.x == 6 && wide.launch.y == chunk &&
+       wide.launch.z == 1 && wide.launch.threads == 256);
  for (unsigned allocation : {capacity-1,capacity+1,8192u}) {
   auto request=qualified;
   request.context_capacity=allocation;
   CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+  CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
  }
  auto request=qualified;
  request.start_pos=chunk;
  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
  request=qualified;request.sparse=true;
  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
  request=qualified;request.rows=chunk-1;
  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
  request=qualified;request.last_only=true;
  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
  request=qualified;request.ordinary_prefill=false;
  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
+ request=qualified;request.kv_heads=4;
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
+ CHECK(wide.heads_per_block == 4 && wide.launch.x == 6);
  return 0;
 }
 static int grouped_softmax_default() {

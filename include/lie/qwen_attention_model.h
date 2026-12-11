@@ -21,6 +21,9 @@ bool lie_qwen_attention_head_pair_prefill_plan(const lie_qwen_attention_model_re
  * qualified chunks through 8192 physical tokens when enabled. */
 bool lie_qwen_attention_f32_prefill_plan(const lie_qwen_attention_model_request*,
                                         bool enable_three_heads, lie_qwen_attention_plan*);
+/* Dense four-head diagnostic for the short, initial 2,048-row F32 chunk. */
+bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_request*,
+                                           lie_qwen_attention_plan*);
 enum { LIE_QWEN_ATTENTION_COMPACT_BLOCKS = 512 };
 /* Size of the borrowed indexer score span for a qualified sparse chunk.
  * Zero keeps the paired bitmap path. Reuse starts after the last score

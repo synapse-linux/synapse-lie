@@ -233,6 +233,18 @@ bool lie_qwen_attention_f32_prefill_plan(const lie_qwen_attention_model_request 
         bool enable_three_heads, lie_qwen_attention_plan *out) {
     return f32_prefill_plan(r, enable_three_heads, F32_TRIPLE_FRONTIER, F32_BITMAP_FRONTIER, out);
 }
+bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_request *r,
+        lie_qwen_attention_plan *out) {
+    if (!r || !out || r->start_pos || r->context_capacity != 2u * F32_CHUNK_ROWS)
+        return false;
+    lie_qwen_attention_plan plan;
+    if (!lie_qwen_attention_f32_prefill_plan(r, true, &plan))
+        return false;
+    plan.heads_per_block = 4;
+    plan.launch.x = r->heads / plan.heads_per_block;
+    *out = plan;
+    return true;
+}
 bool lie_qwen_attention_head_pair_prefill_plan(const lie_qwen_attention_model_request *r,
         lie_qwen_attention_plan *out) {
     return lie_qwen_attention_f32_prefill_plan(r,false,out);
