@@ -473,6 +473,28 @@
       "quality_plan": "b69ced158c22632a427f127c654f7f0a83b64b877453f92a7af6d8c5b46f8e9f",
       "automatic_dispatch_commit": "3f483474d1311bba4bd35818550fd78f7bf19632",
       "automatic_dispatch_plan": "a7e67e684cfab9a485877427f3464f87fb26914574765f7ff69b4f787a33058a"
+    },
+    {
+      "case": "Spark Antirez Q4 AR · aligned grouped Q4_K gate/up default",
+      "tg_tokens": 32,
+      "control": [
+        444.3887025069679,
+        25.62652283846349
+      ],
+      "candidate": [
+        493.2477064350745,
+        25.649738452222344
+      ],
+      "control_build_id": "b0e99e683edf72c6a96f900fad2ea07e7f07f49f",
+      "candidate_commit": "b0e99e683edf72c6a96f900fad2ea07e7f07f49f",
+      "plan": "263fc56a420021aa486803bd3ca9888e005df101d97eeb94eb4c5109ad8bd3e0",
+      "order": "ABBA",
+      "aggregation": "median of four measured requests per setting after one warmup per process",
+      "output_ids_exact": true,
+      "logit_hashes_exact": true,
+      "independent_release_and_offline_replay_passed": true,
+      "candidate_artifact_sha256": "a12f124b61b35ac1685b318d2698bc829be385947dfeaaf707de2f906df9580a",
+      "registry_sha256": "569a0fb11bd8422d0d25875022a3ff0266c378889a2b93e26b8b306875dc697b"
     }
   ],
   "runtime_checks": {
