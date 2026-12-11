@@ -1947,6 +1947,31 @@ Plan `9b7500b0689bd0a23be0ae9c3135d59eed64ed7c3692b62cdd762774c29fd03a`.
 Release `ad768619d5cc44027528d516ee71415ba5cf7e9769e7d5d9a3512993b690ccc7`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-hc-20261211-r1/`.
 
+`bd7b87229` selects this HC path automatically only in the guarded C1
+second-chunk envelope. Both masked build identities pass. The original
+Q2 device probe sees 46 resume calls in both automatic runs and zero
+in the opt-out. All four stdout witnesses match, covering complete
+logits, 135 state sections and 32 output IDs across live and restored
+prefixes. Local replay verifies 41 sealed hashes and both release scans.
+Plan `732bd0bd865cf3504717b59532c53cea35c90c8c74db0d7c296db5c89213f997`.
+Release `2d890158d0175b95814990dc13f946d7139f83f70dff45c5692c8b5b1a1ed4e3`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-hc-default-oracle-20261211-r1/`.
+
+Separate same-source timing keeps the HC path in both arms and
+changes only the second-chunk Panel16 input and recurrence.
+The paired trial yields median 4K PP 1,317.26 → 1,329.68 tok/s,
+with +0.84% and +1.04% per pair. Prefill at 2K and TG at both
+frontiers pass the frozen guards. All 1,024 IDs and MTP counters
+match. The state probes reproduce the full 4K logits, 135 sections
+and 32 output IDs after restoring the first chunk. Both have 36
+Panel16 and 36 input launches at the first chunk and 46 HC resume
+calls. The continuation changes from zero to 36 Panel16 recurrent
+and 36 input launches. Local replay verifies 56 hashes and both
+empty release scans. The two measured gains use separate controls.
+Plan `3a4eda8f391cbf962d63ec5d731283b0ece6afd705376ce474f309031929c38b`.
+Release `151eebeffa48c93d440dc955dbbad91dd2c590d60b94c10d804698179daae868`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-prefill-gdn-20261211-r1/`.
+
 ### Spark common Q8 paths and routed Q4 attribution
 
 The two original Antirez GGUFs on the development Spark have the same
