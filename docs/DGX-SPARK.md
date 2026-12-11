@@ -836,6 +836,12 @@ while differing at index 99 from archived C1. SP18 stays open pending
 the numeric diagnosis and integrated acceptance.
 [Long-cohort evidence](PROGRESS.md#december-11--qualify-original-q2q4-long-context-cohort-execution).
 
+The first-decode replay on the same Q4 16K history reproduces the prior BF16
+logit hashes. The first changed residual is after recurrent layer 10 (zero-based),
+at 530 of 10,240 BF16 words. The width-one control remains exact. The layer-0
+GDN projection has one changed BF16 word, and its residual is still exact.
+[Matched stage witness](PROGRESS.md#december-11--resolve-the-first-q4-c4-residual-drift-to-layer-10).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).
