@@ -46,8 +46,16 @@ local review replay and independent release pass. Plan
 See `evidence/g01-halo-dense-full-tiles-model2k-20261211-r1/`.
 
 The automatic provider selects the measured loop only on the qualified
-first dense MTP block with 4,096 positions. The rest of the historical
-short prefill gap remains open.
+first dense MTP block with 4,096 positions. The rebuilt `57132a7b4` bench
+confirms 12 complete-tile launches in each Q2 and Q4 short MTP trace,
+and zero in the short AR and full-allocation MTP controls. Both short
+MTP runs match the reference first ID. R1 retains the two completed Q2
+cells and stops before long-context inference because the test requests
+native RoPE above its supported capacity. R2 uses the existing YaRN2
+profile in the four remaining cells. All 45 hashes, offline review and
+the independent release pass. Plan
+`ee09eb392c2b9fa1528f0ecf5aa94659cc377521a38a0e1df063dbc132b1a822`.
+The rest of the historical short prefill gap remains open.
 
 ## December 11 — Confirm the Halo Q4 C8 release comparison
 
