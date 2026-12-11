@@ -2692,8 +2692,8 @@ process and GPU scans pass. All frozen thresholds pass.
 and tested candidate build settings differ only in that option. The
 generic CMake default remains OFF. Runtime selection requires the
 qualified GB10, Q2, C1, KV8, depth and tile conditions with sufficient
-workspace. The residual 128K gap and broader quality and serving
-qualification remain open.
+workspace. The 128K attribution and recovery use the separate comparison
+below. Broader quality and serving qualification remain open.
 Evidence is in `worktrees/g01-spark-serving/evidence/g01-spark-preset-qsa-walk256k-20261211-r1/`.
 
 ### Spark matched 128K device attribution
@@ -2713,11 +2713,6 @@ Both original-model traces exit 0. Independent release, all 19 stage
 hashes, the four raw profiles and local SQLite replay pass. Plan
 `d08f0aa172c3f9ab1b7b2b999466cd88a7edc9d357062792682c35ccc795af80`.
 See `worktrees/g01-spark-serving/evidence/g01-spark-128k-native-preset-trace-20261211-r1/offline-review.json`.
-Next, compare the pinned native leaves separately on fixed operands
-before a matched 128K run. Keep the existing 2K and deep-prefill
-controls. Task-quality acceptance for the deep default still needs
-original-model tasks that exercise its eligible band.
-
 The scorer and selector are restored from the native source in local
 commit `1c6e4702c`, under independent build switches. Four host contracts
 pass three times in normal and sanitizer modes. LeakSanitizer cannot
@@ -2738,18 +2733,40 @@ and retains the same benchmark and binary identities. Its twelve
 model commands include four fixed2048 sentinel runs and two
 reverse-order four-arm corpus walks to 128K.
 
+The corrected comparison passes. The matched 64K-to-128K append gives
+median PP 1,813.72 (control), 1,908.84 (scorer), 1,836.74 (selector) and
+1,933.28 tok/s (both). Each change wins in both orders. The combined
+paired PP gains are +6.42% and +6.77%. Combined TG is 26.840 versus
+26.882 tok/s. All 2,048 long output IDs, 16 prefill-logit hashes and
+128 short output IDs match the archived witnesses. The short PP pairs
+are +0.79% and −0.28%. All 55 stage hashes and the independent release
+pass. The combined device trace verifies 1,524 QT16 calls, 1,548 QT32
+calls and 3,072 register emit64 calls. CUDA kernel sums for the scorer and
+selector are 4.151 s and 1.025 s. All 256 archived IDs, two prefill-logit
+hashes, 11 stage hashes, the raw SQLite replay and independent release pass.
+Trace plan `4ed84551813f3b3cb7ebcc167d950ea9251b5015803b3e24aed5364c64a45e3f`.
+`604e2a104` selects exactly the measured combination in the local Spark
+release preset. The 128K walk and trace compare the sampled outputs and logits.
+
 See `worktrees/g01-spark-serving/evidence/g01-spark-native-qsa128k-build-20261211-r1/`,
 `g01-spark-native-qsa128k-oracle-20261211-r1/` and
 `g01-spark-native-qsa128k-model-20261211-r2/` in that evidence directory.
+Replay `python3 evidence/g01-spark-native-qsa128k-candidate-trace-20261211-r1/offline-review.py`
+from the Spark worktree.
 
-Three long task prompts are staged for separate deep-QSA OFF/ON quality
+Three long task prompts exercise separate deep-QSA OFF/ON quality
 qualification using the already built release-preset servers. They check
 late correction, ordered ledger recall and typed tool arguments. The
 checker requires matched physical input IDs, zero cache reuse,
 more than 64 prefill chunks and independent expected answers for each
 arm. Local rehearsal checks refusal of answer regressions, different
-physical inputs and two failing arms. This preparation runs no model.
-See `worktrees/g01-spark-serving/evidence/g01-spark-deep-qsa-task-quality-20261211-r1/`.
+physical inputs and two failing arms. The first runner exits before inference
+when the server cannot load `libllhttp.so` outside its build container.
+Independent release passes. R2 pins the already archived dependency from
+the prior membership run, keeps the servers and fixtures identical, and
+reaches control readiness on the development Spark. The task comparison
+is still pending.
+See `worktrees/g01-spark-serving/evidence/g01-spark-deep-qsa-task-quality-20261211-r2/`.
 
 ### Spark original Q4 C1 device guard
 

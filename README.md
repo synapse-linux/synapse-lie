@@ -93,9 +93,8 @@ generated IDs match.
 
 The same-source deep QSA comparison measures 1,409.14 → 1,757.29 tok/s
 PP at 262,015 positions with refinement OFF and ON. Both ABBA pairs
-preserve output IDs and prefill logits. At 128K the prefill gap to the
-archived native walk remains. The refinement is an opt-in development
-candidate pending a dispatch capture on the original model.
+preserve output IDs and prefill logits. The original-model dispatch capture
+and release-preset confirmation use separate scopes documented below.
 [Measured Spark refinement](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-deep-qsa-refinement-through-256k).
 
 The PLE correction restores all 32 historical native output IDs for this
@@ -111,6 +110,8 @@ one sample per frontier. Broader Spark acceptance and Point remain open.
 The later Spark release-preset comparison at 262,015 physical tokens
 measures 1,393.65 → 1,738.34 tok/s prefill with exact output IDs and prefill
 logits on the tested original Q2 C1 AR walks.
+The separate 64K-to-128K append comparison measures
+1,813.72 → 1,933.28 tok/s prefill with the restored scorer and selector.
 [Deep QSA preset data](docs/development/validation/g01-spark-deep-qsa-refine-walk256k-2026-12-11.json).
 [Combined Spark evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
 [Spark cohort and long-walk data](docs/development/validation/g01-spark-qualification-2026-12-10.json).

@@ -255,6 +255,18 @@ def main():
             or not preset["exact_output_and_prefill_logits"]
             or any(preset_rates not in version for version in (readme, bench_html))):
         raise SystemExit("Spark release preset summary differs from source")
+    mid = refine["mid_context_confirmation"]
+    mid_rows = mid["comparisons"]["combined"]
+    mid_rates = f'{mid_rows["control_pp_median"]:,.2f} → {mid_rows["pp_median"]:,.2f}'
+    trace = mid["candidate_trace"]
+    if (mid["frontier"] != 131072 or mid["new_tokens"] != 65536
+            or mid["exact_output_ids"] != 2048 or mid["exact_prefill_logit_hashes"] != 16
+            or not mid_rows["performance_gate"]
+            or (trace["native_score_qt16_calls"], trace["native_score_qt32_calls"],
+                trace["native_register_selector_calls"]) != (1524, 1548, 3072)
+            or trace["exact_output_ids"] != 256 or trace["exact_prefill_logit_hashes"] != 2
+            or any(mid_rates not in version for version in (readme, bench_html))):
+        raise SystemExit("Spark 128K candidate summary differs from source")
     cohorts = spark["cohort"]["widths"]
     exact = sum(row["exact_streams"] for row in cohorts.values())
     c1 = cohorts["c1"]
