@@ -1624,6 +1624,42 @@ acceptance, cancellation and ownership. Evaluate them after the
 same-history stage data identifies the wait or repeated work.
 [DeepInfer deployment Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md#speculative-decoding).
 
+#### Halo Q2 routed expert reuse at verification widths two and three
+
+The host-only witness on `73770f3cc` uses the retained 8,192 physical
+IDs, chunk2048, TG96, capacity 16,384 and cache off. It reads the
+ten expert IDs from each existing singleton MoE row. The rebuild
+retains the original HIP device image. Observed verification uses
+eager execution so the extra readback can complete, and both arms
+preserve the archived 96 output IDs.
+
+| Verification width | Observed cycles | Unique experts per layer at 33 shared bases | Repeated selections |
+| --- | ---: | ---: | ---: |
+| 2 | 55 | 15.952 of 20 | 20.24% |
+| 3 | 44 | 21.104 of 30 | 29.65% |
+
+The first two rows have identical ordered top-ten routes in all 3,168
+layer comparisons. The subset of 14 bases that were fully accepted
+in both retained timing arms averages 16.443 and 22.076 distinct
+experts. The third row therefore adds 5.15 unique experts at the
+matched bases, against ten new selections. These are logical counts.
+Measure dispatch, output, live traffic and change in full-cycle
+time before folding more work into the verifier. The existing HIP
+IQ2 vector kernels already support two and three grouped gate/up
+rows. Keep the singleton router, down and epilogue as the numerical
+controls for an isolated gate/up experiment.
+
+The first relink missed per-source defines and failed its HIP
+device-image gate. The corrected binary reached the initial route
+sample and then hit the graph-capture restriction. The keeper
+released that failure and all 14 artifact hashes verify. The
+eager-only retry passes all commands, 25 artifact hashes, local
+review and the two external retirement scans.
+Plan `befa2cc7a41d4c7734e4b0fd13e4aee982a36284b1587b5bfdb9fbb2a2e8d4a7`.
+Release `c742cb81463f34dfbcccc626611281bc7150a4dbe0c33b0876d7ac933d78a786`.
+Replay `python3 evidence/g01-halo-q2-mtp-expert-union-model8k-20261211-r2/compare-histories.py`
+from `worktrees/g01-halo-serving`.
+
 #### Halo original Q2 prefill differs with MTP at 2K
 
 The earlier PP2048/TG128 comparison records 1,662.69 AR and 1,616.40
@@ -4264,8 +4300,48 @@ and two empty retirement scans. It has no throughput scope.
 Plan `50040e13122b42c3351a748c310efddde94275320a8ae95d3e500e8a26fd8da7`.
 Released registry `ac4a4f1b8ca9954c147859151b5f93af719057674830bd77849052d7e90c4d4a`.
 Replay `python3 evidence/g01-spark-sp18-q4-early-replay-20261211-r1/replay.py`
-from `worktrees/g01-spark-serving`. Use the same captured histories for
-a stage witness at the first decode, starting with GDN and QSA.
+from `worktrees/g01-spark-serving`.
+
+#### Q4 first changed residual after recurrent layer 10
+
+The next original-model witness reproduces the first two emitted IDs,
+effective widths 1/2/3/4 and all first-decode BF16 logit hashes at the
+same position. The width-one C4 row matches C1 at every measured cut.
+The other three rows agree with one another. Layer indices are zero-based.
+
+| Cut in execution order | Changed BF16 words per joined row | Relative L2 |
+| --- | ---: | ---: |
+| Embedding, layer 0 GDN input, packed projection and recurrent output | 0 at each cut | 0 |
+| Layer 0 GDN dense output projection | 1 / 2,560 | 3.36e-9 |
+| Layer 0–9 residuals and PLE output | 0 at each cut | 0 |
+| Layer 10 residual | 530 / 10,240 | 3.64e-4 |
+| Final logits | 245,024 / 248,320 | 0.15472 |
+
+Layer 0's one changed word has an absolute difference of 1.49e-8.
+Equal residual bytes through layer 9 leave the incoming HC partials
+and recurrent history open. At layer 10, compare those boundaries
+and the GDN, FFN, expert routing and HC write-back outputs before
+attributing the drift to one operation. This is a fixed-history
+correctness witness. The first-decode copies force eager execution
+at that position and yield no throughput comparison.
+
+The first masked build was superseded before inference because its
+two cohort probes selected serial scratch. The second reads the active
+producer buffers. The runtime commands and frozen review exit 0. The
+independent verifier and local replay match all 34 artifact hashes and
+both empty GPU/owned process scans.
+Plan `5fd03081bf7f3c3938c9a1af649f7829fe6484ab9bb2f2102689a09bc9f4c877`.
+Released registry `6db420e6c898bab7b32966d1221c9e94f3b4e9b50e8e5cc7a4ffbde3125e86b4`.
+Replay `python3 evidence/g01-spark-sp18-q4-stage-replay-20261211-r2/replay-stages.py`
+from `worktrees/g01-spark-serving`. SP18 stays open.
+
+Run `python3 evidence/g01-spark-sp18-q4-stage-replay-20261211-r2/prepare-layer10.py`
+in the same worktree to regenerate the follow-up probes. The private overlay
+preserves the controls and captures HC partials, GDN boundaries, FFN input,
+ordered routing and FP32 expert results at layer 10. C17 syntax checks and the
+normal/ASan/UBSan/LeakSanitizer host copy fixture pass. The first sandboxed
+sanitizer run records the ptrace limitation. The CUDA build and matched device
+comparison are pending.
 
 ### Spark original Q4 C1 device guard
 
