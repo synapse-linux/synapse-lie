@@ -1212,6 +1212,30 @@ external scans show empty owned groups and KFD.
 Release `8e7b6392396cb6c84749a3d253c1500444c9daaa5606008bd6ef27255e48bc25`.
 Replay `python3 review.py remote "$(cat plan.sha256)"` from the R3 scope.
 
+The independent timing decomposition replays the sealed review and subtracts
+only the observed time blocked before PLE readiness. It preserves all 16
+original timings. Every sample uses 28,852–32,055 buffered reads of 320
+bytes. Subtracting the dependency wait leaves the following range across
+the four processes at each frontier.
+
+| Physical frontier | Span of measured prefill, ms | Span after subtracting blocked wait, ms | Median remainder, ms |
+| ---: | ---: | ---: | ---: |
+| 2,048 | 977.04 | 12.91 | 1,281.85 |
+| 4,096 | 943.16 | 13.90 | 1,543.58 |
+| 6,144 | 366.86 | 12.81 | 1,564.80 |
+| 8,192 | 570.03 | 18.16 | 1,554.39 |
+
+The remainder still includes host and copy work. It does not measure a
+no-wait run or give GPU-only throughput. The archive already contains a
+possible targeted reader intervention. [R293](../../benchmarks/models/qwen3.8-flash-next/strix-halo/2026-10-20-fixed-path-candidates/ROW-ASYNC-MODEL256K.md)
+measured +7.14% aggregate PP with bounded async row reads on an older Q2
+C1 build, with some early AR losses. Use the same original Q4 GGUF and
+current HIP image in a paired reader test before deciding whether that
+mechanism applies here. Independent of the reader choice, the remainder
+rises after the first chunk. Keep that depth effect in the device analysis.
+Run `python3 evidence/g01-halo-q4-ple-wait-analysis-20261211-r1/replay.py`
+in `worktrees/g01-halo-serving` to reproduce the decomposition.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
