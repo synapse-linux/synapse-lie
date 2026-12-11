@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Fixed synthetic BF16 operands for the actual guarded QSA launchers. */
 #include "cuda_qsa_refine_arena.h"
+#include "cuda_qsa_prefill_variants.h"
 #include <cuda_profiler_api.h>
 #include <cuda_runtime_api.h>
 #include <stdint.h>
@@ -61,7 +62,7 @@ static void fill_bf16(lie_cuda_span span, uint32_t seed) {
     free(values);
 }
 
-static fixture make_fixture(cudaStream_t stream, uint32_t context, uint32_t capacity) {
+static fixture make_fixture(cudaStream_t stream, uint32_t context, uint32_t capacity, int refine) {
     fixture f = {
         .score = {.abi_version = LIE_CUDA_QSA_SCORE_ABI,
                   .struct_bytes = sizeof(lie_cuda_qsa_score_args), .rows = ROWS,
@@ -75,10 +76,11 @@ static fixture make_fixture(cudaStream_t stream, uint32_t context, uint32_t capa
     lie_error error = {0};
     lie_cuda_qsa_score_sizes score;
     lie_cuda_qsa_select_sizes select;
-    uint64_t arena = 0;
     check_status(lie_cuda_qsa_score_layout(&f.score, &score, &error), &error);
     check_status(lie_cuda_qsa_select_layout(&f.select, &select, &error), &error);
-    check_status(lie_cuda_qsa_refine_arena_layout(&f.score, &f.select, &arena, &error), &error);
+    uint64_t arena = score.scores;
+    if(refine)
+        check_status(lie_cuda_qsa_refine_arena_layout(&f.score, &f.select, &arena, &error), &error);
     f.score.keys = allocate(score.keys);
     f.score.scale = allocate(score.scale);
     f.score.inv_freq = allocate(score.inv_freq);
@@ -96,7 +98,8 @@ static fixture make_fixture(cudaStream_t stream, uint32_t context, uint32_t capa
     fill_bf16(f.score.pooled, 417u * 0x9e3779b9u);
     fill_bf16(f.score.queries, 417u * 0x85ebca6bu);
     CUDA(cudaMemset(f.score.pool_status.data, 0, (size_t)score.pool_status));
-    check_status(lie_cuda_qsa_refine_arena_bind(&f.score, &f.select, f.guard, &f.refine, &error), &error);
+    if(refine)
+        check_status(lie_cuda_qsa_refine_arena_bind(&f.score, &f.select, f.guard, &f.refine, &error), &error);
     return f;
 }
 
@@ -163,7 +166,7 @@ static void check_output(const output *result, uint32_t position, uint32_t score
 }
 
 static void verify(cudaStream_t stream, uint32_t context, uint32_t capacity) {
-    fixture f = make_fixture(stream, context, capacity);
+    fixture f = make_fixture(stream, context, capacity, 1);
     output *expected = malloc(sizeof(*expected)), *actual = malloc(sizeof(*actual));
     REQUIRE(expected && actual);
     cudaGraph_t graph;
@@ -213,7 +216,7 @@ static void verify(cudaStream_t stream, uint32_t context, uint32_t capacity) {
 }
 
 static void profile(cudaStream_t stream, uint32_t context, int refine) {
-    fixture f = make_fixture(stream, context, CAPACITY);
+    fixture f = make_fixture(stream, context, CAPACITY, 1);
     output *actual = malloc(sizeof(*actual));
     REQUIRE(actual);
     const uint32_t position = context - ROWS;
@@ -234,8 +237,88 @@ static void profile(cudaStream_t stream, uint32_t context, int refine) {
     drop_fixture(&f);
 }
 
+#if LIE_SPARK_QSA_NATIVE_SCORE || LIE_SPARK_QSA_NATIVE_SELECT
+static void launch_native(const fixture *f, uint32_t variant) {
+    lie_error error = {0};
+#if LIE_SPARK_QSA_NATIVE_SCORE
+    if(variant==LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE) {
+        check_status(lie_cuda_qsa_fullwarp_rows_enqueue(&f->score, f->score.capacity, f->guard, &error), &error);
+        check_status(lie_cuda_qsa_select_guarded_enqueue(&f->select, f->score.pool_status,
+            f->score.row_status, &error), &error);
+        return;
+    }
+#endif
+#if LIE_SPARK_QSA_NATIVE_SELECT
+    if(variant==LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT) {
+        check_status(lie_cuda_qsa_rows_storage_guarded_enqueue(&f->score, f->score.capacity,
+            f->guard, &error), &error);
+        check_status(lie_cuda_qsa_register_select_enqueue(&f->select, f->score.pool_status,
+            f->score.row_status, &error), &error);
+        return;
+    }
+#endif
+    REQUIRE(variant==0u);
+    launch(f, 0);
+}
+
+static void verify_native(cudaStream_t stream, uint32_t context, uint32_t mask) {
+    const uint32_t capacity = context == 131072u ? 131105u : CAPACITY;
+    fixture f = make_fixture(stream, context, capacity, 0);
+    const size_t score_bytes = (size_t)f.score.scores.bytes;
+    output *expected = malloc(sizeof(*expected)), *actual = malloc(sizeof(*actual));
+    void *expected_scores = malloc(score_bytes), *actual_scores = malloc(score_bytes);
+    REQUIRE(expected && actual && expected_scores && actual_scores);
+    const uint32_t position = context - ROWS;
+    for (uint32_t variant = LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE;
+         variant <= LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT; variant *= 2u) {
+        if (!(mask & variant)) continue;
+        reset_output(&f, position, 0);
+        cudaGraph_t graph;
+        cudaGraphExec_t executable;
+        CUDA(cudaStreamBeginCapture(stream, cudaStreamCaptureModeThreadLocal));
+        launch_native(&f, variant);
+        CUDA(cudaStreamEndCapture(stream, &graph));
+        CUDA(cudaGraphInstantiate(&executable, graph, 0));
+        const uint32_t positions[] = {position, position, UINT32_MAX, position};
+        const uint32_t guards[] = {0u, 1u, 0u, 0u};
+        const uint32_t row_faults[] = {0u, LIE_QSA_POOL_UPSTREAM, LIE_QSA_POOL_POSITION, 0u};
+        const uint32_t faults[] = {0u, LIE_QSA_UPSTREAM_FAULT,
+            LIE_QSA_UPSTREAM_FAULT | LIE_QSA_POSITION_FAULT, 0u};
+        for (size_t i = 0; i < sizeof(guards) / sizeof(*guards); ++i) {
+            if (i == 3) CUDA(cudaMemset(f.score.pooled.data, 0, (size_t)f.score.pooled.bytes));
+            reset_output(&f, positions[i], guards[i]);
+            launch_native(&f, 0u);
+            read_output(&f, expected);
+            CUDA(cudaMemcpy(expected_scores, f.score.scores.data, score_bytes, cudaMemcpyDeviceToHost));
+            reset_output(&f, positions[i], guards[i]);
+            CUDA(cudaGraphLaunch(executable, stream));
+            read_output(&f, actual);
+            CUDA(cudaMemcpy(actual_scores, f.score.scores.data, score_bytes, cudaMemcpyDeviceToHost));
+            check_output(actual, positions[i], row_faults[i], faults[i]);
+            REQUIRE(memcmp(expected, actual, sizeof(*expected)) == 0);
+            REQUIRE(memcmp(expected_scores, actual_scores, score_bytes) == 0);
+            if (i == 3) fill_bf16(f.score.pooled, 417u * 0x9e3779b9u);
+        }
+        CUDA(cudaGraphExecDestroy(executable));
+        CUDA(cudaGraphDestroy(graph));
+        printf("{\"event\":\"exact_native_qsa\",\"context\":%u,\"capacity\":%u,"
+               "\"variant\":%u,\"replays\":4,\"score_bytes\":%zu}\n",
+               context, capacity, variant, score_bytes);
+    }
+    free(expected_scores);
+    free(actual_scores);
+    free(expected);
+    free(actual);
+    drop_fixture(&f);
+}
+#endif
+
 int main(int argc, char **argv) {
-    if (argc != 1 && (argc != 3 ||
+    int native = 0;
+#if LIE_SPARK_QSA_NATIVE_SCORE || LIE_SPARK_QSA_NATIVE_SELECT
+    native = argc == 2 && !strcmp(argv[1], "--native-prefill");
+#endif
+    if (!native && argc != 1 && (argc != 3 ||
         (strcmp(argv[1], "control") && strcmp(argv[1], "refine")) ||
         (strcmp(argv[2], "131328") && strcmp(argv[2], "261888")))) {
         fputs("Usage: test-spark-qsa-deep-refine [control|refine 131328|261888]\n", stderr);
@@ -249,6 +332,19 @@ int main(int argc, char **argv) {
     if (!available) return 77;
     cudaStream_t stream;
     CUDA(cudaStreamCreateWithFlags(&stream, cudaStreamNonBlocking));
+#if LIE_SPARK_QSA_NATIVE_SCORE || LIE_SPARK_QSA_NATIVE_SELECT
+    if(native) {
+        const uint32_t mask = lie_cuda_qsa_native_prefill_variants(12u, 1u, 48u, 1u, 8u, 256u, CAPACITY);
+        REQUIRE(mask != 0u);
+        verify_native(stream, 65536u, mask);
+        verify_native(stream, 65792u, mask);
+        verify_native(stream, 98304u, mask);
+        verify_native(stream, 131072u, mask);
+        verify_native(stream, 131328u, mask);
+        CUDA(cudaStreamDestroy(stream));
+        return 0;
+    }
+#endif
     if (argc == 1) {
         verify(stream, 131328u, CAPACITY);
         verify(stream, 131328u, 131329u);

@@ -16,6 +16,10 @@
 #include "attn_multi_tables.cuh"
 #include "rope_math.cuh"
 #include "triton_f32.cuh"
+#if LIE_SPARK_QSA_NATIVE_SCORE
+#include "qsa_score_query_fullwarp_api.cuh"
+#include "../../src/cuda_qsa_prefill_variants.h"
+#endif
 #include <cuda_bf16.h>
 #include <cuda_runtime.h>
 #include <cstdio>
@@ -251,13 +255,25 @@ __global__ void scores(lie_cuda_qsa_score_args a,unsigned stride,const unsigned 
 }
 }
 enum { COMBINED=0, POOL_ONLY=1, ROWS_ONLY=2 };
-static lie_status enqueue(const lie_cuda_qsa_score_args *a,unsigned cache_capacity,const unsigned *upstream,unsigned stage,lie_error *e) {
+static lie_status enqueue(const lie_cuda_qsa_score_args *a,unsigned cache_capacity,
+    const unsigned *upstream,unsigned stage,lie_error *e,[[maybe_unused]] unsigned query_width=0u) {
     lie_cuda_qsa_score_sizes s;lie_status st=stage==POOL_ONLY?lie_cuda_qsa_pool_storage_validate(a,cache_capacity,&s,e):lie_cuda_qsa_score_storage_validate(a,cache_capacity,&s,e);if (st!=LIE_OK) return st;
     cudaStream_t stream=(cudaStream_t)a->stream;cudaError_t r=cudaSuccess;
     if(stage!=ROWS_ONLY)r=cudaMemsetAsync(a->pool_status.data,0,s.pool_status,stream);
     if (r==cudaSuccess && stage!=POOL_ONLY) r=cudaMemsetAsync(a->row_status.data,0,s.row_status,stream);
     if (r==cudaSuccess && stage!=ROWS_ONLY)r=dispatch_pool(*a,upstream);
-    if (r==cudaSuccess && stage!=POOL_ONLY) { scores<<<dim3(a->rows,(s.launch_blocks+63)/64),128,0,stream>>>(*a,s.blocks,stage==ROWS_ONLY?upstream:nullptr);r=cudaGetLastError(); }
+    if(r==cudaSuccess&&stage!=POOL_ONLY) {
+        const unsigned columns=(s.launch_blocks+63u)/64u;
+        const unsigned *guard=stage==ROWS_ONLY?upstream:nullptr;
+#if LIE_SPARK_QSA_NATIVE_SCORE
+        if(query_width)r=lie_cuda_qsa_query_fullwarp_force_score(a,s.blocks,columns,guard,query_width);
+        else
+#endif
+        {
+            scores<<<dim3(a->rows,columns),128,0,stream>>>(*a,s.blocks,guard);
+            r=cudaGetLastError();
+        }
+    }
     if (r==cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA QSA scoring failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
 }
@@ -298,6 +314,15 @@ extern "C" lie_status lie_cuda_qsa_rows_storage_guarded_enqueue(const lie_cuda_q
     lie_status st=lie_cuda_qsa_score_storage_guard_validate(a,cache_capacity,upstream,e);if(st!=LIE_OK)return st;
     return enqueue(a,cache_capacity,(const unsigned*)upstream.data,ROWS_ONLY,e);
 }
+#if LIE_SPARK_QSA_NATIVE_SCORE
+extern "C" lie_status lie_cuda_qsa_fullwarp_rows_enqueue(const lie_cuda_qsa_score_args *a,
+    uint32_t cache_capacity,lie_cuda_span upstream,lie_error *e) {
+    lie_status st=lie_cuda_qsa_score_storage_guard_validate(a,cache_capacity,upstream,e);
+    if(st!=LIE_OK)return st;
+    const unsigned width=lie_cuda_qsa_fullwarp_width(a->rows,a->context,a->budget);
+    return enqueue(a,cache_capacity,(const unsigned*)upstream.data,ROWS_ONLY,e,width);
+}
+#endif
 // Private composition entry: admitted sealed tables and all loans stay alive.
 extern "C" lie_status lie_cuda_qsa_pool_multi_enqueue(const lie_cuda_attn_multi_args *a,lie_error *e) {
     cudaStream_t stream=(cudaStream_t)a->prep.stream;

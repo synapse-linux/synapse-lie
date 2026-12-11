@@ -27,6 +27,24 @@ the sealed device report. Plan
 `d08f0aa172c3f9ab1b7b2b999466cd88a7edc9d357062792682c35ccc795af80`.
 See `evidence/g01-spark-128k-native-preset-trace-20261211-r1/offline-review.json`.
 
+The candidate restores the full-warp scorer and the register emit64
+selector byte-for-byte from `7382bac21`. The current C17 attention owner
+calls the leaves on its existing tiled loans and sticky status stream.
+The scorer's private entry in `kernels/cuda/qsa_score.cu` evaluates the
+native width rule; the selector entry in `kernels/cuda/qsa_select.cu`
+uses the native bounded emit routine. The original weights, score
+layout and inner reduction order are preserved. Admission is limited
+to original Q2 C1 KV8 with full 256-row aligned tiles on GB10. The two
+switches default OFF until each leaf passes CUDA and model comparison.
+The deep refinement preset retains its existing bound and storage.
+
+The four host contracts pass three runs each in normal and sanitizer
+builds, including model geometry, format, range boundaries, ordinary
+arena size and invalid descriptor bits. The first sandboxed sanitizer
+invocation exits 8 because LeakSanitizer cannot run under the tracer.
+The untraced repeat passes with leak detection enabled. Evidence
+`evidence/g01-spark-native-qsa128k-host-20261211-r1/`.
+
 ## December 11 — Enable deep QSA in the Spark release preset
 
 The original Q2 preset comparison builds control and candidate from

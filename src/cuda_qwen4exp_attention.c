@@ -4,6 +4,7 @@
 #include "cuda_qwen4exp_attention_internal.h"
 #include "cuda_attn_internal.h"
 #include "cuda_attn_multi_internal.h"
+#include "cuda_qsa_prefill_variants.h"
 #include "lie/gguf.h"
 #if LIE_SPARK_QSA_REFINE_PREFILL
 #include "cuda_qsa_refine_arena.h"
@@ -50,7 +51,8 @@ static void tile_qsa_args(const lie_cuda_qwen4exp_attention_args *a,
 static int refine_tiles(const lie_cuda_qwen4exp_attention_args *a) {
     /* The last full tile determines whether this window needs the tail
      * reservation. A short final tile keeps generic selection. */
-    return a->refine_prefill&&a->tile_rows==256u&&lie_cuda_qsa_refine_prefill_regime(a->mode,
+    return (a->qsa_prefill_variants&LIE_CUDA_QWEN4EXP_QSA_REFINE)&&
+        a->tile_rows==256u&&lie_cuda_qsa_refine_prefill_regime(a->mode,
         a->tile_rows,a->index.context-a->rows%256u,a->index.capacity);
 }
 #endif
@@ -293,12 +295,20 @@ lie_status lie_cuda_qwen4exp_attention_plan(
        !q8(&a->v,HIDDEN,KV_WIDTH)||!q8(&a->index_q,HIDDEN,IQ_WIDTH)||
        !q8(&a->index_k,HIDDEN,IK_WIDTH)||!q8(&a->output,ATTN_WIDTH,HIDDEN))
         return invalid(e,"Invalid Qwen4Exp Q8_0 attention weights or geometry");
-    if(a->refine_prefill>1u||(a->refine_prefill&&
-       (a->mode!=LIE_CUDA_QMM_PREFILL||a->prep.bits!=8u)))
-        return invalid(e,"Invalid Qwen4Exp QSA refinement selection");
-#if !LIE_SPARK_QSA_REFINE_PREFILL
-    if(a->refine_prefill)return invalid(e,"Qwen4Exp QSA refinement is not linked");
+    const uint32_t linked_qsa_variants=0u
+#if LIE_SPARK_QSA_REFINE_PREFILL
+        |LIE_CUDA_QWEN4EXP_QSA_REFINE
 #endif
+#if LIE_SPARK_QSA_NATIVE_SCORE
+        |LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE
+#endif
+#if LIE_SPARK_QSA_NATIVE_SELECT
+        |LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT
+#endif
+        ;
+    if((a->qsa_prefill_variants&~linked_qsa_variants)||
+       (a->qsa_prefill_variants&&(a->mode!=LIE_CUDA_QMM_PREFILL||a->prep.bits!=8u)))
+        return invalid(e,"Invalid Qwen4Exp QSA prefill variant");
     if(a->projection_fused) {
         lie_cuda_qwen4exp_tensor_view joint;
         lie_status s=joint_projection(a,&joint,e);if(s!=LIE_OK)return s;
@@ -511,15 +521,27 @@ lie_status lie_cuda_qwen4exp_attention_enqueue(
             lie_cuda_qsa_select_args sel;
             tile_qsa_args(a,at,n,&q,&sel);
 #if LIE_SPARK_QSA_REFINE_PREFILL
-            if(a->refine_prefill&&lie_cuda_qsa_refine_prefill_regime(a->mode,n,q.context,q.capacity)) {
+            if((a->qsa_prefill_variants&LIE_CUDA_QWEN4EXP_QSA_REFINE)&&
+               lie_cuda_qsa_refine_prefill_regime(a->mode,n,q.context,q.capacity)) {
                 lie_cuda_qsa_refine_args joint;
                 s=lie_cuda_qsa_refine_arena_bind(&q,&sel,sticky,&joint,e);
                 if(s==LIE_OK)s=lie_cuda_qsa_refine_enqueue(&joint,e);
             } else
 #endif
             {
+#if LIE_SPARK_QSA_NATIVE_SCORE
+                if(a->qsa_prefill_variants&LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE)
+                    s=lie_cuda_qsa_fullwarp_rows_enqueue(&q,a->prep.capacity,sticky,e);
+                else
+#endif
                 s=lie_cuda_qsa_rows_storage_guarded_enqueue(&q,a->prep.capacity,sticky,e);
-                if(s==LIE_OK)s=lie_cuda_qsa_select_guarded_enqueue(&sel,q.pool_status,q.row_status,e);
+                if(s!=LIE_OK)return s;
+#if LIE_SPARK_QSA_NATIVE_SELECT
+                if(a->qsa_prefill_variants&LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT)
+                    s=lie_cuda_qsa_register_select_enqueue(&sel,q.pool_status,q.row_status,e);
+                else
+#endif
+                s=lie_cuda_qsa_select_guarded_enqueue(&sel,q.pool_status,q.row_status,e);
             }
             if(s!=LIE_OK)return s;
             lie_cuda_attention_args attn=a->attention;attn.rows=n;

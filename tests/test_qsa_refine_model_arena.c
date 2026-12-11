@@ -2,6 +2,7 @@
 /* Actual C17 model planner/admission over opaque addresses; no GPU/forward. */
 #include "lie/cuda_qwen4exp_attention.h"
 #include "cuda_qsa_refine_arena.h"
+#include "cuda_qsa_prefill_variants.h"
 #include "lie/cuda_q8_0_mm.h"
 #include "lie/gguf.h"
 #include "attn_block_fixture.h"
@@ -97,6 +98,40 @@ int main(void) {
     decode.refine_prefill=1u;
     lie_cuda_qwen4exp_attention_sizes rejected;
     assert(lie_cuda_qwen4exp_attention_plan(&decode,&rejected,NULL)!=LIE_OK);
+    ++defects;
+    const unsigned native=LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE|
+        LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT;
+    assert(lie_cuda_qsa_native_prefill_variants(12,1,48,1,8,256,131072)==native);
+    assert(lie_cuda_qsa_native_prefill_variants(12,1,48,1,8,256,65536)==
+        LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE);
+    assert(!lie_cuda_qsa_native_prefill_variants(12,0,48,1,8,256,131072));
+    assert(!lie_cuda_qsa_native_prefill_variants(12,1,47,1,8,256,131072));
+    assert(!lie_cuda_qsa_native_prefill_variants(12,1,48,2,8,256,131072));
+    assert(!lie_cuda_qsa_native_prefill_variants(12,1,48,1,16,256,131072));
+    assert(!lie_cuda_qsa_native_prefill_variants(12,1,48,1,8,128,131072));
+    assert(!lie_cuda_qsa_native_prefill_variants(12,1,48,1,8,256,262145));
+    assert(!lie_cuda_qsa_fullwarp_width(256,32512,2048));
+    assert(lie_cuda_qsa_fullwarp_width(256,32768,2048)==16);
+    assert(lie_cuda_qsa_fullwarp_width(256,98048,2048)==16);
+    assert(lie_cuda_qsa_fullwarp_width(256,98304,2048)==32);
+    assert(lie_cuda_qsa_fullwarp_width(256,131072,2048)==32);
+    assert(!lie_cuda_qsa_fullwarp_width(256,131328,2048));
+    assert(!lie_cuda_qsa_fullwarp_width(255,131072,2048));
+    assert(!lie_cuda_qsa_register_select(256,65536,4,2048));
+    assert(lie_cuda_qsa_register_select(256,65792,4,2048));
+    assert(lie_cuda_qsa_register_select(256,131072,4,2048));
+    assert(!lie_cuda_qsa_register_select(256,131071,4,2048));
+    assert(!lie_cuda_qsa_register_select(256,131328,4,2048));
+    assert(!lie_cuda_qsa_register_select(256,131072,8,2048));
+    lie_cuda_qwen4exp_attention_args mid=descriptor(2048u,131072u,262144u,LIE_CUDA_QMM_PREFILL,native);
+    assert(mid.index.scores.bytes==generic_bytes);
+    assert(lie_cuda_qwen4exp_attention_validate(&mid,NULL,NULL)==LIE_OK);
+    ++cases;
+    mid.qsa_prefill_variants|=8u;
+    assert(lie_cuda_qwen4exp_attention_plan(&mid,&rejected,NULL)==LIE_INVALID);
+    ++defects;
+    decode.qsa_prefill_variants=native;
+    assert(lie_cuda_qwen4exp_attention_plan(&decode,&rejected,NULL)==LIE_INVALID);
     ++defects;
     for(unsigned bad=0;bad<9u;++bad) {
         lie_cuda_qwen4exp_attention_args a=descriptor(2048u,260096u,262144u,LIE_CUDA_QMM_PREFILL,1u);

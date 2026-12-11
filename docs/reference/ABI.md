@@ -3914,6 +3914,18 @@ bootstrap, including M1 prefill; capture copies retain the selected descriptor.
 Workspace plan/bind include joint split capacity regardless of initial phase.
 Host evidence does not establish CUDA numerical, model-quality or speed parity.
 
+Qwen4Exp attention ABI5 keeps the existing QSA refinement word and its
+legacy 0/1 meaning. The same word also exposes independent full-warp
+scoring and register selection bits (2 and 4). The C17 runtime admits
+those bits for original Antirez Q2 C1 KV8 on GB10. The scorer uses full
+aligned 256-row tiles at 32,768–131,072 positions and changes width from
+16 to 32 at 98,304. Register selection uses the same tile shape with
+ratio 4 and budget 2,048 at 65,792–131,072 positions. Both preserve the
+generic score arena, status loans and stream barriers. Decode, cohort
+and deep refinement keep their own dispatch. Eligible variants are
+included in persistent checkpoint identity. Qualification builds enable
+the two restored leaves independently.
+
 ### Antirez Qwen Spark exact FP32 workspace admission (runtime ABI12)
 
 `lie_cuda_qwen4exp_runtime_options.native_f32_workspace_debit` records the

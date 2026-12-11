@@ -12,6 +12,7 @@
 #include "lie/cuda_grammar_mask.h"
 #include "qwen4exp_descriptor_snapshot.h"
 #include "qwen4exp_workspace_bind_internal.h"
+#include "cuda_qsa_prefill_variants.h"
 #if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
 #include "cuda_native_f32_exact_internal.h"
 #endif
@@ -47,6 +48,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen_state **states;
     uint32_t state_count,state_slots,active_slot;
     uint32_t qsa_refine_prefill;
+    uint32_t qsa_native_prefill;
     lie_pending_rows *cohort_gdn_core;
     lie_cuda_gdn_cycle *cohort_gdn_cycle;
     lie_cuda_span cohort_gdn_arena;
@@ -615,6 +617,8 @@ static lie_status cohort_bind_and_submit(lie_cuda_qwen4exp_runtime *r,
  * bootstrap plan. No CUDA query or registry lookup occurs in this hot path. */
 static void bind_phase_policy(lie_cuda_qwen4exp_runtime *r,uint32_t mode,
     uint32_t refine_prefill) {
+    const uint32_t qsa_variants=mode==LIE_CUDA_QMM_PREFILL?
+        (r->qsa_native_prefill|(refine_prefill?LIE_CUDA_QWEN4EXP_QSA_REFINE:0u)):0u;
     for(uint32_t i=0;i<LIE_QWEN4EXP_Q2_LAYERS;++i) {
         lie_cuda_qwen4exp_decoder_layer *layer=&r->layers[i];
         lie_cuda_qwen4exp_ffn_args *ffn=layer->kind==LIE_QWEN4EXP_RECURRENT?
@@ -637,7 +641,7 @@ static void bind_phase_policy(lie_cuda_qwen4exp_runtime *r,uint32_t mode,
         else {
             r->attention[i].attention.projection_fused=!!(r->options.qsa_projection_fusion &
                 (mode==LIE_CUDA_QMM_PREFILL?1u:2u));
-            r->attention[i].attention.refine_prefill=refine_prefill;
+            r->attention[i].attention.qsa_prefill_variants=qsa_variants;
         }
     }
 }
@@ -917,6 +921,14 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     if(s!=LIE_OK)return s;
     if(sms<=0||threads<=0||(uint32_t)sms!=o->gdn_launch.sms)
         return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp runtime reduction device attributes differ from its launch profile");
+#if LIE_SPARK_QSA_NATIVE_SCORE || LIE_SPARK_QSA_NATIVE_SELECT
+    if(state_slots==1u&&config->down_physical_width!=config->expert_width) {
+        struct cudaDeviceProp prop={0};
+        s=cuda_ok(cudaGetDeviceProperties(&prop,r->device),e);if(s!=LIE_OK)return s;
+        r->qsa_native_prefill=lie_cuda_qsa_native_prefill_variants(prop.major,prop.minor,
+            (unsigned)sms,state_slots,o->kv_bits,qsa_tile,o->context_capacity);
+    }
+#endif
     r->argmax_device=(lie_cuda_row_reduce_device){(uint32_t)sms,(uint32_t)threads};
     s=lie_cuda_memory_pin(memory,&r->stream,e);if(s!=LIE_OK)return s;
     r->memory_pinned=1;

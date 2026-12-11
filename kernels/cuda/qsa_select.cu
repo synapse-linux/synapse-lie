@@ -13,6 +13,9 @@
 // total - inclusive_prefix + histogram, max candidate and above-count flow.
 // C contracts, native block reductions/scans and numerical-fault guards: LIE.
 #include "lie/cuda_qsa.h"
+#if LIE_SPARK_QSA_NATIVE_SELECT
+#include "../../src/cuda_qsa_prefill_variants.h"
+#endif
 #include <cuda_runtime.h>
 #include <cstdio>
 namespace {
@@ -179,6 +182,9 @@ template<unsigned TB,unsigned NT,unsigned RATIO,unsigned TOP> __global__ __launc
         emit_tile<TB,NT,RATIO,TOP>(at,complete,scores,a,s);
     finish<RATIO,TOP>(a,end,complete);
 }
+#if LIE_SPARK_QSA_NATIVE_SELECT
+#include "qsa_select_register_emit.cuh"
+#endif
 template<unsigned RATIO,unsigned TOP> cudaError_t launch_select(const lie_cuda_qsa_select_args *a,
     const lie_cuda_qsa_select_sizes &s,const unsigned *global,const unsigned *upstream) {
     cudaStream_t stream=(cudaStream_t)a->stream;
@@ -196,9 +202,21 @@ template<unsigned RATIO,unsigned TOP> cudaError_t launch_select(const lie_cuda_q
     return cudaGetLastError();
 }
 }
-static lie_status enqueue(const lie_cuda_qsa_select_args *a,const unsigned *global,const unsigned *upstream,lie_error *e) {
+static lie_status enqueue(const lie_cuda_qsa_select_args *a,const unsigned *global,
+    const unsigned *upstream,lie_error *e,[[maybe_unused]] bool register_emit=false) {
     lie_cuda_qsa_select_sizes s;lie_status status=lie_cuda_qsa_select_validate(a,&s,e);if (status!=LIE_OK) return status;
-    cudaError_t r=a->ratio==4 && a->budget==2048?launch_select<4,512>(a,s,global,upstream):launch_select<0,0>(a,s,global,upstream);
+    cudaError_t r;
+#if LIE_SPARK_QSA_NATIVE_SELECT
+    if(register_emit&&lie_cuda_qsa_register_select(a->rows,a->context,a->ratio,a->budget)) {
+        small_register_emit64<<<a->rows,THREADS,0,(cudaStream_t)a->stream>>>(
+            *a,s.blocks,global,upstream);
+        r=cudaGetLastError();
+    } else
+#endif
+    {
+        r=a->ratio==4&&a->budget==2048?launch_select<4,512>(a,s,global,upstream):
+            launch_select<0,0>(a,s,global,upstream);
+    }
     if (r==cudaSuccess) return LIE_OK;
     if (e) std::snprintf(e->message,sizeof(e->message),"CUDA QSA selection failed: %s; drain stream",cudaGetErrorString(r));return LIE_BACKEND_FAILED;
 }
@@ -210,3 +228,11 @@ extern "C" lie_status lie_cuda_qsa_select_guarded_enqueue(const lie_cuda_qsa_sel
     lie_status st=lie_cuda_qsa_select_guard_validate(a,global,rows,e);if (st!=LIE_OK) return st;
     return enqueue(a,(const unsigned*)global.data,(const unsigned*)rows.data,e);
 }
+#if LIE_SPARK_QSA_NATIVE_SELECT
+extern "C" lie_status lie_cuda_qsa_register_select_enqueue(const lie_cuda_qsa_select_args *a,
+    lie_cuda_span global,lie_cuda_span rows,lie_error *e) {
+    lie_status st=lie_cuda_qsa_select_guard_validate(a,global,rows,e);
+    if(st!=LIE_OK)return st;
+    return enqueue(a,(const unsigned*)global.data,(const unsigned*)rows.data,e,true);
+}
+#endif
