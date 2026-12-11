@@ -643,6 +643,57 @@ def main():
     if (table.rows[1:] != rows or markdown_rows != rows
             or any(data.name not in surface for surface in (section, report, bench_html))):
         raise SystemExit("Halo 8K MTP verifier table, README, report or Pages links differ from source")
+
+    data = validation / "g01-halo-c1-current-walk256k-2026-12-11.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Current 256K data differs between project and Pages")
+    current = json.loads(data.read_bytes())
+    earlier_walk = json.loads((validation / "g01-halo-c1-integrated-walk256k-2026-12-10.json").read_bytes())
+    if (current["earlier_plan_sha256"] != earlier_walk["plan_sha256"]
+            or current["earlier_source"] != earlier_walk["build_id"]
+            or current["protocol"] != earlier_walk["protocol"]
+            or current["exact_ar_mtp_frontiers"] != {"q2": 128, "q4": 128}
+            or current["points"].keys() != earlier_walk["release_and_current"].keys()):
+        raise SystemExit("Current 256K protocol or identities differ from the retained comparison")
+    rows = []
+    for mode, cell in current["points"].items():
+        earlier = earlier_walk["release_and_current"][mode]["rows"]
+        samples = cell["rows"]
+        rates = {row["frontier"]: row for row in samples}
+        if [row["frontier"] for row in samples] != list(range(2048, 262145, 2048)):
+            raise SystemExit(f"Incomplete current 256K curve for {mode}")
+        for sample, prior in zip(samples, earlier, strict=True):
+            if (sample["frontier"] != prior["frontier"] or not sample["exact_current_vs_earlier"]
+                    or sample["current_vs_published_id_matches"] != 128
+                    or sample["current_vs_earlier_id_matches"] != 128
+                    or any(sample["earlier_" + field] != sample["current_" + field]
+                           for field in ("accepted", "drafted"))):
+                raise SystemExit(f"Current 256K output and acceptance scope differs for {mode}")
+            for phase in ("pp", "tg"):
+                if (sample["published_" + phase] != prior["released_" + phase]
+                        or sample["earlier_" + phase] != prior["current_" + phase]
+                        or sample["change_from_earlier_" + phase] !=
+                        100 * (sample["current_" + phase] / sample["earlier_" + phase] - 1)):
+                    raise SystemExit(f"Current 256K rates disagree with earlier evidence for {mode}/{phase}")
+        summary_rates = []
+        for phase in ("pp", "tg"):
+            change = median(sample["change_from_earlier_" + phase] for sample in samples)
+            if change != cell[f"median_{phase}_change_from_earlier"]:
+                raise SystemExit(f"Current 256K median differs for {mode}/{phase}")
+            summary_rates.append(f"{change:+.2f}%")
+        row = [mode.replace("-walk-", " ").upper()]
+        for phase, frontier in (("pp", 2048), ("pp", 65536), ("pp", 262144), ("tg", 262144)):
+            row.append(" → ".join(f"{rates[frontier][build + '_' + phase]:,.2f}"
+                                  for build in ("published", "earlier", "current")))
+        rows.append(row + [" / ".join(summary_rates)])
+    table = MatchedTable("g01-halo-c1-current-walk-table")
+    table.feed(bench_html)
+    section = report.split("### Current Halo C1 release walk through 256K\n", 1)[1].split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith(("| Q2 ", "| Q4 "))]
+    if (table.rows[1:] != rows or markdown_rows != rows
+            or any(data.name not in surface for surface in (readme, section, bench_html))):
+        raise SystemExit("Current 256K table, README, report or Pages links differ from source")
     print("Release and development data, README, Pages tables and links agree")
 
 

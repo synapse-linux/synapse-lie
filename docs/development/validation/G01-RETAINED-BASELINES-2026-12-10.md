@@ -601,6 +601,47 @@ of the historical outlier open. Outputs and MTP counters agree exactly.
 All eight phase exits, 67 hashes and independent release pass. See
 `worktrees/g01-halo-first-chunk/evidence/g01-halo-q4-mtp-interval-telemetry8k-20261210-r1/`.
 
+### Current Halo C1 release walk through 256K
+
+Current `67bce4242` replays the same original Q2/Q4 physical corpus as
+December 5 and integrated `fb3c37da5`. Each phase rate uses PP2048,
+chunk2048, TG128, C1, YaRN2 and 262,273 allocated positions. Serving KV
+is off. Capture, restore and replay have separate timers. The validated
+temporary snapshots replay zero tokens at each frontier.
+
+Each rate is December 5 published → December 10 integrated → current,
+in tokens/s. The last column is the median paired difference across
+all depths against the December 10 build.
+
+| Model and mode | PP at 2K | PP at 64K | PP at 256K | TG at 256K | Median PP / TG vs earlier |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 AR | 1,391.54 → 1,565.11 → 1,557.04 | 1,086.80 → 1,257.55 → 1,135.02 | 1,035.80 → 1,115.30 → 1,128.91 | 29.79 → 29.77 → 29.79 | -2.72% / +0.05% |
+| Q2 MTP | 1,513.68 → 1,578.43 → 1,590.46 | 1,312.29 → 1,310.27 → 1,292.25 | 1,183.04 → 1,177.70 → 1,164.11 | 42.31 → 42.28 → 43.39 | -1.26% / +2.67% |
+| Q4 AR | 881.06 → 1,584.45 → 1,526.38 | 839.39 → 814.07 → 772.66 | 727.35 → 732.86 → 734.29 | 28.17 → 28.11 → 27.59 | -6.15% / -0.18% |
+| Q4 MTP | 456.01 → 883.13 → 837.58 | 737.77 → 825.07 → 805.26 | 725.07 → 708.01 → 740.75 | 38.21 → 38.22 → 42.21 | -0.10% / +9.90% |
+
+All 512 output streams match both references. AR and MTP match at all
+128 frontiers per model. The two integrated builds have identical
+proposal and acceptance counts at every frontier. Current MTP decode
+rises by 2.67% Q2 and 9.90% Q4 by median frontier against the earlier
+integrated build. Q2 AR has a 25.62 TG first sample with a median TG
+change of +0.05% through the full walk. Q4 AR PP falls at 126 of 128
+frontiers against the earlier integrated walk. The system-wide Q4 AR
+`pgscan_kswapd` total rises from 52.3 to 60.7 million pages, and total
+major faults rise from 6,748 to 14,683. These counters cover the whole
+command. Attribute the Q4 AR difference using matched repeated windows
+with PLE wait and GPU activity aligned to frontier boundaries. One
+walk per build observes depth dependence. Repeated trials estimate
+variation at the same frontier.
+
+All four model commands, masked preflight and the frozen review exit 0.
+Independent local replay reproduces the remote review. All 38 hashes
+and two empty retirement scans verify. Plan
+`4fd84e753cb48f876994a93f8301b2f6c422a5792ffdcde18b8afa67afc91980`.
+Release `17a9cfdaf41363c92c0c8ddc97d53709af80ffcbc2cf7b0708093b49320bd44a`.
+See [all 512 measured frontiers and identities](g01-halo-c1-current-walk256k-2026-12-11.json) and
+`worktrees/g01-halo-serving/evidence/g01-halo-serving-final-c1-walk256k-20261211-r1/`.
+
 ### Earlier Halo C1 release walk through 256K
 
 The December 10 candidate `868fa36c6` replays the December 5 physical
