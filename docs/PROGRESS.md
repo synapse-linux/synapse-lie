@@ -53,9 +53,25 @@ Release `04c9921787707ed16b74aa19083241063cfeae6b97debfc57fbe3244284fadc7`.
 Source `8ad12acde` selects the two qualified continuations by default
 in the original Q2 C1 full-chunk release-allocation scope. Source
 composition and host shape tests pass and both opt-outs remain.
-The new GPU-masked build and subsequent device dispatch proof have
-their own scopes `evidence/g01-halo-q2-mtp-prefill-late-default-build-20261211-r1/`
+The rebuilt default bench and server pass their GPU-masked identity
+checks. In the original-weight oracle, the automatic arms set neither
+late selector. The late chunks each reach 46 HC resume and 36 each
+Panel16 input and recurrence launches. Both independent opt-outs
+isolate their intended path. All six full-logit, state and continuation
+witnesses match the retained diagnostic digest and both release scans
+are empty. All 55 sealed hashes and offline review pass. Scopes
+`evidence/g01-halo-q2-mtp-prefill-late-default-build-20261211-r1/`
 and `evidence/g01-halo-q2-mtp-prefill-late-default-oracle-20261211-r1/`.
+
+The same-binary default timing of `8ad12acde` reports median MTP
+PP 1,293.32 → 1,319.62 at 6K and 1,298.78 → 1,326.52 at 8K.
+Same-build AR anchors are 1,320.90 and 1,327.89 respectively.
+The per-pair throughput guards and all 3,072 generated IDs and
+matched MTP counters agree. Both reviews, 49 artifact hashes
+and external retirement pass.
+Plan `4401dfd32a6c29baaa183649ca59354213e592f9ed4675da9adea8e23787f866`.
+Release `c4bef4ada60c9382e7a117da4bc019d5e0c096936a86a3426dd3372060fb3f06`.
+Scope `evidence/g01-halo-q2-mtp-prefill-late-default-walk8k-20261211-r1/`.
 
 ## December 11 — Qualify the integrated Q2 MTP continuation at 4K
 
