@@ -414,6 +414,89 @@
     }
   ],
   "runtime_checks": {
+    "halo_short_mtp_dpp": {
+      "cases": {
+        "trace-q2-ar-4096": {
+          "dpp_calls": 0,
+          "first_id": 11,
+          "trace_sha256": "95f5c90b1c9a211490e297264b022afa9e3c0b5bd226e94d377f777ec8cda323"
+        },
+        "trace-q2-mtp-262273": {
+          "dpp_calls": 0,
+          "first_id": 11,
+          "trace_sha256": "36ce76d9d7d319a10fa88a2e1a93ea3c0b36574e7f0a70dd9e9efe6f8bda4cbf"
+        },
+        "trace-q2-mtp-4096": {
+          "dpp_calls": 12,
+          "first_id": 11,
+          "trace_sha256": "a7d1fd69c51286c9025b699f13df3764623dd94d967c263a540824c303983494"
+        },
+        "trace-q4-ar-4096": {
+          "dpp_calls": 0,
+          "first_id": 11,
+          "trace_sha256": "75596521254313c3c46c543e00e271158e6e55341697cefc1528a661e888229b"
+        },
+        "trace-q4-mtp-262273": {
+          "dpp_calls": 0,
+          "first_id": 11,
+          "trace_sha256": "d5f27d387efc918895cb8f2ece9c7b7385cd4af9cf6f264dbc63bc60c0be1681"
+        },
+        "trace-q4-mtp-4096": {
+          "dpp_calls": 12,
+          "first_id": 11,
+          "trace_sha256": "0cb77275185cc8e689146aa2aca003ac100ad5eef84e33dbf814015cdbf35424"
+        }
+      },
+      "chunk": 2048,
+      "concurrency": 1,
+      "context_capacity": 4096,
+      "default_plan": "5d6f8a3338cd7b7ac053b093ebf5951369149fc884cc9512cb61d1a80566ce1c",
+      "default_release": "c17da5b58513b30606e4bdc8131783814efc2f092a31022f2c36ce809f2e2887",
+      "default_source": "b0b27a96e",
+      "exact_fixture_words": 37748736,
+      "measurement_plan": "e3e236b82d0c8d0acbc28964a353d3af4b0bcd2ca5b759e484678b8a88d24f3f",
+      "mode": "mtp",
+      "oracle_plan": "694a47ed75b0273166519ea0c3a8163562b7ddde0eb7c292537807dd2b280cf3",
+      "output_and_speculation_exact": true,
+      "pp_tokens": 2048,
+      "q2": {
+        "attention_ms": [
+          160.615967,
+          144.577496
+        ],
+        "paired_pp_percent": [
+          0.6490443914762389,
+          1.3729711787844767
+        ],
+        "paired_tg_percent": [
+          0.029420858212581003,
+          0.15815205024449774
+        ],
+        "pp_tps": [
+          1590.6855350971032,
+          1606.7444962772868
+        ]
+      },
+      "q4": {
+        "attention_ms": [
+          160.423214,
+          143.5638
+        ],
+        "paired_pp_percent": [
+          0.9477220087633853,
+          1.6457611165992425
+        ],
+        "paired_tg_percent": [
+          -0.14122593585866872,
+          -0.08746527708400897
+        ],
+        "pp_tps": [
+          1671.43724911326,
+          1693.1061177617078
+        ]
+      },
+      "tg_tokens": 128
+    },
     "spark_q2_c1_packed_shared_down": {
       "collection_sha256": "44a71f161d9acaefd095daacc4d046870d48831445eb83024c779cfed8604f28",
       "release_registry_sha256": "de3a283c17b7e92938a5a2b82d869607a930d368bdea14eace70c0c05b8d3c56",
