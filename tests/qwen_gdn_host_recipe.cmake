@@ -49,8 +49,8 @@ foreach(fragment "gdn_route.probe_convolved_f16" "DenseF16Route(l.ssm_in, n_toke
                  "retain_q2_residual && !speculative && !correction_hidden"
                  "enable_packed_ssm && optimized_prompt && q4_fixed_prefill_position"
                  "true, std::getenv(\"LIE_DIAG_QWEN_Q2_GDN_PANEL16\")"
-                 "const bool q2_mtp_first_panel = options_.lie_c1_q2_mtp_gdn_panel16 &&"
-                 "share_mtp_prompt && start_pos == 0 &&\n        (session.max_context_ == 4096 || session.max_context_ == 262273)"
+                 "const bool q2_mtp_panel = options_.lie_c1_q2_mtp_gdn_panel16 &&\n        share_mtp_prompt &&"
+                 "((start_pos == 0 && (session.max_context_ == 4096 || session.max_context_ == 262273)) ||\n         (start_pos == 2048 && session.max_context_ == 262273))"
                  "((start_pos <= 6144 && start_pos % 2048 == 0) || q2_late_panel)"
                  "true, std::getenv(\"LIE_DIAG_QWEN_LATE_GDN_PANEL16\")"
                  "late_panel_enabled && !speculative"
@@ -78,7 +78,7 @@ if(panel_begin LESS 0 OR panel_end LESS panel_begin)
 endif()
 math(EXPR panel_length "${panel_end} - ${panel_begin}")
 string(SUBSTRING "${code}" ${panel_begin} ${panel_length} panel_code)
-set(q2_probe "const bool q2_panel = q2_panel_enabled && (!session.mtp_enabled_ || q2_mtp_first_panel) &&")
+set(q2_probe "const bool q2_panel = q2_panel_enabled && (!session.mtp_enabled_ || q2_mtp_panel) &&")
 set(q4_probe "const bool q4_late_panel = late_panel_position && start_pos < q4_panel_limit &&")
 string(FIND "${panel_code}" "${q2_probe}" q2_begin)
 string(FIND "${panel_code}" "${q4_probe}" q4_begin)

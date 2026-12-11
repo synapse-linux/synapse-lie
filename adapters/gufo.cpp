@@ -819,7 +819,7 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC"));
             std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s",
                 m->runtime->drafts,grouped_target?"":"/q4-routed-control-v1",
-                panel16?"/q2-prompt-panel16-diagnostic-v1":"",resumed_hc?"/q2-prompt-hc-v1":"");
+                panel16?"/q2-prompt-panel16-v2":"",resumed_hc?"/q2-prompt-hc-v1":"");
         }
         // Changing numerical kernels must never restore an SSD prefix produced
         // by the format-only executor, even with identical original weights.
