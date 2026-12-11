@@ -1,3 +1,24 @@
+## December 11 — Compare the integrated MXFP4 matrix path
+
+`06a5f1e7c` exposes the MXFP4 matrix leaf for the 2,048-row original Q4
+BF16 grouped prefill under `LIE_DIAG_SPARK_Q4_DOWN_MMA`. Other shapes
+and default execution use the existing scalar selection. The two
+focused host contracts pass normally and with ASan/UBSan. The
+masked build produces the normal bench and server as well as the
+grouped expert fixture. The device PTX verifies a BF16 matrix
+instruction in the compiled unit. Build plan
+`320a063143596821d7146aa2cc7d71235d88410b0244cbf060fc166d3f27f1e1`.
+
+The integrated fixture runs both the direct scalar kernel and the
+grouped matrix kernel. It fails at output word 4,099,245. The absolute
+error is 0.00002289, above the 0.00002025 bound for that scalar output.
+The comparison exits before exercising the additional exceptional
+fallback case. Both retirement scans pass, and the independent SQLite
+read confirms the candidate launch. Keep the default scalar path and
+the original failed tolerance. No original-model timing follows this
+failed gate.
+Scope `evidence/g01-spark-q4-mxfp4-mma-integrated-fixture-20261211-r1/`.
+
 ## December 11 — Test the original MXFP4 operand layout with BF16 matrix instructions
 
 On GB10, the isolated K640/N2560 fixture uses the existing BF16
