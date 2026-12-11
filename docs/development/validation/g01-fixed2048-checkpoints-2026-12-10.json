@@ -428,6 +428,27 @@
       "plan": "71cdfc9655360f105624fb0cf655ecbf2d7e0a710a005c2b4a63e640f538e3e3",
       "order": "ABBA",
       "aggregation": "median of two timed samples per arm; one warmup per process"
+    },
+    {
+      "case": "Spark Antirez Q4 AR · shared Q8 matrix prefill",
+      "tg_tokens": 32,
+      "control": [
+        316.3317348998893,
+        26.09873442673591
+      ],
+      "candidate": [
+        319.0566279884067,
+        26.131062277423702
+      ],
+      "control_build_id": "d40d9f93fac52010a6733ec85e4a15f314d4d56b",
+      "candidate_commit": "d40d9f93fac52010a6733ec85e4a15f314d4d56b",
+      "plan": "a3b73869ca751f6b305ff6af16b6e93d63b902eb0bd3ed56196a14c5d15519ff",
+      "order": "BAAB",
+      "aggregation": "median of four measured requests per setting after one warmup per process",
+      "output_ids_exact": true,
+      "logit_hashes_exact": false,
+      "automatic_dispatch_commit": "d6941f6874cbd2901d4a8b9e41ed22c733b1764c",
+      "automatic_dispatch_plan": "bdcc95f09bf6c163e4091baf56c714cbfeddaa8bf660a96e6fc96dea3801961e"
     }
   ],
   "runtime_checks": {

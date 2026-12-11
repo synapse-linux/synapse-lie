@@ -931,6 +931,70 @@ Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-dpp-shared-short-defau
 Plan `c659ab732d4d561ef444ea524ca1c3e3367b143f82080903428e0a1cb27364c8`.
 Release `db7dd33939163bd2600d8f78c1eb41a25d87f896ed43238c6fea945b8d2b6add`.
 
+The long AR diagnostic subsequently reaches exactly 12 dense-finalized
+launches per original model in the first chunk. Both models reproduce all
+16 full-logit frontiers and every 128-token timed output. Separate kernel
+traces measure 215.025 → 166.889 ms on Q2 and 214.683 → 161.485 ms on Q4.
+In the unprofiled fixed-2K corpus-walk, Q2 prefill improves by 4.32% and
+4.71% in its two pairs. Its first control has an unusually low decode rate.
+The first Q4 candidate takes 1,373.59 PP / 22.73 TG while the other
+candidate takes 1,659.26 / 28.59. Both Q4 controls are near 1,589 PP
+and 28.6 TG. The slow candidate coincides with about 149,000 pages
+scanned by kswapd versus about 94,000–100,000 in the other Q4 processes.
+System-wide counters alone give correlation. Keep both samples.
+`worktrees/g01-halo-serving/evidence/g01-halo-dense-long-ar-model2k-20261211-r1/`
+retains 93 verified hashes and release
+`d808275fb87b156f812f48847e50cd92edf132a01fc1134fc66e5630ec84627c`.
+
+The separate Q4 core-client experiment uses one same-process warmup
+followed by one measured cold PP2048/TG128 request in each of four
+order-balanced arms. All eight streams reproduce the earlier output IDs.
+Measured PP is 1,591.68 → 1,639.12 (+3.19% and +2.77% within pairs).
+TG is 28.637 → 28.378, with pair differences of −1.82% and +0.01%.
+The first candidate's busy-sample median core clock is 2,817 MHz versus
+2,848–2,852 across the other processes. Both pairs retain the PP gain.
+The clock and memory data do not isolate the remaining TG variation.
+The cold corpus-walk and warmed core-client results retain separate rows.
+The local replay verifies 37 hashes, and the external two-scan verification
+passes. Scope
+`worktrees/g01-halo-serving/evidence/g01-halo-dense-long-ar-warm-q4-20261211-r1/`.
+Release `17b0214d2f20d027715c1bc6e1622ba31c757afb12b2ecdbd2636d66d696c4bc`.
+
+The continuation check captures 183,560,284 bytes per arm and restores
+2,048 tokens before processing a new 2,048-token suffix. Both original
+models preserve the two 128-token output sequences across selectors.
+The frozen reviewer assumes one input record and exits 1 after all four
+successful workloads. The offline review checks the separate input
+records, all 37 retained hashes, actual snapshot reuse and exact outputs.
+Independent external release passes. The second-chunk Q4 candidate
+sample is slow, around 707 PP, and coincides with more kswapd page scans.
+The first-chunk selector is scoped to the zero starting position.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-long-ar-snapshot-20261211-r1/`.
+Release `0a57935acdae27d68ee4255c90c8d3c936940e79b143daed0e7672cc17da7499`.
+
+The Q4 cold corpus-walk follow-up uses ABBA through 8K with the same
+262,273-position allocation. Every arm restores three checkpoints, and
+the four 128-ID sequences agree across arms at every frontier.
+
+| Arm in run order | 2K PP | 4K PP | 6K PP | 8K PP | Pages scanned by kswapd |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Control A | 1,288.2 | 1,312.3 | 747.8 | 773.0 | 758,298 |
+| Candidate A | 1,008.6 | 1,323.7 | 865.2 | 1,315.8 | 918,476 |
+| Candidate B | 1,545.8 | 1,318.8 | 1,303.2 | 1,313.8 | 618,061 |
+| Control B | 1,203.9 | 1,265.2 | 1,298.9 | 1,317.3 | 485,608 |
+
+Slow later intervals occur with both selector settings. The 2K cold
+pairs disagree (−21.71%, +28.40%) despite both warmed PP pairs improving.
+The scope reports no direct reclaim or swap writes. The process-level
+kswapd counts indicate concurrent reclaim. It remains unclear how much
+that reclaim contributes to individual chunk times. Keep the
+long-allocation AR path opt-in pending a reproducible cold result.
+All four commands and the reviewer exit 0. Local replay verifies 37
+hashes, and the external verifier passes two release scans.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-long-ar-q4-walk8k-20261211-r1/`.
+Plan `9632c8d3ef6b81753fef46fdede2f0a5d8915bcc234cd1333ef26725586d20cb`.
+Release `c04513ee91d20f1ccd1299769ba861963ae2ce90fe9f3748d1962ce954f1943c`.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
@@ -1061,8 +1125,8 @@ up and down projections even on prefill. `d40d9f93f` adds an opt-in
 shared prefill selector for the fixed 2,048-row Q4 shape. It leaves the
 router arithmetic, routed experts and decode unchanged. The focused host
 checks pass with and without sanitizers. The masked CUDA bench and server
-builds, independent release and both empty scans pass. The original-model
-device path and quality gates remain open for this change.
+builds, independent release and both empty scans pass. Separate
+original-model device selection and quality checks are recorded below.
 
 The default original-Q4 fixed-2K CUDA trace sums 6,452.079 ms of prefill
 kernels, including 78.983 ms in those three shared Q8 projections and
@@ -1077,6 +1141,70 @@ Tensor sample and host checks are in
 `worktrees/g01-spark-serving/evidence/g01-spark-q4-common-q8-prefill-host-20261211-r1/`.
 The fixed-2K device attribution is in
 `worktrees/g01-spark-serving/evidence/g01-spark-q4-compact-routes-device-20261211-r1/offline-attribution.json`.
+
+The original Q4 follow-up confirms 144 shared projections move from
+`q8_packed_k32` to `q8_prefill`, with 96 grouped routed prefill and
+3,072 direct routed decode launches preserved. Independent replay of
+the CUDA traces reduces shared projection time from 80.081 to 27.022 ms.
+Fixed PP2048/chunk2048/TG32 unprofiled medians are 315.97 → 318.57 PP
+and 25.891 → 25.817 TG. PP improves by 0.77% and 0.88% in the two pairs.
+Every 32-token stream matches. Prefill and decode logit hashes differ.
+Both same-binary server arms pass the late correction, arithmetic and
+typed tool-call fixtures with exact emitted IDs. This is a bounded
+quality check for the changed floating-point order.
+The performance and task reviews independently verify 38 and 17
+stage hashes, respectively, including the raw traces and task bodies.
+The first warmed repeat stopped after one successful command because
+its wrapper expected a single execution-profile event. The retained raw
+rows show one cumulative profile per sample. The external release of
+that failed scope passed before the corrected probe.
+
+Device and timing scope
+`worktrees/g01-spark-serving/evidence/g01-spark-q4-common-q8-prefill-model2k-20261211-r1/`.
+Task scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-common-q8-prefill-quality-20261211-r1/`.
+
+The corrected warmed comparison includes one excluded warmup and two
+measured requests per arm, in opposing orders. All 12 streams match.
+The four measured samples per setting give median PP 316.33 → 319.06
+and TG 26.099 → 26.131. Paired PP gains are 0.99% and 0.86%, with TG
+changes of +0.04% and +0.32%. These independently released results
+support selecting the phase-specific path. `d6941f687` automatically
+selects it for the original-format grouped 2,048-row prefill when the
+shared projections use original Q8 weights and FP8 staging is disabled.
+The opt-out, partial row, decode and configured-FP8 host controls pass
+in normal and sanitized builds. The qualification rates use the
+preceding same-binary comparison.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-common-q8-prefill-warm-20261211-r2/`.
+Registry after external verification
+`3cc6a89c97c92ba574d1202597f15aa5f44de4250a6eece6320d7bd8490a57e9`.
+
+The masked rebuild of `d6941f687` and the normal-entry verification
+both pass. The original Q4 C1 default executes 144 shared Q8 prefill
+GPU calls and retains 3,072 routed decode calls. The qualified original
+Q4 output IDs match. Opt-out, Q4 with 2,047 physical tokens and the
+original Q2 control stay outside the new dispatch. The external release
+verifies 29 collected text and metadata artifacts and two retirement
+scans. Both archived device trace files hash-match their sealed
+collection. The instrumented check establishes selection and numeric
+scope. Use the separate warmed comparison for throughput.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-common-q8-prefill-default-device-20261211-r1/`.
+Plan `bdcc95f09bf6c163e4091baf56c714cbfeddaa8bf660a96e6fc96dea3801961e`.
+Registry after external verification
+`68138b4b05c601cc29915884602133b251a90faac3105b7d19bd422b9a1880fa`.
+
+### Point current-source cross-build
+
+The read-only Point probe returns SSH exit 255 with no route and a failed
+local neighbor entry. The existing HX 370 baseline remains the live
+comparison reference. Local GPU-masked builds from `ab45d3baf` link
+both clients. Both binaries have 32 nonempty HIP objects exclusively for
+`gfx1150`. The first client configure refused a copied `gfx1151` setting,
+and the second could not resolve the SDK from the moved toolchain file.
+The corrected local toolchain pins the retained SDK path and gfx1150.
+No inference was executed. Current Point weight loading, real dispatch,
+memory, output and measured rates remain open.
+Scope `worktrees/g01-halo-serving/evidence/g01-point-gfx1150-cross-build-20261211-r3/`.
+See `architecture-review.json` for hashes.
 
 ## Spark and Point
 

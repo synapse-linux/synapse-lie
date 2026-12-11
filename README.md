@@ -78,6 +78,7 @@ uses a separate context and checkpoint protocol.
 | Spark Antirez Q2 AR · packed shared down with joined gate/up | 32 | 2,400.26 / 29.018 | 2,404.29 / 28.963 |
 | Spark Antirez Q2 AR · native versus combined Q8 candidate | 32 | 2,410.07 / 29.153 | 2,409.57 / 28.968 |
 | Spark Antirez Q4 AR · exact grouped prefill candidate | 32 | 141.77 / 25.867 | 316.82 / 26.230 |
+| Spark Antirez Q4 AR · shared Q8 matrix prefill | 32 | 316.33 / 26.099 | 319.06 / 26.131 |
 
 The combined Q8 candidate matches all 256 output IDs in the 2K comparison.
 Median prefill is within 0.02% of the native build and median decode is
@@ -92,6 +93,14 @@ all generated IDs match the archived Q4 control. Separate device traces
 verify that the local Spark release preset selects both grouped operators
 at 2,048 prefill rows.
 [Matched Spark Q4 comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#grouped-q4-original-weight-comparison-at-2k).
+
+The shared Q8 comparison measures original Q4 AR using the grouped path
+in both settings. The prefill gain is 0.86–0.99% across the two pairs.
+Generated IDs and three separate quality-task outputs match. The
+changed floating-point order produces different logit hashes. A separate
+device check verifies automatic dispatch in the guarded grouped
+2,048-row path.
+[Shared Q8 timing and qualification](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-common-q8-paths-and-routed-q4-attribution).
 
 The same Spark builds run one matched original Q2 walk each through
 262,015 physical tokens. At that frontier the observed native and

@@ -3,10 +3,13 @@
 The rebuilt Halo short default reaches the same four-head F32 attention
 path for AR and MTP. The original-Q2/Q4 oracle and unprofiled pairs confirm
 exact AR logits for this change and 6.15–6.70% higher PP at fixed physical
-2K. The first 2K with a long allocation still exposes a 51–52 ms AR
-attention disadvantage. The masked build of the guarded long diagnostic
-passes. Device and original-model acceptance for that diagnostic remain
-open.
+2K. With 262,273 positions allocated, the guarded long AR variant
+saves 48 ms of attention on Q2 and 53 ms on Q4 in the first chunk.
+The output IDs and sampled full logits are exact. Both models restore
+and reuse 2,048 tokens with matching continuation outputs. Warmed Q4
+prefill improves in both pairs, from 1,591.68 to 1,639.12 tok/s overall.
+Cold Q4 results through 8K remain variable, so the long variant remains
+opt-in. [Paired runs and restores](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#rebuilt-short-default-and-long-allocation-ar-control).
 
 On the ten pinned Halogen prompts, the original LIE Q2 and Q4 decode gains
 are 1.211× and 1.171× with matching text, lengths and finishes. A separate
@@ -17,10 +20,18 @@ the 0.21.0 ELF and inventory the newest 0.22.4 Flash Next binary.
 [Sources, numerical scope and next probes](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#what-halogens-faster-path-changes).
 
 On Spark, the two Antirez variants match in metadata and sampled bytes
-for 1,109 shared tensors beyond the routed experts. The guarded shared
-Q8 prefill control builds masked and releases independently. The bulk
-of the profiled original-Q4 prefill still runs in Q4_K and MXFP4 routed
-experts. [Attribution and limits](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-common-q8-paths-and-routed-q4-attribution).
+for 1,109 shared tensors beyond the routed experts. The Q4 prefill
+selects the qualified shared Q8 matrix kernels at 2,048 rows by default
+in `d6941f687`. The unprofiled same-binary comparison measures 316.33
+to 319.06 tok/s PP and 26.099 to 26.131 tok/s TG. Three quality tasks
+preserve their outputs, with a different floating-point order in the
+changed path. The Q4_K and MXFP4 routed kernels still dominate original
+Q4 prefill. [Attribution and limits](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-common-q8-paths-and-routed-q4-attribution).
+
+Point bench and server link locally with exclusively `gfx1150` objects
+in a GPU-masked build. The host still returns no route, so the live
+original-model qualification is pending.
+[Point receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#point-current-source-cross-build).
 
 ## December 10 — G01 recovery and cold-prefill server checks
 
