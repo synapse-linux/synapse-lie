@@ -1,7 +1,30 @@
+## December 11 — Locate Q4 C4 drift before GPU sampling
+
+The original Q4 C4 diagnosis reproduces all 512 emitted IDs of the
+16K workload, including its first peer mismatch at generated index 81.
+At physical position 16,465, all four histories still agree. The BF16
+logit row for the first slot differs from each peer in 242,041 of
+248,320 words, with relative L2 distance 0.07336 and maximum absolute
+error 0.85156. The three peers agree bit for bit. The first slot ranks
+271 over 198, 22.125 to 22.000. Its peers rank 198 over 271, 22.250 to
+22.125. The emitted IDs agree with the captured argmax in all rows.
+Later captures at position 16,501 have different histories.
+
+The first probe omitted the direct greedy entry point, so its successful
+C1 request produces no witness and the frozen review exits 1. The
+separate C4 probe verifies all 15 receipt hashes, the raw BF16 captures
+and both release scans. See
+`evidence/g01-spark-sp18-q4-logit-replay-20261211-r2/`.
+The next diagnostic covers direct greedy and cohort sampling at the
+end of prefill, the first three decode forwards and the known mismatch.
+Neither build changes production selection or supports a throughput claim.
+
 ## December 11 — Qualify original Q2/Q4 long-context cohort execution
 
 One cold shared-core AR observation per cell on build `0032f15e9`,
-native RoPE, chunk2048 and TG128. The PP and TG columns are medians over
+native RoPE, chunk2048 and TG128. The bench inherits the core's FAIR
+schedule. The HTTP server's cold-exclusive policy is a separate scope.
+The PP and TG columns are medians over
 users. Aggregate TG divides all generated tokens by the full sample
 wall time. TTFT includes scheduler wait and the prompt computation.
 All cells demonstrably reach their requested decode batch width.
