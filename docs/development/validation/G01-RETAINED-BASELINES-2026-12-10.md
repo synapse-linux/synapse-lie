@@ -2696,6 +2696,28 @@ workspace. The residual 128K gap and broader quality and serving
 qualification remain open.
 Evidence is in `worktrees/g01-spark-serving/evidence/g01-spark-preset-qsa-walk256k-20261211-r1/`.
 
+### Spark matched 128K device attribution
+
+The retained native binary and the release-preset candidate both trace
+the same original Q2 replay and 65,536-to-131,072 append. Both agree on
+physical inputs, all 512 output IDs and the four prefill-logit hashes.
+The scorer's CUDA kernel sum grows from 4.152 to 6.133 s. The selector
+grows from 1.021 to 1.502 s. Their combined increase is 2.461 s, or
+92% of the 2.675 s difference between the two profiled device windows.
+The native binary launches the full-warp QT16/QT32 scorer and register
+emit64 selector. The preset uses the generic scorer and another
+selector. This separates the measured 128K costs from the restored
+deep refinement path.
+
+Both original-model traces exit 0. Independent release, all 19 stage
+hashes, the four raw profiles and local SQLite replay pass. Plan
+`d08f0aa172c3f9ab1b7b2b999466cd88a7edc9d357062792682c35ccc795af80`.
+See `worktrees/g01-spark-serving/evidence/g01-spark-128k-native-preset-trace-20261211-r1/offline-review.json`.
+Next, compare the pinned native leaves separately on fixed operands
+before a matched 128K run. Keep the existing 2K and deep-prefill
+controls. Task-quality acceptance for the deep default still needs
+original-model tasks that exercise its eligible band.
+
 ### Spark original Q4 C1 device guard
 
 Two same-source `dd0a76796` builds run original Antirez Q4 on the
@@ -2821,12 +2843,26 @@ The original Q4 lossless row backing already exists. Its 102,400,491,520
 bytes and sealed source and data identities agree with the historical
 layout. The first metadata probe used the wrong receipt size. The
 corrected 256-byte check passes. The Q4 follow-up checks its pinned
-backing before model admission. The Q4 plan
-`effb21f1aae7e1ddfb5a95acefd02e5b17e0c056bba91a560951f279411b9eaf`
-uses the original Q4 four-run comparison. Its result is pending.
+backing before model admission. All four Q4 commands, 37 stage hashes,
+32 per-user output streams and the independent release verify.
+
+| Q4 C8, 8K | Release PP / aggregate TG | Integrated PP / aggregate TG | PP change | TG change |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 1,167.19 / 72.62 | 1,164.46 / 70.53 | −0.23% | −2.87% |
+| MTP | 1,194.54 / 71.17 | 1,184.97 / 71.26 | −0.80% | +0.12% |
+
+Q4 AR integrated TG is 68.31 and 72.91 tok/s in the two runs, against
+72.23 and 73.01 for the release. Repeat a matched pair to determine
+whether the low sample is reproducible. Both integrated MTP PP samples
+fall below both historical values. Keep the small gap visible pending
+a matched repeat. These direct-core runs retain their original
+scheduler policy.
+Plan `effb21f1aae7e1ddfb5a95acefd02e5b17e0c056bba91a560951f279411b9eaf`.
+Release SHA256 `b7f1ee36ce60d9776625e5154f093b8820793401ff3d224e8f45bf04f10f0e1a`.
 
 See `worktrees/g01-halo-serving/evidence/g01-halo-release-c8-receipt-discovery-20261211-r1/`
-and `worktrees/g01-halo-serving/evidence/g01-halo-q2-integrated-c8-8k-20261211-r1/`.
+and the `g01-halo-q2-integrated-c8-8k-20261211-r1` and
+`g01-halo-q4-integrated-c8-8k-20261211-r1` folders in the same evidence directory.
 
 ### Optional delegation during G01
 
