@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_ATTENTION_ABI 4u
+#define LIE_CUDA_QWEN4EXP_ATTENTION_ABI 5u
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,input_stride,tile_rows,mode;
     void *stream;
@@ -33,6 +33,9 @@ typedef struct {
     lie_cuda_span q8_partials;
     /* One original Q8 q/k/v/index-q/index-k projection into prep.projected. */
     uint32_t projection_fused;
+    /* Runtime-admitted native prefix refinement. The decoder workspace owns
+     * the enlarged score loan only for eligible prefill tiles. */
+    uint32_t refine_prefill;
 } lie_cuda_qwen4exp_attention_args;
 typedef struct {
     uint64_t input_bytes,projected_bytes,q_projection_bytes;

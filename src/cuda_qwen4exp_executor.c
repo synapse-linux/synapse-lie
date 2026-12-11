@@ -672,6 +672,16 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
     for(size_t i=0;i<sizeof(prop.uuid.bytes);++i)
         snprintf(uuid+2u*i,3u,"%02x",(unsigned char)prop.uuid.bytes[i]);
     char policy[512];
+    const char *qsa_refine_policy="";
+#if LIE_SPARK_QSA_REFINE_PREFILL
+    if(m->plan.resolved.sessions==1u&&m->plan.resolved.context>=131328u&&
+       m->plan.resolved.context<=262144u&&m->plan.resolved.chunk>=256u&&
+       m->plan.resolved.kv_bits==8u&&prop.major==12&&prop.minor==1&&prop.multiProcessorCount==48) {
+        const lie_qwen4exp_config *cfg=lie_qwen4exp_gguf_config(m->model);
+        if(cfg->down_physical_width!=cfg->expert_width)
+            qsa_refine_policy="/qsa-refine-deep=1";
+    }
+#endif
     const char *shared_down_policy="";
 #if LIE_SPARK_Q8_SHARED_DOWN_PREFILL
     const lie_qwen4exp_config *cfg=lie_qwen4exp_gguf_config(m->model);
@@ -686,7 +696,7 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
         "gpu=%s/cc=%d.%d/runtime=%d/driver=%d/"
         "gdn=%u/qsa=%u/packed-expert=%u/dense=%u/"
         "shared=%u/packed-gu=%u/packed-down=%u/fp8-budget=%llu/"
-        "ds4-blas=%u/gdn-pp=%u/gdn-tg=%u/hc-write=%u/shared-vector=%u/q8-paired-stage=%u/hc-q8=%u%s%s",
+        "ds4-blas=%u/gdn-pp=%u/gdn-tg=%u/hc-write=%u/shared-vector=%u/q8-paired-stage=%u/hc-q8=%u%s%s%s",
         m->plan.resolved.context,m->plan.resolved.chunk,uuid,
         prop.major,prop.minor,runtime,driver,
         m->plan.runtime.gdn_projection_fusion,
@@ -701,7 +711,7 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
         lie_cuda_gdn_ds4_prefill_enabled(),lie_cuda_gdn_ds4_decode_enabled(),
         lie_cuda_qwen4exp_hc_writeback_variant(),lie_cuda_qwen4exp_shared_q8_vector_enabled(),
         lie_cuda_q8_0_paired_stage_enabled(),lie_cuda_qwen4exp_hc_q8_variant(),
-        m->plan.runtime.shared_pair_enabled?"/shared-pair=1":"",shared_down_policy);
+        m->plan.runtime.shared_pair_enabled?"/shared-pair=1":"",shared_down_policy,qsa_refine_policy);
     if(n<0||(size_t)n>=sizeof(policy))return LIE_RESOURCE_LIMIT;
     int fd=lie_gguf_file_fd(m->file);
     if(fd<0)return LIE_INVALID;

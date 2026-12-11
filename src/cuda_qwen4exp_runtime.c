@@ -15,6 +15,9 @@
 #if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
 #include "cuda_native_f32_exact_internal.h"
 #endif
+#if LIE_SPARK_QSA_REFINE_PREFILL
+#include "cuda_qsa_refine_arena.h"
+#endif
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdint.h>
@@ -43,6 +46,7 @@ struct lie_cuda_qwen4exp_runtime {
     lie_cuda_qwen_state *state;
     lie_cuda_qwen_state **states;
     uint32_t state_count,state_slots,active_slot;
+    uint32_t qsa_refine_prefill;
     lie_pending_rows *cohort_gdn_core;
     lie_cuda_gdn_cycle *cohort_gdn_cycle;
     lie_cuda_span cohort_gdn_arena;
@@ -609,7 +613,8 @@ static lie_status cohort_bind_and_submit(lie_cuda_qwen4exp_runtime *r,
 /* Graph bootstrap clears operation descriptors on every window. Rebind the
  * runtime-owned immutable launch before weights/state/workspace, also for the
  * bootstrap plan. No CUDA query or registry lookup occurs in this hot path. */
-static void bind_phase_policy(lie_cuda_qwen4exp_runtime *r,uint32_t mode) {
+static void bind_phase_policy(lie_cuda_qwen4exp_runtime *r,uint32_t mode,
+    uint32_t refine_prefill) {
     for(uint32_t i=0;i<LIE_QWEN4EXP_Q2_LAYERS;++i) {
         lie_cuda_qwen4exp_decoder_layer *layer=&r->layers[i];
         lie_cuda_qwen4exp_ffn_args *ffn=layer->kind==LIE_QWEN4EXP_RECURRENT?
@@ -629,8 +634,11 @@ static void bind_phase_policy(lie_cuda_qwen4exp_runtime *r,uint32_t mode) {
         if(layer->kind==LIE_QWEN4EXP_RECURRENT)
             r->recurrent[i].recurrent.projection_fused=!!(r->options.gdn_projection_fusion &
                 (mode==LIE_CUDA_QMM_PREFILL?1u:2u));
-        else r->attention[i].attention.projection_fused=!!(r->options.qsa_projection_fusion &
+        else {
+            r->attention[i].attention.projection_fused=!!(r->options.qsa_projection_fusion &
                 (mode==LIE_CUDA_QMM_PREFILL?1u:2u));
+            r->attention[i].attention.refine_prefill=refine_prefill;
+        }
     }
 }
 
@@ -887,6 +895,17 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     s=cuda_ok(cudaGetDevice(&r->device),e);if(s!=LIE_OK)return s;
     if(r->device!=o->gdn_launch.device)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime launch belongs to another CUDA device");
+#if LIE_SPARK_QSA_REFINE_PREFILL
+    /* This candidate is qualified separately for the original Q2 C1
+     * prefill shape. Both decode descriptors and other model/slot
+     * configurations keep the generic attention workspace. */
+    if(state_slots==1u&&config->down_physical_width!=config->expert_width&&
+       o->kv_bits==8u&&qsa_tile==256u&&o->context_capacity>=131328u&&
+       o->context_capacity<=262144u) {
+        s=lie_cuda_qsa_refine_prepare(&r->qsa_refine_prefill,e);
+        if(s!=LIE_OK)return s;
+    }
+#endif
     if(o->expert_decode_grouped) {
         s=lie_cuda_qwen4exp_experts_prepare_shared(NULL,&r->expert_decode_launch,e);
         if(s!=LIE_OK)return s;
@@ -986,7 +1005,7 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     }
     s=lie_cuda_qwen4exp_graph_init(model,weights,&graph,r->layers,r->recurrent,
         r->attention,&r->ple,&r->compute,e);if(s!=LIE_OK)return s;
-    bind_phase_policy(r,LIE_CUDA_QMM_DECODE);
+    bind_phase_policy(r,LIE_CUDA_QMM_DECODE,0u);
     s=lie_cuda_qwen4exp_decoder_bind_weights(model,weights,r->layers,
         LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);if(s!=LIE_OK)return s;
     /* Preserve the validated, immutable decode bindings before any State or
@@ -1002,7 +1021,7 @@ lie_status lie_cuda_qwen4exp_runtime_create(
             lie_qwen4exp_cohort_graph_options(&graph,state_slots);
         s=lie_cuda_qwen4exp_graph_init(model,weights,&cohort_graph,r->layers,
             r->recurrent,r->attention,&r->ple,&r->compute,e);if(s!=LIE_OK)return s;
-        bind_phase_policy(r,LIE_CUDA_QMM_DECODE);
+        bind_phase_policy(r,LIE_CUDA_QMM_DECODE,0u);
         s=lie_cuda_qwen4exp_decoder_bind_weights(model,weights,r->layers,
             LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);if(s!=LIE_OK)return s;
         saved=&r->cohort_decode_descriptors;
@@ -1063,7 +1082,7 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,uint32_t slot,
         if(s!=LIE_OK)return s;
         s=lie_cuda_qwen4exp_graph_init(r->model,r->weights,&graph,r->layers,
             r->recurrent,r->attention,&r->ple,&r->compute,e);if(s!=LIE_OK)return s;
-        bind_phase_policy(r,mode);
+        bind_phase_policy(r,mode,r->qsa_refine_prefill);
         s=lie_cuda_qwen4exp_decoder_bind_weights(r->model,r->weights,r->layers,
             LIE_QWEN4EXP_Q2_LAYERS,&r->ple,e);if(s!=LIE_OK)return s;
     }
@@ -1083,6 +1102,15 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,uint32_t slot,
     lie_cuda_qwen4exp_workspace_layout layout;
     s=lie_cuda_qwen4exp_workspace_decoder_plan(&r->compute.decoder,&layout,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
+#if LIE_SPARK_QSA_REFINE_PREFILL
+    if(r->qsa_refine_prefill&&layout.total_bytes>r->options.workspace_device_budget_bytes&&
+       lie_cuda_qsa_refine_prefill_regime(mode,rows>=256u?256u:rows,
+           state.position+rows-rows%256u,cache_capacity)) {
+        bind_phase_policy(r,mode,0u);
+        s=lie_cuda_qwen4exp_workspace_decoder_plan(&r->compute.decoder,&layout,e);
+        if(s!=LIE_OK)return cancel_and_seal(r,s,e);
+    }
+#endif
     s=workspace_ensure(r,&layout,e);if(s!=LIE_OK)return cancel_and_seal(r,s,e);
     s=lie_qwen4exp_workspace_decoder_bind_staged(&r->compute.decoder,
         &r->compute.head.mixer,&r->ple,r->workspace,&layout,r->binding_stage,

@@ -29,6 +29,18 @@ Plan `8c25e9f1690af92f6bf17e0ef09e46645b1e82a0690c230e3f714b4c875001ab`.
 Release registry SHA256 `3103f520c253086a388d7fe762adcced6d79085a1e993c18f890d5b4891b5b12`.
 Evidence `evidence/g01-spark-native-combined-q8-walk256k-20261211-r1/`.
 
+The opt-in restoration reuses the four CUDA translation units and two
+kernel headers byte for byte from `7382bac21`. The current C17 attention
+owner prices and binds the score and selector arena before launching work.
+The option applies to original Q2 C1 KV8 with aligned full 256-row tiles at
+131,328–262,144 positions on the GB10 configuration. Small or unaligned
+tiles and decode use the generic path. The planner can select the generic
+path before dispatch when the refinement arena exceeds its budget.
+Five focused CPU contracts pass three runs each in normal and ASan/UBSan
+builds, including partial tails and overlapping or truncated loans.
+Evidence `evidence/g01-spark-deep-qsa-refine-host-20261211-r1/`.
+CUDA dispatch, numerical and elapsed-time qualification remain open.
+
 ## December 11 — Restore packed Q8 shared down at fixed 2K on Spark
 
 `dd0a76796` admits the original Q2 M2048/N2560/K640 shared-down projection
