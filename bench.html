@@ -76,6 +76,21 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p id="g01-spark-combined-c1">The combined Spark development build records median PP/TG of 2,311.56/28.94 tok/s across three C1 samples with 2,048 physical prompt tokens and 32 generated tokens. A separate capture localizes the first C1/C2 divergence to the recurrent GDN branch of the first decoder layer. <a href="#g01-spark-qualification">The corrected development build</a> verifies the fixed2048 cohorts and the historical long replay.</p>
   <p>The PLE correction restores all 32 native-reference output IDs for this Spark prompt. Broader Spark acceptance and the Point retest remain open. See the <a href="data/g01-fixed2048-checkpoints-2026-12-10.json">data and plan identities</a> and the <a href="qwen-q2-q4-release-20261205.html#g01-c1-walk256k">matched Halo replay through 256K</a>.</p>
 </section>
+<section class="manual-section" aria-labelledby="g01-halo-q4-c8">
+  <h2 id="g01-halo-q4-c8">Matched Halo Q4 C8 repeat</h2>
+  <p>The archived release binary and the integrated candidate run in the same window with identical inputs. Eight users each supply 8,192 physical prompt tokens, with chunk2048 and TG128. The table reports harmonic means of two runs per arm and mode in tokens/s. TG is aggregate.</p>
+  <div class="suite-map-table">
+    <table id="g01-halo-q4-c8-table">
+      <thead><tr><th scope="col">Mode</th><th scope="col">Release PP / TG</th><th scope="col">Integrated PP / TG</th><th scope="col">PP change</th><th scope="col">TG change</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">AR</th><td data-label="Release PP / TG">1,192.75 / 73.02</td><td data-label="Integrated PP / TG">1,189.23 / 72.99</td><td data-label="PP change">−0.30%</td><td data-label="TG change">−0.03%</td></tr>
+      <tr><th scope="row">MTP</th><td data-label="Release PP / TG">1,190.67 / 71.21</td><td data-label="Integrated PP / TG">1,190.31 / 71.16</td><td data-label="PP change">−0.03%</td><td data-label="TG change">−0.07%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>All 64 archived output streams are exact. <a href="data/g01-halo-q4-c8-matched-2026-12-11.json">Download samples and receipt hashes</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-spark-qualification">
   <h2 id="g01-spark-qualification">Spark original Q2 development replay</h2>
   <p>At 2,048 physical prompt tokens and TG32, build <code>2f51b7ab4</code> measures C1 median PP/TG of 2,303.93/28.99 tok/s. All 45 output sequences match the native witness across C1, C2, C4 and C8. The separate held-output probe completes the peer and retires the cancelled request.</p>
@@ -106,6 +121,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
 
 <section class="manual-section" aria-labelledby="g01-spark-qsa-long">
   <h2 id="g01-spark-qsa-long">Spark deep QSA refinement through 256K</h2>
+  <p>The later Spark release-preset comparison at 262,015 physical tokens measures 1,393.65 → 1,738.34 tok/s prefill, with exact output IDs and prefill logits on the tested original Q2 C1 AR walks.</p>
   <p>Original Antirez Q2, C1 AR, native RoPE, chunk2048 and TG128. OFF and ON are medians of two walks on the same source. The earlier native column contains one matched walk. PP/TG are in tokens/s and exclude capture and replay.</p>
   <div class="suite-map-table">
   <table id="g01-spark-qsa-long-table">
