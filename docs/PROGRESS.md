@@ -76,6 +76,15 @@ SQLite hash and all 128 embeddings. Independent retirement passes.
 Evidence `evidence/g01-spark-deep-qsa-refine-model-trace-20261211-r1/`.
 Default-preset qualification remains open.
 
+The historical binary with SHA256 `37ae0cef7729f9d4a4255307f84fe15623f4713fdfe8911a8170701786cd91af`
+contains a refinement lower bound of 131,328 positions. Its compiled
+query-width policy calls the full-warp scorer and chooses width 32
+from 98,304 through 131,072 for the admitted 256-row tiles. The binary
+also contains the small-register selector. The source bounds that
+selector to the 65,792–131,072 context range. Compare device dispatch
+of these two components at 128K before assigning the remaining PP gap.
+Read-only binary evidence is in `evidence/g01-spark-native-qsa128k-dispatch-20261211-r1/`.
+
 ## December 11 — Qualify initial Spark Q4 original-weight admission
 
 The two same-source `dd0a76796` builds accept the original Antirez Q4
