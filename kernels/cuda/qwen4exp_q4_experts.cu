@@ -34,22 +34,52 @@ __device__ __forceinline__ float4 q4_value4(const unsigned char *row, unsigned k
     }
     return make_float4(values[0], values[1], values[2], values[3]);
 }
-__device__ __forceinline__ float4 mx_value4(const unsigned char *row, unsigned k) {
+template<unsigned Count>
+__device__ __forceinline__ void mx_values(const unsigned char *row, unsigned k,
+                                          unsigned codes, float (&values)[Count]) {
     const unsigned char *b = row + (k / 32) * 17;
-    const unsigned codes = code_word(b + 1 + k % 16);
     const unsigned bits = b[0] < 2 ? 0x00200000u << b[0] : ((unsigned)b[0] - 1u) << 23;
-    float values[4];
     #pragma unroll
-    for (unsigned i = 0; i < 4; ++i) {
+    for (unsigned i = 0; i < Count; ++i) {
         const unsigned code = (codes >> (i * 8 + (k % 32 / 16) * 4)) & 15u, mag = code & 7u;
         const int doubled = mag < 2 ? (int)mag : (int)((2u + (mag & 1u)) << ((mag >> 1) - 1));
         values[i] = __fmul_rn(__uint_as_float(bits), (float)(code & 8u ? -doubled : doubled));
     }
+}
+__device__ __forceinline__ float4 mx_value4(const unsigned char *row, unsigned k) {
+    const unsigned char *codes = row + (k / 32) * 17 + 1 + k % 16;
+    float values[4];
+    mx_values(row, k, code_word(codes), values);
     return make_float4(values[0], values[1], values[2], values[3]);
+}
+__device__ __forceinline__ bool unsupported_bf16(unsigned bits) {
+    const unsigned magnitude = bits & 0x7fffu;
+    return magnitude >= 0x7f80u || (magnitude != 0 && magnitude < 0x0080u);
+}
+__device__ __forceinline__ unsigned mx_bf16_pair(const unsigned char *row, unsigned k,
+                                                 bool &fallback) {
+    const unsigned char *codes = row + (k / 32) * 17 + 1 + k % 16;
+    float values[2];
+    mx_values(row, k, (unsigned)codes[0] | ((unsigned)codes[1] << 8), values);
+    const unsigned a = __float_as_uint(values[0]), b = __float_as_uint(values[1]);
+    fallback |= ((a | b) & 0xffffu) || unsupported_bf16(a >> 16) || unsupported_bf16(b >> 16);
+    return (a >> 16) | (b & 0xffff0000u);
 }
 __device__ __forceinline__ float reduce(float v) {
     for (unsigned d = 16; d; d >>= 1) v = __fadd_rn(v, __shfl_xor_sync(0xffffffffu, v, d));
     return v;
+}
+__device__ __forceinline__ float down_row(const unsigned char *w, const B *x, unsigned lane) {
+    float value = 0.f;
+    for (unsigned k = lane * 4; k < 640; k += 128) {
+        const uint2 activation = lie_bf16_vector::load4(x + k);
+        const float4 weights = mx_value4(w, k);
+        #pragma unroll
+        for (unsigned j = 0; j < 4; ++j)
+            value = __fmaf_rn(lie_bf16_vector::component(weights, j),
+                              lie_bf16_vector::component(activation, j), value);
+    }
+    return reduce(value);
 }
 __device__ __forceinline__ void store_gate_up(lie_cuda_qwen4exp_q4_experts_args a,
                                               unsigned pair, unsigned row, int id,
@@ -114,13 +144,7 @@ template<bool F32> __global__ void down(lie_cuda_qwen4exp_q4_experts_args a) {
     if (id >= 0 && id < 512) {
         const unsigned char *w = (const unsigned char *)a.down.encoded.data + ((size_t)id * 2560 + row) * 340;
         const B *x = (const B *)a.activations.data + ((size_t)token * 11 + slot) * 640;
-        for (unsigned k = lane * 4; k < 640; k += 128) {
-            const uint2 v = lie_bf16_vector::load4(x + k);
-            const float4 wv = mx_value4(w, k);
-            #pragma unroll
-            for (unsigned j = 0; j < 4; ++j) value = __fmaf_rn(lie_bf16_vector::component(wv, j), lie_bf16_vector::component(v, j), value);
-        }
-        value = reduce(value);
+        value = down_row(w, x, lane);
     }
     if (!lane) store_down<F32>(a, token * 11 + slot, row, id, value);
 }
@@ -246,6 +270,66 @@ __global__ void down_grouped(lie_cuda_qwen4exp_q4_experts_args a,
         }
     }
 }
+// Four live routes fill the first half of the m16n8k16 output tile.
+// Weight decoding and the BF16 output boundary remain the same as the
+// scalar route. The matrix instruction changes FP32 accumulation order.
+__global__ void down_grouped_mma(lie_cuda_qwen4exp_q4_experts_args a,
+                                 const int *items, const int *counts, const int *members) {
+    const unsigned lane = threadIdx.x & 31;
+    unsigned status = lane == 0 ? *(const unsigned *)a.status.data : 0;
+    if (__shfl_sync(0xffffffffu, status, 0)) return;
+    const grouped_route route = read_route<baseline_groups_per_item>(items, counts, members);
+    if (route.live <= 0) return;
+
+    constexpr unsigned tile = 16, row_bytes = 340;
+    const unsigned row = blockIdx.x * 64 + (threadIdx.x / 32) * tile;
+    const unsigned group = lane / 4, thread = lane % 4;
+    const unsigned token = 2 * thread;
+    float acc[4] = {};
+    if (route.expert < 512) {
+        const unsigned char *weights = (const unsigned char *)a.down.encoded.data +
+            ((size_t)route.expert * 2560 + row) * row_bytes;
+        const unsigned char *first = weights + group * row_bytes;
+        const unsigned char *second = first + 8 * row_bytes;
+        const B *activations = (const B *)a.activations.data;
+        const B *x = group < route.live ? activations + (size_t)route.pairs[group] * 640 : nullptr;
+        bool fallback = false;
+        for (unsigned k = 0; k < 640; k += 16) {
+            const unsigned i = k + 2 * thread;
+            const unsigned a0 = mx_bf16_pair(first, i, fallback);
+            const unsigned a1 = mx_bf16_pair(second, i, fallback);
+            const unsigned a2 = mx_bf16_pair(first, i + 8, fallback);
+            const unsigned a3 = mx_bf16_pair(second, i + 8, fallback);
+            const unsigned b0 = x ? lie_bf16_vector::load2(x + i) : 0;
+            const unsigned b1 = x ? lie_bf16_vector::load2(x + i + 8) : 0;
+            fallback |= unsupported_bf16(b0) || unsupported_bf16(b0 >> 16) ||
+                        unsupported_bf16(b1) || unsupported_bf16(b1 >> 16);
+            mma(acc, a0, a1, a2, a3, b0, b1);
+        }
+        #pragma unroll
+        for (unsigned col = 0; col < 2; ++col)
+            if (token + col < route.live)
+                fallback |= !isfinite(bf(acc[col])) || !isfinite(bf(acc[2 + col]));
+        if (__any_sync(0xffffffffu, fallback)) {
+            for (unsigned col = 0; col < route.live; ++col) {
+                const unsigned pair = route.pairs[col];
+                const B *input = activations + (size_t)pair * 640;
+                for (unsigned channel = 0; channel < tile; ++channel) {
+                    const float value = down_row(weights + channel * row_bytes, input, lane);
+                    if (!lane) store_down<false>(a, pair, row + channel, route.expert, value);
+                }
+            }
+            return;
+        }
+    }
+    #pragma unroll
+    for (unsigned col = 0; col < 2; ++col)
+        if (token + col < route.live) {
+            const unsigned pair = route.pairs[token + col];
+            store_down<false>(a, pair, row + group, route.expert, acc[col]);
+            store_down<false>(a, pair, row + group + 8, route.expert, acc[2 + col]);
+        }
+}
 template<unsigned OutputsPerWarp>
 void launch_grouped_down(const lie_cuda_qwen4exp_q4_experts_args &a,
                          const lie_cuda_expert_plan &plan, unsigned max_items) {
@@ -296,8 +380,12 @@ extern "C" lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(
 }
 extern "C" lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *plan,
-    uint32_t max_items, bool two_outputs_per_warp, lie_error *e) {
-    if (two_outputs_per_warp) launch_grouped_down<2>(*a, *plan, max_items);
+    uint32_t max_items, lie_cuda_q4_down_variant variant, lie_error *e) {
+    if (variant == LIE_CUDA_Q4_DOWN_MMA)
+        down_grouped_mma<<<dim3(40, max_items * baseline_groups_per_item), 128, 0,
+                           (cudaStream_t)a->stream>>>(*a, (const int *)plan->items.data,
+                           (const int *)plan->counts.data, (const int *)plan->members.data);
+    else if (variant == LIE_CUDA_Q4_DOWN_PAIRED) launch_grouped_down<2>(*a, *plan, max_items);
     else launch_grouped_down<1>(*a, *plan, max_items);
     return launched(e);
 }

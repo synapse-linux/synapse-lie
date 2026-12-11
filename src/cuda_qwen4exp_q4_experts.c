@@ -36,8 +36,13 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_
         lie_kernel_variant_enabled(true, getenv("LIE_DIAG_SPARK_Q4_GROUPED_GATE_UP_TWO_OUTPUTS"));
     s = lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(a, plan, max_items, paired_gate_up, e);
     if (s != LIE_OK) return s;
-    const bool two_outputs_per_warp = a->rows == 2048 && !a->output_f32 && plan->prefill &&
-        lie_kernel_variant_enabled(plan->route_tile == LIE_CUDA_EXPERT_Q4_ROUTE_TILE,
-            getenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS"));
-    return lie_cuda_qwen4exp_q4_down_grouped_kernel(a, plan, max_items, two_outputs_per_warp, e);
+    lie_cuda_q4_down_variant down = LIE_CUDA_Q4_DOWN_SINGLE;
+    if (a->rows == 2048 && !a->output_f32 && plan->prefill) {
+        const bool standard_routes = plan->route_tile == LIE_CUDA_EXPERT_Q4_ROUTE_TILE;
+        if (standard_routes && lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_DOWN_MMA")))
+            down = LIE_CUDA_Q4_DOWN_MMA;
+        else if (lie_kernel_variant_enabled(standard_routes, getenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS")))
+            down = LIE_CUDA_Q4_DOWN_PAIRED;
+    }
+    return lie_cuda_qwen4exp_q4_down_grouped_kernel(a, plan, max_items, down, e);
 }

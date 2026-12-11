@@ -2,6 +2,7 @@
 /* Fixed encoded operands for the direct and grouped original-Q4 GPU leaves. */
 #include "cuda_qwen4exp_q4_experts_internal.h"
 #include <cuda_runtime_api.h>
+#include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -42,7 +43,7 @@ static uint32_t mix(uint32_t state) {
     return state ^ (state >> 16);
 }
 
-static void fill_weights(lie_cuda_span buffer, int q4, uint32_t seed) {
+static void fill_weights(lie_cuda_span buffer, int q4, uint32_t seed, bool normal_mx) {
     const unsigned block = q4 ? 144 : 17;
     const size_t expert_bytes = buffer.bytes / EXPERTS;
     uint8_t *bytes = malloc(expert_bytes);
@@ -57,7 +58,7 @@ static void fill_weights(lie_cuda_span buffer, int q4, uint32_t seed) {
                 bytes[offset + 3] = 0x17;
             } else {
                 /* Include E8M0-half's two special exponents alongside normals. */
-                bytes[offset] = base % 23 < 2 ? (uint8_t)(base % 23) :
+                bytes[offset] = !normal_mx && base % 23 < 2 ? (uint8_t)(base % 23) :
                     (uint8_t)(114u + base % 10u);
             }
         }
@@ -153,6 +154,52 @@ static uint64_t compare(lie_cuda_span reference, lie_cuda_span grouped, const in
     return reference.bytes / 2;
 }
 
+static float wide_bf16(uint16_t word) {
+    uint32_t bits = (uint32_t)word << 16;
+    float value;
+    memcpy(&value, &bits, sizeof(value));
+    return value;
+}
+
+static bool within_down_tolerance(float expected, float actual) {
+    return isfinite(expected) && isfinite(actual) &&
+        fabsf(expected - actual) <= 1e-5f + 0.008f * fabsf(expected);
+}
+
+static void compare_mma(lie_cuda_span reference, lie_cuda_span grouped, const int32_t *ids,
+                        int32_t fallback_expert) {
+    uint16_t *a = malloc(reference.bytes), *b = malloc(grouped.bytes);
+    REQUIRE(a && b && reference.bytes == grouped.bytes);
+    CUDA(cudaMemcpy(a, reference.data, reference.bytes, cudaMemcpyDeviceToHost));
+    CUDA(cudaMemcpy(b, grouped.data, grouped.bytes, cudaMemcpyDeviceToHost));
+    REQUIRE(!within_down_tolerance(1.f, .98f) && !within_down_tolerance(0.f, NAN));
+    uint64_t distinct = 0, fallback_words = 0;
+    float max_abs = 0;
+    for (size_t i = 0; i < reference.bytes / 2; ++i) {
+        const int32_t expert = ids[i / HIDDEN];
+        if (expert == EXPERTS) REQUIRE(a[i] == 0 && b[i] == 0);
+        if (expert == fallback_expert && i % HIDDEN < 16) {
+            REQUIRE(a[i] == b[i]);
+            ++fallback_words;
+        }
+        const float expect = wide_bf16(a[i]), actual = wide_bf16(b[i]);
+        if (!within_down_tolerance(expect, actual)) {
+            fprintf(stderr, "Q4 MMA word %zu differs: %04x versus %04x (%g versus %g)\n",
+                i, a[i], b[i], expect, actual);
+            exit(1);
+        }
+        distinct += a[i] != b[i];
+        max_abs = fmaxf(max_abs, fabsf(expect - actual));
+    }
+    if (fallback_expert >= 0) REQUIRE(fallback_words >= 16);
+    printf("{\"checked_down_words\":%llu,\"different_words\":%llu,"
+           "\"exact_fallback_words\":%llu,\"max_abs\":%.9g}\n",
+        (unsigned long long)(reference.bytes / 2), (unsigned long long)distinct,
+        (unsigned long long)fallback_words, max_abs);
+    free(b);
+    free(a);
+}
+
 static void check_guard(const lie_cuda_qwen4exp_q4_experts_args *a,
                         const lie_cuda_expert_plan *plan, uint32_t max_items,
                         uint32_t expected_status) {
@@ -174,7 +221,7 @@ static void check_guard(const lie_cuda_qwen4exp_q4_experts_args *a,
     }
 }
 
-static void run(const lie_cuda_qwen4exp_q4_experts_args *weights, unsigned rows) {
+static void run(const lie_cuda_qwen4exp_q4_experts_args *weights, unsigned rows, bool mma) {
     lie_cuda_qwen4exp_q4_experts_args direct = *weights, grouped;
     lie_cuda_qwen4exp_q4_experts_sizes sizes;
     direct.rows = rows;
@@ -205,10 +252,28 @@ static void run(const lie_cuda_qwen4exp_q4_experts_args *weights, unsigned rows)
     CUDA(cudaMemcpy(&status, grouped.status.data, sizeof(status), cudaMemcpyDeviceToHost));
     REQUIRE(status == 0);
     uint64_t words = compare(direct.activations, grouped.activations, ids, WIDTH);
-    words += compare(direct.output, grouped.output, ids, HIDDEN);
+    if (mma) compare_mma(direct.output, grouped.output, ids, -1);
+    else words += compare(direct.output, grouped.output, ids, HIDDEN);
     printf("{\"rows\":%u,\"exact_bf16_words\":%llu}\n", rows, (unsigned long long)words);
 
-    if (rows == 2048) {
+    if (mma) {
+        /* One subnormal block forces the reached expert's first output tile
+         * through the existing scalar reduction, including all of its rows. */
+        const size_t expert_bytes = weights->down.encoded.bytes / EXPERTS;
+        uint8_t *block = (uint8_t *)weights->down.encoded.data + ids[0] * expert_bytes;
+        const uint8_t subnormal[] = {0, 0x11};
+        CUDA(cudaMemcpy(block, subnormal, sizeof(subnormal), cudaMemcpyHostToDevice));
+        launch(&direct, NULL, 0);
+        launch(&grouped, &plan, route_sizes.max_items);
+        CUDA(cudaStreamSynchronize(direct.stream));
+        CUDA(cudaMemcpy(&status, direct.status.data, sizeof(status), cudaMemcpyDeviceToHost));
+        REQUIRE(status == 0);
+        CUDA(cudaMemcpy(&status, grouped.status.data, sizeof(status), cudaMemcpyDeviceToHost));
+        REQUIRE(status == 0);
+        compare_mma(direct.output, grouped.output, ids, ids[0]);
+    }
+
+    if (rows == 2048 && !mma) {
         cudaEvent_t begin, end;
         CUDA(cudaEventCreate(&begin));
         CUDA(cudaEventCreate(&end));
@@ -245,7 +310,9 @@ int main(int argc, char **argv) {
         puts("{\"engine\":\"spark-q4-grouped-prefill\",\"synthetic\":true}");
         return 0;
     }
-    REQUIRE(argc == 1);
+    const bool mma = argc == 2 && !strcmp(argv[1], "--mma-numerics");
+    REQUIRE(argc == 1 || mma);
+    if (mma) REQUIRE(setenv("LIE_DIAG_SPARK_Q4_DOWN_MMA", "1", 1) == 0);
     int devices = 0;
     if (cudaGetDeviceCount(&devices) != cudaSuccess || !devices) return 77;
     cudaStream_t stream;
@@ -259,12 +326,12 @@ int main(int argc, char **argv) {
     weights.gate.encoded = allocate(sizes.gate_bytes);
     weights.up.encoded = allocate(sizes.up_bytes);
     weights.down.encoded = allocate(sizes.down_bytes);
-    fill_weights(weights.gate.encoded, 1, 287);
-    fill_weights(weights.up.encoded, 1, 739);
-    fill_weights(weights.down.encoded, 0, 1337);
+    fill_weights(weights.gate.encoded, 1, 287, false);
+    fill_weights(weights.up.encoded, 1, 739, false);
+    fill_weights(weights.down.encoded, 0, 1337, mma);
     CUDA(cudaDeviceSynchronize());
-    run(&weights, 13);
-    run(&weights, 2048);
+    if (!mma) run(&weights, 13, false);
+    run(&weights, 2048, mma);
     CUDA(cudaFree(weights.down.encoded.data));
     CUDA(cudaFree(weights.up.encoded.data));
     CUDA(cudaFree(weights.gate.encoded.data));

@@ -11,8 +11,13 @@ lie_status lie_cuda_qwen4exp_q4_gate_up_kernel(const lie_cuda_qwen4exp_q4_expert
 lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q4_experts_args *, lie_error *);
 lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(const lie_cuda_qwen4exp_q4_experts_args *,
     const lie_cuda_expert_plan *, uint32_t max_items, bool two_outputs_per_warp, lie_error *);
+typedef enum {
+    LIE_CUDA_Q4_DOWN_SINGLE,
+    LIE_CUDA_Q4_DOWN_PAIRED,
+    LIE_CUDA_Q4_DOWN_MMA
+} lie_cuda_q4_down_variant;
 lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(const lie_cuda_qwen4exp_q4_experts_args *,
-    const lie_cuda_expert_plan *, uint32_t max_items, bool two_outputs_per_warp, lie_error *);
+    const lie_cuda_expert_plan *, uint32_t max_items, lie_cuda_q4_down_variant, lie_error *);
 /* The caller has validated the route loans and enqueued their plan on this stream. */
 lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_q4_experts_args *,
     const lie_cuda_expert_plan *, uint32_t max_items, lie_error *);

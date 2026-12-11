@@ -49,8 +49,8 @@ lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(
 }
 lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *p,
-    uint32_t max_items, bool two_outputs_per_warp, lie_error *e) {
-    assert(p->route_tile == 16u && max_items == 35u && !two_outputs_per_warp);
+    uint32_t max_items, lie_cuda_q4_down_variant variant, lie_error *e) {
+    assert(p->route_tile == 16u && max_items == 35u && variant == LIE_CUDA_Q4_DOWN_SINGLE);
     return lie_cuda_qwen4exp_q4_down_kernel(a, e);
 }
 static void drain(void) {
