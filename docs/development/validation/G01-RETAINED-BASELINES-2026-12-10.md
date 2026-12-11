@@ -2635,6 +2635,54 @@ does not supply throughput numbers. Run
 `python3 evidence/g01-spark-deep-qsa-refine-model-trace-20261211-r1/replay-dispatch.py`
 in `worktrees/g01-spark-serving`.
 
+The retained native binary's disassembly bounds matrix refinement to
+131,328–262,144, so it cannot explain the earlier 128K advantage. The
+same binary calls the native context-width policy and full-warp scorer
+and contains the small-register selector. The pinned source chooses
+32 query rows from 98,304 through 131,072 and enables the register
+selector for the reached 256-row tiles with ratio four and budget 2,048.
+These are reachable source paths. Obtain a matched device trace before
+assigning the measured gap. The read-only disassembly is in
+`worktrees/g01-spark-serving/evidence/g01-spark-native-qsa128k-dispatch-20261211-r1/`.
+
+### Spark release-preset QSA comparison
+
+The two masked client sets use the full application build from
+`dgx-spark-cuda-release`, with the same common toolchain and application
+overrides. The engine's Q8 shared gate/up and shared down options retain
+their preset values. The exported CMake settings agree except for QSA
+refinement. The independent verifier checks the six executable hashes,
+build identities and shutdown of the masked build container.
+
+The first archive included 2 GB of retained documentation and evidence.
+It was retired before compilation and its plan, hash and release receipt
+remain in `g01-spark-preset-qsa-build-20261211-r1`. Its oversized local
+archive was removed after retirement. The following source-only build
+uses the same pinned source, retains 45,236,829 bytes of build inputs
+and verifies. An initial SSH timeout before that stage is retained.
+Build plan `1a59965f119bb2c58b396e06d96d50d2ca2738668a4ee65bcd5e2101c9891177`.
+
+The comparison preserves the six original frontiers through 262,015,
+chunk2048, output TG128, native RoPE, capacity 262,144 and the prior
+temporary checkpoint policy. The frozen gate requires all generated IDs
+and prefill logits to match the historical native witness. It checks
+equal checkpoint policy in the matched arms, at least 10% PP gain in
+both final-frontier pairs and a final candidate median within 3% below
+the single historical native result. Below the refinement boundary,
+each PP pair may lose up to 2%. For TG the median floor is −2% at every
+frontier, with a −2% pair floor except −6% at 64K. The earlier control
+TG differed 5.02% between repeats at that frontier. The earlier ABBA
+showed a final gain of 24.65–24.77% and PP differences within 0.45%
+at the lower frontiers. These bounds qualify this composition and
+leave full product and Spark SP closure to their own evidence.
+
+The local gate rehearsal passes the previous comparison and rejects
+four injected output, restore, prefill and decode faults. The new
+comparison uses plan
+`8934276bd4cf5e34da6f8fc438d958afb7e4b4ceafc6456c070a245e6c76c76d`.
+The preset's final selection awaits its result and release verification.
+Evidence is in `worktrees/g01-spark-serving/evidence/g01-spark-preset-qsa-walk256k-20261211-r1/`.
+
 ### Spark original Q4 C1 device guard
 
 Two same-source `dd0a76796` builds run original Antirez Q4 on the
