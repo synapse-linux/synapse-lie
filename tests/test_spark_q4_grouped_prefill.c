@@ -194,6 +194,7 @@ static void run(const lie_cuda_qwen4exp_q4_experts_args *weights, unsigned rows)
     int32_t *ids = fill_ids(direct.expert_ids, rows);
     lie_cuda_expert_plan_sizes route_sizes;
     lie_cuda_expert_plan plan = make_plan(&direct, &route_sizes);
+    CUDA(cudaDeviceSynchronize());
     const lie_cuda_span outputs[] = {direct.activations, direct.output, grouped.activations, grouped.output};
     for (size_t i = 0; i < sizeof(outputs) / sizeof(*outputs); ++i)
         CUDA(cudaMemsetAsync(outputs[i].data, 0xff, outputs[i].bytes, direct.stream));
@@ -225,9 +226,11 @@ static void run(const lie_cuda_qwen4exp_q4_experts_args *weights, unsigned rows)
 
     /* A rejected pick or upstream fault suppresses all grouped writes. */
     int32_t bad = -1;
-    CUDA(cudaMemcpy(direct.expert_ids.data, &bad, sizeof(bad), cudaMemcpyHostToDevice));
+    CUDA(cudaMemcpyAsync(direct.expert_ids.data, &bad, sizeof(bad), cudaMemcpyHostToDevice,
+                         grouped.stream));
     check_guard(&grouped, &plan, route_sizes.max_items, LIE_Q4_EXPERT_ID);
-    CUDA(cudaMemcpy(direct.expert_ids.data, ids, sizeof(*ids), cudaMemcpyHostToDevice));
+    CUDA(cudaMemcpyAsync(direct.expert_ids.data, ids, sizeof(*ids), cudaMemcpyHostToDevice,
+                         grouped.stream));
     grouped.upstream_status = allocate(sizeof(uint32_t));
     CUDA(cudaMemsetAsync(grouped.upstream_status.data, 1, sizeof(uint32_t), grouped.stream));
     check_guard(&grouped, &plan, route_sizes.max_items, LIE_Q4_EXPERT_UPSTREAM);
@@ -261,6 +264,7 @@ int main(int argc, char **argv) {
     fill_weights(weights.gate.encoded, 1, 287);
     fill_weights(weights.up.encoded, 1, 739);
     fill_weights(weights.down.encoded, 0, 1337);
+    CUDA(cudaDeviceSynchronize());
     run(&weights, 13);
     run(&weights, 2048);
     CUDA(cudaFree(weights.down.encoded.data));
