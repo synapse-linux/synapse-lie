@@ -1,3 +1,25 @@
+## December 11 — Compact original-Q4 grouped route items on Spark
+
+`6667b7eaa` gives each original-Q4 prefill consumer group its own route item
+when `LIE_DIAG_SPARK_Q4_COMPACT_ROUTES=1`. The four route members, their F32
+reduction order and the quantized weights are preserved. The grouped grid
+uses 6,145 slots instead of 7,684 and the route loan grows by 50,688 bytes.
+The host and sanitizer contracts verify the loan capacity and dispatch.
+The masked build, the original-Q4 device comparison and the independent
+artifact and retirement reviews pass. The 2,047-row Q4 and original-Q2
+dispatch controls also pass.
+
+With physical PP2048, chunk2048, TG32, C1 and one excluded warmup per arm,
+the same-binary ABBA reaches 318.007 PP from 316.478, with paired gains of
+0.329% and 0.638%. TG is 25.954 versus 26.054 with paired differences of
+−0.435% and −0.328%. All 128 output IDs and prefill and decode logit hashes
+match their references. Both traces execute 3,072 direct decode kernels.
+The compact selector remains opt-in while the decode timing guard is
+repeated. The four timing commands, 20 sealed artifacts, local replay and
+both external retirement scans pass. The timing plan is
+`e640a4216987a01870a9496de559d74a049a9874d336450f9ee08dc9d9fedb9a`.
+See `evidence/g01-spark-q4-compact-routes-{device,model2k}-20261211-r1/`.
+
 ## December 11 — Qualify automatic grouped original-Q4 prefill on Spark
 
 The `dgx-spark-cuda-release` preset selects grouped prefill for original
