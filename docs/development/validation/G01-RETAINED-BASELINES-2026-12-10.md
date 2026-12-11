@@ -1037,6 +1037,49 @@ Registry `45a5ef95d5319193000ca637b62f7b842ca475bf587693c35ed861afce43b988`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-f32-score-prefetch-model2k-20261212-r1/`.
 Replay `python3 review.py remote "$(cat plan.sha256)"` in the scope.
 
+#### Halo automatic F32 selector and the Q4 configuration gap
+
+The normal `8087834f4` binary compares its default short-MTP path with
+`LIE_DIAG_F32_SCORE_PREFETCH=0` on both original checkpoints. The two
+paired C1 samples per model use the same physical PP2048, chunk2048,
+TG128, native RoPE, capacity 4,096 and cache off. A separate set of
+traces confirms 12 short-MTP lookahead launches per model and none
+in AR, capacity 4,097, 2,047-token tails or YaRN capacity 262,273.
+
+| Model | Median paired PP delta | Median paired TG delta | Short leaf device sum |
+| --- | ---: | ---: | ---: |
+| Q2 | +0.325% | +0.058% | 140.40 → 134.95 ms |
+| Q4 | +0.171% | −0.354% | 136.23 → 130.31 ms |
+
+Within each model the timing arms and the paired snapshot continuations
+match all emitted IDs and speculation counters. The F32 candidate and
+its opt-out both reuse 2,048 tokens through the temporary snapshot
+with zero replay. The emitted policy label is `snapshot-auto`.
+
+The frozen reviewer exits 1 because both current Q4 timing arms diverge
+at token 69 from the archived Q4 output. Input IDs and model metadata
+match. The historic private relink used a different binary and explicit
+Q4 routed and fused GDN switches. Its Q4 control has 48
+`RoutedPairDsHalfWaveKernel` and 96 `RoutedDownPadAliasKernel` launches.
+The default control instead has 144 `mul_mat_vec_q_moe` launches and
+96 `mul_mat_q` launches in the entire TG1 profile. Its PP is about
+609–611 tok/s under both F32 choices, versus about 1,701 tok/s for the
+earlier configured control median. The launch difference is the first
+configuration lead. The same-binary F32 pair isolates the lookahead
+effect. It leaves attribution of the historical Q4 gap and cross-build
+task quality open.
+
+All 181 sealed artifact hashes and two empty retirement scans verify.
+The frozen review failure is preserved. The supplemental
+`python3 paired-audit.py` reproduces the matched pairs and records the
+historical environment differences without changing the archived gate.
+Plan `d3fc2f70c65879b983ffe3aa74ba8230459bcd6cd988f738e86ad28db39fd806`.
+Released registry `ec6a911394e2f82f1189230ece333651bfb0d7bef8804f36c3014afbd1535dce`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-score-prefetch-default-20261212-r1/`.
+The next comparison holds the binary, physical history and F32 setting
+fixed and changes only the archived Q4 prefill options, with automatic
+dispatch left to a separate promotion and correctness decision.
+
 #### Four-head dense F32 attention at fixed 2K
 
 The paired workgroup change shares half K/V loads across four query heads
@@ -2165,6 +2208,16 @@ models retain their own terms. The following entries inform the
 existing G01 work without adding a runtime dependency.
 [Catalog](https://github.com/lxe/inference-optimization/tree/eae24f705385ac425f33048988bb196db53dc083),
 [notice](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/NOTICE.md).
+
+The same-model PLE rewind entry is a useful follow-up to the existing
+per-row MTP rollback path. It rebuilds the accepted conv history from
+pre-step state and retained conv inputs. Its claimed memory savings use
+a 16-row snapshot layout and its speed effect is unmeasured. Price the
+actual writes and waits at LIE's two or three reached rows before changing
+the state owner. A useful fixture would compare every retained PLE history
+word and the next proposal after the first or second draft is rejected.
+This keeps PLE history rewind distinct from GDN and predictor-state
+restoration. [PLE rewind case study](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/ple-conv-history-rewind-by-recompute.md).
 
 Two transfers now have original-weight results. Grouping the Halo Q2
 gate/up work raises adaptive MTP decode from 34.509 to 35.194 tok/s with
@@ -4011,6 +4064,22 @@ independent release pass. Bench SHA256
 `4ed311e118f96ae2c20cefd0303e285e5982d2f2a842ca2f32a830b0ddba2237`.
 Plan `8d5e6ff6a3f6e68ae77c0cd99d6f4751e997915ac22e7e4acf64fb13f7c6e04a`.
 See `worktrees/g01-spark-serving/evidence/g01-spark-sp16-integrated-quality-20261210-r1/`.
+
+The December 12 ring-only replay uses the same physical Q2 input,
+`7382bac21` and `c469cfd5f`, C1 AR, chunk2048 and no cache. Both reach
+natural EOS at 1,238 tokens with the cap raised to 2,047. All IDs agree
+with each other and the first 1,024 match the earlier capped receipt.
+The answer now covers reader and writer ownership, acquire/release on
+the peer and own cursors, full and empty checks, and wraparound. Its
+later prose contradicts the code for the peer cursor load and
+overgeneralizes how C++ atomic operations map to x86. This is equivalent
+behavior on the retained case with a shared explanation defect.
+
+The independent release and local replay verify 18 files and two empty
+scans. Released registry
+`c2762d60b732d86d5f329578f03ebcb8441db108bfb75018a10604c2ff42be93`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-sp16-ring-eos-20261212-r1/`.
+The broader retained library and memo quality gaps still apply.
 
 #### Spark GDN arena eligibility under a bounded memory plan
 
