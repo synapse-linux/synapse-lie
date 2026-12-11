@@ -1335,6 +1335,51 @@ Build and preparation
 Host tests
 `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-async-host-20261211-r1/`.
 
+#### Canonical Q4 prepared-row comparison through 32K
+
+The same observer and original Q4 GGUF repeat OFF/ON/ON/OFF at the
+first 16 frontiers of the December 5 corpus. The allocation remains
+262,273 positions, C1 AR, PP2048 and TG128. Each continuation restores
+its input frontier with zero replay. All 8,192 generated IDs across
+the four arms match the retained reference. Each enabled arm records
+64,011 async batches, 512,060 rows and zero async failures. Both
+controls record zero async work. The four processes report
+163.290–163.300 MB of logical reads.
+
+| Pair, buffered to async | PP tok/s | PP change | TG tok/s | Time blocked on PLE, s |
+| --- | ---: | ---: | ---: | ---: |
+| A0 to B1 | 826.22 → 1,102.76 | +33.47% | 28.070 → 28.304 | 14.503 → 4.435 |
+| A3 to B2 | 1,156.46 → 984.11 | −14.90% | 28.289 → 28.088 | 3.027 → 8.042 |
+
+Rates divide total phase tokens by total phase time in each process.
+Across the 32 paired frontier differences, subtracting the change in
+time blocked before PLE readiness leaves at most 13.502 ms per chunk.
+The async reader gains at 16 of 16 frontiers against the opening
+control and 3 of 16 against the closing control. Whole-process reclaim
+and major-fault counts vary, and the original files sit on Btrfs.
+These observations locate the varying time at the PLE dependency.
+They do not identify file residency, physical SSD traffic or the
+cause of the difference from the earlier software revision.
+
+Keep the async reader diagnostic. First compare repeated buffered
+controls on the same canonical corpus and capture PLE-file-specific
+residency or I/O evidence alongside the blocked wait. Then recheck the
+old and current source revisions with the same observer and storage
+conditions. The external catalog's host-gather case includes Qwen3.8
+and separates first-touch from resident performance. Its cited filesystem
+test covers DeepSeek Engram on other mounts. Treat both as hypotheses
+for matching storage conditions while preserving the original GGUF.
+[Host row gather](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/model-specific/ngram-embedding-table-off-gpu-async-row-gather.md) ·
+[Random pread experiment](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/hardware-os/filesystem-choice-for-random-preads.md).
+
+Preflight, four workloads and review exit zero. The frozen and local
+reviews agree. All 37 hashes, model metadata and two independent empty
+owned-process and KFD scans verify. Plan
+`f9625f0d0900fc030d7b6f6f27c0d8b5a0d993c5e4d2307456583d5ccb0867fc`.
+Release `5ea4db891d44792688e1837be4558eed48bd4c557e7dc1db4e15353a17751936`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-async-canonical32k-20261211-r1/`.
+Replay `python3 review.py remote "$(cat plan.sha256)"` from that scope.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
@@ -1907,6 +1952,18 @@ Deferred host reads and graph truncation also depend on verified
 acceptance, cancellation and ownership. Evaluate them after the
 same-history stage data identifies the wait or repeated work.
 [DeepInfer deployment Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md#speculative-decoding).
+
+The catalog's verify-row caps are measured on other model and hardware
+combinations. Halo C1 already shows a rising target cost from two to
+three rows on exact matched histories. Use its measured per-width cost
+and committed tokens to evaluate the existing adaptive policy on the
+pinned Halogen prompts. For deferred accept readback, first establish
+whether a host wait is on the critical path and check output, rejection,
+stop and cancellation together. The catalog records three changed
+answers in the standalone donor experiment.
+[Verify row limits](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/verify-rows-in-weight-bound-regime.md) ·
+[Per-step cost model](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/cost-model-per-step-draft-length.md) ·
+[Deferred accept readback](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/greedy-accept-sync-elimination.md).
 
 The clearest transfer is expert grouping. The LIE probe below finds
 20.24–29.65% repeated routed selections and the gate-only experiment
