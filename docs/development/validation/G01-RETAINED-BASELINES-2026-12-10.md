@@ -2652,6 +2652,38 @@ Plan `14d94578c79606a47a86e2343bee5ab9c2b8756082a266770a75a4d6e35b56e5`.
 Run `python3 evidence/g01-spark-original-q4-guard-model2k-20261211-r1/offline-review.py`
 in `worktrees/g01-spark-serving`.
 
+The CUDA attribution run uses the same original Q4 input and binary. The
+prefill logits and all 32 output IDs match the guard. The device interval
+runs from the 2,048-row embedding to the first one-row decode embedding.
+The kernel intervals do not overlap and their union is 14,292.64 ms.
+
+| Family | Launches | Kernel time, ms | Share |
+| --- | ---: | ---: | ---: |
+| Routed Q4_K gate/up | 48 | 9,605.62 | 67.21% |
+| Routed MXFP4 down | 48 | 4,010.96 | 28.06% |
+| Shared Q8 gate/up | 96 | 66.40 | 0.46% |
+| Shared Q8 down | 48 | 12.53 | 0.09% |
+| Shared activation and publication | 96 | 3.47 | 0.02% |
+| Remaining model kernels | 1,904 | 593.65 | 4.15% |
+
+The two routed launches use 2,048 token rows and 11 route slots per
+layer. The gate/up source reconstructs original Q4_K weights per row,
+and the down source uses original MXFP4. Reusing the weights over groups
+of admitted rows is the next gate/up experiment. Preserve the existing
+decode leaf and verify routing, BF16 activation, output and resource use
+with a fixed-operand oracle before a matched original-Q4 timing gate.
+The attribution does not measure hardware memory bytes or predict the
+benefit of a replacement.
+
+R1 omits the keeper's descendant tracking and aborts with exit 125 when
+Nsight's child starts using the GPU. Its first external check fails.
+The ownership audit and repeated release check find no process or GPU
+client. R2 uses the existing process-tree gate. The profile, 11 hashes,
+offline SQLite replay and independent release all pass. Plan
+`f9ccc5223293d5161a0573ce907f4c1ad98ab8c3771fd539c4a8087a479d0e6e`.
+Run `python3 evidence/g01-spark-original-q4-pp2048-device-20261211-r2/offline-attribution.py`
+in `worktrees/g01-spark-serving`.
+
 ### Halo seven decoders and eight cold prompts
 
 The original Q2 server runs two AR and two MTP cases with the cold-exclusive
@@ -2673,9 +2705,26 @@ exits 1 for the AR losses. The scheduler ring loses events when its 128
 entries are pending. The initial local collector also exits 1 because it
 retains the predecessor label. The corrected collector verifies all 190
 hashes. The isolated replay passes both complete MTP traces. Independent
-retirement passes and the node is released. Repeat only the two AR cells
-with a qualification-only trace consumer that proves zero drops.
+retirement passes and the node is released.
 See `worktrees/g01-halo-serving/evidence/g01-halo-serving-cold8-late1-20261211-r1/offline-review.json`.
+
+R2 repeats only the original AR cases. The shipped scheduler objects are
+relinked with a qualification-only consumer. It copies events under the
+existing scheduler lock and writes them after trace shutdown. Synthetic host
+checks capture 350 events with zero drops in normal and ASan/UBSan builds.
+The two AR traces contain all 262 and 302 events. Each reaches eight
+decode rows, retires all eight requests and gives HTTP 429 to request nine.
+The uninterrupted exclusive spans contain zero decode events and no other
+cold-prefill dispatch. Each late/all-cold prompt spans four chunks. All 16
+physical prompt streams and 1,536 generated IDs match R1.
+
+The sealed review and its local replay pass with 103 collected hashes.
+Independent retirement confirms two empty owned-process and KFD scans.
+Plan `f90a25fc3fb07e49d056441eb0ed2567adf97e91054c17f716ef225cde47674c`.
+Release SHA256 `0223ddfa681e8c78e5e1f0e2e76db542bd5e4819cab657e1d84690995d3c00e6`.
+Use the uninstrumented policy measurements for latency and throughput.
+Run `python3 evidence/g01-halo-serving-cold8-late1-20261211-r2/replay-ar.py`
+in `worktrees/g01-halo-serving`.
 
 ### Optional delegation during G01
 
