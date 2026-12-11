@@ -848,7 +848,12 @@ cohorts remain open.
 [Q4 measurements and retirement](PROGRESS.md#december-11--qualify-cold-original-q4-at-128k-on-spark).
 
 A later paced shared-core Q4 C1 walk reaches 262,015 tokens with zero
-prefix replay. The original Q2/Q4 cold cohort campaign reaches C2/C4/C8
+prefix replay. The `b0e99e683` repeat preserves all four streams and
+raises incremental PP at the final frontier from 373.36 to 393.76
+tok/s. AR TG moves from 23.77 to 23.30 tok/s. There is one sample
+per build at each frontier.
+[Paced repeat](PROGRESS.md#december-11--repeat-the-paced-spark-q4-walk-with-the-current-default).
+The original Q2/Q4 cold cohort campaign reaches C2/C4/C8
 on both checkpoints. Q2 matches all 14 archived outputs. Q4 C4 at 16K
 has a peer divergence at index 81, and Q4 C8 at 8K agrees across peers
 while differing at index 99 from archived C1. SP18 stays open pending

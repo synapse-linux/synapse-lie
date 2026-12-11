@@ -1,3 +1,29 @@
+## December 11 — Repeat the paced Spark Q4 walk with the current default
+
+The original Q4 C1 AR repeat on `b0e99e683` uses the physical histories,
+chunk2048, TG128 and 120-second pauses of `0032f15e95`. All 512
+output IDs match. The three continuation points restore without replay.
+
+| Physical prompt | Retained → current PP, tok/s | Retained → current TG, tok/s |
+| ---: | ---: | ---: |
+| 65,536 | 443.23 → 478.69 | 24.23 → 23.99 |
+| 131,072 | 429.04 → 460.67 | 24.37 → 23.99 |
+| 196,608 | 413.04 → 440.64 | 23.99 → 23.51 |
+| 262,015 | 373.36 → 393.76 | 23.77 → 23.30 |
+
+Prefill improves 5.46–8.00%. Decode is 1.0–2.0% lower. Each
+frontier has one sample per build. The current platform peaks at
+81.3 °C with the retained 85 °C guard. The 1,046.19-second invocation
+includes 360.01 seconds of pauses, outside phase throughput.
+The frozen review, 13 file hashes, offline replay and two empty
+retirement scans pass. The unpaced request and long cohorts have
+their own acceptance.
+
+Scope `evidence/g01-spark-q4-default-paced256k-20261211-r1/`.
+Plan `0dd581ac3cd2dec9a25aa0d730682cc33623bb1eb083e2a18ba94cce70aeed6d`.
+Registry `cae6ffa5619dd322796704f12154ce104a85fabd7a5687f8d7462621c21b26b7`.
+Repeat the review with `python3 replay.py` from the scope.
+
 ## December 11 — Preserve the incomplete Spark Q4 C8 comparison
 
 The paired scope runs original Q4 C8 at the historical 8,192 physical
