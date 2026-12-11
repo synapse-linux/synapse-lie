@@ -25,8 +25,14 @@ See `evidence/g01-halo-dense-dpp-model2k-20261211-r1/`.
 
 The normal selector uses DPP only within the qualified first short MTP
 prefill gate. The diagnostic override retains the full-tile control.
-Automatic dispatch verification and the remaining historical prefill gap
-are still open.
+The rebuilt default bench at `b0b27a96e` reaches 12 DPP launches in short
+Q2/Q4 MTP and zero in both short AR and full-allocation YaRN2 MTP controls.
+Both short MTP runs reproduce the first archived output ID. Four focused
+source and launch checks, six device traces, all 61 collected hashes,
+local review and independent release pass. Plan
+`5d6f8a3338cd7b7ac053b093ebf5951369149fc884cc9512cb61d1a80566ce1c`,
+release `c17da5b58513b30606e4bdc8131783814efc2f092a31022f2c36ce809f2e2887`.
+The remaining historical prefill gap stays open.
 
 ## December 11 — Attribute the retained short MTP gap on Halo
 
