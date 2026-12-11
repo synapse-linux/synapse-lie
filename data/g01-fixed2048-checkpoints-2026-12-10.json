@@ -431,6 +431,200 @@
     }
   ],
   "runtime_checks": {
+    "halo_shared_short_prefill": {
+      "source": "d94a84592f1d0c5edcdaba8c5abdd39f14c0bfbc",
+      "bench_sha256": "09458e08caf890e4dffa959a87e523d03879cdf66b2d58f014cd7a713a678661",
+      "oracle_plan_sha256": "89802c8a09b0921bafd0520127079c1c8f98d304cf44a9826c2c27fc037602c5",
+      "timing_plan_sha256": "2514764106b4f96153df3439bca9dc277b546e537ee0528405169d29d4c0428f",
+      "timing_release_sha256": "81fb8bd3731585798aefb5411a363c0d71952ef6a477697792a1ccf1d678c703",
+      "context_capacity": 4096,
+      "input_tokens": 2048,
+      "prefill_chunk": 2048,
+      "output_tokens": 128,
+      "concurrency": 1,
+      "cache": "off",
+      "exact_ar_logits_and_tokens": true,
+      "cases": {
+        "q2": {
+          "arms": {
+            "candidate": [
+              {
+                "pp": 1661.972837715721,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 30.755976702868576,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1663.3987176464552,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 30.64557265693484,
+                "token_ids_match": true
+              }
+            ],
+            "control": [
+              {
+                "pp": 1563.1859725931351,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 30.632908728989978,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1558.9170930043574,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 30.553883808555383,
+                "token_ids_match": true
+              }
+            ],
+            "mtp": [
+              {
+                "pp": 1617.1923721078788,
+                "speculation": [
+                  78,
+                  57
+                ],
+                "tg": 35.21302024576148,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1615.6090809158086,
+                "speculation": [
+                  78,
+                  57
+                ],
+                "tg": 35.33857292869306,
+                "token_ids_match": true
+              }
+            ]
+          },
+          "exact_archived_tokens": true,
+          "median": {
+            "candidate": {
+              "pp": 1662.685777681088,
+              "tg": 30.700774679901706
+            },
+            "control": {
+              "pp": 1561.0515327987464,
+              "tg": 30.59339626877268
+            },
+            "mtp": {
+              "pp": 1616.4007265118437,
+              "tg": 35.27579658722727
+            }
+          },
+          "pp_pairs_percent": [
+            6.319584928126654,
+            6.702192509849247
+          ],
+          "qualifies": true,
+          "residual_ar_vs_mtp_pp_percent": 2.863463892962126,
+          "tg_pairs_percent": [
+            0.4017508587492724,
+            0.3000890130824496
+          ]
+        },
+        "q4": {
+          "arms": {
+            "candidate": [
+              {
+                "pp": 1699.571974831241,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 28.965607172410603,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1698.951051775924,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 28.907261449445894,
+                "token_ids_match": true
+              }
+            ],
+            "control": [
+              {
+                "pp": 1601.155092046939,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 28.89358498833828,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1596.47721089195,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 28.95108483919585,
+                "token_ids_match": true
+              }
+            ],
+            "mtp": [
+              {
+                "pp": 1700.8271855088274,
+                "speculation": [
+                  89,
+                  67
+                ],
+                "tg": 33.69184909801191,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1702.3102999824926,
+                "speculation": [
+                  89,
+                  67
+                ],
+                "tg": 33.7213130399181,
+                "token_ids_match": true
+              }
+            ]
+          },
+          "exact_archived_tokens": true,
+          "median": {
+            "candidate": {
+              "pp": 1699.2615133035824,
+              "tg": 28.93643431092825
+            },
+            "control": {
+              "pp": 1598.8161514694445,
+              "tg": 28.922334913767067
+            },
+            "mtp": {
+              "pp": 1701.56874274566,
+              "tg": 33.70658106896501
+            }
+          },
+          "pp_pairs_percent": [
+            6.146617730733661,
+            6.418747488836485
+          ],
+          "qualifies": true,
+          "residual_ar_vs_mtp_pp_percent": -0.1355942539444377,
+          "tg_pairs_percent": [
+            0.24926704007617317,
+            -0.15137045811363103
+          ]
+        }
+      }
+    },
     "halo_short_mtp_dpp": {
       "cases": {
         "trace-q2-ar-4096": {

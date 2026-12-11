@@ -40,6 +40,15 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>Model loading, tokenization, capture and restore or replay have separate timing. With <code>--concurrency N</code> the benchmark prefills the N independent sequences serially and reports aggregate decode over the common wall interval. Compare C1 and multiuser data under their own workload. <code>--suite corpus-walk-core</code> measures the physical-ID walk through the shared C17 core, using an explicit <code>--tokens-file</code> and C1.</p>
 </section>
+<section class="manual-section" id="g01-halo-shared-short-prefill">
+  <h2>Halo shared short prefill</h2>
+  <p>Original Antirez weights. Each rate is the median of two samples on the same development binary. Both modes use 2,048 physical prompt tokens, chunk2048, TG128, C1, a native 4,096-position allocation and cache off. The AR comparison preserves full logits and generated IDs.</p>
+  <div class="suite-map-table"><table id="g01-halo-shared-short-table"><thead><tr><th scope="col">Original model</th><th scope="col">AR control PP / TG</th><th scope="col">AR shared prefill PP / TG</th><th scope="col">MTP shared prefill PP / TG</th></tr></thead><tbody>
+    <tr><th scope="row">Q2</th><td data-label="AR control PP / TG">1,561.05 / 30.59</td><td data-label="AR shared prefill PP / TG">1,662.69 / 30.70</td><td data-label="MTP shared prefill PP / TG">1,616.40 / 35.28</td></tr>
+    <tr><th scope="row">Q4</th><td data-label="AR control PP / TG">1,598.82 / 28.92</td><td data-label="AR shared prefill PP / TG">1,699.26 / 28.94</td><td data-label="MTP shared prefill PP / TG">1,701.57 / 33.71</td></tr>
+  </tbody></table></div>
+  <p>Rates are in tokens/s. See the <a href="data/g01-fixed2048-checkpoints-2026-12-10.json">sample data and evidence identities</a>.</p>
+</section>
 <section class="manual-section" id="g01-development-checks">
   <p class="manual-kicker">Development evidence · December 10–11, 2026</p>
   <h2>Matched fixed-2K checkpoints</h2>
