@@ -167,6 +167,10 @@ A paced shared-core run reaches 262,015 tokens with zero prefix replay and
 1090.27 s including 360.01 s of pauses. The 64K and 128K output
 streams match their retained Q4 references.
 [Paced Spark Q4 data](docs/development/validation/g01-spark-q4-paced-2026-12-11.json).
+Long-context Spark cohorts reach C8 on both original checkpoints.
+Q2 matches all 14 archived C1 streams. Q4 C4 at 16K diverges across
+peers, and Q4 C8 at 8K differs from its archived C1. SP18 is still open.
+[Long cohort data](docs/development/validation/g01-spark-long-cohorts-2026-12-11.json).
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP

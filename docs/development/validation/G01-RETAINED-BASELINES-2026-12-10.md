@@ -4064,6 +4064,41 @@ Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-core-paced256k-20261211
 Plan `0ae5dcbcf4e77d0e732155316b8da14d247ba6ee3cfdb28aab1cb613d32e32f0`.
 Released registry SHA256 `88ccb0e0e30fc319a224d87ed777fef7d814bd7e50771c26938ecffcbc526523`.
 
+### Spark original Q2 and Q4 long cohorts
+
+One cold shared-core AR observation per cell on build `0032f15e9`,
+native RoPE, chunk2048 and TG128. The PP and TG columns are medians over
+users. Aggregate TG divides all generated tokens by the full sample
+wall time. TTFT includes scheduler wait and the prompt computation.
+All cells demonstrably reach their requested decode batch width.
+The archive C1 comparison matches the physical prompt and the output
+limit. Its native corpus-walk transport and allocation differ.
+
+| Model | Users | Physical prompt per user | PP per user (tok/s) | TG per user (tok/s) | Aggregate end-to-end TG (tok/s) | TTFT range (s) | Peak CUDA (MiB) | Match user 1 | Match archived C1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Q2 | C2 | 131,072 | 1,962.68 | 15.90 | 1.81 | 132.39–133.65 | 63,612 | 2/2 | 2/2 |
+| Q2 | C4 | 65,536 | 2,133.58 | 11.82 | 3.82 | 120.10–123.55 | 63,031 | 4/4 | 4/4 |
+| Q2 | C8 | 32,768 | 2,245.16 | 8.39 | 7.71 | 110.49–117.90 | 64,441 | 8/8 | 8/8 |
+| Q4 | C2 | 32,768 | 450.02 | 14.99 | 1.66 | 141.07–145.72 | 83,719 | 2/2 | 2/2 |
+| Q4 | C4 | 16,384 | 454.88 | 11.06 | 3.27 | 131.17–144.97 | 84,275 | 1/4 | 0/4 |
+| Q4 | C8 | 8,192 | 456.25 | 7.46 | 6.33 | 112.58–144.74 | 85,071 | 8/8 | 0/8 |
+
+All six commands exit 0. The final review exits 1 on Q4 C4 peer parity.
+For its common 81-token generated history, user 1 next emits ID 271 and
+users 2–4 emit ID 198. Those three match the archived C1 through token
+index 116. The Q4 C8 peers agree with one another and first differ
+from the archive at index 99. Q2 preserves all 14 archived streams.
+The native exporter produces CSV, SVG and PNG for five cells. It
+rejects the Q4 C4 drift. Retain the six raw logs and the original
+failure. These observations leave SP18 open.
+
+The whole window lasts 1131.91 s including cooldowns and startup.
+The peak sampled platform temperature is 84.5 °C. All 49 files and two
+external release scans verify. Plan `0771ae8874c444c72227a9ca52e68aa88c900bc3d8f7f4163044c9674de63ceb`.
+Released registry SHA256 `a8ef7e72bd82f12de973d0971ef11fc8e7f20d4d1833d809b4444e960dfabd0a`.
+[Per-user timings and release evidence](g01-spark-long-cohorts-2026-12-11.json).
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-sp18-long-cohorts-20261211-r1/`.
+
 ### Spark original Q4 C1 device guard
 
 Two same-source `dd0a76796` builds run original Antirez Q4 on the

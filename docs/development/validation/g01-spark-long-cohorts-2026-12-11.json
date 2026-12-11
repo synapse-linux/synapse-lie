@@ -1,0 +1,361 @@
+{
+  "build": "0032f15e95f6c2c53b16628152cec383f3de1422",
+  "exit": 1,
+  "plan_sha256": "0771ae8874c444c72227a9ca52e68aa88c900bc3d8f7f4163044c9674de63ceb",
+  "reason": null,
+  "release_registry": "a8ef7e72bd82f12de973d0971ef11fc8e7f20d4d1833d809b4444e960dfabd0a",
+  "rows": [
+    {
+      "aggregate_end_to_end_tg": 1.807176998039458,
+      "c1_build": "1c6e4702c43b78f5e6667ab35b7e5252b3b00bd8",
+      "c1_first_differences": [
+        null,
+        null
+      ],
+      "c1_source": "g01-spark-combined-preset-native-walk256k-20261211-r1",
+      "c1_trace_sha256": "cefcb473886ddf0d2ae12cea6653ce0f78ceb8799f814ec413647ffc7d28087c",
+      "context": 131201,
+      "decode_batch_rows": 254,
+      "decode_batches": 127,
+      "decode_single_calls": 2,
+      "first_token_ms": [
+        132392.432818,
+        133646.018789
+      ],
+      "input_sha256": "e82766580fd06f8535d300a96835d9b96ab4d4ec3ed7643377c3cc5176f6a079",
+      "median_pp": 1962.6785616418088,
+      "median_tg": 15.89597684141723,
+      "min_host_available_mib": 55559,
+      "minimum_peak_width": 2,
+      "name": "q2-c2",
+      "peak_compute_mib": 63612,
+      "peak_platform_c": 76.5,
+      "peer_first_differences": [
+        null,
+        null
+      ],
+      "per_user_pp": [
+        1954.0171549871045,
+        1971.3399682965132
+      ],
+      "per_user_tg": [
+        15.94176524766493,
+        15.85018843516953
+      ],
+      "planning_screen_bytes": 67490088096,
+      "prompt": 131072,
+      "resident_state_bound_bytes": 4268577104,
+      "sample_wall_ns": 141657402832,
+      "trace_sha256": "774e326a6771fd2b2352ec8718cbdf34438075b4a151de907d53075147aea882",
+      "whole_command_s": 185.217861304,
+      "width": 2
+    },
+    {
+      "aggregate_end_to_end_tg": 1.660116985324622,
+      "c1_build": "3f483474d1311bba4bd35818550fd78f7bf19632",
+      "c1_first_differences": [
+        null,
+        null
+      ],
+      "c1_source": "g01-spark-current-q4-walk256k-20261211-r1",
+      "c1_trace_sha256": "ecd38cf5065c89b5aa039f6563e8a081355a286b9e540696e5beddc9584973f5",
+      "context": 32897,
+      "decode_batch_rows": 254,
+      "decode_batches": 127,
+      "decode_single_calls": 2,
+      "first_token_ms": [
+        141073.5103,
+        145718.853866
+      ],
+      "input_sha256": "e65f0bf98a42f487c68860365bc9c814bbfdae43a03d3f20c4183ca6ed337c24",
+      "median_pp": 450.0188432398768,
+      "median_tg": 14.993547131368157,
+      "min_host_available_mib": 35367,
+      "minimum_peak_width": 2,
+      "name": "q4-c2",
+      "peak_compute_mib": 83719,
+      "peak_platform_c": 82.8,
+      "peer_first_differences": [
+        null,
+        null
+      ],
+      "per_user_pp": [
+        448.1202093148104,
+        451.9174771649432
+      ],
+      "per_user_tg": [
+        15.032469327513821,
+        14.954624935222494
+      ],
+      "planning_screen_bytes": 89557501088,
+      "prompt": 32768,
+      "resident_state_bound_bytes": 2469220688,
+      "sample_wall_ns": 154206000097,
+      "trace_sha256": "e3550d2e3ee051c7fda0b4364433905ab812e3ff4704f7654e4fb77e72db403d",
+      "whole_command_s": 165.507552598,
+      "width": 2
+    },
+    {
+      "aggregate_end_to_end_tg": 3.815022371633496,
+      "c1_build": "1c6e4702c43b78f5e6667ab35b7e5252b3b00bd8",
+      "c1_first_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "c1_source": "g01-spark-combined-preset-native-walk256k-20261211-r1",
+      "c1_trace_sha256": "cefcb473886ddf0d2ae12cea6653ce0f78ceb8799f814ec413647ffc7d28087c",
+      "context": 65665,
+      "decode_batch_rows": 510,
+      "decode_batches": 129,
+      "decode_single_calls": 2,
+      "first_token_ms": [
+        120098.95124,
+        121230.811007,
+        122379.332192,
+        123547.53993
+      ],
+      "input_sha256": "95f8b80ea737e0c94d590e4622d98238b68445280557fe69f48b0efa3cad074c",
+      "median_pp": 2133.578402271789,
+      "median_tg": 11.824656354001826,
+      "min_host_available_mib": 56082,
+      "minimum_peak_width": 4,
+      "name": "q2-c4",
+      "peak_compute_mib": 63031,
+      "peak_platform_c": 78.7,
+      "peer_first_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "per_user_pp": [
+        2111.0650283830396,
+        2133.5382778811163,
+        2133.618526662462,
+        2133.816895834235
+      ],
+      "per_user_tg": [
+        11.847273886416062,
+        11.764949914231327,
+        11.80203882158759,
+        11.890260117985171
+      ],
+      "planning_screen_bytes": 71228958528,
+      "prompt": 65536,
+      "resident_state_bound_bytes": 3069006160,
+      "sample_wall_ns": 134206290324,
+      "trace_sha256": "c2eafaacbb4362cb38508a51f71ff3571ae75f067cd0014f982df4ec0a4ddcbb",
+      "whole_command_s": 175.763081738,
+      "width": 4
+    },
+    {
+      "aggregate_end_to_end_tg": 3.2725296729300535,
+      "c1_build": "3f483474d1311bba4bd35818550fd78f7bf19632",
+      "c1_first_differences": [
+        81,
+        117,
+        117,
+        117
+      ],
+      "c1_source": "g01-spark-current-q4-walk256k-20261211-r1",
+      "c1_trace_sha256": "ecd38cf5065c89b5aa039f6563e8a081355a286b9e540696e5beddc9584973f5",
+      "context": 16513,
+      "decode_batch_rows": 510,
+      "decode_batches": 129,
+      "decode_single_calls": 2,
+      "first_token_ms": [
+        131167.575997,
+        135749.927322,
+        140350.370611,
+        144969.449135
+      ],
+      "input_sha256": "9c5010f0319f7aa269207cc6c65828c267a332b2e4e92fed2afe839a17026d1c",
+      "median_pp": 454.88335761691485,
+      "median_tg": 11.061151361626745,
+      "min_host_available_mib": 34750,
+      "minimum_peak_width": 4,
+      "name": "q4-c4",
+      "peak_compute_mib": 84275,
+      "peak_platform_c": 84.0,
+      "peer_first_differences": [
+        null,
+        81,
+        81,
+        81
+      ],
+      "per_user_pp": [
+        446.2928916482066,
+        454.7451473746755,
+        455.0215678591542,
+        455.19385171018075
+      ],
+      "per_user_tg": [
+        11.123866629781235,
+        11.047402416704879,
+        11.042981244686409,
+        11.074900306548612
+      ],
+      "planning_screen_bytes": 93296371520,
+      "prompt": 16384,
+      "resident_state_bound_bytes": 2169327952,
+      "sample_wall_ns": 156453890773,
+      "trace_sha256": "e01040d21b3ea073af9c33a789501a71597a4c3828128fd66322d9f63043313c",
+      "whole_command_s": 167.360456277,
+      "width": 4
+    },
+    {
+      "aggregate_end_to_end_tg": 7.705610061943045,
+      "c1_build": "1c6e4702c43b78f5e6667ab35b7e5252b3b00bd8",
+      "c1_first_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "c1_source": "g01-spark-combined-preset-native-walk256k-20261211-r1",
+      "c1_trace_sha256": "cefcb473886ddf0d2ae12cea6653ce0f78ceb8799f814ec413647ffc7d28087c",
+      "context": 32897,
+      "decode_batch_rows": 1022,
+      "decode_batches": 133,
+      "decode_single_calls": 2,
+      "first_token_ms": [
+        110492.04029,
+        111507.61903,
+        112546.652747,
+        113604.322446,
+        114661.962238,
+        115727.346119,
+        116812.120344,
+        117895.050941
+      ],
+      "input_sha256": "e65f0bf98a42f487c68860365bc9c814bbfdae43a03d3f20c4183ca6ed337c24",
+      "median_pp": 2245.1599449764,
+      "median_tg": 8.388575128161872,
+      "min_host_available_mib": 54630,
+      "minimum_peak_width": 8,
+      "name": "q2-c8",
+      "peak_compute_mib": 64441,
+      "peak_platform_c": 79.3,
+      "peer_first_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "per_user_pp": [
+        2189.732080496888,
+        2245.626670585101,
+        2245.4235364755805,
+        2241.252958940384,
+        2245.4478719451954,
+        2244.896353477219,
+        2247.7463327201262,
+        2243.232663443552
+      ],
+      "per_user_tg": [
+        8.443988779425583,
+        8.383188982339913,
+        8.36443042270769,
+        8.365360717556179,
+        8.374334846570319,
+        8.39396127398383,
+        8.425045117456055,
+        8.477269758641834
+      ],
+      "planning_screen_bytes": 78706699392,
+      "prompt": 32768,
+      "resident_state_bound_bytes": 2469220688,
+      "sample_wall_ns": 132890191921,
+      "trace_sha256": "3d40520ef3621edb8d405e0f82ca671ab0b58369a6c80eaa7e5cd100dc31c957",
+      "whole_command_s": 173.191976111,
+      "width": 8
+    },
+    {
+      "aggregate_end_to_end_tg": 6.3313171988389625,
+      "c1_build": "3f483474d1311bba4bd35818550fd78f7bf19632",
+      "c1_first_differences": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "c1_source": "g01-spark-current-q4-walk256k-20261211-r1",
+      "c1_trace_sha256": "ecd38cf5065c89b5aa039f6563e8a081355a286b9e540696e5beddc9584973f5",
+      "context": 8321,
+      "decode_batch_rows": 1022,
+      "decode_batches": 133,
+      "decode_single_calls": 2,
+      "first_token_ms": [
+        112581.933372,
+        117130.677703,
+        121709.473613,
+        126295.012776,
+        130893.037939,
+        135499.164752,
+        140122.451704,
+        144743.39973
+      ],
+      "input_sha256": "ca69c07c9e3a9d31843c92ed36077c78bc3c758fec884ebd06b5c6b3f794f5f2",
+      "median_pp": 456.25441640793946,
+      "median_tg": 7.456902643184373,
+      "min_host_available_mib": 33751,
+      "minimum_peak_width": 8,
+      "name": "q4-c8",
+      "peak_compute_mib": 85071,
+      "peak_platform_c": 84.5,
+      "peer_first_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "per_user_pp": [
+        444.50385234090123,
+        456.3556622921833,
+        456.36949250950386,
+        456.5803057456521,
+        455.8758895164214,
+        456.31799102346775,
+        456.1831385468493,
+        456.19084179241116
+      ],
+      "per_user_tg": [
+        7.526094512376791,
+        7.47572742622957,
+        7.451232855403749,
+        7.441425811002017,
+        7.439248389301596,
+        7.4458230187079035,
+        7.462572430964996,
+        7.492663819586239
+      ],
+      "planning_screen_bytes": 100774112384,
+      "prompt": 8192,
+      "resident_state_bound_bytes": 2019381584,
+      "sample_wall_ns": 161735696987,
+      "trace_sha256": "50b29fe0e49e7356524cebc40e6b573569babd53b3abb071b49fb072c554a231",
+      "whole_command_s": 172.860371428,
+      "width": 8
+    }
+  ],
+  "verified_files": 49,
+  "whole_window_s": 1131.9131845189986
+}

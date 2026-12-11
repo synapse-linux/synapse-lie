@@ -462,6 +462,40 @@ def main():
                    for field in ("wall_seconds", "pause_seconds"))):
         raise SystemExit("Paced Spark Q4 table, timing summary or evidence link differs from source")
 
+    data = validation / "g01-spark-long-cohorts-2026-12-11.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Spark long cohort data differs between project and Pages")
+    cohorts = json.loads(data.read_bytes())
+    samples = sorted(cohorts["rows"], key=lambda row: row["name"])
+    expected = [("q2-c2", 131072), ("q2-c4", 65536), ("q2-c8", 32768),
+                ("q4-c2", 32768), ("q4-c4", 16384), ("q4-c8", 8192)]
+    if ([(row["name"], row["prompt"]) for row in samples] != expected
+            or cohorts["exit"] != 1
+            or any(row["minimum_peak_width"] != row["width"] for row in samples)
+            or samples[4]["peer_first_differences"] != [None, 81, 81, 81]
+            or samples[5]["c1_first_differences"] != [99] * 8):
+        raise SystemExit("Spark long cohort source lost its measurement or failure scope")
+    rows = []
+    for row in samples:
+        model, users = row["name"].upper().split("-")
+        matches = [sum(index is None for index in row[field])
+                   for field in ("peer_first_differences", "c1_first_differences")]
+        first = row["first_token_ms"]
+        rows.append([model, users, f'{row["prompt"]:,}', f'{row["median_pp"]:,.2f}',
+                     f'{row["median_tg"]:.2f}', f'{row["aggregate_end_to_end_tg"]:.2f}',
+                     f'{min(first)/1000:.2f}–{max(first)/1000:.2f}',
+                     f'{row["peak_compute_mib"]:,}', *(f'{n}/{row["width"]}' for n in matches)])
+    table = MatchedTable("g01-spark-long-cohorts-table")
+    table.feed(bench_html)
+    section = report.split("### Spark original Q2 and Q4 long cohorts\n", 1)[1]
+    section = section.split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith(("| Q2 ", "| Q4 "))]
+    if (table.rows[1:] != rows or markdown_rows != rows
+            or any(data.name not in surface for surface in (readme, section, bench_html))
+            or "SP18" not in section or "review exits 1" not in section):
+        raise SystemExit("Spark long cohort table, failure or evidence links differ from source")
+
     data = validation / "g01-paired-prefill-2026-12-11.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
         raise SystemExit("Paired prefill data differs between project and Pages")
