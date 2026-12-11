@@ -49,6 +49,17 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>Rates are in tokens/s. See the <a href="data/g01-fixed2048-checkpoints-2026-12-10.json">sample data and evidence identities</a>.</p>
 </section>
+<section class="manual-section" id="g01-halo-q2-mtp-continuation">
+  <h2>Halo Q2 MTP continuation through 8K</h2>
+  <p>Original Antirez Q2 weights on the same development binary. Both MTP arms use C1, YaRN2, 262,273 allocated positions, PP2048 and TG128. The automatic arm selects the qualified continuations. The opt-out arm uses the earlier path for the third and fourth chunks. Prefill measures the new block at each frontier, excluding snapshot restore.</p>
+  <div class="suite-map-table"><table id="g01-halo-q2-mtp-continuation-table"><thead><tr><th scope="col">Physical frontier</th><th scope="col">AR PP / TG</th><th scope="col">MTP with opt-outs PP / TG</th><th scope="col">MTP automatic PP / TG</th></tr></thead><tbody>
+    <tr><th scope="row">2,048</th><td data-label="AR PP / TG">1,552.37 / 30.262</td><td data-label="MTP with opt-outs PP / TG">1,598.62 / 35.623</td><td data-label="MTP automatic PP / TG">1,601.49 / 35.545</td></tr>
+    <tr><th scope="row">4,096</th><td data-label="AR PP / TG">1,326.99 / 30.183</td><td data-label="MTP with opt-outs PP / TG">1,325.90 / 34.010</td><td data-label="MTP automatic PP / TG">1,325.45 / 33.962</td></tr>
+    <tr><th scope="row">6,144</th><td data-label="AR PP / TG">1,320.90 / 30.268</td><td data-label="MTP with opt-outs PP / TG">1,293.32 / 35.639</td><td data-label="MTP automatic PP / TG">1,319.62 / 35.566</td></tr>
+    <tr><th scope="row">8,192</th><td data-label="AR PP / TG">1,327.89 / 30.347</td><td data-label="MTP with opt-outs PP / TG">1,298.78 / 33.819</td><td data-label="MTP automatic PP / TG">1,326.52 / 33.766</td></tr>
+  </tbody></table></div>
+  <p>Rates are in tokens/s. All 3,072 output IDs match. <a href="data/g01-halo-q2-mtp-continuation-2026-12-11.json">Download samples and receipt identities</a>.</p>
+</section>
 <section class="manual-section" id="g01-development-checks">
   <p class="manual-kicker">Development evidence · December 10–11, 2026</p>
   <h2>Matched fixed-2K checkpoints</h2>
