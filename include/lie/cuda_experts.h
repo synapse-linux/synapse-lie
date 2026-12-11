@@ -6,7 +6,7 @@
 extern "C" {
 #endif
 #define LIE_CUDA_EXPERT_ABI 1u
-enum { LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE = 4u };
+enum { LIE_CUDA_EXPERT_Q4_ROUTE_TILE = 16u, LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE = 4u };
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,slots,experts,prefill;
     void *stream;

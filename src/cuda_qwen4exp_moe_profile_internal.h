@@ -10,8 +10,7 @@
 #define LIE_SPARK_Q4_GROUPED_PREFILL 0
 #endif
 
-enum { LIE_QWEN4EXP_MOE_ROUTES = 11u, LIE_QWEN4EXP_MOE_EXPERTS = 513u,
-       LIE_QWEN4EXP_Q4_PREFILL_ROUTE_TILE = 16u };
+enum { LIE_QWEN4EXP_MOE_ROUTES = 11u, LIE_QWEN4EXP_MOE_EXPERTS = 513u };
 
 static inline int lie_qwen4exp_moe_q4_profile(const lie_cuda_qwen4exp_moe_args *a) {
     return a && a->gate_experts.type == LIE_GGUF_Q4_K && a->up_experts.type == LIE_GGUF_Q4_K &&
@@ -38,7 +37,7 @@ static inline lie_cuda_expert_plan lie_qwen4exp_moe_route_plan(
     uint32_t route_tile = 0u;
     if (q4) {
         const int compact = lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_COMPACT_ROUTES"));
-        route_tile = compact ? LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE : LIE_QWEN4EXP_Q4_PREFILL_ROUTE_TILE;
+        route_tile = compact ? LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE : LIE_CUDA_EXPERT_Q4_ROUTE_TILE;
     }
     return (lie_cuda_expert_plan){
         .abi_version = LIE_CUDA_EXPERT_ABI, .struct_bytes = sizeof(lie_cuda_expert_plan),

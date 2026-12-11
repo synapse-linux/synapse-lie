@@ -32,7 +32,8 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_
     if (s != LIE_OK) return s;
     s = lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(a, plan, max_items, e);
     if (s != LIE_OK) return s;
-    const bool two_outputs_per_warp = a->rows == 2048 && !a->output_f32 &&
-        lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS"));
+    const bool two_outputs_per_warp = a->rows == 2048 && !a->output_f32 && plan->prefill &&
+        lie_kernel_variant_enabled(plan->route_tile == LIE_CUDA_EXPERT_Q4_ROUTE_TILE,
+            getenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS"));
     return lie_cuda_qwen4exp_q4_down_grouped_kernel(a, plan, max_items, two_outputs_per_warp, e);
 }
