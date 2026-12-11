@@ -7,14 +7,16 @@ earlier admitted binary; the newer SP17 defaults were exercised on `.158` and ha
 not been deployed there. Expanded IQ2 remains disabled. The fixed SP01–SP18
 checklist below retains its original numbering and SP18 is still open.
 
-The December 11 deep-context comparison restores the original Antirez Q2
-C1 prefill rate near 256K through an opt-in QSA path. Same-source ABBA
-median PP at 262,015 positions rises from 1,409.14 to 1,757.29 tok/s.
-Both pairs preserve every output and prefill-logit hash. The 128K band
-falls outside the restored dispatch envelope. The original-model trace
-verifies all five refinement kernels during prefill. SP17 default
-selection and the remaining SP18 matrix stay open.
-[Matched measurements, CUDA oracle and device dispatch](PROGRESS.md#december-11--reproduce-the-spark-deep-context-prefill-gap).
+The `dgx-spark-cuda-release` preset enables native QSA refinement for
+eligible original Antirez Q2 C1 KV8 prefill on GB10. In the matched preset
+ABBA, median PP at 262,015 positions rises from 1,393.65 to 1,738.34 tok/s,
+with gains of 24.74% and 24.73% in the two pairs. All six frontiers in each
+walk match the archived output IDs and prefill logits. The original-model
+trace verifies all five refinement kernels during prefill. The runtime
+requires an aligned full 256-row tile at 131,328–262,144 positions and
+selects the generic path when the refinement arena exceeds its budget.
+The 128K gap and the remaining SP17 and SP18 gates are open.
+[Matched preset measurements](PROGRESS.md#december-11--enable-deep-qsa-in-the-spark-release-preset).
 
 ## Original Antirez Q4 AR integration
 

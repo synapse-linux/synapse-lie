@@ -1,3 +1,34 @@
+## December 11 — Enable deep QSA in the Spark release preset
+
+The original Q2 preset comparison builds control and candidate from
+`0d9fdf585` with QSA refinement as the only differing cache setting.
+Four C1 AR walks use native RoPE, chunk2048, TG128 and the same six physical
+frontiers in a 262,144-position allocation. Offline review passes all
+frozen thresholds, verifies 26 artifact hashes and finds exact native
+prefill logits and output IDs at all 24 measured frontiers. Independent
+release verifies two empty process and CUDA-client scans.
+
+| Frontier | Control PP / TG | Refinement PP / TG | PP change |
+| ---: | ---: | ---: | ---: |
+| 8,192 | 2,335.14 / 28.51 | 2,326.42 / 28.47 | −0.37% |
+| 16,384 | 2,260.05 / 28.30 | 2,257.07 / 28.40 | −0.13% |
+| 32,768 | 2,181.12 / 28.04 | 2,185.07 / 27.91 | +0.18% |
+| 65,536 | 2,039.17 / 27.28 | 2,039.42 / 27.15 | +0.01% |
+| 131,072 | 1,813.18 / 26.93 | 1,811.51 / 26.93 | −0.09% |
+| 262,015 | 1,393.65 / 26.15 | 1,738.34 / 26.11 | +24.73% |
+
+Paired deep gains are +24.74% and +24.73%. The deepest median is within
+1.32% of the single archived native observation (1,761.52 PP). Capture,
+restore and replay have separate timers. The release preset now selects
+the qualified option. Device, format, tile, phase and budget guards still
+apply. This comparison covers only the tested outputs and configuration.
+The smaller gap against the archive at 128K, live memory-pressure
+qualification and the remaining SP16–SP18 work stay open.
+
+Plan `8934276bd4cf5e34da6f8fc438d958afb7e4b4ceafc6456c070a245e6c76c76d`.
+Replay `python3 evidence/g01-spark-preset-qsa-walk256k-20261211-r1/offline-review.py`
+from this worktree.
+
 ## December 11 — Reproduce the Spark deep-context prefill gap
 
 The retained native `7382bac21` bench and combined `dd0a76796` build
@@ -74,7 +105,7 @@ review exits 1 because it expects 127 single-row embeddings and omits the
 untimed final-frontier forward. The offline replay verifies the released
 SQLite hash and all 128 embeddings. Independent retirement passes.
 Evidence `evidence/g01-spark-deep-qsa-refine-model-trace-20261211-r1/`.
-Default-preset qualification remains open.
+The later release-preset comparison is recorded above.
 
 The historical binary with SHA256 `37ae0cef7729f9d4a4255307f84fe15623f4713fdfe8911a8170701786cd91af`
 contains a refinement lower bound of 131,328 positions. Its compiled
