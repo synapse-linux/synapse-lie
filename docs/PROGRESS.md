@@ -45,6 +45,27 @@ invocation exits 8 because LeakSanitizer cannot run under the tracer.
 The untraced repeat passes with leak detection enabled. Evidence
 `evidence/g01-spark-native-qsa128k-host-20261211-r1/`.
 
+The masked build of `1c6e4702c` verifies four otherwise identical bench
+and server compositions and one fixture. Both restored scorer symbols
+report 96 registers and zero stack in the compiled object. The selector
+reports 128 registers, 152 stack bytes and 6,240 shared bytes. The fixed
+CUDA fixture exercises each leaf separately at five frontiers, including
+below the selector bound, the width switch, an odd score pitch and above
+the native band. All 40 graph replays compare 2,415,992,832 bytes of
+score buffers, along with exact IDs, counts, states and output guards.
+The adverse inputs include a sticky upstream fault, invalid position and
+score ties. Both the build and fixture retire independently.
+See `evidence/g01-spark-native-qsa128k-build-20261211-r1/` and
+`evidence/g01-spark-native-qsa128k-oracle-20261211-r1/`.
+
+The original-model R1 runner exits before its first inference call
+because it omits the timer import. Four masked client identities pass
+and the independent release verifies empty scans. R2 adds the import,
+corrects the reference to the plan digest found during local checking,
+and retains the same four binaries, inputs, order and thresholds.
+See `evidence/g01-spark-native-qsa128k-model-20261211-r1/` and
+`evidence/g01-spark-native-qsa128k-model-20261211-r2/`.
+
 ## December 11 — Enable deep QSA in the Spark release preset
 
 The original Q2 preset comparison builds control and candidate from
