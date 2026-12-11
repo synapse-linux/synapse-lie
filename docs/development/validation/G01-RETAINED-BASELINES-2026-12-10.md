@@ -9,6 +9,15 @@ See [Resume here](../ROADMAP.md#current-work--resume-here).
 The [fixed2048 checkpoint data](g01-fixed2048-checkpoints-2026-12-10.json)
 feeds the development table in README and the Pages preview.
 
+## Quality coverage and open gates
+
+| Scope | Matched evidence | Remaining coverage |
+| --- | --- | --- |
+| Halo original Q2 and Q4 serving | Three assertions pass for each control and candidate in AR and MTP. The 24 outputs cover exact recall, arithmetic and typed tool arguments on matching uncached inputs. The local grader reproduces all 24 passes. Evidence `worktrees/g01-halo-serving/evidence/g01-halo-serving-quality-20261210-r2/`. | These are bounded serving fixtures for the combined build. The newer DPP attention change has separate numerical and fixed-generation evidence. |
+| Halo first-chunk F32 DPP | All 37,748,736 finite oracle words match. All eight real-model fixed-2K Q2/Q4 MTP streams preserve their 128 token IDs and their speculation counts against the current F32 control. [Matched scope](#same-window-short-mtp-attribution-against-the-retained-binary). | Final task quality across the affected release matrix remains open. The faster November binary produces different IDs with the same model inputs. Both streams repeat within each build. The differences leave the task-quality direction unresolved. |
+| Spark original Q2 C1 AR | The 128K-range and deep-context comparisons each pass three paired tasks covering late correction, arithmetic and typed tool arguments. The pairs match all 119 and 103 IDs, respectively. The final checkpoint transport walk preserves 3,072 generated IDs and 24 prefill-logit hashes against the native reference up to 262,015 positions. [Task checks](#spark-matched-128k-device-attribution) · [Checkpoint walk](g01-spark-auto-checkpoint-walk256k-2026-12-11.json). | The four retained language prompts also match between native and optimized Q2, with two token-cap stops and one incomplete rewrite in both arms. Representative release task quality and the remaining SP16–SP18 cases stay open. |
+| Spark original Q4 grouped prefill and Point | The grouped Q4 candidate keeps original Q4_K and MXFP4 weights with the current F32 dot-product order and BF16 boundaries. The GPU fixture matches all 72,547,200 synthetic BF16 output words. Point has a separate historical gfx1150 baseline. | Grouped Q4 still needs selection checks and task tests on original weights. Point live qualification remains pending. |
+
 ## Halo: release, repeat and original geometry
 
 The December 5 release plots are one walk per model and mode with 262,273
@@ -2994,6 +3003,23 @@ offline SQLite replay and independent release all pass. Plan
 `f9ccc5223293d5161a0573ce907f4c1ad98ab8c3771fd539c4a8087a479d0e6e`.
 Run `python3 evidence/g01-spark-original-q4-pp2048-device-20261211-r2/offline-attribution.py`
 in `worktrees/g01-spark-serving`.
+
+#### Grouped Q4 fixed-operand comparison
+
+The GB10 fixture uses the ordinary route planner on 13 and 2,048 rows.
+It reuses the original Q4_K and MXFP4 decoding across four routes at a
+time and keeps the original F32 sum order and BF16 boundaries for each
+route. All 72,547,200 BF16 words match the direct control, including
+partial groups and shared-expert sentinel rows. Faults from an invalid
+route or a sticky upstream status leave both grouped outputs untouched.
+The ordered CUDA-event pairs at 2,048 rows are 331.210 → 123.845 ms and
+318.471 → 123.615 ms, including the route planner in the grouped arm.
+These are synthetic operator times. The packed weight bytes in the fixture
+are deterministic test inputs. Original-model performance and quality
+remain open. The masked build, both commands, collected hashes and two
+external release scans pass. Plan
+`40e7ff669173482696933e8895fada6e2c1f90da186cd99ff82820bc8588230a`.
+See `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-prefill-oracle-20261211-r1/`.
 
 ### Halo seven decoders and eight cold prompts
 
