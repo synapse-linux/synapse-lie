@@ -24,6 +24,15 @@ Plan `0dd581ac3cd2dec9a25aa0d730682cc33623bb1eb083e2a18ba94cce70aeed6d`.
 Registry `cae6ffa5619dd322796704f12154ce104a85fabd7a5687f8d7462621c21b26b7`.
 Repeat the review with `python3 replay.py` from the scope.
 
+The direct expert decode code is different in the two bench binaries.
+Read-only inspection verifies their SHA256 identities. The SM121
+gate/up instructions retain a count of 432 and register usage changes
+from 43 to 40. Both down variants retain 200 instructions and change
+from 34 to 36 registers. All three code hashes differ. There is no
+kernel timing in this audit. Isolate the older direct decode code at
+fixed input and output while keeping current aligned prefill.
+Scope `evidence/g01-spark-q4-paced-c1-decode-code-20261211-r1/`.
+
 ## December 11 — Preserve the incomplete Spark Q4 C8 comparison
 
 The paired scope runs original Q4 C8 at the historical 8,192 physical
