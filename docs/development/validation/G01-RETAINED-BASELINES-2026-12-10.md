@@ -1082,6 +1082,74 @@ keeping checkpoint work outside the timer.
 Replay `python3 evidence/g01-halo-q4-ar-checkpoint-timing-replay-20261211-r1/compare-frontier-latency.py`
 in `worktrees/g01-halo-serving`.
 
+#### Halo Q4 long-allocation I/O stalls
+
+Four profiler arms repeat the original Q4 C1 AR snapshot walk with the same
+`ab45d3baf` binary, physical PP2048, TG128, and YaRN2 at 262,273 allocated
+positions. The trace spans each full-chunk embedding through its first-token
+vocabulary projection. The owner PP timer exceeds this device interval by
+2.13–5.60 ms across all sixteen points. Device time separates the union of
+kernel and explicit copy intervals from the remaining gaps. The host samples
+use the same monotonic clock and bound the observation to the traced interval.
+
+| Arm and physical frontier | Owner PP, ms | Kernel union, ms | Device gap, ms | I/O pressure some inside device span, ms |
+| --- | ---: | ---: | ---: | ---: |
+| Control A at 6K | 2,636.96 | 1,572.60 | 1,061.10 | 654.02 |
+| First-chunk candidate A at 6K | 1,606.35 | 1,586.97 | 15.87 | 0.00 |
+| Control A at 8K | 2,590.30 | 1,562.61 | 1,023.98 | 692.00 |
+| Control B at 8K | 1,582.68 | 1,574.53 | 4.37 | 0.00 |
+| First-chunk candidate A at 4K | 2,533.29 | 1,555.63 | 974.41 | 594.88 |
+
+The slow cases show roughly unchanged kernel work and up to 1.06 s between
+device operations. The large gap follows the same HC combine before PLE
+consumption in both selector arms, including the 871.12 ms interval in the
+other candidate at 2K. The slow 8K control has zero `pgscan_kswapd` in the
+contained samples. The profiler distinguishes the I/O-pressure windows from
+whole-process reclaim activity. PSI is system-wide and does not identify a
+request or file. The previous [PLE timing witness](../../Q2-PLE-CACHE.md#december-3--original-antirez-q2-and-q4-storage)
+measured 938.13 ms waiting for row data inside a 939.93 ms device gap on this
+model. All four fresh trace arms log `selected=0 reused=0` for row backing.
+
+All 2,048 output IDs match the archived unprofiled walk. The frozen review,
+local replay, 53 artifact hashes and two empty retirement scans pass. The
+profiler values are attribution data. Preserve separate unprofiled rates.
+Plan `a632149aacba32cf3255ef53988f8aeaa3689f9e0e9963ff9b0b4a81142ef1df`.
+Release `9a862073a92a8f1a5850c13ac71ea03d2d32a06091b556d94cebcf86f9cf48b1`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ar-prefill-attribution-20261211-r1/`.
+Use the plan-bound `review.py` or `replay-longest-gaps.py` to reproduce the
+device intervals from collected traces.
+
+#### Halo Q4 verified PLE backing comparison
+
+Four unprofiled ABBA arms use the same binary and walk geometry. The
+first-chunk selector is off throughout. The only arm-specific setting
+is the cache root that exposes the existing verified PLE row file.
+Each backing arm logs `selected=1 reused=1` with zero copy, validation
+and scratch costs at startup. Both control arms read the original GGUF.
+
+| Physical frontier | GGUF PP | Backing PP | Paired PP deltas | GGUF TG | Backing TG |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1,237.88 | 1,366.11 | −12.30%, +50.52% | 28.524 | 27.623 |
+| 4,096 | 1,318.11 | 1,224.68 | −7.63%, −6.55% | 28.240 | 27.289 |
+| 6,144 | 1,275.36 | 1,222.56 | −6.07%, −2.17% | 28.557 | 28.024 |
+| 8,192 | 1,292.35 | 1,261.32 | −4.98%, +0.17% | 28.473 | 28.486 |
+
+Rates are medians of two observations per arm in tokens/s. The
+control varies from 893.08 to 1,582.68 PP at 2K. The backing loses
+both continuation pairs at 4K and 6K and fails the throughput screen
+for this workload. Treat the December 3 backing gain as a separate
+receipt. The current unprofiled comparison establishes the storage
+choice and performance. Causal attribution still needs per-chunk
+blocked PLE time and reader I/O counters for both storage choices.
+Keep one verified storage path per subsequent kernel comparison.
+
+All 2,048 generated IDs match the archived output. Peak CPU temperature
+is 85.88 °C. Frozen and local reviews agree. All 37 sealed hashes and
+both independent post-release scans pass.
+Plan `24b1baa6f9ae0268e6d1b819a018a8f15945d06d4eee9b10b4cc4d5eae0cf193`.
+Release `e86e3c3061056e2d6fb2a89b468f1229ba71655be4702ed0e153e833afd84518`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ar-verified-ple-backing-20261211-r1/`.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
@@ -1652,6 +1720,35 @@ controls. Budget changes to GDN rollback from measured snapshot
 writes and waits, in addition to the explicit restore kernels.
 [Multi-row decode verification](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/verify-on-multitoken-decode-kernels.md) ·
 [ReplaySSM analysis](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/linear-attention-ssm/replay-ssm-verify-rollback.md).
+
+#### Matched accepted-cycle replay
+
+Applying the catalog's comparison method to the archived 8K device
+profile, select bases with complete acceptance in both MTP width arms.
+For each base, compare the measured cycle wall time with the sum of
+the corresponding consecutive AR step times for the same output IDs.
+The paired prefixes and generated trajectories match exactly.
+
+| Model | Shared bases | Rows | Serial median, ms | MTP median, ms | Pooled serial/MTP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 14 | 2 | 66.43 | 50.78 | 1.312× |
+| Q2 | 14 | 3 | 99.67 | 62.99 | 1.584× |
+| Q4 | 15 | 2 | 70.77 | 57.56 | 1.226× |
+| Q4 | 15 | 3 | 106.12 | 83.33 | 1.265× |
+
+The Q2 width-three result describes the cases where all three rows
+commit, including the anchor. Real warm wall throughput on this prompt
+falls from 34.57 to 34.31 tok/s at the forced depth three setting.
+The corresponding Q4 result shows a narrower gain even with full
+acceptance. Keep the existing automatic selection. The accepted-cycle
+subset is profiled and conditions on the proposals succeeding. A
+separate fixed-ID target replay without the drafter is still required
+to measure the verifier ceiling and commit cost without that selection.
+The replay verifies the sealed reviewer hash and exact ID streams.
+Run `python3 evidence/g01-halo-mtp-width-device-20261211-r1/accepted-window-replay.py`
+in `worktrees/g01-halo-serving`.
+
+#### Transfer to Spark and prefill controls
 
 The December 11 source check adds a transport candidate for Spark Q4. The
 catalog's storage-order loads trace to TensorFold 1.1.9 on GB10, with Kolibri-1
