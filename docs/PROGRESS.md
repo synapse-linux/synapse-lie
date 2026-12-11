@@ -31,12 +31,18 @@ Q2/Q4 rate guard use the separate fixed2048 scope. SP18 stays open.
 Build plan `a5a0bcc4e9a7e9b83f5fc14266dbfa71794cbecdd73e17e38d2277bfc9419043`.
 Released registry `070575c30f8fe356eb94ad1a950e515ab113c81358548388f0617e63c9a18504`.
 
-The fixed2048 scope is admitted on the development Spark, supervisor
-PID 2424857/start 11575611. At the last status check the device oracle,
-all eight Q2 arms and all four Q4 C1 arms exit 0. Q4 C8 is in progress.
+The fixed2048 scope finishes the CUDA oracle at widths 2–8 and all 16
+model arms. All 2,304 IDs agree. Both Q2 cohorts and Q4 C8 pass their
+rate bounds. Q4 C1 fails with paired PP changes −5.96% and +0.28%
+and paired TG changes −11.91% and +0.63%. The first candidate is slow
+in both phases and each Q4 C1 arm has 32 singleton decode calls. The
+cohort selector excludes C1. Retain the slow sample and isolate Q4 C1
+with resident weights and reversed process order.
 Plan `0f3cd109f834167b7e042fc8c9163af82e638730cb9ea79ff505b3603d805fdf`.
-After terminal status, run `collect-release.py` and `replay.py` from
-`evidence/g01-spark-sp18-gdn-ds4-fixed2048-20261211-r1/`.
+The 94 text hashes, including 89 sealed stage files, and both empty
+retirement scans pass. Released registry
+`5333769216b97a6d07c53b7b0b15e84085f107d5af5cdf6969bc0d5e183790ad`.
+Replay `python3 evidence/g01-spark-sp18-gdn-ds4-fixed2048-20261211-r1/replay.py`.
 
 ## December 11 — Recover Q4 cohort parity with the C1 GDN reduction
 
