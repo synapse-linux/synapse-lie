@@ -200,7 +200,7 @@ extern "C" bool lie_hip_qwen_attention_head_triple_bitmap_dpp(const lie_qwen_att
   return EnqueueHeadTriple(plan, q, keys, values, mask, mask_words, out, start_pos, stream, true);
 }
 
-enum class DenseHeadGroup { finalized, full_tiles, dpp, quad_dpp };
+enum class DenseHeadGroup { finalized, full_tiles, dpp, quad_dpp, quad_score_prefetch };
 
 static bool EnqueueDenseHeadGroup(const lie_qwen_attention_plan* plan,
                const float* q, const void* keys, const void* values,
@@ -209,7 +209,9 @@ static bool EnqueueDenseHeadGroup(const lie_qwen_attention_plan* plan,
 #if defined(LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151) && LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151
   if (mask)
     return false;
-  const uint32_t heads = variant == DenseHeadGroup::quad_dpp ? 4u : 3u;
+  const bool quad = variant == DenseHeadGroup::quad_dpp ||
+                    variant == DenseHeadGroup::quad_score_prefetch;
+  const uint32_t heads = quad ? 4u : 3u;
   if (!plan || !q || !keys || !values || !out || !start_pos ||
       plan->sparse ||
       plan->heads_per_block != heads || plan->launch.x != 24u / heads || plan->launch.y != 2048 ||
@@ -220,7 +222,10 @@ static bool EnqueueDenseHeadGroup(const lie_qwen_attention_plan* plan,
   const auto handle = static_cast<hipStream_t>(stream);
   const auto* key_data = static_cast<const __half*>(keys);
   const auto* value_data = static_cast<const __half*>(values);
-  if (variant == DenseHeadGroup::quad_dpp)
+  if (variant == DenseHeadGroup::quad_score_prefetch)
+    hipLaunchKernelGGL(AttentionScalarHeadQuadScorePrefetch, grid, threads, 0, handle,
+        q, key_data, value_data, out, start_pos);
+  else if (variant == DenseHeadGroup::quad_dpp)
     hipLaunchKernelGGL(AttentionScalarHeadQuadDenseDpp, grid, threads, 0, handle,
         q, key_data, value_data, out, start_pos);
   else if (variant == DenseHeadGroup::dpp)
@@ -235,7 +240,8 @@ static bool EnqueueDenseHeadGroup(const lie_qwen_attention_plan* plan,
   (void)mask_words;
   return true;
 #else
-  if (variant == DenseHeadGroup::quad_dpp) return false;
+  if (variant == DenseHeadGroup::quad_dpp || variant == DenseHeadGroup::quad_score_prefetch)
+    return false;
   return lie_hip_qwen_attention_head_triple(plan, q, keys, values, mask,
                                             mask_words, out, start_pos, stream);
 #endif
@@ -271,6 +277,14 @@ extern "C" bool lie_hip_qwen_attention_head_quad_dense_dpp(const lie_qwen_attent
                const uint32_t* start_pos, void* stream) {
   return EnqueueDenseHeadGroup(plan, q, keys, values, mask, mask_words, out, start_pos, stream,
                                DenseHeadGroup::quad_dpp);
+}
+
+extern "C" bool lie_hip_qwen_attention_head_quad_score_prefetch(const lie_qwen_attention_plan* plan,
+               const float* q, const void* keys, const void* values,
+               const uint32_t* mask, uint32_t mask_words, float* out,
+               const uint32_t* start_pos, void* stream) {
+  return EnqueueDenseHeadGroup(plan, q, keys, values, mask, mask_words, out, start_pos, stream,
+                               DenseHeadGroup::quad_score_prefetch);
 }
 
 enum class HeadGroupSoftmax { shared, readlane, finalize };

@@ -95,6 +95,12 @@
 #else
     float score[kGroup] = {-INFINITY, -INFINITY, -INFINITY};
 #endif
+#if defined(LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH)
+    uint4 next_key{};
+    if constexpr (full_tile) {
+      next_key = ReadValuePacket(k_head + std::size_t{dense_key(0)} * kKvStride, lane);
+    }
+#endif
     for (std::uint32_t kk = 0; kk < kWave; ++kk) {
 #ifdef LIE_QWEN_ATTENTION_GROUP_WAVE_KEYS
       const auto key = key_at(kk);
@@ -111,7 +117,19 @@
       float dot[kGroup] = {};
       if (valid_key) {
         float packet[kLaneValues];
+#if defined(LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH)
+        if constexpr (full_tile) {
+          const uint4 current_key = next_key;
+          if (kk + 1 < kWave) {
+            next_key = ReadValuePacket(k_head + std::size_t{dense_key(kk + 1)} * kKvStride, lane);
+          }
+          DecodeValuePacket(current_key, packet);
+        } else {
+          LoadValues(k_head + std::size_t{key} * kKvStride, lane, packet);
+        }
+#else
         LoadValues(k_head + std::size_t{key} * kKvStride, lane, packet);
+#endif
         // The qualified gfx1151 scalar body reassociates this dot under
         // fast math. Bind each head to its emitted product order explicitly.
         constexpr std::uint32_t order[] = {3, 5, 1, 6, 2, 4, 0};

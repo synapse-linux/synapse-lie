@@ -298,11 +298,15 @@ string(FIND "${paired_executor}" "(short_allocation || full_dense)" dense_full_g
 string(FIND "${paired_executor}" "const bool full_tiles = short_dense &&" full_tiles_guard)
 string(FIND "${paired_executor}" "lie_kernel_variant_enabled(true, full_tiles_override)" full_tiles_default)
 string(FIND "${paired_executor}" "const bool dense_dpp = full_tiles && lie_kernel_variant_enabled(true, dense_dpp_override);" dense_dpp_default)
-string(FIND "${paired_executor}" "if (dense_dpp) {\n          launch = lie_hip_qwen_attention_head_triple_dense_dpp;\n          static const char* dense_quad_override = std::getenv(\"LIE_DIAG_F32_DENSE_DPP_QUAD\");\n          if (lie_kernel_variant_enabled(true, dense_quad_override) &&\n              lie_qwen_attention_f32_quad_dense_plan(&f32_request, &f32_plan))\n            launch = lie_hip_qwen_attention_head_quad_dense_dpp;"
+string(FIND "${paired_executor}" "if (dense_dpp) {\n          launch = lie_hip_qwen_attention_head_triple_dense_dpp;\n          static const char* dense_quad_override = std::getenv(\"LIE_DIAG_F32_DENSE_DPP_QUAD\");\n          if (lie_kernel_variant_enabled(true, dense_quad_override) &&\n              lie_qwen_attention_f32_quad_dense_plan(&f32_request, &f32_plan)) {"
   dense_quad_gate)
+string(FIND "${paired_executor}" "lie_qwen_attention_f32_quad_dense_plan(&f32_request, &f32_plan)) {\n            static const char* score_prefetch_override = std::getenv(\"LIE_DIAG_F32_SCORE_PREFETCH\");\n            const bool score_prefetch = mtp_f32_prefill &&\n                options_.lie_c1_mtp_f32_prefill == MtpF32Prefill::kAutomatic &&\n                lie_kernel_variant_enabled(true, score_prefetch_override);\n            launch = score_prefetch ? lie_hip_qwen_attention_head_quad_score_prefetch\n                                    : lie_hip_qwen_attention_head_quad_dense_dpp;"
+  score_prefetch_gate)
 if(dense_short LESS 0 OR dense_full LESS 0 OR dense_ar_guard LESS 0 OR dense_full_diagnostic LESS 0 OR
    dense_default LESS 0 OR dense_full_guard LESS 0 OR
-   full_tiles_guard LESS 0 OR full_tiles_default LESS 0 OR dense_dpp_default LESS 0 OR dense_quad_gate LESS 0 OR
+   full_tiles_guard LESS 0 OR full_tiles_default LESS 0 OR dense_dpp_default LESS 0 OR
+   dense_quad_gate LESS 0 OR score_prefetch_gate LESS 0 OR
+   selected_executor MATCHES "lie_hip_qwen_attention_head_quad_score_prefetch" OR
    NOT paired_executor MATCHES "full_tiles \\? lie_hip_qwen_attention_head_triple_dense_full_tiles" OR
    NOT paired_executor MATCHES "dense_finalized && !mask && !f32_request.start_pos")
   message(FATAL_ERROR "Dense F32 must stay scoped to the first qualified allocation chunk")

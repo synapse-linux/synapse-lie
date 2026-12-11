@@ -19,9 +19,11 @@ constexpr std::uint32_t kWave = 32;
 constexpr std::uint32_t kWaves = kDim / kWave;
 constexpr std::uint32_t kLaneValues = kDim / kWave;
 
-__device__ __forceinline__ void LoadValues(const __half* row, std::uint32_t lane,
-                                           float (&values)[kLaneValues]) {
-  const uint4 packet = *reinterpret_cast<const uint4*>(row + lane * kLaneValues);
+__device__ __forceinline__ uint4 ReadValuePacket(const __half* row, std::uint32_t lane) {
+  return *reinterpret_cast<const uint4*>(row + lane * kLaneValues);
+}
+
+__device__ __forceinline__ void DecodeValuePacket(uint4 packet, float (&values)[kLaneValues]) {
   const auto* halves = reinterpret_cast<const __half2*>(&packet);
 #pragma unroll
   for (std::uint32_t j = 0; j < kLaneValues / 2; ++j) {
@@ -29,6 +31,11 @@ __device__ __forceinline__ void LoadValues(const __half* row, std::uint32_t lane
     values[j * 2] = pair.x;
     values[j * 2 + 1] = pair.y;
   }
+}
+
+__device__ __forceinline__ void LoadValues(const __half* row, std::uint32_t lane,
+                                           float (&values)[kLaneValues]) {
+  DecodeValuePacket(ReadValuePacket(row, lane), values);
 }
 
 // Match the scalar lane-xor tree and ordered wave reduction for each head.
@@ -150,6 +157,16 @@ __launch_bounds__(256) __global__ void AttentionScalarHeadQuadDenseDpp(
     const std::uint32_t* start_pos) {
 #define LIE_QWEN_ATTENTION_GROUP_FOUR 1
 #include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_FOUR
+}
+
+__launch_bounds__(256) __global__ void AttentionScalarHeadQuadScorePrefetch(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_FOUR 1
+#define LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH
 #undef LIE_QWEN_ATTENTION_GROUP_FOUR
 }
 #undef LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM
