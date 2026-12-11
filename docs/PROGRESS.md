@@ -66,6 +66,42 @@ and retains the same four binaries, inputs, order and thresholds.
 See `evidence/g01-spark-native-qsa128k-model-20261211-r1/` and
 `evidence/g01-spark-native-qsa128k-model-20261211-r2/`.
 
+The corrected unprofiled comparison completes both reversed blocks on
+the original Q2 C1 AR model. Each run reaches 65,536 tokens, replays that
+prefix, then times the 65,536-token append to 131,072. Each phase uses
+chunk2048, TG128 and native RoPE. The four-arm results at 128K are:
+
+| Enabled native leaves | PP median, tok/s | TG median, tok/s | Paired PP change |
+| --- | ---: | ---: | ---: |
+| Control | 1,813.72 | 26.882 | — |
+| Scorer | 1,908.84 | 26.850 | +5.06%, +5.43% |
+| Selector | 1,836.74 | 26.810 | +1.11%, +1.43% |
+| Scorer and selector | 1,933.28 | 26.840 | +6.42%, +6.77% |
+
+At 64K the combined PP median is 2,169.97 versus 2,133.92. The
+separate fixed physical PP2048, TG32 control and combined sentinel
+reports +0.79% and −0.28% PP by order. All 2,048 long generated IDs,
+16 prefill-logit hashes and 128 fixed short output IDs match the
+archived witness. The frozen performance gates pass. All 55 stage
+hashes, the offline replay and two empty retirement scans verify.
+Plan `fcd817a0068df1d2c594c20230405ae4aa6e8cdbaff5621316c93e94f343fb2d`.
+
+A separate device trace of the combined binary records 1,524 native
+QT16 scorer calls, 1,548 QT32 calls and 3,072 register emit64 calls in
+the timed append. Their kernel sums are 4.151 s for scoring and 1.025 s
+for selection, versus the earlier generic 6.133 and 1.502 s. The trace
+reproduces all 256 archived generated IDs and both prefill-logit hashes.
+All 11 stage hashes, the raw SQLite replay and independent release pass.
+Plan `4ed84551813f3b3cb7ebcc167d950ea9251b5015803b3e24aed5364c64a45e3f`.
+See `evidence/g01-spark-native-qsa128k-candidate-trace-20261211-r1/offline-review.json`.
+
+The local Spark release preset now selects the measured combination.
+The restored scorer covers aligned full 256-row tiles at 32,768–131,072
+positions. The register selector starts at 65,792 positions. Eligibility
+remains specific to original Q2 C1 KV8 on GB10. The deep refinement band
+has its own comparison. Broader task quality, other backends and the
+final combined 256K serving qualification remain open.
+
 ## December 11 — Enable deep QSA in the Spark release preset
 
 The original Q2 preset comparison builds control and candidate from

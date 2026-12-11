@@ -15,8 +15,18 @@ walk match the archived output IDs and prefill logits. The original-model
 trace verifies all five refinement kernels during prefill. The runtime
 requires an aligned full 256-row tile at 131,328–262,144 positions and
 selects the generic path when the refinement arena exceeds its budget.
-The 128K gap and the remaining SP17 and SP18 gates are open.
 [Matched preset measurements](PROGRESS.md#december-11--enable-deep-qsa-in-the-spark-release-preset).
+
+The preset also restores the native full-warp scorer and register selector
+for eligible original Q2 C1 KV8 prefill on GB10. The scorer covers full
+aligned 256-row tiles at 32,768–131,072 positions and the selector covers
+65,792–131,072. In two reversed comparisons of the 64K-to-128K append,
+the combined median PP is 1,933.28 versus 1,813.72 tok/s with the generic
+leaves. All 2,048 long output IDs and 16 prefill-logit hashes match the
+archived reference. The separate device trace confirms both native
+leaves. SP17 and SP18 stay open for their remaining quality and serving
+cases.
+[Matched 128K measurements](PROGRESS.md#december-11--localize-the-remaining-spark-128k-prefill-gap).
 
 ## Original Antirez Q4 AR integration
 
