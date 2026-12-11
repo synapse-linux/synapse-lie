@@ -1572,6 +1572,25 @@ Registry `b0e9a5f664e4eca5e65e05f32d7edc1d7314eb293c3f5ff307b51906b4e93ec6`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-residency-observed32k-20261211-r1/`.
 Run `python3 attribution.py` in that scope after the local replay.
 
+The catalog's PLE warmup proposal also motivates a footprint replay. The
+local `page-footprint.py` validates the sealed per-read files and counts
+all 4 KiB pages touched by the actual 320-byte reads. Across 64 measured
+chunks the median unique page footprint is 132.30 MiB, the maximum is
+133.24 MiB, and the maximum set with a sampled miss is 74.20 MiB. The
+median overlap with the previous chunk is 1.90% of the current footprint.
+The file table spans 95.37 GiB. The same 132.30 MiB is spread over a median
+31,851 contiguous page ranges. Allowing gaps of up to 16 pages still
+leaves 31,196 ranges and covers 153.58 MiB. Prefer measuring the existing
+batched row path and its lead time before adding one hint per range.
+At 24K and 26K two runs use essentially
+the same page counts but observe sharply different residency, consistent
+with the measured wait varying by run order. These are page sets, so they
+do not establish physical read volume or an achievable prefetch rate.
+They bound a targeted lookahead experiment with explicit launch lead time,
+memory pressure and production PP controls. A broad cache warmup is a
+different intervention. Run `python3 page-footprint.py` in the same scope.
+[Catalog PLE warmup](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/offload-memory/background-page-cache-prewarm-mmapped-tables.md).
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
