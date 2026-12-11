@@ -206,6 +206,20 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>All 60 output streams match the archived reference for their model. At C8 the mean dispatch width is 6.86 rows on both models. <a href="data/g01-spark-fixed2048-cohorts-2026-12-11.json">Measurements and receipt identities</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-paired-prefill">
+  <h2 id="g01-paired-prefill">Matched C1 prefill improvements</h2>
+  <p>Original Antirez weights, C1 AR and chunk2048. Halo measures the new 2,048-token block at 8K with TG128. Spark measures the complete 2,048-token input with TG32.</p>
+  <div class="suite-map-table"><table id="g01-paired-prefill-table">
+    <thead><tr><th scope="col">Platform and model</th><th scope="col">Physical frontier</th><th scope="col">PP control → candidate (tok/s)</th><th scope="col">AR TG control → candidate (tok/s)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Strix Halo Q2</th><td data-label="Physical frontier">8,192</td><td data-label="PP control → candidate (tok/s)">1,336.19 → 1,376.65</td><td data-label="AR TG control → candidate (tok/s)">30.84 → 30.77</td></tr>
+      <tr><th scope="row">Strix Halo Q4</th><td data-label="Physical frontier">8,192</td><td data-label="PP control → candidate (tok/s)">1,357.02 → 1,399.94</td><td data-label="AR TG control → candidate (tok/s)">28.94 → 28.96</td></tr>
+      <tr><th scope="row">DGX Spark Q4</th><td data-label="Physical frontier">2,048</td><td data-label="PP control → candidate (tok/s)">403.87 → 460.02</td><td data-label="AR TG control → candidate (tok/s)">26.03 → 26.03</td></tr>
+    </tbody>
+  </table></div>
+  <p>All outputs match their paired controls. <a href="data/g01-paired-prefill-2026-12-11.json">Builds, protocols and paired measurements</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-spark-q4-context">
   <h2 id="g01-spark-q4-context">Spark original Q4 at longer context</h2>
   <p>Development build <code>3f483474d</code>, one user, AR, chunk2048 and TG128. The corpus walk times each new suffix. The separate cold request times the entire 131,072-token prompt.</p>
