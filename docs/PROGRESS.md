@@ -1,3 +1,22 @@
+## December 11 — Qualify the Halo cold-prefill policy under eight requests
+
+The original Q2 server preserves cold FIFO ownership both when an eighth
+prompt arrives after seven peers have started decode and when eight cold
+prompts arrive together. The AR and MTP traces show no decode dispatch
+during an exclusive interval. The server reaches eight decode rows and
+refuses the ninth request with HTTP 429. Each long cold prompt spans four
+chunks.
+
+The first AR attempt completed both workloads and lost scheduler trace
+events. A qualification-only link witness copies records while the existing
+scheduler lock is held and writes them after trace shutdown. Synthetic host
+checks capture 350 events without drops in normal and sanitizer builds.
+The repeated original Q2 AR cases record 262 and 302 events with zero
+drops and preserve all 1,536 generated IDs of the first attempt. The
+offline reviewer agrees with the sealed review. All 103 collected hashes
+and independent retirement pass. This run measures scheduling behavior.
+See `evidence/g01-halo-serving-cold8-late1-20261211-r2/`.
+
 ## December 5 — Antirez Q2 and Q4 release benchmark and vision
 
 The same Strix Halo build completes all 128 physical frontiers through 256K
