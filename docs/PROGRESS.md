@@ -1,3 +1,19 @@
+## December 11 — Check the restored Q4 C1 kernel build at C8
+
+Original Q4 at physical 8K C8, chunk2048 and TG128 AR compares the
+normal `b0e99e683` and `c469cfd5f` benches in a cooled ABBA. Every arm
+reaches batch width eight and all 4,096 IDs match the retained C1 IDs.
+The arm medians give 488.783 → 488.776 PP per user, 8.010 → 8.022 TG
+per user, and 6.789 → 6.791 aggregate TG measured over the entire request.
+TG changes by +0.46% and −0.16% in the two pairs. The spread does not
+support a C8 speedup or a clear regression for this C1 kernel change.
+
+The frozen reviewer, 37 text hashes, local replay and independent release
+pass. Both retirement scans are empty. Plan
+`82e21dc7ffc77210dadf0d335d8e12aaa1fa5d56df5790ea39e187ed7f7a73b7`,
+released registry `121806d9401249d76291ced265c27b051633a83d30acd590c6505b3aa5fe8024`.
+Scope `evidence/g01-spark-q4-c1-source-c8-20261211-r1/`.
+
 ## December 11 — Verify restored Spark Q4 decode on cold HTTP requests
 
 Two private original-Q4 C1 AR servers use the normal `b0e99e683` and
