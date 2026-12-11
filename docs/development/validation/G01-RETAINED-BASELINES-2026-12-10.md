@@ -17,7 +17,7 @@ feeds the development table in README and the Pages preview.
 | Halo first-chunk F32 DPP | All 37,748,736 finite oracle words match. All eight real-model fixed-2K Q2/Q4 MTP streams preserve their 128 token IDs and their speculation counts against the current F32 control. [Matched scope](#same-window-short-mtp-attribution-against-the-retained-binary). | Final task quality across the affected release matrix remains open. The faster November binary produces different IDs with the same model inputs. Both streams repeat within each build. The differences leave the task-quality direction unresolved. |
 | Spark original Q2 C1 AR | The 128K-range and deep-context comparisons each pass three paired tasks covering late correction, arithmetic and typed tool arguments. The pairs match all 119 and 103 IDs, respectively. The final checkpoint transport walk preserves 3,072 generated IDs and 24 prefill-logit hashes against the native reference up to 262,015 positions. The four SP16 prompts also match all 2,259 IDs at the expanded cap. [Task checks](#spark-matched-128k-device-attribution) · [Checkpoint walk](g01-spark-auto-checkpoint-walk256k-2026-12-11.json) · [SP16](#spark-sp12-and-retained-sp16-inputs). | The extended ring answer still truncates. The library ordering error and missing memo rewrite appear in both builds. Representative release task quality and the remaining SP16–SP18 cases stay open. |
 | Spark original Q4 grouped prefill and Point | The grouped Q4 path keeps original Q4_K and MXFP4 weights with the current F32 dot-product order and BF16 boundaries. The GPU fixture matches 72,547,200 synthetic BF16 words. Original-weight logits and output IDs also match. Both server arms pass three tasks with all 119 emitted IDs matching. Paired device traces confirm automatic selection in the local Spark release preset at 2,048 prefill rows. [Matched Spark Q4 tests](#grouped-q4-original-weight-comparison-at-2k). | Additional Spark Q4 workload checks and Point live qualification remain open. |
-| Spark restored Q4 C1 decode | The normal binaries pass three original-weight HTTP tasks per arm and match the earlier witness for all 119 output IDs, physical inputs, task scores and finish reasons. [Normal server replay](#spark-restored-q4-c1-decode-on-original-model-http). | Broader SP16 workloads, final C8 comparison and the independent Point gate remain separate. |
+| Spark restored Q4 C1 decode | The normal binaries pass three original-weight HTTP tasks per arm and match the earlier witness for all 119 output IDs, physical inputs, task scores and finish reasons. At 8K C8 all 4,096 IDs also match. [Normal server replay](#spark-restored-q4-c1-decode-on-original-model-http) · [C8 control](#spark-restored-q4-c1-kernel-build-at-c8). | Broader SP16 workloads and the independent Point gate remain separate. |
 
 ## Fixed-2048 recovery and release references
 
@@ -5633,6 +5633,34 @@ Plan `1454d834b6b129e23327076d649793200d00a46fb223dd141c9f800ad4c742b4`.
 Registry `168fa984e11284e778b338cff1a1d0f741f3faac7dd112ea635e1ada17c66780`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-c1-source-paced256k-20261211-r1/`.
 Run `python3 replay.py` then `python3 compare-paced.py` from that scope.
+
+#### Spark restored Q4 C1 kernel build at C8
+
+An independent ABBA compares `b0e99e683` to `c469cfd5f` on original Q4
+physical 8,192-token requests, eight users, chunk2048 and TG128 AR.
+Each arm cools for at least 120 seconds and enters under the same
+44.5 °C platform threshold. It uses native RoPE and KV reuse is off.
+Every arm reaches width eight. All 4,096 emitted IDs match their
+retained C1 continuations.
+
+| Timer | Control | Restored C1 code | Pair changes |
+| --- | ---: | ---: | ---: |
+| Per-user PP, tok/s | 488.783 | 488.776 | −0.095%, +0.092% |
+| Per-user TG, tok/s | 8.010 | 8.022 | +0.463%, −0.158% |
+| Aggregate full-request TG, tok/s | 6.789 | 6.791 | −0.009%, +0.072% |
+
+Each reported arm-level per-user rate is a median across eight users.
+There are two runs per binary. Paired effects change sign. The result
+qualifies reached width and output parity for this cell and finds stable
+timing at the observed variation. Reserve the measured decode recovery
+claim for the separately qualified C1 geometry.
+
+Both preflights, four runs, 37 hashes, frozen and local review, and two
+independent empty scans pass. Plan
+`82e21dc7ffc77210dadf0d335d8e12aaa1fa5d56df5790ea39e187ed7f7a73b7`,
+registry `121806d9401249d76291ced265c27b051633a83d30acd590c6505b3aa5fe8024`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-c1-source-c8-20261211-r1/`.
+Run `python3 replay.py` from that scope to verify rates and IDs.
 
 #### Spark restored Q4 C1 decode on original-model HTTP
 
