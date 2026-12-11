@@ -15,7 +15,7 @@ feeds the development table in README and the Pages preview.
 | --- | --- | --- |
 | Halo original Q2 and Q4 serving | Three assertions pass for each control and candidate in AR and MTP. The 24 outputs cover exact recall, arithmetic and typed tool arguments on matching uncached inputs. The local grader reproduces all 24 passes. Evidence `worktrees/g01-halo-serving/evidence/g01-halo-serving-quality-20261210-r2/`. | These are bounded serving fixtures for the combined build. The newer DPP attention change has separate numerical and fixed-generation evidence. |
 | Halo first-chunk F32 DPP | All 37,748,736 finite oracle words match. All eight real-model fixed-2K Q2/Q4 MTP streams preserve their 128 token IDs and their speculation counts against the current F32 control. [Matched scope](#same-window-short-mtp-attribution-against-the-retained-binary). | Final task quality across the affected release matrix remains open. The faster November binary produces different IDs with the same model inputs. Both streams repeat within each build. The differences leave the task-quality direction unresolved. |
-| Spark original Q2 C1 AR | The 128K-range and deep-context comparisons each pass three paired tasks covering late correction, arithmetic and typed tool arguments. The pairs match all 119 and 103 IDs, respectively. The final checkpoint transport walk preserves 3,072 generated IDs and 24 prefill-logit hashes against the native reference up to 262,015 positions. [Task checks](#spark-matched-128k-device-attribution) · [Checkpoint walk](g01-spark-auto-checkpoint-walk256k-2026-12-11.json). | The four retained language prompts also match between native and optimized Q2, with two token-cap stops and one incomplete rewrite in both arms. Representative release task quality and the remaining SP16–SP18 cases stay open. |
+| Spark original Q2 C1 AR | The 128K-range and deep-context comparisons each pass three paired tasks covering late correction, arithmetic and typed tool arguments. The pairs match all 119 and 103 IDs, respectively. The final checkpoint transport walk preserves 3,072 generated IDs and 24 prefill-logit hashes against the native reference up to 262,015 positions. The four SP16 prompts also match all 2,259 IDs at the expanded cap. [Task checks](#spark-matched-128k-device-attribution) · [Checkpoint walk](g01-spark-auto-checkpoint-walk256k-2026-12-11.json) · [SP16](#spark-sp12-and-retained-sp16-inputs). | The extended ring answer still truncates. The library ordering error and missing memo rewrite appear in both builds. Representative release task quality and the remaining SP16–SP18 cases stay open. |
 | Spark original Q4 grouped prefill and Point | The grouped Q4 path keeps original Q4_K and MXFP4 weights with the current F32 dot-product order and BF16 boundaries. The GPU fixture matches 72,547,200 synthetic BF16 words. Original-weight logits and output IDs also match. Both server arms pass three tasks with all 119 emitted IDs matching. Paired device traces confirm automatic selection in the local Spark release preset at 2,048 prefill rows. [Matched Spark Q4 tests](#grouped-q4-original-weight-comparison-at-2k). | Additional Spark Q4 workload checks and Point live qualification remain open. |
 
 ## Halo: release, repeat and original geometry
@@ -2307,6 +2307,27 @@ See `offline-rubric.md` there and plan
 `7b493de854b14a21b967d780997d9c2224f19d6bd9e268ae2b850dd4ac667651`.
 This bounds the quality comparison to the retained prompts. SP16's broader
 qualification remains open.
+
+The December 11 expanded-cap comparison uses the latest Spark
+`3f483474d` build and the same native `7382bac21` reference, original Q2
+weights and the four frozen physical prompts. With a 1,024-token limit
+and natural EOS, all 2,259 emitted IDs and all finish reasons match.
+Every earlier 512-limit stream is an exact prefix.
+
+| Retained case | Tokens / finish | Task result in both arms |
+| --- | --- | --- |
+| SPSC ring | 1,024 / length | Partial. Both cursor-ordering examples are present. The wraparound discussion truncates. |
+| Sorted library carts | 746 / stop | Partial. The merge is actionable. An example contradicts sorted insertion by claiming that processing carts sequentially necessarily disorders the shelf. |
+| Forecast horizon | 479 / stop | Pass. Explains sensitivity to imperfect initial conditions. |
+| Quote and memo | 10 / stop | Partial. The quote is exact and the rewrite is absent at natural EOS. |
+
+Eight requests exit 0. The independent release proves 45 artifact hashes
+and two empty retirement scans. The first collection call failed shell
+quoting. A corrected read-only collector and local replay succeeded.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-sp16-retained-quality-1024-20261211-r1/`.
+Plan `4ba8ec1a29a7a4bf6dbafd19030c5f39871a18cdae980ce30990a84048f0112d`.
+This is bounded non-regression evidence with shared limitations. SP16
+also requires the other integrated quality conditions.
 
 The uninstrumented integrated build `8b62dd334` replays the four physical
 inputs against the sealed native receipt. It matches all 1,513 output IDs
