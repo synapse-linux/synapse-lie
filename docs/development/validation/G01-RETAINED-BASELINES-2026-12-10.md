@@ -2763,10 +2763,15 @@ arm. Local rehearsal checks refusal of answer regressions, different
 physical inputs and two failing arms. The first runner exits before inference
 when the server cannot load `libllhttp.so` outside its build container.
 Independent release passes. R2 pins the already archived dependency from
-the prior membership run, keeps the servers and fixtures identical, and
-reaches control readiness on the development Spark. The task comparison
-is still pending.
-See `worktrees/g01-spark-serving/evidence/g01-spark-deep-qsa-task-quality-20261211-r2/`.
+the prior membership run and keeps the servers and fixtures identical.
+Both arms pass all three tasks. The paired inputs contain 243,062,
+243,074 and 243,402 physical tokens. All 103 output IDs and the three
+finish reasons match. Independent release passes with two empty owned
+process and GPU scans. Local regrading agrees with all six sealed verdicts
+and verifies the raw input and output witnesses. Plan
+`51253de3a8663f05be7b3505c0ef48522b37bf988834e2b4f98a8c3e45dd2295`.
+Run `python3 evidence/g01-spark-deep-qsa-task-quality-20261211-r2/offline-review.py`
+from the Spark worktree. This sample covers the three stated tasks.
 
 ### Spark original Q4 C1 device guard
 
