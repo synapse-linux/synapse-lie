@@ -1,3 +1,25 @@
+## December 11 — Confirm the Halo Q4 C8 release comparison
+
+The original December 5 and integrated `fb3c37da5` binaries use the
+same cohort frontend, eight distinct physical 8K inputs, chunk2048,
+TG128, native RoPE and the existing Q4 lossless row backing. They run
+in a single window in AR ABBA and MTP BAAB order. Rates are harmonic
+means of two samples per arm; TG is aggregate.
+
+| Mode | Release PP / TG | Integrated PP / TG |
+| --- | ---: | ---: |
+| AR | 1,192.75 / 73.02 | 1,189.23 / 72.99 |
+| MTP | 1,190.67 / 71.21 | 1,190.31 / 71.16 |
+
+The earlier lower AR TG and MTP PP do not repeat. The matched AR TG
+pairs differ by −0.11% and +0.05%; MTP PP pairs differ by +0.08% and
+−0.14%. The evidence leaves the cause of the earlier low sample open.
+All eight requests, 64 archived output streams, 66 artifact hashes,
+independent review and two empty retirement scans verify.
+Plan `58153ba128d389f7c331a8e8fabd7706d582d15b7ec64bb84a7f572d34fabafd`.
+Release SHA256 `3e9761033cbd3372c65784a3c9e2c58c8a357d0f9989b5633b9008b40600b7f5`.
+See `evidence/g01-halo-q4-c8-matched-abba-20261211-r1/`.
+
 ## December 11 — Qualify the Halo cold-prefill policy under eight requests
 
 The original Q2 server preserves cold FIFO ownership both when an eighth
