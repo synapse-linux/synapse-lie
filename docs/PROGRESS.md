@@ -1,3 +1,22 @@
+## December 12 — Qualify the existing paired HC verifier at 8K
+
+Original Q2 C1 adaptive MTP on normal `67bce4242`, exact physical 8K,
+chunk2048, TG96 and cache off. Changing only the existing HC pair
+selector improves median TG from 35.201 to 36.355 tok/s, with +3.21%
+and +3.32% in opposite order pairs. PP changes −0.53% and +0.16%,
+within the 1.67% control sample range. All 1,344 IDs match the
+archived AR continuation. Every request records 54 decode calls,
+61 proposals and 42 acceptances. The separate traces replace 10,944
+singleton launches in each HC family with 4,320 two-row and 768
+three-row kernels. Combined HC kernel time moves 462.25 → 364.23 ms.
+
+The frozen review, local replay, 53 hashes and both external scans
+pass. The release-capacity walk and serving/cache checks are distinct
+qualification gates. Plan `2db4969807de16db59f8c1f12ebb94fa4d5d839dcfd2fd237809af6a985ca6c5`.
+Release `1f969ba1a8bd4c3a3748e06e3406fb7c4cd6abfb8591a1527146ee5a4e254a96`.
+Run `python3 review.py remote "$(cat plan.sha256)"` from
+`evidence/g01-halo-q2-mtp-hc-pair-adaptive8k-20261212-r1/`.
+
 ## December 12 — Restore one checkpoint for the Halo Q4 24K comparison
 
 Each process retains one 22K checkpoint and restores that same handle
