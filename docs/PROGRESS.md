@@ -21,6 +21,7 @@ path. The rebuilt GPU default passes at 1,024 and 7,676 tokens.
 All 2,048 measured IDs and logit hashes match the earlier opt-in. The
 local replay and independent release pass over 53 sealed hashes.
 [Matched inputs and proof](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-prefill-at-partial-chunks).
+
 ## December 12 — Select the aligned direct Q4_K decode transport
 
 Original Q4 at fixed physical PP2048, chunk2048, TG32 and cache off
