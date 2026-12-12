@@ -223,6 +223,41 @@ inode and token checks.
 Run `python3 read-tail.py | cmp - read-tail.json` in
 `worktrees/g01-halo-serving/evidence/g01-halo-q4-short-mtp-ple-extent-20261212-r2/`.
 
+#### Halo Q4 device counters during the cold PLE gather
+
+Four diagnostic C1 MTP requests use original Q4, physical PP2048,
+chunk2048 and TG128. Each starts with the same 34,002 manifest pages
+absent on an isolated original-byte backing. The encoded and plain
+arms request the same 32,055 rows and preserve all 512 output IDs.
+The host observer samples the system I/O pressure and block counters
+about every 20 ms, using the gather's monotonic clock to bracket device
+activity. The table shows deltas for the model's `nvme0n1p2` partition.
+
+| Probe | Blocked PLE (ms) | Block completed reads | Read sectors | Mean ms per completed read | Reads ≥20 ms in process |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Encoded A | 978.55 | 31,566 | 6,561,536 | 0.893 | 0 |
+| Plain A | 130.60 | 32,077 | 272,760 | 0.137 | 0 |
+| Plain B | 120.98 | 32,077 | 273,016 | 0.130 | 0 |
+| Encoded B | 952.81 | 31,566 | 6,561,536 | 0.882 | 0 |
+
+The encoded probes coincide with about 24× the read sectors and
+6.5–6.8× the mean completed-read time. Every bracket also includes
+partition writes, from 10,189 to 19,108 completions. The samples
+measure partition-wide activity and cannot assign sectors or queue
+delays to a process. The earlier 6.481-second plain stall did not
+recur. A repeat with a bounded per-device event trace and process
+brackets would be needed to attribute that tail. Keep both encodings
+diagnostic and retain the complete-walk result as the policy control.
+
+All 65 sealed hashes, the byte-identical offline review and the
+private-backing retirement check pass. Plan
+`368a76dd525c1056128ca6949c0515e5882072ae4c31c993345510e6f0bfa6f0`.
+Strong closure `a004f3768743b9cfc1651297f8d4867fff92238a67d99235ad56176c584ddaec`.
+Release `95a55a1df011e68a8658f6e6216f4fe76cca93d59e8c31328d71ba84545423a7`.
+Registry `a56b600b8fe566ccf76ec3538e89d33eb98c6cfdf32101e056752d723474b632`.
+In `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-block-observer-20261212-r1/`
+run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`.
+
 #### Halo F32 value lookahead on full dense tiles
 
 The active four-head F32 kernel accounts for 10.51% and 10.82% of the
@@ -7506,6 +7541,72 @@ separation does not attribute GPU operator costs.
 | Q4 | 41.30 | 106.76 | 6.564 | 24.21 | 61.48 | 2.539× |
 
 [Unprofiled samples](g01-spark-fixed2048-decode-service-2026-12-12.json).
+
+#### Matched MLX fixed-2K launch and early-stop control
+
+The retained native C/CUDA executable from source `328d2fe3` still
+matches its archived SHA256. The original Python entry, adapter, source
+manifest and pinned v0.6.1 image are present on .158. The frozen plan
+matches the same Vontra MLX snapshot by metadata for all 22 shards and
+checks the original engine tree. Both engines use a single offline,
+owned container and private compiler cache. The Python adapter records
+the start offset of each request against the existing trial clock.
+All numerical code and per-token timestamp calls are retained.
+
+The first 2,048 IDs of the historical 8,192-ID input end inside the
+user's filler text and omit the actual tutorial instruction and assistant
+boundary. All four C1/C5 arms and both masked admission plans exit zero,
+with one emitted token per request. All 48 streams produce only
+`248046` (`<|im_end|>`), and the fixed-length reviewer exits one.
+There is no decode interval. An independent audit replays the output
+and verifies the two empty retirement scans, scope container removal
+and original model metadata. This is a preserved prompt failure.
+
+Plan `f0ee3f80ad9ed2538610ba8ecec0d9b30b18309ef9bab0729d969e3487d0ea67`.
+Registry `fea5589749cc46e0f844ea7db00d9bc1a86476696a93842730d7d13d75f8c795`.
+Run `python3 eos-audit.py | cmp - early-eos-review.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-mlx-matched-cohorts-20261212-r1/`.
+
+#### Matched MLX fixed-2K C1 and C5
+
+R2 takes the first and last 1,024 IDs of the historical 8,192-ID
+prompt to preserve system text, the tutorial instruction and assistant
+boundary. On .158, the retained LIE `328d2fe3` native executable and
+TensorFold v0.6.1 use the same historical Vontra MLX affine4/group32
+snapshot, 2,048 physical IDs, chunk2048, greedy AR, TG128, 4,096 context
+positions, five slots and INT8 KV. Prompt reuse is zero. Each cell has
+three measured repetitions after one warm-up. All 48 streams match
+all 128 IDs, including the 12 warm-up streams.
+
+| Width and metric | LIE native median (min–max) | TensorFold v0.6.1 median (min–max) |
+| --- | ---: | ---: |
+| C1 decode (tok/s) | 31.96 (31.84–32.09) | 35.22 (35.21–35.33) |
+| C5 decode while all five are generating (tok/s) | 91.75 (91.65–92.32) | 94.25 (94.00–94.28) |
+| C5 decode, first to last token of the cohort (tok/s) | 63.09 (63.04–63.38) | 55.35 (55.04–55.47) |
+| C5 complete requests (tok/s) | 58.81 (58.75–59.05) | 50.37 (50.08–50.50) |
+| C5 median per-request TTFT (s) | 2.429 (2.423–2.431) | 3.609 (3.584–3.643) |
+
+The common trial clock counts 127 post-first tokens per request from
+the earliest first token to the latest last token. The overlap rate
+counts only post-first tokens between the latest first token and the
+earliest last token. At C5, this covers 6.66 s and 611 tokens for LIE,
+and 6.52 s and 614 tokens for TensorFold, using medians. TensorFold
+leads by 10.2% at C1 and by 2.7% in the C5 overlap. The C5 first-token
+spread is 3.24 s on LIE and 4.77 s on TensorFold. LIE leads by 14.0%
+from first to last token and 16.8% over the complete cohort. TTFT and
+complete-request rates include host and scheduling costs. The result
+covers historical MLX AR at C1/C5. The current Antirez Q2/Q4 C8 and
+current TensorFold QAD FP4/MTP cases still require their own matched
+receipts.
+
+All six child commands and review exit zero. The independent audit
+rehashes 44 collected files, including the 40-file stage seal, checks
+unchanged model metadata and confirms two empty retirement scans.
+Plan `0792dd628a7ba8fecb94d8ff03ede50adc488481d7dfd1ac5efc5735da80e112`.
+Strong collection `ef0fc394337707845b619abf9e14c92d230f377af936539149f9321c3daa645d`.
+Registry `3316064d3cc7bb70518823d92b4216b9b42d2324f9d332f93b4686a187857150`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-mlx-matched-cohorts-20261212-r2/`.
 
 #### Spark CUDA profile of full decode rounds
 
