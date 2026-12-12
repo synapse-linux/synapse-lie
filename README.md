@@ -40,7 +40,13 @@ Its AR samples vary by run order.
 
 ## G01 development checkpoints
 
-The current Halo [C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#current-halo-c1-release-walk-through-256k) places the December 5 release, the December 10 integrated build and `67bce4242` on the same physical Q2/Q4 input and timer. All 512 output streams match. Against December 10, median frontier MTP TG rises 2.67% for Q2 and 9.90% for Q4. Median Q4 AR PP falls 6.15%. These are single-walk depth comparisons. [Measured frontiers](docs/development/validation/g01-halo-c1-current-walk256k-2026-12-11.json).
+The December 12 [unified Halo C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#unified-halo-c1-release-walk-through-256k)
+matches all 512 output streams of the December 5 release on the same
+physical inputs. Relative to the release, median frontier Q2 AR PP rises
+10.10%. MTP TG rises 7.14% Q2 and 10.73% Q4. The Q4 AR first frontier
+varies substantially across runs. [Matched frontiers](docs/development/validation/g01-halo-unified-walk256k-2026-12-12.json).
+
+The December 11 Halo [C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#current-halo-c1-release-walk-through-256k) places the December 5 release, the December 10 integrated build and `67bce4242` on the same physical Q2/Q4 input and timer. All 512 output streams match. Against December 10, median frontier MTP TG rises 2.67% for Q2 and 9.90% for Q4. Median Q4 AR PP falls 6.15%. These are single-walk depth comparisons. [Measured frontiers](docs/development/validation/g01-halo-c1-current-walk256k-2026-12-11.json).
 
 The Spark Q4 development build `162ab9784` groups partial prefill chunks
 from 1,024 to 2,047 rows. Same-binary C1 AR at 7,676 physical tokens

@@ -1147,6 +1147,48 @@ Release `17a9cfdaf41363c92c0c8ddc97d53709af80ffcbc2cf7b0708093b49320bd44a`.
 See [all 512 measured frontiers and identities](g01-halo-c1-current-walk256k-2026-12-11.json) and
 `worktrees/g01-halo-serving/evidence/g01-halo-serving-final-c1-walk256k-20261211-r1/`.
 
+### Unified Halo C1 release walk through 256K
+
+Each row shows December 5 release → retained `ab45b9fcd` → unified
+`795e47d80` in tokens/s. The three builds use the same physical Q2/Q4
+corpus, C1, chunk2048, TG128, YaRN2 and 262,273 allocated positions.
+Temporary snapshots restore with zero replay. PP and TG exclude
+checkpoint capture and restoration. The last column gives the median
+per-frontier change from the December 5 release.
+
+| Model and mode | PP at 2K | PP at 256K | TG at 256K | Median PP / TG vs release |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 AR | 1,391.54 → 1,554.52 → 1,547.36 | 1,035.80 → 1,099.56 → 1,207.83 | 29.79 → 29.73 → 29.78 | +10.10% / -0.21% |
+| Q2 MTP | 1,513.68 → 1,599.65 → 1,586.73 | 1,183.04 → 1,171.58 → 1,169.07 | 42.31 → 45.27 → 45.30 | -1.27% / +7.14% |
+| Q4 AR | 881.06 → 1,584.07 → 818.28 | 727.35 → 716.35 → 795.11 | 28.17 → 27.93 → 28.13 | +1.58% / -0.02% |
+| Q4 MTP | 456.01 → 826.10 → 975.34 | 725.07 → 752.80 → 687.83 | 38.21 → 42.10 → 41.89 | +8.74% / +10.73% |
+
+All 512 unified output streams match the published and retained walks.
+AR and MTP agree at all frontiers. Proposal and acceptance counts match
+between the retained and unified builds. The raw series preserve lower
+points as well as gains. Q4 AR loses 1,209.95 ms on the first prefill
+against the retained build and gains a median 6.30% PP across all their
+frontiers. Its next three frontiers through 8K also fall 31.69–41.21%,
+and the remaining Q4 AR points fall at most 1.33% against the retained
+build. Q4 MTP loses 8.63% PP against the retained build at 256K. The
+repeated 8K release-allocation comparison kept every paired first-frontier
+change within 0.40%. The full walk has one sample per arm per depth. Its
+command-wide page and fault totals cannot assign the first Q4 delay to a
+specific phase. The [controlled PLE read test](#halo-q4-short-mtp-cold-ple-attribution)
+reproduces comparable startup delays under known page-residency changes.
+
+Both masked preflights, all eight GPU commands, frozen review, local
+replay and external release pass. All 67 sealed hashes verify and two
+retirement scans are empty. Plan
+`499fc9a7e39d7600fd19d275de9a044369ee351dbf4c4902d9f7602a7a7457e0`.
+Strong closure `94ff58282c8c07ee17ae101c2d58e9dd633dfae136bd43716e9aea73ebddb4a2`.
+Release `e8f06d388f5bc7e13bac56d9dbf3aa011c232b02b05d136fa0dca0ff727881ba`.
+The independent comparison checks the published CSV against the sealed
+raw logs of all 512 published frontiers before comparing current IDs and
+rates. Run `python3 compare-published.py` after `bash finish.sh` in
+`worktrees/g01-unified-qualification/evidence/g01-unified-halo-walk256k-20261212-r1/`.
+[All matched measurements](g01-halo-unified-walk256k-2026-12-12.json).
+
 ### Earlier Halo C1 release walk through 256K
 
 The December 10 candidate `868fa36c6` replays the December 5 physical
@@ -9286,6 +9328,21 @@ Local replay `python3 attribution.py | cmp - attribution.json` in
 carries no target proof. Simulated positive markers distinguish multi-position
 target calls from single-position cohorts. A grouped target marker in the
 forced serial arm is rejected. This tests the reviewer only.
+
+The live original-Q2 8K C8 witness confirms grouped verification. AR
+logs 121 target calls at eight users and eight rows. Automatic MTP logs
+76 target calls at eight users and 16 rows, and one at eight users and
+15 rows. Across all widths, 92 automatic MTP calls verify more rows
+than active users. The forced serial arm logs no grouped target or
+predictor marker. AR, automatic MTP and forced serial all match the
+archived 1,024 IDs. Automatic MTP keeps the archived 330/686 acceptance,
+and forced serial accepts 331/679. All 32 sealed hashes, the frozen
+review, independent replay and two retirement scans pass. The witness
+measures reached dispatch. Use the separate payload and stage profile
+for cost attribution.
+Plan `44bdc43b39b9afa52342d6d98af4af711ae9d7bb8ea9fdf950bd784d5dc4d2b5`.
+Release `5cd1628f1493240e192b0c5581c7f6169e28cf39ffc9a45b4deb735e060ccbba`.
+Run `bash finish.sh` to collect the closed scope and reproduce its review.
 
 #### Halo C8 target rows and serial completion
 
