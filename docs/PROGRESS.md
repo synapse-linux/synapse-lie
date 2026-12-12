@@ -1,3 +1,21 @@
+## December 12 — Qualify paired HC with fixed-seed sampling and RAM reuse
+
+Original Q2 adaptive MTP on `67bce4242`, C1, physical 8,192 tokens,
+chunk2048 and TG96. The two sampled pairs gain 3.06% and 2.97% TG.
+The median changes 27.958 → 28.805 tok/s and PP changes stay within
+control spread. Sampled output and counters match. Diagnostic traces
+reach 4,512 paired width-two launches per HC family. Both greedy RAM
+arms reuse all 8,192 tokens on the second request with zero new prefill.
+All 65 sealed hashes, CPU replay and independent release pass.
+Plan `d5cc37c3a73f31b20ede046492205d83438c9b214366776fc5244d02a659af04`.
+Registry `6bcee6add0d6e9e045f59c76469eccb00149ecbf430d82e110ef505d04813315`.
+Scope `evidence/g01-halo-q2-mtp-hc-pair-sampled-ram8k-20261212-r1/`.
+
+`ab45b9fcd` makes this a default candidate for the existing eligible
+original Halo Q2 C1 route. The host selector and recipe fixtures pass.
+Real-weight dispatch under the new default still needs a same-binary
+comparison against the explicit opt-out.
+
 ## December 12 — Qualify paired HC on the original Q2 release corpus
 
 Four adaptive-MTP C1 ABBA walks use the normal `67bce4242` bench,
