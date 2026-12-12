@@ -73,6 +73,13 @@ repeated four MTP runs with the same binary and settings.
 because one stream changed its draft counts despite identical output.
 These readings are excluded from performance claims.
 
+The [Halo Q2 predictor KV comparison](docs/development/validation/g01-halo-c8-kv-cost-2026-12-12.json)
+uses a single development build at C8. Pooled aggregate TG in tok/s for AR,
+fixed MTP, adaptive MTP and adaptive KV-only is 88.87 / 78.13 / 84.62 / 84.73
+on mixed inputs and 87.32 / 100.29 / 98.18 / 98.34 on repetitive inputs.
+The latter include four streams with only two distinct output IDs each.
+The KV-only option remains experimental. [Timing and criteria](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-predictor-maintenance-cost).
+
 The [adaptive C8 experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-adaptive-mtp-verification)
 reports pooled aggregate TG for AR, fixed MTP and adaptive MTP on original
 Q2. The rates are 88.84 / 78.16 / 83.21 tok/s on the mixed inputs and
