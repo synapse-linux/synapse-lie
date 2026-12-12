@@ -26,9 +26,9 @@ feeds the development table in README and the Pages preview.
 | --- | --- | --- |
 | Halo original Q2 and Q4 serving | Three assertions pass for each control and candidate in AR and MTP. The 24 outputs cover exact recall, arithmetic and typed tool arguments on matching uncached inputs. The local grader reproduces all 24 passes. Evidence `worktrees/g01-halo-serving/evidence/g01-halo-serving-quality-20261210-r2/`. | These are bounded serving fixtures for the combined build. The newer DPP attention change has separate numerical and fixed-generation evidence. |
 | Halo first-chunk F32 DPP | All 37,748,736 finite oracle words match. All eight real-model fixed-2K Q2/Q4 MTP streams preserve their 128 token IDs and their speculation counts against the current F32 control. [Matched scope](#same-window-short-mtp-attribution-against-the-retained-binary). | Final task quality across the affected release matrix remains open. The faster November binary produces different IDs with the same model inputs. Both streams repeat within each build. The differences leave the task-quality direction unresolved. |
-| Spark original Q2 C1 AR | The 128K-range and deep-context comparisons each pass three paired tasks covering late correction, arithmetic and typed tool arguments. The pairs match all 119 and 103 IDs, respectively. The final checkpoint transport walk preserves 3,072 generated IDs and 24 prefill-logit hashes against the native reference up to 262,015 positions. The four SP16 prompts match all 2,259 IDs at the 1,024-token cap. The ring-only follow-up matches both natural stops at 1,238 tokens and preserves the earlier prefix. [Task checks](#spark-matched-128k-device-attribution) · [Checkpoint walk](g01-spark-auto-checkpoint-walk256k-2026-12-11.json) · [SP16](#spark-sp12-and-retained-sp16-inputs). | The completed ring answer contradicts its own cursor-ordering code. The library ordering error and missing memo rewrite also appear in both builds. Representative release task quality and the remaining SP16–SP18 cases stay open. |
+| Spark original Q2 C1 AR | The 128K-range and deep-context comparisons each pass three paired tasks covering late correction, arithmetic and typed tool arguments. The pairs match all 119 and 103 IDs, respectively. The final checkpoint transport walk preserves 3,072 generated IDs and 24 prefill-logit hashes against the native reference up to 262,015 positions. The normal unified bench preserves all 2,473 naturally stopped IDs on the four retained SP16 cases. [Task checks](#spark-matched-128k-device-attribution) · [Checkpoint walk](g01-spark-auto-checkpoint-walk256k-2026-12-11.json) · [Unified SP16](#unified-spark-original-q2-and-q4-quality-replay). | The completed ring answer contradicts its own cursor-ordering code. The library ordering error and missing memo rewrite are retained with exact output parity. Representative release task quality and the remaining SP16–SP18 cases stay open. |
 | Spark original Q4 grouped prefill and Point | The grouped Q4 path keeps original Q4_K and MXFP4 weights with the current F32 dot-product order and BF16 boundaries. The GPU fixture matches 72,547,200 synthetic BF16 words. Original-weight logits and output IDs also match. Both server arms pass three tasks with all 119 emitted IDs matching. Paired device traces confirm automatic selection in the local Spark release preset at 2,048 prefill rows. [Matched Spark Q4 tests](#grouped-q4-original-weight-comparison-at-2k). | Additional Spark Q4 workload checks and Point live qualification remain open. |
-| Spark restored Q4 C1 decode | The normal binaries pass three original-weight HTTP tasks per arm and match the earlier witness for all 119 output IDs, physical inputs, task scores and finish reasons. At 8K C8 all 4,096 IDs also match. [Normal server replay](#spark-restored-q4-c1-decode-on-original-model-http) · [C8 control](#spark-restored-q4-c1-kernel-build-at-c8). | Broader SP16 workloads and the independent Point gate remain separate. |
+| Spark restored Q4 C1 decode | The normal binaries and the unified server pass three original-weight HTTP tasks and match the earlier witness for all 119 output IDs, physical inputs, task scores and finish reasons. At 8K C8 all 4,096 IDs also match. [Unified server replay](#unified-spark-original-q2-and-q4-quality-replay) · [C8 control](#spark-restored-q4-c1-kernel-build-at-c8). | Broader SP16 workloads and the independent Point gate remain separate. |
 
 ## Fixed-2048 recovery and release references
 
@@ -143,6 +143,40 @@ in `worktrees/g01-unified-qualification/evidence/g01-unified-halo-walk8k-2026121
 The unified-engine 256K walk and integrated server quality and
 multiuser qualification remain open. The short native-allocation MTP
 comparison below has its own historical reference and unresolved gap.
+
+#### Unified Spark original Q2 and Q4 quality replay
+
+On Spark the same normal `715e22041` bench and server as the unified
+CUDA dispatch check replay four original Q2 SP16 prompts and three
+original Q4 HTTP tasks. The runner checks the sealed binary hashes,
+masked identities and original model metadata. The Q2 scope uses fixed
+physical PP2048, chunk2048, C1 AR, capacity4096, cache off and natural
+EOS. The Q4 scope uses the retained cold C1 HTTP requests on private
+loopback and the same typed grading rules as the earlier model check.
+
+| Scope | Original cases | Unified result |
+| --- | --- | --- |
+| Q2 SP16, natural EOS | SPSC ring, sorted library carts, forecast horizon, quote and rewrite | All four physical prompts and all 2,473 output IDs match the respective retained native outputs. Natural stops at 1,238, 746, 479 and 10 tokens. The ring explanation contradicts its own ordering example, the library answer retains its ordering contradiction, and the memo rewrite remains absent. |
+| Q4 HTTP, cold | Late correction, ordered total, typed tool result | Three of three task assertions pass. Physical prompts, 119 output IDs, and all finish reasons match the retained Q4 proof. |
+
+R1 fails before any inference. Both masked build-info commands exit
+zero. The runner then expects a `synthetic` field in the server's
+schema, which only the bench returns. The external checker confirms
+release and two empty retirement scans. R2 compares each client's
+full build-info record with its own archived identity. Both preflights,
+all four benchmark invocations, all three HTTP requests, the private
+server shutdown and review pass. The independent replay verifies all
+60 sealed files, both binary hashes, 65 collected files and the raw
+HTTP response and token witnesses. Both external scans are empty.
+
+R1 plan `6b71325cdb7c200b19608d2d795b4c1447edabe0e28b54902ce2646bf7371232`.
+R2 plan `cf3f5f004989221014485ae78812818f4e4088c53d6c30529a5dfef98779fbfa`.
+R2 strong collection `a697ff66961f6fb49e0243f1f2671a91e194d59942ee46326bacaf13e954bf0c`.
+R2 release registry `14a4f588ab9ec24808e4fde5e86d57faa79b8da61ced7694ebaabea83bbb813e`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-unified-qualification/evidence/g01-unified-spark-quality-20261212-r2/`.
+The bounded parity result closes neither the broader SP16 quality
+scope nor the SP17/SP18 release gates.
 
 ### Current Halo 2K MTP recovery recheck
 
