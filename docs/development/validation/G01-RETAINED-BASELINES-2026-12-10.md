@@ -3437,12 +3437,48 @@ match across arms at every frontier. The maximum measured CPU
 temperature is 89.50 °C. Both reviews, 37 sealed hashes and independent
 release pass with two empty owned/KFD scans. The paired path has
 separate support from the 8K fixed-prompt test and this release-corpus
-walk. Qualify sampled and serving cache cases before default selection.
+walk. The fixed-seed sampling and RAM controls follow below.
 Plan `dacfbef5ff916e5b2ccddb06e33bd3c00994a663f2e304ef67481e2eeedc71c6`.
 Strong closure `baa9d65ceaf62356dd8c4e67c2ed9550a072fa69ceb728b24fb70d59b8ae540c`.
 Release `b5e39cea134165478122ae06a08c9c1457a08f8a88950e1027b44e9d24f6fff0`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-hc-pair-release-walk32k-20261212-r1/`.
 Replay `python3 review.py remote "$(cat plan.sha256)"` in that scope.
+
+#### Halo Q2 paired HC with sampling and RAM reuse
+
+The normal `67bce4242` binary uses the same original Q2 physical 8,192
+IDs at C1, chunk2048, TG96 and capacity16,384. Four ABBA processes
+use adaptive MTP, temperature 0.6, top-p 0.95 and seed 60261211.
+Each process has one warmup and two timed requests. Only the paired
+HC selector changes.
+
+| Fixed-seed metric | Scalar median (tok/s) | Paired HC median (tok/s) | Opposite-order pair changes | Scalar spread |
+| --- | ---: | ---: | ---: | ---: |
+| PP | 1,378.976 | 1,374.530 | −0.53%, −0.29% | 1.45% |
+| TG | 27.958 | 28.805 | +3.06%, +2.97% | 0.08% |
+
+Separate traces record 4,512 width-two paired launches in each HC
+family. This sampled prompt reaches no width-three paired launches.
+The greedy RAM controls use separate 2 GiB caches per arm. The second
+request restores all 8,192 tokens with zero prefill calls on both arms.
+Each of those four requests has 54 decode calls, 61 drafted tokens and
+42 accepted tokens. The audit checks 1,728 output IDs across all modes
+and equal counters within each paired workload. The timed sampling CPU
+peak is 87.50 °C and the scope peaks at 98.125 °C during a trace. This
+covers the core benchmark at fixed settings. HTTP, SSD reuse and
+wider quality qualification remain separate.
+
+All 65 sealed hashes, local replay and two empty retirement scans pass.
+Plan `d5cc37c3a73f31b20ede046492205d83438c9b214366776fc5244d02a659af04`.
+Strong closure `52586119dfbb2975d5395e8399ec21f173a485915c82fda3ec8b6a6027d63a89`.
+Release `7bea0a85c55671b862e602c3c406141d402ce9b4be9fc4cbaddfef090c45d0ab`.
+Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
+from `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-hc-pair-sampled-ram8k-20261212-r1/`.
+
+`ab45b9fcd` uses this evidence and the greedy controls to make paired
+HC a default candidate within the existing eligible Halo Q2 C1 route.
+The same-binary default-versus-opt-out GPU comparison is the next
+runtime gate. The earlier opt-in measurements belong to `67bce4242`.
 
 #### Fixed-acceptance decode cost in the normal Halo builds
 
@@ -7082,6 +7118,29 @@ Registry `038398bcca6dc020672f3b0ce6535d1551e58b04858e2f7896b5e79400d20cc4`.
 [Cohort data](g01-spark-gdn-cohort-parity-2026-12-11.json).
 Run `python3 replay.py` from
 `worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-256k-c2-20261212-r1/`.
+
+### Spark original Q4 C4 at 128K thermal stop
+
+The released `c469cfd5f` run attempts one cold original-Q4 AR cohort
+with four sequences, 131,072 physical tokens per user, native RoPE,
+chunk2048, TG128 and cache off. At the stop the two ACPI readings
+`temp1_input` and `temp6_input` reach the 85.0 °C platform guard.
+The GPU reads 74.0 °C at that sample and peaks at 76.0 °C across
+the scope. The keeper exits 125. No completed cohort timings or output
+parity are available. The C4 cell remains open.
+
+Eleven retrieved hashes and two empty owned-process and CUDA scans
+verify the release. `python3 replay.py | cmp - offline-review.json`
+reproduces the retained negative receipt with replay exit 1 and compare
+exit 0. Plan `6a8e9f6b0c41824380f8441c18fa67a3a7de1a819390957c9e8453d4964b5e2b`.
+Registry `e3612dc56d340f4a6cc241d4a8ad5007e7742bcf6a1290ca18372176fa9da0ce`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-128k-c4-20261212-r1/`.
+
+The completed original-Q4 C2 runs at 128K and 256K also have native
+JSON/CSV/SVG/PNG exports. `export.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-q4-deep-c2-native-exports-20261212-r1/`
+records the exact command and hashes. The report leaves aggregate decode
+service blank because these sealed receipts predate that counter.
 
 ### Spark original Q4 C1 device guard
 
