@@ -7689,6 +7689,33 @@ Run `python3 replay.py | cmp - offline-review.json` in
 The native JSON, CSV, SVG and PNG exports and hashes are in
 `worktrees/g01-spark-serving/evidence/g01-spark-q2-128k-native-exports-20261212-r1/`.
 
+### Spark unified original Q2 at 128K C1, C2 and C4
+
+One cold observation per width on development build `715e22041`,
+original Q2 native AR, chunk2048, TG128 and cache off. Each user has
+the same 131,072 physical input tokens. Decode service sums completed
+decode-call durations. End-to-end includes all prefill and decode work.
+
+| Users | Physical prompt per user | PP per user (tok/s) | TG per user (tok/s) | Aggregate decode service (tok/s) | End-to-end TG (tok/s) | TTFT (s) | Peak CUDA (MiB) | IDs matching C1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C1 | 131,072 | 2,039.99 | 26.68 | 26.68 | 1.85 | 64.26 | 55,722 | 128/128 |
+| C2 | 131,072 | 1,958.03 | 16.40 | 32.71 | 1.81 | 132.71–133.97 | 63,612 | 256/256 |
+| C4 | 131,072 | 1,958.98 | 12.25 | 48.12 | 1.84 | 264.57–268.50 | 67,679 | 512/512 |
+
+All 896 IDs match both retained C1 runs. All C2 and C4 IDs also match
+this build's C1. The maximum measured platform and GPU temperatures
+are 82.1 °C and 74.0 °C. Minimum GPU firmware headroom is 15.0 °C.
+All three runs and the offline replay exit zero. The original lock,
+two retirement scans, 24 sealed hashes and 29 collected files verify.
+Plan `6c97b4f00f12620d4ae8097941aeccfd684d654fcc4c5452332ccdb321fedee1`.
+Strong collection `f703f509fb32535ae1792c2cf0df89cb539808fbc9582da62636fb2847bd641e`.
+Registry `5cb4122996f7b66456962b007a5e881311694b5d401e2937e5252dfca26a218c`.
+[Measurement data](g01-spark-q2-128k-unified-c1-c2-c4-2026-12-12.json).
+Run `python3 replay.py | cmp - offline-review.json` and
+`python3 measurement-data.py | cmp - measurement-data.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-sp18-unified-q2-128k-20261212-r1/`.
+Native JSON, CSV, SVG and PNG reports are under `exports/` in that scope.
+
 ### Spark reference inference restored
 
 The owner explicitly authorized restoration on the reference Spark.

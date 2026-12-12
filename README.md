@@ -215,7 +215,15 @@ All 1,024 C8 output IDs match the same-build C1. Each width contributes
 one cold observation.
 [Matched Spark Q2 128K data](docs/development/validation/g01-spark-q2-128k-c1-c8-2026-12-12.json).
 
-On the same Spark build, **262,015 physical tokens per user** give
+The unified Spark build `715e22041` adds matched C1, C2 and C4
+observations at the same **131,072 physical tokens per user**. Per-user
+PP/TG are **2,039.99 / 26.68** at C1, **1,958.03 / 16.40** at C2 and
+**1,958.98 / 12.25** at C4. C4 reaches **48.12 tok/s** in aggregate
+decode service and **1.84 tok/s** end to end across four cold prompts.
+All 896 IDs match the retained C1 reference.
+[Unified Spark Q2 128K data](docs/development/validation/g01-spark-q2-128k-unified-c1-c2-c4-2026-12-12.json).
+
+On `ca0b4c1a1`, **262,015 physical tokens per user** give
 **1,876.36 / 25.88 PP/TG** at C1 and **1,633.01 / 11.32 PP/TG** per
 user at C4. C4 reaches four decode rows, with **44.79 tok/s** combined
 decode service and **0.78 tok/s** end-to-end across the four cold prompts.
