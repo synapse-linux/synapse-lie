@@ -11412,6 +11412,67 @@ python3 -B tools/qualification/qwen-mtp-confidence/q4_serving.py \
   evidence/g01-unified-q4-serving-20261212-r1
 ```
 
+#### Halo Q4 prefill and PLE consumer wait
+
+The [six diagnostic cohorts](g01-halo-q4-ple-intervals-2026-12-12.json)
+used the same eight 2,048-token prompts and Q4 backing as the earlier
+short FAIR runs. The owner was built from `a2c114c58`. The masked relink
+retained the original HIP image. Each run used MTP depth two, a 16K
+context limit, no session-cache reuse and TG128 per user. The reader
+serves 32,768 PLE rows per prompt. Its activity starts at submission.
+The consumer can block later, inside stage finish. The probe counts
+that wait separately and records the rest of stage finish, including
+the 20 MiB host copy. No inference default changed.
+
+The four runs below include host instrumentation only. PP and aggregate
+TG in tok/s use summed executor time. The remaining columns are means
+in ms over the first three prefills, before the first three-user decode
+could split. The last column subtracts the wait call from the PP interval.
+It still includes host and GPU work.
+
+| Run | Split | PP | TG | Early PP | Reader active | Wait | Other stage finish | PP less wait |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| a | off | 1,366.13 | 72.740 | 1505.61 | 101.04 | 83.159 | 1.101 | 1422.45 |
+| b | on | 1,383.04 | 75.531 | 1486.45 | 79.10 | 61.172 | 1.197 | 1425.28 |
+| c | on | 1,427.53 | 77.922 | 1435.23 | 16.22 | 0.330 | 1.611 | 1434.90 |
+| d | off | 1,421.28 | 72.918 | 1438.04 | 6.88 | 0.001 | 1.727 | 1438.04 |
+
+From a to d with the split off, the average early PP interval shrank
+by 67.57 ms. The measured wait fell by 83.16 ms, while the rest grew by
+15.59 ms. From b to c with the split on, the same comparison gives
+51.22 ms, 60.84 ms and 9.62 ms respectively. The variation therefore
+predates any eligible split. The four runs read 74.06–74.07 MB each.
+Neither a change in the storage medium nor an idle GPU follows from
+these timings. The host can wait while earlier GPU work finishes.
+
+Two further runs marked only the first three prompts each. All six
+ranges contained 1,396 kernel dispatches apiece. The union of dispatch
+intervals averaged 1,460.52 ms with the split off and 1,465.17 ms with
+it on. The longest wait in these ranges was only 4.089 ms, of which
+4.064–4.080 ms overlapped kernel execution given the marker bounds.
+These traces missed the long waits seen in a and b. In the profiled
+split-on process, approximately 119 ms of the 123 ms total wait fell
+after the last marker. Capture those later prompts and read counters
+together before changing the reader or attributing a GPU stall.
+Keep the existing unprofiled loss checks in force.
+
+All six runs accepted 360 of 650 offers each and matched all 6,144
+output token IDs against the same-input AR control. The highest sampled
+CPU temperature was 97.5 °C. These are execution and parity witnesses
+on one workload. They do not establish task quality or a speed gain.
+
+The unified worktree retains the original masked build attempt under
+`evidence/g01-unified-q4-ple-intervals-build-20261212-r1/`. Strict C17
+rejected direct function pointer casts. The r2 probe checks sizes and
+copies the symbols. It verifies wrapper call sites, image and build ID.
+The window below holds the commands, raw traces, release and review.
+Reproduce offline from `b94510ad9` or later.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/ple_intervals.py \
+  evidence/g01-unified-q4-ple-intervals-20261212-r1
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
