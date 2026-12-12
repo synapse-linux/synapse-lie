@@ -1,3 +1,20 @@
+## December 12 — Qualify paired HC on the original Q2 release corpus
+
+Four adaptive-MTP C1 ABBA walks use the normal `67bce4242` bench,
+official 2K–32K physical corpus, YaRN2 capacity 262,273, chunk2048 and
+TG128. Each continuation restores the prior temporary checkpoint with
+zero replay. All 8,192 output IDs and every MTP counter match.
+
+Using the summed decode timers, median TG improves from 34.100
+to 35.397 tok/s, with +4.68% and +2.94% in the opposing pairs. The
+prefill sums vary by 6.32% between the scalar samples, driven by the
+first scalar process beyond 8K. Keep both samples. Both reviews, all
+37 sealed hashes and independent release pass. Peak CPU is 89.50 °C.
+Plan `dacfbef5ff916e5b2ccddb06e33bd3c00994a663f2e304ef67481e2eeedc71c6`.
+Release `b5e39cea134165478122ae06a08c9c1457a08f8a88950e1027b44e9d24f6fff0`.
+Replay `review.py` from
+`evidence/g01-halo-q2-mtp-hc-pair-release-walk32k-20261212-r1/`.
+
 ## December 12 — Qualify the existing paired HC verifier at 8K
 
 Original Q2 C1 adaptive MTP on normal `67bce4242`, exact physical 8K,
