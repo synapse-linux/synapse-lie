@@ -133,6 +133,39 @@ Release `f841176f836fd3b6150cca07da29fe638c6d5980b7c9f3d8098e7e1c8cb4f996`.
 Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
 from `worktrees/g01-halo-serving/evidence/g01-halo-q4-short-mtp-ple-cold-20261212-r1/`.
 
+#### Halo Q4 short cold PLE extent encoding
+
+The two sealed diagnostic cold runs reach the same 32,055 distinct PLE
+rows and 34,002 pages (132.82 MiB). A metadata-only FIEMAP query finds
+31,452 encoded extents with 4,122,476,544 logical bytes. Both private
+Btrfs reflinks rewrite only these extents, encoded with the existing
+Zstd format in the control and plain in the candidate. Every changed
+span is checked against the original bytes. Setup takes 27.27 s and
+uses about 7.00 GiB of temporary filesystem space. The read advice is
+limited to the two private inodes. The original model is unchanged.
+
+| Pair | Encoded PP | Plain PP | PP change | Encoded engine TTFT (ms) | Plain engine TTFT (ms) | TG change | IDs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | 936.26 | 1,628.21 | +73.90% | 2,245.67 | 1,317.56 | −0.68% | 256/256 |
+| B | 921.39 | 1,634.31 | +77.37% | 2,282.91 | 1,313.29 | −0.19% | 256/256 |
+
+The native uninstrumented comparison uses physical PP2048, chunk2048,
+MTP TG128, C1, cache off and a 4,096-position native allocation. All
+runs, including the two separate probes, match the 768 archived IDs
+and speculation counters. The observed pair touches the same rows
+and blocked PLE time falls from 939.25 to 68.39 ms. The 33,442 versus
+34,002 missing pages overlap at 98.35%, below the prespecified 99%.
+Keep this diagnostic. Timing excludes private storage setup, and the
+sample cannot qualify other prompts or the default storage policy.
+A fresh-inode control can establish identical initial residency before
+running the short prompt. Both private paths are absent after retirement.
+The original metadata, 69 sealed hashes and two external scans verify.
+Plan `fe19e536b4f81bc6e574b9af4b91e91f6259a1954318b3d965c148a718bdd9b0`.
+Strong closure `0ee424a050f37a0e11349a5911bdec6a19b6ccaae3e51fde7352fd2737632921`.
+Release `588248422d8c1f60a4f27e28aa6bf3ff66040580af7711859834a5502c2c7719`.
+From `worktrees/g01-halo-serving/evidence/g01-halo-q4-short-mtp-ple-extent-20261212-r1/` run
+`python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`.
+
 #### Halo F32 value lookahead on full dense tiles
 
 The active four-head F32 kernel accounts for 10.51% and 10.82% of the
@@ -7342,6 +7375,32 @@ Run `python3 replay.py | cmp - offline-review.json` in
 `worktrees/g01-spark-serving/evidence/g01-spark-sp18-q2-128k-c1-c8-20261212-r1/`.
 The native JSON, CSV, SVG and PNG exports and hashes are in
 `worktrees/g01-spark-serving/evidence/g01-spark-q2-128k-native-exports-20261212-r1/`.
+
+### Spark reference inference restored
+
+The owner explicitly authorized restoration on the reference Spark.
+The last R23 release remains intact. Its transient unit disappeared
+across boots and the original service plan binds the earlier boot.
+The persistent systemd unit `synapse-lie-qwen156.service` runs as
+`paperboy` and starts the original R23 supervisor with an independent
+plan whose only field change is the current boot ID. The 15 release
+artifacts, original model metadata, GPU lock identity and bind
+addresses are checked. The supervisor holds that same lock throughout
+its live service. The API binds the existing LAN address and the
+management API remains on loopback. Existing model, service assets,
+and firewall configuration require no changes.
+
+The first readiness probe runs out of time while the model is still
+loading. The second probe observes `READY`. A separate LAN client
+finds `qwen3.8-flash-next-lie` and completes `6 × 7` with the exact
+visible answer `42`, finish `stop`, 64 prompt tokens and 47 completion
+tokens. The API call takes 2.029 s. The smoke verifies serving only.
+Actuator says `UP` and the unit is then enabled at boot. The repaired
+service is live on R23, separate from G01 candidate benchmarking.
+The boot-start setting has been verified without another reboot.
+Original plan `f625e701f56b0e2c947c2dfd7ea46890e94e31d3d2f8ecff27833214d2bddaa2`.
+Fresh plan `e5c6952065fb25ac69d47ca89c053fb51763f0943fe61c3ccb414787ffde4d52`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark156-inference-restore-20261212-r1/`.
 
 ### Spark original Q2 matched C1 and C4 at 256K
 
