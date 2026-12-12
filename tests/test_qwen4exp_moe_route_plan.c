@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_moe.h"
 #include <assert.h>
+#include <stdlib.h>
 
 static int token;
 
@@ -66,6 +67,29 @@ int main(void) {
     assert(sizes.route_plan.max_items == 865u);
     assert(sizes.route_plan.items_bytes == 865u*12u);
 
+    /* A fixed M2048 joined pair replaces two logit planes with one of
+     * equal total size. Its transient operand staging fits in dead down
+     * output. Partial prefill and decode still use their separate planes. */
+    const uint64_t separate=sizes.shared_gate_logits_bytes+sizes.shared_up_logits_bytes;
+    args.shared_pair_layer=48u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.shared_gate.type=LIE_GGUF_Q8_0;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.shared_gate_logits_bytes==separate&&!sizes.shared_up_logits_bytes);
+    assert(sizes.shared_down_bytes>=UINT64_C(1280)*2560u*2u);
+    args.shared_pair_layer=49u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+    args.shared_pair_layer=48u;
+    --args.rows;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.shared_gate_logits_bytes==sizes.shared_up_logits_bytes);
+    args.rows=1u;
+    args.mode=LIE_CUDA_QMM_DECODE;
+    assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_OK);
+    assert(sizes.shared_gate_logits_bytes==sizes.shared_up_logits_bytes);
+    args.mode=LIE_CUDA_QMM_PREFILL;
+    args.shared_pair_layer=0u;
+
     args.rows = 1u;
     args.shared_gate.type=LIE_GGUF_Q8_0;
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
@@ -130,5 +154,70 @@ int main(void) {
     args.decode_launch.packed_q2_blocks=8u;
     args.decode_launch.gate_up_blocks=0u;
     assert(lie_cuda_qwen4exp_moe_plan(&args,&sizes,&error)==LIE_INVALID);
+
+    args.decode_launch = (lie_cuda_qwen4exp_expert_launch){0};
+    args.router.type = args.shared_router.type = LIE_GGUF_F32;
+    args.gate_experts = view(LIE_GGUF_Q4_K, 3, 2560, 640, 512);
+    args.up_experts = args.gate_experts;
+    args.down_experts = view(LIE_GGUF_MXFP4, 3, 640, 2560, 512);
+    args.mode = LIE_CUDA_QMM_PREFILL;
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL") == 0);
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_COMPACT_ROUTES") == 0);
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.pairs == (LIE_SPARK_Q4_GROUPED_PREFILL ? 2048u * 11u : 0u));
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL", "0", 1) == 0);
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(!sizes.route_plan.pairs);
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL", "1", 1) == 0);
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.pairs == 2048u * 11u && sizes.route_plan.tile == 16u);
+    assert(sizes.route_plan.max_items == 1921u && sizes.route_plan.hist_bytes > 0u);
+    /* Check full validation using symbolic, nonoverlapping device loans. */
+    lie_cuda_span *loans[] = {
+        &args.x, &args.router.encoded, &args.shared_router.encoded,
+        &args.gate_experts.encoded, &args.up_experts.encoded, &args.down_experts.encoded,
+        &args.shared_gate.encoded, &args.shared_up.encoded, &args.shared_down.encoded,
+        &args.router_logits, &args.shared_logit, &args.logits, &args.expert_ids,
+        &args.route_weights, &args.routed_activations, &args.shared_gate_logits,
+        &args.shared_up_logits, &args.shared_activations, &args.shared_down_output,
+        &args.expert_outputs, &args.status, &args.route_members, &args.route_items,
+        &args.route_counts, &args.route_rank, &args.route_hist
+    };
+    const uint64_t bytes[] = {
+        sizes.input_bytes, sizes.router_weight_bytes, sizes.shared_router_weight_bytes,
+        sizes.gate_weight_bytes, sizes.up_weight_bytes, sizes.down_weight_bytes,
+        sizes.shared_gate_weight_bytes, sizes.shared_up_weight_bytes, sizes.shared_down_weight_bytes,
+        sizes.router_logits_bytes, sizes.shared_logit_bytes, sizes.logits_bytes, sizes.expert_id_bytes,
+        sizes.route_weight_bytes, sizes.routed_activation_bytes, sizes.shared_gate_logits_bytes,
+        sizes.shared_up_logits_bytes, sizes.shared_activation_bytes, sizes.shared_down_bytes,
+        sizes.expert_output_bytes, sizes.status_bytes, sizes.route_plan.members_bytes,
+        sizes.route_plan.items_bytes, sizes.route_plan.counts_bytes, sizes.route_plan.rank_bytes,
+        sizes.route_plan.hist_bytes
+    };
+    for (size_t i = 0; i < sizeof(loans) / sizeof(*loans); ++i)
+        *loans[i] = (lie_cuda_span){(void *)(uintptr_t)((i + 1u) * UINT64_C(0x20000000)), bytes[i]};
+    assert(lie_cuda_qwen4exp_moe_validate(&args, &sizes, &error) == LIE_OK);
+    assert(setenv("LIE_DIAG_SPARK_Q4_COMPACT_ROUTES", "1", 1) == 0);
+    assert(lie_cuda_qwen4exp_moe_validate(&args, &sizes, &error) == LIE_INVALID);
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.tile == LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE);
+    assert(sizes.route_plan.max_items == 6145u && sizes.route_plan.items_bytes == 6145u * 12u);
+    args.route_items.bytes = sizes.route_plan.items_bytes;
+    assert(lie_cuda_qwen4exp_moe_validate(&args, &sizes, &error) == LIE_OK);
+    const lie_cuda_span hist = args.route_hist;
+    args.route_hist = (lie_cuda_span){0};
+    assert(lie_cuda_qwen4exp_moe_validate(&args, &sizes, &error) == LIE_INVALID);
+    args.route_hist = hist;
+    args.route_hist.data = args.routed_activations.data;
+    assert(lie_cuda_qwen4exp_moe_validate(&args, &sizes, &error) == LIE_INVALID);
+    args.route_members = args.route_items = args.route_counts = args.route_rank =
+        args.route_hist = (lie_cuda_span){0};
+    args.rows = 2047u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(!sizes.route_plan.pairs);
+    args.rows = 2048u;
+    args.mode = LIE_CUDA_QMM_DECODE;
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(!sizes.route_plan.pairs);
     return 0;
 }

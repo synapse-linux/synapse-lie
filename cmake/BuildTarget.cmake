@@ -106,12 +106,10 @@ endfunction()
 
 if(LIE_BUILD_TARGET STREQUAL "spark")
   message(STATUS "Configuring the local DGX Spark CUDA engine for SM 12.1; no model execution")
-  run_recorded(configure "${CMAKE_COMMAND}" -S "${LIE_SOURCE_ROOT}" -B "${build}" -G "Unix Makefiles"
-    -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DLIE_CORE_ONLY=OFF
-    -DLIE_TARGET_PLATFORM=dgx-spark -DLIE_CUDA_KERNELS=ON
+  run_recorded(configure "${CMAKE_COMMAND}" --preset dgx-spark-cuda-release
+    -S "${LIE_SOURCE_ROOT}" -B "${build}" -DBUILD_TESTING=OFF -DLIE_CORE_ONLY=OFF
     "-DLIE_Q8_K64_DECODE=${SPARK_Q8_K64_DECODE}"
-    -DCMAKE_CUDA_ARCHITECTURES=121 -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc
-    -DLIE_GUFO_RUNTIME=OFF -DLIE_GUFO_HEADER_CHECK=OFF
+    -DCMAKE_CUDA_ARCHITECTURES=121
     -DLIE_TENSORFOLD_PATH=OFF -DLIE_XGRAMMAR=OFF
     -DLIE_UNICODE_ICU=ON)
   run_recorded(products "${CMAKE_COMMAND}" --build "${build}" --parallel "${LIE_BUILD_JOBS}"

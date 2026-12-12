@@ -25,6 +25,7 @@ REFERENCE_CONTAINER = '5917f7e59b320cd4a75ca30a31cc01f49987f3ccc1f59d811e0f65a10
 REFERENCE_IMAGE = 'sha256:05620ace4085baa58e1e4049cd6e9512c5c54959d32744019766672a5d2c824a'
 REFERENCE_CONFIG = 'a4de4624a2ab3346504c48585a7dff773839b7e9804f07f4fad990922448c2a7'
 THERMAL_MONITOR = None  # Explicit dedicated-host profile; defaults stay conservative.
+ACPI_100_PROFILE = 'service-acpi-100-gpu-firmware-margin'
 
 
 def identity(pid):
@@ -285,21 +286,30 @@ def valid_limits(memory_budget_mib, timeout, exclusive_model=False):
             and 1 <= timeout <= 7200)
 
 
-def install_thermal_profile(profile):
+def install_thermal_profile(profile, acpi_thermal_factory=None):
+    global THERMAL_MONITOR
     if profile == 'conservative':
         return
-    if profile != 'fan-controller-firmware-margin-v1':
+    if THERMAL_MONITOR is not None:
+        raise RuntimeError('Thermal profile is already installed')
+    if profile not in ('fan-controller-firmware-margin-v1', ACPI_100_PROFILE):
         raise ValueError('Unknown Spark thermal profile')
-    path = Path(__file__).with_name('spark-thermal.py')
+    if profile == ACPI_100_PROFILE and acpi_thermal_factory is not None:
+        THERMAL_MONITOR = acpi_thermal_factory(query, GPU, 100)
+        return
+    path = Path(__file__).with_name('spark-serve.py' if profile == ACPI_100_PROFILE else 'spark-thermal.py')
     spec = importlib.util.spec_from_file_location('spark_run_thermal_profile', path)
     if spec is None or spec.loader is None:
         raise RuntimeError('Cannot load Spark thermal profile')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    module.install(sys.modules[__name__])
+    if profile == ACPI_100_PROFILE:
+        THERMAL_MONITOR = module.ServiceThermal(query, GPU, 100)
+    else:
+        module.install(sys.modules[__name__])
 
 
-def main(lease_fd=None):
+def main(lease_fd=None, acpi_thermal_factory=None):
     """Optional borrowed lease keeps an enclosing service window locked.
 
     Duplicate the same open-file description; validate/lock it normally and
@@ -315,7 +325,7 @@ def main(lease_fd=None):
                    help='Admit a full-model budget only with no reference GPU process; never stops services')
     p.add_argument('--process-tree', action='store_true',
                    help='Track profiler descendants across sessions using proven ancestry and pidfds')
-    p.add_argument('--thermal-profile', choices=('conservative', 'fan-controller-firmware-margin-v1'),
+    p.add_argument('--thermal-profile', choices=('conservative', 'fan-controller-firmware-margin-v1', ACPI_100_PROFILE),
                    default='conservative', help='Select an explicitly qualified read-only Spark thermal monitor')
     p.add_argument('--timeout', type=int, default=600)
     p.add_argument('command', nargs=argparse.REMAINDER)
@@ -359,7 +369,7 @@ def main(lease_fd=None):
             record['lease'] = check_lease(lease, lock)
             REFERENCE = reference_processes()
             record['reference_processes'] = REFERENCE
-            install_thermal_profile(args.thermal_profile)
+            install_thermal_profile(args.thermal_profile, acpi_thermal_factory)
             thermal = sensors()
             record['sensors'] = thermal
             first = sample(telemetry, thermal, exclusive_model=args.exclusive_model)

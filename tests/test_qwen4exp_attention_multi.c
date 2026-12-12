@@ -87,6 +87,16 @@ static lie_cuda_qwen4exp_attention_args make_native(fixture *f) {
 }
 int main(void) {
     fixture f;
+    init(&f,8,2048,3,0,0,0);
+    lie_cuda_qwen4exp_attention_args short_cohort=make_native(&f);
+    lie_cuda_qwen4exp_attention_sizes short_sizes;
+    assert(lie_cuda_qwen4exp_attention_multi_storage_validate(
+        &short_cohort,&f.storage,&short_sizes,NULL)==LIE_OK);
+    assert(!short_sizes.index.scores&&!short_sizes.selection.scores);
+    short_cohort.index.scores=short_cohort.selection.scores=alloc(6*512*4);
+    assert(lie_cuda_qwen4exp_attention_multi_storage_validate(
+        &short_cohort,&f.storage,&short_sizes,NULL)==LIE_INVALID);
+
     for(unsigned bits=0;bits<=8;bits+=8)for(unsigned streams=1;streams<=3;streams+=2) {
         init(&f,bits,8199,streams,0,0,0);
         lie_cuda_qwen4exp_attention_args a=make_native(&f);native=&a;

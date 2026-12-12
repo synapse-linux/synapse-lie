@@ -336,6 +336,17 @@ done:
     }
     free(output);free(logits);return ok;
 }
+static json_object *terminal_event(int code,const lie_error *error){
+    json_object *end=event(code?"failed":"complete");
+    num(end,"exit_code",code);
+    if(code&&interrupted) {
+        str(end,"error","Benchmark interrupted");
+        if(error->message[0])str(end,"last_error",error->message);
+    } else if(code) {
+        str(end,"error",error->message);
+    }
+    return end;
+}
 #include "walk-bench.inc"
 #ifndef LIE_BENCH_REFERENCE
 #include "score-bench.inc"
@@ -463,7 +474,7 @@ int main(int argc,char **argv) {
     code=0;
 done:
     if(m&&lie_model_close(&m,&e)!=LIE_OK)code=1;
-    json_object *end=event(code?"failed":"complete");num(end,"exit_code",code);if(code)str(end,"error",e.message);
+    json_object *end=terminal_event(code,&e);
     bool written=emit(f,end);if(fclose(f)||!written)code=1;
     if(!code&&c.graphs)code=lie_bench_graphs(c.output,c.graphs,c.compare);
     return code;

@@ -206,3 +206,57 @@ extern "C" lie_status lie_cuda_ds4_dense_enqueue(const lie_cuda_ds4_dense_args *
     else publish<false><<<blocks((uint64_t)T*M),256,0,stream>>>(a->output.data,out,(uint64_t)T*M,guard);
     return cuda_status(e);
 }
+
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+#include "cuda_q8_gdn_prefill.h"
+
+namespace {
+template<unsigned N,unsigned K>
+__global__ void q8_gdn_prefill_operands(B *out,const char *original) {
+    constexpr unsigned count=N*K;
+    constexpr unsigned row_bytes=K/32u*34u;
+    for(unsigned at=blockIdx.x*blockDim.x+threadIdx.x;at<count;at+=gridDim.x*blockDim.x) {
+        const char *row=original+(at/K)*row_bytes;
+        out[at]=__float2bfloat16_rn(source<LIE_GGUF_Q8_0>(row,at%K));
+    }
+}
+}
+
+extern "C" lie_status lie_cuda_q8_gdn_prefill_prepare(lie_cuda_span raw,
+    lie_cuda_span operands,uint32_t n,uint32_t k,void *stream,lie_error *e) {
+    if(!stream||!lie_cuda_q8_gdn_prefill_shape(n,k)||
+       !raw.data||raw.bytes!=lie_cuda_q8_gdn_raw_bytes(n,k)||
+       !operands.data||operands.bytes!=lie_cuda_q8_gdn_operand_bytes(n,k)||
+       (uintptr_t)raw.data%16u||(uintptr_t)operands.data%16u)
+        return LIE_INVALID;
+    if(n==LIE_Q8_GDN_PREFILL_N)
+        q8_gdn_prefill_operands<LIE_Q8_GDN_PREFILL_N,LIE_Q8_GDN_PREFILL_K>
+            <<<65535u,256u,0,(cudaStream_t)stream>>>((B *)operands.data,(const char *)raw.data);
+    else
+        q8_gdn_prefill_operands<LIE_Q8_GDN_OUTPUT_N,LIE_Q8_GDN_OUTPUT_K>
+            <<<65535u,256u,0,(cudaStream_t)stream>>>((B *)operands.data,(const char *)raw.data);
+    return cuda_status(e);
+}
+
+/* Use the prepared BF16/FP32 geometries from LIE 7382bac210 and 9ed065fad.
+ * The original Q8 view feeds startup preparation directly. Decode keeps
+ * its separate packed representation. */
+extern "C" lie_status lie_cuda_q8_gdn_prefill_enqueue(const lie_cuda_q8_0_mm_args *a,
+    void *handle,lie_cuda_span operands,lie_cuda_span workspace,lie_error *e) {
+    if(!a||!handle||!operands.data||!workspace.data||
+       !lie_cuda_q8_gdn_prefill_shape(a->n,a->k)||
+       operands.bytes!=lie_cuda_q8_gdn_operand_bytes(a->n,a->k)||
+       workspace.bytes!=LIE_Q8_GDN_PREFILL_WORKSPACE_BYTES||
+       a->m!=LIE_Q8_GDN_PREFILL_M||a->input_stride!=a->k||a->output_f32||
+       a->mode!=LIE_CUDA_QMM_PREFILL)
+        return LIE_INVALID;
+    const auto h=(cublasHandle_t)handle;
+    lie_status s=blas_status(cublasSetStream(h,(cudaStream_t)a->stream),e,"Q8 GDN stream");
+    if(s==LIE_OK)s=blas_status(cublasSetWorkspace(h,workspace.data,workspace.bytes),e,"Q8 GDN workspace");
+    if(s!=LIE_OK)return s;
+    const float one=1.0f,zero=0.0f;
+    return blas_status(cublasGemmEx(h,CUBLAS_OP_T,CUBLAS_OP_N,a->n,a->m,a->k,&one,
+        operands.data,CUDA_R_16BF,a->k,a->x.data,CUDA_R_16BF,a->input_stride,
+        &zero,a->output.data,CUDA_R_16BF,a->n,CUBLAS_COMPUTE_32F,CUBLAS_GEMM_DEFAULT),e,"Q8 GDN GEMM");
+}
+#endif

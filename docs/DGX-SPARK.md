@@ -2,14 +2,119 @@
 
 The October13 serving integration and the later SP17 public benchmark
 functional check are recorded in `docs/PROGRESS.md`. The shared C17 core binds the
-CUDA executor in both server and benchmark. The `.156` service remains on its
-earlier admitted binary; the newer SP17 defaults were exercised on `.158` and have
-not been deployed there. Expanded IQ2 remains disabled. The fixed SP01–SP18
-checklist below retains its original numbering and SP18 is still open.
+CUDA executor in both server and benchmark. The earlier `.156` deployment is
+frozen. A December 12 read-only check reached the host over SSH and found the
+reference inference endpoints unavailable. Development qualification uses `.158`.
+Expanded IQ2 remains disabled. The fixed SP01–SP18 checklist below retains its
+original numbering and SP18 is still open.
+[Reference service check](PROGRESS.md#december-12--check-spark-reference-service-readiness).
+
+The `dgx-spark-cuda-release` preset enables native QSA refinement for
+eligible original Antirez Q2 C1 KV8 prefill on GB10. In the matched preset
+ABBA, median PP at 262,015 positions rises from 1,393.65 to 1,738.34 tok/s,
+with gains of 24.74% and 24.73% in the two pairs. All six frontiers in each
+walk match the archived output IDs and prefill logits. The original-model
+trace verifies all five refinement kernels during prefill. The runtime
+requires an aligned full 256-row tile at 131,328–262,144 positions and
+selects the generic path when the refinement arena exceeds its budget.
+[Matched preset measurements](PROGRESS.md#december-11--enable-deep-qsa-in-the-spark-release-preset).
+
+The preset also restores the native full-warp scorer and register selector
+for eligible original Q2 C1 KV8 prefill on GB10. The scorer covers full
+aligned 256-row tiles at 32,768–131,072 positions and the selector covers
+65,792–131,072. In two reversed comparisons of the 64K-to-128K append,
+the combined median PP is 1,933.28 versus 1,813.72 tok/s with the generic
+leaves. All 2,048 long output IDs and 16 prefill-logit hashes match the
+archived reference. The separate device trace confirms both native
+leaves. SP17 and SP18 stay open for their remaining quality and serving
+cases.
+[Matched 128K measurements](PROGRESS.md#december-11--localize-the-remaining-spark-128k-prefill-gap).
+
+The December 11 development build `3f483474d` completes the SP18 short
+cohort screen on original Q2 and Q4 through the shared core at C1/C2/C4/C8.
+Each of the two samples per width uses PP2048, chunk2048, TG32 and 4,096
+positions with cache disabled. All 60 output streams match the model-specific
+archived AR output. At C8, aggregate output including prefill is 24.70 tok/s
+on Q2 and 5.71 tok/s on Q4. The average decode batch contains 6.86 rows on
+both models. This screen closes the short cohort observation. The remaining
+long-context cohort and integrated acceptance gates stay open.
+
+## Original Antirez Q4 AR integration
+
+The existing Q2 and Q4 catalogue validators admit the same 48-layer trunk
+geometry with a different routed triplet. The headless benchmark and shared
+CUDA executor select the catalogue from the GGUF gate encoding. The C17 model
+admission keeps the common Q8 dense, PLE, state and graph owners. For Q4 it
+resolves direct routes with raw expert residency, up to 2,048 prefill rows.
+
+The DS4-derived four-warp expert code from LIE commit `357de908d` is now
+called by `src/cuda_qwen4exp_moe.c` for Q4_K gate/up and unpadded MXFP4 down.
+Each lane processes four adjacent weights and retains the XOR reduction. The
+Q4 leaf shares the router, BF16 activation, Q8 shared expert and hyper-connection
+writeback with the rest of the C17 runtime. The exact source pin and wire
+codec are recorded in [DS4 provenance](../third_party/ds4-spark-top5/README.md).
+
+The host contracts and original-Q4 C1 AR device checks pass. The repeated
+fixed-2K comparisons below establish numerical and timing evidence for the
+reached AR path. Broader numerical acceptance, embedded MTP and vision still
+require qualification. The SP01–SP18 checklist retains its existing scope.
+
+The December 11 combined Q8 candidate retains the Q4-specific raw
+Q4_K/MXFP4 route. The admission policy disables Q2 expert packing and
+grouping for this layout. Both the joined shared gate/up and the packed
+shared down are also outside its selected path. Four existing host tests
+on the working branch pass three runs each in normal and sanitizer modes.
+The archived November 9 native benchmark supports the original Q2 trunk.
+On the development Spark, both `dd0a76796` builds complete one run on the
+same original Q4, with fixed physical PP2048, chunk2048 and TG32. All 32
+output IDs match. Both report 48 direct routed prefill enqueues and zero
+packed expert bytes and FP8 stages. Control PP/TG are 141.40/23.15 tok/s
+and candidate PP/TG are 142.35/25.57 tok/s. The single measurements
+establish working dispatch and expose the slow ungrouped prefill path.
+They have no matched historical Q4 baseline. A separate original-Q4 CUDA
+trace attributes 95.27% of the kernel time to routed Q4_K gate/up and
+MXFP4 down. The shared Q8 projections use 78.93 ms of the 14,292.64 ms
+kernel budget. Prioritize a grouped gate/up prefill over the original
+weight layout. [Device trace and limits](PROGRESS.md#december-11--qualify-initial-spark-q4-original-weight-admission).
+See `evidence/g01-spark-original-q4-guard-host-20261211-r1/` and
+`evidence/g01-spark-original-q4-guard-model2k-20261211-r1/`.
+
+The grouped gate/up and down comparison matches 72,547,200 synthetic
+BF16 words on GB10 and suppresses writes after invalid routes and upstream
+faults. The Spark release preset selects both grouped kernels at 2,048
+prefill rows. The direct override and the 2,047-row control use the
+ordinary direct route. At physical
+PP2048/chunk2048/TG32, same-binary ABBA on original Q4 reaches
+316.82/26.230 PP/TG tok/s from 141.77/25.867. Both arms match the retained
+logit hashes and generated IDs with equal resident weight bytes. This
+diagnostic runs original Q4 independently of the Q2 SP assessment.
+[Matched original-weight comparison](PROGRESS.md#december-11--measure-the-grouped-original-q4-route-through-the-core).
+The paired device traces confirm both selected CUDA kernels and identify
+MXFP4 down as 47.20% of remaining device prefill kernel time.
+[Default dispatch](PROGRESS.md#december-11--qualify-automatic-grouped-original-q4-prefill-on-spark).
+
+The later matched original Q4 C1 AR comparison at PP2048/chunk2048/TG32
+reuses the BF16 activation within grouped Q4_K gate/up. It measures
+403.87 → 460.02 PP and 26.026 → 26.027 TG with exact IDs and logit hashes.
+The same build passes three server quality cases. `af8ce890a` selects
+the qualified kernel in the normal grouped 2,048-row BF16 path. The rebuilt
+client confirms selection and four exclusion controls on GB10.
+[Timing, quality and normal dispatch](PROGRESS.md#december-11--reuse-activations-in-original-q4-grouped-gateup).
+
+The rebuilt aligned Q4_K gate/up default, `b0e99e683`, reaches 493.25 PP
+and 25.650 TG at physical PP2048, chunk2048 and TG32 in C1 AR. The same
+binary with the aligned loads disabled reaches 444.39 PP and 25.627 TG.
+All logits and generated IDs match. The paired traces verify 48 aligned
+prefill launches and unchanged direct decode dispatch. A separate exact
+MXFP4 down transport experiment reduced prefill to 485.59 PP against its
+491.78 PP control. The experiment was reverted after both pairs lost speed.
+These are original-Q4 fixed-2K results from the development Spark.
+[Default qualification](PROGRESS.md#december-11--spark-original-q4-aligned-gateup-default-verified)
+and [down transport screen](PROGRESS.md#december-11--exact-q4-down-transport-screen-fails-the-speed-guard).
 
 ## Performance gap analysis and roadmap — 2026-10-12
 
-This is the current performance work plan for `feature/qwen38-antirez-dgxspark`.
+This is the October 12 performance work plan for `feature/qwen38-antirez-dgxspark`.
 It uses `feature/dgx-spark@89eb38d9` as the implementation reference and the
 candidate at `5a5066b7` plus its current working-tree changes. It does not
 renumber or reopen the previous Python-to-C conversion checklist. The older
@@ -627,8 +732,275 @@ comparison geometry; prior context curves remain evidence for their actual scope
 | SP14 [x] Matching KV/attention path | Shared `attn_*`/KV kernels and reference `attention_prompt` → Q2 state/QSA binding. Qualify KV8 at the reference settings and retain explicit BF16 comparison; verify sparse indexing, capacity and context-bucket dispatch use the intended source kernels. | Closed 2026-10-14 for C1: `attn_prep.cu`, `qsa_score.cu`, `qsa_select.cu`, `kv_math.cuh` and checks are byte-identical to `feature/dgx-spark@89eb38d9`. The source CUDA QSA fixture passes 10 small and 3 256K geometry/sparse-index oracle cases. Same-binary original-model physical2K/chunk2K/TG128 runs complete in BF16 and KV8, with equal first 33 output IDs then expected lossy-KV divergence, two graph captures/125 replays per half and zero invalidations in each. SP13 covers the 8K→16K physical cache/context-bucket boundary. Broad quality and long-context throughput stay SP16/SP18. [SP14 record](PROGRESS.md#sp14-closed-kv8-and-qsa-attention-binding--october-14-2026). |
 | SP15 [x] Remaining submission/SSD overhead | Reference request/read-ahead/graph flow → Q2 reactive runtime. Measure uncovered intervals after the main kernel work; reuse setup and descriptor bindings, retire recurring allocations/synchronization and preserve prefix/gather overlap. Keep one numerical submission owner. DS4 Linux small-request policy is now imported in `qwen4exp_ple_pipeline.c::read_rows`: below256 rows stay on the asynchronous reader, larger requests retain the pool; focused ASan/UBSan fixture passes. Complete fixed2K/TG256 medians PP1110.123→1108.807, TG19.739→20.408 (+3.39% provisional, overlapping trial ranges); all generated IDs and numerical profiles match. Immutable decode descriptor snapshot/restore is now implemented in the C17 runtime, replacing per-token graph bootstrap and weight rebinding; focused host ASan/UBSan and CUDA build pass; complete fixed2K medians TG19.729→21.104 (+6.97%), PP1107.538→1109.638, identical tokens/profiles. Private workspace lookup avoids repeated full-map validation: both host ASan/UBSan fixtures and complete fixed2K comparison pass, TG21.520→25.625 (+19.08%), PP1109.034→1113.630, identical tokens/profiles; automatic shared-core behavior. Runtime now also owns reusable transactional layer-binding staging for both single and cohort windows, replacing per-window allocation; also reuses the same-window prepared layout. Host ASan/UBSan, CUDA build and complete fixed2K comparison pass: TG25.653→25.678 (+0.10%), PP1115.734→1112.255, identical tokens/profiles; no appreciable throughput gain. Current fixed2K C1 profile closes residual attribution: 39.522 ms/token wall, 38.361 ms GPU-event union and 1.161 ms outside GPU events over252 complete steady intervals. Evidence `evidence/qwen38-ds4-current-profile2048-20261013-r1/analysis.json`. Longer-context/cohort qualification is separate. | Timeline explains residual CPU/I/O/copy gaps; no token-proportional thread creation, no claim that extra callbacks or64 workers improve C1. Existing io4/io64 no-gain evidence is reused. |
 | SP16 [ ] Combined C1 qualification | Historical baseline/shared-Q8 paths failed all4 fixed2048 text tasks. GGUF GDN folded-A and tiled-head mismatches are now corrected: CUDA build and40 serial numerical cases pass. All4 corrected-model responses are coherent; task acceptance is partial (two512-token truncations, one reasoning error, copy-quote exact but rewrite omitted). Compare equally corrected baseline/candidate before promoting shared-Q8 or claiming speed gains. Fixed-route numerical checks and free-running quality/performance remain separate. | Controlled C1 comparison completed 2026-10-14; the full acceptance gate remains open. The original closure narrowed the deliverable to that comparison despite incomplete quality and common-client integration. Same-binary fixed2048/chunk2048/KV8/TG256/all-feature one-warmup/three-trial comparison of equally corrected shared-fusion policies: separate prefill + fused decode yields median PP1209.762 and TG26.046 tok/s; fused-both gives PP1135.316 and TG26.099. PP +6.56%, TG flat, token divergence at27. Four paired 512-output text cases remain coherent in both arms, with shared task failures; Q8/FP8 paired cases have the same first generated ID. The selected C1 rate is 46.5% of the 2600 PP target and 49.1% of the 53 TG owner target (the latter includes MTP in its reference); no parity claim. Broad model-quality and cohort/long-context acceptance stay separate. [SP16 review](PROGRESS.md#sp16-partial-combined-c1-qualification--october-14-2026). |
-| SP17 [ ] Automatic production policy | Shared C17 planner/selector and bench metadata. Promote accepted winners per phase/shape; retire experimental switches from normal usage while retaining diagnostic overrides/fallbacks. Keep SSD persistence a separate user-controlled policy. | Functional defaults exercised 2026-10-14: the direct diagnostic and shared-core CUDA defaults now select KV8, 2048-token chunks, grouped expert decode, separate shared prefill/fused shared decode, GDN/QSA phase fusion, packed expert/dense routes and bounded FP8 prefill. SSD persistence stays separately controlled. The original-model direct default run and public `synapse-lie-bench` 2048+32 corpus walk both exit0 without optimization overrides; the latter verifies the F32 frontier through a non-consuming BF16 logits bridge and 32 reactive decode calls. Source, binary and output hashes are retained. A failed initial public run exposed the formerly unbound logits ABI; its failure is preserved. The public single cold sample (PP1059.910, TG18.269 tok/s) is functional evidence, not a steady-state performance comparison. Two-scan owned-resource closure passed. [SP17 record](PROGRESS.md#sp17-partial-automatic-defaults-and-public-core-benchmark--october-14-2026). That measured checkpoint had separate defaults: the diagnostic derived `packed_joint_decode=1` while the executor left it zero. The current source calls shared C17 policy defaults/resolution from both clients and emits the admitted choices plus linked shared-Q8/HC variants. The measured shared-Q8 vector kernel is now the default build choice; `make spark` builds the server/public bench/report and a separate kernel diagnostic. The public bench now also snapshots actual dispatch/FP8/residency and live-runtime graph counters through the C17 executor, before final-frontier work, using the same JSON formatter as the diagnostic. Counter lifetime is explicit. Host ownership/failure/lifecycle contracts and sanitizer checks pass; r18 compiles and links the public CUDA server/bench with ICU enabled. R35 verifies original-model dispatch through the public core: candidate cuBLAS shadows FP8 (zero stages), while the control stages228 FP8 views; both retain2 graph captures/253 replays per half. The one cold public run does not accept the production policy, SP12 quality remains open, and `.156` still serves an older binary. Cohort and long-context qualification remain SP18. |
+| SP17 [ ] Automatic production policy | Shared C17 planner/selector and bench metadata. Promote accepted winners per phase/shape; retire experimental switches from normal usage while retaining diagnostic overrides/fallbacks. Keep SSD persistence a separate user-controlled policy. | Functional defaults exercised 2026-10-14: the direct diagnostic and shared-core CUDA defaults now select KV8, 2048-token chunks, grouped expert decode, separate shared prefill/fused shared decode, GDN/QSA phase fusion, packed expert/dense routes and bounded FP8 prefill. SSD persistence stays separately controlled. The original-model direct default run and public `synapse-lie-bench` 2048+32 corpus walk both exit0 without optimization overrides; the latter verifies the F32 frontier through a non-consuming BF16 logits bridge and 32 reactive decode calls. Source, binary and output hashes are retained. A failed initial public run exposed the formerly unbound logits ABI; its failure is preserved. The public single cold sample (PP1059.910, TG18.269 tok/s) is functional evidence, not a steady-state performance comparison. Two-scan owned-resource closure passed. [SP17 record](PROGRESS.md#sp17-partial-automatic-defaults-and-public-core-benchmark--october-14-2026). That measured checkpoint had separate defaults: the diagnostic derived `packed_joint_decode=1` while the executor left it zero. The current source calls shared C17 policy defaults/resolution from both clients and emits the admitted choices plus linked shared-Q8/HC variants. The measured shared-Q8 vector kernel is now the default build choice; `make spark` builds the server/public bench/report and a separate kernel diagnostic. The public bench now also snapshots actual dispatch/FP8/residency and live-runtime graph counters through the C17 executor, before final-frontier work, using the same JSON formatter as the diagnostic. Counter lifetime is explicit. Host ownership/failure/lifecycle contracts and sanitizer checks pass; r18 compiles and links the public CUDA server/bench with ICU enabled. R35 verifies original-model dispatch through the public core: candidate cuBLAS shadows FP8 (zero stages), while the control stages228 FP8 views; both retain2 graph captures/253 replays per half. The one cold public run does not accept the production policy, SP12 quality remains open, and the `.156` reference at that checkpoint served an earlier binary. See the latest reference-service check above. Cohort and long-context qualification remain SP18. |
 | SP18 [ ] Long-context and cohort closure | Existing QSA/state/collective source plus `synapse-lie-bench --concurrency`. After completing the preceding implementation blocks, extend once to128K/256K actual prompts and memory-admitted C2/C4/C8; export PP, per-session TG, aggregate TG, TTFT, memory and plots using the existing bench reporting path. | Out-of-sequence exploratory C1 curve retained from 2026-10-14: one public-core progressive raw-corpus run completed actual 8K/16K/32K/64K/128K/262015-token prompts, fixed chunk2048/TG128, CSV/SVG/PNG, with per-point new-token PP1127.084→860.346 and TG19.960→19.128 tok/s. Restore/replay is excluded from PP and disclosed separately; run exit0 and two-scan resource closure passed. [C1 record](PROGRESS.md#sp18-c1-long-context-progression-exploratory--october-14-2026). The retained first C2 attempt exits 1 on its initial prefill (`Qwen4Exp final head row selection is invalid`). Its patch is preserved. Current source restores that adapter, selects one head row for serial windows, reuses admitted decode bindings for cohorts and keys serial graphs by request slot. Independent cancellation, mixed ready rows and slot recycling pass host ASan/UBSan tests. DS4 MoE/HC adapters now retain their per-token source kernels for1..8 decode rows; r18 passes6 MoE8-row and6 HC2/4/8-row numeric cases. R34 completes original-model C2/C4/C8 functional execution (32 tokens/session, finite logits, identical peer outputs and cross-width sequences). Cohort SSD admission/completion now uses the same event-FD wait as serial PLE instead of the200-us GPU polling delay; focused executor lifecycle/identity fixtures pass normally and under ASan/UBSan (R48), without a GPU or speed claim. Current full-length quality, C1/cohort numerical assessment and long-context acceptance remain open. The later owner direction requires implementation through SP18 before the general comparison. MTP/vision and1M RoPE/context extension remain outside this kernel-gap roadmap. |
+
+The December 11 SP18 replays on the original Q2 and Q4 checkpoints
+now include C2, C4 and C8 at model-specific physical frontiers. The
+integrated GDN reduction matches the two C2 references across 512
+generated IDs. The native reporter exports the cohort timing and
+peak CUDA memory. The six cells are single cold observations. Repeat
+measurements, the remaining quality and production-policy gates and
+the overall SP18 closure remain open. [C2 proof and replay](PROGRESS.md#december-11--verify-the-integrated-gdn-selector-at-long-c2-frontiers).
+
+The December 12 SP17 F16 cohort selection uses a `4 × M` grid and
+the original FP32 accumulation order for K10240/N4 at decode rows
+2–8. Exact synthetic output words and both original-model C8 ABBA
+comparisons pass. With eight different prompts, the slowest candidate
+still beats the fastest control by 6.00% Q2 and 4.93% Q4. The normal
+build selects the leaf without an override. The two original-model
+C1 checks and both automatic C8 CUDA traces match all 576 output IDs.
+This closes the narrow F16 selection item. Combined SP17 release-policy
+and wider SP16/SP18 qualification remain open.
+[Source and replay](PROGRESS.md#december-12--select-the-exact-spark-f16-cohort-decode-path).
+
+The December 10 SP17 exact F32 decode candidate retains bit-exact router
+and joined GDN operands in a compact sidecar when the original F32 bits
+are representable. It uses the memory and dispatch contracts shared by
+bench and server. In a same-source original-Q2 PP2048/TG32 C1 AR ABBA,
+TG improves 28.534 → 29.046 tok/s (+1.80%) and PP changes 2343.16 →
+2331.89 tok/s (−0.48%). All 128 IDs match. The GPU full-array oracle
+and a separate executed-kernel trace pass. The four original-Q2 quality
+prompts preserve the native reference's 1,513 IDs, finish conditions and
+existing task limitations. The constrained host fallback preserves all
+32 tested IDs and the prepared GDN prefill. Device-cap planning retains
+the original F32 route with insufficient headroom for the sidecar. At
+55,114 MiB the sidecar fits by itself but leaves too little workspace
+for a forward that succeeds with original F32. The 55,202 MiB control
+restores the same output with the compact view. The workspace reclaim fix
+preserves the successful raw forward at 55,114 MiB and retains compact
+dispatch at 55,202 MiB. On the combined build, same-source fixed2048 C1
+ABBA improves TG from 28.390 to 29.041 tok/s (+2.29%) with exact output
+IDs and all four retained quality cases preserved. The Spark release preset
+selects the cache for original Q2 C1. The rebuilt preset repeats the native
+fixed2048 comparison at 2386.49 → 2374.31 PP and 29.213 → 28.940 TG with
+four samples per arm and exact output IDs. The wider qualification remains open.
+[Source and evidence](PROGRESS.md#december-10--exact-f32-decode-views-for-the-spark-q2-router-and-gdn).
+[Workspace correction and paired evidence](PROGRESS.md#december-10--give-mandatory-spark-workspace-priority-over-the-exact-fp32-cache).
+
+SP17 also restores the native original-F16 HC injection prefill leaf from
+`7282c21ff` at M2048/N4/K10240. Original Q2 fixed2048 ABBA passes its
+timing and exact outputs gates with +0.78% median PP. The separate
+natural-stop quality replay matches all 1,513 retained output IDs. The
+release preset selects the measured prefill leaf.
+[Source and evidence](PROGRESS.md#december-10--restore-native-f16-hc-injection-on-spark).
+
+The release preset also selects parallel HC write and normalization
+at M2048 prefill. The original-Q2 ABBA improves median PP by 0.81% with
+exact output IDs and stable TG. The same candidate matches all 1,513
+IDs across the four retained native quality cases.
+[Source and evidence](PROGRESS.md#december-10--restore-parallel-hc-write-and-normalization-on-spark).
+
+A separate native-versus-integrated fixed-2K repeat uses four unprofiled
+samples per arm with original Antirez Q2. Native and integrated medians
+are 2398.05 and 2372.27 PP, 29.144 and 28.482 TG, with exact output IDs in
+all eight runs. Keep the decode gap open alongside the workspace gate.
+[Protocol and evidence](PROGRESS.md#december-10--repeat-the-native-spark-fixed-2k-comparison).
+
+The guarded release trace confirms 96 individual shared Q8 gate/up calls.
+Against the retained joined design, gate/up and SwiGLU take 17.368 ms in
+the preset and 13.486 ms in the native trace including its 96 device copies.
+Shared down takes 10.342 and 6.742 ms respectively. Fixed2048 attribution
+keeps the joined candidate and the shared-down specialization independent.
+[Device activities and limits](PROGRESS.md#december-10--account-for-the-native-shared-q8-pair-copies-on-spark).
+
+The isolated joined Q8 gate/up leaf uses direct input and activation loans.
+Its fixed-operand CUDA fixture matches the staged control, preserves the
+historical cuBLAS kernel selection, and verifies graph replay and the sticky
+guard. The C17 runtime now binds it in an opt-in build. Original Q2 at fixed
+2048 verifies resident and transient execution with identical output IDs and
+successful replacement after pressure. The same-source four-pair comparison
+gains 0.85% median PP with stable TG. A single −0.05% PP pair falls outside
+the frozen repeat criterion. The joined candidate remains opt-in.
+[Component qualification](PROGRESS.md#december-10--qualify-direct-cuda-loans-for-the-joined-spark-q8-pair).
+[Runtime, memory boundary and paired rates](PROGRESS.md#december-11--bind-the-joined-spark-q8-pair-to-the-c17-runtime).
+
+The fixed M2048/N2560/K640 shared-down projection now has an independent
+packed Q8 candidate. The GPU fixture matches the original path across the
+entire BF16 output. The original-Q2 device trace selects it in all 48
+layers, matches all 32 output IDs and accounts for 6.947 ms of shared-down
+device time. The previous joined-pair trace accounts for 11.008 ms on the
+general path. With joined gate/up enabled in both arms, the unprofiled
+comparison passes the prescribed timing gate with a +0.17% median PP change,
+a −0.19% median TG change and exact IDs in all eight runs. Keep the scope of
+the result to original Q2 C1 at fixed 2K. The candidate remains opt-in.
+[Build, fixture, original-model trace and paired rates](PROGRESS.md#december-11--restore-packed-q8-shared-down-at-fixed-2k-on-spark).
+
+The historical SP12 experiments and the G01 original-weight recovery
+use different precision policies. The shared policy inherited from
+`b4e6d6e84` defaults to zero FP8 staging budget and rejects requests for
+lossy staging of original Q8 weights. The December 11 host check reiterates
+that policy in the combined branch. Keep SP12's historical measurements and
+partial status. A profile that starts from native FP8 weights requires its
+own identity and qualification.
+
+The combined original-Q2 candidate and the retained native public bench
+complete their matched fixed-2K C1 comparison. Median PP is 2,410.07 native
+and 2,409.57 combined. Median TG is 29.153 native and 28.968 combined. These
+rates pass the frozen C1 bounds. The measured decode rate is lower in all
+four pairs. All 256 timed IDs and the 1,513 IDs in the four paired quality
+responses match. The existing task limitations are also reproduced. Long
+contexts, cohort behavior and Q4 qualification remain open.
+[Matched runs and quality](PROGRESS.md#december-11--restore-packed-q8-shared-down-at-fixed-2k-on-spark).
+
+The latest default `3f483474d` and the retained native `7382bac21` also
+match all 2,259 IDs on the four original SP16 cases with a 1,024-token cap.
+All earlier streams are exact prefixes. The ring still truncates, the
+library completes at 746 with a shared ordering error, the forecast
+passes, and the quote-only output stops before the rewrite. The current
+paired evidence supports scoped non-regression while those absolute
+quality limits remain open.
+[Expanded-cap evidence](PROGRESS.md#december-11--recheck-the-retained-sp16-prompts-above-the-old-cap).
+
+SP18's original-Q4 C1 walk at `3f483474d` completes through 65,536
+physical tokens. A platform thermal trip ends the later extension.
+The cooled, separately admitted 131,072-token cold request completes at
+387.61 PP and 24.24 TG tok/s with finite logits and 128 IDs. This uses
+whole-prompt timing. The incremental 128K point, 256K and long-context
+cohorts remain open.
+[Q4 measurements and retirement](PROGRESS.md#december-11--qualify-cold-original-q4-at-128k-on-spark).
+
+A later paced shared-core Q4 C1 walk reaches 262,015 tokens with zero
+prefix replay. The `b0e99e683` repeat preserves all four streams and
+raises incremental PP at the final frontier from 373.36 to 393.76
+tok/s. AR TG moves from 23.77 to 23.30 tok/s. There is one sample
+per build at each frontier.
+[Paced repeat](PROGRESS.md#december-11--repeat-the-paced-spark-q4-walk-with-the-current-default).
+The original Q2/Q4 cold cohort campaign reaches C2/C4/C8
+on both checkpoints. Q2 matches all 14 archived outputs. Q4 C4 at 16K
+has a peer divergence at index 81, and Q4 C8 at 8K agrees across peers
+while differing at index 99 from archived C1. SP18 stays open pending
+the numeric diagnosis and integrated acceptance.
+[Long-cohort evidence](PROGRESS.md#december-11--qualify-original-q2q4-long-context-cohort-execution).
+
+The first-decode replay on the same Q4 16K history reproduces the prior BF16
+logit hashes. The first changed residual is after recurrent layer 10 (zero-based),
+at 530 of 10,240 BF16 words. The width-one control remains exact. The layer-0
+GDN projection has one changed BF16 word, and its residual is still exact.
+[Matched stage witness](PROGRESS.md#december-11--resolve-the-first-q4-c4-residual-drift-to-layer-10).
+The focused layer-10 replay localizes its first change to the GDN Q8 output
+projection at two BF16 words. Its recurrent outputs and all ordered expert
+IDs and weights at that layer match. A private device comparison reuses
+the C1 DS4 reduction in the exact cohort shape. It restores all 66 first
+decode cuts and all 512 C4 output IDs to the matched C1 values. SP18
+remains open for integrated numerical and performance acceptance.
+[Matched intervention](PROGRESS.md#december-11--recover-q4-cohort-parity-with-the-c1-gdn-reduction).
+
+The integrated public bench at `e059f4d7e` restores all 512 Q4 C4
+output IDs at 16K and preserves all 1,024 Q2 C8 IDs at 32K. The
+earlier diagnostic bridge also verifies Q4 C8 at 8K and Q2 C4 at
+64K. The CUDA operand oracle passes widths 2–8, and the original
+fixed2048 guard passes both Q2 cohorts and Q4 C8. The first Q4 C1
+comparison has a slow initial candidate. A reversed-order run with
+resident weights gives 459.787 → 460.081 PP and 25.980 → 25.961 TG,
+within the frozen limits. The same integrated `e059f4d7e` C2 receipt
+compares the original Q4 at physical 32K and original Q2 at physical
+128K against same-build C1. Every one of the 768 emitted IDs matches
+its corresponding C1 history. Per-user median PP/TG at C2 is
+449.93/14.98 for Q4 and 1,960.82/15.63 for Q2. Both cohorts reach two
+rows, and the independent review verifies 37 files. The corresponding
+C1 rates are 451.81/24.80 and 2,042.31/26.72. This is a fixed-depth
+compatibility observation on the integrated GDN build. It leaves the
+remaining SP16–SP18 qualification open.
+[Integrated replay](PROGRESS.md#december-11--retest-q4-c4-and-q2-c8-with-the-integrated-gdn-selector).
+
+The December 12 normal `c469cfd5f` build extends the original Q2 replay
+to C4 at 131,072 physical tokens and C2 at 262,015. Both reach the full
+requested decode width. All 768 IDs match two archived C1 walks on the
+same physical histories. Median per-user PP/TG is 1,966.69/11.95 and
+1,632.77/15.30, with sampled CUDA peaks of 67,679 MiB and 68,193 MiB.
+Each rate comes from one cold cohort. Both cases and independent release
+pass. The remaining SP16–SP18 qualification stays open.
+[Deep cohort replay](PROGRESS.md#december-12--qualify-two-deeper-original-q2-cohorts).
+
+The later `b0e99e683` aligned default retains exact C1 and C8 output
+on Q4 at physical 8K and Q2 at physical 32K. Both cohorts select eight
+decode rows. Median per-user PP/TG at C8 is 483.51/7.39 and
+2,249.14/8.39 with 2,304 matching output IDs and 36 independently checked
+files. A matched Q4 8K C8 ABBA repeat measures 455.84 → 486.14 PP
+and 8.053 → 7.954 TG per user. Whole-request aggregate tok/s including
+prefill rises 6.384 → 6.757, and all 4,096 output IDs match. The small
+TG drop is still unattributed. [Current default evidence](PROGRESS.md#december-11--verify-c8-on-the-current-spark-aligned-default) ·
+[Matched repeat and scope](PROGRESS.md#december-11--preserve-the-incomplete-spark-q4-c8-comparison).
+
+The same-binary Q4 8K C8 comparison on `b0e99e683` isolates the
+aligned gate/up transport. Per-user PP improves from 439.94 to 488.25
+tok/s and per-user TG is 7.998 with the opt-out and 8.018 with the
+default. All 4,096 output IDs and the decode batch counts match.
+Whole-request aggregate TG improves from 6.180 to 6.783 tok/s.
+[Same-binary comparison](PROGRESS.md#december-11--isolate-the-spark-q4-gateup-transport-at-c8).
+
+The December 11 `c469cfd5f` normal build restores the measured direct
+Q4 C1 decode route. The fixed PP2048/chunk2048/TG32 comparison gains
+1.04–1.12% TG with exact IDs and logit hashes. The SP18 paced replay at
+the four retained frontiers through 262,015 tokens preserves 512 IDs
+and zero replay. At the final frontier PP/TG are 393.71/23.53 tok/s.
+That is one sample per build and frontier. The three original-Q4 C1
+HTTP tasks also pass with 119 exact output IDs. These results cover the
+stated original-Q4 scopes. The SP16, SP17 and SP18 checkboxes retain
+their broader acceptance requirements.
+[Fixed-2K qualification](PROGRESS.md#december-11--qualify-the-normal-spark-original-q4-c1-decode-build) ·
+[Paced replay](PROGRESS.md#december-11--verify-restored-spark-q4-decode-through-256k) ·
+[HTTP task replay](PROGRESS.md#december-11--verify-restored-spark-q4-decode-on-cold-http-requests).
+
+The same build reaches eight decode rows on original Q4 AR with 16,384
+physical tokens per user. All 1,024 C8 output IDs agree with the new
+same-build C1 control and the earlier C1 reference. The one C8 sample
+has median per-user PP/TG 487.28/7.82 and aggregate end-to-end TG 3.58
+tok/s. Wider Q4 cohort depths and the remaining SP16–SP18 gates are
+open. [Gated C1 and C8 replay](PROGRESS.md#december-12--qualify-original-q4-c8-against-same-build-c1-at-16k).
+
+The original Q4 C2 cohorts reach 131,072 and 262,015 physical tokens per
+user. Both streams at each depth match the same-build paced C1
+reference. Per-user PP/TG is 470.18/14.28 and 440.76/13.83 tok/s,
+respectively, from one cold cohort per depth. The corresponding peak
+CUDA memory is 88,082 and 92,563 MiB. At 262,015 tokens, whole-request
+aggregate output is 0.21 tok/s, TTFT is 1,173.92–1,189.00 s and peak
+platform temperature is 84.9 °C.
+[Gated 128K C2 replay](PROGRESS.md#december-12--qualify-original-q4-c2-at-128k) ·
+[Gated 256K C2 replay](PROGRESS.md#december-12--qualify-original-q4-c2-at-256k).
+
+At 128K C4, the keeper retires the cold original-Q4 workload on the
+85.0 °C platform limit. Two ACPI sensors reach the limit. The keeper
+exits 125, the independent release passes and the cohort produces no
+completed throughput or parity result. The C4 cell stays open.
+[Stop and release](PROGRESS.md#december-12--retire-original-q4-c4-at-128k-on-the-thermal-guard).
+
+Original Q2 reaches C8 at 131,072 physical tokens per user on the normal
+`ca0b4c1a1` build. The median per-user PP/TG are 1,958.22/7.67 tok/s,
+aggregate decode service is 59.33 tok/s and end-to-end output is 1.85 tok/s.
+All 1,024 IDs match the same-build C1. The platform peaks at 83.9 °C and
+CUDA usage at 78,257 MiB. This qualifies one cold C1/C8 comparison at
+128K. SP18 retains its remaining deep-cohort requirements.
+[Matched original Q2 replay](PROGRESS.md#december-12--qualify-matched-original-spark-q2-c1-and-c8-at-128k).
+
+The SP18 memory screen reuses the loaded-weight and scratch allowances
+from the admitted Q2 deep C4 and Q4 16K C8 plans. It scales only the
+retained arena estimate by session count at each `prompt + 128 + 1`
+capacity. The same 100 GiB planning screen bounds subsequent clean
+comparisons.
+
+| Model | Physical prompt per user | C2 estimate (GiB) | C4 estimate (GiB) | C8 estimate (GiB) |
+|---|---:|---:|---:|---:|
+| Q2 | 131,072 | 62.86 | 70.81 | 86.71 |
+| Q2 | 262,015 | 67.32 | 79.73 | 104.56 |
+| Q4 | 131,072 | 86.76 | 94.71 | 110.61 |
+| Q4 | 262,015 | 91.22 | 103.64 | 128.47 |
+
+These are capacity estimates from existing allowances. Live
+loader, transient memory, temperature and output checks remain
+part of each admitted shape. Run `python3 replay.py` from
+`evidence/g01-spark-sp18-cohort-capacity-replay-20261212-r1/`.
+
+The December 12 original-Q2 `ca0b4c1a1` checkpoints reach C8 at
+131,072 physical tokens and C4 at 262,015. The cohorts match all
+1,024 and 512 IDs against their same-build C1 and retained references.
+Their decode-service rates are 59.33 and 44.79 tok/s. End-to-end rates
+including all cold prompts are 1.85 and 0.78 tok/s. The native JSON,
+CSV, SVG and PNG exports and independent releases are retained.
+[256K proof and replay](PROGRESS.md#december-12--qualify-matched-original-spark-q2-c1-and-c4-at-256k).
+The reference `.156` deployment serves R23. The new data are from
+qualification on `.158`. SP18 remains open.
 
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the

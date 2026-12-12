@@ -41,6 +41,11 @@ lie_status lie_cuda_qwen4exp_scalar_mm_validate(
     const lie_cuda_qwen4exp_scalar_mm_args *, lie_cuda_qwen4exp_scalar_mm_sizes *, lie_error *);
 lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *, lie_error *);
+/* Optional Spark N4/K10240 original-F16 HC injection. One warp reuses
+ * each BF16 input element across the four F32 outputs. The shared caller
+ * selects prefill. The entry point validates loans and performs no waits. */
+lie_status lie_cuda_qwen4exp_scalar_mm_n4_input_reuse_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *, lie_error *);
 /* Imported DS4 dot/matvec_rows and F16 split for M1..8. Caller owns phase;
  * source weights stay original, BF16 input/output boundaries remain explicit.
  * The conservative partial loan is validated but unused. No allocation/wait. */
@@ -53,8 +58,9 @@ lie_status lie_cuda_qwen4exp_scalar_mm_ds4_decode_enqueue(
  * Selection requires the internal qualification build, not a user option. */
 lie_status lie_cuda_qwen4exp_scalar_mm_ds4_prefill_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *,lie_error *);
-/* Exact decode-only N4/K10240 F16-weight/F32-output route. The caller owns phase
- * selection; this entry point refuses every other geometry/source type. */
+/* Exact decode-only M1..8/N4/K10240 F16-weight/F32-output route. Each CTA
+ * serves one input row and one output column with the scalar reduction order.
+ * The caller owns phase selection. */
 lie_status lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *, lie_error *);
 /* DS4 Spark vector-load/eight-warp N4 decode. Same original F16 weights and

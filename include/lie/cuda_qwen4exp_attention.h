@@ -10,7 +10,12 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_ATTENTION_ABI 4u
+#define LIE_CUDA_QWEN4EXP_ATTENTION_ABI 5u
+enum {
+    LIE_CUDA_QWEN4EXP_QSA_REFINE = 1u,
+    LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE = 2u,
+    LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT = 4u,
+};
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,input_stride,tile_rows,mode;
     void *stream;
@@ -33,6 +38,12 @@ typedef struct {
     lie_cuda_span q8_partials;
     /* One original Q8 q/k/v/index-q/index-k projection into prep.projected. */
     uint32_t projection_fused;
+    /* Runtime-admitted QSA prefill variants. The legacy 0/1 field has the
+     * same layout and meaning for callers selecting only refinement. */
+    union {
+        uint32_t refine_prefill;
+        uint32_t qsa_prefill_variants;
+    };
 } lie_cuda_qwen4exp_attention_args;
 typedef struct {
     uint64_t input_bytes,projected_bytes,q_projection_bytes;

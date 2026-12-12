@@ -65,6 +65,28 @@ static bool emit(FILE *f,json_object *o) {
     bool ok=fputs(json_object_to_json_string_ext(o,JSON_C_TO_STRING_PLAIN),f)>=0 && fputc('\n',f)!=EOF && !fflush(f);
     json_object_put(o);return ok;
 }
+static bool walk_pause(FILE *f, unsigned point, unsigned tokens, unsigned milliseconds) {
+    uint64_t start = now();
+    if (!start) return false;
+    uint64_t deadline = start + (uint64_t)milliseconds * 1000000u;
+    uint64_t end = start;
+    while (!interrupted && end < deadline) {
+        uint64_t remaining_ms = (deadline - end + 999999u) / 1000000u;
+        if (poll(NULL, 0, remaining_ms > 1000u ? 1000 : (int)remaining_ms) < 0 && errno != EINTR)
+            return false;
+        end = now();
+        if (end < start) return false;
+    }
+    json_object *row = event("walk_pause");
+    number(row, "after_point", point);
+    number(row, "prompt_tokens", tokens);
+    number(row, "requested_ms", milliseconds);
+    number(row, "begin_monotonic_ns", start);
+    number(row, "end_monotonic_ns", end);
+    number(row, "elapsed_ns", end - start);
+    json_object_object_add(row, "interrupted", json_object_new_boolean(interrupted != 0));
+    return emit(f, row) && !interrupted;
+}
 #include "core-frontier-details.inc"
 static bool real(const char *s,double lo,double hi,double *out) {
     if(!*s||strspn(s,"-+0123456789.eE")!=strlen(s))return false;
@@ -236,6 +258,9 @@ static bool sample_impl(lie_core *c,const lie_core_request *r,unsigned users,boo
                    lie_job_info *completed,FILE *f,char error[256],checkpoint_sample *checkpoint,bool report_output_drift) {
     consumer rows[LIE_CORE_JOBS]={0};lie_choices *choices=NULL;bool ok=false;unsigned finished=0;
     int32_t *output=NULL;
+    lie_throughput_info service_before;
+    lie_throughput_info_init(&service_before);
+    bool service_valid = lie_core_throughput_snapshot(c, &service_before, NULL) == LIE_OK;
     uint64_t begin=now(),last=0,deadline=begin+(uint64_t)timeout*1000000u,next_progress=begin;
     if(!begin){snprintf(error,256,"clock failure");return false;}
     if(!r->max_tokens||r->max_tokens>LIE_CORE_MAX_OUTPUT||
@@ -380,6 +405,37 @@ static bool sample_impl(lie_core *c,const lie_core_request *r,unsigned users,boo
     json_object_object_add(point,"output_per_total_wall_tps",json_object_new_double(tokens*1e9/(last-begin)));
     number(point,"decode_batches",after.decode_batches-before.decode_batches);number(point,"decode_batch_rows",after.decode_batch_rows-before.decode_batch_rows);
     number(point,"decode_single_calls",after.decode_single_calls-before.decode_single_calls);
+    lie_throughput_info service_after;
+    lie_throughput_info_init(&service_after);
+    json_object *decode_service = NULL;
+    const lie_phase_throughput *start = &service_before.decode;
+    const lie_phase_throughput *end = &service_after.decode;
+    if (service_valid && lie_core_throughput_snapshot(c, &service_after, NULL) == LIE_OK &&
+        start->valid && end->valid && !start->active && !end->active &&
+        start->scope == LIE_TIMING_EXECUTOR_CALLS && end->scope == start->scope &&
+        end->calls >= start->calls && end->duration_ns >= start->duration_ns &&
+        end->tokens >= start->tokens) {
+        lie_phase_throughput delta = {
+            .valid = true,
+            .calls = end->calls - start->calls,
+            .tokens = end->tokens - start->tokens,
+            .duration_ns = end->duration_ns - start->duration_ns,
+        };
+        double rate;
+        uint64_t batches = after.decode_batches - before.decode_batches;
+        uint64_t singles = after.decode_single_calls - before.decode_single_calls;
+        if (delta.tokens == tokens && delta.duration_ns <= last - begin &&
+            delta.calls >= batches && delta.calls - batches == singles &&
+            lie_throughput_rate(&delta, false, &rate)) {
+            decode_service = json_object_new_object();
+            text(decode_service, "scope", "completed_executor_calls");
+            number(decode_service, "calls", delta.calls);
+            number(decode_service, "tokens", delta.tokens);
+            number(decode_service, "duration_ns", delta.duration_ns);
+            json_object_object_add(decode_service, "tokens_per_second", json_object_new_double(rate));
+        }
+    }
+    json_object_object_add(point, "decode_service", decode_service);
     number(point,"cache_hits",after.cache.hits-before.cache.hits);number(point,"cache_misses",after.cache.misses-before.cache.misses);
     number(point,"cache_captures",after.cache.captures-before.cache.captures);number(point,"cache_evictions",after.cache.evictions-before.cache.evictions);
     number(point,"cache_skipped",after.cache.skipped-before.cache.skipped);
@@ -800,7 +856,7 @@ int lie_core_bench_main(int argc,char **argv) {
     lie_steering_step steps[LIE_STEERING_SCHEDULE_MAX]={0};lie_steering_schedule plan={0};
     lie_store_options ssd={0};lie_cache_policy policy;lie_cache_policy_init(&policy);policy.enabled=LIE_DS4_CACHE_POLICY!=0;
     unsigned context=4096,chunk=LIE_PREFILL_DEFAULT_CHUNK,users=1,tg=128,repetitions=3,warmups=0,timeout=600000,progress_ms=0;
-    unsigned walk_start=2048,walk_max=131072,walk_step=2048,walk_points=0;
+    unsigned walk_start=2048,walk_max=131072,walk_step=2048,walk_points=0,walk_pause_ms=0;
     bool walk=false,walk_auto=false,frontier_details=false;
     const char *walk_restore="auto";
     checkpoint_sample walk_checkpoint={.limit=LIE_CORE_CHECKPOINT_DEFAULT_LIMIT};
@@ -954,6 +1010,8 @@ int lie_core_bench_main(int argc,char **argv) {
         seen|=bit;
     }
     if(prefill.capacity_tokens&&chunk>prefill.capacity_tokens)goto usage;
+    const char *pause=getenv("LIE_BENCH_WALK_PAUSE_MS");
+    if(pause&&(!walk||!lie_cli_uint(pause,0,300000,&walk_pause_ms)))goto usage;
     /* Isolated no-cache functional/cold probes keep their declared contract;
      * an explicit CLI/profile cache request is still validated and may refuse. */
     if(cache_bytes==LIE_CACHE_RAM_AUTO&&!(seen&8192u)&&
@@ -1097,6 +1155,7 @@ int lie_core_bench_main(int argc,char **argv) {
             "complete physical prefix from a fresh sequence at every point; no cross-request KV reuse");
         number(identity,"ctx_start",walk_start);number(identity,"ctx_max",walk_max);
         number(identity,"step_incr",walk_step);number(identity,"frontier_count",walk_points);}
+    if(walk_pause_ms)number(identity,"between_frontiers_pause_ms",walk_pause_ms);
     text(identity,"execution","shared-reactive-core");text(identity,"cohort_kind",chat_owned&&chat.choices>1?"chat-choices":"independent-users");text(identity,"mode",mtp?(encoder?"mtp+vision":"mtp"):(encoder?"vision":"ar"));text(identity,"vision_model",encoder?encoder:"");text(identity,"mtp_model",mtp?mtp:"");number(identity,"mtp_draft_tokens_requested",mtp_drafts);text(identity,"provider",lie_backend_name());text(identity,"build_id",LIE_BUILD_ID);
     if(report_output_drift)text(identity,"output_drift_policy","report");
     text(identity,"ownership",lie_backend_ownership());text(identity,"source_pin",lie_backend_source_pin());
@@ -1331,6 +1390,10 @@ int lie_core_bench_main(int argc,char **argv) {
             json_object_object_add(row,"prefill_tps",json_object_new_double((double)result.prefill_tokens*1e9/pp_ns));
             json_object_object_add(row,"decode_tps",json_object_new_double((double)result.output_tokens*1e9/tg_ns));
             if(!emit(f,row)){snprintf(error,sizeof(error),"core corpus report write failed");goto done;}
+            /* The completed job has retired. The checkpoint remains owned by the walk. */
+            if(walk_pause_ms&&point+1<walk_points&&!walk_pause(f,point,frontier,walk_pause_ms)){
+                snprintf(error,sizeof(error),"core corpus pause interrupted or failed");goto done;
+            }
             depth=frontier;
             frontier+=walk_max-frontier<walk_step?walk_max-frontier:walk_step;
         }

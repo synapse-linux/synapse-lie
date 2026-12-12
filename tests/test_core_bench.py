@@ -226,6 +226,49 @@ class CoreBench(unittest.TestCase):
                                     else all(j['checkpoint_replay_ns'] == 0 for j in jobs))
                     self.assertEqual(rows[-1], {'event': 'complete', 'exit_code': 0})
 
+    def test_core_walk_records_pause_between_retired_points(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-walk-pause-') as tmp:
+            root = Path(tmp)
+            source = root / 'tokens.json'
+            source.write_text(json.dumps([i % 200 for i in range(384)]))
+            command = [BINARY, '--suite', 'corpus-walk-core', '--model', ':fixture:',
+                       '--tokens-file', str(source), '--ctx-start', '128', '--ctx-max', '384',
+                       '--step-incr', '128', '--ctx-alloc', '512', '--prefill-chunk', '128',
+                       '--gen-tokens', '16']
+            env = dict(os.environ)
+            for key in ('LIE_BENCH_WALK_PAUSE_MS', 'LIE_BENCH_SNAPSHOT_MAX_BYTES',
+                        'LIE_BENCH_DISABLE_SNAPSHOT', 'LIE_BENCH_FORCE_SNAPSHOT'):
+                env.pop(key, None)
+            references = []
+            for paced in (False, True):
+                if paced:
+                    env['LIE_BENCH_WALK_PAUSE_MS'] = '40'
+                output = root / f'{paced}.jsonl'
+                completed = subprocess.run(command + ['--output', str(output)], env=env,
+                                           capture_output=True, text=True, timeout=15)
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+                rows = [json.loads(line) for line in output.read_text().splitlines()]
+                events = [row['event'] for row in rows if row['event'] in ('walk_point', 'walk_pause')]
+                self.assertEqual(events, ['walk_point', 'walk_pause', 'walk_point', 'walk_pause', 'walk_point']
+                                 if paced else ['walk_point'] * 3)
+                self.assertEqual(rows[0].get('between_frontiers_pause_ms'), 40 if paced else None)
+                for pause in (row for row in rows if row['event'] == 'walk_pause'):
+                    self.assertFalse(pause['interrupted'])
+                    self.assertGreaterEqual(pause['elapsed_ns'], 40_000_000)
+                    self.assertEqual(pause['elapsed_ns'], pause['end_monotonic_ns'] - pause['begin_monotonic_ns'])
+                    self.assertEqual(pause['prompt_tokens'], 128 * (pause['after_point'] + 1))
+                points = [row for row in rows if row['event'] == 'walk_point']
+                self.assertEqual([row['restore_method'] for row in points], ['none', 'snapshot', 'snapshot'])
+                self.assertEqual([row['cached_tokens'] for row in points], [0, 128, 256])
+                references.append([row['output_ids'] for row in rows if row['event'] == 'job'])
+            self.assertEqual(references[0], references[1])
+            env['LIE_BENCH_WALK_PAUSE_MS'] = '300001'
+            invalid = root / 'invalid.jsonl'
+            refused = subprocess.run(command + ['--output', str(invalid)], env=env,
+                                     capture_output=True, text=True, timeout=15)
+            self.assertEqual(refused.returncode, 2, refused.stderr)
+            self.assertFalse(invalid.exists())
+
     def test_core_walk_oversize_and_failed_transfers_are_explicit(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-checkpoint-fail-') as tmp:
             root = Path(tmp); source = root / 'tokens.json'
@@ -554,10 +597,44 @@ class CoreBench(unittest.TestCase):
             for row in r['samples']:
                 self.assertEqual(row['output_tokens'],64)
                 self.assertAlmostEqual(row['output_per_total_wall_tps'],64e9/row['wall_ns'])
+                service=row['decode_service']
+                self.assertEqual(service['scope'],'completed_executor_calls')
+                self.assertEqual(service['tokens'],64)
+                self.assertEqual(service['calls'],row['decode_batches']+row['decode_single_calls'])
+                self.assertGreater(service['duration_ns'],0)
+                self.assertLessEqual(service['duration_ns'],row['wall_ns'])
+                self.assertAlmostEqual(service['tokens_per_second'],64e9/service['duration_ns'])
                 for key in ('cache_skipped','ssd_evictions','ssd_skipped','ssd_errors'):
                     self.assertEqual(row[key],0)
+            rates=[row['decode_service']['tokens_per_second']
+                   for row in r['samples'] if not row['warmup']]
+            self.assertEqual(r['configurations'][0]['decode_service_tps']['all'],rates)
             self.assertTrue(REPORT['compare'](r,r)[0]['eligible'])
             rows=[json.loads(line) for line in path.read_text().splitlines()]
+            legacy=Path(tmp)/'legacy.jsonl'
+            legacy.write_text('\n'.join(json.dumps({k:v for k,v in row.items() if k!='decode_service'})
+                                        for row in rows)+'\n')
+            self.assertIsNone(REPORT['read_result'](legacy)['configurations'][0]['decode_service_tps'])
+            wrong=copy.deepcopy(rows)
+            next(row for row in wrong if row['event']=='sample')['decode_service']['tokens']+=1
+            bad_service=Path(tmp)/'bad-service.jsonl'
+            bad_service.write_text('\n'.join(json.dumps(row) for row in wrong)+'\n')
+            with self.assertRaisesRegex(ValueError,'aggregate decode service'):
+                REPORT['read_result'](bad_service)
+            if NATIVE_REPORT:
+                root=Path(tmp)
+                for source,label,expected in ((path,'service',rates),(legacy,'legacy',None)):
+                    destination=root/label
+                    native=subprocess.run([NATIVE_REPORT,'--suite','report',str(source),
+                                           '--output',str(destination)],capture_output=True,text=True,timeout=15)
+                    self.assertEqual(native.returncode,0,native.stderr)
+                    summary=json.loads((destination/'summary.json').read_text())
+                    metric=summary['primary']['configurations'][0]['decode_service_tps']
+                    self.assertEqual(metric['all'] if metric else None,expected)
+                native=subprocess.run([NATIVE_REPORT,'--suite','report',str(bad_service),
+                                       '--output',str(root/'bad-service')],capture_output=True,text=True,timeout=15)
+                self.assertNotEqual(native.returncode,0)
+                self.assertIn('aggregate decode service',native.stderr)
             for key in ('cache_skipped','ssd_evictions','ssd_skipped','ssd_errors'):
                 bad=copy.deepcopy(rows);next(row for row in bad if row['event']=='sample')[key]=-1
                 broken=Path(tmp)/'bad-admission.jsonl'
@@ -917,6 +994,41 @@ class CoreBench(unittest.TestCase):
                 self.assertIn(field,comparison['build_setting_differences'])
                 other['configurations'][0]['prefill_chunk']=1
                 with self.assertRaises(ValueError):REPORT['compare'](result,other,True)
+
+    def test_report_cuda_state_format_is_provider_bound(self):
+        state_format = 'qwen4exp-cuda-aligned-v2'
+        with tempfile.TemporaryDirectory(prefix='lie-core-report-cuda-state-') as tmp:
+            root = Path(tmp)
+            completed, input_path = self.run_case(tmp)
+            self.assertEqual(completed.returncode, 0, completed.stderr)
+            # Only the report identity is under test. The raw sample comes
+            # from the host fixture and does not qualify CUDA inference.
+            rows = [json.loads(line) for line in input_path.read_text().splitlines()]
+            for name, provider, synthetic, accepted in (
+                ('cuda', 'qwen4exp-cuda', False, True),
+                ('foreign', 'unknown', False, False),
+                ('synthetic', 'qwen4exp-cuda', True, False),
+            ):
+                with self.subTest(case=name):
+                    rows[0].update(provider=provider, synthetic=synthetic, state_format=state_format)
+                    candidate = root / f'{name}.jsonl'
+                    candidate.write_text('\n'.join(json.dumps(row) for row in rows) + '\n')
+                    if accepted:
+                        result = REPORT['read_result'](candidate)
+                        self.assertEqual(result['configurations'][0]['state_format'], state_format)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'invalid core state format'):
+                            REPORT['read_result'](candidate)
+                    if NATIVE_REPORT:
+                        native_result = subprocess.run(
+                            [NATIVE_REPORT, str(candidate), '--output', str(root / f'{name}-report')],
+                            capture_output=True, text=True, timeout=15,
+                        )
+                        if accepted:
+                            self.assertEqual(native_result.returncode, 0, native_result.stderr)
+                        else:
+                            self.assertNotEqual(native_result.returncode, 0)
+                            self.assertIn('Invalid state format', native_result.stderr)
 
     def test_supervisor_binds_core_input_and_ports(self):
         bind=RUNNER['bind_args']

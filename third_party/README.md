@@ -1591,3 +1591,27 @@ binds that entry to R319; normal defaults remain unchanged pending actual-model
 selection and performance qualification. No sibling DS4/CachyOS source or
 artifacts are imported. Host policy, qualification and orchestration are
 first-party MIT; component evidence does not establish model/task quality.
+
+### Spark G01 original IQ2 prefill recovery comparison
+
+The internal opt-in fixed2048 packed IQ2 path reuses the C17 route and the
+K128 warp-input and small K32 scale-cache leaves from Synapse LIE
+`7382bac210ab38cbccf4a419e580ca4d505c69bf`. The two CUDA translation units keep the original
+TensorFold/MiaAI/DS4/ggml numerical lineage and their MIT and Apache-2.0 notices,
+including the IQ2 codebook and the original-precision BF16 pair table. The
+large and small kernel bodies use their recorded configuration. The C17
+controller, validated spans and ownership integration are first-party MIT.
+See [Spark qualification](../docs/DGX-SPARK.md) for the numerical and
+same-protocol performance gates.
+
+The separate fixed2048 Q2 down leaf from the same pin retains the
+original Q2_K packed encoding, N128 code-window transport, paired
+16/32/48-row and scalar 64-row BF16 reconstruction. The numerical source
+retains its TensorFold, MiaAI and DS4 notices. The optional selector, typed
+loan checks and sticky-status fixture are first-party MIT.
+
+The opt-in fixed2048 Q8_0 geometry in `kernels/cuda/q8_0_mm.cu` follows
+LIE's `8a1e6896d` warp reuse intake, as retained in `7382bac21`. It reuses
+the existing TensorFold-derived staging and MMA body under the same
+Apache-2.0 notices. Original GGUF Q8 codes, F16 scales and the BF16
+arithmetic path are unchanged.

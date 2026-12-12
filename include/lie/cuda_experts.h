@@ -6,11 +6,13 @@
 extern "C" {
 #endif
 #define LIE_CUDA_EXPERT_ABI 1u
+enum { LIE_CUDA_EXPERT_Q4_ROUTE_TILE = 16u, LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE = 4u };
 typedef struct {
     uint32_t abi_version,struct_bytes,rows,slots,experts,prefill;
     void *stream;
     lie_cuda_span picks,members,items,counts,rank,hist;
-    /* Zero keeps the original grouped prefill tile (64). NVFP4 uses 16. */
+    /* Zero keeps the original grouped prefill tile (64). NVFP4 uses 16.
+     * The compact four-route tile is for original Q4 prefill consumers. */
     uint32_t route_tile;
 } lie_cuda_expert_plan;
 typedef struct {

@@ -11,6 +11,7 @@
 #include "lie/cuda_qwen4exp_linear.h"
 #include "lie/cuda_q8_0_mm.h"
 #include "lie/generation_grammar.h"
+#include "cuda_qsa_prefill_variants.h"
 #include <cuda_runtime_api.h>
 #include <errno.h>
 #include <math.h>
@@ -128,7 +129,7 @@ lie_status lie_backend_open_batch(const char *path,const lie_model_options *o,ui
     if(!m->state_domain){free(m);return fail(e,LIE_RESOURCE_LIMIT,"CUDA state domain exhausted");}
     m->owner=pthread_self();m->width=width;*out=m;
     lie_status s=lie_gguf_open(path,&m->file,e);
-    if(s==LIE_OK)s=lie_qwen4exp_gguf_q2_open(m->file,&m->model,e);
+    if(s==LIE_OK)s=lie_qwen4exp_gguf_open(m->file,&m->model,e);
     if(s!=LIE_OK){m->failed=1;return s;}
     const lie_qwen4exp_config *cfg=lie_qwen4exp_gguf_config(m->model);
     const uint64_t cells=cfg->vocabulary;
@@ -145,7 +146,7 @@ lie_status lie_backend_open_batch(const char *path,const lie_model_options *o,ui
     m->grammar_host.limit=128u*MIB;
     s=lie_cuda_qwen4exp_admit(m->model,&a,getenv("TENSORFOLD_MEMORY_RESERVE_GIB"),&m->plan,e);
     if(s==LIE_OK)s=lie_qwen_gguf_tokenizer_create(m->file,256u*MIB,&m->tokenizer,e);
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_create(m->model,&m->plan.resources,&m->resources,e);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_create_admitted(m->model,&m->plan,&m->resources,e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_borrow(m->resources,&m->view,e);
     if(s!=LIE_OK)m->failed=1;
     return s;
@@ -527,7 +528,16 @@ lie_status lie_sequences_decode(lie_sequence *const *rows,size_t n,lie_decode_ou
                 s=fail(e,LIE_BACKEND_FAILED,"CUDA cohort sampling wait failed");break;
             }
         }
-        if(s!=LIE_OK)return checked(m,s);
+        if(s!=LIE_OK) {
+            /* The runtime can report the original descriptor error after
+             * retiring the window and entering its terminal failed phase. */
+            lie_cuda_qwen4exp_runtime_status state;
+            if(s!=LIE_BACKEND_FAILED&&
+               lie_cuda_qwen4exp_runtime_snapshot(m->shared_runtime,&state,NULL)==LIE_OK&&
+               state.phase==LIE_QWEN4EXP_RUNTIME_FAILED)
+                s=LIE_BACKEND_FAILED;
+            return checked(m,s);
+        }
         if(count!=pending_count)return checked(m,fail(e,LIE_BACKEND_FAILED,"CUDA cohort returned an unexpected row count"));
         for(uint32_t i=0;i<count;++i){
             if(slots[i]!=rows[pending[i]]->slot)
@@ -662,7 +672,32 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
     char uuid[sizeof(prop.uuid.bytes)*2u+1u];
     for(size_t i=0;i<sizeof(prop.uuid.bytes);++i)
         snprintf(uuid+2u*i,3u,"%02x",(unsigned char)prop.uuid.bytes[i]);
-    char policy[512];
+    char policy[576];
+    const char *qsa_refine_policy="";
+#if LIE_SPARK_QSA_REFINE_PREFILL
+    if(m->plan.resolved.sessions==1u&&m->plan.resolved.context>=131328u&&
+       m->plan.resolved.context<=262144u&&m->plan.resolved.chunk>=256u&&
+       m->plan.resolved.kv_bits==8u&&prop.major==12&&prop.minor==1&&prop.multiProcessorCount==48) {
+        const lie_qwen4exp_config *cfg=lie_qwen4exp_gguf_config(m->model);
+        if(cfg->down_physical_width!=cfg->expert_width)
+            qsa_refine_policy="/qsa-refine-deep=1";
+    }
+#endif
+    uint32_t qsa_native=0u;
+#if LIE_SPARK_QSA_NATIVE_SCORE || LIE_SPARK_QSA_NATIVE_SELECT
+    const lie_qwen4exp_config *qsa_cfg=lie_qwen4exp_gguf_config(m->model);
+    if(qsa_cfg->down_physical_width!=qsa_cfg->expert_width)
+        qsa_native=lie_cuda_qsa_native_prefill_variants(prop.major,prop.minor,
+            prop.multiProcessorCount,m->plan.resolved.sessions,m->plan.resolved.kv_bits,
+            m->plan.runtime.qsa_tile_rows,m->plan.resolved.context);
+#endif
+    const char *shared_down_policy="";
+#if LIE_SPARK_Q8_SHARED_DOWN_PREFILL
+    const lie_qwen4exp_config *cfg=lie_qwen4exp_gguf_config(m->model);
+    if(cfg->down_physical_width!=cfg->expert_width&&m->plan.resolved.packed_dense_decode&&
+       m->plan.resolved.chunk>=2048u&&!(m->plan.runtime.shared_expert_fusion&1u))
+        shared_down_policy="/shared-down=1";
+#endif
     /* The prefill arithmetic is part of a persistent prefix's identity.
      * Keep checkpoints from different shared/packed/FP8 policies separate. */
     int n=snprintf(policy,sizeof(policy),
@@ -670,7 +705,7 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
         "gpu=%s/cc=%d.%d/runtime=%d/driver=%d/"
         "gdn=%u/qsa=%u/packed-expert=%u/dense=%u/"
         "shared=%u/packed-gu=%u/packed-down=%u/fp8-budget=%llu/"
-        "ds4-blas=%u/gdn-pp=%u/gdn-tg=%u/hc-write=%u/shared-vector=%u/q8-paired-stage=%u/hc-q8=%u",
+        "ds4-blas=%u/gdn-pp=%u/gdn-tg=%u/hc-write=%u/shared-vector=%u/q8-paired-stage=%u/hc-q8=%u%s%s%s%s%s",
         m->plan.resolved.context,m->plan.resolved.chunk,uuid,
         prop.major,prop.minor,runtime,driver,
         m->plan.runtime.gdn_projection_fusion,
@@ -684,7 +719,10 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
         lie_cuda_qwen4exp_ds4_dense_prefill_enabled(),
         lie_cuda_gdn_ds4_prefill_enabled(),lie_cuda_gdn_ds4_decode_enabled(),
         lie_cuda_qwen4exp_hc_writeback_variant(),lie_cuda_qwen4exp_shared_q8_vector_enabled(),
-        lie_cuda_q8_0_paired_stage_enabled(),lie_cuda_qwen4exp_hc_q8_variant());
+        lie_cuda_q8_0_paired_stage_enabled(),lie_cuda_qwen4exp_hc_q8_variant(),
+        m->plan.runtime.shared_pair_enabled?"/shared-pair=1":"",shared_down_policy,qsa_refine_policy,
+        qsa_native&LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE?"/qsa-fullwarp=1":"",
+        qsa_native&LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT?"/qsa-register-select=1":"");
     if(n<0||(size_t)n>=sizeof(policy))return LIE_RESOURCE_LIMIT;
     int fd=lie_gguf_file_fd(m->file);
     if(fd<0)return LIE_INVALID;
@@ -771,7 +809,15 @@ lie_status lie_sequence_state_read(lie_sequence *q,
     memcpy((char*)payload+scope->offset,q->cache_scope,scope->bytes);
     lie_cuda_qwen_state *state=NULL;
     s=lie_cuda_qwen4exp_runtime_checkpoint_state(q->runtime,&state,e);
-    if(s==LIE_OK)s=lie_cuda_qwen_checkpoint_read(state,l,payload,bytes,e);
+    if(s==LIE_OK) {
+        /* Description has already confined the format to one active slot.
+         * The validated first gate discriminator selects the original Q2 trunk. */
+        const lie_qwen4exp_layer *layer=lie_qwen4exp_gguf_layer(q->model->model,0u);
+        if(layer->gate_experts.info->type==LIE_GGUF_IQ2_XXS)
+            s=lie_cuda_qwen_checkpoint_read_q2_c1(state,l,payload,bytes,e);
+        else
+            s=lie_cuda_qwen_checkpoint_read(state,l,payload,bytes,e);
+    }
     if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_checkpoint_logits_read(q->runtime,
         (float*)((char*)payload+logits->offset),logits->shape[0],e);
     return checked(q->model,s);

@@ -3914,6 +3914,52 @@ bootstrap, including M1 prefill; capture copies retain the selected descriptor.
 Workspace plan/bind include joint split capacity regardless of initial phase.
 Host evidence does not establish CUDA numerical, model-quality or speed parity.
 
+Qwen4Exp attention ABI5 keeps the existing QSA refinement word and its
+legacy 0/1 meaning. The same word also exposes independent full-warp
+scoring and register selection bits (2 and 4). The C17 runtime admits
+those bits for original Antirez Q2 C1 KV8 on GB10. The scorer uses full
+aligned 256-row tiles at 32,768–131,072 positions and changes width from
+16 to 32 at 98,304. Register selection uses the same tile shape with
+ratio 4 and budget 2,048 at 65,792–131,072 positions. Both preserve the
+generic score arena, status loans and stream barriers. Decode, cohort
+and deep refinement keep their own dispatch. Eligible variants are
+included in persistent checkpoint identity. Qualification builds enable
+the two restored leaves independently.
+
+### Antirez Qwen Spark exact FP32 workspace admission (runtime ABI12)
+
+`lie_cuda_qwen4exp_runtime_options.native_f32_workspace_debit` records the
+workspace capacity temporarily charged to an optional, bit-exact FP32 cache.
+It includes the staging charge on a shared UMA budget. Zero is the original
+weight path. The weight owner validates the debit against the shared admission
+and lends the cache to a single runtime, which can still own multiple request
+slots. Before a mandatory workspace can consume that debit, the runtime checks
+the actual layout, closes its decode captures and retires the cache. Raw F32
+views remain resident. Later windows and replacement runtimes use the original
+views after reclaim. No reclaimed budget is published until the retirement
+succeeds. A resource shortage before optional storage has been acquired also
+preserves the original values and makes the debit available to the runtime.
+Rebuild callers using the previous runtime structure.
+
+### Antirez Q2 Spark joined shared Q8 gate/up (MoE ABI12, runtime ABI13)
+
+`shared_pair_layer` identifies an admitted Q2 layer by its one-based index.
+At M2048 the joined FP32 logits occupy `shared_gate_logits` and
+`shared_up_logits` must be empty. The two planes have the same total byte
+count as the separate path. The candidate uses the existing 32 MiB GDN
+workspace on the same ordered CUDA stream and reuses the down output as
+transient operand storage before the down projection writes it.
+
+`shared_pair_enabled` selects the arithmetic before prefix identity is
+published. `shared_pair_workspace_debit` records the optional resident
+operands charged to workspace admission. A retirement refunds this debit
+after it succeeds. Transient preparation reconstructs the same BF16 values
+and feeds the same FP32 accumulator, so resident and transient execution
+share a cache identity. Separate prefill has a distinct identity. The
+candidate build admits original Q2 C1 with chunk2048 and an admitted GDN
+arena. Decode and partial prefill retain their separate paths. Rebuild
+callers against both current structures.
+
 ### Antirez Q2 request States (runtime ABI7)
 
 `lie_cuda_qwen4exp_runtime_options` adds `state_slots` (zero selects the

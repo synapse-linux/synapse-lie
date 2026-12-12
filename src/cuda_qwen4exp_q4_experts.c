@@ -1,0 +1,62 @@
+/* SPDX-License-Identifier: MIT */
+#include "cuda_qwen4exp_q4_experts_internal.h"
+#include "lie/kernel_plan.h"
+#include <cuda_runtime_api.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+static lie_status clear_status(const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
+    lie_cuda_qwen4exp_q4_experts_sizes z;
+    lie_status s = lie_cuda_qwen4exp_q4_experts_validate(a, &z, e);
+    if (s != LIE_OK) return s;
+    cudaError_t c = cudaMemsetAsync(a->status.data, 0, z.status_bytes, (cudaStream_t)a->stream);
+    if (c != cudaSuccess) {
+        if (e) snprintf(e->message, sizeof(e->message),
+            "CUDA Q4 expert status clear failed (%s). Drain the queue.", cudaGetErrorString(c));
+        return LIE_BACKEND_FAILED;
+    }
+    return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_q4_experts_enqueue(const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
+    lie_status s = clear_status(a, e);
+    if (s != LIE_OK) return s;
+    s = lie_cuda_qwen4exp_q4_gate_up_kernel(a, e);
+    if (s != LIE_OK) return s;
+    return lie_cuda_qwen4exp_q4_down_kernel(a, e);
+}
+
+lie_status lie_cuda_qwen4exp_q4_experts_enqueue_decode_c1(
+    const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
+    if (!a || a->rows != 1 || a->output_f32 != 1) return LIE_INVALID;
+    const lie_status s = clear_status(a, e);
+    return s == LIE_OK ? lie_cuda_qwen4exp_q4_decode_c1_kernels(a, e) : s;
+}
+
+lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_q4_experts_args *a,
+    const lie_cuda_expert_plan *plan, uint32_t max_items, lie_error *e) {
+    lie_status s = clear_status(a, e);
+    if (s != LIE_OK) return s;
+    /* Reuse the activation only on the qualified grouped BF16 full chunk. */
+    const bool paired_gate_up = a->rows == 2048 && !a->output_f32 && plan->prefill &&
+        plan->route_tile == LIE_CUDA_EXPERT_Q4_ROUTE_TILE &&
+        lie_kernel_variant_enabled(true, getenv("LIE_DIAG_SPARK_Q4_GROUPED_GATE_UP_TWO_OUTPUTS"));
+    lie_cuda_q4_gate_up_variant gate_up = LIE_CUDA_Q4_GATE_UP_SINGLE;
+    if (paired_gate_up) {
+        const uintptr_t bases = (uintptr_t)a->gate.encoded.data | (uintptr_t)a->up.encoded.data;
+        const bool aligned_words = (bases & 15u) == 0 &&
+            lie_kernel_variant_enabled(true, getenv("LIE_DIAG_SPARK_Q4_GATE_UP_WORDS"));
+        gate_up = aligned_words ? LIE_CUDA_Q4_GATE_UP_PAIRED_WORDS : LIE_CUDA_Q4_GATE_UP_PAIRED;
+    }
+    s = lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(a, plan, max_items, gate_up, e);
+    if (s != LIE_OK) return s;
+    lie_cuda_q4_down_variant down = LIE_CUDA_Q4_DOWN_SINGLE;
+    if (a->rows == 2048 && !a->output_f32 && plan->prefill) {
+        const bool standard_routes = plan->route_tile == LIE_CUDA_EXPERT_Q4_ROUTE_TILE;
+        if (standard_routes && lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_DOWN_MMA")))
+            down = LIE_CUDA_Q4_DOWN_MMA;
+        else if (lie_kernel_variant_enabled(standard_routes, getenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS")))
+            down = LIE_CUDA_Q4_DOWN_PAIRED;
+    }
+    return lie_cuda_qwen4exp_q4_down_grouped_kernel(a, plan, max_items, down, e);
+}

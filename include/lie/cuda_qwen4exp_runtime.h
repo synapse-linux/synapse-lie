@@ -14,7 +14,7 @@
 extern "C" {
 #endif
 
-#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 11u
+#define LIE_CUDA_QWEN4EXP_RUNTIME_ABI 13u
 typedef struct lie_cuda_qwen4exp_runtime lie_cuda_qwen4exp_runtime;
 typedef struct {
     uint32_t abi_version,struct_bytes;
@@ -49,6 +49,14 @@ typedef struct {
     /* SP06 decode selector: bit0 IQ2 gate/up, bit1 Q2 down. Sidecars are
      * admitted when either phase selects them; zero retains original decode. */
     uint32_t packed_expert_decode;
+    /* Amount already deducted from workspace for optional exact FP32 storage.
+     * Includes its host charge on UMA. The single runtime that borrows this
+     * cache can retire it before a larger mandatory allocation. */
+    uint64_t native_f32_workspace_debit;
+    /* Fixed2048 shared arithmetic remains selected after optional operand
+     * eviction. In that case the same operands are rebuilt in dead scratch. */
+    uint64_t shared_pair_workspace_debit;
+    uint32_t shared_pair_enabled;
 } lie_cuda_qwen4exp_runtime_options;
 typedef enum {
     LIE_QWEN4EXP_RUNTIME_IDLE,

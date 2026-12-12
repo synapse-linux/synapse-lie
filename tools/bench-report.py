@@ -276,7 +276,10 @@ def read_core_result(path,rows):
     if identity.get('suite')!='core' or identity.get('execution')!='shared-reactive-core':
         raise ValueError('invalid core benchmark identity')
     state_format=identity.get('state_format','synthetic-aligned-components' if identity.get('synthetic') else 'lie-aligned-components')
-    if state_format not in ('none','lie-aligned-components','ds4-kvc-payload','synthetic-aligned-components','synthetic-kvc-payload'):
+    cuda_state = (state_format == 'qwen4exp-cuda-aligned-v2'
+                  and identity.get('provider') == 'qwen4exp-cuda'
+                  and not identity.get('synthetic'))
+    if not cuda_state and state_format not in ('none','lie-aligned-components','ds4-kvc-payload','synthetic-aligned-components','synthetic-kvc-payload'):
         raise ValueError('invalid core state format')
     if state_format.startswith('synthetic-') and not identity.get('synthetic'):
         raise ValueError('synthetic state format in a model benchmark')
@@ -362,6 +365,7 @@ def read_core_result(path,rows):
     packed=b''.join(i.to_bytes(4,'little',signed=True) for i in p['physical_ids'])
     if hashlib.sha256(packed).hexdigest()!=p['physical_ids_sha256']:
         raise ValueError('core physical input hash')
+    service_rates=[]
     for sample in samples:
         rep=sample['rep'];group=[r for r in jobs if r['rep']==rep]
         if [r['user'] for r in group]!=list(range(users)) or sample['users']!=users or sample['warmup']!=int(rep<identity['warmups']):
@@ -431,6 +435,20 @@ def read_core_result(path,rows):
             if type(sample[key]) is not int or sample[key]<0:raise ValueError('core dispatch count')
         if not 2*sample['decode_batches']<=sample['decode_batch_rows']<=users*sample['decode_batches']:
             raise ValueError('core batch width accounting')
+        service=sample.get('decode_service')
+        if service is not None:
+            if not isinstance(service, dict) or service.get('scope')!='completed_executor_calls':
+                raise ValueError('core aggregate decode service scope')
+            duration=service.get('duration_ns')
+            calls=service.get('calls')
+            rate=service.get('tokens_per_second')
+            if (type(duration) is not int or not 0<duration<=elapsed or
+                type(calls) is not int or not calls or calls!=sample['decode_batches']+sample['decode_single_calls'] or
+                type(service.get('tokens')) is not int or service['tokens']!=tokens or
+                type(rate) not in (int,float) or not math.isclose(rate,tokens*1e9/duration,rel_tol=1e-12)):
+                raise ValueError('core aggregate decode service accounting')
+            if not sample['warmup']:
+                service_rates.append(rate)
     measured=[r for r in jobs if not r['warmup']]
     point={k:identity[k] for k in ['users','context_capacity','prefill_chunk','input_kind','output_limit','repetitions']}
     point.update(cohort_kind=cohort_kind,loop_policy=loop_policy,reasoning_policy=reasoning_policy,cache_policy=cache_policy,prefix_cache_bytes=cache_budget,cache_budget_mode=cache_mode,
@@ -455,7 +473,8 @@ def read_core_result(path,rows):
         first_token_ns=distribution([r['first_token_ns'] for r in measured if r['first_token_ns'] is not None]),
         total_ns=distribution([r['total_ns'] for r in measured]),
         job_prefill_tps=distribution([r['prefill_tokens']*1e9/r['prefill_ns'] for r in measured if r['prefill_ns']]),
-        output_per_total_wall_tps=distribution([r['output_per_total_wall_tps'] for r in samples if not r['warmup']]))
+        output_per_total_wall_tps=distribution([r['output_per_total_wall_tps'] for r in samples if not r['warmup']]),
+        decode_service_tps=distribution(service_rates))
     if cohort_kind=='chat-choices':point['choice_output_ids']=[r['output_ids'] for r in jobs[:users]]
     return {'identity':identity,'source':str(Path(path).resolve()),'source_sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest(),
         'configurations':[point],'jobs':jobs,'samples':samples,'loading':[r for r in rows if r['event']=='core_ready']}
@@ -485,11 +504,11 @@ def export_core(result,out,label,reference,reference_label,compare_cache_build=F
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     series=[(label,result)]+([(reference_label,reference)] if reference else [])
     with (out/'summary.csv').open('w',newline='') as f:
-        writer=csv.writer(f);writer.writerow(['label','users','prompt_tokens','repetitions','job_prefill_median_tps','output_per_total_wall_median_tps','first_token_median_ms','total_median_ms','cache_policy','live_session_cache','cached_tokens_median','live_cached_tokens_median','cache_capture_median_ms','cache_restore_median_ms','ssd_cached_tokens_median','ssd_read_median_ms','cache_retention_policy','checkpoint_compression','cache_retained_bytes_median','cache_expanded_bytes_median','checkpoint_codec','state_format'])
+        writer=csv.writer(f);writer.writerow(['label','users','prompt_tokens','repetitions','job_prefill_median_tps','output_per_total_wall_median_tps','first_token_median_ms','total_median_ms','cache_policy','live_session_cache','cached_tokens_median','live_cached_tokens_median','cache_capture_median_ms','cache_restore_median_ms','ssd_cached_tokens_median','ssd_read_median_ms','cache_retention_policy','checkpoint_compression','cache_retained_bytes_median','cache_expanded_bytes_median','checkpoint_codec','state_format','decode_service_median_tps'])
         for name,data in series:
             r=data['configurations'][0]
             value=lambda key,scale=1:r[key]['median']*scale if r[key] is not None else None
-            writer.writerow([name,r['users'],r['prompt_tokens'],r['repetitions'],value('job_prefill_tps'),value('output_per_total_wall_tps'),value('first_token_ns',1e-6),value('total_ns',1e-6),r['cache_policy'],r['live_session_cache'],value('cached_tokens'),value('live_cached_tokens'),value('cache_capture_ns',1e-6),value('cache_restore_ns',1e-6),value('ssd_cached_tokens'),value('ssd_read_ns',1e-6),r['cache_retention_policy'],r['checkpoint_compression'],value('cache_retained_bytes'),value('cache_expanded_bytes'),r['checkpoint_codec'],r['state_format']])
+            writer.writerow([name,r['users'],r['prompt_tokens'],r['repetitions'],value('job_prefill_tps'),value('output_per_total_wall_tps'),value('first_token_ns',1e-6),value('total_ns',1e-6),r['cache_policy'],r['live_session_cache'],value('cached_tokens'),value('live_cached_tokens'),value('cache_capture_ns',1e-6),value('cache_restore_ns',1e-6),value('ssd_cached_tokens'),value('ssd_read_ns',1e-6),r['cache_retention_policy'],r['checkpoint_compression'],value('cache_retained_bytes'),value('cache_expanded_bytes'),r['checkpoint_codec'],r['state_format'],value('decode_service_tps')])
     os.environ.setdefault('MPLCONFIGDIR',str(out/'matplotlib-cache'))
     import matplotlib
     matplotlib.use('Agg')

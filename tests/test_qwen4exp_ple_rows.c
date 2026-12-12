@@ -35,7 +35,7 @@ lie_status lie_qwen4exp_ngram_options(const lie_qwen4exp_gguf *m,
 }
 
 int main(void) {
-    const int32_t history[]={2,1},tokens[]={3,4,5};
+    const int32_t history[]={1,2},tokens[]={3,4,5};
     state.status=(lie_cuda_qwen_state_status){.rows=3,.generation=41,
         .phase=LIE_QWEN_STATE_ACTIVE};
     state.view=(lie_cuda_qwen_state_view){.tokens=tokens,.history=history,
@@ -56,14 +56,22 @@ int main(void) {
         (lie_cuda_qwen_state_ticket){&state,41},next,3,forecast,12,&count,&error)==LIE_OK);
     assert(count==12&&!memcmp(forecast,reference,sizeof(reference)));
     assert(!memcmp(state.view.history,history,sizeof(history)));
-    /* One current token preserves older raw history; an EOS resets hashes,
-     * while the stored raw tail itself remains unchanged. */
+    /* A one-token forecast uses the newest committed token as its second lag. */
+    const int32_t one_non_eos[]={8},one_non_eos_tail[]={8,2};
+    state.status.rows=1;state.view.rows=1;state.view.tokens=one_non_eos;
+    assert(lie_qwen_ngram_plan(&profile,one_non_eos_tail,2,next,3,reference,12,tail,2));
+    assert(lie_cuda_qwen4exp_ple_rows_forecast(&model,&state,
+        (lie_cuda_qwen_state_ticket){&state,41},next,3,forecast,12,&count,&error)==LIE_OK);
+    assert(count==12&&!memcmp(forecast,reference,sizeof(reference)));
+
+    /* EOS resets hashes while leaving the stored raw history unchanged. */
     const int32_t one[]={999},one_tail[]={999,2};
-    state.status.rows=1;state.view.rows=1;state.view.tokens=one;
+    state.view.tokens=one;
     assert(lie_qwen_ngram_plan(&profile,one_tail,2,next,3,reference,12,tail,2));
     assert(lie_cuda_qwen4exp_ple_rows_forecast(&model,&state,
         (lie_cuda_qwen_state_ticket){&state,41},next,3,forecast,12,&count,&error)==LIE_OK);
     assert(!memcmp(forecast,reference,sizeof(reference)));
+    assert(!memcmp(state.view.history,history,sizeof(history)));
     memset(forecast,0xA5,sizeof(forecast));count=0xFEEDu;
     const int32_t bad[]={1000};
     assert(lie_cuda_qwen4exp_ple_rows_forecast(&model,&state,
