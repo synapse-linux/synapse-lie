@@ -1211,6 +1211,54 @@ identical to the provider manifest of the already built candidate.
 See `worktrees/g01-halo-serving/evidence/g01-halo-q4-profile-automatic-build-20261212-r1/`
 and `worktrees/g01-halo-serving/evidence/g01-halo-q4-profile-automatic-host-20261212-r1/`.
 
+#### Same-binary Halo Q4 automatic selection
+
+At release allocation, four AR and four MTP arms on `912c8b9ec`
+have identical output IDs and speculation/decode-call counts for both
+explicit and automatic selection. All eight streams match the archived
+output at each of the four physical frontiers, 4,096 timed IDs in all.
+Each of the eight automatically selected full chunks across the two
+TG1 traces reaches 48 mixed-width Q4_K gate/up, 96 wide MXFP4 down and
+36 fused GDN launches. Each 2,047-token cold tail reaches none of these
+three leaves. The trace proves these selections and the tail guard.
+
+A separate replay compares the complete ordered GPU dispatch signatures
+between the older explicit `8087834f4` traces and the automatic `912c8b9ec`
+traces above. All 11,956 launch signatures match by symbol, grid and
+workgroup dimensions across the eight full chunks. Summed device duration
+per chunk differs by −1.24% to +0.76%. This is a cross-build profiled check
+of launches between embedding boundaries. It does not measure host-side
+waits in the unprofiled same-binary comparison. Run
+`python3 compare-full-dispatch.py` in the R1 automatic scope.
+
+| Allocation: 262,273, YaRN2 | Explicit PP, tok/s | Automatic PP, tok/s | Paired PP deltas |
+| --- | ---: | ---: | --- |
+| AR, 2K | 1,356.81 | 1,114.48 | −28.09%, −3.27% |
+| AR, 8K | 1,141.54 | 1,006.64 | +27.55%, −39.14% |
+| MTP, 2K | 1,497.22 | 1,214.70 | −27.65%, −8.01% |
+| MTP, 8K | 1,119.97 | 1,151.94 | +46.69%, −26.20% |
+
+The table gives medians of two samples. At 2K both paired differences
+favor explicit selection. Later differences can reverse across orders.
+The available timing arms lack direct file-read and dependency data.
+Keep the performance deficit open. Repeat with matched first and
+resident requests in the same process, then directly price PLE wait
+versus the reached GPU leaves if the difference persists.
+
+The frozen window stopped on its first native-capacity arm. Its input
+file contained 8,192 IDs, longer than the 4,096 allocation can admit
+with TG128. The CLI exits 2 before inference. All 93 hashes and two
+independent empty retirement scans verify. The local subset replay
+checks only the completed release-allocation arms and the guard traces.
+Plan `497ff5531da65f1ca199d4aaf50563f497b03667ffa90061cd13b38d463e0f57`.
+Release `1fc0e71ed75faabdea46da911bcf52cea2198561127bfdb28b41998187d32a21`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-profile-automatic-model-20261212-r1/`.
+Replay `python3 review-completed-release.py` from that scope. The native
+retry uses the separately verified 2,048 IDs from the historical native
+arms, which are exactly the release file's prefix. Its masked CLI test
+reproduces exit 2 with the long file and reaches the deliberate missing
+model error with the corrected input.
+
 #### Four-head dense F32 attention at fixed 2K
 
 The paired workgroup change shares half K/V loads across four query heads
@@ -1802,6 +1850,18 @@ They bound a targeted lookahead experiment with explicit launch lead time,
 memory pressure and production PP controls. A broad cache warmup is a
 different intervention. Run `python3 page-footprint.py` in the same scope.
 [Catalog PLE warmup](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/offload-memory/background-page-cache-prewarm-mmapped-tables.md).
+
+A follow-up checked the catalog's Engram row deduplication idea against
+the sealed Halo trace. Within each of the 64 measured chunks, every one
+of the 2,041,208 completed 320-byte reads has a unique physical offset.
+Another within-chunk row deduplication pass would remove zero of these
+observed reads. This covers the reached Q4 path and fixed corpus only.
+A given file page can still contain several distinct rows. The remaining
+question is whether bounded lookahead on the existing reader can make the
+required pages resident before the consumer needs them. Keep the staging
+budget, actual read and transfer time, blocked wait and PP visible.
+Replay `python3 catalog-ple-row-replay.py` in the same scope.
+[Engram case study](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/model-specific/engram-prefill-chunk-dedup-and-prefetch.md).
 
 ### Halo decode on the pinned Halogen prompt suite
 
