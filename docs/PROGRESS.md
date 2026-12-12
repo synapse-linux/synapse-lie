@@ -1,3 +1,13 @@
+## December 12 — Repeat Q4 cold storage with initial page parity
+
+All six short original Q4 AR-target MTP requests use new private inodes
+with exactly 34,002 absent PLE pages before launch. The timing pairs
+improve 0.33% and 55.31% in PP. The observed pair reverses blocked PLE
+time from 1.106 to 6.481 s on plain storage. The candidate misses its
+paired PP gate. All 768 IDs, speculation counters, 75 artifact hashes
+and independent closure pass. Scope
+`evidence/g01-halo-q4-short-mtp-ple-extent-20261212-r2/`.
+
 ## December 12 — Compare encoded and plain extents on a short cold Q4 prompt
 
 Native original Q4 C1 MTP at PP2048/TG128 gains 73.90% and 77.37% in two
