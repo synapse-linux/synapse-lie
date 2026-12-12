@@ -1,3 +1,15 @@
+## December 12 — Halo C1 native MTP prefill at 2K
+
+The [seven-window replay](../tools/qualification/qwen-mtp-confidence/README.md#c1-native-mtp-prefill-at-2k)
+recovers the Q4 1,855.47 and 1,701.57 tok/s receipts with 16 changed
+output IDs. A wave vote increased synthetic latency 6.01%. DPP softmax
+cut it 2.37% with 37,748,736 matching finite words. On original weights,
+the private DPP build preserved 2,048 output IDs and speculation counts.
+Median paired prefill improved 0.383% on Q2 and 0.246% on Q4. The first
+Q4 candidate recorded 473.05 tok/s prefill and lost 3.759% decode,
+exceeding the 2% limit. Q2 passed this screen. The combined change stays
+private. C1 recovery and broader quality remain open.
+
 ## December 12 — Q4 C8 cold owner and attention
 
 The [exclusive comparison](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-cold-owner-and-attention)

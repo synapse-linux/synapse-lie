@@ -1,0 +1,71 @@
+# SPDX-License-Identifier: MIT
+"""Regression cases for the G01 native prefill evidence replay."""
+import csv
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from c1_attention import CANDIDATE, CONTROL, fixture, leaf, matched
+
+
+class AttentionReplay(unittest.TestCase):
+    def setUp(self):
+        self.gate = dict(median_pp_gain_pct=0.1, improving_pairs=3, max_tg_loss_pct=2)
+        self.ids = list(range(128))
+        self.job = dict(output_ids=self.ids, mtp_drafted_tokens=78, mtp_accepted_tokens=57,
+                        decode_calls=71, checkpoint_prefill_ns=1000, checkpoint_decode_ns=2000)
+        self.control = [self.job] * 4
+        self.candidate = [dict(self.job, checkpoint_prefill_ns=995) for _ in range(4)]
+
+    def test_gate_includes_worst_generation_pair(self):
+        self.assertTrue(matched(self.control, self.candidate, self.ids, self.gate)["timing_pass"])
+        self.candidate[0]["checkpoint_decode_ns"] = 2100
+        result = matched(self.control, self.candidate, self.ids, self.gate)
+        self.assertEqual(result["tg"]["median_pct"], 0)
+        self.assertFalse(result["timing_pass"])
+
+    def test_omitted_pair(self):
+        with self.assertRaisesRegex(ValueError, "incomplete pairs"):
+            matched(self.control[1:], self.candidate[1:], self.ids, self.gate)
+
+    def test_token_and_speculation_drift(self):
+        for key, value in (("output_ids", self.ids[::-1]), ("decode_calls", 72),
+                           ("mtp_accepted_tokens", 56), ("mtp_drafted_tokens", 77)):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "drift"):
+                changed = dict(self.candidate[0], **{key: value})
+                matched(self.control, [changed] + self.candidate[1:], self.ids, self.gate)
+
+    def test_hip_event_order_and_negative_control(self):
+        rows = [dict(pattern=i, rows=2048, words=12582912, differences=0) for i in range(3)]
+        rows.insert(1, dict(negative_control="one_bit_corruption", detected=True))
+        rows.append(dict(abba_ms=[10, 9, 9, 10] * 4))
+        self.assertEqual(fixture(rows)["improving_pairs"], 8)
+        rows[1]["detected"] = False
+        with self.assertRaisesRegex(ValueError, "negative control"):
+            fixture(rows)
+        rows[1]["detected"] = True
+        rows[3]["differences"] = 1
+        with self.assertRaisesRegex(ValueError, "numerical mismatch"):
+            fixture(rows)
+
+    def test_wrong_leaf_and_grid(self):
+        def sample(path, kernel, width):
+            with path.open("w", newline="") as stream:
+                writer = csv.writer(stream)
+                writer.writerow(["Kernel_Name", "Start_Timestamp", "End_Timestamp",
+                                 "Grid_Size_X", "Grid_Size_Y", "Grid_Size_Z",
+                                 "Workgroup_Size_X", "Workgroup_Size_Y", "Workgroup_Size_Z"])
+                writer.writerow(["::EmbedKernel()", 1, 2, 2048*256, 1, 1, 256, 1, 1])
+                for i in range(12):
+                    writer.writerow([f"::{kernel}()", 2+i, 3+i, width, 2048, 1, 256, 1, 1])
+                writer.writerow(["::EmbedKernel()", 14, 15, 256, 1, 1, 256, 1, 1])
+
+        with TemporaryDirectory() as temp:
+            path = Path(temp) / "trace.csv"
+            sample(path, CONTROL, 1536)
+            self.assertEqual(leaf(path, CONTROL, CANDIDATE)[0], 12)
+            with self.assertRaisesRegex(ValueError, "other arm"):
+                leaf(path, CANDIDATE, CONTROL)
+            sample(path, CONTROL, 768)
+            with self.assertRaisesRegex(ValueError, "shape"):
+                leaf(path, CONTROL, CANDIDATE)

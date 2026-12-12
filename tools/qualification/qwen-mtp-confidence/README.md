@@ -557,3 +557,45 @@ ledger against FAIR. Keep the owner interval separate from the prefill
 timer and client-visible ITL. This trace exercises the core directly.
 Refer to the staggered HTTP and longer multi-chunk evidence for queue
 saturation, cancellation, backpressure and work between chunks.
+
+### C1 native MTP prefill at 2K
+
+From the unified qualification worktree, replay the seven closed archives
+with their original sibling worktrees present. This is a local read of
+retained logs and binary digests. It needs no model access.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence/c1_attention.py
+doc=docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+scope=evidence/g01-unified-c1-softmax-model2k-20261212-r1
+python3 -B "$tool" "$scope" --check-table "$doc" |
+    cmp - docs/development/validation/g01-halo-c1-softmax-2026-12-12.json
+python3 -B -m unittest discover -s tools/qualification/qwen-mtp-confidence
+```
+
+The report verifies each plan, its commands, released inventory, model
+metadata and exact input IDs. Historical rates include both the pooled
+rate and the median of individual rates. Keep changed token IDs visible
+across builds. The oracle for the isolated prefill change is the integrated
+build, with the same model and 128 IDs per request. Each matched pair must
+also agree on draft, accept and decode call counts.
+
+The HIP fixtures in the two local `g01-unified-c1-*-build-20261212-r1`
+directories cover three input distributions and a one-bit negative
+control before four ABBA cycles. The first variant branches on a wave
+vote for nonzero probabilities. The second keeps the value path unchanged.
+It replaces the XOR shuffles in the lane maximum and denominator with
+`xor_lane` (offsets 16, 8, 4, 2, 1) and `warp_reduce_sum<32>`
+from `q8_native_math.hpp`. The inter-wave reduction order and F32 query
+stay fixed. Use the fixture hashes and ISA receipts for those exact
+variants. The private model overlay in `$scope/source` only switches the
+score-prefetch kernel via `LIE_DIAG_F32_SOFTMAX_DPP`. Its build receipt
+and all four overlay files must agree with the sealed plan. This switch
+is confined to the experiment.
+
+For the throughput screen, each Q2 group follows ABBA, each Q4 group
+BAAB, with two groups per model. Keep the four pairs in acquisition
+order, including the first process for each model. Check the worst
+TG pair separately. Four TG1 traces verify the 12 attention launches
+per prompt and the ordered geometry of all other prefill kernels.
+Never combine profiled durations with unprofiled token rates.
