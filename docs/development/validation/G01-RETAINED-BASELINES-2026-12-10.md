@@ -10689,11 +10689,10 @@ assignments. The distribution counts descriptors, not elapsed time.
 | Descriptors | 128,198 | 54,827 | 20,353 | 11,709 | 6,862 | 4,881 | 3,591 | 10,970 |
 
 Pairs account for 54,827 of 113,193 shared descriptors (48.44%).
-First isolate the two-position gate/up case on identical captured routes
+The profile led to the [gate/up comparison](#halo-q4-c8-compact-expert-dispatch) on identical captured routes
 with synthetic weights, preserving arithmetic order and checking output
-coverage and exact values. Time the entire launch sequence, including
-any extra dispatch. A gain still requires an unprofiled comparison with
-original weights. No dispatch or policy is promoted here.
+coverage and exact values. That test includes the entire projection sequence
+and extra dispatch cost. The profile alone qualifies no speedup.
 
 Replay in the unified qualification worktree at `6cabf7ff4` or later,
 with the three sibling evidence scopes including the zero-draft control.
@@ -10790,6 +10789,79 @@ with the local evidence and this report present.
 ```sh
 python3 -B tools/qualification/qwen-mtp-confidence/test_analyze.py
 python3 -B tools/qualification/qwen-mtp-confidence/q4_gate.py evidence/g01-unified-q4-gate-one-model-20261212-r1 | cmp - docs/development/validation/g01-halo-c8-q4-gate-2026-12-12.json
+```
+
+#### Halo Q4 C8 integrated projection
+
+The [normal provider follow-up](g01-halo-c8-q4-integrated-2026-12-12.json)
+tests the small gain above at `b766f096211f1e9b36a00c7a0cb261d9eddb9d18`.
+This build contains both implementations. The opt-in
+`LIE_DIAG_QWEN_Q4_GATE_ONE=1` reaches the single pass on gfx1151 for
+full-width Q4 verification only. The original split remains the default.
+Neither setting changes the number of proposals. The guarded batch
+recipe requires the target scope, 16 positions and MXFP4 down.
+The C17 plan checks Q4_K gate/up, K=2,560, M=640, stride 80, 512 experts
+and ten routed slots. Both projections use the original grouped list.
+
+The provider, benchmark and server built locally with GPUs masked.
+The historical C8 frontend relink retains the benchmark's entire HIP
+image. Two C entry observers pass every argument through to the
+selected implementation. They report the first successful full-width
+host call for each route. Missing or contradictory markers fail the
+replay. A marker cannot establish device issue counts. The benchmark
+still includes observer cost. Compare A and B within this executable.
+
+**Host and compiler checks.** The nine host tests, including the actual
+launchers with stubbed GPU operations, passed three times each in normal
+and ASan/UBSan builds. The first sanitizer invocation exited 8 because
+LeakSanitizer rejected tracing. The same tests passed outside tracing
+with leak detection enabled. The composed recipe guard passed. In
+separate masked HIP listings the single pass occurs on gfx1151 only.
+The single, shared and singleton instruction streams match the synthetic
+screen (1,972, 2,003 and 440 instructions respectively, no VGPR spills).
+This comparison omits labels, directives and comments. The gfx1150
+listing contains the two split kernels. Hardware qualification on
+Point still requires its own free window.
+
+The narrow wave64 extraction audit verifies the pinned reference and
+both local substitutions. The full audit exits 1 on the older
+`moe_vector.hpp` vector section, including MXFP4 changes outside
+the original excerpt. The parent `fd4319777` reproduces the failure
+and that header is unchanged. Keep this provenance difference open.
+The scoped result does not qualify every older numerical port.
+
+**Matched model test.** Both arms use the eight original mixed 8K
+inputs, chunk 2,048, context capacity 16,384, greedy fixed MTP, TG128,
+identical lossless row backing and serving cache off. Each model command
+has a 249-second limit, with a CPU guard of 100 °C. Both paired decode
+gains must exceed the control spread for follow-up. Neither prefill
+loss may exceed the prefill control spread.
+
+| Run | PP (tok/s) | Aggregate TG (tok/s) | Peak CPU (°C) |
+| --- | ---: | ---: | ---: |
+| A1 | 1,184.46 | 70.570 | 91.38 |
+| B1 | 1,186.60 | 71.141 | 92.25 |
+| B2 | 1,188.04 | 71.388 | 89.88 |
+| A2 | 1,166.30 | 69.033 | 90.38 |
+
+Each run accepted 344 of 667 proposals in 94 calls. All 4,096 IDs
+match the reference. Pooled PP went from 1,175.31 to 1,187.32
+(+1.022%). Paired changes were +0.180% and +1.864% against a
+1.557% control spread. Aggregate TG went from 69.793
+to 71.264 (+2.108%). Paired changes were +0.808% and +3.412%
+against a 2.227% control spread. This fails the
+frozen follow-up test. Keep the switch off by default. These four runs
+compare two fixed MTP routes. They cannot establish an advantage over
+AR or close the C1 and general quality gates.
+
+In the unified worktree the local build and negative controls are in
+`evidence/g01-unified-q4-gate-integrate-20261212-r1/`. The original
+weight run, sealed review, 38 artifact hashes and independent
+release checks are in `evidence/g01-unified-q4-gate-integ-c8-20261212-r1/`.
+Replay at `aa7a16b1c` with the linked local inputs and build trees.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q4_gate.py --integrated evidence/g01-unified-q4-gate-integ-c8-20261212-r1 | cmp - docs/development/validation/g01-halo-c8-q4-integrated-2026-12-12.json
 ```
 
 #### Halo Q2 C8 target recurrence
