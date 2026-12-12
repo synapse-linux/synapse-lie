@@ -1,3 +1,26 @@
+## December 12 — Verify Q4 steady prefill at release capacity
+
+On `912c8b9ec`, eight original-Q4 C1 processes run one first and three
+steady prompts at physical PP2048/TG128, chunk2048, 262,273 positions
+and YaRN2. Cache reuse and checkpoint replay are zero. The same-binary
+steady PP medians are 1,576.85 explicit and 1,577.12 automatic in AR,
+and 1,644.10 explicit and 1,646.86 automatic in MTP. Reversing the
+order gives paired PP changes of −0.28% and −4.77% in AR and +5.91%
+and +0.01% in MTP. The pooled rates agree closely and the declared
+±2% paired margin is exceeded in one order of each mode.
+
+All 4,096 IDs and execution counters agree within each mode with
+its reference. The frozen and local reviews, all 61 sealed hashes
+and two independent empty retirement scans pass. Release
+`bf690542c6b8963e0bb893f546f1ae0ee123feef790521cfb6257896b351148c`.
+Scope `evidence/g01-halo-q4-profile-automatic-resident-20261212-r1/`.
+
+The link-only PLE diagnostic repeats the same protocol with the
+matching HIP image. The four AR commands complete and preliminary
+logs show one first-request wait of 46.69 ms and zero blocked wait
+on the other 15 AR requests. MTP, sealed review and retirement are
+pending. Scope `evidence/g01-halo-q4-automatic-ple-resident-20261212-r1/`.
+
 ## December 12 — Qualify native Q4 automatic dispatch
 
 On `912c8b9ec`, original Q4 C1 at physical PP2048/TG128 and native
