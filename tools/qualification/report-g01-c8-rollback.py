@@ -173,7 +173,40 @@ def q8_projection(read_trace, cycles, width):
             for k, values in sums.items()}
 
 
-def report(scope, q8_output=False, iq2=False, gdn=False):
+def q8_staging(read_trace, cycles, width):
+    """Track activation packing separately from projections on this Q2 capture."""
+    split = width // 8
+    expected = Counter({
+        (2560, width // 8, 1): 200,
+        (2560, 1, width): 48,
+        (6144, width, 1): 48,
+        (1024, 1, 80): 48 * split,
+        (1024, 8, 1): 48 * split,
+    })
+    # At width eight both grids coincide. Neither grid proves equal inputs.
+    expected[2560, 8, 1] += 48 * split
+    expected[2560, width, 1] += 49
+    pack, projections = [], []
+    for launches in submissions(read_trace, cycles):
+        grids = Counter()
+        pack_ns = projection_ns = 0
+        for _, start, end, name, grid, group in launches:
+            if "quantize_q8" in name:
+                check("quantize_q8_1<false>" in name and group == (256, 1, 1), "unexpected Q8 staging")
+                grids[grid] += 1
+                pack_ns += end - start
+            elif "mul_mat_q8" in name or "mul_mat_vec_q8" in name:
+                projection_ns += end - start
+        check(grids == expected and min(pack_ns, projection_ns) > 0, "Q8 staging grid or time")
+        pack.append(pack_ns)
+        projections.append(projection_ns)
+    return dict(quantizer_calls_per_target=sum(expected.values()),
+                quantizer_grids={"x".join(map(str, g)): n for g, n in sorted(expected.items())},
+                quantizer_ns=pack, projection_ns=projections,
+                mean_quantizer_ms=mean(pack)/1e6, mean_projection_ms=mean(projections)/1e6)
+
+
+def report(scope, q8_output=False, iq2=False, gdn=False, staging=False):
     root = scope / "remote"
     post = json.loads((scope / "post-release.json").read_bytes())
     check(post["passed"] and post["scans"] == [dict(owned=[], kfd=[])] * 2
@@ -195,7 +228,9 @@ def report(scope, q8_output=False, iq2=False, gdn=False):
     arms = {}
     for mode, width in (("ar-auto", 8), ("mtp-auto", 16)):
         cycles = data["profile"][mode]["cycles"]
-        if gdn:
+        if staging:
+            arms[mode] = q8_staging(lambda kind: trace(mode, kind), cycles, width)
+        elif gdn:
             arms[mode] = gdn_target(lambda kind: trace(mode, kind), cycles, width)
         elif iq2:
             arms[mode] = iq2_gate(lambda kind: trace(mode, kind), cycles, width)
@@ -214,5 +249,7 @@ if __name__ == "__main__":
     mode.add_argument("--gdn", action="store_true", help="split GDN target recurrence from prep and epilogue")
     mode.add_argument("--iq2", action="store_true", help="split IQ2 grouping and gate/up by layer")
     mode.add_argument("--q8-output", action="store_true", help="split the K6144 and K640 grids")
+    mode.add_argument("--q8-staging", action="store_true", help="separate activation quantizers and Q8 projections")
     args = parser.parse_args()
-    print(json.dumps(report(args.scope, args.q8_output, args.iq2, args.gdn), indent=2, sort_keys=True))
+    print(json.dumps(report(args.scope, args.q8_output, args.iq2, args.gdn, args.q8_staging),
+                     indent=2, sort_keys=True))

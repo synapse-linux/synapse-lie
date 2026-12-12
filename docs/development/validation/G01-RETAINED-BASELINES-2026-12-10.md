@@ -9677,13 +9677,26 @@ matched external speed result in this audit.
   distinguishes predictor KV and index preparation under SSD streaming
   from resident weights that skip those projections by default.
   This can change prefill cost without generating drafts during prefill.
+  The [single-session checkpoint](https://github.com/antirez/ds4/blob/68112aaa8e8edefd8657d7f7a648c8f98666ed12/ds4.c#L78254-L78269)
+  preserves recurrent state at each possible acceptance boundary. An
+  [exact replacement](https://github.com/antirez/ds4/blob/68112aaa8e8edefd8657d7f7a648c8f98666ed12/ds4.c#L78397-L78414)
+  can require another forward step for the replacement token.
+  Even on Metal, [server admission](https://github.com/antirez/ds4/blob/68112aaa8e8edefd8657d7f7a648c8f98666ed12/ds4_server.c#L14072-L14110)
+  excludes requests that ignore EOS from that speculative batch path.
+  The LIE C8 trials ignore EOS to ensure the output lengths agree.
+  Comparing those trials to ds4 with an MTP flag alone could silently
+  compare different algorithms.
 * [Gufo batch policy](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/mtp_policy.hpp#L210-L305)
   prices expected retained tokens per millisecond by concurrency and
   context. It includes zero proposals and revisits widths. The
   [engine](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/engine.cpp#L2685-L2724)
   consults that policy for eligible greedy groups. It supports
   [GPU greedy decisions](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/engine.cpp#L2028-L2048)
-  and KV-only predictor work. LIE embeds the earlier `f783fedb` with
+  and KV-only predictor work. The [Qwen3.8 extension](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/models/qwen38_flash_next/extension.cmake#L1-L16)
+  binds this shared family engine. Its [batch forward](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/engine.cpp#L2838-L2886)
+  processes the retained chains together. The [ROCm rollback](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/rocm/executor_passes.cpp#L1031-L1078)
+  can keep the full chain or restore a shorter valid prefix.
+  LIE embeds the earlier `f783fedb` with
   local ownership edits. A width-zero experiment must price predictor
   maintenance and transitions as well as a separate pure AR control.
 
@@ -10260,6 +10273,209 @@ python3 -B "$tool/report.py" evidence/g01-unified-confidence-trace-c8-20261212-r
 Bench `cb2d47fede4dafdc962485425aa76e389a6d7a4db85ce450acb4fa0f123ef153`.
 Strong `c2088b1378dfb6e45d7d04954d2e83f9f72deade9e024e43f1b446457d45b41d`.
 Release `192c8bf2cd2a891d74b72c539e6ff7e5f960b12e2629d2c44b2eef44e506400e`.
+
+#### Halo C8 applied draft filter
+
+The [applied filter trace](g01-halo-c8-filter-2026-12-12.json) tests
+the single greedy proposal case of the [Gufo gate](#halo-c8-draft-confidence)
+at LIE `77b40bd85`. The current head returns its winning ID and top
+probability. A vector candidate below 0.60F leaves just the initial
+token (anchor) for that user. The predictor has already caught up to
+that anchor. Other sessions keep their own widths. Scalar heads remain
+unscored. This experiment excludes chain extension, sampling and the
+separate adaptive price selector. It does not import Gufo's full controller.
+
+The unfiltered rows below come from the earlier
+[score trace](g01-halo-c8-confidence-2026-12-12.json). The two frozen
+plans have identical physical inputs and reference outputs. Both use
+eight 8,192-token prompts, 2,048-token chunks and 128 generated IDs per
+user. Use these instrumented runs only for logical work and parity.
+
+| Model | Gate | Calls | Anchors | Offered | Accepted | Rejected | Target positions | Acceptance |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 | Off | 99 | 694 | 686 | 330 | 356 | 1,380 | 48.10% |
+| Q2 | On | 108 | 745 | 399 | 279 | 120 | 1,144 | 69.92% |
+| Q4 | Off | 94 | 680 | 667 | 344 | 323 | 1,347 | 51.57% |
+| Q4 | On | 103 | 731 | 404 | 293 | 111 | 1,135 | 72.52% |
+
+Anchors plus accepted drafts equal 1,024 committed tokens in each row.
+Anchors plus offered drafts equal the number of positions processed by
+the target. A rejection therefore costs a position even in a shared pass.
+`Session::DecodeBatchImpl` groups the chains in `ForwardBatch`, then
+`lie_qwen_decode_finish` retains the verified prefix. `Rollback` can
+return immediately for a complete match or restore state for the retained
+prefix. Calling it does not by itself imply a repeated forward pass.
+The sampled eager replacement in `src/models/qwen_session_control.c`
+never ran here. Predictor catch-up on prior hidden states is separate.
+These counts do not measure memory traffic.
+
+On Q2 the gate removed 339 proposals, including 82 matching the following
+reference ID. On Q4 it removed 312, including 76 matches. Subsequent
+positions change, so subtracting the discarded matches from the original
+acceptances would give a wrong count. The actual reduction in accepted
+tokens was 51 for each format. Every full group still exceeded eight
+positions, over 83 Q2 groups and 72 Q4 groups. Acceptance rose while
+both formats required more calls. Timing must include the probability
+reduction and the cost of those calls.
+
+The 18 HIP numerical checks and three invalid-layout refusals passed.
+All 2,048 output IDs matched, with zero eager correction replays.
+Peak CPU readings were 93.25 °C on Q2 and 91.375 °C on Q4. The keeper
+sealed 32 files and both external retirement scans were clear. Before
+admission a synthetic rehearsal failed because an archived input carried
+an earlier build identity. The offline fixture now uses its own archived
+identity. The model reviewer still checks the exact new binary. Seven
+synthetic corruptions were refused. In the unified qualification worktree
+at `ee51f5049` or later run the following check on the retained scope.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/report.py --filtered \
+  evidence/g01-unified-filter-trace-c8-20261212-r1 \
+  3c680bfd86a870bc5d23db6d2ff3ecb1cb32eefa11d27c1e9f1b276ebd14e1c6
+```
+
+#### Halo C8 target partitions and Q8 staging
+
+The [pass replay](g01-halo-c8-filter-widths-2026-12-12.json) reconciles
+every `LIE_QWEN_MTP_BATCH_WITNESS` with the corresponding target commits.
+Scalar calls include initial Q4 seeding and the tail. Each vector pass
+contributes one partition per eight positions, rounded up, for an
+operator using the eight-position split.
+
+| Model | Gate | Scalar calls | Vector passes | Vector positions | Passes over 8 | Partitions at 8 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | Off | 7 | 92 | 1,369 | 86 | 178 |
+| Q2 | On | 8 | 100 | 1,131 | 89 | 189 |
+| Q4 | Off | 36 | 86 | 1,283 | 80 | 166 |
+| Q4 | On | 39 | 92 | 1,066 | 83 | 175 |
+
+This explains a limit of pruning by individual probability alone.
+At eight active users even one retained draft requires a second
+partition. Narrower passes can **increase** the total partition count.
+Check the actual widths and cost before adopting a policy. The partition
+count is arithmetic. It predicts neither kernel dispatches for a fused
+operator nor bandwidth. At `77b40bd85` the relevant examples are
+`DenseBatch` for K6144/M2560 Q8 outputs and the Q2 expert down loop in
+`MoeBatch`. The latter runs after the wide IQ2 gate/up. It does not
+describe Q4 routed down.
+
+Gufo `4e65a5962` also [uses an eight-row block](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/rocm/batch.cpp#L15-L24)
+for selected operations. Its [wide Q8 path](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/rocm/batch.cpp#L786-L867)
+can reuse the staged input on matching source and shape, and admits
+32-row chunks for many more output shapes. Its [routed reuse](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/rocm/batch.cpp#L926-L970)
+specifically checks Q4_K or Q5_K gate/up. Transferring that check would
+not cover IQ2_XXS. Reusing an input requires validating its lifetime
+and contents across scratch writes. Grid equality alone is insufficient.
+
+The [separate Q8 replay](g01-halo-c8-q8-staging-2026-12-12.json) uses the
+earlier instrumented Q2 AR and fixed MTP capture. It verifies all
+submitted kernel counts and sums in 16 full passes per mode. It is
+independent of the filtered trace.
+
+| Target | Positions | Q8_1 pack calls | Pack ms | Q8 projection ms |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 8 | 489 | 0.867 | 22.370 |
+| Fixed MTP | 16 | 633 | 1.398 | 27.312 |
+
+These are mean kernel sums per target pass. The 5.473 ms increment
+splits into 0.531 ms of activation packing and 4.942 ms of projections.
+The entire measured quantizer kernel time is small against the
+[target increase](#halo-c8-target-rows-and-serial-completion).
+The [isolated K6144 output tile](#halo-q2-c8-target-q8-output)
+already produced opposing changes across orders on original Q2.
+Neither shape reuse nor that tile alone has demonstrated recovery.
+No calibrated DRAM measurement is available.
+
+Run the width replay from `worktrees/g01-unified-qualification` at
+`ed1a5e118` or later and the staging replay from the roadmap checkout.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/compare.py \
+  evidence/g01-unified-confidence-trace-c8-20261212-r1 \
+  evidence/g01-unified-filter-trace-c8-20261212-r1
+python3 -B tools/qualification/report-g01-c8-rollback.py --q8-staging \
+  ../g01-unified-qualification/evidence/g01-unified-halo-c8-mtp-phase-20261212-r1
+```
+
+#### Halo Q2 C8 filter timing
+
+The [untraced comparison](g01-halo-c8-filter-cost-2026-12-12.json)
+measures the cost of the [applied filter](#halo-c8-applied-draft-filter).
+One HIP build at `77b40bd85` runs all four modes. The binary SHA256
+is `25a1043803e89b2aae39169c44c61767ebb2618e4d38cb43d98553bd8a71477a`.
+The adapter uses the pinned Gufo engine with local changes. This test
+isolates the greedy confidence rule on a fixed one-draft path. The adaptive
+control chooses whether to draft. Neither arm reproduces the complete
+upstream policy.
+
+Each trial uses eight original Q2 prompts of 8,192 physical tokens,
+chunk and capacity 2,048, context 16,384, 128 greedy outputs per user,
+EOS ignored and prefix reuse off. Eight combinations of cohort and mode
+run once each and then in reverse, without a warmup. A and B are the
+two orders. Mixed means the December 11 inputs. Repetitive means the
+December 4 inputs, with four users producing just two distinct IDs each,
+three of them alternating. These are aggregate tok/s. Pooled PP and TG
+divide 131,072 and 2,048 tokens respectively by their total phase times
+in seconds over both trials. Counts span both trials. Drafts excluded
+before target verification do not enter the accepted/drafted denominator.
+
+| Cohort | Mode | PP | TG A | TG B | Pooled TG | TG vs AR | Accepted/drafted |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mixed | AR | 1,161.00 | 90.01 | 88.07 | 89.03 | Control | None |
+| Mixed | Fixed MTP | 1,132.18 | 78.71 | 78.63 | 78.67 | -11.64% | 660/1372 |
+| Mixed | Adaptive MTP | 1,138.09 | 84.70 | 83.95 | 84.32 | -5.28% | 124/268 |
+| Mixed | Filtered MTP | 1,131.67 | 85.46 | 84.50 | 84.98 | -4.55% | 558/798 |
+| Repetitive | AR | 1,180.33 | 87.93 | 87.59 | 87.76 | Control | None |
+| Repetitive | Fixed MTP | 1,154.92 | 102.30 | 99.86 | 101.06 | +15.16% | 948/1088 |
+| Repetitive | Adaptive MTP | 1,158.19 | 99.24 | 98.67 | 98.95 | +12.75% | 920/1052 |
+| Repetitive | Filtered MTP | 1,156.34 | 98.72 | 98.22 | 98.47 | +12.20% | 852/916 |
+
+| Cohort | Mode | Calls | ms/call | AR parity ms/call | Target positions | TG spread |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Mixed | AR | 270 | 85.20 | Control | 2,048 | 2.20% |
+| Mixed | Fixed MTP | 198 | 131.48 | 116.18 | 2,760 | 0.10% |
+| Mixed | Adaptive MTP | 254 | 95.62 | 90.57 | 2,192 | 0.90% |
+| Mixed | Filtered MTP | 216 | 111.58 | 106.50 | 2,288 | 1.14% |
+| Repetitive | AR | 270 | 86.43 | Control | 2,048 | 0.39% |
+| Repetitive | Fixed MTP | 162 | 125.09 | 144.05 | 2,188 | 2.44% |
+| Repetitive | Adaptive MTP | 166 | 124.68 | 140.58 | 2,180 | 0.58% |
+| Repetitive | Filtered MTP | 174 | 119.53 | 134.12 | 2,112 | 0.52% |
+
+With the same output count, AR parity is the time available per call
+at the AR rate, given the observed number of calls. On mixed input the
+filter changes pooled TG by +8.02% against fixed MTP,
++0.77% against adaptive MTP and -4.55% against AR.
+The mean call is shorter and calls rise from 99 to 108 per trial.
+The filtered path spends 111.58 ms per call across both orders.
+It would need 106.50 ms at that call count to tie AR.
+Both orders reproduce the mixed fixed and filtered diagnostic counts.
+Timing includes prediction, verification and finalization. The separate
+[phase trace](#halo-c8-target-rows-and-serial-completion) isolates where
+the fixed path spends time. No DRAM bandwidth estimate follows from these counts.
+
+On repetitive input the corresponding changes are -2.56%,
+-0.49% and +12.20%. Keep the filter opt-in.
+The preregistered gate requires a TG gain over each control in **both**
+orders exceeding that control's spread (maximum divided by minimum
+minus one). The PP guard allows a pooled loss against fixed MTP only
+within that control's PP spread. Mixed PP misses this guard by a small
+margin with a 0.04495% loss against a 0.04081% spread. Repetitive PP
+passes with a 0.123% gain against a 0.035% spread. Scoring runs
+after prefill. These two observations per mode cannot establish a causal
+effect on PP or a general quality result. All 16,384 greedy output IDs
+matched their references. Q4 has a diagnostic trace only in this comparison.
+
+Plan `e24f26ad4cd17605f7e427524c8933fb13517e7d8e7ec82c5c9030262e4c272d`.
+Peak CPU 91.25 °C across both recorders. Independent review, the
+111 artifact hashes, local replay and two retirement scans passed.
+Strong closure `0274e9dea6c5f793ef2d97128d8bd59363d8592ef41dae15d3725511c7d685ca`,
+release `7332b67bce503bb047c4df2e2ba286cf406643998841d1c6b5663a7da4fab1c6`.
+Replay from the roadmap checkout with the captured sibling directory.
+
+```sh
+python3 -B tools/qualification/report-g01-c8-inputs.py --filter-cost \
+  ../g01-unified-qualification/evidence/g01-unified-vector-filter-q2-c8-20261212-r1
+```
 
 #### Halo Q2 C8 target recurrence
 
