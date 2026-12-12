@@ -55,6 +55,12 @@ decode changes from 79.23 to 79.19 tok/s against 89.79 in AR.
 The two pairs move in opposite directions.
 All three switches default to off.
 
+The [Q2 down comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-down-specialization)
+checks why fewer MTP calls can take longer. On these inputs, shared
+target calls fall from 133 to 92 while the positions they process
+rise from 1,022 to 1,369. Seven single calls and 330 accepted drafts
+bring the 687 batched user advances to 1,024 output tokens.
+
 The December 12 [unified Halo C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#unified-halo-c1-release-walk-through-256k)
 matches all 512 output streams of the December 5 release on the same
 physical inputs. Relative to the release, median frontier Q2 AR PP rises

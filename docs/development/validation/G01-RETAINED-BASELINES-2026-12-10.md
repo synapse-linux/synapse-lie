@@ -9428,6 +9428,41 @@ in the phase evidence directory for the operator breakdown. The recorded
 symbol and timing deltas quantify work and waits. DRAM traffic remains
 unresolved under the failed counter calibration.
 
+#### Halo Q2 C8 IQ2 gate cost
+
+The [submission replay by layer](g01-halo-c8-iq2-trace-2026-12-12.json)
+matches each target interval to its HIP submissions, then to GPU
+kernel dispatches by correlation ID. Each of the 16 full cohorts per
+mode has 48 alternating group and gate/up pairs. The sums below are
+mean kernel times per cohort, in milliseconds.
+
+| Work | AR, 8 positions | MTP, 16 positions | Increase |
+| --- | ---: | ---: | ---: |
+| Construct expert groups | 0.430 | 0.465 | 0.035 |
+| Fused IQ2 gate and up | 14.264 | 19.548 | 5.284 |
+
+The mean gate cost rises in all 48 layers. The increase ranges from
+39.15 to 238.86 µs per layer. AR uses the grouped vector path. MTP
+already uses `Iq2CrossSliceGate<true>` with common weight fragments
+when a group has multiple active positions. The difference includes
+the width change and the different implementation. A direct claim
+about either one in isolation would require a fixed-width control.
+The group construction itself accounts for under 1% of the added
+kernel time in this family.
+
+The [separate route capture](g01-halo-c8-down-2026-12-12.json)
+covers 76 full batches. Splitting each expert after eight positions
+as in `group_moe_batch` yields 139,245 singleton and 59,969 double
+groups out of 265,102. Together they account for 75.15% of groups
+and 44.40% of routed slots. This is a count derived from the observed
+IDs. It provides no timing split by group size.
+
+```sh
+python3 tools/qualification/report-g01-c8-rollback.py --iq2 \
+  ../g01-unified-qualification/evidence/g01-unified-halo-c8-mtp-phase-20261212-r1 |
+  cmp - docs/development/validation/g01-halo-c8-iq2-trace-2026-12-12.json
+```
+
 #### Halo Q2 C8 rejected-state cost
 
 The [offline count](g01-halo-c8-rollback-2026-12-12.json) reconciles the
@@ -9442,13 +9477,22 @@ There is no second target forward for accepted proposals in these samples.
 The sampled eager-correction path has its own replay contract in
 `src/models/qwen_session_control.c`.
 
-| Restored sequences per call | Mode | Calls | Syncs per call | Mean completion wall ms |
-| ---: | --- | ---: | ---: | ---: |
-| 0 | AR | 16 | 8 | 0.68 |
-| 3 | MTP | 2 | 11 | 6.81 |
-| 4 | MTP | 3 | 12 | 7.35 |
-| 5 | MTP | 8 | 13 | 8.91 |
-| 6 | MTP | 3 | 14 | 9.83 |
+| Restored sequences per call | Mode | Calls | Syncs per call | Mean target ms | Mean completion ms | Mean decode ms |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 0 | AR | 16 | 8 | 88.441 | 0.68 | 89.856 |
+| 3 | MTP | 2 | 11 | 130.555 | 6.81 | 145.551 |
+| 4 | MTP | 3 | 12 | 128.464 | 7.35 | 143.415 |
+| 5 | MTP | 8 | 13 | 128.772 | 8.91 | 145.443 |
+| 6 | MTP | 3 | 14 | 129.090 | 9.83 | 146.444 |
+
+Every MTP group above has the same 96 down launches for 16 target
+positions, compared with 48 for eight AR positions. The target runs
+before the verifier knows which proposals to reject. Mean completion
+rises with the number of restores in this sample. The target means
+show no corresponding trend. These small groups are observational.
+The profile measures the cost of the full target even on the calls
+with the fewest restores. Eliminating restore work alone would leave
+the wider verification pass.
 
 The 76 restored sequences across 128 sequence positions cost 2,736
 restore launches. These 16 cohorts are a diagnostic sample. Use the
@@ -9871,21 +9915,149 @@ Replay `python3 reuse.py | cmp - logical.json` in
 directory. The replay verifies the sealed route log and the original
 counts before testing alternative pairings.
 
-A further offline check on the same captured IDs counts potential
-weight sharing in adjacent pairs of target positions. With ten expert
-slots per position, requiring equal slot rank would save just 29,775
-of the 583,680 logical weight uses (5.10%). Matching the same expert
-anywhere in each adjacent pair could save 145,339 uses (24.90%).
-The latter leaves 438,341 groups, compared with 378,870 under free
-pairing across all 16 positions. These counts assume one weight read
-per group. They leave the activations, scale factors and results
-independent. They neither establish that the current kernel reads
-from DRAM on every use nor that a grouped implementation would win.
-Preserve slot and reduction order when checking this hypothesis.
-Replay `python3 reuse.py | cmp - logical.json` in
-`g01-unified-target-route-reuse-20261212-r1/` in the unified evidence
-directory. The replay verifies the sealed route log and the original
-counts before testing alternative pairings.
+#### Halo Q2 C8 down specialization
+
+The [target witness](g01-halo-c8-down-2026-12-12.json) counts what
+the Q2 model actually verifies for the December 11 inputs. Read rows
+and scheduler calls separately. The witness reads the same first
+65,536 IDs from a larger token file and reproduces all 1,024 outputs.
+
+| Mode | Shared calls | Single calls | User advances inside batches | Batched target positions | Total accepted / offered |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR | 133 | 2 | 1,022 | 1,022 | 0 / 0 |
+| MTP | 92 | 7 | 687 | 1,369 | 330 / 686 |
+
+MTP commits 687 + 7 + 330 = 1,024 tokens. Its shared forwards cover
+682 additional positions beyond the 687 user advances. The other four
+proposals fall outside those shared markers. The acceptance counts
+cover both kinds of calls. Together the 356 rejected drafts and
+the extra state restoration explain why fewer calls can still cost
+more. The marker counts exclude target positions on single calls.
+They measure neither bytes read nor absolute GPU time.
+
+The workload is the original Q2 verifier at two positions per user.
+The reference `Q2DownRowsKernel<Q2_K,4>` uses a 32 × 8 block, four
+output rows per wave, physical K768, logical K640 and M2560. Each
+eight-position slice has 80 expert slots. One hypothesis was that
+sharing weights between positions of the same sequence would pay for
+the extra work. A separate control specializes only the known geometry,
+leaving both weight loads and the arithmetic independent.
+
+The [operator replay](g01-halo-c8-down-2026-12-12.json) takes layer
+`i` from full target batch `floor(75*i/47)`, indexed from zero.
+The sample has 1,939 adjacent matches among 7,680 slots. A small
+device map links equal experts across ranks while allowing the other
+slots to compute independently. Keep each slot's own Q8_1 scales,
+dot products and reduction order. Charge mapping, activation packing
+and both slices. Only the routing is from real inference. The weights
+and activations are synthetic.
+
+The first run stops before timing. Switching to two rows per wave
+changes output word 2,877 at width one on distinct routes from
+`c02d8b64` to `c02d8b66`. There is no partner at that width. The
+failure isolates a geometry change and does not implicate the pair map.
+The rejected run has 13 sealed files and a verified failure release.
+The repeat retains four rows per wave throughout. All 66 cases per arm
+pass the original packed-byte, bitwise output, map and guard tests.
+Each warmed graph timing covers six launches. Each layer has six
+alternating pairs. Times sum medians over the 48 sampled layers.
+The two order columns split the pairs by which arm ran first.
+
+| Comparison | Control ms | Candidate ms | Change | Control first | Candidate first | Faster layers |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Generic → fixed | 20.866 | 20.341 | −2.51% | −2.36% | −2.63% | 48/48 |
+| Fixed → paired | 20.253 | 23.540 | +16.23% | +16.53% | +15.75% | 0/48 |
+| Generic → paired | 20.761 | 23.493 | +13.16% | +12.98% | +12.99% | 0/48 |
+
+The compiled paired variant uses 110 vector registers versus 77 for
+fixed and 78 for generic, with zero scratch. Register counts and
+logical weight reuse do not measure memory bandwidth. Reject pairing
+under this mapping. The independent layout run retains four rows per
+wave and compares how many of the eight waves in each block work on
+the same slot. Every comparison uses its own generic control.
+
+| Waves per slot | Control ms | Fixed ms | Change | Control first | Candidate first | Faster layers |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 20.813 | 20.283 | −2.54% | −2.34% | −2.70% | 48/48 |
+| 2 | 20.865 | 20.538 | −1.57% | −1.53% | −1.58% | 48/48 |
+| 4 | 20.920 | 20.704 | −1.03% | −0.92% | −1.14% | 43/48 |
+| 8 | 20.970 | 21.057 | +0.42% | +0.46% | +0.41% | 16/48 |
+
+The best repeat saves 0.53 ms on the sampled operator. Both successful
+runs verify 24 sealed files each. The independent replay checks the
+source capture, all three releases, route selection, comparable case
+counts, both execution orders and the original review. Seven altered
+records are rejected in `evidence/g01-c8-down-replay-20261212-r1/`
+in the roadmap worktree. The raw scopes under the unified evidence
+directory are `g01-unified-q2-down-pairs-20261212-r1/`,
+`g01-unified-q2-down-pairs-20261212-r2/` and
+`g01-unified-q2-down-layout-20261212-r1/`. The diagnostic sources,
+build flags, ISA audit and raw stdout are in each scope.
+
+```sh
+python3 tools/qualification/report-g01-c8-down.py ../g01-unified-qualification/evidence |
+  cmp - docs/development/validation/g01-halo-c8-down-2026-12-12.json
+```
+
+##### Original Q2 at C8
+
+The [full-model comparison](g01-halo-c8-fixed-2026-12-12.json)
+relinks the historical C8 frontend of `6226944e0` with the exact
+`probe.o` measured in the layout experiment. The reported build ID
+belongs to the parent. The new executable and HIP image have distinct
+hashes. This diagnostic lives outside production. It uses fixed indexing
+only for complete 80-slot Q2 down slices with the expected layout.
+The original dispatch handles other requests. AR runs without the
+selector. MTP changes only `LIE_DIAG_QWEN_BATCH_FIXED_DOWN`, in order
+off, on, on, off. The HC up, recurrent view and Q8 output experiments
+remain disabled. All eight streams have 8,192 physical input tokens
+per user from the December 11 set, with chunk2048, greedy TG128, native
+RoPE, 16,384 positions and no cache reuse.
+
+A separate instrumented executable has the same HIP image. It records
+7,824 successful host submissions. The earlier, independently captured
+target histogram predicts 76 windows of 16 positions and 11 windows of
+8–15 positions, hence 163 full slices × 48 layers. The witness checks
+selection without measuring bandwidth. Exclude its timing. PP and TG
+below divide 65,536 and 1,024 tokens by the respective core phase times.
+
+| Arm | PP tok/s | Aggregate TG tok/s | Decode ms per call |
+| --- | ---: | ---: | ---: |
+| AR control | 1,172.08 | 89.94 | 84.34 |
+| MTP off 1 | 1,149.78 | 80.40 | 128.65 |
+| MTP on 1 | 1,136.98 | 78.54 | 131.70 |
+| MTP on 2 | 1,133.57 | 78.55 | 131.68 |
+| MTP off 2 | 1,134.17 | 78.19 | 132.29 |
+
+The change misses its predeclared requirement of lower decode time
+in both orders. Paired TG changes are −2.31% and +0.46%. The mean
+of the two per-run TG values is 79.29 off and 78.54 on. Corresponding
+mean PP values are 1,141.98 and 1,135.28. This selector runs in decode.
+The prefill spread is a control for run variation. The two controls
+themselves differ by 2.21 tok/s. There is no reproducible model-level
+gain. Leave the fixed geometry out of production.
+
+The six original-model runs retain all 6,144 output IDs. Each MTP
+run accepts 330 of 686 proposals in 99 scheduler calls, against 135
+calls in AR. To match the measured AR time at this acceptance, the
+mean MTP call would need to take 115.00 ms. It takes 130.47 ms with
+the switch off and 131.69 ms with it on. The 15.46 ms baseline gap
+exceeds the isolated 0.53 ms operator saving by an order of magnitude.
+The release passes two independent empty scans, 55 sealed hashes and
+offline replay. Peak CPU temperature is 92.875 °C. The first status
+query arrived before admission and found no receipt. A later query
+verified the live supervisor without resubmitting.
+
+The diagnostic wrapper and relink recipe are under the unified
+`evidence/g01-unified-q2-down-fixed-build-20261212-r1/`. The reviewer
+rehearsal rejects a missing dispatch marker. Rebuild the public summary
+from the sealed results without running inference.
+
+```sh
+python3 tools/qualification/report-g01-c8-inputs.py --abba FIXED_DOWN \
+  ../g01-unified-qualification/evidence/g01-unified-q2-down-fixed-c8-20261212-r1 |
+  cmp - docs/development/validation/g01-halo-c8-fixed-2026-12-12.json
+```
 
 #### Unified Halo server and embedded predictor admission
 
