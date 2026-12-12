@@ -750,6 +750,14 @@ Synchronized direct C2 peers agree with each other at the first differing
 token. Continue from the exact frontier before qualifying C4/C8.
 [Memory, C1 and cohort evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-gdn-arena-eligibility-under-a-bounded-memory-plan).
 
+The December 12 SP17 Q4 default check selects grouped routed prefill for
+partial chunks from 1,024 to 2,047 rows in `162ab9784`. The normal build
+confirms the reached path at 1,024 and 7,676 physical prompt tokens with
+chunk2048 in both ABBA pairs. The 7,676-token pairs gain 48.65% and 49.23%
+whole-prompt PP, and all 2,048 measured IDs and logit hashes match the
+opt-in reference. This qualifies the scoped automatic Q4 selection.
+[Paired evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-prefill-at-partial-chunks).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).

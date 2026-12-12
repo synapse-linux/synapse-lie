@@ -996,6 +996,34 @@ def main():
     if (table.rows[1:] != rows or any(rate not in section for row in rows for rate in row[1:])
             or any(rate not in readme for row in rows[:2] for rate in row[1:])):
         raise SystemExit("Restored Spark C1 code C8 table differs between the report, README and Pages")
+
+    data = validation / "g01-spark-q4-grouped-tail-default-2026-12-12.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Spark Q4 grouped-tail receipts differ between project and Pages")
+    partial = json.loads(data.read_bytes())
+    protocol = partial["protocol"]
+    if (not partial["passed"] or partial["verified_hashes"] != 53
+            or tuple(protocol[key] for key in ("mode", "users", "chunk", "output", "cache", "measured_per_arm"))
+            != ("AR", 1, 2048, 128, "off", 2)):
+        raise SystemExit("Spark Q4 grouped-tail comparison scope differs")
+    rows = []
+    for prompt in ("1024", "7676"):
+        case = partial["cases"][prompt]
+        if case["exact_measured_ids"] != 1024:
+            raise SystemExit(f"Spark Q4 grouped-tail output count differs for {prompt}")
+        for pair in ("a", "b"):
+            off, on = (case["paired_rates"][f"{arm}-{pair}"] for arm in ("control", "tail"))
+            changes = {metric: 100 * (on[metric] / off[metric] - 1) for metric in ("pp", "tg")}
+            if changes != case["paired_changes_pct"][pair] or changes["pp"] < 10 or changes["tg"] < -2:
+                raise SystemExit(f"Spark Q4 grouped-tail speed gate differs for {prompt}/{pair}")
+            rows.append([f"{int(prompt):,}", pair.upper(),
+                         *(f"{off[metric]:.2f} → {on[metric]:.2f}" for metric in ("pp", "tg"))])
+    table = MatchedTable("g01-spark-q4-partial-prefill-table")
+    table.feed(bench_html)
+    section = report.split("#### Spark original Q4 grouped prefill at partial chunks\n", 1)[1].split("\n#### ", 1)[0]
+    if (table.rows[1:] != rows or any(rate not in section for row in rows for rate in row[2:])
+            or any(data.name not in surface for surface in (readme, section, bench_html))):
+        raise SystemExit("Spark Q4 grouped-tail table or evidence links differ from source")
     print("Release and development data, README, Pages tables and links agree")
 
 

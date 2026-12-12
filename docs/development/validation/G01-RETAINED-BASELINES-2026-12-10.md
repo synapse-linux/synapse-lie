@@ -9,6 +9,16 @@ See [Resume here](../ROADMAP.md#current-work--resume-here).
 The [fixed2048 checkpoint data](g01-fixed2048-checkpoints-2026-12-10.json)
 feeds the development table in README and the Pages preview.
 
+## Measured causes of the reported slowdowns
+
+| Workload | Causal evidence | Limit |
+| --- | --- | --- |
+| Halo C1 short prefill against the November build | Twelve attention calls rose from about 42 to 132–133 ms after the F32 precision change. F32 corrected premature EOS on a split prompt. Grouped F32 recovers part of the time and preserves its tested numerical contract. [Matched trace](#current-halo-2k-mtp-recovery-recheck) | The remaining absolute gap to the historical F16-input WMMA build requires a quality-preserving speedup. |
+| Halo short AR versus MTP prefill | A prefill selector gave MTP a denser F32 attention leaf. Sharing that leaf raises matched AR PP by 6.15–6.70% at 2K with stable output IDs and decode. [Dispatch control](#why-short-ar-prefill-trails-mtp) | These pairs use native RoPE and 4,096 positions. |
+| Halo Q4 intermittent slow prefill | Identical prompts on fresh private copies with cold PLE pages reproduce the extra time. PLE readiness blocks account for 1.29–1.36 s in those tests. [Cold-read control](#halo-q4-short-mtp-cold-ple-attribution) | The old outlier lacks per-read measurements. The original model and storage policy are preserved. |
+| Halo Q2 C8 MTP decode | With exact output IDs, the target work is amortized across 99 scheduler calls versus 135 in AR. The MTP cycle averages 128–129 ms versus about 85 ms. [Matched timing and source](#what-halo-c8-mtp-batches) | The reached kernel, predictor and completion contributions await the scoped C8 trace. |
+| Spark Q4 short partial prefill | At 2,047 tokens the exact-2048 selector used direct routed experts. The same binary on the same tokens reaches 470–471 PP with grouped routing enabled, up from 136–137, with exact logits and output. [Paired routing check](#spark-original-q4-grouped-prefill-at-partial-chunks) | The evidence covers original Q4 C1 and the measured prefill shapes. |
+
 ## G01 exit coverage
 
 | Contract | Verified evidence | Evidence still required |
@@ -4711,6 +4721,14 @@ network. The four shard identities and the archived 2,048-token input
 replay again match. `llama-router` still owns the live KFD client at PID
 2048. The original-weight Point run remains pending a coordinated handover.
 Build `worktrees/g01-halo-serving/evidence/g01-point-gfx1150-cross-build-20261211-r4/`.
+
+The unified `70b467743` source independently builds the bench and server
+with the devices masked and confirms 32 nonempty gfx1150 objects each.
+Bench SHA256 `6093283f4b6414f21f5b6a3f9e07b70f75e731296cdeefff900916aa798e5e12`.
+Server SHA256 `be7e153fb5be27191f6927fc4aeafbf9e991c0b1d8eeeecb123ea9b62434ca95`.
+R56 still observes router PID 2048 using KFD. This local build is ready
+for a device-admitted Point comparison with the retained original weights.
+Scope `worktrees/g01-unified-qualification/evidence/g01-unified-point-gfx1150-cross-build-20261212-r1/`.
 Runtime `worktrees/g01-halo-serving/evidence/g01-point-readiness-20261211-r25/`.
 
 R26 confirms on the same host and kernel that the router still owns
@@ -8770,11 +8788,25 @@ original Q4 grouped prefill is enabled. Explicit tail disable preserves
 the full 2,048-row selection. Four focused CPU contracts pass normally
 and with ASan, UBSan and LeakSanitizer. The initial sandbox run exits 8
 because LeakSanitizer requires process inspection. The unrestricted CPU
-replay passes all four. Pending GPU confirmation uses a masked rebuild
-and compares the untouched default with the explicit disable on
-the same two physical prompts. Plan
+replay passes all four. The masked rebuild of bench and server passes.
+The rebuilt bench compares the untouched default with explicit disable
+on two physical prompts. Grouped launch counts confirm actual selection.
+
+| Physical input | ABBA pair | PP off → default (tok/s) | TG off → default (tok/s) |
+| ---: | :---: | ---: | ---: |
+| 1,024 | A | 136.39 → 462.08 | 25.43 → 25.28 |
+| 1,024 | B | 134.73 → 462.03 | 25.35 → 25.34 |
+| 7,676 | A | 321.23 → 477.51 | 25.38 → 25.46 |
+| 7,676 | B | 321.54 → 479.83 | 25.54 → 25.18 |
+
+All 2,048 measured IDs and both logit hashes per request match the
+earlier opt-in build too. All 53 sealed hashes, the frozen paired review,
+the cross-build replay and two independent release scans pass. Plan
 `f5f0f1e1db1a12cd482f90f83a380e84cd1118ce01098e4128d30411d482aa6a`.
+Release registry `d3f6c1520f9f271108eebc4fab81535f51ed3436e3a7c9606a69455bf65251d6`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-default-20261212-r1/`.
+Run `python3 compare-opt-in.py` after `python3 replay.py`.
+[Matched measurements](g01-spark-q4-grouped-tail-default-2026-12-12.json).
 
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-20261212-r1/`.
 Run `python3 prepare.py --prepare` for the pinned input receipts and
