@@ -400,6 +400,14 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
       <tr><th scope="row">C2</th><td data-label="Physical prompt per user">131,072</td><td data-label="PP per user (tok/s)">470.18</td><td data-label="TG per user (tok/s)">14.28</td><td data-label="End-to-end TG (tok/s)">0.45</td><td data-label="TTFT range (s)">553.06–557.63</td><td data-label="Peak CUDA (MiB)">88,082</td><td data-label="IDs matching C1">256/256</td></tr>
     </tbody>
   </table></div>
+  <h3 id="g01-spark-q4-256k-c2">Original Q4 at 256K, C2</h3>
+  <p>One cold AR cohort on development build <code>c469cfd5f</code> in a 262,144-token context, native RoPE, chunk2048 and TG128. Both streams match the paced C1 outputs on the same physical input. The end-to-end rate includes both prompts.</p>
+  <div class="suite-map-table"><table id="g01-spark-q4-256k-c2-table">
+    <thead><tr><th scope="col">Users</th><th scope="col">Physical prompt per user</th><th scope="col">PP per user (tok/s)</th><th scope="col">TG per user (tok/s)</th><th scope="col">End-to-end TG (tok/s)</th><th scope="col">TTFT range (s)</th><th scope="col">Peak CUDA (MiB)</th><th scope="col">IDs matching C1</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">C2</th><td data-label="Physical prompt per user">262,015</td><td data-label="PP per user (tok/s)">440.76</td><td data-label="TG per user (tok/s)">13.83</td><td data-label="End-to-end TG (tok/s)">0.21</td><td data-label="TTFT range (s)">1,173.92–1,189.00</td><td data-label="Peak CUDA (MiB)">92,563</td><td data-label="IDs matching C1">256/256</td></tr>
+    </tbody>
+  </table></div>
   <p><a href="data/g01-spark-gdn-cohort-parity-2026-12-11.json">Measurements and verifier receipts</a></p>
 </section>
 
