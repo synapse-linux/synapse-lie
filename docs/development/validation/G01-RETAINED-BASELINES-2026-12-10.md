@@ -7506,25 +7506,8 @@ capture records a graph-launch event. These counts establish a dispatch
 difference. The profile does not price the independent effect of graph
 replay, effective memory bandwidth or how many routed experts overlap.
 
-First compare the existing Q2 grouped CUDA leaf with the selected
-per-token leaf on fixed routes at rows 2/4/8. Include concentrated and
-dispersed routes, the shared Q8 slot, gate/up and down, scratch and actual
-row costs. Start from `tests/test_qwen4exp_ds4_moe_decode.c` and its
-`qwen4exp-ds4-moe-decode-gpu` CTest. The existing timing case is C1.
-`--cohort-correctness` checks the source leaf at C8 and skips timing.
-Keep packing, route IDs and precision identical across paired timings.
-Record the number of distinct experts and weight visits per route job,
-following the catalog's measured-routing method. The comparable
-FlashInfer Frost study uses different formats and devices and reports
-losses for some T8 cases. Reuse its shape-dependent comparison approach.
-[Routing-byte methodology](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/price-moe-floor-from-timed-routing-bytes.md).
-[FlashInfer shape controls](https://github.com/flashinfer-ai/flashinfer/pull/7184).
-
-If this comparison passes, repeat the normal-build fixed-2K
-AR C1/C8 service comparison, then check Q4 independently using its own
-original tensor types. Keep decode dispatch separate from prefill and
-MTP. One Nsight sample per cell cannot establish a production timing
-gain or a matched TensorFold C8 ratio.
+One Nsight sample per cell cannot establish a production timing gain
+or a matched TensorFold C8 ratio.
 
 Plan `004521099193fce55a99c7fba288b5ff5ecb4219d3cf48e8b571f21d61cb9997`.
 Strong collection `1449dbc2790216024bd8cadd9bc4295e177ad89bf99df94ee5acba6cdfa72613`.
@@ -7532,6 +7515,70 @@ Registry `276e1d8c0bed30c0d71448cedef3cd6c44bb11899b77441df377a107f66a8bcc`.
 All 28 sealed artifacts, eight local binary trace hashes and two empty
 release scans verify. Run `python3 replay.py | cmp - offline-review.json`
 in `worktrees/g01-spark-serving/evidence/g01-spark-decode-cohort-trace2k-20261212-r1/`.
+
+#### Spark Q2 grouped decode at fixed routing
+
+The `.158` CUDA fixture compares the selected per-token DS4 expert
+leaf and the existing grouped Spark leaf with identical synthetic
+packed IQ2_XXS gate/up and Q2_K down weights, BF16 activations, shared
+Q8 and route IDs. There are ten routed experts per row and 512 available
+experts. Concentrated routes reuse the same ten experts across rows.
+Dispersed routes use disjoint sets of ten. Both leaves run against the
+same independent decoded-weight oracle, followed by CUDA event timing
+in per-token/grouped/grouped/per-token order. Each arm warms up for
+eight calls and times 64. Timing excludes initial route-plan creation,
+packing and the oracle. The second fixture poisons the output before
+every oracle call to cover unwritten cells and reverses the matrix order.
+
+| Rows | Distinct routed experts | Down per-token → grouped (ms/call) | Gate/up per-token → grouped (ms/call) |
+| ---: | ---: | ---: | ---: |
+| 2 | 10 | 0.0757 → 0.0881 | 0.1140 → 0.3478 |
+| 2 | 20 | 0.0787 → 0.1336 | 0.1191 → 0.7936 |
+| 4 | 10 | 0.1482 → 0.0903 | 0.2226 → 0.3466 |
+| 4 | 40 | 0.1588 → 0.3435 | 0.2634 → 1.4623 |
+| 8 | 10 | 0.2896 → 0.0882 | Grouped result fails the oracle |
+| 8 | 80 | 0.5083 → 0.8278 | 0.5499 → 2.4198 |
+
+These are medians of the two measurements per arm in the second
+fixture. The first run agrees on the direction of every pair. In
+the second run, down with concentrated routes saves 38.68–39.45% at
+four rows and 69.31–69.78% at eight. The same down leaf costs
+62.69–62.99% more at eight dispersed rows. Down passes its oracle in
+all six cases. In the eight-row concentrated case, 81,683 of 225,280
+down elements differ in bits within its tolerance. The gate/up candidate
+fails at zero-based row 7, route 2, output 152. It returns 0.00161743164
+against 0.00170898438 with tolerance 0.0000367028809. The original
+fixture finds the same failing value. All valid gate/up timing pairs
+also regress.
+
+Keep the current production dispatch. To evaluate a down-only policy,
+first capture the actual per-layer expert member counts at widths 4
+and 8 on the known 2K Q2 workload and a distinct-prompt cohort. Reuse
+the route plan's existing item lengths and separate the diagnostic
+from throughput. Use representative route patterns in another paired
+operator test before changing dispatch. The Q4 and MTP paths remain
+separate comparisons. The fixture establishes an operator crossover
+and a gate/up correctness failure. No model forwards ran.
+[Routing-byte methodology](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/price-moe-floor-from-timed-routing-bytes.md).
+
+Both masked builds and legacy CUDA oracles exit 0. Both matrix exits
+are 1 because of the gate/up result. Each independent post-release
+check rehashes 29 sealed artifacts and sees two empty GPU and owned
+process scans. The second build is `f7bfa0452`, binary SHA256
+`5c0504d3a142cbcd06332c5686cb5481b22e410e3232c42ebda98df53f60cec9`.
+The scopes are under `worktrees/g01-spark-serving/evidence/`.
+
+| Scope | Frozen plan | Strong collection | Registry after release |
+| --- | --- | --- | --- |
+| `g01-spark-decode-grouped-fixture-20261212-r1` | `e3fbdb191f89550a2f1c1500fce59c1e11e623a4a407da29ee1f543d3c1c19ea` | `3cc5e6cfa6a28c7561b68a0886e14bb924e943d67df0fc3d85f3b8ec9d73cccf` | `0ed39ac1c4ebc7a0ea222eb5b41f92131a2fbb9255a670ca0503a1f76e7cb0e3` |
+| `g01-spark-decode-grouped-fixture-20261212-r2` | `f9bf6754c05bd7153163385db5ad8720cb6dfab1ff1d98f50f6e4a16ae7e8114` | `68ee625f7bbd56183936ae68388ad1ff16e32c312f43ae391bbb27e17c7a86eb` | `53c6fb70fe042d7580786a077ae45d50e717c171e3eff70d7ffeddc2f3915743` |
+
+Replay locally with `python3 replay.py | cmp - offline-review.json` in
+each scope. A fresh GPU run uses
+`test-qwen4exp-ds4-moe-decode --cohort-timing 8 concentrated` for the
+discriminating case. The first source archive also carried the tracked
+documentation and evidence. The repeat uses a 51 MiB build-only
+archive from the committed tree.
 
 ### Spark original Q2 matched C1 and C4 at 256K
 
