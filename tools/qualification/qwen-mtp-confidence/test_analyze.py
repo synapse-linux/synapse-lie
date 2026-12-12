@@ -4,7 +4,9 @@ import unittest
 
 from analyze import analyze, CUTOFF, filtered_layout
 from compare import pass_widths
+from plain_q4 import paired_rates, plain_groups
 from report import frozen_layout
+from target_widths import summarize, target_windows
 
 
 def score(i, local, physical, bits):
@@ -14,6 +16,64 @@ def score(i, local, physical, bits):
 def event(i, token, keep, group=1, n=2):
     return (f"G01_DRAFT {group} {n} {i} {2*i} {i} 8192 2 {keep} 100 {token} "
             f"{token if keep == 2 else 123} 1 1 1 1 0 0 0 1 0 1 2 3")
+
+
+class TestTargetWindows(unittest.TestCase):
+    def test_paired_orders_and_control_variation(self):
+        trials = {"q4-mtp-"+s: dict(pp=p, tg=t, per_user=[8])
+                  for s, p, t in zip("abcd", (1000, 1002, 1001, 1005), (70, 72, 73, 71))}
+        self.assertTrue(paired_rates(trials)["follow_up"])
+        trials["q4-mtp-b"]["tg"] = 71
+        self.assertFalse(paired_rates(trials)["tg"]["passed"])
+        trials["q4-mtp-b"]["tg"] = 72
+        trials["q4-mtp-c"]["pp"] = 999
+        self.assertFalse(paired_rates(trials)["follow_up"])
+        trials["q4-mtp-d"]["per_user"] = [9]
+        with self.assertRaises(ValueError):
+            paired_rates(trials)
+
+    def test_plain_dispatch_coverage(self):
+        witness = "LIE_QWEN_Q4_PLAIN sessions=8 layers=48"
+        row = "G01_DRAFT 1 8 0 0 0 8192 1"
+        groups = [(1, 8, 0), (2, 8, 1)]
+        self.assertEqual(plain_groups([witness, row], True, groups), {1: 8})
+        self.assertEqual(plain_groups([row], False, groups), {})
+        for bad in ([witness, witness, row], [witness], [row],
+                    [witness.replace("48", "47"), row], [witness.replace("8 ", "7 "), row],
+                    [witness, row[:-1]+"2"], [witness, row.replace("1 8", "2 8")]):
+            with self.assertRaises(ValueError):
+                plain_groups(bad, True, groups)
+        with self.assertRaises(ValueError):
+            plain_groups([witness, row], False, groups)
+
+    @staticmethod
+    def trace(n, gid, start, end):
+        events = [event(i, 4, 1 + i % 2, gid, n).rsplit(" ", 3)[0]
+                  + f" {start} {end} {end+i}" for i in range(n)]
+        return events + [f"LIE_QWEN_MTP_BATCH_WITNESS sessions={n} target_rows={2*n}"]
+
+    def test_one_interval_per_full_call(self):
+        # Four active users with eight positions are not an eight-user control.
+        lines = (self.trace(4, 1, 1, 51) + self.trace(8, 2, 60, 75)
+                 + self.trace(8, 3, 83, 106))
+        windows = target_windows(lines)
+        self.assertEqual([w["group"] for w in windows], [2, 3])
+        self.assertEqual(summarize(windows), {
+            "16": dict(calls=2, median_ns=19, min_ns=15, max_ns=23,
+                       median_absolute_deviation_ns=4, proposed=16, accepted=8)})
+
+    def test_clock_and_commit_faults(self):
+        rows = self.trace(8, 1, 10, 20)
+        for field, altered in ((-3, 11), (-2, 22), (-1, 18), (5, 0), (17, 1)):
+            bad = rows.copy()
+            tokens = bad[3].split()
+            tokens[field] = str(altered)
+            bad[3] = " ".join(tokens)
+            with self.assertRaises(ValueError):
+                target_windows(bad)
+        for start, end in ((28, 28), (26, 30), (32, 30)):
+            with self.assertRaises(ValueError):
+                target_windows(rows + self.trace(8, 2, start, end))
 
 
 class TestConfidence(unittest.TestCase):
