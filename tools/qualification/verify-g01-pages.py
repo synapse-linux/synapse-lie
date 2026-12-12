@@ -402,6 +402,47 @@ def main():
         if f"{row[4]} tok/s" not in readme:
             raise SystemExit("Spark fixed-2K cohort C8 summary differs from source")
 
+    data = validation / "g01-spark-fixed2048-decode-service-2026-12-12.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Spark decode-service data differs from source")
+    service_source = json.loads(data.read_bytes())
+    measurements = service_source["rows"]
+    if (service_source["proto"] != expected_scope or
+            [(row["model"], row["width"]) for row in measurements] != [("Q2", 1), ("Q2", 8), ("Q4", 1), ("Q4", 8)]):
+        raise SystemExit("Spark decode service lost its fixed-2K measurement scope")
+    service_rows = []
+    for measurement in measurements:
+        width = measurement["width"]
+        samples = measurement["samples"]
+        if len(samples) != 2 or measurement["exact_streams"] != 2 * width:
+            raise SystemExit("Spark decode service lost its output witnesses")
+        rates = []
+        for sample in samples:
+            service = sample["decode_service"]
+            tokens = service["tokens"]
+            duration_ns = service["duration_ns"]
+            if (service["scope"] != "completed_executor_calls" or
+                    service["calls"] != sample["decode_batches"] + sample["decode_single_calls"] or
+                    tokens != sample["decode_batch_rows"] + sample["decode_single_calls"] or
+                    tokens != 32 * width or not 0 < duration_ns <= sample["wall_ns"]):
+                raise SystemExit("Spark decode-service denominator or token count differs from source")
+            rate = tokens * 1e9 / duration_ns
+            if abs(service["tokens_per_second"] - rate) > 1e-9:
+                raise SystemExit("Spark decode-service rate differs from raw timing")
+            rates.append((rate, tokens * 1e9 / sample["wall_ns"]))
+        service_rows.append([measurement["model"], str(width),
+                             f'{measurement["per_user_pp"]:,.2f}', f'{measurement["per_user_tg"]:.2f}',
+                             f'{median(pair[0] for pair in rates):.2f}', f'{median(pair[1] for pair in rates):.2f}'])
+    service_table = MatchedTable("g01-spark-decode-service-table")
+    service_table.feed(bench_html)
+    service_section = report.split("### Spark fixed-2K decode-service validation\n", 1)[1].split("\n### ", 1)[0]
+    markdown_service = [[value.strip() for value in line.strip("|").split("|")]
+                        for line in service_section.splitlines() if line.startswith(("| Q2 ", "| Q4 "))]
+    if (service_table.rows[1:] != service_rows or markdown_service != service_rows or
+            any(data.name not in surface for surface in (readme, service_section, bench_html)) or
+            any(row[4] not in readme or row[5] not in readme for row in service_rows[1::2])):
+        raise SystemExit("Spark decode-service table or evidence link differs from source")
+
     data = validation / "g01-spark-q4-context-2026-12-11.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
         raise SystemExit("Spark Q4 context data differs between project and Pages")

@@ -170,6 +170,11 @@ and TG32 at C1, C2, C4 and C8. The C1 per-user PP/TG medians are
 rates including prompt processing are 24.70 tok/s on Q2 and 5.71 tok/s on Q4.
 All 60 output streams match the archived reference for their model.
 [Spark fixed-2K cohort data](docs/development/validation/g01-spark-fixed2048-cohorts-2026-12-11.json).
+A separate fixed-2K run on `ca0b4c1a1` measures C8 aggregate decode service
+at **67.99 tok/s** on Q2 and **61.48 tok/s** on Q4. The corresponding
+end-to-end rates, including prompt processing, are 24.56 and 6.84 tok/s.
+All 36 output streams match their archived references.
+[Spark decode-service receipts](docs/development/validation/g01-spark-fixed2048-decode-service-2026-12-12.json).
 On original Q4 C1 AR, the Spark context walk reaches 65,536 tokens
 at 390.55 / 24.16 tok/s on its final increment. A separate cold
 131,072-token request reaches 387.61 / 24.24 tok/s. A platform thermal stop

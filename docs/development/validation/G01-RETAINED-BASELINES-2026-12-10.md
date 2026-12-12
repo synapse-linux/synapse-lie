@@ -2243,6 +2243,52 @@ plan is `extent-encoding-plan.json` and the receipt SHA256 is
 every observed row and has SHA256
 `32f569b306ccfaac8fffe1c480c98347e40a7b5fa166fe6041ee374d22b7cb2e`.
 
+#### Halo original Q4 at 24K with private PLE backing encodings
+
+Both private reflinks rewrite the 31,432 selected encoded extents from
+original Q4, preserving all 4,119,855,104 rewritten bytes per arm and
+the original header and inode. FIEMAP checks the full rewritten spans.
+The two layouts use about 7.00 GiB of additional available space at
+staging completion. Only the private model page cache is advised cold
+before each process. The synchronous reader and all model values stay
+fixed. The normal `67bce4242` client runs physical 2K–24K AR C1 walks
+at chunk2048, TG128 and release YaRN2 allocation. Every point after the
+first restores its previous prompt checkpoint with zero prefix replay.
+
+| Pair order | 24K suffix PP encoded → plain (tok/s) | 24K suffix TG (tok/s) | Summed prefill throughput through 24K (tok/s) |
+|---|---:|---:|---:|
+| Encoded first | 886.39 → 1,176.41 (+32.72%) | 27.86 → 27.21 | 716.74 → 703.50 (−1.85%) |
+| Plain first | 892.52 → 1,177.08 (+31.88%) | 27.51 → 27.90 | 767.29 → 712.99 (−7.08%) |
+
+The final 2,048-token block saves 569.61 and 554.73 ms. The previous
+11 prefill calls cost 1,214.79 and 2,993.67 ms more on the plain arm,
+so both whole-walk sums are slower. The summed rates exclude restore,
+decode and all time outside the prefill timers.
+
+The separate probe pair executes 32,036 reads per arm, of which
+31,985 fall within the known extent union. The median syscall falls
+from 502.12 to 63.57 µs and the consumer's blocked PLE time falls from
+656.20 to 98.66 ms. The plain arm observes 30,533 missing pages against
+24,364 for the encoded arm, with 24,363 pages in common. This confirms
+the reached storage path and faster service on the targeted suffix.
+It leaves the effects of earlier cache activity, physical extent
+placement and the exact missing-page set visible. Keep the existing
+reader and storage policy. A next isolation should restore the same
+22K checkpoint in both arms before the cold target request and directly
+verify target residency. Treat recovery of complete cold requests and
+long walks as separate acceptance checks.
+
+All 9,216 IDs match the external archive. All 69 sealed artifact hashes,
+independent replay, two empty retirement scans and external absence of
+both private file copies pass. Thermal peak is 89.75 °C.
+Plan `e61cdf437d21af9891fd96734600cb18967703266dce1f353c651c646a62902c`.
+Strong closure `32612f94255cf97f0ac885885951103fa94fea4f6a35e6bb1dcb0cb5ec305e84`.
+Release `8922ee1b1cc4f4d31655c84ea43bcf56eb04c4f27abd1276727046fe12ac38bf`.
+Registry `ea276d3ba52040cc3bf8ba8e414d0bd02f3525b042019cd6fae6f64e4ce66318`.
+From `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-extent-model24k-20261212-r1/`,
+replay `python3 review.py remote "$(cat plan.sha256)"` and
+`python3 prefill-walk-sum.py`.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
@@ -3851,6 +3897,35 @@ text hashes, including 36 stage artifacts, and reproduces the eight cells.
 SP18 still needs long-context cohort and final campaign evidence.
 Plan `44ebacb04fc88258fbbef27a396fe1b5c99513ca6d4884ab327968b0d3e903af`.
 [Sample data and receipt identity](g01-spark-fixed2048-cohorts-2026-12-11.json).
+
+### Spark fixed-2K decode-service validation
+
+The normal source `ca0b4c1a1` adds timing export to the shared client.
+The masked rebuild reproduces all four audited Q4 prefill/decode SASS
+hashes from `c469cfd5f`. The live client repeats two fixed PP2048,
+chunk2048, TG32 samples per width and model, with the original weights,
+AR, native RoPE, cache off and 4,096 positions. All 36 output streams
+match their references. Each C8 sample records 256 emitted tokens from
+37 batched calls and two single calls. The service metric divides total
+emitted tokens by the sum of completed decode-call durations, counting
+each batch once. End-to-end throughput includes prompt processing.
+
+| Model | Users | PP per user (tok/s) | TG per user (tok/s) | Aggregate decode service (tok/s) | End-to-end output (tok/s) |
+|---|---:|---:|---:|---:|---:|
+| Q2 | 1 | 2,380.51 | 26.98 | 26.98 | 15.56 |
+| Q2 | 8 | 2,544.01 | 9.44 | 67.99 | 24.56 |
+| Q4 | 1 | 481.74 | 24.31 | 24.31 | 5.73 |
+| Q4 | 8 | 497.68 | 8.56 | 61.48 | 6.84 |
+
+This qualifies the ledger on the original Spark inference paths at the
+stated widths. GPU peaks at 67 °C and sampled CUDA at 84,403 MiB. All 25
+retrieved hashes, including 20 sealed artifacts, and the two independent
+release scans pass. The original lock is released.
+Plan `7f18b050dc792eb0cac6afeeb676d2966403d96787e5321549a127568aa03992`.
+Registry `1836f9ef47e18c0e168f1bc5b018695a2387a1f5976a9623d7924f3955aed094`.
+[Source data](g01-spark-fixed2048-decode-service-2026-12-12.json).
+Run `python3 replay.py` from
+`worktrees/g01-spark-serving/evidence/g01-spark-decode-service-native-model2k-20261212-r1/`.
 
 ### Point current-source cross-build
 
