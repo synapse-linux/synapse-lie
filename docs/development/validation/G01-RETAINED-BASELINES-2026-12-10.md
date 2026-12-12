@@ -9080,6 +9080,56 @@ follow-up profiler attribution stay separate from uninstrumented rates.
 Local replay `python3 attribution.py | cmp - attribution.json` in
 `worktrees/g01-unified-qualification/evidence/g01-unified-halo-c8-mtp-witness-20261212-r1/`.
 
+#### Halo C8 target rows and serial completion
+
+The provider submits one common target forward for eligible greedy
+cohorts. It commits the accepted rows from that forward. On rejection,
+`Executor::Rollback` restores the selected recurrent, convolution and
+PLE frontier and truncates the logical target position. The sampled
+eager-correction branch can run a separate one-token target forward.
+That branch and the per-session fallback are separate from the eligible
+greedy cohort. The source does not replay every accepted proposal through
+an independent target decode in the common greedy path.
+
+`CompleteBatchRows` selects each sequence's logits and invokes
+`FinishDecode` in request order. The ordinary greedy GPU verifier
+downloads the small argmax record and synchronizes the stream.
+`Executor::Rollback` then downloads the full kept frontier and
+synchronizes again, including on an all-accepted chain when host logits
+are needed. For a full cohort with eight such speculative sessions, the
+frontier payload is 8 × 248,320 F32 words, or 7,946,240 bytes. This is a
+payload derived from the source geometry. Stream waits, shared device
+memory traffic and transport cost remain unmeasured on the reached C8
+path. The baseline C8 AR completion also downloads frontier logits
+per sequence. Price the incremental sync and state-restore costs before
+changing target arithmetic or the proposal controller.
+
+A separate diagnostic relink of the historical cohort frontend retains
+the entire HIP device image at
+`29ef543298c856f2046855c26a7384faf1814cef8fd0d13441c27532340cdc2d`.
+Host disassembly confirms the wrappers at the real decode and provider
+call sites. The bounded observer brackets 16 full C8 batches per arm
+with ROCtx ranges for the decode call, draft rounds, target and
+per-session completion. The outer remainder includes draft catch-up
+and host handoffs. The paired original-Q2 8K AR and MTP template keeps
+the physical IDs, TG128 and cache off. Its review checks complete output
+IDs before calculating stage times, the union of device activity, copy
+directions and synchronization counts. The local ROCm help check
+confirms selected-region and trace support on the target host. GPU
+profiling awaits its own runtime admission.
+
+The first reviewer rehearsal omitted the token hash from its simulated
+plan. The corrected replay accepts retained output logs and synthetic
+overlapping intervals, and refuses a missing target marker. Four
+focused host tests pass in normal and sanitizer builds. The first
+sanitizer run exited in LeakSanitizer under ptrace. The unrestricted
+CPU retry passes with LeakSanitizer active. Reproduce in
+`worktrees/g01-unified-qualification/evidence/g01-unified-halo-c8-mtp-phase-20261212-r1/`
+using `python3 rehearse.py`. The observer source, build identity and
+host test logs are in the sibling `g01-unified-halo-c8-mtp-phase-build-20261212-r1/`.
+Use the uninstrumented matched runs for throughput and this trace for
+attribution only.
+
 The original Q4 lossless row backing already exists. Its 102,400,491,520
 bytes and sealed source and data identities agree with the historical
 layout. The first metadata probe used the wrong receipt size. The

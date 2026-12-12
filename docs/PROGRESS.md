@@ -1,3 +1,13 @@
+## December 12 — Halo C8 speculation diagnosis
+
+Original Q2 at 8K C8 produces the same 1,024 output IDs in AR and MTP.
+MTP reduces scheduler calls from 135 to 99, with 330 accepted proposals
+out of 686. Aggregate decode falls from 89.27 to 80.20 tok/s. The
+eligible provider shares the target forward across users but completes
+each sequence serially. A same-device-image relink is ready to separate
+draft, target and completion costs. Timed GPU attribution is pending.
+[Matched results and source audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-target-rows-and-serial-completion).
+
 ## December 12 — Select the aligned direct Q4_K decode transport
 
 Original Q4 at fixed physical PP2048, chunk2048, TG32 and cache off
