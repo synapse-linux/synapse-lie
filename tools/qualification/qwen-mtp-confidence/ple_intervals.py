@@ -28,6 +28,9 @@ TIMING_PLAN = "459d1206ab4cef85dda1d566732810565972a499708cd4e1263bccf467c4511a"
 TIMING_PREVIOUS = dict(release_sha256="cb7ded53819e0a55a19fc7e6b4eacb44b6f34310ff0703150f37a5cad41027eb",
                        strong_sha256="6f079097bb24569bc10df9dcea8554ce64f67591b07ab5bfae9e1f5e2060c883")
 WAITS_PLAN = "f1f4c8340cb4ad50b59e92d7d5c3537f5beb96a08c82ea14276ea2f54e23ca03"
+GENERIC_PLAN = "bc8988a0d2c68723904530dfacce78185d025d5d1c4404002cd330fc165d30ad"
+GENERIC_PREVIOUS = dict(release_sha256="7a077a38ff73101857c507aa901ea37e3dcef70568f21486a68b3de01851df12",
+                        strong_sha256="6ea5ed9d76368c3b07ca3cbc69198480dd121d69b76f2a66535623f73a62f497")
 WAITS_PREVIOUS = dict(release_sha256="413a4fee2c902f0b91cc68800cecb0b5087255d638ab641972ba7f9ac8b24502",
                       strong_sha256="83df82efe682e894a3af7c6a7446d0221348dc4059a77a43cc5717c24c8c85ef")
 
@@ -202,11 +205,15 @@ def comparison(trials):
     return dict(orders=results, follow_up=all(m["passed"] for g in results.values() for m in g.values()))
 
 
-def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False):
-    unprofiled = unprofiled or owner_waits
+def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False, generic=False):
+    check(not (generic and owner_waits), "incompatible probes")
+    unprofiled = unprofiled or owner_waits or generic
     f32 = f32 or unprofiled
     full = full or f32
-    if owner_waits:
+    if generic:
+        digest, prior = GENERIC_PLAN, GENERIC_PREVIOUS
+        predecessor, source = "c8-waits", "c8-f32-build-20261212-r2"
+    elif owner_waits:
         digest, prior = WAITS_PLAN, WAITS_PREVIOUS
         predecessor, source = "c8-f32-timing", "c8-waits-build-20261212-r1"
     elif unprofiled:
@@ -261,7 +268,7 @@ def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False)
         args, env = w["argv"], dict(w["env"])
         attention = None
         if f32:
-            attention = label in "bceh"
+            attention = not generic and label in "bceh"
             check(env.pop("LIE_DIAG_C8_Q4_F32") == str(int(attention)), "attention arm")
             if unprofiled:
                 check(review["automatic_f32"] == attention, "timed selector")
@@ -315,7 +322,7 @@ def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False)
             check(len({c["profile"]["other_dispatch_sha256"] for c in position}) == 1,
                   "other dispatches changed")
     result = dict(**receipt, source=FIX, diagnostic=True, promoted=False, trials=trials)
-    if unprofiled and not owner_waits:
+    if unprofiled and not owner_waits and not generic:
         result.update(comparison(trials))
     return result
 

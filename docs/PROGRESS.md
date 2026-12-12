@@ -1,3 +1,12 @@
+## December 12 — Q4 C8 variation across identical controls
+
+The [generic control replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-control-variation)
+found 33 slow decode calls across six of eight unchanged cohorts. The
+median absolute gap between two generic pairs was 0.986% in decode and
+1.002% in prefill. Both original selector prefill gains stand out on
+this scale. The smaller generation differences remain inconclusive.
+Keep the original failed TG screen and production defaults.
+
 ## December 12 — Q4 C8 generation after prompt processing
 
 The [owner probe](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-decode-waits)

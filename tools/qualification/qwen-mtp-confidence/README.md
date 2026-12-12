@@ -513,3 +513,26 @@ of differences in raw credit. Report intervals at least 10 ms longer
 than the median of the four original controls at the same ordinal. This
 diagnostic threshold never excludes observations or changes the earlier
 gate. Preserve nulls where no clock sample falls inside an interval.
+
+### Q4 C8 control variation
+
+Run the sealed control replay from the qualification worktree.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence/c8_variation.py
+doc=docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+python3 -B "$tool" evidence/g01-unified-q4-c8-generic-20261212-r1 --check-table "$doc"
+```
+
+The eight controls all use the same timing executable, dispatch flags,
+input IDs and FAIR order. Check the original selector runs against the same
+AR oracle and ordered credit ledger. Partition generation into seven calls
+during admission and 90 later calls. The first 64 of those 90 have eight
+rows. A pending prefill can separate calls during admission.
+
+For each phase, enumerate the three ways to partition every four runs into
+two pairs. With summed durations A and B the absolute gap is
+`200 * abs(A-B) / (A+B)` percent. Report median, median absolute deviation
+and nearest-rank p95. The signed historical contrasts use the candidate
+as A. Keep all trials and the original acceptance decision. The 210
+partitions reuse eight controls and provide a descriptive scale only.
