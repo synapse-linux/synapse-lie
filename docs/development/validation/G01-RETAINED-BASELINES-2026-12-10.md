@@ -1080,6 +1080,82 @@ The next comparison holds the binary, physical history and F32 setting
 fixed and changes only the archived Q4 prefill options, with automatic
 dispatch left to a separate promotion and correctness decision.
 
+#### Halo Q4 routed prefill configuration isolation
+
+One normal `8087834f4` binary replays the archived original Q4 input
+with physical PP2048, chunk2048, TG128, C1 MTP, cache off and native
+4,096-position allocation. All arms disable the new F32 lookahead.
+Two opposite orders cross the four archived Q4 routing options with
+the fused GDN option. Separate TG1 traces verify the reached leaves.
+
+| Configuration | PP A / B (tok/s) | Median TG (tok/s) | First difference from the archived IDs |
+| --- | ---: | ---: | --- |
+| Default | 611.85 / 608.48 | 38.125 | Token 69 |
+| Fused GDN only | 619.55 / 618.57 | 38.100 | Token 69 |
+| Grouped Q4 routes | 1,635.61 / 1,642.15 | 37.027 | Exact |
+| Grouped Q4 routes and fused GDN | 1,701.36 / 1,697.45 | 36.982 | Exact |
+
+The route factor explains the large difference in this fixed comparison.
+It restores 48 half-wave Q4_K gate/up launches and 96 pad-alias MXFP4
+down launches. Their sum is 338.93 ms in the route-only arm. The default's
+`mul_mat_vec_q_moe` sum is 1,878.11 ms, and the archive-like arms
+reduce it to about 7.15 ms for remaining uses. The same 12 F32 attention
+launches run in all traces. Fused GDN changes the 36 row-split launches
+to 36 panel16 launches and adds 3.37% and 4.02% PP within the grouped
+pairs. Its presence does not change the outputs or MTP counters within
+either route group. Differing routes give different free-generation
+streams and acceptance counts, so the TG differences include workload.
+
+The reviewer, all 93 artifact hashes and both empty retirement scans
+pass. Reproduce with `python3 review.py remote "$(cat plan.sha256)"`
+under `worktrees/g01-halo-serving/evidence/g01-halo-q4-prefill-config-factorial-20261212-r1/`.
+Plan `a28b258328b8f5a443db116ae523b137baccd525f1e57fffdcc2d48ae4dbf0d6`.
+Registry `155446ef37027d2f64f1d40f765b5d16ccba5c71151486d37a6e9888c5819d32`.
+This reconstructs the earlier configured C1 2K MTP prefill measurement.
+The historical AR target, default selection, broader prompt geometry
+and task quality have separate exit criteria.
+
+The Q4 quality follow-up uses the same normal server implementation
+with the base and combined profiles. Both the AR and the MTP arms
+pass exact recall, integer JSON arithmetic and a typed tool call.
+All prompts compute two chunks, with 3,051, 3,062 and 3,369 physical
+tokens and zero cache reuse. Completion counts and finish reasons
+match between profiles. MTP drafts and accepts match per task. The
+review checks the emitted tool-call structure without executing it.
+All 12 tests, the replay, 58 artifact hashes and both empty process,
+KFD and loopback-port retirement scans pass. This bounds quality at
+the tested C1 4K capacity. Plan
+`0e2e2e9513f229856754c3333e75d7410173da61693347b542e46f9e6e5d4e57`,
+released registry
+`a3b5c85e264bb3927f274110ac2f46479862310f8055bcc606ba60c7883545b0`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-prefill-config-quality-20261212-r1/`.
+
+The AR follow-up keeps the same original Q4 model, 2,048 physical
+input IDs, chunk2048, TG128, C1, F32 selector and 4K capacity. In ABBA,
+default PP is 610.02 and 611.15 tok/s. Grouped routes plus fused GDN
+reach 1,698.21 and 1,697.20. Both selected runs preserve all 128
+archived AR IDs. The default diverges at token 69 in both arms. Median
+TG is 29.016 and 28.943 respectively. Those free-generation streams
+carry different token histories. The selected trace reaches 48
+Q4_K gate/up, 96 MXFP4 down and 36 fused GDN calls, and both traces
+keep the 12 F32 attention calls.
+
+The frozen AR reviewer exits 1 because the profiler's output directory
+still names the earlier MTP scope. The four misplaced files were
+collected separately. The two overwritten kernel traces were
+restored from the verified original MTP bytes under the registry lock.
+The 93 earlier MTP hashes verify again. The local AR replay applies
+the frozen reviewer to its 49 sealed artifacts and four separately
+recovered profiling files. It passes. The release checker verifies
+both empty retirement scans. The preparation script now pins the
+profiler output directory to the active scope.
+Plan `ebea36349af5bfbce59cebf370ade20cf7832c736befcb2e4dde22e87d2f001e`,
+registry `b40e3cdd57a9b4eccdb18431c5460d83070c834cf360b49c45998e6b9012c7a3`.
+Run `python3 replay-recovered.py` in
+`worktrees/g01-halo-serving/evidence/g01-halo-q4-prefill-config-ar-20261212-r1/`.
+The 4K measurements demonstrate the configuration effect. Qualification
+at release allocation and the automatic policy remain separate gates.
+
 #### Four-head dense F32 attention at fixed 2K
 
 The paired workgroup change shares half K/V loads across four query heads
@@ -2218,6 +2294,17 @@ the state owner. A useful fixture would compare every retained PLE history
 word and the next proposal after the first or second draft is rejected.
 This keeps PLE history rewind distinct from GDN and predictor-state
 restoration. [PLE rewind case study](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/ple-conv-history-rewind-by-recompute.md).
+
+The composed Halo source captures one nine-position PLE history with
+10,240 F32 values per position. In the two- and three-row C1 verifier
+the explicit serial PLE snapshots copy one or two such histories,
+360 or 720 KiB of payload respectively. A partial commit adds one
+history copy back and restores the n-gram window. The separate exact
+serial verifier copies up to 108 MiB of F32 recurrent state per
+captured boundary across its 36 linear layers, before convolution
+state. These are source-derived payloads for the named paths.
+Measure reached copy durations and critical-path waits before
+trading either snapshot for recomputation.
 
 Two transfers now have original-weight results. Grouping the Halo Q2
 gate/up work raises adaptive MTP decode from 34.509 to 35.194 tok/s with
