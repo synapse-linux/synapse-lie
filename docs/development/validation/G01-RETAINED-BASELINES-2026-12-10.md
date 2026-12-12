@@ -2172,6 +2172,77 @@ budget, actual read and transfer time, blocked wait and PP visible.
 Replay `python3 catalog-ple-row-replay.py` in the same scope.
 [Engram case study](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/model-specific/engram-prefill-chunk-dedup-and-prefetch.md).
 
+#### Halo Q4 long-frontier reader concurrency and extent encoding
+
+An offline sweep clips each sealed syscall interval to the consumer's
+blocked PLE interval. Of 64 chunks, 50 have a positive blocked interval.
+The median of their blocked times is 159.10 ms. The median share covered
+by at least one read with a missing page is 99.968%. The median share
+with at least 24 out of 32 readers in a syscall is 98.43%. The largest
+gap after the final syscall ends is 0.092 ms. These are host observations
+from an instrumented run. They prioritize service time below the reader
+over its launch, reader count or completion bookkeeping.
+
+| Current walk, earlier-first pair | Blocked PLE (ms) | At least 24 active reads (ms) | Submit-to-consumer lead (ms) | Time after last read (ms) |
+|---|---:|---:|---:|---:|
+| 24,576 | 395.55 | 393.08 | 17.99 | 0.032 |
+| 26,624 | 692.45 | 690.11 | 17.12 | 0.042 |
+
+The read-side replay finds 7,080 and 12,880 exactly matched row offsets
+at the two frontiers. Each is missing before a syscall of at least 1 ms
+in the slower walk and fully resident before a sub-ms syscall in the
+other walk. Read-only FIEMAP on the same original inode inspects 16 rows
+per frontier at evenly spaced ranks by slow-read duration. All 32 sampled
+rows sit in Btrfs `ENCODED` extents. Their missing-page times range from
+1.000 to 4.572 ms and resident times from 0.32 to 0.93 µs. The file stat
+matches the sealed trace before and after mapping. The metadata probe
+uses no payload reads, synchronization flag or GPU work.
+
+The follow-up replays the exact 32 row offsets on two byte-identical
+4 MiB private fixtures on the same mount. The control clones 32 bounded
+128 KiB source ranges before copying their bytes to the two scratch
+layouts. FIEMAP verifies encoded extents in one arm and unencoded ones in
+the other. `mincore` verifies all 34 touched pages are absent before each
+first request and resident before each repeat. Six opposing pairs use the
+same 32 threads and row sizes with no GPU clients. Every returned byte
+matches. Original metadata is unchanged and the scratch paths are removed.
+
+| Median across six groups per arm | Unencoded | Encoded |
+|---|---:|---:|
+| Cold group wall span | 0.590 ms | 0.923 ms |
+| Cold per-group median syscall | 0.253 ms | 0.498 ms |
+| Cold summed thread CPU time | 0.417 ms | 1.308 ms |
+| Resident group wall span | 0.492 ms | 0.487 ms |
+
+The encoded group is slower on all six cold pairs. These samples include
+host thread dispatch, and filesystem encoding also changes physical layout.
+The results establish a repeatable cost in this small cold-read control.
+Storage-device cache and block timings remain unobserved, and the fixture
+cannot explain every millisecond of the full-model wait or predict PP.
+The 24K footprint preflight finds 32,038 distinct issued row offsets in
+the union of the four sealed runs. Of those, 32,033 occur in all four.
+The initial equality check fails on the five differing offsets and the
+replay uses their union. FIEMAP finds 31,433 extents, of which 31,432 are
+encoded. They account for 4,119,855,104 logical bytes (3.84 GiB) if
+materialized unencoded. Available space at observation is 70,819,500,032
+bytes. These are footprint bounds for the observed suffix, excluding
+metadata, work setup and any additional rows at the next run. Gate a
+matched original-model comparison on verified byte identity, actual
+staged space and the reached extent coverage. Retain the original weights
+and the synchronous reader while collecting that proof.
+
+From the scope above run `python3 blocked-read-partition.py` and
+`python3 select-extent-sample.py`. `probe-extent-flags.py` reads the latter
+JSON as its argument on the model host. The released local outputs are
+`blocked-read-partition.json`, `extent-sample.json` and `extent-flags.json`.
+`extent-encoding-control.py` uses the same probe helpers. The retained
+plan is `extent-encoding-plan.json` and the receipt SHA256 is
+`a4aec8f3eece0a2df9d610a4f6b2fc9b45e0021d0967dcc48cb596711c2dc279`.
+`extent-union-input.py` and `extent-union-probe.py` produce
+`extent-union-plan.json` and `extent-union-result.json`. The latter covers
+every observed row and has SHA256
+`32f569b306ccfaac8fffe1c480c98347e40a7b5fa166fe6041ee374d22b7cb2e`.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
