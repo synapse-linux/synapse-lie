@@ -10949,6 +10949,45 @@ worktree with retained local evidence, reproduce the report with
 python3 -B tools/qualification/qwen-mtp-confidence/phase_cost.py evidence/g01-unified-c8-phase-split-20261212-r1
 ```
 
+#### Halo target batches by user count
+
+The [width replay](g01-halo-c8-widths-2026-12-12.json) at `1cb256f3d`
+uses the same [instrumented mixed run](#halo-mixed-c8-host-phases-and-q4-session-arrivals).
+Group only calls that reached a vector target, by number of active users.
+Exclude individual arrivals even when eight users are present. Divide
+each interval by the number of **emitted tokens** in its group. The
+eight-user groups have different lengths and end positions. The smaller
+widths have only a few calls each. These comparisons locate costs within
+one trace. They cannot establish sustained serving rates.
+
+| Eight users | Calls | Target positions | Emitted | Target ms/token | Catch-up | Draft rounds | Completion | Other | Total ms/token |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Q2 AR | 121 | 968 | 968 | 10.794 | 0.000 | 0.000 | 0.058 | 0.073 | 10.925 |
+| Q2 MTP | 77 | 1,231 | 908 | 10.785 | 0.302 | 0.294 | 0.713 | 0.128 | 12.222 |
+| Q4 AR | 121 | 968 | 968 | 13.366 | 0.000 | 0.000 | 0.055 | 0.066 | 13.487 |
+| Q4 MTP | 69 | 1,103 | 842 | 10.992 | 0.324 | 0.291 | 0.528 | 0.046 | 12.181 |
+
+Q2 verified 616 base positions and 615 proposals, kept 292 and rejected
+323. The replay counter is zero. At eight users, 76 calls verified 16
+positions each and one verified 15. The target saved just 0.010 ms per
+emitted token against AR. The total deficit was 1.297 ms per token.
+Subtracting the full extra catch-up and draft intervals would still
+leave 0.701 ms. Subtracting the rejected-state restore delta as well
+would leave 0.252 ms. These are arithmetic sensitivities holding all
+other work fixed. Head time is nested in draft rounds and restore time
+in completion. Counting those costs twice would overstate the opportunity.
+
+Q4 saved 2.374 ms in the target per emitted token and 1.305 ms overall
+within this subset. The earlier unbatched arrivals can reverse that
+result over a whole cohort. For Q2 prioritize the cost of 15/16-position
+verification against eight AR rows alongside rejected-state restoration.
+Predictor-only work cannot cover the observed gap at fixed acceptance.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/phase_cost.py --by-width \
+  evidence/g01-unified-c8-phase-split-20261212-r1
+```
+
 #### Halo Q4 C8 ready peers during session arrivals
 
 The [phase observations](#halo-mixed-c8-host-phases-and-q4-session-arrivals)
@@ -11039,6 +11078,81 @@ worktree with the retained builds and a writable temporary directory.
 ```sh
 python3 -B tools/qualification/qwen-mtp-confidence/q4_seeds.py \
   evidence/g01-unified-q4-seed-peers-c8-20261212-r1 \
+  --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+```
+
+#### Halo Q4 C8 short and repetitive inputs
+
+**Decision.** Leave the ready-peer split off by default. Both decode
+comparisons passed. Each cohort failed the predeclared prefill guard
+in its first pair. The data support a decode benefit and leave the
+cause of prefill variation open.
+
+The [transfer report](g01-halo-q4-ready-transfer-2026-12-12.json)
+reuses the [mixed-run binary](#halo-q4-c8-ready-peers-during-session-arrivals)
+from `3d80e7482`. The masked identity, Q4 backing and executable digest
+match. Short takes eight disjoint 2,048-token windows starting at offset
+65,536 in the retained mixed corpus. Repeat uses the eight 8,192-token
+December 4 inputs. Each group uses a single AR control then MTP ABBA.
+Only B enables `LIE_DIAG_QWEN_Q4_SEED_PEERS`. C8, greedy, TG128,
+context 16,384, native RoPE, chunk 2,048, no cache, no warmup.
+Rates are aggregate tokens per second over the core phase timers.
+The PP numerator is 16,384 or 65,536 and TG always uses 1,024.
+
+| C8 cohort | Arm | PP | TG | Dispatches | Accepted / offered | Ready batches |
+|---|---|---:|---:|---:|---:|---:|
+| short | AR | 1,368.68 | 72.912 | 135 | — | 0 |
+| short | MTP A1 | 1,425.83 | 72.934 | 97 | 360 / 650 | 0 |
+| short | MTP B1 | 1,360.14 | 77.546 | 97 | 360 / 650 | 6 |
+| short | MTP B2 | 1,403.70 | 77.940 | 97 | 360 / 650 | 6 |
+| short | MTP A2 | 1,405.41 | 72.365 | 97 | 360 / 650 | 0 |
+| repeat | AR | 1,073.29 | 72.597 | 135 | — | 0 |
+| repeat | MTP A1 | 1,211.90 | 84.016 | 81 | 469 / 543 | 0 |
+| repeat | MTP B1 | 1,207.67 | 91.392 | 81 | 469 / 543 | 6 |
+| repeat | MTP B2 | 1,209.13 | 90.991 | 81 | 469 / 543 | 6 |
+| repeat | MTP A2 | 1,209.63 | 84.108 | 81 | 469 / 543 | 0 |
+
+* Short pooled MTP TG rose from 72.649 to 77.742 (+7.01%).
+  Both pairs (+6.32%, +7.71%) beat the 0.79% control spread.
+  PP fell from 1,415.55 to 1,381.58 (−2.40%). The first pair
+  lost 4.61% against a 1.45% spread. The second lost 0.12%.
+* Repeat pooled MTP TG rose from 84.062 to 91.191 (+8.48%).
+  Both pairs (+8.78%, +8.18%) beat the 0.11% control spread.
+  PP moved from 1,210.76 to 1,208.40 (−0.20%). Losses of 0.35%
+  and 0.04% straddle a 0.19% control spread.
+
+All 8,192 generated MTP IDs matched the 2,048 corresponding ordered
+AR IDs across the four repetitions per input. Repeat also reproduced
+the historical AR output. Users 1 and 6 repeat a two-token cycle in
+both modes. These prompts establish sensitivity to acceptance, with
+no independent quality score. Each B run reached six ready-peer batches.
+Both MTP arms preserved per-user counts. The AR controls have no
+repeat estimate. Comparing a single AR PP against the following MTP
+runs cannot establish a prefill benefit from speculation.
+
+Whole-command CPU peak was 93 °C under a 100 °C limit. Clock samples
+span loading and generation, so they cannot explain a prefill change.
+The next check needs markers for prefill intervals, including work
+between staggered admissions, paired with a same-binary control and
+a separately timed run. Do not change the acceptance limits after
+seeing the measurements.
+
+The window `evidence/g01-unified-q4-seed-transfer-c8-20261212-r1/`
+passed remote review, release at 19:31:46 UTC, both empty post-release
+scans and local replay of 75 hashes. Review tools at `3cdc74c97`.
+Host checks in `evidence/g01-unified-q4-seed-checks-20261212-r1/`
+passed 30 Python tests and five CTests repeated three times on each of
+the normal and sanitized builds. The first synthetic width fixture had
+an invalid wide marker and was corrected. LeakSanitizer failed under
+ptrace. Outside ptrace the isolated adapter fixture passed 4,096 cases
+per switch position plus a permuted C8 to C1 drain. The drain resets
+one predictor per step and alternates the retired row between initial
+and ready. Real Q4 server disconnect, cancellation and graph reuse
+with the split enabled remain open.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q4_transfer.py \
+  evidence/g01-unified-q4-seed-transfer-c8-20261212-r1 \
   --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
 ```
 
