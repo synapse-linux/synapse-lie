@@ -11156,6 +11156,84 @@ python3 -B tools/qualification/qwen-mtp-confidence/q4_transfer.py \
   --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
 ```
 
+#### Halo Q4 C8 prefill order
+
+The [ten traced runs](g01-halo-q4-prefill-policy-2026-12-12.json)
+use the same 2K and 8K physical inputs as the preceding transfer check.
+Each of eight users generates 128 tokens. PP and aggregate TG in tok/s
+use summed executor times. Each PP call consumes 2,048 tokens. For short
+and repeat, the historical frontend inherits FAIR. Cold uses the same
+8K prompts as repeat under the server's exclusive policy in the direct
+core. Only the short MTP ABBA comparison repeats both arms. Lowercase
+a and d leave the ready-peer split off, b and c enable it. AR is greedy.
+
+| C8 run | PP | TG | PP calls before width ≥3 | Mean early PP ms | Mean later PP ms | Reader active ms |
+|---|---:|---:|---:|---:|---:|---:|
+| short-a | 1,364.37 | 69.730 | 3 | 1,523.0 | 1,487.9 | 768.8 |
+| short-b | 1,365.88 | 75.880 | 3 | 1,501.1 | 1,498.4 | 722.3 |
+| short-c | 1,415.23 | 77.916 | 3 | 1,455.5 | 1,442.0 | 250.9 |
+| short-d | 1,416.15 | 72.966 | 3 | 1,462.3 | 1,436.5 | 165.8 |
+| repeat-ar | 1,185.44 | 72.929 | 27 | 1,700.5 | 1,874.4 | 2,349.5 |
+| repeat-a | 1,205.18 | 83.341 | 27 | 1,684.0 | 1,782.4 | 910.8 |
+| repeat-b | 1,209.90 | 91.435 | 27 | 1,672.2 | 1,803.3 | 527.7 |
+| cold-ar | 1,200.82 | 73.010 | 12 | 1,714.7 | 1,700.0 | 1,120.9 |
+| cold-b | 1,204.41 | 91.275 | 12 | 1,682.1 | 1,711.4 | 1,010.1 |
+| cold-a | 1,203.79 | 84.805 | 12 | 1,687.6 | 1,709.5 | 1,000.9 |
+
+The first three-row decode is the earliest possible split of a new row
+from two ready peers. Before that dispatch the short controls already
+differ by 60.8 ms per chunk. Across all chunks the first off/on pair
+was within 0.12% in PP, and the second on/off pair within 0.07%.
+The median of per-chunk median GPU clocks moved from approximately
+2,720/2,726 MHz to 2,787/2,796 MHz. Reader activity also changed.
+Its submit-to-ready intervals overlap computation. Neither correlation
+isolates a cause. The earlier untraced PP failures stand.
+
+In the 8K runs FAIR had completed 27 of 32 chunks by the first
+three-row dispatch. Exclusive prefill completed 12. All three exclusive
+runs advanced one prompt at a time in FIFO order. Each held the owner
+for four chunks with zero intervening decode starts and no foreign cold
+prefill. One decode batch ran between successive owners, growing from
+one to seven rows. All runs reached eight rows without dropped trace
+events. The 8K MTP arms accepted 469 of 543 offers and the enabled
+arms reached six splits. Two repetitive users (indices 1 and 6) also
+repeated in AR. All 10,240 IDs matched their same-input AR oracles.
+This tests order and parity. It does not qualify task quality or HTTP
+disconnects. Single traced observations cannot promote either switch.
+
+The masked relink preserved the HIP image of `3d80e7482`. Maximum CPU
+temperature was 94.625 °C against the 100 °C limit. Review, release at
+19:53:34 UTC, two empty retirement scans, local review and 75 file
+hashes passed. Replay tools at `27f96f36a`. The first offline parser
+mistakenly keyed the sample by user. The corrected parser requires
+one cohort sample and eight per-user rows. Replay from the unified tree.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/intervals.py \
+  evidence/g01-unified-q4-prefill-policy-20261212-r1 \
+  --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+```
+
+**Separate host finding.** A second cold prompt that could not run
+still suppressed the current owner's optional next-chunk hint. In
+`evidence/g01-unified-q4-prefill-forensics-20261212-r1/`, the old
+fixture failed the missing hint assertion (CTest exit 8). At
+`a2c114c58` the scheduler and preparation owner share peer eligibility.
+The normal and sanitized tests passed three repetitions with promotion,
+one-slot refusal, cancellation and pending I/O retirement. This change
+postdates every GPU row above. Test it separately for the same 8K
+exclusive workload before inferring any speed effect. A one-chunk
+prompt has no next chunk to prepare.
+
+```sh
+for flavor in normal sanitizer; do
+  dir=build/g01-unified-host-$flavor
+  cmake --build "$dir" --parallel 2 --target test-core-preparation-owner test-core-scheduler
+  ctest --test-dir "$dir" --no-tests=error --output-on-failure --repeat until-fail:3 \
+    -R '^(core-preparation-owner-retirement|core-scheduler.*)$'
+done
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
