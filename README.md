@@ -207,6 +207,14 @@ physical tokens per user, with per-user PP/TG of **1,966.69 / 11.95** and
 C1 runs. Each rate comes from one cold cohort.
 See the [deep Q2 replay](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q2-deep-c4-and-c2-cohorts).
 
+On `ca0b4c1a1`, original Spark Q2 at **131,072 physical tokens per user**
+measures **2,046.46 / 26.72 PP/TG** at C1 and **1,958.22 / 7.67 PP/TG**
+per user at C8. The C8 aggregate decode service is **59.33 tok/s** and
+end-to-end output is **1.85 tok/s**, including all eight prompts.
+All 1,024 C8 output IDs match the same-build C1. Each width contributes
+one cold observation.
+[Matched Spark Q2 128K data](docs/development/validation/g01-spark-q2-128k-c1-c8-2026-12-12.json).
+
 The normal Spark build `c469cfd5f` runs original Q4 at **16,384 tokens
 with C4** and **65,536 tokens with C2**. Per-user PP/TG are **486.26 / 11.03**
 and **478.30 / 13.85 tok/s**, respectively. Both cold cohorts reach the
