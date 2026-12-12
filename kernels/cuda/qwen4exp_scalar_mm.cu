@@ -154,18 +154,21 @@ __global__ void narrow_one_mm(const __nv_bfloat16 *__restrict__ x,
 /* Adapt DS4's per-output CTA scheduling for the N4/K10240 F16 decode
  * projection. Each lane retains the original scalar K traversal and warp
  * reduction, preserving the model's F32 output bits. Prefill is separate. */
+template<bool COHORT>
 __global__ void narrow_four_f16_rowcta(const __nv_bfloat16 *__restrict__ x,
-    const __half *__restrict__ weights,float *__restrict__ output) {
-    const unsigned row=blockIdx.x,lane=threadIdx.x;
-    const __half *weight=weights+(uint64_t)row*10240u;
+    const __half *__restrict__ weights,float *__restrict__ output,uint32_t stride) {
+    const unsigned column=blockIdx.x,lane=threadIdx.x;
+    const unsigned row=COHORT?blockIdx.y:0u;
+    const __half *weight=weights+(uint64_t)column*10240u;
+    const __nv_bfloat16 *input=x+(uint64_t)row*stride;
     float value=0.f;
     for(unsigned k=lane;k<10240u;k+=32u)
-        value=__fmaf_rn(__bfloat162float(x[k]),
+        value=__fmaf_rn(__bfloat162float(input[k]),
                         __half2float(weight[k]),value);
 #pragma unroll
     for(unsigned delta=16u;delta;delta>>=1u)
         value+=__shfl_down_sync(0xffffffffu,value,delta);
-    if(!lane)output[row]=value;
+    if(!lane)output[row*4u+column]=value;
 }
 
 __device__ __forceinline__ void async_copy_16(
@@ -631,14 +634,18 @@ extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_n4_input_reuse_enqueue(
 extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
     lie_cuda_qwen4exp_scalar_mm_sizes sizes;
-    if(!a||a->m!=1u||a->n!=4u||a->k!=10240u||
+    if(!a||!a->m||a->m>8u||a->n!=4u||a->k!=10240u||
        a->weight_type!=LIE_GGUF_F16||!a->output_f32)return LIE_INVALID;
     lie_status st=lie_cuda_qwen4exp_scalar_mm_validate(a,&sizes,e);
     if(st!=LIE_OK)return st;
-    narrow_four_f16_rowcta<<<4,32,0,static_cast<cudaStream_t>(a->stream)>>>(
-        static_cast<const __nv_bfloat16 *>(a->x.data),
-        static_cast<const __half *>(a->weights.data),
-        static_cast<float *>(a->output.data));
+    auto stream=static_cast<cudaStream_t>(a->stream);
+    auto input=static_cast<const __nv_bfloat16 *>(a->x.data);
+    auto weights=static_cast<const __half *>(a->weights.data);
+    auto output=static_cast<float *>(a->output.data);
+    if(a->m==1u)
+        narrow_four_f16_rowcta<false><<<4,32,0,stream>>>(input,weights,output,a->input_stride);
+    else
+        narrow_four_f16_rowcta<true><<<dim3(4,a->m),32,0,stream>>>(input,weights,output,a->input_stride);
     return cuda_result(cudaGetLastError(),e);
 }
 

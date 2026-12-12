@@ -58,8 +58,9 @@ lie_status lie_cuda_qwen4exp_scalar_mm_ds4_decode_enqueue(
  * Selection requires the internal qualification build, not a user option. */
 lie_status lie_cuda_qwen4exp_scalar_mm_ds4_prefill_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *,lie_error *);
-/* Exact decode-only N4/K10240 F16-weight/F32-output route. The caller owns phase
- * selection; this entry point refuses every other geometry/source type. */
+/* Exact decode-only M1..8/N4/K10240 F16-weight/F32-output route. Each CTA
+ * serves one input row and one output column with the scalar reduction order.
+ * The caller owns phase selection. */
 lie_status lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *, lie_error *);
 /* DS4 Spark vector-load/eight-warp N4 decode. Same original F16 weights and

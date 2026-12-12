@@ -285,7 +285,10 @@ static int run_case(uint32_t rows, uint32_t outputs, uint32_t k,
             if(!paired_ok)goto done;
             printf("{\"native_f16_n4_split8\":{\"calls\":512,\"scalar_ms\":[%.6f,%.6f],\"split8_ms\":[%.6f,%.6f],\"source_fma_oracle\":true}}\n",
                 paired[0],paired[2],paired[1],paired[3]);
-            if(lie_test_native_mm_n4_rowcta_enqueue(&a,&e)!=LIE_OK ||
+        }
+        if(rows<=8u) {
+            if(!cuda_ok(cudaMemsetAsync(dy,0xff,y_bytes,stream),"N4 row CTA output poison") ||
+               lie_test_native_mm_n4_rowcta_enqueue(&a,&e)!=LIE_OK ||
                !cuda_ok(cudaStreamSynchronize(stream),"N4 row CTA completion") ||
                !cuda_ok(cudaMemcpy(candidate_output,dy,y_bytes,cudaMemcpyDeviceToHost),
                         "N4 row CTA download") ||
@@ -298,7 +301,7 @@ static int run_case(uint32_t rows, uint32_t outputs, uint32_t k,
             int row_ok=cuda_ok(cudaEventCreate(&r_start),"row CTA timer start")&&
                        cuda_ok(cudaEventCreate(&r_stop),"row CTA timer stop");
             for(unsigned pass=0;pass<4u&&row_ok;++pass) {
-                const unsigned rowcta=pass&1u;
+                const unsigned rowcta=pass==1u||pass==2u;
                 for(unsigned i=0;i<8u;++i) {
                     const lie_status s=rowcta?lie_test_native_mm_n4_rowcta_enqueue(&a,&e):
                         lie_cuda_qwen4exp_scalar_mm_enqueue(&a,&e);
@@ -319,8 +322,9 @@ static int run_case(uint32_t rows, uint32_t outputs, uint32_t k,
             if(r_start)cudaEventDestroy(r_start);
             if(r_stop)cudaEventDestroy(r_stop);
             if(!row_ok)goto done;
-            printf("{\"native_f16_n4_rowcta\":{\"calls\":512,\"scalar_ms\":[%.6f,%.6f],\"rowcta_ms\":[%.6f,%.6f],\"bitwise_equal\":true}}\n",
-                row_time[0],row_time[2],row_time[1],row_time[3]);
+            printf("{\"native_f16_n4_rowcta\":{\"rows\":%u,\"stride\":%u,\"calls\":512,"
+                   "\"scalar_ms\":[%.6f,%.6f],\"rowcta_ms\":[%.6f,%.6f],\"bitwise_equal\":true}}\n",
+                rows,stride,row_time[0],row_time[3],row_time[1],row_time[2]);
         }
     }
     ok = 1;
@@ -334,12 +338,18 @@ done:
     return ok;
 }
 
-int main(void) {
+int main(int argc,char **argv) {
+    const int cohort=argc==2&&!strcmp(argv[1],"--n4-cohort");
+    if(argc!=1&&!cohort)return 2;
     int devices = 0;
     if (!cuda_ok(cudaGetDeviceCount(&devices), "device query") || !devices) return 77;
     cudaStream_t stream = NULL;
     if (!cuda_ok(cudaStreamCreateWithFlags(&stream, cudaStreamNonBlocking), "stream")) return 1;
-    int ok = run_case(1u, 67u, 256u, 256u, LIE_GGUF_F32, 1u, 1u, 0u, stream) &&
+    int ok = 1;
+    if(cohort) {
+        for(unsigned rows=2u;rows<=8u&&ok;++rows)
+            ok=run_case(rows,4u,10240u,10240u+(rows&1u),LIE_GGUF_F16,0u,1u,0u,stream);
+    } else ok = run_case(1u, 67u, 256u, 256u, LIE_GGUF_F32, 1u, 1u, 0u, stream) &&
         run_case(17u, 67u, 256u, 257u, LIE_GGUF_F32, 0u, 1u, 0u, stream) &&
         run_case(129u, 67u, 256u, 256u, LIE_GGUF_F32, 1u, 1u, 0u, stream) &&
         run_case(129u, 67u, 256u, 256u, LIE_GGUF_F16, 0u, 0u, 0u, stream) &&
@@ -357,6 +367,8 @@ int main(void) {
     const int sync_ok = cuda_ok(cudaStreamSynchronize(stream), "final completion");
     const int close_ok = cuda_ok(cudaStreamDestroy(stream), "stream close");
     if(ok && sync_ok && close_ok)
-        puts("{\"scope\":\"synthetic-native-f16-f32\",\"cases\":15,\"source_fma_oracles\":true,\"wide_f32_m2048\":true,\"narrow_n1_k2560\":true,\"narrow_n4_k10240\":true}");
+        puts(cohort ?
+            "{\"scope\":\"synthetic-native-f16-n4-cohort\",\"cases\":7,\"bitwise_equal\":true}" :
+            "{\"scope\":\"synthetic-native-f16-f32\",\"cases\":15,\"source_fma_oracles\":true,\"wide_f32_m2048\":true,\"narrow_n1_k2560\":true,\"narrow_n4_k10240\":true}");
     return ok && sync_ok && close_ok ? 0 : 1;
 }
