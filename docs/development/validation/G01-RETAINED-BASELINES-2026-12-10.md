@@ -11473,6 +11473,144 @@ python3 -B tools/qualification/qwen-mtp-confidence/ple_intervals.py \
   evidence/g01-unified-q4-ple-intervals-20261212-r1
 ```
 
+#### Halo Q4 late consumer waits during prefill
+
+The [eight-prompt replay](g01-halo-q4-ple-io-2026-12-12.json)
+covers every prefill of the same original Q4 C8 short input under
+FAIR. Each user submitted 2,048 physical IDs and requested 128 outputs
+with native capacity 16,384, cache off and MTP depth two. The switch
+separates newly admitted rows from ready decode peers. All four arms
+were profiled. Times below are sums in ms over eight prompts. The last
+column counts process storage reads in decimal MB between submission
+and completion of the prepared stage. The lower bound excludes as much
+of each wait as the recorded kernels could cover given marker slack.
+
+| Arm | Split | Prefill | Wait | Wait outside kernels ≥ | Kernel union | Generic attention | Read MB |
+|---|---|---:|---:|---:|---:|---:|---:|
+| a | off | 11675.240 | 45.319 | 8.988 | 11619.192 | 2633.919 | 35.820 |
+| b | on | 11712.058 | 1.413 | 0.013 | 11655.302 | 2645.841 | 6.308 |
+| c | on | 11694.581 | 0.006 | 0.000 | 11649.863 | 2645.419 | 2.343 |
+| d | off | 11960.513 | 290.836 | 246.541 | 11659.137 | 2648.547 | 176.353 |
+
+The last control took 285.27 ms longer than the first. Its sixth
+prompt alone waited 101.76 ms, at least 90.88 ms outside the recorded
+kernel union. The fifth waited 49.59 ms with only 3.01 MB of reads.
+This identifies substantial exposed host wait. The trace cannot
+establish idle device time, a specific storage cause or an additive
+speedup from eliminating the wait. The order and geometry of the
+1,396 dispatches per prompt matched across all four arms at each of
+the eight positions. Even with the reader ready, 12 generic attention
+launches cost about 330 ms per prompt. Isolate that cost separately.
+
+Each arm accepted 360 of 650 proposals. The 4,096 generated IDs matched
+the same-input AR reference. Peak sampled CPU temperature was 98 °C.
+The first offline replay failed an invalid equality between bracketed
+process reads and lifetime reader counters. The former include other
+reads and exclude time between brackets. The shared reader also serves
+decode. Preserve the signed difference (−210,674 logical bytes per arm)
+and verify the reader's own 320 bytes per call. The original reviewer
+passed and remains unchanged. Replay 3 adds stage summaries.
+
+Reproduce offline from `45ad88e3d` in the unified tree. Masked build
+inputs are under `evidence/g01-unified-q4-ple-io-build-20261212-r1/`.
+Keep these traces separate from unprofiled performance results.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/ple_intervals.py --io \
+  evidence/g01-unified-q4-ple-io-20261212-r1
+```
+
+#### Halo Q4 C8 dense attention selection
+
+The [F32 trace](g01-halo-q4-c8-f32-2026-12-12.json) tests whether the
+existing C1 automatic selector accounts for part of the multi-user
+prefill cost. The composed executor normally enables it only for C1
+text MTP. The private host overlay permits that selector on the same
+Q4 short cohort as the preceding I/O diagnostic. The two arms use the
+same executable, provider, HIP image, FAIR scheduler, eight distinct
+2,048-token prompts, 16,384 positions, depth two, TG128 and cache off.
+The experimental ready-peer split stays off. Each user has one dense
+prefill. All per-chunk guards still apply.
+
+Summed times per eight prompts are in ms. The last column gives
+process reads in decimal MB. Selected attention counts the twelve
+replaced launches per prompt. It excludes the separate fixed-shape
+attention kernel present in both arms.
+
+| Arm | F32 triple | Prefill | Wait | Wait outside kernels ≥ | Kernel union | Selected attention | Read MB |
+|---|---|---:|---:|---:|---:|---:|---:|
+| a | off | 11886.377 | 317.711 | 251.715 | 11576.479 | 2622.161 | 277.737 |
+| b | on | 11505.081 | 796.673 | 710.024 | 10720.842 | 1720.091 | 221.561 |
+| c | on | 10960.218 | 272.667 | 199.578 | 10703.616 | 1717.561 | 217.207 |
+| d | off | 11784.012 | 150.108 | 101.468 | 11631.744 | 2644.523 | 125.501 |
+
+Across 16 prompts per arm the selected attention time fell from 329.17
+to 214.85 ms per prompt. The kernel union fell by 111.49 ms per prompt.
+At each position, the other 1,384 kernel names and launch dimensions
+matched in order. This comparison checks dispatch geometry, leaving
+arguments, memory residency and execution time free to vary. Consumer
+wait reached 796.67 ms in b. All 4,096 output IDs matched AR and each
+cohort accepted 360 of 650 proposals. Peak sampled CPU was 97.875 °C.
+Use the unprofiled comparison for the performance decision.
+
+The first masked link placed a host object before the original archive
+and failed the HIP image hash check. It never ran on the model.
+`evidence/g01-unified-q4-c8-f32-build-20261212-r1/unused-build.json`
+retains the discarded outputs' hashes. The r2 link replaces one member
+inside a temporary archive, retaining the pinned device image
+`0bff0944c70b0b4dbd207caeaf379ffe1a8dce5ae5b3ffa2a6313d4fc0c98aa2`.
+The base build ID alone does not identify this diagnostic overlay.
+
+#### Halo Q4 C8 unprofiled attention comparison
+
+**Decision.** Keep the selector private. In the [two orders](g01-halo-q4-c8-f32-timing-2026-12-12.json)
+the candidate raised prefill throughput, but aggregate generation fell
+outside the loss allowance in each order. The screen required pooled
+PP gain above the same order's generic PP spread and no TG loss beyond
+the corresponding generic TG spread. Pool equal token counts over total
+phase time. Spread is the higher of two control rates divided by the
+lower, minus one. The gate uses exact ratios of integer nanoseconds.
+Rates are tok/s for the eight users together.
+
+| Order | Metric | Generic pooled | F32 pooled | Change | Control spread | Pass |
+|---|---|---:|---:|---:|---:|---|
+| ABBA | PP | 1411.94 | 1537.37 | +8.88% | 0.60% | yes |
+| ABBA | TG | 73.006 | 72.819 | -0.26% | 0.19% | no |
+| BAAB | PP | 1417.56 | 1531.13 | +8.01% | 0.01% | yes |
+| BAAB | TG | 72.983 | 72.551 | -0.59% | 0.10% | no |
+
+These eight runs reused the trace binary with no profiler or marker
+library. The host wait clocks, process reads and event ledger remained
+enabled in both arms. Every cohort matched the physical inputs and AR
+outputs, for 8,192 checked output IDs. Each accepted 360 of 650 offers.
+The per-user proposal counts, all 97 decode batch widths and placement
+of the last prefill after seven decode calls matched. CPU peaked at
+91.375 °C. Process and storage conditions can still vary.
+
+Compared with the control, mean decode time before the last prompt
+changed by −3.07 ms in ABBA and +55.67 ms in BAAB. The remaining 90
+calls cost an extra 39.09 and 27.96 ms respectively. The second order
+includes one slow early interval in h. Retain all runs. The timing
+gate fails even though this sample cannot establish the cause of the
+TG difference. Check matched steady decode controls and device clocks
+before considering a production change. This single short cohort leaves
+longer prompts, continuation state, logits and task quality open.
+
+Replay from the unified qualification worktree. The released folders
+contain commands, raw traces, review, archive and retirement receipts.
+The first equality-boundary fixture failed on rounded rates and now
+passes using integer ratios. The initial local CTest run exited 8 with
+LeakSanitizer under ptrace. Outside ptrace all seven host cases and the
+ASan/UBSan process-counter fixture passed. The r2 build folder retains
+`check-host.sh`, both attempts and the 56 offline tests.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence/ple_intervals.py
+doc=docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+python3 -B "$tool" --c8-f32 evidence/g01-unified-q4-c8-f32-20261212-r1 --check-table "$doc"
+python3 -B "$tool" --c8-timing evidence/g01-unified-q4-c8-f32-timing-20261212-r1 --check-table "$doc"
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
