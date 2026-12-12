@@ -557,30 +557,46 @@ def main():
             or any(data.name not in surface for surface in (readme, section, bench_html))
             or "SP18 remains open" not in section):
         raise SystemExit("Corrected Spark cohort table, scope or evidence links differ from source")
-    deep = corrected["deep_q2"]
-    if (deep["exit"] != 0 or not deep["complete"] or not deep["exact_c1"]
-            or len(set(deep["c1_witness_sha256"])) != 2 or deep["build"] == deep["retained_c1_build"]):
+    deep_q2 = corrected["deep_q2"]
+    if len(set(deep_q2["c1_witness_sha256"])) != 2 or deep_q2["build"] == deep_q2["retained_c1_build"]:
         raise SystemExit("Deep Spark Q2 cohort release or independent C1 witnesses are missing")
-    rows = []
-    for name, width, prompt in (("q2-128k-c4", 4, 131072), ("q2-256k-c2", 2, 262015)):
-        cell = deep["cases"][name]
-        exact = cell["exact_ids"]
-        if ((cell["width"], cell["prompt"]) != (width, prompt) or exact != width*128
-                or not cell["exact_c1"] or cell["first_differences"] != [None]*width
-                or cell["platform_peak_c"] >= 85 or cell["gpu_peak_c"] >= 85 or cell["peak_cuda_mib"] <= 0):
-            raise SystemExit(f"Deep Spark Q2 cohort {name} lost its geometry, parity or thermal evidence")
-        first = cell["ttft_ms"]
-        rows.append([f"C{width}", f"{prompt:,}", f'{cell["pp"]:,.2f}', f'{cell["tg"]:.2f}',
-                     f'{cell["aggregate_total_tg"]:.2f}', f'{min(first)/1000:.2f}–{max(first)/1000:.2f}',
-                     f'{cell["peak_cuda_mib"]:,}', f"{exact}/{exact}"])
-    table = MatchedTable("g01-spark-q2-deep-cohorts-table")
-    table.feed(bench_html)
-    section = report.split("### Spark original Q2 deep C4 and C2 cohorts\n", 1)[1].split("\n### ", 1)[0]
-    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
-                     for line in section.splitlines() if line.startswith(("| C2 ", "| C4 "))]
-    if (table.rows[1:] != rows or markdown_rows != rows or data.name not in section
-            or any(f"{row[2]} / {row[3]}" not in readme for row in rows)):
-        raise SystemExit("Deep Spark Q2 table, README or Pages links differ from source")
+    final_q4 = corrected["final_q4"]
+    witnesses = final_q4["c1_witnesses"]
+    if (set(witnesses) != {"q4-16k-c4", "q4-64k-c2"}
+            or witnesses["q4-16k-c4"]["build"] == final_q4["build"]
+            or witnesses["q4-64k-c2"]["build"] != final_q4["build"]
+            or len({row["sha256"] for row in witnesses.values()}) != 2
+            or any(len(row["sha256"]) != 64 or len(row["input_sha256"]) != 64 for row in witnesses.values())):
+        raise SystemExit("Normal Spark Q4 cohort C1 witnesses are missing")
+    detailed_tables = (
+        (deep_q2, "g01-spark-q2-deep-cohorts-table", "Spark original Q2 deep C4 and C2 cohorts",
+         (("q2-128k-c4", 4, 131072), ("q2-256k-c2", 2, 262015))),
+        (final_q4, "g01-spark-q4-final-cohorts-table", "Spark normal original Q4 16K C4 and 64K C2",
+         (("q4-16k-c4", 4, 16384), ("q4-64k-c2", 2, 65536))),
+    )
+    for cohort, table_id, heading, cases in detailed_tables:
+        if cohort["exit"] != 0 or not cohort["complete"] or not cohort["exact_c1"]:
+            raise SystemExit(f"{heading} lacks a complete accepted observation")
+        rows = []
+        for name, width, prompt in cases:
+            cell = cohort["cases"][name]
+            exact = cell["exact_ids"]
+            if ((cell["width"], cell["prompt"]) != (width, prompt) or exact != width*128
+                    or not cell["exact_c1"] or cell["first_differences"] != [None]*width
+                    or cell["platform_peak_c"] >= 85 or cell["gpu_peak_c"] >= 85 or cell["peak_cuda_mib"] <= 0):
+                raise SystemExit(f"Spark cohort {name} lost its geometry, parity or thermal evidence")
+            first = cell["ttft_ms"]
+            rows.append([f"C{width}", f"{prompt:,}", f'{cell["pp"]:,.2f}', f'{cell["tg"]:.2f}',
+                         f'{cell["aggregate_total_tg"]:.2f}', f'{min(first)/1000:.2f}–{max(first)/1000:.2f}',
+                         f'{cell["peak_cuda_mib"]:,}', f"{exact}/{exact}"])
+        table = MatchedTable(table_id)
+        table.feed(bench_html)
+        section = report.split(f"### {heading}\n", 1)[1].split("\n### ", 1)[0]
+        markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                         for line in section.splitlines() if line.startswith(("| C2 ", "| C4 "))]
+        if (table.rows[1:] != rows or markdown_rows != rows or data.name not in section
+                or any(f"{row[2]} / {row[3]}" not in readme for row in rows)):
+            raise SystemExit(f"{heading} differs between the report, README and Pages")
 
     data = validation / "g01-paired-prefill-2026-12-11.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():

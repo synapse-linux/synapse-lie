@@ -202,6 +202,12 @@ physical tokens per user, with per-user PP/TG of **1,966.69 / 11.95** and
 C1 runs. Each rate comes from one cold cohort.
 See the [deep Q2 replay](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q2-deep-c4-and-c2-cohorts).
 
+The normal Spark build `c469cfd5f` runs original Q4 at **16,384 tokens
+with C4** and **65,536 tokens with C2**. Per-user PP/TG are **486.26 / 11.03**
+and **478.30 / 13.85 tok/s**, respectively. Both cold cohorts reach the
+requested decode width and all 768 IDs match their retained C1 sequences.
+[Normal Q4 cohort replay](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-normal-original-q4-16k-c4-and-64k-c2).
+
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP

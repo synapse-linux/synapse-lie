@@ -1345,8 +1345,8 @@ Of the 25,472 reads taking at least 1 ms, 25,457 were preceded by a
 missing page in the sampled row span. Between PLE submission and
 the consumer reaching the dependency there are only 16.48–23.22 ms
 on the eight affected requests. This accounts for the observed MTP
-spread in these instrumented samples. It does not independently bind
-each earlier unobserved outlier or identify what evicted the pages.
+spread in these instrumented samples. Attribution of the earlier
+unobserved outliers and the cause of page eviction remain open.
 
 The current [C17 prepared-chunk owner](../../../src/core_preparation.c)
 already hints one next chunk before binding the current ticket. An
@@ -1363,6 +1363,27 @@ Plan `b70a4f7c26f37add40e70320cb8fe493d6d5dfbaf8f8257c9195a8c8ecefb177`.
 Release `77b83a722e48ed81886c4fe9f1fd1ec04fdc9d9946d8186cfe337ceccbaaf0d2`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-automatic-ple-resident-20261212-r1/`.
 Run `python3 review.py remote "$(cat plan.sha256)"` in that scope.
+
+#### Same-binary Halo Q4 resident PLE row-cache comparison
+
+The sealed dependency capture records all 32,055 unique BF16/160 row
+offsets at the first 2K prefill of each process. The cache stores encoded
+320-byte rows and rounds the slot count down to a power of two. At 8 MiB
+requested the reader has 16,384 direct-map slots. At 32 MiB requested it
+has 65,536 slots. A serialized replay of the same sorted row set predicts
+4,548 hits (14.19%) and 19,530 hits (60.93%) for a repeated gather. This
+model omits intervening decode inserts and concurrent publication.
+Run `python3 replay-cache-footprint.py` from
+`worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-cache-resident-20261212-r1/`.
+
+The existing private capacity switch had mixed results in the earlier
+Q2 2K–8K study. The new Q4 test compares the two budgets at physical 2K
+and release capacity, with the automatic model path in both arms. AR and
+MTP are measured in ABBA order with a new process per arm, one first
+request and three steady requests. Two separate linked MTP runs count
+actual row reads and blocked wait. The first request, steady requests,
+and the instrumented read counts retain their separate scopes.
+[Prior Q2 study](../../Q2-PLE-CACHE.md#current-c17-comparison--october20-r74).
 
 #### Four-head dense F32 attention at fixed 2K
 
@@ -6424,6 +6445,31 @@ Strong collection `c0e617ee556e3e2a0626d06e120e41739dee973da7096f4ea749155748b2c
 Registry `a1e799b95c8adb08d0e84effb186a1f96ba5e7e0dd5016cf2b9da4fdb9c23765`.
 Replay `python3 replay.py` in
 `worktrees/g01-spark-serving/evidence/g01-spark-sp18-q2-deep-cohorts-20261212-r1/`.
+
+### Spark normal original Q4 16K C4 and 64K C2
+
+Each row is one cold AR cohort on normal build `c469cfd5f`, original
+Antirez Q4, native RoPE, chunk2048, TG128 and cache off. Both reach the
+requested decode width. C4 matches the earlier C1 reference at the same
+16K physical prefix. C2 matches the same-build paced C1 first frontier
+at 64K. Whole-request output rates include prefill. The retained C1
+sequences establish token parity for these cases.
+
+| Users | Physical prompt per user | PP per user (tok/s) | TG per user (tok/s) | End-to-end TG (tok/s) | TTFT range (s) | Peak CUDA (MiB) | IDs matching C1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C4 | 16,384 | 486.26 | 11.03 | 3.48 | 122.47–135.46 | 84,275 | 512/512 |
+| C2 | 65,536 | 478.30 | 13.85 | 0.90 | 269.71–274.15 | 84,911 | 256/256 |
+
+Platform peaks are 77.1 °C and 82.1 °C. Both workloads, all 22 collected
+hashes, the independent replay and two empty retirement scans pass. The
+694.22-second scope includes cooling before both arms. Wider SP18
+qualification remains open.
+[Samples and references](g01-spark-gdn-cohort-parity-2026-12-11.json).
+Plan `a413b98e3734390d3be1dd23dbd1e8a1dff443c043a5674cf3c9de8a65d08751`.
+Strong collection `ea7b910d04b333aa131012607ad5436dd33ea0dbd00860826afecc40932154c6`.
+Registry `77d6eb51facc8349a30fd1407721882c0a3f0951ec218057d38ec3a83e78a958`.
+Replay `python3 replay.py` in
+`worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-final-cohorts-20261212-r1/`.
 
 ### Spark original Q4 C1 device guard
 
