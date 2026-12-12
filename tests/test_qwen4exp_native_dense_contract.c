@@ -16,6 +16,18 @@ static uint32_t native_calls, n4_split8_calls, bf16_calls, q8_calls, q8_k64_call
 static lie_cuda_span expected_partials;
 static uint32_t fp8_prefill_order;
 static uint32_t fp8_weight_stage_calls;
+#ifdef LIE_SPARK_HC_N4_COHORT_DECODE
+static uint32_t hc_cohort_calls;
+
+lie_status lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a, lie_error *e) {
+    lie_cuda_qwen4exp_scalar_mm_sizes sizes;
+    assert(a->m >= 2u && a->m <= 8u && a->n == 4u && a->k == 10240u);
+    assert(a->weight_type == LIE_GGUF_F16 && a->output_f32 == 1u);
+    ++hc_cohort_calls;
+    return lie_cuda_qwen4exp_scalar_mm_validate(a, &sizes, e);
+}
+#endif
 #ifdef LIE_SPARK_HC_INJECT_INPUT_REUSE
 static uint32_t hc_input_reuse_calls;
 
@@ -196,7 +208,7 @@ int main(void) {
         a.input_stride, a.x, a.output, a.output_f32, a.stream, a.partials, &e) == LIE_OK);
     assert(bf16_calls == 3u);
 
-    /* The four-row HC projection selects exact row-CTA for decode only. */
+    /* Single-row HC decode retains split8. */
     w.type=LIE_GGUF_F16;w.dimensions[0]=10240u;w.dimensions[1]=4u;
     w.encoded=span(0x50000000u,4u*10240u*2u);
     a.m=1u;a.n=4u;a.k=10240u;a.input_stride=10240u;
@@ -211,6 +223,30 @@ int main(void) {
         a.input_stride,a.x,a.output,1u,a.stream,a.partials,
         LIE_CUDA_QMM_PREFILL,&e)==LIE_OK);
     assert(n4_split8_calls==1u&&native_calls==3u);
+
+#ifdef LIE_SPARK_HC_N4_COHORT_DECODE
+    lie_qwen4exp_dispatch_profile hc_profile = {0};
+    w.profile = &hc_profile;
+    for (uint32_t m = 2u; m <= 8u; ++m) {
+        const uint32_t stride = 10240u + (m & 1u);
+        lie_cuda_span x = span(0x10000000u, m * stride * 2u);
+        lie_cuda_span out = span(0x30000000u, m * 4u * 4u);
+        assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&w, m,
+            stride, x, out, 1u, a.stream, a.partials, LIE_CUDA_QMM_DECODE, &e) == LIE_OK);
+        const lie_qwen4exp_dispatch_bin *selected = &hc_profile.bins[hc_profile.count - 1u];
+        assert(selected->key[5] == LIE_Q4_PATH_F16_HC_COHORT_DECODE);
+    }
+    assert(hc_cohort_calls == 7u && hc_profile.count == 7u);
+    assert(n4_split8_calls == 1u && native_calls == 3u);
+    lie_cuda_span x = span(0x10000000u, 8u * 10240u * 2u);
+    lie_cuda_span out = span(0x30000000u, 8u * 4u * 4u);
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&w, 8u,
+        10240u, x, out, 1u, a.stream, a.partials, LIE_CUDA_QMM_PREFILL, &e) == LIE_OK);
+    assert(hc_cohort_calls == 7u && native_calls == 4u);
+    assert(lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&w, 8u,
+        10240u, x, out, 0u, a.stream, a.partials, LIE_CUDA_QMM_DECODE, &e) == LIE_OK);
+    assert(hc_cohort_calls == 7u && native_calls == 5u);
+#endif
 
     lie_qwen4exp_dispatch_profile ds4_profile={0};w.profile=&ds4_profile;
     /* Original Q8_0 must reach its CUDA operator, not a host fallback. */

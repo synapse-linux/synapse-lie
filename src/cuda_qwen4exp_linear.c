@@ -7,10 +7,6 @@
 #include "lie/cuda_modelopt_prefill8w.h"
 #include "lie/cuda_ds4_dense_prefill.h"
 #include "lie/gguf.h"
-#ifdef LIE_SPARK_HC_N4_COHORT_DIAGNOSTIC
-#include "lie/kernel_plan.h"
-#include <stdlib.h>
-#endif
 #if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
 #include "cuda_native_f32_decode.h"
 #include "cuda_native_f32_exact_internal.h"
@@ -325,10 +321,9 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
                 LIE_Q4_FP8_NON_Q8,16u,1u,output_f32,s);
         }
 #endif
-#ifdef LIE_SPARK_HC_N4_COHORT_DIAGNOSTIC
+#ifdef LIE_SPARK_HC_N4_COHORT_DECODE
         if(mode==LIE_CUDA_QMM_DECODE&&m>=2u&&m<=8u&&n==4u&&k==10240u&&
-           weight->type==LIE_GGUF_F16&&output_f32==1u&&
-           lie_kernel_variant_enabled(false,getenv("LIE_DIAG_SPARK_HC_N4_COHORT"))) {
+           weight->type==LIE_GGUF_F16&&output_f32==1u) {
             s=lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(&args,e);
             return recorded(weight,m,n,k,mode,LIE_Q4_PATH_F16_HC_COHORT_DECODE,
                 LIE_Q4_FP8_NON_Q8,1u,1u,output_f32,s);

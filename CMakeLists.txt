@@ -167,11 +167,6 @@ if(LIE_SPARK_HC_INJECT_INPUT_REUSE AND (NOT LIE_CUDA_KERNELS OR
    NOT LIE_TARGET_PLATFORM STREQUAL "dgx-spark"))
   message(FATAL_ERROR "F16 HC injection input reuse requires dgx-spark CUDA")
 endif()
-option(LIE_SPARK_HC_N4_COHORT_DIAGNOSTIC "Qualify exact F16 HC injection in cohort decode" OFF)
-if(LIE_SPARK_HC_N4_COHORT_DIAGNOSTIC AND (NOT LIE_CUDA_KERNELS OR
-   NOT LIE_TARGET_PLATFORM STREQUAL "dgx-spark"))
-  message(FATAL_ERROR "F16 HC injection cohort decode requires dgx-spark CUDA")
-endif()
 option(LIE_SPARK_HC_PARALLEL_PREFILL "Qualify parallel HC write and norm for fixed2048 prefill" OFF)
 if(LIE_SPARK_HC_PARALLEL_PREFILL AND (NOT LIE_CUDA_KERNELS OR
    NOT LIE_TARGET_PLATFORM STREQUAL "dgx-spark" OR
@@ -1898,7 +1893,8 @@ if(BUILD_TESTING)
   target_include_directories(test-qwen4exp-native-dense-contract PRIVATE include)
   target_compile_features(test-qwen4exp-native-dense-contract PRIVATE c_std_17)
   target_compile_options(test-qwen4exp-native-dense-contract PRIVATE -UNDEBUG)
-  target_compile_definitions(test-qwen4exp-native-dense-contract PRIVATE LIE_SPARK_HC_INJECT_INPUT_REUSE=1)
+  target_compile_definitions(test-qwen4exp-native-dense-contract PRIVATE
+    LIE_SPARK_HC_INJECT_INPUT_REUSE=1 LIE_SPARK_HC_N4_COHORT_DECODE=1)
   target_link_libraries(test-qwen4exp-native-dense-contract PRIVATE lie_cuda_ds4_dense_contract lie_cuda_ds4_q4_contract)
   add_test(NAME qwen4exp-native-dense-contract-cpu
     COMMAND test-qwen4exp-native-dense-contract)
@@ -3378,8 +3374,8 @@ if(LIE_CUDA_KERNELS)
     target_compile_definitions(lie_cuda_qwen4exp_scalar_mm PRIVATE LIE_SPARK_HC_INJECT_INPUT_REUSE=1)
     target_compile_definitions(lie_cuda_qwen4exp_linear PRIVATE LIE_SPARK_HC_INJECT_INPUT_REUSE=1)
   endif()
-  if(LIE_SPARK_HC_N4_COHORT_DIAGNOSTIC)
-    target_compile_definitions(lie_cuda_qwen4exp_linear PRIVATE LIE_SPARK_HC_N4_COHORT_DIAGNOSTIC=1)
+  if(LIE_TARGET_PLATFORM STREQUAL "dgx-spark")
+    target_compile_definitions(lie_cuda_qwen4exp_linear PRIVATE LIE_SPARK_HC_N4_COHORT_DECODE=1)
   endif()
   if(LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC)
     target_sources(lie_cuda_qwen4exp_weights PRIVATE src/cuda_native_f32_exact.c)
