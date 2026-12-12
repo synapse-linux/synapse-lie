@@ -7580,6 +7580,116 @@ discriminating case. The first source archive also carried the tracked
 documentation and evidence. The repeat uses a 51 MiB build-only
 archive from the committed tree.
 
+#### Spark original Q2 live route overlap
+
+The private C17 CUDA witness records the route planner's picks, item
+sizes and members after the GPU writes them. The diagnostic relink first
+reproduces the retained `ca0b4c1a1` binary byte for byte, then replaces
+only the benchmark client object and adds the two witness wrappers.
+Each arm uses 2,048 physical IDs per user, chunk2048, TG32, native AR
+and cache off. Fixed arms use the archived counting prompt. Mixed C4
+uses the four archived SP16 task inputs. Mixed C8 adds four different
+2,048-token spans from the archived Q2 corpus. Inputs and their provenance
+are frozen before staging.
+
+| Prompts | Users | Full-width forwards | Distinct experts per layer (min / median / max) | Duplicate routed weight visits in an ideal grouping | Routed pairs in groups of at least four |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Fixed | 4 | 28 | 13 / 25 / 40 | 36.05% | 13.40% |
+| Fixed | 8 | 24 | 21 / 40 / 73 | 49.18% | 34.73% |
+| Mixed | 4 | 28 | 27 / 38 / 40 | 5.78% | 0.05% |
+| Mixed | 8 | 24 | 54 / 70 / 79 | 13.31% | 0.90% |
+
+The shared Q8 slot is excluded from duplicate counts. An ideal visit
+count charges one routed weight visit per distinct expert. It describes
+reuse opportunity. It does not measure physical cache or DRAM traffic.
+An independent replay rebuilds every one of the 6,528 recorded item
+lists and full layer sequences from raw picks. The six cohorts complete
+1,152 output tokens. All 768 captured output IDs match the archived
+fixed witness or the corresponding mixed control. Elapsed times from
+the instrumented executable are excluded from throughput results.
+
+The first masked link exits on a C17 enum declaration error. In R2 both
+masked commands and all six model commands exit zero. The frozen review
+exits one after looking for `engine` in the core benchmark identity,
+whose provider field is `provider`. The corrected read-only replay exits
+zero and independently checks the masked `engine` field. A separate
+post-release audit rehashes 48 retrieved files and seven additional
+binary or generated artifacts under the original lock, with two empty
+ownership scans. The original command exits and failed review are
+preserved.
+
+R2 plan `e425eea951ae5dc22ad11c5f4a49ed86a83c7b436a20a32ea572f88d5c4602d7`.
+Registry after R2 release
+`28a3ffc93859b96bc5a6d7fe779236c5c9a2de12562e3cac0fc9bbeb4172bada`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-live-q2-routes-20261212-r2/`.
+Run `python3 recover-review.py | cmp - offline-review.json` and
+`python3 exemplars.py | cmp - route-exemplars.json`. The latter freezes
+twelve real route matrices at p10/p50/p90 of distinct expert count.
+
+#### Spark Q2 down replay using observed routes
+
+The numeric fixture replays all twelve matrices with the same synthetic
+packed Q2_K and shared Q8 weights and BF16 activations in both arms.
+Only the route IDs come from live inference. The read-only masked
+relink reproduces the previous fixture binary before replacing its
+client object. The new fixture rejects four malformed inputs before any
+CUDA call. The original C1 oracle and all twelve matrix oracles pass.
+Times are medians of two CUDA event samples per arm, in ABBA order.
+
+| Prompts | Users | Percentile of expert count | Experts | Per-token → grouped (ms/call) |
+| --- | ---: | ---: | ---: | ---: |
+| Fixed | 4 | 10 | 20 | 0.1485 → 0.1394 |
+| Fixed | 4 | 50 | 25 | 0.1457 → 0.1817 |
+| Fixed | 4 | 90 | 32 | 0.1486 → 0.2695 |
+| Fixed | 8 | 10 | 30 | 0.3140 → 0.2377 |
+| Fixed | 8 | 50 | 40 | 0.3545 → 0.3690 |
+| Fixed | 8 | 90 | 52 | 0.3869 → 0.5242 |
+| Mixed | 4 | 10 | 35 | 0.1514 → 0.2733 |
+| Mixed | 4 | 50 | 38 | 0.1642 → 0.3523 |
+| Mixed | 4 | 90 | 40 | 0.1723 → 0.3613 |
+| Mixed | 8 | 10 | 64 | 0.4479 → 0.6512 |
+| Mixed | 8 | 50 | 70 | 0.4666 → 0.6784 |
+| Mixed | 8 | 90 | 74 | 0.4721 → 0.7488 |
+
+At eight rows and 30 experts, down saves 24.00–24.62% in the two pairs.
+This concentration occurs at 143 of 1,152 full-width fixed layer
+observations and at zero mixed observations. The fixed C4 sample at
+20 experts gives variable paired savings of 0.81–11.16%. Every other
+sample loses. The six mixed samples are 40.35–114.95% slower over their
+individual pairs. Grouped outputs can differ in bits within the
+independent tolerance. Keep the existing per-token dispatch. Any
+future conditional dispatch requires a stable profitability boundary,
+bounded selection cost, original-weight output and quality checks, and
+a fixed-2K throughput comparison with real mixed inputs.
+
+The first masked link succeeded. Its runner stopped on a build receipt
+field mismatch before CUDA. The second scope fixes that read, verifies
+all work, seals 70 artifacts and passes two independent release scans.
+Source `c55a66e45` and plan
+`598b77bcf0dd5140a8349a24c44d786f1c1e20714dc6c9f1bd0dbbb8b38c35bc`.
+Strong collection `f28cbda86736ff353c844831b95266bbbd69dc08db7b8c834fd6087227c7bf7e`.
+Registry `3c87321758a7b40faa15c3ba60395d9f1c15a76ab89c65c42f4763fec9badcf7`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-q2-observed-down-20261212-r2/`.
+This is operator evidence with synthetic operands and actual expert IDs.
+
+#### Spark common narrow F16 decode cost
+
+The previously hash-verified Nsight SQLite traces also show 96 F16
+`scalar_mm` launches per full C8 forward. They take 8.610 ms on Q2
+and 8.653 ms on Q4 with a two-block `[1, 2, 1]` grid and 128 threads
+per block. The C17 HC injection binds F16 K10240/N4 operands into this
+path. The selector only admits the existing N4 split path when M is one.
+The next fixed-operand comparison should preserve the current F32
+accumulation and shuffle order while distributing independent input rows
+and output columns across more CTAs. A gain at 2/4/8 rows still requires
+normal-build fixed-2K verification on both quantizations.
+
+The separate 48 F32 scalar launches have the same grid and take
+1.175/1.183 ms per forward. The F16 and F32 totals are device profile
+durations. Run `python3 analyze-narrow.py | cmp - narrow-decode-geometry.json`
+in `worktrees/g01-spark-serving/evidence/g01-spark-decode-cohort-trace2k-20261212-r1/`.
+
 ### Spark original Q2 matched C1 and C4 at 256K
 
 One cold observation per width on development build `ca0b4c1a1`,
