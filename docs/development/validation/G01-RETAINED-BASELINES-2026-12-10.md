@@ -8743,14 +8743,23 @@ Release registry `1037c56ea98f920ba5947f89c59068f4547c55dce822f94c6afb7d343ccc4b
 Run `python3 replay.py` from the scope to reproduce the acceptance.
 A read-only status check timed out during the run. The next check
 rejoined the same keeper and the independent release check passed.
-These two inputs cover tails of 2,047 and 1,532 rows. The selector
-remains opt-in while the three retained HTTP quality tasks run on the
-same server with both settings. The quality window uses plan
+These two inputs cover tails of 2,047 and 1,532 rows. The three
+retained HTTP tasks pass on the same server under both settings.
+Late correction, ordered arithmetic and typed tool output match all
+119 original output IDs per arm and preserve finish reasons.
+The independent replay checks the raw requests and outcomes, 41 files
+and two empty retirement scans. The quality window uses plan
 `65b2b54797e29ccf64400df580a5b1b59e78486c1d39d32fd475fa3e8309e7bd`.
+Release registry `03b3d0b7b76bddcf19a5e0d52015737488ea62f1435019b649fc8cba5dce71d0`.
 Its first local bind failed because an older native fixture lacks an
 image field. The corrected bind compares that field between the
 retained container plans and pins the same current binary and model.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-quality-20261212-r1/`.
+The selector remains opt-in pending the fixed 1,024-row lower boundary
+test. That test uses the first 1,024 IDs of the sealed 2,047-token input
+and the same verified bench. Plan
+`d7d27a67e5acff262f37074010840f43e64042b97bbe7108358eb2e6b8e23d5e`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-minimum-20261212-r1/`.
 
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-20261212-r1/`.
 Run `python3 prepare.py --prepare` for the pinned input receipts and
@@ -9221,6 +9230,10 @@ before binding the next GPU admission. The device witness and any
 follow-up profiler attribution stay separate from uninstrumented rates.
 Local replay `python3 attribution.py | cmp - attribution.json` in
 `worktrees/g01-unified-qualification/evidence/g01-unified-halo-c8-mtp-witness-20261212-r1/`.
+`python3 rehearse.py` confirms an archived record with disabled tracing
+carries no target proof. Simulated positive markers distinguish multi-position
+target calls from single-position cohorts. A grouped target marker in the
+forced serial arm is rejected. This tests the reviewer only.
 
 #### Halo C8 target rows and serial completion
 
