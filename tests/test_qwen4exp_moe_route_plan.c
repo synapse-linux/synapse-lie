@@ -214,10 +214,14 @@ int main(void) {
     args.route_members = args.route_items = args.route_counts = args.route_rank =
         args.route_hist = (lie_cuda_span){0};
     args.rows = 2047u;
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL", "0", 1) == 0);
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
     assert(!sizes.route_plan.pairs);
+    args.rows = 2048u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(sizes.route_plan.pairs == 2048u * 11u);
     assert(unsetenv("LIE_DIAG_SPARK_Q4_COMPACT_ROUTES") == 0);
-    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL", "1", 1) == 0);
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL") == 0);
     const uint32_t tail_rows[] = {1024u, 1532u, 2047u};
     for (size_t i = 0; i < sizeof(tail_rows) / sizeof(*tail_rows); ++i) {
         args.rows = tail_rows[i];

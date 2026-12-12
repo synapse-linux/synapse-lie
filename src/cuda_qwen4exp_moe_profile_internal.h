@@ -18,7 +18,7 @@ static inline int lie_qwen4exp_moe_q4_profile(const lie_cuda_qwen4exp_moe_args *
 }
 static inline bool lie_qwen4exp_moe_q4_grouped_rows(uint32_t rows) {
     return rows == 2048u ||
-        (rows >= 1024u && rows < 2048u && lie_kernel_variant_enabled(false,
+        (rows >= 1024u && rows < 2048u && lie_kernel_variant_enabled(true,
             getenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL")));
 }
 static inline int lie_qwen4exp_moe_uses_route_plan(const lie_cuda_qwen4exp_moe_args *a, int q4) {
