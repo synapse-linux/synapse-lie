@@ -1,3 +1,27 @@
+## December 12 — Qualify the isolated aligned Q4_K decode transport
+
+In two original Q4 C8 AR route captures with physical PP2048, chunk2048,
+TG32 and cache off, every gate and up base is aligned. Common and mixed
+prompts use median 40 and 70 distinct routed experts per layer. All 512
+output IDs match. The scope is diagnostic since the capture fences the
+stream. All 33 sealed files and independent retirement pass. Scope
+`evidence/g01-spark-live-q4-routes-20261212-r1/`.
+
+Ten captured routes replay with synthetic original-format weights.
+The candidate changes only header and code transport in direct gate/up.
+All 422,400 BF16 words and all ten defect-rejection controls pass.
+The exact retained production control and private fixture have identical
+SASS instructions. The candidate reduces 432 instructions to 400 and
+uses 39 instead of 40 registers with no spills. At C8 median route
+concentration the paired latency gains are 6.95% common and 4.88% mixed.
+All 75 sealed hashes, 20 replayed arrays and two retirement scans pass.
+Scope `evidence/g01-spark-q4-cohort-gate-words-20261212-r3/`, registry
+`dae48dc48c80219d1c4b0da853768d8240c3ccceecf6912c66727245afa4128b`.
+Run `python3 replay.py | cmp - offline-review.json` in that scope. R1's
+relative CUDA response path and R2's overbroad SASS match are retained.
+The next step is a complete original-model comparison on the current
+selector before applying the specialization to the normal path.
+
 ## December 12 — Compare historical MLX AR at the same weights and tokens
 
 On .158, the retained LIE `328d2fe3` executable and TensorFold v0.6.1
