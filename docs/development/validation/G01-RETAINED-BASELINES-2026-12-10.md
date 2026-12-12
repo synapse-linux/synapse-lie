@@ -100,6 +100,82 @@ Release `ef939d9909d79f2c26c71d48b7cebfac4c1f1f917ccae332abb54e342c4c9034`.
 Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
 from `worktrees/g01-halo-serving/evidence/g01-halo-mtp-current-historic-trace2k-20261212-r1/`.
 
+#### Halo Q4 short MTP cold PLE attribution
+
+The host relink of `ab45b9fcd` keeps its exact HIP device image and
+adds only row timing and residency observation. It runs the same native
+4,096-position original Q4 MTP prompt, 2,048 physical IDs, chunk2048 and
+TG128 with inference cache off. A first scope makes two stock and four
+observed requests. All 32,055 PLE reads in each observed request see
+resident pages, and the owner never blocks on PLE readiness. Instrumented
+prefill ranges from 1,197.40 to 1,201.51 ms. The outlier does not recur
+in this all-resident scope. All 768 IDs and 58 sealed artifacts verify.
+Plan `449185981c44c247d98a2082ab068a061a39d64767ca0d082043268ace775d6d`.
+
+A second scope uses the same observer binary and request against the
+original path and a new exact-byte Btrfs reflink per cold process. Each
+cold copy sees approximately 31,500 reads with fully absent pages out
+of 32,055 reads. Neither original-path arm sees a missing page.
+
+| Order pair | Original → cold PP elapsed (ms) | Extra PP (ms) | Blocked PLE (ms) | Tail and other PP delta (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| A | 1,197.81 → 2,548.44 | 1,350.63 | 1,360.84 | −10.21 |
+| B | 1,213.89 → 2,482.51 | 1,268.62 | 1,286.86 | −18.24 |
+
+Cache residency reproduces the order of magnitude of the 1,179.40 ms
+unprofiled outlier. The original observation lacked per-read evidence,
+so the result establishes the controlled cause and leaves individual
+historical provenance open. All four requests retain the same 512 IDs
+and speculation counts. The 45 sealed hashes match, and both private
+paths, process groups and GPU clients retire under independent checks.
+Plan `79118a2de2c14618bd28eb31ffcaabac945228a47e749ba0b565ca303ea6abb1`.
+Release `f841176f836fd3b6150cca07da29fe638c6d5980b7c9f3d8098e7e1c8cb4f996`.
+Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
+from `worktrees/g01-halo-serving/evidence/g01-halo-q4-short-mtp-ple-cold-20261212-r1/`.
+
+#### Halo F32 value lookahead on full dense tiles
+
+The active four-head F32 kernel accounts for 10.51% and 10.82% of the
+current profiled Q2 and Q4 2K device interval. The private candidate
+issues the next packed F16 value read during the current value update.
+It retains the existing key lookahead, unchanged F32 accumulation and
+partial-tile path. Fully valid tiles may load a value whose weights are
+all zero. The measured profile does not expose physical DRAM bytes.
+
+In the same-binary synthetic 2,048-row oracle, all 37,748,736 finite
+output words match. A one-bit defect is detected. The eight timing
+pairs all improve, with median latency change −1.39% and median
+10.5197 → 10.3648 ms. Both kernels use 114 VGPR and 12,544 LDS bytes
+with no spills. SGPR count is 38 → 32. The private model relink keeps
+all 29 pre-existing functions in the affected device object and all 45
+other code objects byte identical. The integrated function has its own
+code hash. The model traces below confirm actual dispatch.
+The 18 sealed files and retirement check pass for the synthetic run.
+Plan `85923bf6ec03ee23f83c19b5dcb43e2ce4fa8612dce8673ae26159e47629dc9a`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-dense-f32-value-prefetch-20261212-r1/`.
+
+The original-weight test uses the same privately relinked executable for
+both arms, original Q2/Q4, native 4,096 positions, physical PP2048,
+chunk2048, MTP TG128 and cache off. Each model gets four counterbalanced
+unprofiled pairs and a separate TG1 trace pair. The trace shows twelve
+candidate launches replacing twelve control launches per model.
+
+| Model | Selected device leaf (ms) | Leaf gain | PP change by pair | Median paired PP | Median paired TG |
+| --- | ---: | ---: | --- | ---: | ---: |
+| Q2 | 133.790 → 131.744 | 1.53% | −0.088%, +0.502%, −0.240%, +0.312% | +0.112% | −0.029% |
+| Q4 | 130.759 → 130.228 | 0.41% | +0.328%, −0.072%, +0.150%, −0.048% | +0.051% | −0.015% |
+
+All 2,048 unprofiled token IDs and speculation counters match. Both
+models miss the required three positive PP pairs. Q4 also misses the
+1% device and 0.1% median end-to-end gates. Keep both paths diagnostic.
+The 141 sealed hashes, exact local replay and independent release pass.
+Plan `a30455918746ce5ee750fb156dc8a9b30e697c53ea216c835b09e7047eb90472`.
+Strong closure `2682b7692ea47696b3a67442f7ef9c2a5b4beda8651fc8cadb631a6bd30d8085`.
+Release `f4fb6612e551bf183c9cc63df6409f9e9f9fcbd15fcd2baa238d3b4d8985e623`.
+Registry `cc0f6be2a2856c4922b95181e74467bc38b3d39c69c8580d81bf41198211dbfb`.
+From `worktrees/g01-halo-serving/evidence/g01-halo-dense-f32-value-prefetch-model2k-20261212-r1/` run
+`python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`.
+
 ## Halo: release, repeat and original geometry
 
 The December 5 release plots are one walk per model and mode with 262,273
@@ -7266,6 +7342,35 @@ Run `python3 replay.py | cmp - offline-review.json` in
 `worktrees/g01-spark-serving/evidence/g01-spark-sp18-q2-128k-c1-c8-20261212-r1/`.
 The native JSON, CSV, SVG and PNG exports and hashes are in
 `worktrees/g01-spark-serving/evidence/g01-spark-q2-128k-native-exports-20261212-r1/`.
+
+### Spark original Q2 matched C1 and C4 at 256K
+
+One cold observation per width on development build `ca0b4c1a1`,
+original Q2 native AR, chunk2048, TG128 and cache off. Each user has
+262,015 physical input tokens. Decode service uses completed executor
+calls. The end-to-end rate includes each user's full cold prefill.
+
+| Users | Physical prompt per user | PP per user (tok/s) | TG per user (tok/s) | Aggregate decode service (tok/s) | End-to-end TG (tok/s) | TTFT (s) | Peak CUDA (MiB) | IDs matching C1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C1 | 262,015 | 1,876.36 | 25.88 | 25.88 | 0.89 | 139.65 | 58,616 | 128/128 |
+| C4 | 262,015 | 1,633.01 | 11.32 | 44.79 | 0.78 | 635.46–643.47 | 76,569 | 512/512 |
+
+C4 reaches four rows. Its 129 batches contain 510 rows and two other
+calls generate one row each. The combined decode service handles 512
+output tokens in 11.431058429 s. The wall time including all prompts
+is 654.69 s. Every output matches this run's C1 and both retained C1
+references. Platform reaches 82.0 °C and GPU reaches 74.0 °C under the
+legacy frozen 85 °C guard. All 17 sealed hashes and 22 retrieved files,
+original model metadata and two empty retirement scans verify. This
+closes the C4 geometry check. SP18 has further release gates.
+Plan `71ecf0590560bc5e57955b52e0a20ba2ef3ec1f0e4caf63f7bd7671d68a76e89`.
+Strong collection `87bf9e63f4105b2eba46bbec50566b7212145729ef0c9da153195e5cd2702108`.
+Registry `67d815592291a69c6094aa622c98471e49763a3c680e93eb07aef8c5b029ae75`.
+[Measurement data](g01-spark-q2-256k-c1-c4-2026-12-12.json).
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-sp18-q2-256k-c1-c4-20261212-r1/`.
+The native JSON, CSV, SVG and PNG exports and hashes are in
+`worktrees/g01-spark-serving/evidence/g01-spark-q2-256k-native-exports-20261212-r1/`.
 
 ### Spark original Q4 C4 at 128K thermal stop
 

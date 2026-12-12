@@ -673,47 +673,49 @@ def main():
                 or any(f"{row[2]} / {row[3]}" not in readme for row in rows)):
             raise SystemExit(f"{heading} differs between the report, README and Pages")
 
-    data = validation / "g01-spark-q2-128k-c1-c8-2026-12-12.json"
-    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
-        raise SystemExit("Spark 128K C1/C8 data differs between project and Pages")
-    matched_q2 = json.loads(data.read_bytes())
-    if (matched_q2["chunk"], matched_q2["output"], matched_q2["mode"],
-            matched_q2["cache_policy"], matched_q2["rope"],
-            matched_q2["observations_per_width"]) != (2048, 128, "AR", "off", "native", 1):
-        raise SystemExit("Spark 128K C1/C8 protocol differs from source")
-    rows = []
-    for width in (1, 8):
-        cell = matched_q2["cases"][f"q2-128k-c{width}"]
-        service = cell["decode_service"]
-        expected_tokens = width * 128
-        if ((cell["width"], cell["prompt"], cell["exact_ids"]) != (width, 131072, expected_tokens)
-                or not cell["same_build_exact_c1"] or not cell["exact_c1"]
-                or cell["first_differences"] != [None] * width
-                or cell["platform_peak_c"] >= 85 or cell["gpu_peak_c"] >= 85
-                or len(cell["ttft_ms"]) != width or cell["peak_cuda_mib"] <= 0):
-            raise SystemExit(f"Spark 128K C{width} is missing the parity, cohort or resource witness")
-        if (service["scope"] != "completed_executor_calls" or service["tokens"] != expected_tokens
-                or service["calls"] != cell["decode_batches"] + cell["decode_single_calls"]
-                or expected_tokens != cell["decode_batch_rows"] + cell["decode_single_calls"]
-                or service["duration_ns"] <= 0 or cell["wall_ns"] <= 0
-                or abs(expected_tokens * 1e9 / service["duration_ns"] - cell["aggregate_decode_service_tg"]) > 1e-9
-                or abs(expected_tokens * 1e9 / cell["wall_ns"] - cell["aggregate_total_tg"]) > 1e-9):
-            raise SystemExit(f"Spark 128K C{width} has inconsistent decode or end-to-end denominators")
-        first = cell["ttft_ms"]
-        ttft = f'{min(first)/1000:,.2f}–{max(first)/1000:,.2f}' if width > 1 else f'{first[0]/1000:,.2f}'
-        rows.append([f"C{width}", "131,072", f'{cell["pp"]:,.2f}', f'{cell["tg"]:.2f}',
-                     f'{cell["aggregate_decode_service_tg"]:.2f}', f'{cell["aggregate_total_tg"]:.2f}',
-                     ttft, f'{cell["peak_cuda_mib"]:,}', f"{expected_tokens:,}/{expected_tokens:,}"])
-    table = MatchedTable("g01-spark-q2-matched-128k-table")
-    table.feed(bench_html)
-    section = report.split("### Spark original Q2 matched C1 and C8 at 128K\n", 1)[1].split("\n### ", 1)[0]
-    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
-                     for line in section.splitlines() if line.startswith(("| C1 ", "| C8 "))]
-    if (table.rows[1:] != rows or markdown_rows != rows
-            or any(data.name not in surface for surface in (readme, section, bench_html))
-            or any(f"{row[2]} / {row[3]}" not in readme for row in rows)
-            or any(f"{value} tok/s" not in readme for value in rows[1][4:6])):
-        raise SystemExit("Matched Spark Q2 128K C1/C8 rows differ between the report, README and Pages")
+    for depth, prompt, width in (("128k", 131072, 8), ("256k", 262015, 4)):
+        data = validation / f"g01-spark-q2-{depth}-c1-c{width}-2026-12-12.json"
+        heading = f"Spark original Q2 matched C1 and C{width} at {depth.upper()}"
+        if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+            raise SystemExit(f"{heading} data differs between project and Pages")
+        matched_q2 = json.loads(data.read_bytes())
+        if (matched_q2["chunk"], matched_q2["output"], matched_q2["mode"],
+                matched_q2["cache_policy"], matched_q2["rope"],
+                matched_q2["observations_per_width"]) != (2048, 128, "AR", "off", "native", 1):
+            raise SystemExit(f"{heading} protocol differs from source")
+        rows = []
+        for users in (1, width):
+            cell = matched_q2["cases"][f"q2-{depth}-c{users}"]
+            service = cell["decode_service"]
+            expected_tokens = users * 128
+            if ((cell["width"], cell["prompt"], cell["exact_ids"]) != (users, prompt, expected_tokens)
+                    or not cell["same_build_exact_c1"] or not cell["exact_c1"]
+                    or cell["first_differences"] != [None] * users
+                    or cell["platform_peak_c"] >= 85 or cell["gpu_peak_c"] >= 85
+                    or len(cell["ttft_ms"]) != users or cell["peak_cuda_mib"] <= 0):
+                raise SystemExit(f"{heading}, C{users} is missing the parity, cohort or resource witness")
+            if (service["scope"] != "completed_executor_calls" or service["tokens"] != expected_tokens
+                    or service["calls"] != cell["decode_batches"] + cell["decode_single_calls"]
+                    or expected_tokens != cell["decode_batch_rows"] + cell["decode_single_calls"]
+                    or service["duration_ns"] <= 0 or cell["wall_ns"] <= 0
+                    or abs(expected_tokens * 1e9 / service["duration_ns"] - cell["aggregate_decode_service_tg"]) > 1e-9
+                    or abs(expected_tokens * 1e9 / cell["wall_ns"] - cell["aggregate_total_tg"]) > 1e-9):
+                raise SystemExit(f"{heading}, C{users} has inconsistent decode or end-to-end denominators")
+            first = cell["ttft_ms"]
+            ttft = f'{min(first)/1000:,.2f}–{max(first)/1000:,.2f}' if users > 1 else f'{first[0]/1000:,.2f}'
+            rows.append([f"C{users}", f"{prompt:,}", f'{cell["pp"]:,.2f}', f'{cell["tg"]:.2f}',
+                         f'{cell["aggregate_decode_service_tg"]:.2f}', f'{cell["aggregate_total_tg"]:.2f}',
+                         ttft, f'{cell["peak_cuda_mib"]:,}', f"{expected_tokens:,}/{expected_tokens:,}"])
+        table = MatchedTable(f"g01-spark-q2-matched-{depth}-table")
+        table.feed(bench_html)
+        section = report.split(f"### {heading}\n", 1)[1].split("\n### ", 1)[0]
+        markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                         for line in section.splitlines() if line.startswith(("| C1 ", f"| C{width} "))]
+        if (table.rows[1:] != rows or markdown_rows != rows
+                or any(data.name not in surface for surface in (readme, section, bench_html))
+                or any(f"{row[2]} / {row[3]}" not in readme for row in rows)
+                or any(f"{value} tok/s" not in readme for value in rows[1][4:6])):
+            raise SystemExit(f"{heading} differs between the report, README and Pages")
 
     data = validation / "g01-paired-prefill-2026-12-11.json"
     if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
