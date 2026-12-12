@@ -10321,6 +10321,69 @@ python3 -B tools/qualification/qwen-mtp-confidence/report.py --filtered \
   3c680bfd86a870bc5d23db6d2ff3ecb1cb32eefa11d27c1e9f1b276ebd14e1c6
 ```
 
+#### Halo C8 target partitions and Q8 staging
+
+The [pass replay](g01-halo-c8-filter-widths-2026-12-12.json) reconciles
+every `LIE_QWEN_MTP_BATCH_WITNESS` with the corresponding target commits.
+Scalar calls include initial Q4 seeding and the tail. Each vector pass
+contributes one partition per eight positions, rounded up, for an
+operator using the eight-position split.
+
+| Model | Gate | Scalar calls | Vector passes | Vector positions | Passes over 8 | Partitions at 8 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | Off | 7 | 92 | 1,369 | 86 | 178 |
+| Q2 | On | 8 | 100 | 1,131 | 89 | 189 |
+| Q4 | Off | 36 | 86 | 1,283 | 80 | 166 |
+| Q4 | On | 39 | 92 | 1,066 | 83 | 175 |
+
+This explains a limit of pruning by individual probability alone.
+At eight active users even one retained draft requires a second
+partition. Narrower passes can **increase** the total partition count.
+Check the actual widths and cost before adopting a policy. The partition
+count is arithmetic. It predicts neither kernel dispatches for a fused
+operator nor bandwidth. At `77b40bd85` the relevant examples are
+`DenseBatch` for K6144/M2560 Q8 outputs and the Q2 expert down loop in
+`MoeBatch`. The latter runs after the wide IQ2 gate/up. It does not
+describe Q4 routed down.
+
+Gufo `4e65a5962` also [uses an eight-row block](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/rocm/batch.cpp#L15-L24)
+for selected operations. Its [wide Q8 path](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/rocm/batch.cpp#L786-L867)
+can reuse the staged input on matching source and shape, and admits
+32-row chunks for many more output shapes. Its [routed reuse](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/rocm/batch.cpp#L926-L970)
+specifically checks Q4_K or Q5_K gate/up. Transferring that check would
+not cover IQ2_XXS. Reusing an input requires validating its lifetime
+and contents across scratch writes. Grid equality alone is insufficient.
+
+The [separate Q8 replay](g01-halo-c8-q8-staging-2026-12-12.json) uses the
+earlier instrumented Q2 AR and fixed MTP capture. It verifies all
+submitted kernel counts and sums in 16 full passes per mode. It is
+independent of the filtered trace.
+
+| Target | Positions | Q8_1 pack calls | Pack ms | Q8 projection ms |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 8 | 489 | 0.867 | 22.370 |
+| Fixed MTP | 16 | 633 | 1.398 | 27.312 |
+
+These are mean kernel sums per target pass. The 5.473 ms increment
+splits into 0.531 ms of activation packing and 4.942 ms of projections.
+The entire measured quantizer kernel time is small against the
+[target increase](#halo-c8-target-rows-and-serial-completion).
+The [isolated K6144 output tile](#halo-q2-c8-target-q8-output)
+already produced opposing changes across orders on original Q2.
+Neither shape reuse nor that tile alone has demonstrated recovery.
+No calibrated DRAM measurement is available.
+
+Run the width replay from `worktrees/g01-unified-qualification` at
+`ed1a5e118` or later and the staging replay from the roadmap checkout.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/compare.py \
+  evidence/g01-unified-confidence-trace-c8-20261212-r1 \
+  evidence/g01-unified-filter-trace-c8-20261212-r1
+python3 -B tools/qualification/report-g01-c8-rollback.py --q8-staging \
+  ../g01-unified-qualification/evidence/g01-unified-halo-c8-mtp-phase-20261212-r1
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)

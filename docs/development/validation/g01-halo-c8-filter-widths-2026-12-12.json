@@ -1,0 +1,104 @@
+{
+  "diagnostic_only": true,
+  "filter_plan_sha256": "3c680bfd86a870bc5d23db6d2ff3ecb1cb32eefa11d27c1e9f1b276ebd14e1c6",
+  "partition_unit": "logical groups of at most eight vector rows",
+  "score_plan_sha256": "3230517238471c94c0bc5705e45246b63235384204e6a6ffa5a768a882971ee5",
+  "trials": {
+    "q2": {
+      "filtered": {
+        "full_groups": 83,
+        "partitions_at_eight": 189,
+        "scalar_passes": 8,
+        "scalar_positions": 13,
+        "vector_passes": 100,
+        "vector_passes_by_width": {
+          "10": 10,
+          "11": 15,
+          "12": 30,
+          "13": 17,
+          "14": 11,
+          "15": 2,
+          "16": 2,
+          "2": 1,
+          "3": 2,
+          "4": 3,
+          "5": 1,
+          "6": 3,
+          "8": 1,
+          "9": 2
+        },
+        "vector_passes_over_eight": 89,
+        "vector_positions": 1131
+      },
+      "fixed": {
+        "full_groups": 77,
+        "partitions_at_eight": 178,
+        "scalar_passes": 7,
+        "scalar_positions": 11,
+        "vector_passes": 92,
+        "vector_passes_by_width": {
+          "10": 2,
+          "11": 1,
+          "12": 3,
+          "14": 2,
+          "15": 1,
+          "16": 76,
+          "3": 1,
+          "4": 1,
+          "6": 2,
+          "7": 1,
+          "8": 1,
+          "9": 1
+        },
+        "vector_passes_over_eight": 86,
+        "vector_positions": 1369
+      }
+    },
+    "q4": {
+      "filtered": {
+        "full_groups": 72,
+        "partitions_at_eight": 175,
+        "scalar_passes": 39,
+        "scalar_positions": 69,
+        "vector_passes": 92,
+        "vector_passes_by_width": {
+          "10": 7,
+          "11": 13,
+          "12": 27,
+          "13": 20,
+          "14": 11,
+          "15": 3,
+          "2": 1,
+          "3": 1,
+          "5": 1,
+          "6": 2,
+          "7": 2,
+          "8": 2,
+          "9": 2
+        },
+        "vector_passes_over_eight": 83,
+        "vector_positions": 1066
+      },
+      "fixed": {
+        "full_groups": 69,
+        "partitions_at_eight": 166,
+        "scalar_passes": 36,
+        "scalar_positions": 64,
+        "vector_passes": 86,
+        "vector_passes_by_width": {
+          "10": 1,
+          "12": 2,
+          "13": 1,
+          "14": 7,
+          "15": 1,
+          "16": 68,
+          "4": 1,
+          "6": 4,
+          "7": 1
+        },
+        "vector_passes_over_eight": 80,
+        "vector_positions": 1283
+      }
+    }
+  }
+}
