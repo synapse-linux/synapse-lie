@@ -9,6 +9,17 @@ See [Resume here](../ROADMAP.md#current-work--resume-here).
 The [fixed2048 checkpoint data](g01-fixed2048-checkpoints-2026-12-10.json)
 feeds the development table in README and the Pages preview.
 
+## G01 exit coverage
+
+| Contract | Verified evidence | Evidence still required |
+| --- | --- | --- |
+| Comparable baselines | [Fixed-2K recovery](#fixed-2048-recovery-and-release-references), [Halo release walk](#matched-halo-c1-release-walk-through-256k) and [matched Spark MLX engines](#matched-mlx-fixed-2k-c1-and-c5) distinguish physical inputs, warmup, KV, timer and weight formats. | Reconcile the final integrated Halo matrix with the release and matched controls. Preserve unresolved peak claims as separate leads when the original protocol cannot be reconstructed. |
+| Repair confirmed regressions | [Short Halo attention attribution](#current-halo-2k-mtp-recovery-recheck) and [Q4 blocked-read observer](#halo-q4-device-counters-during-the-cold-ple-gather) distinguish the extra F32 device work and the intermittent storage cost. [Spark original Q4 C8](#spark-original-q4-c8-with-aligned-direct-gateup-loads) qualifies a matched decode gain with output parity. | The Halo short-MTP PP deficit and long-allocation Q4 variability remain open. Keep the current precision and storage contracts until a candidate passes the relevant numerical, quality and paired timing checks. |
+| Cold ownership and concurrent decode | [Eight-user real-model admission](#halo-seven-decoders-and-eight-cold-prompts), [policy comparison](#uninstrumented-halo-policy-comparison), [SSD exemption](#real-ssd-hits-alongside-cold-prefill), [live reuse](#real-live-kv-continuation-alongside-cold-work) and [unified host qualification](#unified-halo-and-spark-host-qualification). | Bind the retained runtime witnesses to the final unified serving build, including reuse, backpressure and recovery. Confirm the final report's latency populations retain staggered arrivals. |
+| Spark SP qualification | [SP12 and SP16 scope](#spark-sp12-and-retained-sp16-inputs), [unified automatic Q4 trace](#spark-original-q4-c8-with-aligned-direct-gateup-loads), [deep Q2 C4](#spark-original-q2-matched-c1-and-c4-at-256k) and [deep Q4 C2](#spark-original-q4-c2-at-256k). | Finish SP12 and SP16–SP18 in their existing scopes. Keep memory-refused geometries separate from executed cohorts and keep the shared task-quality failures visible. |
+| Point | [Correct gfx1150 cross-build and hardware baseline](#point-current-source-cross-build). | Original-weight load, selected path, output, memory, PP and TG on Point. The active router holds the GPU. |
+| Documentation and provenance | README, validation data and Pages preview pass the shared source checker. The canonical roadmap preserves all identities, dependencies and linked raw receipts. | Reconcile the final release candidate's evidence and regenerate the development preview for any changed verified rows. |
+
 ## Quality coverage and open gates
 
 | Scope | Matched evidence | Remaining coverage |
@@ -65,6 +76,73 @@ The commands, exits, CTest logs and hash manifest are under
 `worktrees/g01-unified-qualification/evidence/g01-unified-host-20261212-r1/`.
 The host report SHA256 is
 `30e190a3e741a9a3122d3dd5278e5ebe682ccb4b87c5c8d293c06bca989430ca`.
+
+#### Unified Halo gfx1151 build identity
+
+The normal HIP provider and both clients build locally at `795e47d80`
+with CUDA and ROCm devices masked. All 1,032 pinned provider-variant
+source entries match the retained Halo provider. Both preflight
+build-info calls and the compiled selector check exit zero.
+
+The unified bench is
+`f0ddf1060bee1899aa333a68786eab44aa62182f2a3b7c57526499dd4fe7df76`
+and the unified server is
+`13118f569df53add7b08e2c1a7205daf277dee7daa75bada4eee9325e33ad3d2`.
+Each client embeds 54 gfx1151 code objects. Against the retained
+`ab45b9fcd` build, 53 match in both `.text` and `.rodata`. The MMQ
+object also has identical `.text` and all 996,542 disassembled
+instructions repeat at the same addresses. Its sole `.rodata`
+difference is the local directory in the recorded source path for
+`mmq_matrix.hpp`. This checks device code identity. The runtime bench
+and serving contracts each require their own original-weight evidence.
+The receipt, code object comparison and tool exits are in
+`worktrees/g01-unified-qualification/evidence/g01-unified-halo-build-20261212-r1/`.
+
+#### Unified Halo release-allocation comparison through 8K
+
+On Halo, the unified normal bench at `795e47d80` and retained
+`ab45b9fcd` run ABBA in each of four original-weight cases. Each run
+uses the same physical Qwen3.8 Flash Next input at 2K, 4K, 6K and 8K,
+with incremental PP2048, chunk2048, TG128, C1, YaRN2, 262,273 allocated
+positions and cache off. At 4K and later, restore uses the benchmark's
+temporary snapshot without replay. PP and TG exclude its capture and
+restore time. Each value below is the median of two observations.
+
+| Original model and mode | Frontier | Retained PP / TG, tok/s | Unified PP / TG, tok/s |
+| --- | ---: | ---: | ---: |
+| Q2 AR | 2K | 1,553.12 / 30.28 | 1,549.43 / 30.28 |
+| Q2 AR | 8K | 1,329.59 / 30.39 | 1,331.08 / 30.36 |
+| Q2 MTP | 2K | 1,594.82 / 37.57 | 1,596.29 / 37.56 |
+| Q2 MTP | 8K | 1,323.06 / 35.45 | 1,326.96 / 35.45 |
+| Q4 AR | 2K | 1,580.58 / 28.35 | 1,580.88 / 28.36 |
+| Q4 AR | 8K | 1,067.48 / 28.32 | 1,318.85 / 28.55 |
+| Q4 MTP | 2K | 1,645.25 / 34.24 | 1,648.12 / 34.30 |
+| Q4 MTP | 8K | 1,286.62 / 30.04 | 1,348.07 / 31.17 |
+
+All 8,192 generated IDs and all draft and acceptance counters match
+their corresponding retained witnesses. No metric reaches the frozen
+loss screen, which requires both unified samples to trail the slower
+retained sample by more than 3%. Every paired 2K change is within
+0.40% in either direction. At Q4 AR 8K, paired PP changes are +64.32%
+and −0.29%. At Q4 MTP 6K they are +83.38% and +0.36%. The faster
+medians reflect wide Q4 timing spread. The trial does not attribute
+these outliers or establish an optimization gain. All pairing data,
+snapshot timings and VM counter deltas are in the sealed review.
+
+Both masked preflights, all sixteen walks and review exit zero. The
+CPU peak is 86.375 °C. All 115 sealed files verify. Independent
+retirement observes no owned processes or KFD clients in two scans.
+The owner waiver applies to the five legacy locks. The verified model
+metadata and registry chain are unchanged outside this window.
+Plan `f78af418bc0be3e0776ec6bd253ba960deac4a99b7d865ee5152e6df39fa2756`.
+Strong closure `232321ac8901c761e1144154cc4428a703063bef592574f8d94576ab824d0155`.
+Release `49ac60196d1b40abe27b6932a072675dc66f7717b91682268e72d28368ab90a1`.
+Registry `2163837b4dd177d35f4f118111217855261674fa886b4918672e7c6704807326`.
+Run `python3 review.py remote "$(cat plan.sha256)" --stdout | cmp - offline-review.json`
+in `worktrees/g01-unified-qualification/evidence/g01-unified-halo-walk8k-20261212-r1/`.
+The unified-engine 256K walk and integrated server quality and
+multiuser qualification remain open. The short native-allocation MTP
+comparison below has its own historical reference and unresolved gap.
 
 ### Current Halo 2K MTP recovery recheck
 
@@ -7533,6 +7611,20 @@ side-stream shared experts, and an exact two-stage verify head. The
 verify-head patch's 5.38 → 1.97 ms is its operator timing in that recipe.
 [Public settings, counters and patch list](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold#performance).
 
+In the recipe's own v1.1.4 → v1.2.7 benchmark the reported change is
+167.9 → 230.1 tok/s for prose and 141.3 → 206.8 tok/s for code at C5.
+The recipe keeps the NVIDIA QAD export and the repeated short prompts
+within this A/B. The helper adds the server's individual decode rates.
+The older sparkDash table adds rates from each stream's first to its
+last visible token. Neither rate uses a single cohort wall clock.
+The same model family also has an INT4-AutoRound C8 reference at 200.9
+tok/s (prose). That export routes five experts per token. The QAD
+export and the LIE original Antirez checkpoints route ten. Record the
+export, draft mode and denominator with each figure.
+[Current recipe and verify-head patch](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold#what-the-patches-are) ·
+[Rate aggregation](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold/blob/main/tools/bench_streams.py) ·
+[Historical INT4 C8](https://mia-ai.net/models/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold#performance).
+
 The retained same-export native-versus-TensorFold AR comparison uses
 MLX affine4/group32, C1, KV8, no drafts, the same physical IDs and its
 own 2,048 generated-token timer. At 65,536 tokens it measures 28.31
@@ -7608,6 +7700,7 @@ all 128 IDs, including the 12 warm-up streams.
 | --- | ---: | ---: |
 | C1 decode (tok/s) | 31.96 (31.84–32.09) | 35.22 (35.21–35.33) |
 | C5 decode while all five are generating (tok/s) | 91.75 (91.65–92.32) | 94.25 (94.00–94.28) |
+| C5 summed per-stream first-to-last rates (tok/s) | 77.17 (77.08–77.60) | 72.94 (72.77–72.98) |
 | C5 decode, first to last token of the cohort (tok/s) | 63.09 (63.04–63.38) | 55.35 (55.04–55.47) |
 | C5 complete requests (tok/s) | 58.81 (58.75–59.05) | 50.37 (50.08–50.50) |
 | C5 median per-request TTFT (s) | 2.429 (2.423–2.431) | 3.609 (3.584–3.643) |
@@ -7625,6 +7718,13 @@ covers historical MLX AR at C1/C5. The current Antirez Q2/Q4 C8 and
 current TensorFold QAD FP4/MTP cases still require their own matched
 receipts.
 
+The added sum row replays the original per-stream token timestamps
+with the sparkDash formula on both engines. It uses their archived
+client-side timestamps. The public v1.2.7 helper consumes server-side
+decode statistics. In the archived matched test changing the interval
+changes which runtime leads. Retain all three rates and end-to-end
+throughput in cross-engine comparisons.
+
 All six child commands and review exit zero. The independent audit
 rehashes 44 collected files, including the 40-file stage seal, checks
 unchanged model metadata and confirms two empty retirement scans.
@@ -7633,6 +7733,32 @@ Strong collection `ef0fc394337707845b619abf9e14c92d230f377af936539149f9321c3daa6
 Registry `3316064d3cc7bb70518823d92b4216b9b42d2324f9d332f93b4686a187857150`.
 Run `python3 replay.py | cmp - offline-review.json` in
 `worktrees/g01-spark-serving/evidence/g01-spark-mlx-matched-cohorts-20261212-r2/`.
+From that same directory the summed rates can be reproduced after the
+replay with:
+
+```bash
+python3 - <<'PY'
+import json
+from statistics import median
+
+with open('post-release.json') as receipt:
+    files = json.load(receipt)['files']
+for engine in ('native', 'original'):
+    records = [json.loads(line) for line in files[f'{engine}-c5.jsonl'].splitlines()]
+    if engine == 'native':
+        requests = [row for row in records if row['event'] == 'request']
+        cohorts = [requests[i:i+5] for i in range(5, 20, 5)]
+    else:
+        cohorts = [row['requests'] for row in records if row['event'] == 'trial'][1:]
+    assert len(cohorts) == 3 and all(len(cohort) == 5 for cohort in cohorts)
+    samples = []
+    for cohort in cohorts:
+        stamps = [row['token_ns'] for row in cohort]
+        assert all(len(times) == 128 and times[-1] > times[0] for times in stamps)
+        samples.append(sum(127e9 / (times[-1] - times[0]) for times in stamps))
+    print(engine, median(samples), min(samples), max(samples))
+PY
+```
 
 #### Spark CUDA profile of full decode rounds
 
@@ -7843,6 +7969,18 @@ in both traces. Gate/up takes 36.368 → 33.281 ms per round and the
 device span takes 114.966 → 111.823 ms. These two profiled runs establish
 the selected normal path. Use the separate ABBA above for throughput.
 The server receipt covers compilation and identity.
+
+A read-only replay of those same 24 full-width forwards in the default
+trace prices `gate_up_aligned_words` at 33.281 ms and routed `down` at
+18.211 ms per round (48 launches each). The Q8 vocabulary projection
+at grid `[3880, 1, 1]` takes 2.952 ms (one launch per round). At this
+AR geometry, routed gate/up and down occupy 46.0% of the 111.823 ms
+device span. Keep routing and weight transport the primary targets for
+this AR workload. The TensorFold verify-head change applies to a
+different workload. Its contribution on LIE requires the target head,
+draft head, verifier and accepted rows timed within the same MTP round.
+Run `python3 review-ar-costs.py | cmp - ar-costs.json` in the same unified
+Spark evidence scope below.
 
 All 30 sealed hashes, both executable hashes, four raw trace hashes,
 local replay and independent release pass. Plan
