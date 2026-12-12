@@ -1,3 +1,31 @@
+## December 12 — Retain F32 value lookahead as a diagnostic
+
+Four native PP2048/TG128 original-model MTP pairs for each quantization
+and separate TG1 profiles complete. The selected F32 kernel gains 1.53%
+on Q2 and 0.41% on Q4. Median end-to-end PP rises 0.112% and 0.051%.
+Each quantization improves in two of four pairs, below the preset gate
+of three. All 2,048 output IDs and speculation counters match. The
+141 sealed hashes, local replay and independent release verify. The
+candidate stays out of normal dispatch. Scope
+`evidence/g01-halo-dense-f32-value-prefetch-model2k-20261212-r1/`.
+
+## December 12 — Reproduce the short Q4 MTP cold PLE loss
+
+The `ab45b9fcd` observer relink keeps the original HIP image. At the same
+physical 2K, native capacity 4,096 and TG128, both exact-byte private
+Btrfs reflinks take 1.27–1.35 s longer than the corresponding original
+path. Blocked PLE takes 1.29–1.36 s. The original path is resident in
+both orders and has zero PLE wait. All 512 IDs and MTP counts match,
+45 sealed hashes verify and both owned private paths are absent after
+release. This reproduces the timing mechanism under controlled cold
+residency. Scope `evidence/g01-halo-q4-short-mtp-ple-cold-20261212-r1/`.
+
+The full-tile F32 V lookahead verifies 37,748,736 words and its one-bit
+negative control in eight synthetic timing pairs. Median latency drops
+1.39%. The private model relink preserves the control device code and
+starts a matched original Q2/Q4 PP2048 comparison. No default change
+has been applied. Scope `evidence/g01-halo-dense-f32-value-prefetch-model2k-20261212-r1/`.
+
 ## December 12 — Attribute the current short MTP device deficit
 
 Matched original Q2/Q4 TG1 profiles compare the same 2,048 physical
