@@ -1,3 +1,12 @@
+## December 12 — Check Spark reference service readiness
+
+At 03:57 UTC, `.156` responds to SSH as `spark-c460`. Both configured
+inference ports 8000 and 8080 refuse localhost connections. No recognised
+inference process appears in the process listing. The alternate loopback
+listener at port 11000 returns HTTP 302 for `/v1/models`. The reference
+service is unavailable for inference at the time of this check.
+Scope `evidence/g01-spark156-inference-readiness-20261212-r2/`.
+
 ## December 12 — Retire original Q4 C4 at 128K on the thermal guard
 
 A cold original-Q4 AR cohort on `c469cfd5f` starts with 131,072 physical
