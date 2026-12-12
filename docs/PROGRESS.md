@@ -1,3 +1,15 @@
+## December 12 — Q4 cancellation and return to one user
+
+The corrected owner passed the [Q4 HTTP replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-http-disconnect-and-return)
+in AR, standard MTP and opt-in MTP with ready peers batched separately.
+Disconnecting a cold client during chunk two released the exclusive
+after 1.248–1.261 s. All six peers resumed. A later six-plus-two
+cohort reached eight decode rows and refused overflow. After draining,
+the same process reproduced the initial single-user output. All three
+arms matched the 17 completed prompts and 1,224 generated token IDs.
+This repetitive fixture checks continuity. Keep the split off by default
+pending the separate prefill and general-workload checks.
+
 ## December 12 — Cold prompt preparation
 
 A queued cold peer suppressed the next read even while exclusive prefill

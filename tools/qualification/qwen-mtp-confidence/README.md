@@ -376,3 +376,30 @@ python3 -B tools/qualification/qwen-mtp-confidence/owner_timing.py \
   evidence/g01-unified-q4-owner-timing-20261212-r1 \
   --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
 ```
+
+### Q4 HTTP disconnect and return
+
+Run this replay in the unified qualification worktree. It reads a closed
+HTTP window and needs no GPU. The plan pins the server, driver and reviewer.
+The inventory includes nested per-request witnesses and the release chain.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q4_serving.py \
+  evidence/g01-unified-q4-serving-20261212-r1
+python3 -B -m unittest discover -s tools/qualification/qwen-mtp-confidence
+```
+
+Each arm starts one traced server with eight slots, context 4096,
+512-token chunks and no cache reuse. A 24-token C1 control precedes
+six active streams. The loopback driver waits for two new prefill calls
+and one return before closing the cold socket. Establish the exact
+disconnect interval from the scheduler clock. Require safe retirement,
+all six peers to resume and a successful follow-up. Next keep six
+clients decoding while two four-chunk prompts arrive. Check the ninth
+HTTP request, decode between owners, width eight, drain and C1 again.
+
+Compare all completed prompt and output IDs in client order. Only
+the third arm enables `LIE_DIAG_QWEN_Q4_SEED_PEERS=1`. Its completion
+witness must show the split at width eight. This proves which host
+path completed. Graph selection, speed and general output quality
+require separate evidence.
