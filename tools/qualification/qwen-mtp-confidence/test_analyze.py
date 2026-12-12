@@ -3,6 +3,7 @@
 import unittest
 
 from analyze import analyze, CUTOFF, filtered_layout
+from compare import pass_widths
 from report import frozen_layout
 
 
@@ -55,6 +56,25 @@ class TestConfidence(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyze("\n".join(self.lines + self.lines[:2]))
 
+
+
+class TestVectorPasses(unittest.TestCase):
+    def test_partition_boundary_and_witness(self):
+        events = []
+        for gid, width in enumerate((8, 9, 16), 1):
+            pos = 0
+            for i in range(8):
+                length = 1 + (i < width - 8)
+                events.append(f"G01_DRAFT {gid} 8 {i} {pos} {i} 8192 {length}")
+                pos += length
+            events.append(f"LIE_QWEN_MTP_BATCH_WITNESS sessions=8 target_rows={width}")
+        result = pass_widths(events)
+        self.assertEqual(result["partitions_at_eight"], 5)
+        self.assertEqual(result["vector_positions"], 33)
+        for trial in (events[:-1], events + events[-1:],
+                      events[:-1] + [events[-1].replace("16", "15")]):
+            with self.assertRaises(ValueError):
+                pass_widths(trial)
 
 
 class TestAppliedFilter(unittest.TestCase):

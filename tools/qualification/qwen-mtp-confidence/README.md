@@ -100,3 +100,11 @@ A discarded hit means that the proposed ID equalled the next reference ID.
 It does not count towards target acceptance. Unscored scalar heads stay in
 the ledger. The full-group histogram counts actual target positions after
 rescheduling. Use a separate witness-free binary for performance.
+
+Run `python3 -B tools/qualification/qwen-mtp-confidence/compare.py "$fixed" "$filtered"`
+on the December 12 mixed-input scope directories. The comparison checks
+the seals, common observer, inputs and outputs, then joins target commits
+to provider witnesses in order. It counts logical partitions of up to
+eight positions in vector passes. Scalar seed and tail calls are separate.
+This models the row split of specific operators. It cannot count measured
+GPU dispatches, bytes or elapsed time.
