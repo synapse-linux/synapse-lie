@@ -1,0 +1,45 @@
+{
+  "arms": {
+    "ar-auto": {
+      "by_restored_sessions": {
+        "0": {
+          "cycles": 16,
+          "mean_completion_ms": 0.6812519375,
+          "sync_calls": 8
+        }
+      },
+      "mean_logical_state_bytes_each_way": 0,
+      "mean_restore_sum_ms": 0.0,
+      "restore_launches": 0
+    },
+    "mtp-auto": {
+      "by_restored_sessions": {
+        "3": {
+          "cycles": 2,
+          "mean_completion_ms": 6.8144675,
+          "sync_calls": 11
+        },
+        "4": {
+          "cycles": 3,
+          "mean_completion_ms": 7.349698,
+          "sync_calls": 12
+        },
+        "5": {
+          "cycles": 8,
+          "mean_completion_ms": 8.907601625,
+          "sync_calls": 13
+        },
+        "6": {
+          "cycles": 3,
+          "mean_completion_ms": 9.829462,
+          "sync_calls": 14
+        }
+      },
+      "mean_logical_state_bytes_each_way": 537919488,
+      "mean_restore_sum_ms": 4.832986125,
+      "restore_launches": 2736
+    }
+  },
+  "diagnostic": true,
+  "release_sha256": "b6f12948c45b04a34634260d9a0455290d0fc39f5a05cc43955ebe454f2157b0"
+}

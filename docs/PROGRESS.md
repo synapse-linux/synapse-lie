@@ -10,6 +10,11 @@ pass. The same-image phase profile attributes +40.55 ms per full cohort
 primarily to the target, with +7.92 ms in completion and +3.52 ms in
 proposals. Q2 routed down doubles its launch count and adds 10.01 ms of
 kernel work. Both arms, 37 sealed hashes and independent release pass.
+[Offline replay](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-rejected-state-cost)
+counts 2,736 recurrent restores across 16 full MTP batches. Completion
+uses the verified target rows and restores state on rejection. The mean
+restore kernel sum is 4.83 ms per MTP batch. Measured DRAM traffic
+remains unknown.
 [Matched results and source audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-target-rows-and-serial-completion).
 
 ## December 12 — Halo C8 inputs and server requalification

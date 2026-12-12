@@ -9428,6 +9428,51 @@ in the phase evidence directory for the operator breakdown. The recorded
 symbol and timing deltas quantify work and waits. DRAM traffic remains
 unresolved under the failed counter calibration.
 
+#### Halo Q2 C8 rejected-state cost
+
+The [offline count](g01-halo-c8-rollback-2026-12-12.json) reconciles the
+raw restore dispatches and nanoseconds with the submitted kernels in
+each completion phase. The trace covers 16 full cohorts per mode. Each
+target dispatch visits 36 recurrent layers. On this two-position greedy
+path a rejected proposal leaves the first position committed. For each
+such sequence, completion submits 36 GDN restores, 36 convolution history
+copies, one PLE copy and one extra stream synchronization. The only
+kernels submitted during completion are restores and buffer copies.
+There is no second target forward for accepted proposals in these samples.
+The sampled eager-correction path has its own replay contract in
+`src/models/qwen_session_control.c`.
+
+| Restored sequences per call | Mode | Calls | Syncs per call | Mean completion wall ms |
+| ---: | --- | ---: | ---: | ---: |
+| 0 | AR | 16 | 8 | 0.68 |
+| 3 | MTP | 2 | 11 | 6.81 |
+| 4 | MTP | 3 | 12 | 7.35 |
+| 5 | MTP | 8 | 13 | 8.91 |
+| 6 | MTP | 3 | 14 | 9.83 |
+
+The 76 restored sequences across 128 sequence positions cost 2,736
+restore launches. These 16 cohorts are a diagnostic sample. Use the
+full-run counters below for acceptance. Each restore visits 48 × 128 ×
+128 F32 elements. With one kept position, `RestoreGdnStateKernel` in
+`kernels/hip/qwen_flash/recurrent.hpp` reads snapshot zero and writes
+the persistent state. That gives 3 MiB in each direction per launch,
+or 513 MiB read and 513 MiB written per MTP call on average. These are
+logical payloads. Cache behavior and actual DRAM bandwidth remain
+unknown. The 4.83 ms mean kernel sum is part of completion. It cannot
+be added to completion wall time or extrapolated as guaranteed savings.
+
+Replay from the roadmap checkout. Five negative controls in the local
+`rollback-audit.log` reject changes to the restore count, duration,
+sync count, completion kernel set and copy count.
+
+```sh
+python3 tools/qualification/report-g01-c8-rollback.py \
+  ../g01-unified-qualification/evidence/g01-unified-halo-c8-mtp-phase-20261212-r1 \
+  | cmp - docs/development/validation/g01-halo-c8-rollback-2026-12-12.json
+```
+
+#### Halo Q4 C8 release comparison
+
 The original Q4 lossless row backing already exists. Its 102,400,491,520
 bytes and sealed source and data identities agree with the historical
 layout. The first metadata probe used the wrong receipt size. The
