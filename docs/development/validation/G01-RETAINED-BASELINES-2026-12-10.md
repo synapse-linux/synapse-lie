@@ -2289,6 +2289,51 @@ From `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-extent-model24k-202612
 replay `python3 review.py remote "$(cat plan.sha256)"` and
 `python3 prefill-walk-sum.py`.
 
+#### Halo Q4 24K suffix from one retained 22K checkpoint
+
+Each process captures one original-Q4 checkpoint at 22,528 physical
+tokens and restores the same handle for all four AR continuations. The
+separate processes reverse the order. The private bench relink retains
+the normal `67bce4242` HIP image. Both private layouts preserve the
+original bytes. The diagnostic routes only the admitted 320-byte PLE row
+reads to the selected backing and disables the reader's row memo. Before
+each arm, `mincore` verifies that all 33,947 pages in the selected
+manifest are absent from the file page cache. Each continuation executes
+34,206 intercepted row reads including decode. Restore consumes 22,528
+tokens with zero prefix replay and is outside the PP timer.
+
+| Process order and pair | PP2048 encoded → plain (tok/s) | PP change | TG128 encoded → plain (tok/s) |
+| --- | ---: | ---: | ---: |
+| Encoded first, opening | 774.00 → 1,190.79 | +53.85% | 27.54 → 27.48 |
+| Encoded first, closing | 797.05 → 1,188.47 | +49.11% | 27.54 → 27.08 |
+| Plain first, opening | 696.87 → 954.47 | +36.97% | 21.76 → 23.38 |
+| Plain first, closing | 702.89 → 954.10 | +35.74% | 22.63 → 22.10 |
+
+All 1,280 output IDs, including both checkpoint witnesses, match the
+archive. Peak CPU temperature is 86.125 °C. Both timings and staging
+exit zero. The frozen review exits one after equating the completed-call
+decode time with the outer benchmark decode time. The corrected offline
+review checks the completed-call timer against its matching raw field
+and reports TG from the archived outer timer. The original reviewer
+failure, both raw clocks and all 35 sealed hashes are retained. External
+release verifies unchanged original model metadata, two empty owned/KFD
+scans and removal of both private files.
+
+This isolates a local gain with matched prefix, bytes and sampled file
+residency. It supports the earlier read-service finding while leaving
+physical extent placement and device cache outside the control. The
+complete walk above still takes longer with the plain backing. Keep the
+current storage policy. A serving candidate must recover complete cold
+prompt time, including load or staging costs and memory pressure, and
+preserve the early-frontier results.
+
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-shared-checkpoint-model24k-20261212-r1/`.
+Plan `81f91d5cc45ead1073ff1f94cbd6699c4d5fc7d4206560c7b17ac11599a19ce3`.
+Strong closure `05c81c587eb31babdf566f7950d0b917647cdeb0937da5956a3b95e8e6847450`.
+Release `e025cc9e6693aff846228b17b2c5591897d67b5f44359c4a5df6014f0a07efff`.
+Registry `ed28f74770aa79edcb3df857584d31a22ba5a59a5421c69ed576a0d80b99aa11`.
+Replay `python3 review-offline.py remote "$(cat plan.sha256)"` in that scope.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
@@ -2844,6 +2889,16 @@ policy. Its pause and latency metrics are transferable to the existing
 G01 test matrix.
 [Prefill cadence and decode latency](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/prefill-batching/prefill-cadence-vs-decode-latency.md).
 
+A separate mixed-step experiment on eight H200s finds that a local
+decode gain can be offset by prefix eviction and recompute on later
+turns. This motivates an additional check of the existing G01.C cache
+guard. When replaying staggered cold prompts and exact continuations,
+record the requested and restored frontier, wait before admission and
+the physical tokens recomputed on the next turn. Keep the existing
+cold-prefill exclusivity contract and interpret the donor numbers only
+within its own memory policy and model.
+[Mixed-step cache case](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/speculative-riders-cold-chunk-lru-eviction-trap.md).
+
 Weight precision remains a separate constraint. The catalog's BF16
 hi/lo router reports finite approximation error despite the title's
 use of “exact.” A different entry demonstrates bit-exact BF16 storage
@@ -3122,6 +3177,36 @@ review and the two external retirement scans.
 Plan `befa2cc7a41d4c7734e4b0fd13e4aee982a36284b1587b5bfdb9fbb2a2e8d4a7`.
 Release `c742cb81463f34dfbcccc626611281bc7150a4dbe0c33b0876d7ac933d78a786`.
 Replay `python3 evidence/g01-halo-q2-mtp-expert-union-model8k-20261211-r2/compare-histories.py`
+from `worktrees/g01-halo-serving`.
+
+The catalog's [route-cost accounting method](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/price-moe-floor-from-timed-routing-bytes.md)
+motivates a join of both sealed observers. Across 14 fully committed
+bases with the same history, the extra row adds a median 254.5 distinct
+expert visits across 48 layers. Median paired target kernel cost rises
+8.448 ms. Routed gate/up plus down accounts for 3.741 ms, HC mix and
+down for 1.850 ms, small GEMM for 0.854 ms, dense Q8 matvec for
+0.685 ms, attention for 0.386 ms, Q8 packing for 0.283 ms and the
+router for 0.282 ms. The remaining paired median is 0.332 ms. Per-base
+categories close to the observed target sum. Medians are calculated
+independently. The route and time observations come from separate
+instrumented runs, so the join describes executed work and GPU time
+on this sample. It cannot establish DRAM throughput or whole-cycle TG.
+
+A launch replay against the sealed CSVs checks the two reached HC
+shapes. Both `HcDownF16VecKernel` (320 groups of 512 threads) and
+`HcScalarUpMixKernel<false>` (320 groups of 256 threads) go from 192
+to 288 calls per cycle with the same per-launch geometry. The source
+binds both F16 matrices at 320 by 10,240, with the opposite orientation
+for the up projection. This is an opportunity to share weight loads
+across two or three verifier rows. Keep independent accumulators,
+the F32 reduction order and the original F16 weights. Measure actual
+traffic, waits, registers and completed-cycle time with matched outputs.
+The catalog's [HC fusion study](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/model-specific/hyper-connection-fusion.md)
+reports both benefits and failures at other geometries. Its CUDA MMA
+case does not establish a suitable numerical or launch contract for
+the reached Halo kernels. The observed small-GEMM paths need their own
+comparison. Keep the adaptive controller and state snapshot path fixed.
+Replay `python3 evidence/g01-halo-q2-mtp-expert-union-model8k-20261211-r2/price-matched-verifier-work.py`
 from `worktrees/g01-halo-serving`.
 
 #### Halo Q2 gate-only grouping in the current verifier
