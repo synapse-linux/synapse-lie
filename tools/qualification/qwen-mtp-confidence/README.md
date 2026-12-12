@@ -536,3 +536,24 @@ two pairs. With summed durations A and B the absolute gap is
 and nearest-rank p95. The signed historical contrasts use the candidate
 as A. Keep all trials and the original acceptance decision. The 210
 partitions reuse eight controls and provide a descriptive scale only.
+
+### Q4 C8 cold owner and attention
+
+The cold window repeats the unprofiled ABBA and BAAB orders with the
+same binary. Only the core scheduling policy changes from FAIR to
+`cold-exclusive`. Use the original pooled PP and TG gates separately
+in each order. The generic control variation describes FAIR only.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence/c8_exclusive.py
+doc=docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+python3 -B "$tool" evidence/g01-unified-q4-c8-exclusive-20261212-r1 --check-table "$doc"
+```
+
+For these eight cold prompts with one chunk each, require one FIFO
+acquisition per user, a prefill pair owned by that user, a release and
+a decode opportunity before the next prompt. Check the full dispatch
+ledger against FAIR. Keep the owner interval separate from the prefill
+timer and client-visible ITL. This trace exercises the core directly.
+Refer to the staggered HTTP and longer multi-chunk evidence for queue
+saturation, cancellation, backpressure and work between chunks.

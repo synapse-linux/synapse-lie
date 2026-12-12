@@ -107,8 +107,8 @@ def paired(series, control, candidate):
 
 def replay(scope):
     previous = scope.with_name("g01-unified-q4-c8-f32-timing-20261212-r1")
-    original = report(previous, unprofiled=True)
-    probe = report(scope, owner_waits=True)
+    original = report(previous, window="timing")
+    probe = report(scope, window="waits")
     check(not original["follow_up"] and not probe["promoted"], "unexpected decision")
     plans = [read(p/"plan.json") for p in (previous, scope)]
     for plan in plans:

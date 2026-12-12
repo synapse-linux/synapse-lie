@@ -29,6 +29,9 @@ TIMING_PREVIOUS = dict(release_sha256="cb7ded53819e0a55a19fc7e6b4eacb44b6f34310f
                        strong_sha256="6f079097bb24569bc10df9dcea8554ce64f67591b07ab5bfae9e1f5e2060c883")
 WAITS_PLAN = "f1f4c8340cb4ad50b59e92d7d5c3537f5beb96a08c82ea14276ea2f54e23ca03"
 GENERIC_PLAN = "bc8988a0d2c68723904530dfacce78185d025d5d1c4404002cd330fc165d30ad"
+EXCLUSIVE_PLAN = "918e8c0dcf1516991a0da55c18d0fa0b36e00a7f9fd7c2236bfb948ca19c3f20"
+EXCLUSIVE_PREVIOUS = dict(release_sha256="b159e2a7ad36c2f0c1c2899e986ee25b7304b9e6b75b2ff37910d73285adf44d",
+                          strong_sha256="2893276e43fc9eeadf54b466c76398aa9c235669f5989cf97883572d0b3e5e59")
 GENERIC_PREVIOUS = dict(release_sha256="7a077a38ff73101857c507aa901ea37e3dcef70568f21486a68b3de01851df12",
                         strong_sha256="6ea5ed9d76368c3b07ca3cbc69198480dd121d69b76f2a66535623f73a62f497")
 WAITS_PREVIOUS = dict(release_sha256="413a4fee2c902f0b91cc68800cecb0b5087255d638ab641972ba7f9ac8b24502",
@@ -160,9 +163,9 @@ def profile(root, name, chunks, *, full=False, attention=None):
         return stages(calls)
 
 
-def decode_partition(lines, trial):
+def decode_partition(lines, trial, exclusive=False):
     """Partition an already verified timeline at the last prefill boundary."""
-    chunks, batches, _ = timeline(lines, 2048, False)
+    chunks, batches, _ = timeline(lines, 2048, exclusive)
     cut = chunks[-1]["decodes_before"]
     before = sum(duration for _, duration in batches[:cut])
     after = sum(duration for _, duration in batches[cut:])
@@ -205,29 +208,26 @@ def comparison(trials):
     return dict(orders=results, follow_up=all(m["passed"] for g in results.values() for m in g.values()))
 
 
-def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False, generic=False):
-    check(not (generic and owner_waits), "incompatible probes")
-    unprofiled = unprofiled or owner_waits or generic
-    f32 = f32 or unprofiled
-    full = full or f32
-    if generic:
-        digest, prior = GENERIC_PLAN, GENERIC_PREVIOUS
-        predecessor, source = "c8-waits", "c8-f32-build-20261212-r2"
-    elif owner_waits:
-        digest, prior = WAITS_PLAN, WAITS_PREVIOUS
-        predecessor, source = "c8-f32-timing", "c8-waits-build-20261212-r1"
-    elif unprofiled:
-        digest, prior = TIMING_PLAN, TIMING_PREVIOUS
-        predecessor, source = "c8-f32", "c8-f32-build-20261212-r2"
-    elif f32:
-        digest, prior = F32_PLAN, F32_PREVIOUS
-        predecessor, source = "ple-io", "c8-f32-build-20261212-r2"
-    elif full:
-        digest, prior = IO_PLAN, IO_PREVIOUS
-        predecessor, source = "ple-intervals", "ple-io-build-20261212-r1"
-    else:
-        digest, prior = PLAN, PREVIOUS
-        predecessor, source = "serving", "ple-intervals-build-20261212-r2"
+# Bind one review mode to one plan, predecessor and retained build.
+F32_BUILD = "c8-f32-build-20261212-r2"
+WINDOWS = {
+    "ple": (PLAN, PREVIOUS, "serving", "ple-intervals-build-20261212-r2"),
+    "io": (IO_PLAN, IO_PREVIOUS, "ple-intervals", "ple-io-build-20261212-r1"),
+    "f32": (F32_PLAN, F32_PREVIOUS, "ple-io", F32_BUILD),
+    "timing": (TIMING_PLAN, TIMING_PREVIOUS, "c8-f32", F32_BUILD),
+    "waits": (WAITS_PLAN, WAITS_PREVIOUS, "c8-f32-timing", "c8-waits-build-20261212-r1"),
+    "generic": (GENERIC_PLAN, GENERIC_PREVIOUS, "c8-waits", F32_BUILD),
+    "exclusive": (EXCLUSIVE_PLAN, EXCLUSIVE_PREVIOUS, "c8-generic", F32_BUILD),
+}
+
+
+def report(scope, *, window="ple"):
+    check(window in WINDOWS, "unknown replay window")
+    digest, prior, predecessor, source = WINDOWS[window]
+    full = window != "ple"
+    f32 = window not in ("ple", "io")
+    unprofiled = window in ("timing", "waits", "generic", "exclusive")
+    exclusive = window == "exclusive"
     plan, receipt, checked = sealed(scope, digest, prior)
     root = scope/"remote"
     base = scope.with_name("g01-unified-q4-seed-transfer-c8-20261212-r1")
@@ -252,7 +252,7 @@ def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False,
           "build drift")
     ref = oracle(base/"remote/q4-short-ar.jsonl")
     order = "abcd" if full else "abcdpq"
-    if unprofiled and not owner_waits:
+    if window in ("timing", "generic", "exclusive"):
         order = "abcdefgh"
     check([w["name"] for w in plan["work"]] ==
           ["preflight-candidate"]+["q4-short-"+k for k in order], "order")
@@ -268,7 +268,7 @@ def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False,
         args, env = w["argv"], dict(w["env"])
         attention = None
         if f32:
-            attention = not generic and label in "bceh"
+            attention = window != "generic" and label in "bceh"
             check(env.pop("LIE_DIAG_C8_Q4_F32") == str(int(attention)), "attention arm")
             if unprofiled:
                 check(review["automatic_f32"] == attention, "timed selector")
@@ -277,10 +277,13 @@ def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False,
         if traced:
             args = args[args.index("--")+1:]
             check(env.pop("LIE_DIAG_C8_ROCTX").endswith("librocprofiler-sdk-roctx.so"), "ROCtx")
-        check(env == baseline["env"] and
+        expected_env = dict(baseline["env"])
+        if exclusive:
+            expected_env["G01_COHORT_POLICY"] = "cold-exclusive"
+        check(env == expected_env and
               [arg.replace(plan["label"], old["label"]).replace(name+".jsonl", baseline["name"]+".jsonl")
                for arg in args] == baseline["argv"], "frontend drift")
-        data = case(root, plan, w, ref, review, mtp_build=FIX,
+        data = case(root, plan, w, ref, review, mtp_build=FIX, exclusive_short=exclusive,
                     split_roles=() if f32 else ("b", "c", "q"))
         lines = (root/(name+".stderr")).read_text().splitlines()
         if f32:
@@ -288,7 +291,7 @@ def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False,
                   [f"G01_C8_F32 enabled={int(attention)}"], "selector witness")
             data["automatic_f32"] = attention
             if unprofiled:
-                data["decode_partition"] = decode_partition(lines, data)
+                data["decode_partition"] = decode_partition(lines, data, exclusive)
         rows = [json.loads(s[8:]) for s in lines if s.startswith("G01_PLE ")]
         origin = read(root/(name+"-exit.json"))["started_monotonic_ns"]
         chunks = data["chunks"]
@@ -322,7 +325,7 @@ def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False,
             check(len({c["profile"]["other_dispatch_sha256"] for c in position}) == 1,
                   "other dispatches changed")
     result = dict(**receipt, source=FIX, diagnostic=True, promoted=False, trials=trials)
-    if unprofiled and not owner_waits and not generic:
+    if window in ("timing", "exclusive"):
         result.update(comparison(trials))
     return result
 
@@ -330,7 +333,7 @@ def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False,
 def table(result):
     """Rebuild the diagnostic and timing tables with distinct denominators."""
     plan = result["plan_sha256"]
-    if plan == TIMING_PLAN:
+    if plan in (TIMING_PLAN, EXCLUSIVE_PLAN):
         lines = ["| Order | Metric | Generic pooled | F32 pooled | Change | Control spread | Pass |",
                  "|---|---|---:|---:|---:|---:|---|"]
         for order, summary in result["orders"].items():
@@ -363,12 +366,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
     mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--io", action="store_true", help="Replay the eight-range process I/O window")
-    mode.add_argument("--c8-f32", action="store_true", help="Replay the C8 F32 attention diagnostic")
-    mode.add_argument("--c8-timing", action="store_true", help="Replay the unprofiled C8 orders")
+    mode.add_argument("--io", dest="window", action="store_const", const="io", help="Replay the eight-range process I/O window")
+    mode.add_argument("--c8-f32", dest="window", action="store_const", const="f32", help="Replay the C8 F32 attention diagnostic")
+    mode.add_argument("--c8-timing", dest="window", action="store_const", const="timing", help="Replay the unprofiled C8 orders")
     parser.add_argument("--check-table", type=Path)
     args = parser.parse_args()
-    result = report(args.scope.resolve(), full=args.io, f32=args.c8_f32, unprofiled=args.c8_timing)
+    result = report(args.scope.resolve(), window=args.window or "ple")
     if args.check_table:
         check(args.check_table.read_text().count(table(result)) == 1, "Q4 prefill table drift")
     print(json.dumps(result, sort_keys=True, indent=2))

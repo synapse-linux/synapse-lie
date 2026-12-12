@@ -1,3 +1,13 @@
+## December 12 — Q4 C8 cold owner and attention
+
+The [exclusive comparison](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-cold-owner-and-attention)
+preserved all 64 FIFO owner intervals, resumption between prompts and
+8,192 AR token IDs. The private selector improved aggregate prefill by
+5.65% and 8.66%. Decode fell 0.30% in ABBA against a 0.22% allowance
+and 0.09% in BAAB against 0.15%. Keep the default. The largest late
+ABBA difference was a single 26.09 ms paired contrast. This direct
+core screen covers the first 2K chunk, with no HTTP latency claim.
+
 ## December 12 — Q4 C8 variation across identical controls
 
 The [generic control replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-control-variation)

@@ -65,8 +65,8 @@ def paired(trials, metric):
 
 def replay(scope):
     previous = scope.with_name("g01-unified-q4-c8-f32-timing-20261212-r1")
-    timing = report(previous, unprofiled=True)
-    generic = report(scope, generic=True)
+    timing = report(previous, window="timing")
+    generic = report(scope, window="generic")
     check(not timing["follow_up"] and not generic["promoted"]
           and generic["binary_sha256"] == timing["binary_sha256"], "decision or binary drift")
     plans = [read(folder/"plan.json") for folder in (previous, scope)]

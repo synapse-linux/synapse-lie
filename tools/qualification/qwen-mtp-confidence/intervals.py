@@ -99,10 +99,12 @@ def samples(chunks, status):
     return verification["cpu_peak"](status)
 
 
-def case(root, plan, w, reference, reviewed, *, ar_build=None, mtp_build=None, split_roles=("b", "c", "q")):
+def case(root, plan, w, reference, reviewed, *, ar_build=None, mtp_build=None,
+         split_roles=("b", "c", "q"), exclusive_short=False):
     name = w["name"]
     _, group, role = name.split("-")
-    cold = group == "cold"
+    check(not exclusive_short or group == "short", "wrong cold dataset")
+    cold = group == "cold" or exclusive_short
     mode = "ar" if role == "ar" or ar_build else "mtp"
     enabled = mode == "mtp" and role in split_roles
     short = group == "short"
