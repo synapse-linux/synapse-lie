@@ -266,6 +266,18 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     </tbody>
   </table></div>
   <p>All 60 output streams match the archived reference for their model. At C8 the mean dispatch width is 6.86 rows on both models. <a href="data/g01-spark-fixed2048-cohorts-2026-12-11.json">Measurements and receipt identities</a>.</p>
+  <h3 id="g01-spark-decode-service">Spark fixed-2K aggregate decode service</h3>
+  <p>Development build <code>ca0b4c1a1</code>, AR, PP2048, chunk2048 and TG32 per user. Each executor call is timed once per batch. End-to-end rates also include prompt processing. Two samples per model and width.</p>
+  <div class="suite-map-table"><table id="g01-spark-decode-service-table">
+    <thead><tr><th scope="col">Model</th><th scope="col">Users</th><th scope="col">PP/user (tok/s)</th><th scope="col">TG/user (tok/s)</th><th scope="col">Aggregate decode service (tok/s)</th><th scope="col">End-to-end output (tok/s)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Q2</th><td data-label="Users">1</td><td data-label="PP/user (tok/s)">2,380.51</td><td data-label="TG/user (tok/s)">26.98</td><td data-label="Aggregate decode service (tok/s)">26.98</td><td data-label="End-to-end output (tok/s)">15.56</td></tr>
+      <tr><th scope="row">Q2</th><td data-label="Users">8</td><td data-label="PP/user (tok/s)">2,544.01</td><td data-label="TG/user (tok/s)">9.44</td><td data-label="Aggregate decode service (tok/s)">67.99</td><td data-label="End-to-end output (tok/s)">24.56</td></tr>
+      <tr><th scope="row">Q4</th><td data-label="Users">1</td><td data-label="PP/user (tok/s)">481.74</td><td data-label="TG/user (tok/s)">24.31</td><td data-label="Aggregate decode service (tok/s)">24.31</td><td data-label="End-to-end output (tok/s)">5.73</td></tr>
+      <tr><th scope="row">Q4</th><td data-label="Users">8</td><td data-label="PP/user (tok/s)">497.68</td><td data-label="TG/user (tok/s)">8.56</td><td data-label="Aggregate decode service (tok/s)">61.48</td><td data-label="End-to-end output (tok/s)">6.84</td></tr>
+    </tbody>
+  </table></div>
+  <p>All 36 output streams match the archived references. <a href="data/g01-spark-fixed2048-decode-service-2026-12-12.json">Decode calls, raw denominators and receipt identities</a>.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-paired-prefill">
