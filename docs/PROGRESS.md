@@ -1,3 +1,22 @@
+## December 12 — Qualify automatic paired HC at 8K on one Halo build
+
+Original Q2 adaptive MTP on `ab45b9fcd`, C1, physical 8,192 IDs,
+chunk2048, TG96 and four sampled ABBA processes. Leave the selector
+unset for automatic HC and set it to `0` for the opt-out. Both pair
+orders gain 2.87–2.96% TG. The median rises 27.984 → 28.786 tok/s and
+PP changes stay inside the control spread. All 1,728 audited output
+IDs and the draft/acceptance counters match the corresponding archive.
+Greedy traces record 4,320 width-two and 768 width-three paired launches
+per family. Both RAM hit requests reuse 8,192 tokens with zero prefill.
+
+The masked bench/server build passes. Review and independent release
+pass, with 65 sealed hashes and byte-identical offline review. The
+first collector rejects the supplied absolute path. The retry with
+the scope name passes. Plan
+`885e284b0ae6c1f7f755ee715e19369472e6328a505adb9cbfc5a77a8477eccb`.
+Registry `c7e7b93668c27568a3115bae078cdc3f64e2074f2afdb5af9ec0ae4715fc9d53`.
+Scope `evidence/g01-halo-q2-mtp-hc-pair-default8k-20261212-r1/`.
+
 ## December 12 — Qualify paired HC with fixed-seed sampling and RAM reuse
 
 Original Q2 adaptive MTP on `67bce4242`, C1, physical 8,192 tokens,
