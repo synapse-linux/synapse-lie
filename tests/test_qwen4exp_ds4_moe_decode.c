@@ -178,8 +178,8 @@ static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
             const double got=gate?oracle_bf16(((uint16_t *)output)[at]):((float *)output)[at];
             const double tolerance=gate?.00001+.015625*fabs(want):.000005+2e-6*magnitude+1e-5*fabs(want);
             if(!isfinite(got)||fabs(got-want)>tolerance) {
-                fprintf(stderr,"DS4 oracle gate=%d shared=%d odd=%u phase=%u route=%u col=%u got=%.9g want=%.9g limit=%.9g\n",
-                    gate,shared,odd,phase,t,col,got,want,tolerance);goto done;
+                fprintf(stderr,"DS4 oracle gate=%d shared=%d odd=%u phase=%u row=%u route=%u col=%u got=%.9g want=%.9g limit=%.9g\n",
+                    gate,shared,odd,phase,row,t,col,got,want,tolerance);goto done;
             }
         }
         if(!phase)memcpy(raw_output,output,ob);
@@ -208,7 +208,7 @@ static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
         if(!timed)goto done;
         if(cohort_timing)
             printf("{\"ds4_moe_cohort\":{\"gate_up\":%d,\"rows\":%u,\"routed_experts\":%u,"
-                "\"shared\":%d,\"compared_outputs\":%zu,\"different_output_bits\":%u,\"calls\":64,"
+                "\"shared\":%d,\"compared_outputs\":%zu,\"different_outputs\":%u,\"calls\":64,"
                 "\"per_token_ms\":[%.6f,%.6f],\"grouped_ms\":[%.6f,%.6f]}}\n",
                 gate,cohort_rows,(routes==ROUTES_CONCENTRATED?1u:cohort_rows)*(T-1u),
                 shared,ob/(gate?sizeof(uint16_t):sizeof(float)),differing_outputs,ms[0],ms[3],ms[1],ms[2]);
