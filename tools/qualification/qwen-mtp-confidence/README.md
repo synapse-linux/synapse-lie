@@ -76,3 +76,27 @@ hashes, retirement, both numerical checks and committed trajectories.
 observed positions. Scalar offers remain untouched. Crossing the eight-row
 boundary could affect sliced operators. The count alone cannot show how
 many operations would launch under a different schedule.
+
+## Applied filter
+
+The later experiment at `77b40bd85` links the same HIP object into the
+provider and its fixture. Start from the guarded Halo recipe on that
+revision. Use the same mixed C8 greedy cohort and target commit probe,
+enable `LIE_DIAG_QWEN_BATCH_FILTER=1` and batch witnesses, and leave
+pricing, KV-only catch-up and second proposals disabled. See the
+[state contract](../../../docs/reference/STATE.md) for admission.
+The earlier instrumentation script is specific to the score-only build.
+
+Replay an externally released scope with its independently recorded digest.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/report.py --filtered "$scope" "$digest"
+```
+
+Every vector proposal now has a decision before target verification.
+Match the request index within that pass to the stream identified by the
+target anchor. Check the original user, position and next token separately.
+A discarded hit means that the proposed ID equalled the next reference ID.
+It does not count towards target acceptance. Unscored scalar heads stay in
+the ledger. The full-group histogram counts actual target positions after
+rescheduling. Use a separate witness-free binary for performance.

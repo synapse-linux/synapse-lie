@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 import runpy
 
-from analyze import CUTOFF, analyze, check
+from analyze import CUTOFF, analyze, check, filtered_layout
 
 
 HERE = Path(__file__).resolve().parent
@@ -46,7 +46,7 @@ def frozen_layout(lines, counts):
                 all_groups_over_eight=wide, all_groups_moved_to_eight_or_fewer=crosses)
 
 
-def report(scope, digest):
+def report(scope, digest, filtered=False):
     root = scope / "remote"
     plan, post, seal = verification["verified_release"](scope, digest, 0)
     check(sha(scope / "plan.json") == digest and sha(scope / "review.py") == plan["review_sha256"],
@@ -54,13 +54,23 @@ def report(scope, digest):
     proof = plan["build_proof"]
     exe = plan["assets"]["candidate"]
     build = exe["identity"]["build_id"]
-    check(build == "25eb42d456ea6aa12d52d6057011d003ac527682" and
-          proof["cohort_sha256"] == exe["sha256"] == sha(scope / "synapse-lie-bench") and
-          proof["fixture_sha256"] == plan["assets"]["fixture"]["sha256"] == sha(scope / "fixture")
-          and proof["hip_fatbin_sha256"] != proof["parent_image"], "wrong diagnostic")
-    for filename, h in proof["confidence_sources"].items():
-        base = KERNEL if filename in ("confidence.hip", "confidence.h") else HERE
-        check(Path(filename).name == filename and sha(base / filename) == h, "probe input changed")
+    check(proof["cohort_sha256"] == exe["sha256"] == sha(scope / "synapse-lie-bench") and
+          proof["fixture_sha256"] == plan["assets"]["fixture"]["sha256"] == sha(scope / "fixture"),
+          "wrong diagnostic")
+    if filtered:
+        tree = HERE.parents[2]
+        check(build == "77b40bd854b4d06f537202d7c15c8c7d3b6f5641" and
+              proof["filter_recipe"] == sha(tree / "adapters/gufo-state/qwen-mtp-vector-filter-edits.json")
+              and proof["hip_fatbin_sha256"] == proof["parent_image"], "wrong filter build")
+        files = [HERE / "fixture.cpp", KERNEL / "confidence.h", KERNEL / "confidence.hip"]
+        check({str(f.relative_to(tree)): sha(f) for f in files} == proof["confidence_sources"],
+              "filter input changed")
+    else:
+        check(build == "25eb42d456ea6aa12d52d6057011d003ac527682"
+              and proof["hip_fatbin_sha256"] != proof["parent_image"], "wrong score build")
+        for filename, h in proof["confidence_sources"].items():
+            base = KERNEL if filename in ("confidence.hip", "confidence.h") else HERE
+            check(Path(filename).name == filename and sha(base / filename) == h, "probe input changed")
     check([w["name"] for w in plan["work"]] ==
           ["preflight-candidate", "confidence-fixture", "q4-mtp-a", "q2-mtp-a"], "test order")
     results = read(root / "matched-comparison.json")
@@ -96,29 +106,42 @@ def report(scope, digest):
         check(seeds == observed["seed_sizes"] and all(2 <= n <= 8 for n in seeds), "seed sizes")
         traced = dict(stats, calls=stats["calls"] + sum(seeds) - len(seeds),
                       single_calls=stats["single_calls"] + sum(seeds))
-        verification["draft_events"](lines, ref["output"], traced, status)
-        counts = analyze(raw)
-        check(counts == observed["confidence"] and observed["timing_invalid"]
-              and counts["offered"] + counts["unscored"] == stats["offered"]
-              and counts["accepted"] + counts["unscored_accepted"] == stats["accepted"]
-              and traced["target_positions"] == 1024 + traced["rejected"]
+        trace = verification["draft_events"](lines, ref["output"], traced, status)
+        check(observed["timing_invalid"] and traced["target_positions"] == 1024 + traced["rejected"]
               and traced["advances"] + stats["accepted"] == 1024, "inconsistent rows")
+        if filtered:
+            check(command["env"].get("LIE_DIAG_QWEN_BATCH_FILTER") == "1", "filter disabled")
+            counts = filtered_layout(lines, trace, ref["output"])
+            check(counts["counts"] == observed["filter"] and
+                  counts["mixed_groups"] == observed["mixed_filter_groups"] > 0 and
+                  counts["full_widths"] == observed["full_groups_by_positions"] and
+                  counts["counts"]["kept"] + counts["unscored_offers"] == stats["offered"],
+                  "inconsistent filter evidence")
+            layout = {}
+        else:
+            counts = analyze(raw)
+            check(counts == observed["confidence"] and
+                  counts["offered"] + counts["unscored"] == stats["offered"] and
+                  counts["accepted"] + counts["unscored_accepted"] == stats["accepted"],
+                  "inconsistent scores")
+            layout = dict(frozen_layout=frozen_layout(lines, traced))
         temperatures = [status["peak_cpu_mc"], *(p["cpu_mc"] for p in status["hwmon"])]
         check(all(0 < t <= 100000 for t in temperatures), "invalid CPU temperature")
         trials[model] = dict(vector=counts, seed_sizes=seeds, calls=stats["calls"],
-                             frozen_layout=frozen_layout(lines, traced),
+                             **layout,
                              peak_cpu_mc=max(temperatures),
                              **{k: traced[k] for k in ("offered", "accepted", "trace_sha256",
                                 "replayed_corrections", "target_positions", "advances", "exact_output_ids")})
     return dict(scope=scope.name, plan_sha256=digest, strong_sha256=post["strong_sha256"],
                 release_sha256=post["release_sha256"], verified_files=len(seal["artifact_hashes"]),
                 build_id=build, bench_sha256=exe["sha256"], fixture_sha256=proof["fixture_sha256"],
-                diagnostic_only=True, filtering=False, fixture=fixture, trials=trials)
+                diagnostic_only=True, filtering=filtered, fixture=fixture, trials=trials)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--filtered", action="store_true", help="Replay actual pre-target decisions")
     parser.add_argument("scope", type=Path)
     parser.add_argument("plan_sha256")
     args = parser.parse_args()
-    print(json.dumps(report(args.scope, args.plan_sha256), sort_keys=True, indent=2))
+    print(json.dumps(report(args.scope, args.plan_sha256, args.filtered), sort_keys=True, indent=2))

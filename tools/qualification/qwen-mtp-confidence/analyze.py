@@ -82,3 +82,52 @@ def analyze(log):
             "unscored_accepted", "table_lookups")
     return dict(cutoff_bits=CUTOFF, groups=dict(groups), widths=dict(widths),
                 bins=bins, **{k: score[k] for k in keys})
+
+
+def filtered_layout(lines, trace, outputs):
+    """Match the pre-target decision to a resolved user and greedy reference."""
+    reports, pending = {}, []
+    group = 0
+    for line in lines:
+        if line.startswith("LIE_QWEN_MTP_FILTER "):
+            pending.append(tuple(map(int, line.split()[1:])))
+        elif line.startswith("G01_DRAFT "):
+            fields = line.split()
+            if int(fields[3]) == 0:
+                group += 1
+                check(group == int(fields[1]), "non-contiguous target passes")
+                reports[group], pending = pending, []
+            check(not pending, "score inside target pass")
+    check(not pending, "orphan scores")
+    counts, widths = Counter(), Counter()
+    mixed = unscored = 0
+    for gid, rows in groupby(trace, key=lambda x: x[0]):
+        peers = list(rows)
+        heads = reports.pop(gid)
+        positions = sum(r[3] for r in peers)
+        if len(peers) == 8:
+            widths[str(positions)] += 1
+        # These fixture requests have a 128-token cap and no stop.
+        # Only the last anchor per stream can be ineligible in a batch.
+        eligible = [(i, r) for i, r in enumerate(peers) if r[2] < 8192+127]
+        if len(eligible) < 2:
+            check(not heads, "unexpected score on scalar head")
+            unscored += positions - len(peers)
+            continue
+        check(len(eligible) == len(heads), "unscored vector head")
+        mixed += len({h[-1] for h in heads}) > 1
+        for j, ((i, row), head) in enumerate(zip(eligible, heads, strict=True)):
+            _, user, pos, width, kept, _, draft, _ = row
+            n, idx, slot, base, token, bits, retain = head
+            check((n, idx, slot, base) == (len(heads), j, i, pos), "head identity")
+            check(0 < bits <= 0x3f800000 and 0 <= token < FULL, "invalid score or token")
+            check(retain == int(bits >= CUTOFF) == width-1 and
+                  draft == (token if retain else -1), "filter decision")
+            hit = token == outputs[user][pos-8192+1]
+            check(kept == 1 + (retain and hit), "unexpected commit")
+            kind = "kept" if retain else "dropped"
+            counts[kind] += 1
+            counts[kind + ("_hit" if hit else "_miss")] += 1
+    check(not reports, "orphan target passes")
+    return dict(counts=dict(counts), full_widths=dict(widths), mixed_groups=mixed,
+                unscored_offers=unscored)

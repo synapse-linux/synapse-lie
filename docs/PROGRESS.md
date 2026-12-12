@@ -1,3 +1,13 @@
+## December 12 — Halo C8 filtered target decisions
+
+The [applied filter trace](development/validation/g01-halo-c8-filter-2026-12-12.json)
+at `77b40bd85` reproduces 2,048 greedy IDs. Q2 required 1,144 target
+positions in 108 calls, Q4 required 1,135 in 103. Both needed nine more
+calls than the fixed one-draft trace. All full groups still exceeded
+eight positions. HIP fixed-logit, reviewer, closure, release and external
+checks passed. Replay using the [confidence tools](../tools/qualification/qwen-mtp-confidence/README.md#applied-filter).
+Keep the gate off pending separate timing and quality evidence.
+
 ## December 12 — Halo C8 single-draft filter
 
 The [greedy vector filter](reference/STATE.md) is experimental and off by

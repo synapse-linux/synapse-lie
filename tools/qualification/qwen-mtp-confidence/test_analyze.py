@@ -2,7 +2,7 @@
 """CPU log fixtures only."""
 import unittest
 
-from analyze import analyze, CUTOFF
+from analyze import analyze, CUTOFF, filtered_layout
 from report import frozen_layout
 
 
@@ -54,6 +54,42 @@ class TestConfidence(unittest.TestCase):
                 analyze("\n".join([bad] + self.lines[1:]))
         with self.assertRaises(ValueError):
             analyze("\n".join(self.lines + self.lines[:2]))
+
+
+
+class TestAppliedFilter(unittest.TestCase):
+    def setUp(self):
+        # The request index and resolved user are deliberately different.
+        self.trace = [(1, 1, 8195, 1, 1, 100, -1, 0), (1, 0, 8192, 2, 2, 100, 4, 0)]
+        self.ids = [[100, 4], [1, 5, 2, 100, 13]]
+        self.lines = [f"LIE_QWEN_MTP_FILTER 2 0 0 8195 13 {CUTOFF-1} 0",
+                      f"LIE_QWEN_MTP_FILTER 2 1 1 8192 4 {CUTOFF} 1",
+                      event(0, -1, 1), event(1, 4, 2)]
+
+    def test_dropped_hit_and_exact_cutoff(self):
+        result = filtered_layout(self.lines, self.trace, self.ids)
+        self.assertEqual(result["counts"], dict(kept=1, dropped=1, kept_hit=1, dropped_hit=1))
+        self.assertEqual(result["mixed_groups"], 1)
+        self.assertEqual(result["unscored_offers"], 0)
+
+    def test_reject_incomplete_or_corrupt_decisions(self):
+        for i in range(1, 8):
+            bad = self.lines.copy()
+            fields = bad[1].split()
+            fields[i] = str(int(fields[i])-1)
+            bad[1] = " ".join(fields)
+            with self.assertRaises(ValueError, msg=f"field {i}"):
+                filtered_layout(bad, self.trace, self.ids)
+        for lines in (self.lines[1:], self.lines + self.lines[:1],
+                      self.lines[:1] + self.lines[2:3] + self.lines[1:2] + self.lines[3:]):
+            with self.assertRaises(ValueError):
+                filtered_layout(lines, self.trace, self.ids)
+
+    def test_final_anchor_does_not_need_a_score(self):
+        trace = [self.trace[1], (1, 1, 8319, 1, 1, 13, -1, 0)]
+        result = filtered_layout(self.lines[2:], trace, self.ids)
+        self.assertEqual(result["unscored_offers"], 1)
+        self.assertEqual(result["counts"], {})
 
 
 if __name__ == "__main__":
