@@ -40,6 +40,13 @@ Its AR samples vary by run order.
 
 ## G01 development checkpoints
 
+The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
+on Halo used eight 2K prompts, MTP and the same binary in both orders.
+The existing F32 selector raised prefill throughput 8.88% and 8.01%.
+Aggregate decode fell 0.26% and 0.59%, exceeding control variation.
+The selector stays private to this experiment. All 8,192 output IDs
+in the unprofiled comparison matched the AR control.
+
 The [Halo Q2 C8 input comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-input-crossover)
 uses one binary with two sets of eight physical 8K prompts. MTP reaches
 100.42 tok/s on the December 4 inputs and 79.16 on December 11 inputs.
