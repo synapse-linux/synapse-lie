@@ -69,9 +69,20 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p><a href="data/g01-halo-mtp-c1-8k-verifier-2026-12-11.json">Download samples and verifier receipts</a>.</p>
 </section>
+<section class="manual-section" id="g01-halo-c1-unified-walk">
+  <h2>Unified Halo Q2 and Q4 C1 through 256K</h2>
+  <p>Rates are in tokens/s, ordered December 5 release → retained <code>ab45b9fcd</code> → unified <code>795e47d80</code>. All three use the same physical corpus, PP2048, TG128, YaRN2 and 262,273 allocated positions. Incremental PP and TG exclude temporary checkpoint work.</p>
+  <div class="suite-map-table"><table id="g01-halo-c1-unified-walk-table"><thead><tr><th scope="col">Model and mode</th><th scope="col">PP at 2K</th><th scope="col">PP at 256K</th><th scope="col">TG at 256K</th><th scope="col">Median PP / TG vs release</th></tr></thead><tbody>
+    <tr><th scope="row">Q2 AR</th><td data-label="PP at 2K">1,391.54 → 1,554.52 → 1,547.36</td><td data-label="PP at 256K">1,035.80 → 1,099.56 → 1,207.83</td><td data-label="TG at 256K">29.79 → 29.73 → 29.78</td><td data-label="Median PP / TG vs release">+10.10% / -0.21%</td></tr>
+    <tr><th scope="row">Q2 MTP</th><td data-label="PP at 2K">1,513.68 → 1,599.65 → 1,586.73</td><td data-label="PP at 256K">1,183.04 → 1,171.58 → 1,169.07</td><td data-label="TG at 256K">42.31 → 45.27 → 45.30</td><td data-label="Median PP / TG vs release">-1.27% / +7.14%</td></tr>
+    <tr><th scope="row">Q4 AR</th><td data-label="PP at 2K">881.06 → 1,584.07 → 818.28</td><td data-label="PP at 256K">727.35 → 716.35 → 795.11</td><td data-label="TG at 256K">28.17 → 27.93 → 28.13</td><td data-label="Median PP / TG vs release">+1.58% / -0.02%</td></tr>
+    <tr><th scope="row">Q4 MTP</th><td data-label="PP at 2K">456.01 → 826.10 → 975.34</td><td data-label="PP at 256K">725.07 → 752.80 → 687.83</td><td data-label="TG at 256K">38.21 → 42.10 → 41.89</td><td data-label="Median PP / TG vs release">+8.74% / +10.73%</td></tr>
+  </tbody></table></div>
+  <p>All 512 output streams agree. Each depth has one sample per build. The Q4 AR 2K row shows the observed first-frontier variation. <a href="data/g01-halo-unified-walk256k-2026-12-12.json">All frontiers and receipt identities</a>.</p>
+</section>
 <section class="manual-section" id="g01-halo-c1-current-walk">
-  <h2>Halo Q2 and Q4 C1 through 256K</h2>
-  <p>Each rate is December 5 published → December 10 integrated → current development build. All three use the original weights, physical corpus, PP2048, TG128, YaRN2 and 262,273 allocated positions. Incremental PP and TG exclude temporary checkpoint work. The last column reports median differences across depth against December 10.</p>
+  <h2>December 11 Halo Q2 and Q4 C1 through 256K</h2>
+  <p>Each rate is December 5 published → December 10 integrated → December 11 development build. All three use the original weights, physical corpus, PP2048, TG128, YaRN2 and 262,273 allocated positions. Incremental PP and TG exclude temporary checkpoint work. The last column reports median differences across depth against December 10.</p>
   <div class="suite-map-table"><table id="g01-halo-c1-current-walk-table"><thead><tr><th scope="col">Model and mode</th><th scope="col">PP at 2K</th><th scope="col">PP at 64K</th><th scope="col">PP at 256K</th><th scope="col">TG at 256K</th><th scope="col">Median PP / TG vs earlier</th></tr></thead><tbody>
     <tr><th scope="row">Q2 AR</th><td data-label="PP at 2K">1,391.54 → 1,565.11 → 1,557.04</td><td data-label="PP at 64K">1,086.80 → 1,257.55 → 1,135.02</td><td data-label="PP at 256K">1,035.80 → 1,115.30 → 1,128.91</td><td data-label="TG at 256K">29.79 → 29.77 → 29.79</td><td data-label="Median PP / TG vs earlier">-2.72% / +0.05%</td></tr>
     <tr><th scope="row">Q2 MTP</th><td data-label="PP at 2K">1,513.68 → 1,578.43 → 1,590.46</td><td data-label="PP at 64K">1,312.29 → 1,310.27 → 1,292.25</td><td data-label="PP at 256K">1,183.04 → 1,177.70 → 1,164.11</td><td data-label="TG at 256K">42.31 → 42.28 → 43.39</td><td data-label="Median PP / TG vs earlier">-1.26% / +2.67%</td></tr>
