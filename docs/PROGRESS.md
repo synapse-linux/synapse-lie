@@ -1,3 +1,29 @@
+## December 12 — Qualify original Q4 C8 against same-build C1 at 16K
+
+The normal `c469cfd5f` runs one cold C1 control and one cold C8 cohort,
+each with 16,384 physical tokens per user, native AR, chunk2048, TG128 and
+cache off. C1 measures 486.90/25.15 PP/TG. C8 reaches width eight and
+measures median per-user 487.28/7.82. The cohort's end-to-end output rate
+is 3.58 tok/s, including prefill. All 1,024 C8 output IDs match the
+same-build C1 sequence and the archived C1 sequence. The first-token
+range is 239.74–270.03 s and peak sampled CUDA use is 86,429 MiB.
+
+Platform and GPU peak at 81.4 °C and 73 °C. Two SSH status attempts
+time out. The same keeper finishes, and the independent release verifies
+22 files and two empty retirement scans. The window takes 587.89 seconds,
+including the two cooling intervals. This is one sample per width.
+Plan `c8093e5bc6f10deceb9e90cda1d439736715de8d05838150cd26c89c3c4b0f80`.
+Registry `db4f861ffe076183f7853f20d7242d0dbe287384cf2781b1fcba3190767badd7`.
+Run `python3 replay.py` from
+`evidence/g01-spark-sp18-q4-16k-c8-20261212-r1/`.
+
+The separate benchmark reporting change `ca0b4c1a1` exports aggregate
+decode service from the C17 ledger, excluding prefill and counting each
+decode batch once. Normal and ASan/UBSan core-bench fixtures pass, with
+one optional matplotlib fixture skipped per configuration. Native and
+Python reporters accept legacy records and reject an inconsistent token
+total in the new metric. The GPU receipt above predates the new field.
+
 ## December 12 — Qualify normal original Q4 C4 at 16K and C2 at 64K
 
 On the normal `c469cfd5f` build, cold original Q4 native-RoPE cohorts

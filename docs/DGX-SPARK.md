@@ -930,6 +930,13 @@ their broader acceptance requirements.
 [Paced replay](PROGRESS.md#december-11--verify-restored-spark-q4-decode-through-256k) ·
 [HTTP task replay](PROGRESS.md#december-11--verify-restored-spark-q4-decode-on-cold-http-requests).
 
+The same build reaches eight decode rows on original Q4 AR with 16,384
+physical tokens per user. All 1,024 C8 output IDs agree with the new
+same-build C1 control and the earlier C1 reference. The one C8 sample
+has median per-user PP/TG 487.28/7.82 and aggregate end-to-end TG 3.58
+tok/s. Wider Q4 cohort depths and the remaining SP16–SP18 gates are
+open. [Gated C1 and C8 replay](PROGRESS.md#december-12--qualify-original-q4-c8-against-same-build-c1-at-16k).
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).
