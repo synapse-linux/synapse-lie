@@ -10864,6 +10864,91 @@ Replay at `aa7a16b1c` with the linked local inputs and build trees.
 python3 -B tools/qualification/qwen-mtp-confidence/q4_gate.py --integrated evidence/g01-unified-q4-gate-integ-c8-20261212-r1 | cmp - docs/development/validation/g01-halo-c8-q4-integrated-2026-12-12.json
 ```
 
+#### Halo mixed C8 host phases and Q4 session arrivals
+
+[Sealed phase totals and wide calls](g01-halo-c8-phase-split-2026-12-12.json)
+come from a single diagnostic pass per arm at `b766f0962` on gfx1151.
+The link probe and replay live in `tools/qualification/qwen-mtp-confidence/`
+at `32350c287` on `feature/g01-unified-qualification`.
+The original December 5 C8 frontend uses eight distinct physical 8,192
+token prompts, capacity 16,384, native RoPE, chunk 2,048, greedy TG128
+and ignored EOS. Cache reuse is off. Q4 uses the original encoded backing.
+The Q4 single-pass gate and the cost-aware switch are off. The order was
+Q4 AR, Q4 MTP, Q2 AR, Q2 MTP. The masked build checks verify the same
+HIP image as the parent. The wrappers add host timers and counters,
+with no additional device waits. Use the
+[uninstrumented comparisons](#halo-c8-clean-build-after-the-predictor-repair)
+for throughput. These diagnostics locate work. They cannot establish
+a speedup, device traffic or a quality result beyond the tested streams.
+
+The following times are milliseconds per complete 1,024-token output.
+Catch-up covers batched predictor work before the draft rounds. Rounds
+include proposal heads. Target covers the shared model forward. Completion
+includes logit selection and row finalization in the batch. Residual time
+includes individual calls outside those four intervals. Outer time is the part
+of the core decode timer outside the observed calls. Sum the first six
+timing columns once. Rejected rollback is a nested measurement across all paths.
+
+| Arm | Catch-up | Rounds | Target | Completion | Residual | Outer | Decode | Rejected rollback |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 AR | 0.00 | 0.03 | 11,183.80 | 59.79 | 161.05 | 1.14 | 11,405.81 | 0.00 |
+| Q2 MTP | 315.59 | 320.61 | 11,144.87 | 711.72 | 510.35 | 2.57 | 13,005.72 | 449.12 |
+| Q4 AR | 0.00 | 0.03 | 13,836.82 | 57.73 | 156.25 | 1.27 | 14,052.10 | 0.00 |
+| Q4 MTP | 324.99 | 301.87 | 11,134.55 | 519.42 | 2,132.86 | 1.57 | 14,415.25 | 397.01 |
+
+**Token ledger.** Q2 MTP completes 694 row steps with 330 accepted
+proposals from 686 offers. Q4 completes 680 with 344 accepted from 667.
+All 356 and 323 respective rejections reach rollback. Both runs record
+zero eager correction replays. In every batched target the number of
+positions equals selected users plus offers. Accepted proposals count
+toward the output once. This is the greedy path. Other samplers can
+require a replacement forward. Eliminating the entire measured rejected
+rollback interval while holding everything else constant leaves Q2
+1,150.79 ms behind AR. On Q4 it would put MTP 33.86 ms ahead. These are
+counterfactuals. Existing waits may move to another consumer.
+
+**Arrival cost.** Calls 2 through 8 admit two to eight sessions in
+order. Q4 MTP alone completes all 35 user steps without a shared
+`ForwardBatch`. The current
+[Q4 seed guard](../../../adapters/gufo-state/qwen-mtp-guarded-batch-target-edits.json)
+selects individual session calls while any arrival lacks a seed.
+The [C17 length owner](../../../src/models/qwen_mtp_length.c) records
+the seed. Q4 spends 2,022.23 ms on those seven calls for 46 emitted
+tokens, versus 573.56 ms for 35 AR tokens. The token counts differ.
+Subtracting the times would overstate the achievable saving.
+
+| Arm | Calls with eight users and a batched target | Emitted tokens | Batched target positions | Host ms | Segment tok/s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 AR | 121 | 968 | 968 | 10,575.36 | 91.53 |
+| Q2 MTP | 77 | 908 | 1,231 | 11,097.55 | 81.82 |
+| Q4 AR | 121 | 968 | 968 | 13,055.06 | 74.15 |
+| Q4 MTP | 69 | 842 | 1,103 | 10,256.72 | 82.09 |
+
+These subsets have different token positions and durations. Q4 merits
+a test preserving per-session initialization while batching eligible
+peers. Retain the current guard as control and verify ordered outcomes,
+session state, replay, cancellation and output IDs before any promotion.
+Q2 already batches arrivals. Its shared target saves only 38.93 ms
+across the whole run, while catch-up and draft rounds add 636.17 ms.
+Prioritize the wide Q2 verifier and predictor cost separately.
+
+**Width-nine attribution.** Each of 80 wide Q4 targets has 48 gate/up
+entries. The two additional width-nine entries occur during predictor
+catch-up at calls 20 and 86, before targets of width 16 and 12. This
+reproduces the sequence that caused the
+[earlier review failure](#halo-q4-c8-wide-target-cost) and resolves the
+caller in this run. The old review remains failed.
+
+The frozen review, external retirement with two empty owned/KFD scans,
+offline replay, 38 hashes and 4,096 output IDs pass. The highest recorded
+CPU temperature is 94.625 °C. All four commands and the masked preflight
+exit 0. No deployment, lease or follow-on reservation. From the unified
+worktree with retained local evidence, reproduce the report with
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/phase_cost.py evidence/g01-unified-c8-phase-split-20261212-r1
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
