@@ -1,3 +1,29 @@
+## December 12 — Compare Spark Q2 grouped decode at fixed routes
+
+The fixture compares the current per-token CUDA leaf and the existing
+grouped leaf on the same packed IQ2_XXS/Q2_K weights and fused shared Q8.
+Both masked builds and archived C1 oracle cases pass. The second fixture
+poisons the destination before each oracle launch and reverses the order
+of the six cells. At four rows reusing ten experts, median down timing
+is 0.1482 → 0.0903 ms. At eight rows reusing those experts it is
+0.2896 → 0.0882 ms. At eight rows with 80 distinct experts it is
+0.5083 → 0.8278 ms. Both runs fail the concentrated eight-row gate/up
+oracle on the same output value. The other grouped gate/up pairs
+regress. Keep the existing dispatch and measure actual expert
+membership before trying a down-only policy.
+
+Both matrix exit codes are 1. Each of the 29-file sealed collections
+and independent GPU and owned-process release checks passes. The
+fixtures use synthetic operands and run no model forward. Scope
+`evidence/g01-spark-decode-grouped-fixture-20261212-r2/`, source
+`f7bfa0452`, with raw timings and `replay.py`. The initial scope stays
+in `evidence/g01-spark-decode-grouped-fixture-20261212-r1/`.
+
+The original current-branch host recheck at `f56ddaed4` passes six
+focused CTests three times each in normal and ASan/UBSan/LeakSanitizer
+builds. The initial ptrace-restricted LeakSanitizer exit is retained in
+`evidence/g01-spark-combined-scheduler-recheck-20261212-r1/`.
+
 ## December 12 — Attribute Spark C8 decode on the original quantizations
 
 The normal `ca0b4c1a1` binary profiles original Q2 and Q4 at physical
