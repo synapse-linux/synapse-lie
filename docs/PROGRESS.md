@@ -1,3 +1,18 @@
+## December 12 — Halo C1 MTP order reversal and reader timing
+
+The [reversed comparison](../tools/qualification/qwen-mtp-confidence/README.md#reversed-order-and-ple-timings)
+retains 2,048 matching output IDs and passes on Q2 and Q4. Over both
+orders the prefill variant wins 7/8 pairs per model. The median gains
+are 0.436% on Q2 and 0.225% on Q4. Only Q2 passes both orders. The
+first Q4 failure stands. The trace reader now checks chronological
+dispatch IDs even when rocprofv3 writes the CSV out of order.
+
+Eight instrumented prompts find 256,440 resident row reads, zero
+exposed prefill wait and 528 decode calls. The earlier isolated Q4
+cold controls add 122.36 and 117.84 ms in decode. Storage is a plausible
+contributor to the earlier 134.94 ms outlier. Its exact cause remains
+open. There was no small-copy timing witness in the new probes.
+
 ## December 12 — Halo C1 native MTP prefill at 2K
 
 The [seven-window replay](../tools/qualification/qwen-mtp-confidence/README.md#c1-native-mtp-prefill-at-2k)

@@ -599,3 +599,42 @@ order, including the first process for each model. Check the worst
 TG pair separately. Four TG1 traces verify the 12 attention launches
 per prompt and the ordered geometry of all other prefill kernels.
 Never combine profiled durations with unprofiled token rates.
+
+### Reversed order and PLE timings
+
+Use the same archive layout as the C1 replay. These checks cover one
+additional unprofiled comparison with separate TG1 traces and one
+instrumented experiment. Keep these populations separate.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+v=docs/development/validation
+z=$v/G01-RETAINED-BASELINES-2026-12-10.md
+python3 -B "$q/c1_order.py" evidence/g01-unified-c1-softmax-order-20261212-r1 \
+    --check-table "$z" | cmp - "$v/g01-halo-c1-order-2026-12-12.json"
+python3 -B "$q/c1_ple.py" evidence/g01-unified-c1-softmax-ple-20261212-r1 \
+    --check-table "$z" | cmp - "$v/g01-halo-c1-ple-2026-12-12.json"
+```
+
+The timing checker compares all 21 commands, arguments and overrides
+after substituting the stage path. Q4 runs first in ABBA order followed
+by Q2 in BAAB order. Each model switches the initial arm relative to
+the preceding measurement. The worst TG pair remains binding. Order
+the rocprofv3 records by device start time before comparing dispatch
+positions. Require a single agent, queue and stream during the prefill
+and increasing dispatch IDs in that order. Keep the 12 attention
+positions in the comparison alongside all other launch shapes.
+
+The diagnostic reuses the same GPU image. Its local build receipt is
+under `evidence/g01-unified-c1-softmax-observer-build-20261212-r1/`.
+The host link wraps the row reader with `row-residency-probe.c` and
+`row-dependency-probe.c` and records scheduler events through
+`seed_peers/intervals.c`. In the private copy of the dependency probe,
+only the stage completion event threshold changes from 512 rows to one.
+The residency probe still covers the large request only. Run with
+`--diagnostics`, `G01_COHORT_POLICY=inherited` and one
+`LIE_DIAG_ROW_SERVICE_EVENTS` file per process. Verify the call count,
+ordered lifecycle, emitted tokens and wall time outside decode service.
+Missing small-copy witnesses leave the corresponding wait unknown.
+Page masks are observations at the read boundary. The earlier backing
+experiment supplies a separate control for first-use effects.

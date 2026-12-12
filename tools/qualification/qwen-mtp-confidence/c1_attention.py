@@ -108,10 +108,18 @@ def workload(remote, name, tokens, count):
 def leaf(path, symbol, excluded):
     with path.open(newline="") as stream:
         rows = list(csv.DictReader(stream))
+    # rocprofv3 may flush a copy record before earlier dispatches in the same stream.
+    # Require the independent dispatch sequence to agree with the device clock.
+    rows.sort(key=lambda r: int(r["Start_Timestamp"]))
     start, = (i for i, r in enumerate(rows)
               if "::EmbedKernel(" in r["Kernel_Name"] and int(r["Grid_Size_X"]) == 2048 * 256)
     end = next(i for i, r in enumerate(rows) if i > start and "::EmbedKernel(" in r["Kernel_Name"]
                and int(r["Grid_Size_X"]) == 256)
+    region = rows[start:end+1]
+    check(len({(r["Agent_Id"], r["Queue_Id"], r["Stream_Id"]) for r in region}) == 1,
+          "multi-stream trace requires explicit ordering")
+    check(all(int(a["Dispatch_Id"]) < int(b["Dispatch_Id"]) for a, b in zip(region, region[1:])),
+          "device clock and dispatch order disagree")
     spans, geometry = [], []
     for r in rows[start:end]:
         check(excluded not in r["Kernel_Name"], "other arm executed")
@@ -122,6 +130,7 @@ def leaf(path, symbol, excluded):
         if "::" + symbol + "(" in r["Kernel_Name"]:
             check(shape == (1536, 2048, 1, 256, 1, 1), "unexpected attention shape")
             spans.append(stop-begin)
+            geometry.append(("attention", shape))
         else:
             geometry.append((r["Kernel_Name"], shape))
     check(len(spans) == 12, "wrong attention count")
@@ -234,7 +243,7 @@ def compare(root, model, tokens, plan, reviewed, env):
     loads = {arm: [j["load_to_ready_ns"] for j in runs] for arm, runs in jobs.items()}
     return dict(**result, attention_ns=durations, device_gain_pct=gain, passed=passed,
                 load_to_ready_ns=loads,
-                other_dispatches=len(shapes["control"]), matched_output_ids=8 * len(reference),
+                other_dispatches=len(shapes["control"])-12, matched_output_ids=8 * len(reference),
                 speculation=reviewed["arms"]["control"]["speculation"])
 
 

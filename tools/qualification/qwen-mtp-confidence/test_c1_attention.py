@@ -54,11 +54,12 @@ class AttentionReplay(unittest.TestCase):
                 writer = csv.writer(stream)
                 writer.writerow(["Kernel_Name", "Start_Timestamp", "End_Timestamp",
                                  "Grid_Size_X", "Grid_Size_Y", "Grid_Size_Z",
-                                 "Workgroup_Size_X", "Workgroup_Size_Y", "Workgroup_Size_Z"])
-                writer.writerow(["::EmbedKernel()", 1, 2, 2048*256, 1, 1, 256, 1, 1])
+                                 "Workgroup_Size_X", "Workgroup_Size_Y", "Workgroup_Size_Z",
+                                 "Agent_Id", "Queue_Id", "Stream_Id", "Dispatch_Id"])
+                writer.writerow(["::EmbedKernel()", 1, 2, 2048*256, 1, 1, 256, 1, 1, 1, 3, 18, 1])
                 for i in range(12):
-                    writer.writerow([f"::{kernel}()", 2+i, 3+i, width, 2048, 1, 256, 1, 1])
-                writer.writerow(["::EmbedKernel()", 14, 15, 256, 1, 1, 256, 1, 1])
+                    writer.writerow([f"::{kernel}()", 2+i, 3+i, width, 2048, 1, 256, 1, 1, 1, 3, 18, i+2])
+                writer.writerow(["::EmbedKernel()", 14, 15, 256, 1, 1, 256, 1, 1, 1, 3, 18, 14])
 
         with TemporaryDirectory() as temp:
             path = Path(temp) / "trace.csv"
@@ -66,6 +67,19 @@ class AttentionReplay(unittest.TestCase):
             self.assertEqual(leaf(path, CONTROL, CANDIDATE)[0], 12)
             with self.assertRaisesRegex(ValueError, "other arm"):
                 leaf(path, CANDIDATE, CONTROL)
+            lines = path.read_text().splitlines()
+            # Simulate the CSV writer flushing an earlier launch after the decode boundary.
+            lines[-1], lines[-2] = lines[-2], lines[-1]
+            path.write_text("\n".join(lines))
+            self.assertEqual(leaf(path, CONTROL, CANDIDATE)[0], 12)
+            lines[-1] = lines[-1].rsplit(",", 1)[0] + ",14"
+            path.write_text("\n".join(lines))
+            with self.assertRaisesRegex(ValueError, "dispatch order"):
+                leaf(path, CONTROL, CANDIDATE)
+            lines[-1] = lines[-1].rsplit(",", 2)[0] + ",19,13"
+            path.write_text("\n".join(lines))
+            with self.assertRaisesRegex(ValueError, "multi-stream"):
+                leaf(path, CONTROL, CANDIDATE)
             sample(path, CONTROL, 768)
             with self.assertRaisesRegex(ValueError, "shape"):
                 leaf(path, CONTROL, CANDIDATE)
