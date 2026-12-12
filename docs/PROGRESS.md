@@ -1,3 +1,31 @@
+## December 12 — Attribute the current short MTP device deficit
+
+Matched original Q2/Q4 TG1 profiles compare the same 2,048 physical
+input IDs at native capacity 4,096. Relative to the November binary,
+normal `ab45b9fcd` adds 81.17 ms device span on Q2 and 103.47 ms on Q4.
+Twelve current F32 attention launches account for 91.07 and 90.31 ms
+of extra leaf time versus historical F16-input WMMA. Q2's repeated
+loss and Q4's faster current sample agree with the new attribution.
+The large cold Q4 outlier still needs separate owner/PLE observation.
+The four profiles, review, 50 sealed hashes and independent release pass.
+Plan `26e0e57672accd1756c5659467ebf236af24eeefa70d7a8dcb85f9e4b9f5ba63`.
+Registry `ea4815131b01917f2f27ac450777c9caa749fec646d69331540523f293a8d51c`.
+Scope `evidence/g01-halo-mtp-current-historic-trace2k-20261212-r1/`.
+
+## December 12 — Repeat current versus historical short MTP recovery
+
+The original Q2/Q4 pairs use fixed physical PP2048/chunk2048/TG128, C1,
+capacity 4,096 and cache off. Against the retained November binary,
+`ab45b9fcd` Q2 has a repeatable PP deficit of 6.39–6.45%. Q4 PP is
+861.78 and 1,710.86 tok/s against 1,852.96 and 1,853.65. Preserve both
+Q4 observations. System-wide scan counters are flat. The cross-build
+output differs in 117/128 Q2 and 16/128 Q4 positions while both builds
+repeat their own outputs. Attribution and cross-build quality stay open.
+The original workload, review, 66 sealed hashes and independent release pass.
+Plan `bb9a7125b6b69f40ca292c95260df4ea7dc3aa8714fcb30996b211edc92a312d`.
+Registry `3b0de6dab13d06465062d7701b6c52927942d6929016fd5bf5fe6f8dc525938c`.
+Scope `evidence/g01-halo-mtp-current-historic-matched2k-20261212-r1/`.
+
 ## December 12 — Qualify automatic paired HC on original-Q2 HTTP tasks
 
 The normal `ab45b9fcd` server runs exact recall, integer JSON arithmetic
