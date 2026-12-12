@@ -1,3 +1,21 @@
+## December 12 — Retain synchronous PLE after the confirmation run
+
+The same original Q4 C1 MTP workload runs with physical PP2048,
+chunk2048 and TG128. With per-request probes absent from the timing
+binary, async first-request PP changes 811.94 → 886.30 and 848.06 →
+758.83 tok/s in opposite orders. Pooled repeat PP is 1,652.24 →
+1,652.34 tok/s. Separate diagnostics verify the same 34,002 missing
+pages on the first request and zero missing pages on repeats. The
+blocked async interval is longer in both diagnostic pairs. These
+timings do not establish which lower-level wait changed.
+
+All 4,096 IDs, speculation counters, 86 artifact hashes, eight
+private-file retirement receipts and the external release verify.
+CPU peaks at 86.625 °C. Reader selection stays synchronous.
+Release `3dbd6901876569a86878532d85348f5c8933ef831d772e6e7fe51b178964c1d8`.
+Run the retained `review.py` and `replay-host-attribution.py` from
+`evidence/g01-halo-q4-ple-current-async-confirmation-20261212-r1/`.
+
 ## December 12 — Qualify the Q4 cold-page reader comparison
 
 The original Q4 C1 MTP comparison uses physical PP2048, chunk2048 and
