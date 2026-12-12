@@ -1,3 +1,21 @@
+## December 12 — Measure the Q4 encoded PLE cache capacity
+
+Original Q4 C1 at physical PP2048/TG128, chunk2048 and release context
+uses the `912c8b9ec` automatic profile at 8 and 32 MiB requested row
+cache. Steady AR PP is 1,582.32 and 1,582.68 tok/s. Steady MTP PP is
+1,650.87 and 1,648.38 tok/s. In the linked diagnostic both first
+requests read 32,055 rows. Median repeated MTP reads fall from 28,007
+to 13,094. Both requested capacities have zero measured blocked PLE
+wait in the linked samples. The throughput pairs support keeping the
+8 MiB default.
+
+The sealed review misclassifies its second masked preflight and exits 1.
+The local replay validates both identities and mask flags, 5,120 emitted
+IDs, execution counters and 80 hashes, with two empty release scans.
+Release `8cdf72a6dcdcd739a33d8df5bd936a670091a9f02d56f4194db66c1e066c2139`.
+Run `python3 replay-review.py` in
+`evidence/g01-halo-q4-ple-cache-resident-20261212-r1/`.
+
 ## December 12 — Verify Q4 steady prefill at release capacity
 
 On `912c8b9ec`, eight original-Q4 C1 processes run one first and three
