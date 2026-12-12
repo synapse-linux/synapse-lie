@@ -743,6 +743,17 @@ peak CUDA memory. The six cells are single cold observations. Repeat
 measurements, the remaining quality and production-policy gates and
 the overall SP18 closure remain open. [C2 proof and replay](PROGRESS.md#december-11--verify-the-integrated-gdn-selector-at-long-c2-frontiers).
 
+The December 12 SP17 F16 cohort selection uses a `4 × M` grid and
+the original FP32 accumulation order for K10240/N4 at decode rows
+2–8. Exact synthetic output words and both original-model C8 ABBA
+comparisons pass. With eight different prompts, the slowest candidate
+still beats the fastest control by 6.00% Q2 and 4.93% Q4. The normal
+build selects the leaf without an override. The two original-model
+C1 checks and both automatic C8 CUDA traces match all 576 output IDs.
+This closes the narrow F16 selection item. Combined SP17 release-policy
+and wider SP16/SP18 qualification remain open.
+[Source and replay](PROGRESS.md#december-12--select-the-exact-spark-f16-cohort-decode-path).
+
 The December 10 SP17 exact F32 decode candidate retains bit-exact router
 and joined GDN operands in a compact sidecar when the original F32 bits
 are representable. It uses the memory and dispatch contracts shared by

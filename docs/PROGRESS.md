@@ -1,3 +1,39 @@
+## December 12 — Select the exact Spark F16 cohort decode path
+
+The same CUDA objects run on original Q2/Q4 with eight different
+2,048-token prompts, chunk2048, AR, TG32 and cache off. Each model
+has two ABBA samples per arm. Every enabled sample is above the
+fastest corresponding control by at least 6.00% for Q2 or 4.93%
+for Q4. Median end-to-end goodput changes +8.64% and +1.93%.
+All 2,048 output IDs and finish reasons agree between arms.
+The retained controls vary substantially. The conservative comparison
+uses 64.607 → 68.482 tok/s Q2 and 57.251 → 60.072 tok/s Q4.
+All 51 sealed artifacts, independent replay and two release scans pass.
+Scope `evidence/g01-spark-f16-hc-mixed-20261212-r1/`.
+
+The `631c8496c` Spark build automatically selects the existing exact
+F16 K10240/N4 FP32-output leaf at two through eight decode rows.
+The focused C17 selector test passes three repeats in normal and
+ASan/UBSan builds. The initial local command misses system CMake
+and is recovered with the cached tool already pinned by the build.
+
+The normal bench and server build under GPU masking. The first runner
+applies a bench-only field check to the server. A recovery attempt runs
+the server directly on the host and encounters the absent shared
+`libllhttp.so` dependency. R3 verifies and reuses the identical binaries
+and the server build-info generated in the original masked container.
+The two C1 checks and both automatic C8 traces match 576 archived
+output IDs. Full C8 F16 time is 2.595/2.608 ms per Q2/Q4 round, with 96
+selected launches and no generic F16 scalar calls per full-width
+round. C8 times come from device traces. The separate ABBA provides
+the aggregate throughput results. The server was checked in the
+masked build and does not have a new live HTTP result in this scope.
+
+All 28 sealed artifacts, four local trace hashes, replay, and both
+retirement scans pass. Scope `evidence/g01-spark-f16-hc-auto-20261212-r3/`.
+Registry `035dc38e1655f00b62884aac5a07715d6e4330883a191965ca1802b888397f11`.
+Run `python3 replay.py | cmp - offline-review.json` in both scopes.
+
 ## December 12 — Qualify exact Spark F16 cohort decode on the fixed prompt
 
 Source `c690671ba` adds an opt-in one-warp projection for each input
