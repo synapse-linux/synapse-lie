@@ -19,8 +19,9 @@ set(LIE_QWEN_F32_PREFILL_ATTENTION OFF)
 lie_variant_files(ON ON before before_changed)
 lie_qwen_numerical_identity(ON old_identity)
 file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-q2-optimized-edits.json" hash)
-if(NOT old_identity STREQUAL "q2-optimized-${hash}")
-  message(FATAL_ERROR "OFF changed the historical SSD identity")
+file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-mtp-compact-inject-edits.json" inject_hash)
+if(NOT old_identity STREQUAL "q2-optimized-${hash}/mtp-compact-inject-${inject_hash}")
+  message(FATAL_ERROR "MTP compact-tail repair must invalidate earlier SSD state")
 endif()
 set(LIE_HIP_ARCHITECTURE gfx1151)
 lie_qwen_numerical_identity(ON guarded_identity)
@@ -37,6 +38,17 @@ string(JSON guarded_executor GET "${guarded_changed}" src/models/qwen38_flash_ne
 string(JSON guarded_batch_tail GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
 # Only the wide verifier in the guarded recipe may request packed HC rows.
 string(JSON earlier_batch GET "${before_changed}" src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
+# Each HC block can publish its normalization before a peer has read inject.
+# Keep the real composed binding disjoint in both provider recipes.
+foreach(variant IN ITEMS earlier_batch guarded_batch_tail)
+  foreach(fragment IN ITEMS "tail.inject = base.inject" "if (dst == src && i == r)"
+          "const auto r = final_rows[i]" "copy(tail.inject, base.inject,")
+    string(FIND "${${variant}}" "${fragment}" found)
+    if(found LESS 0 OR "${${variant}}" MATCHES "tail[.]inject = base[.]mtp_h")
+      message(FATAL_ERROR "MTP compact-tail storage regression in ${variant}: ${fragment}")
+    endif()
+  endforeach()
+endforeach()
 foreach(fragment IN ITEMS "wide_q2 = target_forward && route == MtpBatchTarget::kQ2"
     "rows > kDecodeRows && rows <= 2 * kDecodeRows" "wide_q2 ? std::getenv"
     "LIE_DIAG_QWEN_BATCH_HC_UP" "lie_hip_qwen_small_gemm_rows_hc_packed("
