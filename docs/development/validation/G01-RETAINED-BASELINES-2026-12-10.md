@@ -482,6 +482,84 @@ for s in order ple; do
 done
 ```
 
+#### Halo C1 integrated Q2 softmax
+
+The [integrated replay](g01-halo-c1-q2-dpp-2026-12-12.json) tests
+`592bcad5d` on gfx1151. The C selector follows dense four-head
+admission and the automatic short MTP score-prefetch decision. It
+recognizes IQ2_XXS gate/up and Q2_K down. Q4_K gate/up with MXFP4 down
+keeps score prefetch. Both AR paths keep their dense DPP kernel. The
+new reduction retains the F32 tree. All 30 compiled attention functions
+match the private experiment instruction for instruction. Bench and
+server embed the same attention image. Only the bench ran inference.
+The full binaries differ from the private build. The integrated
+bench contains 47 device images and the private bench 46.
+
+A and B use one binary. B has no overrides. A sets
+`LIE_DIAG_F32_SOFTMAX_DPP=0` for Q2 MTP and requests 1 for the other
+three cases to test rejection. Run Q2 MTP ABBA, Q4 MTP BAAB, Q2 AR
+ABBA, Q4 AR BAAB and Q2 MTP BAAB. Each unprofiled C1 invocation
+runs one native corpus-walk point, 2,048 physical IDs, chunk 2,048,
+capacity 4,096, TG128, EOS ignored, no prefix reuse or warmup.
+Rates are medians in tokens/s. Deltas are medians of rate changes
+within pairs. They can differ from ratios of the displayed medians.
+
+| Case | PP A → B | Δ PP | TG A → B | Δ TG | Worst TG | Gate |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Q2-MTP | 1585.28 → 1584.85 | -0.016% | 37.15 → 37.17 | +0.052% | -0.153% | Fail |
+| Q4-MTP | 1706.80 → 1713.54 | +0.395% | 36.96 → 36.99 | +0.092% | -0.112% | Pass |
+| Q2-AR | 1598.08 → 1597.13 | -0.059% | 30.70 → 30.67 | -0.084% | -0.219% | Pass |
+| Q4-AR | 1698.73 → 1700.20 | +0.086% | 28.90 → 28.93 | +0.083% | -0.007% | Pass |
+
+The Q2 MTP gate requires at least 1% less attention time, a median PP
+gain of 0.1% or more and at least three winning pairs out of four.
+For each unchanged route the limit is 2% median PP loss. Every TG
+pair must stay within 2% loss. First uses count.
+
+The Q2 MTP traces show 134.48 → 129.65 ms for attention, a 3.587%
+reduction. The unprofiled prompt gains +0.425%, −0.464%, −0.416%
+and +0.385%. Both wins occur when B runs second in its pair. The
+paired median of −0.016% and two wins miss the gate. The time
+saved in the trace is only about 0.37% of a 1.29 s prompt. This
+estimate cannot isolate the cause of the variation in the timed
+runs. Q4 MTP varies by +0.395% even with identical attention dispatch.
+Both earlier private Q2 orders passed. Preserve all three outcomes.
+
+Keep Q2 MTP on score prefetch by default. Allow the softmax variant
+only for an explicit diagnostic on the eligible layout. This returns
+to the selection measured in A. The final selector has host coverage
+only. The B column describes the measured candidate before that
+decision. The C1 performance gap remains open.
+
+All 2,560 timed output IDs match the archived sequences. Q2 MTP
+drafted 78 tokens, accepted 57 and used 71 decode calls per prompt.
+Q4 MTP recorded 89, 67 and 61. The AR controls used 128 calls without
+drafting. Each of the eight separate TG1 traces confirms 12 expected
+launches at the same positions and matching other prefill dispatch
+geometry. These traces supply device times only. The one prompt
+does not qualify general model quality, longer contexts or serving.
+
+The build directory in local evidence is
+`g01-unified-c1-q2-dpp-build-20261212-r1`. The masked provider
+build ended with 143 and completed from the checked configuration.
+The linker warned about libcurl requiring libcrypto.so.4 alongside
+direct libcrypto.so.3 linkage. Both masked build IDs passed. No TLS
+compatibility conclusion follows. Three normal host tests passed.
+LeakSanitizer rejected ptrace in two launch tests (CTest exit 8).
+Both passed untraced with sanitizers. The source contract passed
+in both builds. Replay from the unified tree with the raw archives
+present. The sealed inventory contains 197 entries. Independent
+retirement checks passed.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+v=docs/development/validation
+d=evidence/g01-unified-c1-q2-dpp-model2k-20261212-r1
+python3 -B "$q/c1_integrated.py" "$d" --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+    cmp - "$v/g01-halo-c1-q2-dpp-2026-12-12.json"
+python3 -B "$d/review.py" "$d/remote" "$(cat "$d/plan.sha256")" | cmp - "$d/remote/review.stdout"
+```
+
 #### Halo Q4 short MTP cold PLE attribution
 
 The host relink of `ab45b9fcd` keeps its exact HIP device image and
