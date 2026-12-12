@@ -371,6 +371,16 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
       <tr><th scope="row">C2</th><td data-label="Physical prompt per user">65,536</td><td data-label="PP per user (tok/s)">478.30</td><td data-label="TG per user (tok/s)">13.85</td><td data-label="End-to-end TG (tok/s)">0.90</td><td data-label="TTFT range (s)">269.71–274.15</td><td data-label="Peak CUDA (MiB)">84,911</td><td data-label="IDs matching C1">256/256</td></tr>
     </tbody>
   </table></div>
+  <h3 id="g01-spark-q4-matched-16k">Original Q4 at 16K, matched C1 and C8</h3>
+  <p>One cold AR run per width on development build <code>c469cfd5f</code>, native RoPE, chunk2048 and TG128. C8 reaches eight decode rows and matches the same-build C1 and archived C1 outputs. End-to-end throughput includes prefill.</p>
+  <div class="suite-map-table"><table id="g01-spark-q4-matched-16k-table">
+    <thead><tr><th scope="col">Users</th><th scope="col">Physical prompt per user</th><th scope="col">PP per user (tok/s)</th><th scope="col">TG per user (tok/s)</th><th scope="col">End-to-end TG (tok/s)</th><th scope="col">TTFT range (s)</th><th scope="col">Peak CUDA (MiB)</th><th scope="col">IDs matching C1</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">C1</th><td data-label="Physical prompt per user">16,384</td><td data-label="PP per user (tok/s)">486.90</td><td data-label="TG per user (tok/s)">25.15</td><td data-label="End-to-end TG (tok/s)">3.30</td><td data-label="TTFT range (s)">33.66</td><td data-label="Peak CUDA (MiB)">77,342</td><td data-label="IDs matching C1">128/128</td></tr>
+      <tr><th scope="row">C8</th><td data-label="Physical prompt per user">16,384</td><td data-label="PP per user (tok/s)">487.28</td><td data-label="TG per user (tok/s)">7.82</td><td data-label="End-to-end TG (tok/s)">3.58</td><td data-label="TTFT range (s)">239.74–270.03</td><td data-label="Peak CUDA (MiB)">86,429</td><td data-label="IDs matching C1">1,024/1,024</td></tr>
+    </tbody>
+  </table></div>
+  <p><a href="data/g01-spark-gdn-cohort-parity-2026-12-11.json">Measurements and verifier receipts</a></p>
 </section>
 
 <section class="manual-section" id="graphs"><p class="manual-kicker">Graph option</p><h2>Graphs belong to the run.</h2><p>Add <code>--graphs NEW-DIRECTORY</code> to a supported measurement suite. After a complete run, the native C reporter reads the just-written JSONL and creates <code>summary.csv</code>, <code>summary.json</code>, <code>benchmark.svg</code> and <code>benchmark.png</code>. <code>--compare REFERENCE-JSONL</code> adds a matched peer and requires <code>--graphs</code>.</p><p>The existing <code>--suite report</code> path is an offline re-export utility for completed evidence; it does not measure a model and is not part of the normal benchmark flow. The <code>state</code> correctness suite does not generate PP/TG plots. A graph export failure returns nonzero while leaving raw JSONL intact.</p></section>

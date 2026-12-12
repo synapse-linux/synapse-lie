@@ -150,6 +150,81 @@
     "samples_per_case": 1,
     "suite": "core"
   },
+  "q4_matched_16k": {
+    "archived_c1": {
+      "build": "e059f4d7ee2d11a298c72cbd4914a3e7f27c6ee4",
+      "scope": "g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1",
+      "sha256": "5a86aa76f869e887d45a9351d84a350a7ea44c2e9dbfd267ee5100b8314b2621"
+    },
+    "bench_sha256": "79fa1bdc498fb1be487ca0d989545b9f9792a9554e5f2b76cd8a0c2daaf94fa0",
+    "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+    "cases": {
+      "q4-16k-c1": {
+        "aggregate_total_tg": 3.303335792103715,
+        "exact_c1": true,
+        "exact_ids": 128,
+        "first_differences": [
+          null
+        ],
+        "gpu_peak_c": 64.0,
+        "peak_cuda_mib": 77342,
+        "platform_peak_c": 72.1,
+        "pp": 486.9033855893735,
+        "prompt": 16384,
+        "tg": 25.15359922546723,
+        "ttft_ms": [
+          33663.097451
+        ],
+        "width": 1
+      },
+      "q4-16k-c8": {
+        "aggregate_total_tg": 3.5782291666219987,
+        "exact_c1": true,
+        "exact_ids": 1024,
+        "first_differences": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpu_peak_c": 73.0,
+        "peak_cuda_mib": 86429,
+        "platform_peak_c": 81.4,
+        "pp": 487.278986481481,
+        "prompt": 16384,
+        "tg": 7.822002730869288,
+        "ttft_ms": [
+          239741.157548,
+          244023.275467,
+          248321.864489,
+          252635.218502,
+          256965.467919,
+          261309.388523,
+          265667.695658,
+          270029.080561
+        ],
+        "width": 8
+      }
+    },
+    "complete": true,
+    "exact_c1": true,
+    "exit": 0,
+    "physical_input_sha256": "9c5010f0319f7aa269207cc6c65828c267a332b2e4e92fed2afe839a17026d1c",
+    "plan_sha256": "c8093e5bc6f10deceb9e90cda1d439736715de8d05838150cd26c89c3c4b0f80",
+    "raw_sha256": {
+      "q4-16k-c1": "613c5d829ac680499ad8c0498a530d1122e86a09e7f0e217ba64c0a6b03c6c1c",
+      "q4-16k-c8": "239922de01d09fc0808b5182f3810e3e679af0b68373deac06a98760abc41a72"
+    },
+    "reason": null,
+    "registry_sha256": "db4f861ffe076183f7853f20d7242d0dbe287384cf2781b1fcba3190767badd7",
+    "same_build_exact_c1": true,
+    "strong_sha256": "83bea7620b8625420c439b97590552282778e2525c1ceeb3547cc696feb64295",
+    "verified_files": 22
+  },
   "receipts": {
     "g01-spark-sp18-gdn-ds4-c2-20261211-r1": {
       "binary_sha256": "b93395b283953ccde296cadbaf218f387b2d11ceb6a51d5006ad4012689ce316",
