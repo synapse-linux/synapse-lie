@@ -7481,6 +7481,19 @@ C17 benchmark. An exact cross-runtime cohort comparison requires the
 same weight export, tokenized inputs, AR mode, cache precision and timer.
 [Historical matched control](https://github.com/synapse-linux/synapse-lie/blob/ab06d7d4ccbed0275fcb1b16a78771b994af083c/docs/PROGRESS.md#matched-nativeoriginal-ar-at-64k--2026-10-08).
 
+A December 12 read-only `.158` inventory confirms the same Vontra
+MLX snapshot still resolves all 22 shards and has its config and index.
+The old TensorFold source capsule, original C-entry evidence and the
+R20 64K pair directory exist. This preflight reads file metadata.
+Before a new cohort run verify the executable, module, model and
+input identities and both engines' timer boundaries. The archived
+entry accepts width as an input, but R20 qualifies only one slot.
+Start with a common C1/C5 matrix using the exact same export,
+greedy AR, physical PP2048/chunk2048 and fixed output length.
+A new reference pairs with the archived TensorFold version, so the
+public QAD-FP4/MTP headline remains a separate workload.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-mlx-reference-inventory-20261212-r1/`.
+
 Each original-model column below pools the two unprofiled `ca0b4c1a1`
 PP2048/chunk2048/TG32 results. Service time divides completed executor
 calls and includes device and provider costs on those calls. C8 has 78
@@ -7766,11 +7779,9 @@ Compared to the archived device traces, the F16 operator total changes
 The timing table uses the unprofiled same-build controls. The prefill
 and C1 dispatch rules exclude the experiment.
 
-Keep the selector opt-in until a mixed-prompt qualification verifies
-the same output and speed scope. Diverse task quality, other context
-lengths, MTP and cross-engine parity remain separate gates. The C8
-speedup reduces the dense-projection cost. Routed gate/up and down are
-still the largest cost groups in the retained control profiles.
+The C8 speedup reduces the dense-projection cost. Routed gate/up and
+down are still the largest cost groups in the retained control profiles.
+The mixed-prompt comparison below tests the same leaf and its controls.
 
 R1 stopped before CUDA because the full-build configuration enabled
 the core-only fixture option. R2 compiles the full bench and the
@@ -7783,6 +7794,84 @@ Strong collection `9b4b13e3d1972ea42a0955696e6ee03661b308c8651b99a5660e65cfb3fb7
 Registry `4747cbedfedf3e998b8c2c779544149f8c9a92a870f93f41c249ab5bcf05ce73`.
 Run `python3 replay.py | cmp - offline-review.json` in
 `worktrees/g01-spark-serving/evidence/g01-spark-f16-hc-cohort-20261212-r2/`.
+
+#### Spark exact F16 HC with eight different prompts
+
+The masked relink reproduces the sealed `c690671ba` bench byte for
+byte before replacing only its client input object. CUDA code is
+identical across the two arms. Each model gets four C8 AR observations
+in ABBA order, eight different frozen physical inputs of 2,048 IDs,
+chunk2048, TG32 and cache off. Each observation reaches 37 joint
+decode batches and 254 joint output rows. The benchmark includes
+another two rows from single calls.
+
+| Original model | OFF decode service samples, tok/s | ON samples, tok/s | Slowest ON vs fastest OFF | End-to-end median gain |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 | 51.78, 64.61 | 68.48, 68.61 | +6.00% | +8.64% |
+| Q4 | 48.41, 57.25 | 60.07, 60.25 | +4.93% | +1.93% |
+
+All 2,048 output IDs and finish reasons agree across the arms. Q2
+also reproduces the archived per-user output IDs. Median prefill
+changes +3.25% and +0.33%; these samples vary across the controls and
+the experiment selects a decode-only leaf. Both models pass the
+frozen selection gate, including every ON sample above every OFF
+sample for decode. Retain the OFF spread and use the conservative
+endpoint comparison above. The workload provides fixed-length output
+parity and mixed-prompt timing. Task quality, longer contexts, MTP,
+and matching TensorFold's checkpoint and timer remain separate.
+
+All phases, 51 sealed artifacts, local replay, two external release
+scans and original model metadata verify. Plan
+`462b61b4211ea29b5d7f706892162ef8b483951232cc45dd5dc97cac7fc1666b`.
+Mixed bench `9eb138686b564e6d43175ad679da99c304569d3e3c8a6eaf471ee3faa0a552e7`.
+Strong collection `21d5763b0974841bbdaa7a76d2f303f59ab45c4ac5153fa7483913a0189c21ed`.
+Registry `0b9390cd32acffe537f1fa429aa8a1fea66e0ada4c8aeec267818b1c67d6fc98`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-f16-hc-mixed-20261212-r1/`.
+
+The automatic selector in `631c8496c` binds this leaf for exact
+original F16 K10240/N4 FP32-output cohort decode at two to eight rows
+in the Spark build. The separate C1 split8 and prefill paths retain
+their existing admission conditions. The focused real C17 dispatcher
+fixture passes three repeats each in normal and ASan/UBSan builds.
+The initial host command cannot find system CMake. The repeat uses
+the previously pinned cached binary. See
+`worktrees/g01-spark-serving/evidence/g01-spark-f16-hc-auto-host-20261212-r2/`.
+
+#### Spark normal build selects the exact F16 HC path
+
+The `631c8496c` build configures the Spark release preset with GPUs
+masked and compiles both public clients. The runner's R1 metadata check
+incorrectly requires the bench-only `synthetic` field in the server
+receipt. R2 verifies the hashes, but the stand-alone host cannot run
+the server because it lacks the container's `libllhttp.so`. Both scopes
+retire before inference. R3 reuses the same binaries, the server
+build-info generated by that executable inside the pinned container,
+and a fresh masked bench preflight.
+
+The public bench runs four original-model calls with no optimization
+override, physical PP2048, chunk2048, TG32, native AR and cache off.
+Both C1 and both C8 streams agree with the archived per-model IDs
+(576 total). The Nsight SQLite replay shows 96 row/column kernel launches
+per full-width decode round and 24 such rounds per model.
+The grid for each launch is `[4, 8, 1]` with 32 threads per block
+and there are zero generic F16 scalar calls during those rounds.
+The selected leaf totals 2.595 ms per Q2 round and 2.608 ms per Q4
+round. The C8 times come from device traces. The separate mixed-prompt
+ABBA above supplies the unprofiled throughput comparison. The normal
+server binary qualifies its masked build and identity here.
+
+The R3 review, 28 sealed stage artifacts, four raw local CUDA trace
+hashes, C1 and C8 output replay, original model metadata, and two
+external release scans verify. `.158` is released.
+R3 plan `4a4d5101c1433862bd688398a21adf45ce27587493ac2788727f1c64fedb2a24`.
+Bench `e09be2359d8a7f00dde0e91f8b82764d7701b43f30123155c7f244aa080759d8`.
+Server `1aa54def5061224c0fa5355649f21fd6f776b61984123c1775b2bcd28df84f5f`.
+Strong collection `cdd0ede4f04492fa05294c2c49f5e9807c2c5e8cb4cca7c5a9b34ac259fc9927`.
+Registry `035dc38e1655f00b62884aac5a07715d6e4330883a191965ca1802b888397f11`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-f16-hc-auto-20261212-r3/`.
+R1 and R2 failure/release receipts remain in their corresponding scopes.
 
 ### Spark original Q2 matched C1 and C4 at 256K
 
