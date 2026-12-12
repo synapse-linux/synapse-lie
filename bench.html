@@ -252,6 +252,15 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>Counts are per MTP run. Four December 4 output streams use just two distinct token IDs each. Repetition favors prediction. All 6,144 IDs match their own references. Answer quality requires separate tests. <a href="data/g01-halo-c8-inputs-2026-12-12.json">Inputs and phase times</a>.</p>
 </section>
+<section class="manual-section" aria-labelledby="g01-halo-c8-verifier">
+  <h2 id="g01-halo-c8-verifier">Halo Q2 C8 verifier diagnostics</h2>
+  <p>Each row tests one change on the December 11 inputs. Read across for aggregate decode in tok/s, starting with the AR control. MTP accepts 330 of 686 proposals in each run. All 1,024 output IDs match per run.</p>
+  <div class="suite-map-table"><table id="g01-halo-c8-verifier-table"><thead><tr><th scope="col">Change</th><th scope="col">AR</th><th scope="col">Off 1</th><th scope="col">On 1</th><th scope="col">On 2</th><th scope="col">Off 2</th></tr></thead><tbody>
+    <tr><th scope="row">Recurrent views</th><td data-label="AR">89.71</td><td data-label="Off 1">80.29</td><td data-label="On 1">80.38</td><td data-label="On 2">80.70</td><td data-label="Off 2">78.03</td></tr>
+    <tr><th scope="row">HC up</th><td data-label="AR">89.98</td><td data-label="Off 1">80.50</td><td data-label="On 1">81.29</td><td data-label="On 2">80.63</td><td data-label="Off 2">78.31</td></tr>
+  </tbody></table></div>
+  <p>Both switches default to off. The first exchanges recurrent buffers on rejection. The second packs groups of eight in the HC up projection. Separate instrumented runs verify the path. Compare individual prefill and decode times in the <a href="data/g01-halo-c8-views-2026-12-12.json">recurrent results</a> and <a href="data/g01-halo-c8-hc-2026-12-12.json">HC results</a>.</p>
+</section>
 <section class="manual-section" aria-labelledby="g01-current-spark-q4-c8">
   <h2 id="g01-current-spark-q4-c8">Spark Q4 aligned prefill at 8K C8</h2>
   <p>The same binary runs all four arms on original Q4 at physical 8K, chunk2048 and AR TG128. Per-user rates measure their respective phases. The full request includes prefill.</p>
