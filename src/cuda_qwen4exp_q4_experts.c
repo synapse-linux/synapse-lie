@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "cuda_qwen4exp_q4_experts_internal.h"
-#include "lie/kernel_plan.h"
+#include "cuda_qwen4exp_moe_profile_internal.h"
 #include <cuda_runtime_api.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -44,8 +44,10 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_
     const lie_cuda_expert_plan *plan, uint32_t max_items, lie_error *e) {
     lie_status s = clear_status(a, e);
     if (s != LIE_OK) return s;
-    /* Reuse the activation only on the qualified grouped BF16 full chunk. */
-    const bool paired_gate_up = a->rows == 2048 && !a->output_f32 && plan->prefill &&
+    /* The optional tail uses the same paired scalar arithmetic and route layout. */
+    const bool paired_rows = !a->output_f32 && plan->prefill &&
+        lie_qwen4exp_moe_q4_grouped_rows(a->rows);
+    const bool paired_gate_up = paired_rows &&
         plan->route_tile == LIE_CUDA_EXPERT_Q4_ROUTE_TILE &&
         lie_kernel_variant_enabled(true, getenv("LIE_DIAG_SPARK_Q4_GROUPED_GATE_UP_TWO_OUTPUTS"));
     lie_cuda_q4_gate_up_variant gate_up = LIE_CUDA_Q4_GATE_UP_SINGLE;
@@ -57,9 +59,10 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_
     s = lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(a, plan, max_items, gate_up, e);
     if (s != LIE_OK) return s;
     lie_cuda_q4_down_variant down = LIE_CUDA_Q4_DOWN_SINGLE;
-    if (a->rows == 2048 && !a->output_f32 && plan->prefill) {
+    if (paired_rows) {
         const bool standard_routes = plan->route_tile == LIE_CUDA_EXPERT_Q4_ROUTE_TILE;
-        if (standard_routes && lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_DOWN_MMA")))
+        if (a->rows == 2048u && standard_routes &&
+            lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_DOWN_MMA")))
             down = LIE_CUDA_Q4_DOWN_MMA;
         else if (lie_kernel_variant_enabled(standard_routes, getenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS")))
             down = LIE_CUDA_Q4_DOWN_PAIRED;
