@@ -1,3 +1,29 @@
+## December 12 — Halo C8 vector confidence diagnostic
+
+The [score trace](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-draft-confidence)
+at `0c830c770` on `25eb42d45` joins 681 Q2 and 639 Q4 vector proposals
+to target decisions on the mixed cohort. Below Gufo's 0.60F threshold
+are 242 rejected and 72 accepted proposals on Q2, 218 and 75 on Q4.
+Removing those rows at fixed positions would still leave every
+eight-user group above the eight-row boundary. Throughput under changed
+scheduling remains unmeasured. No filter is active. The HIP fixture passed
+18 numerical checks and rejected three invalid layouts. All 2,048
+reference IDs, the reviewer, 32 hashes and two external retirement scans
+passed in `evidence/g01-unified-confidence-trace-c8-20261212-r1/`.
+
+## December 12 — Halo C8 predictor maintenance timing
+
+The [two-order Q2 comparison](development/validation/g01-halo-c8-kv-cost-2026-12-12.json)
+keeps AR, fixed MTP, adaptive MTP and adaptive KV-only on the same
+untraced executable. Pooled aggregate TG was 88.87 / 78.13 / 84.62 / 84.73
+tok/s on mixed input and 87.32 / 100.29 / 98.18 / 98.34 on repetitive
+input. Both orders retain 16,384 expected output IDs in total. Neither
+cohort qualifies the extra switch. The [report](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-predictor-maintenance-cost)
+preserves per-order dispersion, the original reporter failure and both
+independently sampled CPU peaks. Review, all 111 sealed artifacts,
+retirement and external checks passed for
+`evidence/g01-unified-vector-kv-q2-c8-20261212-r1/`.
+
 ## December 12 — Halo vector predictor cache maintenance experiment
 
 The [optional cache-only path](reference/STATE.md) limits work on complete

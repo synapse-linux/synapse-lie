@@ -66,3 +66,12 @@ can drop the last greedy draft below 0.60F after stop and lookup checks.
 Here the count below 0.60F is descriptive. It cannot predict later
 positions, rescheduling, a different draft distribution or net throughput.
 Any intervention needs a separate uninstrumented comparison.
+
+Rebuild the diagnostic report offline from the closed scope with
+`python3 -B "$tool/report.py" "$scope" "$plan_sha256"`. The input digest
+comes from the published validation note. The check covers inventory
+hashes, retirement, both numerical checks and committed trajectories.
+`frozen_layout` counts target rows after removing low scores only at the
+observed positions. Scalar offers remain untouched. Crossing the eight-row
+boundary could affect sliced operators. The count alone cannot show how
+many operations would launch under a different schedule.

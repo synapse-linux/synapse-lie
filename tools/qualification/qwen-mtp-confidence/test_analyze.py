@@ -3,6 +3,7 @@
 import unittest
 
 from analyze import analyze, CUTOFF
+from report import frozen_layout
 
 
 def score(i, local, physical, bits):
@@ -30,6 +31,19 @@ class TestConfidence(unittest.TestCase):
         data = analyze("\n".join(self.lines))
         self.assertEqual(data["groups"]["all_below"], 1)
         self.assertEqual(data["below_accepted"], 1)
+
+    def test_eight_position_boundary(self):
+        sizes = (8, 5, 5, 4)
+        lines = []
+        for g, n in enumerate(sizes, start=1):
+            low = 2 if g == 2 else 1
+            lines.extend(score(i, i, i, CUTOFF - int(i < low)) for i in range(n))
+            lines.extend(event(i, i, 1, g, n) for i in range(n))
+        layout = frozen_layout(lines, {"full_groups": 1})
+        self.assertEqual(layout["full_widths"], {"16": 1})
+        self.assertEqual(layout["full_widths_after_cut"], {"15": 1})
+        self.assertEqual(layout["all_groups_over_eight"], 3)
+        self.assertEqual(layout["all_groups_moved_to_eight_or_fewer"], 1)
 
     def test_bad_rows(self):
         for bad in ["", score(0, 5, 4, CUTOFF), score(0, 4, 5, CUTOFF),
