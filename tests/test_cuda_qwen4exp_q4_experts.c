@@ -160,6 +160,17 @@ static void check_paired_word_route(void) {
     assert(lie_cuda_qwen4exp_q4_experts_enqueue_grouped(&full, &plan, 35u, NULL) == LIE_OK);
     assert(calls == 3 && pending == 3);
     pending = 0;
+    full.gate.encoded.data = (char *)full.gate.encoded.data - 2;
+    full.rows = 2047;
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL", "1", 1) == 0);
+    assert(setenv("LIE_DIAG_SPARK_Q4_DOWN_MMA", "1", 1) == 0);
+    expected_gate_up = LIE_CUDA_Q4_GATE_UP_PAIRED_WORDS;
+    reset();
+    assert(lie_cuda_qwen4exp_q4_experts_enqueue_grouped(&full, &plan, 35u, NULL) == LIE_OK);
+    assert(calls == 3 && pending == 3);
+    pending = 0;
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL") == 0);
+    assert(setenv("LIE_DIAG_SPARK_Q4_DOWN_MMA", "0", 1) == 0);
     expected_gate_up = LIE_CUDA_Q4_GATE_UP_SINGLE;
     expected_down = LIE_CUDA_Q4_DOWN_SINGLE;
 }

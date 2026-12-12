@@ -16,10 +16,15 @@ static inline int lie_qwen4exp_moe_q4_profile(const lie_cuda_qwen4exp_moe_args *
     return a && a->gate_experts.type == LIE_GGUF_Q4_K && a->up_experts.type == LIE_GGUF_Q4_K &&
         a->down_experts.type == LIE_GGUF_MXFP4;
 }
+static inline bool lie_qwen4exp_moe_q4_grouped_rows(uint32_t rows) {
+    return rows == 2048u ||
+        (rows >= 1024u && rows < 2048u && lie_kernel_variant_enabled(false,
+            getenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL")));
+}
 static inline int lie_qwen4exp_moe_uses_route_plan(const lie_cuda_qwen4exp_moe_args *a, int q4) {
     const int prefill = a->mode == LIE_CUDA_QMM_PREFILL;
     if (!q4) return prefill || a->decode_launch.abi_version;
-    if (!prefill || a->rows != 2048u) return 0;
+    if (!prefill || !lie_qwen4exp_moe_q4_grouped_rows(a->rows)) return 0;
     return lie_kernel_variant_enabled(LIE_SPARK_Q4_GROUPED_PREFILL,
         getenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL"));
 }

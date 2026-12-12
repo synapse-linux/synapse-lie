@@ -162,6 +162,7 @@ int main(void) {
     args.down_experts = view(LIE_GGUF_MXFP4, 3, 640, 2560, 512);
     args.mode = LIE_CUDA_QMM_PREFILL;
     assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL") == 0);
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL") == 0);
     assert(unsetenv("LIE_DIAG_SPARK_Q4_COMPACT_ROUTES") == 0);
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
     assert(sizes.route_plan.pairs == (LIE_SPARK_Q4_GROUPED_PREFILL ? 2048u * 11u : 0u));
@@ -215,8 +216,27 @@ int main(void) {
     args.rows = 2047u;
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
     assert(!sizes.route_plan.pairs);
-    args.rows = 2048u;
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_COMPACT_ROUTES") == 0);
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL", "1", 1) == 0);
+    const uint32_t tail_rows[] = {1024u, 1532u, 2047u};
+    for (size_t i = 0; i < sizeof(tail_rows) / sizeof(*tail_rows); ++i) {
+        args.rows = tail_rows[i];
+        assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+        assert(sizes.route_plan.pairs == tail_rows[i] * 11u && sizes.route_plan.tile == 16u);
+        assert(sizes.route_plan.items_bytes <= 1921u * 12u);
+    }
+    args.rows = 1023u;
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(!sizes.route_plan.pairs);
+    args.rows = 1532u;
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL", "0", 1) == 0);
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(!sizes.route_plan.pairs);
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL", "1", 1) == 0);
     args.mode = LIE_CUDA_QMM_DECODE;
+    assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
+    assert(!sizes.route_plan.pairs);
+    args.rows = 2048u;
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);
     assert(!sizes.route_plan.pairs);
     return 0;
