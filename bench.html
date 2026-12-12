@@ -271,6 +271,21 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>See the <a href="data/g01-halo-c8-order-2026-12-12.json">run-order control</a> for the failed check and sensor samples. Exclude these rates from performance claims. The sensor intervals follow elapsed process time. They do not isolate kernel power or establish a cause.</p>
 </section>
+<section class="manual-section" aria-labelledby="g01-halo-c8-vector">
+  <h2 id="g01-halo-c8-vector">Halo Q2 at C8 with adaptive MTP</h2>
+  <p>December 12 development experiment <code>394d78ea5</code>. Each user receives 8,192 original tokens in chunks of 2,048 and generates 128 greedy tokens with cache reuse off. Each set runs in both orders. PP and pooled TG divide total tokens by total phase seconds across both trials. All rates are aggregate tok/s. Proposal counts sum both trials.</p>
+  <div class="suite-map-table"><table id="g01-halo-c8-vector-table"><thead><tr><th scope="col">Cohort</th><th scope="col">Mode</th><th scope="col">PP</th><th scope="col">TG A</th><th scope="col">TG B</th><th scope="col">Pooled TG</th><th scope="col">TG vs AR</th><th scope="col">Accepted/drafted</th></tr></thead><tbody>
+    <tr><th scope="row">Mixed</th><td data-label="Mode">AR</td><td data-label="PP">1,160.06</td><td data-label="TG A">89.98</td><td data-label="TG B">87.72</td><td data-label="Pooled TG">88.84</td><td data-label="TG vs AR">Control</td><td data-label="Accepted/drafted">None</td></tr>
+    <tr><th scope="row">Mixed</th><td data-label="Mode">Fixed MTP</td><td data-label="PP">1,133.69</td><td data-label="TG A">78.15</td><td data-label="TG B">78.17</td><td data-label="Pooled TG">78.16</td><td data-label="TG vs AR">-12.02%</td><td data-label="Accepted/drafted">660/1372</td></tr>
+    <tr><th scope="row">Mixed</th><td data-label="Mode">Adaptive MTP</td><td data-label="PP">1,137.86</td><td data-label="TG A">83.21</td><td data-label="TG B">83.22</td><td data-label="Pooled TG">83.21</td><td data-label="TG vs AR">-6.33%</td><td data-label="Accepted/drafted">124/268</td></tr>
+    <tr><th scope="row">Repetitive</th><td data-label="Mode">AR</td><td data-label="PP">1,176.92</td><td data-label="TG A">86.97</td><td data-label="TG B">87.11</td><td data-label="Pooled TG">87.04</td><td data-label="TG vs AR">Control</td><td data-label="Accepted/drafted">None</td></tr>
+    <tr><th scope="row">Repetitive</th><td data-label="Mode">Fixed MTP</td><td data-label="PP">1,125.83</td><td data-label="TG A">101.14</td><td data-label="TG B">98.91</td><td data-label="Pooled TG">100.01</td><td data-label="TG vs AR">+14.90%</td><td data-label="Accepted/drafted">948/1088</td></tr>
+    <tr><th scope="row">Repetitive</th><td data-label="Mode">Adaptive MTP</td><td data-label="PP">1,157.22</td><td data-label="TG A">98.24</td><td data-label="TG B">98.75</td><td data-label="Pooled TG">98.50</td><td data-label="TG vs AR">+13.16%</td><td data-label="Accepted/drafted">920/1052</td></tr>
+  </tbody></table></div>
+  <p>Four of eight outputs in the repetitive set use just two distinct IDs. All 12,288 IDs match the respective references. The adaptive route can offer zero or one draft per eligible user. It recovers some of the mixed workload loss but trails fixed MTP on the repetitive inputs. It stays off by default. These two trials per mode do not qualify general task quality.</p>
+  <p><a href="data/g01-halo-c8-vector-cost-2026-12-12.json">Per-trial counters and timings</a> · <a href="data/g01-halo-c8-vector-trace-2026-12-12.json">Separate Q2 and Q4 draft diagnostics</a></p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-c8-clean">
   <h2 id="g01-halo-c8-clean">Halo Q4 and Q2 after the predictor repair</h2>
   <p>Development build <code>37cad5b94</code>, December 12. Each user gets one of eight distinct 8K prompts and generates 128 tokens. Each model runs AR, MTP, MTP, AR on the December 11 inputs with chunk 2,048 and cache off. PP and aggregate TG use total tokens divided by total phase time for the two trials, in tok/s.</p>
