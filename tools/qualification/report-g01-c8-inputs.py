@@ -724,14 +724,17 @@ def cpu_peak(status):
     return max(guard, max(values))
 
 
-def vector_pooled(results, cohort, kv_timing=False):
+def vector_pooled(results, cohort, kv_timing=False, filter_timing=False):
     """Summarize paired phase totals, keeping the two execution orders visible."""
     rates = {}
-    arms = ("ar", "fixed", "priced", "compact") if kv_timing else ("ar", "fixed", "priced")
+    check(not (kv_timing and filter_timing), "ambiguous candidate")
+    arms = ["ar", "fixed", "priced"]
+    if kv_timing or filter_timing:
+        arms.append("filtered" if filter_timing else "compact")
     for arm in arms:
         prefix = f"ar-{cohort}-" if arm == "ar" else f"mtp-{cohort}-{arm}"
         pair = [results[prefix+order] for order in "ab"]
-        if arm == "fixed":
+        if arm in ("fixed", "filtered"):
             check(pair[0]["per_user"] == pair[1]["per_user"], "fixed proposal drift")
         row = dict(pp=65536*2e9/sum(r["prefill_ns"] for r in pair),
                    tg=1024*2e9/sum(r["decode_ns"] for r in pair))
@@ -745,18 +748,23 @@ def vector_pooled(results, cohort, kv_timing=False):
             row["parity_ms_per_call"] = 2048e3/rates["ar"]["tg"]/row["calls"]
             for metric in ("pp", "tg"):
                 row[metric+"_vs_ar_pct"] = 100*(row[metric]/rates["ar"][metric]-1)
-        if kv_timing:
+        if kv_timing or filter_timing:
             row["pp_spread_pct"] = 100*(max(r["pp"] for r in pair)/min(r["pp"] for r in pair)-1)
-        if arm in ("priced", "compact"):
+        if arm in ("priced", "compact", "filtered"):
             for control in rates:
                 row["tg_vs_"+control+"_pct"] = 100*(row["tg"]/rates[control]["tg"]-1)
                 prefix = f"ar-{cohort}-" if control == "ar" else f"mtp-{cohort}-{control}"
                 row["tg_vs_"+control+"_orders_pct"] = [
                     100*(r["tg"]/results[prefix+order]["tg"]-1)
                     for order, r in zip("ab", pair, strict=True)]
-        if arm == "compact":
-            row["pp_vs_priced_pct"] = 100*(row["pp"]/rates["priced"]["pp"]-1)
-            row["pp_within_spread"] = row["pp_vs_priced_pct"] >= -rates["priced"]["pp_spread_pct"]
+        if arm in ("compact", "filtered"):
+            # Compare prefill to the same draft policy without this intervention.
+            parent = "fixed" if filter_timing else "priced"
+            delta = 100*(row["pp"]/rates[parent]["pp"]-1)
+            row["pp_vs_"+parent+"_pct"] = delta
+            row["pp_within_spread"] = delta >= -rates[parent]["pp_spread_pct"]
+            if filter_timing:
+                check(0 < row["offered"] < rates[parent]["offered"], "no draft reduction")
             row["tg_beats_spread"] = {
                 key: min(row["tg_vs_"+key+"_orders_pct"]) > value["tg_spread_pct"]
                 for key, value in rates.items()}
@@ -820,9 +828,14 @@ def common_proposals(lines, previous, reference):
                 changed_decisions=sum(candidate[k][1] != control[k][1] for k in overlap))
 
 
-def vector_report(scope, diagnostic, kv_control=None, kv_timing=False):
+def vector_report(scope, diagnostic, kv_control=None, kv_timing=False, filter_timing=False):
     """Check independent timing and diagnostic scopes, including the clean KV build."""
-    if kv_timing:
+    extended = kv_timing or filter_timing
+    if filter_timing:
+        check(not diagnostic and not kv_timing and kv_control is None, "ambiguous filter scope")
+        digest = "e24f26ad4cd17605f7e427524c8933fb13517e7d8e7ec82c5c9030262e4c272d"
+        previous = "005353a50b7132500c95378ac9801ccdab20ab5000e3fd6e78a3da799da358de"
+    elif kv_timing:
         check(not diagnostic and kv_control is None, "ambiguous vector scope")
         digest = "64264c0c739b3792630e83e80c0133fd6b737f20ef546cc986d12a412380b3b7"
         previous = "1658340ff870863e3a2ba1fe5725cc3b99570ae648642a0fec506923fbb34a4b"
@@ -844,7 +857,15 @@ def vector_report(scope, diagnostic, kv_control=None, kv_timing=False):
     bench, proof = plan["assets"]["candidate"], plan["build_proof"]
     build = bench["identity"]["build_id"]
     image = "62db2ce9191f287fca9f3e5a2547430088af3a7a2508be1c4521ccb57b05b62b"
-    if kv_timing or kv_control is not None:
+    if filter_timing:
+        image = "9eec22bfe9d4a0ce6c397d9c3285d370b3e6670375326466a6b774fd0867bbfc"
+        check(build == "77b40bd854b4d06f537202d7c15c8c7d3b6f5641"
+              and proof["filter_recipe"] == "12793e2c4e0ff60f2bcd626255877314f57a9a449fcdd4eed76af38d2cc6bfc5"
+              and proof["kv_recipe"] == "18a00f9cd25370325eb808a6f667c1fc592cccdd5a9b24f74446578a5a7f4716"
+              and bench["sha256"] == "25a1043803e89b2aae39169c44c61767ebb2618e4d38cb43d98553bd8a71477a"
+              and proof["parent_sha256"] == "44f71cd8a70dabb28dbdb9db5e559ebbd9a79e69a89e61f823479e26f1206c51",
+              "wrong untraced filter build")
+    elif kv_timing or kv_control is not None:
         image = "83e4fddb56128f10b1e6f7bbc928f3a84003fdf455ecb1405276571ac11cf7b5"
         check(build == "25eb42d456ea6aa12d52d6057011d003ac527682"
               and proof["kv_recipe"] == "18a00f9cd25370325eb808a6f667c1fc592cccdd5a9b24f74446578a5a7f4716",
@@ -862,14 +883,14 @@ def vector_report(scope, diagnostic, kv_control=None, kv_timing=False):
     check(proof["identity"] == bench["identity"] and proof["passed"] and not proof["gpu_run"]
           and sha(root/"synapse-lie-bench") == bench["sha256"] == proof["cohort_sha256"]
           and ("trace_sha256" in proof) == diagnostic
-          and proof["hip_fatbin_sha256"] == image and (kv_timing or proof["parent_image"] == image)
+          and proof["hip_fatbin_sha256"] == image and (extended or proof["parent_image"] == image)
           and proof["cost_recipe"] == "c7b5a42a040549ec5e7a6e968270263b5922bbdd3f15a6b99ea32664c8b51e43"
           and plan["predecessor_release_sha256"] == previous, "relink or predecessor")
     review = read(root / "matched-comparison.json")
     check(review["plan_sha256"] == digest, "review plan")
     names = [p["name"] for p in plan["work"][1:]]
     check(set(review["results"]) == set(names) and len(set(names)) == len(names)
-          and len(names) == (2 if diagnostic else 16 if kv_timing else 12),
+          and len(names) == (2 if diagnostic else 16 if extended else 12),
           "unexpected trials")
     if not diagnostic:
         half = len(names)//2
@@ -894,10 +915,14 @@ def vector_report(scope, diagnostic, kv_control=None, kv_timing=False):
               and env["LIE_DIAG_QWEN_BATCH_COST_AWARE"] == str(int(priced))
               and env["LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT"] == "0", "runtime settings")
         switches = {"LIE_DIAG_QWEN_BATCH_COST_AWARE"}
-        if kv_timing:
+        if extended:
             check(env["LIE_DIAG_QWEN_BATCH_KV_ONLY"] == str(int(suffix.startswith("compact"))),
                   "wrong KV-only switch")
             switches.add("LIE_DIAG_QWEN_BATCH_KV_ONLY")
+        if filter_timing:
+            check(env["LIE_DIAG_QWEN_BATCH_FILTER"] == str(int(suffix.startswith("filtered"))) and
+                  env["LIE_DIAG_QWEN_BATCH_TWO_DRAFTS"] == "0", "wrong filter settings")
+            switches.add("LIE_DIAG_QWEN_BATCH_FILTER")
         normalized = ([a for a in args if a not in ("--mtp", args[args.index("--output")+1])],
                       {k: v for k, v in env.items() if k not in switches})
         check(normalized == controls.setdefault(cohort, normalized), "different control parameters")
@@ -916,7 +941,7 @@ def vector_report(scope, diagnostic, kv_control=None, kv_timing=False):
               ("calls", "offered", "accepted", "prefill_ns", "decode_ns")), "review totals")
         stats.update(advances=1024-stats["accepted"], rejected=stats["offered"]-stats["accepted"],
                      peak_cpu_mc=peak)
-        if kv_timing:
+        if extended:
             stats.update(guard_peak_cpu_mc=status["peak_cpu_mc"],
                          telemetry_peak_cpu_mc=max(p["cpu_mc"] for p in status["hwmon"]))
         stats["target_positions"] = stats["advances"]+stats["offered"]
@@ -943,7 +968,7 @@ def vector_report(scope, diagnostic, kv_control=None, kv_timing=False):
         else:
             check(not any(marker in log for marker in ("G01_DRAFT", "G01_INVALID", "G01_SHORT_IQ2",
                                                       "LIE_QWEN_MTP_BATCH_COST", "LIE_QWEN_MTP_KV_ONLY",
-                                                      "_BATCH_WITNESS ")),
+                                                      "LIE_QWEN_MTP_FILTER ", "_BATCH_WITNESS ")),
                   "instrumented timing")
             check(not priced or 0 < stats["offered"] < stats["advances"]-8, "no skipped drafts")
             stats.update(pp=65536e9/stats["prefill_ns"], tg=1024e9/stats["decode_ns"],
@@ -954,14 +979,17 @@ def vector_report(scope, diagnostic, kv_control=None, kv_timing=False):
                 release_sha256=post["release_sha256"], verified_files=len(closure["artifact_hashes"]),
                 bench_sha256=bench["sha256"], parent_sha256=proof["parent_sha256"],
                 parent_build_id=build, hip_image_sha256=proof["hip_fatbin_sha256"],
-                **(dict(source=build, kv_recipe=proof["kv_recipe"], predecessor_sha256=previous)
+                **(dict(source=build, filter_recipe=proof["filter_recipe"], predecessor_sha256=previous)
+                   if filter_timing else
+                   dict(source=build, kv_recipe=proof["kv_recipe"], predecessor_sha256=previous)
                    if kv_timing else
                    dict(source=build, kv_recipe=proof["kv_recipe"], control_sha256=baseline["plan_sha256"])
                    if kv_control is not None else
                    dict(source="394d78ea50671cd3f645e6b1130ba5829d9047bb", object_sha256=proof["new_object"])),
                 physical_prompt_matrix_sha256=physical,
                 order=names, runs=results, exact_ids=sum(r["exact_output_ids"] for r in results.values()),
-                pooled={} if diagnostic else {c: vector_pooled(results, c, kv_timing) for c in ("dec04", "dec11")})
+                pooled={} if diagnostic else {
+                    c: vector_pooled(results, c, kv_timing, filter_timing) for c in ("dec04", "dec11")})
 
 
 if __name__ == "__main__":
@@ -969,6 +997,7 @@ if __name__ == "__main__":
     parser.add_argument("scope", type=Path)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--kv-cost", action="store_true", help="Check both mirrored Q2 KV-only timing cohorts")
+    group.add_argument("--filter-cost", action="store_true", help="Check mirrored Q2 greedy filter timing")
     group.add_argument("--vector-kv", type=Path, metavar="CONTROL", help="Check KV-only groups against a prior trace")
     group.add_argument("--vector-trace", action="store_true", help="Replay adaptive Q2 and Q4 draft events")
     group.add_argument("--vector-cost", action="store_true", help="Replay mirrored Q2 C8 comparisons")
@@ -979,7 +1008,8 @@ if __name__ == "__main__":
     group.add_argument("--budget", action="store_true", help="Derive the crossover cost per call")
     group.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP", "Q8_OUTPUT", "FIXED_DOWN", "SHORT_IQ2"))
     args = parser.parse_args()
-    data = (vector_report(args.scope, False, kv_timing=True) if args.kv_cost else
+    data = (vector_report(args.scope, False, filter_timing=True) if args.filter_cost else
+            vector_report(args.scope, False, kv_timing=True) if args.kv_cost else
             vector_report(args.scope, True, args.vector_kv) if args.vector_kv else
             vector_report(args.scope, args.vector_trace) if args.vector_trace or args.vector_cost else
             full_inject(args.scope) if args.full_inject else

@@ -75,6 +75,42 @@ def verify_vector(validation, pages, bench_html, report, readme):
         raise SystemExit("C8 KV timing identity or sample scope")
     verify_vector_table(maintenance, modes + [("compact", "Adaptive KV-only")], "kv",
                         bench_html, report, readme)
+    filtered = archived("filter-cost")
+    if (filtered["diagnostic_only"] or filtered["promoted"] or filtered["exact_ids"] != 16384
+            or filtered["physical_prompt_matrix_sha256"] != timed["physical_prompt_matrix_sha256"]
+            or filtered["source"] != "77b40bd854b4d06f537202d7c15c8c7d3b6f5641"
+            or filtered["bench_sha256"] != "25a1043803e89b2aae39169c44c61767ebb2618e4d38cb43d98553bd8a71477a"):
+        raise SystemExit("C8 filter timing identity or sample scope")
+    verify_vector_table(filtered, modes + [("filtered", "Filtered MTP")], "filter",
+                        bench_html, report, readme)
+    # Only the mixed inputs have separate instrumented fixed/filter witnesses.
+    for arm, stem in (("fixed", "confidence"), ("filtered", "filter")):
+        witness = json.loads((validation / f"g01-halo-c8-{stem}-2026-12-12.json").read_bytes())
+        q2 = witness["trials"]["q2"]
+        counts = ("calls", "advances", "offered", "accepted", "target_positions", "exact_output_ids")
+        if (not witness["diagnostic_only"] or q2["replayed_corrections"]
+                or any(filtered["runs"][f"mtp-dec11-{arm}{order}"][field] != q2[field]
+                       for field in counts for order in "ab")):
+            raise SystemExit("C8 mixed timing counters differ from diagnostic witnesses")
+    for key in ("dec11", "dec04"):
+        cohort = filtered["pooled"][key]
+        candidate = cohort["filtered"]
+        rows = filtered["runs"]
+        pp_delta = 100*(candidate["pp"]/cohort["fixed"]["pp"]-1)
+        pp = [rows[f"mtp-{key}-fixed{o}"]["pp"] for o in "ab"]
+        pp_ok = pp_delta >= -100*(max(pp)/min(pp)-1)
+        beats = {}
+        for control, _ in modes:
+            prefix = f"ar-{key}-" if control == "ar" else f"mtp-{key}-{control}"
+            tg = [rows[prefix+o]["tg"] for o in "ab"]
+            gains = [100*(rows[f"mtp-{key}-filtered{o}"]["tg"]/speed-1)
+                     for o, speed in zip("ab", tg, strict=True)]
+            beats[control] = min(gains) > 100*(max(tg)/min(tg)-1)
+        if (not 0 < candidate["offered"] < cohort["fixed"]["offered"]
+                or candidate["pp_vs_fixed_pct"] != pp_delta or candidate["pp_within_spread"] != pp_ok
+                or candidate["tg_beats_spread"] != beats
+                or candidate["passes_timing"] != (pp_ok and all(beats.values()))):
+            raise SystemExit("C8 filter gate differs from paired controls")
 
 
 def verify_vector_table(timed, modes, table_id, bench_html, report, readme):
@@ -98,6 +134,8 @@ def verify_vector_table(timed, modes, table_id, bench_html, report, readme):
             if delta != rates.get("tg_vs_ar_pct", 0) or f'{rates["tg"]:.2f}' not in readme:
                 raise SystemExit("C8 vector relative change or README")
             counts = [sum(r[field] for r in samples) for field in ("accepted", "offered")]
+            if counts != [rates["accepted"], rates["offered"]]:
+                raise SystemExit("C8 vector proposal count differs from trials")
             expected.append([label, title, f'{rates["pp"]:,.2f}', *[f'{r["tg"]:.2f}' for r in samples],
                              f'{rates["tg"]:.2f}', f"{delta:+.2f}%" if mode != "ar" else "Control",
                              f"{counts[0]}/{counts[1]}" if mode != "ar" else "None"])

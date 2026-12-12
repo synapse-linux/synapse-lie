@@ -73,6 +73,15 @@ repeated four MTP runs with the same binary and settings.
 because one stream changed its draft counts despite identical output.
 These readings are excluded from performance claims.
 
+The [Halo Q2 draft filter comparison](docs/development/validation/g01-halo-c8-filter-cost-2026-12-12.json)
+uses a single development build at C8. Pooled aggregate TG in tok/s for AR,
+fixed MTP, adaptive MTP and filtered MTP is 89.03 / 78.67 / 84.32 / 84.98
+on mixed inputs and 87.76 / 101.06 / 98.95 / 98.47 on repetitive inputs.
+The latter include four streams with only two distinct output IDs each.
+AR leads on mixed input. Fixed MTP leads on repetitive input.
+The 0.60F confidence filter remains experimental.
+See [timing and criteria](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-filter-timing).
+
 The [Halo Q2 predictor KV comparison](docs/development/validation/g01-halo-c8-kv-cost-2026-12-12.json)
 uses a single development build at C8. Pooled aggregate TG in tok/s for AR,
 fixed MTP, adaptive MTP and adaptive KV-only is 88.87 / 78.13 / 84.62 / 84.73
