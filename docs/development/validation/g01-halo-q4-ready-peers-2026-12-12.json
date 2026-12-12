@@ -1,0 +1,612 @@
+{
+  "binary_sha256": "246bb41a6a7525f048e1b1dfadb5c5bba093d52489a63818fdefad6ab4290b28",
+  "device": {
+    "relocated": {
+      "co35.hsaco": 6
+    },
+    "text_sha256": [
+      "48813c354991916b2dc4119ae68bbaaa6a49608288ee192d5ad0a2b7b280dd87",
+      "75734400f32bcb3919cdcfffbe81b9a9f2e0187f5698f69c06f7fcc328d09ef3",
+      "a96ac7df6d7b43bdb98bf0854907a3ea618957eab20795c403f663c526eef124",
+      "898e2419c9cf59c0a949e0fc3346bfbb9deac6c4a3b46d67ad132ab2c69af70f",
+      "f4b8b35ebbc6e52ddb0a7d2ec6acabca38f4dec1a675eb70e644c561d8994716",
+      "51fd101a633a6abf5db88820a129724ccdbc06a3461c61c3ce59113a0901f1ea",
+      "8f7c2030bb5fdac27a3b6181051d283fdae4f381abf291ea7e4cf33a7feb7a07",
+      "d4cf3348f3df8ee8adb131830e74a42f498ba537bcd337eee6a2ed8bdba00c72",
+      "0cf7fc86a3e431a60c6c989c9f3c6187adbda7eb18b21624688763d0e50f1889",
+      "f0ec97d7cbf2641801430d361c0b0e0be26c53b90690baddaa8c3edd1efccfaf",
+      "14a2fd84400569ccee22ca179cc54353a0d40dec7a164fb90994cd9ebf53dd95",
+      "7de78a99ec261a0f382c5ec7c6692df7a361ab9a2ce95b684862040e6805ab57",
+      "2822c7ae0080084fba45cc6fbcb75299c29843818b9799e90b4b62e985ceccaf",
+      "8fb6b0ee7cb3ad7b4f6da59f526d021ab750b84056df056d381ce6e94b0b93f5",
+      "ad39c5c580a1709237185c85256463802a20412c22c588821759a685b39640a9",
+      "da4ddbc8b1e71b5c5ca063a13e7e4ce9b14df01fd4a0b4efa9bac4a04830cb1a",
+      "291cf75c009be747b81050972cf830483fc5c6909d853f7c697757eb06aac3f5",
+      "94c8be45e623e49d59f54e994cdc8eab8a8514805c5ce170d09052868992c361",
+      "7b19fbba4744bb6e5e35c3dad98d795b1aa17650d1102c0cfc886ff9a1233e35",
+      "5dcc65f4f7e790211211a620490c0bc51f0fb2199aace7ff139f2c3f09d084ca",
+      "4d6447f311376df6eb1763f6decf4d400228379822705498a99af3fbb42142bd",
+      "e52682c6ed772a659186de5afbfe36a8d6fd2146bd5787da3e8d3e502a132883",
+      "1a091165dece6648ada5b56e365c4bf2f88b1acf5858f8e694c99fd8df6948cf",
+      "187537a921a58dc64ef7e4a07d9538aa272ff9238d0c326d7313f27f6909414c",
+      "15ad5084d3903a69a4b6454a9477517432af2cd52443b1f139f419c09fe53b7d",
+      "241c795e43579dc861aaa034ca1c6f9b7012102c51f15d969f22fca7a1726e1c",
+      "51de7c0d6cfc162f1ef4d729e284e9a97ed40f03c81d7196ca0ed8eed7a0427a",
+      "69674ee0510df7ddb596161a7632e963d655b8d1eba0266d8cce3ad295c70547",
+      "e42b1c69d07eba8e7e984793cc39e6c99da8bf7c0ceb3cd106046e78f043ac30",
+      "6fd6d19a9960d61604449cbb2b3ae5f1ea9f2077cd3fe1d96fa567227412d3db",
+      "3ae64d0c9afb95c852fcda9522ae95ac9354f2740c626d15315e5da6b179c96e",
+      "d485508e796f4a6b4417055082b4eb943a84bc28dc7c3a70bb5bbe32a46370c8",
+      "e76bf436ff406da6d0deac4d9889055ff182c1c51253bdad074682898b8cc342",
+      "6f76408ca4ff2cc1b67b5e080ce77897c921bd2d4d72fdda77ed88c0c1958d03",
+      "8135932143c1ae0c9e5cf62e287fb5d1fcf14d8091b7fbf6e8d3c449ff835ac8",
+      "9b13a0e3784cde8f072bd0aaad170f21bd9df85ae66b2d39963f3b99ae223fc3",
+      "5a2e44103f249528d9db005414227412695ce9bc87abe6ded822d1a858e9fab9",
+      "a6a1f65dd530e73754386d3c7c21f682b6c0903a635c8637d02c28c545a8db39",
+      "1809e0b5daff8af6b1fbd2948586a3baea7cd227198664c1a6c64ef01c35c6a7",
+      "04ce681a86d4dee785f61fed4c79d5bccde4b3c1b45fe1f7efafa593286e6e8c",
+      "17459d8eae7c1933f4dfec83d1a38645cf23ad00c0e5def31906f50b35279c46",
+      "2f053297951aa62e06c46a49cafc981bbc731e8fe9f785ce400f0d095a2a16d6",
+      "a1866563a9857943a81c1115c966a37e647ac0807bc7a43c40d9f14695c90531",
+      "adcda7f92c632f2a29cb56b267ea62c372bc91a66ef56cd2dc65ccab981852f4",
+      "3d0599ccdf2c82c64a2a5e29e5cc2dce5b582c8f982422eff782b479d708d261",
+      "4a1b7eb99ff1287b8b9834e7d90ba565115093708f89796ce193c4eaf8858647",
+      "8e358e8c1546e143702b4adf1bbbc32e07733a7e786caf2dcce3b41ebc79db65"
+    ]
+  },
+  "follow_up": true,
+  "hip_image_sha256": "0bff0944c70b0b4dbd207caeaf379ffe1a8dce5ae5b3ffa2a6313d4fc0c98aa2",
+  "matched_counts": true,
+  "plan_sha256": "28149a0f85b9d4c22a5def2cbccbb9723ad831e667d97aae46ac866ec18dd1c6",
+  "promoted": false,
+  "release_sha256": "4c2fca3ce391772d4e73ba62b6f8196dbf8536fa3f0f80060383bab63b87fb61",
+  "seed_recipe_sha256": "37caa7e93e538fde80a6b618cbffb5e9cbd0574e07c5fdfad39b7f762237be82",
+  "source": "3d80e74824fd4a80210da0ac261ae1c397be45e3",
+  "stable": true,
+  "strong_sha256": "1c3074d8a0a3049dafdac95891aa2db8a528d3729d669ad0008c5e06f7338c0d",
+  "summary": {
+    "pp": {
+      "ar": 1166.9628539197706,
+      "candidate": 1186.4778451910684,
+      "control": 1165.6200167017753,
+      "control_spread": 0.03661567538582666,
+      "gain": 0.017894192095561312,
+      "paired": [
+        0.03549829872081589,
+        0.0002663946803858064
+      ],
+      "passed": true,
+      "vs_ar": 0.016722889855274925,
+      "vs_ar_pairs": [
+        0.03167893882503625,
+        0.0017467137287239254
+      ]
+    },
+    "tg": {
+      "ar": 72.78503035762259,
+      "candidate": 75.86968581672978,
+      "control": 71.00975981785741,
+      "control_spread": 0.0017116158785372981,
+      "gain": 0.06844025400646703,
+      "paired": [
+        0.06951235770846864,
+        0.06736846803729879
+      ],
+      "passed": true,
+      "vs_ar": 0.042380355465279296,
+      "vs_ar_pairs": [
+        0.04541092769852795,
+        0.03935068138423592
+      ]
+    }
+  },
+  "trials": {
+    "q4-ar-a": {
+      "accepted": 0,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 14107638987,
+      "exact_output_ids": 1024,
+      "log_sha256": "ea16caa3e9a471ab8075b16141cf204d1100740e288f16edddbd07fb5eeaf065",
+      "offered": 0,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1149.2728213167693,
+      "prefill_ns": 57023883959,
+      "reached": [],
+      "single_calls": 2,
+      "stderr_sha256": "126f6595785c76a44369cba9c2e179145afa22dc8661aedc3f1619f2bdc330c2",
+      "telemetry": {
+        "host_delta": {
+          "pgmajfault": 93,
+          "pgscan_direct": 0,
+          "pgscan_kswapd": 4766248,
+          "pgsteal_kswapd": 4695518,
+          "pswpin": 28,
+          "pswpout": 266
+        },
+        "median_sclk_hz": 2698000000,
+        "minimum_available_bytes": 46535098368,
+        "peak_cpu_mc": 91125,
+        "seconds": 91.2587
+      },
+      "tg": 72.58478905957278,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    },
+    "q4-ar-b": {
+      "accepted": 0,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 14030015005,
+      "exact_output_ids": 1024,
+      "log_sha256": "c5cdc7a9b826ca561b8fb467b0460e763e64a02abf875d5266ff321b2f7a1280",
+      "offered": 0,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1185.2059830467144,
+      "prefill_ns": 55295029672,
+      "reached": [],
+      "single_calls": 2,
+      "stderr_sha256": "d8164fbcb6e09a8ad63008ffcec5ad3c3c0e42b1e613c4708ad834d922372d5c",
+      "telemetry": {
+        "host_delta": {
+          "pgmajfault": 21,
+          "pgscan_direct": 0,
+          "pgscan_kswapd": 204873,
+          "pgsteal_kswapd": 200413,
+          "pswpin": 21,
+          "pswpout": 16960
+        },
+        "median_sclk_hz": 2681000000,
+        "minimum_available_bytes": 46612361216,
+        "peak_cpu_mc": 90375,
+        "seconds": 88.4331
+      },
+      "tg": 72.98637953238597,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    },
+    "q4-mtp-a": {
+      "accepted": 344,
+      "batch_rows": 679,
+      "calls": 94,
+      "decode_ns": 14432883601,
+      "exact_output_ids": 1024,
+      "log_sha256": "526f6117f14b4f1e3f04c719827c4731366cc7b101bce093da731308e1ecae41",
+      "offered": 667,
+      "per_user": [
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 83
+        },
+        {
+          "accepted": 36,
+          "calls": 92,
+          "offered": 91
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 85
+        },
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 90
+        },
+        {
+          "accepted": 44,
+          "calls": 84,
+          "offered": 82
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 81
+        },
+        {
+          "accepted": 57,
+          "calls": 71,
+          "offered": 69
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1145.0338123985805,
+      "prefill_ns": 57234991046,
+      "reached": [],
+      "single_calls": 1,
+      "stderr_sha256": "ba14414e7c0b1b972a4ab502ce06f6684ec77e26ed5f1a7391db3888b86bf1d8",
+      "telemetry": {
+        "host_delta": {
+          "pgmajfault": 132,
+          "pgscan_direct": 0,
+          "pgscan_kswapd": 3458093,
+          "pgsteal_kswapd": 3438617,
+          "pswpin": 31,
+          "pswpout": 65
+        },
+        "median_sclk_hz": 2679000000,
+        "minimum_available_bytes": 44166184960,
+        "peak_cpu_mc": 93000,
+        "seconds": 92.7265
+      },
+      "tg": 70.94909294003112,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    },
+    "q4-mtp-b": {
+      "accepted": 344,
+      "batch_rows": 679,
+      "calls": 94,
+      "decode_ns": 13494826401,
+      "exact_output_ids": 1024,
+      "log_sha256": "20a542bdfdb7fda312ccaada69672bae57c51d3b2dff87c43f4f4fc31542e08d",
+      "offered": 667,
+      "per_user": [
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 83
+        },
+        {
+          "accepted": 36,
+          "calls": 92,
+          "offered": 91
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 85
+        },
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 90
+        },
+        {
+          "accepted": 44,
+          "calls": 84,
+          "offered": 82
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 81
+        },
+        {
+          "accepted": 57,
+          "calls": 71,
+          "offered": 69
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1185.68056471654,
+      "prefill_ns": 55272897229,
+      "reached": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "single_calls": 1,
+      "stderr_sha256": "72cc1eb2cec8e3f5d02a4cc40eae5c3f59866cd3e79cd8c7a3bf68c9ca85d963",
+      "telemetry": {
+        "host_delta": {
+          "pgmajfault": 68,
+          "pgscan_direct": 0,
+          "pgscan_kswapd": 1329684,
+          "pgsteal_kswapd": 1329437,
+          "pswpin": 23,
+          "pswpout": 0
+        },
+        "median_sclk_hz": 2689000000,
+        "minimum_available_bytes": 44169031680,
+        "peak_cpu_mc": 89250,
+        "seconds": 89.3366
+      },
+      "tg": 75.88093166756995,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    },
+    "q4-mtp-c": {
+      "accepted": 344,
+      "batch_rows": 679,
+      "calls": 94,
+      "decode_ns": 13498826966,
+      "exact_output_ids": 1024,
+      "log_sha256": "d196d0d1957a73c74c382dfaad9ad712adef1cb75398358ef42a5d64a18bc777",
+      "offered": 667,
+      "per_user": [
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 83
+        },
+        {
+          "accepted": 36,
+          "calls": 92,
+          "offered": 91
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 85
+        },
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 90
+        },
+        {
+          "accepted": 44,
+          "calls": 84,
+          "offered": 82
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 81
+        },
+        {
+          "accepted": 57,
+          "calls": 71,
+          "offered": 69
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1187.276198608668,
+      "prefill_ns": 55198613496,
+      "reached": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "single_calls": 1,
+      "stderr_sha256": "0ec8b513204f3fd308b3573161977480315e83ce527c863e00911af4a1a00fa8",
+      "telemetry": {
+        "host_delta": {
+          "pgmajfault": 28,
+          "pgscan_direct": 0,
+          "pgscan_kswapd": 686312,
+          "pgsteal_kswapd": 668455,
+          "pswpin": 22,
+          "pswpout": 0
+        },
+        "median_sclk_hz": 2688000000,
+        "minimum_available_bytes": 44184391680,
+        "peak_cpu_mc": 90250,
+        "seconds": 88.8349
+      },
+      "tg": 75.85844329875381,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    },
+    "q4-mtp-d": {
+      "accepted": 344,
+      "batch_rows": 679,
+      "calls": 94,
+      "decode_ns": 14408222259,
+      "exact_output_ids": 1024,
+      "log_sha256": "0d478e723a9cae9893f7c852759a6835eeb0ce15bb690406059ae7f1f2afde84",
+      "offered": 667,
+      "per_user": [
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 83
+        },
+        {
+          "accepted": 36,
+          "calls": 92,
+          "offered": 91
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 85
+        },
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 90
+        },
+        {
+          "accepted": 44,
+          "calls": 84,
+          "offered": 82
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 81
+        },
+        {
+          "accepted": 57,
+          "calls": 71,
+          "offered": 69
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1186.9599987791626,
+      "prefill_ns": 55213318113,
+      "reached": [],
+      "single_calls": 1,
+      "stderr_sha256": "b239bff613d792d0270135bf4aaaef031806781fa0246ddb1f2814d7461825c5",
+      "telemetry": {
+        "host_delta": {
+          "pgmajfault": 20,
+          "pgscan_direct": 0,
+          "pgscan_kswapd": 362119,
+          "pgsteal_kswapd": 362119,
+          "pswpin": 20,
+          "pswpout": 0
+        },
+        "median_sclk_hz": 2685000000,
+        "minimum_available_bytes": 44152401920,
+        "peak_cpu_mc": 88125,
+        "seconds": 89.6702
+      },
+      "tg": 71.0705305340751,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    }
+  },
+  "verified_files": 50
+}
