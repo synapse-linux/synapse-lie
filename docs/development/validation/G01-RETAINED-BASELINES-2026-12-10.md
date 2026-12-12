@@ -25,7 +25,7 @@ feeds the development table in README and the Pages preview.
 | --- | --- | --- |
 | Comparable baselines | [Fixed-2K recovery](#fixed-2048-recovery-and-release-references), [Halo release walk](#matched-halo-c1-release-walk-through-256k) and [matched Spark MLX engines](#matched-mlx-fixed-2k-c1-and-c5) distinguish physical inputs, warmup, KV, timer and weight formats. | Reconcile the final integrated Halo matrix with the release and matched controls. Preserve unresolved peak claims as separate leads when the original protocol cannot be reconstructed. |
 | Repair confirmed regressions | [Short Halo attention attribution](#current-halo-2k-mtp-recovery-recheck) and [Q4 blocked-read observer](#halo-q4-device-counters-during-the-cold-ple-gather) distinguish the extra F32 device work and the intermittent storage cost. [Spark original Q4 C8](#spark-original-q4-c8-with-aligned-direct-gateup-loads) qualifies a matched decode gain with output parity. | The Halo short-MTP PP deficit and long-allocation Q4 variability remain open. Keep the current precision and storage contracts until a candidate passes the relevant numerical, quality and paired timing checks. |
-| Cold ownership and concurrent decode | [Eight-user real-model admission](#halo-seven-decoders-and-eight-cold-prompts), [policy comparison](#uninstrumented-halo-policy-comparison), [SSD exemption](#real-ssd-hits-alongside-cold-prefill), [live reuse](#real-live-kv-continuation-alongside-cold-work) and [unified host qualification](#unified-halo-and-spark-host-qualification). | Bind the retained runtime witnesses to the final unified serving build, including reuse, backpressure and recovery. Confirm the final report's latency populations retain staggered arrivals. |
+| Cold ownership and concurrent decode | [Eight-user real-model admission](#halo-seven-decoders-and-eight-cold-prompts), [policy comparison](#uninstrumented-halo-policy-comparison), [SSD exemption](#real-ssd-hits-alongside-cold-prefill), [live reuse](#real-live-kv-continuation-alongside-cold-work) and [unified host qualification](#unified-halo-and-spark-host-qualification). | The [unified serving replay](#unified-halo-server-and-embedded-predictor-admission) passes offline. Preserve the remote wrapper failure and repeat affected cases on the final candidate. Confirm the final report's latency populations retain staggered arrivals. |
 | Spark SP qualification | [SP12 and SP16 scope](#spark-sp12-and-retained-sp16-inputs), [unified automatic Q4 trace](#spark-original-q4-c8-with-aligned-direct-gateup-loads), [deep Q2 C4](#spark-original-q2-matched-c1-and-c4-at-256k) and [deep Q4 C2](#spark-original-q4-c2-at-256k). | Finish SP12 and SP16–SP18 in their existing scopes. Keep memory-refused geometries separate from executed cohorts and keep the shared task-quality failures visible. |
 | Point | [Correct gfx1150 cross-build and hardware baseline](#point-current-source-cross-build). | Original-weight load, selected path, output, memory, PP and TG on Point. The active router holds the GPU. |
 | Documentation and provenance | README, validation data and Pages preview pass the shared source checker. The canonical roadmap preserves all identities, dependencies and linked raw receipts. | Reconcile the final release candidate's evidence and regenerate the development preview for any changed verified rows. |
@@ -9452,6 +9452,154 @@ Release SHA256 `b7f1ee36ce60d9776625e5154f093b8820793401ff3d224e8f45bf04f10f0e1a
 See `worktrees/g01-halo-serving/evidence/g01-halo-release-c8-receipt-discovery-20261211-r1/`
 and the `g01-halo-q2-integrated-c8-8k-20261211-r1` and
 `g01-halo-q4-integrated-c8-8k-20261211-r1` folders in the same evidence directory.
+
+#### Halo Q2 C8 input crossover
+
+Changing only the physical prompts moves aggregate Q2 MTP decode from
+100.42 to 79.16 tok/s on one binary. The December 4 and December 11 labels
+identify the **inputs**. All six measurements are from December 12.
+Each cohort has eight distinct 8,192-token inputs, chunk2048, capacity
+16,384, native RoPE, greedy TG128, ignored EOS and no KV reuse. Each AR
+control runs once. MTP alternates ABBA. The rate divides total generated
+tokens by summed shared-core decode time. It excludes prompt time.
+Accepted, drafted and scheduler counts are per trial.
+
+| Input | AR TG | MTP TG | Accepted/drafted | MTP calls | Two-ID streams |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Dec 4 | 87.09 | 100.42 | 474/544 | 81 | 4 |
+| Dec 11 | 89.33 | 79.16 | 330/686 | 99 | 0 |
+
+Dec 4 MTP measures 101.56 and 99.30 tok/s (124.48 and 127.31 ms/call). AR takes 135 calls at 87.10 ms/call. At the observed acceptance the MTP break-even cost is 145.16 ms/call.
+
+Dec 11 MTP measures 80.35 and 77.99 tok/s (128.72 and 132.62 ms/call). AR takes 135 calls at 84.91 ms/call. At the observed acceptance the MTP break-even cost is 115.79 ms/call.
+
+On the first set MTP beats AR by 15.31%. On the second it trails AR
+by 11.39%. At 99 calls it needs about 14.88 ms less per call to break
+even. Mean MTP decode time increases from 10.197 to 12.936 s between
+the two sets. Holding the first set's cost per call fixed, 18 additional
+calls account for 2.266 s of that 2.739 s difference. This arithmetic
+depends on the order of decomposition. It does not isolate a single
+kernel or explain acceptance on other prompts. The previously measured
+December 5 release on the second set was 79.99 tok/s. These samples do
+not establish a material code slowdown against that release.
+
+All 6,144 generated IDs match their respective archived outputs. Four
+December 4 streams each contain only two unique IDs. Three alternate
+through all 128 output positions. The fourth alternates after six
+positions. The physical inputs themselves remain distinct. The December
+11 streams contain 38–94 unique IDs each. This input sensitivity explains
+why the earlier high TG is a poor general target. Exact repetition of a
+loop is output parity and carries no evidence of answer quality. Preserve
+both the matched release comparison and these diagnostic controls.
+
+R1's ordinary client rejected the historical cohort flags before inference
+(exit 2). The failure release verifies 14 artifacts. R2 uses the same
+historical cohort frontend for both physical input arrays flattened in
+user order and relinked against core `795e47d80`. The masked HIP image
+matches the unified build. Inspect [the receipts and per-run counters](g01-halo-c8-inputs-2026-12-12.json)
+for the six raw decode and prefill intervals, ordered-input hashes and
+execution order. The independent replay and 51 artifact hashes pass.
+Run from the roadmap checkout with the unified worktree alongside it.
+
+```sh
+python3 tools/qualification/report-g01-c8-inputs.py \
+  ../g01-unified-qualification/evidence/g01-unified-c8-mtp-corpora-20261212-r2 \
+  | cmp - docs/development/validation/g01-halo-c8-inputs-2026-12-12.json
+```
+
+#### Halo Q2 routed down replay
+
+A synchronized readback of selected expert IDs on `795e47d80` retains
+the HIP image, all 1,024 output IDs and 330/686 accepted proposals.
+The readback invalidates throughput. The 76 full 16-position calls
+contain 3,648 layer dispatches, 583,680 selected slots and 256,092
+distinct (dispatch, expert) pairs. No token repeats an expert.
+For the existing gate grouping rule, two eight-position slices would
+need 319,353 groups versus 265,102 across the full width. Group counts
+alone cannot measure traffic or savings for the down operator.
+See `g01-unified-halo-c8-mtp-routes-20261212-r1/remote/mtp-auto.stderr`
+and `offline-matched-comparison.json` in the unified evidence directory.
+The release and replay verify all 20 files.
+
+A separate gfx1151 synthetic comparison replays 48 of the observed
+16-position routes, one per layer spread over the 76 calls. Generated
+weights and activations isolate the operator. R1's zero-tail alternative
+fails at width one, index 2,877 (`c02d8b64` versus `c02d8b66`). No timing
+follows. The failure release verifies 13 files. R2 retains the full
+arithmetic. Each alternative passes 66 cases including guards, exceptional
+scales and exact packed and result words. Six paired trials alternate
+order and each times six graph launches after warmup. The figures sum
+the per-sample medians for the 48 observed shapes.
+
+| Change from two slices | Control ms | Candidate ms | Change | Faster samples |
+| --- | ---: | ---: | ---: | ---: |
+| Single wide quantize and down | 20.889 | 20.507 | −1.83% | 47/48 |
+| Wide with stable expert ordering | 20.922 | 21.148 | +1.08% | 5/48 |
+
+The direct wide operator saves about 0.38 ms on these samples. This
+isolates the small cost of the slice boundary. The additional positions
+still require their own dot products. The ordering experiment includes
+the sort. Neither changes production dispatch. Check
+`g01-unified-q2-down-order-20261212-r1/check-failure-release.py` and
+`g01-unified-q2-down-order-20261212-r2/offline-matched-comparison.json`.
+R2 verifies 24 hashes with release
+`29949df048be475c11894a2e2fc208175cbc23d293ed4545116f951a0eca6af3`.
+
+#### Unified Halo server and embedded predictor admission
+
+The graphics image of the trace server matches the ordinary server at
+`795e47d80`. Both masked build checks and 14 original-model cases exit 0.
+The combined remote reviewer exits 1 on an expected SSD directory outside
+its witness allowlist. The on-host driver creates `<case>.ssd` beside
+`<case>-witness`. Only the latter belongs in the receipt. The original
+reviewer passes on the 550 sealed artifacts, including every individual
+review script. Reproduce in
+`worktrees/g01-unified-qualification/evidence/g01-unified-halo-serving-20261212-r1/`
+with `python3 review.py remote "$(cat plan.sha256)" --stdout | cmp - offline-review.json`.
+Recreating both empty SSD directories reproduces exit 1. The corrected
+wrapper returns byte-identical results on those inputs and still rejects
+an unexpected directory. No remote combined review file exists.
+The local pre-admission port mismatch was also retained and fixed before
+submission. Release SHA256
+`706e6957c24797f74357478e40e288246087c493dd8c5eb444f65ab7a678aaea`.
+
+| Fixture | Observed on the unified build |
+| --- | --- |
+| Q2 AR seven plus one and eight cold | FIFO ownership, eight retirements, maximum decode width eight and HTTP 429 on request nine. |
+| Q4 AR and MTP six plus two | Six peers resume, eight retire, HTTP 429 on request nine. Both traces report zero loss. |
+| Q2 AR and MTP RAM | Full hit restores 1,917 with no compute. Partial restores 1,853 and computes 77. Miss computes 1,917. |
+| Q2 live | AR restores 1,933 and computes 23. The MTP negative control computes all 1,956 without claiming a hit. |
+| Q2 disconnect | After two chunks, AR releases in 486 ms and MTP in 511 ms. Each resumes six, completes seven and cancels one. Single observations. |
+| Q2 unread TCP client | Backpressure stops AR at 65 and MTP at 158 tokens. An independent peer finishes four prefill calls and the slot reopens after disconnect. |
+| Q2 mixed SSD, AR and MTP | Full hit restores 1,918 with zero prefill. Partial restores 1,854 and computes 72. Miss computes 1,915. No lost events. |
+
+The initial SSD fixture took 156.73 s AR and 317.77 s MTP including startup,
+work and shutdown. During MTP admission, the owned process had already
+read 293,667,859,176 logical bytes before the first traced request.
+The provider binds the same 147,207,127,040-byte GGUF as both target and
+predictor. In the previous identity stream each role caused a complete
+hash. A wrapped `pread` test reproduces this independently of storage speed.
+
+`bd4f04c56` hashes that shared payload once, with a new role-specific
+identity and stability/readability checks on both bound files. Separate
+files keep their ordered reads. Five tests pass three times in each of
+ordinary and sanitized builds. The earlier red fixture and the initial
+sandbox LeakSanitizer failure are in `g01-unified-ssd-identity-host-20261212-r1`.
+The original HIP image is unchanged. For the repeat only the known private
+`.ssd` directories are excluded by the wrapper. The frozen SSD reviewer
+is byte-identical. Both runs pass it with the same four sets of input
+and output IDs and counts per mode. Total times are 108.58 s AR and
+94.32 s MTP, including 96.30 and 84.57 s to readiness, respectively.
+The ready process counters are 192.48 and 193.99 GB logical reads, which
+include other I/O. AR improved too, so differences in absolute wall time
+cannot all be attributed to the change. These are individual starts
+outside the inference timers.
+
+From the same evidence parent, `cd g01-unified-ssd-mixed-20261212-r1`
+and run `python3 compare.py` to recheck both inventories and case equality.
+The repeat verifies 114 files and two independent empty retirement scans.
+Release SHA256
+`500d47a5132d08aa3350e312aa46dad466eaec3667578ff82ed3e18a4d659674`.
 
 #### Same-window Q4 C8 confirmation
 

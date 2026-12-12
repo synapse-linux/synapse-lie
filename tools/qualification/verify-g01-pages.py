@@ -951,6 +951,39 @@ def main():
     table.feed(bench_html)
     if table.rows[1:] != rows or len(rows) != 4:
         raise SystemExit("Current Halo C8 table differs from source")
+    crossover = validation / "g01-halo-c8-inputs-2026-12-12.json"
+    if crossover.read_bytes() != (args.pages / "data" / crossover.name).read_bytes():
+        raise SystemExit("Halo C8 input evidence differs between project and Pages")
+    study = json.loads(crossover.read_bytes())
+    if (study["users"], study["prompt_tokens_per_user"], study["chunk"], study["tg_per_user"]) != (8, 8192, 2048, 128):
+        raise SystemExit("Invalid Halo C8 input geometry")
+    cases = study["cases"]
+    if cases["dec04"]["input_sha256"] == cases["dec11"]["input_sha256"]:
+        raise SystemExit("The Halo crossover requires two different physical cohorts")
+    rows = []
+    for key, label in (("dec04", "Dec 4"), ("dec11", "Dec 11")):
+        ar, = cases[key]["ar"]
+        first, second = cases[key]["mtp"]
+        for item in (ar, first, second):
+            if (item["exact_output_ids"] != 1024 or len(item["unique_ids"]) != 8
+                    or item["unique_ids"] != ar["unique_ids"] or item["calls"] < 1
+                    or min(item["prefill_ns"], item["decode_ns"]) <= 0):
+                raise SystemExit("Invalid Halo C8 output or phase timing")
+        if (ar["accepted"] or ar["offered"] or not 0 <= first["accepted"] <= first["offered"]
+                or any(first[k] != second[k] for k in ("offered", "accepted", "calls"))):
+            raise SystemExit("Different speculative counts inside a Halo C8 cohort")
+        rows.append([label, f'{1024e9 / ar["decode_ns"]:.2f}',
+                     f'{2048e9 / (first["decode_ns"] + second["decode_ns"]):.2f}',
+                     f'{first["accepted"]}/{first["offered"]}', str(first["calls"]),
+                     str(sum(n == 2 for n in ar["unique_ids"]))])
+    section = report.split("#### Halo Q2 C8 input crossover\n", 1)[1].split("\n#### ", 1)[0]
+    markdown = [[v.strip() for v in line.strip("|").split("|")]
+                for line in section.splitlines() if line.startswith("| Dec ")]
+    table = MatchedTable("g01-halo-c8-inputs-table")
+    table.feed(bench_html)
+    if (table.rows[1:] != rows or markdown != rows or crossover.name not in bench_html
+            or crossover.name not in readme):
+        raise SystemExit("Halo Q2 C8 input comparison differs from evidence")
     spark_c8 = c8["spark"]
     if (spark_c8["id_matches"] != 4096 or not spark_c8["decode_counts_match"]
             or [arm["aligned_gate_up"] for arm in spark_c8["arms"]] != [False, True, True, False]

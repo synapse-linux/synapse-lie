@@ -25,6 +25,22 @@ proposals. Q2 routed down doubles its launch count and adds 10.01 ms of
 kernel work. Both arms, 37 sealed hashes and independent release pass.
 [Matched results and source audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-target-rows-and-serial-completion).
 
+## December 12 — Halo C8 inputs and server requalification
+
+One build reproduces both the fast and slow MTP cases. The December 4
+prompts produce four highly repetitive streams, 474/544 acceptance and
+100.42 aggregate TG. The December 11 set yields 330/686 and 79.16 TG,
+11.39% below AR. All outputs match their own references. A synthetic
+wide Q2 down reduces operator time by 1.83% with exact words. Reordering
+loses 1.08% and the zero-tail variant fails parity.
+[Input crossover and controls](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-input-crossover).
+
+All 14 server scenarios complete. The combined reviewer trips on the SSD
+directories, reproduced offline. All six archived reviewers pass on the
+sealed files. The distinct SSD admission fix at `bd4f04c56` preserves
+the AR and MTP outputs, full and partial reuse, and cold miss behavior.
+[Verified scope and timing limits](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#unified-halo-server-and-embedded-predictor-admission).
+
 ## December 12 — Unified Halo release-allocation comparison
 
 Eight original-weight C1 walks reach 256K. All 512 unified streams
