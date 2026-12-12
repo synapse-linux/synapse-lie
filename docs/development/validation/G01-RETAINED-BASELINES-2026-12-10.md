@@ -11680,6 +11680,108 @@ doc=docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
 python3 -B "$tool" evidence/g01-unified-q4-c8-waits-20261212-r1 --check-table "$doc"
 ```
 
+#### Halo Q4 C8 generic controls
+
+The [eight unchanged FAIR runs](g01-halo-q4-c8-generic-2026-12-12.json)
+show that the earlier decode delays also occur with the selector off.
+Aggregate PP ranged from 1362.96 to 1415.66 tok/s (median 1410.19).
+Aggregate TG ranged from 70.18 to 73.06 tok/s (median 72.61).
+The device, unprofiled binary, 8 × 2048 physical prompts, chunk 2048,
+cache off, native 16K allocation, one draft, TG128 and peer split off
+match the original comparison. CPU peaked at 91.25 °C. All eight runs
+matched the AR oracle and every earlier dispatch position, completion
+and usable credit. Across both windows, 463 of 664 raw credit
+reservations varied within 6–8. Each row could emit at most two tokens.
+
+The frozen plan uses times, so a negative original contrast means a
+faster candidate. Each control pair sums two durations. Compare two
+disjoint pairs with the absolute difference divided by their mean.
+Enumerating the three partitions of every four-run subset gives 210
+overlapping contrasts. Report nearest-rank p95 and unscaled median
+absolute deviation (MAD). These eight sequential trials describe
+variation on this host. They provide no independent confidence interval
+or new acceptance margin. The last 90 calls include the 64 width-eight
+calls followed by 26 calls draining the cohort.
+
+| Phase | Median ms | MAD ms | Median gap | MAD of gaps | p95 gap | Original ABBA | Original BAAB |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Prefill | 11618.34 | 40.91 | 1.002% | 0.541% | 2.441% | -8.506% | -7.703% |
+| All decode | 14102.09 | 73.90 | 0.986% | 0.548% | 2.604% | +0.256% | +0.594% |
+| First 7 | 1594.66 | 14.19 | 3.023% | 1.526% | 7.265% | -0.194% | +3.460% |
+| Last 90 | 12503.36 | 37.78 | 1.071% | 0.779% | 2.413% | +0.314% | +0.224% |
+| Width 8 | 9744.08 | 37.28 | 1.052% | 0.695% | 2.460% | +0.390% | +0.292% |
+
+Both original prefill differences exceed the generic p95 gap. Both
+total decode differences are below the median generic gap. The FAIR
+screen still failed its original TG criterion. Six controls had 33
+calls at least 10 ms over the original per-ordinal median, including 23
+after the last prefill. Arm f had 17 of those 23. Of the 33 calls, 26
+have SCLK samples (2680–2852 MHz). Seven have none. This association
+cannot identify a clock, temperature or software cause. Keep all calls.
+
+The first local invocation pointed to the earlier owner-probe window
+and correctly exited 1 on the plan identity check. The correct window
+passed release verification, 62 hashes and independent reconstruction
+of all five phases. Replay from the unified qualification worktree.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence/c8_variation.py
+doc=docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+python3 -B "$tool" evidence/g01-unified-q4-c8-generic-20261212-r1 --check-table "$doc"
+```
+
+#### Halo Q4 C8 cold owner and attention
+
+**Decision.** Leave the private selector off. With the server's cold
+policy exercised directly through the core, both prefill comparisons
+passed. The ABBA decode regression exceeded its predeclared allowance.
+The [exclusive orders](g01-halo-q4-c8-exclusive-2026-12-12.json) use
+the same original weights, binary, automatic selector, physical input,
+output budgets, phase timers and pooled-rate rules as the
+[FAIR comparison](#halo-q4-c8-unprofiled-attention-comparison).
+Only the scheduling policy changed between the two experiments.
+The comparison within each order changes the prefill selector only.
+Rates are aggregate tok/s for eight users. Include every run.
+
+| Order | Metric | Generic pooled | F32 pooled | Change | Control spread | Pass |
+|---|---|---:|---:|---:|---:|---|
+| ABBA | PP | 1428.45 | 1509.20 | +5.65% | 0.67% | yes |
+| ABBA | TG | 73.024 | 72.805 | -0.30% | 0.22% | no |
+| BAAB | PP | 1422.61 | 1545.86 | +8.66% | 0.15% | yes |
+| BAAB | TG | 73.054 | 72.987 | -0.09% | 0.15% | yes |
+
+Across 64 one-chunk prompts the lossless trace shows one FIFO owner at
+a time, exclusive from acquisition through release. No other cold
+prompt or decode advanced inside an interval. Each release was followed
+by a decode batch before the next owner, reaching width eight. Median
+ownership time was 1440.01 ms for generic and 1329.40 ms for automatic.
+The longest interval was 1452.08 ms. This measures ownership inside the
+core. It cannot establish client ITL, behavior between multiple chunks
+or cache-hit behavior. The compact trace omits release reason fields.
+Use the dedicated server fixtures for those contracts.
+
+All 8,192 generated IDs match AR. Every cohort accepted 360 of 650
+offers. All 97 dispatches and 664 row outcomes matched FAIR at usable
+depth two. CPU peaked at 90.625 °C. In ABBA, mean decode duration rose
+42.15 ms. At call 60 (zero based), arm b took 199.78 ms versus
+147.37–148.23 ms in the other arms. This accounts for 26.09 ms of the
+paired difference. The BAAB peak late difference was 5.47 ms at call
+8. The earlier generic controls also showed occasional delays, but
+cannot overturn either gate or establish causality for the cold policy.
+Median cohort wall time across four observations per arm fell from
+25.727 to 24.964 s. Quality beyond these inputs, logits and longer
+continuations remain outside this comparison.
+
+The first status lookup preceded admission. A second check confirmed
+the original supervisor. The window ran once. Release, 62 hashes, the
+independent trace and rate reconstruction and the replay passed.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence/c8_exclusive.py
+doc=docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+python3 -B "$tool" evidence/g01-unified-q4-c8-exclusive-20261212-r1 --check-table "$doc"
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
