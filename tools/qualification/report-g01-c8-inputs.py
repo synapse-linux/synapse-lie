@@ -477,6 +477,93 @@ def draft_trace(scope, repaired):
                 first_difference_vs_run_1=differences, runs=results)
 
 
+def full_inject(scope):
+    """Match the unwrapped clean build to the original Q2 and Q4 C8 frontends."""
+    digest = "846744d09f747b2e19e7327fe0dd86f57db9536a80be465e31caeaa7e125d74f"
+    plan, post, closure = verified_release(scope, digest, 0)
+    root = scope / "remote"
+    metadata = plan["build_proof"]
+    bench = plan["assets"]["candidate"]
+    build = "37cad5b94e1632ab085c6c655e3da88d80841f97"
+    check(bench["identity"]["build_id"] == build and metadata["identity"] == bench["identity"]
+          and sha(root / "synapse-lie-bench") == bench["sha256"] == metadata["cohort_sha256"]
+          and metadata["inject_recipe"] == "4a75f689988966b6ae2d48818de189ada7cf8ea7c7d06e57e8899b5c060dc267"
+          and plan["predecessor_release_sha256"] ==
+          "2c7fc55a1a57ca6a7734e4e090aacd0e0d630f431727d950a994218dc3fd1b37", "build or predecessor")
+    checked = read(root / "matched-comparison.json")
+    check(checked["plan_sha256"] == digest, "review digest")
+    check(sha(root / "tokens.json") == plan["tokens_sha256"], "corpus")
+    ids = read(root / "tokens.json")
+    prompts = [ids[i:i+8192] for i in range(0, 8*8192, 8192)]
+    historical = {
+        "q4": "daecffb20baa81376b08b44e36ec91a07baa6b8905ace1860ff95e035085b252",
+        "q2": "5eff0b91c7ffd40822a6dcb39b8ccc2500427ec7971355989c25ef2642502ee6",
+    }
+    roles = ("ar-a", "mtp-a", "mtp-b", "ar-b")
+    names = [f"{m}-{r}" for m in historical for r in roles]
+    check([w["name"] for w in plan["work"]] == ["preflight-candidate", *names]
+          and set(checked["results"]) == set(names), "order")
+    results, rates = {}, {}
+    for model, prior_digest in historical.items():
+        prior = (scope.resolve().parents[2] / "g01-halo-serving/evidence" /
+                 f"g01-halo-{model}-combined-c8-8k-20261211-r1/remote")
+        archive = read(prior / "plan.json")
+        seal = read(prior / "strong-closure.json")
+        check(sha(prior / "plan.json") == prior_digest == seal["plan_sha256"]
+              and sha(prior / "strong-closure.json") == read(prior / "release.json")["strong_closure_sha256"]
+              and archive["model_assets"] == plan["model_assets"]
+              and archive["build_proof"]["source_sha256"] == metadata["source_sha256"]
+              and archive["tokens_sha256"] == plan["tokens_sha256"], "reference integrity")
+        ref = plan["references"][model]
+        for role in roles:
+            name = model + "-" + role
+            mode = role.split("-")[0]
+            cmd = read(root / (name+"-command.json"))
+            old = read(prior / (name+"-command.json"))
+            check(cmd["env"] == old["env"] and
+                  [arg.replace(archive["label"], plan["label"]) for arg in old["argv"]] == cmd["argv"],
+                  "changed command or environment")
+            path = name + ".jsonl"
+            check(sha(prior / path) == seal["artifact_hashes"][path] == ref["log_sha256"][path],
+                  "historical output")
+            sample(prior / path, prompts, ref["output"], archive["build_identity"]["build_id"], mode)
+            current = sample(root / path, prompts, ref["output"], build, mode)
+            status = read(root / (name+"-exit.json"))
+            check(status["actual_exit_code"] == 0 and status["error"] is None
+                  and 0 < status["peak_cpu_mc"] <= 100000, "invalid run")
+            log = (root / (name+".stderr")).read_text()
+            storage, = [line for line in log.splitlines() if line.startswith("LIE_QWEN_ROW_STORAGE ")]
+            fields = dict(pair.split("=") for pair in storage.split()[1:])
+            check(fields["selected"] == fields["reused"] == str(int(model == "q4"))
+                  and fields["bytes"] == ("102400491520" if model == "q4" else "0")
+                  and fields["copy_ns"] == fields["verify_ns"] == "0" and "G01_DRAFT" not in log,
+                  "row backing or instrumentation")
+            receipt = checked["results"][name]
+            check(receipt["exact"] and all(current[k] == receipt[k] for k in
+                  ("calls", "offered", "accepted", "prefill_ns", "decode_ns")), "review mismatch")
+            current["peak_cpu_mc"] = status["peak_cpu_mc"]
+            current["elapsed_s"] = status["seconds"]
+            results[name] = current
+        rates[model] = {}
+        for mode in ("ar", "mtp"):
+            pair = [results[f"{model}-{mode}-{i}"] for i in ("a", "b")]
+            check(pair[0]["per_user"] == pair[1]["per_user"], "per-user drift")
+            rates[model][mode] = {}
+            for metric, key, tokens in (("pp", "prefill_ns", 65536), ("tg", "decode_ns", 1024)):
+                times = [r[key] for r in pair]
+                rates[model][mode][metric] = dict(trials=[tokens*1e9/t for t in times],
+                                                  pooled=tokens*2e9/sum(times))
+        for metric in ("pp", "tg"):
+            ar = rates[model]["ar"][metric]["pooled"]
+            mtp = rates[model]["mtp"][metric]["pooled"]
+            rates[model][metric + "_mtp_vs_ar_pct"] = 100 * (mtp / ar - 1)
+    return dict(plan_sha256=digest, release_sha256=post["release_sha256"],
+                strong_sha256=post["strong_sha256"], verified_files=len(closure["artifact_hashes"]),
+                build_id=build, historical_plans=historical, bench_sha256=bench["sha256"],
+                source_sha256=metadata["source_sha256"], hip_image_sha256=metadata["hip_fatbin_sha256"],
+                tokens_sha256=plan["tokens_sha256"], rates=rates, runs=results)
+
+
 def failed_order_control(scope):
     """Postmortem of one rejected control. Keep the successful-run reviewer strict."""
     root = scope / "remote"
@@ -586,10 +673,12 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--order-control", action="store_true", help="Audit rejected all-off timing and prior controls")
     group.add_argument("--compact-inject", action="store_true", help="Audit fixed compact-tail storage")
+    group.add_argument("--full-inject", action="store_true", help="Replay original Q2/Q4 on the clean build")
     group.add_argument("--draft-trace", action="store_true", help="Audit per-user draft decisions")
     group.add_argument("--budget", action="store_true", help="Derive the crossover cost per call")
     group.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP", "Q8_OUTPUT", "FIXED_DOWN", "SHORT_IQ2"))
     args = parser.parse_args()
-    data = (draft_trace(args.scope, args.compact_inject) if args.draft_trace or args.compact_inject else
+    data = (full_inject(args.scope) if args.full_inject else
+            draft_trace(args.scope, args.compact_inject) if args.draft_trace or args.compact_inject else
             failed_order_control(args.scope) if args.order_control else report(args.scope, args.abba))
     print(json.dumps(cost_budget(data) if args.budget else data, indent=2, sort_keys=True))

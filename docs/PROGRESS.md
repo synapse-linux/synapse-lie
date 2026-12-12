@@ -1,3 +1,14 @@
+## December 12 — Halo C8 full provider and both original models
+
+The [clean rebuild](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-clean-build-after-the-predictor-repair)
+at `37cad5b94` matches all 8,192 original Q4 and Q2 IDs on the December
+11 inputs. Each MTP pair has stable per-user counts. Against AR, MTP
+changes aggregate decode by -2.17% for Q4 and -10.31% for Q2.
+The remaining performance gap needs a separate experiment. The
+provider build and diagnostic relink have distinct identities.
+The scope closed and released. See `evidence/g01-c8-inject-full-replay-20261212-r1/`
+for offline replay and local preview checks.
+
 ## December 12 — Halo C8 compact MTP predictor repair
 
 The [proposal audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-proposal-stability)

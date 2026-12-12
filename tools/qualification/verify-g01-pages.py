@@ -1087,6 +1087,38 @@ def main():
     table.feed(bench_html)
     if table.rows != order_rows or any("| " + " | ".join(row) + " |" not in report for row in order_rows):
         raise SystemExit("C8 order control table differs from measured timings")
+    path = validation / "g01-halo-c8-clean-2026-12-12.json"
+    clean = json.loads(path.read_bytes())
+    if (path.read_bytes() != (args.pages / "data" / path.name).read_bytes()
+            or any(path.name not in source for source in (bench_html, report, readme))
+            or len(clean["runs"]) != 8 or clean["build_id"][:9] != "37cad5b94"):
+        raise SystemExit("C8 clean build identity or links differ")
+    clean_rows = [["Model", "AR PP", "MTP PP", "AR TG", "MTP TG", "TG change", "Accepted/drafted"]]
+    for model in ("q4", "q2"):
+        row = [model.upper()]
+        rates = clean["rates"][model]
+        for metric, tokens, ns in (("pp", 65536, "prefill_ns"), ("tg", 1024, "decode_ns")):
+            for mode in ("ar", "mtp"):
+                pair = [clean["runs"][f"{model}-{mode}-{index}"] for index in ("a", "b")]
+                if (any(item["exact_output_ids"] != 1024 for item in pair)
+                        or pair[0]["per_user"] != pair[1]["per_user"]):
+                    raise SystemExit("C8 clean build output or per-user drift")
+                pooled = 2*tokens*1e9/sum(item[ns] for item in pair)
+                if (rates[mode][metric]["pooled"] != pooled or
+                        rates[mode][metric]["trials"] != [tokens*1e9/item[ns] for item in pair]):
+                    raise SystemExit("C8 clean build timer or denominator")
+                row.append(f"{pooled:,.2f}")
+        change = 100 * (rates["mtp"]["tg"]["pooled"]/rates["ar"]["tg"]["pooled"] - 1)
+        trial = clean["runs"][f"{model}-mtp-a"]
+        if (change != rates["tg_mtp_vs_ar_pct"] or
+                f"{row[3]} AR and {row[4]} MTP for {model.upper()}" not in readme):
+            raise SystemExit("C8 clean build README or change differs")
+        row.extend([f"{change:+.2f}%", f"{trial['accepted']}/{trial['offered']}"])
+        clean_rows.append(row)
+    table = MatchedTable("g01-halo-c8-clean-table")
+    table.feed(bench_html)
+    if table.rows != clean_rows or any("| " + " | ".join(row) + " |" not in report for row in clean_rows):
+        raise SystemExit("C8 clean build table differs from measured timings")
     spark_c8 = c8["spark"]
     if (spark_c8["id_matches"] != 4096 or not spark_c8["decode_counts_match"]
             or [arm["aligned_gate_up"] for arm in spark_c8["arms"]] != [False, True, True, False]

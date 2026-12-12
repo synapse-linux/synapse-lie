@@ -1,0 +1,619 @@
+{
+  "bench_sha256": "68b50c9b4d11499d73c06b6f7a99dc96b702045baf52722e06528451bc708b9c",
+  "build_id": "37cad5b94e1632ab085c6c655e3da88d80841f97",
+  "hip_image_sha256": "62db2ce9191f287fca9f3e5a2547430088af3a7a2508be1c4521ccb57b05b62b",
+  "historical_plans": {
+    "q2": "5eff0b91c7ffd40822a6dcb39b8ccc2500427ec7971355989c25ef2642502ee6",
+    "q4": "daecffb20baa81376b08b44e36ec91a07baa6b8905ace1860ff95e035085b252"
+  },
+  "plan_sha256": "846744d09f747b2e19e7327fe0dd86f57db9536a80be465e31caeaa7e125d74f",
+  "rates": {
+    "q2": {
+      "ar": {
+        "pp": {
+          "pooled": 1130.5415362685494,
+          "trials": [
+            1110.0908547216711,
+            1151.7598664136128
+          ]
+        },
+        "tg": {
+          "pooled": 87.25634682837101,
+          "trials": [
+            87.02519306328105,
+            87.48873183154015
+          ]
+        }
+      },
+      "mtp": {
+        "pp": {
+          "pooled": 1132.5128403482324,
+          "trials": [
+            1133.076911466372,
+            1131.9493305651736
+          ]
+        },
+        "tg": {
+          "pooled": 78.25803420107835,
+          "trials": [
+            78.07545722909904,
+            78.44146707543504
+          ]
+        }
+      },
+      "pp_mtp_vs_ar_pct": 0.17436812504822985,
+      "tg_mtp_vs_ar_pct": -10.312502132357093
+    },
+    "q4": {
+      "ar": {
+        "pp": {
+          "pooled": 1157.8689437478868,
+          "trials": [
+            1128.2583392059475,
+            1189.0756702744713
+          ]
+        },
+        "tg": {
+          "pooled": 72.11797706538793,
+          "trials": [
+            71.27401445905403,
+            72.9821660626488
+          ]
+        }
+      },
+      "mtp": {
+        "pp": {
+          "pooled": 1182.0533789755693,
+          "trials": [
+            1176.9723253199013,
+            1187.178493214119
+          ]
+        },
+        "tg": {
+          "pooled": 70.55622833660065,
+          "trials": [
+            70.2626245413777,
+            70.85229617055532
+          ]
+        }
+      },
+      "pp_mtp_vs_ar_pct": 2.088702297291123,
+      "tg_mtp_vs_ar_pct": -2.1655470554467593
+    }
+  },
+  "release_sha256": "bb9015312981e9a428ecb16db14e1d4b4d9736c93c44f3f1a4a0afc1de7f5efb",
+  "runs": {
+    "q2-ar-a": {
+      "accepted": 0,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 11766707593,
+      "elapsed_s": 82.8223,
+      "exact_output_ids": 1024,
+      "log_sha256": "c8c4953ab0cdc4183ca939df951c6d62f8d20a9bfff2cb974a474b0baae3acda",
+      "offered": 0,
+      "peak_cpu_mc": 86125,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [],
+      "prefill_ns": 59036609230,
+      "single_calls": 2,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "q2-ar-b": {
+      "accepted": 0,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 11704364420,
+      "elapsed_s": 80.1286,
+      "exact_output_ids": 1024,
+      "log_sha256": "de221fc60b5f00a0da5fcbb000aa40e9f9523543fefa807c62c7852bf1653b01",
+      "offered": 0,
+      "peak_cpu_mc": 86625,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [],
+      "prefill_ns": 56900749810,
+      "single_calls": 2,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "q2-mtp-a": {
+      "accepted": 330,
+      "batch_rows": 687,
+      "calls": 99,
+      "decode_ns": 13115517172,
+      "elapsed_s": 82.8798,
+      "exact_output_ids": 1024,
+      "log_sha256": "63df8f7ef2ac44f9ef5ed9da354ea86c7cb3c813dff0d465b0c0ac15e53d641f",
+      "offered": 686,
+      "peak_cpu_mc": 86125,
+      "per_user": [
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 89
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 33,
+          "calls": 95,
+          "offered": 93
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "prefill_ns": 57838968685,
+      "single_calls": 7,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "q2-mtp-b": {
+      "accepted": 330,
+      "batch_rows": 687,
+      "calls": 99,
+      "decode_ns": 13054319841,
+      "elapsed_s": 82.8433,
+      "exact_output_ids": 1024,
+      "log_sha256": "6f08972df0ea5302aa93ce8c75c9e80ff3dd9494df9de1a1f8496fb3173cf036",
+      "offered": 686,
+      "peak_cpu_mc": 86125,
+      "per_user": [
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 89
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 33,
+          "calls": 95,
+          "offered": 93
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "prefill_ns": 57896584441,
+      "single_calls": 7,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "q4-ar-a": {
+      "accepted": 0,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 14367087469,
+      "elapsed_s": 92.8527,
+      "exact_output_ids": 1024,
+      "log_sha256": "8d9f755611d9eb2dd53d2d5fd125ea347ac3b67e8e8de2ee28dee0ca1e58b151",
+      "offered": 0,
+      "peak_cpu_mc": 90125,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [],
+      "prefill_ns": 58085987688,
+      "single_calls": 2,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    },
+    "q4-ar-b": {
+      "accepted": 0,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 14030824998,
+      "elapsed_s": 93.472,
+      "exact_output_ids": 1024,
+      "log_sha256": "c73576134b38d66190fab45fd1222a9bbbd621e745279fdca165fe02183fdb6b",
+      "offered": 0,
+      "peak_cpu_mc": 93625,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [],
+      "prefill_ns": 55115079417,
+      "single_calls": 2,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    },
+    "q4-mtp-a": {
+      "accepted": 344,
+      "batch_rows": 679,
+      "calls": 94,
+      "decode_ns": 14573893399,
+      "elapsed_s": 92.2717,
+      "exact_output_ids": 1024,
+      "log_sha256": "aa098c08e7a3ce205d680ee45dae13e5d58ea2235591daf6599a93d6f39b81a9",
+      "offered": 667,
+      "peak_cpu_mc": 92000,
+      "per_user": [
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 83
+        },
+        {
+          "accepted": 36,
+          "calls": 92,
+          "offered": 91
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 85
+        },
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 90
+        },
+        {
+          "accepted": 44,
+          "calls": 84,
+          "offered": 82
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 81
+        },
+        {
+          "accepted": 57,
+          "calls": 71,
+          "offered": 69
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        }
+      ],
+      "period_two_users": [],
+      "prefill_ns": 55681852997,
+      "single_calls": 1,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    },
+    "q4-mtp-b": {
+      "accepted": 344,
+      "batch_rows": 679,
+      "calls": 94,
+      "decode_ns": 14452601473,
+      "elapsed_s": 90.1312,
+      "exact_output_ids": 1024,
+      "log_sha256": "0fdd4686c519e50ef33e96aa700f00bbaa4d5abee00e37121a2af718c8a50c1f",
+      "offered": 667,
+      "peak_cpu_mc": 92750,
+      "per_user": [
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 83
+        },
+        {
+          "accepted": 36,
+          "calls": 92,
+          "offered": 91
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 85
+        },
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 90
+        },
+        {
+          "accepted": 44,
+          "calls": 84,
+          "offered": 82
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 81
+        },
+        {
+          "accepted": 57,
+          "calls": 71,
+          "offered": 69
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        }
+      ],
+      "period_two_users": [],
+      "prefill_ns": 55203156370,
+      "single_calls": 1,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    }
+  },
+  "source_sha256": "79d2465ca0d1476f423b5290daa2fdef6cc0580760b8cb901117d9e179fa5c94",
+  "strong_sha256": "0250e9fde7589659dec2ec4113ff16261b3e4a0e27e65180855bf0243756f636",
+  "tokens_sha256": "9488e607efd1ff261f446f984f94af8c71383b2e8a911cf6ca3055e3e27fe796",
+  "verified_files": 62
+}

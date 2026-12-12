@@ -9673,7 +9673,10 @@ matched external speed result in this audit.
   [selector](https://github.com/antirez/ds4/blob/68112aaa8e8edefd8657d7f7a648c8f98666ed12/ds4.c#L84296-L84346)
   compares speculative cycle time with plain time times one plus
   acceptance, periodically probing both. This gate excludes the
-  tested ROCm platform.
+  tested ROCm platform. The [Qwen prefill contract](https://github.com/antirez/ds4/blob/68112aaa8e8edefd8657d7f7a648c8f98666ed12/docs/SPECULATIVE_DECODING.md#L142-L158)
+  distinguishes predictor KV and index preparation under SSD streaming
+  from resident weights that skip those projections by default.
+  This can change prefill cost without generating drafts during prefill.
 * [Gufo batch policy](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/mtp_policy.hpp#L210-L305)
   prices expected retained tokens per millisecond by concurrency and
   context. It includes zero proposals and revisits widths. The
@@ -9683,6 +9686,20 @@ matched external speed result in this audit.
   and KV-only predictor work. LIE embeds the earlier `f783fedb` with
   local ownership edits. A width-zero experiment must price predictor
   maintenance and transitions as well as a separate pure AR control.
+
+The distinction also applies to the depth setting. In the composed
+`Session::PrepareDecode` the ds4 cycle selector requires both
+`!defer_head` and no explicit batch width. Setting
+`LIE_QWEN_MTP_DS4_DEPTH=2` fixes the eligible singleton policy.
+Changing that variable alone cannot enable adaptive multi-user
+selection. Each batched replay still enters `MtpForwardBatch`
+when the predictor needs to catch up. The pinned `MtpBatchItem`
+has no per-item KV-only field. Current Gufo passes
+[a per-row proposal flag](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/engine.cpp#L2730-L2741).
+For a compatible fused QKV projection and a wholly cache-only batch
+it [skips queries, attention and the FFN](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/rocm/batch.cpp#L345-L425).
+This is a candidate for an isolated comparison. No benefit for the
+fixed-width cohort has been measured from that shortcut.
 
 **Before repair.** The [original trace](g01-halo-c8-drafts-2026-12-12.json)
 used the December 11 ordered physical IDs, eight 8,192-token inputs,
@@ -9753,6 +9770,103 @@ offline from the unified checkout with the retained evidence.
 ```sh
 python3 tools/qualification/report-g01-c8-inputs.py --draft-trace evidence/g01-unified-q2-c8-draft-trace-20261212-r1
 python3 tools/qualification/report-g01-c8-inputs.py --compact-inject evidence/g01-unified-mtp-inject-c8-20261212-r1
+```
+
+#### Halo C8 clean build after the predictor repair
+
+The clean development build at `37cad5b94e1632ab085c6c655e3da88d80841f97` uses
+the [compact injection repair](#halo-q2-c8-proposal-stability) and
+the original December 5 C8 frontend. On each model, replay the December
+11 physical prompts and model-specific flags in AR, MTP, MTP, AR order.
+Q4 runs first. All eight prompts have 8,192 tokens, chunk 2,048, capacity
+16,384, native RoPE, greedy TG128, ignored EOS and no cache reuse.
+Q4 reuses the 102,400,491,520-byte encoded backing. Q2 selects no such
+backing. The timed binary has no draft trace or dispatch wrapper.
+The shared-core phase counters remain on, matching the prior protocol.
+
+PP and TG are aggregate tok/s, dividing 65,536 prompt or 1,024 generated
+tokens per trial by their respective phase seconds. Pool token and time
+totals over both trials. The table gives MTP relative to AR and counts
+per MTP trial. Individual timings expose order effects. Process time
+includes startup and retirement outside the phase counters.
+
+| Model | AR PP | MTP PP | AR TG | MTP TG | TG change | Accepted/drafted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q4 | 1,157.87 | 1,182.05 | 72.12 | 70.56 | -2.17% | 344/667 |
+| Q2 | 1,130.54 | 1,132.51 | 87.26 | 78.26 | -10.31% | 330/686 |
+
+| Trial | PP | TG | Decode calls | ms/call | Process s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q4 AR-A | 1,128.26 | 71.27 | 135 | 106.42 | 92.85 |
+| Q4 MTP-A | 1,176.97 | 70.26 | 94 | 155.04 | 92.27 |
+| Q4 MTP-B | 1,187.18 | 70.85 | 94 | 153.75 | 90.13 |
+| Q4 AR-B | 1,189.08 | 72.98 | 135 | 103.93 | 93.47 |
+| Q2 AR-A | 1,110.09 | 87.03 | 135 | 87.16 | 82.82 |
+| Q2 MTP-A | 1,133.08 | 78.08 | 99 | 132.48 | 82.88 |
+| Q2 MTP-B | 1,131.95 | 78.44 | 99 | 131.86 | 82.84 |
+| Q2 AR-B | 1,151.76 | 87.49 | 135 | 86.70 | 80.13 |
+
+At fixed calls and output length, break-even time is total AR decode
+time divided by MTP calls. The difference is the mean cost per call
+that MTP would need to save to reach parity for this input and schedule.
+Totals below span both trials.
+
+| Model | AR calls | MTP calls | MTP ms/call | Parity ms/call | Difference |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q4 | 270 | 188 | 154.40 | 151.05 | +3.34 |
+| Q2 | 270 | 198 | 132.17 | 118.54 | +13.63 |
+
+All 8,192 emitted IDs match their respective archived runs. Per-user
+offer and acceptance counts repeat within each pair. The earlier
+instrumented Q2 trial observed 292 acceptances among 615 proposals
+in 77 eight-user groups, including 76 groups that offered eight drafts.
+On those same histories the offline C17 chooser with the initial cost
+table, capped at one draft and without exploration or timing updates,
+chooses one draft for 22 of the 76 full offers. This checks whether the
+existing controller can distinguish inputs. A changed schedule would
+alter both the histories and costs. No rate follows from that simulation.
+
+MTP trails AR on both sets of eight inputs. PP changes by
++2.09% on Q4 and +0.17% on Q2.
+In each case check both orderings before assigning a prefill effect
+to MTP. Two trials per mode cannot isolate hardware drift. These are
+same-build mode comparisons. There is no paired timing comparison for
+the storage repair itself, C1, sampling or a different engine here.
+Exact greedy outputs on these inputs do not establish general task
+quality. Keep the throughput investigation open.
+
+**Build and reproduction.** In
+`worktrees/g01-unified-qualification/evidence/`, the
+`g01-unified-mtp-inject-full-build-20261212-r1/` logs contain
+the masked provider, bench and server commands. The provider repeats
+the earlier unhandled MXFP4 enum and narrowing warnings. The
+`g01-unified-mtp-inject-full-cohort-20261212-r1/` relink matches
+the clean bench HIP image. Whole-image equality with the previous
+Q8 build failed. The follow-up allocated-section equality check also
+failed. In all 46 gfx1151 images the executable code, read-only data
+and notes match. Differences include dynamic linking tables, symbols
+and debug data. Preserve `relink.exit`, `compare.exit` and the narrower
+`code.py` result. The December 11 frontend and the current phase
+controls are checked directly. No binary identity across builds is
+assumed.
+
+The [full results](g01-halo-c8-clean-2026-12-12.json) retain every trial.
+The recorded scope `g01-unified-mtp-inject-full-c8-20261212-r1/`
+includes the plan, original logs, reviewer and independent release.
+Offline rehearsal used synthetic sensor rows and confirmed rejection
+of a changed output. The initial fixture used an obsolete asset key
+and the pre-bind rehearsal needed the token hash. An initial read-only
+backing check used an undefined path alias. All three are corrected
+in the local evidence scripts. The first status request preceded
+admission. No duplicate job was submitted. All 62 sealed hashes, the
+independent review, local replay and two empty retirement scans pass.
+Peak recorded CPU 93.625 °C. Plan `846744d09f747b2e19e7327fe0dd86f57db9536a80be465e31caeaa7e125d74f`.
+Bench `68b50c9b4d11499d73c06b6f7a99dc96b702045baf52722e06528451bc708b9c`.
+Strong `0250e9fde7589659dec2ec4113ff16261b3e4a0e27e65180855bf0243756f636`.
+Release `bb9015312981e9a428ecb16db14e1d4b4d9736c93c44f3f1a4a0afc1de7f5efb`.
+
+```sh
+python3 tools/qualification/report-g01-c8-inputs.py --full-inject evidence/g01-unified-mtp-inject-full-c8-20261212-r1
 ```
 
 #### Halo Q2 C8 target recurrence
