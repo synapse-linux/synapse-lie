@@ -1,3 +1,35 @@
+## December 12 — Verify Q4 automatic dispatch at release allocation
+
+The same `912c8b9ec` binary reproduces all 4,096 archived output IDs
+across explicit and automatic AR/MTP at 2K through 8K. Speculation
+and decode-call counts agree. Both automatic TG1 traces select the
+grouped routes and fused GDN for all full chunks. Both 2,047-token
+tails leave all three leaves unscheduled. A separate comparison
+against the older explicit traces matches 11,956 ordered GPU launch
+signatures. Summed device duration differs by −1.24% to +0.76% per
+chunk in the profiled samples.
+
+Unprofiled PP at 2K favors explicit selection in both pairs, with
+medians of 1,356.81 versus 1,114.48 tok/s in AR and 1,497.22 versus
+1,214.70 in MTP. Later PP differences sometimes reverse across
+orders. The impact of the automatic selector on throughput remains
+open pending matched resident and first-request samples.
+
+The first native-capacity command exits 2 because its 8,192-ID file
+exceeds the 4,096-position allocation with TG128. The frozen review
+exits 1. The completed release-allocation subset replay, 93 hashes
+and two independent empty retirement scans pass. The original
+failure is preserved. Release
+`1fc0e71ed75faabdea46da911bcf52cea2198561127bfdb28b41998187d32a21`.
+Scope `evidence/g01-halo-q4-profile-automatic-model-20261212-r1/`.
+
+The native R2 plan keeps the same binary and uses the exact historical
+2,048-ID file. The masked CLI reaches the deliberate missing-model
+error after accepting the corrected input. The R2 keeper admits the
+scope and all four native AR commands exit 0 before MTP collection.
+Plan `0d404d4bf8909686aab9a5879c4fab07ea6df04628c0a3bbccda46307f0b9aab`.
+Scope `evidence/g01-halo-q4-profile-automatic-native-20261212-r2/`.
+
 ## December 12 — Restore the Q4 profile at release allocation
 
 The original Q4 C1 comparison holds `8087834f4`, YaRN2, 262,273
