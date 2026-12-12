@@ -7462,12 +7462,76 @@ separation does not attribute GPU operator costs.
 | Q2 | 37.30 | 96.54 | 6.564 | 26.81 | 67.99 | 2.536× |
 | Q4 | 41.30 | 106.76 | 6.564 | 24.21 | 61.48 | 2.539× |
 
-Q2's grouped routed decode and Q4's direct Q4_K/MXFP4 route are distinct.
-Measure full-width device rounds, kernel interval union and the shapes
-selected by the same binary before choosing an optimization. Keep the
-sampler and original GGUF precision fixed. Measure AR separately from
-speculation and keep prefill outside the device decode phase.
 [Unprofiled samples](g01-spark-fixed2048-decode-service-2026-12-12.json).
+
+#### Spark CUDA profile of full decode rounds
+
+The released Nsight scope uses the same normal `ca0b4c1a1` binary,
+original weights, physical PP2048, chunk2048, TG32 and native AR. The
+embedding width identifies each forward and 48 router-logit packs verify
+its layer coverage. The first sampled token per request comes from
+prefill. C1 has 31 width-one forwards. C8 has 24 width-eight forwards
+and two forwards at each width from one to seven. All 576 output IDs
+match the unprofiled witnesses. Every request uses the same physical
+prompt. Route overlap still needs measurement, and diverse prompts
+remain a separate test case.
+
+| Model and width | GPU forward span p50 (ms) | GPU forward span mean (ms) | Kernel and transfer interval union (ms/forward) | MoE gate/up and down (ms/forward) |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 C1 | 39.57 | 40.05 | 34.84 | 7.89 |
+| Q2 width 8 | 108.96 | 109.07 | 99.50 | 45.38 |
+| Q4 C1 | 43.02 | 43.31 | 39.01 | 9.09 |
+| Q4 width 8 | 120.92 | 121.15 | 111.29 | 54.71 |
+
+Gate/up and down explain 37.49 of the 69.02 additional span ms on Q2
+and 45.62 of 77.83 on Q4, about 54% and 59% respectively. The Q2
+kernel totals include the fused shared Q8 slot. The next common groups
+are the scalar dense projection (9.79/9.84 ms at width eight) and the
+GDN tree (6.86/6.94 ms). The interval union includes CUDA transfers
+within each forward. At width eight the kernel sum equals the union
+of kernel intervals in the trace. Neither the per-kernel durations
+nor the instrumented spans replace the unprofiled throughput figures.
+
+The exact Q2 witness is `lie_ds4_spark::moe_mv` with 48 gate/up and
+48 down calls per forward. The C17 path can build an expert route plan,
+but the selected CUDA narrow leaf reads the route ID by
+`(token, slot)`. In `kernels/cuda/qwen4exp_q2_experts.cu` the leaf
+takes only the plan's status counts, so the member groups cannot share
+weight decode inside this kernel. On Q4 the trace shows the specialized
+width-one kernel replaced by the direct Q4_K/MXFP4 gate/up and down
+variants at width eight. The existing Q4 grouped operator is admitted
+only for full-chunk prefill by the C17 plan. Both C1 captures record
+58 CUDA Runtime graph-launch events over the whole scope. Neither C8
+capture records a graph-launch event. These counts establish a dispatch
+difference. The profile does not price the independent effect of graph
+replay, effective memory bandwidth or how many routed experts overlap.
+
+First compare the existing Q2 grouped CUDA leaf with the selected
+per-token leaf on fixed routes at rows 2/4/8. Include concentrated and
+dispersed routes, the shared Q8 slot, gate/up and down, scratch and actual
+row costs. Start from `tests/test_qwen4exp_ds4_moe_decode.c` and its
+`qwen4exp-ds4-moe-decode-gpu` CTest. The existing timing case is C1.
+`--cohort-correctness` checks the source leaf at C8 and skips timing.
+Keep packing, route IDs and precision identical across paired timings.
+Record the number of distinct experts and weight visits per route job,
+following the catalog's measured-routing method. The comparable
+FlashInfer Frost study uses different formats and devices and reports
+losses for some T8 cases. Reuse its shape-dependent comparison approach.
+[Routing-byte methodology](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/price-moe-floor-from-timed-routing-bytes.md).
+[FlashInfer shape controls](https://github.com/flashinfer-ai/flashinfer/pull/7184).
+
+If this comparison passes, repeat the normal-build fixed-2K
+AR C1/C8 service comparison, then check Q4 independently using its own
+original tensor types. Keep decode dispatch separate from prefill and
+MTP. One Nsight sample per cell cannot establish a production timing
+gain or a matched TensorFold C8 ratio.
+
+Plan `004521099193fce55a99c7fba288b5ff5ecb4219d3cf48e8b571f21d61cb9997`.
+Strong collection `1449dbc2790216024bd8cadd9bc4295e177ad89bf99df94ee5acba6cdfa72613`.
+Registry `276e1d8c0bed30c0d71448cedef3cd6c44bb11899b77441df377a107f66a8bcc`.
+All 28 sealed artifacts, eight local binary trace hashes and two empty
+release scans verify. Run `python3 replay.py | cmp - offline-review.json`
+in `worktrees/g01-spark-serving/evidence/g01-spark-decode-cohort-trace2k-20261212-r1/`.
 
 ### Spark original Q2 matched C1 and C4 at 256K
 
@@ -7548,6 +7612,34 @@ Run `python3 replay.py | cmp - offline-review.json` in
 `worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-128k-c4-20261212-r2/`.
 Native JSON, CSV, SVG and PNG exports are under
 `worktrees/g01-spark-serving/evidence/g01-spark-q4-128k-c4-native-exports-20261212-r2/`.
+
+### Spark original Q4 continuous C1 at 256K
+
+The normal `c469cfd5f` build processes all 262,015 physical tokens in a
+single original Q4 AR request, with native RoPE, chunk2048, TG128 and
+cache off. Same physical input and binary as the paced C1 output witness
+and the retained cold C2 at that depth. The earlier interrupted
+continuous test used a different binary and the legacy 85 °C guard.
+The current scope verifies the continuous request at the 100 °C ACPI
+profile and preserves both historical protocols.
+
+| Users | Physical prompt per user | Median PP per user (tok/s) | Median TG per user (tok/s) | Aggregate end-to-end TG (tok/s) | TTFT (s) | Peak CUDA (MiB) | IDs matching C1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C1 | 262,015 | 440.57 | 23.51 | 0.21 | 594.74 | 83,518 | 128/128 |
+
+The 128 physical prefill calls compute the full prompt with no replay.
+The request takes 600.18 s, excluding the keeper's initial cooling.
+The platform and GPU peaks are 83.9 °C and 75.0 °C. The smallest measured
+firmware headroom is 12.0 °C. All ten sealed hashes, fifteen retrieved
+files and the lock and ownership checks pass. This is one cold sample.
+Plan `c04f181e5ebb05524d2069de21a0e932a2f0c851679d11044326ad6f833b500e`.
+Strong collection `b74c670b57ad1828f2222432caea65ee0d2c41d60f0aa40dbf4611a3605901e1`.
+Registry `fd8735e693d4e274d0a08cf2747f92d1e88ab13b135612ce144e1395b6c377ae`.
+[Measurement data](g01-spark-q4-256k-c1-2026-12-12.json).
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-256k-c1-20261212-r1/`.
+The native JSON, CSV, SVG and PNG exports are under
+`worktrees/g01-spark-serving/evidence/g01-spark-q4-256k-c1-native-exports-20261212-r1/`.
 
 ### Spark original Q4 C1 device guard
 

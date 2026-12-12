@@ -255,6 +255,11 @@ output IDs match the same-build paced C1. End-to-end throughput is
 is 85.7 °C with the 100 °C ACPI guard and 11.0 °C of minimum GPU margin.
 [Matched Spark Q4 128K C4 data](docs/development/validation/g01-spark-q4-128k-c4-2026-12-12.json).
 
+The original Q4 continuous **256K C1** check reaches **440.57 / 23.51 tok/s**
+PP/TG on the same 262,015 physical tokens as the paced reference. All
+128 output IDs match. Request TTFT is 594.74 s, with all prompt work
+included. [Matched Spark Q4 256K C1 data](docs/development/validation/g01-spark-q4-256k-c1-2026-12-12.json).
+
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP
