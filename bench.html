@@ -384,6 +384,17 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     </tbody>
   </table></div>
   <p><a href="data/g01-spark-q2-128k-c1-c8-2026-12-12.json">Matched measurements and verifier receipts</a>.</p>
+  <h3 id="g01-spark-q2-unified-128k">Unified original Q2 at 128K, C1, C2 and C4</h3>
+  <p>One cold AR run per width on development build <code>715e22041</code>, native RoPE, chunk2048, TG128 and cache off. All 896 output IDs match the retained C1 reference. Rates use tokens/s. End-to-end throughput includes all prompts.</p>
+  <div class="suite-map-table"><table id="g01-spark-q2-unified-128k-table">
+    <thead><tr><th scope="col">Users</th><th scope="col">Input tokens per user</th><th scope="col">PP per user</th><th scope="col">TG per user</th><th scope="col">Decode service</th><th scope="col">End-to-end TG</th><th scope="col">TTFT (s)</th><th scope="col">Peak CUDA (MiB)</th><th scope="col">IDs matching C1</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">C1</th><td data-label="Input tokens per user">131,072</td><td data-label="PP per user">2,039.99</td><td data-label="TG per user">26.68</td><td data-label="Decode service">26.68</td><td data-label="End-to-end TG">1.85</td><td data-label="TTFT (s)">64.26</td><td data-label="Peak CUDA (MiB)">55,722</td><td data-label="IDs matching C1">128/128</td></tr>
+      <tr><th scope="row">C2</th><td data-label="Input tokens per user">131,072</td><td data-label="PP per user">1,958.03</td><td data-label="TG per user">16.40</td><td data-label="Decode service">32.71</td><td data-label="End-to-end TG">1.81</td><td data-label="TTFT (s)">132.71–133.97</td><td data-label="Peak CUDA (MiB)">63,612</td><td data-label="IDs matching C1">256/256</td></tr>
+      <tr><th scope="row">C4</th><td data-label="Input tokens per user">131,072</td><td data-label="PP per user">1,958.98</td><td data-label="TG per user">12.25</td><td data-label="Decode service">48.12</td><td data-label="End-to-end TG">1.84</td><td data-label="TTFT (s)">264.57–268.50</td><td data-label="Peak CUDA (MiB)">67,679</td><td data-label="IDs matching C1">512/512</td></tr>
+    </tbody>
+  </table></div>
+  <p><a href="data/g01-spark-q2-128k-unified-c1-c2-c4-2026-12-12.json">Matched measurements and verifier receipts</a>.</p>
   <h3 id="g01-spark-q2-matched-256k">Original Q2 at 256K, matched C1 and C4</h3>
   <p>One cold AR run per width on the same development build. Each user has 262,015 physical prompt tokens. C4 reaches all four decode rows and matches the same-build C1 and both retained C1 outputs. End-to-end throughput includes all four cold prompts.</p>
   <div class="suite-map-table"><table id="g01-spark-q2-matched-256k-table">
