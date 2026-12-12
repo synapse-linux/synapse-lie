@@ -142,6 +142,15 @@
           }
         }
       }
+#if defined(LIE_QWEN_ATTENTION_GROUP_SCATTER_SCORE)
+      static_assert(kGroup == 4 && kWave == 32);
+      // One octet completes one head. Its four registers hold four key octets.
+      const float reduced = lie::qwen_hip::vector::native_q8::scatter_reduce_sum<4>(dot, lane);
+#pragma unroll
+      for (std::uint32_t part = 0; part < kGroup; ++part) {
+        if (kk == part * 8 + (lane & 7)) score[part] = valid_key ? reduced * scale : -INFINITY;
+      }
+#else
 #pragma unroll
       for (std::uint32_t h = 0; h < kGroup; ++h) {
 #if defined(LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM)
@@ -152,7 +161,23 @@
 #endif
         if (lane == kk) score[h] = valid_key ? dot[h] * scale : -INFINITY;
       }
+#endif
     }
+#if defined(LIE_QWEN_ATTENTION_GROUP_SCATTER_SCORE)
+    // Exchange one bit of the register number with the corresponding
+    // bit of the lane octet. Restore score[head] for key lane.
+    const auto swap_slot = [&]<int Offset>(float& low, float& high) {
+      const bool upper = (lane & Offset) != 0;
+      const float sent = upper ? low : high;
+      const float other = lie::qwen_hip::vector::native_q8::xor_lane<Offset>(sent);
+      low = upper ? other : low;
+      high = upper ? high : other;
+    };
+    swap_slot.template operator()<8>(score[0], score[1]);
+    swap_slot.template operator()<8>(score[2], score[3]);
+    swap_slot.template operator()<16>(score[0], score[2]);
+    swap_slot.template operator()<16>(score[1], score[3]);
+#endif
 #if defined(LIE_QWEN_ATTENTION_GROUP_SIX)
     float tile_max[kGroup] = {score[0], score[1], score[2], score[3], score[4], score[5]};
 #elif defined(LIE_QWEN_ATTENTION_GROUP_FOUR)

@@ -244,6 +244,16 @@ lie_qwen_quad_variant lie_qwen_attention_f32_quad_variant(bool automatic_mtp, bo
         return LIE_QWEN_QUAD_SOFTMAX_DPP;
     return LIE_QWEN_QUAD_SCORE_PREFETCH;
 }
+lie_qwen_quad_variant lie_qwen_attention_f32_quad_scores(lie_qwen_quad_variant base,
+        bool mtp_prefill, const char *scatter_override) {
+    if (!lie_kernel_variant_enabled(true, scatter_override))
+        return base;
+    if (mtp_prefill && base == LIE_QWEN_QUAD_SCORE_PREFETCH)
+        return LIE_QWEN_QUAD_SCATTER_PREFETCH;
+    if (!mtp_prefill && base == LIE_QWEN_QUAD_DENSE_DPP)
+        return LIE_QWEN_QUAD_SCATTER_AR;
+    return base;
+}
 bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_request *r,
         lie_qwen_attention_plan *out) {
     if (!r || !out || r->start_pos || r->context_capacity != 2u * F32_CHUNK_ROWS)

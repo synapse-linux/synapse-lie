@@ -185,6 +185,26 @@ __launch_bounds__(256) __global__ void AttentionScalarHeadQuadScorePrefetch(
 #undef LIE_QWEN_ATTENTION_GROUP_FOUR
 }
 
+#define LIE_QWEN_ATTENTION_GROUP_SCATTER_SCORE 1
+__launch_bounds__(256) __global__ void AttentionScalarHeadQuadScatterAr(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_FOUR 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_FOUR
+}
+
+__launch_bounds__(256) __global__ void AttentionScalarHeadQuadScatter(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_FOUR 1
+#define LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH
+#undef LIE_QWEN_ATTENTION_GROUP_FOUR
+}
+#undef LIE_QWEN_ATTENTION_GROUP_SCATTER_SCORE
+
 __launch_bounds__(256) __global__ void AttentionScalarHeadQuadSoftmaxDpp(
     const float* q, const __half* k_cache, const __half* v_cache, float* out,
     const std::uint32_t* start_pos) {

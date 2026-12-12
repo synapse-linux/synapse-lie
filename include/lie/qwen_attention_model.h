@@ -26,10 +26,15 @@ bool lie_qwen_attention_f32_prefill_plan(const lie_qwen_attention_model_request*
 typedef enum {
     LIE_QWEN_QUAD_DENSE_DPP,
     LIE_QWEN_QUAD_SCORE_PREFETCH,
-    LIE_QWEN_QUAD_SOFTMAX_DPP
+    LIE_QWEN_QUAD_SOFTMAX_DPP,
+    LIE_QWEN_QUAD_SCATTER_AR,
+    LIE_QWEN_QUAD_SCATTER_PREFETCH
 } lie_qwen_quad_variant;
 lie_qwen_quad_variant lie_qwen_attention_f32_quad_variant(bool automatic_mtp, bool antirez_q2,
     const char *score_prefetch, const char *softmax_dpp);
+/* Replace the score reduction only. Preserve the selected load and softmax paths. */
+lie_qwen_quad_variant lie_qwen_attention_f32_quad_scores(lie_qwen_quad_variant base,
+    bool mtp_prefill, const char *scatter_override);
 /* Dense four-head plan for the short, initial 2,048-row F32 chunk. */
 bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_request*,
                                            lie_qwen_attention_plan*);

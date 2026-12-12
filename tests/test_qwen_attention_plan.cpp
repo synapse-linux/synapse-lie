@@ -477,6 +477,16 @@ static int q4_quad_finalize_default() {
  return 0;
 }
 static int mtp_first_chunk_default() {
+ for (const char* knob : {static_cast<const char*>(nullptr), "0", "1", "invalid"}) {
+  const bool enabled = knob == nullptr || (knob[0] == '1' && knob[1] == 0);
+  CHECK(lie_qwen_attention_f32_quad_scores(LIE_QWEN_QUAD_DENSE_DPP, false, knob) ==
+        (enabled ? LIE_QWEN_QUAD_SCATTER_AR : LIE_QWEN_QUAD_DENSE_DPP));
+  CHECK(lie_qwen_attention_f32_quad_scores(LIE_QWEN_QUAD_SCORE_PREFETCH, true, knob) ==
+        (enabled ? LIE_QWEN_QUAD_SCATTER_PREFETCH : LIE_QWEN_QUAD_SCORE_PREFETCH));
+  CHECK(lie_qwen_attention_f32_quad_scores(LIE_QWEN_QUAD_SOFTMAX_DPP, true, knob) == LIE_QWEN_QUAD_SOFTMAX_DPP);
+  CHECK(lie_qwen_attention_f32_quad_scores(LIE_QWEN_QUAD_DENSE_DPP, true, knob) == LIE_QWEN_QUAD_DENSE_DPP);
+  CHECK(lie_qwen_attention_f32_quad_scores(LIE_QWEN_QUAD_SCORE_PREFETCH, false, knob) == LIE_QWEN_QUAD_SCORE_PREFETCH);
+ }
  // Overrides never authorize Q4 or AR. Score lookahead is a prerequisite.
  for (const char* knob : {static_cast<const char*>(nullptr), "0", "1", "invalid"}) {
   CHECK(lie_qwen_attention_f32_quad_variant(false, true, "1", knob) == LIE_QWEN_QUAD_DENSE_DPP);
