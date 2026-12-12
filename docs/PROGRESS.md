@@ -1,3 +1,23 @@
+## December 12 — Locate the long-frontier PLE wait below the reader
+
+Replaying the sealed 32K Q4 observations, at least 24 readers are in
+overlapping syscalls during 393.08 of 395.55 ms at 24K and 690.11 of
+692.45 ms at 26K in the slower current-binary arm. The largest post-read
+bookkeeping interval across all blocked chunks is 0.092 ms. Read-only
+FIEMAP of 32 rows matched by exact offset finds Btrfs encoded extents
+in every sample. The original inode stat matches the sealed plan.
+
+The private 4 MiB follow-up preserves every sampled byte and verifies
+file encoding and residency in both arms. Median cold group span is
+0.590 ms unencoded and 0.923 ms encoded in six opposing pairs. Resident
+spans are 0.492 and 0.487 ms. Both scratch copies are removed and
+the original stat is unchanged. The 24K frontier's observed read union
+reaches 31,432 encoded extents, with a combined unencoded size of 3.84 GiB.
+The effect on full-model PP remains open.
+Run `python3 blocked-read-partition.py` and `python3 select-extent-sample.py`
+in `evidence/g01-halo-q4-ple-residency-observed32k-20261211-r1/`.
+The same scope retains `extent-flags.json` and `extent-encoding-result.json`.
+
 ## December 12 — Retain synchronous PLE after the confirmation run
 
 The same original Q4 C1 MTP workload runs with physical PP2048,
