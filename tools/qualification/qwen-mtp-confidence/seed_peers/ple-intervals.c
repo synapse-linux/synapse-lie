@@ -72,7 +72,20 @@ static uint64_t stamp(void) {
 }
 
 lie_row_status __real_lie_row_reader_wait(lie_row_reader *, lie_row_ticket, lie_row_completion *);
+#ifdef G01_DECODE_WAITS
+uint64_t g01_reader_begin(void);
+void g01_reader_end(uint64_t);
+void g01_decode_report(void);
+#endif
 lie_row_status __wrap_lie_row_reader_wait(lie_row_reader *r, lie_row_ticket t, lie_row_completion *c) {
+#ifdef G01_DECODE_WAITS
+    if (!active) {
+        uint64_t start = g01_reader_begin();
+        lie_row_status rc = __real_lie_row_reader_wait(r, t, c);
+        g01_reader_end(start);
+        return rc;
+    }
+#endif
     if (!active || !active->copy_begin || active->copy_end)
         return __real_lie_row_reader_wait(r, t, c);
     if (active->wait_begin) abort();
@@ -135,6 +148,9 @@ int __wrap_main(int argc, char **argv) {
             !bind_function(lib, "roctxRangePop", &pop_range, sizeof pop_range)) return 1;
     }
     int rc = __real_main(argc, argv);
+#ifdef G01_DECODE_WAITS
+    g01_decode_report();
+#endif
     for (unsigned i = 0; i < count; ++i) {
         const interval *s = &samples[i];
         fprintf(stderr, "G01_PLE [%u,%" PRIu64 ",%zu,%zu,%" PRIu64 ",%" PRIu64 ",%" PRIu64

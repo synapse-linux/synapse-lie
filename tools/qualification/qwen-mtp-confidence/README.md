@@ -485,3 +485,31 @@ control spread. A tie fails the strict PP test. These are screening
 criteria. Keep quality, continuation state and server tests separate.
 Use `--check-table <validation-report>` on either replay or `--io` to
 verify the corresponding table against the raw data.
+
+### Q4 C8 decode waits
+
+The private `seed_peers/relink-reads.py <empty-evidence-dir> --decode-waits`
+link uses the same automatic selector and device image. For this single
+synchronous owner only, bracket each of at most 128 inference calls.
+Time outer calls to row-reader wait, HIP stream, event and device
+synchronization, graph launch and asynchronous copy. Count a nested
+call in its parent only. Emit `G01_TG` after join. Thread CPU time
+overlaps the wall intervals. HIP synchronization includes pending GPU
+work. The remainder includes unwrapped operations. The probe cannot
+separate kernel time from idle time or observe other threads.
+
+Replay the original timing window alongside the diagnostic window.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence/decode_waits.py
+doc=docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+python3 -B "$tool" evidence/g01-unified-q4-c8-waits-20261212-r1 --check-table "$doc"
+```
+
+Match each session, position, usable budget and completion by dispatch.
+A DECODE_BEGIN token count is a credit reservation. In the fixed-depth
+two-row comparison only the first two slots can be used. Keep the range
+of differences in raw credit. Report intervals at least 10 ms longer
+than the median of the four original controls at the same ordinal. This
+diagnostic threshold never excludes observations or changes the earlier
+gate. Preserve nulls where no clock sample falls inside an interval.

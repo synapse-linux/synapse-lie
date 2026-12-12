@@ -24,9 +24,19 @@ bool __wrap_lie_qwen_batch_complete(lie_qwen_batch_kind kind,const lie_qwen_batc
     return ok;
 }
 lie_status __real_lie_inference_run(lie_inference_batch *,lie_error *);
+#ifdef G01_DECODE_WAITS
+void g01_decode_start(size_t);
+void g01_decode_end(void);
+#endif
 lie_status __wrap_lie_inference_run(lie_inference_batch *b,lie_error *e) {
     ready=initial=batched=batches=0;
+#ifdef G01_DECODE_WAITS
+    g01_decode_start(b->selected);
+#endif
     lie_status status=__real_lie_inference_run(b,e);
+#ifdef G01_DECODE_WAITS
+    g01_decode_end();
+#endif
     if(ready || initial)
         fprintf(stderr,"G01_SEED selected=%zu ready=%zu initial=%zu batches=%zu batched=%zu status=%d\n",
             b->selected,ready,initial,batches,batched,(int)status);

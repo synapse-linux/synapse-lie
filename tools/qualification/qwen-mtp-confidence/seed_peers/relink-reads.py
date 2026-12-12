@@ -19,11 +19,12 @@ OLD = TREE/"evidence/g01-unified-q4-prefill-forensics-20261212-r1"
 FRONT = TREE.parent/"q4-deepseek41-integration/evidence/qwen-cohort-depth256k-20261205-r1/core-bench.c"
 OUT = Path(sys.argv[1]).resolve()
 TIMING = sys.argv[2:] == ["--timing"]
-C8_F32 = sys.argv[2:] == ["--c8-f32"]
+DECODE = sys.argv[2:] == ["--decode-waits"]
+C8_F32 = DECODE or sys.argv[2:] == ["--c8-f32"]
 IO = C8_F32 or sys.argv[2:] == ["--ple-io"]
 PLE = IO or sys.argv[2:] == ["--ple"]
 if sys.argv[2:] and not (TIMING or PLE):
-    raise SystemExit("Expected evidence directory and optional --timing, --ple, --ple-io or --c8-f32")
+    raise SystemExit("Expected evidence directory and optional --timing, --ple, --ple-io, --c8-f32 or --decode-waits")
 PROGRAM = "synapse-lie-bench"
 ENV = dict(os.environ, HIP_VISIBLE_DEVICES="-1", ROCR_VISIBLE_DEVICES="-1", CUDA_VISIBLE_DEVICES="-1",
            LD_LIBRARY_PATH=os.pathsep.join(map(str, (
@@ -73,7 +74,14 @@ run("delta", "git", "-C", TREE, "diff", "--exit-code", FIX, "--", "src", "includ
 reads = Path(__file__).with_name("ple-intervals.c" if PLE else "owner-policy.c" if TIMING else "reads.c")
 shutil.copyfile(reads, OUT/reads.name)
 shutil.copyfile(__file__, OUT/"relink-reads.py")
-observer = compile_c(reads.stem, PROGRAM, OUT/reads.name, *(["-DG01_PLE_IO=1"] if IO else []))
+options = ["-DG01_PLE_IO=1"] if IO else []
+if DECODE:
+    options.append("-DG01_DECODE_WAITS=1")
+    for module in ("decode-waits.c", "observer.c"):
+        shutil.copyfile(reads.with_name(module), OUT/module)
+    waits = compile_c("decode-waits", PROGRAM, OUT/"decode-waits.c", *options)
+    counter = compile_c("observer", PROGRAM, OUT/"observer.c", *options)
+observer = compile_c(reads.stem, PROGRAM, OUT/reads.name, *options)
 objects = [compile_c(Path(f).name, "lie_core", TREE/f) for f in files[:2]]
 candidate_core = OUT/"liblie_core.a"
 shutil.copyfile(APP/"liblie_core.a", candidate_core)
@@ -99,6 +107,11 @@ for arm, rev in (("control", CONTROL), ("candidate", FIX)):
         wrappers = ["main", "lie_sequence_prefill", "lie_row_stage_copy_finish", "lie_row_reader_wait"]
         if IO:
             wrappers.append("lie_qwen_preparation_submit")
+        if DECODE:
+            args[args.index(str(OLD/"observer.o"))] = str(counter)
+            args.insert(1, str(waits))
+            wrappers.extend(["hipStreamSynchronize", "hipEventSynchronize", "hipGraphLaunch",
+                             "hipMemcpyAsync", "hipDeviceSynchronize"])
     elif TIMING:
         # Remove every observation wrapper from the retained link line.
         omit = {str(OLD/"intervals.o"), str(OLD/"observer.o")}

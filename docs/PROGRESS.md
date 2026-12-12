@@ -1,3 +1,13 @@
+## December 12 — Q4 C8 generation after prompt processing
+
+The [owner probe](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-decode-waits)
+matched all 97 dispatches and all 664 row outcomes across twelve runs.
+Credit varied above the two-token limit. The earlier unprofiled late
+losses concentrate at different ordinals. None of the four instrumented
+runs reproduced a delay of 10 ms over the same-call control median.
+Stream synchronization spans include GPU work. The original timing
+decision stands. No production dispatch or scheduling change.
+
 ## December 12 — Q4 C8 attention screen
 
 A [private host selector](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-dense-attention)

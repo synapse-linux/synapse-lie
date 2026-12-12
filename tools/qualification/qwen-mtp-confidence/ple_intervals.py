@@ -27,6 +27,9 @@ F32_PREVIOUS = dict(release_sha256="3cf1a276efb96c67918997396c3fac21d81038128de2
 TIMING_PLAN = "459d1206ab4cef85dda1d566732810565972a499708cd4e1263bccf467c4511a"
 TIMING_PREVIOUS = dict(release_sha256="cb7ded53819e0a55a19fc7e6b4eacb44b6f34310ff0703150f37a5cad41027eb",
                        strong_sha256="6f079097bb24569bc10df9dcea8554ce64f67591b07ab5bfae9e1f5e2060c883")
+WAITS_PLAN = "f1f4c8340cb4ad50b59e92d7d5c3537f5beb96a08c82ea14276ea2f54e23ca03"
+WAITS_PREVIOUS = dict(release_sha256="413a4fee2c902f0b91cc68800cecb0b5087255d638ab641972ba7f9ac8b24502",
+                      strong_sha256="83df82efe682e894a3af7c6a7446d0221348dc4059a77a43cc5717c24c8c85ef")
 
 
 def attention_signature(signature, enabled):
@@ -199,10 +202,14 @@ def comparison(trials):
     return dict(orders=results, follow_up=all(m["passed"] for g in results.values() for m in g.values()))
 
 
-def report(scope, *, full=False, f32=False, unprofiled=False):
+def report(scope, *, full=False, f32=False, unprofiled=False, owner_waits=False):
+    unprofiled = unprofiled or owner_waits
     f32 = f32 or unprofiled
     full = full or f32
-    if unprofiled:
+    if owner_waits:
+        digest, prior = WAITS_PLAN, WAITS_PREVIOUS
+        predecessor, source = "c8-f32-timing", "c8-waits-build-20261212-r1"
+    elif unprofiled:
         digest, prior = TIMING_PLAN, TIMING_PREVIOUS
         predecessor, source = "c8-f32", "c8-f32-build-20261212-r2"
     elif f32:
@@ -238,7 +245,7 @@ def report(scope, *, full=False, f32=False, unprofiled=False):
           "build drift")
     ref = oracle(base/"remote/q4-short-ar.jsonl")
     order = "abcd" if full else "abcdpq"
-    if unprofiled:
+    if unprofiled and not owner_waits:
         order = "abcdefgh"
     check([w["name"] for w in plan["work"]] ==
           ["preflight-candidate"]+["q4-short-"+k for k in order], "order")
@@ -308,7 +315,7 @@ def report(scope, *, full=False, f32=False, unprofiled=False):
             check(len({c["profile"]["other_dispatch_sha256"] for c in position}) == 1,
                   "other dispatches changed")
     result = dict(**receipt, source=FIX, diagnostic=True, promoted=False, trials=trials)
-    if unprofiled:
+    if unprofiled and not owner_waits:
         result.update(comparison(trials))
     return result
 
