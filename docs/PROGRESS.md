@@ -1,3 +1,20 @@
+## December 12 — Restore one checkpoint for the Halo Q4 24K comparison
+
+Each process retains one 22K checkpoint and restores that same handle
+before every 2K continuation. Across two opposing four-arm orders, the
+private plain backing gains 35.74–53.85% PP on that suffix. Each arm
+starts with all 33,947 selected pages absent and executes 34,206 PLE row
+reads including TG128. All 1,280 output IDs match the archive.
+
+The frozen reviewer exits one because it compares different decode
+timers. The corrected offline replay uses both matching raw fields.
+All 35 sealed hashes and independent retirement pass. Both model copies
+are absent and original metadata is unchanged. The earlier complete
+walk still loses time with the plain backing, so the existing serving
+policy remains selected. Replay `review-offline.py` in
+`evidence/g01-halo-q4-ple-shared-checkpoint-model24k-20261212-r1/`.
+Release `e025cc9e6693aff846228b17b2c5591897d67b5f44359c4a5df6014f0a07efff`.
+
 ## December 12 — Qualify the Halo Q4 private extent comparison at 24K
 
 The original Q4 C1 AR client runs the same physical 2K–24K snapshot
