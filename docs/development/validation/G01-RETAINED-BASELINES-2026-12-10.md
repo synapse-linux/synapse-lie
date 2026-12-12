@@ -11234,6 +11234,70 @@ for flavor in normal sanitizer; do
 done
 ```
 
+#### Halo Q4 C8 cold owner read promotion
+
+The [eight-user AR experiment](g01-halo-q4-owner-reads-2026-12-12.json)
+compares the old owner at `3d80e7482` and the corrected rule at
+`a2c114c58`. The two masked builds share the historical C8 frontend,
+HIP image, Q4 backing and original weights. Each run uses the eight
+8K prompts from the preceding exclusive control, physical PP2048 chunks,
+TG128, native RoPE, capacity 16K, greedy AR and cache off. A first
+chunk needs its own read. The other three per prompt can use hints.
+We observed actual demand submission against a detached hint for the
+same sequence and physical frontier. See the [relink and replay
+protocol](../../../tools/qualification/qwen-mtp-confidence/README.md#exclusive-owner-and-next-chunk-reads)
+at `a966b97b8`.
+
+| C8 AR | Hints | Promoted | Refused | PP | TG | Wall s | Reader active ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| a control | 3 | 3 | 0 | 1,212.37 | 72.965 | 68.458 | 876.6 |
+| b candidate | 24 | 24 | 0 | 1,218.55 | 72.715 | 68.208 | 602.7 |
+| c candidate | 24 | 24 | 0 | 1,203.74 | 72.434 | 68.929 | 2,222.2 |
+| d control | 3 | 3 | 0 | 1,205.14 | 73.134 | 68.749 | 892.1 |
+
+Both controls reused the three hints of the last prompt only. The other
+seven each had a queued peer. Both corrected runs consumed three hints
+per prompt, all 24 available. The peak staging allocation stayed at
+42,205,928 bytes. Each run prepared and consumed 671,088,640 bytes with
+zero discarded data, outstanding reads, tickets or I/O errors. This
+fixes the eligibility mismatch. A promotion does not guarantee that the
+reader finished ahead of demand.
+
+Across all 4,096 generated tokens, the four runs preserved the per-user
+AR IDs. Every run retired eight FIFO owners, each after four chunks
+with no intervening decode. Batches grew from one through seven between
+prompts. All reached eight and used 135 total dispatches. This preserves
+the repetitive behavior of the original inputs, including two short
+periods. It gives no independent task-quality score.
+
+PP and TG are aggregate executor tok/s. The two PP changes were +0.509%
+and −0.117% against a 0.600% control spread. Pooled PP rose 1,208.75 →
+1,211.10 (+0.194%). Pooled wall rate changed +0.051% within 0.425%
+spread. TG fell 73.049 → 72.574 (−0.650%). Both pairs lost more than
+the 0.232% TG spread (−0.343%, −0.957%). Keep the performance gate open.
+The 2,222 ms reader interval in c overlaps the forward. A separate
+reverse-order measurement removes the read and schedule observers.
+
+The keeper released at 20:08:36 UTC. CPU reached 93.875 °C, below the
+100 °C limit. Review, external retirement with two empty KFD and owned
+process scans, 44 hashes and local replay passed. Evidence resides in
+`evidence/g01-unified-q4-owner-lookahead-20261212-r1/`. The matching
+`g01-unified-q4-owner-lookahead-build-20261212-r1/` retains masked build
+commands, the first failed source guard (Git paths relative to the build
+directory), and the corrected root-relative check. The CPU rehearsal
+rejected a missing hint consumption. All 39 Python tests and five CTests
+passed, with three repetitions of the latter in both normal and sanitized
+builds. To reproduce the CPU checks described above, include the targets
+`test-row-reader`, `test-core-preparation` and `test-scheduler`, and extend
+the filter to include `core-row-reader-reactive` and
+`core-preparation-reactive`.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/reads.py \
+  evidence/g01-unified-q4-owner-lookahead-20261212-r1 \
+  --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
