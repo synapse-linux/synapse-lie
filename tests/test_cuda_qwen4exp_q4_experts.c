@@ -12,6 +12,7 @@
 static int queue;
 static lie_cuda_qwen4exp_q4_experts_args args;
 static unsigned calls, fail_at, pending;
+static bool expected_direct_words;
 static lie_cuda_q4_gate_up_variant expected_gate_up = LIE_CUDA_Q4_GATE_UP_SINGLE;
 static lie_cuda_q4_down_variant expected_down = LIE_CUDA_Q4_DOWN_SINGLE;
 static struct { unsigned kind; lie_cuda_qwen4exp_q4_experts_args args; void *flag; } events[3];
@@ -35,8 +36,10 @@ cudaError_t cudaMemsetAsync(void *p,int value,size_t n,cudaStream_t q) {
     assert(q==&queue&&!value&&n==4);return submit(1,NULL,p)==LIE_OK?cudaSuccess:7;
 }
 const char *cudaGetErrorString(cudaError_t c) {assert(c==7);return "injected HOST queue error";}
-lie_status lie_cuda_qwen4exp_q4_gate_up_kernel(const lie_cuda_qwen4exp_q4_experts_args *a,lie_error *e) {
+lie_status lie_cuda_qwen4exp_q4_gate_up_kernel(
+    const lie_cuda_qwen4exp_q4_experts_args *a, bool words, lie_error *e) {
     lie_cuda_qwen4exp_q4_experts_sizes z;assert(lie_cuda_qwen4exp_q4_experts_validate(a,&z,e)==LIE_OK);
+    assert(words == expected_direct_words);
     assert(z.gate_blocks==160&&z.down_blocks==640&&z.slots==11);return submit(2,a,NULL);
 }
 lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q4_experts_args *a,lie_error *e) {
@@ -46,14 +49,14 @@ lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q4_experts_a
 lie_status lie_cuda_qwen4exp_q4_decode_c1_kernels(
     const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
     assert(a->rows == 1 && a->output_f32 == 1);
-    lie_status s = lie_cuda_qwen4exp_q4_gate_up_kernel(a, e);
+    lie_status s = lie_cuda_qwen4exp_q4_gate_up_kernel(a, false, e);
     return s == LIE_OK ? lie_cuda_qwen4exp_q4_down_kernel(a, e) : s;
 }
 lie_status lie_cuda_qwen4exp_q4_gate_up_grouped_kernel(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *p,
     uint32_t max_items, lie_cuda_q4_gate_up_variant variant, lie_error *e) {
     assert(p->route_tile == 16u && max_items == 35u && variant == expected_gate_up);
-    return lie_cuda_qwen4exp_q4_gate_up_kernel(a, e);
+    return lie_cuda_qwen4exp_q4_gate_up_kernel(a, false, e);
 }
 lie_status lie_cuda_qwen4exp_q4_down_grouped_kernel(
     const lie_cuda_qwen4exp_q4_experts_args *a, const lie_cuda_expert_plan *p,
@@ -92,6 +95,35 @@ static void refused(const lie_cuda_qwen4exp_q4_experts_args *a) {
     lie_cuda_qwen4exp_q4_experts_sizes z,before;memset(&z,0xa5,sizeof(z));memcpy(&before,&z,sizeof(z));
     assert(lie_cuda_qwen4exp_q4_experts_validate(a,&z,NULL)==LIE_INVALID&&!memcmp(&z,&before,sizeof(z)));
     assert(lie_cuda_qwen4exp_q4_experts_enqueue(a,NULL)==LIE_INVALID&&!calls&&!pending);
+}
+static void check_direct_words_route(void) {
+    const struct { unsigned rows, output_f32, gate_offset, up_offset; bool disable, expected; } cases[] = {
+        {1, 1, 0, 0, false, false}, {2, 1, 0, 0, false, true},
+        {8, 1, 0, 0, false, true}, {9, 1, 0, 0, false, false},
+        {8, 0, 0, 0, false, false}, {8, 1, 2, 0, false, false},
+        {8, 1, 0, 2, false, false}, {8, 1, 0, 0, true, false},
+    };
+    for (size_t i = 0; i < sizeof(cases) / sizeof(*cases); ++i) {
+        lie_cuda_qwen4exp_q4_experts_args direct = args;
+        direct.rows = cases[i].rows;
+        direct.output_f32 = cases[i].output_f32;
+        direct.gate.encoded.data = (char *)direct.gate.encoded.data + cases[i].gate_offset;
+        direct.up.encoded.data = (char *)direct.up.encoded.data + cases[i].up_offset;
+        lie_cuda_qwen4exp_q4_experts_sizes sizes;
+        assert(lie_cuda_qwen4exp_q4_experts_plan(&direct, &sizes, NULL) == LIE_OK);
+        /* These ranges are loans for submission inspection only. */
+        direct.x = (lie_cuda_span){(void *)UINT64_C(0x20000000000), sizes.input_bytes};
+        direct.expert_ids = (lie_cuda_span){(void *)UINT64_C(0x21000000000), sizes.id_bytes};
+        direct.activations = (lie_cuda_span){(void *)UINT64_C(0x22000000000), sizes.activation_bytes};
+        direct.output = (lie_cuda_span){(void *)UINT64_C(0x23000000000), sizes.output_bytes};
+        assert((cases[i].disable ? setenv("LIE_DIAG_SPARK_Q4_COHORT_GATE_WORDS", "0", 1) :
+                unsetenv("LIE_DIAG_SPARK_Q4_COHORT_GATE_WORDS")) == 0);
+        expected_direct_words = cases[i].expected;
+        reset();
+        assert(lie_cuda_qwen4exp_q4_experts_enqueue(&direct, NULL) == LIE_OK && calls == 3 && pending == 3);
+        pending = 0;
+    }
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_COHORT_GATE_WORDS") == 0);
 }
 static void check_paired_word_route(void) {
     lie_cuda_qwen4exp_q4_experts_args full = args;
@@ -146,7 +178,9 @@ int main(void) {
     args.x=loan(z.input_bytes);args.expert_ids=loan(z.id_bytes);args.activations=loan(z.activation_bytes);
     args.output=loan(z.output_bytes);args.status=loan(4);args.upstream_status=loan(4);
     int32_t *ids=args.expert_ids.data;for(unsigned r=0;r<33;++r)ids[r]=(int32_t)(r*17%512);ids[10]=ids[21]=ids[32]=512;
+    check_direct_words_route();
     for(unsigned f32=0;f32<2;++f32) {
+        expected_direct_words = f32 != 0;
         args.output_f32=f32;reset();assert(lie_cuda_qwen4exp_q4_experts_enqueue(&args,NULL)==LIE_OK&&calls==3&&pending==3);
         assert(((unsigned char *)args.output.data)[0]==0x6d);drain();assert(!*(unsigned *)args.status.data);
         for(unsigned r=0;r<33;++r)for(unsigned n=0;n<2560;++n) {
@@ -163,6 +197,7 @@ int main(void) {
         }
     }
     for(unsigned f=1;f<=3;++f){reset();fail_at=f;assert(lie_cuda_qwen4exp_q4_experts_enqueue(&args,NULL)==LIE_BACKEND_FAILED&&calls==f);drain();}
+    expected_direct_words = false;
     lie_cuda_qwen4exp_q4_experts_args c1 = args;
     reset();
     assert(lie_cuda_qwen4exp_q4_experts_enqueue_decode_c1(&c1, NULL) == LIE_INVALID && !calls);
