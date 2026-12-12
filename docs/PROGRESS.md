@@ -1,3 +1,30 @@
+## December 12 — Attribute Spark C8 decode on the original quantizations
+
+The normal `ca0b4c1a1` binary profiles original Q2 and Q4 at physical
+PP2048, chunk2048, TG32 and native AR. All 576 output IDs match the
+unprofiled samples. There are 24 full-width forwards in each C8 trace.
+The median CUDA span grows from 39.57 to 108.96 ms for Q2 and from
+43.02 to 120.92 ms for Q4. MoE gate/up and down explain about 54% and
+59% of additional mean span respectively. Q2 includes the fused shared
+Q8 slot in its MoE time. The observed Q2 narrow CUDA kernels take
+route-plan status, read experts per token and slot, and bypass the
+grouped weight decode. Q4 uses direct multirow Q4_K/MXFP4 kernels.
+The next operator comparison is existing Q2 grouped versus per-token
+CUDA at fixed widths 2/4/8, including shared Q8 and varied route overlap.
+Scope `evidence/g01-spark-decode-cohort-trace2k-20261212-r1/`. All 28
+sealed files and all eight local binary traces verify. The release
+checker reports two empty CUDA/owned-process scans.
+
+## December 12 — Qualify continuous original Spark Q4 C1 at 256K
+
+On `c469cfd5f` the cold single request processes all 262,015 physical
+IDs, chunk2048, TG128, native RoPE and cache off. PP/TG are
+440.57/23.51 tok/s and TTFT is 594.74 s. All 128 IDs match the
+same-build paced C1. The local replay, ten sealed hashes, fifteen
+retrieved files and independent release pass. The 100 °C ACPI profile
+records a platform peak of 83.9 °C with at least 12.0 °C firmware GPU
+headroom. Scope `evidence/g01-spark-sp18-q4-256k-c1-20261212-r1/`.
+
 ## December 12 — Qualify Spark original Q4 C4 at 128K
 
 The repeat under the 100 °C ACPI profile completes the original Q4 AR
