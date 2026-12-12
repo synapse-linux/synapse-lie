@@ -163,6 +163,17 @@ add_subdirectory("${GUFO_SOURCE}/src/models/qwen38_flash_next" src/models/qwen38
 target_include_directories(gufo_qwen38_flash_next_mmq PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/kernels/hip")
 target_include_directories(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/adapters")
 target_include_directories(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/kernels/hip")
+file(STRINGS "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.hpp"
+  vector_filter_binding REGEX "^#define LIE_GUFO_VECTOR_FILTER 1$")
+if(vector_filter_binding)
+  if(NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+    message(FATAL_ERROR "Vector draft confidence needs the guarded wave32 Halo provider")
+  endif()
+  set(score_kernel "${LIE_ROOT}/kernels/hip/qwen_flash/mtp_confidence/confidence.hip")
+  target_sources(gufo_qwen38_flash_next PRIVATE "${score_kernel}")
+  set_source_files_properties("${score_kernel}" TARGET_DIRECTORY gufo_qwen38_flash_next
+    PROPERTIES LANGUAGE HIP COMPILE_OPTIONS "-fno-finite-math-only")
+endif()
 # Host table I/O is selected by the shared C17 policy for this verified target.
 # Keep this definition on the owning TU, rather than an unused adapter target.
 set_source_files_properties("${GUFO_SOURCE}/src/models/qwen38_flash_next/ngram.cpp"

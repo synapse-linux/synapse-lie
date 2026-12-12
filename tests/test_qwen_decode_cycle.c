@@ -474,6 +474,91 @@ static lie_status finish_leaf(void *context,
     if (action == LIE_QWEN_FINISH_SET_STOP) f->stop = state->stop;
     return action == f->fail_at ? LIE_BACKEND_FAILED : LIE_OK;
 }
+static void greedy_filter_cases(void) {
+    const uint32_t cut = UINT32_C(0x3f19999a);
+    lie_qwen_pending_decode_state original = {0};
+    lie_qwen_pending_begin_speculative(&original, 1, 2, 20, false, false);
+    const uint32_t invalid[] = {0, 0x3f800001, 0x7f800000, 0x7fc00000, 0xffffffff};
+    for (size_t i = 0; i < sizeof(invalid)/sizeof(*invalid); ++i) {
+        lie_qwen_pending_decode_state p = original;
+        assert(!lie_qwen_pending_filter_greedy(&p, 1, invalid[i]));
+        assert(p.speculative && p.width == 2 && p.draft == 20);
+    }
+    assert(!lie_qwen_pending_filter_greedy(NULL, 1, cut));
+    assert(!lie_qwen_pending_filter_greedy(&original, 2, cut));
+    for (int i = 0; i < 6; ++i) {
+        lie_qwen_pending_decode_state p = original;
+        if (i == 0) p.sampled = true;
+        if (i == 1) p.gpu_greedy = true;
+        if (i == 2) p.gpu_verification = true;
+        if (i == 3) p.width = 3;
+        if (i == 4) p.speculative = false;
+        if (i == 5) p.draft = -1;
+        assert(!lie_qwen_pending_filter_greedy(&p, 1, cut - 1));
+    }
+    /* Every one/two-position layout, including cancellation in the middle. */
+    for (unsigned mask = 0; mask < 256; ++mask) {
+        lie_qwen_batch_forward_row rows[8];
+        lie_qwen_batch_forward_position offsets[8];
+        for (size_t i = 0; i < 8; ++i) {
+            lie_qwen_pending_decode_state p = original;
+            bool keep = (mask & (1u << i)) != 0;
+            assert(lie_qwen_pending_filter_greedy(&p, 1, keep ? cut : cut - 1));
+            assert(lie_qwen_pending_more(&p, 1) == keep && p.base == 1);
+            assert(p.width == 1u + keep && p.speculative == keep);
+            assert(!lie_qwen_pending_more(&p, p.width));
+            rows[i] = (lie_qwen_batch_forward_row){true, p.width};
+        }
+        for (unsigned cancelled = 0; cancelled < 2; ++cancelled) {
+            rows[3].ready = !cancelled;
+            uint32_t total = 0, expected = 0;
+            size_t included = 0;
+            assert(lie_qwen_batch_forward_plan(rows, 8, offsets, &total, &included));
+            for (size_t i = 0; i < 8; ++i) {
+                assert(offsets[i].offset == expected && offsets[i].included == rows[i].ready);
+                if (rows[i].ready) expected += (uint32_t)rows[i].tokens;
+            }
+            assert(included == 8u-cancelled && total == expected);
+        }
+    }
+    /* Keep, drop, reject, drop, keep on a single continuing history. */
+    lie_qwen_session_host host;
+    lie_qwen_session_host_init(&host);
+    lie_qwen_mtp_length length;
+    lie_qwen_mtp_length_init(&length, 7, 1);
+    const int32_t prompt = 5;
+    assert(lie_session_buffer_append(&host.tokens, &prompt, 1) == LIE_OK);
+    lie_session_buffer scratch = {.type = LIE_SESSION_STORAGE_I32};
+    for (int i = 0; i < 5; ++i) {
+        const uint32_t base = (uint32_t)host.tokens.count;
+        lie_qwen_pending_decode_state p = original;
+        p.base = base;
+        bool drop = i % 2 != 0;
+        assert(lie_qwen_pending_filter_greedy(&p, 1, drop ? cut-1 : cut+1));
+        const int32_t chain[] = {10+i, 20};
+        lie_qwen_decode_finish_state state = {
+            .chain=chain, .chain_count=p.width, .base=p.base, .speculative=p.speculative};
+        verify_fixture v = {.decision=i == 2 ? LIE_QWEN_VERIFY_REJECT : LIE_QWEN_VERIFY_ACCEPT};
+        finish_fixture f = {0};
+        commit_fixture c = {.host=&host};
+        assert(lie_qwen_decode_finish(&host, &length, &state, verify_leaf, &v,
+            finish_leaf, &f, commit_leaf, &c, NULL) == LIE_OK);
+        const size_t kept = drop || i == 2 ? 1 : 2;
+        assert(state.keep == kept && !state.correction_replayed && c.result_count == kept);
+        assert(f.count == (drop ? 0u : 3u));
+        if (drop) assert(v.count == 0);
+        else assert(f.events[1] == LIE_QWEN_FINISH_ROLLBACK);
+        assert(host.tokens.count == base + kept && host.hidden_base == base);
+        assert(!memcmp((int32_t *)host.tokens.data + base, chain, kept*sizeof(*chain)));
+        int32_t row = -1;
+        assert(lie_qwen_draft_replay(&host, base, 11+i, &scratch, &row, NULL) == LIE_OK);
+        assert(row == 0 && scratch.count == kept);
+        if (kept == 2) assert(((int32_t *)scratch.data)[0] == 20);
+        assert(((int32_t *)scratch.data)[kept-1] == 11+i);
+    }
+    lie_session_buffer_release(&scratch);
+    lie_qwen_session_host_release(&host);
+}
 static void finish_cases(void) {
     lie_qwen_session_host host;
     lie_qwen_session_host_init(&host);
@@ -590,5 +675,6 @@ int main(void) {
     prepare_cases();
     verify_cases();
     finish_cases();
+    greedy_filter_cases();
     return 0;
 }

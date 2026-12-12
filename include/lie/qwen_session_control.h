@@ -242,6 +242,11 @@ void lie_qwen_pending_begin_speculative(lie_qwen_pending_decode_state *,
     uint32_t base, size_t width, int32_t draft, bool sampled,
     bool gpu_greedy);
 void lie_qwen_pending_set_draft(lie_qwen_pending_decode_state *, int32_t);
+/* Before appending the sole greedy draft to an anchor. Score is the positive
+ * binary32 probability encoded by the head. Below 0.60F the pending row
+ * becomes a plain anchor. Failure leaves the row unchanged. */
+bool lie_qwen_pending_filter_greedy(lie_qwen_pending_decode_state *,
+    size_t chain_count, uint32_t score_bits);
 bool lie_qwen_pending_more(const lie_qwen_pending_decode_state *,
     size_t chain_count);
 /* Publish one selected batch-Evaluate token after its forward/logit selection.

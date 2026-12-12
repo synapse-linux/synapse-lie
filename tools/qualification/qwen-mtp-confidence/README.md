@@ -27,9 +27,10 @@ separately. Follow [coordination](../../../docs/COORDINATION.md) before
 any GPU operation. This example only builds the fixture.
 
 ```sh
+kernel=kernels/hip/qwen_flash/mtp_confidence
 hipcc -std=c++20 --offload-arch=gfx1151 -Iinclude -O2 -ffast-math -fno-finite-math-only \
-  -c "$tool/confidence.hip" -o "$scratch/confidence.o"
-hipcc -std=c++20 --offload-arch=gfx1151 -Iinclude -O2 "$tool/fixture.cpp" \
+  -c "$kernel/confidence.hip" -o "$scratch/confidence.o"
+hipcc -std=c++20 --offload-arch=gfx1151 -Iinclude -I"$kernel" -O2 "$tool/fixture.cpp" \
   "$scratch/confidence.o" -o "$scratch/fixture"
 ```
 
@@ -42,7 +43,7 @@ Use `python3 -B "$tool/instrument.py" "$batch" "$scratch/batch.cpp"`
 on a private copy of the composed ROCm translation unit at LIE
 `25eb42d45` (embedded Gufo `f783fedb`). The SHA check prevents applying
 the edit to a different source. Recompile that object with the original
-provider flags and `-I"$tool"`, replace it in a private provider archive
+provider flags and `-I"$kernel"`, replace it in a private provider archive
 and link the extra HIP object into the target-commit trace harness.
 Retain input and output hashes and the exact build commands.
 

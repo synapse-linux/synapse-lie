@@ -1,3 +1,14 @@
+## December 12 — Halo C8 single-draft filter
+
+The [greedy vector filter](reference/STATE.md) is experimental and off by
+default. It can remove one low-confidence proposal before verification
+while retaining the anchor and predictor history. Eight focused CPU tests
+passed three times each in ordinary and ASan/UBSan builds, including all
+256 eight-user width masks, cancellation and rollback. The guarded source
+recipe and replay of the preceding confidence and timing reports passed.
+See `evidence/g01-unified-vector-filter-20261212-r1/`. The CPU checks
+leave GPU selection, output identity and speed open.
+
 ## December 12 — Halo C8 vector confidence diagnostic
 
 The [score trace](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-draft-confidence)

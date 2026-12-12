@@ -530,6 +530,20 @@ The next proposing round rebuilds it from known rows. The trace marker
 Check both width transitions, emitted IDs and acceptance before comparing
 timings with witnesses disabled. This switch defaults off.
 
+The guarded gfx1151 vector provider can opt into per-user greedy filtering
+with `LIE_DIAG_QWEN_BATCH_FILTER=1` (default off). It requires automatic
+single-draft selection, at least two active heads, greedy requests, and
+neither cost pricing nor adaptive second drafts. After predictor catch-up
+the HIP head returns its top probability on the actual candidate set and
+checks the selected token against the remapped ID. C17 discards a proposal
+below 0.60F before appending it. The target still consumes the original
+anchor at the same position. Other users retain their own widths. The
+round driver rechecks readiness before append. Invalid scores or inconsistent
+IDs fail the operation. With batch witnesses enabled, `LIE_QWEN_MTP_FILTER`
+records head count, head index, request slot, base, proposed ID, probability
+bits and whether the target should verify the proposal. A retained proposal
+still needs a target decision before it can count as an accepted token.
+
 The gfx1151 original Q2 verifier can opt into a single Q8 output tile with
 `LIE_DIAG_QWEN_BATCH_Q8_OUTPUT=1` (default off). Only target batches with
 9–16 positions and Q8_0 SSM or attention output weights (K6144, M2560)

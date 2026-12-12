@@ -105,7 +105,18 @@ foreach(fragment IN ITEMS "LIE_DIAG_QWEN_BATCH_COST_AWARE"
     message(FATAL_ERROR "Vector width pricing lost its qualification guard: ${fragment}")
   endif()
 endforeach()
-foreach(fragment IN ITEMS "lie_qwen_mtp_batch_kv_view(" "if (kv_only) return true;"
+foreach(fragment IN ITEMS "LIE_DIAG_QWEN_BATCH_FILTER" "filter_enabled && vector_mtp && auto_target"
+    "!cost_aware && !adaptive_second_draft" "c.filter_vector && count > 1"
+    "lie_qwen_pending_filter_greedy(&p.state, p.chain.size(), scores[j])")
+  string(FIND "${guarded_engine}" "${fragment}" present)
+  string(FIND "${unguarded_engine}" "${fragment}" unexpected)
+  if(present LESS 0 OR NOT unexpected LESS 0)
+    message(FATAL_ERROR "Vector draft confidence guard mismatch: ${fragment}")
+  endif()
+endforeach()
+foreach(fragment IN ITEMS "lie_g01_draft_confidence(logits_of(i)" "if (items[i].confidence)"
+    "ids[0] != ids[3]" "result, words * sizeof(std::int32_t)"
+    "lie_qwen_mtp_batch_kv_view(" "if (kv_only) return true;"
     "plan.next_position != session.position_" "item.session->mtp_.lie_residual_absent ||"
     "LIE_DIAG_QWEN_BATCH_KV_ONLY")
   string(FIND "${guarded_batch_tail}" "${fragment}" present)

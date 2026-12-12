@@ -1,0 +1,58 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Opt-in greedy vector score filter. Gufo 4e65a596212dcc9e19c7918fc7c02923432e6202 src/families/qwen/qwen4exp_engine/mtp_policy.hpp kMtpBatchDropProbability and engine.cpp DecodeBatchImpl. Apply to one-draft vector heads on the guarded gfx1151 provider with private per-call scores and C17-owned pending state. No new sampling, lookup, width pricing or scalar policy. See third_party/gufo/LICENSE.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#define LIE_GUFO_VECTOR_KV 1",
+      "new": "#define LIE_GUFO_VECTOR_KV 1\n#define LIE_GUFO_VECTOR_FILTER 1"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  struct MtpHeadItem {\n    Session* session;\n    MtpOutput output;\n  };",
+      "new": "  struct MtpHeadItem {\n    Session* session;\n    MtpOutput output;\n    std::uint32_t* confidence{nullptr};  // Borrowed through MtpHeads only.\n  };"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "#include \"lie/qwen_mtp_vocab.h\"",
+      "new": "#include \"lie/qwen_mtp_vocab.h\"\n#include \"qwen_flash/mtp_confidence/confidence.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "        item.session->mtp_.lie_residual_absent ||",
+      "new": "        item.session->mtp_.lie_residual_absent ||\n        (item.confidence && (items.size() < 2 || !item.output.token ||\n                             item.output.candidates != nullptr)) ||"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "        if (table != nullptr)\n          RemapDraftIds(reinterpret_cast<std::uint32_t*>(s_.mtp_token), 1,\n                        static_cast<std::uint32_t>(prefix), table, stream_);\n        if (!Check(hipMemcpyAsync(batch_candidates_host_[i].ids.data(),\n                                  s_.mtp_token, sizeof(std::int32_t),",
+      "new": "        static_assert(kMtpCandidates >= 4);\n        auto* result = reinterpret_cast<std::uint32_t*>(s_.mtp_token);\n        std::size_t words = 1;\n        if (items[i].confidence) {\n          // The top-k workspace is idle on a greedy head. Keep the four\n          // words together until the ordered copy on this same stream.\n          result = s_.mtp_ids;\n          words = 4;\n          if (!lie_g01_draft_confidence(logits_of(i), s_.mtp_token, rows,\n                                        table, result, stream_))\n            return Fail(error, \"invalid draft confidence operands\");\n        }\n        if (table != nullptr)\n          RemapDraftIds(result, 1, static_cast<std::uint32_t>(prefix), table, stream_);\n        if (!Check(hipMemcpyAsync(batch_candidates_host_[i].ids.data(),\n                                  result, words * sizeof(std::int32_t),"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "    if (items[i].output.token != nullptr)\n      *items[i].output.token = batch_candidates_host_[i].ids[0];",
+      "new": "    if (items[i].confidence) {\n      const auto& ids = batch_candidates_host_[i].ids;\n      if (ids[2] < 0 || static_cast<std::uint32_t>(ids[2]) >= rows_of(i) ||\n          ids[0] != ids[3] || ids[0] < 0 || static_cast<std::size_t>(ids[0]) >= vocab)\n        return Fail(error, \"invalid confidence vocabulary mapping\");\n      *items[i].confidence = static_cast<std::uint32_t>(ids[1]);\n    }\n    if (items[i].output.token != nullptr)\n      *items[i].output.token = batch_candidates_host_[i].ids[0];"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  // C17 owns the round order and rechecks cancellation after each head pass.",
+      "new": "  // Keep the experiment independent of width pricing. A filtered group\n  // has a different verification cost from a uniform one-draft group.\n  static const bool filter_enabled = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_BATCH_FILTER\"));\n  const bool filter_vector = filter_enabled && vector_mtp && auto_target &&\n      !cost_aware && !adaptive_second_draft && exec.max_speculative() >= 2 &&\n      std::ranges::all_of(requests, [](const auto& r) {\n        return !r.sampler->config().uses_random_sampling();\n      });\n  // C17 owns the round order and rechecks cancellation after each head pass."
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    bool trace_predictor_batch;\n    std::exception_ptr exception;\n  } round{requests, pending, exec, error_msg, trace_batch && vector_mtp, {}};",
+      "new": "    bool trace_predictor_batch, filter_vector;\n    std::exception_ptr exception;\n  } round{requests, pending, exec, error_msg, trace_batch && vector_mtp, filter_vector, {}};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "          std::vector<rocm::Executor::MtpHeadItem> heads;\n          heads.reserve(count);",
+      "new": "          std::vector<rocm::Executor::MtpHeadItem> heads;\n          heads.reserve(count);\n          const bool score = c.filter_vector && count > 1;\n          std::array<std::uint32_t, 8> scores{};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "                              .candidates = p.state.sampled ? &p.candidates : nullptr}});\n          }\n          if (!c.exec.MtpHeads(heads, c.error_msg)) return false;",
+      "new": "                              .candidates = p.state.sampled ? &p.candidates : nullptr},\n                             score ? &scores[j] : nullptr});\n          }\n          if (!c.exec.MtpHeads(heads, c.error_msg)) return false;\n          if (score) {\n            for (std::size_t j = 0; j < count; ++j) {\n              const auto i = rows[j];\n              if (c.requests[i].session->session_->Cancelled()) continue;\n              auto& p = c.pending[i];\n              const auto draft = p.state.draft;\n              if (!lie_qwen_pending_filter_greedy(&p.state, p.chain.size(), scores[j])) {\n                AssignError(c.error_msg, \"invalid greedy filter state\");\n                return false;\n              }\n              if (c.trace_predictor_batch)\n                std::fprintf(stderr,\n                    \"LIE_QWEN_MTP_FILTER %zu %zu %zu %u %d %u %d\\n\",\n                    count, j, i, p.state.base, draft, scores[j], int(p.state.speculative));\n            }\n          }"
+    }
+  ]
+}

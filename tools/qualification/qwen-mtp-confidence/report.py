@@ -12,6 +12,7 @@ from analyze import CUTOFF, analyze, check
 
 
 HERE = Path(__file__).resolve().parent
+KERNEL = HERE.parents[2] / "kernels/hip/qwen_flash/mtp_confidence"
 verification = runpy.run_path(str(HERE.parent / "report-g01-c8-inputs.py"))
 read, sha = verification["read"], verification["sha"]
 
@@ -58,7 +59,8 @@ def report(scope, digest):
           proof["fixture_sha256"] == plan["assets"]["fixture"]["sha256"] == sha(scope / "fixture")
           and proof["hip_fatbin_sha256"] != proof["parent_image"], "wrong diagnostic")
     for filename, h in proof["confidence_sources"].items():
-        check(Path(filename).name == filename and sha(HERE / filename) == h, "probe input changed")
+        base = KERNEL if filename in ("confidence.hip", "confidence.h") else HERE
+        check(Path(filename).name == filename and sha(base / filename) == h, "probe input changed")
     check([w["name"] for w in plan["work"]] ==
           ["preflight-candidate", "confidence-fixture", "q4-mtp-a", "q2-mtp-a"], "test order")
     results = read(root / "matched-comparison.json")
