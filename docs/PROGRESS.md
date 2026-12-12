@@ -1,3 +1,21 @@
+## December 12 — Halo C8 target position accounting and Q2 down
+
+The [replayed target windows](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-down-specialization)
+show 687 batched user advances, seven single calls and 330 accepted
+drafts for 1,024 outputs. The shared target processes 1,369 positions.
+MTP rejects 356 of 686 proposals on this input. The older 100.42 tok/s
+result used different inputs with four streams repeating two token IDs.
+
+Four rows per wave pass exact operator checks. Two rows diverge before
+timing. Pairing weights across ranks loses 13.16%. Fixed indexing
+alone saves 0.53 ms on 48 synthetic layer samples. Relinking that device
+object for the real model yields 79.29 → 78.54 mean aggregate MTP TG
+against 89.94 AR. Opposite paired signs rule out promotion under the
+plan. All six outputs match the archive. All four scopes released.
+The roadmap checkout contains the offline and preview checks in
+`evidence/g01-c8-down-replay-20261212-r1/`. The diagnostic relink
+leaves runtime defaults unchanged. Point still has a live KFD owner.
+
 ## December 12 — Halo Q2 C8 Q8 output
 
 The [projection and model comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-target-q8-output)

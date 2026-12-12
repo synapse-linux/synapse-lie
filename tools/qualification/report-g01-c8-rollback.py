@@ -27,7 +27,7 @@ def verified(path, digest):
     return path
 
 
-def summarize(trace, cycles):
+def summarize(trace, cycles, width):
     check(len(cycles) == 16, "expected 16 full cohorts")
     raw_calls = raw_ns = 0
     with trace.open(newline="") as stream:
@@ -54,7 +54,11 @@ def summarize(trace, cycles):
         # Each rejected sequence restores convolution history per layer and PLE once.
         check(launches.get(COPY, {}).get("calls", 0) == sessions * (layers + 1), "history copies")
         check(phase["hip_sync_calls"] == 8 + sessions, "unexpected synchronization count")
-        groups[sessions].append(phase["wall_ns"])
+        down = sum(v["calls"] for k, v in target.items() if "::Q2DownRowsKernel<" in k)
+        check(down == 48 * (width // 8), "unexpected number of target slices")
+        times = tuple(cycle["lie.c8." + name]["wall_ns"] for name in ("target", "complete", "decode"))
+        check(min(times) > 0 and times[0] + times[1] <= times[2], "inconsistent phase ranges")
+        groups[sessions].append(times)
         calls += count
         elapsed_ns += sum(v["sum_ns"] for v in restores)
 
@@ -62,12 +66,14 @@ def summarize(trace, cycles):
     return dict(restore_launches=calls, mean_restore_sum_ms=elapsed_ns / len(cycles) / 1e6,
                 mean_logical_state_bytes_each_way=calls * STATE_FLOATS * 4 // len(cycles),
                 by_restored_sessions={n: dict(cycles=len(times), sync_calls=8+n,
-                                              mean_completion_ms=mean(times) / 1e6)
+                                              mean_target_ms=mean(t[0] for t in times) / 1e6,
+                                              mean_completion_ms=mean(t[1] for t in times) / 1e6,
+                                              mean_decode_ms=mean(t[2] for t in times) / 1e6)
                                       for n, times in sorted(groups.items())})
 
 
-def q8_projection(read_trace, cycles, width):
-    """Separate two identical output grids via the preceding activation quantizer."""
+def submissions(read_trace, cycles):
+    """Match kernels to their host target range, even if they execute later."""
     def span(row):
         return int(row["Start_Timestamp"]), int(row["End_Timestamp"])
 
@@ -95,12 +101,36 @@ def q8_projection(read_trace, cycles, width):
         group = tuple(int(kernel["Workgroup_Size_" + axis]) for axis in "XYZ")
         order[i].append((submit, start, end, name, grid, group))
 
-    sums = {6144: [], 640: []}
     for launches, observed, cycle in zip(order, totals, cycles, strict=True):
         check(observed == cycle["lie.c8.target"]["submitted_kernels"], "target attribution")
+        yield sorted(launches)
+
+
+def iq2_gate(read_trace, cycles, width):
+    """Map successive grouping and gate submissions to the 48 target layers."""
+    symbols = ("::group_moe_slots(", "::mul_mat_vec_moe_grouped<") if width == 8 else (
+        "::group_moe_batch(", "::Iq2CrossSliceGate<true>")
+    costs = {"group": [], "gate_up": []}
+    for launches in submissions(read_trace, cycles):
+        rows = [(name, end-start) for _, start, end, name, _, _ in launches
+                if "::moe_vector::" in name and any(term in name for term in symbols)]
+        check(len(rows) == 96 and all(symbols[i % 2] in name and cost > 0
+                                      for i, (name, cost) in enumerate(rows)), "IQ2 layer order")
+        for i, key in enumerate(costs):
+            costs[key].append([ns for _, ns in rows[i::2]])
+    return {key: dict(cohorts=len(samples), calls_per_cohort=48,
+                      mean_sum_ms=mean(map(sum, samples))/1e6,
+                      layer_mean_ns=list(map(mean, zip(*samples, strict=True))))
+            for key, samples in costs.items()}
+
+
+def q8_projection(read_trace, cycles, width):
+    """Separate two identical output grids via the preceding activation quantizer."""
+    sums = {6144: [], 640: []}
+    for launches in submissions(read_trace, cycles):
         pending, dims = [], []
         elapsed = Counter()
-        for _, start, end, name, grid, group in sorted(launches):
+        for _, start, end, name, grid, group in launches:
             if "quantize_q8_1<false>" in name and grid in ((6144, width, 1), (1024, 8, 1)):
                 check(not pending, "unconsumed activation rows")
                 # The shared-down K640 input is padded to 1024 columns.
@@ -120,7 +150,7 @@ def q8_projection(read_trace, cycles, width):
             for k, values in sums.items()}
 
 
-def report(scope, q8_output=False):
+def report(scope, q8_output=False, iq2=False):
     root = scope / "remote"
     post = json.loads((scope / "post-release.json").read_bytes())
     check(post["passed"] and post["scans"] == [dict(owned=[], kfd=[])] * 2
@@ -142,17 +172,21 @@ def report(scope, q8_output=False):
     arms = {}
     for mode, width in (("ar-auto", 8), ("mtp-auto", 16)):
         cycles = data["profile"][mode]["cycles"]
-        if q8_output:
+        if iq2:
+            arms[mode] = iq2_gate(lambda kind: trace(mode, kind), cycles, width)
+        elif q8_output:
             arms[mode] = q8_projection(lambda kind: trace(mode, kind), cycles, width)
         else:
             name = mode + "_kernel_trace.csv"
-            arms[mode] = summarize(verified(root / name, hashes[name]), cycles)
+            arms[mode] = summarize(verified(root / name, hashes[name]), cycles, width)
     return dict(release_sha256=RELEASE, diagnostic=True, arms=arms)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
-    parser.add_argument("--q8-output", action="store_true", help="split the K6144 and K640 grids")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--iq2", action="store_true", help="split IQ2 grouping and gate/up by layer")
+    mode.add_argument("--q8-output", action="store_true", help="split the K6144 and K640 grids")
     args = parser.parse_args()
-    print(json.dumps(report(args.scope, args.q8_output), indent=2, sort_keys=True))
+    print(json.dumps(report(args.scope, args.q8_output, args.iq2), indent=2, sort_keys=True))

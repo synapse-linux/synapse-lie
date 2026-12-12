@@ -106,14 +106,14 @@ def abba(root, plan, ref, prompts, build, knob):
         check((row["calls"], row["offered"], row["accepted"])
               == ((135, 0, 0) if mode == "ar" else (99, 686, 330)), "changed draft path")
         markers = [line for line in (root / (name + ".stderr")).read_text().splitlines()
-                   if line.startswith(("G01_FIRST_VIEW ", "G01_HC_UP ", "G01_Q8_OUTPUT "))]
+                   if line.startswith(("G01_FIRST_VIEW ", "G01_HC_UP ", "G01_Q8_OUTPUT ", "G01_FIXED_DOWN "))]
         check(bool(markers) == (role == "witness"), "diagnostic separation")
         if mode == "ar":
             check(env.get(knob, "0") == "0", "AR selector")
         if mode == "mtp":
             check(env.pop(knob) == str(int(not role.startswith("off"))), "selector")
             check(all(env.get("LIE_DIAG_QWEN_BATCH_" + other, "0") == "0"
-                      for other in ("HC_UP", "FIRST_VIEW", "Q8_OUTPUT")
+                      for other in ("HC_UP", "FIRST_VIEW", "Q8_OUTPUT", "FIXED_DOWN")
                       if not knob.endswith(other)), "confounded selector")
         if role == "witness":
             for marker in markers:
@@ -137,6 +137,23 @@ def abba(root, plan, ref, prompts, build, knob):
         check(counts == {"G01_FIRST_VIEW take layers=36 old=0 new=1 success=1": 179,
                          "G01_FIRST_VIEW take layers=36 old=1 new=0 success=1": 175},
               "view coverage")
+    elif knob.endswith("FIXED_DOWN"):
+        # The independent target witness has 76 double slices and 11 single
+        # full slices (width 8 through 15). Each traverses all 48 layers.
+        check(counts == {"G01_FIXED_DOWN slots=80 k=768 m=2560 stride=32 success=1": 48*(76*2+11)},
+              "fixed down coverage")
+        proof = plan["build_proof"]
+        check(proof["hip_fatbin_sha256"] != proof["parent_image"], "missing diagnostic kernel")
+        previous = root.parent.with_name("g01-unified-q2-down-layout-20261212-r1")
+        layout = read(previous / "remote/plan.json")
+        check(proof["layout_plan"] == sha(previous / "remote/plan.json")
+              and plan["predecessor_release_sha256"] == sha(previous / "remote/release.json")
+              and proof["recipe_sha256"] == layout["inputs"]["probe.hip"] == sha(previous / "probe.hip")
+              and sha(previous / "build.sha256") == layout["inputs"]["build.sha256"]
+              and proof["probe_object"] == sha(previous / "probe.o")
+              and any(line.split()[0] == proof["probe_object"] and Path(line.split()[-1]).name == "probe.o"
+                      for line in (previous / "build.sha256").read_text().splitlines()),
+              "unexpected synthetic layout or device object")
     else:
         windows = {9: 1, 10: 2, 11: 1, 12: 3, 14: 2, 15: 1, 16: 76}
         if knob.endswith("HC_UP"):
@@ -187,6 +204,10 @@ def report(scope, experiment=None):
         check(len(set(map(tuple, prompts))) == 8, "expected distinct prompts")
         if experiment:
             knob = "LIE_DIAG_QWEN_BATCH_" + experiment
+            diagnostic = {}
+            if experiment == "FIXED_DOWN":
+                diagnostic = {k: proof[k] for k in ("layout_plan", "wrapper_sha256", "probe_object",
+                                                     "parent_sha256", "parent_image")}
             return dict(scope=scope.name, base_build=build, bench_sha256=binary["sha256"],
                         users=8, prompt_tokens_per_user=8192, chunk=2048, tg_per_user=128,
                         timer="Shared core diagnostics, total tokens divided by aggregate phase time",
@@ -197,7 +218,7 @@ def report(scope, experiment=None):
                         hip_image_sha256=proof["hip_fatbin_sha256"],
                         verified_files=len(closure["artifact_hashes"]),
                         plan_sha256=release["plan_sha256"], release_sha256=post["release_sha256"],
-                        **abba(root, plan, ref, prompts, build, knob))
+                        **diagnostic, **abba(root, plan, ref, prompts, build, knob))
         cases[key] = dict(input_sha256=ref["sha256"], historical_log_sha256=ref["log_sha256"],
                           ar=[], mtp=[])
         for arm in plan["work"][1:]:
@@ -222,6 +243,6 @@ def report(scope, experiment=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
-    parser.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP", "Q8_OUTPUT"))
+    parser.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP", "Q8_OUTPUT", "FIXED_DOWN"))
     args = parser.parse_args()
     print(json.dumps(report(args.scope, args.abba), indent=2, sort_keys=True))

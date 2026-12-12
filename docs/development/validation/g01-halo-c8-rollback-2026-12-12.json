@@ -5,6 +5,8 @@
         "0": {
           "cycles": 16,
           "mean_completion_ms": 0.6812519375,
+          "mean_decode_ms": 89.855543625,
+          "mean_target_ms": 88.4407463125,
           "sync_calls": 8
         }
       },
@@ -17,21 +19,29 @@
         "3": {
           "cycles": 2,
           "mean_completion_ms": 6.8144675,
+          "mean_decode_ms": 145.5511095,
+          "mean_target_ms": 130.555367,
           "sync_calls": 11
         },
         "4": {
           "cycles": 3,
           "mean_completion_ms": 7.349698,
+          "mean_decode_ms": 143.415497,
+          "mean_target_ms": 128.46405366666667,
           "sync_calls": 12
         },
         "5": {
           "cycles": 8,
           "mean_completion_ms": 8.907601625,
+          "mean_decode_ms": 145.443400875,
+          "mean_target_ms": 128.77202975,
           "sync_calls": 13
         },
         "6": {
           "cycles": 3,
           "mean_completion_ms": 9.829462,
+          "mean_decode_ms": 146.44418466666664,
+          "mean_target_ms": 129.09039233333334,
           "sync_calls": 14
         }
       },
