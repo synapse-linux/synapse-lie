@@ -1,3 +1,14 @@
+## December 12 — Q4 late prefill waits
+
+The [eight-prompt diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#all-eight-q4-prefills)
+caught a 290.84 ms total consumer wait in the last control. At least
+246.54 ms fell outside the recorded kernel intervals. The dispatch
+sequence and geometry matched by prompt across the four cohorts.
+All 4,096 generated tokens matched the AR control. The trace also shows
+about 330 ms per prompt in generic attention even with prepared rows
+ready. The recordings isolate two costs. They leave the source of the
+wait and the benefit of a different attention implementation open.
+
 ## December 12 — Q4 prefill and row collection
 
 The [2K consumer trace](../tools/qualification/qwen-mtp-confidence/README.md#q4-consumer-wait-and-dispatch-overlap)

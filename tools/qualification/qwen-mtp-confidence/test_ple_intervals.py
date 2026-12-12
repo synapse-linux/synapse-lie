@@ -1,8 +1,11 @@
 # SPDX-License-Identifier: MIT
 """Host fixtures for overlapping reads and GPU marker accounting."""
+import csv
+from pathlib import Path
+import tempfile
 import unittest
 
-from ple_intervals import kernel_stats, measure, union_ns
+from ple_intervals import io_deltas, kernel_stats, measure, profile, union_ns
 
 
 class ReadIntervals(unittest.TestCase):
@@ -52,3 +55,44 @@ class ReadIntervals(unittest.TestCase):
             kernel_stats((1000, 1080), [(1024, 1030, "x")], self.decode())
         with self.assertRaisesRegex(ValueError, 'outside marker'):
             kernel_stats((1000, 1083), [(1059, 1090, "y")], self.decode())
+
+    def test_io_sample_order_and_storage_reads(self):
+        rows = [[i, i+1, 100*i, 2*i, 0, 100*i+99, 2*i+1, 0] for i in range(8)]
+        rows[7][-1] = 4096
+        out = io_deltas(rows)
+        self.assertEqual(out[0], dict(rchar=99, syscr=1, read_bytes=0))
+        self.assertEqual(out[-1]["read_bytes"], 4096)
+        with self.assertRaisesRegex(ValueError, "missing I/O"):
+            io_deltas(rows[:7])
+        rows[7][2] = 100
+        with self.assertRaisesRegex(ValueError, "counter regression"):
+            io_deltas(rows)
+
+    def test_full_trace_retains_late_waits_and_shapes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            markers = root/"test_marker_api_trace.csv"
+            kernels = root/"test_kernel_trace.csv"
+            clocks = ["Start_Timestamp", "End_Timestamp"]
+            shape = [kind+"_Size_"+axis for kind in ("Grid", "Workgroup") for axis in "XYZ"]
+            with markers.open("w") as a, kernels.open("w") as b:
+                marker, dispatch = csv.writer(a), csv.writer(b)
+                marker.writerow(clocks+["Function"])
+                dispatch.writerow(clocks+["Dispatch_Id", "Kernel_Name"]+shape)
+                for i in range(8):
+                    start = i*1000
+                    marker.writerow([start, start+83, "lie.c8.prefill"])
+                    dispatch.writerow([start+20, start+(30 if i == 7 else 61), i, "gpu",
+                                       512 if i == 7 else 256, 1, 1, 64, 1, 1])
+            chunks = [self.decode() for _ in range(8)]
+            profile(root, "test", chunks, full=True)
+            profiles = [c["profile"] for c in chunks]
+            self.assertEqual(profiles[0]["wait_outside_min_ns"], 0)
+            self.assertEqual(profiles[7]["wait_outside_min_ns"], 30)
+            self.assertNotEqual(profiles[0]["dispatch_sha256"], profiles[7]["dispatch_sha256"])
+            with self.assertRaisesRegex(ValueError, "ranges"):
+                profile(root, "test", chunks)
+            with kernels.open("a") as b:
+                csv.writer(b).writerow([7085, 7095, 8, "stray", 1, 1, 1, 1, 1, 1])
+            with self.assertRaisesRegex(ValueError, "unassigned kernel"):
+                profile(root, "test", chunks, full=True)

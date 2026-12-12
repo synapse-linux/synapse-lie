@@ -11,9 +11,38 @@
 #include <string.h>
 #include <time.h>
 
+#ifdef G01_PLE_IO
+#include "lie/qwen_preparation.h"
+typedef struct {
+    uint64_t rchar, syscr, read_bytes;
+} io_sample;
+
+/* Process-wide counters. Pair by submission order on the single owner.
+ * Logical reads include the observer and any runtime or profiler threads. */
+static io_sample sample_io(void) {
+    io_sample out = {0};
+    FILE *f = fopen("/proc/self/io", "r");
+    if (!f) abort();
+    char key[64];
+    uint64_t value;
+    unsigned fields = 0;
+    while (fscanf(f, "%63s %" SCNu64, key, &value) == 2) {
+        if (!strcmp(key, "rchar:")) { out.rchar = value; fields |= 1; }
+        if (!strcmp(key, "syscr:")) { out.syscr = value; fields |= 2; }
+        if (!strcmp(key, "read_bytes:")) { out.read_bytes = value; fields |= 4; }
+    }
+    if (ferror(f) || fclose(f) || fields != 7) abort();
+    return out;
+}
+#endif
+
 typedef struct {
     uint64_t start, finish, copy_begin, copy_end, wait_begin, wait_end;
     lie_row_completion rows;
+#ifdef G01_PLE_IO
+    io_sample before, after;
+    uint64_t sequence;
+#endif
 } interval;
 
 static interval samples[8];
@@ -21,6 +50,20 @@ static unsigned count;
 static _Thread_local interval *active;
 static int (*resume_profiler)(uint64_t), (*pause_profiler)(uint64_t);
 static int (*push_range)(const char *), (*pop_range)(void);
+
+#ifdef G01_PLE_IO
+lie_status __real_lie_qwen_preparation_submit(lie_qwen_preparation *,
+    const lie_qwen_preparation_sequence *, uint32_t, const int32_t *, size_t,
+    const int32_t *, size_t, uint64_t *, lie_error *);
+lie_status __wrap_lie_qwen_preparation_submit(lie_qwen_preparation *p,
+    const lie_qwen_preparation_sequence *s, uint32_t begin, const int32_t *history,
+    size_t length, const int32_t *tokens, size_t n, uint64_t *ticket, lie_error *error) {
+    if (active || count >= 8 || begin || n != 2048 || samples[count].sequence) abort();
+    samples[count].sequence = s->sequence;
+    samples[count].before = sample_io();
+    return __real_lie_qwen_preparation_submit(p, s, begin, history, length, tokens, n, ticket, error);
+}
+#endif
 
 static uint64_t stamp(void) {
     struct timespec ts;
@@ -48,6 +91,9 @@ lie_row_status __wrap_lie_row_stage_copy_finish(lie_row_stage *p, lie_row_ticket
     lie_row_status rc = __real_lie_row_stage_copy_finish(p, t, wait, c);
     active->copy_end = stamp();
     if (rc == LIE_ROW_OK) active->rows = *c;
+#ifdef G01_PLE_IO
+    active->after = sample_io();
+#endif
     return rc;
 }
 
@@ -55,7 +101,11 @@ lie_status __real_lie_sequence_prefill(lie_sequence *, const int32_t *, size_t, 
 lie_status __wrap_lie_sequence_prefill(lie_sequence *s, const int32_t *prefix, size_t n, lie_error *e) {
     if (n != 2048) return __real_lie_sequence_prefill(s, prefix, n, e);
     if (active || count >= 8) abort();
+#ifdef G01_PLE_IO
+    const bool profile = resume_profiler != NULL;
+#else
     const bool profile = resume_profiler && count < 3;
+#endif
     active = &samples[count++];
     if (profile && (resume_profiler(0) || push_range("lie.c8.prefill") < 0)) abort();
     active->start = stamp();
@@ -92,6 +142,12 @@ int __wrap_main(int argc, char **argv) {
                 i, s->rows.tag, s->rows.rows, s->rows.elements, s->rows.submitted_ns,
                 s->rows.ready_ns, s->start, s->copy_begin, s->wait_begin, s->wait_end,
                 s->copy_end, s->finish);
+#ifdef G01_PLE_IO
+        fprintf(stderr, "G01_IO [%u,%" PRIu64 ",%" PRIu64 ",%" PRIu64 ",%" PRIu64
+                ",%" PRIu64 ",%" PRIu64 ",%" PRIu64 "]\n",
+                i, s->sequence, s->before.rchar, s->before.syscr, s->before.read_bytes,
+                s->after.rchar, s->after.syscr, s->after.read_bytes);
+#endif
     }
     return rc;
 }

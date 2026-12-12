@@ -432,3 +432,23 @@ uses the original receipts and requires no relink or GPU.
 python3 -B tools/qualification/qwen-mtp-confidence/ple_intervals.py \
   evidence/g01-unified-q4-ple-intervals-20261212-r1
 ```
+
+### All eight Q4 prefills
+
+Use the same masked relink with `--ple-io`. The process samples
+`/proc/self/io` before row submission and after stage finish. Eight
+marker ranges per arm cover the late waits missed in the first traces.
+Replay without running a model.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/ple_intervals.py --io \
+  evidence/g01-unified-q4-ple-io-20261212-r1
+```
+
+Check ordered kernel names and launch geometry by prompt, including
+the four controls and variants. Stage totals sum individual kernels.
+The overlap bounds use the union of intervals. Neither attributes time
+to a particular storage device. Process I/O samples include unrelated
+reads and omit work between brackets. Keep the lifetime row-reader
+traffic separate, including decode, and check its own bytes per call.
+All four cohorts use tracing and are excluded from throughput gates.
