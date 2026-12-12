@@ -16,10 +16,15 @@ and two independent empty retirement scans pass. Release
 Scope `evidence/g01-halo-q4-profile-automatic-resident-20261212-r1/`.
 
 The link-only PLE diagnostic repeats the same protocol with the
-matching HIP image. The four AR commands complete and preliminary
-logs show one first-request wait of 46.69 ms and zero blocked wait
-on the other 15 AR requests. MTP, sealed review and retirement are
-pending. Scope `evidence/g01-halo-q4-automatic-ple-resident-20261212-r1/`.
+matching HIP image. One AR request waits 46.69 ms and seven MTP
+requests wait up to 430.05 ms. Across the two MTP pairs, the largest
+prefill delta remainder after accounting for the blocked wait and
+stage tail is 8.13 ms. On the affected requests the initial reader
+has 16.48–23.22 ms before its consumer reaches the dependency.
+Both reviews, all 4,096 emitted IDs, 69 artifact hashes and two
+empty retirement scans pass. Release
+`77b83a722e48ed81886c4fe9f1fd1ec04fdc9d9946d8186cfe337ceccbaaf0d2`.
+Scope `evidence/g01-halo-q4-automatic-ple-resident-20261212-r1/`.
 
 ## December 12 — Qualify native Q4 automatic dispatch
 
