@@ -937,11 +937,15 @@ has median per-user PP/TG 487.28/7.82 and aggregate end-to-end TG 3.58
 tok/s. Wider Q4 cohort depths and the remaining SP16–SP18 gates are
 open. [Gated C1 and C8 replay](PROGRESS.md#december-12--qualify-original-q4-c8-against-same-build-c1-at-16k).
 
-The original Q4 C2 cohort also reaches 131,072 physical tokens per user.
-Both output streams match the same-build paced C1 reference. The cold
-cohort measures per-user PP/TG 470.18/14.28 tok/s and peaks at 88,082 MiB
-CUDA memory and 83.9 °C platform temperature.
-[Gated 128K C2 replay](PROGRESS.md#december-12--qualify-original-q4-c2-at-128k).
+The original Q4 C2 cohorts reach 131,072 and 262,015 physical tokens per
+user. Both streams at each depth match the same-build paced C1
+reference. Per-user PP/TG is 470.18/14.28 and 440.76/13.83 tok/s,
+respectively, from one cold cohort per depth. The corresponding peak
+CUDA memory is 88,082 and 92,563 MiB. At 262,015 tokens, whole-request
+aggregate output is 0.21 tok/s, TTFT is 1,173.92–1,189.00 s and peak
+platform temperature is 84.9 °C.
+[Gated 128K C2 replay](PROGRESS.md#december-12--qualify-original-q4-c2-at-128k) ·
+[Gated 256K C2 replay](PROGRESS.md#december-12--qualify-original-q4-c2-at-256k).
 
 The SP18 memory screen reuses the loaded-weight and scratch allowances
 from the admitted Q2 deep C4 and Q4 16K C8 plans. It scales only the

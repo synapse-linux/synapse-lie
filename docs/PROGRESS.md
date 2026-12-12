@@ -1,3 +1,22 @@
+## December 12 — Qualify original Q4 C2 at 256K
+
+One cold original Q4 AR cohort on normal `c469cfd5f` processes 262,015
+physical prompt tokens per user in a 262,144-token context. Native RoPE,
+chunk2048, TG128 and cache off remain fixed. The C17 core reports 127
+two-row and two single-row decode calls. All 256 IDs match the paced C1
+witness from the same binary and prompt. The C1 witness uses an
+incremental corpus walk.
+
+Median PP and TG per user are 440.76 and 13.83 tok/s. The aggregate
+end-to-end rate is 0.21 tok/s across both prompts. TTFT is
+1,173.92–1,189.00 s. Peak CUDA memory is 92,563 MiB. Platform and GPU
+peaks are 84.9 °C and 76.0 °C. Ten sealed artifact hashes, 15 retrieved
+files and the external checker pass with two empty owned/client scans.
+Plan `b47e7df230897532c1f5fabb0e47ef95c9d978df4946c82eed899dc0e14443e6`.
+Registry `038398bcca6dc020672f3b0ce6535d1551e58b04858e2f7896b5e79400d20cc4`.
+Run `python3 replay.py` from
+`evidence/g01-spark-sp18-q4-256k-c2-20261212-r1/`.
+
 ## December 12 — Qualify aggregate decode service on original Spark Q2 and Q4
 
 The GPU-masked build of benchmark-only `ca0b4c1a1` reproduces the four
