@@ -10106,6 +10106,161 @@ python3 tools/qualification/report-g01-c8-inputs.py \
   evidence/g01-unified-vector-kv-trace-c8-20261212-r1
 ```
 
+#### Halo Q2 C8 predictor maintenance cost
+
+The [December 12 comparison](g01-halo-c8-kv-cost-2026-12-12.json)
+measures the cost of the [KV-only change](#halo-vector-predictor-kv-maintenance)
+without tracing. All 16 trials use the same uninstrumented build
+`25eb42d45` with the historical cohort frontend. Eight users each get
+8,192 physical input tokens, chunk 2,048 and 128 greedy output IDs at
+capacity 16,384. Prefix reuse is off. KV-only refers to internal predictor
+maintenance on a zero-draft batch. It leaves prefix reuse settings alone.
+
+The second order reverses all eight trials. Each PP and pooled TG value
+divides total tokens by total phase seconds over both trials, in tok/s.
+Counts span both orders. Use the individual trial rates to see drift.
+Four users in the repetitive set emit just two distinct IDs each.
+This is a performance control with unusually predictable output.
+
+| Cohort | Mode | PP | TG A | TG B | Pooled TG | TG vs AR | Accepted/drafted |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mixed | AR | 1,162.98 | 89.87 | 87.90 | 88.87 | Control | None |
+| Mixed | Fixed MTP | 1,134.08 | 78.19 | 78.08 | 78.13 | -12.08% | 660/1372 |
+| Mixed | Adaptive MTP | 1,139.90 | 85.04 | 84.21 | 84.62 | -4.79% | 124/268 |
+| Mixed | Adaptive KV-only | 1,133.45 | 84.80 | 84.65 | 84.73 | -4.66% | 124/268 |
+| Repetitive | AR | 1,176.46 | 86.98 | 87.66 | 87.32 | Control | None |
+| Repetitive | Fixed MTP | 1,163.12 | 101.57 | 99.04 | 100.29 | +14.85% | 948/1088 |
+| Repetitive | Adaptive MTP | 1,156.90 | 97.99 | 98.37 | 98.18 | +12.44% | 920/1052 |
+| Repetitive | Adaptive KV-only | 1,157.32 | 98.05 | 98.63 | 98.34 | +12.62% | 920/1052 |
+
+| Cohort | Mode | Calls | ms/call | AR parity ms/call | Target positions | TG spread |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Mixed | AR | 270 | 85.35 | Control | 2,048 | 2.24% |
+| Mixed | Fixed MTP | 198 | 132.38 | 116.39 | 2,760 | 0.13% |
+| Mixed | Adaptive MTP | 254 | 95.29 | 90.73 | 2,192 | 0.99% |
+| Mixed | Adaptive KV-only | 254 | 95.16 | 90.73 | 2,192 | 0.18% |
+| Repetitive | AR | 270 | 86.87 | Control | 2,048 | 0.77% |
+| Repetitive | Fixed MTP | 162 | 126.06 | 144.78 | 2,188 | 2.55% |
+| Repetitive | Adaptive MTP | 166 | 125.66 | 141.29 | 2,180 | 0.39% |
+| Repetitive | Adaptive KV-only | 166 | 125.46 | 141.29 | 2,180 | 0.58% |
+
+On mixed input, fixed MTP saves 72 scheduler calls but incurs 712 rejected
+positions over two trials. At this observed schedule, parity with AR would
+require **15.99 ms less per call** on average. Accepted drafts retire in the
+original target batch. The [stage trace](#halo-c8-target-rows-and-serial-completion)
+shows why processing more positions per call costs time even when the
+scheduler issues fewer calls. The repetitive case keeps 948 proposals and
+rejects 140. This reverses the throughput ranking on the same binary.
+Neither cohort measures a physical bandwidth limit.
+
+The predeclared test requires the KV-only arm to beat each control in
+both orders by more than that control's spread (max/min minus one).
+Its pooled PP loss against adaptive must stay within the adaptive PP
+spread. On mixed input its TG changes by −0.27% and +0.53% against
+adaptive (spread 0.99%). On repetitive input it gains 0.07% and 0.26%
+(spread 0.39%). Pooled PP changes by −0.57% and +0.04% respectively,
+within the two PP spreads of 1.17% and 0.05%. Neither case passes TG.
+Leave both options off. Output equality protects this greedy fixture.
+Task quality and other sampling modes remain separate gates.
+
+**Replay.** From the roadmap checkout run the following against the
+unified worktree's closed inventory.
+
+```sh
+python3 tools/qualification/report-g01-c8-inputs.py --kv-cost \
+  ../g01-unified-qualification/evidence/g01-unified-vector-kv-q2-c8-20261212-r1
+```
+
+All 16,384 output IDs and 111 artifact hashes match. Reviewer,
+independent post-release checks and local replay passed. The first
+reporter invocation incorrectly required the periodic CPU reading
+to stay below the maximum of a separate live guard stream. Trial
+`mtp-dec11-compactb` recorded 87.000 °C and 86.875 °C respectively.
+The corrected report validates both streams against 100 °C and retains
+both maxima. The campaign peak was 94.250 °C. Nothing was rerun or
+removed. Regression checks cover both orderings of the sensor readings,
+the limit, missing samples, paired throughput gates and control drift.
+
+Plan `64264c0c739b3792630e83e80c0133fd6b737f20ef546cc986d12a412380b3b7`.
+Bench `02f259d17b21b11a8005e7ce399f76c0ec989bd7222347e5292a8bfa9693aaed`.
+Strong `7056104b2d5ebf0a2e606deb2d6a3b28c4139088b7071887b62248e503bb5729`.
+Release `de4ab8652b8e25edbf40e5257700ce34460e6fc0563d3631973c7f779ece1ace`.
+
+#### Halo C8 draft confidence
+
+The [fixed greedy trace](g01-halo-c8-confidence-2026-12-12.json) tests
+the hypothesis that many rejected proposals can be identified before
+running the target. It observes both original models on the December 11
+mixed cohort. It never removes a proposal. Instrumentation invalidates
+timing. The [separate uninstrumented comparison](#halo-q2-c8-predictor-maintenance-cost)
+measures Q2 with the same physical inputs.
+
+Gufo `4e65a5962` uses [different thresholds](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/mtp_policy.hpp#L18-L29)
+for different decisions. For greedy grouped speculation a score below
+0.85F can stop extending the chain. For a jointly planned batch a score
+below 0.60F can also [remove the final proposal](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/engine.cpp#L2790-L2815)
+after stop and lookup handling. The shared target then verifies the
+retained chains. The [ds4 Metal controller](#halo-q2-c8-proposal-stability)
+instead compares the observed costs of entire cycles. Neither source
+comparison establishes a matched external performance measurement.
+
+The isolated diagnostic at `0c830c770` instruments the greedy vector
+head of `25eb42d45`. It keeps the original argmax and ID remapping.
+The numerical leaf derives from the MIT Gufo confidence reduction.
+Q2 uses 460 subset and 221 full-vocabulary scores. Q4 uses 272 and
+367. The subset normalizes over 99,328 logits and the full head over
+248,320. The 16 and 10 winning table entries respectively pass the
+device mapping check. Match the head's winning ID and base position
+to the corresponding target commit. Keep scalar proposals separate.
+
+| Model | All accepted / offered | Vector accepted / scored | Scalar accepted / unscored | Below 0.60F rejected | Below 0.60F accepted | At or above 0.60F accepted / scored |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 330 / 686 | 327 / 681 | 3 / 5 | 242 | 72 | 255 / 367 |
+| Q4 | 344 / 667 | 333 / 639 | 11 / 28 | 218 | 75 | 258 / 346 |
+
+Q2 commits 694 anchors plus 330 verified proposals in 99 scheduler
+calls. The target evaluates 1,380 positions. Q4 commits 680 plus 344
+in 94 calls and evaluates 1,347 positions, including startup groups
+seeded individually. Both traces have zero correction replays and match
+all 1,024 reference IDs per model. The saved per-row records distinguish
+accepted target rows from predictor state maintenance.
+
+**Eight-row boundary.** Hold arrivals, positions and subsequent proposals
+fixed and remove only vector proposals below 0.60F. At eight users, Q2
+would retain 949 of 1,231 rows in 77 groups (9–15 per group), Q4 would
+retain 851 of 1,103 in 69 groups (10–16). No full cohort drops to eight
+rows. Across all group sizes only 3 of 86 wide Q2 groups and 3 of 80
+wide Q4 groups cross that boundary. The filter can reduce row work while
+leaving two slices for operators limited to eight rows. Actual scheduling
+would change, including the need to recover accepted tokens forgone.
+This calculation cannot establish a speedup or predict a launch count.
+Check the mixed-width target path and the cost of scoring before any
+promotion. Keep current defaults.
+
+**Checks.** Before model execution on gfx1151, all 18 fixed-logit cases
+passed against FP64 with maximum absolute error 1.921e-8. Three invalid
+layouts were refused. Ten synthetic corruptions of the reviewer inputs
+were rejected locally. The initial local summary printer assumed every
+phase specified its exit list. The launcher uses zero by default and the
+unchanged plan passed validation. The two independent joins agree on all
+1,320 scores. Peak recorded CPU 94.125 °C. All 32 artifact hashes, the
+review, independent replay and two empty retirement scans pass.
+
+From the unified checkout, reproduce the offline checks with the closed
+scope below. The private masked build and command receipts are under
+`evidence/g01-unified-vector-confidence-20261212-r1/`.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence
+python3 -B "$tool/test_analyze.py"
+python3 -B "$tool/report.py" evidence/g01-unified-confidence-trace-c8-20261212-r1 \
+  3230517238471c94c0bc5705e45246b63235384204e6a6ffa5a768a882971ee5
+```
+
+Bench `cb2d47fede4dafdc962485425aa76e389a6d7a4db85ce450acb4fa0f123ef153`.
+Strong `c2088b1378dfb6e45d7d04954d2e83f9f72deade9e024e43f1b446457d45b41d`.
+Release `192c8bf2cd2a891d74b72c539e6ff7e5f960b12e2629d2c44b2eef44e506400e`.
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)

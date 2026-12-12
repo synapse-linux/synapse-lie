@@ -715,10 +715,20 @@ def vector_decisions(lines, reference, stats, status, review):
                 gpu_drafts=traced["gpu_drafts"], correction_replays=traced["replayed_corrections"])
 
 
-def vector_pooled(results, cohort):
+def cpu_peak(status):
+    """The live guard and the periodic observer issue separate hwmon reads."""
+    guard = status["peak_cpu_mc"]
+    values = [p["cpu_mc"] for p in status["hwmon"]]
+    check(values and 0 < guard <= 100000 and all(0 < v <= 100000 for v in values),
+          "missing or out-of-range CPU temperature")
+    return max(guard, max(values))
+
+
+def vector_pooled(results, cohort, kv_timing=False):
     """Summarize paired phase totals, keeping the two execution orders visible."""
     rates = {}
-    for arm in ("ar", "fixed", "priced"):
+    arms = ("ar", "fixed", "priced", "compact") if kv_timing else ("ar", "fixed", "priced")
+    for arm in arms:
         prefix = f"ar-{cohort}-" if arm == "ar" else f"mtp-{cohort}-{arm}"
         pair = [results[prefix+order] for order in "ab"]
         if arm == "fixed":
@@ -735,13 +745,22 @@ def vector_pooled(results, cohort):
             row["parity_ms_per_call"] = 2048e3/rates["ar"]["tg"]/row["calls"]
             for metric in ("pp", "tg"):
                 row[metric+"_vs_ar_pct"] = 100*(row[metric]/rates["ar"][metric]-1)
-        if arm == "priced":
-            row["tg_vs_fixed_pct"] = 100*(row["tg"]/rates["fixed"]["tg"]-1)
-            for control in ("ar", "fixed"):
-                prefix = f"ar-{cohort}-" if control == "ar" else f"mtp-{cohort}-fixed"
+        if kv_timing:
+            row["pp_spread_pct"] = 100*(max(r["pp"] for r in pair)/min(r["pp"] for r in pair)-1)
+        if arm in ("priced", "compact"):
+            for control in rates:
+                row["tg_vs_"+control+"_pct"] = 100*(row["tg"]/rates[control]["tg"]-1)
+                prefix = f"ar-{cohort}-" if control == "ar" else f"mtp-{cohort}-{control}"
                 row["tg_vs_"+control+"_orders_pct"] = [
                     100*(r["tg"]/results[prefix+order]["tg"]-1)
                     for order, r in zip("ab", pair, strict=True)]
+        if arm == "compact":
+            row["pp_vs_priced_pct"] = 100*(row["pp"]/rates["priced"]["pp"]-1)
+            row["pp_within_spread"] = row["pp_vs_priced_pct"] >= -rates["priced"]["pp_spread_pct"]
+            row["tg_beats_spread"] = {
+                key: min(row["tg_vs_"+key+"_orders_pct"]) > value["tg_spread_pct"]
+                for key, value in rates.items()}
+            row["passes_timing"] = row["pp_within_spread"] and all(row["tg_beats_spread"].values())
         rates[arm] = row
     return rates
 
@@ -801,9 +820,13 @@ def common_proposals(lines, previous, reference):
                 changed_decisions=sum(candidate[k][1] != control[k][1] for k in overlap))
 
 
-def vector_report(scope, diagnostic, kv_control=None):
+def vector_report(scope, diagnostic, kv_control=None, kv_timing=False):
     """Check independent timing and diagnostic scopes, including the clean KV build."""
-    if kv_control is not None:
+    if kv_timing:
+        check(not diagnostic and kv_control is None, "ambiguous vector scope")
+        digest = "64264c0c739b3792630e83e80c0133fd6b737f20ef546cc986d12a412380b3b7"
+        previous = "1658340ff870863e3a2ba1fe5725cc3b99570ae648642a0fec506923fbb34a4b"
+    elif kv_control is not None:
         check(diagnostic, "KV-only selection needs a traced build")
         digest = "f9e7c13fddc67986150868a94ecedd854d166247483dd5815bbdd7dc8bd11ed6"
         previous = "d68a119a81624034a9639f8679776dae015fc2740758a2e66da544703d0b8506"
@@ -821,37 +844,44 @@ def vector_report(scope, diagnostic, kv_control=None):
     bench, proof = plan["assets"]["candidate"], plan["build_proof"]
     build = bench["identity"]["build_id"]
     image = "62db2ce9191f287fca9f3e5a2547430088af3a7a2508be1c4521ccb57b05b62b"
-    if kv_control is not None:
+    if kv_timing or kv_control is not None:
         image = "83e4fddb56128f10b1e6f7bbc928f3a84003fdf455ecb1405276571ac11cf7b5"
         check(build == "25eb42d456ea6aa12d52d6057011d003ac527682"
-              and proof["kv_recipe"] == "18a00f9cd25370325eb808a6f667c1fc592cccdd5a9b24f74446578a5a7f4716"
-              and proof["trace_sha256"] == baseline_plan["build_proof"]["trace_sha256"]
-              and proof["source_sha256"] == baseline_plan["build_proof"]["source_sha256"]
-              and plan["references"] == baseline_plan["references"], "different KV trace control")
+              and proof["kv_recipe"] == "18a00f9cd25370325eb808a6f667c1fc592cccdd5a9b24f74446578a5a7f4716",
+              "wrong KV build")
+        if kv_timing:
+            check(bench["sha256"] == "02f259d17b21b11a8005e7ce399f76c0ec989bd7222347e5292a8bfa9693aaed"
+                  and proof["parent_sha256"] == "408bd4be0ae732d1317e01b7cacbe91607a7804837753cd0b610b5724608e233",
+                  "wrong untraced KV cohort or parent")
+        else:
+            check(proof["trace_sha256"] == baseline_plan["build_proof"]["trace_sha256"]
+                  and proof["source_sha256"] == baseline_plan["build_proof"]["source_sha256"]
+                  and plan["references"] == baseline_plan["references"], "different KV trace control")
     else:
         check(build == "37cad5b94e1632ab085c6c655e3da88d80841f97", "vector parent")
     check(proof["identity"] == bench["identity"] and proof["passed"] and not proof["gpu_run"]
           and sha(root/"synapse-lie-bench") == bench["sha256"] == proof["cohort_sha256"]
           and ("trace_sha256" in proof) == diagnostic
-          and proof["hip_fatbin_sha256"] == proof["parent_image"] == image
+          and proof["hip_fatbin_sha256"] == image and (kv_timing or proof["parent_image"] == image)
           and proof["cost_recipe"] == "c7b5a42a040549ec5e7a6e968270263b5922bbdd3f15a6b99ea32664c8b51e43"
           and plan["predecessor_release_sha256"] == previous, "relink or predecessor")
     review = read(root / "matched-comparison.json")
     check(review["plan_sha256"] == digest, "review plan")
     names = [p["name"] for p in plan["work"][1:]]
     check(set(review["results"]) == set(names) and len(set(names)) == len(names)
-          and len(names) == (2 if diagnostic else 12),
+          and len(names) == (2 if diagnostic else 16 if kv_timing else 12),
           "unexpected trials")
     if not diagnostic:
-        check([n[:-1] for n in names[:6]] == [n[:-1] for n in reversed(names[6:])]
-              and all(n.endswith("a") for n in names[:6])
-              and all(n.endswith("b") for n in names[6:]), "unpaired order")
+        half = len(names)//2
+        check([n[:-1] for n in names[:half]] == [n[:-1] for n in reversed(names[half:])]
+              and all(n.endswith("a") for n in names[:half])
+              and all(n.endswith("b") for n in names[half:]), "unpaired order")
     results, controls, physical = {}, {}, {}
     for phase in plan["work"][1:]:
         name = phase["name"]
         left, middle, suffix = name.split("-")
         model, mode, cohort = (left, middle, left) if diagnostic else ("q2", left, middle)
-        priced = diagnostic or suffix.startswith("priced")
+        priced = diagnostic or suffix.startswith(("priced", "compact"))
         command = read(root / (name+"-command.json"))
         args, env = command["argv"], command["env"]
         ref = plan["references"][cohort]
@@ -863,8 +893,13 @@ def vector_report(scope, diagnostic, kv_control=None):
               and env["LIE_DIAG_QWEN_BATCH_WITNESS"] == str(int(diagnostic))
               and env["LIE_DIAG_QWEN_BATCH_COST_AWARE"] == str(int(priced))
               and env["LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT"] == "0", "runtime settings")
+        switches = {"LIE_DIAG_QWEN_BATCH_COST_AWARE"}
+        if kv_timing:
+            check(env["LIE_DIAG_QWEN_BATCH_KV_ONLY"] == str(int(suffix.startswith("compact"))),
+                  "wrong KV-only switch")
+            switches.add("LIE_DIAG_QWEN_BATCH_KV_ONLY")
         normalized = ([a for a in args if a not in ("--mtp", args[args.index("--output")+1])],
-                      {k: v for k, v in env.items() if k != "LIE_DIAG_QWEN_BATCH_COST_AWARE"})
+                      {k: v for k, v in env.items() if k not in switches})
         check(normalized == controls.setdefault(cohort, normalized), "different control parameters")
         corpus = root / ref["file"]
         check(sha(corpus) == ref["sha256"], "input hash")
@@ -873,15 +908,17 @@ def vector_report(scope, diagnostic, kv_control=None):
         physical[cohort] = hashlib.sha256(json.dumps(prompts, separators=(",", ":")).encode()).hexdigest()
         stats = sample(root / (name+".jsonl"), prompts, ref["output"], build, mode)
         status = read(root / (name+"-exit.json"))
-        check(status["actual_exit_code"] == 0 and status["error"] is None
-              and max(p["cpu_mc"] for p in status["hwmon"]) <= status["peak_cpu_mc"] <= 100000,
-              "command or sensors")
+        check(status["actual_exit_code"] == 0 and status["error"] is None, "command failed")
+        peak = cpu_peak(status)
         recorded = review["results"][name]
         check(recorded["exact"] and recorded["period_two"] == stats["period_two_users"]
               and all(recorded[k] == stats[k] for k in
               ("calls", "offered", "accepted", "prefill_ns", "decode_ns")), "review totals")
         stats.update(advances=1024-stats["accepted"], rejected=stats["offered"]-stats["accepted"],
-                     peak_cpu_mc=status["peak_cpu_mc"])
+                     peak_cpu_mc=peak)
+        if kv_timing:
+            stats.update(guard_peak_cpu_mc=status["peak_cpu_mc"],
+                         telemetry_peak_cpu_mc=max(p["cpu_mc"] for p in status["hwmon"]))
         stats["target_positions"] = stats["advances"]+stats["offered"]
         log = (root / (name+".stderr")).read_text()
         storage, = [l for l in log.splitlines() if l.startswith("LIE_QWEN_ROW_STORAGE ")]
@@ -905,7 +942,8 @@ def vector_report(scope, diagnostic, kv_control=None):
                 del stats[key]
         else:
             check(not any(marker in log for marker in ("G01_DRAFT", "G01_INVALID", "G01_SHORT_IQ2",
-                                                      "LIE_QWEN_MTP_BATCH_COST", "_BATCH_WITNESS ")),
+                                                      "LIE_QWEN_MTP_BATCH_COST", "LIE_QWEN_MTP_KV_ONLY",
+                                                      "_BATCH_WITNESS ")),
                   "instrumented timing")
             check(not priced or 0 < stats["offered"] < stats["advances"]-8, "no skipped drafts")
             stats.update(pp=65536e9/stats["prefill_ns"], tg=1024e9/stats["decode_ns"],
@@ -916,18 +954,21 @@ def vector_report(scope, diagnostic, kv_control=None):
                 release_sha256=post["release_sha256"], verified_files=len(closure["artifact_hashes"]),
                 bench_sha256=bench["sha256"], parent_sha256=proof["parent_sha256"],
                 parent_build_id=build, hip_image_sha256=proof["hip_fatbin_sha256"],
-                **(dict(source=build, kv_recipe=proof["kv_recipe"], control_sha256=baseline["plan_sha256"])
+                **(dict(source=build, kv_recipe=proof["kv_recipe"], predecessor_sha256=previous)
+                   if kv_timing else
+                   dict(source=build, kv_recipe=proof["kv_recipe"], control_sha256=baseline["plan_sha256"])
                    if kv_control is not None else
                    dict(source="394d78ea50671cd3f645e6b1130ba5829d9047bb", object_sha256=proof["new_object"])),
                 physical_prompt_matrix_sha256=physical,
                 order=names, runs=results, exact_ids=sum(r["exact_output_ids"] for r in results.values()),
-                pooled={} if diagnostic else {c: vector_pooled(results, c) for c in ("dec04", "dec11")})
+                pooled={} if diagnostic else {c: vector_pooled(results, c, kv_timing) for c in ("dec04", "dec11")})
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--kv-cost", action="store_true", help="Check both mirrored Q2 KV-only timing cohorts")
     group.add_argument("--vector-kv", type=Path, metavar="CONTROL", help="Check KV-only groups against a prior trace")
     group.add_argument("--vector-trace", action="store_true", help="Replay adaptive Q2 and Q4 draft events")
     group.add_argument("--vector-cost", action="store_true", help="Replay mirrored Q2 C8 comparisons")
@@ -938,7 +979,8 @@ if __name__ == "__main__":
     group.add_argument("--budget", action="store_true", help="Derive the crossover cost per call")
     group.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP", "Q8_OUTPUT", "FIXED_DOWN", "SHORT_IQ2"))
     args = parser.parse_args()
-    data = (vector_report(args.scope, True, args.vector_kv) if args.vector_kv else
+    data = (vector_report(args.scope, False, kv_timing=True) if args.kv_cost else
+            vector_report(args.scope, True, args.vector_kv) if args.vector_kv else
             vector_report(args.scope, args.vector_trace) if args.vector_trace or args.vector_cost else
             full_inject(args.scope) if args.full_inject else
             draft_trace(args.scope, args.compact_inject) if args.draft_trace or args.compact_inject else

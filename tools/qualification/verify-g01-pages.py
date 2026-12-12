@@ -43,13 +43,13 @@ class MatchedTable(HTMLParser):
 def verify_vector(validation, pages, bench_html, report, readme):
     """Keep diagnostic counts separate from phase totals on the same prompt matrix."""
     def archived(stem):
-        path = validation / f"g01-halo-c8-vector-{stem}-2026-12-12.json"
+        path = validation / f"g01-halo-c8-{stem}-2026-12-12.json"
         if (path.read_bytes() != (pages / "data" / path.name).read_bytes()
                 or any(path.name not in source for source in (bench_html, report, readme))):
             raise SystemExit("C8 vector data or links differ")
         return json.loads(path.read_bytes())
 
-    trace, timed = archived("trace"), archived("cost")
+    trace, timed = archived("vector-trace"), archived("vector-cost")
     if (not trace["diagnostic_only"] or timed["diagnostic_only"] or timed["promoted"]
             or trace["exact_ids"] != 2048 or timed["exact_ids"] != 12288
             or trace["parent_sha256"] != timed["bench_sha256"]
@@ -64,9 +64,23 @@ def verify_vector(validation, pages, bench_html, report, readme):
                 or trial["target_positions"] != 1024+trial["rejected"]
                 or trial["offered"] != trial["host_drafts"]+trial["gpu_drafts"]):
             raise SystemExit("C8 vector diagnostic counts")
+    modes = [("ar", "AR"), ("fixed", "Fixed MTP"), ("priced", "Adaptive MTP")]
+    verify_vector_table(timed, modes, "vector", bench_html, report, readme)
+    maintenance = archived("kv-cost")
+    if (maintenance["diagnostic_only"] or maintenance["promoted"]
+            or maintenance["exact_ids"] != 16384
+            or maintenance["physical_prompt_matrix_sha256"] != timed["physical_prompt_matrix_sha256"]
+            or maintenance["source"] != "25eb42d456ea6aa12d52d6057011d003ac527682"
+            or maintenance["bench_sha256"] != "02f259d17b21b11a8005e7ce399f76c0ec989bd7222347e5292a8bfa9693aaed"):
+        raise SystemExit("C8 KV timing identity or sample scope")
+    verify_vector_table(maintenance, modes + [("compact", "Adaptive KV-only")], "kv",
+                        bench_html, report, readme)
+
+
+def verify_vector_table(timed, modes, table_id, bench_html, report, readme):
     expected = [["Cohort", "Mode", "PP", "TG A", "TG B", "Pooled TG", "TG vs AR", "Accepted/drafted"]]
     for key, label in (("dec11", "Mixed"), ("dec04", "Repetitive")):
-        for mode, title in (("ar", "AR"), ("fixed", "Fixed MTP"), ("priced", "Adaptive MTP")):
+        for mode, title in modes:
             prefix = f"ar-{key}-" if mode == "ar" else f"mtp-{key}-{mode}"
             samples = [timed["runs"][prefix+order] for order in "ab"]
             if any(r["exact_output_ids"] != 1024
@@ -87,7 +101,7 @@ def verify_vector(validation, pages, bench_html, report, readme):
             expected.append([label, title, f'{rates["pp"]:,.2f}', *[f'{r["tg"]:.2f}' for r in samples],
                              f'{rates["tg"]:.2f}', f"{delta:+.2f}%" if mode != "ar" else "Control",
                              f"{counts[0]}/{counts[1]}" if mode != "ar" else "None"])
-    table = MatchedTable("g01-halo-c8-vector-table")
+    table = MatchedTable(f"g01-halo-c8-{table_id}-table")
     table.feed(bench_html)
     if table.rows != expected or any("| " + " | ".join(row) + " |" not in report for row in expected):
         raise SystemExit("C8 vector table differs from measured timings")

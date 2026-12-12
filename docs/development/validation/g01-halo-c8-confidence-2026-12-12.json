@@ -1,0 +1,196 @@
+{
+  "bench_sha256": "cb2d47fede4dafdc962485425aa76e389a6d7a4db85ce450acb4fa0f123ef153",
+  "build_id": "25eb42d456ea6aa12d52d6057011d003ac527682",
+  "diagnostic_only": true,
+  "filtering": false,
+  "fixture": {
+    "fixed_logits": 18,
+    "max_abs_error": 1.92082598e-08,
+    "refused": 3
+  },
+  "fixture_sha256": "7e7df7dcf96690c04cd3ede5f952699ed4015bdf4420a921b814f86bddf85b1d",
+  "plan_sha256": "3230517238471c94c0bc5705e45246b63235384204e6a6ffa5a768a882971ee5",
+  "release_sha256": "192c8bf2cd2a891d74b72c539e6ff7e5f960b12e2629d2c44b2eef44e506400e",
+  "scope": "g01-unified-confidence-trace-c8-20261212-r1",
+  "strong_sha256": "c2088b1378dfb6e45d7d04954d2e83f9f72deade9e024e43f1b446457d45b41d",
+  "trials": {
+    "q2": {
+      "accepted": 330,
+      "advances": 694,
+      "calls": 99,
+      "exact_output_ids": 1024,
+      "frozen_layout": {
+        "all_groups_moved_to_eight_or_fewer": 3,
+        "all_groups_over_eight": 86,
+        "full_drops": 282,
+        "full_groups": 77,
+        "full_rows": 1231,
+        "full_widths": {
+          "15": 1,
+          "16": 76
+        },
+        "full_widths_after_cut": {
+          "10": 4,
+          "11": 13,
+          "12": 26,
+          "13": 20,
+          "14": 10,
+          "15": 3,
+          "9": 1
+        }
+      },
+      "offered": 686,
+      "peak_cpu_mc": 93000,
+      "replayed_corrections": 0,
+      "seed_sizes": [],
+      "target_positions": 1380,
+      "trace_sha256": "12bc777f70ab90f66c9ad1c539a4c2cebdb410806ae40a93bb42ece66e031ecf",
+      "vector": {
+        "accepted": 327,
+        "below_accepted": 72,
+        "below_rejected": 242,
+        "bins": [
+          {
+            "accepted": 14,
+            "begin": 0,
+            "offered": 91
+          },
+          {
+            "accepted": 31,
+            "begin": 0.25,
+            "offered": 159
+          },
+          {
+            "accepted": 27,
+            "begin": 0.5,
+            "offered": 64
+          },
+          {
+            "accepted": 34,
+            "begin": 0.6,
+            "offered": 71
+          },
+          {
+            "accepted": 39,
+            "begin": 0.75,
+            "offered": 80
+          },
+          {
+            "accepted": 182,
+            "begin": 0.9,
+            "offered": 216
+          }
+        ],
+        "cutoff_bits": 1058642330,
+        "groups": {
+          "affected": 91,
+          "all_below": 0,
+          "eight_users_affected": 77,
+          "total": 99,
+          "vector": 91
+        },
+        "offered": 681,
+        "table_lookups": 16,
+        "unscored": 5,
+        "unscored_accepted": 3,
+        "widths": {
+          "248320": 221,
+          "99328": 460
+        }
+      }
+    },
+    "q4": {
+      "accepted": 344,
+      "advances": 680,
+      "calls": 94,
+      "exact_output_ids": 1024,
+      "frozen_layout": {
+        "all_groups_moved_to_eight_or_fewer": 3,
+        "all_groups_over_eight": 80,
+        "full_drops": 252,
+        "full_groups": 69,
+        "full_rows": 1103,
+        "full_widths": {
+          "15": 1,
+          "16": 68
+        },
+        "full_widths_after_cut": {
+          "10": 4,
+          "11": 11,
+          "12": 25,
+          "13": 18,
+          "14": 10,
+          "16": 1
+        }
+      },
+      "offered": 667,
+      "peak_cpu_mc": 94125,
+      "replayed_corrections": 0,
+      "seed_sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "target_positions": 1347,
+      "trace_sha256": "bf2a0abd5d973391e9e7df9e3ef84dd6e018495d29e46005b4636f754454a62a",
+      "vector": {
+        "accepted": 333,
+        "below_accepted": 75,
+        "below_rejected": 218,
+        "bins": [
+          {
+            "accepted": 13,
+            "begin": 0,
+            "offered": 96
+          },
+          {
+            "accepted": 37,
+            "begin": 0.25,
+            "offered": 141
+          },
+          {
+            "accepted": 25,
+            "begin": 0.5,
+            "offered": 56
+          },
+          {
+            "accepted": 37,
+            "begin": 0.6,
+            "offered": 80
+          },
+          {
+            "accepted": 73,
+            "begin": 0.75,
+            "offered": 99
+          },
+          {
+            "accepted": 148,
+            "begin": 0.9,
+            "offered": 167
+          }
+        ],
+        "cutoff_bits": 1058642330,
+        "groups": {
+          "affected": 83,
+          "all_below": 1,
+          "eight_users_affected": 68,
+          "total": 122,
+          "vector": 86
+        },
+        "offered": 639,
+        "table_lookups": 10,
+        "unscored": 28,
+        "unscored_accepted": 11,
+        "widths": {
+          "248320": 367,
+          "99328": 272
+        }
+      }
+    }
+  },
+  "verified_files": 32
+}
