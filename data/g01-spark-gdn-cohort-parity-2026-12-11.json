@@ -67,6 +67,78 @@
     "strong_sha256": "c0e617ee556e3e2a0626d06e120e41739dee973da7096f4ea749155748b2c98a",
     "verified_files": 22
   },
+  "final_q4": {
+    "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+    "c1_witnesses": {
+      "q4-16k-c4": {
+        "build": "e059f4d7ee2d11a298c72cbd4914a3e7f27c6ee4",
+        "input_sha256": "9c5010f0319f7aa269207cc6c65828c267a332b2e4e92fed2afe839a17026d1c",
+        "scope": "g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1",
+        "sha256": "5a86aa76f869e887d45a9351d84a350a7ea44c2e9dbfd267ee5100b8314b2621"
+      },
+      "q4-64k-c2": {
+        "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+        "input_sha256": "95f8b80ea737e0c94d590e4622d98238b68445280557fe69f48b0efa3cad074c",
+        "scope": "g01-spark-q4-c1-source-paced256k-20261211-r1",
+        "sha256": "5b68894d66418fcfa683e7b6de469d578cbf7a82207b03fd3058c51faf8bf281"
+      }
+    },
+    "cases": {
+      "q4-16k-c4": {
+        "aggregate_total_tg": 3.4837533483965943,
+        "exact_c1": true,
+        "exact_ids": 512,
+        "first_differences": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpu_peak_c": 68.0,
+        "peak_cuda_mib": 84275,
+        "platform_peak_c": 77.1,
+        "pp": 486.26202941934673,
+        "prompt": 16384,
+        "tg": 11.030469683751704,
+        "ttft_ms": [
+          122467.914966,
+          126766.476697,
+          131128.814263,
+          135462.860978
+        ],
+        "width": 4
+      },
+      "q4-64k-c2": {
+        "aggregate_total_tg": 0.9035572542936532,
+        "exact_c1": true,
+        "exact_ids": 256,
+        "first_differences": [
+          null,
+          null
+        ],
+        "gpu_peak_c": 73.0,
+        "peak_cuda_mib": 84911,
+        "platform_peak_c": 82.1,
+        "pp": 478.2974858830704,
+        "prompt": 65536,
+        "tg": 13.850332122076392,
+        "ttft_ms": [
+          269706.114655,
+          274152.880867
+        ],
+        "width": 2
+      }
+    },
+    "complete": true,
+    "exact_c1": true,
+    "exit": 0,
+    "plan_sha256": "a413b98e3734390d3be1dd23dbd1e8a1dff443c043a5674cf3c9de8a65d08751",
+    "reason": null,
+    "registry_sha256": "77d6eb51facc8349a30fd1407721882c0a3f0951ec218057d38ec3a83e78a958",
+    "scope": "g01-spark-sp18-q4-final-cohorts-20261212-r1",
+    "strong_collection_sha256": "ea7b910d04b333aa131012607ad5436dd33ea0dbd00860826afecc40932154c6",
+    "verified_files": 22
+  },
   "phase": "development",
   "platform": "DGX Spark",
   "protocol": {
