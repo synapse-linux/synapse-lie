@@ -1,16 +1,16 @@
 {
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "scope": "Reuse only the qualified grouped IQ2 gate/up for original Q2 C1 device verification on gfx1151. Keep the singleton router, shared expert, down and epilogue. The adaptive proposal policy is unchanged.",
+  "scope": "Reuse the qualified grouped IQ2 gate/up and narrow F16 HC pair on original Q2 C1 device verification on gfx1151. Preserve the singleton router, shared expert, down and epilogue for the routed gate change. The adaptive proposal policy is unchanged.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "old": "    bool lie_c1_grouped_q4_verify{false};",
-      "new": "    bool lie_c1_grouped_q4_verify{false};\n    bool lie_c1_grouped_q2_gate_verify{false};"
+      "new": "    bool lie_c1_grouped_q4_verify{false};\n    bool lie_c1_grouped_q2_gate_verify{false};\n    bool lie_c1_q2_hc_pair{false};"
     },
     {
       "path": "src/models/qwen38_flash_next/engine.cpp",
       "old": "        exec.lie_steering_values=options.lie_steering_values;",
-      "new": "        exec.lie_c1_grouped_q2_gate_verify = options.decode_concurrency == 1 && m->HasMtp() &&\n            !static_cast<bool>(m->vision_ && *m->vision_) && !MtpPromptLookupCandidate() &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_GROUPED_GATE\"));\n        exec.lie_steering_values=options.lie_steering_values;"
+      "new": "        const bool c1_text_verifier = options.decode_concurrency == 1 && m->HasMtp() &&\n            !static_cast<bool>(m->vision_ && *m->vision_) && !MtpPromptLookupCandidate();\n        exec.lie_c1_grouped_q2_gate_verify = c1_text_verifier &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_GROUPED_GATE\"));\n        exec.lie_c1_q2_hc_pair = c1_text_verifier;\n        exec.lie_steering_values=options.lie_steering_values;"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
@@ -21,6 +21,16 @@
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "    if (speculative && n >= 2 && n <= 3 && MtpVectorExactPair()) {\n      // Keep the verifier's two output rows",
       "new": "    if (grouped_mtp_q2_gate && native_q2_gate(l.ffn_gate_exps) && native_q2_gate(l.ffn_up_exps) &&\n        l.ffn_down_exps.type == GgmlType::kQ2_K && l.ffn_down_exps.cols == 768 &&\n        l.ffn_down_exps.rows == 2560 && l.ffn_down_exps.experts == 512) {\n      // Share gate/up only. Keep the singleton router, shared expert, fixed\n      // Rows4 down and epilogue in their original launches and row views.\n      struct RestoreScratch {\n        const Executor* executor;\n        Scratch scratch;\n        ~RestoreScratch() { executor->UseScratch(scratch); }\n      } restore{this, s_};\n      const auto& base = restore.scratch;\n      for (std::uint32_t row = 0; row < n; ++row) {\n        UseScratch(RowScratch(base, row));\n        if (!MoePrepared(l, s_.mixed, s_.block_out, 1, error_msg, false,\n                         nullptr, false, nullptr, RoutedExpertStop::kBeforeGate))\n          return false;\n      }\n      UseScratch(base);\n      if (!GatedExperts(l.ffn_gate_exps, l.ffn_up_exps, s_.mixed, s_.ids,\n                        s_.gate_e, n, c.num_experts_used, error_msg))\n        return false;\n      for (std::uint32_t row = 0; row < n; ++row) {\n        UseScratch(RowScratch(base, row));\n        if (!MoeExperts(l, s_.mixed, s_.block_out, 1, error_msg,\n                        nullptr, false, RoutedExpertStop::kGateReady))\n          return false;\n      }\n    } else if (speculative && n >= 2 && n <= 3 && MtpVectorExactPair()) {\n      // Keep the verifier's two output rows"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  e->options_ = options;",
+      "new": "  e->options_ = options;\n  e->options_.lie_c1_q2_hc_pair = options.lie_c1_q2_hc_pair &&\n      e->SelectMtpBatchTarget() == MtpBatchTarget::kQ2;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  // Internal same-arithmetic candidate, frozen per process for graph replay.\n  static const bool pair_enabled = [] {\n    const char* p = std::getenv(\"LIE_QWEN_MTP_HC_PAIR\");\n    return p && std::strcmp(p, \"1\") == 0;\n  }();\n  lie_qwen_hc_pair_plan pair_plan{};\n  const bool pair_candidate = pair_enabled &&\n      lie_qwen_hc_pair_plan_make(&projection_request, &pair_plan);",
+      "new": "  // Resolve the qualification override once for stable graph replay.\n  static const int hc_pair_override = [] {\n    const char* p = std::getenv(\"LIE_QWEN_MTP_HC_PAIR\");\n    return p ? (lie_kernel_variant_enabled(false, p) ? 1 : 0) : -1;\n  }();\n  const bool qualified_hc_pair = options_.lie_c1_q2_hc_pair &&\n      n_tokens >= 2 && n_tokens <= 3 && MtpTracePosition() == UINT32_MAX &&\n      lie_gufo::activation_observer == nullptr;\n  lie_qwen_hc_pair_plan pair_plan{};\n  const bool pair_candidate = exact_verify_pair &&\n      (hc_pair_override < 0 ? qualified_hc_pair : hc_pair_override == 1) &&\n      lie_qwen_hc_pair_plan_make(&projection_request, &pair_plan);"
     }
   ]
 }

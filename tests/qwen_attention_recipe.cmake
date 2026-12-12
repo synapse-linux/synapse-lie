@@ -67,13 +67,38 @@ foreach(q2_gate_needle IN ITEMS
   endif()
 endforeach()
 string(FIND "${guarded_engine}"
-  "exec.lie_c1_grouped_q2_gate_verify = options.decode_concurrency == 1 && m->HasMtp()"
+  "exec.lie_c1_grouped_q2_gate_verify = c1_text_verifier &&"
   q2_gate_admission)
 string(FIND "${guarded_engine}"
   "true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_GROUPED_GATE\")" q2_gate_default)
 if(q2_gate_admission LESS 0 OR q2_gate_default LESS 0 OR
    unguarded_engine MATCHES "lie_c1_grouped_q2_gate_verify")
   message(FATAL_ERROR "Grouped Q2 gate must retain C1 scope, default selection and opt-out")
+endif()
+foreach(q2_hc_needle IN ITEMS
+    "const bool c1_text_verifier = options.decode_concurrency == 1 && m->HasMtp()"
+    "!static_cast<bool>(m->vision_ && *m->vision_) && !MtpPromptLookupCandidate()"
+    "exec.lie_c1_q2_hc_pair = c1_text_verifier;")
+  string(FIND "${guarded_engine}" "${q2_hc_needle}" q2_hc_offset)
+  if(q2_hc_offset LESS 0 OR unguarded_engine MATCHES "lie_c1_q2_hc_pair")
+    message(FATAL_ERROR "Paired HC default escaped the qualified C1 text verifier")
+  endif()
+endforeach()
+foreach(q2_hc_needle IN ITEMS
+    "e->options_.lie_c1_q2_hc_pair = options.lie_c1_q2_hc_pair &&"
+    "e->SelectMtpBatchTarget() == MtpBatchTarget::kQ2"
+    "const bool qualified_hc_pair = options_.lie_c1_q2_hc_pair &&"
+    "n_tokens >= 2 && n_tokens <= 3 && MtpTracePosition() == UINT32_MAX"
+    "const bool pair_candidate = exact_verify_pair &&"
+    "hc_pair_override < 0 ? qualified_hc_pair : hc_pair_override == 1")
+  string(FIND "${guarded_executor}" "${q2_hc_needle}" q2_hc_offset)
+  if(q2_hc_offset LESS 0)
+    message(FATAL_ERROR "Paired HC default lost its exact Q2 verifier scope or diagnostic override: ${q2_hc_needle}")
+  endif()
+endforeach()
+file(READ "${REPOSITORY}/adapters/gufo.cpp" q2_hc_identity)
+if(NOT q2_hc_identity MATCHES "/q2-serial-hc-v1" OR NOT q2_hc_identity MATCHES "/hc-pair-forced-v1")
+  message(FATAL_ERROR "Paired HC comparison arms alias SSD state identity")
 endif()
 string(FIND "${guarded_engine}" "lie_qwen_mtp_length_batch_second_draft_mask(rows.data(), requests.size(), cohort_gate)" depth_call)
 string(FIND "${guarded_engine}" "false, std::getenv(\"LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT\")" depth_default)

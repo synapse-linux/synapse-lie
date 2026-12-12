@@ -825,11 +825,17 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
                 std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
                 m->runtime->state_quant==2 && m->runtime->width==1 &&
                 !lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_GROUPED_GATE"));
-            const int length=std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s%s",
+            const char *hc_pair_selector=std::getenv("LIE_QWEN_MTP_HC_PAIR");
+            const bool hc_pair_forced=lie_kernel_variant_enabled(false,hc_pair_selector);
+            const bool serial_q2_hc=hc_pair_selector && !hc_pair_forced && LIE_QWEN_Q2_OPTIMIZED &&
+                std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
+                m->runtime->state_quant==2 && m->runtime->width==1;
+            const char *hc_policy=hc_pair_forced?"/hc-pair-forced-v1":serial_q2_hc?"/q2-serial-hc-v1":"";
+            const int length=std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s%s%s",
                 m->runtime->drafts,grouped_target?"":"/q4-routed-control-v1",
                 serial_q2_gate?"/q2-serial-gate-v1":"",
                 late_panel?"/q2-prompt-panel16-v3":panel16?"/q2-prompt-panel16-v2":"",
-                late_hc?"/q2-prompt-hc-v2":resumed_hc?"/q2-prompt-hc-v1":"");
+                late_hc?"/q2-prompt-hc-v2":resumed_hc?"/q2-prompt-hc-v1":"",hc_policy);
             if(length<0||static_cast<size_t>(length)>=sizeof(mtp_policy))
                 return error(e,LIE_INVALID,"SSD MTP policy identity overflow");
         }
