@@ -1451,6 +1451,82 @@ Release `8cdf72a6dcdcd739a33d8df5bd936a670091a9f02d56f4194db66c1e066c2139`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-cache-resident-20261212-r1/`.
 Run `python3 replay-review.py` in that scope.
 
+#### Halo Q4 reader comparison with pre-submit page masks
+
+The link-only observer in `d68ac1368` saves exactly which pages a
+requested gather needs and which of those pages are resident before
+the reader sees the request. The original PP2048/TG128 Q4 MTP inputs
+hit the same 34,002 file pages on every request. Their sorted page
+IDs match the sealed prior per-read footprint. One relinked
+`912c8b9ec` binary carries the same HIP image and toggles only the
+existing async backend. The two positive arms each reach 32 rings
+and 16,028 batches with zero reader failures.
+
+| First request | Missing pages, synchronous / async | Blocked PLE, synchronous / async (ms) | First-token delta, async minus sync (ms) |
+| --- | ---: | ---: | ---: |
+| Synchronous first | 303 / 1,649 | 20.95 / 103.85 | +88.00 |
+| Async first | 3,383 / 6,336 | 200.67 / 260.90 | +60.45 |
+
+Across the eight paired requests the first-token delta follows the
+blocked wait to within 10.11 ms. The page sampling itself takes
+22.09–31.93 ms. The steady PP medians are 1,620.61 and 1,543.06 tok/s.
+Every paired missing-page set differs, including when both requests
+observe the same overall footprint. Treat the rates as diagnostic
+and retain the synchronous default pending a matched cold comparison.
+
+The four MTP arms, all 2,048 output IDs, independent review, 41 artifact
+hashes and two empty retirement scans pass. The normal and sanitizer
+host fixtures each pass all ten observer cases.
+Plan `3d890769ab01c3ebee7301411aa951c75275671929952eb50c956adaf130ee23`.
+Strong closure `e555d961cd6f558af2456fad49b9ab324692fd372ded91a03fda21adba336a82`.
+Release `7faf35c6884ca56c887ceed4430a9592538f2fe5ab1848b39589ee0ea8ac1622`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-current-async-pages-20261212-r1/`.
+
+A CPU-only proof makes two Btrfs reflinks of an owned 512 KiB fixture.
+The source has 128 resident pages and both copies have zero. Reading
+one clone makes one of its pages resident while the other clone
+remains at zero. All bytes match and the source size, mtime and ctime
+agree with the starting values. The fixture establishes cache isolation for
+that case. The real Q4 cold comparison requires the pre-submit
+observer to verify the page set after model loading.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-ple-cold-inode-fixture-20261212-r1/`.
+
+#### Halo Q4 reader comparison with the same cold file pages
+
+The controlled follow-up uses an independent FICLONE inode for each
+process, ABBA, one original Q4 C1 MTP request per process, cache off,
+physical PP2048/chunk2048/TG128 and the same release allocation and
+HIP image. The source and copied header identities verify. All 34,002
+required pages are sampled as missing in each first gather. The
+backend reaches 32 async rings and 4,007 batches in each positive arm.
+Both pairs preserve all output IDs, 77 proposals, 57 accepts and 71
+decode calls per request.
+
+| Pair order | PP off → on (tok/s) | TG off → on (tok/s) | Blocked PLE off → on (ms) | First-token latency off → on (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Synchronous first | 785.07 → 884.13 | 32.60 → 32.61 | 1,366.64 → 1,084.12 | 2,833.72 → 2,540.11 |
+| Async first | 837.54 → 890.88 | 33.01 → 32.42 | 1,210.82 → 1,066.35 | 2,671.72 → 2,520.31 |
+
+Paired PP gains are 12.62% and 6.37%. The first-token savings exceed
+the blocked-wait savings by 11.10 and 6.94 ms. The probe itself takes
+8.69–10.02 ms. Reflink and header setup, 6.50–7.72 s across the four
+private files, and model loading precede the request timers. Shared
+extents can still share storage-device caching. The matching criterion
+refers to filesystem page residency at submission. A warm comparison,
+an uninstrumented timing confirmation and the affected depth checks
+remain pending. Keep the synchronous default pending those gates.
+
+All 512 output IDs, 49 collection hashes, the frozen/independent
+review and two empty retirement scans verify. Peak CPU is 80.0 °C.
+The external probe also verifies that all four private clone paths
+are absent after release.
+Plan `0971746941894de1c296211d03fc066588a91b6aa0810311827d326978bd1d94`.
+Strong closure `276669581f1df6f16198efadb11ada5ff454b9c6831b0ec1745ee658c39f013e`.
+Release `d6db38fc60ed5a46bfd2fa5496dad9aec36579916e4f375b649bde1ef3fc9fe5`.
+Registry `b37b33b3c7123178185ae3d90a6d24ac92f10986c951f45f90b72236bde4d711`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-current-async-reflink-20261212-r1/`.
+Run `python3 review.py remote "$(cat plan.sha256)"` in that scope.
+
 #### Four-head dense F32 attention at fixed 2K
 
 The paired workgroup change shares half K/V loads across four query heads
