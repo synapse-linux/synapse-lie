@@ -163,7 +163,7 @@ __device__ __forceinline__ void store_down(lie_cuda_qwen4exp_q4_experts_args a,
     if constexpr (F32) ((float *)a.output.data)[at] = value;
     else ((B *)a.output.data)[at] = __float2bfloat16_rn(value);
 }
-template<bool DecodeC1>
+template<bool DecodeC1, bool AlignedWords = false>
 __device__ __forceinline__ void gate_up_direct(lie_cuda_qwen4exp_q4_experts_args a) {
     const unsigned row = blockIdx.x * 4 + threadIdx.x / 32, lane = threadIdx.x & 31;
     const unsigned token = blockIdx.z, slot = blockIdx.y;
@@ -179,8 +179,8 @@ __device__ __forceinline__ void gate_up_direct(lie_cuda_qwen4exp_q4_experts_args
         const B *x = (const B *)a.x.data + (size_t)token * a.input_stride;
         for (unsigned k = lane * 4; k < 2560; k += 128) {
             const uint2 v = lie_bf16_vector::load4(x + k);
-            const float4 gv = DecodeC1 ? q4_value4_decode_c1(gate, k) : q4_value4(gate, k);
-            const float4 uv = DecodeC1 ? q4_value4_decode_c1(up, k) : q4_value4(up, k);
+            const float4 gv = DecodeC1 ? q4_value4_decode_c1(gate, k) : q4_value4<AlignedWords>(gate, k);
+            const float4 uv = DecodeC1 ? q4_value4_decode_c1(up, k) : q4_value4<AlignedWords>(up, k);
             #pragma unroll
             for (unsigned j = 0; j < 4; ++j) {
                 const float xv = lie_bf16_vector::component(v, j);
@@ -194,6 +194,9 @@ __device__ __forceinline__ void gate_up_direct(lie_cuda_qwen4exp_q4_experts_args
 }
 __global__ void gate_up(lie_cuda_qwen4exp_q4_experts_args a) {
     gate_up_direct<false>(a);
+}
+__global__ void gate_up_aligned_words(lie_cuda_qwen4exp_q4_experts_args a) {
+    gate_up_direct<false, true>(a);
 }
 __global__ void gate_up_decode_c1(lie_cuda_qwen4exp_q4_experts_args a) {
     gate_up_direct<true>(a);
@@ -433,8 +436,12 @@ lie_status launched(lie_error *e) {
     return LIE_BACKEND_FAILED;
 }
 }
-extern "C" lie_status lie_cuda_qwen4exp_q4_gate_up_kernel(const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {
-    gate_up<<<dim3(160, 11, a->rows), 128, 0, (cudaStream_t)a->stream>>>(*a);
+extern "C" lie_status lie_cuda_qwen4exp_q4_gate_up_kernel(
+    const lie_cuda_qwen4exp_q4_experts_args *a, bool aligned_words, lie_error *e) {
+    const dim3 grid(160, 11, a->rows);
+    const auto stream = static_cast<cudaStream_t>(a->stream);
+    if (aligned_words) gate_up_aligned_words<<<grid, 128, 0, stream>>>(*a);
+    else gate_up<<<grid, 128, 0, stream>>>(*a);
     return launched(e);
 }
 extern "C" lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q4_experts_args *a, lie_error *e) {

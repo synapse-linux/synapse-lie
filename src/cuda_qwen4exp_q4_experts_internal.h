@@ -7,7 +7,8 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-lie_status lie_cuda_qwen4exp_q4_gate_up_kernel(const lie_cuda_qwen4exp_q4_experts_args *, lie_error *);
+lie_status lie_cuda_qwen4exp_q4_gate_up_kernel(const lie_cuda_qwen4exp_q4_experts_args *,
+    bool aligned_words, lie_error *);
 lie_status lie_cuda_qwen4exp_q4_down_kernel(const lie_cuda_qwen4exp_q4_experts_args *, lie_error *);
 lie_status lie_cuda_qwen4exp_q4_decode_c1_kernels(const lie_cuda_qwen4exp_q4_experts_args *, lie_error *);
 lie_status lie_cuda_qwen4exp_q4_experts_enqueue_decode_c1(const lie_cuda_qwen4exp_q4_experts_args *, lie_error *);
