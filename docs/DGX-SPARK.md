@@ -937,6 +937,30 @@ has median per-user PP/TG 487.28/7.82 and aggregate end-to-end TG 3.58
 tok/s. Wider Q4 cohort depths and the remaining SP16–SP18 gates are
 open. [Gated C1 and C8 replay](PROGRESS.md#december-12--qualify-original-q4-c8-against-same-build-c1-at-16k).
 
+The original Q4 C2 cohort also reaches 131,072 physical tokens per user.
+Both output streams match the same-build paced C1 reference. The cold
+cohort measures per-user PP/TG 470.18/14.28 tok/s and peaks at 88,082 MiB
+CUDA memory and 83.9 °C platform temperature.
+[Gated 128K C2 replay](PROGRESS.md#december-12--qualify-original-q4-c2-at-128k).
+
+The SP18 memory screen reuses the loaded-weight and scratch allowances
+from the admitted Q2 deep C4 and Q4 16K C8 plans. It scales only the
+retained arena estimate by session count at each `prompt + 128 + 1`
+capacity. The same 100 GiB planning screen bounds subsequent clean
+comparisons.
+
+| Model | Physical prompt per user | C2 estimate (GiB) | C4 estimate (GiB) | C8 estimate (GiB) |
+|---|---:|---:|---:|---:|
+| Q2 | 131,072 | 62.86 | 70.81 | 86.71 |
+| Q2 | 262,015 | 67.32 | 79.73 | 104.56 |
+| Q4 | 131,072 | 86.76 | 94.71 | 110.61 |
+| Q4 | 262,015 | 91.22 | 103.64 | 128.47 |
+
+These are capacity estimates from existing allowances. Live
+loader, transient memory, temperature and output checks remain
+part of each admitted shape. Run `python3 replay.py` from
+`evidence/g01-spark-sp18-cohort-capacity-replay-20261212-r1/`.
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).

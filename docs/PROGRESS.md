@@ -1,3 +1,21 @@
+## December 12 — Qualify original Q4 C2 at 128K
+
+The normal `c469cfd5f` build serves two original-Q4 AR sequences, each
+with 131,072 physical input tokens, chunk2048, TG128 and cache off. The
+shared core issues 127 two-row decode calls and two single-row calls.
+All 256 output IDs match the archived same-build paced C1 frontier.
+Cold full-prompt PP/TG medians per user are 470.18/14.28 tok/s. The
+aggregate output rate including prefill is 0.45 tok/s. TTFT is
+553.06–557.63 s and peak CUDA use is 88,082 MiB.
+
+Platform peaks at 83.9 °C and GPU at 75.0 °C. The keeper exits 0 and
+the independent release verifies 15 files, ten sealed hashes and
+two empty scans. SP18 remains open. Plan
+`f9ae0c2a19d00f4262d099b01457a3d069403bff42dfe4089c91e8812e6b66be`.
+Registry `578a2c9d96562aefa2088711ead374ac942069826f3c52ce5f9100ea5934a1c4`.
+Run `python3 replay.py` from
+`evidence/g01-spark-sp18-q4-128k-c2-20261212-r1/`.
+
 ## December 12 — Qualify original Q4 C8 against same-build C1 at 16K
 
 The normal `c469cfd5f` runs one cold C1 control and one cold C8 cohort,
