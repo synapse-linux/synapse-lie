@@ -1,3 +1,24 @@
+## December 12 — Select the aligned direct Q4_K decode transport
+
+Original Q4 at fixed physical PP2048, chunk2048, TG32 and cache off
+uses the same-binary relink in three ABBA groups. At C8, aggregate
+decode service moves from 64.17 to 66.21 tok/s with the common prompt
+and from 59.67 to 60.74 with eight mixed prompts. Both opposing pairs
+improve in each C8 group. Median PP changes are −0.09% and +0.00%.
+The C1 control falls 0.59% in decode service within its 2% gate.
+All 3,200 output IDs agree. In the separate mixed C8 traces, gate/up
+takes 44.767 → 42.121 ms and the full device round takes
+125.848 → 123.385 ms. All 112 sealed hashes, four binary traces,
+local replay and independent release pass. Scope
+`evidence/g01-spark-q4-cohort-words-model2k-20261212-r1/`, registry
+`37c735e028c504df1f4d3ce504f4f16e63c4b1e6e3cc47dd0700291c7565f29d`.
+
+`b4dddc394` selects the leaf for direct Q4 decode at two through eight
+rows with 16-byte aligned gate/up bases. The host fixture exercises
+fallbacks for width, prefill, either misaligned base and opt-out, with
+three normal and three sanitized passes. Scope
+`evidence/g01-spark-q4-cohort-words-auto-host-20261212-r1/`.
+
 ## December 12 — Qualify the isolated aligned Q4_K decode transport
 
 In two original Q4 C8 AR route captures with physical PP2048, chunk2048,
