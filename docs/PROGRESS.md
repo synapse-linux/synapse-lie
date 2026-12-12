@@ -1,3 +1,18 @@
+## December 12 — Halo Q2 C8 Q8 output
+
+The [projection and model comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-target-q8-output)
+at `6226944e0` isolates the K6144 output in the verifier. Native width 16
+takes 91.07 µs versus 119.20 µs for two slices. The matched model
+uses the new tile 4,128 times in its separate witness.
+Mean per-run MTP TG 79.23 → 79.19, AR 89.79. Mean PP 1141.05 → 1135.59.
+The paired changes have opposite signs. Keep the tile off by default. The candidate would need
+15.42 ms less per scheduler call at this acceptance to match AR.
+All six arms retain the 1,024 IDs. The per-user audit also reconciles
+the earlier 694 advances plus 330 accepted drafts against 1,024 outputs.
+Both operator scopes and the original-model scope were released and
+independently verified. Preview checks and negative controls are in
+`evidence/g01-c8-q8-preview-20261212-r1/`. Point remains occupied.
+
 ## December 12 — Halo C8 verifier measurements
 
 Two isolated experiments on the December 11 original Q2 cohort preserve

@@ -5,17 +5,61 @@
       "ar": [
         {
           "accepted": 0,
+          "batch_rows": 1022,
           "calls": 135,
           "decode_ns": 11758356584,
           "exact_output_ids": 1024,
           "log_sha256": "d2e9526150c69e9b2df55270f249732743c47119da9a965f6ae66b38b8a37d54",
           "offered": 0,
+          "per_user": [
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            }
+          ],
           "period_two_users": [
             1,
             5,
             6
           ],
           "prefill_ns": 55857394217,
+          "single_calls": 2,
           "unique_ids": [
             79,
             2,
@@ -33,17 +77,61 @@
       "mtp": [
         {
           "accepted": 474,
+          "batch_rows": 544,
           "calls": 81,
           "decode_ns": 10082657513,
           "exact_output_ids": 1024,
           "log_sha256": "95ecb36a280d6128e1305450e07d7b4fc6a6d04284c65f97cc85a8d59b395a88",
           "offered": 544,
+          "per_user": [
+            {
+              "accepted": 53,
+              "calls": 75,
+              "offered": 73
+            },
+            {
+              "accepted": 64,
+              "calls": 64,
+              "offered": 64
+            },
+            {
+              "accepted": 63,
+              "calls": 65,
+              "offered": 64
+            },
+            {
+              "accepted": 56,
+              "calls": 72,
+              "offered": 72
+            },
+            {
+              "accepted": 56,
+              "calls": 72,
+              "offered": 71
+            },
+            {
+              "accepted": 64,
+              "calls": 64,
+              "offered": 64
+            },
+            {
+              "accepted": 64,
+              "calls": 64,
+              "offered": 64
+            },
+            {
+              "accepted": 54,
+              "calls": 74,
+              "offered": 72
+            }
+          ],
           "period_two_users": [
             1,
             5,
             6
           ],
           "prefill_ns": 56846882891,
+          "single_calls": 6,
           "unique_ids": [
             79,
             2,
@@ -57,17 +145,61 @@
         },
         {
           "accepted": 474,
+          "batch_rows": 544,
           "calls": 81,
           "decode_ns": 10312268286,
           "exact_output_ids": 1024,
           "log_sha256": "88ec27876399bb0ebd0adbdada66e4cccd3b427dab06988ba32808aad3af666b",
           "offered": 544,
+          "per_user": [
+            {
+              "accepted": 53,
+              "calls": 75,
+              "offered": 73
+            },
+            {
+              "accepted": 64,
+              "calls": 64,
+              "offered": 64
+            },
+            {
+              "accepted": 63,
+              "calls": 65,
+              "offered": 64
+            },
+            {
+              "accepted": 56,
+              "calls": 72,
+              "offered": 72
+            },
+            {
+              "accepted": 56,
+              "calls": 72,
+              "offered": 71
+            },
+            {
+              "accepted": 64,
+              "calls": 64,
+              "offered": 64
+            },
+            {
+              "accepted": 64,
+              "calls": 64,
+              "offered": 64
+            },
+            {
+              "accepted": 54,
+              "calls": 74,
+              "offered": 72
+            }
+          ],
           "period_two_users": [
             1,
             5,
             6
           ],
           "prefill_ns": 56780082842,
+          "single_calls": 6,
           "unique_ids": [
             79,
             2,
@@ -85,13 +217,57 @@
       "ar": [
         {
           "accepted": 0,
+          "batch_rows": 1022,
           "calls": 135,
           "decode_ns": 11462912204,
           "exact_output_ids": 1024,
           "log_sha256": "00290a5de1c1749da65f0d13981703bed98f72b2de3b41ec1f9cfe91e4087831",
           "offered": 0,
+          "per_user": [
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            },
+            {
+              "accepted": 0,
+              "calls": 128,
+              "offered": 0
+            }
+          ],
           "period_two_users": [],
           "prefill_ns": 57278436357,
+          "single_calls": 2,
           "unique_ids": [
             91,
             74,
@@ -109,13 +285,57 @@
       "mtp": [
         {
           "accepted": 330,
+          "batch_rows": 687,
           "calls": 99,
           "decode_ns": 12743608820,
           "exact_output_ids": 1024,
           "log_sha256": "6943a32abe79dfc5bff7025db4ffe49056c1a60277fece2cc4537c3983dd2dbc",
           "offered": 686,
+          "per_user": [
+            {
+              "accepted": 37,
+              "calls": 91,
+              "offered": 89
+            },
+            {
+              "accepted": 41,
+              "calls": 87,
+              "offered": 86
+            },
+            {
+              "accepted": 45,
+              "calls": 83,
+              "offered": 83
+            },
+            {
+              "accepted": 41,
+              "calls": 87,
+              "offered": 86
+            },
+            {
+              "accepted": 33,
+              "calls": 95,
+              "offered": 93
+            },
+            {
+              "accepted": 40,
+              "calls": 88,
+              "offered": 87
+            },
+            {
+              "accepted": 50,
+              "calls": 78,
+              "offered": 77
+            },
+            {
+              "accepted": 43,
+              "calls": 85,
+              "offered": 85
+            }
+          ],
           "period_two_users": [],
           "prefill_ns": 59431850427,
+          "single_calls": 7,
           "unique_ids": [
             91,
             74,
@@ -129,13 +349,57 @@
         },
         {
           "accepted": 330,
+          "batch_rows": 687,
           "calls": 99,
           "decode_ns": 13129291645,
           "exact_output_ids": 1024,
           "log_sha256": "67006559784ec3a36e1e0e5c9b92228490db861f9f68f96458897a5f95385abe",
           "offered": 686,
+          "per_user": [
+            {
+              "accepted": 37,
+              "calls": 91,
+              "offered": 89
+            },
+            {
+              "accepted": 41,
+              "calls": 87,
+              "offered": 86
+            },
+            {
+              "accepted": 45,
+              "calls": 83,
+              "offered": 83
+            },
+            {
+              "accepted": 41,
+              "calls": 87,
+              "offered": 86
+            },
+            {
+              "accepted": 33,
+              "calls": 95,
+              "offered": 93
+            },
+            {
+              "accepted": 40,
+              "calls": 88,
+              "offered": 87
+            },
+            {
+              "accepted": 50,
+              "calls": 78,
+              "offered": 77
+            },
+            {
+              "accepted": 43,
+              "calls": 85,
+              "offered": 85
+            }
+          ],
           "period_two_users": [],
           "prefill_ns": 57854963793,
+          "single_calls": 7,
           "unique_ids": [
             91,
             74,
