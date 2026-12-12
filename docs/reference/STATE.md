@@ -500,6 +500,14 @@ and defer a sampled correction in their original order. The provider still
 prepares and verifies proposals and owns device execution; this publication
 boundary does not qualify original-model output or retire `Session`.
 
+The guarded gfx1151 original Q2 batch target has a separate, default-off
+diagnostic `LIE_DIAG_QWEN_BATCH_HC_UP=1`. Only target calls with 9–16
+positions can select the existing packed HC up projection (F16 weights,
+10,240 outputs, 320 inputs). The helper takes complete aligned groups
+of eight and preserves the generic reduction for tails and misalignment.
+The predictor, prefill, ordinary eight-row decode and Q4 retain their
+existing routes. No new state or snapshot format is introduced.
+
 For the guarded Halo Q2 two-position greedy target, the diagnostic
 `LIE_DIAG_QWEN_BATCH_FIRST_VIEW=1` exchanges live GDN and convolution
 views with the complete first rollback row after rejection and a successful

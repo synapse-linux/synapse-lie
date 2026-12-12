@@ -35,6 +35,17 @@ set(engine src/models/qwen38_flash_next/engine.cpp)
 lie_variant_files(ON ON guarded guarded_changed)
 string(JSON guarded_executor GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 string(JSON guarded_batch_tail GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
+# Only the wide verifier in the guarded recipe may request packed HC rows.
+string(JSON earlier_batch GET "${before_changed}" src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
+foreach(fragment IN ITEMS "wide_q2 = target_forward && route == MtpBatchTarget::kQ2"
+    "rows > kDecodeRows && rows <= 2 * kDecodeRows" "wide_q2 ? std::getenv"
+    "LIE_DIAG_QWEN_BATCH_HC_UP" "lie_hip_qwen_small_gemm_rows_hc_packed("
+    "else if (!DenseBatch(m.up, s_.lo, s_.hc_gate, rows, error))")
+  string(FIND "${guarded_batch_tail}" "${fragment}" present)
+  if(present LESS 0 OR earlier_batch MATCHES "LIE_DIAG_QWEN_BATCH_HC_UP")
+    message(FATAL_ERROR "Packed HC up lost its guarded target or fallback: ${fragment}")
+  endif()
+endforeach()
 # Paired rejection can borrow row zero only inside a grouped Q2 target.
 # Both graph capture/replay and slot retirement require canonical addresses.
 string(JSON earlier_executor GET "${before_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)

@@ -521,4 +521,5 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-attention-fixed-surface-candidate-edits.json
   third_party/gufo/qwen-attention-fixed-surface.json)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
-  adapters/hip/qwen-rollback-views.inc adapters/gufo-state/qwen-mtp-first-view-edits.json)
+  adapters/hip/qwen-rollback-views.inc adapters/gufo-state/qwen-mtp-first-view-edits.json
+  adapters/gufo-state/qwen-mtp-target-hc-up-edits.json)
