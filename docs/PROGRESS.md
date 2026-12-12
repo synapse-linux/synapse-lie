@@ -1,3 +1,15 @@
+## December 12 — Qualify automatic paired HC on original-Q2 HTTP tasks
+
+The normal `ab45b9fcd` server runs exact recall, integer JSON arithmetic
+and typed tool arguments in two owned C1 MTP arms. The default and
+opt-out produce identical passing answers, finish/usage details and
+speculative counts at YaRN2 capacity 262,273. The three prompts use
+3,051–3,369 tokens across two cold prefill chunks. All 36 sealed files
+rehash, the offline review matches and independent retirement verifies.
+Plan `d36225afb833b347f847c3705add52f19ef56627ab1af37b6b498914f3d4df3f`.
+Registry `030abcb5b1f4398604f75e896e1ddef1747149ffd5dca7822652a7f883603d52`.
+Scope `evidence/g01-halo-q2-mtp-hc-pair-default-http-20261212-r1/`.
+
 ## December 12 — Qualify automatic paired HC at 8K on one Halo build
 
 Original Q2 adaptive MTP on `ab45b9fcd`, C1, physical 8,192 IDs,
