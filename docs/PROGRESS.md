@@ -1,3 +1,22 @@
+## December 12 — Qualify normal original Q4 C4 at 16K and C2 at 64K
+
+On the normal `c469cfd5f` build, cold original Q4 native-RoPE cohorts
+reach the full requested AR decode widths at chunk2048 and TG128. At
+16,384 tokens C4, median per-user PP/TG are 486.26/11.03 tok/s and all
+512 output IDs match the archived C1 sequence. At 65,536 tokens C2,
+the corresponding rates are 478.30/13.85 and all 256 IDs match the
+same-build C1 first frontier. The whole-request aggregate rates are
+3.48 and 0.90 tok/s. Each case contributes one cold observation.
+
+Sampled CUDA memory peaks are 84,275 and 84,911 MiB. Platform temperatures
+peak at 77.1 °C and 82.1 °C. Both workloads, all 22 collected hashes,
+the independent replay and two empty retirement scans pass. The original
+lock was recovered. Wider SP18 qualification remains open.
+Plan `a413b98e3734390d3be1dd23dbd1e8a1dff443c043a5674cf3c9de8a65d08751`.
+Registry `77d6eb51facc8349a30fd1407721882c0a3f0951ec218057d38ec3a83e78a958`.
+Run `python3 replay.py` from
+`evidence/g01-spark-sp18-q4-final-cohorts-20261212-r1/`.
+
 ## December 12 — Complete the retained SP16 ring response
 
 The original Q2 C1 AR pair reuses the physical 2,048-token SPSC input
