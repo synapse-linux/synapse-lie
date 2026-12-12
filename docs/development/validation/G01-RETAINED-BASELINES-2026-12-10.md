@@ -10949,6 +10949,99 @@ worktree with retained local evidence, reproduce the report with
 python3 -B tools/qualification/qwen-mtp-confidence/phase_cost.py evidence/g01-unified-c8-phase-split-20261212-r1
 ```
 
+#### Halo Q4 C8 ready peers during session arrivals
+
+The [phase observations](#halo-mixed-c8-host-phases-and-q4-session-arrivals)
+identified seven early calls with 35 individual row steps. Keeping
+per-session initialization matters. In the retained November 30
+`halo-qwen-q4-mtp-serial-seed8k-20261130-r1` review, a position-only
+check passed C8 but the second C2 stream diverged at index 10
+(248046 versus 11). The corresponding `runtime-seed8k` review passed
+both token checks. These are historical observations from the
+`q4-deepseek41-integration` worktree.
+
+At `3d80e7482`, the opt-in `LIE_DIAG_QWEN_Q4_SEED_PEERS=1` keeps
+the runtime seed test. For a mixed cohort the C17 owner supplies
+two stable index lists. Two or more ready peers share one vector
+call. Initial rows still take individual steps. The outer batch
+retains its result slots, sampler draws and cancellation epochs.
+The automatic target, Q4, text, greedy and seed checks must all pass.
+The split is off by default. C1, C2, sampled requests, Q2 and prefill
+retain their original paths.
+
+**Host checks.** All 510 seed masks for one through eight sessions
+were tested. Ten CTests passed three times each in normal and
+ASan/UBSan builds with leak detection. The fixture using the generated
+adapter fragment verified 4,096 layouts and isolated synthetic row
+failures per switch setting. These tests substitute the numerical
+steps and cannot qualify GPU cancellation or state recovery. The
+first two CPU-only reviewer rehearsals used an older fixture missing
+the binary digest field and then three diagnostic controls. The
+rehearsal with those fields restored rejects missing, duplicate,
+wrong-size and incomplete subgroups. The frozen runs explicitly set
+the filter, KV-only, plain-Q4, cost-aware and single-pass controls off.
+
+The [six verified trials](g01-halo-q4-ready-peers-2026-12-12.json)
+use the same qualification executable, original Antirez Q4 backing
+and eight distinct 8,192-token inputs. Native RoPE, capacity 16,384,
+chunk 2,048, live and RAM reuse off, greedy TG128, ignore EOS and zero
+warmups match across arms. Only B enables splitting. A and B bracket
+the change in reverse order between two AR controls. The qualification
+observer adds one host record per split. All 47 device instruction
+sections match the earlier integrated executable. Six descriptor
+addresses in one code object moved with their targets. Replay at
+`65f2f2ece` checks the symbols and the other descriptor bytes.
+
+PP and TG are aggregate tokens per second over the corresponding core
+timers. Each row covers 65,536 input and 1,024 generated tokens.
+
+| Order | PP | TG | Decode calls | Accepted / offered | Split calls | CPU peak °C |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR 1 | 1,149.27 | 72.585 | 135 | — | 0 | 91.125 |
+| MTP A1 | 1,145.03 | 70.949 | 94 | 344 / 667 | 0 | 93.000 |
+| MTP B1 | 1,185.68 | 75.881 | 94 | 344 / 667 | 6 | 89.250 |
+| MTP B2 | 1,187.28 | 75.858 | 94 | 344 / 667 | 6 | 90.250 |
+| MTP A2 | 1,186.96 | 71.071 | 94 | 344 / 667 | 0 | 88.125 |
+| AR 2 | 1,185.21 | 72.986 | 135 | — | 0 | 90.375 |
+
+Each trial reproduced every ordered output ID against the reference.
+The two MTP arms retained the same per-user proposal counts. At each
+arrival with two through seven ready peers, B batched those peers,
+covering 27 ready row steps over six calls. Each initial row remained
+individual. At two total rows only one is ready, so both remain
+individual. The change saves time inside the same 94 decode calls.
+
+Pooling equal token counts over total decode time gives 75.870 for B,
+71.010 for A and 72.785 for AR. B gains 6.84% over A and 4.24% over AR.
+Paired TG gains of 6.95% and 6.74% both exceed A's 0.17% spread.
+PP changes of +3.55% and +0.03% clear the loss guard within A's
+3.66% spread. There is no demonstrated prefill improvement. Only two
+pairs and one input set support this follow-up. Host VM counters
+include unrelated activity. The 93 °C CPU peak stayed within the
+100 °C limit.
+
+The remote reviewer passed, the supervisor released ownership and
+the independent post-release check passed. The local submit wrapper
+exited 1 with ENOSPC writing `submit.exit` after recording the remote
+success. Its missing exit file remains missing. Collection, external
+verification and finish each exited 0. The first local HIP extraction
+also hit ENOSPC. Replaying with a separate temporary directory verified
+50 files without a new GPU run. Logs are in the qualification worktree
+under `evidence/g01-unified-q4-seed-peers-c8-20261212-r1/` and
+`evidence/g01-unified-q4-seed-peers-20261212-r1/` (comparison2).
+
+Keep the switch off by default. Check C8 to C1 transitions, cancellation,
+short and repetitive inputs, and a second staggered cohort before
+considering promotion. This trial leaves Q2, C1 and sampled generation
+unqualified for this change. Replay from the unified qualification
+worktree with the retained builds and a writable temporary directory.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q4_seeds.py \
+  evidence/g01-unified-q4-seed-peers-c8-20261212-r1 \
+  --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
