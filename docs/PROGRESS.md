@@ -1,3 +1,21 @@
+## December 12 — Qualify aggregate decode service on original Spark Q2 and Q4
+
+The GPU-masked build of benchmark-only `ca0b4c1a1` reproduces the four
+audited original Q4 SASS hashes from `c469cfd5f`. The released native
+client uses the same fixed 2,048 physical IDs, chunk2048, TG32 and AR
+with cache off, at C1 and C8 on both original checkpoints. All 36 output
+streams match the archive across two samples per width and model.
+
+At C8, aggregate decode service is 67.99 tok/s Q2 and 61.48 tok/s Q4.
+Whole-request output throughput is 24.56 and 6.84 tok/s, including
+prefill. Both C8 samples per model count 256 tokens across 37 batched and
+two single decode calls. The local review verifies each numerator and
+duration, 25 files and 20 sealed artifact hashes. GPU peaks at 67 °C.
+Plan `7f18b050dc792eb0cac6afeeb676d2966403d96787e5321549a127568aa03992`.
+Registry `1836f9ef47e18c0e168f1bc5b018695a2387a1f5976a9623d7924f3955aed094`.
+Run `python3 replay.py` from
+`evidence/g01-spark-decode-service-native-model2k-20261212-r1/`.
+
 ## December 12 — Qualify original Q4 C2 at 128K
 
 The normal `c469cfd5f` build serves two original-Q4 AR sequences, each
