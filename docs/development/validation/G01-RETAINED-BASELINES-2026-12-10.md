@@ -1348,6 +1348,14 @@ on the eight affected requests. This accounts for the observed MTP
 spread in these instrumented samples. Attribution of the earlier
 unobserved outliers and the cause of page eviction remain open.
 
+A separate replay clips every read interval to its request's blocked
+dependency. A read preceded by a sampled page miss is in flight for
+at least 99.91% of each of the eight blocked intervals. The median is
+99.98%. Intervals are joined by union to avoid double counting work
+across readers. This is coverage by outstanding calls and includes
+filesystem, worker and scheduling time. Run
+`python3 replay-critical-read-intervals.py` in the same scope.
+
 The current [C17 prepared-chunk owner](../../../src/core_preparation.c)
 already hints one next chunk before binding the current ticket. An
 isolated 2K request has no next chunk. The previous async-reader
@@ -1384,6 +1392,30 @@ request and three steady requests. Two separate linked MTP runs count
 actual row reads and blocked wait. The first request, steady requests,
 and the instrumented read counts retain their separate scopes.
 [Prior Q2 study](../../Q2-PLE-CACHE.md#current-c17-comparison--october20-r74).
+
+| Mode | Steady 8 MiB PP / TG, tok/s | Steady 32 MiB PP / TG, tok/s | Paired steady PP changes |
+| --- | ---: | ---: | --- |
+| AR | 1,582.32 / 28.600 | 1,582.68 / 28.584 | −0.188%, −0.003% |
+| MTP | 1,650.87 / 34.504 | 1,648.38 / 34.551 | −0.243%, −0.058% |
+
+Both instrumented first requests read all 32,055 unique rows. The three
+repeated MTP gathers have median 28,007 reads at 8 MiB and 13,094 at 32 MiB,
+a 53.25% reduction. Both arms have zero blocked PLE wait in these samples.
+First unprofiled request rates range from 1,529.73 to 1,655.36 PP. All
+paired steady changes stay within 0.25% in PP and 0.33% in TG.
+Keep the 8 MiB default. Target the service of missing pages for the
+remaining cold-prompt loss.
+
+All 5,120 emitted IDs, execution counts, 80 hashes and two empty retirement
+scans verify. Both GPU-masked preflights pass. The frozen reviewer exits 1
+because its preflight branch recognizes only the first asset name and
+tries to parse the second as a timing phase. The sealed replay recognizes
+both asset names and checks their flags and identities. Timing and
+numerical criteria stay the same.
+Plan `8f87a0588897534b30acec4d727cd42be59e8205af62d8d2eb82fddd8456111f`.
+Release `8cdf72a6dcdcd739a33d8df5bd936a670091a9f02d56f4194db66c1e066c2139`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-cache-resident-20261212-r1/`.
+Run `python3 replay-review.py` in that scope.
 
 #### Four-head dense F32 attention at fixed 2K
 
