@@ -357,3 +357,22 @@ Pool rates by total time for equal work. Report the two-control spread
 and both paired deltas. Wall time covers the benchmark sample. The reader
 can overlap computation. Service time and independent quality require
 their own comparisons. This diagnostic cannot justify a release speed claim.
+
+### Reverse-order timing
+
+Pass `--timing` after the fresh evidence directory argument to
+`seed_peers/relink-reads.py`. This replaces all additional wrappers with
+a single call to select cold-exclusive policy during setup. The benchmark
+keeps its native counters. The replay requires unchanged production
+objects, HIP image, per-user outputs, row counts, storage and invocation.
+Compare candidate b with control a and candidate c with control d,
+executed in the order b, a, d, c. Within this window each pair must
+stay within the control spread for PP, TG and wall rate independently.
+Keep the earlier traced results separate. A signal in only one order
+does not establish causality.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/owner_timing.py \
+  evidence/g01-unified-q4-owner-timing-20261212-r1 \
+  --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+```

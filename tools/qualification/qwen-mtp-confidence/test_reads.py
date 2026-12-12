@@ -2,6 +2,7 @@
 """Host-only negative controls for exact Q4 lookahead accounting."""
 import unittest
 
+from owner_timing import verify_policy
 from reads import consume, rates
 
 
@@ -16,6 +17,16 @@ def fixture(status=0):
 
 
 class Reads(unittest.TestCase):
+    def test_timing_does_not_accept_trace_runs(self):
+        admitted = ["G01_OWNER cold-exclusive"]
+        verify_policy(admitted)
+        for invalid in ([], admitted*2, ["G01_OWNER inherited"]):
+            with self.assertRaisesRegex(ValueError, "owner"):
+                verify_policy(invalid)
+        for tag in ("G01_READ", "G01_INTERVALS", "G01_SEED", "G01_EVENT", "G01_INVALID"):
+            with self.assertRaisesRegex(ValueError, "observer"):
+                verify_policy(admitted+[tag+" []"])
+
     def test_promoted_and_declined(self):
         self.assertEqual(consume(fixture())["per_prompt"], [3]*8)
         refused = consume(fixture(7))

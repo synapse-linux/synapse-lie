@@ -8,8 +8,19 @@ respects real reuse, in-flight work, boundaries and capacity limits.
 The CPU fixture first failed at the missing hint. It now covers promotion
 with two slots, refusal with one, and cancellation with a read outstanding.
 Preparation retirement and both scheduler tests passed three times in
-normal and ASan/UBSan builds. The [Q4 scheduler traces](../tools/qualification/qwen-mtp-confidence/README.md#q4-prefill-order-and-service-intervals)
-predate this change. Its effect on real-model latency remains unmeasured.
+normal and ASan/UBSan builds. The initial [Q4 scheduler traces](../tools/qualification/qwen-mtp-confidence/README.md#q4-prefill-order-and-service-intervals)
+predate this change.
+
+On Halo, the [Q4 C8 AR read audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-cold-owner-read-promotion)
+shows three reused reads in each control and 24 in each repaired run on
+the repetitive 8K prompts. Traced TG fell 0.650%. The
+[reverse-order timing check](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-owner-timing)
+removed the added observers and passed the paired loss limits. TG was
+73.031 versus 73.035 tok/s, and PP was 1,210.28 versus 1,214.33 tok/s.
+Neither PP nor TG improved beyond control variation in both orders.
+The earlier TG loss remains recorded. The change fixes read eligibility.
+The two experiments matched all 8,192 output IDs to their AR reference.
+This result concerns one original-weight cohort with cache and MTP off.
 
 ## December 12 — Halo C8 Q4 verification gate
 

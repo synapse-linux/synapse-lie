@@ -18,6 +18,9 @@ APP = TREE/"build/g01-unified-q4-seed-peers-app-r1"
 OLD = TREE/"evidence/g01-unified-q4-prefill-forensics-20261212-r1"
 FRONT = TREE.parent/"q4-deepseek41-integration/evidence/qwen-cohort-depth256k-20261205-r1/core-bench.c"
 OUT = Path(sys.argv[1]).resolve()
+TIMING = sys.argv[2:] == ["--timing"]
+if sys.argv[2:] and not TIMING:
+    raise SystemExit("Expected evidence directory and optional --timing")
 PROGRAM = "synapse-lie-bench"
 ENV = dict(os.environ, HIP_VISIBLE_DEVICES="-1", ROCR_VISIBLE_DEVICES="-1", CUDA_VISIBLE_DEVICES="-1",
            LD_LIBRARY_PATH=os.pathsep.join(map(str, (
@@ -64,10 +67,10 @@ files = ["src/core_owner_schedule.c", "src/core_preparation.c", "src/worker_inte
 assert run("source", "git", "-C", TREE, "diff", "--name-only", CONTROL, FIX, "--", "src", "include",
            "adapters", "kernels", "tools/lie-bench.c").read_text().splitlines() == files
 run("delta", "git", "-C", TREE, "diff", "--exit-code", FIX, "--", "src", "include", "adapters", "kernels", "tools/lie-bench.c")
-reads = Path(__file__).with_name("reads.c")
-shutil.copyfile(reads, OUT/"reads.c")
+reads = Path(__file__).with_name("owner-policy.c" if TIMING else "reads.c")
+shutil.copyfile(reads, OUT/reads.name)
 shutil.copyfile(__file__, OUT/"relink-reads.py")
-observer = compile_c("reads", PROGRAM, OUT/"reads.c")
+observer = compile_c(reads.stem, PROGRAM, OUT/reads.name)
 objects = [compile_c(Path(f).name, "lie_core", TREE/f) for f in files[:2]]
 candidate_core = OUT/"liblie_core.a"
 shutil.copyfile(APP/"liblie_core.a", candidate_core)
@@ -87,11 +90,24 @@ for arm, rev in (("control", CONTROL), ("candidate", FIX)):
         args[args.index("CMakeFiles/synapse-lie-bench.dir/tools/lie-bench.c.o")] = str(cli)
         assert args.count("liblie_core.a") == 2
         args = [str(candidate_core) if x == "liblie_core.a" else x for x in args]
-    wrappers = ["main", "lie_qwen_preparation_submit", "lie_qwen_preparation_lookahead"]
+    if TIMING:
+        # Remove every observation wrapper from the retained link line.
+        omit = {str(OLD/"intervals.o"), str(OLD/"observer.o")}
+        assert omit <= set(args)
+        args = [v for v in args if v not in omit and not v.startswith("-Wl,--wrap=")]
+        wrappers = ["lie_core_diagnostics_enable"]
+    else:
+        wrappers = ["main", "lie_qwen_preparation_submit", "lie_qwen_preparation_lookahead"]
     args[1:1] = [str(observer), *["-Wl,--wrap="+k for k in wrappers]]
     run(arm+"-link", *args)
     symbols = run(arm+"-symbols", "nm", exe).read_text()
     assert all(" T __wrap_"+k+"\n" in symbols for k in wrappers)
+    if TIMING:
+        assert all("__wrap_"+k+"\n" not in symbols for k in
+                   ("lie_core_diagnostics_snapshot", "lie_job_event_drain", "lie_inference_run",
+                    "lie_qwen_mtp_split_seeds", "lie_qwen_batch_complete",
+                    "lie_qwen_preparation_submit", "lie_qwen_preparation_lookahead"))
+        assert b"G01_OWNER cold-exclusive" in exe.read_bytes()
     identity = json.loads(run(arm+"-info", exe, "--build-info").read_bytes())
     assert identity == dict(prior["identity"], build_id=rev)
     with tempfile.TemporaryDirectory(dir=OUT) as tmp:
