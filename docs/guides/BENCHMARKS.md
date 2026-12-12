@@ -353,6 +353,14 @@ the first differing index, reference/current user and repetition, and executed
 batch counters, then exits with failure. A missing token is `null`. This is
 a reproducibility check; task correctness requires a separate evaluator.
 
+Regular core samples include `decode_service` when the shared executor
+ledger covers every emitted token. Its denominator is the sum of completed
+decode calls, with a concurrent batch counted once. The existing per-job
+decode durations can overlap. `output_per_total_wall_tps` still uses the
+entire cohort from admission through completion. Summary JSON and CSV
+export the measured decode-service rate separately and leave it unavailable
+for older receipts or paths without a complete synchronous ledger.
+
 Add `--diagnostics` to this `core` suite for the same optional pipeline ledger
 used by the server. Each sample records cumulative counters, including warmups,
 with executor/cache time, owner work, decode gaps, output blocking and prefill

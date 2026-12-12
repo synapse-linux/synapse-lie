@@ -597,10 +597,44 @@ class CoreBench(unittest.TestCase):
             for row in r['samples']:
                 self.assertEqual(row['output_tokens'],64)
                 self.assertAlmostEqual(row['output_per_total_wall_tps'],64e9/row['wall_ns'])
+                service=row['decode_service']
+                self.assertEqual(service['scope'],'completed_executor_calls')
+                self.assertEqual(service['tokens'],64)
+                self.assertEqual(service['calls'],row['decode_batches']+row['decode_single_calls'])
+                self.assertGreater(service['duration_ns'],0)
+                self.assertLessEqual(service['duration_ns'],row['wall_ns'])
+                self.assertAlmostEqual(service['tokens_per_second'],64e9/service['duration_ns'])
                 for key in ('cache_skipped','ssd_evictions','ssd_skipped','ssd_errors'):
                     self.assertEqual(row[key],0)
+            rates=[row['decode_service']['tokens_per_second']
+                   for row in r['samples'] if not row['warmup']]
+            self.assertEqual(r['configurations'][0]['decode_service_tps']['all'],rates)
             self.assertTrue(REPORT['compare'](r,r)[0]['eligible'])
             rows=[json.loads(line) for line in path.read_text().splitlines()]
+            legacy=Path(tmp)/'legacy.jsonl'
+            legacy.write_text('\n'.join(json.dumps({k:v for k,v in row.items() if k!='decode_service'})
+                                        for row in rows)+'\n')
+            self.assertIsNone(REPORT['read_result'](legacy)['configurations'][0]['decode_service_tps'])
+            wrong=copy.deepcopy(rows)
+            next(row for row in wrong if row['event']=='sample')['decode_service']['tokens']+=1
+            bad_service=Path(tmp)/'bad-service.jsonl'
+            bad_service.write_text('\n'.join(json.dumps(row) for row in wrong)+'\n')
+            with self.assertRaisesRegex(ValueError,'aggregate decode service'):
+                REPORT['read_result'](bad_service)
+            if NATIVE_REPORT:
+                root=Path(tmp)
+                for source,label,expected in ((path,'service',rates),(legacy,'legacy',None)):
+                    destination=root/label
+                    native=subprocess.run([NATIVE_REPORT,'--suite','report',str(source),
+                                           '--output',str(destination)],capture_output=True,text=True,timeout=15)
+                    self.assertEqual(native.returncode,0,native.stderr)
+                    summary=json.loads((destination/'summary.json').read_text())
+                    metric=summary['primary']['configurations'][0]['decode_service_tps']
+                    self.assertEqual(metric['all'] if metric else None,expected)
+                native=subprocess.run([NATIVE_REPORT,'--suite','report',str(bad_service),
+                                       '--output',str(root/'bad-service')],capture_output=True,text=True,timeout=15)
+                self.assertNotEqual(native.returncode,0)
+                self.assertIn('aggregate decode service',native.stderr)
             for key in ('cache_skipped','ssd_evictions','ssd_skipped','ssd_errors'):
                 bad=copy.deepcopy(rows);next(row for row in bad if row['event']=='sample')[key]=-1
                 broken=Path(tmp)/'bad-admission.jsonl'

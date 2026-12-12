@@ -610,6 +610,8 @@ static json_object *core(json_object *rows, nb_error *e) {
         "Invalid core physical inputs or capacity");
   json_object *first = json_object_array_get_idx(jobs, 0);
   bool full = true;
+  double service_rates[100];
+  size_t service_count = 0;
   for (size_t rep = 0; rep < reps; rep++) {
     json_object *s = json_object_array_get_idx(samples, rep);
     CHECK(nb_count(s, "rep", (int64_t)rep, (int64_t)rep, NULL) &&
@@ -750,6 +752,20 @@ static json_object *core(json_object *rows, nb_error *e) {
               nb_number(s, "decode_batch_rows") <=
                   (int64_t)users * nb_number(s, "decode_batches"),
           "Core batch width accounting");
+    json_object *service = nb_get(s, "decode_service");
+    if (service) {
+      int64_t calls = nb_number(service, "calls");
+      int64_t batches = nb_number(s, "decode_batches");
+      CHECK(eqs(service, "scope", "completed_executor_calls") &&
+                nb_count(service, "calls", 1, INT64_MAX, NULL) &&
+                calls >= batches && calls - batches == nb_number(s, "decode_single_calls") &&
+                nb_count(service, "tokens", tokens, tokens, NULL) &&
+                nb_count(service, "duration_ns", 1, nb_number(s, "wall_ns"), NULL) &&
+                rate(service, "tokens_per_second", tokens, nb_number(service, "duration_ns")),
+            "Invalid core aggregate decode service");
+      if (!flag(s, "warmup"))
+        service_rates[service_count++] = json_object_get_double(nb_get(service, "tokens_per_second"));
+    }
   }
   json_object *point = json_object_new_object();
   json_object_array_add(points, point);
@@ -829,6 +845,8 @@ static json_object *core(json_object *rows, nb_error *e) {
                          nb_distribution(pp_rates, pp_count));
   json_object_object_add(point, "job_decode_tps",
                          nb_distribution(tg_rates, tg_count));
+  json_object_object_add(point, "decode_service_tps",
+                         nb_distribution(service_rates, service_count));
   json_object_put(input);
   json_object_put(samples);
   json_object_put(jobs);
@@ -1284,7 +1302,7 @@ static bool export_csv_path(const char *path, json_object *a, json_object *b,
           "cache_policy,live_session_cache,cached_tokens_median,live_cached_tokens_median,cache_capture_median_ms,cache_"
           "restore_median_ms,ssd_cached_tokens_median,ssd_read_median_ms,cache_"
           "retention_policy,checkpoint_compression,cache_retained_bytes_median,"
-          "cache_expanded_bytes_median,checkpoint_codec,state_format\n",
+          "cache_expanded_bytes_median,checkpoint_codec,state_format,decode_service_median_tps\n",
           f);
   else if (loading)
     fputs("label,context_capacity,users,model_load_seconds\n", f);
@@ -1345,6 +1363,7 @@ static bool export_csv_path(const char *path, json_object *a, json_object *b,
         csv_stat(f, r, "cache_retained_bytes", "median", 1);
         csv_stat(f, r, "cache_expanded_bytes", "median", 1);
         csv_fields(f, r, "checkpoint_codec state_format");
+        csv_stat(f, r, "decode_service_tps", "median", 1);
       } else if (loading) {
         csv_fields(f, r, "context_capacity users");
         fprintf(f, ",%.17g", nb_number(r, "model_load_ns") / 1e9);

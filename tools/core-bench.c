@@ -258,6 +258,9 @@ static bool sample_impl(lie_core *c,const lie_core_request *r,unsigned users,boo
                    lie_job_info *completed,FILE *f,char error[256],checkpoint_sample *checkpoint,bool report_output_drift) {
     consumer rows[LIE_CORE_JOBS]={0};lie_choices *choices=NULL;bool ok=false;unsigned finished=0;
     int32_t *output=NULL;
+    lie_throughput_info service_before;
+    lie_throughput_info_init(&service_before);
+    bool service_valid = lie_core_throughput_snapshot(c, &service_before, NULL) == LIE_OK;
     uint64_t begin=now(),last=0,deadline=begin+(uint64_t)timeout*1000000u,next_progress=begin;
     if(!begin){snprintf(error,256,"clock failure");return false;}
     if(!r->max_tokens||r->max_tokens>LIE_CORE_MAX_OUTPUT||
@@ -402,6 +405,37 @@ static bool sample_impl(lie_core *c,const lie_core_request *r,unsigned users,boo
     json_object_object_add(point,"output_per_total_wall_tps",json_object_new_double(tokens*1e9/(last-begin)));
     number(point,"decode_batches",after.decode_batches-before.decode_batches);number(point,"decode_batch_rows",after.decode_batch_rows-before.decode_batch_rows);
     number(point,"decode_single_calls",after.decode_single_calls-before.decode_single_calls);
+    lie_throughput_info service_after;
+    lie_throughput_info_init(&service_after);
+    json_object *decode_service = NULL;
+    const lie_phase_throughput *start = &service_before.decode;
+    const lie_phase_throughput *end = &service_after.decode;
+    if (service_valid && lie_core_throughput_snapshot(c, &service_after, NULL) == LIE_OK &&
+        start->valid && end->valid && !start->active && !end->active &&
+        start->scope == LIE_TIMING_EXECUTOR_CALLS && end->scope == start->scope &&
+        end->calls >= start->calls && end->duration_ns >= start->duration_ns &&
+        end->tokens >= start->tokens) {
+        lie_phase_throughput delta = {
+            .valid = true,
+            .calls = end->calls - start->calls,
+            .tokens = end->tokens - start->tokens,
+            .duration_ns = end->duration_ns - start->duration_ns,
+        };
+        double rate;
+        uint64_t batches = after.decode_batches - before.decode_batches;
+        uint64_t singles = after.decode_single_calls - before.decode_single_calls;
+        if (delta.tokens == tokens && delta.duration_ns <= last - begin &&
+            delta.calls >= batches && delta.calls - batches == singles &&
+            lie_throughput_rate(&delta, false, &rate)) {
+            decode_service = json_object_new_object();
+            text(decode_service, "scope", "completed_executor_calls");
+            number(decode_service, "calls", delta.calls);
+            number(decode_service, "tokens", delta.tokens);
+            number(decode_service, "duration_ns", delta.duration_ns);
+            json_object_object_add(decode_service, "tokens_per_second", json_object_new_double(rate));
+        }
+    }
+    json_object_object_add(point, "decode_service", decode_service);
     number(point,"cache_hits",after.cache.hits-before.cache.hits);number(point,"cache_misses",after.cache.misses-before.cache.misses);
     number(point,"cache_captures",after.cache.captures-before.cache.captures);number(point,"cache_evictions",after.cache.evictions-before.cache.evictions);
     number(point,"cache_skipped",after.cache.skipped-before.cache.skipped);
