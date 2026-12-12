@@ -2334,6 +2334,19 @@ Release `e025cc9e6693aff846228b17b2c5591897d67b5f44359c4a5df6014f0a07efff`.
 Registry `ed28f74770aa79edcb3df857584d31a22ba5a59a5421c69ed576a0d80b99aa11`.
 Replay `python3 review-offline.py remote "$(cat plan.sha256)"` in that scope.
 
+The paired 2K–24K probe archives also price how much of each earlier
+chunk the 24K extent selection touches. The rewritten ranges contain
+5.38–6.25% of actual PLE row reads through 22K and 99.82% at 24K.
+In the earlier instrumented chunks, the plain arm adds 211.12–721.17 ms
+to the PLE readiness wait and 209.04–723.23 ms to PP duration. At 24K it
+saves 557.54 ms of that wait and 552.97 ms of PP duration. This locates
+the observed change in the reader dependency. Different file residency
+and physical placement across the processes prevent assigning the early
+penalty to the rewritten extents alone. Keep the same original inode for
+the earlier chunks in a full-prompt test of phase-local backing.
+Run `python3 rewritten-footprint.py` from
+`worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-extent-model24k-20261212-r1/`.
+
 ### Halo decode on the pinned Halogen prompt suite
 
 The normal LIE server at `195fc3b1d` runs the ten original prompts from the
@@ -3356,6 +3369,43 @@ Replay `python3 review.py remote "$(cat plan.sha256)"` in that scope.
 The [paired verifier data](g01-halo-mtp-c1-8k-verifier-2026-12-11.json)
 also carries the separately qualified original Q4 samples, with one
 binary and its opt-out per model.
+
+#### Halo Q2 adaptive MTP with paired F16 HC
+
+The existing paired HC implementation is already linked in the normal
+`67bce4242` bench. The profiling-led comparison changes only
+`LIE_QWEN_MTP_HC_PAIR=1`. Both arms retain automatic grouped IQ2
+gate/up, original Q2 physical 8K, C1, chunk2048, TG96, capacity
+16,384, adaptive MTP and cache off. Each timed process has one
+excluded warmup and two readings. The traces run separately.
+
+| Metric | Scalar HC | Paired HC | Opposing paired changes | Control sample range |
+| --- | ---: | ---: | ---: | ---: |
+| Full-prompt PP, tok/s | 1,382.81 | 1,380.04 | −0.53%, +0.16% | 1.67% |
+| TG, tok/s | 35.201 | 36.355 | +3.21%, +3.32% | 0.18% |
+
+All 1,344 IDs match the archived AR continuation. Every request
+records 54 decode calls, 61 proposals and 42 acceptances. The separate
+traces replace 10,944 singleton launches in each HC family with
+4,320 two-row and 768 three-row launches, leaving 210 singleton calls.
+The combined HC kernel sum falls from 462.25 to 364.23 ms. Both traced
+arms retain 2,585 grouped gate/up and 5,520 routed down launches.
+The unprofiled arms peak at 87.50 °C and the traces at 95.25 °C.
+
+The frozen review, byte-identical local replay, 53 sealed hashes and
+both external retirement scans pass. The first collection call used
+a directory where the collector expects its run identifier. The
+corrected collection uses the existing sealed scope and passes.
+The targeted comparison supports a guarded Q2 C1 candidate. Release
+allocation, cache restore, sampled output and serving require separate
+checks before selecting a default. The other model and mode routes
+keep their existing selection.
+
+Plan `2db4969807de16db59f8c1f12ebb94fa4d5d839dcfd2fd237809af6a985ca6c5`.
+Strong closure `fe731c5787547cb892d51472ac20732009709de12a86f011ea283226fd37683b`.
+Release `1f969ba1a8bd4c3a3748e06e3406fb7c4cd6abfb8591a1527146ee5a4e254a96`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-hc-pair-adaptive8k-20261212-r1/`.
+Replay `python3 review.py remote "$(cat plan.sha256)"` in that scope.
 
 #### Fixed-acceptance decode cost in the normal Halo builds
 
@@ -6967,6 +7017,34 @@ Registry `578a2c9d96562aefa2088711ead374ac942069826f3c52ce5f9100ea5934a1c4`.
 [Cohort data](g01-spark-gdn-cohort-parity-2026-12-11.json).
 Run `python3 replay.py` from
 `worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-128k-c2-20261212-r1/`.
+
+### Spark original Q4 C2 at 256K
+
+One cold original Q4 AR cohort on the normal `c469cfd5f` build uses
+native RoPE, chunk2048, TG128 and cache off. Each request contains
+262,015 physical tokens in a 262,144-token context and completes 128
+prefill calls. The last call contains 1,919 prompt tokens. The ledger
+records 127 two-row decode calls and two single-row calls. Both streams
+match all 256 output IDs against the same-build paced C1 witness on
+the same physical input. The paced C1 timing uses an incremental walk.
+
+| Users | Physical prompt per user | Median PP per user (tok/s) | Median TG per user (tok/s) | Aggregate end-to-end TG (tok/s) | TTFT range (s) | Peak CUDA (MiB) | IDs matching C1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| C2 | 262,015 | 440.76 | 13.83 | 0.21 | 1,173.92–1,189.00 | 92,563 | 256/256 |
+
+The end-to-end sample lasts 1,198.24 s with both prefills included.
+The keeper takes 1,330.77 s including setup and cooling. Platform and
+GPU peaks are 84.9 °C and 76.0 °C. Ten sealed artifact hashes and 15
+retrieved files verify. The release checker verifies the original lock,
+unchanged model metadata and two empty owned/GPU-client scans. The
+single cold cohort qualifies this geometry and output parity. SP18
+remains open for its remaining release cases.
+Plan `b47e7df230897532c1f5fabb0e47ef95c9d978df4946c82eed899dc0e14443e6`.
+Strong collection `520ba0c72994e179858c1924139f5a937fd5ec302521e602725e54cc5a8de058`.
+Registry `038398bcca6dc020672f3b0ce6535d1551e58b04858e2f7896b5e79400d20cc4`.
+[Cohort data](g01-spark-gdn-cohort-parity-2026-12-11.json).
+Run `python3 replay.py` from
+`worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-256k-c2-20261212-r1/`.
 
 ### Spark original Q4 C1 device guard
 
