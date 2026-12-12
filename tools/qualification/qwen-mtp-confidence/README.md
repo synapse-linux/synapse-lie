@@ -294,3 +294,31 @@ Only the enabled arm may split arrivals and it must reach all six splits.
 Keep individual prefill and decode gates even when one improves. A single
 AR run cannot establish an AR speedup. Repetitive outputs are an input
 sensitivity check and provide no independent quality score.
+
+## Q4 prefill order and service intervals
+
+For the traced follow-up use the same parent build and historical frontend
+as the ready-peer experiment. Include `seed_peers/intervals.c` with the
+two relinker inputs in a fresh evidence directory and invoke
+`python3 -B relink-cohort.py --intervals` there. The wrapper enables the
+public trace on the client thread. Set `G01_COHORT_POLICY=inherited` for
+the historical FAIR policy or `cold-exclusive` for exclusive prefill.
+This only measures the core under that policy. It excludes HTTP and SSE.
+
+Replay the retained window and check the report without touching a GPU.
+Keep the original seed build inputs, transfer window and interval build
+inputs in their sibling evidence directories.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/intervals.py \
+  evidence/g01-unified-q4-prefill-policy-20261212-r1 \
+  --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+```
+
+Each chunk contributes once to PP. Check the sum against the core ledger.
+Count all PP calls before the first decode with at least three rows, the
+earliest point at which the ready-peer split can run. Check the split
+witness separately. The reader's submit-to-ready intervals overlap other
+work. Do not subtract these intervals from PP or assign the residual to a
+kernel. In this diagnostic only the short FAIR comparison repeats both
+arms. The 8K cases establish ordering and path coverage for one run each.

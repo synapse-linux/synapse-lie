@@ -89,8 +89,11 @@ def report(scope):
     images = compare(old, new)
     check(proof["identity"]["build_id"] == SOURCE and proof["binary_sha256"] == receipt["binary_sha256"]
           and sha(root/"tokens.json") == plan["tokens_sha256"], "build or inputs")
-    for f in ("observer.c", "relink-cohort.py"):
-        check(sha(Path(__file__).parent/"seed_peers"/f) == proof["inputs"][f], "observer drift")
+    # The current relinker also supports scheduler tracing. Verify the exact
+    # archived recipe from the original build rather than a later revision.
+    inputs = scope.with_name("g01-unified-q4-seed-peers-build-20261212-r1")
+    check(sha(Path(__file__).parent/"seed_peers/observer.c") == proof["inputs"]["observer.c"]
+          and all(sha(inputs/f) == h for f, h in proof["inputs"].items()), "original build input drift")
     tokens = read(root/"tokens.json")
     prompts = [tokens[i:i+8192] for i in range(0, 65536, 8192)]
     check([w["name"] for w in plan["work"]] == ["preflight-candidate", *NAMES], "inventory")

@@ -60,6 +60,14 @@ observer=here/'observer.o'
 run('compile-observer',['cc',*compile_args['C_DEFINES'],*compile_args['C_INCLUDES'],*compile_args['C_FLAGS'],
     '-c',here/'observer.c','-o',observer])
 symbols=['lie_qwen_mtp_split_seeds','lie_qwen_batch_complete','lie_inference_run']
+intervals=sys.argv[1:]==['--intervals']
+if sys.argv[1:] and not intervals:
+    raise SystemExit('Expected no arguments or --intervals')
+if intervals:
+    run('compile-intervals',['cc',*compile_args['C_DEFINES'],*compile_args['C_INCLUDES'],*compile_args['C_FLAGS'],
+        '-c',here/'intervals.c','-o',here/'intervals.o'])
+    symbols+=['lie_core_diagnostics_enable','lie_core_diagnostics_snapshot','lie_job_event_drain']
+    args.insert(1, str(here/'intervals.o'))
 args[1:1]=[str(observer)]+['-Wl,--wrap='+key for key in symbols]
 run('link-cohort',args)
 run('symbols',['nm',linked])
@@ -106,4 +114,6 @@ proof.update(inputs={k:sha(here/k) for k in ('observer.c','observer.o','core-ben
              cost_recipe=sha(recipes/'qwen-mtp-vector-cost-edits.json'),
              kv_recipe=sha(recipes/'qwen-mtp-vector-kv-edits.json'),
              receipt=sha(provider/'BUILD-RECEIPT.json'))
+if intervals:
+    proof['inputs'].update({k:sha(here/k) for k in ('intervals.c','intervals.o')})
 (here/'masked-build-proof.json').write_text(json.dumps(proof,indent=2)+'\n')
