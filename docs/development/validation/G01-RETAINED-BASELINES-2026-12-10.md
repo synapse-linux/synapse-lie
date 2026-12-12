@@ -7484,8 +7484,16 @@ remain a separate test case.
 | Q4 width 8 | 120.92 | 121.15 | 111.29 | 54.71 |
 
 Gate/up and down explain 37.49 of the 69.02 additional span ms on Q2
-and 45.62 of 77.83 on Q4, about 54% and 59% respectively. The Q2
-kernel totals include the fused shared Q8 slot. The next common groups
+and 45.62 of 77.83 on Q4, about 54% and 59% respectively. Divide the
+full-width kernel totals at the operator boundary. Q2 spends 24.74 ms
+on gate/up and 20.64 ms on down, including the fused shared Q8 slot.
+Q4 spends 36.50 ms on routed gate/up and 18.21 ms on routed down.
+The largest single opportunity in this Q4 trace is gate/up. The selected cohort kernel
+decodes the 144-byte Q4_K blocks via byte loads for each token and
+expert. The aligned header and code transport already used in grouped
+prefill is an independent decode candidate. Screen it with original
+formats, unchanged lane reductions, and representative fixed and
+mixed route IDs before committing to expert grouping. The next common groups
 are the scalar dense projection (9.79/9.84 ms at width eight) and the
 GDN tree (6.86/6.94 ms). The interval union includes CUDA transfers
 within each forward. At width eight the kernel sum equals the union
@@ -7599,9 +7607,15 @@ are frozen before staging.
 | Mixed | 4 | 28 | 27 / 38 / 40 | 5.78% | 0.05% |
 | Mixed | 8 | 24 | 54 / 70 / 79 | 13.31% | 0.90% |
 
-The shared Q8 slot is excluded from duplicate counts. An ideal visit
-count charges one routed weight visit per distinct expert. It describes
-reuse opportunity. It does not measure physical cache or DRAM traffic.
+The shared Q8 slot is excluded from duplicate counts. One visit to an
+original routed expert represents 844,800 encoded gate/up bytes and
+645,120 encoded down bytes. At full width eight, charging each route
+independently gives 5.721 GB per forward. Charging each distinct expert
+once per layer gives a median of 2.919 GB for fixed prompts and 4.945 GB
+for mixed prompts. These logical counts describe reuse opportunity.
+Physical cache traffic, transfers and DRAM bandwidth require separate
+measurements. Run `python3 estimate-route-weight-visits.py | cmp - logical-weight-visits.json`
+in the R2 scope below.
 An independent replay rebuilds every one of the 6,528 recorded item
 lists and full layer sequences from raw picks. The six cohorts complete
 1,152 output tokens. All 768 captured output IDs match the archived
@@ -7679,16 +7693,66 @@ The previously hash-verified Nsight SQLite traces also show 96 F16
 `scalar_mm` launches per full C8 forward. They take 8.610 ms on Q2
 and 8.653 ms on Q4 with a two-block `[1, 2, 1]` grid and 128 threads
 per block. The C17 HC injection binds F16 K10240/N4 operands into this
-path. The selector only admits the existing N4 split path when M is one.
-The next fixed-operand comparison should preserve the current F32
-accumulation and shuffle order while distributing independent input rows
-and output columns across more CTAs. A gain at 2/4/8 rows still requires
-normal-build fixed-2K verification on both quantizations.
+path. The baseline uses the existing N4 split path at one row. The
+cohort diagnostic below distributes work at widths two through eight
+with the same FP32 accumulation and shuffle order.
 
 The separate 48 F32 scalar launches have the same grid and take
 1.175/1.183 ms per forward. The F16 and F32 totals are device profile
 durations. Run `python3 analyze-narrow.py | cmp - narrow-decode-geometry.json`
 in `worktrees/g01-spark-serving/evidence/g01-spark-decode-cohort-trace2k-20261212-r1/`.
+
+#### Spark exact F16 HC projection in decode cohorts
+
+The opt-in `c690671ba` selector applies to original F16 K10240/N4
+with FP32 output in decode at widths two through eight on Spark.
+One warp per input row and output column preserves the original
+dequantized operands, lane order, FP32 FMA and shuffle reduction. The
+legacy CUDA oracle passes. All seven cohort fixture outputs match the
+scalar control bit for bit, including padded odd-width strides. At
+width eight, the two 512-call CUDA-event pairs save 75.37% and 75.48%
+in this synthetic operator timing.
+
+The same bench binary uses original Antirez Q2/Q4, the archived 2,048
+physical IDs, chunk2048, capacity4096, native AR, TG32 and cache off.
+The C8 cells use ABBA with two samples per arm. C4 has one observation
+per arm. Decode service uses completed executor calls. End-to-end
+includes all cold prompts. The diagnostics use one repeated prompt.
+
+| Model | Cohort | Aggregate decode service OFF → ON, tok/s | Decode gain | Prefill change | End-to-end gain |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | C4 | 51.59 → 55.94 | +8.41% | −0.59% | +2.91% |
+| Q2 | C8 | 68.50 → 72.65 | +6.05% | +0.38% | +2.37% |
+| Q4 | C4 | 46.77 → 50.00 | +6.89% | −0.13% | +0.80% |
+| Q4 | C8 | 61.30 → 64.92 | +5.91% | +0.32% | +0.91% |
+
+Both C8 ON samples for each model exceed both OFF samples. All 2,560
+unprofiled output IDs agree with the archived controls, and all 512
+profiled IDs agree. In separate Nsight traces the new geometry is
+`[4, 8, 1]` with 32 threads, 96 calls per full-width forward, and zero
+F16 generic scalar calls over the 24 full-width forwards per model.
+Compared to the archived device traces, the F16 operator total changes
+8.610 → 2.568 ms per Q2 forward and 8.653 → 2.649 ms per Q4 forward.
+The timing table uses the unprofiled same-build controls. The prefill
+and C1 dispatch rules exclude the experiment.
+
+Keep the selector opt-in until a mixed-prompt qualification verifies
+the same output and speed scope. Diverse task quality, other context
+lengths, MTP and cross-engine parity remain separate gates. The C8
+speedup reduces the dense-projection cost. Routed gate/up and down are
+still the largest cost groups in the retained control profiles.
+
+R1 stopped before CUDA because the full-build configuration enabled
+the core-only fixture option. R2 compiles the full bench and the
+fixture in separate masked builds. All model commands, 76 sealed
+stage hashes, four local trace hashes, software replay and both
+external release scans pass. No reservation remains.
+Plan `8fee923e7940adec381151a6fd8251c2b2cef63073e99458211748062e19e79a`.
+Bench `4d447cff54cb32e3b1dbbfa25f3812e144df0f6257414205a1dd12cb649a0ab7`.
+Strong collection `9b4b13e3d1972ea42a0955696e6ee03661b308c8651b99a5660e65cfb3fb7d74`.
+Registry `4747cbedfedf3e998b8c2c779544149f8c9a92a870f93f41c249ab5bcf05ce73`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-f16-hc-cohort-20261212-r2/`.
 
 ### Spark original Q2 matched C1 and C4 at 256K
 
