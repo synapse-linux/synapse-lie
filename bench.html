@@ -243,6 +243,15 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>Rates are in tokens/s. All 32 outputs per model match the retained release. <a href="data/g01-current-c8-qualification-2026-12-11.json">Samples and receipt identities</a>.</p>
 </section>
+<section class="manual-section" aria-labelledby="g01-halo-c8-inputs">
+  <h2 id="g01-halo-c8-inputs">Halo Q2 C8 on two input sets</h2>
+  <p>One build, eight distinct 8K prompts per set and 128 generated tokens per user. Dates identify the inputs. All runs were measured on December 12. Aggregate TG in tok/s uses one AR control and the harmonic mean of two MTP runs.</p>
+  <div class="suite-map-table"><table id="g01-halo-c8-inputs-table"><thead><tr><th scope="col">Input</th><th scope="col">AR TG</th><th scope="col">MTP TG</th><th scope="col">Accepted/drafted</th><th scope="col">MTP calls</th><th scope="col">Two-ID streams</th></tr></thead><tbody>
+    <tr><th scope="row">Dec 4</th><td data-label="AR TG">87.09</td><td data-label="MTP TG">100.42</td><td data-label="Accepted/drafted">474/544</td><td data-label="MTP calls">81</td><td data-label="Two-ID streams">4</td></tr>
+    <tr><th scope="row">Dec 11</th><td data-label="AR TG">89.33</td><td data-label="MTP TG">79.16</td><td data-label="Accepted/drafted">330/686</td><td data-label="MTP calls">99</td><td data-label="Two-ID streams">0</td></tr>
+  </tbody></table></div>
+  <p>Counts are per MTP run. Four December 4 output streams use just two distinct token IDs each. Repetition favors prediction. All 6,144 IDs match their own references. Answer quality requires separate tests. <a href="data/g01-halo-c8-inputs-2026-12-12.json">Inputs and phase times</a>.</p>
+</section>
 <section class="manual-section" aria-labelledby="g01-current-spark-q4-c8">
   <h2 id="g01-current-spark-q4-c8">Spark Q4 aligned prefill at 8K C8</h2>
   <p>The same binary runs all four arms on original Q4 at physical 8K, chunk2048 and AR TG128. Per-user rates measure their respective phases. The full request includes prefill.</p>
