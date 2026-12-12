@@ -40,6 +40,12 @@ Its AR samples vary by run order.
 
 ## G01 development checkpoints
 
+The [Halo Q2 C8 input comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-input-crossover)
+uses one binary with two sets of eight physical 8K prompts. MTP reaches
+100.42 tok/s on the December 4 inputs and 79.16 on December 11 inputs.
+Four streams in the first set repeat just two token IDs each.
+[Per-run acceptance and phase times](docs/development/validation/g01-halo-c8-inputs-2026-12-12.json).
+
 The December 12 [unified Halo C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#unified-halo-c1-release-walk-through-256k)
 matches all 512 output streams of the December 5 release on the same
 physical inputs. Relative to the release, median frontier Q2 AR PP rises

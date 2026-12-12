@@ -1,0 +1,174 @@
+{
+  "bench_sha256": "24cb5caf2c9e950ad8d76ccd92c2bae40aee2c047457e6fb9e03f67df332baff",
+  "cases": {
+    "dec04": {
+      "ar": [
+        {
+          "accepted": 0,
+          "calls": 135,
+          "decode_ns": 11758356584,
+          "exact_output_ids": 1024,
+          "log_sha256": "d2e9526150c69e9b2df55270f249732743c47119da9a965f6ae66b38b8a37d54",
+          "offered": 0,
+          "period_two_users": [
+            1,
+            5,
+            6
+          ],
+          "prefill_ns": 55857394217,
+          "unique_ids": [
+            79,
+            2,
+            2,
+            86,
+            80,
+            2,
+            2,
+            64
+          ]
+        }
+      ],
+      "historical_log_sha256": "7ba9932277002917d644fa79e06ecc0ecba721acf2d0e7523f506b45e8ffedb7",
+      "input_sha256": "99428656debce337659c75224c98dacf7cf6da170b3a17c53b5ee88c9c598fca",
+      "mtp": [
+        {
+          "accepted": 474,
+          "calls": 81,
+          "decode_ns": 10082657513,
+          "exact_output_ids": 1024,
+          "log_sha256": "95ecb36a280d6128e1305450e07d7b4fc6a6d04284c65f97cc85a8d59b395a88",
+          "offered": 544,
+          "period_two_users": [
+            1,
+            5,
+            6
+          ],
+          "prefill_ns": 56846882891,
+          "unique_ids": [
+            79,
+            2,
+            2,
+            86,
+            80,
+            2,
+            2,
+            64
+          ]
+        },
+        {
+          "accepted": 474,
+          "calls": 81,
+          "decode_ns": 10312268286,
+          "exact_output_ids": 1024,
+          "log_sha256": "88ec27876399bb0ebd0adbdada66e4cccd3b427dab06988ba32808aad3af666b",
+          "offered": 544,
+          "period_two_users": [
+            1,
+            5,
+            6
+          ],
+          "prefill_ns": 56780082842,
+          "unique_ids": [
+            79,
+            2,
+            2,
+            86,
+            80,
+            2,
+            2,
+            64
+          ]
+        }
+      ]
+    },
+    "dec11": {
+      "ar": [
+        {
+          "accepted": 0,
+          "calls": 135,
+          "decode_ns": 11462912204,
+          "exact_output_ids": 1024,
+          "log_sha256": "00290a5de1c1749da65f0d13981703bed98f72b2de3b41ec1f9cfe91e4087831",
+          "offered": 0,
+          "period_two_users": [],
+          "prefill_ns": 57278436357,
+          "unique_ids": [
+            91,
+            74,
+            61,
+            76,
+            83,
+            94,
+            38,
+            62
+          ]
+        }
+      ],
+      "historical_log_sha256": "13489f47a914d851cc6acf19b1d2f7d720051fa41b0951301605462e9c7dea17",
+      "input_sha256": "0cb902c7178f13639479c1a1e1e070eee5cab3825badd83290044ca93e99d6d3",
+      "mtp": [
+        {
+          "accepted": 330,
+          "calls": 99,
+          "decode_ns": 12743608820,
+          "exact_output_ids": 1024,
+          "log_sha256": "6943a32abe79dfc5bff7025db4ffe49056c1a60277fece2cc4537c3983dd2dbc",
+          "offered": 686,
+          "period_two_users": [],
+          "prefill_ns": 59431850427,
+          "unique_ids": [
+            91,
+            74,
+            61,
+            76,
+            83,
+            94,
+            38,
+            62
+          ]
+        },
+        {
+          "accepted": 330,
+          "calls": 99,
+          "decode_ns": 13129291645,
+          "exact_output_ids": 1024,
+          "log_sha256": "67006559784ec3a36e1e0e5c9b92228490db861f9f68f96458897a5f95385abe",
+          "offered": 686,
+          "period_two_users": [],
+          "prefill_ns": 57854963793,
+          "unique_ids": [
+            91,
+            74,
+            61,
+            76,
+            83,
+            94,
+            38,
+            62
+          ]
+        }
+      ]
+    }
+  },
+  "chunk": 2048,
+  "frontend_sha256": "79d2465ca0d1476f423b5290daa2fdef6cc0580760b8cb901117d9e179fa5c94",
+  "hip_image_sha256": "29ef543298c856f2046855c26a7384faf1814cef8fd0d13441c27532340cdc2d",
+  "model": "Qwen3.8 Flash Next Antirez Q2",
+  "order": [
+    "ar-dec11-a",
+    "mtp-dec04-a",
+    "mtp-dec11-a",
+    "mtp-dec11-b",
+    "mtp-dec04-b",
+    "ar-dec04-a"
+  ],
+  "plan_sha256": "24e8755f583a6ab1d627d3c20ae7e81aff4570910e99c6867c26c7e8e38120f6",
+  "prompt_tokens_per_user": 8192,
+  "release_sha256": "ac32249492d566efeb28241fd138fd66f1518601e0c05123c8577a8b9e6bc842",
+  "scope": "g01-unified-c8-mtp-corpora-20261212-r2",
+  "source": "795e47d80e3deac3273876b060b05182452d57b5",
+  "tg_per_user": 128,
+  "timer": "Shared core diagnostics, total tokens divided by aggregate phase time",
+  "users": 8,
+  "verified_files": 51
+}
