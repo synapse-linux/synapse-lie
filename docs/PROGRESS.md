@@ -1,3 +1,22 @@
+## December 12 — Qualify the Halo Q4 private extent comparison at 24K
+
+The original Q4 C1 AR client runs the same physical 2K–24K snapshot
+walk on two private byte-identical GGUF layouts. Each rewrites and
+verifies only the 3.84 GiB selected PLE extent union. The uninstrumented
+24K suffix improves 886.39 → 1,176.41 and 892.52 → 1,177.08 PP in
+opposite orders. The sum of the prefill timers over all 12 points is
+slower in both pairs, from 716.74 → 703.50 and 767.29 → 712.99 tok/s.
+
+The diagnostic pair attributes the final improvement to 656.20 →
+98.66 ms of blocked PLE time. The plain arm observes a larger set of
+missing pages. All 9,216 IDs and 69 artifact hashes pass. The independent
+release confirms empty KFD and both private files absent. Keep the
+current storage policy. Next isolate suffix work after identical 22K
+checkpoint restore before extending it to a whole-walk remedy.
+Release `8922ee1b1cc4f4d31655c84ea43bcf56eb04c4f27abd1276727046fe12ac38bf`.
+Run the retained `review.py` and `prefill-walk-sum.py` from
+`evidence/g01-halo-q4-ple-extent-model24k-20261212-r1/`.
+
 ## December 12 — Locate the long-frontier PLE wait below the reader
 
 Replaying the sealed 32K Q4 observations, at least 24 readers are in
