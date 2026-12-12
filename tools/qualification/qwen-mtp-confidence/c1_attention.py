@@ -78,14 +78,14 @@ def fixture(rows):
                 passed=wins >= 6 and median(deltas) <= -1)
 
 
-def workload(remote, name, tokens, count):
+def workload(remote, name, tokens, count, mode="mtp"):
     rows = [json.loads(line) for line in (remote / (name + ".jsonl")).read_text().splitlines()]
 
     def event(tag):
         row, = (r for r in rows if r["event"] == tag)
         return row
 
-    expected = dict(suite="corpus-walk-core", users=1, mode="mtp", ctx_start=2048,
+    expected = dict(suite="corpus-walk-core", users=1, mode=mode, ctx_start=2048,
                     ctx_max=2048, prefill_chunk=2048, context_capacity=4096, rope_scaling="native",
                     output_limit=count, cache_policy="off", warmups=0, repetitions=1)
     identity = event("identity")
@@ -120,9 +120,10 @@ def leaf(path, symbol, excluded):
           "multi-stream trace requires explicit ordering")
     check(all(int(a["Dispatch_Id"]) < int(b["Dispatch_Id"]) for a, b in zip(region, region[1:])),
           "device clock and dispatch order disagree")
+    excluded_symbols = (excluded,) if isinstance(excluded, str) else excluded
     spans, geometry = [], []
     for r in rows[start:end]:
-        check(excluded not in r["Kernel_Name"], "other arm executed")
+        check(not any(bad in r["Kernel_Name"] for bad in excluded_symbols), "other arm executed")
         begin, stop = int(r["Start_Timestamp"]), int(r["End_Timestamp"])
         shape = tuple(int(r[key + "_" + axis]) for key in ("Grid_Size", "Workgroup_Size")
                       for axis in "XYZ")

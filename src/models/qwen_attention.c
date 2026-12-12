@@ -239,7 +239,8 @@ lie_qwen_quad_variant lie_qwen_attention_f32_quad_variant(bool automatic_mtp, bo
         const char *score_prefetch, const char *softmax_dpp) {
     if (!automatic_mtp || !lie_kernel_variant_enabled(true, score_prefetch))
         return LIE_QWEN_QUAD_DENSE_DPP;
-    if (antirez_q2 && lie_kernel_variant_enabled(true, softmax_dpp))
+    /* The Q2 device gain did not carry through to the full prompt. */
+    if (antirez_q2 && lie_kernel_variant_enabled(false, softmax_dpp))
         return LIE_QWEN_QUAD_SOFTMAX_DPP;
     return LIE_QWEN_QUAD_SCORE_PREFETCH;
 }

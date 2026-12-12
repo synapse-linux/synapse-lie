@@ -638,3 +638,30 @@ ordered lifecycle, emitted tokens and wall time outside decode service.
 Missing small-copy witnesses leave the corresponding wait unknown.
 Page masks are observations at the read boundary. The earlier backing
 experiment supplies a separate control for first-use effects.
+
+### Integrated C1 Q2 softmax and three controls
+
+Replay the sealed C1 comparison in the unified tree. The untracked local
+build receipt, both earlier comparisons, PLE probe and sibling Halo AR
+plan are required. The report retains individual rates in the
+[portable results](../../../docs/development/validation/g01-halo-c1-q2-dpp-2026-12-12.json).
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+v=docs/development/validation
+z=$v/G01-RETAINED-BASELINES-2026-12-10.md
+python3 -B "$q/c1_integrated.py" evidence/g01-unified-c1-q2-dpp-model2k-20261212-r1 \
+    --check-table "$z" | cmp - "$v/g01-halo-c1-q2-dpp-2026-12-12.json"
+python3 -B -m unittest discover -s "$q" -p test_c1_integrated.py
+```
+
+At source `592bcad5d`, B uses the unmodified environment. A disables
+`LIE_DIAG_F32_SOFTMAX_DPP` for Q2 MTP and requests it on the three
+ineligible controls. The latter must keep the original Q4 MTP score
+prefetch or the dense AR kernel. Keep the two Q2 MTP orders, all first
+uses and the three controls. Compare all timed outputs and speculation
+counts with the pinned references. Reconcile separate TG1 traces by
+dispatch order, geometry and kernel identity. The performance gates
+apply to the unprofiled TG128 pairs and the Q2 MTP attention duration
+in its own trace. A failed gate is a valid result of a successful
+replay. Inspect `passed` per case and for the combined decision.

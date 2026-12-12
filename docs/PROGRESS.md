@@ -1,3 +1,19 @@
+## December 12 — Integrated Q2 prefill and build retention
+
+[The native comparison](../tools/qualification/qwen-mtp-confidence/README.md#integrated-c1-q2-softmax-and-three-controls)
+at `592bcad5d` measured a 3.587% reduction in Q2 MTP attention time.
+Only two of four unprofiled pairs improved. Median paired PP changed
+by −0.016% and TG by +0.052%. The selector therefore keeps score
+prefetch as the default. The softmax diagnostic remains available on
+eligible Q2 MTP prompts. Q4 MTP and both AR controls kept their kernels.
+All 2,560 output IDs matched. This result is limited to one 2K prompt
+at C1. The restored default has CPU tests only.
+
+Build retention checks recovered every one of 630 duplicate HIP
+objects from the 15 retained archives and verified the ten related
+bench and server executables. The release binaries and active
+qualification build were excluded from cleanup.
+
 ## December 12 — Halo C1 MTP order reversal and reader timing
 
 The [reversed comparison](../tools/qualification/qwen-mtp-confidence/README.md#reversed-order-and-ple-timings)

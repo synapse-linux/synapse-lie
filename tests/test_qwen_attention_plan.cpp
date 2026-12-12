@@ -483,7 +483,8 @@ static int mtp_first_chunk_default() {
   CHECK(lie_qwen_attention_f32_quad_variant(true, true, "0", knob) == LIE_QWEN_QUAD_DENSE_DPP);
   CHECK(lie_qwen_attention_f32_quad_variant(true, false, nullptr, knob) == LIE_QWEN_QUAD_SCORE_PREFETCH);
  }
- CHECK(lie_qwen_attention_f32_quad_variant(true, true, nullptr, nullptr) == LIE_QWEN_QUAD_SOFTMAX_DPP);
+ CHECK(lie_qwen_attention_f32_quad_variant(true, true, nullptr, nullptr) == LIE_QWEN_QUAD_SCORE_PREFETCH);
+ CHECK(lie_qwen_attention_f32_quad_variant(true, true, nullptr, "1") == LIE_QWEN_QUAD_SOFTMAX_DPP);
  CHECK(lie_qwen_attention_f32_quad_variant(true, true, "1", "1") == LIE_QWEN_QUAD_SOFTMAX_DPP);
  CHECK(lie_qwen_attention_f32_quad_variant(true, true, nullptr, "0") == LIE_QWEN_QUAD_SCORE_PREFETCH);
  CHECK(lie_qwen_attention_f32_quad_variant(true, true, "1", "10") == LIE_QWEN_QUAD_SCORE_PREFETCH);
