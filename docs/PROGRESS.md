@@ -1,3 +1,26 @@
+## December 12 — Qualify the Q4 cold-page reader comparison
+
+The original Q4 C1 MTP comparison uses physical PP2048, chunk2048 and
+TG128 at release allocation. Each arm gets the original model bytes
+through its own temporary FICLONE inode. All 34,002 PLE pages are missing
+before the first gather in all four processes. The same binary and HIP
+image preserve all 512 emitted IDs and speculation counters.
+
+The synchronous reader measures 785.07 and 837.54 PP tok/s. The async
+reader reaches 884.13 and 890.88 in the two opposing pairs, gains of
+12.62% and 6.37%. The blocked wait falls by 282.51 and 144.46 ms and
+first-token latency by 293.61 and 151.41 ms. TG is 32.60 → 32.61 and
+33.01 → 32.42. These are instrumented cold-only results. A warm control
+and an uninstrumented confirmation are required before promotion.
+
+All 49 artifact hashes, independent replay and two empty retirement
+scans verify. All four private files are removed and their paths are
+independently checked. CPU peaks at 80.0 °C. Plan
+`0971746941894de1c296211d03fc066588a91b6aa0810311827d326978bd1d94`.
+Release `d6db38fc60ed5a46bfd2fa5496dad9aec36579916e4f375b649bde1ef3fc9fe5`.
+Run `bash collect-completed.sh` from
+`evidence/g01-halo-q4-ple-current-async-reflink-20261212-r1/`.
+
 ## December 12 — Compare buffered PLE readers with exact page identities
 
 The diagnostic `d68ac1368` samples the original Q4 table pages before
