@@ -1298,6 +1298,34 @@ Release `614bda0a812b78946cedf3e51162c1783cb98c6b940a15d49a85c8bbf914f372`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-profile-automatic-native-20261212-r2/`.
 Run `python3 replay-native-corrected.py` in that scope.
 
+#### Same-binary Halo Q4 resident comparison at release capacity
+
+Eight processes on `912c8b9ec` use `--suite core`, physical PP2048,
+chunk2048, TG128, C1, YaRN2 and 262,273 positions. Each executes one
+first request and three steady requests with zero cached or replayed
+tokens. The prepared-phase timer differs from the corpus-walk timer.
+
+| Mode | First PP explicit / automatic, tok/s | Steady median PP / TG explicit | Steady median PP / TG automatic | Paired steady PP changes |
+| --- | --- | ---: | ---: | --- |
+| AR | 1,592.43 and 1,524.56 / 1,591.52 and 1,591.34 | 1,576.85 / 28.553 | 1,577.12 / 28.538 | −0.28%, −4.77% |
+| MTP | 1,619.25 and 1,592.20 / 1,566.05 and 1,657.71 | 1,644.10 / 34.453 | 1,646.86 / 34.538 | +5.91%, +0.01% |
+
+The large 2K gap from the one-request corpus walks does not recur in the
+pooled medians. One order in each mode exceeds the declared ±2% steady PP
+margin. The slowest steady samples occur in different profiles, 1,381.22
+automatic AR and 1,274.35 explicit MTP. This leaves an explanation of the
+variability open. A separate observed run uses the same HIP image to
+measure the reader dependency for each request.
+
+All 4,096 emitted IDs match their archived continuation. Each mode's
+draft, accept and decode-call counts agree across all 16 requests. The
+frozen reviewer, byte-identical local replay, 61 sealed hashes and two
+empty retirement scans pass. Peak CPU temperature 89.0 °C.
+Plan `d5e896c90de2cb811dbc01de9d7d5a2c2d384b24cc0f08ff7fe1885bf45874ab`.
+Release `bf690542c6b8963e0bb893f546f1ae0ee123feef790521cfb6257896b351148c`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-profile-automatic-resident-20261212-r1/`.
+Run `python3 review.py remote "$(cat plan.sha256)"` in that scope.
+
 #### Four-head dense F32 attention at fixed 2K
 
 The paired workgroup change shares half K/V loads across four query heads
