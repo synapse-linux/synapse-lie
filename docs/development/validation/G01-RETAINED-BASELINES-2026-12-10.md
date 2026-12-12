@@ -11611,6 +11611,75 @@ python3 -B "$tool" --c8-f32 evidence/g01-unified-q4-c8-f32-20261212-r1 --check-t
 python3 -B "$tool" --c8-timing evidence/g01-unified-q4-c8-f32-timing-20261212-r1 --check-table "$doc"
 ```
 
+#### Halo Q4 C8 decode waits
+
+**Decision.** Keep the [original timing decision](#halo-q4-c8-unprofiled-attention-comparison).
+The [owner diagnostic](g01-halo-q4-c8-waits-2026-12-12.json) did not
+reproduce the large delays. Their cause remains open. All eight timing
+runs and four probe runs remain in their respective groups.
+
+Each run had seven decode calls before the final prefill and 90 after it.
+At each zero-based ordinal take the mean candidate duration minus the
+mean control duration within the original order. In ABBA, call 48
+contributes 26.89 ms of the 39.09 ms extra late time. In BAAB, call 20
+contributes 26.59 of 27.96 ms. The median late differences were +77.0
+and +8.5 microseconds, with 63 and 47 positive differences out of 90.
+The early difference in BAAB also includes three slow calls in arm h.
+
+For diagnosis flag calls at least 10 ms over the same ordinal's median
+across original controls a, d, f and g. This retrospective threshold
+does not affect the throughput gate. Arm c at 48 and e at 20 exceed
+that median by 53.93 and 52.94 ms. Each has one SCLK sample (2794 and
+2790 MHz respectively). The late medians over sampled calls in those
+arms are 2893 and 2896 MHz. Arm h at 3, 4 and 5 exceeds the reference
+by 32.75, 31.02 and 40.64 ms. Sparse samples cannot establish clock
+residency or the cause of a delay.
+
+The four new runs used the same HIP image and private selector with
+an additional synchronous owner probe. Times below cover all 97 decode
+calls per run. Stream share divides time inside hipStreamSynchronize by
+the sum of decode durations. It includes outstanding GPU work. Removing
+a synchronization cannot be assumed to save that duration. The reader
+column covers only outer lie_row_reader_wait calls on this thread.
+Thread CPU overlaps the measured wall time. No probe arm crossed the
+diagnostic threshold.
+
+| Probe arm | Decode ms | Stream calls | Stream ms | Stream share | Reader calls | Reader ms | Longest read wait ms | Excess calls |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| a generic | 14034.59 | 1288 | 13252.32 | 94.43% | 125 | 6.39 | 0.348 | 0 |
+| b automatic | 14027.41 | 1288 | 13249.73 | 94.46% | 125 | 9.20 | 0.882 | 0 |
+| c automatic | 14025.79 | 1288 | 13214.53 | 94.22% | 125 | 33.68 | 1.107 | 0 |
+| d generic | 14032.82 | 1288 | 13269.96 | 94.56% | 125 | 3.16 | 0.302 | 0 |
+
+Across all twelve runs, 370 of 664 selected row positions had a
+different DECODE_BEGIN reservation. Every difference was between six
+and eight slots. The fixed depth was two (anchor and one draft) with
+second-draft switches off. See `src/core_decode_dispatch.c` for credit
+reporting and `src/models/qwen_session_control.c` for the prepare limit.
+Usable credit, ordered job IDs, start and end positions, emitted counts
+and outcomes matched. Each run emitted 360 pairs and 304 singletons.
+All 12,288 output IDs matched the same AR oracle. A lower reservation
+did not truncate a proposed burst in this sample. Quality outside the
+fixture and performance without the probe require separate evidence.
+
+Replay in the unified worktree. The adjacent `c8-waits-build` evidence
+holds the masked link, the 97-record CPU fixture with nested calls,
+error propagation and other-thread exclusion, and seven passing focused
+ASan/UBSan host tests. The released window contains 38 verified files.
+The first full replay exited 1 when the earlier seed comparison checked
+the new working copy of the observer. Its archived source matches
+`65f2f2ece`. Replay `d3a97a754` checks that fixed source digest and
+the original sealed inputs, including the object. The evidence stayed
+unchanged. All 61 host analysis tests and the chained replay passed.
+The documentation worktree retains both logs in
+`evidence/g01-c8-q4-decode-waits-review-20261212-r1/`.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence/decode_waits.py
+doc=docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+python3 -B "$tool" evidence/g01-unified-q4-c8-waits-20261212-r1 --check-table "$doc"
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
