@@ -126,3 +126,24 @@ precede complete targets at other widths. The replay accounts for them
 separately and rejects missing layers, wrong occupancy and ambiguous
 boundaries. Occupancy counts describe the captured routing. Use separate
 unprofiled runs to measure throughput.
+
+## Single-pass Q4_K comparison
+
+Run the following checks after collecting the pair, one-pass and model
+scopes alongside the preceding route observation. The report verifies
+the predecessor chain, raw command and result records, route descriptors,
+ISA resource counts, both orders of the synthetic screen and the
+independent model gate.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/test_analyze.py
+python3 -B tools/qualification/qwen-mtp-confidence/q4_gate.py evidence/g01-unified-q4-gate-one-model-20261212-r1
+```
+
+All operator samples use 16 positions, ten slots, 640 output rows and
+K=2560. The sample takes layer i from full target floor(i × 68 / 48).
+The order of group appends comes from the earlier route observer.
+Each timing includes the projection calls for the 48 descriptor lists
+already on the device. Grouping and activation packing are outside this
+timer. The full model uses normal device grouping. Its once-per-process
+marker identifies the host choice. It cannot count device launches.

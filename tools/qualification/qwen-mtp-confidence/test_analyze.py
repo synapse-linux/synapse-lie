@@ -5,6 +5,7 @@ import unittest
 from analyze import analyze, CUTOFF, filtered_layout
 from compare import pass_widths
 from plain_q4 import paired_rates, plain_groups
+from q4_gate import recorded_trials, selected
 from q4_profile import descriptor, moe_family, partition
 from report import frozen_layout
 from target_widths import summarize, target_windows
@@ -209,6 +210,33 @@ class WideQ4(unittest.TestCase):
             moe_family(8, *args)
         with self.assertRaises(ValueError):
             moe_family(16, kernel, (20480, 80, 1), args[-1])
+
+
+class GateComparison(unittest.TestCase):
+    def test_orders_are_independent(self):
+        rows = [f"timing captured {i} 30 {31 if i%2 else 28}" for i in range(16)]
+        summary = recorded_trials(rows, "captured")
+        self.assertEqual(summary["wins"], 8)
+        self.assertLess(summary["paired_pct"], 0)
+        self.assertFalse(summary["lower_in_both_orders"])
+        self.assertTrue(recorded_trials([r.replace(" 31", " 29") for r in rows],
+                                        "captured")["lower_in_both_orders"])
+
+    def test_bad_event_samples(self):
+        rows = [f"timing captured {i} 30 29" for i in range(16)]
+        for bad in (rows[:-1], rows[::-1], rows + rows, ["timing captured 0 nan 1"] + rows[1:],
+                    ["timing pairs 0 30 29"] + rows[1:], ["timing captured 0 30 0"] + rows[1:]):
+            with self.assertRaises(ValueError):
+                recorded_trials(bad, "captured")
+
+    def test_host_selection_and_storage(self):
+        storage = "LIE_QWEN_ROW_STORAGE selected=1 reused=1 bytes=102400491520 copy_ns=0 verify_ns=0"
+        marker = "G01_GATE width=16 k=2560 m=640 used=10 stride=80 single_pass=1"
+        selected([storage, marker], "1")
+        for bad in ([storage], [storage, marker, marker], [storage, marker, "G01_Q4_GROUPS 16"],
+                    [storage, marker[:-1]+"0"], [storage.replace("reused=1", "reused=0"), marker]):
+            with self.assertRaises(ValueError):
+                selected(bad, "1")
 
 
 if __name__ == "__main__":
