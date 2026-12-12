@@ -947,6 +947,12 @@ platform temperature is 84.9 °C.
 [Gated 128K C2 replay](PROGRESS.md#december-12--qualify-original-q4-c2-at-128k) ·
 [Gated 256K C2 replay](PROGRESS.md#december-12--qualify-original-q4-c2-at-256k).
 
+At 128K C4, the keeper retires the cold original-Q4 workload on the
+85.0 °C platform limit. Two ACPI sensors reach the limit. The keeper
+exits 125, the independent release passes and the cohort produces no
+completed throughput or parity result. The C4 cell stays open.
+[Stop and release](PROGRESS.md#december-12--retire-original-q4-c4-at-128k-on-the-thermal-guard).
+
 The SP18 memory screen reuses the loaded-weight and scratch allowances
 from the admitted Q2 deep C4 and Q4 16K C8 plans. It scales only the
 retained arena estimate by session count at each `prompt + 128 + 1`

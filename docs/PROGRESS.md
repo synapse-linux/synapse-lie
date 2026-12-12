@@ -1,3 +1,21 @@
+## December 12 — Retire original Q4 C4 at 128K on the thermal guard
+
+A cold original-Q4 AR cohort on `c469cfd5f` starts with 131,072 physical
+IDs per user, chunk2048, TG128 and cache off. Two ACPI sensors reach the
+85.0 °C platform limit while the GPU reads 74.0 °C. The keeper exits
+125 and the external verifier confirms 11 hashes and two empty owned
+and CUDA scans. The raw receipt has no completed sample. The offline
+review reproduces the failure with exit 1. SP18 C4 remains open.
+Plan `6a8e9f6b0c41824380f8441c18fa67a3a7de1a819390957c9e8453d4964b5e2b`.
+Registry `e3612dc56d340f4a6cc241d4a8ad5007e7742bcf6a1290ca18372176fa9da0ce`.
+Scope `evidence/g01-spark-sp18-q4-128k-c4-20261212-r1/`.
+
+For the completed Q4 C2 runs at 128K and 256K, the native benchmark
+reporter exports JSON, CSV, SVG and PNG from the sealed records.
+`evidence/g01-spark-q4-deep-c2-native-exports-20261212-r1/export.json`
+records the input/output hashes and commands. The aggregate decode-service
+column is empty for both old receipts.
+
 ## December 12 — Qualify original Q4 C2 at 256K
 
 One cold original Q4 AR cohort on normal `c469cfd5f` processes 262,015
