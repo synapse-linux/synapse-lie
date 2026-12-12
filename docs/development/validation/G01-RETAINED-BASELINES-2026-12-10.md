@@ -9754,8 +9754,9 @@ advances and 686 offers. The 1,380 target positions give 1,024 committed
 IDs (694 + 330) and 356 rejected positions. No accepted token needs
 another target advance in this observed path. All 4,096 emitted IDs
 match the reference. This establishes repeatability for this sample
-only. A fresh complete build, Q4, an independent timing control and
-broader quality checks remain open.
+only. The [clean build comparison](#halo-c8-clean-build-after-the-predictor-repair)
+below covers Q2 and Q4 timings with AR controls. A controlled timing
+comparison of the repair itself and broader quality checks remain open.
 
 All paths below are under `worktrees/g01-unified-qualification/evidence/`.
 The upstream file audit is in `g01-mtp-upstream-audit-20261212-r1/`.
