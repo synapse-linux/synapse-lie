@@ -1,3 +1,32 @@
+## December 12 — Qualify native Q4 automatic dispatch
+
+On `912c8b9ec`, original Q4 C1 at physical PP2048/TG128 and native
+4,096-position allocation matches all 1,024 IDs and execution counts
+across explicit and automatic profiles. Median PP is 1,700.53 →
+1,698.42 AR and 1,698.94 → 1,701.76 MTP. The native automatic traces
+match 2,791 ordered prefill signatures from the archived native explicit
+profiles, including half-wave gate/up, pad-alias down and fused GDN.
+
+Both rocprof directories pointed into the prior stage. The four CSVs
+were collected separately and two changed older CSVs restored under
+lock from exact bytes. All 93 older hashes verify again. The frozen
+review exits 1 and the local replay corrects the expected native kernel
+names against the archived launch sequences. All 73 native hashes and
+both external retirement scans pass. The plan retains the failure.
+Run `python3 replay-native-corrected.py` from
+`evidence/g01-halo-q4-profile-automatic-native-20261212-r2/`.
+
+`python3 tools/qualification/check-bench-plan-outputs.py PLAN.json`
+checks bench and profiler destinations before submission for this
+plan schema. The command rejects the original R2 paths and duplicate
+profiler names. The corrected paths and new resident plan pass.
+
+The resident comparison on the same binary is admitted on .157.
+Plan `d5e896c90de2cb811dbc01de9d7d5a2c2d384b24cc0f08ff7fe1885bf45874ab`.
+Each explicit/automatic AR/MTP process uses release allocation and
+measures one first prompt and three fully computed steady prompts.
+Scope `evidence/g01-halo-q4-profile-automatic-resident-20261212-r1/`.
+
 ## December 12 — Verify Q4 automatic dispatch at release allocation
 
 The same `912c8b9ec` binary reproduces all 4,096 archived output IDs
