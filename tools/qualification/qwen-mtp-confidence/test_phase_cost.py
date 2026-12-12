@@ -3,7 +3,7 @@
 import json
 import unittest
 
-from phase_cost import FIELDS, PREFIX, cohort_groups, compare, diagnostic, parse, partition
+from phase_cost import FIELDS, PREFIX, by_width, cohort_groups, compare, diagnostic, parse, partition, per_token
 
 
 def event(**changes):
@@ -18,6 +18,20 @@ def event(**changes):
 
 
 class TestPhaseCosts(unittest.TestCase):
+    def test_equal_width_uses_emitted_tokens_and_excludes_scalar_arrivals(self):
+        a = parse([event(accepted=0, offered=0, rejected=0, kept=0, target_rows=8,
+                         target_wide=0, target_width=0, catchup_rows=0, catchup_ns=0,
+                         catchup_width=0, catchup_wide=0, catchup_calls=0, restore=0,
+                         heads=0, rounds=0)])
+        b = parse([event()])
+        scalar = dict(b[0], target_calls=0)
+        mtp = by_width([scalar, *b])["8"]
+        self.assertEqual((mtp["calls"], mtp["emitted"]), (1, 12))
+        delta = per_token(by_width(a)["8"], mtp)
+        self.assertAlmostEqual(delta["mtp_minus_ar_ns"], 100/12-100/8)
+        self.assertAlmostEqual(delta["gap_without_predictor_and_restore_ns"], 70/12-100/8)
+        self.assertAlmostEqual(sum(delta["deltas_ns"].values()), delta["mtp_minus_ar_ns"])
+
     def test_arrival_and_first_fully_batched_group(self):
         events = [dict.fromkeys(FIELDS, 0) for _ in range(8)]
         for i, x in enumerate(events, 1):

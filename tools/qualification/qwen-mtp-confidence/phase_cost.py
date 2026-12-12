@@ -111,7 +111,32 @@ def compare(ar, mtp):
                 outer_delta_ns=mtp["outer_ns"]-ar["outer_ns"])
 
 
-def report(scope):
+def by_width(events):
+    """Keep scalar arrivals separate from target batches of the same scheduler width."""
+    groups = {}
+    for event in events:
+        if event["target_calls"]:
+            groups.setdefault(event["users"], []).append(event)
+    return {str(width): partition(group) for width, group in sorted(groups.items())}
+
+
+def per_token(ar, mtp):
+    """Positive deltas cost more per emitted token. Nested intervals are explanatory."""
+    def diff(key):
+        return mtp[key]/mtp["emitted"] - ar[key]/ar["emitted"]
+
+    phases = {key: diff(key) for key in
+              ("catchup_ns", "rounds_ns", "target_ns", "complete_ns", "residual_ns")}
+    gap = diff("elapsed_ns")
+    check(abs(sum(phases.values()) - gap) < 1e-4, "overlapping host intervals")
+    return dict(mtp_minus_ar_ns=gap, deltas_ns=phases,
+                nested_deltas_ns={k: diff(k) for k in ("heads_ns", "restore_ns", "select_ns")},
+                gap_without_predictor_ns=gap-phases["catchup_ns"]-phases["rounds_ns"],
+                gap_without_predictor_and_restore_ns=gap-phases["catchup_ns"]-phases["rounds_ns"]
+                -diff("restore_ns"))
+
+
+def report(scope, *, widths=False):
     plan, receipt, matched = sealed(scope, PLAN, PREVIOUS)
     root = scope/"remote"
     proof = plan["build_proof"]
@@ -145,6 +170,16 @@ def report(scope):
               "review mismatch")
         trials[name] = dict(diagnostic(events, row, model), groups=groups, stderr_sha256=sha(source),
                             **{k: row[k] for k in ("calls", "log_sha256", "decode_ns", "prefill_ns", "exact_output_ids", "peak_cpu_mc")})
+        if widths:
+            trials[name]["by_width"] = by_width(events)
+    if widths:
+        deltas = {}
+        for model in ("q2", "q4"):
+            ar, mtp = (trials[f"{model}-{mode}-a"]["by_width"] for mode in ("ar", "mtp"))
+            deltas[model] = {n: per_token(ar[n], mtp[n]) for n in sorted(ar.keys() & mtp.keys())}
+        return dict(**receipt, source=INTEGRATED_SOURCE, instrumented=True, promoted=False,
+                    batches={name: row["by_width"] for name, row in trials.items()},
+                    per_emitted_token=deltas)
     return dict(**receipt, source=INTEGRATED_SOURCE, hip_image_sha256=proof["hip_fatbin_sha256"],
                 instrumented=True, promoted=False, trials=trials,
                 gap={m: compare(trials[m+"-ar-a"], trials[m+"-mtp-a"]) for m in ("q4", "q2")})
@@ -153,4 +188,6 @@ def report(scope):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("scope", type=Path)
-    print(json.dumps(report(cli.parse_args().scope), indent=2, sort_keys=True))
+    cli.add_argument("--by-width", action="store_true", help="compare only batched calls per emitted token")
+    args = cli.parse_args()
+    print(json.dumps(report(args.scope, widths=args.by_width), indent=2, sort_keys=True))
