@@ -3202,6 +3202,15 @@ It supplies full bound-file identity and the current live domain; no upstream
 snapshot types enter the common store. The C core now links OpenSSL Crypto for
 SHA-256 even in the HTTP-free composition.
 
+For exactly two readable bindings of the same regular file (for example
+a GGUF with an embedded predictor), the store hashes the full payload
+once under `weights-shared-pair-v1` with role count two. Both descriptors
+must still match the original device, inode, size, mtime and ctime after
+hashing. A previous double-stream identity safely misses. Distinct files
+retain the ordered stream even when their bytes match. No digest is reused
+between admissions. Policy, loaded code and environment remain part of
+the identity. This work precedes readiness and both PP and TG timers.
+
 `lie_state_retain` pins immutable host data across writer execution. A successful
 `lie_store_take` transfers the result payload, keeping its operation slot and
 staging reservation pinned. Call `lie_store_result_release` after upload or

@@ -1,3 +1,16 @@
+## December 12 — Embedded predictor SSD admission
+
+With explicit disk retention, Q2 MTP opens the same GGUF for target and
+predictor. The pre-fix host reproducer read two 1,048,593-byte payloads.
+A shared binding now reads one and retains both roles in a distinct
+identity. A separate sidecar still costs two reads. The fixture checks
+content and policy changes, file order, offsets, unreadable descriptors
+and descriptor substitution during the read. Five focused tests passed
+three times each in ordinary and ASan/UBSan builds. See
+`evidence/g01-unified-ssd-identity-host-20261212-r1/` in the unified tree,
+including the initial failure and sandbox LeakSanitizer limitation.
+Hardware restart cost requires separate measurement.
+
 ## December 12 — Halo C8 speculation diagnosis
 
 Original Q2 at 8K C8 produces the same 1,024 output IDs in AR and MTP.
