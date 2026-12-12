@@ -52,6 +52,14 @@ void lie_qwen_mtp_length_invalidate_ds4_draft(lie_qwen_mtp_length *);
 /* Candidate batch verification starts after an ordinary decode establishes
  * the frontier. Switching between isolated and batched policy preserves it. */
 bool lie_qwen_mtp_length_batch_seeded(const lie_qwen_mtp_length *);
+/* Preserve the original outcome slots. Only split a mixed cohort if at
+ * least two independent sessions can share the next verification pass. */
+typedef struct {
+    uint8_t ready[8], initial[8];
+    size_t ready_count, initial_count;
+} lie_qwen_mtp_seed_groups;
+bool lie_qwen_mtp_split_seeds(const lie_qwen_mtp_length *const *rows,
+    size_t count, lie_qwen_mtp_seed_groups *groups);
 /* Select a second draft for one row of the exact greedy C8 target. The
  * caller owns cohort eligibility and remaining proposal capacity. */
 bool lie_qwen_mtp_length_batch_second_draft(const lie_qwen_mtp_length *);

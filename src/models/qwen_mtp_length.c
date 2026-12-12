@@ -141,6 +141,21 @@ void lie_qwen_mtp_length_invalidate_ds4_draft(lie_qwen_mtp_length *owner) {
 bool lie_qwen_mtp_length_batch_seeded(const lie_qwen_mtp_length *owner) {
     return owner && owner->batch_seeded;
 }
+bool lie_qwen_mtp_split_seeds(const lie_qwen_mtp_length *const *rows,
+    size_t count, lie_qwen_mtp_seed_groups *groups) {
+    if (!rows || !groups || count < 3 || count > 8) return false;
+    lie_qwen_mtp_seed_groups result = {0};
+    for (size_t i = 0; i < count; ++i) {
+        if (!rows[i]) return false;
+        if (lie_qwen_mtp_length_batch_seeded(rows[i]))
+            result.ready[result.ready_count++] = (uint8_t)i;
+        else
+            result.initial[result.initial_count++] = (uint8_t)i;
+    }
+    if (result.ready_count < 2 || !result.initial_count) return false;
+    *groups = result;
+    return true;
+}
 void lie_qwen_mtp_length_set_ds4_pending(lie_qwen_mtp_length *owner,
     uint32_t position,int32_t parent) {
     if(!owner || !owner->ds4_cycle_enabled || parent<0)return;
