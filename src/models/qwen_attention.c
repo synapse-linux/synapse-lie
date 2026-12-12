@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_attention_model.h"
+#include "lie/kernel_plan.h"
 #include <limits.h>
 bool lie_qwen_attention_fused_qkv_select(const lie_qwen_fused_qkv_request *r) {
     if(!r || r->projections_ready || r->matrix.rows<1024 ||
@@ -233,6 +234,14 @@ static bool f32_prefill_plan(const lie_qwen_attention_model_request *r,
 bool lie_qwen_attention_f32_prefill_plan(const lie_qwen_attention_model_request *r,
         bool enable_three_heads, lie_qwen_attention_plan *out) {
     return f32_prefill_plan(r, enable_three_heads, F32_TRIPLE_FRONTIER, F32_BITMAP_FRONTIER, out);
+}
+lie_qwen_quad_variant lie_qwen_attention_f32_quad_variant(bool automatic_mtp, bool antirez_q2,
+        const char *score_prefetch, const char *softmax_dpp) {
+    if (!automatic_mtp || !lie_kernel_variant_enabled(true, score_prefetch))
+        return LIE_QWEN_QUAD_DENSE_DPP;
+    if (antirez_q2 && lie_kernel_variant_enabled(true, softmax_dpp))
+        return LIE_QWEN_QUAD_SOFTMAX_DPP;
+    return LIE_QWEN_QUAD_SCORE_PREFETCH;
 }
 bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_request *r,
         lie_qwen_attention_plan *out) {

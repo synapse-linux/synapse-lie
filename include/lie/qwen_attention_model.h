@@ -21,7 +21,16 @@ bool lie_qwen_attention_head_pair_prefill_plan(const lie_qwen_attention_model_re
  * qualified chunks through 8192 physical tokens when enabled. */
 bool lie_qwen_attention_f32_prefill_plan(const lie_qwen_attention_model_request*,
                                         bool enable_three_heads, lie_qwen_attention_plan*);
-/* Dense four-head diagnostic for the short, initial 2,048-row F32 chunk. */
+/* Only after the short first-chunk plan succeeds. Overrides can disable
+ * a qualified choice but cannot admit a new phase or weight layout. */
+typedef enum {
+    LIE_QWEN_QUAD_DENSE_DPP,
+    LIE_QWEN_QUAD_SCORE_PREFETCH,
+    LIE_QWEN_QUAD_SOFTMAX_DPP
+} lie_qwen_quad_variant;
+lie_qwen_quad_variant lie_qwen_attention_f32_quad_variant(bool automatic_mtp, bool antirez_q2,
+    const char *score_prefetch, const char *softmax_dpp);
+/* Dense four-head plan for the short, initial 2,048-row F32 chunk. */
 bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_request*,
                                            lie_qwen_attention_plan*);
 enum { LIE_QWEN_ATTENTION_COMPACT_BLOCKS = 512 };

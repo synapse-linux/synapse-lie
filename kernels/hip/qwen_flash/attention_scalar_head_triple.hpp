@@ -70,16 +70,31 @@ __device__ __forceinline__ void Reduce(float (&values)[kGroup],
   }
 }
 
-template<bool Max, std::uint32_t kGroup>
+template<bool Max, bool Dpp, std::uint32_t kGroup>
 __device__ __forceinline__ void ReduceHeadLane(float (&values)[kGroup],
                                        float (&shared)[kWaves][kGroup],
                                        std::uint32_t lane, std::uint32_t wave) {
 #pragma unroll
   for (std::uint32_t head = 0; head < kGroup; ++head) {
-    for (std::uint32_t offset = kWave / 2; offset; offset >>= 1) {
-      const float other = __shfl_xor(values[head], offset, kWave);
-      if constexpr (Max) values[head] = fmaxf(values[head], other);
-      else values[head] += other;
+    if constexpr (Dpp) {
+      // The same lane-XOR tree, with fixed lane partners and no precision change.
+      using namespace lie::qwen_hip::vector::native_q8;
+      if constexpr (Max) {
+        auto x = values[head];
+        x = fmaxf(x, xor_lane<16>(x));
+        x = fmaxf(x, xor_lane<8>(x));
+        x = fmaxf(x, xor_lane<4>(x));
+        x = fmaxf(x, xor_lane<2>(x));
+        values[head] = fmaxf(x, xor_lane<1>(x));
+      } else {
+        values[head] = warp_reduce_sum<32>(values[head]);
+      }
+    } else {
+      for (std::uint32_t offset = kWave / 2; offset; offset >>= 1) {
+        const float other = __shfl_xor(values[head], offset, kWave);
+        if constexpr (Max) values[head] = fmaxf(values[head], other);
+        else values[head] += other;
+      }
     }
   }
   if (lane == 0) {
@@ -166,6 +181,18 @@ __launch_bounds__(256) __global__ void AttentionScalarHeadQuadScorePrefetch(
 #define LIE_QWEN_ATTENTION_GROUP_FOUR 1
 #define LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH 1
 #include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH
+#undef LIE_QWEN_ATTENTION_GROUP_FOUR
+}
+
+__launch_bounds__(256) __global__ void AttentionScalarHeadQuadSoftmaxDpp(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_FOUR 1
+#define LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH 1
+#define LIE_QWEN_ATTENTION_GROUP_DPP_SOFTMAX 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_DPP_SOFTMAX
 #undef LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH
 #undef LIE_QWEN_ATTENTION_GROUP_FOUR
 }

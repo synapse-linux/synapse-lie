@@ -477,6 +477,16 @@ static int q4_quad_finalize_default() {
  return 0;
 }
 static int mtp_first_chunk_default() {
+ // Overrides never authorize Q4 or AR. Score lookahead is a prerequisite.
+ for (const char* knob : {static_cast<const char*>(nullptr), "0", "1", "invalid"}) {
+  CHECK(lie_qwen_attention_f32_quad_variant(false, true, "1", knob) == LIE_QWEN_QUAD_DENSE_DPP);
+  CHECK(lie_qwen_attention_f32_quad_variant(true, true, "0", knob) == LIE_QWEN_QUAD_DENSE_DPP);
+  CHECK(lie_qwen_attention_f32_quad_variant(true, false, nullptr, knob) == LIE_QWEN_QUAD_SCORE_PREFETCH);
+ }
+ CHECK(lie_qwen_attention_f32_quad_variant(true, true, nullptr, nullptr) == LIE_QWEN_QUAD_SOFTMAX_DPP);
+ CHECK(lie_qwen_attention_f32_quad_variant(true, true, "1", "1") == LIE_QWEN_QUAD_SOFTMAX_DPP);
+ CHECK(lie_qwen_attention_f32_quad_variant(true, true, nullptr, "0") == LIE_QWEN_QUAD_SCORE_PREFETCH);
+ CHECK(lie_qwen_attention_f32_quad_variant(true, true, "1", "10") == LIE_QWEN_QUAD_SCORE_PREFETCH);
  constexpr unsigned chunk = 2048, capacity = 4096;
  const lie_qwen_attention_model_request qualified{
      chunk,0,24,2,256,4,capacity/128,chunk,capacity,false,false,true};

@@ -161,7 +161,12 @@
     float tile_max[kGroup] = {score[0], score[1], score[2]};
 #endif
 #if defined(LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE)
-    ReduceHeadLane<true>(tile_max, shared, lane, wave);
+#if defined(LIE_QWEN_ATTENTION_GROUP_DPP_SOFTMAX)
+    constexpr bool kDppSoftmax = true;
+#else
+    constexpr bool kDppSoftmax = false;
+#endif
+    ReduceHeadLane<true, kDppSoftmax>(tile_max, shared, lane, wave);
 #else
     Reduce<true>(tile_max, shared, lane, wave);
 #endif
@@ -185,7 +190,7 @@
     }
 #if defined(LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE)
     // Each wave can publish the sum while peers still read the maximum.
-    ReduceHeadLane<false>(tile_sum, sum_shared, lane, wave);
+    ReduceHeadLane<false, kDppSoftmax>(tile_sum, sum_shared, lane, wave);
 #else
     Reduce<false>(tile_sum, shared, lane, wave);
 #endif
