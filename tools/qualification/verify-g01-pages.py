@@ -1060,6 +1060,33 @@ def main():
             or "#halo-q2-c8-down-specialization" not in readme
             or "#halo-q2-c8-short-iq2-groups" not in readme):
         raise SystemExit("Halo C8 verifier table or README link differs from source")
+    path = validation / "g01-halo-c8-order-2026-12-12.json"
+    order_data = json.loads(path.read_bytes())
+    short = json.loads((validation / "g01-halo-c8-short-2026-12-12.json").read_bytes())
+    if (path.read_bytes() != (args.pages / "data" / path.name).read_bytes()
+            or any(path.name not in source for source in (bench_html, report, readme))
+            or any(order_data[key] != short[key] for key in ("bench_sha256", "input_sha256", "witness_markers"))
+            or order_data["timed_mtp_selector"] != "0" or not order_data["witness_timing_excluded"]):
+        raise SystemExit("C8 order control identity or links differ")
+    order_rows = [["Phase", "AR", "Off 1", "Off 2", "Off 3", "Off 4"], ["Prefill"], ["Decode"]]
+    if (order_data["qualified"] or not order_data["diagnostic_only"] or order_data["review_exit"] != 1
+            or order_data["rejected_arms"] != ["off1"] or "rejected timing control" not in bench_html
+            or "329 of 687" not in bench_html or "330 of 686" not in bench_html):
+        raise SystemExit("Missing C8 control rejection")
+    for role in ("control", "off1", "off2", "off3", "off4"):
+        sample = order_data["results"][role]
+        expected = ("ar", 135, 0, 0) if role == "control" else ("mtp", 99, 330, 686)
+        if role == "off1":
+            expected = ("mtp", 99, 329, 687)
+        if (tuple(sample[k] for k in ("mode", "calls", "accepted", "offered")) != expected
+                or sample["exact_output_ids"] != 1024):
+            raise SystemExit("C8 order control quality or counts differ")
+        for i, (n, field) in enumerate(((65536, "prefill_ns"), (1024, "decode_ns")), 1):
+            order_rows[i].append(f"{n*1e9/sample[field]:.2f}")
+    table = MatchedTable("g01-halo-c8-control-table")
+    table.feed(bench_html)
+    if table.rows != order_rows or any("| " + " | ".join(row) + " |" not in report for row in order_rows):
+        raise SystemExit("C8 order control table differs from measured timings")
     spark_c8 = c8["spark"]
     if (spark_c8["id_matches"] != 4096 or not spark_c8["decode_counts_match"]
             or [arm["aligned_gate_up"] for arm in spark_c8["arms"]] != [False, True, True, False]

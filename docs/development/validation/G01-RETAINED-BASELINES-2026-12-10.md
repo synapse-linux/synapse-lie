@@ -9532,6 +9532,107 @@ python3 tools/qualification/report-g01-c8-inputs.py --abba SHORT_IQ2 "$runs/g01-
 ```
 
 
+#### Halo Q2 C8 run order
+
+Across five matched comparisons the last MTP control is consistently
+slower than the first. Compare endpoints **within each row**. The
+experiments used different executables. The second column measures
+the change in decode rate between the final and initial controls.
+The third compares the sum of decode times of the middle two runs
+with the sum for the two controls. A negative time change is faster.
+
+| Diagnostic | Last vs first control TG | Middle vs outer decode time |
+| --- | ---: | ---: |
+| Recurrent views | −2.81% | −1.73% |
+| HC up | −2.71% | −1.93% |
+| Q8 output | −3.08% | +0.03% |
+| Fixed Q2 down | −2.75% | +0.93% |
+| Short IQ2 groups | −2.61% | +0.66% |
+
+**Review failed. Use these results for diagnosis only.** The [run-order control](g01-halo-c8-order-2026-12-12.json) keeps the
+same short IQ2 binaries and December 11 inputs. The instrumented
+execution still exercises the variant once and is excluded from all
+rates. An AR control follows. The four timed MTP executions all
+disable the variant. The keeper also samples read-only hardware
+monitors about once per second throughout each command. The only
+runtime differences between the four commands are the output paths.
+Each consumes 8 × 8,192 physical input tokens, chunk 2,048, native
+capacity 16,384, no KV reuse, greedy TG128, EOS ignored. The table
+uses aggregate tokens divided by core phase seconds.
+
+
+| Phase | AR | Off 1 | Off 2 | Off 3 | Off 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Prefill | 1169.91 | 1147.85 | 1138.90 | 1134.23 | 1133.29 |
+| Decode | 90.18 | 80.33 | 78.31 | 78.30 | 78.13 |
+
+The keeper records GPU edge temperature, graphics clock, package
+power telemetry (PPT) and CPU Tctl. These medians cover seconds
+70 to 78 from command start. The earlier interval from 25 to 55
+seconds is retained in the JSON. Both intervals use process time.
+Neither identifies precise prefill or decode boundaries.
+
+| MTP | PPT W | SCLK MHz | Edge °C | Tctl °C |
+| --- | ---: | ---: | ---: | ---: |
+| Off 1 | 139.78 | 2896.0 | 80.0 | 88.4 |
+| Off 2 | 121.16 | 2820.0 | 79.0 | 79.4 |
+| Off 3 | 120.18 | 2847.0 | 78.0 | 78.8 |
+| Off 4 | 120.02 | 2822.5 | 78.0 | 78.6 |
+
+**Rejected control.** The frozen reviewer exited 1. Its local replay
+failed on the same count assertion. The table above is diagnostic.
+All six commands generated exactly the expected 1,024 IDs per run.
+All four MTP timings used 92 batch and seven single dispatches.
+Off 1 nevertheless advanced 688 batched rows and accepted 329 of
+687 proposals. Off 2–4 advanced 687 and accepted 330 of 686. Stream
+7 (index 6) accounts for the difference. It took 79 advances, 78
+drafts and 49 accepts in Off 1, compared with 78, 77 and 50.
+Both histories commit 128 tokens. The logs cannot locate the first
+different proposed ID or establish its cause. The other seven streams
+have identical per-user counts.
+
+From Off 1 to Off 4, TG falls 2.74% and PP falls 1.27% with the
+selector fixed. Off 2–4 have a 0.23% TG range relative to their
+minimum. All four middle intervals show PPT near 140 W, while the
+last three late intervals show 120–121 W and lower clocks. Temperature
+is lower there too. The system exposes automatic GPU performance
+selection. The post-run read found no power cap value in the sampled
+hwmon interface. A clock correlation cannot identify a firmware limit.
+The timing intervals can straddle phase changes.
+
+Do not subtract this drift from other measurements. No variant was
+required to see a decline, and the altered speculation counts preclude
+a matched-work causal attribution. Before evaluating small gains again,
+trace proposal and verifier IDs, logical positions, batch membership and
+frontier selection for the affected stream. Align power sampling with
+phase boundaries, check repeated controls under sustained load, then
+counterbalance the two orders. Keep diagnostic traces out of timing
+runs. Preserve the count and output gates.
+
+The keeper retired the failed scope and verified 54 artifact hashes.
+Two external scans were empty. The frozen review, stderr and status
+remain in `worktrees/g01-unified-qualification/evidence/g01-unified-q2-c8-order-20261212-r1/remote/`.
+The postmortem requires the failed verdict and exact mismatch. It
+does not replace the original reviewer or authorize another run.
+
+The separate [short AR selector comparison](#why-short-ar-prefill-trails-mtp)
+has a different context, binary and runtime. Replaying all 12 C1
+timing logs shows a change in PP between the two unmodified AR
+controls of −0.27% on Q2 and −0.29% on Q4. The paired AR improvements
+are 6.32% and 6.70% on Q2, 6.15% and 6.42% on Q4. The C8 variation
+does not measure uncertainty in the C1 tests.
+
+Replay from the roadmap checkout. This verifies the order control
+and the five earlier comparisons, including the identity of the
+unchanged timing binary, ordered prompts, GPU witness, selector
+values, output IDs, proposal counts, elapsed times and release seals.
+
+```sh
+runs=../g01-unified-qualification/evidence
+python3 tools/qualification/report-g01-c8-inputs.py --order-control "$runs/g01-unified-q2-c8-order-20261212-r1"
+```
+
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)

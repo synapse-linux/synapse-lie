@@ -1,3 +1,16 @@
+## December 12 — Halo C8 control drift under fixed settings
+
+The [unchanged MTP control](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-run-order)
+reproduces a 2.74% first-to-last TG decline. **Review failed.**
+Off 1 accepted 329/687 and Off 2–4 accepted 330/686. The seventh
+stream accounts for the mismatch. All output IDs match. Lower late
+PPT and clock samples coincide with slower runs. The evidence cannot
+establish a cause or support a correction factor. Independent review
+and local replay both exit 1. All 54 hashes verify, retirement passes,
+and the GPU is released. The failed control and the earlier short IQ2
+experiment leave the production route unchanged. Replay and preview
+checks are in `evidence/g01-c8-order-replay-20261212-r1/`.
+
 ## December 12 — Halo C8 short IQ2 groups and recurrence
 
 The [IQ2 comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-short-iq2-groups)
