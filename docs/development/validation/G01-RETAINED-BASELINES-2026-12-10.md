@@ -178,6 +178,47 @@ Run `python3 replay.py | cmp - offline-review.json` in
 The bounded parity result closes neither the broader SP16 quality
 scope nor the SP17/SP18 release gates.
 
+#### Unified Spark staggered Q2 and Q4 cold ownership
+
+The normal `715e22041` server is reproduced byte for byte from the
+retained CUDA build objects inside the same GPU-masked image. The
+diagnostic relink adds only the retained scheduler trace consumer. Its
+44,708,776-byte CUDA image matches the normal server with SHA256
+`c0dfc856c35fecbc4b0ab614bf8f90df1e7973081b71eb03954db95e538b610d`.
+Each workload exercises directed peer joins and retirements, followed
+by six streaming decoders and two late cold requests with 7,676
+physical tokens each. C1 control and staggered output IDs agree in
+each completed workload. The ninth HTTP request receives 429
+`queue_full`. All full-width throughput below uses only eight-row
+decode dispatch time in the trace and has a different denominator
+from cold-to-completion throughput.
+
+| Original model, AR | HTTP deadline | First cold hold | Second cold hold | Eight-row batches | Full-width decode service |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 45 s | 4.302 s | 4.249 s | 47 | 79.14 tok/s |
+| Q4 | 45 s | 23.800 s | 23.887 s, cancelled at 6,144 tokens | 0 | Not measured |
+| Q4 repeat | 120 s | 23.725 s | 23.745 s | 47 | 76.77 tok/s |
+
+Both successful cohorts complete 12 requests and preserve the
+directed one → two → one → two → one membership sequence. Each has
+670 trace events with zero loss. No decode begins during any cold
+ownership interval. R1 Q4 records eight HTTP inference deadlines and
+retires all affected requests. Its 484-event trace has no drops. R2
+uses the same binary and only extends the server deadline to 120 s
+and the client wait to 135 s. Both Q4 cold prompts still hold the GPU
+for about 24 s apiece. R2 qualifies scheduler behavior under the
+stated budget. The Q4 prefill cost and its impact on serving deadlines
+remain open. Instrumented rates are diagnostic.
+
+Both external release checks pass with two empty owned-process and
+CUDA scans. The 37 R1 and 20 R2 sealed files verify. R1 plan
+`ad0ab920216a45cf3758f475a11bc5ca7add63368463791a7281f79274c225d3`,
+registry `272f40d15c9df8c1a02f39646e3604bd9c56dfde9072f84677d12b9fdac5d908`.
+R2 plan `8ee79c2ce04756085cba6383c38ff1b32fc77cde13d7f3f18a60aa39e24a814c`,
+registry `b2ceb6e250235bd37e91910ac0fcb5d6c222531b2e5b10d30bc2105c4b6d79ab`.
+Run `python3 replay-cold.py | cmp - offline-review.json` in
+`worktrees/g01-unified-qualification/evidence/g01-unified-spark-cold-20261212-r2/`.
+
 ### Current Halo 2K MTP recovery recheck
 
 The unprofiled repeat uses the same physical PP2048, chunk2048, TG128,
@@ -8995,6 +9036,49 @@ All commands, review replay, 37 stage hashes and independent retirement
 pass. Plan `5eff0b91c7ffd40822a6dcb39b8ccc2500427ec7971355989c25ef2642502ee6`.
 Release `5c6a36fa8d5664ed324d451247a6d364145fa8e44b944c5c653f90546d4b2634`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-combined-c8-8k-20261211-r1/`.
+
+#### What Halo C8 MTP batches
+
+The compiled unified provider calls a batched proposal head and then
+passes each admitted chain to a common `ForwardBatch` target for eligible
+greedy text. Nonzero temperature, a grammar constraint, DRY or logit bias
+exclude the vector verifier. Ineligible cohorts call `DecodeStep` per
+session, and the Q4 path has an initial serial seed guard. This explains
+where predictor and target work can still run per session. The source
+does not identify the dispatch used in the archived timing run, where
+the batch witness was explicitly disabled.
+
+The common target still processes all proposed positions to check their
+logits and update state. For many Q8 weight geometries, `DenseBatch`
+splits over-width projections into launches of at most eight rows.
+The HC paired projection also slices at eight. The exact IQ2 wide cohort
+can combine gate/up, while routing setup and the down projections still
+work on slices. The large output Q8 shapes have different limits. A multirow
+target therefore reduces whole forward calls while leaving operator-level
+repeated work to measure. The cost of the draft head, SSD n-gram reads,
+verification and rejected-state reconciliation all belongs in the complete
+decode timer. The source establishes launch structure. Device traffic
+and the reached cost distribution require separate measurement.
+
+The archived Q2 8K C8 replay commits 1,024 tokens in both modes. AR
+uses 135 scheduler calls at 84.88–85.05 ms per call. MTP uses 99 at
+128.45–129.48 ms, accepting 330 of 686 proposals (48.1%). Output per
+call rises 7.59 → 10.34. At that observed output width, an average
+MTP call needs about 115.9 ms to match observed AR. A 150 tok/s ceiling
+would require about 69.0 ms per call at the same width. These are
+budgets derived from the observed throughput, independent of any
+assumed memory bandwidth.
+
+The normal unified client has been relinked with the pinned historical
+C8 frontend and its entire HIP image matches the ordinary unified
+bench. The diagnostic template keeps the archived physical inputs,
+chunk2048, TG128, and cache off. It compares automatic AR, automatic
+MTP and forced serial MTP via reached target-width and predictor
+witnesses and exact output IDs. Run the existing window to completion
+before binding the next GPU admission. The device witness and any
+follow-up profiler attribution stay separate from uninstrumented rates.
+Local replay `python3 attribution.py | cmp - attribution.json` in
+`worktrees/g01-unified-qualification/evidence/g01-unified-halo-c8-mtp-witness-20261212-r1/`.
 
 The original Q4 lossless row backing already exists. Its 102,400,491,520
 bytes and sealed source and data identities agree with the historical
