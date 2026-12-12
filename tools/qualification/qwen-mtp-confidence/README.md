@@ -210,3 +210,54 @@ once per call. Some short cohorts take a single-session path. The
 residual includes that work. Head and rollback times can be nested.
 Intervals include existing host waits and may charge earlier asynchronous
 work to the first consumer. They cannot establish GPU memory bandwidth.
+
+## Q4 arrivals with ready peers
+
+At `3d80e7482`, `LIE_DIAG_QWEN_Q4_SEED_PEERS=1` opts into a split only
+on the automatic Q4 text path with greedy verification, at least two
+ready rows and at least one initial row. Each new arrival keeps its
+individual step. Ready peers retain their relative order and original
+result and sampler pointers. The outer batch still owns cancellation
+and outcome publication. The nested dispatch contains only seeded rows,
+so it cannot split again. C1, C2, explicit diagnostic targets and sampled
+requests keep their old path. The default retains the original behavior.
+
+The CTest `c17-qwen-mtp-seed-groups` covers the C17 grouping policy.
+The additional CPU fixture extracts the adapter fragment from a generated
+engine, stubs the numerical steps, and checks delivery and single-row
+failures with the switch both off and on. Build the sanitized
+`lie_qwen_mtp_batch` library before invoking it.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/seed_peers/fixture.py \
+  .deps/gufo-state-access-g01-unified-q4-seed-peers-prov-r1/src/models/qwen38_flash_next/engine.cpp \
+  build/g01-unified-host-sanitizer/liblie_qwen_mtp_batch.a
+```
+
+For the retained mixed C8 frontend, copy `observer.c` and
+`relink-cohort.py` from `seed_peers/` to a new directory directly under
+`evidence/`. Save the output of `git rev-parse 3d80e7482` as `source.sha`
+in that directory. The copied recipe requires the named provider and
+application builds and the retained release inputs. It checks the
+device image against the ordinary bench and adds a host witness on
+each split, including the number of rows reaching batch completion.
+This observer belongs to the qualification executable only.
+
+The sealed comparison brackets MTP A/B/B/A with two AR runs. It
+requires 1,024 ordered output IDs per run. Each candidate must account
+for six mixed arrivals with two through seven ready peers and one
+initial row, each with a matching batch completion. The controls must
+have no split markers. The independent replay also checks both retained
+ordinary executables, including all 47 device instruction sections and
+the entry addresses and other bytes in six relocated descriptors.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/test_q4_seeds.py
+python3 -B tools/qualification/qwen-mtp-confidence/q4_seeds.py evidence/g01-unified-q4-seed-peers-c8-20261212-r1
+```
+
+A positive timing decision qualifies the variant for further testing.
+The two MTP pairs must each beat the relative control spread in decode,
+with neither prefill loss exceeding the corresponding prefill spread.
+The per-user call, offer and acceptance counters must repeat within
+each arm. The surrounding AR runs measure a separate comparison.
