@@ -3509,8 +3509,9 @@ other traced routed counts match. All 1,728 audited IDs and acceptance
 counters agree with the archived controls in their respective modes.
 Each greedy RAM hit restores all 8,192 tokens without any new prefill.
 The timed sampling CPU peak is 86.50 °C and the scope peaks at 98.0 °C
-during profiling. This qualifies the stated 8K core path. The current
-benchmark has no HTTP, SSD reuse or other model/concurrency results.
+during profiling. This qualifies the stated 8K core path. Separate
+HTTP checks follow below, and SSD reuse and other model/concurrency
+combinations remain outside this specific verification.
 
 The workload and independent review exit zero. The initial local
 collection rejected an absolute path where it expected the scope name.
@@ -3522,6 +3523,22 @@ Strong closure `f206acfe2369af9079af3f758a2642259b78e463152417db1bfe8e24761ddaba
 Release `0bd077a79a626ab89802468d81b4386bbc16358e00f5284ce596fa202ec6ae65`.
 Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
 from `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-hc-pair-default8k-20261212-r1/`.
+
+The same `ab45b9fcd` server also passes three paired original-Q2 HTTP
+quality fixtures with automatic paired HC and the explicit opt-out.
+Native Chat Completions uses C1, cold-exclusive, cache off, YaRN2 at
+262,273 positions, two prefill chunks and 3,051–3,369 input tokens.
+The grader checks exact recall, structured integer arithmetic and
+one typed tool call. All three answers, finish reasons and usage counts
+match, with 17 proposed and 10 accepted tokens in each arm. The two
+servers and review exit zero. The 36 sealed hashes, local replay and
+independent retirement pass. This checks user-visible task behavior
+for these fixtures without attributing HTTP speed.
+Plan `d36225afb833b347f847c3705add52f19ef56627ab1af37b6b498914f3d4df3f`.
+Strong closure `d241052b043f3bfd295462200f956e65a9ce91e8dac97912936cd8bc5abfc152`.
+Release `2d7f3e6dd941fbc73a6b4c539d295b4b1335416666063aceeaa75f2983f86c0b`.
+Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
+from `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-hc-pair-default-http-20261212-r1/`.
 
 #### Fixed-acceptance decode cost in the normal Halo builds
 
