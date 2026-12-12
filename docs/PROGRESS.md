@@ -1,3 +1,55 @@
+## December 12 — Restore the Q4 profile at release allocation
+
+The original Q4 C1 comparison holds `8087834f4`, YaRN2, 262,273
+allocated positions, physical input and chunk2048/TG128 constant.
+The corpus is the first 8,192 IDs from the retained release walk.
+Eight unprofiled arms alternate the default and explicit routed
+Q4/GDN profile in both AR and MTP. Subsequent points restore the
+exact frontier from the temporary checkpoint and perform zero replay.
+
+| Frontier | AR PP default → profile (tok/s) | MTP PP default → profile (tok/s) |
+| ---: | ---: | ---: |
+| 2,048 | 588.99 → 1,555.68 | 596.80 → 1,539.19 |
+| 4,096 | 538.41 → 1,222.85 | 550.05 → 1,332.86 |
+| 6,144 | 545.07 → 1,267.58 | 546.90 → 1,336.76 |
+| 8,192 | 526.00 → 1,327.28 | 546.86 → 1,343.71 |
+
+Both orders improve at every frontier. All 2,048 generated IDs in
+the four configured arms match the archived release continuations.
+Defaults repeat within each mode with different continuations.
+Separate TG1 traces select 48 mixed-width Q4_K gate/up, 96 wide
+MXFP4 down, and 36 fused GDN launches in each configured full
+increment. The configured 2,047-token tails reach a different
+F16 pair and narrower down path, so the automatic candidate keeps
+tails on the existing default. These tail traces cover one emitted
+ID per arm.
+
+The review, all 125 artifact hashes and both empty release scans
+pass. Plan `f5cf84f1eb731a1c3654adc6241491b575086688568f744eccda77029c77192f`,
+release `438bee616ea3f747ae1d47ffe2b2e014ebff4c2e5c56b4a8f777ab1d20858c06`.
+Scope `evidence/g01-halo-q4-profile-release-walk-20261212-r1/`.
+
+The separate candidate `912c8b9ec` resolves the five settings
+together in C17. The gfx1151 provider enables the profile on eligible
+original-Q4 C1 text prefill, with a full first 2K chunk at native 4K
+and complete aligned chunks through 8K at release capacity. Explicit
+legacy settings retain their individual behavior. A diagnostic
+opt-out can restore the old default. Four host source/policy tests
+pass normally and under ASan/UBSan with leak detection disabled after
+the sandbox rejects LeakSanitizer. The first test build's colliding
+fixture variable is fixed. Evidence
+`evidence/g01-halo-q4-profile-automatic-host-20261212-r1/`.
+
+The masked normal provider, bench and server build and report the
+candidate identity. The two linked benches have matching executable
+and constant sections for all 54 device objects. Whole ELF hashes
+differ. The automatic profile composition is explicitly scoped to
+gfx1151 in `0d2aa5d14`. The gfx1150 source check passes. The
+architecture fix leaves all 1,032 gfx1151 provider source hashes
+identical to the already built manifest. Evidence
+`evidence/g01-halo-q4-profile-automatic-build-20261212-r1/`
+and `evidence/g01-halo-q4-profile-automatic-host-20261212-r1/`.
+
 ## December 12 — Reproduce the Q4 configuration effect in AR
 
 The same normal `8087834f4` binary uses original Q4 C1 with physical
