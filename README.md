@@ -42,6 +42,12 @@ Its AR samples vary by run order.
 
 The current Halo [C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#current-halo-c1-release-walk-through-256k) places the December 5 release, the December 10 integrated build and `67bce4242` on the same physical Q2/Q4 input and timer. All 512 output streams match. Against December 10, median frontier MTP TG rises 2.67% for Q2 and 9.90% for Q4. Median Q4 AR PP falls 6.15%. These are single-walk depth comparisons. [Measured frontiers](docs/development/validation/g01-halo-c1-current-walk256k-2026-12-11.json).
 
+The Spark Q4 development build `162ab9784` groups partial prefill chunks
+from 1,024 to 2,047 rows. Same-binary C1 AR at 7,676 physical tokens
+improves whole-prompt PP by 48.65% and 49.23% in two pairs with chunk2048,
+TG128 and cache off. All measured IDs and logit hashes match the qualified
+opt-in, including the 1,024-token cutoff. [Paired data](docs/development/validation/g01-spark-q4-grouped-tail-default-2026-12-12.json).
+
 Each comparison uses 2,048 physical prompt tokens, chunk2048, capacity4096,
 C1 and cache off. Halo reports harmonic means and Spark reports medians in
 tokens/s. The native-reference and packed shared-down comparisons use ABBA

@@ -8,6 +8,19 @@ each sequence serially. A same-device-image relink is ready to separate
 draft, target and completion costs. Timed GPU attribution is pending.
 [Matched results and source audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-target-rows-and-serial-completion).
 
+## December 12 — Spark Q4 partial-chunk prefill
+
+Same-binary C1 AR ABBA on original Q4 raises whole-prompt PP from
+136–137 to 471 tok/s at 2,047 physical tokens and from 322–323 to
+480–481 tok/s at 7,676. TG stays within +0.34%. All measured output
+IDs and logit hashes agree. Both matched route counters and independent
+release pass. Three HTTP tasks preserve all 119 output IDs per arm.
+The 1,024-row cutoff check gives 136 → 461–462 PP with exact
+parity. `162ab9784` selects the measured geometry for the grouped Q4
+path. The rebuilt GPU default passes at 1,024 and 7,676 tokens.
+All 2,048 measured IDs and logit hashes match the earlier opt-in. The
+local replay and independent release pass over 53 sealed hashes.
+[Matched inputs and proof](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-prefill-at-partial-chunks).
 ## December 12 — Select the aligned direct Q4_K decode transport
 
 Original Q4 at fixed physical PP2048, chunk2048, TG32 and cache off

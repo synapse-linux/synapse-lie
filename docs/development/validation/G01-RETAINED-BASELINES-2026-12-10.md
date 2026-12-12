@@ -9,6 +9,16 @@ See [Resume here](../ROADMAP.md#current-work--resume-here).
 The [fixed2048 checkpoint data](g01-fixed2048-checkpoints-2026-12-10.json)
 feeds the development table in README and the Pages preview.
 
+## Measured causes of the reported slowdowns
+
+| Workload | Causal evidence | Limit |
+| --- | --- | --- |
+| Halo C1 short prefill against the November build | Twelve attention calls rose from about 42 to 132–133 ms after the F32 precision change. F32 corrected premature EOS on a split prompt. Grouped F32 recovers part of the time and preserves its tested numerical contract. [Matched trace](#current-halo-2k-mtp-recovery-recheck) | The remaining absolute gap to the historical F16-input WMMA build requires a quality-preserving speedup. |
+| Halo short AR versus MTP prefill | A prefill selector gave MTP a denser F32 attention leaf. Sharing that leaf raises matched AR PP by 6.15–6.70% at 2K with stable output IDs and decode. [Dispatch control](#why-short-ar-prefill-trails-mtp) | These pairs use native RoPE and 4,096 positions. |
+| Halo Q4 intermittent slow prefill | Identical prompts on fresh private copies with cold PLE pages reproduce the extra time. PLE readiness blocks account for 1.29–1.36 s in those tests. [Cold-read control](#halo-q4-short-mtp-cold-ple-attribution) | The old outlier lacks per-read measurements. The original model and storage policy are preserved. |
+| Halo Q2 C8 MTP decode | With exact output IDs, the target work is amortized across 99 scheduler calls versus 135 in AR. The MTP cycle averages 128–129 ms versus about 85 ms. [Matched timing and source](#what-halo-c8-mtp-batches) | The reached kernel, predictor and completion contributions await the scoped C8 trace. |
+| Spark Q4 short partial prefill | At 2,047 tokens the exact-2048 selector used direct routed experts. The same binary on the same tokens reaches 470–471 PP with grouped routing enabled, up from 136–137, with exact logits and output. [Paired routing check](#spark-original-q4-grouped-prefill-at-partial-chunks) | The evidence covers original Q4 C1 and the measured prefill shapes. |
+
 ## G01 exit coverage
 
 | Contract | Verified evidence | Evidence still required |
@@ -4711,6 +4721,14 @@ network. The four shard identities and the archived 2,048-token input
 replay again match. `llama-router` still owns the live KFD client at PID
 2048. The original-weight Point run remains pending a coordinated handover.
 Build `worktrees/g01-halo-serving/evidence/g01-point-gfx1150-cross-build-20261211-r4/`.
+
+The unified `70b467743` source independently builds the bench and server
+with the devices masked and confirms 32 nonempty gfx1150 objects each.
+Bench SHA256 `6093283f4b6414f21f5b6a3f9e07b70f75e731296cdeefff900916aa798e5e12`.
+Server SHA256 `be7e153fb5be27191f6927fc4aeafbf9e991c0b1d8eeeecb123ea9b62434ca95`.
+R56 still observes router PID 2048 using KFD. This local build is ready
+for a device-admitted Point comparison with the retained original weights.
+Scope `worktrees/g01-unified-qualification/evidence/g01-unified-point-gfx1150-cross-build-20261212-r1/`.
 Runtime `worktrees/g01-halo-serving/evidence/g01-point-readiness-20261211-r25/`.
 
 R26 confirms on the same host and kernel that the router still owns
@@ -8722,8 +8740,73 @@ counters, both logit hashes and output IDs, with a prefill gain floor
 of 10% and a decode guard of −2% in each pair. The reviewer accepts
 matching synthetic records and refuses a changed decode hash. The
 rehearsal uses the already released Spark RAM predecessor locally.
-Bind live admission after the 128K window releases. GPU results and
-the task-quality comparison are pending.
+
+Both unprofiled ABBA comparisons pass on `.158`. Each process completes
+one excluded warmup and two timed requests. The routed enqueue counts
+confirm the selected path. All 2,048 measured output IDs and both
+logit hashes per measured request agree. PP measures the whole prompt.
+
+| Physical input | ABBA pair | PP off → on (tok/s) | TG off → on (tok/s) | PP change |
+| ---: | :---: | ---: | ---: | ---: |
+| 2,047 | A | 136.698 → 470.564 | 25.398 → 25.412 | +244.24% |
+| 2,047 | B | 136.274 → 471.384 | 25.336 → 25.395 | +245.91% |
+| 7,676 | A | 322.613 → 479.822 | 25.547 → 25.634 | +48.73% |
+| 7,676 | B | 322.180 → 480.907 | 25.493 → 25.518 | +49.27% |
+
+The keeper and workload exit zero. The independent collector verifies
+53 sealed hashes, both build identities, 57 collected files and two
+empty GPU and owned-process scans under the original lock. Plan
+`6ef9f53b55d0a79b06a0f475a735cb90d99f4c051ee7ad54b018ad683e025b48`.
+Release registry `1037c56ea98f920ba5947f89c59068f4547c55dce822f94c6afb7d343ccc4b7c`.
+Run `python3 replay.py` from the scope to reproduce the acceptance.
+A read-only status check timed out during the run. The next check
+rejoined the same keeper and the independent release check passed.
+These two inputs cover tails of 2,047 and 1,532 rows. The three
+retained HTTP tasks pass on the same server under both settings.
+Late correction, ordered arithmetic and typed tool output match all
+119 original output IDs per arm and preserve finish reasons.
+The independent replay checks the raw requests and outcomes, 41 files
+and two empty retirement scans. The quality window uses plan
+`65b2b54797e29ccf64400df580a5b1b59e78486c1d39d32fd475fa3e8309e7bd`.
+Release registry `03b3d0b7b76bddcf19a5e0d52015737488ea62f1435019b649fc8cba5dce71d0`.
+Its first local bind failed because an older native fixture lacks an
+image field. The corrected bind compares that field between the
+retained container plans and pins the same current binary and model.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-quality-20261212-r1/`.
+The lower boundary check uses the first 1,024 IDs of the sealed 2,047-token
+input and the same verified bench. The two measured PP pairs are
+136.227 → 462.429 and 136.133 → 461.022 tok/s. TG changes −0.069% and
++0.537%. All 1,024 measured output IDs and both logit hashes per request
+agree. Offline replay verifies 27 sealed hashes, 32 collected files and
+the independent release under the original lock. Plan
+`d7d27a67e5acff262f37074010840f43e64042b97bbe7108358eb2e6b8e23d5e`.
+Release registry `1e309ac867639f0de01ab06a29d9a4933c2ee60efb13ff89494f28a2d4bc7f6d`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-minimum-20261212-r1/`.
+
+Commit `162ab9784` selects the measured 1,024–2,047-row rule when the
+original Q4 grouped prefill is enabled. Explicit tail disable preserves
+the full 2,048-row selection. Four focused CPU contracts pass normally
+and with ASan, UBSan and LeakSanitizer. The initial sandbox run exits 8
+because LeakSanitizer requires process inspection. The unrestricted CPU
+replay passes all four. The masked rebuild of bench and server passes.
+The rebuilt bench compares the untouched default with explicit disable
+on two physical prompts. Grouped launch counts confirm actual selection.
+
+| Physical input | ABBA pair | PP off → default (tok/s) | TG off → default (tok/s) |
+| ---: | :---: | ---: | ---: |
+| 1,024 | A | 136.39 → 462.08 | 25.43 → 25.28 |
+| 1,024 | B | 134.73 → 462.03 | 25.35 → 25.34 |
+| 7,676 | A | 321.23 → 477.51 | 25.38 → 25.46 |
+| 7,676 | B | 321.54 → 479.83 | 25.54 → 25.18 |
+
+All 2,048 measured IDs and both logit hashes per request match the
+earlier opt-in build too. All 53 sealed hashes, the frozen paired review,
+the cross-build replay and two independent release scans pass. Plan
+`f5f0f1e1db1a12cd482f90f83a380e84cd1118ce01098e4128d30411d482aa6a`.
+Release registry `d3f6c1520f9f271108eebc4fab81535f51ed3436e3a7c9606a69455bf65251d6`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-default-20261212-r1/`.
+Run `python3 compare-opt-in.py` after `python3 replay.py`.
+[Matched measurements](g01-spark-q4-grouped-tail-default-2026-12-12.json).
 
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-20261212-r1/`.
 Run `python3 prepare.py --prepare` for the pinned input receipts and
@@ -9158,7 +9241,10 @@ does not identify the dispatch used in the archived timing run, where
 the batch witness was explicitly disabled.
 
 The common target still processes all proposed positions to check their
-logits and update state. For many Q8 weight geometries, `DenseBatch`
+logits and update state. The gain depends on sharing the loaded weights
+across positions and keeping enough accepted rows to amortize the draft
+and verification work. AR at C8 already shares weights across the active
+users. For many Q8 weight geometries, `DenseBatch`
 splits over-width projections into launches of at most eight rows.
 The HC paired projection also slices at eight. The exact IQ2 wide cohort
 can combine gate/up, while routing setup and the down projections still
@@ -9167,7 +9253,12 @@ target therefore reduces whole forward calls while leaving operator-level
 repeated work to measure. The cost of the draft head, SSD n-gram reads,
 verification and rejected-state reconciliation all belongs in the complete
 decode timer. The source establishes launch structure. Device traffic
-and the reached cost distribution require separate measurement.
+and the reached cost distribution require separate measurement. The
+retained gfx1151 `FETCH_SIZE` calibration measured approximately
+0.50 of known payload and failed its 0.95–1.05 gate. Use the stage
+trace to attribute launches and synchronization. Leave DRAM bandwidth
+unresolved until a calibrated counter is available.
+[Counter calibration](../../../config/q2-counter-calibration-results.json).
 
 The archived Q2 8K C8 replay commits 1,024 tokens in both modes. AR
 uses 135 scheduler calls at 84.88–85.05 ms per call. MTP uses 99 at
@@ -9175,8 +9266,11 @@ uses 135 scheduler calls at 84.88–85.05 ms per call. MTP uses 99 at
 call rises 7.59 → 10.34. At that observed output width, an average
 MTP call needs about 115.9 ms to match observed AR. A 150 tok/s ceiling
 would require about 69.0 ms per call at the same width. These are
-budgets derived from the observed throughput, independent of any
-assumed memory bandwidth.
+budgets derived from the observed throughput. The matched C1 profiles
+already show that a third, fully accepted verification row increases
+routed-expert and HC compute. That result does not quantify the C8
+cost or establish its device-memory traffic. See the [fixed-width
+C1 device profile](#current-provider-fixed-width-verification-at-8k).
 
 The normal unified client has been relinked with the pinned historical
 C8 frontend and its entire HIP image matches the ordinary unified
@@ -9188,6 +9282,10 @@ before binding the next GPU admission. The device witness and any
 follow-up profiler attribution stay separate from uninstrumented rates.
 Local replay `python3 attribution.py | cmp - attribution.json` in
 `worktrees/g01-unified-qualification/evidence/g01-unified-halo-c8-mtp-witness-20261212-r1/`.
+`python3 rehearse.py` confirms an archived record with disabled tracing
+carries no target proof. Simulated positive markers distinguish multi-position
+target calls from single-position cohorts. A grouped target marker in the
+forced serial arm is rejected. This tests the reviewer only.
 
 #### Halo C8 target rows and serial completion
 
@@ -9223,7 +9321,9 @@ per-session completion. The outer remainder includes draft catch-up
 and host handoffs. The paired original-Q2 8K AR and MTP template keeps
 the physical IDs, TG128 and cache off. Its review checks complete output
 IDs before calculating stage times, the union of device activity, copy
-directions and synchronization counts. The local ROCm help check
+directions and synchronization counts. The reviewer also correlates
+kernel dispatch with its HIP enqueue so device work that finishes in
+a later phase can be attributed to the submitting phase. The local ROCm help check
 confirms selected-region and trace support on the target host. GPU
 profiling awaits its own runtime admission.
 
