@@ -73,6 +73,11 @@ repeated four MTP runs with the same binary and settings.
 because one stream changed its draft counts despite identical output.
 These readings are excluded from performance claims.
 
+In the [Halo Q4 adaptive MTP comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-zero-draft-timing),
+grouping expert work when no draft is proposed changes mixed C8 aggregate
+decode from 69.03 to 69.88 tok/s. Both configurations preserve all greedy
+output IDs. The candidate misses the predeclared follow-up gate. The switch defaults off.
+
 The [Halo Q2 draft filter comparison](docs/development/validation/g01-halo-c8-filter-cost-2026-12-12.json)
 uses a single development build at C8. Pooled aggregate TG in tok/s for AR,
 fixed MTP, adaptive MTP and filtered MTP is 89.03 / 78.67 / 84.32 / 84.98

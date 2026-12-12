@@ -145,6 +145,52 @@ def verify_vector_table(timed, modes, table_id, bench_html, report, readme):
         raise SystemExit("C8 vector table differs from measured timings")
 
 
+def verify_plain_q4(validation, pages, bench_html, report, readme):
+    """Rebuild the four rows and ABBA gates from the unprofiled phase clocks."""
+    path = validation / "g01-halo-c8-plain-q4-cost-2026-12-12.json"
+    if (path.read_bytes() != (pages / "data" / path.name).read_bytes()
+            or path.name not in bench_html or path.name not in report):
+        raise SystemExit("Q4 C8 data or links differ")
+    timed = json.loads(path.read_bytes())
+    diag = json.loads((validation / "g01-halo-c8-plain-q4-2026-12-12.json").read_bytes())
+    if (timed["source"] != diag["source"] or timed["hip_image_sha256"] != diag["hip_image_sha256"]
+            or timed["bench_sha256"] == diag["bench_sha256"] or timed["diagnostic_only"]
+            or timed["promoted"] or timed["exact_ids"] != 4096 or not diag["diagnostic_only"]
+            or diag["exact_ids"] != 3072 or diag["trials"]["q2-mtp-a"]["plain_calls"]
+            or diag["trials"]["q4-mtp-a"]["plain_calls"]
+            or diag["trials"]["q4-mtp-b"]["plain_layers"] != 432):
+        raise SystemExit("Q4 C8 scope differs")
+    trials = [timed["trials"]["q4-mtp-"+s] for s in "abcd"]
+    expected = [["Trial", "Grouped experts", "PP", "TG", "Accepted/drafted", "Calls"]]
+    for i, row in enumerate(trials):
+        on = i in (1, 2)
+        reference = diag["trials"]["q4-mtp-b" if on else "q4-mtp-a"]
+        if (row["pp"] != 65536e9/row["prefill_ns"] or row["tg"] != 1024e9/row["decode_ns"]
+                or any(row[k] != reference[k] for k in
+                       ("accepted", "offered", "per_user", "exact_output_ids", "calls"))):
+            raise SystemExit("Q4 C8 timing or proposal mismatch")
+        expected.append([str(i+1), "On" if on else "Off", f'{row["pp"]:,.2f}', f'{row["tg"]:.2f}',
+                         f'{row["accepted"]}/{row["offered"]}', str(row["calls"])])
+    table = MatchedTable("g01-halo-c8-plain-table")
+    table.feed(bench_html)
+    if table.rows != expected or any("| " + " | ".join(row) + " |" not in report for row in expected):
+        raise SystemExit("Q4 C8 table differs from measured timings")
+    gates = timed["gates"]
+    for key in ("pp", "tg"):
+        a, b, c, d = (r[key] for r in trials)
+        spread = max(a, d)/min(a, d)-1
+        gains = [b/a-1, c/d-1]
+        passed = min(gains) > spread if key == "tg" else min(gains) >= -spread
+        if gates[key] != dict(control_spread_pct=100*spread, paired_pct=[100*x for x in gains], passed=passed):
+            raise SystemExit("Q4 C8 paired gate differs")
+    if gates["follow_up"] != (gates["tg"]["passed"] and gates["pp"]["passed"]):
+        raise SystemExit("Q4 C8 overall gate differs")
+    for group in (trials[::3], trials[1:3]):
+        rate = 2048e9/sum(r["decode_ns"] for r in group)
+        if any(f"{rate:.2f}" not in source for source in (bench_html, report, readme)):
+            raise SystemExit("Q4 C8 pooled TG differs")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pages", type=Path, help="Local Pages preview worktree")
@@ -1225,6 +1271,7 @@ def main():
     if table.rows != clean_rows or any("| " + " | ".join(row) + " |" not in report for row in clean_rows):
         raise SystemExit("C8 clean build table differs from measured timings")
     verify_vector(validation, args.pages, bench_html, report, readme)
+    verify_plain_q4(validation, args.pages, bench_html, report, readme)
     spark_c8 = c8["spark"]
     if (spark_c8["id_matches"] != 4096 or not spark_c8["decode_counts_match"]
             or [arm["aligned_gate_up"] for arm in spark_c8["arms"]] != [False, True, True, False]
