@@ -8,6 +8,15 @@ each sequence serially. A same-device-image relink is ready to separate
 draft, target and completion costs. Timed GPU attribution is pending.
 [Matched results and source audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-target-rows-and-serial-completion).
 
+## December 12 — Spark Q4 partial-chunk prefill
+
+Same-binary C1 AR ABBA on original Q4 raises whole-prompt PP from
+136–137 to 471 tok/s at 2,047 physical tokens and from 322–323 to
+480–481 tok/s at 7,676. TG stays within +0.34%. All measured output
+IDs and logit hashes agree. Both matched route counters and independent
+release pass. The opt-in remains under HTTP task qualification.
+[Matched inputs and proof](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-prefill-at-partial-chunks).
+
 ## December 11 — Fixed-depth Halo verification and Spark grouped MXFP4 down
 
 The current Halo observer retains the original device image. C1 AR

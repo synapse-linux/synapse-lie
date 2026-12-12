@@ -8722,8 +8722,35 @@ counters, both logit hashes and output IDs, with a prefill gain floor
 of 10% and a decode guard of −2% in each pair. The reviewer accepts
 matching synthetic records and refuses a changed decode hash. The
 rehearsal uses the already released Spark RAM predecessor locally.
-Bind live admission after the 128K window releases. GPU results and
-the task-quality comparison are pending.
+
+Both unprofiled ABBA comparisons pass on `.158`. Each process completes
+one excluded warmup and two timed requests. The routed enqueue counts
+confirm the selected path. All 2,048 measured output IDs and both
+logit hashes per measured request agree. PP measures the whole prompt.
+
+| Physical input | ABBA pair | PP off → on (tok/s) | TG off → on (tok/s) | PP change |
+| ---: | :---: | ---: | ---: | ---: |
+| 2,047 | A | 136.698 → 470.564 | 25.398 → 25.412 | +244.24% |
+| 2,047 | B | 136.274 → 471.384 | 25.336 → 25.395 | +245.91% |
+| 7,676 | A | 322.613 → 479.822 | 25.547 → 25.634 | +48.73% |
+| 7,676 | B | 322.180 → 480.907 | 25.493 → 25.518 | +49.27% |
+
+The keeper and workload exit zero. The independent collector verifies
+53 sealed hashes, both build identities, 57 collected files and two
+empty GPU and owned-process scans under the original lock. Plan
+`6ef9f53b55d0a79b06a0f475a735cb90d99f4c051ee7ad54b018ad683e025b48`.
+Release registry `1037c56ea98f920ba5947f89c59068f4547c55dce822f94c6afb7d343ccc4b7c`.
+Run `python3 replay.py` from the scope to reproduce the acceptance.
+A read-only status check timed out during the run. The next check
+rejoined the same keeper and the independent release check passed.
+These two inputs cover tails of 2,047 and 1,532 rows. The selector
+remains opt-in while the three retained HTTP quality tasks run on the
+same server with both settings. The quality window uses plan
+`65b2b54797e29ccf64400df580a5b1b59e78486c1d39d32fd475fa3e8309e7bd`.
+Its first local bind failed because an older native fixture lacks an
+image field. The corrected bind compares that field between the
+retained container plans and pins the same current binary and model.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-quality-20261212-r1/`.
 
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-20261212-r1/`.
 Run `python3 prepare.py --prepare` for the pinned input receipts and
@@ -9158,7 +9185,10 @@ does not identify the dispatch used in the archived timing run, where
 the batch witness was explicitly disabled.
 
 The common target still processes all proposed positions to check their
-logits and update state. For many Q8 weight geometries, `DenseBatch`
+logits and update state. The gain depends on sharing the loaded weights
+across positions and keeping enough accepted rows to amortize the draft
+and verification work. AR at C8 already shares weights across the active
+users. For many Q8 weight geometries, `DenseBatch`
 splits over-width projections into launches of at most eight rows.
 The HC paired projection also slices at eight. The exact IQ2 wide cohort
 can combine gate/up, while routing setup and the down projections still
@@ -9175,8 +9205,11 @@ uses 135 scheduler calls at 84.88–85.05 ms per call. MTP uses 99 at
 call rises 7.59 → 10.34. At that observed output width, an average
 MTP call needs about 115.9 ms to match observed AR. A 150 tok/s ceiling
 would require about 69.0 ms per call at the same width. These are
-budgets derived from the observed throughput, independent of any
-assumed memory bandwidth.
+budgets derived from the observed throughput. The matched C1 profiles
+already show that a third, fully accepted verification row increases
+routed-expert and HC compute. That result does not quantify the C8
+cost or establish its device-memory traffic. See the [fixed-width
+C1 device profile](#current-provider-fixed-width-verification-at-8k).
 
 The normal unified client has been relinked with the pinned historical
 C8 frontend and its entire HIP image matches the ordinary unified
