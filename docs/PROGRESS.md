@@ -3,10 +3,20 @@
 Original Q2 at 8K C8 produces the same 1,024 output IDs in AR and MTP.
 MTP reduces scheduler calls from 135 to 99, with 330 accepted proposals
 out of 686. Aggregate decode falls from 89.27 to 80.20 tok/s. The
-eligible provider shares the target forward across users but completes
-each sequence serially. A same-device-image relink is ready to separate
-draft, target and completion costs. Timed GPU attribution is pending.
+reached automatic path verifies 16 positions in 76 full eight-user calls.
+The forced serial control produces the identical output IDs and no
+grouped marker. The three arms, 32 sealed hashes and independent release
+pass. A same-device-image relink now profiles draft, target and
+completion in their own ranges.
 [Matched results and source audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-target-rows-and-serial-completion).
+
+## December 12 — Unified Halo release-allocation comparison
+
+Eight original-weight C1 walks reach 256K. All 512 unified streams
+match the published and retained walks. Median per-frontier Q2 AR PP
+gains 10.10% against the release. Q4 AR still varies sharply at its first
+four frontiers. All 67 sealed hashes, independent release and replay pass.
+[Matched frontiers](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#unified-halo-c1-release-walk-through-256k).
 
 ## December 12 — Spark Q4 partial-chunk prefill
 

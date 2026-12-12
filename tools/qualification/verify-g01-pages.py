@@ -1024,6 +1024,45 @@ def main():
     if (table.rows[1:] != rows or any(rate not in section for row in rows for rate in row[2:])
             or any(data.name not in surface for surface in (readme, section, bench_html))):
         raise SystemExit("Spark Q4 grouped-tail table or evidence links differ from source")
+
+    data = validation / "g01-halo-unified-walk256k-2026-12-12.json"
+    if data.read_bytes() != (args.pages / "data" / data.name).read_bytes():
+        raise SystemExit("Unified Halo 256K data differs between project and Pages")
+    unified = json.loads(data.read_bytes())
+    protocol = unified["protocol"]
+    if (not unified["same_arm_ar_mtp_ids"] or not unified["equivalent_current_arms"]
+            or tuple(protocol[key] for key in ("chunk", "output", "concurrency", "allocated", "max_frontier", "rope"))
+            != (2048, 128, 1, 262273, 262144, "YaRN2")):
+        raise SystemExit("Unified Halo 256K protocol or parity differs from source")
+    rows = []
+    for label in ("q2-ar", "q2-mtp", "q4-ar", "q4-mtp"):
+        case = unified["cases"][label]
+        series = case["rows"]
+        if [row["frontier"] for row in series] != list(range(2048, 262145, 2048)):
+            raise SystemExit(f"Unified Halo 256K trace is incomplete for {label}")
+        for row in series:
+            if (row["unified_matches_published"] != 128 or row["unified_matches_retained"] != 128
+                    or any(row["unified"][key] != row["retained"][key] for key in ("drafted", "accepted"))):
+                raise SystemExit(f"Unified Halo 256K output receipts differ for {label}")
+        medians = []
+        for metric in ("pp", "tg"):
+            changes = [100 * (row["unified"][metric] / row["published"][metric] - 1) for row in series]
+            measured = case["unified_against_published"][metric]
+            if measured != dict(median_pct=median(changes), minimum_pct=min(changes), maximum_pct=max(changes),
+                                below_minus_three=sum(x < -3 for x in changes)):
+                raise SystemExit(f"Unified Halo 256K statistics differ for {label}/{metric}")
+            medians.append(f'{measured["median_pct"]:+.2f}%')
+        rates = [" → ".join(f"{row[build][metric]:,.2f}" for build in ("published", "retained", "unified"))
+                 for row, metric in ((series[0], "pp"), (series[-1], "pp"), (series[-1], "tg"))]
+        rows.append([label.replace("-", " ").upper(), *rates, " / ".join(medians)])
+    table = MatchedTable("g01-halo-c1-unified-walk-table")
+    table.feed(bench_html)
+    section = report.split("### Unified Halo C1 release walk through 256K\n", 1)[1].split("\n### ", 1)[0]
+    markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
+                     for line in section.splitlines() if line.startswith(("| Q2 ", "| Q4 "))]
+    if (rows != table.rows[1:] or rows != markdown_rows
+            or any(data.name not in surface for surface in (readme, section, bench_html))):
+        raise SystemExit("Unified Halo 256K table or evidence links differ from source")
     print("Release and development data, README, Pages tables and links agree")
 
 
