@@ -790,6 +790,19 @@ if(BUILD_TESTING)
         $<TARGET_FILE:test-row-residency-probe> ${residency_case})
     set_tests_properties(core-row-residency-${residency_case} PROPERTIES TIMEOUT 30)
   endforeach()
+  add_executable(test-row-submission-residency tools/qualification/test-row-submission-residency.c
+    tools/qualification/row-residency-probe.c src/row_reader.c)
+  target_include_directories(test-row-submission-residency PRIVATE include)
+  target_compile_definitions(test-row-submission-residency PRIVATE LIE_ROW_SUBMISSION_PROBE=1)
+  target_compile_options(test-row-submission-residency PRIVATE -UNDEBUG)
+  target_link_libraries(test-row-submission-residency PRIVATE lie_weight_decode Threads::Threads)
+  target_link_options(test-row-submission-residency PRIVATE
+    -Wl,--wrap=lie_row_reader_create,--wrap=lie_row_reader_close,--wrap=mincore)
+  foreach(residency_case known-masks mincore-error invalid-row disabled)
+    add_test(NAME core-row-submission-residency-${residency_case}
+      COMMAND test-row-submission-residency ${residency_case})
+    set_tests_properties(core-row-submission-residency-${residency_case} PROPERTIES TIMEOUT 30)
+  endforeach()
   foreach(row_advice_policy 0 1)
     add_executable(test-row-advice-${row_advice_policy}
       tools/qualification/test-row-advice-probe.c

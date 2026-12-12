@@ -15,6 +15,9 @@ bool lie_row_service_begin(void);
 void lie_row_service_abort(void);
 void lie_row_service_end(lie_row_ticket,const lie_row_completion *);
 #endif
+#ifdef LIE_ROW_SUBMISSION_PROBE
+void lie_row_submission_residency(lie_row_reader *, const uint32_t *, size_t, uint64_t);
+#endif
 static _Thread_local struct {
     unsigned depth;
     uint64_t ordinal,copies,bytes,copy_ns;
@@ -63,6 +66,9 @@ lie_row_status __wrap_lie_row_reader_submit(lie_row_reader *r,const uint32_t *id
     float *out,size_t cap,lie_row_priority priority,uint64_t tag,lie_row_ticket *ticket) {
     int entry=errno;
     if(n>=512)probe.expected_upload=0;
+#ifdef LIE_ROW_SUBMISSION_PROBE
+    if(n>=512)lie_row_submission_residency(r,ids,n,tag);
+#endif
 #ifdef LIE_ROW_SERVICE_PROBE
     if(n>=512)(void)lie_row_service_begin();
 #endif
