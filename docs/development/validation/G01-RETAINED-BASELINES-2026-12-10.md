@@ -11364,6 +11364,54 @@ python3 -B tools/qualification/qwen-mtp-confidence/owner_timing.py \
   --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
 ```
 
+#### Halo Q4 HTTP return after saturation
+
+The [Q4 serving receipt](g01-halo-q4-return-2026-12-12.json) covers
+one traced process per arm on original Q4 weights. The masked relink
+reuses the corrected `a2c114c58` owner archive and the same HIP image
+as the parent server. It uses context 4096, chunk 512, eight slots,
+cold-exclusive scheduling, temperature zero, thinking off and no prefix
+reuse. The split arm alone sets `LIE_DIAG_QWEN_Q4_SEED_PEERS=1`.
+
+| Arm | Release after socket close (ms) | Peers resumed | Width-eight dispatches | Accepted / drafted | Peak CPU (°C) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR | 1247.982 | 6 | 47 | 0 / 0 | 86.375 |
+| MTP | 1253.728 | 6 | 24 | 595 / 595 | 87.250 |
+| MTP with split | 1260.895 | 6 | 24 | 597 / 597 | 89.875 |
+
+After a C1 control and six live streams, the driver disconnected the
+seventh client during its second cold chunk. It waited for two new
+dispatches and one return. The prior Q2 delay of 650 ms would land
+inside the first chunk on the retained Q4 traces. All three new traces
+confirm ordering, cancellation, release and retirement. There were no
+new decode starts under cold ownership and no competing cold chunk.
+All six peers resumed and the follow-up succeeded.
+
+After drain, six streams and two staggered 1,916-token prompts reached
+eight slots. A ninth request received HTTP 429 `queue_full`. Decode
+advanced between the two whole prompts. The split completed one group
+of seven ready peers alongside one initial row at width eight. After
+draining again, the same server generated the original 24 C1 tokens.
+All 17 completed requests per arm matched on physical prompt and output
+IDs across arms, including 1,224 generated tokens per arm. All three
+traces were lossless. The repetitive prompt and successful host dispatch
+do not establish general task quality, HIP graph identity or speedup.
+Keep ready-peer splitting opt-in pending the independent PP investigation.
+
+Window `evidence/g01-unified-q4-serving-20261212-r1/` in the unified
+worktree retains the plan, driver, command lines, client streams, raw
+traces, review and external release check. The sibling
+`g01-unified-q4-serving-build-20261212-r1/` holds the relink, failed
+initial path check, object identities and isolated host checks.
+The reviewer rejected all eight altered historical traces. The separate
+replay rejected a changed C1 prompt ID and a changed output ID. All 44
+host tests passed. Reproduce from `eb8eb0ed3` or later.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q4_serving.py \
+  evidence/g01-unified-q4-serving-20261212-r1
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
