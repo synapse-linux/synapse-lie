@@ -219,6 +219,48 @@ registry `b2ceb6e250235bd37e91910ac0fcb5d6c222531b2e5b10d30bc2105c4b6d79ab`.
 Run `python3 replay-cold.py | cmp - offline-review.json` in
 `worktrees/g01-unified-qualification/evidence/g01-unified-spark-cold-20261212-r2/`.
 
+#### Unified Spark Q2 RAM checkpoint exemption
+
+Two successive private HTTP servers use the same traced `715e22041`
+CUDA binary, original Q2 weights and C1 AR at context 8,192 with
+chunk2048. The only configured difference is the RAM budget, 0 versus
+3,072 MiB. SSD and the live-session cache are off in both arms. The
+fixture disables the extra assistant-anchor cut and captures at the
+normal 2,048-token boundaries and the complete prompt.
+
+| Request | Physical input | Cache-off prefill calls | RAM reused | RAM computed | RAM prefill calls | Cold ownership with RAM |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Seed | 4,315 | 3 | 0 | 4,315 | 3 | Acquired and released |
+| Full hit | 4,315 | 3 | 4,315 | 0 | 0 | Exempt |
+| Partial hit | 4,326 | 3 | 4,096 | 230 | 1 | Exempt |
+| Miss | 4,316 | 3 | 0 | 4,316 | 3 | Acquired and released |
+
+All 33 output IDs and the physical input for each case agree between
+arms. The 112 cache-off and 122 RAM scheduler events have zero loss.
+Hits emit `prefill_reused`, and no decode begins inside any cold hold.
+Actuator reports two RAM hits, two misses and 8,411 reused tokens,
+consistent with the request witnesses. The CUDA checkpoint ABI
+currently rejects multiple model slots. Its live-session hooks use
+the weak unsupported fallback. This proof covers C1 RAM. The
+preceding C8 evidence covers cold scheduling.
+
+All workload and review exits are zero. The independent release
+verifies 31 sealed artifacts, 36 collected files and two empty CUDA
+and owned-process scans. Plan
+`5ac6d4b32888822316e58cf5026aef815babb05f6082eec839fff401af7eef44`,
+strong collection `5573ff1c04e87d124c25d5f7237fc02d82b7ef307564bcb97a82be3bdad4f505`,
+registry `9655cb9c8c135cdc9d9e142273451c9eb71550d0b3214771219d7263b4f710b9`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-unified-qualification/evidence/g01-unified-spark-ram-20261212-r1/`.
+
+Five focused CPU contracts also pass in normal and sanitizer builds on
+the same source composition. They cover execution policy, memory
+admission, decode graph identity, DS4 joined workspace binding and the
+isolated FP8 staging ABI. The default continues to reject derived
+Q8-to-FP8 weights. The staging fixture qualifies its host descriptor
+checks only. SP12 and SP17 retain their open model-wide gates. Logs
+`worktrees/g01-unified-qualification/evidence/g01-unified-spark-sp12-sp17-host-20261212-r1/`.
+
 ### Current Halo 2K MTP recovery recheck
 
 The unprofiled repeat uses the same physical PP2048, chunk2048, TG128,
