@@ -271,6 +271,19 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>See the <a href="data/g01-halo-c8-order-2026-12-12.json">run-order control</a> for the failed check and sensor samples. Exclude these rates from performance claims. The sensor intervals follow elapsed process time. They do not isolate kernel power or establish a cause.</p>
 </section>
+<section class="manual-section" aria-labelledby="g01-halo-c8-plain">
+  <h2 id="g01-halo-c8-plain">Halo Q4 at C8 when adaptive MTP skips a draft</h2>
+  <p>Each run uses the same Halo development binary at 301952cbd, eight mixed prompts of 8,192 tokens, chunk 2,048, capacity 16,384, greedy TG128, cache off. Adaptive MTP stays on. Only the Q4 expert dispatch for eligible groups with zero drafts changes. PP and TG are aggregate tokens per second.</p>
+  <div class="suite-map-table"><table id="g01-halo-c8-plain-table"><thead><tr><th scope="col">Trial</th><th scope="col">Grouped experts</th><th scope="col">PP</th><th scope="col">TG</th><th scope="col">Accepted/drafted</th><th scope="col">Calls</th></tr></thead><tbody>
+    <tr><th scope="row">1</th><td data-label="Grouped experts">Off</td><td data-label="PP">1,176.11</td><td data-label="TG">68.65</td><td data-label="Accepted/drafted">321/622</td><td data-label="Calls">99</td></tr>
+    <tr><th scope="row">2</th><td data-label="Grouped experts">On</td><td data-label="PP">1,188.08</td><td data-label="TG">69.66</td><td data-label="Accepted/drafted">321/622</td><td data-label="Calls">99</td></tr>
+    <tr><th scope="row">3</th><td data-label="Grouped experts">On</td><td data-label="PP">1,182.98</td><td data-label="TG">70.11</td><td data-label="Accepted/drafted">321/622</td><td data-label="Calls">99</td></tr>
+    <tr><th scope="row">4</th><td data-label="Grouped experts">Off</td><td data-label="PP">1,183.56</td><td data-label="TG">69.41</td><td data-label="Accepted/drafted">321/622</td><td data-label="Calls">99</td></tr>
+  </tbody></table></div>
+  <p>Pooled aggregate decode changes from 69.03 to 69.88 tok/s (+1.24%). Pooled prefill changes from 1,179.82 to 1,185.52 tok/s. Each rate divides all tokens by the corresponding total phase time.</p>
+  <p>Both paired TG gains must exceed the control spread. Each PP loss must stay within its own control spread. The spread is the larger control rate divided by the smaller one, minus one. TG changes by +1.46% and +1.01% against a 1.10% spread (fail). PP changes by +1.02% and -0.05% against a 0.63% spread (pass). The candidate misses the predeclared follow-up gate. The switch remains off by default.</p>
+  <p>All 4,096 output IDs match the archived greedy reference, with identical per-user proposal and acceptance counts. Two pairs provide a screening result only. This experiment compares two adaptive modes and cannot establish a gain over AR. <a href="data/g01-halo-c8-plain-q4-cost-2026-12-12.json">Per-user counts, phase times and paired results</a></p>
+</section>
 <section class="manual-section" aria-labelledby="g01-halo-c8-filter">
   <h2 id="g01-halo-c8-filter">Halo Q2 at C8 with a draft confidence filter</h2>
   <p>December 12 development build <code>77b40bd85</code>. Eight users each receive 8,192 tokens in chunks of 2,048 and generate 128 greedy tokens with prefix reuse off. Filtered MTP starts with one proposed token per eligible user and removes low-confidence proposals before verification. Accepted/drafted counts only tokens sent to the verifier. All four modes run on the same binary in two mirrored orders. Aggregate PP and pooled TG divide the combined token count by the corresponding total phase time in seconds. Proposal counts cover both trials.</p>
