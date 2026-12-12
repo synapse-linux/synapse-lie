@@ -33,6 +33,297 @@ measured allocation and fallback at 8K. Use
 `LIE_DIAG_QWEN_MTP_C1_F32_PREFILL=1` for the cache-off diagnostic override.
 [256K measurements](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md).
 
+The [release benchmark and separate matched 2K replay](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md#separate-matched-2k-replay)
+show different allocated contexts and RoPE modes. The paired short replay
+confirms slower MTP prefill in the published alpha on both original models.
+Its AR samples vary by run order.
+
+## G01 development checkpoints
+
+The current Halo [C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#current-halo-c1-release-walk-through-256k) places the December 5 release, the December 10 integrated build and `67bce4242` on the same physical Q2/Q4 input and timer. All 512 output streams match. Against December 10, median frontier MTP TG rises 2.67% for Q2 and 9.90% for Q4. Median Q4 AR PP falls 6.15%. These are single-walk depth comparisons. [Measured frontiers](docs/development/validation/g01-halo-c1-current-walk256k-2026-12-11.json).
+
+Each comparison uses 2,048 physical prompt tokens, chunk2048, capacity4096,
+C1 and cache off. Halo reports harmonic means and Spark reports medians in
+tokens/s. The native-reference and packed shared-down comparisons use ABBA
+followed by BAAB, with four samples per arm. The IQ2-only Spark diagnostic retains the
+earlier FP8 policy. The Q2_K down and later Q8 comparisons use original weight
+precision in both arms. The Spark GDN and packed Q8 QSA comparisons use
+opt-in qualification builds. The [December 5 release walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md)
+uses a separate context and checkpoint protocol.
+
+| Case | Output tokens | Control PP / TG | Candidate PP / TG |
+| --- | ---: | ---: | ---: |
+| Halo Antirez Q2 MTP | 128 | 1,403.76 / 35.297 | 1,518.72 / 35.291 |
+| Halo Antirez Q4 MTP | 128 | 1,469.39 / 33.670 | 1,599.55 / 33.683 |
+| Halo Antirez Q2 MTP · dense F32 finalization | 128 | 1,523.62 / 34.543 | 1,592.17 / 35.253 |
+| Halo Antirez Q4 MTP · dense F32 finalization | 128 | 1,598.00 / 33.125 | 1,668.30 / 33.681 |
+| Halo Antirez Q2 MTP · verified short default | 128 | 1,518.05 / 34.587 | 1,586.27 / 35.374 |
+| Halo Antirez Q4 MTP · verified short default | 128 | 1,598.77 / 32.647 | 1,665.60 / 33.565 |
+| Spark Antirez Q2 AR · IQ2 kernel only | 32 | 1,118.44 / 29.205 | 1,916.44 / 29.177 |
+| Spark Antirez Q2 AR · restore original weight precision | 32 | 1,917.22 / 28.998 | 1,794.73 / 28.876 |
+| Spark Antirez Q2 AR · original Q2_K down kernel | 32 | 1,798.45 / 28.971 | 1,923.87 / 28.928 |
+| Spark Antirez Q2 AR · original Q8 warp geometry | 32 | 1,924.19 / 28.941 | 1,952.71 / 28.817 |
+| Spark Antirez Q2 AR · GDN Q8 without code preparation | 32 | 1,952.29 / 28.853 | 1,751.12 / 28.826 |
+| Spark Antirez Q2 AR · GDN Q8 with startup code preparation | 32 | 1,951.54 / 28.786 | 2,056.09 / 28.850 |
+| Spark Antirez Q2 AR · corrected PLE token history order | 32 | 2,073.99 / 28.765 | 2,054.66 / 28.883 |
+| Spark Antirez Q2 AR · original F16 complete-tile HC | 32 | 2,066.74 / 28.795 | 2,167.46 / 28.750 |
+| Spark Antirez Q2 AR · original Q8 GDN output projection | 32 | 2,164.78 / 28.777 | 2,206.90 / 28.733 |
+| Spark Antirez Q2 AR · original F16 exact-subset HC-down | 32 | 2,210.55 / 28.729 | 2,243.43 / 28.752 |
+| Spark Antirez Q2 AR · packed Q8 QSA candidate | 32 | 2,265.76 / 28.766 | 2,272.71 / 28.604 |
+| Spark Antirez Q2 AR · direct typed GDN prefill | 32 | 2,259.70 / 28.611 | 2,291.20 / 28.679 |
+| Spark Antirez Q2 AR · guarded Q8 QSA output candidate | 32 | 2,297.72 / 28.739 | 2,304.43 / 28.521 |
+| Spark Antirez Q2 AR · original F16 HC injection | 32 | 2,334.54 / 28.476 | 2,352.78 / 28.457 |
+| Spark Antirez Q2 AR · parallel HC write and normalization | 32 | 2,356.55 / 28.470 | 2,375.68 / 28.495 |
+| Spark Antirez Q2 AR · exact F32 decode with workspace reclaim | 32 | 2,353.46 / 28.390 | 2,369.44 / 29.041 |
+| Spark Antirez Q2 AR · native versus integrated without exact F32 | 32 | 2,398.05 / 29.144 | 2,372.27 / 28.482 |
+| Spark Antirez Q2 AR · native versus guarded release preset | 32 | 2,386.49 / 29.213 | 2,374.31 / 28.940 |
+| Spark Antirez Q2 AR · packed shared down with joined gate/up | 32 | 2,400.26 / 29.018 | 2,404.29 / 28.963 |
+| Spark Antirez Q2 AR · native versus combined Q8 candidate | 32 | 2,410.07 / 29.153 | 2,409.57 / 28.968 |
+| Spark Antirez Q4 AR · exact grouped prefill candidate | 32 | 141.77 / 25.867 | 316.82 / 26.230 |
+| Spark Antirez Q4 AR · shared Q8 matrix prefill | 32 | 316.33 / 26.099 | 319.06 / 26.131 |
+| Spark Antirez Q4 AR · two outputs per warp in grouped MXFP4 down | 32 | 318.93 / 25.968 | 403.74 / 26.047 |
+| Spark Antirez Q4 AR · aligned grouped Q4_K gate/up default | 32 | 444.39 / 25.627 | 493.25 / 25.650 |
+| Spark Antirez Q4 AR · restored single-row decode | 32 | 492.12 / 25.623 | 492.60 / 25.932 |
+
+The combined Q8 candidate matches all 256 output IDs in the 2K comparison.
+Median prefill is within 0.02% of the native build and median decode is
+0.63% lower. A separate four-case quality check matches all 1,513 output
+IDs and finish reasons, including two responses that reach the token cap
+and an incomplete memo rewrite.
+[Matched Spark Q8 comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-q8-versus-native-at-fixed-2k).
+
+The original Q4 grouping comparison uses one resident warmup before each
+of four same-binary trials. The 2K prefill and decode logit hashes and
+all generated IDs match the archived Q4 control. Separate device traces
+verify that the local Spark release preset selects both grouped operators
+at 2,048 prefill rows.
+[Matched Spark Q4 comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#grouped-q4-original-weight-comparison-at-2k).
+
+The normal Spark Q4 development build restores the measured single-row
+decode kernels. Both fixed-2K pairs gain 1.04–1.12% TG with exact output
+IDs and logit hashes. Prefill changes by −0.004% and +0.307%.
+[Matched decode comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-matched-normal-q4-c1-decode-at-fixed-2k).
+
+The shared Q8 comparison measures original Q4 AR using the grouped path
+in both settings. The prefill gain is 0.86–0.99% across the two pairs.
+Generated IDs and three separate quality-task outputs match. The
+changed floating-point order produces different logit hashes. A separate
+device check verifies automatic dispatch in the guarded grouped
+2,048-row path.
+[Shared Q8 timing and qualification](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-common-q8-paths-and-routed-q4-attribution).
+
+The grouped MXFP4 down comparison reuses each activation vector across
+two output rows per warp. Both original-Q4 AR pairs gain 26.38–26.66%
+PP with the same generated IDs and logit hashes. The local timing and
+trace replay passes after the remote collector's finalizer error.
+Both arms pass three cold serving tasks. The rebuilt development
+preset selects the variant for grouped 2,048-row prefill with
+the standard route tile.
+[Original Q4 results and release receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-mxfp4-down-at-fixed-2k).
+
+The rebuilt aligned gate/up default uses the same original Q4 weights
+and reduction as the opt-out. The two fixed-2K pairs gain 10.78–10.99%
+prefill, with matching logits, output IDs and decode dispatch.
+[Matched stage and timing evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4_k-aligned-gateup-transport).
+
+The same Spark builds run one matched original Q2 walk each through
+262,015 physical tokens. At that frontier the observed native and
+candidate prefill rates are 1,761.52 and 1,411.63 tok/s. All 768
+generated IDs match.
+[Matched Spark Q8 walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-q8-versus-native-through-256k).
+
+The same-source deep QSA comparison measures 1,409.14 → 1,757.29 tok/s
+PP at 262,015 positions with refinement OFF and ON. Both ABBA pairs
+preserve output IDs and prefill logits. The original-model dispatch capture
+and release-preset confirmation use separate scopes documented below.
+[Measured Spark refinement](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-deep-qsa-refinement-through-256k).
+
+The PLE correction restores all 32 historical native output IDs for this
+Spark prompt.
+The combined Spark release-preset candidate completes three C1 samples
+at 2,048 physical prompt tokens and 32 output tokens. Median PP/TG are
+2,311.56/28.94 tok/s. A separate capture localizes the initial C2 divergence
+to the recurrent state of decoder layer 0. The corrected build records
+2,303.93/28.99 tok/s at C1 and preserves all 45 output streams at C1–C8.
+Its matched C1 walk reaches 1,367.81/25.85 tok/s at 262,015 physical tokens
+and preserves all 768 output IDs across six frontiers. The long walk has
+one sample per frontier. Broader Spark acceptance and Point remain open.
+The later Spark release-preset comparison at 262,015 physical tokens
+measures 1,393.65 → 1,738.34 tok/s prefill with exact output IDs and prefill
+logits on the tested original Q2 C1 AR walks.
+The separate 64K-to-128K append comparison measures
+1,813.72 → 1,933.28 tok/s prefill with the restored scorer and selector.
+The complete preset against the retained native binary measures 1,766.03 →
+1,738.12 tok/s prefill at 262,015 tokens, with exact output IDs and prefill
+logits. Median whole-walk time is 292.77 → 305.63 s. Snapshot capture
+accounts for 10.90 s of the additional time.
+With automatic checkpoint capture, a new native comparison measures
+292.06 → 295.77 s for the whole walk and 0.20 → 0.21 s for capture.
+All output IDs and prefill-logit hashes match at six physical frontiers.
+[Automatic capture data](docs/development/validation/g01-spark-auto-checkpoint-walk256k-2026-12-11.json).
+[Deep QSA preset data](docs/development/validation/g01-spark-deep-qsa-refine-walk256k-2026-12-11.json).
+[Combined Spark evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
+[Spark cohort and long-walk data](docs/development/validation/g01-spark-qualification-2026-12-10.json).
+The current Spark Q2 and Q4 development build completes fixed PP2048, chunk2048
+and TG32 at C1, C2, C4 and C8. The C1 per-user PP/TG medians are
+2,399.03 / 28.90 on Q2 and 399.89 / 25.29 on Q4. At C8 whole-sample output
+rates including prompt processing are 24.70 tok/s on Q2 and 5.71 tok/s on Q4.
+All 60 output streams match the archived reference for their model.
+[Spark fixed-2K cohort data](docs/development/validation/g01-spark-fixed2048-cohorts-2026-12-11.json).
+A separate fixed-2K run on `ca0b4c1a1` measures C8 aggregate decode service
+at **67.99 tok/s** on Q2 and **61.48 tok/s** on Q4. The corresponding
+end-to-end rates, including prompt processing, are 24.56 and 6.84 tok/s.
+All 36 output streams match their archived references.
+[Spark decode-service receipts](docs/development/validation/g01-spark-fixed2048-decode-service-2026-12-12.json).
+On original Q4 C1 AR, the Spark context walk reaches 65,536 tokens
+at 390.55 / 24.16 tok/s on its final increment. A separate cold
+131,072-token request reaches 387.61 / 24.24 tok/s. A platform thermal stop
+ended the unpaced walk before its incremental 128K point. A separate cold
+256K request also hit that limit.
+[Spark Q4 context data](docs/development/validation/g01-spark-q4-context-2026-12-11.json).
+A paced shared-core run reaches 262,015 tokens with zero prefix replay and
+373.36 / 23.77 tok/s on its final suffix. Whole invocation is
+1090.27 s including 360.01 s of pauses. The 64K and 128K output
+streams match their retained Q4 references.
+[Paced Spark Q4 data](docs/development/validation/g01-spark-q4-paced-2026-12-11.json).
+The normal Spark Q4 build `c469cfd5f` repeats the four paced frontiers.
+At 262,015 tokens, incremental PP/TG are **393.71 / 23.53 tok/s**.
+Against the aligned build, TG improves 1.00–1.41% across the four
+frontiers while PP stays within 0.081%. All 512 output IDs match the
+two earlier builds. Each build contributes one sample per frontier.
+[Matched paced comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-restored-single-row-decode-through-256k).
+Long-context Spark cohorts reach C8 on both original checkpoints.
+The historical Q4 C4 and C8 failures led to a correction in the GDN
+decode projection. The corrected development replays match all 3,584
+generated IDs against both same-build and archived C1 controls across
+Q2 and Q4 C2/C4/C8. The integrated and diagnostic builds are identified
+per row. SP18 is still open.
+[Historical cohort data](docs/development/validation/g01-spark-long-cohorts-2026-12-11.json)
+and [cohort replays](docs/development/validation/g01-spark-gdn-cohort-parity-2026-12-11.json).
+
+The deeper original Q2 replay reaches C4 at **131,072** and C2 at **262,015**
+physical tokens per user, with per-user PP/TG of **1,966.69 / 11.95** and
+**1,632.77 / 15.30**, respectively. All 768 output IDs match the two retained
+C1 runs. Each rate comes from one cold cohort.
+See the [deep Q2 replay](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q2-deep-c4-and-c2-cohorts).
+
+On `ca0b4c1a1`, original Spark Q2 at **131,072 physical tokens per user**
+measures **2,046.46 / 26.72 PP/TG** at C1 and **1,958.22 / 7.67 PP/TG**
+per user at C8. The C8 aggregate decode service is **59.33 tok/s** and
+end-to-end output is **1.85 tok/s**, including all eight prompts.
+All 1,024 C8 output IDs match the same-build C1. Each width contributes
+one cold observation.
+[Matched Spark Q2 128K data](docs/development/validation/g01-spark-q2-128k-c1-c8-2026-12-12.json).
+
+On the same Spark build, **262,015 physical tokens per user** give
+**1,876.36 / 25.88 PP/TG** at C1 and **1,633.01 / 11.32 PP/TG** per
+user at C4. C4 reaches four decode rows, with **44.79 tok/s** combined
+decode service and **0.78 tok/s** end-to-end across the four cold prompts.
+All 512 C4 output IDs match the same-build C1. Each width contributes
+one cold observation.
+[Matched Spark Q2 256K data](docs/development/validation/g01-spark-q2-256k-c1-c4-2026-12-12.json).
+
+The normal Spark build `c469cfd5f` runs original Q4 at **16,384 tokens
+with C4** and **65,536 tokens with C2**. Per-user PP/TG are **486.26 / 11.03**
+and **478.30 / 13.85 tok/s**, respectively. Both cold cohorts reach the
+requested decode width and all 768 IDs match their retained C1 sequences.
+[Normal Q4 cohort replay](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-normal-original-q4-16k-c4-and-64k-c2).
+
+At **16,384 tokens per user** the same normal Spark Q4 build reaches
+**486.90 / 25.15 tok/s** PP/TG at C1 and **487.28 / 7.82 tok/s** per
+user at C8. The eight sessions match all 1,024 output IDs against the
+same-build C1 control. The aggregate end-to-end rate is 3.58 tok/s at
+C8, with prefill included. Each width contributes one cold observation.
+[Matched Q4 C1 and C8](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-matched-c1-and-c8-at-16k).
+
+At **131,072 physical tokens per user**, the same Spark Q4 build reaches
+C2 AR with **470.18 / 14.28 tok/s** median per-user PP/TG and all 256
+output IDs matching its paced C1 reference. The one cold cohort measures
+0.45 tok/s end to end including both prompts.
+[Spark Q4 128K C2](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-c2-at-128k).
+
+At **262,015 physical tokens per user**, the same Spark Q4 build reaches
+C2 AR with **440.76 / 13.83 tok/s** median per-user PP/TG and all 256
+output IDs matching its paced C1 reference. The one cold cohort measures
+0.21 tok/s end to end including both prompts.
+[Spark Q4 256K C2](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-c2-at-256k).
+
+The original Q4 **128K C4** repeat reaches **468.78 / 10.57 tok/s**
+median per-user PP/TG at 131,072 physical tokens per user. All 512
+output IDs match the same-build paced C1. End-to-end throughput is
+0.45 tok/s including all four cold prompts. The peak platform reading
+is 85.7 °C with the 100 °C ACPI guard and 11.0 °C of minimum GPU margin.
+[Matched Spark Q4 128K C4 data](docs/development/validation/g01-spark-q4-128k-c4-2026-12-12.json).
+
+The original Q4 continuous **256K C1** check reaches **440.57 / 23.51 tok/s**
+PP/TG on the same 262,015 physical tokens as the paced reference. All
+128 output IDs match. Request TTFT is 594.74 s, with all prompt work
+included. [Matched Spark Q4 256K C1 data](docs/development/validation/g01-spark-q4-256k-c1-2026-12-12.json).
+
+[Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
+records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
+agreement with all 512 published output sequences. The warmed Q4 MTP
+repeat against the prior development build measures 1,660.25 versus
+1,656.52 tok/s PP at 2K. The single cold-start samples remain in the data.
+On Halo with original Q2 and YaRN2, the local development build
+reaches 1,319.62 / 35.566 tok/s at 6K and 1,326.52 / 33.766 tok/s at 8K
+with automatic MTP. PP times each new 2,048-token block and
+excludes snapshot restore. The same-binary opt-out comparison
+keeps output IDs and speculative counters exact.
+[Matched Halo Q2 continuation data](docs/development/validation/g01-halo-q2-mtp-continuation-2026-12-11.json).
+
+The same-binary short MTP replay with DPP score reduction measures 1,590.69 → 1,606.74 tok/s PP on Q2 and 1,671.44 → 1,693.11 tok/s PP on Q4.
+The subsequent four-head opt-in comparison reaches 1,617.91/35.35 tok/s
+on Q2 and 1,700.49/33.70 tok/s on Q4 at fixed 2K. All timed output IDs
+and speculative counts match. [Matched four-head evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#four-head-dense-f32-attention-at-fixed-2k).
+The separate Q4 AR resident-model repeat measures 1,579.97 → 1,584.23
+tok/s PP at 2K from archived alpha to the integrated build. Six steady
+samples per arm use the prepared-phase timer with prefix reuse disabled.
+[Matched resident-model evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-ar-fixed-2k-repeat-with-a-resident-model).
+On Halo original Q2 and Q4 C1 adaptive MTP, the grouped device verifier
+raises decode in both paired comparisons. Each model uses its own
+development binary, 8,192 physical input tokens, chunk2048 and TG96.
+PP times the entire prompt. Output IDs and speculative counters match.
+[Samples and verifier receipts](docs/development/validation/g01-halo-mtp-c1-8k-verifier-2026-12-11.json).
+
+| Original model | Control PP / TG | Automatic PP / TG | Paired TG changes |
+| --- | ---: | ---: | ---: |
+| Q2 | 1,379.66 / 34.496 | 1,377.33 / 35.240 | +2.04% / +2.18% |
+| Q4 | 1,231.36 / 31.363 | 1,227.00 / 34.014 | +8.44% / +8.48% |
+
+At physical 8K C8, the current Halo Q2/Q4 replay preserves all 32 output streams per model. Aggregate decode is 89.27 AR / 80.20 MTP tok/s for Q2 and 72.86 AR / 71.13 MTP tok/s for Q4. The same-binary Spark Q4 transport comparison improves per-user PP from 439.94 to 488.25 and measures per-user TG of 7.998 and 8.018. See the [C8 measurements and receipt identities](docs/development/validation/g01-current-c8-qualification-2026-12-11.json) for the distinct timer scopes.
+
+The separate Spark Q4 C8 control after restoring the C1 decode kernel
+measures **488.783 → 488.776 PP** and **8.010 → 8.022 TG** per user. All
+4,096 output IDs match. The two decode timing pairs change in opposite directions.
+
+In the same-window Halo Q4 C8 repeat at 8K per user, aggregate AR TG
+measures 73.02 → 72.99 tok/s and MTP PP measures 1,190.67 → 1,190.31 tok/s.
+All 64 archived output streams are exact.
+[Matched Q4 C8 data](docs/development/validation/g01-halo-q4-c8-matched-2026-12-11.json).
+Two later C1 AR comparisons use PP2048 and equal inputs in each pair.
+At the 8K Halo frontier, incremental PP rises 1,336.19 → 1,376.65 tok/s
+on Q2 and 1,357.02 → 1,399.94 tok/s on Q4 with TG128. On Spark Q4, the fixed
+2K comparison with TG32 measures 403.87 → 460.02 tok/s PP. Output IDs match
+within each comparison. [Matched prefill data](docs/development/validation/g01-paired-prefill-2026-12-11.json).
+[Results and receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md)
+· [checkpoint data](docs/development/validation/g01-fixed2048-checkpoints-2026-12-10.json).
+
+### Halo shared short prefill
+
+Same-binary medians in tokens/s at PP2048, chunk2048, TG128, C1, native
+4,096-position allocation and cache off. The paired AR control and shared
+prefill comparisons match full logits and generated IDs.
+
+| Original model | AR control PP / TG | AR shared prefill PP / TG | MTP shared prefill PP / TG |
+| --- | ---: | ---: | ---: |
+| Q2 | 1,561.05 / 30.59 | 1,662.69 / 30.70 | 1,616.40 / 35.28 |
+| Q4 | 1,598.82 / 28.92 | 1,699.26 / 28.94 | 1,701.57 / 33.71 |
+
+[Matched AR and MTP evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#why-short-ar-prefill-trails-mtp).
+
+## Qualified Halo execution paths
+
 For AR C1 on the original Antirez Q2 and Q4 models, this provider
 also selects lossless packed HC-down and HC-up readers when their mirrors
 fit the shared GPU memory budget. The eligible one-row HC-down projection
@@ -4379,8 +4670,10 @@ are pending; its presence is not a new throughput result.
 On DGX Spark, `make spark` builds `synapse-lie-server`, the public
 `synapse-lie-bench`, its report tool and the separate
 `synapse-lie-kernel-bench` diagnostic for SM 12.1 into `build/spark/`. The public
-benchmark and HTTP server link the same CUDA executor through the C17 core;
-the current `.156` service uses an earlier qualified binary. The model's FFN
+benchmark and HTTP server link the same CUDA executor through the C17 core.
+The historical `.156` deployment used an earlier qualified binary. See the
+[current qualification notes](docs/DGX-SPARK.md) for availability and scope.
+The model's FFN
 subgraph includes typed HC readout, routed/shared MoE and grouped HC write-back;
 the source now adapts Spark's 16x64 Tensor Core tiles to original IQ2_XXS
 gate/up and Q2_K down weights, with fused gate/up and grouped prefill routing.

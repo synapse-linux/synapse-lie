@@ -3699,6 +3699,277 @@ offline reviewer agrees with the sealed review. All 103 collected hashes
 and independent retirement pass. This run measures scheduling behavior.
 See `evidence/g01-halo-serving-cold8-late1-20261211-r2/`.
 
+## December 11 — Fixed-depth Halo verification and Spark grouped MXFP4 down
+
+The current Halo observer retains the original device image. C1 AR
+and forced MTP depth two and three produce the same 96 IDs per model
+at 8,192 physical input tokens. Matched fully accepted cycles
+attribute most of the extra target time to routed experts and HC
+work. The unprofiled comparison gives 34.57 versus 34.31 TG on Q2
+and 31.85 versus 29.32 on Q4. Automatic MTP selection stays in place.
+[Native and profiled receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#current-provider-fixed-width-verification-at-8k).
+
+On Spark original Q4 C1 at fixed PP2048, the grouped MXFP4 down
+candidate raises PP from 318.93 to 403.74 tok/s with matching IDs
+and logit hashes. The remote closure writer fails after the timing
+and trace review. External release and independent local replay
+verify the collected data. Both settings pass all three server tasks.
+The rebuilt development preset at `3f483474d` selects the two-output
+kernel for the qualified grouped prefill. Device replay verifies the
+default and four fallback controls.
+[Timing and failure evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-mxfp4-down-at-fixed-2k).
+
+## December 11 — G01 matched AR/MTP and Halogen analysis
+
+The rebuilt Halo short default reaches the same four-head F32 attention
+path for AR and MTP. The original-Q2/Q4 oracle and unprofiled pairs confirm
+exact AR logits for this change and 6.15–6.70% higher PP at fixed physical
+2K. With 262,273 positions allocated, the guarded long AR variant
+saves 48 ms of attention on Q2 and 53 ms on Q4 in the first chunk.
+The output IDs and sampled full logits are exact. Both models restore
+and reuse 2,048 tokens with matching continuation outputs. Warmed Q4
+prefill improves in both pairs, from 1,591.68 to 1,639.12 tok/s overall.
+Cold Q4 results through 8K remain variable, so the long variant remains
+opt-in. [Paired runs and restores](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#rebuilt-short-default-and-long-allocation-ar-control).
+
+On the ten pinned Halogen prompts, the original LIE Q2 and Q4 decode gains
+are 1.211× and 1.171× with matching text, lengths and finishes. A separate
+lookup comparison on six prompts per model finds under 1% in three
+mixed cases. The older Halogen 8K archive verifies 1.654× with lookup off
+and exact IDs. REA and LLVM inspection connect the retained evidence to
+the 0.21.0 ELF and inventory the newest 0.22.4 Flash Next binary.
+[Sources, numerical scope and next probes](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#what-halogens-faster-path-changes).
+
+On Spark, the two Antirez variants match in metadata and sampled bytes
+for 1,109 shared tensors beyond the routed experts. The Q4 prefill
+selects the qualified shared Q8 matrix kernels at 2,048 rows by default
+in `d6941f687`. The unprofiled same-binary comparison measures 316.33
+to 319.06 tok/s PP and 26.099 to 26.131 tok/s TG. Three quality tasks
+preserve their outputs, with a different floating-point order in the
+changed path. The Q4_K and MXFP4 routed kernels still dominate original
+Q4 prefill. [Attribution and limits](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-common-q8-paths-and-routed-q4-attribution).
+
+Point bench and server link locally with exclusively `gfx1150` objects
+in a GPU-masked build. The host still returns no route, so the live
+original-model qualification is pending.
+[Point receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#point-current-source-cross-build).
+
+## December 10 — G01 recovery and cold-prefill server checks
+
+The same committed Halo build improves the original Q2/Q4 C1 MTP first
+PP2048 chunk at 4,096 allocated positions. Q2 moves from 1403.76 to
+1518.72 tok/s PP (+8.19%) and Q4 from 1469.39 to 1599.55 (+8.86%),
+with identical 128-token outputs and draft counts in every matched arm.
+Separate TG1 traces verify the grouped F32 prefill dispatch. The original
+review counted one-row decode launches as prefill and failed. The sealed
+trace replay splits both by grid geometry and passes. External release
+passed and 141 artifacts verified.
+Dense F32 finalization subsequently improves the already repaired short
+MTP path to 1592.17/1668.30 PP for Q2/Q4. Separate traces confirm the
+execution family and all generated IDs match. AR data remains variable.
+[Matched timings and receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#december-10-verification-of-the-committed-short-mtp-guard).
+The short MTP four-head F32 diagnostic `0c6cf778b` preserves IDs and
+speculation counts. It reduces profiled attention by about 2 ms in both
+models. Q2 and Q4 second timing pairs improve only 0.294% and 0.005%.
+Initial controls are slower and the per-pair gate fails. The variant
+stays diagnostic. All 93 stage hashes and the independent release verify.
+The full-allocation repeat with a discarded warmup per model isolates a
+first-block gain in both pairs, Q2 1517.27 → 1586.58 and Q4 1586.23 →
+1656.90. The four physical frontiers preserve all 128 output IDs and
+speculation counts. `2f9f9bf90` selects the dense leaf for this first
+MTP chunk. The default-route rebuild and integrated matrix remain open.
+
+In the repeated Q4 AR published-binary replay through 32K the candidate
+loses 5.25–5.80% PP at 2K and wins both pairings from 16K to 32K. Every
+output matches and intermediate samples show wider dispersion.
+[16-frontier comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-ar-published-binary-replay-through-32k).
+The matched 256K replay verifies all 512 output sequences. Q4 AR has a
+9.78% median frontier loss on one long walk. The follow-up repeats the
+affected range with host memory samples at each frontier. The 64K ABBA
+measures 906.80 → 902.69 PP. A fresh 96K seed followed by 2K increments
+measures 803.43 → 820.44 PP at 128K. The longer incremental band varies
+by order and host counters do not isolate the cause. Both paired reviews
+and external release checks pass.
+[256K comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k).
+
+The separate C17 scheduler branch passes sanitized host checks for FIFO,
+mixed arrivals, cancellation, rejected restore and async decode retirement.
+Live original Q2/Q4 AR/MTP traces verify no new decode during a four-chunk
+cold prefill, eight-row decode after release and HTTP 429 on a ninth request.
+Q2 AR/MTP verified full RAM hits and partial hits bypass cold exclusivity.
+The uninstrumented 12-arm comparison finds 24–29% lower cold-prompt TTFT
+against FAIR, longer peer SSE gaps and similar cohort goodput. A real disconnect in
+the second cold chunk retires safely and resumes all six peers in Q2 AR/MTP.
+Mixed SSD hits now pass in original Q2 AR/MTP with five active peers and
+a cold miss. The full hit computes zero prompt tokens. The partial hit
+computes its suffix without acquiring cold ownership. An AR continuation
+with an exact generated prefix also reuses live KV during mixed traffic.
+The MTP negative control takes cold ownership because live retention is
+disabled while using drafts. The combined normal-server build passes all
+24 bounded original Q2/Q4 AR/MTP quality checks for exact recall, JSON
+arithmetic and typed tool-call output against its control. Additional
+failure cases remain open. Five normal and sanitized CTests pass five
+repeats on the updated combined branch.
+[Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
+
+The rebuilt full-allocation MTP default completes the Q2 and Q4 C1 256K
+walks with every output stream matching the release. First-block PP is
+1592.96 Q2 and 1573.43 Q4. Later Q2 frontiers are a median 7.12% slower
+than the preceding candidate in one walk. A same-binary Q2 ABBA through
+32K isolates the first-chunk switch before combined promotion.
+[256K default verification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#rebuilt-full-allocation-mtp-default-through-256k).
+
+The integrated Halo build completes all four original-model C1 curves
+through 256K and matches all 512 release output sequences. Median PP across
+frontier comparisons changes by +5.27% Q2 AR, -0.61% Q2 MTP, -0.14% Q4 AR
+and +3.85% Q4 MTP. The Q4 MTP first frontier drops from a previous
+development sample at 1573.43 to 883.13 PP. The warmed ABBA repeat
+measures 1660.25 → 1656.52 PP at 2K with exact outputs and draft counts.
+That difference is under 0.27% in each pair. The cause of the earlier
+slow first samples remains open.
+[Integrated matrix and data](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k).
+
+On Spark the fixed PP2048 shared-core ABBA reproduces median PP 2400.42 →
+1121.46 and 10/32 matching IDs. The candidate has no CUDA host-dispatch
+event. Matched timing and ID checks replayed successfully offline, with
+independent release. A separate TG1 device trace finds routed IQ2 gate/up
+accounts for about 78% of the profiled PP gap. The opt-in IQ2 intake then
+raises the shared-core PP median 1118.44 → 1916.44 with exact output IDs
+and stable TG in the fixed2048 ABBA. Separate device timings confirm
+the selected leaves. A distinct policy repair reinstates original model
+weight precision. It measures 1794.73 PP versus 1917.22 in the matched FP8
+control, with identical output IDs in that scope. The native reference
+remains faster. The original Q2_K down intake subsequently raises matched
+PP from 1798.45 to 1923.87 with exact output together with a separate kernel
+trace. The broad original-format cuBLAS experiment takes 1009.83 PP and
+changes output. Its selector stays off. In a separate exact-history AR
+probe the historical native top two tokens tie at 22.875 while the current
+build separates them by 1.000 logit. The PLE trace and CPU regression
+fixtures expose the reversed history convention at that boundary.
+`76d831b0a` restores all 32 native IDs in both corrected original-model
+arms. The paired median is 2073.99 → 2054.66 PP and 28.765 → 28.883 TG.
+With that correction in both builds, the original F16 complete-tile HC
+option raises PP from 2066.74 to 2167.46. Both paired streams match
+the native baseline. The separate 96-call trace drops 101.501 → 50.678 ms.
+The prepared original Q8 GDN output projection then measures 2164.78 →
+2206.90 PP with source weights preserved and all 32 native IDs in every
+arm. The separate trace verifies the added 36 GEMMs. The original
+F16 HC-down exact-subset candidate passes the synthetic split and
+graph oracles, and measures 2210.55 → 2243.43 on the same original Q2
+prompt with exact native IDs. The opt-in Q8 QSA candidate restores
+the historical N13952/K2560 projection at 36.143 → 22.037 ms with
+exact BF16 outputs. Its unprofiled original-Q2 ABBA measures 2265.76 →
+2272.71 PP with exact native IDs. Both paired gains fall below the
+frozen 1% gate. The original-Q2 direct typed GDN candidate at
+`6422f3ec0` passes the numerical GPU guards and raises matched PP
+2259.70 → 2291.20 with exact native IDs and stable TG. The separate
+trace shows 36 → 0 projection packs and typed front and back execution
+in all 36 recurrent layers. The guarded QSA output candidate at
+`6606f2bc7` preserves the full BF16 fixture, graph fault semantics and
+all 32 native IDs. Its 12 device projections fall from 16.565 to 11.260 ms.
+Matched PP medians are 2297.72 → 2304.43 with two losing pairs. Keep the
+candidate opt-in. A separate original-Q2 SP16 quality comparison
+returns identical native and recovered output IDs on all four retained
+prompts. The shared quality limits are two truncations and an omitted
+rewrite. The post-workload reporter failed, and independent release and
+offline review verify all 43 artifact hashes. [SP16 text comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-sp12-and-retained-sp16-inputs).
+The Spark GDN arena is now optional at complete memory admission.
+The original Q2 device check selects 72 prepared projections when they fit
+and 72 original-Q8 projections at a 54,221 MiB cap. Both runs preserve the
+same 32 IDs. A lower cap refuses the mandatory plan before loading weights.
+[SP17 memory admission](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-gdn-arena-eligibility-under-a-bounded-memory-plan).
+The integrated Spark C1 samples report median 2311.56 PP and 28.94 TG.
+The raw C1 report is recovered locally after fixing the provider-state parser.
+Mixed C2 requests diverge at the third token. The direct C2 peers agree at
+that frontier and choose a different token than serial C1. A layer witness
+reproduces all three accepted BF16 logit vectors. It matches the C1 and C2
+prefill and decode embedding, then finds 10,217 of 10,240 differing BF16
+values after decoder layer 0. A substage capture matches the HC readout
+and finds 2,557 differing BF16 words at the GDN branch output. Holding the
+bank stable in a diagnostic reduces this to two words and recovers the
+same third output ID in both C2 peers. Both runs and independent release
+pass. The follow-up candidate `8173907ff` binds GDN state to each
+request's frontier and waits for the acceptance event before publication.
+Sixteen CPU fixture tests pass three times in normal and sanitizer builds.
+The masked CUDA build passes. Original Q2 produces exact native IDs in
+three C1 and three C2 trials. Each C2 trial executes 31 two-row batches and
+two single decode calls. The C4 arm stops on a QSA capacity-loan guard
+before output. `2f51b7ab4` binds the active cohort prefix of the reserved
+capacity array and passes five host tests repeatedly and the masked build.
+The corrected CUDA model replay completes C1/C2/C4/C8 and preserves all
+45 native 32-token streams. C1 median PP/TG is 2303.93/28.986. The
+separate cancellation fixture uses natural EOS. The fixed throughput
+prompt stops before output, and a repeat on the retained SP16 case
+passes with seven C2 decode batches, 32 peer tokens and cancelled
+retirement of the held request. The historical six-frontier C1 replay
+matches all 768 generated IDs. At 262,015 tokens it reports 1367.81 PP
+and 25.85 TG with one sample per frontier.
+[SP18 C1 and cohort evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
+
+The staggered Spark HTTP replay exposes an invalid score loan in short
+native decode cohorts. `97af9ce2d` corrects the binding. The same
+original-Q2 AR workload then completes 12 requests, preserves the
+directed output IDs against the serial request, records 46 full
+eight-row dispatches and refuses a ninth request with HTTP 429. Two
+late prefills each hold exclusive ownership across four chunks.
+`8b62dd334` separately fixes terminal-error retirement with a focused
+normal and sanitizer fixture.
+[Staggered HTTP evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-staggered-http-decode-membership).
+
+The uninstrumented integrated build reproduces all 1,513 native output
+IDs across four retained SP16 prompts, with the same finish conditions
+and task limits. In a separate fixed2048 ABBA, native and integrated
+median rates are 2397.39 and 2292.13 PP, and 29.291 and 28.539 TG.
+The four model commands pass and preserve all 32 IDs per arm and trial.
+The frozen reviewer fails on the missing candidate dispatch event.
+Offline timing reconciliation, 23 hashes and independent retirement pass.
+[Matched replay](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-matched-uninstrumented-fixed2048-replay).
+
+A separate device trace attributes 19.99 ms of the additional prefill
+kernel time to two QSA Q8 projections. The integrated path also spends
+19.78 ms more on the exact F32 router and joined GDN projections during
+31 decode forwards. With both exact QSA alternatives enabled on the same
+source, the fixed2048 ABBA passes its numerical oracle and output-ID gate.
+Median PP improves from 2310.42 to 2344.10 tok/s (+1.46%). Median TG is
+28.532 and 28.491. A separate candidate-only trace confirms 12 launches
+of each specialization within prefill. The retained inference and
+offline symbol review pass after a frozen-review parser error. The 8K,
+16K and 32K continuation retains all 1,536 output IDs and passes timing
+guards. `1bc584084` enables both QSA kernels in the CUDA release preset.
+[Device attribution and paired QSA results](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-fixed2048-matched-cuda-attribution).
+
+`0e02a42e2` restores the native exact-only BF16 GDN and PLE weight view
+guard. The current rounded-call regression and original exact native
+reference are both recorded. Four normal and sanitizer CTests pass three
+times each. The rebuilt `1bc584084` passes masked build and original-Q2
+SP16 replay. All 1,513 native IDs and four finish conditions match,
+including the retained truncations and incomplete rewrite. The next
+decode slice can reuse the exact converter, which also passes the native
+F32 storage fixture with synthetic operands.
+[Exact-view evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-exact-gdn-and-ple-weight-views).
+
+The exact F32 Spark decode slice `7876501c2` builds and verifies the
+candidate and control from a shared source. In the fixed2048 ABBA the
+original Q2 preserves all 128 IDs. Median TG improves 28.534 → 29.046
+tok/s (+1.80%), and median PP changes 2343.16 → 2331.89 tok/s (−0.48%).
+The numeric oracle validates 48 complete frames, and the recovered
+device trace records 2,604 verified launches across the two decode
+shapes. The natural-stop and memory-pressure checks remain open for
+the candidate preset.
+[Exact F32 scope and receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-exact-f32-decode-integration).
+
+SP12 and SP16–SP18 remain open.
+Halo performance recovery, wider Spark SP gates and Point qualification
+are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
+
+## December 10 — ECO roadmap intake
+
+P00 records all 60 ECO requirements, 58 source references, milestone contracts
+G01–G14, and the later owner decisions. The Spark SP01–SP18 and agent
+LA14–LA16 plans retain their existing scope. See the [roadmap and restart
+record](development/ROADMAP.md) for the first P0 comparison and the open
+evidence gaps. This update records planning and retained evidence.
+
 ## December 5 — Antirez Q2 and Q4 release benchmark and vision
 
 The same Strix Halo build completes all 128 physical frontiers through 256K

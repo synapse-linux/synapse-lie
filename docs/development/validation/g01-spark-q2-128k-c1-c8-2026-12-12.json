@@ -1,0 +1,95 @@
+{
+  "build": "ca0b4c1a16643475183327d76ab734885ddf88ea",
+  "cache_policy": "off",
+  "cases": {
+    "q2-128k-c1": {
+      "aggregate_decode_service_tg": 26.716728188080253,
+      "aggregate_total_tg": 1.859141356290824,
+      "decode_batch_rows": 0,
+      "decode_batches": 0,
+      "decode_service": {
+        "calls": 128,
+        "duration_ns": 4791005811,
+        "scope": "completed_executor_calls",
+        "tokens": 128,
+        "tokens_per_second": 26.716728188080253
+      },
+      "decode_single_calls": 128,
+      "exact_c1": true,
+      "exact_ids": 128,
+      "first_differences": [
+        null
+      ],
+      "gpu_peak_c": 67.0,
+      "peak_cuda_mib": 55722,
+      "platform_peak_c": 75.0,
+      "pp": 2046.460351438169,
+      "prompt": 131072,
+      "raw_sha256": "4da939545377d42ce2fa768878d9c092b56c681a629bed651daac3ad50e5d75f",
+      "same_build_exact_c1": true,
+      "tg": 26.716728188080253,
+      "ttft_ms": [
+        64061.270228
+      ],
+      "wall_ns": 68848987500,
+      "width": 1
+    },
+    "q2-128k-c8": {
+      "aggregate_decode_service_tg": 59.334997887735206,
+      "aggregate_total_tg": 1.8526558978575605,
+      "decode_batch_rows": 1022,
+      "decode_batches": 133,
+      "decode_service": {
+        "calls": 135,
+        "duration_ns": 17257942807,
+        "scope": "completed_executor_calls",
+        "tokens": 1024,
+        "tokens_per_second": 59.334997887735206
+      },
+      "decode_single_calls": 2,
+      "exact_c1": true,
+      "exact_ids": 1024,
+      "first_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "gpu_peak_c": 75.0,
+      "peak_cuda_mib": 78257,
+      "platform_peak_c": 83.9,
+      "pp": 1958.2241225004682,
+      "prompt": 131072,
+      "raw_sha256": "11180d933c3cd3c0d6b2d72942173ece53c5308de17552687818fd2403a339da",
+      "same_build_exact_c1": true,
+      "tg": 7.672442596296934,
+      "ttft_ms": [
+        527164.09395,
+        528504.229122,
+        529795.977019,
+        531081.838355,
+        532385.116421,
+        533787.250137,
+        535175.646323,
+        536579.684088
+      ],
+      "wall_ns": 552720017346,
+      "width": 8
+    }
+  },
+  "chunk": 2048,
+  "mode": "AR",
+  "observations_per_width": 1,
+  "output": 128,
+  "physical_input_sha256": "e82766580fd06f8535d300a96835d9b96ab4d4ec3ed7643377c3cc5176f6a079",
+  "plan_sha256": "bc573b9ef7141ca5a9a76becd57d5ce8c2dcee7cf7117b6e9e70e0cecddf1942",
+  "registry_sha256": "44e333809c62720be3c31dc0dc2a54b901c0043c33b1210cc6a93f6e92a54ebb",
+  "rope": "native",
+  "scope": "g01-spark-sp18-q2-128k-c1-c8-20261212-r1",
+  "strong_collection_sha256": "37d586ce261837420a087018a3a8d3be7a52e9987c5f480772c4901c9f0513fa",
+  "verified_files": 22
+}

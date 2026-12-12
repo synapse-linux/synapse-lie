@@ -1,0 +1,162 @@
+{
+  "build": "ca0b4c1a16643475183327d76ab734885ddf88ea",
+  "peak_gpu_c": 67.0,
+  "plan_sha256": "7f18b050dc792eb0cac6afeeb676d2966403d96787e5321549a127568aa03992",
+  "proto": {
+    "cache": "off",
+    "chunk": 2048,
+    "context_capacity": 4096,
+    "inputs": 2048,
+    "mode": "AR",
+    "output_per_user": 32,
+    "samples_per_width": 2
+  },
+  "registry_sha256": "1836f9ef47e18c0e168f1bc5b018695a2387a1f5976a9623d7924f3955aed094",
+  "rows": [
+    {
+      "exact_streams": 2,
+      "model": "Q2",
+      "per_user_pp": 2380.5131674973727,
+      "per_user_tg": 26.984859637513132,
+      "raw_sha256": "45cea0004c2722f50eed97e508a61a9827de0913fb34cbf680a7d6946be529d1",
+      "samples": [
+        {
+          "decode_batch_rows": 0,
+          "decode_batches": 0,
+          "decode_service": {
+            "calls": 32,
+            "duration_ns": 1290540814,
+            "scope": "completed_executor_calls",
+            "tokens": 32,
+            "tokens_per_second": 24.7958062642101
+          },
+          "decode_single_calls": 32,
+          "wall_ns": 2174920988
+        },
+        {
+          "decode_batch_rows": 0,
+          "decode_batches": 0,
+          "decode_service": {
+            "calls": 32,
+            "duration_ns": 1096870344,
+            "scope": "completed_executor_calls",
+            "tokens": 32,
+            "tokens_per_second": 29.17391301081616
+          },
+          "decode_single_calls": 32,
+          "wall_ns": 1950217556
+        }
+      ],
+      "width": 1
+    },
+    {
+      "exact_streams": 16,
+      "model": "Q2",
+      "per_user_pp": 2544.008575548497,
+      "per_user_tg": 9.439386364196471,
+      "raw_sha256": "cfb530869395ca8b47877700ba6c05297dfd809a436a6ae791f31337ddb21201",
+      "samples": [
+        {
+          "decode_batch_rows": 254,
+          "decode_batches": 37,
+          "decode_service": {
+            "calls": 39,
+            "duration_ns": 3765918331,
+            "scope": "completed_executor_calls",
+            "tokens": 256,
+            "tokens_per_second": 67.97810719703575
+          },
+          "decode_single_calls": 2,
+          "wall_ns": 10576473064
+        },
+        {
+          "decode_batch_rows": 254,
+          "decode_batches": 37,
+          "decode_service": {
+            "calls": 39,
+            "duration_ns": 3764056349,
+            "scope": "completed_executor_calls",
+            "tokens": 256,
+            "tokens_per_second": 68.01173422071955
+          },
+          "decode_single_calls": 2,
+          "wall_ns": 10276519994
+        }
+      ],
+      "width": 8
+    },
+    {
+      "exact_streams": 2,
+      "model": "Q4",
+      "per_user_pp": 481.7401806425681,
+      "per_user_tg": 24.313189067588254,
+      "raw_sha256": "b2e35829f7e2e2dac1d7a4c41af677c63010ee1e146bfbde0741662dbb020ac4",
+      "samples": [
+        {
+          "decode_batch_rows": 0,
+          "decode_batches": 0,
+          "decode_service": {
+            "calls": 32,
+            "duration_ns": 1405854618,
+            "scope": "completed_executor_calls",
+            "tokens": 32,
+            "tokens_per_second": 22.76195531905277
+          },
+          "decode_single_calls": 32,
+          "wall_ns": 5750842700
+        },
+        {
+          "decode_batch_rows": 0,
+          "decode_batches": 0,
+          "decode_service": {
+            "calls": 32,
+            "duration_ns": 1237220727,
+            "scope": "completed_executor_calls",
+            "tokens": 32,
+            "tokens_per_second": 25.86442281612374
+          },
+          "decode_single_calls": 32,
+          "wall_ns": 5418915075
+        }
+      ],
+      "width": 1
+    },
+    {
+      "exact_streams": 16,
+      "model": "Q4",
+      "per_user_pp": 497.6804900337633,
+      "per_user_tg": 8.558366284488159,
+      "raw_sha256": "1db869a5a07b569fef3d518adea44cba1eff7123cc26089cd44d5cbc984d8a53",
+      "samples": [
+        {
+          "decode_batch_rows": 254,
+          "decode_batches": 37,
+          "decode_service": {
+            "calls": 39,
+            "duration_ns": 4177882858,
+            "scope": "completed_executor_calls",
+            "tokens": 256,
+            "tokens_per_second": 61.275054543427316
+          },
+          "decode_single_calls": 2,
+          "wall_ns": 37631650925
+        },
+        {
+          "decode_batch_rows": 254,
+          "decode_batches": 37,
+          "decode_service": {
+            "calls": 39,
+            "duration_ns": 4149710983,
+            "scope": "completed_executor_calls",
+            "tokens": 256,
+            "tokens_per_second": 61.691043315726745
+          },
+          "decode_single_calls": 2,
+          "wall_ns": 37178191394
+        }
+      ],
+      "width": 8
+    }
+  ],
+  "strong_collection_sha256": "91493c9dce90f61967818e3a53f0f8a4fc38c4c0df21b87af258b5094b410744"
+}
