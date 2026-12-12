@@ -106,14 +106,15 @@ def abba(root, plan, ref, prompts, build, knob):
         check((row["calls"], row["offered"], row["accepted"])
               == ((135, 0, 0) if mode == "ar" else (99, 686, 330)), "changed draft path")
         markers = [line for line in (root / (name + ".stderr")).read_text().splitlines()
-                   if line.startswith(("G01_FIRST_VIEW ", "G01_HC_UP ", "G01_Q8_OUTPUT ", "G01_FIXED_DOWN "))]
+                   if line.startswith(("G01_FIRST_VIEW ", "G01_HC_UP ", "G01_Q8_OUTPUT ", "G01_FIXED_DOWN ",
+                                       "G01_SHORT_IQ2 "))]
         check(bool(markers) == (role == "witness"), "diagnostic separation")
         if mode == "ar":
             check(env.get(knob, "0") == "0", "AR selector")
         if mode == "mtp":
             check(env.pop(knob) == str(int(not role.startswith("off"))), "selector")
             check(all(env.get("LIE_DIAG_QWEN_BATCH_" + other, "0") == "0"
-                      for other in ("HC_UP", "FIRST_VIEW", "Q8_OUTPUT", "FIXED_DOWN")
+                      for other in ("HC_UP", "FIRST_VIEW", "Q8_OUTPUT", "FIXED_DOWN", "SHORT_IQ2")
                       if not knob.endswith(other)), "confounded selector")
         if role == "witness":
             for marker in markers:
@@ -132,19 +133,25 @@ def abba(root, plan, ref, prompts, build, knob):
                              exact_output_ids=1024, mode=mode,
                              pp=round(65536e9 / row["prefill_ns"], 5),
                              tg=round(1024e9 / row["decode_ns"], 5))
-    check(all(line.endswith("success=1") for line in counts), "witness failure")
+    success = "status=0" if knob.endswith("SHORT_IQ2") else "success=1"
+    check(all(line.endswith(success) for line in counts), "witness failure")
+    windows = {9: 1, 10: 2, 11: 1, 12: 3, 14: 2, 15: 1, 16: 76}
     if knob.endswith("FIRST_VIEW"):
         check(counts == {"G01_FIRST_VIEW take layers=36 old=0 new=1 success=1": 179,
                          "G01_FIRST_VIEW take layers=36 old=1 new=0 success=1": 175},
               "view coverage")
-    elif knob.endswith("FIXED_DOWN"):
-        # The independent target witness has 76 double slices and 11 single
-        # full slices (width 8 through 15). Each traverses all 48 layers.
-        check(counts == {"G01_FIXED_DOWN slots=80 k=768 m=2560 stride=32 success=1": 48*(76*2+11)},
-              "fixed down coverage")
+    elif knob.endswith(("FIXED_DOWN", "SHORT_IQ2")):
+        if knob.endswith("SHORT_IQ2"):
+            check(counts == {f"G01_SHORT_IQ2 width={w} status=0": 48*n for w, n in windows.items()},
+                  "IQ2 width coverage")
+            previous = root.parent.with_name("g01-unified-iq2-gate-short-20261212-r1")
+        else:
+            # 76 double slices and 11 single full slices, traversing all 48 layers.
+            check(counts == {"G01_FIXED_DOWN slots=80 k=768 m=2560 stride=32 success=1": 48*(76*2+11)},
+                  "fixed down coverage")
+            previous = root.parent.with_name("g01-unified-q2-down-layout-20261212-r1")
         proof = plan["build_proof"]
         check(proof["hip_fatbin_sha256"] != proof["parent_image"], "missing diagnostic kernel")
-        previous = root.parent.with_name("g01-unified-q2-down-layout-20261212-r1")
         layout = read(previous / "remote/plan.json")
         check(proof["layout_plan"] == sha(previous / "remote/plan.json")
               and plan["predecessor_release_sha256"] == sha(previous / "remote/release.json")
@@ -155,7 +162,6 @@ def abba(root, plan, ref, prompts, build, knob):
                       for line in (previous / "build.sha256").read_text().splitlines()),
               "unexpected synthetic layout or device object")
     else:
-        windows = {9: 1, 10: 2, 11: 1, 12: 3, 14: 2, 15: 1, 16: 76}
         if knob.endswith("HC_UP"):
             check(counts == {f"G01_HC_UP rows={w} f16=1 eligible=1 groups={w//8} tail={w%8} success=1":
                              97 * n for w, n in windows.items()}, "HC coverage")
@@ -205,7 +211,7 @@ def report(scope, experiment=None):
         if experiment:
             knob = "LIE_DIAG_QWEN_BATCH_" + experiment
             diagnostic = {}
-            if experiment == "FIXED_DOWN":
+            if experiment in ("FIXED_DOWN", "SHORT_IQ2"):
                 diagnostic = {k: proof[k] for k in ("layout_plan", "wrapper_sha256", "probe_object",
                                                      "parent_sha256", "parent_image")}
             return dict(scope=scope.name, base_build=build, bench_sha256=binary["sha256"],
@@ -240,9 +246,42 @@ def report(scope, experiment=None):
                 cases=cases)
 
 
+def cost_budget(study):
+    """Fixed-work arithmetic for the observed one-proposal C8 contract."""
+    check(study["users"] == 8 and study["tg_per_user"] == 128, "C8 TG128 only")
+    result = {}
+    for key, case in study["cases"].items():
+        ar, = case["ar"]
+        first, second = case["mtp"]
+        check(first["calls"] == second["calls"] and first["per_user"] == second["per_user"],
+              "different MTP paths")
+        rows = first["per_user"]
+        longest = max(row["calls"] for row in rows)
+        calls = first["calls"]
+        check(64 <= longest <= calls and len(rows) == 8, "one draft per user advance")
+        # Work with integer nanoseconds until presentation. One AR control,
+        # two MTP timings. Use the mean time, not the mean of two rates.
+        total = first["decode_ns"] + second["decode_ns"]
+        twice_ar = 2 * ar["decode_ns"]
+        result[key] = dict(
+            control_sha256=ar["log_sha256"], mtp_sha256=[r["log_sha256"] for r in case["mtp"]],
+            user_calls=[row["calls"] for row in rows],
+            longest_user_calls=longest, scheduler_calls=calls,
+            mean_ms_per_call=round(total / (2e6 * calls), 6),
+            break_even_ms_per_call=round(ar["decode_ns"] / (1e6 * calls), 6),
+            max_calls_at_measured_mean_to_match_ar=twice_ar * calls // total,
+            max_mean_ms_at_150_tg_with_observed_calls=round(1024e3 / (150 * calls), 6))
+    return dict(plan_sha256=study["plan_sha256"], cases=result,
+                scope="C8, TG128, at most one draft per user advance. Conditional arithmetic only.",
+                min_calls_all_accepted=64, max_mean_ms_at_150_tg_all_accepted=round(1024e3 / (150*64), 6))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
-    parser.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP", "Q8_OUTPUT", "FIXED_DOWN"))
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--budget", action="store_true", help="Derive the crossover cost per call")
+    group.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP", "Q8_OUTPUT", "FIXED_DOWN", "SHORT_IQ2"))
     args = parser.parse_args()
-    print(json.dumps(report(args.scope, args.abba), indent=2, sort_keys=True))
+    data = report(args.scope, args.abba)
+    print(json.dumps(cost_budget(data) if args.budget else data, indent=2, sort_keys=True))

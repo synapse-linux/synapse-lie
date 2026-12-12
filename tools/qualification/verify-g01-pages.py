@@ -1003,7 +1003,8 @@ def main():
     verify_rows = []
     for key, label, knob in (("views", "Recurrent views", "FIRST_VIEW"), ("hc", "HC up", "HC_UP"),
                              ("q8", "Q8 output", "Q8_OUTPUT"),
-                             ("fixed", "Fixed Q2 down", "FIXED_DOWN")):
+                             ("fixed", "Fixed Q2 down", "FIXED_DOWN"),
+                             ("short", "Short IQ2 groups", "SHORT_IQ2")):
         path = validation / f"g01-halo-c8-{key}-2026-12-12.json"
         if (path.read_bytes() != (args.pages / "data" / path.name).read_bytes()
                 or path.name not in bench_html or path.name not in report):
@@ -1015,19 +1016,27 @@ def main():
                 or not verifier["witness_timing_excluded"] or not verifier["witness_markers"]
                 or set(arms) != {"control", "off1", "on1", "on2", "off2"}):
             raise SystemExit("Unmatched input, selector or diagnostic in C8 verifier study")
-        if key == "fixed":
-            down = json.loads((validation / "g01-halo-c8-down-2026-12-12.json").read_bytes())
-            proof = down["trials"]["layout-20261212-r1"]
-            witness = down["target_witness"]
-            slices = witness["shared"]["mtp"]["full_eight_position_slices"]
-            if (not down["synthetic"] or verifier["layout_plan"] != proof["plan_sha256"]
+        if key in ("fixed", "short"):
+            source = "down" if key == "fixed" else "short-screen"
+            screen = json.loads((validation / f"g01-halo-c8-{source}-2026-12-12.json").read_bytes())
+            proof = screen["trials"]["layout-20261212-r1" if key == "fixed" else "short-20261212-r1"]
+            witness = screen["target_witness"]
+            if (not screen["synthetic"] or verifier["layout_plan"] != proof["plan_sha256"]
                     or verifier["recipe_sha256"] != proof["probe_sha256"]
                     or verifier["input_sha256"] != witness["input_sha256"]
                     or verifier["hip_image_sha256"] == verifier["parent_image"]
-                    or sum(verifier["witness_markers"].values()) != slices * 48
                     or verifier["both_pairs_lower_decode_ns"] != all(
                         arms["on"+n]["decode_ns"] < arms["off"+n]["decode_ns"] for n in "12")):
-                raise SystemExit("Fixed down witness, pairing or layout differs from the original run")
+                raise SystemExit(f"{label} pairing or layout differs from the original run")
+            if key == "fixed":
+                slices = witness["shared"]["mtp"]["full_eight_position_slices"]
+                if sum(verifier["witness_markers"].values()) != slices * 48:
+                    raise SystemExit("Incorrect fixed down coverage")
+            else:
+                widths = {9: 1, 10: 2, 11: 1, 12: 3, 14: 2, 15: 1, 16: 76}
+                markers = {f"G01_SHORT_IQ2 width={w} status=0": n * 48 for w, n in widths.items()}
+                if verifier["witness_markers"] != markers or verifier["probe_object"] != proof["probe_object"]:
+                    raise SystemExit("IQ2 gate witness or kernel changed")
         if key == "q8" and (sum(verifier["witness_markers"].values()) != 4128
                             or verifier["both_pairs_lower_decode_ns"]
                             or arms["on1"]["decode_ns"] <= arms["off1"]["decode_ns"]
@@ -1048,7 +1057,8 @@ def main():
     table.feed(bench_html)
     if (table.rows[1:] != verify_rows or "#halo-q2-c8-target-hc-projection" not in readme
             or "#halo-q2-c8-target-q8-output" not in readme
-            or "#halo-q2-c8-down-specialization" not in readme):
+            or "#halo-q2-c8-down-specialization" not in readme
+            or "#halo-q2-c8-short-iq2-groups" not in readme):
         raise SystemExit("Halo C8 verifier table or README link differs from source")
     spark_c8 = c8["spark"]
     if (spark_c8["id_matches"] != 4096 or not spark_c8["decode_counts_match"]

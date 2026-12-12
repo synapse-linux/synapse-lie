@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Replay the three closed gfx1151 synthetic Q2 down comparisons without a GPU."""
+"""Replay gfx1151 synthetic Q2 down or IQ2 gate comparisons without a GPU."""
 import argparse
 from collections import Counter
 import hashlib
@@ -78,15 +78,18 @@ def selected_routes(scope):
     return sha(log), indices, samples, matches, groups
 
 
-def replay(lines, arms, matches, timed):
+def replay(lines, arms, matches, timed, gate=False):
     """Validate order, complete numeric coverage, then reconstruct all per-layer medians."""
     rows = iter(lines)
     results = {}
+    widths = range(9, 25) if gate else (1, 8, 9, 12, 16, 24)
+    packed_per_row = 80 * 36 if gate else 10 * 32 * 36
+    output_width = 640 if gate else 2560
     for number, name in enumerate(arms, 2):
         require(next(rows) == f"variant {number}", name)
         layers = []
         orders = [[], []]
-        for width in (1, 8, 9, 12, 16, 24):
+        for width in widths:
             for pattern in range(51 if width == 16 else 3):
                 if "paired" in name:
                     key, w, p, count = next(rows).split()
@@ -96,8 +99,8 @@ def replay(lines, arms, matches, timed):
                         require(int(count) == matches[pattern - 3], "observed pairs")
                     elif pattern == 0:
                         require(int(count) == 0, "unique routes")
-                require(next(rows) == f"packing {width} {pattern} {width*10*32*36}", "Q8_1 bytes")
-                require(next(rows) == f"exact {width} {pattern} {width*10*2560}", "result words")
+                require(next(rows) == f"packing {width} {pattern} {width*packed_per_row}", "Q8_1 bytes")
+                require(next(rows) == f"exact {width} {pattern} {width*10*output_width}", "result words")
                 if not timed:
                     continue
                 trials = []
@@ -115,7 +118,7 @@ def replay(lines, arms, matches, timed):
             require(len(layers) == 48, "sample count")
             a, b = map(sum, zip(*layers))
             splits = [list(map(sum, zip(*order))) for order in orders]
-            results[str(number)] = dict(cases=66, observed_layer_samples=48, per_layer=layers,
+            results[str(number)] = dict(cases=len(widths)*3+48, observed_layer_samples=48, per_layer=layers,
                 improved=sum(y < x for x, y in layers), base_sum_us=a, test_sum_us=b,
                 change_pct=100*(b/a-1), order_pct=[100*(y/x-1) for x, y in splits])
     return rows, results
@@ -171,7 +174,7 @@ def target_coverage(evidence):
     return result
 
 
-def report(evidence):
+def report(evidence, gate=False):
     source = evidence / "g01-unified-halo-c8-mtp-routes-20261212-r1"
     capture = verify(source)
     log_sha, indices, samples, matches, groups = selected_routes(source)
@@ -181,11 +184,16 @@ def report(evidence):
                   trials={})
     pairs = ["generic_to_fixed", "fixed_to_paired", "generic_to_paired"]
     layouts = [f"generic_to_fixed_{w}_waves_per_slot" for w in (1, 2, 4, 8)]
+    comparisons = [("pairs-20261212-r1", pairs, True), ("pairs-20261212-r2", pairs, False),
+                   ("layout-20261212-r1", layouts, False)]
+    prefix = "g01-unified-q2-down-"
     previous = None
-    for label, arms, failed in (("pairs-20261212-r1", pairs, True),
-                                ("pairs-20261212-r2", pairs, False),
-                                ("layout-20261212-r1", layouts, False)):
-        scope = evidence / ("g01-unified-q2-down-" + label)
+    if gate:
+        prefix = "g01-unified-iq2-gate-"
+        comparisons = [("short-20261212-r1", ["single", "single_and_double"], False)]
+        previous = sha(evidence / "g01-unified-q2-down-fixed-c8-20261212-r1/remote/release.json")
+    for label, arms, failed in comparisons:
+        scope = evidence / (prefix + label)
         root = scope / "remote"
         record = verify(scope, failed)
         plan = read(root / "plan.json")
@@ -205,8 +213,20 @@ def report(evidence):
                 "preflight")
         require(read(root / "numeric-exit.json")["actual_exit_code"] == int(failed), "numeric exit")
         record.update(probe_sha256=plan["inputs"]["probe.hip"], fixture_sha256=sha(root / "fixture"))
+        require(record["fixture_sha256"] == plan["assets"]["candidate"]["sha256"], "fixture")
+        if gate:
+            require(identity["suite"] == "g01-iq2-cross-slice-short", "IQ2 identity")
+            record["probe_object"] = sha(scope / "probe.o")
+            require(any(line.split()[0] == record["probe_object"] and Path(line.split()[-1]).name == "probe.o"
+                        for line in (scope / "build.sha256").read_text().splitlines()), "probe object")
+            counts = read(scope / "counts.json")
+            for key, prefix_name in (("original", "L17Iq2CrossSliceGateILb1"),
+                                     ("single", "L18Iq2CrossSliceShortILi1"),
+                                     ("single_and_double", "L18Iq2CrossSliceShortILi2")):
+                entry, = [v for k, v in counts.items() if k.startswith(prefix_name)]
+                record.setdefault("static_isa", {})[key] = {k: entry[k] for k in ("vgpr", "scratch", "dot")}
         report["trials"][label] = record
-        rest, _ = replay((root / "numeric.stdout").read_text().splitlines(), arms, matches, False)
+        rest, _ = replay((root / "numeric.stdout").read_text().splitlines(), arms, matches, False, gate)
         if failed:
             mismatch = (root / "numeric.stderr").read_text().strip()
             require(list(rest) == ["variant 5", "packing 1 0 11520"]
@@ -215,7 +235,7 @@ def report(evidence):
             record.update(failure=mismatch, timed=False)
             continue
         require(not list(rest) and read(root / "timed-exit.json")["actual_exit_code"] == 0, "timed exit")
-        rest, results = replay((root / "timed.stdout").read_text().splitlines(), arms, matches, True)
+        rest, results = replay((root / "timed.stdout").read_text().splitlines(), arms, matches, True, gate)
         require(not list(rest) and results == read(root / "matched-comparison.json")["results"], "medians")
         record["timed"] = True
         record["arms"] = {}
@@ -229,4 +249,6 @@ def report(evidence):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence", type=Path)
-    print(json.dumps(report(parser.parse_args().evidence), sort_keys=True, indent=2))
+    parser.add_argument("--short-iq2", action="store_true", help="Replay the IQ2 gate/up group-size screen")
+    args = parser.parse_args()
+    print(json.dumps(report(args.evidence, args.short_iq2), sort_keys=True, indent=2))

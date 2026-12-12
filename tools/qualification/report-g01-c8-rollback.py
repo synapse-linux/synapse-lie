@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Reconcile C8 completion and Q8 projection work against the original Halo Q2 phase traces."""
+"""Reconcile C8 completion, recurrent state and projection work against the original Halo Q2 phase traces."""
 import argparse
 import csv
 import hashlib
@@ -124,6 +124,29 @@ def iq2_gate(read_trace, cycles, width):
             for key, samples in costs.items()}
 
 
+def gdn_target(read_trace, cycles, width):
+    """Separate the target recurrence from restore kernels during completion."""
+    tokens = width // 8
+    # rocprofv3 reports the grid in work-items. The main kernel loops over
+    # positions inside each user's block, keeping state rows in registers.
+    shapes = {"GdnPrepKernel": ((512*tokens, 1, 8), (256, 1, 1)),
+              "GdnKernel": ((6144, 4, 8), (128, 1, 1)),
+              "GdnEpilogueKernel": ((1536*tokens, 1, 8), (256, 1, 1))}
+    costs = {key: [] for key in shapes}
+    for launches in submissions(read_trace, cycles):
+        rows = [(name, end-start, grid, group) for _, start, end, name, grid, group in launches
+                if "::recurrent::Gdn" in name]
+        check(len(rows) == 36*len(shapes), "GDN count")
+        for i, key in enumerate(shapes):
+            layer = rows[i::len(shapes)]
+            check(all(f"::{key}<true>(" in n and (g, b) == shapes[key] and ns > 0
+                      for n, ns, g, b in layer), "GDN order or shape")
+            costs[key].append(sum(ns for _, ns, _, _ in layer))
+    return {key: dict(calls_per_cohort=36, grid_items=shapes[key][0], workgroup=shapes[key][1],
+                      cohort_sum_ns=values, mean_sum_ms=mean(values)/1e6)
+            for key, values in costs.items()}
+
+
 def q8_projection(read_trace, cycles, width):
     """Separate two identical output grids via the preceding activation quantizer."""
     sums = {6144: [], 640: []}
@@ -150,7 +173,7 @@ def q8_projection(read_trace, cycles, width):
             for k, values in sums.items()}
 
 
-def report(scope, q8_output=False, iq2=False):
+def report(scope, q8_output=False, iq2=False, gdn=False):
     root = scope / "remote"
     post = json.loads((scope / "post-release.json").read_bytes())
     check(post["passed"] and post["scans"] == [dict(owned=[], kfd=[])] * 2
@@ -172,7 +195,9 @@ def report(scope, q8_output=False, iq2=False):
     arms = {}
     for mode, width in (("ar-auto", 8), ("mtp-auto", 16)):
         cycles = data["profile"][mode]["cycles"]
-        if iq2:
+        if gdn:
+            arms[mode] = gdn_target(lambda kind: trace(mode, kind), cycles, width)
+        elif iq2:
             arms[mode] = iq2_gate(lambda kind: trace(mode, kind), cycles, width)
         elif q8_output:
             arms[mode] = q8_projection(lambda kind: trace(mode, kind), cycles, width)
@@ -186,7 +211,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
     mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--gdn", action="store_true", help="split GDN target recurrence from prep and epilogue")
     mode.add_argument("--iq2", action="store_true", help="split IQ2 grouping and gate/up by layer")
     mode.add_argument("--q8-output", action="store_true", help="split the K6144 and K640 grids")
     args = parser.parse_args()
-    print(json.dumps(report(args.scope, args.q8_output, args.iq2), indent=2, sort_keys=True))
+    print(json.dumps(report(args.scope, args.q8_output, args.iq2, args.gdn), indent=2, sort_keys=True))

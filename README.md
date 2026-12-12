@@ -61,6 +61,12 @@ target calls fall from 133 to 92 while the positions they process
 rise from 1,022 to 1,369. Seven single calls and 330 accepted drafts
 bring the 687 batched user advances to 1,024 output tokens.
 
+The [short IQ2 group comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-short-iq2-groups)
+saves 4.27% on the isolated gate/up operator. On original Q2 at C8,
+aggregate decode is 89.99 tok/s in AR. Mean MTP decode moves from
+79.35 to 78.81 tok/s, with opposite changes in the two pairs. All six
+runs match the archived output IDs. Production dispatch stays unchanged.
+
 The December 12 [unified Halo C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#unified-halo-c1-release-walk-through-256k)
 matches all 512 output streams of the December 5 release on the same
 physical inputs. Relative to the release, median frontier Q2 AR PP rises
