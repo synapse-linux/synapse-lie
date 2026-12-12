@@ -73,6 +73,13 @@ repeated four MTP runs with the same binary and settings.
 because one stream changed its draft counts despite identical output.
 These readings are excluded from performance claims.
 
+The [full Halo C8 rebuild](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-clean-build-after-the-predictor-repair)
+uses eight 8K prompts, chunk 2,048 and greedy TG128 per user.
+After the compact predictor repair, aggregate decode on these inputs
+is 72.12 AR and 70.56 MTP for Q4, 87.26 AR and 78.26 MTP for Q2, in tok/s.
+All 8,192 output IDs match their references. The [paired measurements](docs/development/validation/g01-halo-c8-clean-2026-12-12.json)
+compare modes on one build. They do not measure a speedup from the repair.
+
 The December 12 [unified Halo C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#unified-halo-c1-release-walk-through-256k)
 matches all 512 output streams of the December 5 release on the same
 physical inputs. Relative to the release, median frontier Q2 AR PP rises
