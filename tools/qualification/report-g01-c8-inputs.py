@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Rebuild the closed Halo G01 Q2 crossover, single-switch and order comparisons offline."""
+"""Rebuild the closed Halo G01 Q2 crossover, single-switch, order and draft comparisons offline."""
 import argparse
 import hashlib
 import json
@@ -295,14 +295,12 @@ def cost_budget(study):
                 min_calls_all_accepted=64, max_mean_ms_at_150_tg_all_accepted=round(1024e3 / (150*64), 6))
 
 
-def failed_order_control(scope):
-    """Postmortem of one rejected control. Keep the successful-run reviewer strict."""
+def verified_release(scope, digest, review_exit):
     root = scope / "remote"
     post = read(scope / "post-release.json")
     release = read(root / "release.json")
     closure = read(root / "strong-closure.json")
     plan = read(root / "plan.json")
-    digest = "5983e6d0158f2fc40180d63a39e3cace549c780ade255bfea0a13037cde42ce0"
     check(sha(root / "plan.json") == release["plan_sha256"] == closure["plan_sha256"] == digest
           and post["passed"] and post["scans"] == [dict(owned=[], kfd=[])] * 2
           and not release["future_grant"] and post["release_sha256"] == sha(root / "release.json")
@@ -311,10 +309,180 @@ def failed_order_control(scope):
           and closure["registry_owned"], "failure release")
     for filename, h in closure["artifact_hashes"].items():
         check(Path(filename).name == filename and sha(root / filename) == h, filename)
-    check(closure["failure"] == "Independent review failed"
-          and read(root / "review-exit.json")["actual_exit_code"] == 1
-          and "==expected" in (root / "review.stderr").read_text()
-          and not (root / "matched-comparison.json").exists(), "expected rejected counts")
+    check(closure["failure"] == ("Independent review failed" if review_exit else None)
+          and read(root / "review-exit.json")["actual_exit_code"] == review_exit
+          and (root / "matched-comparison.json").exists() == (review_exit == 0), "unexpected closure")
+    return plan, post, closure
+
+
+def draft_events(lines, reference, stats, status):
+    """Check each logical position against the reference and the actual per-user ledger."""
+    check(len({seq[0] for seq in reference}) == 8, "ambiguous initial anchor")
+    by_anchor = {seq[0]: user for user, seq in enumerate(reference)}
+    mapped, batches, trace = {}, [], []
+    positions = [0] * 8
+    counters = [dict(calls=0, offered=0, accepted=0) for _ in reference]
+    last_time = 0
+    gpu, host, frontiers = 0, 0, []
+    for line in lines:
+        check("G01_INVALID" not in line, "trace error marker")
+        if not line.startswith("G01_DRAFT "):
+            continue
+        fields = list(map(int, line.split()[1:]))
+        (group, size, index, offset, slot, base, width, kept, anchor, proposal, prediction,
+         picks, rollback, spec, greedy, sampled, replay, stop, committed, rc, begin, end, t) = fields
+        check(0 <= slot < 8 and 0 <= index < size <= 8 and 1 <= kept <= width <= 2,
+              "invalid row or width")
+        check(sampled == replay == stop == rc == 0 and committed == 1, "unexpected continuation")
+        check(t > last_time and (0 < begin < end <= t if size > 1 else begin == end == 0),
+              "invalid target or commit times")
+        last_time = t
+        if slot not in mapped:
+            check(anchor in by_anchor and by_anchor[anchor] not in mapped.values(), "stream identity")
+            mapped[slot] = by_anchor[anchor]
+        user = mapped[slot]
+        pos = positions[user]
+        ids = reference[user]
+        check(base == 8192 + pos and pos + width <= 128 and anchor == ids[pos], "anchor or position")
+        check(spec == rollback == width - 1, "unexpected rollback calls")
+        if spec:
+            check(0 <= proposal < 248320 and kept == 1 + (proposal == ids[pos+1]), "proposal decision")
+            check(greedy == int(size == 1), "unexpected verification route")
+            if greedy:
+                check(greedy == picks == 1 and prediction == ids[pos+1], "GPU verification")
+                gpu += 1
+            else:
+                # The deterministic verifier returns a decision, not a sampled token ID.
+                check(picks == 0 and prediction == -1, "host verification")
+                host += 1
+        else:
+            check(greedy == picks == 0 and proposal == prediction == -1, "plain advance")
+        if index == 0:
+            check(group == len(batches) + 1, "non-contiguous groups")
+            batches.append([])
+            frontiers.append((size, begin, end, t))
+        check(group == len(batches) and batches and (size, begin, end) == frontiers[-1][:3],
+              "batch identity")
+        peers = batches[-1]
+        check(index == len(peers) and user not in [u for u, _ in peers]
+              and offset == sum(w for _, w in peers), "batch layout")
+        peers.append((user, width))
+        counters[user]["calls"] += 1
+        counters[user]["offered"] += width - 1
+        counters[user]["accepted"] += kept - 1
+        positions[user] += kept
+        trace.append((group, user, base, width, kept, anchor, proposal, greedy))
+    check(positions == [128] * 8 and counters == stats["per_user"], "incomplete user traces")
+    check(len(batches) == stats["calls"] and sum(len(g) == 1 for g in batches) == stats["single_calls"]
+          and all(len(g) == f[0] for g, f in zip(batches, frontiers, strict=True)), "incomplete groups")
+    start = status["started_monotonic_ns"]
+    full = [(b, e) for n, b, e, _ in frontiers if n == 8]
+    check(full and start < frontiers[0][3] and last_time <= start + (status["seconds"]+.001)*1e9,
+          "unaligned clock")
+    # Count only readings inside an observed full-cohort target bracket.
+    # This is a host dispatch interval, not a device kernel measurement.
+    points = [p for p in status["hwmon"] if any(
+        b <= start + p["s"]*1e9 <= e for b, e in full)]
+    check(points and max(p["cpu_mc"] for p in status["hwmon"]) <= 100000, "sensor window")
+    stats.update(trace_sha256=hashlib.sha256(json.dumps(trace).encode()).hexdigest(),
+                 advances=len(trace), target_positions=sum(t[3] for t in trace),
+                 host_drafts=host, gpu_drafts=gpu, rejected=host+gpu-stats["accepted"],
+                 replayed_corrections=0, full_groups=len(full), samples_in_target=len(points),
+                 median_ppt_w=median(p["ppt_uw"] for p in points)/1e6,
+                 median_sclk_mhz=median(p["sclk_hz"] for p in points)/1e6)
+    return trace
+
+
+def draft_trace(scope, repaired):
+    """Audit the original and the single-object compact-tail diagnostic separately."""
+    root = scope / "remote"
+    digest = "0ec2548ebeab6580a5be6697cb60a284b0e126a41d754d1ae19a56cd1503b715"
+    if repaired:
+        digest = "b82c492c765c609d966f4ebaef45d78d48dbac4f34d7a57e7449f1e242ce8ec3"
+        parent = scope.with_name("g01-unified-q2-c8-draft-trace-20261212-r1") / "remote"
+    else:
+        parent = scope.with_name("g01-unified-q2-c8-order-20261212-r1") / "remote"
+    review_exit = 0 if repaired else 1
+    plan, post, closure = verified_release(scope, digest, review_exit)
+    if repaired:
+        check(plan["build_proof"]["inject_recipe"] ==
+              "4a75f689988966b6ae2d48818de189ada7cf8ea7c7d06e57e8899b5c060dc267",
+              "unexpected compaction edit")
+    else:
+        check("spec==greedy==picks==rollback==1" in (root / "review.stderr").read_text(),
+              "expected GPU-only assertion")
+    prior = read(parent / "plan.json")
+    proof = plan["build_proof"]
+    bench = plan["assets"]["candidate"]
+    check(plan["predecessor_release_sha256"] == sha(parent / "release.json")
+          and all(prior[k] == plan[k] for k in ("references", "model_assets", "benchmark",
+                                                "tokens_sha256", "boot_id"))
+          and proof["parent_sha256"] == prior["assets"]["candidate"]["sha256"]
+          and proof["hip_fatbin_sha256"] == prior["build_proof"]["hip_fatbin_sha256"]
+          and proof["cohort_sha256"] == bench["sha256"] == sha(root / "synapse-lie-bench"),
+          "unexpected parent or executable")
+    check(sha(root / "tokens.json") == plan["tokens_sha256"], "prompt file")
+    tokens = read(root / "tokens.json")
+    prompts = [tokens[i:i+8192] for i in range(0, len(tokens), 8192)]
+    reference = plan["references"]["dec11"]["output"]
+    results, differences = {}, {}
+    first = None
+    for phase in plan["work"]:
+        name = phase["name"]
+        old, = [w for w in prior["work"] if w["name"] == name]
+        status = read(root / (name+"-exit.json"))
+        command = read(root / (name+"-command.json"))
+        check(status["actual_exit_code"] == 0 and status["error"] is None and
+              [a.replace(prior["label"], plan["label"]) for a in old["argv"]] == phase["argv"]
+              == command["argv"] and old["env"] == phase["env"]
+              and all(command["env"].get(k) == v for k, v in phase["env"].items()), "execution scope")
+        if name.startswith("preflight"):
+            continue
+        stats = sample(root / (name+".jsonl"), prompts, reference, bench["identity"]["build_id"], "mtp")
+        trace = draft_events((root / (name+".stderr")).read_text().splitlines(), reference, stats, status)
+        if first is None:
+            first = trace
+        if first != trace:
+            i = next(i for i, pair in enumerate(zip(first, trace)) if pair[0] != pair[1])
+            group = first[i][0]
+            prev = [r[4] for r in first if r[0] == group-1]
+            def layout(events):
+                return [(u, pos, width, anchor) for g, u, pos, width, _, anchor, _, _ in events if g == group]
+            differences[name] = dict(event=i, first=first[i], current=trace[i],
+                                     same_group_layout=layout(first) == layout(trace),
+                                     prior_group_kept=prev)
+        del stats["prefill_ns"], stats["decode_ns"]
+        results[name] = stats
+    check(len(results) == 4, "incomplete campaign")
+    if repaired:
+        check(not differences and len({r["trace_sha256"] for r in results.values()}) == 1,
+              "different repaired trajectories")
+        frozen = read(root / "matched-comparison.json")
+        check(frozen["plan_sha256"] == digest and frozen["results"].keys() == results.keys(),
+              "wrong trace review")
+        for key, stats in results.items():
+            first_pass = frozen["results"][key]
+            check(first_pass["exact"] and all(stats[k] == first_pass[k] for k in
+                  ("calls", "advances", "target_positions", "accepted", "offered")), "review disagreement")
+    else:
+        check(any(d["same_group_layout"] and d["first"][3:5] != d["current"][3:5]
+                  and d["first"][6] != d["current"][6] for d in differences.values()),
+              "original draft variance missing")
+    return dict(plan_sha256=digest, release_sha256=post["release_sha256"],
+                strong_sha256=post["strong_sha256"], verified_files=len(closure["artifact_hashes"]),
+                bench_sha256=bench["sha256"], hip_image_sha256=proof["hip_fatbin_sha256"],
+                review_exit=review_exit, scope="Diagnostic only. Host verification decisions checked against "
+                "the next reference token. No host prediction ID or throughput inferred.",
+                event_fields=["group", "user", "base", "width", "kept", "anchor", "draft", "gpu_greedy"],
+                first_difference_vs_run_1=differences, runs=results)
+
+
+def failed_order_control(scope):
+    """Postmortem of one rejected control. Keep the successful-run reviewer strict."""
+    root = scope / "remote"
+    digest = "5983e6d0158f2fc40180d63a39e3cace549c780ade255bfea0a13037cde42ce0"
+    plan, post, closure = verified_release(scope, digest, 1)
+    check("==expected" in (root / "review.stderr").read_text(), "expected rejected counts")
     previous = scope.with_name("g01-unified-iq2-gate-short-c8-20261212-r1") / "remote"
     prior = read(previous / "plan.json")
     check(plan["predecessor_release_sha256"] == sha(previous / "release.json")
@@ -417,8 +585,11 @@ if __name__ == "__main__":
     parser.add_argument("scope", type=Path)
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--order-control", action="store_true", help="Audit rejected all-off timing and prior controls")
+    group.add_argument("--compact-inject", action="store_true", help="Audit fixed compact-tail storage")
+    group.add_argument("--draft-trace", action="store_true", help="Audit per-user draft decisions")
     group.add_argument("--budget", action="store_true", help="Derive the crossover cost per call")
     group.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP", "Q8_OUTPUT", "FIXED_DOWN", "SHORT_IQ2"))
     args = parser.parse_args()
-    data = failed_order_control(args.scope) if args.order_control else report(args.scope, args.abba)
+    data = (draft_trace(args.scope, args.compact_inject) if args.draft_trace or args.compact_inject else
+            failed_order_control(args.scope) if args.order_control else report(args.scope, args.abba))
     print(json.dumps(cost_budget(data) if args.budget else data, indent=2, sort_keys=True))

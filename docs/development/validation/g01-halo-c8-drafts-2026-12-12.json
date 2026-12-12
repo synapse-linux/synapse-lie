@@ -1,0 +1,384 @@
+{
+  "bench_sha256": "95e46f8012a7d397873c5626511daab6c9f14bdc4218125cb36bf9bd76bb8826",
+  "event_fields": [
+    "group",
+    "user",
+    "base",
+    "width",
+    "kept",
+    "anchor",
+    "draft",
+    "gpu_greedy"
+  ],
+  "first_difference_vs_run_1": {
+    "mtp-dec11-off3": {
+      "current": [
+        54,
+        1,
+        8267,
+        2,
+        2,
+        1868,
+        12620,
+        0
+      ],
+      "event": 397,
+      "first": [
+        54,
+        1,
+        8267,
+        2,
+        1,
+        1868,
+        11,
+        0
+      ],
+      "prior_group_kept": [
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        2
+      ],
+      "same_group_layout": true
+    },
+    "mtp-dec11-off4": {
+      "current": [
+        73,
+        0,
+        8293,
+        2,
+        1,
+        13281,
+        532,
+        0
+      ],
+      "event": 548,
+      "first": [
+        73,
+        0,
+        8293,
+        2,
+        2,
+        13281,
+        33458,
+        0
+      ],
+      "prior_group_kept": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1
+      ],
+      "same_group_layout": true
+    }
+  },
+  "hip_image_sha256": "203ce4ed69528f2ac1513fc00303d284f279a8665792113193a826a4e108a32a",
+  "plan_sha256": "0ec2548ebeab6580a5be6697cb60a284b0e126a41d754d1ae19a56cd1503b715",
+  "release_sha256": "49b07abbb49bb54057e14f35790d7ba97623cfafa371a861cba3ff82a853cfbb",
+  "review_exit": 1,
+  "runs": {
+    "mtp-dec11-off1": {
+      "accepted": 330,
+      "advances": 694,
+      "batch_rows": 687,
+      "calls": 99,
+      "exact_output_ids": 1024,
+      "full_groups": 77,
+      "gpu_drafts": 4,
+      "host_drafts": 682,
+      "log_sha256": "b05dd920e1ebb5fad0c260b41790ffa422001ea0e4f35f188d963adef86f8c10",
+      "median_ppt_w": 139.729,
+      "median_sclk_mhz": 2899.0,
+      "offered": 686,
+      "per_user": [
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 89
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 33,
+          "calls": 95,
+          "offered": 93
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "rejected": 356,
+      "replayed_corrections": 0,
+      "samples_in_target": 9,
+      "single_calls": 7,
+      "target_positions": 1380,
+      "trace_sha256": "12bc777f70ab90f66c9ad1c539a4c2cebdb410806ae40a93bb42ece66e031ecf",
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "mtp-dec11-off2": {
+      "accepted": 330,
+      "advances": 694,
+      "batch_rows": 687,
+      "calls": 99,
+      "exact_output_ids": 1024,
+      "full_groups": 77,
+      "gpu_drafts": 4,
+      "host_drafts": 682,
+      "log_sha256": "0d9e326833e2e6c23d5bec286b58623b4ce1b6c33b0b87549379cf24d596aa78",
+      "median_ppt_w": 139.563,
+      "median_sclk_mhz": 2898.0,
+      "offered": 686,
+      "per_user": [
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 89
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 33,
+          "calls": 95,
+          "offered": 93
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "rejected": 356,
+      "replayed_corrections": 0,
+      "samples_in_target": 10,
+      "single_calls": 7,
+      "target_positions": 1380,
+      "trace_sha256": "12bc777f70ab90f66c9ad1c539a4c2cebdb410806ae40a93bb42ece66e031ecf",
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "mtp-dec11-off3": {
+      "accepted": 331,
+      "advances": 693,
+      "batch_rows": 686,
+      "calls": 99,
+      "exact_output_ids": 1024,
+      "full_groups": 77,
+      "gpu_drafts": 4,
+      "host_drafts": 681,
+      "log_sha256": "e1396e47c5bdf059fbc8838a193cc25dd860902fee79981778a75e81f0b2b19b",
+      "median_ppt_w": 139.743,
+      "median_sclk_mhz": 2898.0,
+      "offered": 685,
+      "per_user": [
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 89
+        },
+        {
+          "accepted": 42,
+          "calls": 86,
+          "offered": 85
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 33,
+          "calls": 95,
+          "offered": 93
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "rejected": 354,
+      "replayed_corrections": 0,
+      "samples_in_target": 10,
+      "single_calls": 7,
+      "target_positions": 1378,
+      "trace_sha256": "d3b6bb24f9983ff4bc93fd963e306d031e498eff31a85a73ff54b32f262e8caa",
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "mtp-dec11-off4": {
+      "accepted": 330,
+      "advances": 694,
+      "batch_rows": 688,
+      "calls": 98,
+      "exact_output_ids": 1024,
+      "full_groups": 77,
+      "gpu_drafts": 3,
+      "host_drafts": 683,
+      "log_sha256": "1e512c30256a35bdc079ac832b78dcbeabd04fd6724769cccd1b480b78962fef",
+      "median_ppt_w": 121.0215,
+      "median_sclk_mhz": 2854.5,
+      "offered": 686,
+      "per_user": [
+        {
+          "accepted": 36,
+          "calls": 92,
+          "offered": 90
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 34,
+          "calls": 94,
+          "offered": 92
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "rejected": 356,
+      "replayed_corrections": 0,
+      "samples_in_target": 10,
+      "single_calls": 6,
+      "target_positions": 1380,
+      "trace_sha256": "12cf0855031c30031d57d61dc32bc1ec55a6a35f09a138938bf581fb0434f570",
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    }
+  },
+  "scope": "Diagnostic only. Host verification decisions checked against the next reference token. No host prediction ID or throughput inferred.",
+  "strong_sha256": "90fc5b5047d54d85224ce4fc664c8e869931c336625585885a2d7b6048df1bd9",
+  "verified_files": 37
+}

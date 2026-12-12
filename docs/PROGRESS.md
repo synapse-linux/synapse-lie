@@ -1,3 +1,17 @@
+## December 12 — Halo C8 compact MTP predictor repair
+
+The [proposal audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-proposal-stability)
+found a shared buffer for injection input and normalized output in
+the compact predictor. Three trajectories occurred in four Q2 trials
+despite identical emitted IDs. The first reviewer incorrectly required
+GPU picks for host-verified rows. The failure remains recorded. The
+single-object relink of the repair in `cb4ab43c6` reproduces the same
+trajectory four times, including rejected proposals. Each trial verifies
+686 proposals, retains 330 and emits all 1,024 expected IDs. Both
+scopes released. The fixed vector width and host decisions remain cost
+candidates. Full build, Q4, timing and broader qualification are open.
+Replay checks are in `evidence/g01-c8-draft-replay-20261212-r1/`.
+
 ## December 12 — Halo C8 control drift under fixed settings
 
 The [unchanged MTP control](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-run-order)
