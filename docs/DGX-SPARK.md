@@ -955,6 +955,14 @@ exits 125, the independent release passes and the cohort produces no
 completed throughput or parity result. The C4 cell stays open.
 [Stop and release](PROGRESS.md#december-12--retire-original-q4-c4-at-128k-on-the-thermal-guard).
 
+Original Q2 reaches C8 at 131,072 physical tokens per user on the normal
+`ca0b4c1a1` build. The median per-user PP/TG are 1,958.22/7.67 tok/s,
+aggregate decode service is 59.33 tok/s and end-to-end output is 1.85 tok/s.
+All 1,024 IDs match the same-build C1. The platform peaks at 83.9 °C and
+CUDA usage at 78,257 MiB. This qualifies one cold C1/C8 comparison at
+128K. SP18 retains its remaining deep-cohort requirements.
+[Matched original Q2 replay](PROGRESS.md#december-12--qualify-matched-original-spark-q2-c1-and-c8-at-128k).
+
 The SP18 memory screen reuses the loaded-weight and scratch allowances
 from the admitted Q2 deep C4 and Q4 16K C8 plans. It scales only the
 retained arena estimate by session count at each `prompt + 128 + 1`

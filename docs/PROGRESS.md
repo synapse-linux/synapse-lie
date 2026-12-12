@@ -1,3 +1,19 @@
+## December 12 — Qualify matched original Spark Q2 C1 and C8 at 128K
+
+A cold original-Q2 AR C1 and C8 run on `ca0b4c1a1` uses 131,072
+physical tokens per user, native RoPE, chunk2048, TG128 and cache off.
+C1 and C8 median per-user PP/TG are 2,046.46/26.72 and 1,958.22/7.67 tok/s.
+C8 records 133 batches with 1,022 rows and two single calls. All 1,024
+C8 IDs match the same-build C1 and the two earlier references.
+Its aggregate decode-service and full-request rates are 59.33 and
+1.85 tok/s. TTFT is 527.16–536.58 s, peak CUDA 78,257 MiB and
+platform peak 83.9 °C. All 17 sealed hashes, 22 retrieved files and
+two empty retirement scans verify. SP18 remains open.
+Plan `bc573b9ef7141ca5a9a76becd57d5ce8c2dcee7cf7117b6e9e70e0cecddf1942`.
+Registry `44e333809c62720be3c31dc0dc2a54b901c0043c33b1210cc6a93f6e92a54ebb`.
+Run `python3 replay.py` in `evidence/g01-spark-sp18-q2-128k-c1-c8-20261212-r1/`.
+Native exports are under `evidence/g01-spark-q2-128k-native-exports-20261212-r1/`.
+
 ## December 12 — Check Spark reference service readiness
 
 At 03:57 UTC, `.156` responds to SSH as `spark-c460`. Both configured
