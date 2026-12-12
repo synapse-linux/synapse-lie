@@ -384,6 +384,16 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     </tbody>
   </table></div>
   <p><a href="data/g01-spark-q2-128k-c1-c8-2026-12-12.json">Matched measurements and verifier receipts</a>.</p>
+  <h3 id="g01-spark-q2-matched-256k">Original Q2 at 256K, matched C1 and C4</h3>
+  <p>One cold AR run per width on the same development build. Each user has 262,015 physical prompt tokens. C4 reaches all four decode rows and matches the same-build C1 and both retained C1 outputs. End-to-end throughput includes all four cold prompts.</p>
+  <div class="suite-map-table"><table id="g01-spark-q2-matched-256k-table">
+    <thead><tr><th scope="col">Users</th><th scope="col">Input tokens per user</th><th scope="col">PP per user</th><th scope="col">TG per user</th><th scope="col">Decode service</th><th scope="col">End-to-end TG</th><th scope="col">TTFT (s)</th><th scope="col">Peak CUDA (MiB)</th><th scope="col">IDs matching C1</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">C1</th><td data-label="Input tokens per user">262,015</td><td data-label="PP per user">1,876.36</td><td data-label="TG per user">25.88</td><td data-label="Decode service">25.88</td><td data-label="End-to-end TG">0.89</td><td data-label="TTFT (s)">139.65</td><td data-label="Peak CUDA (MiB)">58,616</td><td data-label="IDs matching C1">128/128</td></tr>
+      <tr><th scope="row">C4</th><td data-label="Input tokens per user">262,015</td><td data-label="PP per user">1,633.01</td><td data-label="TG per user">11.32</td><td data-label="Decode service">44.79</td><td data-label="End-to-end TG">0.78</td><td data-label="TTFT (s)">635.46–643.47</td><td data-label="Peak CUDA (MiB)">76,569</td><td data-label="IDs matching C1">512/512</td></tr>
+    </tbody>
+  </table></div>
+  <p><a href="data/g01-spark-q2-256k-c1-c4-2026-12-12.json">Matched measurements and verifier receipts</a>.</p>
   <h3 id="g01-spark-q4-final-cohorts">Original Q4 at 16K C4 and 64K C2</h3>
   <p>Development build <code>c469cfd5f</code>, one cold AR cohort per row, chunk2048 and TG128. Both reach the requested decode width and all 768 output IDs match the respective retained C1 sequences. End-to-end rates include prefill.</p>
   <div class="suite-map-table"><table id="g01-spark-q4-final-cohorts-table">
