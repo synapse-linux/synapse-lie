@@ -52,8 +52,29 @@ static lie_status launch(int gate,int source,lie_cuda_qwen4exp_gate_up_args *g,
 static int correctness_only;
 static unsigned cohort_rows=1u;
 static uint32_t iq2_kind=LIE_EXPERT_PACK_IQ2_PAIR;
-enum route_pattern { ROUTES_LEGACY, ROUTES_CONCENTRATED, ROUTES_DISPERSED };
+enum route_pattern { ROUTES_LEGACY, ROUTES_CONCENTRATED, ROUTES_DISPERSED, ROUTES_CAPTURED };
 static enum route_pattern routes;
+static int32_t captured_picks[8 * 11];
+
+/* Fixture input is an exact row-major array of little-endian int32 IDs. */
+static int load_picks(const char *path, unsigned rows) {
+    FILE *input=fopen(path,"rb");
+    if(!input)return 0;
+    unsigned char bytes[sizeof captured_picks];
+    const size_t size=rows*11u*sizeof(int32_t);
+    int ok=fread(bytes,1,size,input)==size&&fgetc(input)==EOF&&!ferror(input);
+    if(fclose(input)||!ok)return 0;
+    for(unsigned row=0;row<rows;++row)for(unsigned slot=0;slot<11u;++slot) {
+        const unsigned pair=row*11u+slot;
+        const unsigned char *p=bytes+pair*sizeof(int32_t);
+        const unsigned id=(unsigned)p[0]+256u*p[1];
+        if(p[2]||p[3]||(slot==10u?id!=512u:id>=512u))return 0;
+        for(unsigned prev=0;prev<slot;++prev)
+            if(captured_picks[row*11u+prev]==(int32_t)id)return 0;
+        captured_picks[pair]=(int32_t)id;
+    }
+    return 1;
+}
 
 static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
     const int cohort_timing=routes!=ROUTES_LEGACY;
@@ -75,11 +96,20 @@ static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
        (shared&&(!hs[0]||(gate&&!hs[1]))))goto done;
     for(unsigned r=0;r<inputs;++r)for(unsigned i=0;i<stride;++i)
         hx[(size_t)r*stride+i]=oracle_bf16_bits((float)((int)((i*31u+r*19u)%71u)-35)*.03125f);
+    unsigned routed_experts=0;
+    bool seen[512]={0};
     for(unsigned row=0;row<cohort_rows;++row) {
         const unsigned offset=routes==ROUTES_CONCENTRATED?0u:
             routes==ROUTES_DISPERSED?row*(T-1u):row*7u;
-        for(unsigned t=0;t<T;++t)
-            ids[row*T+t]=(int32_t)(t==T-1u?E:(t+offset)%E);
+        for(unsigned t=0;t<T;++t) {
+            const unsigned id=routes==ROUTES_CAPTURED?(unsigned)captured_picks[row*T+t]:
+                t==T-1u?E:(t+offset)%E;
+            ids[row*T+t]=(int32_t)id;
+            if(t<T-1u&&!seen[id]) {
+                seen[id]=true;
+                ++routed_experts;
+            }
+        }
     }
     for(unsigned m=0;m<(gate?2u:1u);++m) {
         for(unsigned r=0;r<E*N;++r)for(unsigned block=0;block<P/256u;++block) {
@@ -210,7 +240,7 @@ static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
             printf("{\"ds4_moe_cohort\":{\"gate_up\":%d,\"rows\":%u,\"routed_experts\":%u,"
                 "\"shared\":%d,\"compared_outputs\":%zu,\"different_outputs\":%u,\"calls\":64,"
                 "\"per_token_ms\":[%.6f,%.6f],\"grouped_ms\":[%.6f,%.6f]}}\n",
-                gate,cohort_rows,(routes==ROUTES_CONCENTRATED?1u:cohort_rows)*(T-1u),
+                gate,cohort_rows,routed_experts,
                 shared,ob/(gate?sizeof(uint16_t):sizeof(float)),differing_outputs,ms[0],ms[3],ms[1],ms[2]);
         else
             printf("{\"ds4_moe_fixed_routes\":{\"gate_up\":%d,\"shared\":%d,\"calls\":64,\"spark_ms\":[%.6f,%.6f],\"ds4_ms\":[%.6f,%.6f]}}\n",
@@ -246,10 +276,14 @@ int main(int argc,char **argv) {
     if(cohort)cohort_rows=8u;
     if(expanded)iq2_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
     correctness_only=expanded||cohort||(argc==2&&strcmp(argv[1],"--correctness-only")==0);
-    if(argc==4&&strcmp(argv[1],"--cohort-timing")==0) {
+    const int capture=argc==4&&strcmp(argv[1],"--cohort-route-file")==0;
+    if(argc==4&&(capture||strcmp(argv[1],"--cohort-timing")==0)) {
         if(strlen(argv[2])!=1||strchr("248",argv[2][0])==NULL)return 2;
         cohort_rows=(unsigned)(argv[2][0]-'0');
-        if(strcmp(argv[3],"concentrated")==0)routes=ROUTES_CONCENTRATED;
+        if(capture) {
+            if(!load_picks(argv[3],cohort_rows))return 2;
+            routes=ROUTES_CAPTURED;
+        } else if(strcmp(argv[3],"concentrated")==0)routes=ROUTES_CONCENTRATED;
         else if(strcmp(argv[3],"dispersed")==0)routes=ROUTES_DISPERSED;
         else return 2;
     } else if(argc!=1&&!correctness_only)return 2;
@@ -260,11 +294,13 @@ int main(int argc,char **argv) {
         for(int gate=0;gate<2&&ok;++gate)for(int shared=0;shared<2&&ok;++shared)
             ok=run(stream,gate,shared,0u);
         if(ok)ok=run(stream,0,0,1u)&&run(stream,1,0,1u);
+    } else if(routes==ROUTES_CAPTURED) {
+        ok=run(stream,0,1,0u);
     } else {
         ok=run(stream,0,1,0u)&&run(stream,1,1,0u);
     }
     const int retired=gpu(cudaStreamDestroy(stream));
     if(ok&&retired)printf("{\"scope\":\"ds4-moe-decode\",\"rows\":%u,\"cases\":%d,\"source_codec_oracle\":true,\"packed_raw_exact\":true,\"planner_fault_suppression\":true,\"signed_invalid_id\":true}\n",
-        cohort_rows,routes==ROUTES_LEGACY?6:2);
+        cohort_rows,routes==ROUTES_LEGACY?6:routes==ROUTES_CAPTURED?1:2);
     return ok&&retired?0:1;
 }
