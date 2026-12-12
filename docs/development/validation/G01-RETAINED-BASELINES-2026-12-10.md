@@ -40,6 +40,32 @@ The published Halo 256K walk and its 2K first row are covered in the
 Paired diagnostic improvements at 8K and the Spark 64K checkpoint use
 separate timer and capacity definitions.
 
+### Unified Halo and Spark host qualification
+
+Local branch `feature/g01-unified-qualification` combines Halo
+`a8bd880fa` and Spark `60c644a12` from development base `cec2086cb`.
+The merge at `c581f456d` preserves all 44 Halo and 232 Spark changed
+engineering source paths from their respective parents. Eighteen of the
+21 overlapping paths already have identical versions, including the
+C17 scheduler, owner and server sources. CMake and the ABI reference
+merge automatically. Both platforms' entries from the progress journal
+are preserved in the only manually resolved conflict.
+
+A portable build with GPU masks executes thirteen focused CTests three
+times with normal flags and three times with AddressSanitizer,
+UndefinedBehaviorSanitizer and LeakSanitizer. All 78 executions pass.
+They cover region lifetime, owner retirement, SSD read fallback, bounded
+admission, mixed arrivals, synthetic HTTP AR/MTP and four Spark host
+contracts for expert dispatch, route planning, state binding and cohort
+submission. The original-weight device evidence in this report retains
+each tested parent build. Device confirmation on the unified branch is
+still pending.
+
+The commands, exits, CTest logs and hash manifest are under
+`worktrees/g01-unified-qualification/evidence/g01-unified-host-20261212-r1/`.
+The host report SHA256 is
+`30e190a3e741a9a3122d3dd5278e5ebe682ccb4b87c5c8d293c06bca989430ca`.
+
 ### Current Halo 2K MTP recovery recheck
 
 The unprofiled repeat uses the same physical PP2048, chunk2048, TG128,
@@ -7760,6 +7786,51 @@ Strong collection `6692ee325e846fd05ea61773152007ccd446ca78dd9f36982ab3fda3e9d22
 Registry `dae48dc48c80219d1c4b0da853768d8240c3ccceecf6912c66727245afa4128b`.
 Run `python3 replay.py | cmp - offline-review.json` in
 `worktrees/g01-spark-serving/evidence/g01-spark-q4-cohort-gate-words-20261212-r3/`.
+
+#### Spark original Q4 C8 with aligned direct gate/up loads
+
+One private relink of the normal `631c8496c` Spark build compares
+aligned direct gate/up with the original same-binary leaf. The original
+bench relink is byte-identical to the retained baseline. The candidate
+object repeats the 400-instruction `sm_121` sequence from the passed
+synthetic screen. The arms use original Q4, fixed physical PP2048,
+chunk2048, C1 or C8 AR, TG32, 4,096 positions and cache off. Two marked
+warm-ups, three ABBA groups and two mixed C8 traces complete. All 3,200
+emitted IDs, finishes and measured-group decode row counts match.
+
+| Workload | Median decode service (tok/s) | Change in opposing pairs | Median PP change | Median end-to-end change |
+| --- | ---: | ---: | ---: | ---: |
+| C8 common prompt | 64.17 → 66.21 | +3.40%, +2.96% | −0.09% | +0.25% |
+| C8 mixed prompts | 59.67 → 60.74 | +1.15%, +2.46% | +0.00% | +0.21% |
+| C1 control | 25.71 → 25.56 | −0.47%, −0.70% | +0.07% | −0.11% |
+
+The middle of the mixed C8 trace reaches 24 full-width rounds per arm.
+Each has 48 gate/up and 96 F16 HC launches. The selected gate/up time
+falls from 44.767 to 42.121 ms per round. Full device span falls from
+125.848 to 123.385 ms. The gate/up saves 2.646 ms and the rest of the
+span adds 0.182 ms. The traces verify that the aligned leaf appears
+only inside two-to-eight-row decode forwards. Separate unprofiled
+samples establish the throughput result. Both C8 medians clear the 0.75%
+gate, both pairs improve and the C1 and prefill controls stay within
+their 2% limits.
+
+All 112 stage hashes, 107 independent text files, four raw traces
+and two empty retirement scans verify. One live inspection times out.
+The second inspection observes the same supervisor and completed phases.
+Plan `4f56a09efadc3d6af905848a2e86d48bf466b8001dfc7f4dc6b4841883aa924b`.
+Strong collection `edb29321a4bf6a8eff6152e8a2793bb3f72ee0f68b64a51f88873b1b2923aaaf`.
+Registry `37c735e028c504df1f4d3ce504f4f16e63c4b1e6e3cc47dd0700291c7565f29d`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-q4-cohort-words-model2k-20261212-r1/`.
+
+`b4dddc394` selects aligned words automatically for direct Q4 decode
+with two through eight rows and both encoded bases aligned to 16 bytes.
+The original byte transport remains the fallback. The focused C17
+fixture covers both width bounds, out-of-range widths, prefill, either
+misaligned base and diagnostic opt-out. It passes three times in normal
+and ASan/UBSan/LeakSanitizer builds. See
+`worktrees/g01-spark-serving/evidence/g01-spark-q4-cohort-words-auto-host-20261212-r1/`.
+The unified branch imports the change at `715e22041`.
 
 #### Spark Q2 grouped decode at fixed routing
 
