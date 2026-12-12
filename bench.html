@@ -250,7 +250,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">Dec 4</th><td data-label="AR TG">87.09</td><td data-label="MTP TG">100.42</td><td data-label="Accepted/drafted">474/544</td><td data-label="MTP calls">81</td><td data-label="Two-ID streams">4</td></tr>
     <tr><th scope="row">Dec 11</th><td data-label="AR TG">89.33</td><td data-label="MTP TG">79.16</td><td data-label="Accepted/drafted">330/686</td><td data-label="MTP calls">99</td><td data-label="Two-ID streams">0</td></tr>
   </tbody></table></div>
-  <p>Counts are per MTP run. Four December 4 output streams use just two distinct token IDs each. Repetition favors prediction. All 6,144 IDs match their own references. Answer quality requires separate tests. <a href="data/g01-halo-c8-inputs-2026-12-12.json">Inputs and phase times</a>.</p>
+  <p>Counts are per MTP run. Four December 4 output streams use just two distinct token IDs each. Those four accept 255 of 256 drafts. On December 11, 694 per-user advances plus 330 accepted drafts account for all 1,024 outputs in 99 scheduler calls. All 6,144 IDs match their own references. Answer quality requires separate tests. <a href="data/g01-halo-c8-inputs-2026-12-12.json">Inputs and phase times</a>.</p>
 </section>
 <section class="manual-section" aria-labelledby="g01-halo-c8-verifier">
   <h2 id="g01-halo-c8-verifier">Halo Q2 C8 verifier diagnostics</h2>
@@ -258,8 +258,9 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <div class="suite-map-table"><table id="g01-halo-c8-verifier-table"><thead><tr><th scope="col">Change</th><th scope="col">AR</th><th scope="col">Off 1</th><th scope="col">On 1</th><th scope="col">On 2</th><th scope="col">Off 2</th></tr></thead><tbody>
     <tr><th scope="row">Recurrent views</th><td data-label="AR">89.71</td><td data-label="Off 1">80.29</td><td data-label="On 1">80.38</td><td data-label="On 2">80.70</td><td data-label="Off 2">78.03</td></tr>
     <tr><th scope="row">HC up</th><td data-label="AR">89.98</td><td data-label="Off 1">80.50</td><td data-label="On 1">81.29</td><td data-label="On 2">80.63</td><td data-label="Off 2">78.31</td></tr>
+    <tr><th scope="row">Q8 output</th><td data-label="AR">89.79</td><td data-label="Off 1">80.47</td><td data-label="On 1">79.06</td><td data-label="On 2">79.32</td><td data-label="Off 2">77.99</td></tr>
   </tbody></table></div>
-  <p>Both switches default to off. The first exchanges recurrent buffers on rejection. The second packs groups of eight in the HC up projection. Separate instrumented runs verify the path. Compare individual prefill and decode times in the <a href="data/g01-halo-c8-views-2026-12-12.json">recurrent results</a> and <a href="data/g01-halo-c8-hc-2026-12-12.json">HC results</a>.</p>
+  <p>All three switches default to off. The first exchanges recurrent buffers on rejection. The second packs groups of eight in the HC up projection. The third combines both Q8 output slices into one tile for 9–16 positions. Separate instrumented runs verify the path. Compare individual prefill and decode times in the <a href="data/g01-halo-c8-views-2026-12-12.json">recurrent results</a>, <a href="data/g01-halo-c8-hc-2026-12-12.json">HC results</a> and <a href="data/g01-halo-c8-q8-2026-12-12.json">Q8 results</a>.</p>
 </section>
 <section class="manual-section" aria-labelledby="g01-current-spark-q4-c8">
   <h2 id="g01-current-spark-q4-c8">Spark Q4 aligned prefill at 8K C8</h2>
