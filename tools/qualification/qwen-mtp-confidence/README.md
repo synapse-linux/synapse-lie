@@ -176,3 +176,37 @@ builds, generated provider tree and sealed local receipts available.
 ```sh
 python3 -B tools/qualification/qwen-mtp-confidence/q4_gate.py --integrated evidence/g01-unified-q4-gate-integ-c8-20261212-r1
 ```
+
+## Whole-cohort phase attribution
+
+The [link recipe](phase/link.py) records the exact diagnostic wrappers
+for the original mixed 8K C8 frontend at provider revision `b766f0962`.
+The C17 entry opens one interval per scheduler call. The typed C++ probe
+wraps the existing ROCm executor symbols at link time. It records the
+caller of each wide Q4_K gate/up dispatch, including predictor calls
+outside proposal rounds. It introduces no device synchronization.
+This probe stays outside the production targets.
+
+To reproduce the diagnostic executable, copy the three files from
+`phase/` to a new empty directory directly under `evidence/` in the
+unified worktree. Write `git rev-parse b766f0962` to `source.sha` there
+and run the copied `link.py` with Python 3.11 or later. This requires
+the retained application and provider builds, generated ROCm headers,
+December 5 cohort frontend and the original release discovery receipts
+named by the recipe. Check the source and build identities and HIP image
+digest before use. A new measurement needs its own coordinated window.
+
+For CPU tests and replay of the released measurements from this worktree,
+run the following commands.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/test_phase_cost.py
+python3 -B tools/qualification/qwen-mtp-confidence/phase_cost.py evidence/g01-unified-c8-phase-split-20261212-r1
+```
+
+Each `G01_PHASE` line follows the positional schema in `phase_cost.FIELDS`.
+Sum catch-up, draft rounds, target, batch completion and the residual
+once per call. Some short cohorts take a single-session path. The
+residual includes that work. Head and rollback times can be nested.
+Intervals include existing host waits and may charge earlier asynchronous
+work to the first consumer. They cannot establish GPU memory bandwidth.
