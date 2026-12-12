@@ -36,6 +36,10 @@ typedef struct {
 /* Pure existing eligibility/launch policy. Invalid/overflow leaves output
  * unchanged; no allocation, quantization, scheduling or GPU synchronization. */
 bool lie_qwen_vector_plan_make(size_t rows,size_t m,size_t k,bool gated,lie_qwen_vector_plan *);
+/* Target-only SSM/attention output projection. Original Q8_0 and Q8_1
+ * layout. The guarded batch caller owns speculation and device admission. */
+bool lie_qwen_vector_target_output_plan_make(const lie_qwen_dense_request *,
+    lie_qwen_vector_plan *);
 /* Gufo a38917ab cache-invariant batch profile. Explicit opt-in caller;
  * the original entry point retains its eligibility and launch geometry. */
 bool lie_qwen_vector_cache_plan_make(size_t rows,size_t m,size_t k,bool gated,lie_qwen_vector_plan *);

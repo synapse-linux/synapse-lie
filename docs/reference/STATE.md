@@ -500,6 +500,15 @@ and defer a sampled correction in their original order. The provider still
 prepares and verifies proposals and owns device execution; this publication
 boundary does not qualify original-model output or retire `Session`.
 
+The gfx1151 original Q2 verifier can opt into a single Q8 output tile with
+`LIE_DIAG_QWEN_BATCH_Q8_OUTPUT=1` (default off). Only target batches with
+9–16 positions and Q8_0 SSM or attention output weights (K6144, M2560)
+qualify. The caller stages the same Q8_1 rows on the same stream and borrows
+the existing scratch for one 16-column WMMA tile. Partial tiles mask the
+tail. The generic dense route remains the control. This selector leaves
+prefill, ordinary AR, cache identity, proposal acceptance and rollback
+unchanged.
+
 The guarded gfx1151 original Q2 batch target has a separate, default-off
 diagnostic `LIE_DIAG_QWEN_BATCH_HC_UP=1`. Only target calls with 9–16
 positions can select the existing packed HC up projection (F16 weights,

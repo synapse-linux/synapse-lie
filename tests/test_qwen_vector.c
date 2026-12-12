@@ -5,6 +5,27 @@
 #include <string.h>
 #define CHECK(x) do{if(!(x)){fprintf(stderr,"Qwen vector failed at %d: %s\n",__LINE__,#x);return 1;}}while(0)
 int main(void) {
+    lie_qwen_dense_request req={LIE_GGUF_Q8_0,6144,2560,0,false,0};
+    lie_qwen_vector_plan plan,unchanged;
+    for(uint32_t n=0;n<=49;n++){
+        req.rows=n;
+        memset(&plan,0xa5,sizeof(plan));unchanged=plan;
+        CHECK(lie_qwen_vector_target_output_plan_make(&req,&plan)==(n>=9&&n<=16));
+        if(n<9||n>16){CHECK(!memcmp(&plan,&unchanged,sizeof(plan)));continue;}
+        CHECK(plan.route==LIE_QWEN_VECTOR_MATRIX&&plan.specialization==1&&
+              plan.threads==256&&plan.grid_x==160&&plan.grid_y==1&&
+              plan.input_stride==192&&plan.ragged==(n<16)&&!plan.gated);
+        CHECK(lie_qwen_vector_plan_make(n,2560,6144,false,&plan)&&plan.route==LIE_QWEN_VECTOR_BATCH);
+        CHECK(lie_qwen_vector_cache_plan_make(n,2560,6144,false,&plan)&&plan.route==LIE_QWEN_VECTOR_BATCH);
+    }
+    req.rows=16;plan=unchanged;
+    CHECK(!lie_qwen_vector_target_output_plan_make(NULL,&plan));
+    CHECK(!lie_qwen_vector_target_output_plan_make(&req,NULL));
+    req.prefill=true;CHECK(!lie_qwen_vector_target_output_plan_make(&req,&plan));
+    req.prefill=false;req.k=640;CHECK(!lie_qwen_vector_target_output_plan_make(&req,&plan));
+    req.k=6144;req.m=2559;CHECK(!lie_qwen_vector_target_output_plan_make(&req,&plan));
+    req.m=2560;req.storage_type=LIE_GGUF_F16;
+    CHECK(!lie_qwen_vector_target_output_plan_make(&req,&plan)&&!memcmp(&plan,&unchanged,sizeof(plan)));
     lie_qwen_q8_1_plan q;
     for(size_t k=32;k<=1056;k+=32){
       CHECK(lie_qwen_q8_1_contiguous(17,k,&q));

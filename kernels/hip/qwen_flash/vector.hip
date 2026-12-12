@@ -505,6 +505,17 @@ extern "C" int lie_hip_qwen_q8_vector(const void* weights,const void* gate,
   if(!weights||!input||!output||!lie_qwen_vector_plan_make(rows,m,k,gate!=nullptr,&p))return -1;
   return q8_vector_enqueue<false>(weights,gate,input,output,m,rows,k,queue,p);
 }
+extern "C" int lie_hip_qwen_q8_target_output(const void* weights,
+    const void* input,float* output,const lie_qwen_dense_request* request,void* queue) {
+  lie_qwen_vector_plan p{};
+  if(!weights||!input||!output||
+     reinterpret_cast<uintptr_t>(weights)%alignof(block_q8_0)||
+     reinterpret_cast<uintptr_t>(input)%alignof(block_q8_1)||
+     reinterpret_cast<uintptr_t>(output)%alignof(float)||
+     !lie_qwen_vector_target_output_plan_make(request,&p))return -1;
+  return q8_vector_enqueue<false>(weights,nullptr,input,output,request->m,
+                                   request->rows,request->k,queue,p);
+}
 extern "C" int lie_hip_qwen_shared_gate_pack(const void* up, const void* gate,
     const void* input, void* packed, void* queue) {
   if (!up || !gate || !input || !packed || input == packed ||

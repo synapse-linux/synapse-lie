@@ -46,6 +46,17 @@ foreach(fragment IN ITEMS "wide_q2 = target_forward && route == MtpBatchTarget::
     message(FATAL_ERROR "Packed HC up lost its guarded target or fallback: ${fragment}")
   endif()
 endforeach()
+# The wide Q8 switch is scoped to the target output at the layer boundary.
+foreach(fragment IN ITEMS "const char* target_q8 = rows > kDecodeRows && rows <= 16 &&"
+    "LIE_DIAG_QWEN_BATCH_Q8_OUTPUT" "projection = l.linear ? l.ssm_out : l.attn_out"
+    "grouped_output && lie_qwen_vector_target_output_plan_make("
+    "lie_hip_qwen_q8_target_output(projection.data, base.x_q8t"
+    "else if (!DenseBatch(projection, values, base.block_out, rows, error))")
+  string(FIND "${guarded_batch_tail}" "${fragment}" present)
+  if(present LESS 0 OR earlier_batch MATCHES "LIE_DIAG_QWEN_BATCH_Q8_OUTPUT")
+    message(FATAL_ERROR "Grouped Q8 target output lost its guard or fallback: ${fragment}")
+  endif()
+endforeach()
 # Paired rejection can borrow row zero only inside a grouped Q2 target.
 # Both graph capture/replay and slot retirement require canonical addresses.
 string(JSON earlier_executor GET "${before_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)

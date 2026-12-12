@@ -57,6 +57,23 @@ static bool vector_plan(size_t n,size_t m,size_t k,bool gated,bool cache,lie_qwe
 bool lie_qwen_vector_plan_make(size_t n,size_t m,size_t k,bool gated,lie_qwen_vector_plan *out) {
     return vector_plan(n,m,k,gated,false,out);
 }
+bool lie_qwen_vector_target_output_plan_make(const lie_qwen_dense_request *r,
+    lie_qwen_vector_plan *out) {
+    if(!r||!out||r->prefill||r->storage_type!=LIE_GGUF_Q8_0||
+       r->k!=6144||r->m!=2560||r->rows<=LIE_QWEN_VEC_BATCH||r->rows>16)
+        return false;
+    lie_qwen_vector_plan p;
+    if(!lie_qwen_vector_plan_make(r->rows,r->m,r->k,false,&p))return false;
+    /* One 16-column tile. The matrix leaf preserves the vector K8 partial
+     * sums and reduction order, suppressing stores beyond the final row. */
+    p.route=LIE_QWEN_VECTOR_MATRIX;
+    p.specialization=1;
+    p.grid_x=r->m/16;
+    p.threads=256;
+    p.ragged=r->rows<16;
+    *out=p;
+    return true;
+}
 bool lie_qwen_vector_cache_plan_make(size_t n,size_t m,size_t k,bool gated,lie_qwen_vector_plan *out) {
     return vector_plan(n,m,k,gated,true,out);
 }
