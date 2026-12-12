@@ -4,12 +4,13 @@
 import argparse
 from collections import Counter, defaultdict
 import csv
+from fractions import Fraction
 from hashlib import sha256
 import json
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
-from intervals import PLAN as INTERVALS, case, oracle, TRANSFER
+from intervals import PLAN as INTERVALS, case, oracle, timeline, TRANSFER
 from q4_gate import sealed
 from reads import FIX
 from report import check, read, sha
@@ -20,6 +21,27 @@ PREVIOUS = dict(release_sha256="8c3a988365431ccf47fe0b0e50eabb022d127f9e68cd5ae8
 IO_PLAN = "4add2d49eb2c307275647a7a252a437dc01219887e7970e095ea8e4e439371ae"
 IO_PREVIOUS = dict(release_sha256="8311ee55f9be1aefe1e01f5b8e57a3cd2032c1631c6472a2284f1456b9dabbf0",
                    strong_sha256="93cbb95dae66cdf2dd5da7735ee738d8b1cb736c2877a4516bb8fea010e0f566")
+F32_PLAN = "b927c3fb37f90e76c7acbe3e961441bd600021573fe68eef5a8fdea0aee3450f"
+F32_PREVIOUS = dict(release_sha256="3cf1a276efb96c67918997396c3fac21d81038128de25ea74bcf8d00c36617a8",
+                    strong_sha256="d5da326ba84923a64bd822472f3b8fc3a2c932b9061ae5d52dd7d8ec57e01e73")
+TIMING_PLAN = "459d1206ab4cef85dda1d566732810565972a499708cd4e1263bccf467c4511a"
+TIMING_PREVIOUS = dict(release_sha256="cb7ded53819e0a55a19fc7e6b4eacb44b6f34310ff0703150f37a5cad41027eb",
+                       strong_sha256="6f079097bb24569bc10df9dcea8554ce64f67591b07ab5bfae9e1f5e2060c883")
+
+
+def attention_signature(signature, enabled):
+    """Verify all 12 layers of a single prompt, preserving the other dispatches."""
+    counts = Counter()
+    rest = []
+    for row in signature:
+        short = row[0].split("(")[0].split("::")[-1]
+        if short in ("AttentionScalarHeadTriple", "AttentionKernel"):
+            counts[short] += 1
+        else:
+            rest.append(row)
+    expected = "AttentionScalarHeadTriple" if enabled else "AttentionKernel"
+    check(counts == {expected: 12}, "wrong attention dispatch")
+    return sha256(json.dumps(rest, separators=(",", ":")).encode()).hexdigest()
 
 
 def io_deltas(records):
@@ -103,7 +125,7 @@ def stages(calls):
             for name, seq in groups.items()}
 
 
-def profile(root, name, chunks, *, full=False):
+def profile(root, name, chunks, *, full=False, attention=None):
     def events(kind):
         with (root/(name+"_"+kind+"_trace.csv")).open(newline="") as src:
             for row in csv.DictReader(src):
@@ -122,6 +144,8 @@ def profile(root, name, chunks, *, full=False):
                                       for axis in "XYZ"]
             signature = [[r[k] for k in keys] for _, _, r in sorted(group, key=lambda x: int(x[2]["Dispatch_Id"]))]
             stats["dispatch_sha256"] = sha256(json.dumps(signature, separators=(",", ":")).encode()).hexdigest()
+            if attention is not None:
+                stats["other_dispatch_sha256"] = attention_signature(signature, attention)
             stats["wait_outside_min_ns"] = chunk["wait_ns"]-stats["wait_kernel_max_ns"]
             stats["wait_outside_max_ns"] = chunk["wait_ns"]-stats["wait_kernel_min_ns"]
         seen += len(group)
@@ -130,16 +154,72 @@ def profile(root, name, chunks, *, full=False):
         return stages(calls)
 
 
-def report(scope, *, full=False):
-    prior = IO_PREVIOUS if full else PREVIOUS
-    plan, receipt, checked = sealed(scope, IO_PLAN if full else PLAN, prior)
+def decode_partition(lines, trial):
+    """Partition an already verified timeline at the last prefill boundary."""
+    chunks, batches, _ = timeline(lines, 2048, False)
+    cut = chunks[-1]["decodes_before"]
+    before = sum(duration for _, duration in batches[:cut])
+    after = sum(duration for _, duration in batches[cut:])
+    check(0 < cut < len(batches) and before+after == trial["decode_ns"], "decode accounting")
+    return dict(widths=[width for width, _ in batches], calls_before=cut,
+                before_ns=before, after_ns=after)
+
+
+def rates(trials, labels, clock, work):
+    times = [trials[key][clock] for key in labels]
+    check(all(x > 0 for x in times), "missing timing")
+    return dict(pooled=work*1e9/mean(times), median=median(work*1e9/t for t in times),
+                spread=max(times)/min(times)-1)
+
+
+def comparison(trials):
+    """Frozen screening rule. Compare equal work over summed durations in each order."""
+    check(list(trials) == list("abcdefgh"), "missing order")
+    for label, trial in trials.items():
+        check(trial["automatic_f32"] == (label in "bceh") and not trial["splits"]
+              and "stages" not in trial, "wrong timing arm")
+        check(trial["per_user"] == trials["a"]["per_user"], "changed proposal ledger")
+        for field in ("widths", "calls_before"):
+            check(trial["decode_partition"][field] == trials["a"]["decode_partition"][field],
+                  "changed dispatch order")
+    results = {}
+    for order, controls, candidates in (("ABBA", "ad", "bc"), ("BAAB", "fg", "eh")):
+        group = {}
+        for field, clock, work in (("pp", "prefill_ns", 8*2048), ("tg", "decode_ns", 8*128)):
+            a = rates(trials, controls, clock, work)
+            b = rates(trials, candidates, clock, work)
+            # Compare exact integer clock ratios. A gain equal to spread
+            # cannot clear the strict PP gate by a floating-point rounding.
+            times = [trials[key][clock] for key in controls]
+            gain = Fraction(sum(times), sum(trials[key][clock] for key in candidates))-1
+            spread = Fraction(max(times), min(times))-1
+            passed = gain > spread if field == "pp" else gain >= -spread
+            group[field] = dict(control=a, candidate=b, gain=float(gain), passed=passed)
+        results[order] = group
+    return dict(orders=results, follow_up=all(m["passed"] for g in results.values() for m in g.values()))
+
+
+def report(scope, *, full=False, f32=False, unprofiled=False):
+    f32 = f32 or unprofiled
+    full = full or f32
+    if unprofiled:
+        digest, prior = TIMING_PLAN, TIMING_PREVIOUS
+        predecessor, source = "c8-f32", "c8-f32-build-20261212-r2"
+    elif f32:
+        digest, prior = F32_PLAN, F32_PREVIOUS
+        predecessor, source = "ple-io", "c8-f32-build-20261212-r2"
+    elif full:
+        digest, prior = IO_PLAN, IO_PREVIOUS
+        predecessor, source = "ple-intervals", "ple-io-build-20261212-r1"
+    else:
+        digest, prior = PLAN, PREVIOUS
+        predecessor, source = "serving", "ple-intervals-build-20261212-r2"
+    plan, receipt, checked = sealed(scope, digest, prior)
     root = scope/"remote"
     base = scope.with_name("g01-unified-q4-seed-transfer-c8-20261212-r1")
     reference = scope.with_name("g01-unified-q4-prefill-policy-20261212-r1")/"plan.json"
-    previous = scope.with_name("g01-unified-q4-ple-intervals-20261212-r1" if full else
-                               "g01-unified-q4-serving-20261212-r1")/"remote"
-    build = scope.with_name("g01-unified-q4-ple-io-build-20261212-r1" if full else
-                            "g01-unified-q4-ple-intervals-build-20261212-r2")
+    previous = scope.with_name(f"g01-unified-q4-{predecessor}-20261212-r1")/"remote"
+    build = scope.with_name("g01-unified-q4-"+source)
     check(sha(base/"plan.json") == TRANSFER and sha(reference) == INTERVALS
           and sha(previous/"release.json") == prior["release_sha256"]
           and sha(previous/"strong-closure.json") == prior["strong_sha256"]
@@ -158,6 +238,8 @@ def report(scope, *, full=False):
           "build drift")
     ref = oracle(base/"remote/q4-short-ar.jsonl")
     order = "abcd" if full else "abcdpq"
+    if unprofiled:
+        order = "abcdefgh"
     check([w["name"] for w in plan["work"]] ==
           ["preflight-candidate"]+["q4-short-"+k for k in order], "order")
     trials = {}
@@ -165,18 +247,34 @@ def report(scope, *, full=False):
         name = w["name"]
         label = name[-1]
         review = checked["results"][name]
-        traced = full or label in "pq"
+        traced = (full and not unprofiled) or label in "pq"
         check(review["profiled"] == traced == ("--kernel-trace" in w["argv"]), "profile mix")
-        baseline = old["work"][1+"abcd".index({"p": "a", "q": "b"}.get(label, label))]
+        control = "a" if f32 else {"p": "a", "q": "b"}.get(label, label)
+        baseline = old["work"][1+"abcd".index(control)]
         args, env = w["argv"], dict(w["env"])
+        attention = None
+        if f32:
+            attention = label in "bceh"
+            check(env.pop("LIE_DIAG_C8_Q4_F32") == str(int(attention)), "attention arm")
+            if unprofiled:
+                check(review["automatic_f32"] == attention, "timed selector")
+            else:
+                check(review["f32_triples"] == 96*int(attention), "profiled selector")
         if traced:
             args = args[args.index("--")+1:]
             check(env.pop("LIE_DIAG_C8_ROCTX").endswith("librocprofiler-sdk-roctx.so"), "ROCtx")
         check(env == baseline["env"] and
               [arg.replace(plan["label"], old["label"]).replace(name+".jsonl", baseline["name"]+".jsonl")
                for arg in args] == baseline["argv"], "frontend drift")
-        data = case(root, plan, w, ref, review, mtp_build=FIX)
+        data = case(root, plan, w, ref, review, mtp_build=FIX,
+                    split_roles=() if f32 else ("b", "c", "q"))
         lines = (root/(name+".stderr")).read_text().splitlines()
+        if f32:
+            check([s for s in lines if s.startswith("G01_C8_F32")] ==
+                  [f"G01_C8_F32 enabled={int(attention)}"], "selector witness")
+            data["automatic_f32"] = attention
+            if unprofiled:
+                data["decode_partition"] = decode_partition(lines, data)
         rows = [json.loads(s[8:]) for s in lines if s.startswith("G01_PLE ")]
         origin = read(root/(name+"-exit.json"))["started_monotonic_ns"]
         chunks = data["chunks"]
@@ -187,9 +285,10 @@ def report(scope, *, full=False):
         check(sum(c["reader_ns"] for c in chunks) == data["preparation"]["reader_active_ns"],
               "reader clock mismatch")
         if traced:
-            timing = profile(root, name, chunks, full=full)
+            timing = profile(root, name, chunks, full=full, attention=attention)
+            if full:
+                data["stages"] = timing
         if full:
-            data["stages"] = timing
             check(review["io_intervals"] == 8, "I/O scope")
             counters = io_deltas([json.loads(s[7:]) for s in lines if s.startswith("G01_IO ")])
             for chunk, delta in zip(chunks, counters, strict=True):
@@ -204,12 +303,58 @@ def report(scope, *, full=False):
         data["first_three_ms"] = {key: mean(x[key] for x in chunks[:3])/1e6 for key in
                                   ("ns", "reader_ns", "wait_ns", "pending_ns", "stage_other_ns", "nonwait_ns")}
         trials[label] = data
-    return dict(**receipt, source=FIX, diagnostic=True, promoted=False, trials=trials)
+    if f32 and not unprofiled:
+        for position in zip(*(trial["chunks"] for trial in trials.values()), strict=True):
+            check(len({c["profile"]["other_dispatch_sha256"] for c in position}) == 1,
+                  "other dispatches changed")
+    result = dict(**receipt, source=FIX, diagnostic=True, promoted=False, trials=trials)
+    if unprofiled:
+        result.update(comparison(trials))
+    return result
+
+
+def table(result):
+    """Rebuild the diagnostic and timing tables with distinct denominators."""
+    plan = result["plan_sha256"]
+    if plan == TIMING_PLAN:
+        lines = ["| Order | Metric | Generic pooled | F32 pooled | Change | Control spread | Pass |",
+                 "|---|---|---:|---:|---:|---:|---|"]
+        for order, summary in result["orders"].items():
+            for metric, item in summary.items():
+                a, b = item["control"], item["candidate"]
+                precision = 2 if metric == "pp" else 3
+                passed = "yes" if item["passed"] else "no"
+                lines.append(f'| {order} | {metric.upper()} | {a["pooled"]:.{precision}f} | '
+                             f'{b["pooled"]:.{precision}f} | {item["gain"]:+.2%} | {a["spread"]:.2%} | {passed} |')
+        return "\n".join(lines)
+    check(plan in (F32_PLAN, IO_PLAN), "unsupported table")
+    f32 = plan == F32_PLAN
+    mode, stage = ("F32 triple", "Selected attention") if f32 else ("Split", "Generic attention")
+    lines = [f"| Arm | {mode} | Prefill | Wait | Wait outside kernels ≥ | Kernel union | {stage} | Read MB |",
+             "|---|---|---:|---:|---:|---:|---:|---:|"]
+    for label, trial in result["trials"].items():
+        triple = trial.get("automatic_f32", False)
+        enabled = triple if f32 else bool(trial["splits"])
+        kernel = "AttentionScalarHeadTriple" if triple else "AttentionKernel"
+        spans = [c["profile"] for c in trial["chunks"]]
+        fields = [trial["prefill_ns"], sum(c["wait_ns"] for c in trial["chunks"]),
+                  sum(p["wait_outside_min_ns"] for p in spans), sum(p["kernel_union_ns"] for p in spans),
+                  trial["stages"][kernel]["total_ns"], trial["process_io_sum"]["read_bytes"]]
+        values = " | ".join(f"{n/1e6:.3f}" for n in fields)
+        lines.append(f'| {label} | {"on" if enabled else "off"} | {values} |')
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
-    parser.add_argument("--io", action="store_true", help="Replay the eight-range process I/O window")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--io", action="store_true", help="Replay the eight-range process I/O window")
+    mode.add_argument("--c8-f32", action="store_true", help="Replay the C8 F32 attention diagnostic")
+    mode.add_argument("--c8-timing", action="store_true", help="Replay the unprofiled C8 orders")
+    parser.add_argument("--check-table", type=Path)
     args = parser.parse_args()
-    print(json.dumps(report(args.scope.resolve(), full=args.io), sort_keys=True, indent=2))
+    result = report(args.scope.resolve(), full=args.io, f32=args.c8_f32, unprofiled=args.c8_timing)
+    if args.check_table:
+        check(args.check_table.read_text().count(table(result)) == 1, "Q4 prefill table drift")
+    print(json.dumps(result, sort_keys=True, indent=2))

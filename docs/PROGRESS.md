@@ -1,3 +1,15 @@
+## December 12 — Q4 C8 attention screen
+
+A [private host selector](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-dense-attention)
+reused the existing automatic F32 plan on the first dense Q4 prompt
+of each of eight MTP users. Under profiling the selected attention time
+fell from 329.17 to 214.85 ms per prompt, with matching launch names
+and geometry for the other 1,384 dispatches per prompt. Unprofiled PP
+rose 8.88% in ABBA and 8.01% in BAAB. Aggregate TG fell 0.26% and
+0.59%, respectively. Both losses exceeded the predeclared allowance.
+All 12,288 generated IDs across the trace and timing windows matched
+the AR control. The change remains confined to the qualification tools.
+
 ## December 12 — Q4 late prefill waits
 
 The [eight-prompt diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#all-eight-q4-prefills)

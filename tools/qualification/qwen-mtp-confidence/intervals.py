@@ -99,12 +99,12 @@ def samples(chunks, status):
     return verification["cpu_peak"](status)
 
 
-def case(root, plan, w, reference, reviewed, *, ar_build=None, mtp_build=None):
+def case(root, plan, w, reference, reviewed, *, ar_build=None, mtp_build=None, split_roles=("b", "c", "q")):
     name = w["name"]
     _, group, role = name.split("-")
     cold = group == "cold"
     mode = "ar" if role == "ar" or ar_build else "mtp"
-    enabled = mode == "mtp" and role in ("b", "c", "q")
+    enabled = mode == "mtp" and role in split_roles
     short = group == "short"
     depth = 2048 if short else 8192
     source = plan["references"]["short" if short else "repeat"]

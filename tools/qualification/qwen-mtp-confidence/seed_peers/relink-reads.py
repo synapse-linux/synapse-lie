@@ -19,10 +19,11 @@ OLD = TREE/"evidence/g01-unified-q4-prefill-forensics-20261212-r1"
 FRONT = TREE.parent/"q4-deepseek41-integration/evidence/qwen-cohort-depth256k-20261205-r1/core-bench.c"
 OUT = Path(sys.argv[1]).resolve()
 TIMING = sys.argv[2:] == ["--timing"]
-IO = sys.argv[2:] == ["--ple-io"]
+C8_F32 = sys.argv[2:] == ["--c8-f32"]
+IO = C8_F32 or sys.argv[2:] == ["--ple-io"]
 PLE = IO or sys.argv[2:] == ["--ple"]
 if sys.argv[2:] and not (TIMING or PLE):
-    raise SystemExit("Expected evidence directory and optional --timing, --ple or --ple-io")
+    raise SystemExit("Expected evidence directory and optional --timing, --ple, --ple-io or --c8-f32")
 PROGRAM = "synapse-lie-bench"
 ENV = dict(os.environ, HIP_VISIBLE_DEVICES="-1", ROCR_VISIBLE_DEVICES="-1", CUDA_VISIBLE_DEVICES="-1",
            LD_LIBRARY_PATH=os.pathsep.join(map(str, (
@@ -107,10 +108,17 @@ for arm, rev in (("control", CONTROL), ("candidate", FIX)):
     else:
         wrappers = ["main", "lie_qwen_preparation_submit", "lie_qwen_preparation_lookahead"]
     args[1:1] = [str(observer), *["-Wl,--wrap="+k for k in wrappers]]
-    run(arm+"-link", *args)
+    if C8_F32:
+        import c8_attention
+        shutil.copyfile(c8_attention.__file__, OUT/"c8_attention.py")
+        proof["attention_probe"] = c8_attention.relink(TREE, OUT, args, run, sha)
+    else:
+        run(arm+"-link", *args)
     symbols = run(arm+"-symbols", "nm", exe).read_text()
     assert all(" T __wrap_"+k+"\n" in symbols for k in wrappers)
     if PLE:
+        if C8_F32:
+            assert b"G01_C8_F32 enabled=" in exe.read_bytes()
         # A wrapper definition alone does not establish a call site.
         with subprocess.Popen(["objdump", "-d", exe], stdout=subprocess.PIPE) as disasm:
             calls = {line.split(b"<")[-1].strip() for line in disasm.stdout if b"call" in line and b"<__wrap_" in line}

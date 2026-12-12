@@ -452,3 +452,36 @@ to a particular storage device. Process I/O samples include unrelated
 reads and omit work between brackets. Keep the lifetime row-reader
 traffic separate, including decode, and check its own bytes per call.
 All four cohorts use tracing and are excluded from throughput gates.
+
+### Q4 C8 dense attention
+
+The private masked link uses `seed_peers/relink-reads.py <empty-evidence-dir> --c8-f32`.
+It pins the composed Gufo engine, executor and provider library,
+replaces one host member in a temporary archive, then checks the linked
+HIP image. The original source, archive and application remain intact.
+This binary requires `LIE_DIAG_C8_Q4_F32=0` or `1` for model execution.
+Both arms require C8 text MTP, 48 original Q4_K / MXFP4 routed layers,
+capacity 16,384 and prefill capacity 2,048. The observer limits the
+input to one first chunk per user. Only arm 1 opts into the ordinary
+C1 automatic selector. The C plan still validates the request. This
+diagnostic does not enable the path in the shipping provider.
+
+Replay the profiled four-arm comparison and the unprofiled two orders
+separately. Both use the same private binary and AR oracle with no
+experimental peer split. The unprofiled run retains the host clocks,
+event ledger and process reads. All values use physical prompt IDs.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence/ple_intervals.py
+python3 -B "$tool" --c8-f32 evidence/g01-unified-q4-c8-f32-20261212-r1
+python3 -B "$tool" --c8-timing evidence/g01-unified-q4-c8-f32-timing-20261212-r1
+```
+
+In the first replay require the selected kernel on every one of the
+twelve layers in each prompt, and compare the other dispatches in
+order. In the second, check that each order independently beats the
+control spread for pooled PP while any TG loss stays inside its own
+control spread. A tie fails the strict PP test. These are screening
+criteria. Keep quality, continuation state and server tests separate.
+Use `--check-table <validation-report>` on either replay or `--io` to
+verify the corresponding table against the raw data.

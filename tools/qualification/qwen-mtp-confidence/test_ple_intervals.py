@@ -5,7 +5,63 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from ple_intervals import io_deltas, kernel_stats, measure, profile, union_ns
+from ple_intervals import attention_signature, comparison, io_deltas, kernel_stats, measure, profile, union_ns
+from seed_peers.c8_attention import ANCHOR, insert_probe
+
+
+class C8Attention(unittest.TestCase):
+    @staticmethod
+    def series():
+        return {key: dict(automatic_f32=key in "bceh", splits=[], per_user=[dict(calls=83)],
+                          decode_partition=dict(widths=[1, 2, 8], calls_before=2),
+                          prefill_ns=90 if key in "bceh" else 100, decode_ns=50)
+                for key in "abcdefgh"}
+
+    def test_orders_require_faster_prefill_and_protected_decode(self):
+        data = self.series()
+        data["b"]["prefill_ns"] = 70
+        result = comparison(data)
+        self.assertTrue(result["follow_up"])
+        self.assertAlmostEqual(result["orders"]["ABBA"]["pp"]["gain"], 0.25)
+        data["h"]["decode_ns"] = 51
+        self.assertFalse(comparison(data)["follow_up"])
+        data["g"]["decode_ns"] = 51
+        self.assertTrue(comparison(data)["follow_up"])
+        data["f"]["prefill_ns"] = 125
+        # 225 / 180 - 1 equals the 125 / 100 - 1 spread exactly.
+        self.assertFalse(comparison(data)["orders"]["BAAB"]["pp"]["passed"])
+
+    def test_cannot_mix_timing_and_profiling_or_change_generation(self):
+        data = self.series()
+        with self.assertRaisesRegex(ValueError, "missing order"):
+            comparison({k: data[k] for k in "abcd"})
+        for field, value in (("stages", {}), ("automatic_f32", False), ("splits", [1]),
+                             ("decode_partition", dict(widths=[1, 3, 8], calls_before=2)),
+                             ("per_user", []), ("decode_ns", 0)):
+            data = self.series()
+            data["h"][field] = value
+            with self.assertRaises(ValueError):
+                comparison(data)
+
+    def test_requires_exactly_one_insertion(self):
+        edited = insert_probe(ANCHOR)
+        self.assertIn("MtpF32Prefill::kAutomatic", edited)
+        self.assertNotIn("kDiagnostic", edited)
+        self.assertTrue(edited.endswith(ANCHOR))
+        for invalid in ("", ANCHOR * 2, edited):
+            with self.assertRaises(ValueError):
+                insert_probe(invalid)
+
+    def test_per_prompt_dispatch_evidence(self):
+        original = [["lie::AttentionKernel(float*)"]] * 12
+        candidate = [["lie::AttentionScalarHeadTriple(float*)"]] * 12
+        body = [["lie::Other()", "128"]]
+        result = attention_signature(original + body, False)
+        self.assertEqual(result, attention_signature(candidate + body, True))
+        self.assertNotEqual(result, attention_signature(candidate + [["lie::Other()", "64"]], True))
+        for bad in (original, candidate[:-1], candidate + original, candidate + candidate):
+            with self.assertRaisesRegex(ValueError, "wrong attention"):
+                attention_signature(bad, True)
 
 
 class ReadIntervals(unittest.TestCase):
