@@ -1259,6 +1259,45 @@ arms, which are exactly the release file's prefix. Its masked CLI test
 reproduces exit 2 with the long file and reaches the deliberate missing
 model error with the corrected input.
 
+#### Same-binary Halo Q4 automatic selection at native capacity
+
+R2 compares explicit and automatic profiles of `912c8b9ec` at 4,096
+positions, native RoPE, physical PP2048, chunk2048 and TG128. All
+eight timing processes complete and reproduce all 1,024 archived
+output IDs and per-mode draft, acceptance and decode-call counters.
+
+| Mode | Explicit PP / TG, tok/s | Automatic PP / TG, tok/s | Paired PP deltas |
+| --- | ---: | ---: | --- |
+| AR | 1,700.53 / 28.793 | 1,698.42 / 28.914 | −0.105%, −0.143% |
+| MTP | 1,698.94 / 36.612 | 1,701.76 / 36.977 | +0.043%, +0.289% |
+
+Both automatic TG1 traces match the historical explicit trace in
+every ordered prefill launch signature, 1,395 AR and 1,396 MTP.
+The native route uses 48 `RoutedPairDsHalfWaveKernel`, 96
+`RoutedDownPadAliasKernel` and 36 `GdnPrefillFull2048Panel16Kernel`
+launches in each mode. Native and release allocation reach different
+route kernels. The native timings do not resolve the release deficit.
+
+The frozen reviewer exits 1 because both profiler directories pointed
+to the previous owned stage. The four misplaced CSVs were collected
+separately. The two changed CSVs in the release-allocation stage were
+restored from exact local bytes under its coordination lock and all 93
+prior hashes verify again. The native frozen replay then identifies an
+incorrect expectation of release-allocation kernel names. The local
+native replay corrects those two assertions, compares the full launch
+signatures with the archived native profiles and verifies all 73 sealed
+native artifacts, the four recovered traces and independent release.
+The original failures remain visible. Use
+`python3 tools/qualification/check-bench-plan-outputs.py PLAN.json`
+from the Halo worktree to check the output paths before submitting the
+next plan. The check rejects the frozen R2 plan and accepts the intended
+native and resident paths.
+
+Plan `0d404d4bf8909686aab9a5879c4fab07ea6df04628c0a3bbccda46307f0b9aab`.
+Release `614bda0a812b78946cedf3e51162c1783cb98c6b940a15d49a85c8bbf914f372`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-profile-automatic-native-20261212-r2/`.
+Run `python3 replay-native-corrected.py` in that scope.
+
 #### Four-head dense F32 attention at fixed 2K
 
 The paired workgroup change shares half K/V loads across four query heads
