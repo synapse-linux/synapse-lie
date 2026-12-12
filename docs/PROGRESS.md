@@ -1,3 +1,30 @@
+## December 12 — Qualify matched original Spark Q2 C1 and C4 at 256K
+
+On `ca0b4c1a1`, each user has 262,015 physical tokens in a cold AR
+request with native RoPE, chunk2048, TG128 and cache off. C1 and C4
+per-user PP/TG are 1,876.36/25.88 and 1,633.01/11.32 tok/s. All 512
+C4 output IDs match the same-build C1 and both retained controls.
+C4 reaches four decode rows, 44.79 tok/s aggregate service and 0.78
+end-to-end. TTFT is 635.46–643.47 s. Platform and GPU peaks are 82.0 °C
+and 74.0 °C under the frozen legacy guard. Seventeen sealed hashes and
+22 retrieved files verify with independent retirement. SP18 stays open.
+Run `python3 replay.py | cmp - offline-review.json` in
+`evidence/g01-spark-sp18-q2-256k-c1-c4-20261212-r1/`. Native exports are
+under `evidence/g01-spark-q2-256k-native-exports-20261212-r1/`.
+
+## December 12 — Reuse firmware-aware ACPI telemetry for Spark benchmarks
+
+On the .158 host, the seven ACPI zones expose 104.8 °C critical trips.
+The automatic fan controller is active and reports 12/12 at a sampled
+79.6 °C. NVIDIA's GPU tool simultaneously reports 70 °C and 19 °C of
+firmware headroom. The legacy 85 °C value in earlier benchmark plans is
+a software cutoff. The owner's corrected ACPI benchmark limit is 100 °C.
+The benchmark keeper now accepts the same existing service thermal
+policy explicitly. It verifies the real ACPI critical trips, retains
+5 °C GPU firmware headroom and keeps sensor-specific NVMe bounds.
+Frozen prior runs retain their own recorded conditions. The 35 Spark
+CPU fixtures pass, including the ACPI policy selection and guard checks.
+
 ## December 12 — Qualify matched original Spark Q2 C1 and C8 at 128K
 
 A cold original-Q2 AR C1 and C8 run on `ca0b4c1a1` uses 131,072
