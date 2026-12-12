@@ -1,3 +1,32 @@
+## December 12 — Qualify exact Spark F16 cohort decode on the fixed prompt
+
+Source `c690671ba` adds an opt-in one-warp projection for each input
+row and output column at K10240/N4, original F16 and FP32 output.
+The seven two-to-eight row synthetic CUDA cases match the scalar
+output bits, including odd strides. The two event pairs save
+75.37% and 75.48% kernel time at width eight.
+
+Original Q2/Q4 use the same binary per comparison, the same fixed
+2,048 physical IDs, chunk2048, TG32, AR, and cache off. C8 ABBA
+raises median aggregate decode service from 68.50 to 72.65 tok/s
+for Q2 (+6.05%) and 61.30 to 64.92 for Q4 (+5.91%). The single
+C4 pairs rise from 51.59 to 55.94 and 46.77 to 50.00 respectively.
+The largest observed prefill change across the four paired cells
+is 0.59% in absolute value. All 2,560 unprofiled output IDs match the
+retained witnesses. The two separate Nsight profiles verify 24 full
+width-eight forwards and 96 selected launches per forward in each
+model. The F16 launches take 2.568 ms per Q2 forward and 2.649 ms
+per Q4 forward, compared with 8.610/8.653 ms in the archived control
+profiles. Keep the candidate opt-in until mixed-prompt qualification.
+
+R1 exits at masked CMake configuration before any GPU command.
+R2 builds the normal bench and core-only fixture separately. All 76
+sealed stage hashes, four local trace hashes, replay, and independent
+two-scan release pass. Scope
+`evidence/g01-spark-f16-hc-cohort-20261212-r2/`. Run
+`python3 replay.py | cmp - offline-review.json` in that scope.
+Registry `4747cbedfedf3e998b8c2c779544149f8c9a92a870f93f41c249ab5bcf05ce73`.
+
 ## December 12 — Replay real Spark Q2 routes in the down operator
 
 The fixed-operand CUDA fixture replays the twelve archived p10/p50/p90
