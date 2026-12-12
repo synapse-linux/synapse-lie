@@ -40,6 +40,59 @@ class MatchedTable(HTMLParser):
             self.in_table = False
 
 
+def verify_vector(validation, pages, bench_html, report, readme):
+    """Keep diagnostic counts separate from phase totals on the same prompt matrix."""
+    def archived(stem):
+        path = validation / f"g01-halo-c8-vector-{stem}-2026-12-12.json"
+        if (path.read_bytes() != (pages / "data" / path.name).read_bytes()
+                or any(path.name not in source for source in (bench_html, report, readme))):
+            raise SystemExit("C8 vector data or links differ")
+        return json.loads(path.read_bytes())
+
+    trace, timed = archived("trace"), archived("cost")
+    if (not trace["diagnostic_only"] or timed["diagnostic_only"] or timed["promoted"]
+            or trace["exact_ids"] != 2048 or timed["exact_ids"] != 12288
+            or trace["parent_sha256"] != timed["bench_sha256"]
+            or trace["object_sha256"] != timed["object_sha256"]
+            or trace["hip_image_sha256"] != timed["hip_image_sha256"]
+            or trace["physical_prompt_matrix_sha256"]["q2"] != timed["physical_prompt_matrix_sha256"]["dec11"]
+            or timed["physical_prompt_matrix_sha256"]["dec11"] == timed["physical_prompt_matrix_sha256"]["dec04"]):
+        raise SystemExit("C8 vector identity or sample scope")
+    for trial in trace["runs"].values():
+        if ("tg" in trial or "pp" in trial or trial["correction_replays"]
+                or trial["advances"]+trial["accepted"] != 1024
+                or trial["target_positions"] != 1024+trial["rejected"]
+                or trial["offered"] != trial["host_drafts"]+trial["gpu_drafts"]):
+            raise SystemExit("C8 vector diagnostic counts")
+    expected = [["Cohort", "Mode", "PP", "TG A", "TG B", "Pooled TG", "TG vs AR", "Accepted/drafted"]]
+    for key, label in (("dec11", "Mixed"), ("dec04", "Repetitive")):
+        for mode, title in (("ar", "AR"), ("fixed", "Fixed MTP"), ("priced", "Adaptive MTP")):
+            prefix = f"ar-{key}-" if mode == "ar" else f"mtp-{key}-{mode}"
+            samples = [timed["runs"][prefix+order] for order in "ab"]
+            if any(r["exact_output_ids"] != 1024
+                   or r["period_two_users"] != ([1, 5, 6] if key == "dec04" else [])
+                   or r["unique_ids"].count(2) != (4 if key == "dec04" else 0)
+                   or r["advances"]+r["accepted"] != 1024
+                   or r["target_positions"] != 1024+r["offered"]-r["accepted"] for r in samples):
+                raise SystemExit("C8 vector output check")
+            rates = timed["pooled"][key][mode]
+            for metric, tokens, ns in (("pp", 65536, "prefill_ns"), ("tg", 1024, "decode_ns")):
+                if (rates[metric] != tokens*2e9/sum(r[ns] for r in samples)
+                        or any(r[metric] != tokens*1e9/r[ns] for r in samples)):
+                    raise SystemExit("C8 vector phase timer or denominator")
+            delta = 100*(rates["tg"]/timed["pooled"][key]["ar"]["tg"]-1)
+            if delta != rates.get("tg_vs_ar_pct", 0) or f'{rates["tg"]:.2f}' not in readme:
+                raise SystemExit("C8 vector relative change or README")
+            counts = [sum(r[field] for r in samples) for field in ("accepted", "offered")]
+            expected.append([label, title, f'{rates["pp"]:,.2f}', *[f'{r["tg"]:.2f}' for r in samples],
+                             f'{rates["tg"]:.2f}', f"{delta:+.2f}%" if mode != "ar" else "Control",
+                             f"{counts[0]}/{counts[1]}" if mode != "ar" else "None"])
+    table = MatchedTable("g01-halo-c8-vector-table")
+    table.feed(bench_html)
+    if table.rows != expected or any("| " + " | ".join(row) + " |" not in report for row in expected):
+        raise SystemExit("C8 vector table differs from measured timings")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pages", type=Path, help="Local Pages preview worktree")
@@ -1119,6 +1172,7 @@ def main():
     table.feed(bench_html)
     if table.rows != clean_rows or any("| " + " | ".join(row) + " |" not in report for row in clean_rows):
         raise SystemExit("C8 clean build table differs from measured timings")
+    verify_vector(validation, args.pages, bench_html, report, readme)
     spark_c8 = c8["spark"]
     if (spark_c8["id_matches"] != 4096 or not spark_c8["decode_counts_match"]
             or [arm["aligned_gate_up"] for arm in spark_c8["arms"]] != [False, True, True, False]

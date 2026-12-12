@@ -9870,6 +9870,172 @@ Release `bb9015312981e9a428ecb16db14e1d4b4d9736c93c44f3f1a4a0afc1de7f5efb`.
 python3 tools/qualification/report-g01-c8-inputs.py --full-inject evidence/g01-unified-mtp-inject-full-c8-20261212-r1
 ```
 
+#### Halo C8 adaptive MTP verification
+
+**Question.** Does each accepted prediction cost a second ordinary
+target step? In the [diagnostic replay](g01-halo-c8-vector-trace-2026-12-12.json)
+each greedy request starts at its next uncommitted position. A target
+pass covers the anchor and any proposal together. A rejection leaves
+the anchor committed. An acceptance advances two positions, so the next
+anchor skips the accepted token. The replay verifies this using the
+actual group order, member offsets, rollback requests, next reference ID,
+completed advances and eight final streams. The host verifier exposes
+the decision only. No replacement replay occurs on these greedy paths.
+Sampled rejection needs its own accounting.
+
+| Model | Scheduler calls | User advances | Accepted / offered | Positions evaluated | IDs emitted | Seed sizes |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Q2 | 127 | 962 | 62 / 134 | 1,096 | 1,024 | None |
+| Q4 | 99 | 703 | 321 / 622 | 1,325 | 1,024 | 2 to 8 |
+
+Per user, advances + accepted = emitted. Advances + offered = target
+positions. Q4 seeded seven arriving groups through individual calls.
+The trace counts those separately from scheduler calls. These counts
+measure logical rows, with no inference about DRAM bytes or peak bandwidth.
+
+**What differs from the upstream engines.** The
+[ds4 selector and Gufo comparison](#halo-q2-c8-proposal-stability)
+give source revisions and backend restrictions. In ds4 the Qwen batch
+selector on Metal compares the cost of speculation with the cost of
+plain decoding times one plus the acceptance probability. Its C1 policy
+can chain a second proposal after a streak of eight first-draft hits.
+The vector route in LIE does not inherit that C1 setting.
+In Gufo `4e65a5962` the
+[batch selector](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/mtp_policy.hpp#L210-L305)
+chooses a budget for the group. The
+[ROCm head](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/rocm/batch.cpp#L707-L730)
+returns a token and its confidence. After the stop and lookup checks,
+[the greedy batch gate](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/engine.cpp#L2790-L2815)
+can drop the last candidate for an individual user below
+[0.60](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/mtp_policy.hpp#L18-L29)
+before target verification. A rejected token in our trace reveals
+nothing about its proposal confidence. A threshold experiment needs
+the actual head scores, subset mapping and cost of obtaining them.
+
+LIE's embedded Gufo `f783fedb` plus local edits returns just the greedy
+ID in this batch path. At `394d78ea5`, the opt-in
+`LIE_DIAG_QWEN_BATCH_COST_AWARE=1` connects `Session::DecodeBatchImpl`
+to `lie_qwen_mtp_batch_choose` and `lie_qwen_mtp_batch_observe`.
+It can offer zero or one draft per eligible user. Width changes and
+changes in group size skip updating the timing estimate on the transition.
+The trace includes those observations. Both models changed in both
+directions with eight eligible users. The other route keeps one draft
+when eligible. Only the diagnostic binary emits draft events and control
+observations. Its times below are host intervals with tracing overhead.
+
+| Model | Drafts per user | Eight-user groups | Target bracket median ms | Whole observation median ms | Outside target median ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 0 | 101 | 86.14 | 89.95 | 3.73 |
+| Q2 | 1 | 10 | 126.56 | 141.12 | 14.93 |
+| Q4 | 0 | 6 | 130.91 | 135.79 | 4.76 |
+| Q4 | 1 | 64 | 133.65 | 148.44 | 14.54 |
+
+Compute the outside interval per observation before taking its median.
+It includes preparation, predictor work, completion and logging.
+The adaptive decision selects a different population at each width.
+These are neither isolated kernel timings nor a random assignment.
+The larger Q2 target interval warrants attention even if the predictor
+gets cheaper. The groups with zero proposals still maintain predictor
+state through `DraftCatchUpBatch` and `MtpForwardBatch`. This route
+runs the predictor body including attention and FFN even when no head
+is needed. Gufo can skip that work on a compatible KV-only group.
+The [historical Q2 predictor descriptors](../MTP-GUFO-COMPATIBILITY-2026-10-18.md)
+show Q8_0 Q/K/V with the same 2,560 input columns. Confirm stacking on
+the actual loaded model before relying on a KV subview. Preserve index
+pooling, position and rollback. Invalidate the unused residual until a
+full body recomputes it from retained hidden rows. Test a return to
+one proposal, a single remaining user and snapshot restore independently.
+The [earlier replay contract](../../reference/STATE.md#opt-in-qwen-predictor-cache-replay)
+already defines residual validity and rewind checks. Reuse those C17
+rules. Turning on that entire experiment would also change prefill and
+snapshot compatibility, confounding a decode-only comparison.
+
+**Untraced Q2 control.** The [mirrored comparison](g01-halo-c8-vector-cost-2026-12-12.json)
+uses two sets of eight original prompts, 8,192 physical IDs per user,
+chunk 2,048, capacity 16,384, greedy TG128, native RoPE, ignored EOS and
+no cache reuse. Each trial starts a fresh process with zero warmups.
+The December 11 mixed inputs match the first 65,536 IDs of the diagnostic
+corpus. The December 4 set has four output streams with only two distinct
+IDs. Three repeat exactly every two positions. The fourth matches at
+124 of 126 offsets. The sets are historical inputs, with no claim about
+representative agent traffic. Match outputs within each set only.
+Each direction compares AR, fixed MTP and adaptive MTP. The second
+direction reverses all six cases. PP and TG use core phase time in
+aggregate tok/s. Pool summed tokens over summed phase time across both
+trials. Proposal counts also sum both trials.
+
+| Cohort | Mode | PP | TG A | TG B | Pooled TG | TG vs AR | Accepted/drafted |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Mixed | AR | 1,160.06 | 89.98 | 87.72 | 88.84 | Control | None |
+| Mixed | Fixed MTP | 1,133.69 | 78.15 | 78.17 | 78.16 | -12.02% | 660/1372 |
+| Mixed | Adaptive MTP | 1,137.86 | 83.21 | 83.22 | 83.21 | -6.33% | 124/268 |
+| Repetitive | AR | 1,176.92 | 86.97 | 87.11 | 87.04 | Control | None |
+| Repetitive | Fixed MTP | 1,125.83 | 101.14 | 98.91 | 100.01 | +14.90% | 948/1088 |
+| Repetitive | Adaptive MTP | 1,157.22 | 98.24 | 98.75 | 98.50 | +13.16% | 920/1052 |
+
+At each observed schedule, parity is the total AR decode time for
+2,048 emitted IDs divided by that schedule's call count. This is a
+cost budget at unchanged acceptance and batch packing. It cannot
+predict a different schedule. Both columns use decode phase time.
+
+| Cohort | Mode | Calls | ms/call | Parity ms/call | Target positions |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Mixed | AR | 270 | 85.38 | Control | 2,048 |
+| Mixed | Fixed MTP | 198 | 132.34 | 116.43 | 2,760 |
+| Mixed | Adaptive MTP | 254 | 96.90 | 90.76 | 2,192 |
+| Repetitive | AR | 270 | 87.14 | Control | 2,048 |
+| Repetitive | Fixed MTP | 162 | 126.40 | 145.24 | 2,188 |
+| Repetitive | Adaptive MTP | 166 | 125.26 | 141.74 | 2,180 |
+
+On the mixed inputs, one fixed MTP trial advances users 694 times.
+The verifier evaluates 686 extra positions together with those anchors.
+It accepts 330 (48.1%) and discards 356. The 1,024 committed tokens
+cost 1,380 target positions. Fewer scheduler calls (99 versus 135)
+cannot offset the higher mean time per call. Adaptive MTP increases
+throughput by 6.46% over fixed MTP but still needs to save 6.13 ms
+per call at its observed schedule to match AR. On the repetitive inputs,
+fixed MTP accepts 474 of 544 offers (87.1%) per trial, reducing calls
+to 81. No per-token bandwidth estimate is needed for either comparison.
+
+Adaptive TG versus fixed in A / B order is +6.47% / +6.45%
+on mixed and -2.87% / -0.15% on repetitive inputs. Against AR
+the respective pairs are -7.53% / -5.13% and +12.96% / +13.36%.
+The adaptive route fails the predeclared requirement to exceed both
+controls in both orders beyond control spread. Keep it off by default.
+The pooled PP changes against AR for fixed / adaptive are
+-2.27% / -1.91% on mixed and -4.34% / -1.67% on repetitive
+inputs. Two trials per mode do not isolate startup, clock drift or
+a causal prefill difference. All 12,288 greedy IDs match the archived
+references. Task quality, sampling, C1 and Q4 timing with this option
+remain unqualified.
+
+**Reproduction.** Both binaries retain the build ID of `37cad5b94`
+and its HIP image. Only the provider engine object was replaced
+to test `394d78ea5` with the historical C8 frontend. The trace binary
+links an additional observer. The linked JSON files record the bench,
+object and device image identities. CPU checks and masked relinks are
+under `evidence/g01-unified-mtp-price-20261212-r1/` in the unified
+worktree. The initial CPU build included two unavailable provider
+targets. Seven focused tests passed three times normally and with
+ASan/UBSan and leak detection outside ptrace. The recipe check passed.
+The masked relink retains the libcrypto version warning. A shadowed
+variable in the diagnostic review fixture and a delimiter error in the
+local timing preparation were fixed before admission.
+
+Both windows closed with successful independent reviews, local replay
+and two empty external scans each. The trace has 26 verified artifacts.
+The timed run has 87 and a peak CPU reading of 91.625 °C.
+The plans and closure hashes are recorded in the corresponding reports.
+The checks in `evidence/g01-c8-vector-replay-20261212-r1/` also reject
+changed widths, contexts, row counts, omitted or duplicated observations
+and wrong acceptances on both models. Replay from the unified checkout
+with the retained evidence.
+
+```sh
+python3 tools/qualification/report-g01-c8-inputs.py --vector-trace evidence/g01-unified-mtp-price-trace-c8-20261212-r1
+python3 tools/qualification/report-g01-c8-inputs.py --vector-cost evidence/g01-unified-mtp-price-q2-c8-20261212-r1
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
