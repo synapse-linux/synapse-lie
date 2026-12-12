@@ -11234,6 +11234,136 @@ for flavor in normal sanitizer; do
 done
 ```
 
+#### Halo Q4 C8 cold owner read promotion
+
+The [eight-user AR experiment](g01-halo-q4-owner-reads-2026-12-12.json)
+compares the old owner at `3d80e7482` and the corrected rule at
+`a2c114c58`. The two masked builds share the historical C8 frontend,
+HIP image, Q4 backing and original weights. Each run uses the eight
+8K prompts from the preceding exclusive control, physical PP2048 chunks,
+TG128, native RoPE, capacity 16K, greedy AR and cache off. A first
+chunk needs its own read. The other three per prompt can use hints.
+We observed actual demand submission against a detached hint for the
+same sequence and physical frontier. See the [relink and replay
+protocol](../../../tools/qualification/qwen-mtp-confidence/README.md#exclusive-owner-and-next-chunk-reads)
+at `a966b97b8`.
+
+| C8 AR | Hints | Promoted | Refused | PP | TG | Wall s | Reader active ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| a control | 3 | 3 | 0 | 1,212.37 | 72.965 | 68.458 | 876.6 |
+| b candidate | 24 | 24 | 0 | 1,218.55 | 72.715 | 68.208 | 602.7 |
+| c candidate | 24 | 24 | 0 | 1,203.74 | 72.434 | 68.929 | 2,222.2 |
+| d control | 3 | 3 | 0 | 1,205.14 | 73.134 | 68.749 | 892.1 |
+
+Both controls reused the three hints of the last prompt only. The other
+seven each had a queued peer. Both corrected runs consumed three hints
+per prompt, all 24 available. The peak staging allocation stayed at
+42,205,928 bytes. Each run prepared and consumed 671,088,640 bytes with
+zero discarded data, outstanding reads, tickets or I/O errors. This
+fixes the eligibility mismatch. A promotion does not guarantee that the
+reader finished ahead of demand.
+
+Across all 4,096 generated tokens, the four runs preserved the per-user
+AR IDs. Every run retired eight FIFO owners, each after four chunks
+with no intervening decode. Batches grew from one through seven between
+prompts. All reached eight and used 135 total dispatches. This preserves
+the repetitive behavior of the original inputs, including two short
+periods. It gives no independent task-quality score.
+
+PP and TG are aggregate executor tok/s. The two PP changes were +0.509%
+and −0.117% against a 0.600% control spread. Pooled PP rose 1,208.75 →
+1,211.10 (+0.194%). Pooled wall rate changed +0.051% within 0.425%
+spread. TG fell 73.049 → 72.574 (−0.650%). Both pairs lost more than
+the 0.232% TG spread (−0.343%, −0.957%). Keep the performance gate open.
+The 2,222 ms reader interval in c overlaps the forward. A separate
+reverse-order measurement removes the read and schedule observers.
+
+The keeper released at 20:08:36 UTC. CPU reached 93.875 °C, below the
+100 °C limit. Review, external retirement with two empty KFD and owned
+process scans, 44 hashes and local replay passed. Evidence resides in
+`evidence/g01-unified-q4-owner-lookahead-20261212-r1/`. The matching
+`g01-unified-q4-owner-lookahead-build-20261212-r1/` retains masked build
+commands, the first failed source guard (Git paths relative to the build
+directory), and the corrected root-relative check. The CPU rehearsal
+rejected a missing hint consumption. All 39 Python tests and five CTests
+passed, with three repetitions of the latter in both normal and sanitized
+builds. To reproduce the CPU checks described above, include the targets
+`test-row-reader`, `test-core-preparation` and `test-scheduler`, and extend
+the filter to include `core-row-reader-reactive` and
+`core-preparation-reactive`.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/reads.py \
+  evidence/g01-unified-q4-owner-lookahead-20261212-r1 \
+  --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+```
+
+#### Halo Q4 C8 owner timing
+
+The [policy-only timing](g01-halo-q4-owner-timing-2026-12-12.json)
+reverses the preceding traced comparison. It retains the Q4 repetitive
+C8 cohort, AR, 8,192 physical tokens per user, 2,048-token chunks,
+TG128, cache off and the native benchmark timers. Both arms enable
+exclusive prefill before admission. Only the setup wrapper remains.
+The relink checks the same HIP image and production objects as the
+[separate promotion diagnostic](#halo-q4-c8-cold-owner-read-promotion).
+The older control is `3d80e7482`, the corrected owner is `a2c114c58`.
+The original prompt and greedy AR oracle come from the same retained
+eight-user cohort in both windows. These are aggregate core rates in
+tok/s. Wall time excludes initialization and teardown.
+
+| C8 AR policy only | PP | TG | Wall s | Reader active ms | CPU peak °C |
+|---|---:|---:|---:|---:|---:|
+| b candidate | 1,218.19 | 73.029 | 68.170 | 774.5 | 92.125 |
+| a control | 1,210.02 | 73.044 | 68.562 | 695.2 | 93.500 |
+| d control | 1,210.53 | 73.019 | 68.530 | 483.3 | 94.375 |
+| c candidate | 1,210.48 | 73.041 | 68.502 | 884.5 | 94.125 |
+
+The frozen rule compares b/a and c/d against the current control
+spread for each metric independently. A loss larger than the spread in
+either pair fails that metric. Each pooled rate divides total work by
+total time. Positive wall-rate deltas denote shorter elapsed time for
+the same work. The sample contains 1,024 generated tokens.
+
+| Metric | Control | Corrected | Pooled change | b/a | c/d | Control spread |
+|---|---:|---:|---:|---:|---:|---:|
+| PP | 1,210.276 | 1,214.327 | +0.335% | +0.675% | -0.004% | 0.042% |
+| TG | 73.031 | 73.035 | +0.006% | -0.020% | +0.031% | 0.034% |
+| Wall output rate | 14.939 | 14.985 | +0.307% | +0.575% | +0.041% | 0.047% |
+
+All three reverse-order loss checks passed. Mean sample time changed
+from 68.546 s to 68.336 s. The second PP pair was slightly slower.
+TG moved in opposite directions and stayed within control variation.
+The earlier −0.650% traced TG difference did not recur. Order and
+observation changed together, so neither is established as the cause.
+Keep the eligibility correction with its functional evidence. These
+two pairs do not establish a repeatable speed gain.
+
+The four runs matched all 4,096 output IDs. Each reached 1,022 batched
+rows plus two single calls, 135 dispatches, zero offers, zero hits on
+the prompt cache and 32 fully consumed preparation requests. The two
+period-two users remain an input limitation. This is a direct core
+comparison. HTTP cancellation, C8 to C1 re-entry, other weights, cache
+reuse, MTP and task quality need their own evidence. A single 2K prompt
+cannot benefit from a next-chunk hint.
+
+The keeper released at 20:17:36 UTC. CPU reached 94.375 °C against the
+100 °C limit. Both masked build checks, the four model runs, review,
+44 collected hashes, two empty post-release scans and local replay
+passed. Retained window and raw per-arm records are in
+`evidence/g01-unified-q4-owner-timing-20261212-r1/remote/` in the
+unified worktree. The sibling `g01-unified-q4-owner-timing-build-20261212-r1/`
+contains the relink, identities and host checks. All 40 Python tests
+passed. Against the previous records the host rehearsal rejected four
+permuted inputs and four altered decode times. The policy-only review
+also rejected an enabled read observer. Reproduce at `2b0622dc6` or later.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/owner_timing.py \
+  evidence/g01-unified-q4-owner-timing-20261212-r1 \
+  --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)

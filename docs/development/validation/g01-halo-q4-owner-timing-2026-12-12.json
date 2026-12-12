@@ -1,0 +1,549 @@
+{
+  "binary_sha256": "26cff4aa0c2c3c214472351da0e94593c6f3bd520f67ede9c6c2e83f7a5d9e21",
+  "control": "3d80e74824fd4a80210da0ac261ae1c397be45e3",
+  "control_binary_sha256": "0dce4f650c32ac6c42bad948be8ce2efcaf09f63d2f0fd7083e0b1edde49c7c0",
+  "hip_fatbin_sha256": "0bff0944c70b0b4dbd207caeaf379ffe1a8dce5ae5b3ffa2a6313d4fc0c98aa2",
+  "order": "badc",
+  "plan_sha256": "ea88d1e287b1b2abdf0aa6721ede37824f18ae24110df223c6f153f463c9c014",
+  "promoted": false,
+  "rates": {
+    "pp": {
+      "both_above_spread": false,
+      "both_within_loss_limit": true,
+      "candidate": 1214.3266175890722,
+      "control": 1210.2761699152215,
+      "control_spread": 0.00041568824757742817,
+      "gain": 0.0033467135638425294,
+      "paired": [
+        0.006751364443479346,
+        -3.638809662886988e-05
+      ]
+    },
+    "tg": {
+      "both_above_spread": false,
+      "both_within_loss_limit": true,
+      "candidate": 73.03516133548126,
+      "control": 73.03111737624528,
+      "control_spread": 0.00034341539716353786,
+      "gain": 5.537309822534198e-05,
+      "paired": [
+        -0.0001958347710148134,
+        0.0003066209306410439
+      ]
+    },
+    "wall_rate": {
+      "both_above_spread": false,
+      "both_within_loss_limit": true,
+      "candidate": 14.98472354218235,
+      "control": 14.938799549281704,
+      "control_spread": 0.00047122954862621746,
+      "gain": 0.003074142118926426,
+      "paired": [
+        0.005751154050854579,
+        0.0004100917263112347
+      ]
+    }
+  },
+  "reference_plan": "7ac1407e2ff9898e7f41d01636148ba2a643bb0e132e9e5d90ca9db2464f31f2",
+  "release_sha256": "501822fc26a09a9e02cbee74e9761540d08a6203849315db04259f2f34a708ca",
+  "source": "a2c114c586206106e1ba5d093512c7ea2605db84",
+  "strong_sha256": "7f77bc1b37e32734234ff1b67f350c9efe4539feddaaab5809b2906b36291b5b",
+  "traced_rates": {
+    "pp": {
+      "both_above_spread": false,
+      "both_within_loss_limit": true,
+      "candidate": 1211.0968049506391,
+      "control": 1208.7477214695532,
+      "control_spread": 0.005998194145002245,
+      "gain": 0.0019434026135991544,
+      "paired": [
+        0.005093199401347226,
+        -0.001168108814316171
+      ]
+    },
+    "tg": {
+      "both_above_spread": false,
+      "both_within_loss_limit": false,
+      "candidate": 72.57406790090516,
+      "control": 73.04900750612155,
+      "control_spread": 0.002318700789227579,
+      "gain": -0.006501657194679766,
+      "paired": [
+        -0.0034264101404536396,
+        -0.009565048170051216
+      ]
+    },
+    "wall_rate": {
+      "both_above_spread": false,
+      "both_within_loss_limit": true,
+      "candidate": 14.933954567549248,
+      "control": 14.926364688831608,
+      "control_spread": 0.004248608986243463,
+      "gain": 0.0005084880931067737,
+      "paired": [
+        0.0036616538065437076,
+        -0.0026117123126809805
+      ]
+    }
+  },
+  "trials": {
+    "a": {
+      "accepted": 0,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 14019013241,
+      "exact_output_ids": 1024,
+      "log_sha256": "7143c184bfcca719f41c908d19a16786af5e3850c7e91c7a5820159565eead72",
+      "offered": 0,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [
+        1,
+        6
+      ],
+      "pp": 1210.0247256475702,
+      "prefill_ns": 54160876725,
+      "preparation": {
+        "available": true,
+        "bound": 32,
+        "cache_hits": 3472,
+        "consumed": 32,
+        "consumed_bytes": 671088640,
+        "discarded": 0,
+        "discarded_bytes": 0,
+        "io_failures": 0,
+        "io_outstanding": 0,
+        "observed_wait_ns": 53967285885,
+        "owned_bytes": 3696,
+        "owner_resume_ns": 5142858574,
+        "peak_owned_bytes": 151152,
+        "peak_staged_bytes": 42205928,
+        "prepared_bytes": 671088640,
+        "read_bytes": 326652800,
+        "read_calls": 1020790,
+        "reader_active_ns": 695226650,
+        "reader_output_bytes": 0,
+        "reader_owned_bytes": 5703936,
+        "scope": "core lifetime including warmups; observed read wait overlaps compute; reader output borrows stage",
+        "staged_bytes": 744,
+        "submitted": 32,
+        "tickets": 0,
+        "timed_reads": 32,
+        "timing_valid": true
+      },
+      "single_calls": 2,
+      "stderr_sha256": "b9a8fc360bc993bedf249763ba009ad8852245dbcf00d05d885f0d074596ae7e",
+      "telemetry": {
+        "host_delta": {
+          "pgmajfault": 56,
+          "pgscan_direct": 0,
+          "pgscan_kswapd": 132893,
+          "pgsteal_kswapd": 109502,
+          "pswpin": 34,
+          "pswpout": 0
+        },
+        "median_sclk_hz": 2684000000,
+        "minimum_available_bytes": 46540722176,
+        "peak_cpu_mc": 93500,
+        "seconds": 87.7151
+      },
+      "tg": 73.04365738133481,
+      "unique_ids": [
+        90,
+        2,
+        4,
+        92,
+        83,
+        3,
+        2,
+        62
+      ],
+      "wall_ns": 68562484510,
+      "wall_rate": 14.935281405250814
+    },
+    "b": {
+      "accepted": 0,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 14021759189,
+      "exact_output_ids": 1024,
+      "log_sha256": "18c9d283811505761a8a6672477e9485cd97e3ab82bfc251de82f4868a67095c",
+      "offered": 0,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [
+        1,
+        6
+      ],
+      "pp": 1218.1940435560382,
+      "prefill_ns": 53797669055,
+      "preparation": {
+        "available": true,
+        "bound": 32,
+        "cache_hits": 3479,
+        "consumed": 32,
+        "consumed_bytes": 671088640,
+        "discarded": 0,
+        "discarded_bytes": 0,
+        "io_failures": 0,
+        "io_outstanding": 0,
+        "observed_wait_ns": 51124682829,
+        "owned_bytes": 3696,
+        "owner_resume_ns": 39022231386,
+        "peak_owned_bytes": 151152,
+        "peak_staged_bytes": 42205928,
+        "prepared_bytes": 671088640,
+        "read_bytes": 326650560,
+        "read_calls": 1020783,
+        "reader_active_ns": 774500880,
+        "reader_output_bytes": 0,
+        "reader_owned_bytes": 5703936,
+        "scope": "core lifetime including warmups; observed read wait overlaps compute; reader output borrows stage",
+        "staged_bytes": 744,
+        "submitted": 32,
+        "tickets": 0,
+        "timed_reads": 32,
+        "timing_valid": true
+      },
+      "single_calls": 2,
+      "stderr_sha256": "a9ffd5f15eaddda99107ce4b3519f9fe12c2a214d33f2fc3c202aee0d951105c",
+      "telemetry": {
+        "host_delta": {
+          "pgmajfault": 20,
+          "pgscan_direct": 0,
+          "pgscan_kswapd": 78963,
+          "pgsteal_kswapd": 75049,
+          "pswpin": 20,
+          "pswpout": 0
+        },
+        "median_sclk_hz": 2703000000,
+        "minimum_available_bytes": 46575267840,
+        "peak_cpu_mc": 92125,
+        "seconds": 87.4169
+      },
+      "tg": 73.02935289341745,
+      "unique_ids": [
+        90,
+        2,
+        4,
+        92,
+        83,
+        3,
+        2,
+        62
+      ],
+      "wall_ns": 68170425889,
+      "wall_rate": 15.021176509405274
+    },
+    "c": {
+      "accepted": 0,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 14019528905,
+      "exact_output_ids": 1024,
+      "log_sha256": "2fce35d06e543f7401ac8e02aa28aed7a1ea4d8c32ffc1a064fdc1915881fcf3",
+      "offered": 0,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [
+        1,
+        6
+      ],
+      "pp": 1210.4836699056998,
+      "prefill_ns": 54140342104,
+      "preparation": {
+        "available": true,
+        "bound": 32,
+        "cache_hits": 3478,
+        "consumed": 32,
+        "consumed_bytes": 671088640,
+        "discarded": 0,
+        "discarded_bytes": 0,
+        "io_failures": 0,
+        "io_outstanding": 0,
+        "observed_wait_ns": 51548160125,
+        "owned_bytes": 3696,
+        "owner_resume_ns": 39304462408,
+        "peak_owned_bytes": 151152,
+        "peak_staged_bytes": 42205928,
+        "prepared_bytes": 671088640,
+        "read_bytes": 326650880,
+        "read_calls": 1020784,
+        "reader_active_ns": 884519779,
+        "reader_output_bytes": 0,
+        "reader_owned_bytes": 5703936,
+        "scope": "core lifetime including warmups; observed read wait overlaps compute; reader output borrows stage",
+        "staged_bytes": 744,
+        "submitted": 32,
+        "tickets": 0,
+        "timed_reads": 32,
+        "timing_valid": true
+      },
+      "single_calls": 2,
+      "stderr_sha256": "77c8ec6a8e38a2b8fff61de999e3ffb81e1b687c0673d44c136996eb4beab175",
+      "telemetry": {
+        "host_delta": {
+          "pgmajfault": 32,
+          "pgscan_direct": 0,
+          "pgscan_kswapd": 49058,
+          "pgsteal_kswapd": 47560,
+          "pswpin": 23,
+          "pswpout": 0
+        },
+        "median_sclk_hz": 2684000000.0,
+        "minimum_available_bytes": 46568153088,
+        "peak_cpu_mc": 94125,
+        "seconds": 87.6627
+      },
+      "tg": 73.0409707015758,
+      "unique_ids": [
+        90,
+        2,
+        4,
+        92,
+        83,
+        3,
+        2,
+        62
+      ],
+      "wall_ns": 68502098915,
+      "wall_rate": 14.94844707270383
+    },
+    "d": {
+      "accepted": 0,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 14023827586,
+      "exact_output_ids": 1024,
+      "log_sha256": "e6bd9ac3dbb7202fbf8b4fa1f7d8e2a67a89302ad45d1e9a35f420884b9b4db6",
+      "offered": 0,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [
+        1,
+        6
+      ],
+      "pp": 1210.5277187053,
+      "prefill_ns": 54138372040,
+      "preparation": {
+        "available": true,
+        "bound": 32,
+        "cache_hits": 3469,
+        "consumed": 32,
+        "consumed_bytes": 671088640,
+        "discarded": 0,
+        "discarded_bytes": 0,
+        "io_failures": 0,
+        "io_outstanding": 0,
+        "observed_wait_ns": 53944939639,
+        "owned_bytes": 3696,
+        "owner_resume_ns": 5177152869,
+        "peak_owned_bytes": 151152,
+        "peak_staged_bytes": 42205928,
+        "prepared_bytes": 671088640,
+        "read_bytes": 326653760,
+        "read_calls": 1020793,
+        "reader_active_ns": 483258549,
+        "reader_output_bytes": 0,
+        "reader_owned_bytes": 5703936,
+        "scope": "core lifetime including warmups; observed read wait overlaps compute; reader output borrows stage",
+        "staged_bytes": 744,
+        "submitted": 32,
+        "tickets": 0,
+        "timed_reads": 32,
+        "timing_valid": true
+      },
+      "single_calls": 2,
+      "stderr_sha256": "91317da851efd2e2aca94887ccd569dee50f022812bb6c901d4206567ca24ac4",
+      "telemetry": {
+        "host_delta": {
+          "pgmajfault": 31,
+          "pgscan_direct": 0,
+          "pgscan_kswapd": 92271,
+          "pgsteal_kswapd": 92083,
+          "pswpin": 26,
+          "pswpout": 0
+        },
+        "median_sclk_hz": 2684000000,
+        "minimum_available_bytes": 46545895424,
+        "peak_cpu_mc": 94375,
+        "seconds": 87.6736
+      },
+      "tg": 73.01858167610818,
+      "unique_ids": [
+        90,
+        2,
+        4,
+        92,
+        83,
+        3,
+        2,
+        62
+      ],
+      "wall_ns": 68530191059,
+      "wall_rate": 14.942319351166017
+    }
+  },
+  "verified_files": 44,
+  "within_limits": true
+}
