@@ -10261,6 +10261,66 @@ Bench `cb2d47fede4dafdc962485425aa76e389a6d7a4db85ce450acb4fa0f123ef153`.
 Strong `c2088b1378dfb6e45d7d04954d2e83f9f72deade9e024e43f1b446457d45b41d`.
 Release `192c8bf2cd2a891d74b72c539e6ff7e5f960b12e2629d2c44b2eef44e506400e`.
 
+#### Halo C8 applied draft filter
+
+The [applied filter trace](g01-halo-c8-filter-2026-12-12.json) tests
+the single greedy proposal case of the [Gufo gate](#halo-c8-draft-confidence)
+at LIE `77b40bd85`. The current head returns its winning ID and top
+probability. A vector candidate below 0.60F leaves just the initial
+token (anchor) for that user. The predictor has already caught up to
+that anchor. Other sessions keep their own widths. Scalar heads remain
+unscored. This experiment excludes chain extension, sampling and the
+separate adaptive price selector. It does not import Gufo's full controller.
+
+The unfiltered rows below come from the earlier
+[score trace](g01-halo-c8-confidence-2026-12-12.json). The two frozen
+plans have identical physical inputs and reference outputs. Both use
+eight 8,192-token prompts, 2,048-token chunks and 128 generated IDs per
+user. Use these instrumented runs only for logical work and parity.
+
+| Model | Gate | Calls | Anchors | Offered | Accepted | Rejected | Target positions | Acceptance |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 | Off | 99 | 694 | 686 | 330 | 356 | 1,380 | 48.10% |
+| Q2 | On | 108 | 745 | 399 | 279 | 120 | 1,144 | 69.92% |
+| Q4 | Off | 94 | 680 | 667 | 344 | 323 | 1,347 | 51.57% |
+| Q4 | On | 103 | 731 | 404 | 293 | 111 | 1,135 | 72.52% |
+
+Anchors plus accepted drafts equal 1,024 committed tokens in each row.
+Anchors plus offered drafts equal the number of positions processed by
+the target. A rejection therefore costs a position even in a shared pass.
+`Session::DecodeBatchImpl` groups the chains in `ForwardBatch`, then
+`lie_qwen_decode_finish` retains the verified prefix. `Rollback` can
+return immediately for a complete match or restore state for the retained
+prefix. Calling it does not by itself imply a repeated forward pass.
+The sampled eager replacement in `src/models/qwen_session_control.c`
+never ran here. Predictor catch-up on prior hidden states is separate.
+These counts do not measure memory traffic.
+
+On Q2 the gate removed 339 proposals, including 82 matching the following
+reference ID. On Q4 it removed 312, including 76 matches. Subsequent
+positions change, so subtracting the discarded matches from the original
+acceptances would give a wrong count. The actual reduction in accepted
+tokens was 51 for each format. Every full group still exceeded eight
+positions, over 83 Q2 groups and 72 Q4 groups. Acceptance rose while
+both formats required more calls. Timing must include the probability
+reduction and the cost of those calls.
+
+The 18 HIP numerical checks and three invalid-layout refusals passed.
+All 2,048 output IDs matched, with zero eager correction replays.
+Peak CPU readings were 93.25 °C on Q2 and 91.375 °C on Q4. The keeper
+sealed 32 files and both external retirement scans were clear. Before
+admission a synthetic rehearsal failed because an archived input carried
+an earlier build identity. The offline fixture now uses its own archived
+identity. The model reviewer still checks the exact new binary. Seven
+synthetic corruptions were refused. In the unified qualification worktree
+at `ee51f5049` or later run the following check on the retained scope.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/report.py --filtered \
+  evidence/g01-unified-filter-trace-c8-20261212-r1 \
+  3c680bfd86a870bc5d23db6d2ff3ecb1cb32eefa11d27c1e9f1b276ebd14e1c6
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
