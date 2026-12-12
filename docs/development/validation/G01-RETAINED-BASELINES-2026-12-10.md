@@ -11694,6 +11694,53 @@ python3 tools/qualification/report-g01-c8-inputs.py --abba FIXED_DOWN \
   cmp - docs/development/validation/g01-halo-c8-fixed-2026-12-12.json
 ```
 
+##### Q2_K scale loads and integer correction
+
+The [independent replay](g01-halo-c8-q2-dot-2026-12-12.json) retains
+all 48 route samples from the original Q2 MTP target. Weights and
+activations are synthetic. At sixteen positions this operation accounted
+for 20.92 ms of summed kernel time across 48 layers in the earlier full
+cohort diagnostic. The same operation took 10.90 ms at eight positions.
+Each probe keeps four rows per wave, two slices, full K768 arithmetic,
+Q8_1 packing and the original reduction. Each compares with an adjacent
+generic control. The first fixed arm separates the effect of specialization
+from changing how scales are loaded.
+
+* R1 passed 66 cases each for fixed indexing and packed scales. Factoring
+  the minimum correction into a reused four-byte activation sum and an
+  integer multiply reduced static dot instructions from 32 to 20.
+  At width 1, pattern 0, output index 4,947 differed by two ULP
+  (`412035c4` versus `412035c6`). The integer identity does not ensure
+  equal floating-point accumulation in the compiled kernels. The exact
+  cause remains unisolated. Numeric exit 1 stopped the run before the
+  combined arm and all timings. Independent retirement checks and all
+  13 artifact hashes passed.
+* R2 excluded the factored correction. Both remaining arms match all 66
+  cases, including zero padding, special scales and output guards. The
+  six alternating pairs per layer include six warmed graph launches per
+  measurement. The 24 artifact hashes, reviewer, release and independent
+  replay passed.
+
+| Arm | Generic ms | Test ms | Change | Generic first | Test first | Faster layers |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Fixed indexing | 20.9495 | 20.4153 | −2.550% | −2.500% | −2.539% | 48/48 |
+| Packed scales | 20.9008 | 20.9130 | +0.058% | +0.109% | +0.037% | 28/48 |
+
+The 16 static byte loads became four 64-bit loads. Each lane now reads
+additional scale bytes. This instruction count cannot establish traffic
+on the memory bus. The sum of per-layer median times rose in both
+orders and missed the improvement relative to fixed indexing. Reject
+packed loads for this geometry. The fixed-only result is consistent with
+the earlier operator screen. Preserve its separate negative model result.
+No new model or production dispatch change follows from this experiment.
+
+Replay from the unified checkout at `d84d12c97` or later. Inputs are
+under `evidence/g01-unified-q2-down-dot-20261212-r{1,2}/`.
+
+```sh
+python3 -B tools/qualification/report-g01-c8-down.py evidence --q2-dot
+```
+
 #### Unified Halo server and embedded predictor admission
 
 The graphics image of the trace server matches the ordinary server at
