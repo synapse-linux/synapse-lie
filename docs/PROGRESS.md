@@ -1,3 +1,17 @@
+## December 12 — Restore reference Spark R23 inference on .156
+
+The owner authorized restoring the installed R23 service. The absent
+transient unit and old boot pin are resolved with the persistent
+`synapse-lie-qwen156.service` running as `paperboy`. Its launcher checks
+the pinned plan and uses the existing supervisor with only the boot ID
+refreshed. The original model and original GPU lock verify. The first
+readiness poll times out during cold load. On completion Actuator
+reports `UP` and an independent LAN client receives `42` with stop,
+47 completion tokens and a 2.029 s wall time. The unit is enabled at
+boot and remains active. Existing bind addresses and firewall rules
+are preserved. The reference service serves R23 and is occupied for
+inference. See `evidence/g01-spark156-inference-restore-20261212-r1/`.
+
 ## December 12 — Qualify matched original Spark Q2 C1 and C4 at 256K
 
 On `ca0b4c1a1`, each user has 262,015 physical tokens in a cold AR

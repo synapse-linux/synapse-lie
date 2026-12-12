@@ -981,6 +981,16 @@ loader, transient memory, temperature and output checks remain
 part of each admitted shape. Run `python3 replay.py` from
 `evidence/g01-spark-sp18-cohort-capacity-replay-20261212-r1/`.
 
+The December 12 original-Q2 `ca0b4c1a1` checkpoints reach C8 at
+131,072 physical tokens and C4 at 262,015. The cohorts match all
+1,024 and 512 IDs against their same-build C1 and retained references.
+Their decode-service rates are 59.33 and 44.79 tok/s. End-to-end rates
+including all cold prompts are 1.85 and 0.78 tok/s. The native JSON,
+CSV, SVG and PNG exports and independent releases are retained.
+[256K proof and replay](PROGRESS.md#december-12--qualify-matched-original-spark-q2-c1-and-c4-at-256k).
+The reference `.156` deployment serves R23. The new data are from
+qualification on `.158`. SP18 remains open.
+
 SP16 residual work now includes the imported DS4 GDN scan candidate, wired
 through the common prefill entry with existing loans. Source mapping and the
 8/9-row fixture boundary are recorded in [PROGRESS](PROGRESS.md#sp16-residual-gdn-scan-import--october-14-2026).
