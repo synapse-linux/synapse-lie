@@ -1,3 +1,13 @@
+## December 12 — Compare encoded and plain extents on a short cold Q4 prompt
+
+Native original Q4 C1 MTP at PP2048/TG128 gains 73.90% and 77.37% in two
+counterbalanced pairs on plain exact-byte private storage. An observed
+pair sees 939.25 → 68.39 ms blocked PLE time. The 768 output IDs and
+MTP counters agree. The missing page sets overlap 98.35%, below the
+99% qualification gate. No dispatch or model storage change is adopted.
+All 69 hashes and independent retirement verify. Scope
+`evidence/g01-halo-q4-short-mtp-ple-extent-20261212-r1/`.
+
 ## December 12 — Retain F32 value lookahead as a diagnostic
 
 Four native PP2048/TG128 original-model MTP pairs for each quantization
