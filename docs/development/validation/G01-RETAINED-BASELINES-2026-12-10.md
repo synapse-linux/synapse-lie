@@ -2289,6 +2289,19 @@ From `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-extent-model24k-202612
 replay `python3 review.py remote "$(cat plan.sha256)"` and
 `python3 prefill-walk-sum.py`.
 
+
+A sum of the sealed prefill call timers puts the suffix-only experiment
+in perspective. If the original prefix time and the observed plain-suffix
+time transfer without extra cost, PP through 24K improves by 1.69% and
+1.76% in the two pairs. The unchanged-prefix assumption leaves 230–238 ms
+of extra work before the modeled improvement drops below 1%. The measured
+whole-plain arms add 1.21–2.99 s before the suffix. This calculation
+prioritizes preserving the earlier inode and records the gain needed to
+justify separate backing. A cold full-prompt run is needed to price
+its actual I/O, memory and switching costs. Replay
+`python3 phase-local-budget.py | cmp - phase-local-budget.json` in
+`worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-extent-model24k-20261212-r1/`.
+
 #### Halo Q4 24K suffix from one retained 22K checkpoint
 
 Each process captures one original-Q4 checkpoint at 22,528 physical
@@ -3475,10 +3488,40 @@ Release `7bea0a85c55671b862e602c3c406141d402ce9b4be9fc4cbaddfef090c45d0ab`.
 Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
 from `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-hc-pair-sampled-ram8k-20261212-r1/`.
 
-`ab45b9fcd` uses this evidence and the greedy controls to make paired
-HC a default candidate within the existing eligible Halo Q2 C1 route.
-The same-binary default-versus-opt-out GPU comparison is the next
-runtime gate. The earlier opt-in measurements belong to `67bce4242`.
+#### Halo Q2 automatic paired HC with an explicit opt-out
+
+Build `ab45b9fcd` scopes the default to exact width-two/three
+verification in the existing original Halo Q2 C1 route. The masked
+bench/server build passes. The matched native comparison uses the same
+physical 8,192 IDs, four sampled ABBA phases at seed 60261211, TG96,
+chunk2048 and capacity16,384. The control explicitly sets
+`LIE_QWEN_MTP_HC_PAIR=0`. The default leaves the variable unset.
+
+| Fixed-seed metric | Opt-out median (tok/s) | Automatic median (tok/s) | Opposite-order pair changes | Opt-out spread |
+| --- | ---: | ---: | ---: | ---: |
+| PP | 1,381.011 | 1,379.352 | −0.54%, +0.17% | 1.40% |
+| TG | 27.984 | 28.786 | +2.87%, +2.96% | 0.24% |
+
+The separate greedy trace records 4,320 width-two and 768
+width-three paired launches per HC family in the automatic arm and
+none in the opt-out. Replaced singleton counts agree exactly and the
+other traced routed counts match. All 1,728 audited IDs and acceptance
+counters agree with the archived controls in their respective modes.
+Each greedy RAM hit restores all 8,192 tokens without any new prefill.
+The timed sampling CPU peak is 86.50 °C and the scope peaks at 98.0 °C
+during profiling. This qualifies the stated 8K core path. The current
+benchmark has no HTTP, SSD reuse or other model/concurrency results.
+
+The workload and independent review exit zero. The initial local
+collection rejected an absolute path where it expected the scope name.
+The corrected collection verifies all 65 sealed hashes. Its offline
+review matches byte for byte and the external verifier finds two empty
+owned-process and KFD scans.
+Plan `885e284b0ae6c1f7f755ee715e19369472e6328a505adb9cbfc5a77a8477eccb`.
+Strong closure `f206acfe2369af9079af3f758a2642259b78e463152417db1bfe8e24761ddaba`.
+Release `0bd077a79a626ab89802468d81b4386bbc16358e00f5284ce596fa202ec6ae65`.
+Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
+from `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-hc-pair-default8k-20261212-r1/`.
 
 #### Fixed-acceptance decode cost in the normal Halo builds
 
