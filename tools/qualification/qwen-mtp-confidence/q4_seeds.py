@@ -17,6 +17,8 @@ PREVIOUS = dict(
     release_sha256="45287f2c144ef51452abf5773bdb8de08a453a1fa1be07742152f50fc8de5755",
     strong_sha256="d74b51e11525e1a5a3f653337b40b22054596c291b20ea00f104c4cd6f5b4900")
 SWITCH = "LIE_DIAG_QWEN_Q4_SEED_PEERS"
+# Version 65f2f2ece. Later observer sources add optional owner clocks.
+OBSERVER = "411420f6e22592a8a8da15926a6b3f6918380c192eeff710641062291dc89aec"
 MARK = re.compile(r"G01_SEED selected=(\d+) ready=(\d+) initial=(\d+) batches=(\d+) batched=(\d+) status=(\d+)")
 NAMES = ["q4-ar-a", "q4-mtp-a", "q4-mtp-b", "q4-mtp-c", "q4-mtp-d", "q4-ar-b"]
 
@@ -77,6 +79,12 @@ def decision(rows):
                 follow_up=stable and all(x["passed"] for x in summary.values()), summary=summary)
 
 
+def check_inputs(inputs, hashes):
+    """Bind the source, object and recipe to the original sealed build."""
+    check(hashes.get("observer.c") == OBSERVER and "observer.o" in hashes
+          and all(sha(inputs/f) == h for f, h in hashes.items()), "original build input drift")
+
+
 def report(scope):
     plan, receipt, checked = sealed(scope, PLAN, PREVIOUS)
     root = scope/"remote"
@@ -89,11 +97,8 @@ def report(scope):
     images = compare(old, new)
     check(proof["identity"]["build_id"] == SOURCE and proof["binary_sha256"] == receipt["binary_sha256"]
           and sha(root/"tokens.json") == plan["tokens_sha256"], "build or inputs")
-    # The current relinker also supports scheduler tracing. Verify the exact
-    # archived recipe from the original build rather than a later revision.
     inputs = scope.with_name("g01-unified-q4-seed-peers-build-20261212-r1")
-    check(sha(Path(__file__).parent/"seed_peers/observer.c") == proof["inputs"]["observer.c"]
-          and all(sha(inputs/f) == h for f, h in proof["inputs"].items()), "original build input drift")
+    check_inputs(inputs, proof["inputs"])
     tokens = read(root/"tokens.json")
     prompts = [tokens[i:i+8192] for i in range(0, 65536, 8192)]
     check([w["name"] for w in plan["work"]] == ["preflight-candidate", *NAMES], "inventory")

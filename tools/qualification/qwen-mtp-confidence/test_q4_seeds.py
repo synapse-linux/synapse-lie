@@ -1,11 +1,33 @@
 # SPDX-License-Identifier: MIT
 """CPU fixtures for ordered subgroup witnesses and paired rate decisions."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
-from q4_seeds import decision, groups, NAMES
+from unittest.mock import patch
+from q4_seeds import check_inputs, decision, groups, NAMES
+from report import sha
 from q4_transfer import ARMS, decision as transfer
 
 
 class SeedChecks(unittest.TestCase):
+    def test_archived_observer_and_object_must_both_match(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for name in ("observer.c", "observer.o"):
+                (root/name).write_text(name)
+            hashes = {p.name: sha(p) for p in root.iterdir()}
+            with patch("q4_seeds.OBSERVER", hashes["observer.c"]):
+                check_inputs(root, hashes)
+                with self.assertRaises(ValueError):
+                    check_inputs(root, {"observer.c": hashes["observer.c"]})
+                for name in hashes:
+                    (root/name).write_text("changed")
+                    with self.assertRaises(ValueError):
+                        check_inputs(root, hashes)
+                    (root/name).write_text(name)
+            with self.assertRaises(ValueError):
+                check_inputs(root, hashes)
+
     def test_transfer_requires_same_work(self):
         rows = {arm: dict(per_user=[1, 2], pp=1000, tg=rate,
                           reached=list(range(2, 8)) if arm in ("b", "c") else [])
