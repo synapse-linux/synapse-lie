@@ -6,8 +6,10 @@ out of 686. Aggregate decode falls from 89.27 to 80.20 tok/s. The
 reached automatic path verifies 16 positions in 76 full eight-user calls.
 The forced serial control produces the identical output IDs and no
 grouped marker. The three arms, 32 sealed hashes and independent release
-pass. A same-device-image relink now profiles draft, target and
-completion in their own ranges.
+pass. The same-image phase profile attributes +40.55 ms per full cohort
+primarily to the target, with +7.92 ms in completion and +3.52 ms in
+proposals. Q2 routed down doubles its launch count and adds 10.01 ms of
+kernel work. Both arms, 37 sealed hashes and independent release pass.
 [Matched results and source audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-target-rows-and-serial-completion).
 
 ## December 12 — Unified Halo release-allocation comparison

@@ -16,7 +16,7 @@ feeds the development table in README and the Pages preview.
 | Halo C1 short prefill against the November build | Twelve attention calls rose from about 42 to 132–133 ms after the F32 precision change. F32 corrected premature EOS on a split prompt. Grouped F32 recovers part of the time and preserves its tested numerical contract. [Matched trace](#current-halo-2k-mtp-recovery-recheck) | The remaining absolute gap to the historical F16-input WMMA build requires a quality-preserving speedup. |
 | Halo short AR versus MTP prefill | A prefill selector gave MTP a denser F32 attention leaf. Sharing that leaf raises matched AR PP by 6.15–6.70% at 2K with stable output IDs and decode. [Dispatch control](#why-short-ar-prefill-trails-mtp) | These pairs use native RoPE and 4,096 positions. |
 | Halo Q4 intermittent slow prefill | Identical prompts on fresh private copies with cold PLE pages reproduce the extra time. PLE readiness blocks account for 1.29–1.36 s in those tests. [Cold-read control](#halo-q4-short-mtp-cold-ple-attribution) | The old outlier lacks per-read measurements. The original model and storage policy are preserved. |
-| Halo Q2 C8 MTP decode | With exact output IDs, the target work is amortized across 99 scheduler calls versus 135 in AR. The MTP cycle averages 128–129 ms versus about 85 ms. [Matched timing and source](#what-halo-c8-mtp-batches) | The reached kernel, predictor and completion contributions await the scoped C8 trace. |
+| Halo Q2 C8 MTP decode | With exact output IDs, MTP uses 99 scheduler calls versus 135 in AR. The independent stage trace measures about 40.55 ms of added target time and 7.92 ms of added completion time per full cohort. Q2 routed down launches double from 48 to 96. [Reached operators and replay](#halo-c8-target-rows-and-serial-completion) | The current read counter has no valid DRAM calibration. The grouped target still needs to reduce its operator costs. |
 | Spark Q4 short partial prefill | At 2,047 tokens the exact-2048 selector used direct routed experts. The same binary on the same tokens reaches 470–471 PP with grouped routing enabled, up from 136–137, with exact logits and output. [Paired routing check](#spark-original-q4-grouped-prefill-at-partial-chunks) | The evidence covers original Q4 C1 and the measured prefill shapes. |
 
 ## G01 exit coverage
@@ -9381,8 +9381,7 @@ IDs before calculating stage times, the union of device activity, copy
 directions and synchronization counts. The reviewer also correlates
 kernel dispatch with its HIP enqueue so device work that finishes in
 a later phase can be attributed to the submitting phase. The local ROCm help check
-confirms selected-region and trace support on the target host. GPU
-profiling awaits its own runtime admission.
+confirms selected-region and trace support on the target host.
 
 The first reviewer rehearsal omitted the token hash from its simulated
 plan. The corrected replay accepts retained output logs and synthetic
@@ -9395,6 +9394,39 @@ using `python3 rehearse.py`. The observer source, build identity and
 host test logs are in the sibling `g01-unified-halo-c8-mtp-phase-build-20261212-r1/`.
 Use the uninstrumented matched runs for throughput and this trace for
 attribution only.
+
+The recorded Q2 C8 runs complete with 16 captured full-width cohorts per
+mode and all 1,024 archived IDs per arm. These times are medians of
+instrumented wall-clock ranges in milliseconds.
+
+| Range | AR | Automatic MTP | Difference |
+| --- | ---: | ---: | ---: |
+| Entire decode call | 89.56 | 145.09 | +55.53 |
+| Target forward | 88.36 | 128.91 | +40.55 |
+| Proposal head | 0.00 | 3.52 | +3.52 |
+| Completion | 0.69 | 8.61 | +7.92 |
+| Remainder | 0.53 | 3.98 | +3.45 |
+
+The target accounts for most of the increased time. The mean sum of its
+kernel durations rises from 82.41 to 121.52 ms over the same captures.
+Q2 expert down increases from 10.90 to 20.92 ms as launches double
+from 48 to 96. The wide target shares IQ2 gate/up across the 16 positions
+and still runs the down path in two eight-row slices. Small GEMM adds
+6.59 ms, Q8 projections and activation quantization 5.47 ms, and IQ2
+gate/up with grouping 5.32 ms. Completion sync calls rise from eight to
+13 at the median, and GDN rollback kernels account for 4.83 ms of mean
+completion GPU time. Target slices and dense projections are the first
+throughput candidates. The uninstrumented replay needs approximately
+13 ms saved per MTP cycle for AR parity at the observed acceptance.
+
+All 37 sealed hashes, the frozen reviewer, independent replay and two
+retirement scans pass. Plan
+`422d8f1ecc65ccf58d9871b1af78496dc81264c1b86ee35e3bd515d7b9af70fe`.
+Release `b6f12948c45b04a34634260d9a0455290d0fc39f5a05cc43955ebe454f2157b0`.
+After `bash finish.sh`, use `python3 summarize.py | cmp - target-summary.json`
+in the phase evidence directory for the operator breakdown. The recorded
+symbol and timing deltas quantify work and waits. DRAM traffic remains
+unresolved under the failed counter calibration.
 
 The original Q4 lossless row backing already exists. Its 102,400,491,520
 bytes and sealed source and data identities agree with the historical
