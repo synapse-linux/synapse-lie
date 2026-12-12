@@ -211,6 +211,16 @@ residual includes that work. Head and rollback times can be nested.
 Intervals include existing host waits and may charge earlier asynchronous
 work to the first consumer. They cannot establish GPU memory bandwidth.
 
+Use `phase_cost.py --by-width` on that same sealed window to group target
+batches by the number of users. A batch of eight users can verify sixteen
+positions. Divide by the user steps plus accepted drafts to compare time
+per emitted token. Keep scalar arrivals out of these groups. The report
+retains widths found in only one arm without inventing a matching rate.
+The estimated gap after removing draft or restore costs assumes all other
+durations, outputs and group sizes stay fixed. Only a separate model run
+can measure a change. The nested head, selection and restore intervals
+are already included in their parent phases.
+
 ## Q4 arrivals with ready peers
 
 At `3d80e7482`, `LIE_DIAG_QWEN_Q4_SEED_PEERS=1` opts into a split only
@@ -225,7 +235,11 @@ requests keep their old path. The default retains the original behavior.
 The CTest `c17-qwen-mtp-seed-groups` covers the C17 grouping policy.
 The additional CPU fixture extracts the adapter fragment from a generated
 engine, stubs the numerical steps, and checks delivery and single-row
-failures with the switch both off and on. Build the sanitized
+failures with the switch both off and on. It then drains a permuted
+cohort from eight sessions to one, resetting one predictor at each
+width and retiring alternating initial and ready rows. This checks slot
+ownership and order. Live server disconnection and GPU graph recovery
+need separate evidence. Build the sanitized
 `lie_qwen_mtp_batch` library before invoking it.
 
 ```sh
@@ -261,3 +275,22 @@ The two MTP pairs must each beat the relative control spread in decode,
 with neither prefill loss exceeding the corresponding prefill spread.
 The per-user call, offer and acceptance counters must repeat within
 each arm. The surrounding AR runs measure a separate comparison.
+
+The transfer check uses the very same binary on two other C8 inputs.
+Run it offline with the first mixed cohort retained alongside the new window.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q4_transfer.py \
+  evidence/g01-unified-q4-seed-transfer-c8-20261212-r1
+```
+
+Each cohort starts with **one** greedy AR control. The only repeated
+comparison is MTP ABBA. Short uses eight distinct 2,048-token windows
+starting at offset 65,536 in the mixed corpus. Repeat uses the retained
+December 4 prompts of 8,192 tokens each. The report checks all ordered
+output IDs against the same-input AR run. It separately checks the older
+AR outputs for repeat. Both MTP arms must do the same work per user.
+Only the enabled arm may split arrivals and it must reach all six splits.
+Keep individual prefill and decode gates even when one improves. A single
+AR run cannot establish an AR speedup. Repetitive outputs are an input
+sensitivity check and provide no independent quality score.

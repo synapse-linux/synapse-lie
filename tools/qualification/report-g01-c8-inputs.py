@@ -28,12 +28,14 @@ def rows(records, event):
     return selected
 
 
-def sample(path, prompts, reference, build, mode):
+def sample(path, prompts, reference, build, mode, *, depth=8192):
+    check(depth in (2048, 8192) and len(prompts) == 8
+          and all(len(prompt) == depth for prompt in prompts), "physical cohort depth")
     records = [json.loads(line) for line in path.read_bytes().splitlines()]
     identity = records[0]
     required = dict(event="identity", suite="core", mode=mode, users=8, build_id=build,
                     prefill_chunk=2048, prefill_capacity=2048, context_capacity=16384,
-                    cohort_prompt_tokens=8192, cohort_stride_tokens=8192, cache_policy="off",
+                    cohort_prompt_tokens=depth, cohort_stride_tokens=depth, cache_policy="off",
                     rope_scaling="native", live_session_cache=False, diagnostics_enabled=True,
                     warmups=0, repetitions=1, output_limit=128, synthetic=False)
     for key, value in required.items():
@@ -43,7 +45,7 @@ def sample(path, prompts, reference, build, mode):
     inputs = rows(records, "input")
     jobs = rows(records, "job")
     check([r["physical_ids"] for r in inputs] == prompts, "different ordered physical prompts")
-    check(all(r["cached_tokens"] == 0 and r["prefill_tokens"] == 8192 for r in jobs), "reuse")
+    check(all(r["cached_tokens"] == 0 and r["prefill_tokens"] == depth for r in jobs), "reuse")
     ids = [r["output_ids"] for r in jobs]
     check(ids == reference and all(len(seq) == 128 for seq in ids), "output divergence")
     offered = sum(j["mtp_drafted_tokens"] for j in jobs)

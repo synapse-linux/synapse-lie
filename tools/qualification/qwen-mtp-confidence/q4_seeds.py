@@ -51,20 +51,28 @@ def telemetry(status):
                 host_delta={k: after[k]-v for k, v in before.items()})
 
 
-def decision(rows):
-    ar1, a, b, c, d, ar2 = (rows[n] for n in NAMES)
-    stable = all(x["per_user"] == y["per_user"] for x, y in ((ar1, ar2), (a, d), (b, c)))
+def paired_rates(a, b, c, d):
+    """Pool equal token counts by time and check both ABBA pairs against control spread."""
     summary = {}
     for field in ("tg", "pp"):
         control = pooled(a[field], d[field])
         candidate = pooled(b[field], c[field])
-        ar = pooled(ar1[field], ar2[field])
         spread = max(a[field], d[field])/min(a[field], d[field])-1
         pairs = [b[field]/a[field]-1, c[field]/d[field]-1]
         passed = min(pairs) > spread if field == "tg" else min(pairs) >= -spread
-        summary[field] = dict(ar=ar, control=control, candidate=candidate, paired=pairs,
-                              control_spread=spread, passed=passed, gain=candidate/control-1,
-                              vs_ar=candidate/ar-1, vs_ar_pairs=[b[field]/ar1[field]-1, c[field]/ar2[field]-1])
+        summary[field] = dict(control=control, candidate=candidate, paired=pairs,
+                              control_spread=spread, passed=passed, gain=candidate/control-1)
+    return summary
+
+
+def decision(rows):
+    ar1, a, b, c, d, ar2 = (rows[n] for n in NAMES)
+    stable = all(x["per_user"] == y["per_user"] for x, y in ((ar1, ar2), (a, d), (b, c)))
+    summary = paired_rates(a, b, c, d)
+    for field, rates in summary.items():
+        ar = pooled(ar1[field], ar2[field])
+        rates.update(ar=ar, vs_ar=rates["candidate"]/ar-1,
+                     vs_ar_pairs=[b[field]/ar1[field]-1, c[field]/ar2[field]-1])
     return dict(stable=stable, matched_counts=a["per_user"] == b["per_user"],
                 follow_up=stable and all(x["passed"] for x in summary.values()), summary=summary)
 
