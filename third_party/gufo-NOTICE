@@ -677,3 +677,11 @@ LIE assigns four final normalization scales to four owner lanes per wave and
 broadcasts them after the existing block barrier. The original reduction order
 and native entry remain preserved. See gufo/qwen-hc-wave-scale.json for the
 source, internal C17/HIP route and separate qualification status.
+
+The optional G01 score diagnostic in tools/qualification/qwen-mtp-confidence/
+adapts ArgmaxConfidenceKernel from gufo-org/gufo at
+4e65a596212dcc9e19c7918fc7c02923432e6202 (MIT, copyright 2026 gufo contributors),
+src/families/qwen/qwen4exp_engine/rocm/kernels_moe.hip.cpp. See gufo/LICENSE.
+The LIE probe uses its own four-word result, checks vocabulary indices and
+compares the remapped ID with the ordinary greedy path. It observes scores
+without changing draft selection or the shipped provider pin.

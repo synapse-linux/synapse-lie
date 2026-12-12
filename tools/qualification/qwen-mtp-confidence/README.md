@@ -1,0 +1,68 @@
+# Greedy vector proposal confidence on Halo
+
+This G01 diagnostic measures the probability of the draft head's local
+winner before verification. The target still makes the same decisions.
+It adds device work, a larger readback and host logging. Do not use
+these runs for timing or ship the instrumented binary.
+
+The numerical reference is Gufo
+[`ArgmaxConfidenceKernel`](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/rocm/kernels_moe.hip.cpp#L898-L940)
+under the [MIT license](../../../third_party/gufo/LICENSE).
+Keep the existing argmax and reduce finite exponentials relative to
+the selected logit using 32 waves of 32 lanes. On the subset path the
+distribution covers 98,304 prefix rows plus 1,024 table entries. Its
+denominator can differ from a softmax over the full 248,320 rows.
+
+## Reproduction
+
+Run the log tests without ROCm from the repository root.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence
+python3 -B "$tool/test_analyze.py"
+```
+
+With a matching HIP compiler, the isolated numerical probe can be built
+separately. Follow [coordination](../../../docs/COORDINATION.md) before
+any GPU operation. This example only builds the fixture.
+
+```sh
+hipcc -std=c++20 --offload-arch=gfx1151 -Iinclude -O2 -ffast-math -fno-finite-math-only \
+  -c "$tool/confidence.hip" -o "$scratch/confidence.o"
+hipcc -std=c++20 --offload-arch=gfx1151 -Iinclude -O2 "$tool/fixture.cpp" \
+  "$scratch/confidence.o" -o "$scratch/fixture"
+```
+
+Run the fixture under the assigned keeper before the model. Require
+18 cases against host FP64 (relative error at most 2e-6 and matching
+threshold decisions), three invalid layout refusals and exit zero.
+Cases include ties, nonfinite logits, table boundaries, 0.5999 and 0.6001.
+
+Use `python3 -B "$tool/instrument.py" "$batch" "$scratch/batch.cpp"`
+on a private copy of the composed ROCm translation unit at LIE
+`25eb42d45` (embedded Gufo `f783fedb`). The SHA check prevents applying
+the edit to a different source. Recompile that object with the original
+provider flags and `-I"$tool"`, replace it in a private provider archive
+and link the extra HIP object into the target-commit trace harness.
+Retain input and output hashes and the exact build commands.
+
+## Trace contract
+
+The original single-word token buffer is too small for a score. Borrow
+four idle top-k words on the same stream for greedy heads only. Remap
+the first word with the original device function. Check it against
+the independently indexed table entry after synchronization. No new
+buffer lifetime crosses that boundary.
+
+Each `G01_CONFIDENCE` line carries vector size, head index, base position,
+logit count, local ID, physical ID and probability bits. `analyze.py`
+joins these to `G01_DRAFT` in order by group, position and physical ID.
+Scalar heads are reported separately. Require all output IDs, accepted
+counts and positions to agree with the sealed reference. Bins include
+their lower edge. The final bin includes one.
+
+The [upstream policy](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/engine.cpp#L2790-L2815)
+can drop the last greedy draft below 0.60F after stop and lookup checks.
+Here the count below 0.60F is descriptive. It cannot predict later
+positions, rescheduling, a different draft distribution or net throughput.
+Any intervention needs a separate uninstrumented comparison.
