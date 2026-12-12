@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Reproduce the two traced Q4 binaries, reusing the pinned device image."""
+"""Reproduce the Q4 qualification binaries, reusing the pinned device image."""
 from hashlib import file_digest
 import json
 import os
@@ -19,8 +19,9 @@ OLD = TREE/"evidence/g01-unified-q4-prefill-forensics-20261212-r1"
 FRONT = TREE.parent/"q4-deepseek41-integration/evidence/qwen-cohort-depth256k-20261205-r1/core-bench.c"
 OUT = Path(sys.argv[1]).resolve()
 TIMING = sys.argv[2:] == ["--timing"]
-if sys.argv[2:] and not TIMING:
-    raise SystemExit("Expected evidence directory and optional --timing")
+PLE = sys.argv[2:] == ["--ple"]
+if sys.argv[2:] and not (TIMING or PLE):
+    raise SystemExit("Expected evidence directory and optional --timing or --ple")
 PROGRAM = "synapse-lie-bench"
 ENV = dict(os.environ, HIP_VISIBLE_DEVICES="-1", ROCR_VISIBLE_DEVICES="-1", CUDA_VISIBLE_DEVICES="-1",
            LD_LIBRARY_PATH=os.pathsep.join(map(str, (
@@ -67,7 +68,7 @@ files = ["src/core_owner_schedule.c", "src/core_preparation.c", "src/worker_inte
 assert run("source", "git", "-C", TREE, "diff", "--name-only", CONTROL, FIX, "--", "src", "include",
            "adapters", "kernels", "tools/lie-bench.c").read_text().splitlines() == files
 run("delta", "git", "-C", TREE, "diff", "--exit-code", FIX, "--", "src", "include", "adapters", "kernels", "tools/lie-bench.c")
-reads = Path(__file__).with_name("owner-policy.c" if TIMING else "reads.c")
+reads = Path(__file__).with_name("ple-intervals.c" if PLE else "owner-policy.c" if TIMING else "reads.c")
 shutil.copyfile(reads, OUT/reads.name)
 shutil.copyfile(__file__, OUT/"relink-reads.py")
 observer = compile_c(reads.stem, PROGRAM, OUT/reads.name)
@@ -82,6 +83,8 @@ proof = dict(original=prior["binary_sha256"], source_sha256=sha(FRONT),
              sources={f: sha(TREE/f) for f in files}, hip_fatbin_sha256=prior["hip_fatbin_sha256"],
              binaries={}, gpu_run=False)
 for arm, rev in (("control", CONTROL), ("candidate", FIX)):
+    if PLE and arm == "control":
+        continue
     exe = OUT/(PROGRAM if arm == "candidate" else "control-bench")
     args = json.loads((OLD/"link-cohort.argv.json").read_bytes())
     args[args.index("-o")+1] = str(exe)
@@ -90,7 +93,9 @@ for arm, rev in (("control", CONTROL), ("candidate", FIX)):
         args[args.index("CMakeFiles/synapse-lie-bench.dir/tools/lie-bench.c.o")] = str(cli)
         assert args.count("liblie_core.a") == 2
         args = [str(candidate_core) if x == "liblie_core.a" else x for x in args]
-    if TIMING:
+    if PLE:
+        wrappers = ["main", "lie_sequence_prefill", "lie_row_stage_copy_finish", "lie_row_reader_wait"]
+    elif TIMING:
         # Remove every observation wrapper from the retained link line.
         omit = {str(OLD/"intervals.o"), str(OLD/"observer.o")}
         assert omit <= set(args)
@@ -102,6 +107,12 @@ for arm, rev in (("control", CONTROL), ("candidate", FIX)):
     run(arm+"-link", *args)
     symbols = run(arm+"-symbols", "nm", exe).read_text()
     assert all(" T __wrap_"+k+"\n" in symbols for k in wrappers)
+    if PLE:
+        # A wrapper definition alone does not establish a call site.
+        with subprocess.Popen(["objdump", "-d", exe], stdout=subprocess.PIPE) as disasm:
+            calls = {line.split(b"<")[-1].strip() for line in disasm.stdout if b"call" in line and b"<__wrap_" in line}
+            assert disasm.wait() == 0
+        assert all(("__wrap_"+k+">").encode() in calls for k in wrappers[1:])
     if TIMING:
         assert all("__wrap_"+k+"\n" not in symbols for k in
                    ("lie_core_diagnostics_snapshot", "lie_job_event_drain", "lie_inference_run",
@@ -118,4 +129,4 @@ for arm, rev in (("control", CONTROL), ("candidate", FIX)):
     proof["binaries"][arm] = dict(name=exe.name, sha256=sha(exe), identity=identity)
 proof["inputs"] = {p.name: sha(p) for p in sorted(OUT.iterdir()) if p.suffix in (".o", ".py", ".c", ".a")}
 (OUT/"proof.json").write_text(json.dumps(proof, indent=2)+"\n")
-print("Both masked identities and HIP images verified")
+print("Masked identities and HIP images verified", *proof["binaries"])

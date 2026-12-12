@@ -1,3 +1,14 @@
+## December 12 — Q4 prefill and row collection
+
+The [2K consumer trace](../tools/qualification/qwen-mtp-confidence/README.md#q4-consumer-wait-and-dispatch-overlap)
+separates time in the owner wait from reader activity. On the first
+three identical inputs the two controls differed by 67.6 ms per prefill
+before a split was possible. Mean wait fell from 83.16 to 0.001 ms.
+In the separate GPU traces the longest measured wait was only 4.09 ms,
+with at least 4.06 ms overlapping kernel execution. The slow case still
+needs a simultaneous trace. The six diagnostic cohorts matched all
+6,144 output IDs against the AR control. The split remains opt-in.
+
 ## December 12 — Q4 cancellation and return to one user
 
 The corrected owner passed the [Q4 HTTP replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-http-disconnect-and-return)

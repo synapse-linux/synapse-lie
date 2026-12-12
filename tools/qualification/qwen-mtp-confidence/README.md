@@ -403,3 +403,32 @@ the third arm enables `LIE_DIAG_QWEN_Q4_SEED_PEERS=1`. Its completion
 witness must show the split at width eight. This proves which host
 path completed. Graph selection, speed and general output quality
 require separate evidence.
+
+### Q4 consumer wait and dispatch overlap
+
+The link probe in [ple-intervals.c](seed_peers/ple-intervals.c) is for one
+synchronous C8 cohort with exactly one prepared 2,048-token prompt per
+user. It timestamps the call to collect the rows inside the stage finish
+and prints after the owner has joined. Reader activity starts earlier.
+A ready ticket can skip the wait entirely. The remainder of stage finish
+includes the host copy, bookkeeping and retirement.
+
+The first four runs use MTP with the peer split off, on, on, off. Two
+separate runs p and q repeat a and b under rocprofv3. Only the first
+three prefills precede any possible three-row split. In these six marked
+intervals the replay counts the union of kernel spans and bounds the
+overlap with the consumer wait using the marker enclosure. It assumes
+the same time scale, permits different clock origins and rejects marker
+slack above one millisecond. Neither CPU wait nor kernel dispatch time
+measures idle device time. Avoid adding overlapping work.
+
+Run from the unified qualification worktree with the retained inputs.
+A local masked relink uses the documented seed-peer prerequisites and
+`seed_peers/relink-reads.py <unused-evidence-directory> --ple`. It checks
+call sites, the masked identity and the pinned device image. The replay
+uses the original receipts and requires no relink or GPU.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/ple_intervals.py \
+  evidence/g01-unified-q4-ple-intervals-20261212-r1
+```
