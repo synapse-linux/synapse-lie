@@ -576,6 +576,16 @@ def main():
             or set(matched_16k["raw_sha256"]) != {"q4-16k-c1", "q4-16k-c8"}
             or len(set(matched_16k["raw_sha256"].values())) != 2):
         raise SystemExit("Matched Spark Q4 C1/C8 witnesses differ from source")
+    q4_128k_c2 = corrected["q4_128k_c2"]
+    paced_c1 = q4_128k_c2["archived_c1"]
+    if (not q4_128k_c2["same_build_exact_c1"] or q4_128k_c2["build"] != final_q4["build"]
+            or paced_c1["build"] != q4_128k_c2["build"]
+            or paced_c1["protocol"] != "paced-incremental-corpus-walk"
+            or (q4_128k_c2["decode_batches"], q4_128k_c2["decode_batch_rows"],
+                q4_128k_c2["decode_single_calls"]) != (127, 254, 2)
+            or any(len(value) != 64 for value in (
+                paced_c1["sha256"], q4_128k_c2["raw_sha256"], q4_128k_c2["physical_input_sha256"]))):
+        raise SystemExit("Spark Q4 128K C2 lost its same-build output and decode-width evidence")
     detailed_tables = (
         (deep_q2, "g01-spark-q2-deep-cohorts-table", "Spark original Q2 deep C4 and C2 cohorts",
          (("q2-128k-c4", 4, 131072), ("q2-256k-c2", 2, 262015))),
@@ -583,6 +593,8 @@ def main():
          (("q4-16k-c4", 4, 16384), ("q4-64k-c2", 2, 65536))),
         (matched_16k, "g01-spark-q4-matched-16k-table", "Spark original Q4 matched C1 and C8 at 16K",
          (("q4-16k-c1", 1, 16384), ("q4-16k-c8", 8, 16384))),
+        (q4_128k_c2, "g01-spark-q4-128k-c2-table", "Spark original Q4 C2 at 128K",
+         (("q4-128k-c2", 2, 131072),)),
     )
     for cohort, table_id, heading, cases in detailed_tables:
         if cohort["exit"] != 0 or not cohort["complete"] or not cohort["exact_c1"]:

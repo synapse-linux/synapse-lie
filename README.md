@@ -215,6 +215,12 @@ same-build C1 control. The aggregate end-to-end rate is 3.58 tok/s at
 C8, with prefill included. Each width contributes one cold observation.
 [Matched Q4 C1 and C8](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-matched-c1-and-c8-at-16k).
 
+At **131,072 physical tokens per user**, the same Spark Q4 build reaches
+C2 AR with **470.18 / 14.28 tok/s** median per-user PP/TG and all 256
+output IDs matching its paced C1 reference. The one cold cohort measures
+0.45 tok/s end to end including both prompts.
+[Spark Q4 128K C2](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-c2-at-128k).
+
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP

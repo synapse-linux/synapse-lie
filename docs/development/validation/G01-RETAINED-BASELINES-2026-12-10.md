@@ -1512,9 +1512,9 @@ the blocked-wait savings by 11.10 and 6.94 ms. The probe itself takes
 8.69–10.02 ms. Reflink and header setup, 6.50–7.72 s across the four
 private files, and model loading precede the request timers. Shared
 extents can still share storage-device caching. The matching criterion
-refers to filesystem page residency at submission. A warm comparison,
-an uninstrumented timing confirmation and the affected depth checks
-remain pending. Keep the synchronous default pending those gates.
+refers to filesystem page residency at submission. The follow-up below
+tests uninstrumented timing and warm residency. The affected depth
+checks remain pending.
 
 All 512 output IDs, 49 collection hashes, the frozen/independent
 review and two empty retirement scans verify. Peak CPU is 80.0 °C.
@@ -1526,6 +1526,47 @@ Release `d6db38fc60ed5a46bfd2fa5496dad9aec36579916e4f375b649bde1ef3fc9fe5`.
 Registry `b37b33b3c7123178185ae3d90a6d24ac92f10986c951f45f90b72236bde4d711`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-current-async-reflink-20261212-r1/`.
 Run `python3 review.py remote "$(cat plan.sha256)"` in that scope.
+
+#### Halo Q4 reader confirmation without per-request probes
+
+Two opposing timing pairs use the same release allocation, original Q4
+C1 MTP, physical PP2048, chunk2048 and TG128, and prefix retention off.
+Each process uses its own private reflink of the original model bytes.
+The timing build omits the page, read and dependency probes. Four separate
+diagnostic processes preserve the same HIP image and reader archive.
+
+| First request | PP off → on (tok/s) | TG off → on (tok/s) | First-token latency off → on (ms) |
+| --- | ---: | ---: | ---: |
+| Synchronous first | 811.94 → 886.30 (+9.16%) | 33.34 → 32.90 | 2,747.54 → 2,534.91 |
+| Async first | 848.06 → 758.83 (−10.52%) | 33.40 → 28.68 | 2,636.78 → 2,919.29 |
+
+The six paired repeated requests give pooled medians of 1,652.24 →
+1,652.34 PP and 34.537 → 34.514 TG. Maximum absolute paired changes
+are 0.226% PP and 0.132% TG. In the diagnostic processes exactly
+34,002 pages are missing before the first gather and none are missing in
+the paired repeats. Both reader arms issue 32,055 first-request reads
+with zero row-cache hits. The async probe pairs increase the blocked PLE
+interval from 1,218.26 to 1,709.11 ms and 1,347.13 to 1,874.97 ms.
+The earlier cold gains do not repeat, so keep the synchronous default.
+Physical storage-device caching remains unobserved.
+
+Host replay verifies matching dispatch summaries. The slower timed
+async start also takes 24.71 s to reach readiness against 20.06 s for its
+control. Whole-phase VM counters include loading and repeated requests.
+They cannot attribute first-request wait to reclaim or device I/O. If
+the long-frontier check shows a material PLE wait, sample reader and
+device activity at the gather boundary with the same page set. Use a
+separate diagnostic arm so the foreground probe stays out of timing.
+
+All 4,096 emitted IDs and speculation counters agree. Independent replay,
+86 sealed artifact hashes, eight private-file retirement receipts and
+two empty external process/KFD scans pass. Peak CPU is 86.625 °C.
+Plan `bc4d2be66dc26ac4ce318be6120fd4eb7fabb742147a7fcc1cf1aa4359a1a9d0`.
+Strong closure `db6a4cce78f76ff3f5a14f63ab08be9f688e7bbe4919f79596fb321ccd27669c`.
+Release `3dbd6901876569a86878532d85348f5c8933ef831d772e6e7fe51b178964c1d8`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-ple-current-async-confirmation-20261212-r1/`.
+Replay `python3 review.py remote "$(cat plan.sha256)"` and
+`python3 replay-host-attribution.py` from that scope.
 
 #### Four-head dense F32 attention at fixed 2K
 
@@ -2667,6 +2708,33 @@ models retain their own terms. The following entries inform the
 existing G01 work without adding a runtime dependency.
 [Catalog](https://github.com/lxe/inference-optimization/tree/eae24f705385ac425f33048988bb196db53dc083),
 [notice](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/NOTICE.md).
+
+The small-width verifier case study reports faster target verification
+after switching to decode kernels, yet misses its full-cycle break-even
+gate on the donor's host-resident MoE. Apply the same accounting on Halo
+to the reached Q2 verifier widths. Measure draft, target and commit over
+one complete cycle and normalize by committed tokens. Reconcile grouped
+dispatches and any rereads against expert-route bytes before attributing
+the cost to the weight format. The donor's hardware and acceptance
+threshold are specific to its experiment.
+[Small-width verifier](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/speculative/verify-on-multitoken-decode-kernels.md) ·
+[Executed-route byte accounting](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/price-moe-floor-from-timed-routing-bytes.md).
+
+Decode rounds between cold prompt chunks are a diagnostic comparison
+for FAIR and SWEEP under the G01.C exclusivity contract. The catalog
+includes a cadence experiment on other engines with a different service
+policy. Its pause and latency metrics are transferable to the existing
+G01 test matrix.
+[Prefill cadence and decode latency](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/prefill-batching/prefill-cadence-vs-decode-latency.md).
+
+Weight precision remains a separate constraint. The catalog's BF16
+hi/lo router reports finite approximation error despite the title's
+use of “exact.” A different entry demonstrates bit-exact BF16 storage
+round trips but reports a slower exact kernel once out-of-window
+exponents are handled. Preserve the existing FP32 values and check
+ordered route IDs on real inputs when screening a low-level change.
+[Router numerical scope](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/gemm-gemv/exact-fp32-router-bf16-hi-lo-split.md) ·
+[Lossless codec counterexample](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/gemm-gemv/bf16-11bit-lossless-codec-escape-cliff.md).
 
 The same-model PLE rewind entry is a useful follow-up to the existing
 per-row MTP rollback path. It rebuilds the accepted conv history from
@@ -6644,6 +6712,30 @@ Strong collection `83bea7620b8625420c439b97590552282778e2525c1ceeb3547cc696feb64
 Registry `db4f861ffe076183f7853f20d7242d0dbe287384cf2781b1fcba3190767badd7`.
 Replay `python3 replay.py` in
 `worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-16k-c8-20261212-r1/`.
+
+### Spark original Q4 C2 at 128K
+
+The normal `c469cfd5f` build runs one cold original Q4 AR cohort at
+physical chunk2048, TG128 and native RoPE with cache off. The C17
+client submits two 131,072-token prompts. Each executes 64 chunks.
+The decode ledger records 127 two-row calls and two single-row calls.
+All 256 output IDs agree with the archived same-build C1 frontier on
+the same physical input. The paced C1 suffix protocol serves as an
+output witness. The timing below covers a cold full prompt per user.
+
+| Users | Physical prompt per user | Median PP per user (tok/s) | Median TG per user (tok/s) | Aggregate end-to-end TG (tok/s) | TTFT range (s) | Peak CUDA (MiB) | IDs matching C1 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| C2 | 131,072 | 470.18 | 14.28 | 0.45 | 553.06–557.63 | 88,082 | 256/256 |
+
+The end-to-end denominator includes both prefill intervals. Platform and
+GPU peaks are 83.9 °C and 75.0 °C. Ten sealed artifact hashes and 15
+retrieved files verify. External release confirms the original lock
+and two empty owned-process and GPU-client scans. SP18 remains open.
+Plan `f9ae0c2a19d00f4262d099b01457a3d069403bff42dfe4089c91e8812e6b66be`.
+Registry `578a2c9d96562aefa2088711ead374ac942069826f3c52ce5f9100ea5934a1c4`.
+[Cohort data](g01-spark-gdn-cohort-parity-2026-12-11.json).
+Run `python3 replay.py` from
+`worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-128k-c2-20261212-r1/`.
 
 ### Spark original Q4 C1 device guard
 

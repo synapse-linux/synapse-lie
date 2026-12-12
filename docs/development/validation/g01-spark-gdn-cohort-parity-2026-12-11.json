@@ -150,6 +150,52 @@
     "samples_per_case": 1,
     "suite": "core"
   },
+  "q4_128k_c2": {
+    "archived_c1": {
+      "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+      "protocol": "paced-incremental-corpus-walk",
+      "scope": "g01-spark-q4-c1-source-paced256k-20261211-r1",
+      "sha256": "5b68894d66418fcfa683e7b6de469d578cbf7a82207b03fd3058c51faf8bf281"
+    },
+    "bench_sha256": "79fa1bdc498fb1be487ca0d989545b9f9792a9554e5f2b76cd8a0c2daaf94fa0",
+    "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+    "cases": {
+      "q4-128k-c2": {
+        "aggregate_total_tg": 0.4518602582558995,
+        "exact_c1": true,
+        "exact_ids": 256,
+        "first_differences": [
+          null,
+          null
+        ],
+        "gpu_peak_c": 75.0,
+        "peak_cuda_mib": 88082,
+        "platform_peak_c": 83.9,
+        "pp": 470.17670201795994,
+        "prompt": 131072,
+        "tg": 14.27617527229837,
+        "ttft_ms": [
+          553055.22072,
+          557633.817057
+        ],
+        "width": 2
+      }
+    },
+    "complete": true,
+    "decode_batch_rows": 254,
+    "decode_batches": 127,
+    "decode_single_calls": 2,
+    "exact_c1": true,
+    "exit": 0,
+    "physical_input_sha256": "e82766580fd06f8535d300a96835d9b96ab4d4ec3ed7643377c3cc5176f6a079",
+    "plan_sha256": "f9ae0c2a19d00f4262d099b01457a3d069403bff42dfe4089c91e8812e6b66be",
+    "raw_sha256": "b2091d116e394dfa25fd4c3b1efac31d158884ba6efd0ce613a29f9bc400a870",
+    "reason": null,
+    "registry_sha256": "578a2c9d96562aefa2088711ead374ac942069826f3c52ce5f9100ea5934a1c4",
+    "same_build_exact_c1": true,
+    "strong_sha256": "f92b0b767cb1c5a35699e04a2b4f89ed313fd457c6d25a6118bc805ed7a4f821",
+    "verified_files": 15
+  },
   "q4_matched_16k": {
     "archived_c1": {
       "build": "e059f4d7ee2d11a298c72cbd4914a3e7f27c6ee4",
