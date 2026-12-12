@@ -193,6 +193,36 @@ Release `33f28034177842f93a0a8b9f55357b813896b06fefa65c9a84310f3c0b44d401`.
 Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
 from `worktrees/g01-halo-serving/evidence/g01-halo-q4-short-mtp-ple-extent-20261212-r2/`.
 
+#### Halo Q4 long reads in the repeated cold-storage probe
+
+An independent replay rehashes the original read, dependency and token
+receipts from both extent-encoding scopes. All four probes request the
+same 32,055 original-byte row offsets. The slow plain R2 gather reaches
+50% completion at 6.039 s, 90% at 6.420 s and 100% at 6.501 s from
+submission. In the corresponding plain R1 gather the points are
+45.55, 80.06 and 90.00 ms.
+
+| Probe | Blocked PLE (ms) | Reads ≥20 ms | Reader threads with a ≥20 ms read | Union of ≥20 ms reads during wait (ms) | Time after last read (µs) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| R1 encoded | 939.25 | 0 | 0 | 0 | 37.9 |
+| R1 plain | 68.39 | 0 | 0 | 0 | 36.7 |
+| R2 encoded | 1,106.48 | 0 | 0 | 0 | 36.9 |
+| R2 plain | 6,481.02 | 3,062 | 32 | 6,287.10 | 99.8 |
+
+Every long read in the slow probe sees at least one missing page.
+These calls span 97.0% of the blocked interval, and the total thread
+CPU brackets are 0.498 s across all 32 workers. The measured delay lies
+inside concurrent host read calls. The probe observes residency and
+completion, with no block-level timestamps. Storage-device queuing,
+filesystem wait and interference remain unresolved. The result
+supports keeping both encoding policies diagnostic. The next
+discriminating observation is short-interval block completion and
+queue telemetry aligned with the gather, alongside identical private
+inode and token checks.
+
+Run `python3 read-tail.py | cmp - read-tail.json` in
+`worktrees/g01-halo-serving/evidence/g01-halo-q4-short-mtp-ple-extent-20261212-r2/`.
+
 #### Halo F32 value lookahead on full dense tiles
 
 The active four-head F32 kernel accounts for 10.51% and 10.82% of the
