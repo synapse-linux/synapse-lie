@@ -1,3 +1,28 @@
+## December 12 — Compare buffered PLE readers with exact page identities
+
+The diagnostic `d68ac1368` samples the original Q4 table pages before
+the host reader accepts each gather. The relink preserves the
+`912c8b9ec` HIP image, and one binary selects synchronous buffered
+reads or the existing opt-in io_uring backend. Normal and
+ASan/UBSan/LeakSanitizer fixtures each pass ten cases.
+
+On physical PP2048/TG128, the four C1 MTP processes reach the
+requested backend and all 2,048 output IDs are exact. Each request
+touches the same set of 34,002 pages. The eight paired observations
+have different missing-page sets. The first-request missing counts
+are 303 versus 1,649 and 3,383 versus 6,336. The differences in the
+first-token timings track the differences in blocked PLE time to
+within 10.11 ms. The raw steady PP medians are 1,620.61 versus
+1,543.06 tok/s, under different residency. The reader default remains
+synchronous. The two io_uring arms each report 32 rings, 16,028
+batches and no reader failure.
+
+All 41 hashes, independent review and two retirement scans pass.
+Plan `3d890769ab01c3ebee7301411aa951c75275671929952eb50c956adaf130ee23`.
+Release `7faf35c6884ca56c887ceed4430a9592538f2fe5ab1848b39589ee0ea8ac1622`.
+Run `bash collect-completed.sh` from
+`evidence/g01-halo-q4-ple-current-async-pages-20261212-r1/`.
+
 ## December 12 — Measure the Q4 encoded PLE cache capacity
 
 Original Q4 C1 at physical PP2048/TG128, chunk2048 and release context
