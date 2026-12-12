@@ -9356,17 +9356,17 @@ greedy cohort. The source does not replay every accepted proposal through
 an independent target decode in the common greedy path.
 
 `CompleteBatchRows` selects each sequence's logits and invokes
-`FinishDecode` in request order. The ordinary greedy GPU verifier
-downloads the small argmax record and synchronizes the stream.
-`Executor::Rollback` then downloads the full kept frontier and
-synchronizes again, including on an all-accepted chain when host logits
-are needed. For a full cohort with eight such speculative sessions, the
-frontier payload is 8 × 248,320 F32 words, or 7,946,240 bytes. This is a
-payload derived from the source geometry. Stream waits, shared device
-memory traffic and transport cost remain unmeasured on the reached C8
-path. The baseline C8 AR completion also downloads frontier logits
-per sequence. Price the incremental sync and state-restore costs before
-changing target arithmetic or the proposal controller.
+`FinishDecode` in request order. The [per-user trace](#halo-q2-c8-proposal-stability)
+corrects the initial GPU-only reading. In the composed provider,
+`defer_head` or `has_batch_drafts` disables `gpu_greedy`.
+For these speculative multi-user rows, `SelectBatchLogits` downloads
+both rows per user and synchronizes before the host decision.
+The kept frontier is copied from host logits. Eight width-two chains
+request 8 × 2 × 248,320 F32 words, or 15,892,480 logical bytes,
+versus 7,946,240 for eight plain rows. The eligible singleton tail can
+use the GPU argmax and download a kept frontier in `Executor::Rollback`.
+These are source-derived payloads. Transfer costs and physical bandwidth
+cannot be inferred from them.
 
 A separate diagnostic relink of the historical cohort frontend retains
 the entire HIP device image at
@@ -9632,6 +9632,128 @@ runs=../g01-unified-qualification/evidence
 python3 tools/qualification/report-g01-c8-inputs.py --order-control "$runs/g01-unified-q2-c8-order-20261212-r1"
 ```
 
+
+#### Halo Q2 C8 proposal stability
+
+The December 12 diagnostic isolates one correctness issue in the
+predictor. It cannot establish a throughput improvement. The matched
+[unprofiled crossover](g01-halo-c8-inputs-2026-12-12.json) still shows
+474/544 accepted and 100.42 vs 87.09 AR on the December 4 input, then
+330/686 and 79.16 vs 89.33 AR on the December 11 input. Four streams on
+the former repeat just two IDs. The target pays for rejected positions
+as well as accepted ones. On the second input 99 calls must average
+115.79 ms to break even. They averaged 128.72 and 132.62 ms. The
+instrumented full-cohort comparison above assigns the largest increase
+to the wider target forward.
+
+**Controller audit.** In LIE's composed ROCm engine at `6226944e0`,
+`Session::DecodeBatchImpl` sets `batch_drafts = 1` for `vector_mtp`
+and skips both `lie_qwen_mtp_batch_choose` and
+`lie_qwen_mtp_batch_observe`. See
+`adapters/gufo-state/qwen-mtp-predictor-batch-exact-target-edits.json`
+and `src/models/qwen_mtp_batch.c`. In this cohort the vector path
+proposes one draft whenever eligible. The automatic label in the
+earlier runs describes the choice of execution path. It does not show
+adaptive width selection. A subsequent predictor catch-up uses retained
+hidden rows with successor tokens in `lie_qwen_draft_replay`.
+`lie_qwen_decode_finish` commits the retained target prefix. Only an
+eager sampled correction can enter the separate correction replay branch
+there. The diagnostic observes greedy commits and target widths, with
+no sampled cycles or correction replays.
+
+Two external source controls establish design differences. There is no
+matched external speed result in this audit.
+
+* [ds4 Qwen3.8](https://github.com/antirez/ds4/blob/68112aaa8e8edefd8657d7f7a648c8f98666ed12/ds4.c#L78130-L78184)
+  checks the first token and one or two proposals in a shared pass.
+  The automatic second draft needs eight consecutive first-draft hits
+  to engage. Exact sampling can need a replacement after rejection.
+  The [server switch](https://github.com/antirez/ds4/blob/68112aaa8e8edefd8657d7f7a648c8f98666ed12/ds4_server.c#L16039-L16042)
+  gates the Qwen speculative batch route on Metal. Its
+  [selector](https://github.com/antirez/ds4/blob/68112aaa8e8edefd8657d7f7a648c8f98666ed12/ds4.c#L84296-L84346)
+  compares speculative cycle time with plain time times one plus
+  acceptance, periodically probing both. This gate excludes the
+  tested ROCm platform.
+* [Gufo batch policy](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/mtp_policy.hpp#L210-L305)
+  prices expected retained tokens per millisecond by concurrency and
+  context. It includes zero proposals and revisits widths. The
+  [engine](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/engine.cpp#L2685-L2724)
+  consults that policy for eligible greedy groups. It supports
+  [GPU greedy decisions](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/engine.cpp#L2028-L2048)
+  and KV-only predictor work. LIE embeds the earlier `f783fedb` with
+  local ownership edits. A width-zero experiment must price predictor
+  maintenance and transitions as well as a separate pure AR control.
+
+**Before repair.** The [original trace](g01-halo-c8-drafts-2026-12-12.json)
+used the December 11 ordered physical IDs, eight 8,192-token inputs,
+chunk 2,048, capacity 16,384, greedy TG128, ignored EOS, no cache and
+depth two. All commands completed. The frozen review and its local
+replay failed because the reviewer required device picks for every
+speculative decision. This was an incorrect assumption. The subsequent
+offline audit keeps the failed result and checks host decisions against
+the next reference token. All four outputs match, yet there are three
+different proposal trajectories.
+
+| Run | Groups | Accepted / offered | Host / GPU decisions | First difference from run 1 |
+| --- | ---: | ---: | ---: | --- |
+| 1 | 99 | 330 / 686 | 682 / 4 | Control |
+| 2 | 99 | 330 / 686 | 682 / 4 | None |
+| 3 | 99 | 331 / 685 | 681 / 4 | Group 54, user index 1 at 8267, 11 rejected vs 12620 accepted |
+| 4 | 98 | 330 / 686 | 683 / 3 | Group 73, user index 0 at 8293, 33458 accepted vs 532 rejected |
+
+Both first differences have identical group layout and anchor tokens.
+The prior groups retained 12 and 11 rows respectively. The earlier
+untraced stream-seven mismatch has no equivalent event record to prove
+the same cause. Equal accepted totals alone miss the fourth run's change.
+
+**Storage repair.** In the pinned executor `mtp_h` aliases `xn`.
+When more than eight predictor rows remain and the remainder modulo
+eight differs from one, the old gather bound `tail.inject` to `mtp_h`.
+The HC combine writes normalized output to `xn` while other blocks can
+still read injection partials there. The
+[upstream gather](https://github.com/gufo-org/gufo/blob/4e65a596212dcc9e19c7918fc7c02923432e6202/src/families/qwen/qwen4exp_engine/rocm/batch.cpp#L477-L505)
+informed the MIT adaptation in `cb4ab43c6`. Gather into `base.inject`
+in stream order, skipping self copies. Each selected source index is at
+least its destination and later sources strictly increase. The change
+adds no buffer and keeps tensor types. The state-access recipe changes
+SSD identity to avoid reusing state from the old binding.
+
+The extracted gather under ASan/UBSan exercises 9,837 synthetic layouts
+with two through eight sessions. All 8,333 compact cases expose the
+alias before the repair (expected exit 1), zero after (exit 0).
+The composed recipe check covers both guarded and earlier variants.
+Five focused CTests pass in normal and sanitizer builds. LeakSanitizer
+under ptrace required an unrestricted host rerun, which passed.
+The sentinels detect overlap. They do not measure a GPU race frequency.
+
+**After repair.** The [diagnostic relink](g01-halo-c8-inject-2026-12-12.json)
+replaces only the provider batch object, preserving the instrumented
+frontend, build ID `6226944e0` and HIP image
+`203ce4ed69528f2ac1513fc00303d284f279a8665792113193a826a4e108a32a`.
+The binary hash changes. The new reviewer rejects the old traces for
+draft variation. Each of four new trials matches the first original
+trajectory, including all rejected IDs, 99 groups, 694 per-user
+advances and 686 offers. The 1,380 target positions give 1,024 committed
+IDs (694 + 330) and 356 rejected positions. No accepted token needs
+another target advance in this observed path. All 4,096 emitted IDs
+match the reference. This establishes repeatability for this sample
+only. A fresh complete build, Q4, an independent timing control and
+broader quality checks remain open.
+
+All paths below are under `worktrees/g01-unified-qualification/evidence/`.
+The upstream file audit is in `g01-mtp-upstream-audit-20261212-r1/`.
+The host and relink records are in `g01-unified-mtp-inject-host-20261212-r1/`
+and `g01-unified-mtp-inject-build-20261212-r1/`. The two diagnostic
+scopes below both have successful external retirement, two empty owned
+and KFD scans and 37 and 38 verified hashes respectively. The first
+retains review exit 1, the second exit 0. Plans, executable identities,
+strong closure and release hashes are in the linked reports. Replay
+offline from the unified checkout with the retained evidence.
+
+```sh
+python3 tools/qualification/report-g01-c8-inputs.py --draft-trace evidence/g01-unified-q2-c8-draft-trace-20261212-r1
+python3 tools/qualification/report-g01-c8-inputs.py --compact-inject evidence/g01-unified-mtp-inject-c8-20261212-r1
+```
 
 #### Halo Q2 C8 target recurrence
 
