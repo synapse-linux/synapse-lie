@@ -281,6 +281,10 @@ set_property(SOURCE
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/moe_vector.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_MXFP4_ROWS4_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
+set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/moe_vector.hip"
+                    "${LIE_ROOT}/kernels/hip/qwen_flash/moe_batch_wave64.hip"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_Q4_GATE_ONE_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_cohort_gate.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_IQ2_COHORT_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")

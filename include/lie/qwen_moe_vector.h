@@ -133,7 +133,8 @@ typedef enum {
     LIE_QWEN_MOE_BATCH_WAVE64,
     LIE_QWEN_MOE_BATCH_SINGLE_WAVE64,
     LIE_QWEN_MOE_FIXED_Q2_DOWN,
-    LIE_QWEN_MOE_IQ2_FRAGMENT
+    LIE_QWEN_MOE_IQ2_FRAGMENT,
+    LIE_QWEN_MOE_BATCH_ALL_WAVE64
 } lie_qwen_moe_vector_operation;
 typedef struct {
     lie_qwen_moe_vector_operation operation;
@@ -170,6 +171,10 @@ bool lie_qwen_moe_mxfp4_plane128_plan_make(const lie_qwen_moe_vector_shape *,
  * Device IDs and borrowed buffer extents remain the admitted caller contract.
  * Refusal leaves plan unchanged; there is no allocation or GPU readback. */
 bool lie_qwen_moe_vector_plan_make(const lie_qwen_moe_vector_shape *, lie_qwen_moe_vector_plan *);
+/* Diagnostic only. The caller must establish gfx1151 and an MTP target
+ * before requesting one pass over the full Q4_K expert list. */
+bool lie_qwen_moe_q4_gate_one_plan_make(const lie_qwen_moe_vector_shape *, uint32_t experts,
+                                       lie_qwen_moe_vector_plan *);
 /* Same grouping, workspace and output slots; refusal leaves plan unchanged. */
 bool lie_qwen_moe_iq2_fragment_plan_make(const lie_qwen_moe_vector_shape *,
                                           lie_qwen_moe_vector_plan *);

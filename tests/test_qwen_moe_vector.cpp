@@ -9,6 +9,7 @@
 #define LIE_HIP_QWEN_MOE_VECTOR_HPP
 #define LIE_HIP_QWEN_MOE_BATCH_WAVE64_HPP
 #define LIE_QWEN_MXFP4_ROWS4_GFX1151 1
+#define LIE_QWEN_Q4_GATE_ONE_GFX1151 1
 namespace lie::qwen_hip::moe_vector {
 using namespace lie::moe_vector_reference;
 }
@@ -128,6 +129,69 @@ static bool same_plan_fields(const lie_qwen_moe_vector_plan &a,
             return false;
     }
     return true;
+}
+static void q4_gate_one_contract() {
+    const lie_qwen_moe_vector_shape valid{LIE_GGUF_Q4_K, 2560, 640, 16, 10, 80, true, false};
+    lie_qwen_moe_vector_plan original{}, candidate{};
+    require(lie_qwen_moe_vector_plan_make(&valid, &original) && original.count == 3,
+            "Expected two original Q4 passes after grouping");
+    auto expected = original;
+    expected.steps[1].operation = LIE_QWEN_MOE_BATCH_ALL_WAVE64;
+    expected.steps[2] = {};
+    expected.count = 2;
+    require(lie_qwen_moe_q4_gate_one_plan_make(&valid, 512, &candidate) &&
+            same_plan_fields(expected, candidate), "Single pass changed scratch or geometry");
+    const auto reject = [&](lie_qwen_moe_vector_shape s, uint32_t experts = 512) {
+        require(!lie_qwen_moe_q4_gate_one_plan_make(&s, experts, &candidate) &&
+                same_plan_fields(expected, candidate), "Unexpected Q4 target admitted or plan changed");
+    };
+    for (uint32_t width = 0; width <= 64; ++width) {
+        auto s = valid;
+        s.tokens = width;
+        if (width != valid.tokens)
+            reject(s);
+    }
+    for (auto field : {&lie_qwen_moe_vector_shape::k, &lie_qwen_moe_vector_shape::m,
+                       &lie_qwen_moe_vector_shape::input_stride, &lie_qwen_moe_vector_shape::used}) {
+        auto s = valid;
+        ++(s.*field);
+        reject(s);
+    }
+    auto s = valid;
+    s.storage_type = LIE_GGUF_IQ2_XXS;
+    reject(s);
+    s = valid;
+    s.gated = false;
+    reject(s);
+    s = valid;
+    s.fixed_q2_down = true;
+    reject(s);
+    reject(valid, 511);
+    require(!lie_qwen_moe_q4_gate_one_plan_make(nullptr, 512, &candidate) &&
+            !lie_qwen_moe_q4_gate_one_plan_make(&valid, 512, nullptr), "Missing Q4 plan argument");
+
+    int32_t ids{}, groups{};
+    float gate{}, up{}, input{}, output{};
+    ref::launches.clear();
+    require(lie_hip_qwen_moe_vector(&valid, &gate, &up, &input, &ids, &groups, &output, nullptr)
+            && ref::launches.size() == 3, "Default lost split dispatch");
+    const auto control = ref::launches;
+    const auto run = [&](uint32_t experts, int32_t *scratch) {
+        ref::launches.clear();
+        return lie_hip_qwen_moe_q4_gate_target(&valid, experts, &gate, &up, &input, &ids,
+                                               scratch, &output, nullptr);
+    };
+    require(!run(512, nullptr) && ref::launches.empty(), "Dispatch without scratch");
+    require(run(511, &groups) && ref::launches.size() == 3, "Missing Q4 geometry fallback");
+    require(run(512, &groups) && ref::launches.size() == 2, "Expected one Q4 projection");
+    const auto &group = ref::launches[0];
+    const auto &pass = ref::launches[1];
+    require(!std::strcmp(group.tag.name, "group_moe_batch") && group.args == control[0].args &&
+            group.grid.x == 2 && group.block.x == 128, "Q4 grouping changed");
+    require(!std::strcmp(pass.tag.name, "mul_mat_vec_moe_batch_all") &&
+            pass.args == control[1].args && pass.grid.x == 320 && pass.grid.y == 32 &&
+            pass.grid.z == 1 && pass.block.x == 64 && pass.block.y == 1,
+            "Wrong single-pass kernel, arguments or launch geometry");
 }
 static void plan_comparison_contract() {
     lie_qwen_moe_vector_plan a{}, b{};
@@ -449,6 +513,7 @@ static void iq2_cohort_contract() {
 int main() {
     try {
         plan_comparison_contract();
+        q4_gate_one_contract();
         expert_input_loan_contract();
         routed_gate_pack_contract();
         mxfp4_rows4_contract();

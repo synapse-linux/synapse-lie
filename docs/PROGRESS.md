@@ -1,3 +1,13 @@
+## December 12 — Halo C8 Q4 verification gate
+
+The [mixed Q4 comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-compact-expert-dispatch)
+qualified a single pass for further testing. Aggregate MTP decode
+rose from 71.015 to 71.308 tok/s in a qualification executable. The
+separate split by expert pairs lost all 16 captured-list trials.
+The composed provider now has a default-off diagnostic switch for
+full-width verification only. See the [selection and replay checks](../tools/qualification/qwen-mtp-confidence/README.md#single-pass-q4_k-comparison).
+Keep the original default pending measured provider execution.
+
 ## December 12 — Halo C8 filtered target decisions
 
 The [applied filter trace](development/validation/g01-halo-c8-filter-2026-12-12.json)

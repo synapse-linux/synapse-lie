@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 #include "lie/hip_qwen_moe_vector.h"
 #include "moe_vector.hpp"
+#include "moe_batch_dispatch.hpp"
 #if LIE_QWEN_MXFP4_ROWS4_GFX1151
 #include <cstdlib>
 #include <cstring>
@@ -166,6 +167,26 @@ extern "C" bool lie_hip_qwen_moe_iq2_fragment(const lie_qwen_moe_vector_shape *s
                        ids, groups, int(s->tokens), int(s->used));
     iq2_fragment(*s, p.steps[1], gate, up, input, groups, out, stream);
     return true;
+}
+extern "C" bool lie_hip_qwen_moe_q4_gate_target(
+    const lie_qwen_moe_vector_shape *s, uint32_t experts, const void *gate, const void *up,
+    const void *input, const int32_t *ids, int32_t *groups, float *out, void *opaque) {
+#if LIE_QWEN_Q4_GATE_ONE_GFX1151
+    lie_qwen_moe_vector_plan p;
+    if (lie_qwen_moe_q4_gate_one_plan_make(s, experts, &p)) {
+        if (!gate || !up || !input || !ids || !groups || !out)
+            return false;
+        const auto &step = p.steps[0];
+        const dim3 grid(step.grid.x, step.grid.y, step.grid.z), block(step.block_x, step.block_y);
+        hipLaunchKernelGGL(group_moe_batch, grid, block, 0, static_cast<hipStream_t>(opaque),
+                           ids, groups, int(s->tokens), int(s->used));
+        launch_q4_all_groups(*s, p.steps[1], gate, up, input, groups, out, opaque);
+        return true;
+    }
+#else
+    (void)experts;
+#endif
+    return lie_hip_qwen_moe_vector(s, gate, up, input, ids, groups, out, opaque);
 }
 extern "C" bool lie_hip_qwen_moe_vector(const lie_qwen_moe_vector_shape *s, const void *weights,
                                         const void *up, const void *input, const int32_t *ids,

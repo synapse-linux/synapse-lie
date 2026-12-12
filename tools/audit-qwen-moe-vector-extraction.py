@@ -29,8 +29,12 @@ def recording(s):
         at=i;count+=1
     return out+s[at:],count
 def main():
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True);args=parser.parse_args()
-    p=json.loads((ROOT/'third_party/gufo/qwen-moe-vector-port.json').read_text());ref=ROOT/p['reference_directory']
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--reference',type=Path,help='Alternate path to the same hash-pinned ROCm source tree')
+    parser.add_argument('--wave64-only',action='store_true',help='Check the wave64 source delta only')
+    args=parser.parse_args()
+    p=json.loads((ROOT/'third_party/gufo/qwen-moe-vector-port.json').read_text());ref=args.reference or ROOT/p['reference_directory']
     assert p['source_pin']=='f783fedb9bea2ec7de941f6da4e02f4a4596b29e'
     for n,h in p['reference_files'].items():assert hashlib.sha256((ref/n).read_bytes()).hexdigest()==h,n
     src=(ref/'mmq/mmvq.hip.cpp').read_text();wave=(ref/'mmq/moe_wave64.hip.cpp').read_text();fixed=(ref/'q2_decode_down_rows.inc').read_text();dot=(ref/'mmq/vecdotq.hpp').read_text();gg=(ref/'mmq/ggml-common.h').read_text()
@@ -39,10 +43,27 @@ def main():
       'wave64':wave[wave.index('template<bool single_request>'):wave.index('void mul_mat_vec_moe_batch_wave64')],
       'fixed_q2':fixed[fixed.index('template<ggml_type type, int c_rows_per_block'):],
       'q4_fragment':dot[dot.index('struct Q4MoeFragment'):]}
+    if args.wave64_only:
+        parts = {'wave64': parts['wave64']}
     for n,part in parts.items():
         assert hashlib.sha256(part.encode()).hexdigest()==p['exact_sections'][n],n
+        if n == 'wave64':
+            # Only the optional template parameter and the occupancy guard may differ.
+            for old, new in (('template<bool single_request>', 'template<bool single_request, bool all_groups = false>'),
+                             ('int token = 0;\n    {', 'int token = 0;\n    if constexpr (!all_groups) {')):
+                assert part.count(old) == 1, old
+                part = part.replace(old, new)
         target='moe_batch_wave64.hpp' if n=='wave64' else 'moe_dot.hpp' if n=='q4_fragment' else 'moe_vector.hpp'
         assert part in (ROOT/'kernels/hip/qwen_flash'/target).read_text(),n
+    if args.wave64_only:
+        out = {'scope': 'wave64-only', 'source_pin': p['source_pin'],
+               'reference_sha256': p['exact_sections']['wave64'],
+               'local_section_sha256': hashlib.sha256(part.encode()).hexdigest()}
+        with args.output.open('x') as f:
+            json.dump(out, f, indent=2)
+            f.write('\n')
+        print(json.dumps(out))
+        return
     a=gg.index('GGML_TABLE_BEGIN(uint64_t, iq2xxs_grid, 256)');b=gg.index('GGML_TABLE_END()',a)+len('GGML_TABLE_END()');table=gg[a:b]
     assert hashlib.sha256(table.encode()).hexdigest()==p['exact_sections']['iq2_codebook']
     assert table in (ROOT/'kernels/hip/quantized_codebooks.hpp').read_text()

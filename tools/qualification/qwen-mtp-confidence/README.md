@@ -129,6 +129,24 @@ unprofiled runs to measure throughput.
 
 ## Single-pass Q4_K comparison
 
+The measured executable used a link-time wrapper. To qualify the
+composed provider separately, set `LIE_DIAG_QWEN_Q4_GATE_ONE=1`
+before process startup. Omit it for the original split. The guarded
+gfx1151 provider admits only an MTP target with Q4_K gate/up, MXFP4
+down, 512 experts, ten routed slots, 16 positions, stride 80 and
+K=2560, M=640. The launch list uses the ordinary grouping pass followed
+by one shared-fragment projection across all groups. The packed input,
+scratch lifetime, output slots and wave reductions are unchanged.
+Check both arms against the same physical output IDs and trace separately
+to confirm selection. The split-profile parser rejects single-pass traces.
+
+The source audit can compare just this kernel against the reference
+directory in `third_party/gufo/qwen-moe-vector-port.json`. Run
+`python3 -B tools/audit-qwen-moe-vector-extraction.py --wave64-only --output wave64.json`
+from the root with a fresh output path. Use `--reference PATH` for the
+same pinned ROCm tree in a different location. All reference file hashes
+are required. The full audit also covers older vector and dot ports.
+
 Run the following checks after collecting the pair, one-pass and model
 scopes alongside the preceding route observation. The report verifies
 the predecessor chain, raw command and result records, route descriptors,

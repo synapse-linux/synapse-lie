@@ -93,6 +93,12 @@ def moe_family(width, name, grid, block):
         expected = ((20480, 8, 20) if wide else (40960, 8, 10), (32, 8, 1))
         family = "down"
     else:
+        if wide:
+            # Older split-dispatch traces predate the optional all_groups
+            # parameter. A true second argument must never count as a split.
+            for value in ("true", "false"):
+                name = name.replace(f"::mul_mat_vec_moe_batch<{value}, false>",
+                                    f"::mul_mat_vec_moe_batch<{value}>")
         singleton = ("_batch<true>" if wide else "8, true, true>") in name
         flag = "true" if singleton else "false"
         symbol = (f"::mul_mat_vec_moe_batch<{flag}>" if wide else

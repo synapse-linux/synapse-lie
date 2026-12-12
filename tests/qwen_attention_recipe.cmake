@@ -38,6 +38,23 @@ string(JSON guarded_executor GET "${guarded_changed}" src/models/qwen38_flash_ne
 string(JSON guarded_batch_tail GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
 # Only the wide verifier in the guarded recipe may request packed HC rows.
 string(JSON earlier_batch GET "${before_changed}" src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
+foreach(fragment IN ITEMS "false, std::getenv(\"LIE_DIAG_QWEN_Q4_GATE_ONE\")"
+    "gate_one && route == MtpBatchTarget::kQ4"
+    "allow_iq2_cohort && rows == 16 && l.ffn_down_exps.type == core::GgmlType::kMXFP4"
+    "target_gate ? lie_qwen_mmq_moe_q4_gate_target" ": lie_qwen_mmq_moe_gated_vec")
+  string(FIND "${guarded_batch_tail}" "${fragment}" present)
+  if(present LESS 0 OR earlier_batch MATCHES "LIE_DIAG_QWEN_Q4_GATE_ONE")
+    message(FATAL_ERROR "Single-pass Q4 verification escaped its guard or lost fallback: ${fragment}")
+  endif()
+endforeach()
+string(JSON gate_mmq GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp)
+foreach(fragment IN ITEMS "bool q4_gate_target = false" "if (q4_gate_target)"
+    "lie_hip_qwen_moe_q4_gate_target(&shape, n_experts" "true, 0, 0, false, true)")
+  string(FIND "${gate_mmq}" "${fragment}" present)
+  if(present LESS 0)
+    message(FATAL_ERROR "Missing guarded Q4 verification dispatch: ${fragment}")
+  endif()
+endforeach()
 # Each HC block can publish its normalization before a peer has read inject.
 # Keep the real composed binding disjoint in both provider recipes.
 foreach(variant IN ITEMS earlier_batch guarded_batch_tail)

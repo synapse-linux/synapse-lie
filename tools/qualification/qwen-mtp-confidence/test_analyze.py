@@ -206,6 +206,11 @@ class WideQ4(unittest.TestCase):
         kernel = "moe_vector::mul_mat_vec_moe_batch<false>"
         args = (kernel, (20480, 32, 1), (64, 1, 1))
         self.assertEqual(moe_family(16, *args), "gate_shared")
+        for flag, group in (("false", "gate_shared"), ("true", "gate_single")):
+            split = f"moe_vector::mul_mat_vec_moe_batch<{flag}, false>"
+            self.assertEqual(moe_family(16, split, *args[1:]), group)
+        with self.assertRaises(ValueError):
+            moe_family(16, "moe_vector::mul_mat_vec_moe_batch<false, true>", *args[1:])
         with self.assertRaises(ValueError):
             moe_family(8, *args)
         with self.assertRaises(ValueError):

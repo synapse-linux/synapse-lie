@@ -28,7 +28,7 @@ SOFTWARE.
 #define LIE_HIP_QWEN_MOE_BATCH_WAVE64_HPP
 #include "moe_dot.hpp"
 namespace lie::qwen_hip::moe_vector {
-template<bool single_request>
+template<bool single_request, bool all_groups = false>
 __launch_bounds__(64) static __global__ void mul_mat_vec_moe_batch(
     const void* __restrict__ gate, const void* __restrict__ up,
     const block_q8_1* __restrict__ input, const int32_t* __restrict__ storage,
@@ -61,7 +61,7 @@ __launch_bounds__(64) static __global__ void mul_mat_vec_moe_batch(
 
     constexpr int columns = single_request ? 1 : tokens;
     int token = 0;
-    {
+    if constexpr (!all_groups) {
       int active = 0;
 #pragma unroll
       for (int t = 0; t < tokens; ++t) {

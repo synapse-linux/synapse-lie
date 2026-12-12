@@ -318,6 +318,23 @@ bool lie_qwen_moe_vector_plan_make(const lie_qwen_moe_vector_shape *s,
     *out = p;
     return true;
 }
+bool lie_qwen_moe_q4_gate_one_plan_make(const lie_qwen_moe_vector_shape *s, uint32_t experts,
+                                       lie_qwen_moe_vector_plan *out) {
+    lie_qwen_moe_vector_plan p;
+    if (!s || !out || !s->gated || s->fixed_q2_down || s->storage_type != LIE_GGUF_Q4_K ||
+        s->k != 2560 || s->m != 640 || s->tokens != 16 || s->used != 10 ||
+        s->input_stride != 80 || experts != 512 || !lie_qwen_moe_vector_plan_make(s, &p) ||
+        !p.wave64 || p.count != 3 || p.steps[0].operation != LIE_QWEN_MOE_GROUP_BATCH ||
+        p.steps[1].operation != LIE_QWEN_MOE_BATCH_WAVE64 ||
+        p.steps[2].operation != LIE_QWEN_MOE_BATCH_SINGLE_WAVE64)
+        return false;
+    p.steps[1].operation = LIE_QWEN_MOE_BATCH_ALL_WAVE64;
+    p.steps[2] = (lie_qwen_moe_vector_step){0};
+    p.count = 2;
+    *out = p;
+    return true;
+}
+
 static bool mxfp4_rows4_plan(const lie_qwen_moe_vector_shape *s,
                             lie_qwen_moe_vector_plan *out) {
     if (!out || s->storage_type != LIE_GGUF_MXFP4 || s->gated || s->fixed_q2_down ||
