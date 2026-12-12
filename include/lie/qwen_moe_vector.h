@@ -106,6 +106,19 @@ bool lie_qwen_moe_mxfp4_wide_down_eligible(const lie_qwen_moe_host_request *,
     lie_qwen_moe_host_dispatch, uint32_t pair_rows, uint32_t pair_tiles);
 /* Reuse the per-expert wide and tail tiles for the exact original Q4 prefill. */
 bool lie_qwen_moe_mxfp4_mixed_prefill_eligible(const lie_qwen_moe_host_request *);
+typedef struct {
+    const char *defer_residual, *wide_down, *mixed_tiles, *wide_pair, *fused_gdn;
+} lie_qwen_q4_prefill_overrides;
+typedef struct {
+    bool defer_residual, wide_down, mixed_tiles, wide_pair, fused_gdn;
+} lie_qwen_q4_prefill_plan;
+/* Explicit legacy profiles retain independent controls. An automatic profile
+ * groups the verified choices and never fills in a partly overridden one. */
+lie_qwen_q4_prefill_plan lie_qwen_q4_prefill_plan_resolve(bool recovered_default,
+    const lie_qwen_q4_prefill_overrides *);
+/* C1 text and original Q4/MXFP4 admission is supplied by the backend. */
+bool lie_qwen_q4_prefill_qualified_chunk(uint32_t prefix_tokens,
+    uint32_t chunk_tokens, uint32_t context_capacity);
 /* Ordinary expert-major Q4 prefill is qualified through 128K. The diagnostic
  * can retain the 8K control or exercise the full 256K range. */
 uint32_t lie_qwen_moe_q4_mixed_gate_limit(const char *override);

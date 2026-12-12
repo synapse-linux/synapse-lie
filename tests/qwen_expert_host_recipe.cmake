@@ -43,6 +43,21 @@ foreach(guard IN ITEMS
     message(FATAL_ERROR "Q4 expert-major admission lost a scope guard: ${guard}")
   endif()
 endforeach()
+string(JSON engine GET "${changed}" "src/models/qwen38_flash_next/engine.cpp")
+string(FIND "${engine}" "exec.lie_c1_q4_prefill_profile = options.decode_concurrency == 1" q4_profile_c1)
+if(q4_profile_c1 LESS 0)
+  message(FATAL_ERROR "Automatic Q4 prefill lost its C1 guard")
+endif()
+foreach(expression IN ITEMS
+    "lie_qwen_q4_prefill_qualified_chunk(start_pos, n, session.max_context_)"
+    "const auto& profile = Q4PrefillPlan(iq2_scope && iq2_scope->automatic_q4_profile)"
+    "lie_qwen_q4_prefill_plan_resolve(true, &overrides)"
+    "q4_profile.fused_gdn && !gdn_window8")
+  string(FIND "${code}" "${expression}" found)
+  if(found LESS 0)
+    message(FATAL_ERROR "Q4 profile selection lost its C17 or GPU caller: ${expression}")
+  endif()
+endforeach()
 string(FIND "${code}" "if (compact_q4_final && keep_f32_experts && mxfp4_down && expert_major_pair &&" tail_guard)
 string(FIND "${code}" "lie_hip_qwen_q4_select_last_route_tiles(" tail_tiles)
 string(FIND "${code}" "if (compact_q4_final && q4_residual.pending)" tail_retire)

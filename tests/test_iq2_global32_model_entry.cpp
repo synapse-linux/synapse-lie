@@ -112,7 +112,7 @@ int main() {
   // This is host admission evidence; the model launch still needs a GPU trace.
   for(uint32_t frontier=2048;frontier<=264192;frontier+=2048) {
     for(bool ordinary:{false,true})for(uint32_t capacity:{8192u,262144u}) {
-      lie_qwen_iq2_prefill_scope s={frontier-2048,2048,capacity,ordinary};
+      lie_qwen_iq2_prefill_scope s={frontier-2048,2048,capacity,ordinary,false};
       lie_qwen_iq2_commit_request c={base,2048,512,10,true,true,
           ordinary&&lie_qwen_iq2_feature_wide_normal_scope_allowed(&s)};
       assert(lie_qwen_iq2_feature_wide_select(&c,128)==(ordinary&&frontier<=8192));

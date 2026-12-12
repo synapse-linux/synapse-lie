@@ -187,6 +187,29 @@ bool lie_qwen_moe_mxfp4_mixed_prefill_eligible(const lie_qwen_moe_host_request *
     return wide_down_shape(r) && r->tokens == 2048 && mxfp4_wide_formats(r);
 }
 
+lie_qwen_q4_prefill_plan lie_qwen_q4_prefill_plan_resolve(bool recovered_default,
+    const lie_qwen_q4_prefill_overrides *overrides) {
+    if (!overrides || !(overrides->defer_residual || overrides->wide_down ||
+                        overrides->mixed_tiles || overrides->wide_pair || overrides->fused_gdn))
+        return (lie_qwen_q4_prefill_plan){recovered_default, recovered_default,
+            recovered_default, recovered_default, recovered_default};
+    return (lie_qwen_q4_prefill_plan){
+        lie_kernel_variant_enabled(false, overrides->defer_residual),
+        lie_kernel_variant_enabled(false, overrides->wide_down),
+        lie_kernel_variant_enabled(false, overrides->mixed_tiles),
+        lie_kernel_variant_enabled(false, overrides->wide_pair),
+        lie_kernel_variant_enabled(false, overrides->fused_gdn)
+    };
+}
+
+bool lie_qwen_q4_prefill_qualified_chunk(uint32_t prefix_tokens, uint32_t chunk_tokens,
+    uint32_t context_capacity) {
+    if (context_capacity == 4096)
+        return prefix_tokens == 0 && chunk_tokens == 2048;
+    return context_capacity == 262273 && lie_qwen_moe_q4_mixed_gate_prefix(
+        prefix_tokens, chunk_tokens, context_capacity, true, 8192);
+}
+
 uint32_t lie_qwen_moe_q4_mixed_gate_limit(const char *override) {
     return lie_kernel_variant_enabled(true, override) ? 262144 : 8192;
 }
