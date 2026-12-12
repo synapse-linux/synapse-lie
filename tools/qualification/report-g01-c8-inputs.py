@@ -667,10 +667,188 @@ def failed_order_control(scope):
     return data
 
 
+def vector_decisions(lines, reference, stats, status, review):
+    """Match each trained decision to the exact group observed by the diagnostic."""
+    prefix = "LIE_DIAG_QWEN_BATCH_RUNTIME_SEED users="
+    seeds = [int(x[len(prefix):]) for x in lines if x.startswith(prefix)]
+    check(seeds == review["seed_sizes"] and all(2 <= n <= 8 for n in seeds), "runtime seed")
+    # One scheduler batch can seed n independent singleton target calls.
+    traced = dict(stats, calls=stats["calls"] + sum(seeds) - len(seeds),
+                  single_calls=stats["single_calls"] + sum(seeds))
+    draft_events(lines, reference, traced, status)
+    group, observed, full = [], [], {0: [], 1: []}
+    for line in lines:
+        if line.startswith("G01_DRAFT "):
+            row = list(map(int, line.split()[1:]))
+            if row[2] == 0:
+                group = []
+            group.append(row)
+        if not line.startswith("LIE_QWEN_MTP_BATCH_COST "):
+            continue
+        entry = dict(pair.split("=") for pair in line.split()[1:])
+        n, k = int(entry["sessions"]), int(entry["drafts"])
+        check(k in full and 2 <= n <= 8 and len(group) == n
+              and all(r[1] == n and r[6] == 1+k for r in group)
+              and int(entry["context"]) == max(r[5] for r in group)
+              and int(entry["rows"]) == n*(1+k), "observed width or context")
+        gid = group[0][0]
+        check(not observed or gid > observed[-1][0], "duplicate observation")
+        observed.append([gid, n, k])
+        ms = float(entry["ms"])
+        target_ms = (group[0][-2] - group[0][-3]) / 1e6
+        check(0 < target_ms <= ms < 10000, "target outside observation")
+        if n == 8:
+            full[k].append((target_ms, ms, sum(r[7] for r in group)))
+    switches = {(a[2], b[2]) for a, b in zip(observed, observed[1:])
+                if b[0] == a[0]+1 and a[1] == b[1] == 8}
+    check({(0, 1), (1, 0)} <= switches and observed == review["widths"]
+          and review["timing_invalid"], "missing or inconsistent adaptation")
+    widths = {}
+    for k, cases in full.items():
+        widths[str(k)] = dict(groups=len(cases), kept=sum(row[2] for row in cases),
+                              observations_all_sizes=sum(row[2] == k for row in observed),
+                              median_outside_target_ms=round(median(r[1]-r[0] for r in cases), 4),
+                              median_target_bracket_ms=round(median(r[0] for r in cases), 4),
+                              median_observation_ms=round(median(r[1] for r in cases), 4))
+    return dict(full_groups_by_drafts=widths, serialized_seed_sizes=seeds,
+                decisions_sha256=traced["trace_sha256"], host_drafts=traced["host_drafts"],
+                gpu_drafts=traced["gpu_drafts"], correction_replays=traced["replayed_corrections"])
+
+
+def vector_pooled(results, cohort):
+    """Summarize paired phase totals, keeping the two execution orders visible."""
+    rates = {}
+    for arm in ("ar", "fixed", "priced"):
+        prefix = f"ar-{cohort}-" if arm == "ar" else f"mtp-{cohort}-{arm}"
+        pair = [results[prefix+order] for order in "ab"]
+        if arm == "fixed":
+            check(pair[0]["per_user"] == pair[1]["per_user"], "fixed proposal drift")
+        row = dict(pp=65536*2e9/sum(r["prefill_ns"] for r in pair),
+                   tg=1024*2e9/sum(r["decode_ns"] for r in pair))
+        row["calls"] = sum(r["calls"] for r in pair)
+        row["ms_per_call"] = sum(r["decode_ns"] for r in pair)/1e6/row["calls"]
+        row["accepted"] = sum(r["accepted"] for r in pair)
+        row["offered"] = sum(r["offered"] for r in pair)
+        row["positions"] = sum(r["target_positions"] for r in pair)
+        row["tg_spread_pct"] = 100*(max(r["tg"] for r in pair)/min(r["tg"] for r in pair)-1)
+        if arm != "ar":
+            row["parity_ms_per_call"] = 2048e3/rates["ar"]["tg"]/row["calls"]
+            for metric in ("pp", "tg"):
+                row[metric+"_vs_ar_pct"] = 100*(row[metric]/rates["ar"][metric]-1)
+        if arm == "priced":
+            row["tg_vs_fixed_pct"] = 100*(row["tg"]/rates["fixed"]["tg"]-1)
+            for control in ("ar", "fixed"):
+                prefix = f"ar-{cohort}-" if control == "ar" else f"mtp-{cohort}-fixed"
+                row["tg_vs_"+control+"_orders_pct"] = [
+                    100*(r["tg"]/results[prefix+order]["tg"]-1)
+                    for order, r in zip("ab", pair, strict=True)]
+        rates[arm] = row
+    return rates
+
+
+def vector_report(scope, diagnostic):
+    """Replay the sealed C8 single-object relink and its separately linked trace."""
+    if diagnostic:
+        digest = "6689a28428f75c42f642b107dedec3d6b9795b9e5a122cba819308a1e8f1d333"
+        previous = "bb9015312981e9a428ecb16db14e1d4b4d9736c93c44f3f1a4a0afc1de7f5efb"
+    else:
+        digest = "77520262987210c2d67ccaa641798b8bfa7fcf5cc42e0978b85aac9e939feb5e"
+        previous = "f43ccc9b6dcaffdb62f117af2de34ff8a7386e46ca2c4eaf74e88572a5e37555"
+    plan, post, closure = verified_release(scope, digest, 0)
+    root = scope / "remote"
+    bench, proof = plan["assets"]["candidate"], plan["build_proof"]
+    build = bench["identity"]["build_id"]
+    check(proof["identity"] == bench["identity"] and proof["passed"] and not proof["gpu_run"]
+          and build == "37cad5b94e1632ab085c6c655e3da88d80841f97"
+          and sha(root/"synapse-lie-bench") == bench["sha256"] == proof["cohort_sha256"]
+          and ("trace_sha256" in proof) == diagnostic
+          and proof["hip_fatbin_sha256"] == proof["parent_image"] ==
+          "62db2ce9191f287fca9f3e5a2547430088af3a7a2508be1c4521ccb57b05b62b"
+          and proof["cost_recipe"] == "c7b5a42a040549ec5e7a6e968270263b5922bbdd3f15a6b99ea32664c8b51e43"
+          and plan["predecessor_release_sha256"] == previous, "relink or predecessor")
+    review = read(root / "matched-comparison.json")
+    check(review["plan_sha256"] == digest, "review plan")
+    names = [p["name"] for p in plan["work"][1:]]
+    check(set(review["results"]) == set(names) and len(set(names)) == len(names)
+          and len(names) == (2 if diagnostic else 12),
+          "unexpected trials")
+    if not diagnostic:
+        check([n[:-1] for n in names[:6]] == [n[:-1] for n in reversed(names[6:])]
+              and all(n.endswith("a") for n in names[:6])
+              and all(n.endswith("b") for n in names[6:]), "unpaired order")
+    results, controls, physical = {}, {}, {}
+    for phase in plan["work"][1:]:
+        name = phase["name"]
+        left, middle, suffix = name.split("-")
+        model, mode, cohort = (left, middle, left) if diagnostic else ("q2", left, middle)
+        priced = diagnostic or suffix.startswith("priced")
+        command = read(root / (name+"-command.json"))
+        args, env = command["argv"], command["env"]
+        ref = plan["references"][cohort]
+        check(args == phase["argv"] and all(env.get(k) == v for k, v in phase["env"].items())
+              and args[0] == bench["path"] and ("--mtp" in args) == (mode == "mtp")
+              and args[args.index("--model")+1] == plan["model_assets"]["qwen_"+model]["path"]
+              and Path(args[args.index("--tokens-file")+1]).name == ref["file"]
+              and env["LIE_QWEN_MTP_DS4_DEPTH"] == "2"
+              and env["LIE_DIAG_QWEN_BATCH_WITNESS"] == str(int(diagnostic))
+              and env["LIE_DIAG_QWEN_BATCH_COST_AWARE"] == str(int(priced))
+              and env["LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT"] == "0", "runtime settings")
+        normalized = ([a for a in args if a not in ("--mtp", args[args.index("--output")+1])],
+                      {k: v for k, v in env.items() if k != "LIE_DIAG_QWEN_BATCH_COST_AWARE"})
+        check(normalized == controls.setdefault(cohort, normalized), "different control parameters")
+        corpus = root / ref["file"]
+        check(sha(corpus) == ref["sha256"], "input hash")
+        ids = read(corpus)
+        prompts = [ids[i:i+8192] for i in range(0, 65536, 8192)]
+        physical[cohort] = hashlib.sha256(json.dumps(prompts, separators=(",", ":")).encode()).hexdigest()
+        stats = sample(root / (name+".jsonl"), prompts, ref["output"], build, mode)
+        status = read(root / (name+"-exit.json"))
+        check(status["actual_exit_code"] == 0 and status["error"] is None
+              and max(p["cpu_mc"] for p in status["hwmon"]) <= status["peak_cpu_mc"] <= 100000,
+              "command or sensors")
+        recorded = review["results"][name]
+        check(recorded["exact"] and recorded["period_two"] == stats["period_two_users"]
+              and all(recorded[k] == stats[k] for k in
+              ("calls", "offered", "accepted", "prefill_ns", "decode_ns")), "review totals")
+        stats.update(advances=1024-stats["accepted"], rejected=stats["offered"]-stats["accepted"],
+                     peak_cpu_mc=status["peak_cpu_mc"])
+        stats["target_positions"] = stats["advances"]+stats["offered"]
+        log = (root / (name+".stderr")).read_text()
+        storage, = [l for l in log.splitlines() if l.startswith("LIE_QWEN_ROW_STORAGE ")]
+        backing = dict(pair.split("=") for pair in storage.split()[1:])
+        check(backing["selected"] == backing["reused"] == str(int(model == "q4"))
+              and int(backing["bytes"]) == (102400491520 if model == "q4" else 0)
+              and backing["copy_ns"] == backing["verify_ns"] == "0", "backing changed")
+        if diagnostic:
+            stats.update(vector_decisions(log.splitlines(), ref["output"], stats, status, recorded))
+            check(all(stats[k] == recorded[k] for k in ("advances", "target_positions")), "trace counts")
+            for key in ("prefill_ns", "decode_ns"):
+                del stats[key]
+        else:
+            check(not any(marker in log for marker in ("G01_DRAFT", "G01_INVALID", "G01_SHORT_IQ2",
+                                                      "LIE_QWEN_MTP_BATCH_COST", "_BATCH_WITNESS ")),
+                  "instrumented timing")
+            check(not priced or 0 < stats["offered"] < stats["advances"]-8, "no skipped drafts")
+            stats.update(pp=65536e9/stats["prefill_ns"], tg=1024e9/stats["decode_ns"],
+                         ms_per_call=stats["decode_ns"]/1e6/stats["calls"])
+        results[name] = stats
+    return dict(scope=scope.name, diagnostic_only=diagnostic, promoted=False,
+                plan_sha256=digest, strong_sha256=post["strong_sha256"],
+                release_sha256=post["release_sha256"], verified_files=len(closure["artifact_hashes"]),
+                bench_sha256=bench["sha256"], parent_sha256=proof["parent_sha256"],
+                parent_build_id=build, hip_image_sha256=proof["hip_fatbin_sha256"],
+                source="394d78ea50671cd3f645e6b1130ba5829d9047bb", object_sha256=proof["new_object"],
+                physical_prompt_matrix_sha256=physical,
+                order=names, runs=results, exact_ids=sum(r["exact_output_ids"] for r in results.values()),
+                pooled={} if diagnostic else {c: vector_pooled(results, c) for c in ("dec04", "dec11")})
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--vector-trace", action="store_true", help="Replay adaptive Q2 and Q4 draft events")
+    group.add_argument("--vector-cost", action="store_true", help="Replay mirrored Q2 C8 comparisons")
     group.add_argument("--order-control", action="store_true", help="Audit rejected all-off timing and prior controls")
     group.add_argument("--compact-inject", action="store_true", help="Audit fixed compact-tail storage")
     group.add_argument("--full-inject", action="store_true", help="Replay original Q2/Q4 on the clean build")
@@ -678,7 +856,8 @@ if __name__ == "__main__":
     group.add_argument("--budget", action="store_true", help="Derive the crossover cost per call")
     group.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP", "Q8_OUTPUT", "FIXED_DOWN", "SHORT_IQ2"))
     args = parser.parse_args()
-    data = (full_inject(args.scope) if args.full_inject else
+    data = (vector_report(args.scope, args.vector_trace) if args.vector_trace or args.vector_cost else
+            full_inject(args.scope) if args.full_inject else
             draft_trace(args.scope, args.compact_inject) if args.draft_trace or args.compact_inject else
             failed_order_control(args.scope) if args.order_control else report(args.scope, args.abba))
     print(json.dumps(cost_budget(data) if args.budget else data, indent=2, sort_keys=True))

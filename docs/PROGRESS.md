@@ -9,6 +9,18 @@ provider build and diagnostic relink have distinct identities.
 The scope closed and released. See `evidence/g01-c8-inject-full-replay-20261212-r1/`
 for offline replay and local preview checks.
 
+## December 12 — Halo Q2 C8 adaptive draft count
+
+The [two-order control](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-adaptive-mtp-verification)
+at `394d78ea5` matches all 12,288 archived output IDs on two sets of
+eight prompts. Relative to fixed MTP, adaptive decode changes by
++6.46% on mixed and -1.52% on repetitive inputs. Relative to AR it
+changes by -6.33% and +13.16% respectively. Keep the experiment off.
+The [diagnostic replay](development/validation/g01-halo-c8-vector-trace-2026-12-12.json)
+checks advances and the individual accept or reject decisions.
+Independent review, retirement and local replay passed. See
+`evidence/g01-c8-vector-replay-20261212-r1/` in the roadmap checkout.
+
 ## December 12 — Halo C8 compact MTP predictor repair
 
 The [proposal audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-proposal-stability)

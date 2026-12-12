@@ -73,6 +73,14 @@ repeated four MTP runs with the same binary and settings.
 because one stream changed its draft counts despite identical output.
 These readings are excluded from performance claims.
 
+The [adaptive C8 experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-adaptive-mtp-verification)
+reports pooled aggregate TG for AR, fixed MTP and adaptive MTP on original
+Q2. The rates are 88.84 / 78.16 / 83.21 tok/s on the mixed inputs and
+87.04 / 100.01 / 98.50 on the more repetitive set. Adaptive MTP stays
+off by default after the [two-order comparison](docs/development/validation/g01-halo-c8-vector-cost-2026-12-12.json).
+The separate [Q2 and Q4 traces](docs/development/validation/g01-halo-c8-vector-trace-2026-12-12.json)
+check draft acceptance and state advancement.
+
 The [full Halo C8 rebuild](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-clean-build-after-the-predictor-repair)
 uses eight 8K prompts, chunk 2,048 and greedy TG128 per user.
 After the compact predictor repair, aggregate decode on these inputs
