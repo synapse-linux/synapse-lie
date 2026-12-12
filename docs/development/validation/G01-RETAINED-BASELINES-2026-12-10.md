@@ -8666,6 +8666,46 @@ All 20 stage hashes, the local timing replay and both release scans pass.
 Plan `e640a4216987a01870a9496de559d74a049a9874d336450f9ee08dc9d9fedb9a`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-compact-routes-model2k-20261211-r1/`.
 
+#### Spark original Q4 grouped prefill at partial chunks
+
+One retained C1 receipt uses the first 2,047 physical tokens of the
+same 2,048-token corpus. Its execution counters record 48 direct
+routed prefill enqueues at 141.97 PP tok/s. The archived full chunk
+records 48 grouped enqueues at 456.61 PP tok/s in the instrumented
+run. The two shapes and trace conditions differ. Treat these rates
+as evidence of a dispatch boundary before measuring its cost at the
+same physical input. The original Q4 C8 deadline repeat also produces
+a real 7,676-token prompt with a 1,532-token final chunk.
+
+`feature/g01-spark-serving@ad0d72115` adds an opt-in for original Q4
+prefill from 1,024 to 2,047 rows. The C17 planner and enqueuer share
+the row condition, size the existing route loans for the actual row
+count and reuse the paired scalar Q4_K and MXFP4 leaves. The default
+tail still uses the direct route. The experimental matrix instruction
+remains limited to the separate 2,048-row diagnostic. Shared Q8
+projections retain the existing selection, preserving isolation of
+the routed operator experiment.
+
+Four CPU tests pass normally and with sanitizers. They cover the
+route layout, grouped launch selection, workspace and sticky errors.
+The prepared GPU comparison uses the exact archived 2,047- and
+7,676-token inputs, one candidate binary, chunk2048, C1 AR, TG128,
+cache off and opposite process orders. It checks the reached route
+counters, both logit hashes and output IDs, with a prefill gain floor
+of 10% and a decode guard of −2% in each pair. The reviewer accepts
+matching synthetic records and refuses a changed decode hash. The
+rehearsal uses the already released Spark RAM predecessor locally.
+Bind live admission after the 128K window releases. GPU results and
+the task-quality comparison are pending.
+
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-20261212-r1/`.
+Run `python3 prepare.py --prepare` for the pinned input receipts and
+source package. The first input replay read the payload from the
+frontier record. The corrected replay reads the corpus payload and
+checks its hash against the frontier record. The initial local source
+archive included unrelated tracked files. The current archive uses
+the same build inputs as the retained CUDA qualification.
+
 #### Spark original Q4 stage costs after both two-output selections
 
 The newer trace at the selected `af8ce890a` gate/up route changes the
