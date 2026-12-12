@@ -331,6 +331,84 @@ Release `ef939d9909d79f2c26c71d48b7cebfac4c1f1f917ccae332abb54e342c4c9034`.
 Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
 from `worktrees/g01-halo-serving/evidence/g01-halo-mtp-current-historic-trace2k-20261212-r1/`.
 
+#### Halo native C1 MTP prefill precision and softmax
+
+The [seven archived comparisons](g01-halo-c1-softmax-2026-12-12.json)
+use the same 2,048 physical IDs and original model metadata. Each timed
+request uses C1, MTP, native 4,096 positions, one chunk of 2,048, TG128,
+no warmup and no inference cache. File residency can still vary. Compare
+the prefill figures below within a column and model. The first column
+pools token counts over total time. The second takes the median of two
+rates. Both aggregations and all pairs are in the archive.
+
+| Original | Historical PP, Dec 5 recheck | Shared F32 PP, Dec 11 | Changed output IDs | Historical repeat PP, Dec 12 | Integrated F32 PP, Dec 12 |
+| --- | ---: | ---: | ---: | --- | --- |
+| Q2 | 1,754.68 | 1,616.40 | 117/128 | 1,756.58 / 1,755.13 | 1,643.35 / 1,642.92 |
+| Q4 | 1,855.47 | 1,701.57 | 16/128 | 1,852.96 / 1,853.65 | 861.78 / 1,710.86 |
+
+The historical executable is identical across the two dates. The
+historical and shared builds use the same request flags but take
+different numerical paths. The 12 traced attention calls above account
+for about 91 extra ms on Q2 and 90 ms on Q4 with integrated F32.
+The changed output IDs prevent an exact parity claim. They do not
+measure task quality. Restoring lower input precision requires separate
+acceptance. Keep the 861.78 receipt and the [cold read controls](#halo-q4-short-mtp-cold-ple-attribution).
+
+Two gfx1151 fixtures isolate changes to the dense four-head score
+prefetch path. Both match 37,748,736 finite F32 words on three patterns
+and detect one corrupted bit before HIP event timing. Four ABBA cycles
+require six faster pairs and at least 1% median paired latency savings.
+
+| Variant | VGPRs | Median control → variant (ms) | Paired latency | Faster pairs | Decision |
+| --- | --- | --- | ---: | ---: | --- |
+| Wave vote for fully visible nonzero weights | 114 → 154 | 10.5794 → 11.2411 | +6.010% | 0/8 | Reject |
+| DPP softmax reductions | 114 → 108 | 10.8772 → 10.6114 | -2.374% | 8/8 | Test on both models |
+
+The second variant preserves reduction order and removes all 80 static
+`ds_bpermute_b32` instructions from this kernel. The private overlay on
+`ab45b9fcd` retains all 29 original functions in the affected device
+image and 45 other code objects. Only `LIE_DIAG_F32_SOFTMAX_DPP` changes
+between arms. Run Q2 ABBA and Q4 BAAB twice. Four separate TG1 traces
+confirm 12 selected launches per prompt and identical ordered geometry
+for 1,432 other Q2 and 1,384 other Q4 prefill dispatches. Positive
+attention savings mean less time on the device. PP and TG show the
+median of four paired rate changes without profiling.
+
+| Original | Attention control → variant (ms) | Saved | PP | TG | Worst TG pair | Screen |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Q2 | 134.45 → 130.86 | +2.67% | +0.383% | +0.038% | -0.130% | Pass |
+| Q4 | 131.97 → 129.80 | +1.65% | +0.246% | -0.027% | -3.759% | Fail |
+
+The frozen gate requires at least 1% attention savings, 0.1% median
+paired PP gain, three PP wins and no TG pair below -2%. Each model wins
+three PP pairs. Across 16 timed calls the integrated reference matches
+all 2,048 output IDs. Drafted, accepted and decode calls stay at
+78/57/71 on Q2 and 89/67/61 on Q4. The first Q2 control runs at
+1,393.56 PP. The first Q4 candidate takes 4,329.39 ms versus 1,197.52 ms
+in its paired control, with TG 35.66 versus 37.05. Model loading is
+timed separately. These receipts lack per-read PLE waits, so neither the
+slow first calls nor the Q4 TG loss can be attributed to storage from
+these data. Keep both outliers, the Q2 pass and the failed joint gate.
+No change to the default. This comparison covers a single MTP prompt
+and provides no AR, long-context or multi-user qualification.
+
+Replay from `worktrees/g01-unified-qualification` with the original
+sibling archives present. The JSON includes the window names, plan,
+executable, closure and release digests. Both fixture inventories have
+18 entries and the model inventory has 141. All three reviews replay
+and each external release check found two empty owned and KFD scans.
+The softmax fixture had an initial shell syntax error before admission
+and a trailing shell error after collection (exit 2). The independent
+post-release replay passed without rerunning the GPU job.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence/c1_attention.py
+v=docs/development/validation
+python3 -B "$tool" evidence/g01-unified-c1-softmax-model2k-20261212-r1 \
+    --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+    cmp - "$v/g01-halo-c1-softmax-2026-12-12.json"
+```
+
 #### Halo Q4 short MTP cold PLE attribution
 
 The host relink of `ab45b9fcd` keeps its exact HIP device image and
