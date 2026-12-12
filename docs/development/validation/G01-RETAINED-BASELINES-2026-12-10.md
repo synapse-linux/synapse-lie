@@ -3407,6 +3407,43 @@ Release `1f969ba1a8bd4c3a3748e06e3406fb7c4cd6abfb8591a1527146ee5a4e254a96`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-hc-pair-adaptive8k-20261212-r1/`.
 Replay `python3 review.py remote "$(cat plan.sha256)"` in that scope.
 
+#### Halo Q2 paired HC on the release corpus through 32K
+
+Four same-binary ABBA walks use the official physical corpus prefix,
+YaRN2 at capacity 262,273, C1, PP2048, chunk2048 and TG128. Serving caches
+are disabled. Each frontier after 2K restores its prior temporary
+checkpoint, with zero prefix replay. Both arms use the automatic MTP
+controller and differ only in the existing F16 HC pair selector.
+
+| Physical frontier | Scalar PP / TG (tok/s) | Paired HC PP / TG (tok/s) |
+| --- | ---: | ---: |
+| 2,048 | 1,606.23 / 34.49 | 1,602.91 / 37.57 |
+| 8,192 | 1,327.01 / 34.44 | 1,325.40 / 35.40 |
+| 32,768 | 1,172.35 / 34.06 | 1,219.81 / 35.05 |
+
+The table gives the median of two samples per arm. Sum each arm's
+prefill and decode timers independently across all 16 frontiers.
+Median TG rises from 34.100 to 35.397 tok/s. The two order pairs gain
+4.68% and 2.94% across that sum. Each of the 16 frontiers shows a TG
+gain in both orders. The first scalar arm slows more than the other
+from 10K onward in prefill. The two whole-walk PP changes are +6.50%
+and +0.17%, with a 6.32% control spread. The 32K PP median therefore
+includes a slow scalar observation. Keep both samples and treat this
+as a decode result. Snapshot, restore and load time remain outside
+these timers.
+
+All 8,192 output IDs and the decode, draft and acceptance counters
+match across arms at every frontier. The maximum measured CPU
+temperature is 89.50 °C. Both reviews, 37 sealed hashes and independent
+release pass with two empty owned/KFD scans. The paired path has
+separate support from the 8K fixed-prompt test and this release-corpus
+walk. Qualify sampled and serving cache cases before default selection.
+Plan `dacfbef5ff916e5b2ccddb06e33bd3c00994a663f2e304ef67481e2eeedc71c6`.
+Strong closure `baa9d65ceaf62356dd8c4e67c2ed9550a072fa69ceb728b24fb70d59b8ae540c`.
+Release `b5e39cea134165478122ae06a08c9c1457a08f8a88950e1027b44e9d24f6fff0`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q2-mtp-hc-pair-release-walk32k-20261212-r1/`.
+Replay `python3 review.py remote "$(cat plan.sha256)"` in that scope.
+
 #### Fixed-acceptance decode cost in the normal Halo builds
 
 Applying the [catalog's benchmark normalization](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/methodology/speculative-benchmark-normalization.md)
