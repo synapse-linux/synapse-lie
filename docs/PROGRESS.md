@@ -1,3 +1,25 @@
+## December 12 — Compare historical MLX AR at the same weights and tokens
+
+On .158, the retained LIE `328d2fe3` executable and TensorFold v0.6.1
+share the Vontra MLX affine4 snapshot, PP2048, chunk2048, TG128 and
+INT8 KV with zero prefix reuse. The first run cuts off the assistant
+boundary and emits only EOS in all 48 requests. R2 preserves the start
+and end of the historical prompt, and all 48 streams match all 128 IDs.
+
+Across three measured repetitions per cell, native and TensorFold C1
+decode medians are 31.96 and 35.22 tok/s. At C5 with all five streams
+in decode, they reach 91.75 and 94.25 tok/s. The same first-to-last
+cohort clock gives 63.09 and 55.35 tok/s, and the complete requests
+give 58.81 and 50.37 tok/s. These values qualify the historical MLX AR
+comparison. Antirez C8 and QAD FP4/MTP need separate matched evidence.
+
+The 40 sealed hashes, 44 independently collected files and both
+retirement scans pass. The live .156 inference service stays assigned
+to R23. Registry
+`3316064d3cc7bb70518823d92b4216b9b42d2324f9d332f93b4686a187857150`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`evidence/g01-spark-mlx-matched-cohorts-20261212-r2/`.
+
 ## December 12 — Select the exact Spark F16 cohort decode path
 
 The same CUDA objects run on original Q2/Q4 with eight different
