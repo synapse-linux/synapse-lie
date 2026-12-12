@@ -972,6 +972,22 @@ def main():
         if (ar["accepted"] or ar["offered"] or not 0 <= first["accepted"] <= first["offered"]
                 or any(first[k] != second[k] for k in ("offered", "accepted", "calls"))):
             raise SystemExit("Different speculative counts inside a Halo C8 cohort")
+        for item in (ar, first, second):
+            users = item["per_user"]
+            if (len(users) != 8 or any(u["calls"] + u["accepted"] != 128
+                                      or not 0 <= u["accepted"] <= u["offered"] <= u["calls"]
+                                      for u in users)
+                    or sum(u["calls"] for u in users) != item["batch_rows"] + item["single_calls"]
+                    or any(sum(u[k] for u in users) != item[k] for k in ("offered", "accepted"))):
+                raise SystemExit("Halo Q2 C8 user token accounting changed")
+        if first["per_user"] != second["per_user"]:
+            raise SystemExit("Unstable per-user counters in C8 input comparison")
+        repeats = [u for u, n in zip(first["per_user"], first["unique_ids"], strict=True) if n == 2]
+        if key == "dec04":
+            if (sum(u["accepted"] for u in repeats), sum(u["offered"] for u in repeats)) != (255, 256):
+                raise SystemExit("Repetitive stream counts differ from the C8 explanation")
+        elif first["batch_rows"] + first["single_calls"] != 694:
+            raise SystemExit("Unexpected December 11 MTP row count")
         rows.append([label, f'{1024e9 / ar["decode_ns"]:.2f}',
                      f'{2048e9 / (first["decode_ns"] + second["decode_ns"]):.2f}',
                      f'{first["accepted"]}/{first["offered"]}', str(first["calls"]),
@@ -985,7 +1001,8 @@ def main():
             or crossover.name not in readme):
         raise SystemExit("Halo Q2 C8 input comparison differs from evidence")
     verify_rows = []
-    for key, label, knob in (("views", "Recurrent views", "FIRST_VIEW"), ("hc", "HC up", "HC_UP")):
+    for key, label, knob in (("views", "Recurrent views", "FIRST_VIEW"), ("hc", "HC up", "HC_UP"),
+                             ("q8", "Q8 output", "Q8_OUTPUT")):
         path = validation / f"g01-halo-c8-{key}-2026-12-12.json"
         if (path.read_bytes() != (args.pages / "data" / path.name).read_bytes()
                 or path.name not in bench_html or path.name not in report):
@@ -997,6 +1014,11 @@ def main():
                 or not verifier["witness_timing_excluded"] or not verifier["witness_markers"]
                 or set(arms) != {"control", "off1", "on1", "on2", "off2"}):
             raise SystemExit("Unmatched input, selector or diagnostic in C8 verifier study")
+        if key == "q8" and (sum(verifier["witness_markers"].values()) != 4128
+                            or verifier["both_pairs_lower_decode_ns"]
+                            or arms["on1"]["decode_ns"] <= arms["off1"]["decode_ns"]
+                            or arms["on2"]["decode_ns"] >= arms["off2"]["decode_ns"]):
+            raise SystemExit("Q8 tile coverage or paired direction disagrees with the model report")
         row = [label]
         for arm in ("control", "off1", "on1", "on2", "off2"):
             item = arms[arm]
@@ -1010,7 +1032,8 @@ def main():
         verify_rows.append(row)
     table = MatchedTable("g01-halo-c8-verifier-table")
     table.feed(bench_html)
-    if table.rows[1:] != verify_rows or "#halo-q2-c8-target-hc-projection" not in readme:
+    if (table.rows[1:] != verify_rows or "#halo-q2-c8-target-hc-projection" not in readme
+            or "#halo-q2-c8-target-q8-output" not in readme):
         raise SystemExit("Halo C8 verifier table or README link differs from source")
     spark_c8 = c8["spark"]
     if (spark_c8["id_matches"] != 4096 or not spark_c8["decode_counts_match"]

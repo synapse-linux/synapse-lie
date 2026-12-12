@@ -53,7 +53,17 @@ def sample(path, prompts, reference, build, mode):
     calls = point["decode_batches"] + point["decode_single_calls"]
     check(point["output_tokens"] == 1024 and diag["valid"]
           and min(calls, diag["decode_ns"], diag["prefill_ns"]) > 0, "invalid phase totals")
+    # In these TG128 runs every call advances one token plus any accepted draft.
+    # A scheduler dispatch can cover several users. Count its rows only once.
+    per_user = [dict(calls=j["decode_calls"], accepted=j["mtp_accepted_tokens"],
+                     offered=j["mtp_drafted_tokens"]) for j in jobs]
+    check(all(0 <= u["accepted"] <= u["offered"] <= u["calls"]
+              and u["calls"] + u["accepted"] == 128 for u in per_user), "per-user token balance")
+    check(sum(u["calls"] for u in per_user) == point["decode_batch_rows"] + point["decode_single_calls"],
+          "batched and singleton row balance")
     return dict(log_sha256=sha(path), calls=calls, accepted=accepted, offered=offered,
+                per_user=per_user, batch_rows=point["decode_batch_rows"],
+                single_calls=point["decode_single_calls"],
                 decode_ns=diag["decode_ns"], prefill_ns=diag["prefill_ns"],
                 unique_ids=[len(set(seq)) for seq in ids],
                 period_two_users=[i for i, seq in enumerate(ids) if seq[2:] == seq[:-2]],
@@ -96,14 +106,14 @@ def abba(root, plan, ref, prompts, build, knob):
         check((row["calls"], row["offered"], row["accepted"])
               == ((135, 0, 0) if mode == "ar" else (99, 686, 330)), "changed draft path")
         markers = [line for line in (root / (name + ".stderr")).read_text().splitlines()
-                   if line.startswith(("G01_FIRST_VIEW ", "G01_HC_UP "))]
+                   if line.startswith(("G01_FIRST_VIEW ", "G01_HC_UP ", "G01_Q8_OUTPUT "))]
         check(bool(markers) == (role == "witness"), "diagnostic separation")
         if mode == "ar":
             check(env.get(knob, "0") == "0", "AR selector")
         if mode == "mtp":
             check(env.pop(knob) == str(int(not role.startswith("off"))), "selector")
             check(all(env.get("LIE_DIAG_QWEN_BATCH_" + other, "0") == "0"
-                      for other in ("HC_UP", "FIRST_VIEW")
+                      for other in ("HC_UP", "FIRST_VIEW", "Q8_OUTPUT")
                       if not knob.endswith(other)), "confounded selector")
         if role == "witness":
             for marker in markers:
@@ -129,8 +139,14 @@ def abba(root, plan, ref, prompts, build, knob):
               "view coverage")
     else:
         windows = {9: 1, 10: 2, 11: 1, 12: 3, 14: 2, 15: 1, 16: 76}
-        check(counts == {f"G01_HC_UP rows={w} f16=1 eligible=1 groups={w//8} tail={w%8} success=1":
-                         97 * n for w, n in windows.items()}, "HC coverage")
+        if knob.endswith("HC_UP"):
+            check(counts == {f"G01_HC_UP rows={w} f16=1 eligible=1 groups={w//8} tail={w%8} success=1":
+                             97 * n for w, n in windows.items()}, "HC coverage")
+        else:
+            check(knob == "LIE_DIAG_QWEN_BATCH_Q8_OUTPUT", "unknown selector")
+            check(counts == {f"G01_Q8_OUTPUT rows={w} shape=6144,2560 stride=192 grid=160 "
+                             f"threads=256 ragged={int(w != 16)} success=1":
+                             48 * n for w, n in windows.items()}, "Q8 output coverage")
     return dict(selector=knob, input_sha256=ref["sha256"], witness_markers=counts,
                 witness_timing_excluded=True, results=results,
                 both_pairs_lower_decode_ns=all(results["on"+n]["decode_ns"] <
@@ -206,6 +222,6 @@ def report(scope, experiment=None):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
-    parser.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP"))
+    parser.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP", "Q8_OUTPUT"))
     args = parser.parse_args()
     print(json.dumps(report(args.scope, args.abba), indent=2, sort_keys=True))

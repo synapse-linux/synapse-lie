@@ -16,7 +16,7 @@ feeds the development table in README and the Pages preview.
 | Halo C1 short prefill against the November build | Twelve attention calls rose from about 42 to 132–133 ms after the F32 precision change. F32 corrected premature EOS on a split prompt. Grouped F32 recovers part of the time and preserves its tested numerical contract. [Matched trace](#current-halo-2k-mtp-recovery-recheck) | The remaining absolute gap to the historical F16-input WMMA build requires a quality-preserving speedup. |
 | Halo short AR versus MTP prefill | A prefill selector gave MTP a denser F32 attention leaf. Sharing that leaf raises matched AR PP by 6.15–6.70% at 2K with stable output IDs and decode. [Dispatch control](#why-short-ar-prefill-trails-mtp) | These pairs use native RoPE and 4,096 positions. |
 | Halo Q4 intermittent slow prefill | Identical prompts on fresh private copies with cold PLE pages reproduce the extra time. PLE readiness blocks account for 1.29–1.36 s in those tests. [Cold-read control](#halo-q4-short-mtp-cold-ple-attribution) | The old outlier lacks per-read measurements. The original model and storage policy are preserved. |
-| Halo Q2 C8 MTP decode | With exact output IDs, MTP uses 99 scheduler calls versus 135 in AR. The independent stage trace measures about 40.55 ms of added target time and 7.92 ms of added completion time per full cohort. Q2 routed down launches double from 48 to 96. [Reached operators and replay](#halo-c8-target-rows-and-serial-completion) | The current read counter has no valid DRAM calibration. The grouped target still needs to reduce its operator costs. |
+| Halo Q2 C8 MTP decode | With exact output IDs, MTP uses 99 scheduler calls versus 135 in AR. The independent stage trace measures about 40.55 ms of added target time and 7.92 ms of added completion time per full cohort. Q2 routed down launches double from 48 to 96. [Reached operators and replay](#halo-c8-target-rows-and-serial-completion) and [Q8 output comparison](#halo-q2-c8-target-q8-output) | The current read counter has no valid DRAM calibration. The grouped target still needs to reduce its operator costs. |
 | Spark Q4 short partial prefill | At 2,047 tokens the exact-2048 selector used direct routed experts. The same binary on the same tokens reaches 470–471 PP with grouped routing enabled, up from 136–137, with exact logits and output. [Paired routing check](#spark-original-q4-grouped-prefill-at-partial-chunks) | The evidence covers original Q4 C1 and the measured prefill shapes. |
 
 ## G01 exit coverage
@@ -9612,6 +9612,119 @@ python3 tools/qualification/report-g01-c8-inputs.py --abba HC_UP \
   | cmp - "$dest/g01-halo-c8-hc-2026-12-12.json"
 ```
 
+#### Halo Q2 C8 target Q8 output
+
+The [projection replay](g01-halo-c8-q8-trace-2026-12-12.json) resolves
+two operators with the same 81,920-thread grid. Each target marker is
+matched to HIP submissions on its own thread, then to GPU launches by
+correlation ID. Sorted submissions tie each vector launch to its Q8_1
+activation quantizer. The full sequence and all target kernel counts
+and durations must match the sealed phase review in every cohort.
+
+| Operator, M2560 | AR launches | MTP launches | AR ms | MTP ms | Added ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Attention or SSM output K6144 | 48 | 96 | 5.832 | 9.179 | 3.347 |
+| Shared down K640, padded input stride 1024 | 48 | 96 | 0.781 | 1.043 | 0.262 |
+
+These are mean kernel sums over 16 full cohorts per mode. The two
+eight-position launches for K6144 address the same 16,711,680 logical
+weight bytes per layer. The trace establishes the repeated dispatch.
+How many bytes reached DRAM remains unknown. Even eliminating the
+entire 3.347 ms difference would cover only part of the measured
+[decode deficit](#halo-q2-c8-input-crossover).
+
+On gfx1151, synthetic operands first exercised the existing kernels
+with a test-only selector. The new entry at `6226944e0` then repeated
+the check with the product object and no selector wrapper. For widths
+9 through 16 each run tests four patterns, including signed zero and
+subnormal scales, and compares output bits, guard values and input
+integrity against two ordinary vector launches. The native entry also
+refuses invalid widths, prefill and misaligned input. All 32 cases pass
+in each run. Each trial times four replays of a graph over 16 distinct
+weight tables after warmup. The table gives native-entry medians in
+microseconds per operator over 12 order-balanced trials per width.
+
+| Positions | Two slices | Grouped vector | One WMMA tile | Tile vs slices |
+| ---: | ---: | ---: | ---: | ---: |
+| 9 | 102.809 | 89.440 | 89.579 | −12.87% |
+| 12 | 107.043 | 89.585 | 90.582 | −15.38% |
+| 15 | 115.590 | 93.517 | 91.268 | −21.04% |
+| 16 | 119.197 | 94.192 | 91.069 | −23.60% |
+
+Both alternatives beat the split reference in 48/48 trials. Width 16
+accounts for 76 of the 86 eligible target calls on the December 11
+inputs. The single tile therefore goes forward for a matched model
+comparison. This arithmetic keeps the original Q8_0 and Q8_1 layout,
+accumulation order and partial-tile mask. It has no prefill or AR entry.
+An operator microbenchmark cannot determine aggregate throughput.
+
+The unified worktree's `evidence/` contains the following records.
+
+- `g01-unified-target-q8-attribution-20261212-r1/` contains the first
+  split. The canonical replay matches all 64 per-cohort duration sums.
+- `g01-unified-target-q8-output-20261212-r1/` retains the missing object
+  and seed literal build failures. Build 2 passed. The selector experiment
+  measured 118.857 → 91.346 µs at width 16. Release
+  `8377cbea96a9dca806e098f32c93e59bf95f7b0e9ec2ec425338cb3c9ae5eb91`.
+- `g01-unified-target-q8-entry-20261212-r1/` holds the native comparison.
+  Release `ae6a8f92cbc8d89e14d41863949de7e54e46118f98c726f1e8a7a25d6065e698`.
+  Both synthetic reviews replay byte for byte with 24 hashes each.
+- `g01-unified-target-q8-host-20261212-r1/` records five policy, cache
+  and rollback tests repeated three times in normal and sanitizer builds.
+  The provider recipe check also passes. The masked build and historical
+  cohort relink are in `g01-unified-target-q8-build-20261212-r1/` and
+  `g01-unified-target-q8-cohort-20261212-r1/`. Both client links warn
+  about libcrypto.so.4 and libcrypto.so.3. Only build identity was checked
+  on the server. The normal bench, cohort bench and separate host witness
+  have matching HIP images.
+
+The [original Q2 comparison](g01-halo-c8-q8-2026-12-12.json) uses the eight
+December 11 inputs, 8,192 physical tokens per user, chunk 2,048, native
+RoPE, 16,384 positions, greedy TG128, and cache off. Only
+`LIE_DIAG_QWEN_BATCH_Q8_OUTPUT` changes across timed MTP runs. Recurrent
+views and HC up stay off. The separate host witness confirms 4,128
+successful submissions, including 3,648 at width 16. Its times are excluded.
+All six arms reproduce 1,024 IDs each. Every MTP arm uses 99 scheduler
+calls and accepts 330 of 686 proposals. The AR control uses 135 calls.
+Peak CPU temperature was 93.375 °C.
+
+| Order | PP | Aggregate TG | Decode ms per scheduler call |
+| --- | ---: | ---: | ---: |
+| AR control | 1171.98 | 89.79 | 84.48 |
+| MTP split A1 | 1148.54 | 80.47 | 128.54 |
+| MTP tile B1 | 1137.19 | 79.06 | 130.83 |
+| MTP tile B2 | 1134.00 | 79.32 | 130.40 |
+| MTP split A2 | 1133.56 | 77.99 | 132.63 |
+
+Mean per-run MTP TG 79.23 → 79.19, AR 89.79. Mean PP 1141.05 → 1135.59.
+Paired TG changes from A1 to B1 and A2 to B2 are -1.76%, +1.70%.
+Paired PP changes are -0.99%, +0.04%. The switch is read only in
+target verification. Two observations per arm give limited evidence
+on run-to-run variation. At 99 calls the AR reference allows
+115.19 ms per call. The candidate still needs a reduction of
+15.42 ms per call. The paired changes have opposite signs. Keep the
+tile off by default. Scaling the synthetic width-16 difference by 48
+layers gives just 1.35 ms per full cohort even if it transfers intact.
+No calibrated bandwidth result or fresh task-quality score follows from
+these timings.
+
+The model receipt is in `g01-unified-target-q8-c8-20261212-r1/`.
+Plan `cf3da185e175602e2bd934dd4d2aaa6f3e0eca47d77117ffdd05c0854f6be30c`.
+Release `b7b040436a1e1c59707bcec7033e0b0143a84f5cd635597a49ffaef496d345f0`.
+Independent replay, 55 artifact hashes and both retirement scans pass.
+Replay from the roadmap checkout.
+
+```sh
+runs=../g01-unified-qualification/evidence
+dest=docs/development/validation
+python3 tools/qualification/report-g01-c8-rollback.py --q8-output \
+  "$runs/g01-unified-halo-c8-mtp-phase-20261212-r1" \
+  | cmp - "$dest/g01-halo-c8-q8-trace-2026-12-12.json"
+python3 tools/qualification/report-g01-c8-inputs.py --abba Q8_OUTPUT \
+  "$runs/g01-unified-target-q8-c8-20261212-r1" \
+  | cmp - "$dest/g01-halo-c8-q8-2026-12-12.json"
+```
+
 #### Halo Q4 C8 release comparison
 
 The original Q4 lossless row backing already exists. Its 102,400,491,520
@@ -9668,6 +9781,17 @@ depends on the order of decomposition. It does not isolate a single
 kernel or explain acceptance on other prompts. The previously measured
 December 5 release on the second set was 79.99 tok/s. These samples do
 not establish a material code slowdown against that release.
+
+The [per-user counters](g01-halo-c8-inputs-2026-12-12.json) reconcile each
+128-token stream independently. At this depth every per-user advance
+commits one token plus any accepted draft. On Dec 11 the 99 scheduler
+calls contain 687 batched rows and seven singleton rows. Adding the 330
+accepted drafts gives 1,024 outputs. AR uses 1,022 batched and two singleton
+rows. The same check on Dec 4 gives 544 batched rows, six singletons and
+474 accepted drafts. The four streams with only two distinct output IDs
+accept 255/256 drafts. The other four accept 219/288. The separate
+[completion trace](#halo-q2-c8-rejected-state-cost) shows what the
+verifier actually executes after acceptance or rejection.
 
 All 6,144 generated IDs match their respective archived outputs. Four
 December 4 streams each contain only two unique IDs. Three alternate
@@ -9730,6 +9854,38 @@ the sort. Neither changes production dispatch. Check
 `g01-unified-q2-down-order-20261212-r2/offline-matched-comparison.json`.
 R2 verifies 24 hashes with release
 `29949df048be475c11894a2e2fc208175cbc23d293ed4545116f951a0eca6af3`.
+
+A further offline check on the same captured IDs counts potential
+weight sharing in adjacent pairs of target positions. With ten expert
+slots per position, requiring equal slot rank would save just 29,775
+of the 583,680 logical weight uses (5.10%). Matching the same expert
+anywhere in each adjacent pair could save 145,339 uses (24.90%).
+The latter leaves 438,341 groups, compared with 378,870 under free
+pairing across all 16 positions. These counts assume one weight read
+per group. They leave the activations, scale factors and results
+independent. They neither establish that the current kernel reads
+from DRAM on every use nor that a grouped implementation would win.
+Preserve slot and reduction order when checking this hypothesis.
+Replay `python3 reuse.py | cmp - logical.json` in
+`g01-unified-target-route-reuse-20261212-r1/` in the unified evidence
+directory. The replay verifies the sealed route log and the original
+counts before testing alternative pairings.
+
+A further offline check on the same captured IDs counts potential
+weight sharing in adjacent pairs of target positions. With ten expert
+slots per position, requiring equal slot rank would save just 29,775
+of the 583,680 logical weight uses (5.10%). Matching the same expert
+anywhere in each adjacent pair could save 145,339 uses (24.90%).
+The latter leaves 438,341 groups, compared with 378,870 under free
+pairing across all 16 positions. These counts assume one weight read
+per group. They leave the activations, scale factors and results
+independent. They neither establish that the current kernel reads
+from DRAM on every use nor that a grouped implementation would win.
+Preserve slot and reduction order when checking this hypothesis.
+Replay `python3 reuse.py | cmp - logical.json` in
+`g01-unified-target-route-reuse-20261212-r1/` in the unified evidence
+directory. The replay verifies the sealed route log and the original
+counts before testing alternative pairings.
 
 #### Unified Halo server and embedded predictor admission
 

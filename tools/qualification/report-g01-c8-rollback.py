@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Reconcile C8 completion work against the original Halo Q2 phase traces."""
+"""Reconcile C8 completion and Q8 projection work against the original Halo Q2 phase traces."""
 import argparse
 import csv
 import hashlib
 import json
-from collections import defaultdict
+from bisect import bisect_right
+from collections import Counter, defaultdict
 from pathlib import Path
 from statistics import mean
 
@@ -65,7 +66,61 @@ def summarize(trace, cycles):
                                       for n, times in sorted(groups.items())})
 
 
-def report(scope):
+def q8_projection(read_trace, cycles, width):
+    """Separate two identical output grids via the preceding activation quantizer."""
+    def span(row):
+        return int(row["Start_Timestamp"]), int(row["End_Timestamp"])
+
+    markers = sorted((r for r in read_trace("marker_api") if r["Function"] == "lie.c8.target"),
+                     key=span)
+    check(len(markers) == len(cycles) == 16, "target sample size")
+    starts = [span(r)[0] for r in markers]
+    owners = {}
+    for api in read_trace("hip_api"):
+        begin, end = span(api)
+        i = bisect_right(starts, begin) - 1
+        if i >= 0 and end <= span(markers[i])[1] and api["Thread_Id"] == markers[i]["Thread_Id"]:
+            owners[api["Correlation_Id"]] = i, begin
+    totals = [defaultdict(Counter) for _ in markers]
+    order = [[] for _ in markers]
+    for kernel in read_trace("kernel"):
+        owner = owners.get(kernel["Correlation_Id"])
+        if owner is None:
+            continue
+        i, submit = owner
+        start, end = span(kernel)
+        name = kernel["Kernel_Name"]
+        totals[i][name].update(calls=1, sum_ns=end-start)
+        grid = tuple(int(kernel["Grid_Size_" + axis]) for axis in "XYZ")
+        group = tuple(int(kernel["Workgroup_Size_" + axis]) for axis in "XYZ")
+        order[i].append((submit, start, end, name, grid, group))
+
+    sums = {6144: [], 640: []}
+    for launches, observed, cycle in zip(order, totals, cycles, strict=True):
+        check(observed == cycle["lie.c8.target"]["submitted_kernels"], "target attribution")
+        pending, dims = [], []
+        elapsed = Counter()
+        for _, start, end, name, grid, group in sorted(launches):
+            if "quantize_q8_1<false>" in name and grid in ((6144, width, 1), (1024, 8, 1)):
+                check(not pending, "unconsumed activation rows")
+                # The shared-down K640 input is padded to 1024 columns.
+                pending = [6144] * (width // 8) if grid[0] == 6144 else [640]
+            if "mul_mat_vec_q8<8, false" in name and grid[0] == 81920:
+                check(pending and group == (32, 1, 1), "unclassified vector launch")
+                k = pending.pop()
+                dims.append(k)
+                elapsed[k] += end - start
+        pattern = [6144, 640] if width == 8 else [6144, 6144, 640, 640]
+        check(not pending and dims == pattern * 48, "unexpected layer sequence")
+        for k in sums:
+            sums[k].append(elapsed[k])
+    return {k: dict(calls_per_cohort=48 * (width // 8), cohort_sum_ns=values,
+                    mean_sum_ms=mean(values) / 1e6,
+                    logical_weight_bytes_per_call=2560 * (k // 32) * 34)
+            for k, values in sums.items()}
+
+
+def report(scope, q8_output=False):
     root = scope / "remote"
     post = json.loads((scope / "post-release.json").read_bytes())
     check(post["passed"] and post["scans"] == [dict(owned=[], kfd=[])] * 2
@@ -79,14 +134,25 @@ def report(scope):
     data = json.loads(verified(root / name, hashes[name]).read_bytes())
     check(data["diagnostic"] and not data["throughput_valid"]
           and data["plan_sha256"] == release["plan_sha256"], "phase attribution")
+    def trace(mode, kind):
+        name = f"{mode}_{kind}_trace.csv"
+        with verified(root / name, hashes[name]).open(newline="") as stream:
+            yield from csv.DictReader(stream)
+
     arms = {}
-    for mode in ("ar-auto", "mtp-auto"):
-        name = mode + "_kernel_trace.csv"
-        arms[mode] = summarize(verified(root / name, hashes[name]), data["profile"][mode]["cycles"])
+    for mode, width in (("ar-auto", 8), ("mtp-auto", 16)):
+        cycles = data["profile"][mode]["cycles"]
+        if q8_output:
+            arms[mode] = q8_projection(lambda kind: trace(mode, kind), cycles, width)
+        else:
+            name = mode + "_kernel_trace.csv"
+            arms[mode] = summarize(verified(root / name, hashes[name]), cycles)
     return dict(release_sha256=RELEASE, diagnostic=True, arms=arms)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
-    print(json.dumps(report(parser.parse_args().scope), indent=2, sort_keys=True))
+    parser.add_argument("--q8-output", action="store_true", help="split the K6144 and K640 grids")
+    args = parser.parse_args()
+    print(json.dumps(report(args.scope, args.q8_output), indent=2, sort_keys=True))

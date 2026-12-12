@@ -47,9 +47,13 @@ Four streams in the first set repeat just two token IDs each.
 [Per-run acceptance and phase times](docs/development/validation/g01-halo-c8-inputs-2026-12-12.json).
 
 The [Q2 C8 verifier diagnostics](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-target-hc-projection)
-isolate recurrent buffer exchange and packed HC up on the December 11 inputs.
-Both switches remain off by default. Each comparison retains an AR control
-and four uninstrumented MTP runs.
+isolate recurrent buffer exchange, packed HC up and the
+[Q8 output tile](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-target-q8-output)
+on the December 11 inputs. Each comparison retains an AR control and
+four uninstrumented MTP runs. With the Q8 tile, mean aggregate MTP
+decode changes from 79.23 to 79.19 tok/s against 89.79 in AR.
+The two pairs move in opposite directions.
+All three switches default to off.
 
 The December 12 [unified Halo C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#unified-halo-c1-release-walk-through-256k)
 matches all 512 output streams of the December 5 release on the same
