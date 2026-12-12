@@ -1356,6 +1356,40 @@ across readers. This is coverage by outstanding calls and includes
 filesystem, worker and scheduling time. Run
 `python3 replay-critical-read-intervals.py` in the same scope.
 
+##### Catalog follow-up on reader concurrency
+
+The public catalog's residency-adaptive reader note points to Strata's
+first-prompt switch to four threads when sampled expert file pages are
+at least 90% resident. In the pinned-RAM follow-up on the same issue,
+the improved build also ran fast with the 32-thread profile forced.
+That follow-up does not isolate a gain from reducing concurrency.
+[Catalog entry](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/offload-memory/mincore-residency-adaptive-stager-threads.md) ·
+[Strata issue and follow-up](https://github.com/Niko1221/Strata/issues/1353).
+
+Replay the eight blocked Halo Q4 requests and count overlapping host
+`pread` calls inside each dependency wait. All eight reach 32 outstanding
+calls preceded by a sampled page miss. At least 24 calls are in flight
+for 94.60–99.56% of each wait, with a median of 98.41% across requests.
+The mean number of outstanding calls per wait is 29.75–31.75. The last
+read ends 28–42 µs before reader readiness. Four affected requests see
+all pages resident on over 90% of observed calls and still block for
+46.69–89.39 ms.
+
+The LIE figures describe in-flight syscalls and per-call page masks.
+They do not measure NVMe queue depth or estimate physical bandwidth.
+Strata's threshold uses sampled expert file pages, a different
+denominator. Keep the current reader width while qualifying a change.
+A candidate test can compare bounded service on the exact missing-row
+set at equivalent residency, or start that service earlier and measure
+first-request latency. Cutting the reader to four workers based on an
+aggregate warm percentage has no supporting LIE result for these waits.
+The data also leave performance on an entirely resident workload open.
+
+Run `python3 replay-reader-concurrency.py` in the same scope. The replay
+verifies the plan, strong closure, release and input hashes. Its
+`reader-concurrency.json` SHA256 is
+`a058d4069fdca6d1132a83241b1f02421881503114049788df768fe00f4697ac`.
+
 The current [C17 prepared-chunk owner](../../../src/core_preparation.c)
 already hints one next chunk before binding the current ticket. An
 isolated 2K request has no next chunk. The previous async-reader
@@ -2614,6 +2648,7 @@ checks apply directly to the remaining G01 evidence:
   separately from prompt throughput. A full table warmup or the donor's
   fixed I/O thread counts need independent capacity and timing evidence.
   [Local read-side measurement](#halo-q4-read-side-ple-attribution-through-32k) ·
+  [Reader concurrency replay](#catalog-follow-up-on-reader-concurrency) ·
   [Catalog residency note](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/offload-memory/mincore-residency-adaptive-stager-threads.md) ·
   [Catalog PLE warmup note](https://github.com/lxe/inference-optimization/blob/eae24f705385ac425f33048988bb196db53dc083/techniques/offload-memory/background-page-cache-prewarm-mmapped-tables.md).
 - **Halo 2K attention.** Check compiled loads, waits, and register
