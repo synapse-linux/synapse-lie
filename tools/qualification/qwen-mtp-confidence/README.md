@@ -108,3 +108,21 @@ to provider witnesses in order. It counts logical partitions of up to
 eight positions in vector passes. Scalar seed and tail calls are separate.
 This models the row split of specific operators. It cannot count measured
 GPU dispatches, bytes or elapsed time.
+
+## Q4 target and route audit
+
+Run the offline checks on the sealed sibling directories for the plain
+timing control, the full-width profile and the route observer.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/test_analyze.py
+python3 -B tools/qualification/qwen-mtp-confidence/q4_profile.py evidence/g01-unified-q4-wide-profile-20261212-r1
+```
+
+The report matches HIP submissions by correlation ID and checks the four
+expert dispatches per layer against their launch geometry. It keeps the
+failed route review as a negative control. Two extra width-nine calls
+precede complete targets at other widths. The replay accounts for them
+separately and rejects missing layers, wrong occupancy and ambiguous
+boundaries. Occupancy counts describe the captured routing. Use separate
+unprofiled runs to measure throughput.

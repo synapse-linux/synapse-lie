@@ -5,6 +5,7 @@ import unittest
 from analyze import analyze, CUTOFF, filtered_layout
 from compare import pass_widths
 from plain_q4 import paired_rates, plain_groups
+from q4_profile import descriptor, moe_family, partition
 from report import frozen_layout
 from target_widths import summarize, target_windows
 
@@ -170,6 +171,44 @@ class TestAppliedFilter(unittest.TestCase):
         result = filtered_layout(self.lines[2:], trace, self.ids)
         self.assertEqual(result["unscored_offers"], 1)
         self.assertEqual(result["counts"], {})
+
+
+class WideQ4(unittest.TestCase):
+    def test_equal_slot_mask_and_overflow(self):
+        # Ten duplicate slots per position share one entry. Position
+        # nine starts a new group. The driver can append in either order.
+        line = "G01_Q4_GROUPS 9 2 " + "7 " * 90
+        self.assertEqual(descriptor(line + "80:1 0:8"), (9, {1: 1, 8: 1}))
+        for invalid in ("80:1 0:7", "80:1 80:1", "70:1 0:8", "0:8"):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                descriptor(line + invalid)
+
+    def test_negative_slot_and_bad_expert(self):
+        line = "G01_Q4_GROUPS 9 3 -1 " + "7 " * 89 + "80:1 0:0 1:8"
+        self.assertEqual(descriptor(line), (9, {0: 1, 1: 1, 8: 1}))
+        for invalid in ("512", "-2"):
+            with self.assertRaises(ValueError):
+                descriptor(line.replace("-1", invalid))
+
+    def test_extra_call_is_accounted_for_separately(self):
+        body = [(16, {})] * 48
+        extra = [(9, {})]
+        self.assertEqual(partition(extra + body, 16), (extra, body))
+        self.assertEqual(partition(body, 16), ([], body))
+        for invalid in (body[1:], body + extra, extra + body[1:], extra * 2 + body, body * 2):
+            with self.assertRaises(ValueError):
+                partition(invalid, 16)
+        with self.assertRaises(ValueError):
+            partition(extra * 49, 9)
+
+    def test_dispatch_width_and_grid(self):
+        kernel = "moe_vector::mul_mat_vec_moe_batch<false>"
+        args = (kernel, (20480, 32, 1), (64, 1, 1))
+        self.assertEqual(moe_family(16, *args), "gate_shared")
+        with self.assertRaises(ValueError):
+            moe_family(8, *args)
+        with self.assertRaises(ValueError):
+            moe_family(16, kernel, (20480, 80, 1), args[-1])
 
 
 if __name__ == "__main__":
