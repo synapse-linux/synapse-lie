@@ -984,6 +984,34 @@ def main():
     if (table.rows[1:] != rows or markdown != rows or crossover.name not in bench_html
             or crossover.name not in readme):
         raise SystemExit("Halo Q2 C8 input comparison differs from evidence")
+    verify_rows = []
+    for key, label, knob in (("views", "Recurrent views", "FIRST_VIEW"), ("hc", "HC up", "HC_UP")):
+        path = validation / f"g01-halo-c8-{key}-2026-12-12.json"
+        if (path.read_bytes() != (args.pages / "data" / path.name).read_bytes()
+                or path.name not in bench_html or path.name not in report):
+            raise SystemExit(f"Q2 C8 verifier evidence mismatch for {label}")
+        verifier = json.loads(path.read_bytes())
+        arms = verifier["results"]
+        if (verifier["input_sha256"] != study["cases"]["dec11"]["input_sha256"]
+                or verifier["selector"] != "LIE_DIAG_QWEN_BATCH_" + knob
+                or not verifier["witness_timing_excluded"] or not verifier["witness_markers"]
+                or set(arms) != {"control", "off1", "on1", "on2", "off2"}):
+            raise SystemExit("Unmatched input, selector or diagnostic in C8 verifier study")
+        row = [label]
+        for arm in ("control", "off1", "on1", "on2", "off2"):
+            item = arms[arm]
+            required = ("ar", 135, 0, 0) if arm == "control" else ("mtp", 99, 330, 686)
+            if (tuple(item[k] for k in ("mode", "calls", "accepted", "offered")) != required
+                    or item["exact_output_ids"] != 1024
+                    or item["pp"] != round(65536e9 / item["prefill_ns"], 5)
+                    or item["tg"] != round(1024e9 / item["decode_ns"], 5)):
+                raise SystemExit("Invalid verifier output, phase timing or draft counts")
+            row.append(f'{1024e9 / item["decode_ns"]:.2f}')
+        verify_rows.append(row)
+    table = MatchedTable("g01-halo-c8-verifier-table")
+    table.feed(bench_html)
+    if table.rows[1:] != verify_rows or "#halo-q2-c8-target-hc-projection" not in readme:
+        raise SystemExit("Halo C8 verifier table or README link differs from source")
     spark_c8 = c8["spark"]
     if (spark_c8["id_matches"] != 4096 or not spark_c8["decode_counts_match"]
             or [arm["aligned_gate_up"] for arm in spark_c8["arms"]] != [False, True, True, False]

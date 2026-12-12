@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Rebuild the Halo G01 Q2 input crossover from a closed window, offline."""
+"""Rebuild the closed Halo G01 Q2 crossover or single-switch comparisons offline."""
 import argparse
 import hashlib
 import json
@@ -60,7 +60,84 @@ def sample(path, prompts, reference, build, mode):
                 exact_output_ids=1024)
 
 
-def report(scope):
+def abba(root, plan, ref, prompts, build, knob):
+    """Check that the only timed MTP difference is the selected diagnostic."""
+    expected = ["preflight-candidate", "preflight-witness", "mtp-dec11-witness",
+                "ar-dec11-control", "mtp-dec11-off1", "mtp-dec11-on1",
+                "mtp-dec11-on2", "mtp-dec11-off2"]
+    check([w["name"] for w in plan["work"]] == expected, "ABBA order")
+    check(ref["sha256"] == "0cb902c7178f13639479c1a1e1e070eee5cab3825badd83290044ca93e99d6d3",
+          "expected the December 11 physical IDs")
+    witness = plan["assets"]["witness"]
+    check(sha(root / Path(witness["path"]).name) == witness["sha256"]
+          == plan["build_proof"]["witness_sha256"], "witness binary")
+    reviewed = read(root / "matched-comparison.json")
+    check(reviewed["plan_sha256"] == sha(root / "plan.json"), "review plan")
+    counts, results = {}, {}
+    control = None
+    for phase in plan["work"]:
+        name = phase["name"]
+        status = read(root / (name + "-exit.json"))
+        check(status["actual_exit_code"] == 0 and status["error"] is None, name)
+        if name.startswith("preflight-"):
+            continue
+        mode, _, role = name.split("-")
+        cmd = read(root / (name + "-command.json"))
+        env = cmd["env"].copy()
+        argv = cmd["argv"].copy()
+        asset = witness if role == "witness" else plan["assets"]["candidate"]
+        check(argv == phase["argv"] and argv[0] == asset["path"]
+              and all(env.get(k) == v for k, v in phase["env"].items()), "command")
+        log = root / (name + ".jsonl")
+        row = sample(log, prompts, ref["output"], build, mode)
+        check(all(row[k] == reviewed["results"][name][k]
+                  for k in ("offered", "accepted", "calls", "decode_ns", "prefill_ns")),
+              "review totals")
+        check((row["calls"], row["offered"], row["accepted"])
+              == ((135, 0, 0) if mode == "ar" else (99, 686, 330)), "changed draft path")
+        markers = [line for line in (root / (name + ".stderr")).read_text().splitlines()
+                   if line.startswith(("G01_FIRST_VIEW ", "G01_HC_UP "))]
+        check(bool(markers) == (role == "witness"), "diagnostic separation")
+        if mode == "ar":
+            check(env.get(knob, "0") == "0", "AR selector")
+        if mode == "mtp":
+            check(env.pop(knob) == str(int(not role.startswith("off"))), "selector")
+            check(all(env.get("LIE_DIAG_QWEN_BATCH_" + other, "0") == "0"
+                      for other in ("HC_UP", "FIRST_VIEW")
+                      if not knob.endswith(other)), "confounded selector")
+        if role == "witness":
+            for marker in markers:
+                counts[marker] = counts.get(marker, 0) + 1
+            continue
+        if mode == "mtp":
+            out = argv.index("--output") + 1
+            check(Path(argv[out]).name == log.name, "output path")
+            argv[out] = "<per-arm output>"
+            if control is None:
+                control = argv, env
+            check(control == (argv, env), "unmatched MTP runtime")
+        results[role] = dict(log_sha256=row["log_sha256"], calls=row["calls"],
+                             accepted=row["accepted"], offered=row["offered"],
+                             decode_ns=row["decode_ns"], prefill_ns=row["prefill_ns"],
+                             exact_output_ids=1024, mode=mode,
+                             pp=round(65536e9 / row["prefill_ns"], 5),
+                             tg=round(1024e9 / row["decode_ns"], 5))
+    check(all(line.endswith("success=1") for line in counts), "witness failure")
+    if knob.endswith("FIRST_VIEW"):
+        check(counts == {"G01_FIRST_VIEW take layers=36 old=0 new=1 success=1": 179,
+                         "G01_FIRST_VIEW take layers=36 old=1 new=0 success=1": 175},
+              "view coverage")
+    else:
+        windows = {9: 1, 10: 2, 11: 1, 12: 3, 14: 2, 15: 1, 16: 76}
+        check(counts == {f"G01_HC_UP rows={w} f16=1 eligible=1 groups={w//8} tail={w%8} success=1":
+                         97 * n for w, n in windows.items()}, "HC coverage")
+    return dict(selector=knob, input_sha256=ref["sha256"], witness_markers=counts,
+                witness_timing_excluded=True, results=results,
+                both_pairs_lower_decode_ns=all(results["on"+n]["decode_ns"] <
+                                               results["off"+n]["decode_ns"] for n in "12"))
+
+
+def report(scope, experiment=None):
     root = scope / "remote"
     post = read(scope / "post-release.json")
     release = read(root / "release.json")
@@ -82,6 +159,8 @@ def report(scope):
     build = binary["identity"]["build_id"]
     check(proof["cohort_sha256"] == binary["sha256"] == sha(root / "synapse-lie-bench"),
           "cohort executable")
+    if experiment:
+        check(list(plan["references"]) == ["dec11"], "unexpected reference")
     cases = {}
     for key, ref in plan["references"].items():
         path = root / ref["file"]
@@ -90,6 +169,19 @@ def report(scope):
         check(len(ids) == 65536, "physical input length")
         prompts = [ids[i:i+8192] for i in range(0, len(ids), 8192)]
         check(len(set(map(tuple, prompts))) == 8, "expected distinct prompts")
+        if experiment:
+            knob = "LIE_DIAG_QWEN_BATCH_" + experiment
+            return dict(scope=scope.name, base_build=build, bench_sha256=binary["sha256"],
+                        users=8, prompt_tokens_per_user=8192, chunk=2048, tg_per_user=128,
+                        timer="Shared core diagnostics, total tokens divided by aggregate phase time",
+                        frontend_sha256=proof["source_sha256"],
+                        strong_sha256=release["strong_closure_sha256"],
+                        recipe_sha256=proof.get("recipe_sha256"),
+                        relink_diff_sha256=proof.get("source_diff_sha256"),
+                        hip_image_sha256=proof["hip_fatbin_sha256"],
+                        verified_files=len(closure["artifact_hashes"]),
+                        plan_sha256=release["plan_sha256"], release_sha256=post["release_sha256"],
+                        **abba(root, plan, ref, prompts, build, knob))
         cases[key] = dict(input_sha256=ref["sha256"], historical_log_sha256=ref["log_sha256"],
                           ar=[], mtp=[])
         for arm in plan["work"][1:]:
@@ -114,4 +206,6 @@ def report(scope):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
-    print(json.dumps(report(parser.parse_args().scope), indent=2, sort_keys=True))
+    parser.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP"))
+    args = parser.parse_args()
+    print(json.dumps(report(args.scope, args.abba), indent=2, sort_keys=True))

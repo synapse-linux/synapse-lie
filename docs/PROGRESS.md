@@ -1,3 +1,19 @@
+## December 12 — Halo C8 verifier measurements
+
+Two isolated experiments on the December 11 original Q2 cohort preserve
+1,024 IDs per run and the MTP counts of 330 accepted out of 686 proposed.
+The [recurrent exchange](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-rejection-without-recurrent-copies)
+increases mean per-run TG from 79.16 to 80.54. The separate
+[packed HC up comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-target-hc-projection)
+moves 79.41 to 80.96, against 89.98 in AR. Both have lower PP samples
+and stay off by default. The improved target still needs 12.82 ms less
+per scheduler call to break even with this AR run. All three windows
+closed, including the synthetic operator check. The development Pages
+preview exposes individual runs. The first checker pass shadowed a file
+path with a JSON object. The corrected checker passes and rejects a
+changed rate. Desktop and mobile Firefox previews passed under
+`evidence/g01-c8-verifier-preview-20261212-r1/`. Nothing was published.
+
 ## December 12 — Halo C8 speculation diagnosis
 
 Original Q2 at 8K C8 produces the same 1,024 output IDs in AR and MTP.
