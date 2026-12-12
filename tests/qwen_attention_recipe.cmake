@@ -90,6 +90,26 @@ if(cohort_resume LESS 0 OR cohort_call LESS 0 OR guarded_executor MATCHES "Exper
 endif()
 string(JSON guarded_engine GET "${guarded_changed}" "${engine}")
 string(JSON unguarded_engine GET "${before_changed}" "${engine}")
+foreach(fragment IN ITEMS "const bool plain_vector = price_vector && *batch_drafts == 0"
+    "plain_vector && rocm::Executor::LieVectorKvEnabled()"
+    "false, std::getenv(\"LIE_DIAG_QWEN_BATCH_Q4_PLAIN\")"
+    "plain_q4_enabled && plain_vector &&"
+    "target == rocm::MtpBatchTarget::kQ4 && items.size() == requests.size()"
+    "total_rows == items.size() && std::ranges::all_of(items"
+    "!item.speculative && item.tokens.size() == 1"
+    "plain_q4 ? &plain_layers : nullptr")
+  string(FIND "${guarded_engine}" "${fragment}" present)
+  if(present LESS 0 OR unguarded_engine MATCHES "LIE_DIAG_QWEN_BATCH_Q4_PLAIN")
+    message(FATAL_ERROR "Guarded Q4 anchor-only selection mismatch: ${fragment}")
+  endif()
+endforeach()
+foreach(fragment IN ITEMS "ordinary_ar || plain_q4_layers != nullptr, true, plain_q4_layers"
+    "if (plain_q4_layers) ++*plain_q4_layers" "items[i].session->mtp_enabled_")
+  string(FIND "${guarded_batch_tail}" "${fragment}" present)
+  if(present LESS 0 OR earlier_batch MATCHES "plain_q4_layers")
+    message(FATAL_ERROR "Guarded Q4 expert dispatch mismatch: ${fragment}")
+  endif()
+endforeach()
 # Width zero still runs the predictor catch-up. Only complete, uniform
 # vector groups train the same C17 controller that chose their width.
 foreach(fragment IN ITEMS "LIE_DIAG_QWEN_BATCH_COST_AWARE"
