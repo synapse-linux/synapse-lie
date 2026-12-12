@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Reproduce the two traced Q4 binaries, reusing the pinned device image."""
+from hashlib import file_digest
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import subprocess
+import sys
+import tempfile
+
+CONTROL = "3d80e74824fd4a80210da0ac261ae1c397be45e3"
+FIX = "a2c114c586206106e1ba5d093512c7ea2605db84"
+TREE = Path(__file__).resolve().parents[4]
+APP = TREE/"build/g01-unified-q4-seed-peers-app-r1"
+OLD = TREE/"evidence/g01-unified-q4-prefill-forensics-20261212-r1"
+FRONT = TREE.parent/"q4-deepseek41-integration/evidence/qwen-cohort-depth256k-20261205-r1/core-bench.c"
+OUT = Path(sys.argv[1]).resolve()
+PROGRAM = "synapse-lie-bench"
+ENV = dict(os.environ, HIP_VISIBLE_DEVICES="-1", ROCR_VISIBLE_DEVICES="-1", CUDA_VISIBLE_DEVICES="-1",
+           LD_LIBRARY_PATH=os.pathsep.join(map(str, (
+               TREE.parent/"q4-deepseek41-integration/build/model-admission/rocm-headers/lib",
+               TREE.parent/"q4-deepseek41-integration/evidence/qwen-ssm-auto-q2-wide-short-20261204-r1/official-libyaml/usr/lib"))))
+
+
+def sha(path):
+    with path.open("rb") as stream:
+        return file_digest(stream, "sha256").hexdigest()
+
+
+def run(name, *args):
+    cmd = list(map(str, args))
+    (OUT/(name+".argv.json")).write_text(json.dumps(cmd, indent=2)+"\n")
+    log = OUT/(name+".log")
+    with log.open("xb") as f:
+        rc = subprocess.run(cmd, env=ENV, cwd=APP, stdout=f, stderr=subprocess.STDOUT).returncode
+    (OUT/(name+".exit")).write_text(str(rc)+"\n")
+    if rc:
+        raise RuntimeError(log.read_text()[-800:])
+    return log
+
+
+def compile_c(name, target, source):
+    flags = APP/"CMakeFiles"/(target+".dir")/"flags.make"
+    parts = [shlex.split(line.split("=", 1)[1]) for line in flags.read_text().splitlines()
+             if line.startswith(("C_DEFINES =", "C_INCLUDES =", "C_FLAGS ="))]
+    assert len(parts) == 3
+    args = [v for part in parts for v in part]
+    assert f'-DLIE_BUILD_ID="{CONTROL}"' in args
+    obj = OUT/(name+".o")
+    run(name, "cc", *(v.replace(CONTROL, FIX) for v in args),
+        "-iquote", TREE/"tools", "-c", source, "-o", obj)
+    return obj
+
+
+assert OUT.parent == TREE/"evidence"
+prior = json.loads((OLD/"masked-build-proof.json").read_bytes())
+assert sha(FRONT) == prior["source_sha256"]
+assert all(sha(OLD/k) == v for k, v in prior["inputs"].items())
+assert sha(APP/PROGRAM) == prior["parent_sha256"]
+files = ["src/core_owner_schedule.c", "src/core_preparation.c", "src/worker_internal.h"]
+assert run("source", "git", "-C", TREE, "diff", "--name-only", CONTROL, FIX, "--", "src", "include",
+           "adapters", "kernels", "tools/lie-bench.c").read_text().splitlines() == files
+run("delta", "git", "-C", TREE, "diff", "--exit-code", FIX, "--", "src", "include", "adapters", "kernels", "tools/lie-bench.c")
+reads = Path(__file__).with_name("reads.c")
+shutil.copyfile(reads, OUT/"reads.c")
+shutil.copyfile(__file__, OUT/"relink-reads.py")
+observer = compile_c("reads", PROGRAM, OUT/"reads.c")
+objects = [compile_c(Path(f).name, "lie_core", TREE/f) for f in files[:2]]
+candidate_core = OUT/"liblie_core.a"
+shutil.copyfile(APP/"liblie_core.a", candidate_core)
+run("replace", "ar", "rs", candidate_core, *objects)
+front = compile_c("cohort", PROGRAM, FRONT)
+cli = compile_c("cli", PROGRAM, TREE/"tools/lie-bench.c")
+proof = dict(original=prior["binary_sha256"], source_sha256=sha(FRONT),
+             original_core=sha(APP/"liblie_core.a"), core=sha(candidate_core),
+             sources={f: sha(TREE/f) for f in files}, hip_fatbin_sha256=prior["hip_fatbin_sha256"],
+             binaries={}, gpu_run=False)
+for arm, rev in (("control", CONTROL), ("candidate", FIX)):
+    exe = OUT/(PROGRAM if arm == "candidate" else "control-bench")
+    args = json.loads((OLD/"link-cohort.argv.json").read_bytes())
+    args[args.index("-o")+1] = str(exe)
+    if arm == "candidate":
+        args[args.index(str(OLD/"core-bench.o"))] = str(front)
+        args[args.index("CMakeFiles/synapse-lie-bench.dir/tools/lie-bench.c.o")] = str(cli)
+        assert args.count("liblie_core.a") == 2
+        args = [str(candidate_core) if x == "liblie_core.a" else x for x in args]
+    wrappers = ["main", "lie_qwen_preparation_submit", "lie_qwen_preparation_lookahead"]
+    args[1:1] = [str(observer), *["-Wl,--wrap="+k for k in wrappers]]
+    run(arm+"-link", *args)
+    symbols = run(arm+"-symbols", "nm", exe).read_text()
+    assert all(" T __wrap_"+k+"\n" in symbols for k in wrappers)
+    identity = json.loads(run(arm+"-info", exe, "--build-info").read_bytes())
+    assert identity == dict(prior["identity"], build_id=rev)
+    with tempfile.TemporaryDirectory(dir=OUT) as tmp:
+        image = Path(tmp)/"device.hip"
+        run(arm+"-image", "objcopy", "--dump-section", ".hip_fatbin="+str(image),
+            exe, Path(tmp)/"copy.elf")
+        assert sha(image) == prior["hip_fatbin_sha256"]
+    proof["binaries"][arm] = dict(name=exe.name, sha256=sha(exe), identity=identity)
+proof["inputs"] = {p.name: sha(p) for p in sorted(OUT.iterdir()) if p.suffix in (".o", ".py", ".c", ".a")}
+(OUT/"proof.json").write_text(json.dumps(proof, indent=2)+"\n")
+print("Both masked identities and HIP images verified")

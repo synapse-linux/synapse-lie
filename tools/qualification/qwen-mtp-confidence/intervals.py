@@ -99,12 +99,12 @@ def samples(chunks, status):
     return verification["cpu_peak"](status)
 
 
-def case(root, plan, w, reference, reviewed):
+def case(root, plan, w, reference, reviewed, *, ar_build=None):
     name = w["name"]
     _, group, role = name.split("-")
     cold = group == "cold"
-    enabled = role in ("b", "c")
-    mode = "ar" if role == "ar" else "mtp"
+    mode = "ar" if role == "ar" or ar_build else "mtp"
+    enabled = mode == "mtp" and role in ("b", "c")
     short = group == "short"
     depth = 2048 if short else 8192
     source = plan["references"]["short" if short else "repeat"]
@@ -115,7 +115,7 @@ def case(root, plan, w, reference, reviewed):
     ids = read(path)
     prompts = [ids[i:i+depth] for i in range(0, len(ids), depth)]
     raw = root/(name+".jsonl")
-    data = verification["sample"](raw, prompts, reference, SOURCE, mode, depth=depth)
+    data = verification["sample"](raw, prompts, reference, ar_build or SOURCE, mode, depth=depth)
     records = [json.loads(s) for s in raw.read_bytes().splitlines()]
     jobs = verification["rows"](records, "job")
     point, = [r for r in records if r["event"] == "sample"]

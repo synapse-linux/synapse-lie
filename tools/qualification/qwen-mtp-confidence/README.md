@@ -322,3 +322,38 @@ witness separately. The reader's submit-to-ready intervals overlap other
 work. Do not subtract these intervals from PP or assign the residual to a
 kernel. In this diagnostic only the short FAIR comparison repeats both
 arms. The 8K cases establish ordering and path coverage for one run each.
+
+## Exclusive owner and next-chunk reads
+
+The next experiment fixes the policy at exclusive prefill, disables MTP,
+and compares the original owner (`3d80e7482`) with the shared eligibility
+rule (`a2c114c58`). The 8K C8 inputs, context allocation, cache policy,
+greedy AR output lengths and all HIP device code match the previous
+`cold-ar` control. Preserve the seed-peers parent and the interval build.
+Use a checkout with the same production sources as the fix. For a fresh
+**masked local relink** choose an unused directory directly under
+`evidence/` and pass it to `seed_peers/relink-reads.py`. The two builds
+share the observation code. The relinker verifies source scope, both
+build IDs and the unchanged HIP image. It does not submit a GPU job.
+
+The C wrapper observes the single preparation owner. It checks for a
+detached hint before each demand and verifies that a successful submit
+consumes it. A hint alone earns no credit. After the worker joins,
+the wrapper emits the ordinal, physical end, hint flag, prior availability
+and return code. The report matches each hint to exactly one demand.
+Eight 8K prompts have 32 demands and at most 24 eligible hints.
+The first chunk of every prompt is mandatory. A one-chunk request
+cannot exercise this change.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q"
+python3 -B "$q/reads.py" evidence/g01-unified-q4-owner-lookahead-20261212-r1 \
+  --check-table docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+```
+
+Both orders compare the repaired arm with its adjacent original control.
+Pool rates by total time for equal work. Report the two-control spread
+and both paired deltas. Wall time covers the benchmark sample. The reader
+can overlap computation. Service time and independent quality require
+their own comparisons. This diagnostic cannot justify a release speed claim.
