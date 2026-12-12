@@ -1,0 +1,810 @@
+{
+  "bench_sha256": "5c21fbca213ec6e976475aa40c8660aa7d0de14e05ebfb32a6a259dcd8f31dae",
+  "diagnostic_only": true,
+  "exact_ids": 2048,
+  "hip_image_sha256": "b20580d0fee22bedcd052e162450773be025a377675da8b5f2b5efde2baf1c70",
+  "plan_sha256": "f5408df5e6e6945a0d6bc9ac8d2ab6430b46f6440453171e1030d415006a5a33",
+  "promoted": false,
+  "release_sha256": "965229b34dc4ccde3363ff5c7e716a4d835b638b8cb55934e77460ad132b5e3e",
+  "route_audit": {
+    "bench_sha256": "c4c108c36c2dd3e512a2d649abc4e148e78f65bb61861e678d05005149a9e88c",
+    "exact_ids": 1024,
+    "extra_calls": [
+      {
+        "occupancy": {
+          "1": 38,
+          "2": 9,
+          "3": 2,
+          "6": 1,
+          "7": 2,
+          "8": 1
+        },
+        "width": 9,
+        "witness": 12
+      },
+      {
+        "occupancy": {
+          "1": 35,
+          "2": 10,
+          "3": 3,
+          "6": 3,
+          "8": 1
+        },
+        "width": 9,
+        "witness": 78
+      }
+    ],
+    "frozen_review_exit": 1,
+    "full_layers": 3264,
+    "groups_per_occupancy_16": {
+      "1": 128198,
+      "2": 54827,
+      "3": 20353,
+      "4": 11709,
+      "5": 6862,
+      "6": 4881,
+      "7": 3591,
+      "8": 10970
+    },
+    "peak_cpu_mc": 92750,
+    "plan_sha256": "c00362ca5a1aac5fe9348bfe5052ffc9b2ca45441548dbf3024ed668bdd14c79",
+    "release_sha256": "4530cb0a4a8049edc7b5d439ac892f9b241af8d4e90c51ee621c3ecc0b1ccece",
+    "strong_sha256": "a0c9f93d0ceda2a35595de5769fac0e8b1847499844bfeca64eee722b199c127",
+    "target_widths": {
+      "4": 1,
+      "6": 4,
+      "7": 1,
+      "10": 1,
+      "12": 2,
+      "13": 1,
+      "14": 7,
+      "15": 1,
+      "16": 68
+    },
+    "timing_invalid": true,
+    "verified_files": 19,
+    "wide_layers": 3840,
+    "workload_exit": 0
+  },
+  "source": "301952cbdac479603d36aea1118d523d1c0d30fd",
+  "strong_sha256": "bea9f537759745a0f6c46dd28e48c0553b9ef0e48e15bbed8a8fd7ca2db655eb",
+  "trials": {
+    "ar": {
+      "accepted": 0,
+      "calls": 135,
+      "cohorts": [
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 831429,
+            "decode_wall": 113401803,
+            "down": 12276574,
+            "gate_shared": 8865503,
+            "gate_single": 14977430,
+            "gate_total": 23842933,
+            "gdn": 4982470,
+            "group": 429070,
+            "other": 52719899,
+            "proposals_wall": 1660,
+            "small_gemm_327680": 7007498,
+            "target_wall": 111721854
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 835469,
+            "decode_wall": 112969583,
+            "down": 12486490,
+            "gate_shared": 8732978,
+            "gate_single": 16231043,
+            "gate_total": 24964021,
+            "gdn": 4932398,
+            "group": 428749,
+            "other": 52204060,
+            "proposals_wall": 570,
+            "small_gemm_327680": 6795954,
+            "target_wall": 111683945
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 794391,
+            "decode_wall": 112431216,
+            "down": 12362812,
+            "gate_shared": 9740839,
+            "gate_single": 14189289,
+            "gate_total": 23930128,
+            "gdn": 4934677,
+            "group": 427989,
+            "other": 52374899,
+            "proposals_wall": 610,
+            "small_gemm_327680": 6810506,
+            "target_wall": 110796306
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 737252,
+            "decode_wall": 110747739,
+            "down": 12097825,
+            "gate_shared": 10511945,
+            "gate_single": 12313493,
+            "gate_total": 22825438,
+            "gdn": 4977318,
+            "group": 427829,
+            "other": 52375791,
+            "proposals_wall": 2740,
+            "small_gemm_327680": 6790067,
+            "target_wall": 109487849
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 899678,
+            "decode_wall": 113018052,
+            "down": 12381854,
+            "gate_shared": 9374169,
+            "gate_single": 14970026,
+            "gate_total": 24344195,
+            "gdn": 4964470,
+            "group": 429227,
+            "other": 52613101,
+            "proposals_wall": 610,
+            "small_gemm_327680": 6803350,
+            "target_wall": 111591067
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 822530,
+            "decode_wall": 113062331,
+            "down": 12503010,
+            "gate_shared": 9306652,
+            "gate_single": 15195987,
+            "gate_total": 24502639,
+            "gdn": 4974193,
+            "group": 449863,
+            "other": 52404163,
+            "proposals_wall": 640,
+            "small_gemm_327680": 6834274,
+            "target_wall": 111688425
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 740242,
+            "decode_wall": 112269440,
+            "down": 12617969,
+            "gate_shared": 9630802,
+            "gate_single": 13993611,
+            "gate_total": 23624413,
+            "gdn": 4944118,
+            "group": 429391,
+            "other": 52577184,
+            "proposals_wall": 820,
+            "small_gemm_327680": 6832505,
+            "target_wall": 110979002
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 855438,
+            "decode_wall": 112744899,
+            "down": 12390656,
+            "gate_shared": 9027820,
+            "gate_single": 15014708,
+            "gate_total": 24042528,
+            "gdn": 4962879,
+            "group": 428433,
+            "other": 52342294,
+            "proposals_wall": 3890,
+            "small_gemm_327680": 6851596,
+            "target_wall": 110901424
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 1070064,
+            "decode_wall": 122297472,
+            "down": 12347736,
+            "gate_shared": 8719463,
+            "gate_single": 15172221,
+            "gate_total": 23891684,
+            "gdn": 4917720,
+            "group": 429875,
+            "other": 56856452,
+            "proposals_wall": 580,
+            "small_gemm_327680": 6847869,
+            "target_wall": 120409949
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 976046,
+            "decode_wall": 113083881,
+            "down": 12445970,
+            "gate_shared": 8303916,
+            "gate_single": 16071839,
+            "gate_total": 24375755,
+            "gdn": 4949752,
+            "group": 428430,
+            "other": 52397344,
+            "proposals_wall": 710,
+            "small_gemm_327680": 6851149,
+            "target_wall": 111509059
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 749751,
+            "decode_wall": 114932754,
+            "down": 12493172,
+            "gate_shared": 8551312,
+            "gate_single": 15976400,
+            "gate_total": 24527712,
+            "gdn": 5279948,
+            "group": 430271,
+            "other": 53055940,
+            "proposals_wall": 540,
+            "small_gemm_327680": 6833711,
+            "target_wall": 112649621
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 738202,
+            "decode_wall": 112655541,
+            "down": 12491212,
+            "gate_shared": 9296893,
+            "gate_single": 15058027,
+            "gate_total": 24354920,
+            "gdn": 4955597,
+            "group": 427945,
+            "other": 52458820,
+            "proposals_wall": 1150,
+            "small_gemm_327680": 6812554,
+            "target_wall": 111372272
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 668843,
+            "decode_wall": 112597043,
+            "down": 12462572,
+            "gate_shared": 8776707,
+            "gate_single": 15546374,
+            "gate_total": 24323081,
+            "gdn": 4946841,
+            "group": 428266,
+            "other": 52499456,
+            "proposals_wall": 530,
+            "small_gemm_327680": 6835909,
+            "target_wall": 111369693
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 891718,
+            "decode_wall": 113202257,
+            "down": 12557367,
+            "gate_shared": 9492207,
+            "gate_single": 14767472,
+            "gate_total": 24259679,
+            "gdn": 4962556,
+            "group": 427869,
+            "other": 52529305,
+            "proposals_wall": 930,
+            "small_gemm_327680": 6900832,
+            "target_wall": 111617166
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 848019,
+            "decode_wall": 112106285,
+            "down": 12470375,
+            "gate_shared": 9087295,
+            "gate_single": 15045387,
+            "gate_total": 24132682,
+            "gdn": 4868999,
+            "group": 436026,
+            "other": 51928869,
+            "proposals_wall": 960,
+            "small_gemm_327680": 6853426,
+            "target_wall": 110572763
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 791370,
+            "decode_wall": 113671336,
+            "down": 12612488,
+            "gate_shared": 8414954,
+            "gate_single": 16209798,
+            "gate_total": 24624752,
+            "gdn": 4965317,
+            "group": 439629,
+            "other": 52698039,
+            "proposals_wall": 650,
+            "small_gemm_327680": 6870030,
+            "target_wall": 112246051
+          }
+        }
+      ],
+      "costs": {
+        "complete_wall": {
+          "mad_ns": 68718.5,
+          "max_ns": 1070064,
+          "mean_ns": 828152.625,
+          "median_ns": 826979.5,
+          "min_ns": 668843
+        },
+        "decode_wall": {
+          "mad_ns": 402380.0,
+          "max_ns": 122297472,
+          "mean_ns": 113449477,
+          "median_ns": 112993817.5,
+          "min_ns": 110747739
+        },
+        "down": {
+          "mad_ns": 80218.5,
+          "max_ns": 12617969,
+          "mean_ns": 12437380.125,
+          "median_ns": 12466473.5,
+          "min_ns": 12097825
+        },
+        "gate_shared": {
+          "mad_ns": 331337.0,
+          "max_ns": 10511945,
+          "mean_ns": 9114590.9375,
+          "median_ns": 9057557.5,
+          "min_ns": 8303916
+        },
+        "gate_single": {
+          "mad_ns": 389451.0,
+          "max_ns": 16231043,
+          "mean_ns": 15045819.0625,
+          "median_ns": 15051707.0,
+          "min_ns": 12313493
+        },
+        "gate_total": {
+          "mad_ns": 242592.0,
+          "max_ns": 24964021,
+          "mean_ns": 24160410,
+          "median_ns": 24291380.0,
+          "min_ns": 22825438
+        },
+        "gdn": {
+          "mad_ns": 15037.5,
+          "max_ns": 5279948,
+          "mean_ns": 4969953.3125,
+          "median_ns": 4959076.5,
+          "min_ns": 4868999
+        },
+        "group": {
+          "mad_ns": 942.5,
+          "max_ns": 449863,
+          "mean_ns": 431178.875,
+          "median_ns": 428909.5,
+          "min_ns": 427829
+        },
+        "other": {
+          "mad_ns": 119101.0,
+          "max_ns": 56856452,
+          "mean_ns": 52752226,
+          "median_ns": 52479138.0,
+          "min_ns": 51928869
+        },
+        "proposals_wall": {
+          "mad_ns": 140.0,
+          "max_ns": 3890,
+          "mean_ns": 1099.375,
+          "median_ns": 680.0,
+          "min_ns": 530
+        },
+        "small_gemm_327680": {
+          "mad_ns": 20436.0,
+          "max_ns": 7007498,
+          "mean_ns": 6845701.875,
+          "median_ns": 6835091.5,
+          "min_ns": 6790067
+        },
+        "target_wall": {
+          "mad_ns": 375715.5,
+          "max_ns": 120409949,
+          "mean_ns": 111912277.875,
+          "median_ns": 111550063.0,
+          "min_ns": 109487849
+        }
+      },
+      "exact_ids": 1024,
+      "offered": 0,
+      "peak_cpu_mc": 98125,
+      "width": 8
+    },
+    "mtp": {
+      "accepted": 344,
+      "calls": 94,
+      "cohorts": [
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 8455130,
+            "decode_wall": 152427417,
+            "down": 18091273,
+            "gate_shared": 17495651,
+            "gate_single": 15027709,
+            "gate_total": 32523360,
+            "gdn": 9030098,
+            "group": 462711,
+            "other": 56599158,
+            "proposals_wall": 3535312,
+            "small_gemm_327680": 12190099,
+            "target_wall": 135681831
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 8604047,
+            "decode_wall": 152210212,
+            "down": 18012350,
+            "gate_shared": 17545489,
+            "gate_single": 14783913,
+            "gate_total": 32329402,
+            "gdn": 9072416,
+            "group": 463630,
+            "other": 56607916,
+            "proposals_wall": 3571132,
+            "small_gemm_327680": 12240417,
+            "target_wall": 135305010
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 10047651,
+            "decode_wall": 155474571,
+            "down": 18265588,
+            "gate_shared": 17193814,
+            "gate_single": 16098520,
+            "gate_total": 33292334,
+            "gdn": 9118413,
+            "group": 491311,
+            "other": 56975670,
+            "proposals_wall": 3562201,
+            "small_gemm_327680": 12146537,
+            "target_wall": 137100116
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 5767687,
+            "decode_wall": 152103974,
+            "down": 18461748,
+            "gate_shared": 16514873,
+            "gate_single": 18187667,
+            "gate_total": 34702540,
+            "gdn": 9015497,
+            "group": 461309,
+            "other": 56587181,
+            "proposals_wall": 3591061,
+            "small_gemm_327680": 12158622,
+            "target_wall": 138059042
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 8377413,
+            "decode_wall": 152350588,
+            "down": 18066350,
+            "gate_shared": 17105252,
+            "gate_single": 15163670,
+            "gate_total": 32268922,
+            "gdn": 9030296,
+            "group": 462266,
+            "other": 56839762,
+            "proposals_wall": 3552703,
+            "small_gemm_327680": 12207621,
+            "target_wall": 135553555
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 7028286,
+            "decode_wall": 149555518,
+            "down": 17425812,
+            "gate_shared": 17743520,
+            "gate_single": 14027574,
+            "gate_total": 31771094,
+            "gdn": 9015577,
+            "group": 458074,
+            "other": 56612982,
+            "proposals_wall": 3551732,
+            "small_gemm_327680": 12223979,
+            "target_wall": 134140499
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 8339114,
+            "decode_wall": 154107595,
+            "down": 18419186,
+            "gate_shared": 16901418,
+            "gate_single": 16919945,
+            "gate_total": 33821363,
+            "gdn": 9030415,
+            "group": 460032,
+            "other": 56737762,
+            "proposals_wall": 3544623,
+            "small_gemm_327680": 12228459,
+            "target_wall": 137337839
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 11129195,
+            "decode_wall": 155449971,
+            "down": 17880915,
+            "gate_shared": 17302732,
+            "gate_single": 15723969,
+            "gate_total": 33026701,
+            "gdn": 9019820,
+            "group": 457944,
+            "other": 56677798,
+            "proposals_wall": 3544392,
+            "small_gemm_327680": 12251339,
+            "target_wall": 135929165
+          }
+        },
+        {
+          "non_target_groups": 1,
+          "ns": {
+            "complete_wall": 4680664,
+            "decode_wall": 147205075,
+            "down": 17700882,
+            "gate_shared": 18075113,
+            "gate_single": 14043685,
+            "gate_total": 32118798,
+            "gdn": 9022417,
+            "group": 456991,
+            "other": 56648691,
+            "proposals_wall": 3552732,
+            "small_gemm_327680": 12236657,
+            "target_wall": 134849922
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 4586357,
+            "decode_wall": 151508089,
+            "down": 18489740,
+            "gate_shared": 17423849,
+            "gate_single": 16980615,
+            "gate_total": 34404464,
+            "gdn": 9089133,
+            "group": 477068,
+            "other": 56918742,
+            "proposals_wall": 3557082,
+            "small_gemm_327680": 12355096,
+            "target_wall": 138388664
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 7480845,
+            "decode_wall": 151152018,
+            "down": 17671205,
+            "gate_shared": 17334013,
+            "gate_single": 14952632,
+            "gate_total": 32286645,
+            "gdn": 9033177,
+            "group": 457309,
+            "other": 56624454,
+            "proposals_wall": 3565652,
+            "small_gemm_327680": 12218619,
+            "target_wall": 135157854
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 5870265,
+            "decode_wall": 152914304,
+            "down": 18417625,
+            "gate_shared": 17507444,
+            "gate_single": 17101577,
+            "gate_total": 34609021,
+            "gdn": 9104016,
+            "group": 458191,
+            "other": 57035489,
+            "proposals_wall": 3535773,
+            "small_gemm_327680": 12228101,
+            "target_wall": 138548310
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 9799088,
+            "decode_wall": 156955084,
+            "down": 18534862,
+            "gate_shared": 16952100,
+            "gate_single": 17663519,
+            "gate_total": 34615619,
+            "gdn": 9126891,
+            "group": 458990,
+            "other": 57001661,
+            "proposals_wall": 3554832,
+            "small_gemm_327680": 12236898,
+            "target_wall": 138666927
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 4566637,
+            "decode_wall": 148887934,
+            "down": 18052518,
+            "gate_shared": 17415089,
+            "gate_single": 15203261,
+            "gate_total": 32618350,
+            "gdn": 9037456,
+            "group": 458146,
+            "other": 56779997,
+            "proposals_wall": 3546742,
+            "small_gemm_327680": 12225453,
+            "target_wall": 135935665
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 8483630,
+            "decode_wall": 151774312,
+            "down": 17566170,
+            "gate_shared": 17219179,
+            "gate_single": 14717193,
+            "gate_total": 31936372,
+            "gdn": 9086254,
+            "group": 459145,
+            "other": 56769278,
+            "proposals_wall": 3571472,
+            "small_gemm_327680": 12287933,
+            "target_wall": 134731384
+          }
+        },
+        {
+          "non_target_groups": 0,
+          "ns": {
+            "complete_wall": 8564988,
+            "decode_wall": 155548629,
+            "down": 18614177,
+            "gate_shared": 16167957,
+            "gate_single": 18650857,
+            "gate_total": 34818814,
+            "gdn": 9021336,
+            "group": 460908,
+            "other": 56685281,
+            "proposals_wall": 3563541,
+            "small_gemm_327680": 12232620,
+            "target_wall": 138514751
+          }
+        }
+      ],
+      "costs": {
+        "complete_wall": {
+          "mad_ns": 1385401.0,
+          "max_ns": 11129195,
+          "mean_ns": 7611312.3125,
+          "median_ns": 8358263.5,
+          "min_ns": 4566637
+        },
+        "decode_wall": {
+          "mad_ns": 1477788.5,
+          "max_ns": 156955084,
+          "mean_ns": 152476580.6875,
+          "median_ns": 152280400.0,
+          "min_ns": 147205075
+        },
+        "down": {
+          "mad_ns": 359152.0,
+          "max_ns": 18614177,
+          "mean_ns": 18104400.0625,
+          "median_ns": 18078811.5,
+          "min_ns": 17425812
+        },
+        "gate_shared": {
+          "mad_ns": 201096.0,
+          "max_ns": 18075113,
+          "mean_ns": 17243593.3125,
+          "median_ns": 17318372.5,
+          "min_ns": 16167957
+        },
+        "gate_single": {
+          "mad_ns": 1083176.0,
+          "max_ns": 18650857,
+          "mean_ns": 15952894.125,
+          "median_ns": 15463615.0,
+          "min_ns": 14027574
+        },
+        "gate_total": {
+          "mad_ns": 794940.5,
+          "max_ns": 34818814,
+          "mean_ns": 33196487.4375,
+          "median_ns": 32822525.5,
+          "min_ns": 31771094
+        },
+        "gdn": {
+          "mad_ns": 14097.5,
+          "max_ns": 9126891,
+          "mean_ns": 9053325.75,
+          "median_ns": 9031796.0,
+          "min_ns": 9015497
+        },
+        "group": {
+          "mad_ns": 1682.5,
+          "max_ns": 491311,
+          "mean_ns": 462751.5625,
+          "median_ns": 459588.5,
+          "min_ns": 456991
+        },
+        "other": {
+          "mad_ns": 101072.5,
+          "max_ns": 57035489,
+          "mean_ns": 56756363.875,
+          "median_ns": 56711521.5,
+          "min_ns": 56587181
+        },
+        "proposals_wall": {
+          "mad_ns": 9274.5,
+          "max_ns": 3591061,
+          "mean_ns": 3556311.375,
+          "median_ns": 3553782.0,
+          "min_ns": 3535312
+        },
+        "small_gemm_327680": {
+          "mad_ns": 10899.0,
+          "max_ns": 12355096,
+          "mean_ns": 12229278.125,
+          "median_ns": 12228280.0,
+          "min_ns": 12146537
+        },
+        "target_wall": {
+          "mad_ns": 1184366.0,
+          "max_ns": 138666927,
+          "mean_ns": 136493783.375,
+          "median_ns": 135932415.0,
+          "min_ns": 134140499
+        }
+      },
+      "exact_ids": 1024,
+      "offered": 667,
+      "peak_cpu_mc": 97875,
+      "width": 16
+    }
+  },
+  "verified_files": 37
+}

@@ -10616,6 +10616,93 @@ scans and local replay passed. Replay in the qualification checkout.
 python3 -B tools/qualification/qwen-mtp-confidence/plain_q4.py evidence/g01-unified-q4-plain-cost-20261212-r1
 ```
 
+#### Halo Q4 C8 wide target cost
+
+The [dispatch and routing replay](g01-halo-c8-q4-wide-2026-12-12.json)
+separates the fixed one-draft verifier from the zero-draft experiment.
+Both use original weights with the same lossless backing. The
+[clean comparison](#halo-c8-clean-build-after-the-predictor-repair)
+measured 72.12 AR and 70.56 fixed MTP aggregate tok/s on eight mixed
+8,192-token inputs, chunk 2,048, capacity 16,384, greedy TG128, cache off.
+The diagnostic executables at `301952cbd` retain the same HIP image.
+They reproduce the reference IDs and proposal counts. Observer overhead
+invalidates throughput comparisons using either diagnostic.
+
+**Profile.** Scope `g01-unified-q4-wide-profile-20261212-r1` passed the
+frozen review, 37 hash checks and external retirement. AR used 135 calls.
+MTP accepted 344 of 667 drafts in 94 calls. Both streams of eight users
+matched all 2,048 reference IDs in total. The profiler sampled 16 full
+cohorts per mode (zero-based ordinals 4 through 19). Match each device
+kernel to its host submission in the target range, even if it finishes
+later. The table gives mean sums of kernel durations in ms per sampled
+target, for 48 layers. The two gate components add to the first row
+before rounding.
+
+| Operator | AR, 8 positions | Fixed MTP, 16 positions |
+| --- | ---: | ---: |
+| Q4_K gate/up combined | 24.160 | 33.196 |
+| Gate/up, one position per group | 15.046 | 15.953 |
+| Gate/up, shared groups | 9.115 | 17.244 |
+| MXFP4 down | 12.437 | 18.104 |
+| SmallGemm, grid X 327680 | 6.846 | 12.229 |
+| GDN kernel | 4.970 | 9.053 |
+| Route grouping | 0.431 | 0.463 |
+
+The largest measured increase among these operators is 9.036 ms in
+gate/up, including 8.129 ms in its shared groups. The narrow route
+launches `mul_mat_vec_moe_grouped` with grid Y 80. The wide one launches
+`mul_mat_vec_moe_batch` with grid Y 32. Both the shape and the work
+change. An isolated same-shape test is needed to price a kernel change.
+The median wall time in ms for the full decode call was 112.994 → 152.280,
+for the target 111.550 → 135.932, proposals 0.001 → 3.554 and completion
+0.827 → 8.358. Medians are independent. The windows omit smaller groups
+and tails. These numbers do not estimate DRAM traffic or the speed of a
+complete generation.
+
+**Failed review and offline audit.** Scope
+`g01-unified-q4-routes-20261212-r1` completed inference (exit 0).
+Its frozen reviewer required exactly 48 wide calls per wide witness.
+Review, supervisor and local review replay exited 1. Both external scans
+were empty, the strong failure closure and release verify, and the
+separate replay checks all 19 sealed files and 1,024 generated IDs.
+The original review remains failed.
+
+The observer covers every wide Q4_K gate/up call, including calls outside
+the target. Before witnesses 12 and 78 there is one width-nine call and
+then 48 calls of width 16 and 12 respectively. Across 80 wide witnesses
+the replay checks 3,840 same-width target layers and accounts for both
+extra calls separately. The independent profile also shows a full decode
+with 49 grouping launches and only 48 inside its target. In the composed
+ROCm `Executor::MtpForwardBatch`, a nine-position catch-up retains the
+one-row tail to preserve scalar rounding and can issue one wide
+`MoeBatch`. This is consistent with the two calls. The routing observer
+does not identify their caller. Add explicit phase markers before
+attributing either call to the predictor.
+
+For all 68 targets of width 16, the replay reconstructs the distinct
+positions per expert from ten slots per row, retaining duplicates within
+a mask and splitting after eight positions. It verifies all 522,240 slot
+assignments. The distribution counts descriptors, not elapsed time.
+
+| Positions per descriptor | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Descriptors | 128,198 | 54,827 | 20,353 | 11,709 | 6,862 | 4,881 | 3,591 | 10,970 |
+
+Pairs account for 54,827 of 113,193 shared descriptors (48.44%).
+First isolate the two-position gate/up case on identical captured routes
+with synthetic weights, preserving arithmetic order and checking output
+coverage and exact values. Time the entire launch sequence, including
+any extra dispatch. A gain still requires an unprofiled comparison with
+original weights. No dispatch or policy is promoted here.
+
+Replay in the unified qualification worktree at `6cabf7ff4` or later,
+with the three sibling evidence scopes including the zero-draft control.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/test_analyze.py
+python3 -B tools/qualification/qwen-mtp-confidence/q4_profile.py evidence/g01-unified-q4-wide-profile-20261212-r1 | cmp - docs/development/validation/g01-halo-c8-q4-wide-2026-12-12.json
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
