@@ -10703,6 +10703,95 @@ python3 -B tools/qualification/qwen-mtp-confidence/test_analyze.py
 python3 -B tools/qualification/qwen-mtp-confidence/q4_profile.py evidence/g01-unified-q4-wide-profile-20261212-r1 | cmp - docs/development/validation/g01-halo-c8-q4-wide-2026-12-12.json
 ```
 
+#### Halo Q4 C8 compact expert dispatch
+
+The [wide target profile](#halo-q4-c8-wide-target-cost) motivates two
+independent tests of the Q4_K gate/up projection at width 16. The
+[sealed comparison](g01-halo-c8-q4-gate-2026-12-12.json) keeps the
+synthetic timing screen separate from the model replay. The baseline
+first scans the compact list for shared experts and then for singleton
+experts. The pair variant dispatches three kernels, for pairs, larger
+groups and singletons. The one-pass variant uses the shared fragment
+dot for every group, including singletons. Both keep Q8_1 inputs, the
+two 32-lane reductions in a 64-lane wave, the gate activation and the
+original masks. No prefill, AR or draft policy changes.
+
+**Synthetic screen.** Each scope uses one gfx1151 binary with its own
+control, AMD clang 22, K=2,560, M=640, ten expert slots, 512 experts
+and two independent synthetic Q4_K projections. Each projection has
+512 × 640 × 10 blocks of 144 bytes. Expert reuse changes which bytes
+are requested per target. Memory traffic and saturation are unmeasured.
+Each arm checks 5,427,200 output words across 53 fixtures, with poisoned
+buffers and two rejected mutations per fixture. Cases cover singleton
+and pair extremes, overflow, negative IDs, duplicates and 48 lists
+recovered from the earlier route observer. The sample takes layer i
+from full-width cohort floor(68 × i / 48) in zero-based order. Its
+3,513 descriptors contain 1,825 singletons and 832 pairs.
+
+Time from HIP events covers the complete projection sequence for
+48 layers, excluding formation of the common lists and activation
+packing. The pair-only stress case repeats one list. The captured case
+varies lists but reuses a synthetic weight set. Each arm warms once
+before 16 matched pairs with alternating order. Times in ms are medians,
+and changes are medians of paired elapsed-time changes. Lower is better.
+
+| Variant | Inputs | Original | Candidate | Change | Control first / last | Wins |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Split pairs | Pairs only | 33.894 | 34.216 | +0.92% | +0.91% / +0.94% | 2/16 |
+| Split pairs | Captured | 32.521 | 33.806 | +3.99% | +4.03% / +3.97% | 0/16 |
+| One pass | Pairs only | 34.024 | 33.585 | −1.30% | −1.30% / −1.28% | 16/16 |
+| One pass | Captured | 32.533 | 31.352 | −3.65% | −3.68% / −3.61% | 16/16 |
+
+The original shared and singleton kernels use 71 and 39 VGPR.
+The pair and larger-group kernels use 62 and 87. The single pass
+uses 71. All compiler listings show wave64 with zero VGPR spills.
+The extra split lost in both orders. Only the single pass qualified
+for an original-weight comparison.
+
+**Original Q4 comparison.** A qualification-only C17 wrapper on
+`301952cbd` selects the two passes (A) or one pass (B) by
+`G01_GATE_SINGLE_PASS=0/1` in the same binary. Both arms build the
+same device lists. Only gated Q4_K at 16 positions, stride 80 and
+the above dimensions is intercepted. The marker identifies the host
+choice once per process. It cannot count actual device launches.
+Each run uses eight mixed physical 8K prompts, capacity 16K, TG128
+per stream, greedy fixed one-draft MTP and serving cache off.
+Aggregate decode divides the emitted tokens by the decode interval.
+Pooled rates use total tokens divided by total phase time.
+
+| Run | PP (tok/s) | Aggregate TG (tok/s) | Accepted / offered | Calls |
+| --- | ---: | ---: | ---: | ---: |
+| A1 | 1,192.74 | 71.105 | 344 / 667 | 94 |
+| B1 | 1,180.14 | 71.304 | 344 / 667 | 94 |
+| B2 | 1,186.23 | 71.312 | 344 / 667 | 94 |
+| A2 | 1,177.51 | 70.926 | 344 / 667 | 94 |
+
+All 4,096 emitted IDs match their references. Control and candidate
+pooled PP were 1,185.08 and 1,183.17. Changes of −1.057% and +0.740%
+fit inside the 1.294% control spread. Aggregate TG rose from 71.015
+to 71.308 (+0.412%). Both changes (+0.280% and +0.544%) exceed the
+0.252% control spread, narrowly in the first pair. This passes the
+predeclared follow-up gate only. Keep the default unchanged until a
+normal build confirms selection, repeatability and correctness. The
+[earlier AR 72.12](#halo-c8-clean-build-after-the-predictor-repair)
+comes from a separate run. This comparison cannot establish an AR
+speedup, C1 benefit or general quality parity.
+
+The three local scopes in the unified qualification worktree are
+`evidence/g01-unified-q4-gate-bins-20261212-r1/`,
+`evidence/g01-unified-q4-gate-one-20261212-r1/` and
+`evidence/g01-unified-q4-gate-one-model-20261212-r1/`. The replayer
+at `da916857d` verifies 24, 24 and 38 files respectively, including
+the link to the previous route capture. All three reviews and external
+release checks passed. The previous width-nine review failure remains
+recorded in the preceding section. Replay from the unified worktree
+with the local evidence and this report present.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/test_analyze.py
+python3 -B tools/qualification/qwen-mtp-confidence/q4_gate.py evidence/g01-unified-q4-gate-one-model-20261212-r1 | cmp - docs/development/validation/g01-halo-c8-q4-gate-2026-12-12.json
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
