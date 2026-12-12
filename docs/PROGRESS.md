@@ -6,7 +6,12 @@ rose from 71.015 to 71.308 tok/s in a qualification executable. The
 separate split by expert pairs lost all 16 captured-list trials.
 The composed provider now has a default-off diagnostic switch for
 full-width verification only. See the [selection and replay checks](../tools/qualification/qwen-mtp-confidence/README.md#single-pass-q4_k-comparison).
-Keep the original default pending measured provider execution.
+
+On the integrated provider at `b766f0962`, the two decode pairs
+improved by 0.81% and 3.41%. The smaller gain fell within the 2.23%
+control spread. All 4,096 generated IDs matched the reference.
+The [repeat](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-integrated-projection)
+keeps the original split enabled by default.
 
 ## December 12 — Halo C8 filtered target decisions
 

@@ -165,3 +165,14 @@ Each timing includes the projection calls for the 48 descriptor lists
 already on the device. Grouping and activation packing are outside this
 timer. The full model uses normal device grouping. Its once-per-process
 marker identifies the host choice. It cannot count device launches.
+
+The follow-up uses the composed `b766f0962` provider. Its C entry
+observers forward all arguments and report the first successful
+full-width dispatch for each route. They never select the algorithm.
+The host check rejects missing, contradictory and fallback markers.
+Run the following command in the unified worktree with the corresponding
+builds, generated provider tree and sealed local receipts available.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q4_gate.py --integrated evidence/g01-unified-q4-gate-integ-c8-20261212-r1
+```

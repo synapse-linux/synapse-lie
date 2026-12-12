@@ -239,6 +239,7 @@ class GateComparison(unittest.TestCase):
         marker = "G01_GATE width=16 k=2560 m=640 used=10 stride=80 single_pass=1"
         selected([storage, marker], "1")
         for bad in ([storage], [storage, marker, marker], [storage, marker, "G01_Q4_GROUPS 16"],
+                    [storage, marker, marker[:-1]+"0"], [storage, marker, "G01_INVALID target fallback"],
                     [storage, marker[:-1]+"0"], [storage.replace("reused=1", "reused=0"), marker]):
             with self.assertRaises(ValueError):
                 selected(bad, "1")

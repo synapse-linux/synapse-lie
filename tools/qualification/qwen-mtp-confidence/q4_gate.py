@@ -3,6 +3,7 @@
 """Replay the Q4_K C8 gate experiments, with separate synthetic and model gates."""
 import argparse
 from collections import Counter
+from hashlib import sha256
 import json
 from math import isfinite
 from pathlib import Path
@@ -16,6 +17,8 @@ from report import check, read, sha, verification
 PAIR = "ca1b7a9138505725ab1fca2fce55cfed892a54a90cdaaeba091a3f9e4d98dd33"
 ONE = "07b43bda12cd66ee1bece63a7470c09262c7078c3a8499bb2266babbae322eb7"
 MODEL = "fccee8ac122e69d1e2a40c36e2cafc0652dd8ba420fdaa8233084e7a38589405"
+INTEGRATED = "0f20550af4be43c42e05cefdfa9bde006e3a1760b62767036a25989bd8f30b50"
+INTEGRATED_SOURCE = "b766f096211f1e9b36a00c7a0cb261d9eddb9d18"
 
 
 def sealed(scope, digest, predecessor):
@@ -166,7 +169,6 @@ def selected(lines, expected):
 def original(scope, one):
     check(one["timings"]["captured"]["lower_in_both_orders"], "synthetic gate failed")
     plan, receipt, matched = sealed(scope, MODEL, one)
-    root = scope / "remote"
     inputs = scope.with_name("g01-unified-q4-gate-one-build-20261212-r1")
     proof = plan["build_proof"]
     reference = read(scope.with_name("g01-unified-q4-routes-20261212-r1") / "remote/plan.json")
@@ -176,6 +178,11 @@ def original(scope, one):
           and proof["inputs"]["probe.hpp"] == one["probe_sha256"]
           and reference["build_proof"]["baseline_sha256"] == proof["baseline_sha256"],
           "different numerical source or frontend")
+    return model_trials(scope, plan, receipt, matched, reference, SOURCE, "G01_GATE_SINGLE_PASS")
+
+
+def model_trials(scope, plan, receipt, matched, reference, source, switch):
+    root, proof = scope / "remote", plan["build_proof"]
     check(plan["references"]["q4"] == reference["references"]["q4"]
           and plan["model_assets"] == reference["model_assets"]
           and sha(root / "tokens.json") == plan["tokens_sha256"] == reference["tokens_sha256"],
@@ -191,7 +198,7 @@ def original(scope, one):
         args, env = cmd["argv"], cmd["env"]
         check("--mtp" in args and args[0] == plan["assets"]["candidate"]["path"]
               and args[args.index("--model")+1] == plan["model_assets"]["qwen_q4"]["path"]
-              and env.pop("G01_GATE_SINGLE_PASS") == flag
+              and env.pop(switch) == flag
               and all(env["LIE_DIAG_QWEN_BATCH_" + k] == "0" for k in
                       ("COST_AWARE", "WITNESS", "Q4_PLAIN", "KV_ONLY", "FILTER", "TWO_DRAFTS")),
               "policy mismatch")
@@ -199,7 +206,7 @@ def original(scope, one):
         controls.append((args, env))
         selected((root / (name+".stderr")).read_text().splitlines(), flag)
         row = verification["sample"](root / (name+".jsonl"), prompts, plan["references"]["q4"]["output"],
-                                     SOURCE, "mtp")
+                                     source, "mtp")
         status = read(root / (name+"-exit.json"))
         row.update(pp=65536e9/row["prefill_ns"], tg=1024e9/row["decode_ns"],
                    peak_cpu_mc=verification["cpu_peak"](status))
@@ -216,9 +223,74 @@ def original(scope, one):
         for field in ("control", "candidate", "passed"):
             check(gates[k][field] == matched["summary"][k][field], "summary drift")
     check(gates["follow_up"] == matched["follow_up"], "follow-up decision")
-    return dict(**receipt, source=SOURCE, hip_image_sha256=proof["hip_fatbin_sha256"],
+    return dict(**receipt, source=source, hip_image_sha256=proof["hip_fatbin_sha256"],
                 trials=trials, gates=gates, output_ids=sum(t["exact_output_ids"] for t in trials.values()),
                 promoted=False)
+
+
+def instructions(path, labels):
+    """Compare local compiler listings. This does not witness a device launch."""
+    asm = path.read_text()
+    names = re.findall(r"^\s*\.amdhsa_kernel (\S+)", asm, re.M)
+    check(len(names) == len(labels) and re.findall(r"\.vgpr_spill_count: (\d+)", asm) ==
+          ["0"] * len(labels), "unexpected kernels or register spills")
+    result = {}
+    for fragment, label in labels.items():
+        name, = [name for name in names if fragment in name]
+        body = asm.split("\n"+name+":", 1)[1].split("\n.Lfunc_end", 1)[0]
+        lines = [line.split(";", 1)[0].strip() for line in body.splitlines() if re.match(r"^\t[a-z]", line)]
+        check(len(lines) > 100, "assembly body missing")
+        result[label] = dict(count=len(lines), sha256=sha256("\n".join(lines).encode()).hexdigest())
+    return result
+
+
+def integrated(scope):
+    """Check the composed provider independently from the link-time experiment."""
+    prior = scope.with_name("g01-unified-q4-gate-one-model-20261212-r1")
+    previous = report(prior)["original"]
+    check(previous["gates"]["follow_up"], "development screen failed")
+    plan, receipt, matched = sealed(scope, INTEGRATED, previous)
+    inputs = scope.with_name("g01-unified-q4-gate-integrate-20261212-r1")
+    proof = plan["build_proof"]
+    prior_plan = read(prior / "remote/plan.json")
+    prior_build = read(scope.with_name("g01-unified-narrow-resume-20261212-r1") / "build/masked-build-proof.json")
+    provider = inputs.parents[1] / "build/g01-unified-q4-gate-integ-prov-r1"
+    app = inputs.parents[1] / "build/g01-unified-q4-gate-integ-app-r1"
+    repo = inputs.parents[1]
+    recipes = repo / "adapters/gufo-state"
+    hip = repo / "kernels/hip/qwen_flash"
+    model = repo / ".deps/gufo-state-access-g01-unified-q4-gate-integ-prov-r1/src/models/qwen38_flash_next"
+    check(proof == read(inputs / "build/masked-build-proof.json") and proof["passed"]
+          and not proof["gpu_run"] and proof["identity"]["build_id"] == INTEGRATED_SOURCE
+          and proof["binary_sha256"] == proof["cohort_sha256"] == receipt["binary_sha256"]
+          and proof["parent_sha256"] == sha(app / "synapse-lie-bench")
+          and proof["receipt"] == sha(provider / "BUILD-RECEIPT.json")
+          and proof["gate_recipe"] == sha(recipes / "qwen-mtp-q4-gate-one-edits.json")
+          and proof["gate_launch"] == sha(hip / "moe_batch_wave64.hip")
+          and proof["gate_kernel"] == sha(hip / "moe_batch_wave64.hpp")
+          and proof["patched_source"] == sha(model / "kernels/rocm/batch.cpp")
+          and proof["mmq_source"] == sha(model / "kernels/rocm/mmq/qfn_mmq.hip.cpp")
+          and proof["engine_source"] == sha(model / "engine.cpp")
+          and prior_build["cohort_sha256"] == prior_plan["build_proof"]["baseline_sha256"]
+          and proof["source_sha256"] == prior_build["source_sha256"]
+          and all(sha(inputs / "build" / k) == v for k, v in proof["inputs"].items()),
+          "integrated build drift")
+    check(all((inputs / (k+".exit")).read_text().strip() == "0" for k in
+              ("provider-run", "app-run", "normal", "sanitizer-retry", "compile", "guard",
+               "wave64", "relink", "asm-check")),
+          "missing build or host verification")
+    split = {"mul_mat_vec_moe_batchILb0ELb0E": "shared", "mul_mat_vec_moe_batchILb1ELb0E": "singleton"}
+    instructions(inputs / "gfx1150.s", split)
+    halo = instructions(inputs / "gfx1151.s", {**split, "mul_mat_vec_moe_batchILb0ELb1E": "one"})
+    screened = instructions(scope.with_name("g01-unified-q4-gate-one-20261212-r1") / "probe.s",
+                            {"mul_mat_vec_moe_batchILb0E": "shared",
+                             "mul_mat_vec_moe_batchILb1E": "singleton", "one_pass": "one"})
+    check(halo == screened, "dedicated HIP listing changed from the matched screen")
+    result = model_trials(scope, plan, receipt, matched, prior_plan,
+                          INTEGRATED_SOURCE, "LIE_DIAG_QWEN_Q4_GATE_ONE")
+    result.update(halo_listing=halo, parent_sha256=proof["parent_sha256"],
+                  frontend_sha256=proof["source_sha256"], gate_recipe_sha256=proof["gate_recipe"])
+    return result
 
 
 def report(scope):
@@ -230,4 +302,6 @@ def report(scope):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
-    print(json.dumps(report(parser.parse_args().scope), indent=2, sort_keys=True))
+    parser.add_argument("--integrated", action="store_true", help="Replay the composed provider crossover")
+    args = parser.parse_args()
+    print(json.dumps((integrated if args.integrated else report)(args.scope), indent=2, sort_keys=True))
