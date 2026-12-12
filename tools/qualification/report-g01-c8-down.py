@@ -174,7 +174,38 @@ def target_coverage(evidence):
     return result
 
 
-def report(evidence, gate=False):
+def dot_counts(scope, failed):
+    """Check that the qualification object actually contains the intended variants."""
+    manifest = {Path(path).name: digest for digest, path in
+                (line.split(maxsplit=1) for line in (scope / "build.sha256").read_text().splitlines())}
+    for name in ("probe.hip", "probe.hpp", "probe.o", "probe.s", "fixture.hip", "fixture"):
+        require(manifest[name] == sha(scope / name), "dot build input " + name)
+    stats = read(scope / "counts.json")
+    result = {}
+    arms = ["fixed", "packed", "factored", "both"] if failed else ["fixed", "packed"]
+    require(len(stats) == len(arms) + 1, "unexpected kernels")
+    for index, name in enumerate(["generic", *arms], -1):
+        prefix = "L16Q2DownRowsKernel" if index == -1 else f"L9Q2DownDotILj{index}E"
+        row, = [v for k, v in stats.items() if k.startswith(prefix)]
+        loads = row["loads"]
+        packed = name in ("packed", "both")
+        require(row["scratch"] == 0 and row["fma"] == 32 and row["dot"] == (20 if index >= 2 else 32)
+                and loads.get("global_load_b64", 0) == (4 if packed else 0)
+                and loads.get("global_load_u8", 0) == (0 if packed else 16), "dot instruction mix")
+        result[name] = row
+    return result
+
+
+def dot_gate(arms):
+    """Compare order-specific changes using each arm's own generic reference."""
+    packed, fixed = arms["packed"], arms["fixed"]
+    return (packed["improved"] > 24 and
+            all(delta < min(0, ref) for delta, ref in
+                zip(packed["order_pct"], fixed["order_pct"], strict=True)))
+
+
+def report(evidence, gate=False, dot=False):
+    require(not (gate and dot), "choose one operator")
     source = evidence / "g01-unified-halo-c8-mtp-routes-20261212-r1"
     capture = verify(source)
     log_sha, indices, samples, matches, groups = selected_routes(source)
@@ -192,6 +223,9 @@ def report(evidence, gate=False):
         prefix = "g01-unified-iq2-gate-"
         comparisons = [("short-20261212-r1", ["single", "single_and_double"], False)]
         previous = sha(evidence / "g01-unified-q2-down-fixed-c8-20261212-r1/remote/release.json")
+    if dot:
+        comparisons = [(f"dot-20261212-r{i}", ["fixed", "packed"], i == 1) for i in (1, 2)]
+        previous = sha(evidence / "g01-unified-q4-seed-peers-c8-20261212-r1/remote/release.json")
     for label, arms, failed in comparisons:
         scope = evidence / (prefix + label)
         root = scope / "remote"
@@ -214,6 +248,12 @@ def report(evidence, gate=False):
         require(read(root / "numeric-exit.json")["actual_exit_code"] == int(failed), "numeric exit")
         record.update(probe_sha256=plan["inputs"]["probe.hip"], fixture_sha256=sha(root / "fixture"))
         require(record["fixture_sha256"] == plan["assets"]["candidate"]["sha256"], "fixture")
+        if dot:
+            require(identity["suite"] == "g01-q2-down-dot", "dot identity")
+            record["isa"] = dot_counts(scope, failed)
+            require(record["plan_sha256"] == (
+                "fbe984642d054c1ea9ed934b176fc17f9c42ff72344bb943133b843197cf16be" if failed else
+                "d4532d5f5241446d88f3109bc8ea51e32ced0be55d79afacccf10585cda6e9b9"), "dot plan")
         if gate:
             require(identity["suite"] == "g01-iq2-cross-slice-short", "IQ2 identity")
             record["probe_object"] = sha(scope / "probe.o")
@@ -227,6 +267,13 @@ def report(evidence, gate=False):
                 record.setdefault("static_isa", {})[key] = {k: entry[k] for k in ("vgpr", "scratch", "dot")}
         report["trials"][label] = record
         rest, _ = replay((root / "numeric.stdout").read_text().splitlines(), arms, matches, False, gate)
+        if dot and failed:
+            mismatch = (root / "numeric.stderr").read_text().strip()
+            require(list(rest) == ["variant 4", "packing 1 0 11520"]
+                    and mismatch == "mismatch width=1 pattern=0 index=4947 control=412035c4 candidate=412035c6"
+                    and not any(root.glob("timed*")), "rejected factored correction")
+            record.update(failure=mismatch, timed=False, completed=arms, untested=["both"])
+            continue
         if failed:
             mismatch = (root / "numeric.stderr").read_text().strip()
             require(list(rest) == ["variant 5", "packing 1 0 11520"]
@@ -243,12 +290,16 @@ def report(evidence, gate=False):
             stats = results[str(index)]
             del stats["per_layer"]
             record["arms"][name] = stats
+        if dot:
+            record["packed_follow_up"] = dot_gate(record["arms"])
     return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("evidence", type=Path)
-    parser.add_argument("--short-iq2", action="store_true", help="Replay the IQ2 gate/up group-size screen")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--short-iq2", action="store_true", help="Replay the IQ2 gate/up group-size screen")
+    group.add_argument("--q2-dot", action="store_true", help="Replay the Q2_K scale and correction probes")
     args = parser.parse_args()
-    print(json.dumps(report(args.evidence, args.short_iq2), sort_keys=True, indent=2))
+    print(json.dumps(report(args.evidence, args.short_iq2, args.q2_dot), sort_keys=True, indent=2))
