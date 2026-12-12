@@ -1,3 +1,86 @@
+## December 12 — Reproduce the Q4 configuration effect in AR
+
+The same normal `8087834f4` binary uses original Q4 C1 with physical
+PP2048, chunk2048, TG128, 4K native allocation and fixed F32 attention.
+AR ABBA restores PP from 610.59 to 1,697.70 tok/s in the arm medians.
+Both pairs improve by over 177%. TG measures 29.016 and 28.943 tok/s
+across different output streams. Both grouped/GDN streams reproduce
+all 128 archived AR IDs. The default streams first differ at token 69.
+The recovered traces confirm the same 12 F32 attention launches and
+the expected 48 Q4_K gate/up, 96 MXFP4 down and 36 fused GDN launches
+under the combined profile.
+
+The trace launcher wrote four profiling files into the preceding
+scope because its output-directory argument was stale. The frozen
+review exits 1 on missing traces. All six model commands exit 0.
+The two AR kernel CSVs and unchanged agent CSVs were collected
+separately. The two overwritten files were restored byte-for-byte
+from the earlier MTP archive under the coordination lock. All
+93 original MTP hashes verify again. The corrected generator binds
+the profiler output directory to its own scope.
+
+The released AR inventory has 49 verified hashes. Independent
+retirement scans and the frozen reviewer replay with the four
+recovered profiling files pass. Plan
+`ebea36349af5bfbce59cebf370ade20cf7832c736befcb2e4dde22e87d2f001e`,
+release `143d0924ebb3d87e206ce26bea88a509b2a9f03ccb5f15b087232f06c3f51421`.
+Run `python3 replay-recovered.py` in
+`evidence/g01-halo-q4-prefill-config-ar-20261212-r1/`.
+Automatic selection and the release-allocation guards remain open.
+
+## December 12 — Compare task quality for the archived Q4 prefill profile
+
+The normal `8087834f4` server runs original Q4 C1 with the default
+route and with grouped routes plus fused GDN. Each uses AR and MTP,
+the same three retained cold prompts with 3,051, 3,062 and 3,369
+physical tokens, native 4K capacity and chunk2048. Each server
+computes two chunks with zero cache reuse. Exact recall, typed JSON
+arithmetic and a structured tool call pass in all 12 executions.
+Both arms preserve per-task completion counts (6, 12 and 16), finish
+reasons and the MTP draft and accept counters. The tool result is an
+output check, with no tool execution.
+
+The independent reviewer and its replay exit 0. All 58 artifact
+hashes and the empty process, KFD and private port scans verify. The
+offline reviewer rehearsal detects a mistyped JSON integer. Its first
+local invocation failed on a fixture filename and passed after the
+fixture correction. Plan
+`0e2e2e9513f229856754c3333e75d7410173da61693347b542e46f9e6e5d4e57`.
+Scope `evidence/g01-halo-q4-prefill-config-quality-20261212-r1/`.
+This is bounded task evidence for the 4K configured profile.
+
+## December 12 — Recover the archived Q4 prefill configuration on one binary
+
+The original Q4 C1 MTP comparison holds `8087834f4`, the physical
+PP2048 input, chunk2048, TG128, native 4K allocation and F32 attention
+constant. Two opposite orders vary the four routed Q4 switches and
+the fused GDN switch independently. Timing uses eight unprofiled runs.
+Four separate TG1 traces verify the reached operators.
+
+| Environment | Median prefill (tok/s) | Median decode (tok/s) | Exact archived IDs |
+| --- | ---: | ---: | --- |
+| Default with F32 lookahead off | 610.16 | 38.125 | No, first difference at token 69 |
+| Fused GDN only | 619.06 | 38.100 | No, first difference at token 69 |
+| Grouped Q4 route profile | 1,638.88 | 37.027 | Yes |
+| Grouped Q4 route profile and fused GDN | 1,699.41 | 36.982 | Yes |
+
+Both orders with grouped routing gain over 167% PP against the
+default. Fused GDN adds 3.37–4.02% PP over the grouped control and
+preserves its output IDs and speculation counters. The groups with
+wide routing each reach 48 half-wave Q4_K gate/up, 96 pad-alias MXFP4
+down and 46 deferred residual launches. The generic profile spends
+1,878.11 ms in its routed vector-matrix symbol in the TG1 trace. The
+F32 leaf stays identical in all four traces. Decode time across the
+two different emitted streams remains an end-to-end observation.
+
+All commands, the byte-identical local reviewer, 93 artifact hashes
+and two independent empty retirement scans pass. Plan
+`a28b258328b8f5a443db116ae523b137baccd525f1e57fffdcc2d48ae4dbf0d6`,
+release `d86d62e44ea0dd19f960138401baf28c8ab4ffde9d85ca58d0db23391399370b`.
+Scope `evidence/g01-halo-q4-prefill-config-factorial-20261212-r1/`.
+The original Q4 task comparison qualifies the selected options
+separately before automatic admission.
+
 ## December 12 — Compare automatic F32 lookahead and audit the Q4 control
 
 The normal `8087834f4` binary compares automatic short-MTP lookahead with
