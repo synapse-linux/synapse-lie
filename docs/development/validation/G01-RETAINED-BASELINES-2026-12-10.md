@@ -9471,6 +9471,147 @@ python3 tools/qualification/report-g01-c8-rollback.py \
   | cmp - docs/development/validation/g01-halo-c8-rollback-2026-12-12.json
 ```
 
+#### Halo Q2 C8 rejection without recurrent copies
+
+`feature/g01-unified-qualification@f4bd3e816` adds a default-off diagnostic
+for the two-position greedy target. After the stream retires, a rejection
+can exchange the live recurrent state and convolution history with their
+first snapshot. Copying back to canonical addresses is still required for
+single-session graph execution and before releasing the rollback bank.
+The ordinary decode path, storage types, PLE and the target math stay fixed.
+
+On the December 11 set the wrapped executable observes 354 exchanges of
+36 layer pairs, including 175 exchanges back. It observes zero transitions
+to single-session graph addresses. The witness verifies the selected path.
+Only the four unwrapped MTP runs enter the two pairs. All six commands
+produce the same 1,024 IDs per run, including the AR control. The original
+8 × 8,192 inputs are disjoint slices, chunk 2,048, output 128 each,
+native RoPE, capacity 16,384, greedy, no cache reuse. PP and aggregate TG
+use total tokens over the respective core phase interval.
+
+| Order | PP | TG | Decode ms per scheduler call | Accepted / offered |
+| --- | ---: | ---: | ---: | ---: |
+| AR control | 1169.20 | 89.71 | 84.56 | — |
+| MTP copy A1 | 1146.37 | 80.29 | 128.83 | 330 / 686 |
+| MTP exchange B1 | 1114.89 | 80.38 | 128.69 | 330 / 686 |
+| MTP exchange B2 | 1111.28 | 80.70 | 128.17 | 330 / 686 |
+| MTP copy A2 | 1117.77 | 78.03 | 132.55 | 330 / 686 |
+
+Paired TG changes are +0.11% and +3.42%. Mean per-run rates move
+79.16 → 80.54 TG and 1132.07 → 1113.09 PP. Both decode intervals
+shrink, with the smaller change inside the control spread. PP falls
+2.75% and 0.58% even though the switch acts only after a rejected draft.
+Keep this diagnostic disabled pending replication, graph re-entry, cache
+export, cancellation and retirement checks. At 99 MTP calls the 135-call
+AR control's 11.415 s budget allows 115.30 ms per call. Exchange averages
+128.43 ms. Removing restores alone leaves a substantial deficit.
+
+The five targeted host tests pass three times in each normal and sanitizer
+build, including ASan, UBSan and leak checks. Host tests use synthetic
+state. The [original-weight comparison](g01-halo-c8-views-2026-12-12.json)
+replays all 55 hashes, the frozen reviewer and the two independent empty
+post-release scans. Local evidence under
+`worktrees/g01-unified-qualification/evidence/` uses the prefix
+`g01-unified-rollback-view-` with `host`, `build`, `cohort` and `c8`
+followed by `-20261212-r1/`. The frontend and the complete HIP device
+bundle match between the ordinary and witness builds.
+
+#### Halo Q2 C8 target HC projection
+
+The phase replay correlates submissions with every reached kernel across
+16 full cohorts per mode. In each target, 97 half-precision HC up
+projections (10,240 by 320, F32 activations) use a 128-thread workgroup.
+Their grid moves from 327,680 × 1 to 327,680 × 2. Mean kernel time
+summed across the 97 calls rises from 6.878 to 12.247 ms. This accounts
+for 5.369 ms of the 6.59 ms increase in small GEMM. Kernel sums are
+diagnostic and can overlap other work. Rebuild the breakdown with
+`python3 shapes.py | cmp - grids.json` in the local
+`g01-unified-target-geometry-20261212-r1/` evidence directory.
+
+The GPU operator probe links the same product object files and compares
+the ordinary route with the existing packed rows helper. All 28 numeric
+cases pass bitwise checks, including misalignment, tails and guarded
+buffers. For timing, each graph cycles through 32 distinct synthetic
+tables and runs five times per sample. Medians use eight alternating pairs
+per width. The packed candidate wins all 32 pairs.
+
+| Positions | Generic µs | Packed µs | Time change |
+| ---: | ---: | ---: | ---: |
+| 8 | 67.46 | 40.52 | −39.93% |
+| 9 | 86.48 | 59.13 | −31.62% |
+| 15 | 122.45 | 94.60 | −22.75% |
+| 16 | 123.86 | 61.81 | −50.10% |
+
+This probe uses synthetic operands. The 8-position result is a control.
+Ordinary AR remains unchanged in the model comparison. See
+`g01-unified-hc-up-c8-20261212-r1/`, including `build.sha256` and
+`offline-matched-comparison.json`. All 24 hashes and the independent
+release check pass. Plan
+`b1db82b0af3c6b8fff612681348fe7c560fb632bab12c6f2c1a7064e95c6415f`,
+release
+`bf2dfa8f1101132f136a5f3f7e6178d8fa8b628fb31fd488396d242e93a2fda7`.
+
+The [separate original-model run](g01-halo-c8-hc-2026-12-12.json)
+isolates `LIE_DIAG_QWEN_BATCH_HC_UP` at 9–16 target positions using the
+same December 11 inputs and protocol as the recurrent test. Recurrent
+exchange stays off. The selector in `570c3ac5d` changes the guarded
+gfx1151 Q2 target in the transitional provider. The diagnostic relinks
+only `batch.cpp` into the `f4bd3e816` build and retains that original
+build ID. Its source matches the CMake composition byte for byte.
+The receipt binds the executable, recipe and source diff separately.
+The full HIP device image matches the previous control. The local linker
+warns that curl and the SDK may pull different libcrypto versions.
+Both masked preflights pass. A clean integrated build remains a separate
+qualification step.
+
+A distinct host wrapper observes 8,342 eligible packed submissions across
+86 target calls, 97 per call. Of these, 7,372 use two complete groups of
+eight. The other 970 use one full group plus a generic tail. The raw
+markers attest binding and successful host dispatch. They do not measure
+kernel duration. Each of six model runs matches all 1,024 output IDs.
+Each MTP run accepts 330 of 686 proposals in 99 scheduler calls versus
+135 calls in AR. Exclude the wrapped run from all timing comparisons.
+
+| Order | PP | Aggregate TG | Decode ms per scheduler call |
+| --- | ---: | ---: | ---: |
+| AR control | 1161.86 | 89.98 | 84.29 |
+| MTP generic A1 | 1147.58 | 80.50 | 128.49 |
+| MTP packed B1 | 1128.30 | 81.29 | 127.24 |
+| MTP packed B2 | 1128.13 | 80.63 | 128.29 |
+| MTP generic A2 | 1129.32 | 78.31 | 132.07 |
+
+Paired TG changes are +0.98% and +2.95%.
+Mean per-run TG moves 79.41 → 80.96.
+PP moves 1138.45 → 1128.21, with paired changes
+of -1.68% and -0.11%. The target branch
+is unreachable during prefill. The two samples per arm do not isolate
+the cause of PP variation. At 99 calls, matching the AR interval requires
+114.95 ms per call. The candidate averages
+127.76 ms. Keep both switches default-off.
+A remaining question is the cost of the separate eight-row slices in
+the Q8 projections and routed down path across the full decode, including
+the underfilled tail.
+
+Under the same evidence root, `g01-unified-target-hc-build-20261212-r1/`
+contains the relink, source equality, tests and offline controls.
+Five host tests pass three times in each normal and sanitizer build.
+`g01-unified-target-hc-c8-20261212-r1/` contains the plan, reviewer,
+55 verified hashes and two empty post-release scans. In both sets
+the offline negative checks reject changes to the environment, switch,
+draft total, output, phase time, missing marker and instrumentation of
+a timed run. Replay the two tables from the roadmap checkout.
+
+```sh
+runs=../g01-unified-qualification/evidence
+dest=docs/development/validation
+python3 tools/qualification/report-g01-c8-inputs.py --abba FIRST_VIEW \
+  "$runs/g01-unified-rollback-view-c8-20261212-r1" \
+  | cmp - "$dest/g01-halo-c8-views-2026-12-12.json"
+python3 tools/qualification/report-g01-c8-inputs.py --abba HC_UP \
+  "$runs/g01-unified-target-hc-c8-20261212-r1" \
+  | cmp - "$dest/g01-halo-c8-hc-2026-12-12.json"
+```
+
 #### Halo Q4 C8 release comparison
 
 The original Q4 lossless row backing already exists. Its 102,400,491,520
