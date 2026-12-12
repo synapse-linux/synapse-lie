@@ -155,7 +155,9 @@ static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
         g.packed_gate_up=d.packed_weights=use_packed?span(pw):(lie_cuda_span){0};
         g.packed_gate_up_kind=gate&&use_packed?iq2_kind:0u;
         uint32_t fault=1u;
-        if(launch(gate,phase!=2u,&g,&d,&e)!=LIE_OK||!gpu(cudaStreamSynchronize(stream))||
+        /* An unwritten F32 or BF16 cell must fail the finite-value oracle. */
+        if(!gpu(cudaMemsetAsync(out.data,0xff,ob,stream))||
+           launch(gate,phase!=2u,&g,&d,&e)!=LIE_OK||!gpu(cudaStreamSynchronize(stream))||
            !gpu(cudaMemcpy(output,out.data,ob,cudaMemcpyDeviceToHost))||
            !gpu(cudaMemcpy(&fault,status.data,4u,cudaMemcpyDeviceToHost))||fault)goto done;
         for(unsigned row=0;row<cohort_rows;++row)for(unsigned t=0;t<T;++t)for(unsigned col=0;col<N;++col) {
