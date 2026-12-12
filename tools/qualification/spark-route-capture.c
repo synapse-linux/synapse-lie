@@ -68,7 +68,7 @@ lie_status __wrap_lie_cuda_experts_route_enqueue(const lie_cuda_expert_plan *p, 
         return fail(e, "route scratch is too small");
 
     cudaStream_t stream = p->stream;
-    cudaStreamCaptureStatus mode;
+    enum cudaStreamCaptureStatus mode;
     cudaError_t result = cudaStreamIsCapturing(stream, &mode);
     if (result != cudaSuccess)
         return fail(e, cudaGetErrorString(result));
