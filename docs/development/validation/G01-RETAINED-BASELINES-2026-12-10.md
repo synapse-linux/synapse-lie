@@ -7832,6 +7832,26 @@ and ASan/UBSan/LeakSanitizer builds. See
 `worktrees/g01-spark-serving/evidence/g01-spark-q4-cohort-words-auto-host-20261212-r1/`.
 The unified branch imports the change at `715e22041`.
 
+The normal unified `715e22041` build then compiles bench and server
+with the GPU masked and checks their separate build receipts. One C1
+and two C8 original Q4 AR runs at PP2048, chunk2048 and TG32 preserve
+all 544 expected IDs. With the opt-out unset, the C8 trace reaches
+1,152 `gate_up_aligned_words` launches across 24 full-width decode
+forwards. The explicit opt-out selects all 1,152 original `gate_up`
+launches in the same geometry. F16 HC remains at 96 launches per round
+in both traces. Gate/up takes 36.368 → 33.281 ms per round and the
+device span takes 114.966 → 111.823 ms. These two profiled runs establish
+the selected normal path. Use the separate ABBA above for throughput.
+The server receipt covers compilation and identity.
+
+All 30 sealed hashes, both executable hashes, four raw trace hashes,
+local replay and independent release pass. Plan
+`67826c9d7a93e859b625e574d696ec14bd927024bf26134a99b805f3271909b7`.
+Strong collection `fa0fb1a0198b2ed3ee80a2a79d3e201efbfd1fec01666271ef8f46fc04e02469`.
+Registry `50d884d5e6065e1e46a4dca3d74611d4d0c4bd4dedbfdd07e9551401ca25a039`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-unified-qualification/evidence/g01-unified-spark-q4-default-20261212-r1/`.
+
 #### Spark Q2 grouped decode at fixed routing
 
 The `.158` CUDA fixture compares the selected per-token DS4 expert
