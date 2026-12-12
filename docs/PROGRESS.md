@@ -1,3 +1,15 @@
+## December 12 — Qualify Spark original Q4 C4 at 128K
+
+The repeat under the 100 °C ACPI profile completes the original Q4 AR
+workload on `c469cfd5f`, 131,072 physical tokens per user, chunk2048,
+TG128 and cache off. The per-user medians are 468.78/10.57 PP/TG and
+end-to-end TG is 0.45 tok/s. All 512 IDs match the paced C1 witness.
+Platform reaches 85.7 °C, GPU peaks at 77.0 °C and firmware headroom
+stays at least 11.0 °C. Ten sealed hashes, fifteen retrieved files,
+replay and empty retirement scans pass. SP18 remains open. See
+`evidence/g01-spark-sp18-q4-128k-c4-20261212-r2/` and native exports
+in `evidence/g01-spark-q4-128k-c4-native-exports-20261212-r2/`.
+
 ## December 12 — Restore reference Spark R23 inference on .156
 
 The owner authorized restoring the installed R23 service. The absent
