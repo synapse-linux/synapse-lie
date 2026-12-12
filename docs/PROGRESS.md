@@ -15,7 +15,9 @@ Same-binary C1 AR ABBA on original Q4 raises whole-prompt PP from
 480–481 tok/s at 7,676. TG stays within +0.34%. All measured output
 IDs and logit hashes agree. Both matched route counters and independent
 release pass. Three HTTP tasks preserve all 119 output IDs per arm.
-The opt-in remains under qualification at the 1,024-row cutoff.
+The 1,024-row cutoff check gives 136 → 461–462 PP with exact
+parity. `162ab9784` selects the measured geometry for the grouped Q4
+path. The rebuilt GPU default check remains in progress.
 [Matched inputs and proof](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-prefill-at-partial-chunks).
 
 ## December 11 — Fixed-depth Halo verification and Spark grouped MXFP4 down

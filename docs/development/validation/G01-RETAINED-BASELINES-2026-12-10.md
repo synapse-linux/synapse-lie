@@ -8755,11 +8755,26 @@ Its first local bind failed because an older native fixture lacks an
 image field. The corrected bind compares that field between the
 retained container plans and pins the same current binary and model.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-quality-20261212-r1/`.
-The selector remains opt-in pending the fixed 1,024-row lower boundary
-test. That test uses the first 1,024 IDs of the sealed 2,047-token input
-and the same verified bench. Plan
+The lower boundary check uses the first 1,024 IDs of the sealed 2,047-token
+input and the same verified bench. The two measured PP pairs are
+136.227 → 462.429 and 136.133 → 461.022 tok/s. TG changes −0.069% and
++0.537%. All 1,024 measured output IDs and both logit hashes per request
+agree. Offline replay verifies 27 sealed hashes, 32 collected files and
+the independent release under the original lock. Plan
 `d7d27a67e5acff262f37074010840f43e64042b97bbe7108358eb2e6b8e23d5e`.
+Release registry `1e309ac867639f0de01ab06a29d9a4933c2ee60efb13ff89494f28a2d4bc7f6d`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-minimum-20261212-r1/`.
+
+Commit `162ab9784` selects the measured 1,024–2,047-row rule when the
+original Q4 grouped prefill is enabled. Explicit tail disable preserves
+the full 2,048-row selection. Four focused CPU contracts pass normally
+and with ASan, UBSan and LeakSanitizer. The initial sandbox run exits 8
+because LeakSanitizer requires process inspection. The unrestricted CPU
+replay passes all four. Pending GPU confirmation uses a masked rebuild
+and compares the untouched default with the explicit disable on
+the same two physical prompts. Plan
+`f5f0f1e1db1a12cd482f90f83a380e84cd1118ce01098e4128d30411d482aa6a`.
+Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-default-20261212-r1/`.
 
 Scope `worktrees/g01-spark-serving/evidence/g01-spark-q4-grouped-tail-20261212-r1/`.
 Run `python3 prepare.py --prepare` for the pinned input receipts and
@@ -9206,7 +9221,12 @@ target therefore reduces whole forward calls while leaving operator-level
 repeated work to measure. The cost of the draft head, SSD n-gram reads,
 verification and rejected-state reconciliation all belongs in the complete
 decode timer. The source establishes launch structure. Device traffic
-and the reached cost distribution require separate measurement.
+and the reached cost distribution require separate measurement. The
+retained gfx1151 `FETCH_SIZE` calibration measured approximately
+0.50 of known payload and failed its 0.95–1.05 gate. Use the stage
+trace to attribute launches and synchronization. Leave DRAM bandwidth
+unresolved until a calibrated counter is available.
+[Counter calibration](../../../config/q2-counter-calibration-results.json).
 
 The archived Q2 8K C8 replay commits 1,024 tokens in both modes. AR
 uses 135 scheduler calls at 84.88–85.05 ms per call. MTP uses 99 at
@@ -9269,7 +9289,9 @@ per-session completion. The outer remainder includes draft catch-up
 and host handoffs. The paired original-Q2 8K AR and MTP template keeps
 the physical IDs, TG128 and cache off. Its review checks complete output
 IDs before calculating stage times, the union of device activity, copy
-directions and synchronization counts. The local ROCm help check
+directions and synchronization counts. The reviewer also correlates
+kernel dispatch with its HIP enqueue so device work that finishes in
+a later phase can be attributed to the submitting phase. The local ROCm help check
 confirms selected-region and trace support on the target host. GPU
 profiling awaits its own runtime admission.
 
