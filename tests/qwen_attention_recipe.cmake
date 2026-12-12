@@ -35,6 +35,20 @@ set(engine src/models/qwen38_flash_next/engine.cpp)
 lie_variant_files(ON ON guarded guarded_changed)
 string(JSON guarded_executor GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 string(JSON guarded_batch_tail GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
+# Paired rejection can borrow row zero only inside a grouped Q2 target.
+# Both graph capture/replay and slot retirement require canonical addresses.
+string(JSON earlier_executor GET "${before_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
+string(FIND "${guarded_batch_tail}" "batch_gdn && session.spec_tokens_ == 2 &&" paired_view)
+string(FIND "${guarded_batch_tail}" "MtpBatchTargetScope::Current() == MtpBatchTarget::kQ2" guarded_view)
+string(FIND "${guarded_executor}" "keep == 1 && n == 2 && LieBatchFirstView()" rejected_view)
+string(FIND "${guarded_executor}" "if (!depth && lie_gdn_rotated_ && !LieRestoreViews(error))" before_retire)
+string(FIND "${guarded_executor}" "session.lie_gdn_rotated_ && !session.LieRestoreViews(error_msg)" before_graph)
+string(FIND "${guarded_executor}" "lie_qwen_gdn_take_first(session.linear_.data()" publish)
+if(paired_view LESS 0 OR guarded_view LESS 0 OR rejected_view LESS 0 OR
+   before_retire LESS 0 OR before_graph LESS 0 OR publish LESS 0 OR
+   earlier_executor MATCHES "LieRestoreViews")
+  message(FATAL_ERROR "Grouped Q2 recurrent views lost the target or lifetime guard")
+endif()
 string(FIND "${guarded_executor}" "if (expert_stop != RoutedExpertStop::kGateReady && !GatedExperts" cohort_resume)
 string(FIND "${guarded_batch_tail}" "RoutedExpertStop::kGateReady);" cohort_call)
 if(cohort_resume LESS 0 OR cohort_call LESS 0 OR guarded_executor MATCHES "ExpertInputLoan")

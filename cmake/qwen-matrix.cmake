@@ -520,3 +520,5 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   kernels/hip/qwen_flash/attention_fixed_surface.hip
   adapters/gufo-state/qwen-attention-fixed-surface-candidate-edits.json
   third_party/gufo/qwen-attention-fixed-surface.json)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  adapters/hip/qwen-rollback-views.inc adapters/gufo-state/qwen-mtp-first-view-edits.json)

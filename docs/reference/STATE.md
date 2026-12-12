@@ -500,6 +500,20 @@ and defer a sampled correction in their original order. The provider still
 prepares and verifies proposals and owns device execution; this publication
 boundary does not qualify original-model output or retire `Session`.
 
+For the guarded Halo Q2 two-position greedy target, the diagnostic
+`LIE_DIAG_QWEN_BATCH_FIRST_VIEW=1` exchanges live GDN and convolution
+views with the complete first rollback row after rejection and a successful
+stream drain. The next grouped launch binds these current pointers.
+The session retains both allocations and the accounting is unchanged.
+Later rows may contain partial updates and never exchange roles. PLE,
+ngram history and the logit frontier still follow ordinary rollback.
+Capture reads the current views. Before single-session graph use or freeing
+row zero, the adapter copies a rotated frontier to the original addresses,
+drains and restores the bindings. A failed transfer keeps the borrowed
+allocation live and fails the transition. Reset and cache restore also use
+the row retirement guard. No serialized pointers or new checkpoint fields
+are introduced. The ordinary copy path remains the default.
+
 The owned C17 compact/speculative probability component uses borrowed rows and
 caller-owned scratch only. It retains no proposal, model state or pointers, and
 changes no DS4 RAM/SSD format, cache identity or predictor/controller checkpoint.

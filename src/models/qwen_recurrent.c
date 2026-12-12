@@ -262,6 +262,59 @@ bool lie_qwen_gdn_batch_plan(uint32_t count, uint32_t max_tokens, uint32_t kh, u
     *out = p;
     return true;
 }
+static bool first_views_valid(const lie_qwen_linear_state *layers, size_t count) {
+    if (!layers) return false;
+    bool found = false;
+    for (size_t i = 0; i < count; ++i) {
+        const lie_qwen_linear_state *l = &layers[i];
+        if (!l->state && !l->conv_state) continue; /* attention */
+        if (!l->state || !l->conv_state || !l->state_snapshots.rows[0] ||
+            !l->conv_snapshots.rows[0] || l->state == l->state_snapshots.rows[0] ||
+            l->conv_state == l->conv_snapshots.rows[0]) return false;
+        found = true;
+    }
+    return found;
+}
+
+static void exchange_first(lie_qwen_linear_state *layers, size_t count, bool *rotated) {
+    for (size_t i = 0; i < count; ++i) {
+        lie_qwen_linear_state *l = &layers[i];
+        if (!l->state) continue;
+        float *state = l->state, *conv = l->conv_state;
+        l->state = l->state_snapshots.rows[0];
+        l->conv_state = l->conv_snapshots.rows[0];
+        l->state_snapshots.rows[0] = state;
+        l->conv_snapshots.rows[0] = conv;
+    }
+    *rotated = !*rotated;
+}
+
+bool lie_qwen_gdn_take_first(lie_qwen_linear_state *layers, size_t count, bool *rotated) {
+    if (!rotated || !first_views_valid(layers, count)) return false;
+    exchange_first(layers, count, rotated);
+    return true;
+}
+
+bool lie_qwen_gdn_restore_views(lie_qwen_linear_state *layers, size_t count, bool *rotated,
+                                size_t state_bytes, size_t conv_bytes, void *ctx,
+                                lie_qwen_restore_copy copy, lie_qwen_restore_wait wait) {
+    if (!rotated) return false;
+    if (!*rotated) return true;
+    if (!copy || !wait || !state_bytes || !conv_bytes || !first_views_valid(layers, count))
+        return false;
+    bool submitted = true;
+    for (size_t i = 0; i < count && submitted; ++i) {
+        const lie_qwen_linear_state *l = &layers[i];
+        if (!l->state) continue;
+        submitted = copy(ctx, l->state_snapshots.rows[0], l->state, state_bytes) &&
+                    copy(ctx, l->conv_snapshots.rows[0], l->conv_state, conv_bytes);
+    }
+    /* Even a partially submitted transfer must drain before any retry. */
+    if (!wait(ctx) || !submitted) return false;
+    exchange_first(layers, count, rotated);
+    return true;
+}
+
 bool lie_qwen_gdn_restore_plan(uint32_t keep, uint32_t kh, uint32_t vh,
                                lie_qwen_recurrent_plan *out) {
     if (!out || !keep || keep > 7 || !kh || !vh)
