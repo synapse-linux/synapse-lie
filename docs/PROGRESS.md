@@ -1,3 +1,21 @@
+## December 12 — Observe partition I/O during the cold Q4 PLE gather
+
+Four diagnostic original-Q4 C1 MTP requests use PP2048, chunk2048 and
+TG128. Each begins with 34,002 identical manifest pages absent on its
+private backing. All requests read the same 32,055 rows and preserve
+512 output IDs. Encoded requests block for 953–979 ms in PLE compared
+with 121–131 ms for plain. The matching partition counter brackets
+show about 24× read sectors and 6.5–6.8× mean completed-read time for
+encoded. They also include partition writes and cannot attribute
+device service to the model. The prior 6.481-second plain stall does
+not recur. Retain the current storage policy.
+
+All 65 sealed hashes, exact offline replay and independent backing
+retirement pass. Scope `evidence/g01-halo-q4-ple-block-observer-20261212-r1/`.
+Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
+in the scope. Registry
+`a56b600b8fe566ccf76ec3538e89d33eb98c6cfdf32101e056752d723474b632`.
+
 ## December 12 — Repeat Q4 cold storage with initial page parity
 
 All six short original Q4 AR-target MTP requests use new private inodes
