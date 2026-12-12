@@ -166,6 +166,33 @@ Release `588248422d8c1f60a4f27e28aa6bf3ff66040580af7711859834a5502c2c7719`.
 From `worktrees/g01-halo-serving/evidence/g01-halo-q4-short-mtp-ple-extent-20261212-r1/` run
 `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`.
 
+#### Halo Q4 repeated storage test with identical initial page residency
+
+Each of the six phases receives a new private Btrfs inode cloned from
+its encoded or plain parent. Before each benchmark a non-touching
+`mincore` check verifies the identical set of 34,002 PLE pages is
+entirely absent. The positive resident-page control passes in a private
+CPU fixture. The original model and its cache advice are untouched.
+
+| Pair | Encoded PP | Plain PP | Paired PP | Paired TG |
+| --- | ---: | ---: | ---: | ---: |
+| A | 272.24 | 273.15 | +0.33% | −0.40% |
+| B | 880.09 | 1,366.88 | +55.31% | −0.91% |
+
+The first timing pair misses the preregistered 1% PP gate. The observed
+pair reads the same 32,055 rows and blocked PLE time increases from
+1.106 to 6.481 s on the plain arm. The set of missing pages during
+prefill still differs between encodings at 98.35% overlap after the
+same entirely cold start. System-wide reclaim counters stay constant
+across each request. The run leaves the cause of the read tail open.
+All 768 output IDs, speculation counters, 75 sealed hashes and
+independent closure verify. Both encodings remain diagnostic.
+Plan `90f98e56e7adf0552024159ee9c6d5e7767d21ea2efce27f498b6bf28aa6fe1d`.
+Strong closure `c887b8ef19954d0752bda6082ddbb171689ae47bebc4245cfd9023e3629db03b`.
+Release `33f28034177842f93a0a8b9f55357b813896b06fefa65c9a84310f3c0b44d401`.
+Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
+from `worktrees/g01-halo-serving/evidence/g01-halo-q4-short-mtp-ple-extent-20261212-r2/`.
+
 #### Halo F32 value lookahead on full dense tiles
 
 The active four-head F32 kernel accounts for 10.51% and 10.82% of the
@@ -7401,6 +7428,46 @@ The boot-start setting has been verified without another reboot.
 Original plan `f625e701f56b0e2c947c2dfd7ea46890e94e31d3d2f8ecff27833214d2bddaa2`.
 Fresh plan `e5c6952065fb25ac69d47ca89c053fb51763f0943fe61c3ccb414787ffde4d52`.
 Scope `worktrees/g01-spark-serving/evidence/g01-spark156-inference-restore-20261212-r1/`.
+
+### TensorFold aggregate decode and current Spark C8
+
+The published single-Spark TensorFold recipe's default export is NVIDIA
+QAD FP4 with FP8 KV and MTP. Its v1.2.7 recipe reports 230.1 prose and
+206.8 code tok/s at five streams in the `bench_streams.py` comparison.
+The separately retained v1.1.4 sparkDash test reports 156.1 and 217.6 at
+five streams. The two tables use different prompts and decode counting.
+Treat them as separate performance references. The recipe documents
+batched draft heads, shared target rounds, pending recurrent rows,
+side-stream shared experts, and an exact two-stage verify head. The
+verify-head patch's 5.38 → 1.97 ms is its operator timing in that recipe.
+[Public settings, counters and patch list](https://github.com/MiaAI-Lab/Qwen3.8-Flash-Next-Single-DGX-Spark-TensorFold#performance).
+
+The retained same-export native-versus-TensorFold AR comparison uses
+MLX affine4/group32, C1, KV8, no drafts, the same physical IDs and its
+own 2,048 generated-token timer. At 65,536 tokens it measures 28.31
+versus 31.59 TG with exact IDs. That is a historical C1 pair. The current
+original Antirez Q2/Q4 results use a separate weight format and shared
+C17 benchmark. An exact cross-runtime cohort comparison requires the
+same weight export, tokenized inputs, AR mode, cache precision and timer.
+[Historical matched control](https://github.com/synapse-linux/synapse-lie/blob/ab06d7d4ccbed0275fcb1b16a78771b994af083c/docs/PROGRESS.md#matched-nativeoriginal-ar-at-64k--2026-10-08).
+
+Each original-model column below pools the two unprofiled `ca0b4c1a1`
+PP2048/chunk2048/TG32 results. Service time divides completed executor
+calls and includes device and provider costs on those calls. C8 has 78
+calls across the two repetitions, with 512 committed rows. The timing
+separation does not attribute GPU operator costs.
+
+| Original model | C1 ms/call | C8 ms/call | C8 rows/call | C1 service tok/s | C8 service tok/s | C8/C1 service |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 37.30 | 96.54 | 6.564 | 26.81 | 67.99 | 2.536× |
+| Q4 | 41.30 | 106.76 | 6.564 | 24.21 | 61.48 | 2.539× |
+
+Q2's grouped routed decode and Q4's direct Q4_K/MXFP4 route are distinct.
+Measure full-width device rounds, kernel interval union and the shapes
+selected by the same binary before choosing an optimization. Keep the
+sampler and original GGUF precision fixed. Measure AR separately from
+speculation and keep prefill outside the device decode phase.
+[Unprofiled samples](g01-spark-fixed2048-decode-service-2026-12-12.json).
 
 ### Spark original Q2 matched C1 and C4 at 256K
 
