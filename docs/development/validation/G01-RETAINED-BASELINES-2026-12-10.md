@@ -7454,6 +7454,34 @@ JSON/CSV/SVG/PNG exports. `export.json` in
 records the exact command and hashes. The report leaves aggregate decode
 service blank because these sealed receipts predate that counter.
 
+### Spark original Q4 C4 at 128K
+
+The repeat uses the same original Q4 AR weights, `c469cfd5f`, physical
+131,072 tokens per user, native RoPE, chunk2048, TG128 and cache off.
+The keeper uses 100 °C ACPI with the GPU firmware headroom guard.
+The legacy 85 °C stop remains recorded above.
+
+| Users | Physical prompt per user | Median PP per user (tok/s) | Median TG per user (tok/s) | Aggregate end-to-end TG (tok/s) | TTFT range (s) | Peak CUDA (MiB) | IDs matching C1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C4 | 131,072 | 468.78 | 10.57 | 0.45 | 1,105.37–1,119.30 | 92,061 | 512/512 |
+
+The 129 decode batches account for 510 rows and two single calls
+complete the 512 outputs. All four streams match the same-build paced
+C1 control. The cold cohort takes 1,131.22 s. Platform temperature peaks
+at 85.7 °C and GPU temperature peaks at 77.0 °C. The smallest measured
+firmware GPU headroom is 11.0 °C. All ten sealed hashes, fifteen
+retrieved files and two ownership checks pass. The archived binary
+predates the native aggregate decode-service counter. SP18 has
+further release gates.
+Plan `8797ee095a62ab281fc530f05e6d3b7bd13f3355cf2a678bffc56a63d0bbc356`.
+Strong collection `d061778aa2add7e45bd89e82fe780e0189e52c9737750eef1d8baf9f0dbe06b8`.
+Registry `69e197204db6761f68055c6aa8259b736f57b423146cedce364776867b565e6f`.
+[Measurement data](g01-spark-q4-128k-c4-2026-12-12.json).
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-128k-c4-20261212-r2/`.
+Native JSON, CSV, SVG and PNG exports are under
+`worktrees/g01-spark-serving/evidence/g01-spark-q4-128k-c4-native-exports-20261212-r2/`.
+
 ### Spark original Q4 C1 device guard
 
 Two same-source `dd0a76796` builds run original Antirez Q4 on the

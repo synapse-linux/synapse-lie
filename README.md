@@ -248,6 +248,13 @@ output IDs matching its paced C1 reference. The one cold cohort measures
 0.21 tok/s end to end including both prompts.
 [Spark Q4 256K C2](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-c2-at-256k).
 
+The original Q4 **128K C4** repeat reaches **468.78 / 10.57 tok/s**
+median per-user PP/TG at 131,072 physical tokens per user. All 512
+output IDs match the same-build paced C1. End-to-end throughput is
+0.45 tok/s including all four cold prompts. The peak platform reading
+is 85.7 °C with the 100 °C ACPI guard and 11.0 °C of minimum GPU margin.
+[Matched Spark Q4 128K C4 data](docs/development/validation/g01-spark-q4-128k-c4-2026-12-12.json).
+
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP

@@ -633,6 +633,23 @@ def main():
             or q4_128k_c2["physical_input_sha256"] == q4_256k_c2["physical_input_sha256"]
             or q4_128k_c2["raw_sha256"] == q4_256k_c2["raw_sha256"]):
         raise SystemExit("Spark Q4 deep cohorts need distinct physical inputs and receipts on one paced C1 witness")
+    q4_c4_data = validation / "g01-spark-q4-128k-c4-2026-12-12.json"
+    if q4_c4_data.read_bytes() != (args.pages / "data" / q4_c4_data.name).read_bytes():
+        raise SystemExit("Spark Q4 128K C4 data differs between project and Pages")
+    q4_128k_c4 = json.loads(q4_c4_data.read_bytes())
+    c4 = q4_128k_c4["cases"]["q4-128k-c4"]
+    if (q4_128k_c4["build"] != q4_128k_c2["build"]
+            or q4_128k_c4["physical_input_sha256"] != q4_128k_c2["physical_input_sha256"]
+            or not q4_128k_c4["same_build_exact_c1"]
+            or (q4_128k_c4["mode"], q4_128k_c4["chunk"], q4_128k_c4["output"],
+                q4_128k_c4["rope"], q4_128k_c4["cache_policy"]) != ("AR", 2048, 128, "native", "off")
+            or q4_128k_c4["thermal"] != {"profile": "service-acpi-100-gpu-firmware-margin",
+                                       "acpi_limit_c": 100, "gpu_margin_c": 5}
+            or c4["min_gpu_firmware_margin_c"] <= q4_128k_c4["thermal"]["gpu_margin_c"]
+            or c4["decode_batch_rows"] + c4["decode_single_calls"] != 512
+            or abs(512e9 / c4["wall_ns"] - c4["aggregate_total_tg"]) > 1e-9
+            or q4_c4_data.name not in readme or q4_c4_data.name not in bench_html):
+        raise SystemExit("Spark Q4 128K C4 lost its protocol, timer, thermal or same-build witness")
     detailed_tables = (
         (deep_q2, "g01-spark-q2-deep-cohorts-table", "Spark original Q2 deep C4 and C2 cohorts",
          (("q2-128k-c4", 4, 131072), ("q2-256k-c2", 2, 262015))),
@@ -642,10 +659,14 @@ def main():
          (("q4-16k-c1", 1, 16384), ("q4-16k-c8", 8, 16384))),
         (q4_128k_c2, "g01-spark-q4-128k-c2-table", "Spark original Q4 C2 at 128K",
          (("q4-128k-c2", 2, 131072),)),
+        (q4_128k_c4, "g01-spark-q4-128k-c4-table", "Spark original Q4 C4 at 128K",
+         (("q4-128k-c4", 4, 131072),)),
         (q4_256k_c2, "g01-spark-q4-256k-c2-table", "Spark original Q4 C2 at 256K",
          (("q4-256k-c2", 2, 262015),)),
     )
     for cohort, table_id, heading, cases in detailed_tables:
+        cohort_data = q4_c4_data if cohort is q4_128k_c4 else data
+        platform_limit = cohort.get("thermal", {}).get("acpi_limit_c", 85)
         if cohort["exit"] != 0 or not cohort["complete"] or not cohort["exact_c1"]:
             raise SystemExit(f"{heading} lacks a complete accepted observation")
         rows = []
@@ -654,7 +675,8 @@ def main():
             exact = cell["exact_ids"]
             if ((cell["width"], cell["prompt"]) != (width, prompt) or exact != width*128
                     or not cell["exact_c1"] or cell["first_differences"] != [None]*width
-                    or cell["platform_peak_c"] >= 85 or cell["gpu_peak_c"] >= 85 or cell["peak_cuda_mib"] <= 0):
+                    or cell["platform_peak_c"] >= platform_limit or cell["peak_cuda_mib"] <= 0
+                    or (cohort is not q4_128k_c4 and cell["gpu_peak_c"] >= 85)):
                 raise SystemExit(f"Spark cohort {name} lost its geometry, parity or thermal evidence")
             first = cell["ttft_ms"]
             if len(first) != width or any(value <= 0 for value in first):
@@ -669,7 +691,7 @@ def main():
         case_prefixes = tuple(f"| C{width} " for _, width, _ in cases)
         markdown_rows = [[value.strip() for value in line.strip("|").split("|")]
                          for line in section.splitlines() if line.startswith(case_prefixes)]
-        if (table.rows[1:] != rows or markdown_rows != rows or data.name not in section
+        if (table.rows[1:] != rows or markdown_rows != rows or cohort_data.name not in section
                 or any(f"{row[2]} / {row[3]}" not in readme for row in rows)):
             raise SystemExit(f"{heading} differs between the report, README and Pages")
 
