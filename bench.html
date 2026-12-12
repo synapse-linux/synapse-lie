@@ -294,6 +294,21 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>All outputs match their paired controls. <a href="data/g01-paired-prefill-2026-12-11.json">Builds, protocols and paired measurements</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-spark-q4-partial-prefill">
+  <h2 id="g01-spark-q4-partial-prefill">Spark Q4 grouped partial prefill</h2>
+  <p>Development build <code>162ab9784</code>, one user, AR, chunk2048, TG128 and cache off. Each pair compares the automatic grouped path with explicit disable. PP times the entire prompt.</p>
+  <div class="suite-map-table"><table id="g01-spark-q4-partial-prefill-table">
+    <thead><tr><th scope="col">Physical input</th><th scope="col">ABBA pair</th><th scope="col">PP off → default (tok/s)</th><th scope="col">TG off → default (tok/s)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1,024</th><td data-label="ABBA pair">A</td><td data-label="PP off → default (tok/s)">136.39 → 462.08</td><td data-label="TG off → default (tok/s)">25.43 → 25.28</td></tr>
+      <tr><th scope="row">1,024</th><td data-label="ABBA pair">B</td><td data-label="PP off → default (tok/s)">134.73 → 462.03</td><td data-label="TG off → default (tok/s)">25.35 → 25.34</td></tr>
+      <tr><th scope="row">7,676</th><td data-label="ABBA pair">A</td><td data-label="PP off → default (tok/s)">321.23 → 477.51</td><td data-label="TG off → default (tok/s)">25.38 → 25.46</td></tr>
+      <tr><th scope="row">7,676</th><td data-label="ABBA pair">B</td><td data-label="PP off → default (tok/s)">321.54 → 479.83</td><td data-label="TG off → default (tok/s)">25.54 → 25.18</td></tr>
+    </tbody>
+  </table></div>
+  <p>All 2,048 measured IDs and both logit hashes per request also match the earlier opt-in. <a href="data/g01-spark-q4-grouped-tail-default-2026-12-12.json">Paired measurements and receipts</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-spark-q4-context">
   <h2 id="g01-spark-q4-context">Spark original Q4 at longer context</h2>
   <p>Development build <code>3f483474d</code>, one user, AR, chunk2048 and TG128. The corpus walk times each new suffix. The separate cold request times the entire 131,072-token prompt.</p>
