@@ -123,8 +123,8 @@ static void reactive_owner_slots(lie_core *w, lie_host_cpu_probe *host,
             if (!(candidates & bit) || i == cold)
                 continue;
             lie_job *job = w->jobs[i];
-            if (!atomic_load(&job->cancel) && !job->execution_ticket &&
-                (!job->info.cached_tokens || job->replay_until))
+            if (!atomic_load(&job->cancel) &&
+                !lie_core_can_run_beside_cold_owner(job))
                 candidates &= ~bit;
         }
     }

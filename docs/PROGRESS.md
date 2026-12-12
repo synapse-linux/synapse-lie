@@ -1,3 +1,16 @@
+## December 12 — Cold prompt preparation
+
+A queued cold peer suppressed the next read even while exclusive prefill
+prevented that peer from running. The owner now uses the scheduler's
+eligibility rule when it yields a preparation slot. The policy still
+respects real reuse, in-flight work, boundaries and capacity limits.
+
+The CPU fixture first failed at the missing hint. It now covers promotion
+with two slots, refusal with one, and cancellation with a read outstanding.
+Preparation retirement and both scheduler tests passed three times in
+normal and ASan/UBSan builds. The [Q4 scheduler traces](../tools/qualification/qwen-mtp-confidence/README.md#q4-prefill-order-and-service-intervals)
+predate this change. Its effect on real-model latency remains unmeasured.
+
 ## December 12 — Halo C8 Q4 verification gate
 
 The [mixed Q4 comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-compact-expert-dispatch)

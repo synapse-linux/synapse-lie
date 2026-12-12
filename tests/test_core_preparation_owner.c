@@ -422,13 +422,54 @@ static void pending_bind_preserves_next_chunk_lookahead(void) {
   wait_state(core, LIE_STOPPED);
   lie_core_destroy(core);
 }
-static void cancelled_lookahead_drains(void) {
+/* The next cold prompt cannot submit preparation until the active owner
+ * releases the whole prompt. It must not suppress the owner's own hint. */
+static void cold_peer_with_lookahead(unsigned capacity) {
+  preparation_fixture_reset(capacity, false);
+  preparation_fixture_lookahead(true);
+  lie_core *core = start_chunk(2);
+  assert(lie_core_set_schedule_mode(core, LIE_SCHEDULE_COLD_EXCLUSIVE, NULL) ==
+         LIE_OK);
+  lie_job *first = submit(core, 13);
+  wait_submission(13);
+  lie_job *second = submit(core, 14);
+  assert(!preparation_fixture_submitted(14));
+  preparation_fixture_complete(13, false);
+  wait_submissions(13, 2);
+  assert(preparation_fixture_hint_attempts(13) == 1);
+  if (capacity == 1) {
+    assert(!preparation_fixture_submitted(14));
+    preparation_fixture_complete(13, false);
+  }
+  lie_job_info done = wait_job(first, LIE_FINISH_LENGTH);
+  assert(done.prefill_calls == 2 && done.prefill_tokens == 4);
+  assert(preparation_fixture_hints(13) == (capacity > 1));
+  assert(preparation_fixture_promotions(13) == (capacity > 1));
+  wait_submission(14);
+  preparation_fixture_complete(14, false);
+  wait_submissions(14, 2);
+  if (capacity == 1) preparation_fixture_complete(14, false);
+  done = wait_job(second, LIE_FINISH_LENGTH);
+  assert(done.prefill_calls == 2 && done.prefill_tokens == 4);
+  assert(preparation_fixture_promotions(14) == (capacity > 1));
+  assert(!preparation_fixture_outstanding());
+  lie_job_release(first);
+  lie_job_release(second);
+  lie_core_stop(core);
+  wait_state(core, LIE_STOPPED);
+  lie_core_destroy(core);
+}
+static void cancelled_lookahead_drains(bool cold_peer) {
   preparation_fixture_reset(2, false);
   preparation_fixture_lookahead(false);
   preparation_fixture_hold_forward(true);
   lie_core *core = start_chunk(2);
+  if (cold_peer)
+    assert(lie_core_set_schedule_mode(core, LIE_SCHEDULE_COLD_EXCLUSIVE, NULL) ==
+           LIE_OK);
   lie_job *job = submit(core, 10);
   wait_submission(10);
+  lie_job *peer = cold_peer ? submit(core, 11) : NULL;
   preparation_fixture_complete(10, false);
   for (unsigned attempt = 0; attempt < 3000; ++attempt) {
     if (preparation_fixture_forward_waiting()) break;
@@ -436,9 +477,18 @@ static void cancelled_lookahead_drains(void) {
   }
   assert(preparation_fixture_forward_waiting());
   assert(preparation_fixture_hints(10) == 1);
+  if (peer) {
+    assert(!preparation_fixture_submitted(11));
+    lie_job_cancel(peer);
+  }
   lie_job_cancel(job);
   preparation_fixture_hold_forward(false);
   lie_job_info done = wait_job(job, LIE_FINISH_CANCEL);
+  if (peer) {
+    assert(wait_job(peer, LIE_FINISH_CANCEL).prefill_calls == 0);
+    assert(!preparation_fixture_submitted(11));
+    lie_job_release(peer);
+  }
   /* The in-flight fixture prefill observes cancellation and accepts no rows. */
   assert(done.prefill_calls == 1 && done.prefill_tokens == 0);
   assert(preparation_fixture_promotions(10) == 0);
@@ -467,6 +517,9 @@ int main(void) {
   shutdown_capture_releases_pending();
   matching_next_chunk_lookahead();
   pending_bind_preserves_next_chunk_lookahead();
-  cancelled_lookahead_drains();
+  cold_peer_with_lookahead(2);
+  cold_peer_with_lookahead(1);
+  cancelled_lookahead_drains(false);
+  cancelled_lookahead_drains(true);
   puts("Core preparation owner readiness and retirement: PASS (NOT-INFERENCE)");
 }

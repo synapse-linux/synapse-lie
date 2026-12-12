@@ -136,6 +136,8 @@ static size_t prefill_lookahead(lie_core *w, const lie_job *j, size_t next) {
     const lie_job *peer = w->jobs[i];
     if (!peer || peer == j || atomic_load(&peer->cancel))
       continue;
+    if (w->cold_prefill_owner == j && !lie_core_can_run_beside_cold_owner(peer))
+      continue;
     if ((!peer->sequence && w->info.active < w->options.max_active) ||
         (peer->sequence && peer->fed < peer->tokens &&
          !peer->preparation_ticket)) {

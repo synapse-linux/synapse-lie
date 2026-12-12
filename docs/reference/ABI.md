@@ -1051,7 +1051,10 @@ before model close and reports late read failures.
 After the current chunk becomes ready, the core may hint the known next chunk
 before numerical prefill. The same bounded provider pool retains copied data;
 no second numerical owner is created. The core skips a hint across an immediate
-cache/steering boundary or when a peer is waiting to prepare its current chunk.
+cache/steering boundary or when an eligible peer is waiting to prepare its
+current chunk. During exclusive cold prefill, peers that must wait for release
+cannot suppress the owner's next read. Validated reuse and outstanding provider
+work retain their priority. The provider may still decline a hint at capacity.
 An ordinary later submit promotes only an exact frontier/history/token match
 after successful parent consumption and release. Capacity refusal declines
 the optional hint; other callback errors propagate. An accepted read's failure
