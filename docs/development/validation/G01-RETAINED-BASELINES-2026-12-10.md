@@ -1326,6 +1326,44 @@ Release `bf690542c6b8963e0bb893f546f1ae0ee123feef790521cfb6257896b351148c`.
 Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-profile-automatic-resident-20261212-r1/`.
 Run `python3 review.py remote "$(cat plan.sha256)"` in that scope.
 
+#### Same-binary Halo Q4 resident PLE wait attribution
+
+The paired diagnostic repeats the resident protocol with link-only PLE
+read and dependency observers. The masked build identity and HIP image
+match the unobserved bench. All 32 jobs and every read frame are joined
+to the corresponding PLE ticket. Prefill elapsed time, the portion
+blocked on read readiness and the stage tail are measured separately.
+
+| Mode | Requests with a blocked PLE wait | Peak blocked wait | Paired steady PP changes | Largest absolute PP delta remainder after measured wait and tail |
+| --- | ---: | ---: | --- | ---: |
+| AR | 1 of 16 | 46.69 ms | +0.04%, −0.37% | 15.40 ms |
+| MTP | 7 of 16 | 430.05 ms | −5.90%, −0.03% | 8.13 ms |
+
+The MTP explicit arm has the longest wait (430.05 ms). The automatic
+arm also waits up to 394.41 ms. In opposite pairs the wait changes sign.
+Of the 25,472 reads taking at least 1 ms, 25,457 were preceded by a
+missing page in the sampled row span. Between PLE submission and
+the consumer reaching the dependency there are only 16.48–23.22 ms
+on the eight affected requests. This accounts for the observed MTP
+spread in these instrumented samples. It does not independently bind
+each earlier unobserved outlier or identify what evicted the pages.
+
+The current [C17 prepared-chunk owner](../../../src/core_preparation.c)
+already hints one next chunk before binding the current ticket. An
+isolated 2K request has no next chunk. The previous async-reader
+comparison has opposite-signed pairs under different observed waits.
+Measure whether a bounded earlier launch or smaller service time reduces
+waits on the same physical pages before proposing a default change.
+Keep cold and resident prompts, PP and the first-request time visible so
+the cost cannot simply move outside the PP timer.
+
+Both reviews, all 4,096 emitted IDs and execution counters, all 69
+artifact hashes and two empty retirement scans pass. Peak CPU 87.125 °C.
+Plan `b70a4f7c26f37add40e70320cb8fe493d6d5dfbaf8f8257c9195a8c8ecefb177`.
+Release `77b83a722e48ed81886c4fe9f1fd1ec04fdc9d9946d8186cfe337ceccbaaf0d2`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-automatic-ple-resident-20261212-r1/`.
+Run `python3 review.py remote "$(cat plan.sha256)"` in that scope.
+
 #### Four-head dense F32 attention at fixed 2K
 
 The paired workgroup change shares half K/V loads across four query heads
