@@ -96,12 +96,29 @@ foreach(fragment IN ITEMS "LIE_DIAG_QWEN_BATCH_COST_AWARE"
     "cost_aware && vector_mtp && auto_target &&" "!adaptive_second_draft && exec.max_speculative() >= 2"
     "rows[i] = {&r.session->draft_length_, 1u, 0u}" "if (price_vector) {"
     "if (vector_mtp) batch_drafts = 1" "policy.policy = LIE_QWEN_MTP_POLICY_CACHED_VECTOR"
-    "batch_drafts = lie_qwen_mtp_batch_choose(" "if (!DraftCatchUpBatch(catchup, error_msg))"
+    "batch_drafts = lie_qwen_mtp_batch_choose(" "if (!DraftCatchUpBatch(catchup, error_msg, cache_only))"
+    "price_vector && *batch_drafts == 0" "!p.state.speculative && p.chain.size() == 1"
     "total_rows == items.size() * (1u + *batch_drafts)" "lie_qwen_mtp_batch_observe(&policy"
     "lie_qwen_mtp_batch_skip_cycle(owner)" "measurement.owner = nullptr")
   string(FIND "${guarded_engine}" "${fragment}" present)
   if(present LESS 0 OR unguarded_engine MATCHES "LIE_DIAG_QWEN_BATCH_COST_AWARE")
     message(FATAL_ERROR "Vector width pricing lost its qualification guard: ${fragment}")
+  endif()
+endforeach()
+foreach(fragment IN ITEMS "lie_qwen_mtp_batch_kv_view(" "if (kv_only) return true;"
+    "plan.next_position != session.position_" "item.session->mtp_.lie_residual_absent ||"
+    "LIE_DIAG_QWEN_BATCH_KV_ONLY")
+  string(FIND "${guarded_batch_tail}" "${fragment}" present)
+  string(FIND "${earlier_batch}" "${fragment}" unexpected)
+  if(present LESS 0 OR NOT unexpected LESS 0)
+    message(FATAL_ERROR "Vector KV-only batch guard mismatch: ${fragment}")
+  endif()
+endforeach()
+foreach(fragment IN ITEMS "if (s.lie_kv_only) return true;" "lie_qwen_mtp_cache_can_export(")
+  string(FIND "${guarded_executor}" "${fragment}" present)
+  string(FIND "${earlier_executor}" "${fragment}" unexpected)
+  if(present LESS 0 OR NOT unexpected LESS 0)
+    message(FATAL_ERROR "Vector KV-only executor guard mismatch: ${fragment}")
   endif()
 endforeach()
 string(FIND "${guarded_engine}"

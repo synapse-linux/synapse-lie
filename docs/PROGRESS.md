@@ -1,3 +1,13 @@
+## December 12 — Halo vector predictor cache maintenance experiment
+
+The [optional cache-only path](reference/STATE.md) limits work on complete
+zero-proposal greedy batches. It adapts the Gufo `4e65a5962` catch-up idea
+to the pinned layout with LIE's per-session indexer and C17 checks. In
+`evidence/g01-unified-vector-kv-20261212-r1/`, seven focused CPU tests
+passed three times each in normal and ASan/UBSan builds. Guarded recipe
+composition and syntax checks for the three affected translation units
+passed. These checks cover no real-weight inference or speed claim.
+
 ## December 12 — Halo C8 vector proposal controller diagnostic
 
 The guarded greedy adapter can now price zero or one proposal per user

@@ -512,6 +512,24 @@ the second-draft experiment, clipped groups, C1 and random sampling keep
 their existing width rules. The controller's timings stay local to the
 loaded model. Session history and snapshot layouts remain unchanged.
 
+The additional diagnostic `LIE_DIAG_QWEN_BATCH_KV_ONLY=1` requires cost
+pricing above. A complete greedy group of 2–8 anchors with zero proposals
+may keep just the predictor K/V and per-session indexer state. Each input
+must have known retained target rows ending at the current target position.
+The C17 gate admits only a stacked 2560-column Q8_0 projection with 12,288
+query/gate and 1,024 K/V output rows. Unsupported groups retain full catch-up.
+The target still evaluates each anchor. Proposal rounds still need a valid
+predictor residual and verification by the target.
+
+After compact catch-up no head or recursive step may consume the old residual.
+An export with that residual absent requires a lagging predictor and enough
+retained rows to reconstruct it. Its reserved payload is zero-filled. On
+restore the diagnostic conservatively treats a lagging residual as absent.
+The next proposing round rebuilds it from known rows. The trace marker
+`LIE_QWEN_MTP_KV_ONLY` records selection only with batch witnesses enabled.
+Check both width transitions, emitted IDs and acceptance before comparing
+timings with witnesses disabled. This switch defaults off.
+
 The gfx1151 original Q2 verifier can opt into a single Q8 output tile with
 `LIE_DIAG_QWEN_BATCH_Q8_OUTPUT=1` (default off). Only target batches with
 9–16 positions and Q8_0 SSM or attention output weights (K6144, M2560)
