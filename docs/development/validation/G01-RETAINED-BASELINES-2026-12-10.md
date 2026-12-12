@@ -10477,6 +10477,145 @@ python3 -B tools/qualification/report-g01-c8-inputs.py --filter-cost \
   ../g01-unified-qualification/evidence/g01-unified-vector-filter-q2-c8-20261212-r1
 ```
 
+#### Halo C8 target cost by width
+
+The [December 12 target intervals](g01-halo-c8-target-widths-2026-12-12.json)
+use the same host observer and physical inputs from four closed trace
+windows. The columns count target positions across **eight active users**.
+Each cell shows median milliseconds per shared forward and the number of
+calls in parentheses. A dash means no sample. Preserve the observed
+widths, including single samples. In particular there is no nine-position
+Q2 measurement at full occupancy.
+
+| Model | Policy | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 | Adaptive | 86.14 (101) | — | — | — | — | — | — | 124.53 (1) | 126.56 (10) |
+| Q2 | Adaptive KV-only | 86.17 (101) | — | — | — | — | — | — | 124.16 (1) | 126.52 (10) |
+| Q2 | Fixed | — | — | — | — | — | — | — | 124.22 (1) | 126.55 (76) |
+| Q2 | Filtered | — | — | 100.96 (6) | 105.00 (15) | 109.06 (30) | 114.18 (17) | 118.63 (11) | 124.66 (2) | 126.15 (2) |
+| Q4 | Adaptive | 130.91 (6) | — | — | — | — | — | — | 129.91 (1) | 133.65 (64) |
+| Q4 | Adaptive KV-only | 130.96 (6) | — | — | — | — | — | — | 130.25 (1) | 133.84 (64) |
+| Q4 | Fixed | — | — | — | — | — | — | — | 130.61 (1) | 134.09 (68) |
+| Q4 | Filtered | — | 102.86 (1) | 106.96 (5) | 113.08 (7) | 117.01 (26) | 122.29 (19) | 125.50 (11) | 131.53 (3) | — |
+
+The clock starts after planning the packed offsets and stops at entry
+to batch completion, after the target stream synchronizes. It includes
+host submission, staging and any outstanding work on that stream. Each
+group repeats the timestamps on every user row. The replay counts the
+interval once, checks that the rows agree, and excludes scalar and
+partial cohorts. The reports include min, max and median absolute
+deviation. These diagnostic observations come from distinct executions
+and different generated positions. They cannot establish a controlled
+per-kernel speedup or a throughput claim.
+
+The Q2 eight-position adaptive target is cheaper than the wider ones.
+The earlier [Q2 operator replay](#halo-q2-routed-down-replay) saved only
+0.38 ms at sixteen positions by removing the slice boundary. The extra
+dot products remain. Assigning the entire target increase to the second
+launch would therefore overstate the opportunity.
+
+Q4 shows an inversion. The eight-position adaptive step is more
+expensive than most filtered groups at ten to fourteen positions.
+Both variants of predictor maintenance show it. In the composed provider
+at `77b40bd85`, `Executor::ForwardBatch` excludes every MTP-enabled
+session from `ordinary_ar`. With eight anchors and no draft, the narrow
+Q4 branch of `MoeBatch` therefore visits each user separately. More
+than eight positions can use the wide route. The following comparison changes
+only expert dispatch for complete groups where the existing C17
+controller chose zero drafts. The predictor still needs its own state.
+
+Replay in the unified qualification checkout.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/target_widths.py evidence
+```
+
+#### Halo Q4 zero-draft target
+
+[Dispatch and decision replay](g01-halo-c8-plain-q4-2026-12-12.json)
+covers the original Q4 C8 adaptive greedy path at `301952cbd`.
+Eight users each start with 8,192 distinct-position corpus tokens,
+chunk 2,048, capacity 16,384, TG128, cache off. C17 already decides
+whether to propose another token. When it assigns zero proposals to
+the group, all rows contain only the current target token. The opt-in
+`LIE_DIAG_QWEN_BATCH_Q4_PLAIN=1` lets those rows share the existing
+narrow Q4 expert work, keeping predictor state maintenance intact.
+The switch defaults off. It leaves groups containing proposals alone.
+
+| Diagnostic | Q4 control | Q4 candidate | Q2 exclusion with switch on |
+| --- | ---: | ---: | ---: |
+| Proposed / accepted | 622 / 321 | 622 / 321 | 134 / 62 |
+| Scheduler calls | 99 | 99 | 127 |
+| New dispatch groups / layer visits | 0 / 0 | 9 / 432 | 0 / 0 |
+| Full groups, 8 positions | 6 | 6 | 101 |
+| Median target ms, 8 positions | 130.91 | 107.49 | 86.07 |
+| Full groups, 16 positions | 64 | 64 | 10 |
+| Median target ms, 16 positions | 133.76 | 133.56 | 126.35 |
+
+The six full Q4 groups at width eight take 130.69–131.58 ms in the
+control and 106.92–108.30 ms with grouping. The median drops 17.89%.
+Three smaller groups also use the new path. Each reached all 48 layers.
+The decision sequence matches across the Q4 pair. This gain affects
+only a fraction of the 99 calls. The target intervals include host
+synchronization. Use the separate timing run for aggregate rates.
+
+All 3,072 greedy output IDs match the respective archived model controls.
+Task quality, sampling and other workloads remain open. Independent
+review, all 32 hashes, two empty retirement scans and local replay
+passed. The first preparation stopped before admission on a changed
+HIP image hash. All 47 embedded AMDGPU ELF objects have identical
+`.text`, `.rodata` and notes against the filter build. Differences
+are confined to compiler unit identifiers, associated symbol and hash
+tables, string lengths and debug information. Both new executables
+carry image `b20580d0fee22bedcd052e162450773be025a377675da8b5f2b5efde2baf1c70`.
+See `evidence/g01-unified-narrow-resume-20261212-r1/images/` in the
+qualification checkout. The benchmark binary and plan, closure and
+release hashes are in the dispatch replay.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/plain_q4.py evidence/g01-unified-q4-plain-comparison-20261212-r1
+```
+
+#### Halo Q4 zero-draft timing
+
+[Unprofiled ABBA receipts](g01-halo-c8-plain-q4-cost-2026-12-12.json) with phase rates in tok/s.
+
+Each run uses the same Halo development binary at 301952cbd, eight mixed
+prompts of 8,192 tokens, chunk 2,048, capacity 16,384, greedy TG128, cache
+off. Adaptive MTP stays on. Only the Q4 expert dispatch for eligible
+groups with zero drafts changes.
+
+| Trial | Grouped experts | PP | TG | Accepted/drafted | Calls |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 1 | Off | 1,176.11 | 68.65 | 321/622 | 99 |
+| 2 | On | 1,188.08 | 69.66 | 321/622 | 99 |
+| 3 | On | 1,182.98 | 70.11 | 321/622 | 99 |
+| 4 | Off | 1,183.56 | 69.41 | 321/622 | 99 |
+
+Pooled aggregate decode changes from 69.03 to 69.88 tok/s (+1.24%). Pooled
+prefill changes from 1,179.82 to 1,185.52 tok/s. Each rate divides all
+tokens by the corresponding total phase time.
+
+Both paired TG gains must exceed the control spread. Each PP loss must
+stay within its own control spread. The spread is the larger control rate
+divided by the smaller one, minus one. Compare trial 2 with 1 and 3 with 4.
+TG changes by +1.46% and +1.01% against a 1.10% spread (fail). PP changes
+by +1.02% and -0.05% against a 0.63% spread (pass). The candidate misses
+the predeclared follow-up gate. The switch remains off by default.
+
+All 4,096 output IDs match the archived greedy reference, with identical
+per-user proposal and acceptance counts. Two pairs provide a screening
+result only. This experiment compares two adaptive modes and cannot
+establish a gain over AR.
+
+The original plan, binary, strong closure and release hashes are in the
+receipts. All 38 artifact hashes, independent review, two retirement
+scans and local replay passed. Replay in the qualification checkout.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/plain_q4.py evidence/g01-unified-q4-plain-cost-20261212-r1
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
