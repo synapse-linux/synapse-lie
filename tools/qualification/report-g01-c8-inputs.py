@@ -746,9 +746,71 @@ def vector_pooled(results, cohort):
     return rates
 
 
-def vector_report(scope, diagnostic):
-    """Replay the sealed C8 single-object relink and its separately linked trace."""
-    if diagnostic:
+def compact_groups(lines, review):
+    """Match compact catch-up to the following verification group, including width transitions."""
+    seen, pending = {}, None
+    for line in lines:
+        if line.startswith("LIE_QWEN_MTP_KV_ONLY "):
+            check(pending is None, "two KV updates before one group")
+            pending = dict(part.split("=") for part in line.split()[1:])
+            pending = {key: int(value) for key, value in pending.items()}
+            check(pending["packed"] == 13312 and pending["kv"] == 1024
+                  and pending["selected"] == 1, "wrong KV projection or fallback")
+        elif line.startswith("G01_DRAFT "):
+            gid, n, i, _, _, _, width = map(int, line.split()[1:8])
+            if not i:
+                if pending is not None:
+                    check(pending["users"] == n and n <= pending["rows"] <= 8*n
+                          and n > 1 and width == 1, "KV maintenance without matching anchors")
+                    check(str(gid) not in seen, "duplicate KV group")
+                    seen[str(gid)] = pending
+                    pending = None
+            check(str(gid) not in seen or width == 1, "missing residual on proposing row")
+    zero = {str(gid) for gid, _, k in review["widths"] if not k}
+    check(pending is None and zero and zero == set(seen)
+          and seen == review["compact_groups"], "KV groups disagree with cost or review")
+    resumed = sum(str(gid-1) in seen and k == 1 for gid, _, k in review["widths"])
+    check(resumed > 0, "missing re-entry into full prediction")
+    return dict(compact_groups=len(seen), compact_rows=sum(v["rows"] for v in seen.values()),
+                resumed_groups=resumed)
+
+
+def common_proposals(lines, previous, reference):
+    """Only compare drafts that were actually offered for the same prefix."""
+    def offers(trace):
+        proposals, slots = {}, {}
+        anchors = {seq[0]: i for i, seq in enumerate(reference)}
+        for line in trace:
+            if not line.startswith("G01_DRAFT "):
+                continue
+            row = list(map(int, line.split()[1:]))
+            slot, base, width, kept, anchor, token = row[4:10]
+            if slot not in slots:
+                slots[slot] = anchors[anchor]
+            if width == 2:
+                key = (slots[slot], base)
+                check(key not in proposals, "duplicate draft position")
+                proposals[key] = (token, kept)
+        return proposals
+    candidate, control = offers(lines), offers(previous)
+    overlap = set(candidate) & set(control)
+    check(overlap, "no common draft positions")
+    return dict(common_offers=len(overlap), candidate_only=len(candidate)-len(overlap),
+                control_only=len(control)-len(overlap),
+                changed_drafts=sum(candidate[k][0] != control[k][0] for k in overlap),
+                changed_decisions=sum(candidate[k][1] != control[k][1] for k in overlap))
+
+
+def vector_report(scope, diagnostic, kv_control=None):
+    """Check independent timing and diagnostic scopes, including the clean KV build."""
+    if kv_control is not None:
+        check(diagnostic, "KV-only selection needs a traced build")
+        digest = "f9e7c13fddc67986150868a94ecedd854d166247483dd5815bbdd7dc8bd11ed6"
+        previous = "d68a119a81624034a9639f8679776dae015fc2740758a2e66da544703d0b8506"
+        baseline = vector_report(kv_control, True)
+        original = kv_control / "remote"
+        baseline_plan = read(original / "plan.json")
+    elif diagnostic:
         digest = "6689a28428f75c42f642b107dedec3d6b9795b9e5a122cba819308a1e8f1d333"
         previous = "bb9015312981e9a428ecb16db14e1d4b4d9736c93c44f3f1a4a0afc1de7f5efb"
     else:
@@ -758,12 +820,20 @@ def vector_report(scope, diagnostic):
     root = scope / "remote"
     bench, proof = plan["assets"]["candidate"], plan["build_proof"]
     build = bench["identity"]["build_id"]
+    image = "62db2ce9191f287fca9f3e5a2547430088af3a7a2508be1c4521ccb57b05b62b"
+    if kv_control is not None:
+        image = "83e4fddb56128f10b1e6f7bbc928f3a84003fdf455ecb1405276571ac11cf7b5"
+        check(build == "25eb42d456ea6aa12d52d6057011d003ac527682"
+              and proof["kv_recipe"] == "18a00f9cd25370325eb808a6f667c1fc592cccdd5a9b24f74446578a5a7f4716"
+              and proof["trace_sha256"] == baseline_plan["build_proof"]["trace_sha256"]
+              and proof["source_sha256"] == baseline_plan["build_proof"]["source_sha256"]
+              and plan["references"] == baseline_plan["references"], "different KV trace control")
+    else:
+        check(build == "37cad5b94e1632ab085c6c655e3da88d80841f97", "vector parent")
     check(proof["identity"] == bench["identity"] and proof["passed"] and not proof["gpu_run"]
-          and build == "37cad5b94e1632ab085c6c655e3da88d80841f97"
           and sha(root/"synapse-lie-bench") == bench["sha256"] == proof["cohort_sha256"]
           and ("trace_sha256" in proof) == diagnostic
-          and proof["hip_fatbin_sha256"] == proof["parent_image"] ==
-          "62db2ce9191f287fca9f3e5a2547430088af3a7a2508be1c4521ccb57b05b62b"
+          and proof["hip_fatbin_sha256"] == proof["parent_image"] == image
           and proof["cost_recipe"] == "c7b5a42a040549ec5e7a6e968270263b5922bbdd3f15a6b99ea32664c8b51e43"
           and plan["predecessor_release_sha256"] == previous, "relink or predecessor")
     review = read(root / "matched-comparison.json")
@@ -821,6 +891,15 @@ def vector_report(scope, diagnostic):
               and backing["copy_ns"] == backing["verify_ns"] == "0", "backing changed")
         if diagnostic:
             stats.update(vector_decisions(log.splitlines(), ref["output"], stats, status, recorded))
+            if kv_control is not None:
+                check(env["LIE_DIAG_QWEN_BATCH_KV_ONLY"] == "1", "KV-only route disabled")
+                before = (original / (name+".stderr")).read_text().splitlines()
+                stats.update(compact_groups(log.splitlines(), recorded))
+                stats.update(common_proposals(log.splitlines(), before, ref["output"]))
+                check(stats["decisions_sha256"] == baseline["runs"][name]["decisions_sha256"]
+                      and stats["common_offers"] == stats["offered"]
+                      and not any(stats[x] for x in ("control_only", "candidate_only", "changed_drafts",
+                                                     "changed_decisions")), "different draft trajectory")
             check(all(stats[k] == recorded[k] for k in ("advances", "target_positions")), "trace counts")
             for key in ("prefill_ns", "decode_ns"):
                 del stats[key]
@@ -837,7 +916,9 @@ def vector_report(scope, diagnostic):
                 release_sha256=post["release_sha256"], verified_files=len(closure["artifact_hashes"]),
                 bench_sha256=bench["sha256"], parent_sha256=proof["parent_sha256"],
                 parent_build_id=build, hip_image_sha256=proof["hip_fatbin_sha256"],
-                source="394d78ea50671cd3f645e6b1130ba5829d9047bb", object_sha256=proof["new_object"],
+                **(dict(source=build, kv_recipe=proof["kv_recipe"], control_sha256=baseline["plan_sha256"])
+                   if kv_control is not None else
+                   dict(source="394d78ea50671cd3f645e6b1130ba5829d9047bb", object_sha256=proof["new_object"])),
                 physical_prompt_matrix_sha256=physical,
                 order=names, runs=results, exact_ids=sum(r["exact_output_ids"] for r in results.values()),
                 pooled={} if diagnostic else {c: vector_pooled(results, c) for c in ("dec04", "dec11")})
@@ -847,6 +928,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
     group = parser.add_mutually_exclusive_group()
+    group.add_argument("--vector-kv", type=Path, metavar="CONTROL", help="Check KV-only groups against a prior trace")
     group.add_argument("--vector-trace", action="store_true", help="Replay adaptive Q2 and Q4 draft events")
     group.add_argument("--vector-cost", action="store_true", help="Replay mirrored Q2 C8 comparisons")
     group.add_argument("--order-control", action="store_true", help="Audit rejected all-off timing and prior controls")
@@ -856,7 +938,8 @@ if __name__ == "__main__":
     group.add_argument("--budget", action="store_true", help="Derive the crossover cost per call")
     group.add_argument("--abba", choices=("FIRST_VIEW", "HC_UP", "Q8_OUTPUT", "FIXED_DOWN", "SHORT_IQ2"))
     args = parser.parse_args()
-    data = (vector_report(args.scope, args.vector_trace) if args.vector_trace or args.vector_cost else
+    data = (vector_report(args.scope, True, args.vector_kv) if args.vector_kv else
+            vector_report(args.scope, args.vector_trace) if args.vector_trace or args.vector_cost else
             full_inject(args.scope) if args.full_inject else
             draft_trace(args.scope, args.compact_inject) if args.draft_trace or args.compact_inject else
             failed_order_control(args.scope) if args.order_control else report(args.scope, args.abba))
