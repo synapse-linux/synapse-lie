@@ -10036,6 +10036,76 @@ python3 tools/qualification/report-g01-c8-inputs.py --vector-trace evidence/g01-
 python3 tools/qualification/report-g01-c8-inputs.py --vector-cost evidence/g01-unified-mtp-price-q2-c8-20261212-r1
 ```
 
+#### Halo vector predictor KV maintenance
+
+This [diagnostic](g01-halo-c8-vector-kv-2026-12-12.json) tests one part
+of the [Gufo comparison](#halo-q2-c8-proposal-stability). In a greedy
+batch with zero proposals the predictor still needs to record each
+known token for a future round. The old path computed an attention
+output and feed-forward output that no head consumed. The opt-in path
+uses the original Q8_0 K/V rows, preserves the indexer and its pooling
+order and skips the predictor's query, attention output and feed-forward
+work. The main model still processes each anchor.
+
+Build `25eb42d45` in the unified checkout enables the experiment with
+both `LIE_DIAG_QWEN_BATCH_COST_AWARE=1` and
+`LIE_DIAG_QWEN_BATCH_KV_ONLY=1`. Both default off. The pinned historical
+C8 frontend and trace observer match the earlier control. Each diagnostic
+matches its own parent HIP image, but the two builds have different
+image hashes. This comparison checks correctness and selection only.
+Inputs and target references are the December 11 mixed cohort above.
+A compact group may catch up on multiple previously committed rows per
+user. Re-entry counts a proposing group immediately after a compact one.
+
+| Model | Compact groups | Catch-up rows | Resumed proposal groups | Accepted / offered | Target positions | Output IDs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 103 | 851 | 8 | 62 / 134 | 1,096 | 1,024 |
+| Q4 | 9 | 87 | 4 | 321 / 622 | 1,325 | 1,024 |
+
+All 756 proposals including the rejected IDs match the earlier trace
+at the same user and prefix. Both decision hashes match. Neither trace
+has a replacement replay. For Q2, 962 user advances plus 62 accepted
+tokens yield 1,024 IDs. Adding all 134 proposed rows to the same 962
+advances explains all 1,096 target positions. The extra 72 positions
+are rejected proposals. For Q4, 703 advances plus 321 accepted tokens
+yield 1,024 IDs. There were 301 rejections.
+
+Among complete eight-user groups with zero proposals the median host
+interval outside the target changed from 3.73 to 1.49 ms for Q2
+(101 groups) and from 4.76 to 1.67 ms for Q4 (six groups). This
+interval includes logging and synchronization. The target bracket
+itself was 86.14 and 86.17 ms on Q2. With one proposal per user the new
+Q2 trace spent a median 126.52 ms inside the target and 142.15 ms on
+the entire observation (ten groups). The 2.24 ms difference in the
+zero-proposal observations alone cannot establish recovery of the
+6.13 ms per-call budget in the previous untraced study. The populations
+and timers differ. All 26 artifact hashes, independent review, local
+replay and external process and KFD checks passed. Maximum observed
+CPU temperature was 93 °C.
+
+The trace verifies logical rows and greedy decisions. It cannot measure
+weight traffic. No confidence gate or prefill change is included. This
+test leaves sampling, external cache restore and C1 unqualified. Compare
+untraced off/on runs from one build before attributing a speed change.
+Keep AR and fixed MTP controls, the reversed order, both input sets
+and the existing quality gates.
+
+Seven focused CPU tests passed three times normally and with ASan/UBSan.
+Guard composition, syntax, a full masked provider, bench and server build
+passed. The offline KV check initially missed a duplicate group in
+isolation. It now rejects that fixture. A status query before the
+admission file existed returned 1. The original submit stayed active
+and a later query confirmed admission. Local logs in the unified checkout
+are under `evidence/g01-unified-vector-kv-20261212-r1/`,
+`evidence/g01-unified-vector-kv-build-20261212-r1/` and the diagnostic
+scope below.
+
+```sh
+python3 tools/qualification/report-g01-c8-inputs.py \
+  --vector-kv evidence/g01-unified-mtp-price-trace-c8-20261212-r1 \
+  evidence/g01-unified-vector-kv-trace-c8-20261212-r1
+```
+
 #### Halo Q2 C8 target recurrence
 
 The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)

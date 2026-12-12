@@ -1,0 +1,230 @@
+{
+  "bench_sha256": "2db2f39670bc1b91956f320ef3c4ade2726bec762270656d712d8199de8f2168",
+  "control_sha256": "6689a28428f75c42f642b107dedec3d6b9795b9e5a122cba819308a1e8f1d333",
+  "diagnostic_only": true,
+  "exact_ids": 2048,
+  "hip_image_sha256": "83e4fddb56128f10b1e6f7bbc928f3a84003fdf455ecb1405276571ac11cf7b5",
+  "kv_recipe": "18a00f9cd25370325eb808a6f667c1fc592cccdd5a9b24f74446578a5a7f4716",
+  "order": [
+    "q4-mtp-a",
+    "q2-mtp-a"
+  ],
+  "parent_build_id": "25eb42d456ea6aa12d52d6057011d003ac527682",
+  "parent_sha256": "02f259d17b21b11a8005e7ce399f76c0ec989bd7222347e5292a8bfa9693aaed",
+  "physical_prompt_matrix_sha256": {
+    "q2": "e847d44675333041a50c3af298971c0f8ccc16a3534895e952c4b7ecbb7baa0e",
+    "q4": "e847d44675333041a50c3af298971c0f8ccc16a3534895e952c4b7ecbb7baa0e"
+  },
+  "plan_sha256": "f9e7c13fddc67986150868a94ecedd854d166247483dd5815bbdd7dc8bd11ed6",
+  "pooled": {},
+  "promoted": false,
+  "release_sha256": "1658340ff870863e3a2ba1fe5725cc3b99570ae648642a0fec506923fbb34a4b",
+  "runs": {
+    "q2-mtp-a": {
+      "accepted": 62,
+      "advances": 962,
+      "batch_rows": 961,
+      "calls": 127,
+      "candidate_only": 0,
+      "changed_decisions": 0,
+      "changed_drafts": 0,
+      "common_offers": 134,
+      "compact_groups": 103,
+      "compact_rows": 851,
+      "control_only": 0,
+      "correction_replays": 0,
+      "decisions_sha256": "19dd2d0e7d8892484808669d00429e15dfd05427ee778ff69a5ec7b6a0d98029",
+      "exact_output_ids": 1024,
+      "full_groups_by_drafts": {
+        "0": {
+          "groups": 101,
+          "kept": 808,
+          "median_observation_ms": 87.7635,
+          "median_outside_target_ms": 1.4937,
+          "median_target_bracket_ms": 86.1684,
+          "observations_all_sizes": 103
+        },
+        "1": {
+          "groups": 10,
+          "kept": 113,
+          "median_observation_ms": 142.1457,
+          "median_outside_target_ms": 15.7033,
+          "median_target_bracket_ms": 126.5238,
+          "observations_all_sizes": 18
+        }
+      },
+      "gpu_drafts": 0,
+      "host_drafts": 134,
+      "log_sha256": "5c6a2f352005d66f1865a1d04ad56df0dc17e6b780224710c29525263ead47c9",
+      "offered": 134,
+      "peak_cpu_mc": 93000,
+      "per_user": [
+        {
+          "accepted": 6,
+          "calls": 122,
+          "offered": 18
+        },
+        {
+          "accepted": 10,
+          "calls": 118,
+          "offered": 16
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 17
+        },
+        {
+          "accepted": 7,
+          "calls": 121,
+          "offered": 17
+        },
+        {
+          "accepted": 5,
+          "calls": 123,
+          "offered": 19
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 16
+        },
+        {
+          "accepted": 10,
+          "calls": 118,
+          "offered": 15
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 16
+        }
+      ],
+      "period_two_users": [],
+      "rejected": 72,
+      "resumed_groups": 8,
+      "serialized_seed_sizes": [],
+      "single_calls": 1,
+      "target_positions": 1096,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "q4-mtp-a": {
+      "accepted": 321,
+      "advances": 703,
+      "batch_rows": 700,
+      "calls": 99,
+      "candidate_only": 0,
+      "changed_decisions": 0,
+      "changed_drafts": 0,
+      "common_offers": 622,
+      "compact_groups": 9,
+      "compact_rows": 87,
+      "control_only": 0,
+      "correction_replays": 0,
+      "decisions_sha256": "c2200d9d67b54d38ee624b2a3cc9b22e0246acf100f442b500343a4f1c96cb1b",
+      "exact_output_ids": 1024,
+      "full_groups_by_drafts": {
+        "0": {
+          "groups": 6,
+          "kept": 48,
+          "median_observation_ms": 132.6751,
+          "median_outside_target_ms": 1.6662,
+          "median_target_bracket_ms": 130.9647,
+          "observations_all_sizes": 9
+        },
+        "1": {
+          "groups": 64,
+          "kept": 782,
+          "median_observation_ms": 148.464,
+          "median_outside_target_ms": 14.6321,
+          "median_target_bracket_ms": 133.8355,
+          "observations_all_sizes": 75
+        }
+      },
+      "gpu_drafts": 29,
+      "host_drafts": 593,
+      "log_sha256": "765c5b286a663a6e95cb558d91b36807281f7d8f8d940099667175188883d59e",
+      "offered": 622,
+      "peak_cpu_mc": 92000,
+      "per_user": [
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 78
+        },
+        {
+          "accepted": 34,
+          "calls": 94,
+          "offered": 84
+        },
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 80
+        },
+        {
+          "accepted": 34,
+          "calls": 94,
+          "offered": 84
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 76
+        },
+        {
+          "accepted": 44,
+          "calls": 84,
+          "offered": 74
+        },
+        {
+          "accepted": 55,
+          "calls": 73,
+          "offered": 65
+        },
+        {
+          "accepted": 36,
+          "calls": 92,
+          "offered": 81
+        }
+      ],
+      "period_two_users": [],
+      "rejected": 301,
+      "resumed_groups": 4,
+      "serialized_seed_sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "single_calls": 3,
+      "target_positions": 1325,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    }
+  },
+  "scope": "g01-unified-vector-kv-trace-c8-20261212-r1",
+  "source": "25eb42d456ea6aa12d52d6057011d003ac527682",
+  "strong_sha256": "7f34f8d2a01a176ed1c65b5bb5ad8a1c7d006cc991112212bc7d1ce90bdfd6af",
+  "verified_files": 26
+}
