@@ -7668,6 +7668,99 @@ All 28 sealed artifacts, eight local binary trace hashes and two empty
 release scans verify. Run `python3 replay.py | cmp - offline-review.json`
 in `worktrees/g01-spark-serving/evidence/g01-spark-decode-cohort-trace2k-20261212-r1/`.
 
+#### Spark original Q4 live route overlap
+
+Replaying the retained `631c8496c` CUDA trace after automatic F16 HC
+selection still gives 48 Q4 gate/up and 48 down launches per full
+decode round. The 24 width-eight rounds average 123.015 ms of device
+span and 105.180 ms in the kernel interval union. Gate/up takes
+36.619 ms per round (29.77% of the span) and down 18.106 ms (14.72%).
+F16 HC takes 2.608 ms. The decoded operator and prefill's grouped
+transport use separate leaves.
+
+A same-object diagnostic relinks the normal bench and copies the expert
+IDs immediately before direct gate/up. It uses two original Q4 C8 AR
+cohorts at physical PP2048, chunk2048, TG32 and cache off. One set
+uses the retained common prompt and the other the eight retained mixed
+prompts. The GPU fence makes their elapsed times diagnostic. The two
+sets match all 512 output IDs against the earlier receipts. Both reach
+24 width-eight forwards with 1,152 layer observations and two forwards
+at each narrower width from two to seven. Every recorded gate and up
+base is 16-byte aligned, with activation stride 2,560.
+
+| Width-eight route measure | Common prompt | Mixed prompts |
+| --- | ---: | ---: |
+| Median distinct routed experts per layer (of 80 picks) | 40 | 70 |
+| Routed picks in groups of at least four | 33.55% | 1.44% |
+| Logical unique gate/up payload per round, median (GB) | 3.716 | 6.163 |
+| Gate/up payload counting every routed pick (GB) | 7.078 | 7.078 |
+
+The model has ten routed picks per row. Both tensors use 640 rows of ten
+144-byte Q4_K blocks per expert, with 48 layers. The distinct-pick
+accounting gives a lower logical footprint for perfect weight reuse.
+The per-pick accounting prices repeated requests before cache reuse.
+Neither measures physical DRAM bytes. The fixed trace gives about
+193 GB/s in per-pick bytes divided by gate/up duration. Actual achieved
+bandwidth and a bandwidth ceiling remain unmeasured for this leaf.
+Picks sharing a group of four are common in the repeated-prompt case and
+rare in the mixed case. A transport-only probe therefore evaluates both
+cases and leaves routing, FP32 reductions and BF16 output untouched.
+
+Both masked commands and both original-model captures exit zero. The
+33-file stage seal, 33 independently collected files and two retirement
+scans verify. Plan `8e3c906d3446452f5013718751c40e528a42e6f21906cf872d59095ff4591d5d`.
+Strong collection `7f7112de38e3680a37523592b77e6bd4c2a60860046a3f601f54c1c0a809b595`.
+Registry `019264978ab9eec7b8dad77bd87520f6ac608584e2f2e2912c3f68466e0f895c`.
+The inputs and all route IDs are in
+`worktrees/g01-spark-serving/evidence/g01-spark-live-q4-routes-20261212-r1/`.
+
+#### Spark direct Q4_K aligned transport on observed decode routes
+
+The private probe uses the captured layer routes with deterministic
+synthetic original-format Q4_K blocks and BF16 input. Both leaves use
+the same grid, lanes, reduction, FP32 arithmetic and SwiGLU BF16 store.
+Only the candidate reads the 16-byte header and four code bytes using
+the aligned transport already present in grouped prefill. The retained
+production and fixture-control `sm_121` SASS instruction sequences
+match exactly. The candidate uses 400 instructions versus 432, with
+30 FFMA instructions in each and two 128-bit global loads added.
+The compiler reports 40 → 39 registers and zero spills in both.
+
+| Workload geometry | Distinct experts per layer | Control median (ms) | Aligned median (ms) | Median paired latency gain | Faster pairs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Common C2 p50 | 17 | 0.1691 | 0.1478 | 12.48% | 8/8 |
+| Common C4 p50 | 27 | 0.3758 | 0.3436 | 8.49% | 8/8 |
+| Common C8 p10 | 31 | 0.6281 | 0.5444 | 13.30% | 8/8 |
+| Common C8 p50 | 40 | 0.7784 | 0.7228 | 6.95% | 8/8 |
+| Common C8 p90 | 53 | 0.8035 | 0.7471 | 6.95% | 8/8 |
+| Mixed C2 p50 | 20 | 0.2452 | 0.2296 | 6.24% | 6/8 |
+| Mixed C4 p50 | 34 | 0.4285 | 0.4047 | 5.53% | 8/8 |
+| Mixed C8 p10 | 64 | 0.8434 | 0.7948 | 5.65% | 8/8 |
+| Mixed C8 p50 | 70 | 0.8884 | 0.8440 | 4.88% | 8/8 |
+| Mixed C8 p90 | 75 | 0.9350 | 0.9032 | 3.19% | 7/8 |
+
+Each cell has two excluded warm-up pairs and eight alternating measured
+pairs. All 422,400 BF16 words agree, including shared-slot zeros. The
+oracle rejects one bit change in every cell. All ten cells satisfy the
+screen of at least six positive pairs and a paired median gain of 1%.
+These are warm, isolated gate/up timings using the captured routing.
+The full-original-model test needs a same-binary control and candidate,
+the existing C1 and prefill paths as guards, and a separate trace proving
+that the new leaf reaches the supported direct C8 route. The current
+production selection stays in place until that test.
+
+R1 fails the masked build because the CUDA options file is relative to
+the build directory. R2 compiles but the SASS selector also matches the
+C1 name. R3 fixes the mangled-name boundary and completes all ten cells.
+Both failed scopes independently retire before the subsequent attempt.
+The R3 review binds all 75 sealed artifacts, 48 collected text files
+and 20 locally replayed binary witnesses. Two independent scans confirm
+retirement. Plan `2df85fc7703f5b5918ef017fc39a9f45033822dedea86769e5decfe2522f0ace`.
+Strong collection `6692ee325e846fd05ea61773152007ccd446ca78dd9f36982ab3fda3e9d22e60`.
+Registry `dae48dc48c80219d1c4b0da853768d8240c3ccceecf6912c66727245afa4128b`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`worktrees/g01-spark-serving/evidence/g01-spark-q4-cohort-gate-words-20261212-r3/`.
+
 #### Spark Q2 grouped decode at fixed routing
 
 The `.158` CUDA fixture compares the selected per-token DS4 expert
