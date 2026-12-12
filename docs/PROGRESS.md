@@ -1,3 +1,16 @@
+## December 12 — Halo C8 vector proposal controller diagnostic
+
+The guarded greedy adapter can now price zero or one proposal per user
+via the existing C17 controller. The switch defaults off. The traced
+single-object relink retains the clean build's HIP image. Both transitions
+occurred for both original models. All 2,048 output IDs and the recorded
+verification decisions matched. Q2 retained 62 of 134 proposals and Q4
+retained 321 of 622. The two empty scans and all 26 artifact hashes passed.
+This diagnostic provides no throughput claim. The scope was
+`evidence/g01-unified-mtp-price-trace-c8-20261212-r1/`. The CPU fixtures
+and masked builds are in `evidence/g01-unified-mtp-price-20261212-r1/`.
+See the [controller contract](reference/STATE.md).
+
 ## December 12 — Halo C8 full provider and both original models
 
 The [clean rebuild](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-clean-build-after-the-predictor-repair)

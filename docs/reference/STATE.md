@@ -500,6 +500,18 @@ and defer a sampled correction in their original order. The provider still
 prepares and verifies proposals and owns device execution; this publication
 boundary does not qualify original-model output or retire `Session`.
 
+The guarded gfx1151 Qwen vector target can test
+`LIE_DIAG_QWEN_BATCH_COST_AWARE=1` (default off). Automatic greedy batches
+with room for at least two positions per user let the existing model-local
+C17 controller choose zero or one proposal. It uses per-session acceptance,
+physical batch size, maximum position and elapsed group time including
+predictor catch-up. A zero-proposal step still updates predictor KV. Count
+it separately from an AR run with MTP disabled. Transition cycles and
+partial groups supply no steady timing sample. Explicit batch diagnostics,
+the second-draft experiment, clipped groups, C1 and random sampling keep
+their existing width rules. The controller's timings stay local to the
+loaded model. Session history and snapshot layouts remain unchanged.
+
 The gfx1151 original Q2 verifier can opt into a single Q8 output tile with
 `LIE_DIAG_QWEN_BATCH_Q8_OUTPUT=1` (default off). Only target batches with
 9–16 positions and Q8_0 SSM or attention output weights (K6144, M2560)

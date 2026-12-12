@@ -605,7 +605,8 @@ function(lie_variant_files state_access kvc out_files out_changed)
       if(guarded_batch)
         list(APPEND manifests qwen-mtp-predictor-batch-exact-target-edits.json
                               qwen-mtp-guarded-batch-target-edits.json
-                              qwen-mtp-adaptive-batch-depth-edits.json)
+                              qwen-mtp-adaptive-batch-depth-edits.json
+                              qwen-mtp-vector-cost-edits.json)
         list(APPEND manifests qwen-ar-attention-q8-reuse-edits.json
                               qwen-q2-gdn-panel16-edits.json
                               qwen-q2-guarded-rows4-down-edits.json

@@ -90,6 +90,20 @@ if(cohort_resume LESS 0 OR cohort_call LESS 0 OR guarded_executor MATCHES "Exper
 endif()
 string(JSON guarded_engine GET "${guarded_changed}" "${engine}")
 string(JSON unguarded_engine GET "${before_changed}" "${engine}")
+# Width zero still runs the predictor catch-up. Only complete, uniform
+# vector groups train the same C17 controller that chose their width.
+foreach(fragment IN ITEMS "LIE_DIAG_QWEN_BATCH_COST_AWARE"
+    "cost_aware && vector_mtp && auto_target &&" "!adaptive_second_draft && exec.max_speculative() >= 2"
+    "rows[i] = {&r.session->draft_length_, 1u, 0u}" "if (price_vector) {"
+    "if (vector_mtp) batch_drafts = 1" "policy.policy = LIE_QWEN_MTP_POLICY_CACHED_VECTOR"
+    "batch_drafts = lie_qwen_mtp_batch_choose(" "if (!DraftCatchUpBatch(catchup, error_msg))"
+    "total_rows == items.size() * (1u + *batch_drafts)" "lie_qwen_mtp_batch_observe(&policy"
+    "lie_qwen_mtp_batch_skip_cycle(owner)" "measurement.owner = nullptr")
+  string(FIND "${guarded_engine}" "${fragment}" present)
+  if(present LESS 0 OR unguarded_engine MATCHES "LIE_DIAG_QWEN_BATCH_COST_AWARE")
+    message(FATAL_ERROR "Vector width pricing lost its qualification guard: ${fragment}")
+  endif()
+endforeach()
 string(FIND "${guarded_engine}"
   "exec.lie_c1_grouped_q4_verify = options.decode_concurrency == 1 && m->HasMtp()"
   q4_verify_admission)
