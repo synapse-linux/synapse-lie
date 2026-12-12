@@ -271,6 +271,15 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>See the <a href="data/g01-halo-c8-order-2026-12-12.json">run-order control</a> for the failed check and sensor samples. Exclude these rates from performance claims. The sensor intervals follow elapsed process time. They do not isolate kernel power or establish a cause.</p>
 </section>
+<section class="manual-section" aria-labelledby="g01-halo-c8-clean">
+  <h2 id="g01-halo-c8-clean">Halo Q4 and Q2 after the predictor repair</h2>
+  <p>Development build <code>37cad5b94</code>, December 12. Each user gets one of eight distinct 8K prompts and generates 128 tokens. Each model runs AR, MTP, MTP, AR on the December 11 inputs with chunk 2,048 and cache off. PP and aggregate TG use total tokens divided by total phase time for the two trials, in tok/s.</p>
+  <div class="suite-map-table"><table id="g01-halo-c8-clean-table"><thead><tr><th scope="col">Model</th><th scope="col">AR PP</th><th scope="col">MTP PP</th><th scope="col">AR TG</th><th scope="col">MTP TG</th><th scope="col">TG change</th><th scope="col">Accepted/drafted</th></tr></thead><tbody>
+    <tr><th scope="row">Q4</th><td data-label="AR PP">1,157.87</td><td data-label="MTP PP">1,182.05</td><td data-label="AR TG">72.12</td><td data-label="MTP TG">70.56</td><td data-label="TG change">-2.17%</td><td data-label="Accepted/drafted">344/667</td></tr>
+    <tr><th scope="row">Q2</th><td data-label="AR PP">1,130.54</td><td data-label="MTP PP">1,132.51</td><td data-label="AR TG">87.26</td><td data-label="MTP TG">78.26</td><td data-label="TG change">-10.31%</td><td data-label="Accepted/drafted">330/686</td></tr>
+  </tbody></table></div>
+  <p>Counts are per MTP trial. All 8,192 output IDs match the archived references. A separate Q2 trace found identical proposals across four runs after separating the predictor buffers. The table compares AR with MTP on one build. The speed impact of the repair itself remains unmeasured. <a href="data/g01-halo-c8-clean-2026-12-12.json">Per-run timings and counters</a>.</p>
+</section>
 <section class="manual-section" aria-labelledby="g01-current-spark-q4-c8">
   <h2 id="g01-current-spark-q4-c8">Spark Q4 aligned prefill at 8K C8</h2>
   <p>The same binary runs all four arms on original Q4 at physical 8K, chunk2048 and AR TG128. Per-user rates measure their respective phases. The full request includes prefill.</p>
