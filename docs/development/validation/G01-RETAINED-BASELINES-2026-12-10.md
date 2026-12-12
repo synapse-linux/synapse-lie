@@ -409,6 +409,79 @@ python3 -B "$tool" evidence/g01-unified-c1-softmax-model2k-20261212-r1 \
     cmp - "$v/g01-halo-c1-softmax-2026-12-12.json"
 ```
 
+#### Halo C1 MTP order reversal and PLE waits
+
+The [second order](g01-halo-c1-order-2026-12-12.json) starts with
+Q4 ABBA twice, then Q2 BAAB twice. Both the first model and the first
+arm change. After normalizing the staging path, the 21 commands, inputs,
+executable and thresholds match the first order. The 16 timed runs
+reproduce all 2,048 output IDs and the same draft, acceptance and
+decode call counts. Four separate TG1 traces measure attention time.
+
+| Original | Attention control → variant (ms) | Saved | PP | TG | Worst TG pair | Screen |
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+| Q2 | 134.43 → 131.40 | +2.26% | +0.436% | +0.128% | -0.317% | Pass |
+| Q4 | 135.33 → 129.26 | +4.48% | +0.183% | -0.177% | -0.330% | Pass |
+
+Across both orders each model wins seven of eight PP pairs. Q2 gains
+0.436% median PP and 0.126% TG. Both orders pass the Q2 screen. Q4
+gains 0.225% PP and loses 0.092% TG. The original Q4 loss of 3.759%
+still fails the per-pair guard. The first Q4 candidate previously took
+3,131.87 ms extra in prefill and 134.94 ms extra in generation compared
+with the following control. In the reverse order the first Q4 control
+takes 1.57 ms and 2.41 ms extra. The corresponding Q2 prefill differences
+are +229.97 ms and −2.62 ms. Keep both first-use observations. Consider
+only the exact Q2 shape for integration and retain the Q4 default.
+
+In the Q4 candidate trace rocprofv3 wrote one copy row ahead of three
+earlier dispatches. Sorting by device start time restores the sequence.
+The reader also requires a single agent, queue and stream, strictly
+increasing dispatch IDs and equal launch geometry including the positions
+of all 12 attention kernels. Replaying the first order produces the same
+report byte for byte.
+
+The [separate instrumented run](g01-halo-c1-ple-2026-12-12.json) uses a
+host relink with the same HIP device image. Each request starts a new
+process. There is no forced eviction. Each of the 256,440 observed
+prefill reads found all pages resident at the read boundary. In every
+request the large PLE stage was ready before the consumer waited.
+The last column counts decode wall time outside scheduler service.
+
+| Sample | Reads with all pages absent | PP ms | PP wait ms | Decode ms | Longest call ms | Outside service ms |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| q4-candidate-a | 0 | 1196.39 | 0.00 | 3455.08 | 71.76 | 0.36 |
+| q4-control-a | 0 | 1198.57 | 0.00 | 3455.19 | 71.46 | 0.37 |
+| q2-control-a | 0 | 1249.18 | 0.00 | 3435.24 | 63.97 | 0.40 |
+| q2-candidate-a | 0 | 1244.57 | 0.00 | 3435.13 | 63.85 | 0.38 |
+| q4-control-b | 0 | 1202.28 | 0.00 | 3457.37 | 71.90 | 0.38 |
+| q4-candidate-b | 0 | 1202.33 | 0.00 | 3459.24 | 71.49 | 0.37 |
+| q2-candidate-b | 0 | 1255.25 | 0.00 | 3435.47 | 64.13 | 0.40 |
+| q2-control-b | 0 | 1250.64 | 0.00 | 3437.70 | 63.94 | 0.39 |
+
+The 528 decode calls account for 1,024 matching output IDs. No small
+stage completion was observed, so the time waiting for individual small
+reads is unknown. The [earlier controlled cold backing pairs](#halo-q4-short-mtp-cold-ple-attribution)
+added 122.36 and 117.84 ms of generation time (−3.416% and −3.295% TG)
+on the earlier instrumented binary. That makes storage a plausible
+contributor. The first uninstrumented Q4 candidate has no page witness
+and its slowdown did not recur here. These diagnostics cannot establish
+the cause or replace either unprofiled comparison.
+
+Reproduce the two tables and frozen reviews from the unified worktree
+with the sibling archives present. The inventories contain 141 and 69
+entries. Both external release checks passed.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+v=docs/development/validation
+for s in order ple; do
+    d=evidence/g01-unified-c1-softmax-${s}-20261212-r1
+    python3 -B "$q/c1_$s.py" "$d" --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+        cmp - "$v/g01-halo-c1-$s-2026-12-12.json"
+    python3 -B "$d/review.py" "$d/remote" "$(cat "$d/plan.sha256")" | cmp - "$d/remote/review.stdout"
+done
+```
+
 #### Halo Q4 short MTP cold PLE attribution
 
 The host relink of `ab45b9fcd` keeps its exact HIP device image and
