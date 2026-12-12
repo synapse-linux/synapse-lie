@@ -16,7 +16,7 @@ feeds the development table in README and the Pages preview.
 | Halo C1 short prefill against the November build | Twelve attention calls rose from about 42 to 132–133 ms after the F32 precision change. F32 corrected premature EOS on a split prompt. Grouped F32 recovers part of the time and preserves its tested numerical contract. [Matched trace](#current-halo-2k-mtp-recovery-recheck) | The remaining absolute gap to the historical F16-input WMMA build requires a quality-preserving speedup. |
 | Halo short AR versus MTP prefill | A prefill selector gave MTP a denser F32 attention leaf. Sharing that leaf raises matched AR PP by 6.15–6.70% at 2K with stable output IDs and decode. [Dispatch control](#why-short-ar-prefill-trails-mtp) | These pairs use native RoPE and 4,096 positions. |
 | Halo Q4 intermittent slow prefill | Identical prompts on fresh private copies with cold PLE pages reproduce the extra time. PLE readiness blocks account for 1.29–1.36 s in those tests. [Cold-read control](#halo-q4-short-mtp-cold-ple-attribution) | The old outlier lacks per-read measurements. The original model and storage policy are preserved. |
-| Halo Q2 C8 MTP decode | With exact output IDs, MTP uses 99 scheduler calls versus 135 in AR. The independent stage trace measures about 40.55 ms of added target time and 7.92 ms of added completion time per full cohort. Q2 routed down launches double from 48 to 96. [Reached operators and replay](#halo-c8-target-rows-and-serial-completion) and [Q8 output comparison](#halo-q2-c8-target-q8-output) | The current read counter has no valid DRAM calibration. The grouped target still needs to reduce its operator costs. |
+| Halo Q2 C8 MTP decode | With exact output IDs, MTP uses 99 scheduler calls versus 135 in AR. The independent stage trace measures about 40.55 ms of added target time and 7.92 ms of added completion time per full cohort. Q2 routed down launches double from 48 to 96. [Reached operators and replay](#halo-c8-target-rows-and-serial-completion) and [Q8 output comparison](#halo-q2-c8-target-q8-output) | The current read counter has no valid DRAM calibration. The [short IQ2 groups](#halo-q2-c8-short-iq2-groups) save time in isolation but fail the paired decode gate. |
 | Spark Q4 short partial prefill | At 2,047 tokens the exact-2048 selector used direct routed experts. The same binary on the same tokens reaches 470–471 PP with grouped routing enabled, up from 136–137, with exact logits and output. [Paired routing check](#spark-original-q4-grouped-prefill-at-partial-chunks) | The evidence covers original Q4 C1 and the measured prefill shapes. |
 
 ## G01 exit coverage
@@ -9463,6 +9463,213 @@ python3 tools/qualification/report-g01-c8-rollback.py --iq2 \
   cmp - docs/development/validation/g01-halo-c8-iq2-trace-2026-12-12.json
 ```
 
+#### Halo Q2 C8 short IQ2 groups
+
+The [operator screen](g01-halo-c8-short-screen-2026-12-12.json) tests
+whether the gate/up kernel spends time handling up to eight positions
+when an expert group often has just one or two. It reuses 48 recorded
+sets of 160 expert IDs, one per layer, with synthetic IQ2 weights and
+activations. The control is the original `Iq2CrossSliceGate<true>`.
+The test specializes the unrolled loops for occupied positions.
+Singleton groups keep the vector dot, larger groups reuse fragments.
+All paths include Q8_1 packing, group construction and both projections.
+
+| Synthetic comparison | Control ms | Candidate ms | Change by order | Faster samples |
+| --- | ---: | ---: | ---: | ---: |
+| One position | 19.653 | 19.405 | −1.26% / −1.29% | 47/48 |
+| One or two positions | 19.781 | 18.936 | −4.22% / −4.31% | 48/48 |
+
+These are sums of 48 medians with six alternating pairs per sample.
+Each observation times six warm graph replays. The candidate must
+improve in both orders before a full-model check. Both pass 96 cases
+each across widths 9–24. The checks include exact packed bytes and
+output words, guarded buffers, route coverage, duplicate slots, inactive
+experts and unchanged weights. Static VGPR use rises from 100 to 112
+and 105 respectively, with zero private scratch in the three bodies.
+The 0.845 ms saved by the second variant applies to this operator
+screen. The [full-cohort trace](#halo-q2-c8-iq2-gate-cost) and the
+[unprofiled call budget](#halo-q2-c8-input-crossover) measure different
+intervals.
+
+The [original-weight check](g01-halo-c8-short-2026-12-12.json) relinks
+the exact same probe object against the archived cohort frontend and
+core build `6226944e0`. It selects the second variant only at widths
+9–16. The separate host witness records 4,128 successful submissions
+to this route, including 3,648 at width 16. Timings exclude that
+witness. Eight distinct December 11 inputs of 8,192 physical tokens use
+native RoPE, capacity 16,384, chunk 2,048 and no KV reuse. Each stream
+generates 128 greedy tokens with EOS ignored. PP and aggregate TG
+divide the cohort totals by the corresponding core phase times.
+
+
+| Arm | PP | TG | Decode ms per call |
+| --- | ---: | ---: | ---: |
+| AR control | 1170.69 | 89.99 | 84.29 |
+| MTP off 1 | 1148.99 | 80.40 | 128.65 |
+| MTP on 1 | 1135.46 | 78.78 | 131.30 |
+| MTP on 2 | 1132.24 | 78.85 | 131.18 |
+| MTP off 2 | 1140.73 | 78.30 | 132.11 |
+
+All 6,144 IDs including the witness match the archive. Every MTP arm
+accepts 330/686 drafts and executes 99 scheduler calls. AR uses 135.
+Mean MTP TG across individual runs changes from 79.35 to 78.81.
+One pair loses 2.02% and the other gains 0.71%. PP varies by −1.18%
+and −0.74% even though the modified kernel is decode-only. These pairs
+fail the predeclared requirement that decode time fall in both orders.
+Leave the variant out of production. Two pairs cannot establish a
+systematic prefill change or a causal role for register pressure.
+The off runs would need to save 15.44 ms per call on average to
+match this AR control at 99 calls. The isolated speedup is small
+relative to that gap.
+
+Both scopes passed review and independent retirement checks, with
+24 synthetic and 55 original-weight hashes verified. Reproduction
+starts from the sealed evidence in the unified worktree.
+
+```sh
+runs=../g01-unified-qualification/evidence
+python3 tools/qualification/report-g01-c8-inputs.py --abba SHORT_IQ2 "$runs/g01-unified-iq2-gate-short-c8-20261212-r1"
+```
+
+
+#### Halo Q2 C8 run order
+
+Across five matched comparisons the last MTP control is consistently
+slower than the first. Compare endpoints **within each row**. The
+experiments used different executables. The second column measures
+the change in decode rate between the final and initial controls.
+The third compares the sum of decode times of the middle two runs
+with the sum for the two controls. A negative time change is faster.
+
+| Diagnostic | Last vs first control TG | Middle vs outer decode time |
+| --- | ---: | ---: |
+| Recurrent views | −2.81% | −1.73% |
+| HC up | −2.71% | −1.93% |
+| Q8 output | −3.08% | +0.03% |
+| Fixed Q2 down | −2.75% | +0.93% |
+| Short IQ2 groups | −2.61% | +0.66% |
+
+**Review failed. Use these results for diagnosis only.** The [run-order control](g01-halo-c8-order-2026-12-12.json) keeps the
+same short IQ2 binaries and December 11 inputs. The instrumented
+execution still exercises the variant once and is excluded from all
+rates. An AR control follows. The four timed MTP executions all
+disable the variant. The keeper also samples read-only hardware
+monitors about once per second throughout each command. The only
+runtime differences between the four commands are the output paths.
+Each consumes 8 × 8,192 physical input tokens, chunk 2,048, native
+capacity 16,384, no KV reuse, greedy TG128, EOS ignored. The table
+uses aggregate tokens divided by core phase seconds.
+
+
+| Phase | AR | Off 1 | Off 2 | Off 3 | Off 4 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Prefill | 1169.91 | 1147.85 | 1138.90 | 1134.23 | 1133.29 |
+| Decode | 90.18 | 80.33 | 78.31 | 78.30 | 78.13 |
+
+The keeper records GPU edge temperature, graphics clock, package
+power telemetry (PPT) and CPU Tctl. These medians cover seconds
+70 to 78 from command start. The earlier interval from 25 to 55
+seconds is retained in the JSON. Both intervals use process time.
+Neither identifies precise prefill or decode boundaries.
+
+| MTP | PPT W | SCLK MHz | Edge °C | Tctl °C |
+| --- | ---: | ---: | ---: | ---: |
+| Off 1 | 139.78 | 2896.0 | 80.0 | 88.4 |
+| Off 2 | 121.16 | 2820.0 | 79.0 | 79.4 |
+| Off 3 | 120.18 | 2847.0 | 78.0 | 78.8 |
+| Off 4 | 120.02 | 2822.5 | 78.0 | 78.6 |
+
+**Rejected control.** The frozen reviewer exited 1. Its local replay
+failed on the same count assertion. The table above is diagnostic.
+All six commands generated exactly the expected 1,024 IDs per run.
+All four MTP timings used 92 batch and seven single dispatches.
+Off 1 nevertheless advanced 688 batched rows and accepted 329 of
+687 proposals. Off 2–4 advanced 687 and accepted 330 of 686. Stream
+7 (index 6) accounts for the difference. It took 79 advances, 78
+drafts and 49 accepts in Off 1, compared with 78, 77 and 50.
+Both histories commit 128 tokens. The logs cannot locate the first
+different proposed ID or establish its cause. The other seven streams
+have identical per-user counts.
+
+From Off 1 to Off 4, TG falls 2.74% and PP falls 1.27% with the
+selector fixed. Off 2–4 have a 0.23% TG range relative to their
+minimum. All four middle intervals show PPT near 140 W, while the
+last three late intervals show 120–121 W and lower clocks. Temperature
+is lower there too. The system exposes automatic GPU performance
+selection. The post-run read found no power cap value in the sampled
+hwmon interface. A clock correlation cannot identify a firmware limit.
+The timing intervals can straddle phase changes.
+
+Do not subtract this drift from other measurements. No variant was
+required to see a decline, and the altered speculation counts preclude
+a matched-work causal attribution. Before evaluating small gains again,
+trace proposal and verifier IDs, logical positions, batch membership and
+frontier selection for the affected stream. Align power sampling with
+phase boundaries, check repeated controls under sustained load, then
+counterbalance the two orders. Keep diagnostic traces out of timing
+runs. Preserve the count and output gates.
+
+The keeper retired the failed scope and verified 54 artifact hashes.
+Two external scans were empty. The frozen review, stderr and status
+remain in `worktrees/g01-unified-qualification/evidence/g01-unified-q2-c8-order-20261212-r1/remote/`.
+The postmortem requires the failed verdict and exact mismatch. It
+does not replace the original reviewer or authorize another run.
+
+The separate [short AR selector comparison](#why-short-ar-prefill-trails-mtp)
+has a different context, binary and runtime. Replaying all 12 C1
+timing logs shows a change in PP between the two unmodified AR
+controls of −0.27% on Q2 and −0.29% on Q4. The paired AR improvements
+are 6.32% and 6.70% on Q2, 6.15% and 6.42% on Q4. The C8 variation
+does not measure uncertainty in the C1 tests.
+
+Replay from the roadmap checkout. This verifies the order control
+and the five earlier comparisons, including the identity of the
+unchanged timing binary, ordered prompts, GPU witness, selector
+values, output IDs, proposal counts, elapsed times and release seals.
+
+```sh
+runs=../g01-unified-qualification/evidence
+python3 tools/qualification/report-g01-c8-inputs.py --order-control "$runs/g01-unified-q2-c8-order-20261212-r1"
+```
+
+
+#### Halo Q2 C8 target recurrence
+
+The [replayed GPU trace](g01-halo-c8-gdn-trace-2026-12-12.json)
+matches every target kernel to the host submission that issued it.
+Each of the 16 full cohorts per mode contains 36 repetitions of the
+same three launches. The entries are mean sums in ms per cohort.
+
+| Target stage | AR | MTP | Added ms |
+| --- | ---: | ---: | ---: |
+| GDN preparation | 0.076 | 0.089 | 0.012 |
+| GDN recurrence | 5.031 | 9.234 | 4.202 |
+| GDN epilogue | 0.168 | 0.413 | 0.245 |
+
+The recurrence accounts for 94.2% of this family's extra kernel time.
+Its grid stays at 6,144 × 4 × 8 work-items and groups of 128. The
+`GdnKernel<true>` loop in `kernels/hip/qwen_flash/recurrent.hpp` reads
+one state row, updates it for each position and stores the final state.
+When a second position follows, it also stores a full first snapshot.
+At 36 layers × 8 sequences × 48 heads × 128² F32 elements this extra
+logical write is 864 MiB per full two-position cohort. State kept in
+registers is reused. The subsequent [restores on rejection](#halo-q2-c8-rejected-state-cost)
+occur in completion. This trace measures the combined second update and
+snapshot cost. It cannot attribute the full increase to writes alone
+or establish physical DRAM traffic. A useful next control would vary
+the snapshot store on synthetic rows, keeping the two updates fixed.
+Every real verifier still needs a correct rollback frontier.
+
+Replay the three diagnostics from the roadmap checkout with the
+original evidence trees available.
+
+```sh
+runs=../g01-unified-qualification/evidence
+python3 tools/qualification/report-g01-c8-rollback.py --gdn "$runs/g01-unified-halo-c8-mtp-phase-20261212-r1"
+python3 tools/qualification/report-g01-c8-down.py --short-iq2 "$runs"
+python3 tools/qualification/report-g01-c8-inputs.py --budget "$runs/g01-unified-c8-mtp-corpora-20261212-r2"
+```
+
 #### Halo Q2 C8 rejected-state cost
 
 The [offline count](g01-halo-c8-rollback-2026-12-12.json) reconciles the
@@ -9836,6 +10043,25 @@ rows. The same check on Dec 4 gives 544 batched rows, six singletons and
 accept 255/256 drafts. The other four accept 219/288. The separate
 [completion trace](#halo-q2-c8-rejected-state-cost) shows what the
 verifier actually executes after acceptance or rejection.
+
+The [per-user call budget](g01-halo-c8-cost-2026-12-12.json) separates
+the scheduler from the cost of the verifier. On December 11 inputs
+the eight users require 91, 87, 83, 87, 95, 88, 78 and 85 advances in
+both MTP runs. With these draft decisions and at most one advance
+per user per dispatch, the longest sequence needs 95 calls. Packing
+the same work better could therefore remove at most four of 99 calls.
+At the observed mean of 130.67 ms per call, matching the AR control
+would require at most 87 calls. Repacking changes the cost of a call,
+so a scheduler change would also have to reduce the mean or change
+the work.
+
+For a goal of 150 aggregate TG the 1,024 outputs have a 6.827 s
+budget. The current 99 calls would have to average at most 68.96 ms.
+Even a perfect one-draft run with eight active users throughout takes
+at least 64 calls, allowing 106.67 ms per call at that goal. These
+are conditional budgets. They establish neither a hardware bandwidth
+limit nor a matched measurement against another engine.
+
 
 All 6,144 generated IDs match their respective archived outputs. Four
 December 4 streams each contain only two unique IDs. Three alternate

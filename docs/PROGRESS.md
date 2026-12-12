@@ -1,3 +1,37 @@
+## December 12 — Halo C8 control drift under fixed settings
+
+The [unchanged MTP control](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-run-order)
+reproduces a 2.74% first-to-last TG decline. **Review failed.**
+Off 1 accepted 329/687 and Off 2–4 accepted 330/686. The seventh
+stream accounts for the mismatch. All output IDs match. Lower late
+PPT and clock samples coincide with slower runs. The evidence cannot
+establish a cause or support a correction factor. Independent review
+and local replay both exit 1. All 54 hashes verify, retirement passes,
+and the GPU is released. The failed control and the earlier short IQ2
+experiment leave the production route unchanged. Replay and preview
+checks are in `evidence/g01-c8-order-replay-20261212-r1/`.
+
+## December 12 — Halo C8 short IQ2 groups and recurrence
+
+The [IQ2 comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-short-iq2-groups)
+passes 96 synthetic cases per variant. Specializing one and two
+positions saves 4.27% across 48 route samples. The separate relink
+records 4,128 successful submissions. AR reaches 89.99 aggregate TG.
+MTP off and on average 79.35 and 78.81 with 330/686 accepted in
+every arm. Both pairs must improve. Only the second improves.
+All 6,144 output IDs and 79 artifact hashes verify across two
+released scopes. The production binary stays unchanged.
+
+[Call budgets](development/validation/g01-halo-c8-cost-2026-12-12.json)
+show that the longest stream needs 95 advances on the December 11
+inputs. Repacking alone could remove at most four calls at fixed draft
+decisions. The [GDN trace](development/validation/g01-halo-c8-gdn-trace-2026-12-12.json)
+attributes 4.20 ms of extra target time to the recurrence kernel.
+Price the second update and first snapshot independently. Preserve
+rollback and the split-prompt F32 guard. Replay and preview logs are
+in `evidence/g01-c8-short-iq2-replay-20261212-r1/` in the roadmap
+checkout. Point remains occupied by the existing router.
+
 ## December 12 — Halo C8 target position accounting and Q2 down
 
 The [replayed target windows](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-down-specialization)
