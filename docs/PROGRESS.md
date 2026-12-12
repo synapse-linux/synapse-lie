@@ -1,3 +1,34 @@
+## December 12 — Replay real Spark Q2 routes in the down operator
+
+The fixed-operand CUDA fixture replays the twelve archived p10/p50/p90
+route matrices on both leaves. All twelve results satisfy the numeric
+oracle and the four malformed inputs are rejected. The grouped leaf
+saves 24.00–24.62% at eight rows and 30 experts. This concentration
+occurs in 12.41% of the fixed C8 layer observations and in none of the
+mixed C8 observations. The median C8 cases take 0.3545 → 0.3690 ms
+with the fixed prompt and 0.4666 → 0.6784 ms with mixed prompts.
+Keep the per-token production dispatch. Scope
+`evidence/g01-spark-q2-observed-down-20261212-r2/` verifies all 70 sealed
+artifacts, the offline review and two empty retirement scans. The initial
+runner exit on a mismatched receipt field remains in the R1 evidence.
+
+## December 12 — Measure real expert overlap in Spark Q2 cohorts
+
+The private benchmark witness uses a byte-identical relink of the
+`ca0b4c1a1` baseline to pin its CUDA objects. Six AR cohorts complete
+physical PP2048, chunk2048 and TG32. The 6,528 recorded route lists
+replay from their picks. All 768 captured IDs match their fixed or
+mixed-prompt controls. At C8 the fixed and mixed controls select a
+median of 40 and 70 distinct routed experts and put 34.73% and 0.90%
+of routed pairs in groups of at least four.
+
+The frozen reviewer exits 1 on the identity field name. The corrected
+offline reviewer and a post-release audit of 55 artifacts pass with
+two empty ownership scans. Twelve representative observed route
+matrices are exported for the down operator replay in
+`evidence/g01-spark-live-q2-routes-20261212-r2/`. The diagnostic
+synchronizes the CUDA stream and its elapsed times are excluded.
+
 ## December 12 — Compare Spark Q2 grouped decode at fixed routes
 
 The fixture compares the current per-token CUDA leaf and the existing
