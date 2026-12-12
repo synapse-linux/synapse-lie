@@ -429,6 +429,15 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     </tbody>
   </table></div>
   <p><a href="data/g01-spark-q4-128k-c4-2026-12-12.json">Matched measurements and verifier receipts</a>.</p>
+  <h3 id="g01-spark-q4-256k-c1">Original Q4 at 256K, continuous C1</h3>
+  <p>One cold AR request with all 262,015 physical tokens processed continuously. Its outputs match the same-build paced C1 witness. The timing includes the entire cold prompt.</p>
+  <div class="suite-map-table"><table id="g01-spark-q4-256k-c1-table">
+    <thead><tr><th scope="col">Users</th><th scope="col">Physical prompt per user</th><th scope="col">PP per user (tok/s)</th><th scope="col">TG per user (tok/s)</th><th scope="col">End-to-end TG (tok/s)</th><th scope="col">TTFT (s)</th><th scope="col">Peak CUDA (MiB)</th><th scope="col">IDs matching C1</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">C1</th><td data-label="Physical prompt per user">262,015</td><td data-label="PP per user (tok/s)">440.57</td><td data-label="TG per user (tok/s)">23.51</td><td data-label="End-to-end TG (tok/s)">0.21</td><td data-label="TTFT (s)">594.74</td><td data-label="Peak CUDA (MiB)">83,518</td><td data-label="IDs matching C1">128/128</td></tr>
+    </tbody>
+  </table></div>
+  <p><a href="data/g01-spark-q4-256k-c1-2026-12-12.json">Matched measurements and verifier receipts</a>.</p>
   <h3 id="g01-spark-q4-256k-c2">Original Q4 at 256K, C2</h3>
   <p>One cold AR cohort on development build <code>c469cfd5f</code> in a 262,144-token context, native RoPE, chunk2048 and TG128. Both streams match the paced C1 outputs on the same physical input. The end-to-end rate includes both prompts.</p>
   <div class="suite-map-table"><table id="g01-spark-q4-256k-c2-table">
