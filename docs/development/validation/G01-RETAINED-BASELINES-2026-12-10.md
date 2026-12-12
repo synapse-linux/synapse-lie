@@ -15,7 +15,7 @@ feeds the development table in README and the Pages preview.
 | --- | --- | --- |
 | Halo original Q2 and Q4 serving | Three assertions pass for each control and candidate in AR and MTP. The 24 outputs cover exact recall, arithmetic and typed tool arguments on matching uncached inputs. The local grader reproduces all 24 passes. Evidence `worktrees/g01-halo-serving/evidence/g01-halo-serving-quality-20261210-r2/`. | These are bounded serving fixtures for the combined build. The newer DPP attention change has separate numerical and fixed-generation evidence. |
 | Halo first-chunk F32 DPP | All 37,748,736 finite oracle words match. All eight real-model fixed-2K Q2/Q4 MTP streams preserve their 128 token IDs and their speculation counts against the current F32 control. [Matched scope](#same-window-short-mtp-attribution-against-the-retained-binary). | Final task quality across the affected release matrix remains open. The faster November binary produces different IDs with the same model inputs. Both streams repeat within each build. The differences leave the task-quality direction unresolved. |
-| Spark original Q2 C1 AR | The 128K-range and deep-context comparisons each pass three paired tasks covering late correction, arithmetic and typed tool arguments. The pairs match all 119 and 103 IDs, respectively. The final checkpoint transport walk preserves 3,072 generated IDs and 24 prefill-logit hashes against the native reference up to 262,015 positions. The four SP16 prompts also match all 2,259 IDs at the expanded cap. [Task checks](#spark-matched-128k-device-attribution) · [Checkpoint walk](g01-spark-auto-checkpoint-walk256k-2026-12-11.json) · [SP16](#spark-sp12-and-retained-sp16-inputs). | The extended ring answer still truncates. The library ordering error and missing memo rewrite appear in both builds. Representative release task quality and the remaining SP16–SP18 cases stay open. |
+| Spark original Q2 C1 AR | The 128K-range and deep-context comparisons each pass three paired tasks covering late correction, arithmetic and typed tool arguments. The pairs match all 119 and 103 IDs, respectively. The final checkpoint transport walk preserves 3,072 generated IDs and 24 prefill-logit hashes against the native reference up to 262,015 positions. The four SP16 prompts match all 2,259 IDs at the 1,024-token cap. The ring-only follow-up matches both natural stops at 1,238 tokens and preserves the earlier prefix. [Task checks](#spark-matched-128k-device-attribution) · [Checkpoint walk](g01-spark-auto-checkpoint-walk256k-2026-12-11.json) · [SP16](#spark-sp12-and-retained-sp16-inputs). | The completed ring answer contradicts its own cursor-ordering code. The library ordering error and missing memo rewrite also appear in both builds. Representative release task quality and the remaining SP16–SP18 cases stay open. |
 | Spark original Q4 grouped prefill and Point | The grouped Q4 path keeps original Q4_K and MXFP4 weights with the current F32 dot-product order and BF16 boundaries. The GPU fixture matches 72,547,200 synthetic BF16 words. Original-weight logits and output IDs also match. Both server arms pass three tasks with all 119 emitted IDs matching. Paired device traces confirm automatic selection in the local Spark release preset at 2,048 prefill rows. [Matched Spark Q4 tests](#grouped-q4-original-weight-comparison-at-2k). | Additional Spark Q4 workload checks and Point live qualification remain open. |
 | Spark restored Q4 C1 decode | The normal binaries pass three original-weight HTTP tasks per arm and match the earlier witness for all 119 output IDs, physical inputs, task scores and finish reasons. At 8K C8 all 4,096 IDs also match. [Normal server replay](#spark-restored-q4-c1-decode-on-original-model-http) · [C8 control](#spark-restored-q4-c1-kernel-build-at-c8). | Broader SP16 workloads and the independent Point gate remain separate. |
 
@@ -6537,6 +6537,37 @@ Strong collection `ea7b910d04b333aa131012607ad5436dd33ea0dbd00860826afecc4093215
 Registry `77d6eb51facc8349a30fd1407721882c0a3f0951ec218057d38ec3a83e78a958`.
 Replay `python3 replay.py` in
 `worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-final-cohorts-20261212-r1/`.
+
+### Spark original Q4 matched C1 and C8 at 16K
+
+The normal Spark build `c469cfd5f` runs one cooled original-Q4 sample per
+width at identical physical 16K inputs, native AR, chunk2048, TG128 and
+cache off. The C8 dispatch reaches eight rows. Its 1,022 batched rows
+and two single calls account for all 1,024 generated tokens. All C8 IDs
+agree with the fresh same-build C1 run and the archived C1 sequence.
+
+| Users | Physical prompt per user | PP per user (tok/s) | TG per user (tok/s) | End-to-end TG (tok/s) | TTFT range (s) | Peak CUDA (MiB) | IDs matching C1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| C1 | 16,384 | 486.90 | 25.15 | 3.30 | 33.66 | 77,342 | 128/128 |
+| C8 | 16,384 | 487.28 | 7.82 | 3.58 | 239.74–270.03 | 86,429 | 1,024/1,024 |
+
+End-to-end throughput includes the serialized prefills. This is a
+correctness and scale measurement with one cold observation per width.
+The benchmark reporting follow-up `ca0b4c1a1` adds a separate aggregate
+decode-service field from completed shared executor calls. It passes
+normal and sanitizer host fixtures for summary and legacy inputs.
+These frozen GPU samples were recorded before that field was added.
+
+GPU peaks at 73 °C and the platform at 81.4 °C. Two SSH observations
+time out and the same keeper completes normally. The 22 collected
+files and two empty retirement scans verify. The 587.89-second window
+includes cooling before both arms. Wider SP18 qualification remains open.
+[Matched samples](g01-spark-gdn-cohort-parity-2026-12-11.json).
+Plan `c8093e5bc6f10deceb9e90cda1d439736715de8d05838150cd26c89c3c4b0f80`.
+Strong collection `83bea7620b8625420c439b97590552282778e2525c1ceeb3547cc696feb64295`.
+Registry `db4f861ffe076183f7853f20d7242d0dbe287384cf2781b1fcba3190767badd7`.
+Replay `python3 replay.py` in
+`worktrees/g01-spark-serving/evidence/g01-spark-sp18-q4-16k-c8-20261212-r1/`.
 
 ### Spark original Q4 C1 device guard
 

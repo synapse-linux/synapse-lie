@@ -208,6 +208,13 @@ and **478.30 / 13.85 tok/s**, respectively. Both cold cohorts reach the
 requested decode width and all 768 IDs match their retained C1 sequences.
 [Normal Q4 cohort replay](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-normal-original-q4-16k-c4-and-64k-c2).
 
+At **16,384 tokens per user** the same normal Spark Q4 build reaches
+**486.90 / 25.15 tok/s** PP/TG at C1 and **487.28 / 7.82 tok/s** per
+user at C8. The eight sessions match all 1,024 output IDs against the
+same-build C1 control. The aggregate end-to-end rate is 3.58 tok/s at
+C8, with prefill included. Each width contributes one cold observation.
+[Matched Q4 C1 and C8](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-matched-c1-and-c8-at-16k).
+
 [Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
 records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
 agreement with all 512 published output sequences. The warmed Q4 MTP
