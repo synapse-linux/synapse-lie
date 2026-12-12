@@ -1156,6 +1156,61 @@ Run `python3 replay-recovered.py` in
 The 4K measurements demonstrate the configuration effect. Qualification
 at release allocation and the automatic policy remain separate gates.
 
+#### Halo Q4 profile on the release allocation
+
+Use the first 8,192 physical IDs from the archived release corpus.
+The same original Q4 and `8087834f4` binary use C1, chunk2048, TG128,
+YaRN2 and 262,273 allocated positions. Both profiles force the same
+temporary checkpoint policy and have the same diagnostic F32 setting.
+Four frontiers use fresh 2,048-token suffixes. The last three restore
+the prior prefix with no replay. The comparison has two unprofiled
+pairs per mode.
+
+| Frontier | AR PP default → profile | AR TG default → profile | MTP PP default → profile | MTP TG default → profile |
+| ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 588.99 → 1,555.68 | 28.219 → 27.837 | 596.80 → 1,539.19 | 34.594 → 33.324 |
+| 4,096 | 538.41 → 1,222.85 | 27.201 → 26.529 | 550.05 → 1,332.86 | 33.232 → 31.948 |
+| 6,144 | 545.07 → 1,267.58 | 28.081 → 28.436 | 546.90 → 1,336.76 | 34.668 → 33.885 |
+| 8,192 | 526.00 → 1,327.28 | 28.323 → 28.072 | 546.86 → 1,343.71 | 31.571 → 30.927 |
+
+Rates are arm medians in tok/s. All paired PP gains are positive and
+range from +104.11% to +176.91%. All 2,048 emitted IDs in the configured
+arms match the archived release streams. Both defaults repeat, with
+the first differences from the archive at tokens 55, 11, 80 and 21.
+The TG timings include different emitted histories and speculative
+acceptance. On the full increments the separate TG1 traces reach 48
+mixed-width Q4_K gate/up, 96 wide MXFP4 down and 36 fused GDN launches
+in each configured profile. The 2,047-token tail traces use a
+different F16 route with 48 down launches. All four tails emit the
+same first token. The proposed automatic policy leaves these partial
+chunks on the previous default.
+
+All commands, the independent replay, 125 artifact hashes and two
+empty retirement scans pass. Plan
+`f5cf84f1eb731a1c3654adc6241491b575086688568f744eccda77029c77192f`.
+Released registry
+`b136e7979d48bd56a18a7fd1f2a4f36daee480f80f58e77c1822d2ee5c428984`.
+Scope `worktrees/g01-halo-serving/evidence/g01-halo-q4-profile-release-walk-20261212-r1/`.
+Replay `python3 review.py remote "$(cat plan.sha256)"` there.
+
+The source candidate `912c8b9ec` centralizes the resolved profile in
+C17 and selects it for eligible original-Q4 C1 full prefill chunks.
+Its envelope is the first native 4K-capacity chunk and aligned full
+increments through 8K at release capacity. It preserves independent
+legacy overrides and the guarded gfx1151 binding. Four focused host
+checks pass in normal and sanitizer builds. The candidate needs
+same-binary automatic-versus-explicit hardware proof and the wider
+context/cohort quality and timing gates.
+
+The masked provider and both normal clients build successfully. The
+linked candidate bench preserves executable and constant sections for
+all 54 device objects. Whole ELF hashes differ. The follow-up
+`0d2aa5d14` keeps the source recipe specific to gfx1151. The gfx1150
+composition excludes it, and all 1,032 gfx1151 source hashes remain
+identical to the provider manifest of the already built candidate.
+See `worktrees/g01-halo-serving/evidence/g01-halo-q4-profile-automatic-build-20261212-r1/`
+and `worktrees/g01-halo-serving/evidence/g01-halo-q4-profile-automatic-host-20261212-r1/`.
+
 #### Four-head dense F32 attention at fixed 2K
 
 The paired workgroup change shares half K/V loads across four query heads
