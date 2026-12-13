@@ -1,3 +1,21 @@
+## December 13 — Halo Q2 C8 reverse comparison
+
+The [reverse replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-original-weight-comparison)
+starts with three separate MTP controls at 80.32–80.41 aggregate TG.
+The later controls slow to 78.29 and 78.24 tok/s. The two paired
+observations with deferred updates reach 82.38 and 82.95. All eight
+runs match the reference token IDs. The independent AR sample reaches
+87.48 tok/s.
+
+With the same binary and physical inputs as the first window, median
+MTP decode duration drops 5.33%, prefill duration drops 0.08% and
+sample wall time drops 1.05%. Across the two windows, all four pairs
+favor deferred updates in decode. The prefill loss from the first
+window does not repeat. Both windows show the same prefill attention
+dispatch counts. The first three controls understate later drift.
+Keep the option experimental pending cache and session transitions,
+cancellation, clean integration and independent quality checks.
+
 ## December 13 — Deferred GDN update on eight original Q2 sessions
 
 The [model replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-original-weight-comparison)
@@ -11,8 +29,8 @@ the two comparison orders. Median aggregate MTP TG rises from 79.33
 to 82.53 tok/s. The single AR observation reaches 89.96. Median PP
 falls 0.83% and the median sample takes 70.596 s versus 70.606 s.
 Wall time changes in opposite directions between pairs. Keep the
-switch disabled by default pending replication, task quality and
-real cache, cancellation and serial handoff checks.
+switch disabled by default. See the reverse comparison above for
+the second order and remaining checks.
 
 ## December 13 — Halo Q2 eight-user verification
 

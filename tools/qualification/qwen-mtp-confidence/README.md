@@ -851,3 +851,23 @@ arms use MTP. Report 65,536 tokens divided by prefill time, 1,024
 emitted tokens divided by decode time and the whole sample duration
 separately. A decode improvement in both orders qualifies this screen
 only. Recheck prefill, quality and state handoff before any default change.
+
+The reverse run adds three independent MTP controls before the BAAB
+sequence, followed by one AR comparison. It reuses the same binary,
+model, prompts and options. Preserve `g01-unified-gdn-c8-reverse-20261213-r1`
+alongside the original evidence. Run the following from the qualification
+worktree.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/c8_gdn_model.py evidence --reverse
+```
+
+For each timer, divide the largest of the first three control durations
+by the smallest and subtract one. This defines the variation allowed for
+that clock. Each decode pair must improve and the reduction in median
+decode duration must exceed the control variation. Neither prefill nor
+wall duration may regress beyond its own allowance. The reader checks
+these criteria against the sealed review. It also checks that prefill
+bucket totals and owner phase times reconcile, and that confirmed host
+attention counters agree across all runs. Clock changes, device execution
+and task quality require independent observations.

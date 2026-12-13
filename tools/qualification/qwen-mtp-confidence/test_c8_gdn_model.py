@@ -1,10 +1,54 @@
 # SPDX-License-Identifier: MIT
 import unittest
 
-from c8_gdn_model import compare, job_rows, witness
+from c8_gdn_model import REVERSE_ORDER, compare, duration_checks, job_rows, prefill_dispatch, witness
 
 
 class GdnModel(unittest.TestCase):
+    def test_prefill_is_checked_independently_of_outputs(self):
+        diag = dict(owner_ns=1300, prefill_ns=1000, decode_ns=250, owner_other_ns=50,
+                    prefill_sizes=[dict(calls=32, tokens=65536, duration_ns=1000)])
+        counts = dict(scalar_dense=96, scalar_sparse=288, attention_rows=786432,
+                      matrix_dense=0, matrix_sparse=0, geometry_refusals=0, mask_pitch_refusals=0)
+        audit = dict(scope="model-cohort-delta", supported=True, exact=True, pending=False,
+                     overflowed=False, confirmed_batches=32, unconfirmed_batches=0,
+                     confirmed=counts, unconfirmed=dict.fromkeys(counts, 0))
+        sample = dict(diagnostics=diag, prefill_attention_dispatch=audit)
+        self.assertEqual(prefill_dispatch(sample), counts)
+        for field, update in ((audit, dict(pending=True)), (diag, dict(owner_other_ns=0)),
+                              (counts, dict(scalar_dense=95, matrix_dense=1)),
+                              (diag["prefill_sizes"][0], dict(duration_ns=990))):
+            previous = field.copy()
+            field.update(update)
+            with self.assertRaises(ValueError):
+                prefill_dispatch(sample)
+            field.update(previous)
+
+    def test_control_spread_per_duration(self):
+        def case(*values):
+            return dict(zip(REVERSE_ORDER[:-1], values, strict=True))
+
+        # Only the first three runs set the allowance. Decode must beat
+        # the range AND both controls. Other clocks must stay within it.
+        pp = case(100, 102, 101, 105, 100, 100, 99)
+        tg = case(100, 100, 103, 95, 100, 100, 97)
+        wall = case(100, 101, 101, 103, 100, 100, 100)
+        results = {k: dict(prefill_ns=pp[k], decode_ns=tg[k], wall_ns=wall[k]) for k in pp}
+        checks = duration_checks(results)
+        self.assertTrue(checks["prefill_ns"]["passed"])
+        self.assertTrue(checks["decode_ns"]["passed"])
+        self.assertFalse(checks["wall_ns"]["passed"])
+        self.assertAlmostEqual(checks["decode_ns"]["span"], 0.03)
+        self.assertAlmostEqual(checks["decode_ns"]["delta"], -0.04)
+        results["on1"]["decode_ns"] = 99
+        self.assertFalse(duration_checks(results)["decode_ns"]["passed"])
+        results["on1"]["decode_ns"] = 85
+        results["on2"]["decode_ns"] = 100
+        self.assertFalse(duration_checks(results)["decode_ns"]["passed"])
+        results["offa"]["wall_ns"] = 0
+        with self.assertRaises(ValueError):
+            duration_checks(results)
+
     def test_require_both_orders(self):
         def result(duration):
             return dict(prefill_ns=100, decode_ns=duration, wall_ns=100+duration,
