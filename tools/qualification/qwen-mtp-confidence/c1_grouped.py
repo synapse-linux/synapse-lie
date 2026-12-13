@@ -15,14 +15,15 @@ from report import check, read, sha
 PLAN = '6d2b8961c152bb68097f9417fc52cb3e4591f4f0209e947a495c8102939af3eb'
 
 
-def snapshots(samples, cursor):
-    """Retain both mappings and count transitions at exactly the same sampled indices."""
+def snapshots(samples, cursor, *, models=('q2', 'q4')):
+    """Count transitions for the requested mappings at identical sampled indices."""
+    check(models in (('q2', 'q4'), ('q2',)), 'unexpected mappings')
     check(len(samples) == 2, 'missing observation')
     results = []
     for group in samples:
-        check(set(group) == {'q2', 'q4'}, 'mapping pair')
+        check(set(group) == set(models), 'mapping pair')
         counts = {}
-        for key in ('q2', 'q4'):
+        for key in models:
             row = group[key]
             start, duration = row['start_ns'], row['elapsed_ns']
             check(type(start) is int and type(duration) is int and start > cursor and duration > 0,
@@ -38,14 +39,14 @@ def snapshots(samples, cursor):
             counts[key] = {k: v.count('1') for k, v in masks.items()}
         results.append(counts)
     flips = {}
-    for key in ('q2', 'q4'):
+    for key in models:
         flips[key] = {}
         for kind in ('prompt', 'decode'):
             a, b = [v[key]['masks'][kind] for v in samples]
             flips[key][kind] = dict(gained=sum(x < y for x, y in zip(a, b, strict=True)),
                                     lost=sum(x > y for x, y in zip(a, b, strict=True)))
     return dict(resident=results, transitions=flips,
-                sample_read_bytes=[[v[m]['read_bytes_delta'] for m in ('q2', 'q4')] for v in samples]), cursor
+                sample_read_bytes=[[v[m]['read_bytes_delta'] for m in models] for v in samples]), cursor
 
 
 def report(evidence, *, run='quad-clock', parent_run='cold-pair', digest=PLAN, orders=ORDERS):
