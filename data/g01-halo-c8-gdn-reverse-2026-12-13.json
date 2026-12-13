@@ -1,0 +1,187 @@
+{
+  "checks": {
+    "decode_ns": {
+      "delta": -0.053260524122269226,
+      "passed": true,
+      "span": 0.001139308175893028
+    },
+    "prefill_ns": {
+      "delta": -0.0008352202828306732,
+      "passed": true,
+      "span": 0.005041953908952568
+    },
+    "wall_ns": {
+      "delta": -0.010454789084128113,
+      "passed": true,
+      "span": 0.004306749331661086
+    }
+  },
+  "comparison": {
+    "both_faster": true,
+    "candidate_vs_ar_tg_pct": -5.500675276638178,
+    "medians": {
+      "off": {
+        "decode_ns": 13084138477.5,
+        "pp": 1133.0354408479484,
+        "prefill_ns": 57841088744.0,
+        "tg": 78.26270924738603,
+        "wall_ns": 71267970497.0
+      },
+      "on": {
+        "decode_ns": 12387270404.5,
+        "pp": 1133.98260366664,
+        "prefill_ns": 57792778693.5,
+        "tg": 82.66650377633945,
+        "wall_ns": 70522878897.0
+      }
+    },
+    "pairs": [
+      {
+        "decode_ns_pct": -4.964199166118899,
+        "pp_pct": 0.031128563783666685,
+        "prefill_ns_pct": -0.031118876924229877,
+        "tg_pct": 5.223504324224226,
+        "wall_ns_pct": -0.9332193645844034
+      },
+      {
+        "decode_ns_pct": -5.687652472788018,
+        "pp_pct": 0.13608596180323396,
+        "prefill_ns_pct": -0.13590101959364276,
+        "tg_pct": 6.030655181334499,
+        "wall_ns_pct": -1.1576820770980434
+      }
+    ]
+  },
+  "confirmed_prefill_per_sample": {
+    "attention_rows": 786432,
+    "geometry_refusals": 0,
+    "mask_pitch_refusals": 0,
+    "matrix_dense": 0,
+    "matrix_sparse": 0,
+    "scalar_dense": 96,
+    "scalar_sparse": 288
+  },
+  "historical_log_sha256": "13489f47a914d851cc6acf19b1d2f7d720051fa41b0951301605462e9c7dea17",
+  "order": [
+    "offa",
+    "offb",
+    "offc",
+    "on1",
+    "off1",
+    "off2",
+    "on2",
+    "control"
+  ],
+  "passed": true,
+  "per_user_draft_accepted": [
+    [
+      89,
+      37
+    ],
+    [
+      86,
+      41
+    ],
+    [
+      83,
+      45
+    ],
+    [
+      86,
+      41
+    ],
+    [
+      93,
+      33
+    ],
+    [
+      87,
+      40
+    ],
+    [
+      77,
+      50
+    ],
+    [
+      85,
+      43
+    ]
+  ],
+  "physical_input_sha256": "0cb902c7178f13639479c1a1e1e070eee5cab3825badd83290044ca93e99d6d3",
+  "previous_plan": "ead2d28cbd5a7c21e88973e01cc31ae64570fff423bd5672e7fb3f342a6289e3",
+  "previous_release": "e8dba3ba77450d9c4cdfa5ef9bfe448f9b36f90e5199d99f9ce598bd2bb63ebe",
+  "release": {
+    "binary_sha256": "f1578a9bf76f03f3d2765e6bad4e4eee89d6de7dddc649f6d71e3063696a7e4b",
+    "plan_sha256": "8d9fdae8d6145836c30c14d5dd17b9bbb5d07155f1fe454fbc0211769ff19745",
+    "release_sha256": "26bfbe3ce6ae8825611d3d1c119a9a5d44816f78e1c5c95ea267527b5b3f811c",
+    "strong_sha256": "f9da46a52f3792692bc8ab56d720e6c5be6f71dea680f8b9a60067015aa24836",
+    "verified_files": 62
+  },
+  "results": {
+    "control": {
+      "decode_ns": 11705745870,
+      "peak_cpu_mc": 87000,
+      "pp": 1152.2441941533637,
+      "prefill_ns": 56876832474,
+      "tg": 87.47840687575084,
+      "wall_ns": 68898657679
+    },
+    "off1": {
+      "decode_ns": 13079559447,
+      "peak_cpu_mc": 86625,
+      "pp": 1133.2966894753783,
+      "prefill_ns": 57827752087,
+      "tg": 78.29009869555433,
+      "wall_ns": 71250071123
+    },
+    "off2": {
+      "decode_ns": 13088717508,
+      "peak_cpu_mc": 86750,
+      "pp": 1132.7741922205182,
+      "prefill_ns": 57854425401,
+      "tg": 78.23531979921772,
+      "wall_ns": 71285869871
+    },
+    "offa": {
+      "decode_ns": 12734947670,
+      "peak_cpu_mc": 89375,
+      "pp": 1154.3464239549073,
+      "prefill_ns": 56773251634,
+      "tg": 80.40865392892502,
+      "wall_ns": 69823531820
+    },
+    "offb": {
+      "decode_ns": 12749456700,
+      "peak_cpu_mc": 90375,
+      "pp": 1149.0512326708842,
+      "prefill_ns": 57034880723,
+      "tg": 80.31714794560618,
+      "wall_ns": 70108621931
+    },
+    "offc": {
+      "decode_ns": 12739931509,
+      "peak_cpu_mc": 89875,
+      "pp": 1148.5554602623884,
+      "prefill_ns": 57059499752,
+      "tg": 80.37719820366422,
+      "wall_ns": 70124244269
+    },
+    "on1": {
+      "decode_ns": 12430264066,
+      "peak_cpu_mc": 86875,
+      "pp": 1133.6494684582199,
+      "prefill_ns": 57809756740,
+      "tg": 82.37958538635603,
+      "wall_ns": 70585151662
+    },
+    "on2": {
+      "decode_ns": 12344276743,
+      "peak_cpu_mc": 86750,
+      "pp": 1134.3157388750603,
+      "prefill_ns": 57775800647,
+      "tg": 82.95342216632287,
+      "wall_ns": 70460606132
+    }
+  },
+  "source": "9244441dbb8c31f32e334b4079b457eaf4c37b37"
+}
