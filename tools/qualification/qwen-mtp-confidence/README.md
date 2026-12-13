@@ -70,6 +70,50 @@ They add only 0.28 and 0.08 ms outside those calls. Service time includes
 host work and waits. The current evidence cannot attribute those losses
 to a particular kernel. Keep this option diagnostic.
 
+### Opposite order at the first block
+
+Replay the two cells with an original TG exception. This also rechecks
+the preceding four-cell screen and its release chain. Run from this tree
+with the retained receipts. The command performs no inference.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence
+python3 -B "$tool/c1_reverse.py" \
+  evidence/g01-unified-long-quad-reverse-20261213-r1 \
+  evidence/g01-unified-long-quad-owner-build-20261213-r1 \
+  evidence/g01-unified-long-quad-first2k-20261213-r1 \
+  evidence/g01-unified-long-quad-build-20261213-r1 \
+  evidence/g01-unified-ar-tail-first2k-20261213-r1 \
+  evidence/g01-unified-halo-walk256k-20261212-r1
+```
+
+In the timed A/B pairs, A uses three heads and B uses four. Q2 MTP
+uses BAABABBA and Q4 AR uses ABBABAAB. Before and after these blocks,
+two A/A pairs per cell measure the variation with no change. Compare
+right relative to left in both pairs, even when right ran first. Keep
+the original worst-pair TG limit of 2%. An A/A excursion warrants
+investigation. It cannot retroactively qualify an A/B failure.
+
+The eight final calls use a separately linked observer, excluded from
+rates. To reproduce the link, use the same CMake benchmark link command
+and compile flags with the four C sources listed in the observer
+`proof.json` from `seed_peers/`. Define `G01_PLE_IO=1` and
+`G01_DECODE_WAITS=1`. Insert the probe objects and one
+`-Wl,--wrap=SYMBOL` per entry of `wrappers` before the existing inputs.
+Preserve the original bench and use a separate output. Verify the HIP
+image digest and build information before admission. The retained
+`relink.py`, command arguments and exit codes are in the owner build
+directory. The operator must supply the matching ROCm and YAML libraries.
+
+Compare calls at identical positions, reservations and emitted counts
+within a single mode. Report every call more than 10 ms over the median
+for its position across the four probes. This diagnostic cutoff has no
+effect on admission. The outermost wrapped calls, remaining time inside
+inference and other executor time partition the service interval. Thread
+CPU time overlaps these durations. Category medians need not sum to the
+median service time. A host wait can include device work. Process read
+counters and prompt-stage waits cover separate intervals from decode.
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

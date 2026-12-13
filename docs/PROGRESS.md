@@ -1,3 +1,15 @@
+## December 13 — Opposite order and unchanged controls at 2K
+
+The [reverse-order check](../tools/qualification/qwen-mtp-confidence/README.md#opposite-order-at-the-first-block)
+on Halo reproduced a worst-pair TG failure for Q2 MTP (−7.091%) and
+Q4 AR (−2.597%). An unchanged Q2 MTP pair also differed by −5.077%.
+All 32 full requests matched the archived IDs and speculation counts.
+The eight probes ran after timing. Q4 AR had 29 calls more than 10 ms
+above the matched call median. The largest increase was in row-reader
+wait in every case. The Q2 probes missed the slow call pattern.
+Retain the original gate and the three-head default at this capacity.
+No new inference binary or policy was promoted.
+
 ## December 13 — Four-head first prefill at the release allocation
 
 The [opt-in comparison](../tools/qualification/qwen-mtp-confidence/README.md#first-block-at-262273-positions)

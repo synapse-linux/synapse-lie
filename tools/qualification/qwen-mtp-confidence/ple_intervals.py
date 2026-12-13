@@ -53,9 +53,9 @@ def attention_signature(signature, enabled):
     return sha256(json.dumps(rest, separators=(",", ":")).encode()).hexdigest()
 
 
-def io_deltas(records):
+def io_deltas(records, *, users=8):
     """Keep process counters distinct from bytes requested by the row reader."""
-    check(len(records) == 8, "missing I/O samples")
+    check(users in (1, 8) and len(records) == users, "missing I/O samples")
     previous = [0, 0, 0]
     deltas = []
     for i, record in enumerate(records):
