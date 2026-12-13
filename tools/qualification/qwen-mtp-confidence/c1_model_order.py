@@ -5,12 +5,13 @@ from report import check, read, sha
 from row_pages.reads import observations
 
 ORDERS = {'q4-ar': 'BAABABBA', 'q2-mtp': 'ABBABAAB'}
+INVERSE = {label: order.translate(str.maketrans('AB', 'BA')) for label, order in ORDERS.items()}
 ORIGINS = {'q2': 44806635520, 'q4': 74879795200}
 LENGTH = 102400491520
 
 
-def timing_names():
-    for label, order in ORDERS.items():
+def timing_names(orders=ORDERS):
+    for label, order in orders.items():
         for i, arm in enumerate(order):
             name = 'control' if arm == 'A' else 'quad'
             yield f'timing-{label}-{name}-{"abcd"[i//2]}'

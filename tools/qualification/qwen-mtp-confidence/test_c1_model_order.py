@@ -5,7 +5,8 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from c1_model_order import select, timing_names
+from c1_model_order import INVERSE, select, timing_names
+from c1_pair_masks import compare, initial
 from c1_residency import sample_pages
 
 
@@ -21,6 +22,25 @@ class Order(unittest.TestCase):
 
     def test_ordered_sampling(self):
         self.assertEqual(select({9, 0, 3, 5, 1, 2}, 3), [0, 2, 5])
+
+    def test_complement_preserves_model_and_tag(self):
+        names = list(timing_names())
+        inverse = list(timing_names(INVERSE))
+        self.assertEqual(inverse, [names[i ^ 1] for i in range(16)])
+
+    def test_match_offsets_rather_than_population(self):
+        def probes(prefix):
+            return dict(read_bytes_delta=0, masks=dict(prompt=prefix+'0'*510, decode='0'*1024))
+
+        a = initial(dict(q2=probes('10'), q4=probes('10')))
+        b = initial(dict(q2=probes('01'), q4=probes('10')))
+        self.assertFalse(compare('q2', a, b)['model_equal'])
+        self.assertEqual(compare('q2', a, b)['model_different_pages']['prompt'], 2)
+        self.assertTrue(compare('q4', a, b)['model_equal'])
+        self.assertFalse(compare('q4', a, b)['both_equal'])
+        self.assertTrue(compare('q4', a, a)['both_equal'])
+        with self.assertRaisesRegex(ValueError, 'observer storage read'):
+            initial(dict(q2=probes('00'), q4=dict(probes('01'), read_bytes_delta=4096)))
 
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
