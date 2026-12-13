@@ -48,25 +48,25 @@ def snapshots(samples, cursor):
                 sample_read_bytes=[[v[m]['read_bytes_delta'] for m in ('q2', 'q4')] for v in samples]), cursor
 
 
-def report(evidence):
+def report(evidence, *, run='quad-clock', parent_run='cold-pair', digest=PLAN, orders=ORDERS):
     def folder(suffix):
         return evidence/('g01-unified-'+suffix+'-20261213-r1')
 
-    scope = folder('quad-clock')
+    scope = folder(run)
     parent = folder('long-quad-first2k')
     traced = original(parent, folder('long-quad-build'), folder('ar-tail-first2k'),
                       evidence/'g01-unified-halo-walk256k-20261212-r1')
     ref = read(parent/'plan.json')
-    predecessor = folder('cold-pair')
-    plan, review, record = release(scope, PLAN, read(predecessor/'post-release.json'))
+    predecessor = folder(parent_run)
+    plan, review, record = release(scope, digest, read(predecessor/'post-release.json'))
     remote = scope/'remote'
     sources = ('tokens_sha256', 'expected_counts', 'archived_outputs', 'qualification',
                'model_assets', 'boot_id', 'isa_receipt_sha256')
     check(plan['parent_plan'] == sha(predecessor/'plan.json')
           and plan['reference_plan_sha256'] == sha(parent/'plan.json') == FIRST
           and all(plan[k] == ref[k] for k in sources), 'baseline')
-    check(plan['orders'] == ORDERS and [p['name'] for p in plan['work']] ==
-          ['preflight-bench', *timing_names()], 'model order')
+    check(plan['orders'] == orders and [p['name'] for p in plan['work']] ==
+          ['preflight-bench', *timing_names(orders)], 'model order')
     bench = plan['assets']['bench']
     check(bench['sha256'] == ref['assets']['bench']['sha256']
           and read(remote/'preflight-bench.stdout') == bench['identity']
@@ -79,7 +79,7 @@ def report(evidence):
     tokens = read(remote/'tokens.json')
     cursor = 0
     cases = {}
-    for label, order in ORDERS.items():
+    for label, order in orders.items():
         key, mode = label.split('-')
         ids, counts = ref['archived_outputs'][key], ref['expected_counts'][label]
         rows, jobs = {}, {}
@@ -122,11 +122,11 @@ def report(evidence):
                 build=plan['source'], binary=bench['sha256'], tokens=plan['tokens_sha256'])
 
 
-def table(data):
+def table(data, *, pair_title='Group', summary_title='Grouped'):
     for label in ORDERS:
         case = data['cases'][label]
         for i, tag in enumerate('abcd'):
-            row = ['Group '+label.upper(), tag, case['order'][2*i:2*i+2]]
+            row = [pair_title+' '+label.upper(), tag, case['order'][2*i:2*i+2]]
             for purpose in ('prompt', 'decode'):
                 counts = [case['runs'][arm+'-'+tag]['resident'][0][label[:2]][purpose] for arm in ARMS]
                 row.append(' / '.join(map(str, counts)))
@@ -135,7 +135,7 @@ def table(data):
                 row.extend([f"{r['control'][i]:.2f} → {r['candidate'][i]:.2f}",
                             f"{r['paired_pct'][i]:+.3f}%"])
             yield '| ' + ' | '.join(row) + ' |'
-        summary = ['Grouped '+label.upper()]
+        summary = [summary_title+' '+label.upper()]
         for key in ('pp', 'tg'):
             r = case[key]
             summary.extend([f"{median(r['control']):.2f} → {median(r['candidate']):.2f}",
