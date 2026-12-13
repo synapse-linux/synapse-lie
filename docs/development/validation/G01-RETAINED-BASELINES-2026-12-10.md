@@ -686,6 +686,105 @@ python3 -B "$q/c1_scatter.py" "$d" --check-table "$v/G01-RETAINED-BASELINES-2026
 python3 -B "$d/review.py" "$d/remote" "$(cat "$d/plan.sha256")" | cmp - "$d/remote/review.stdout"
 ```
 
+#### Halo Q2 direct HC to packed SSM
+
+The [replay data](g01-halo-c1-ssm-2026-12-13.json) separate one synthetic
+experiment and one original-weight comparison. In the previous Q2 AR
+and MTP traces, 34 deferred HC mixers and their next three operations
+(Grid4, the convolution boundary and alpha/beta) cost 175.886 and
+176.521 ms respectively. The corresponding Q4 sums were 165.283 and
+165.176 ms. Q4 has a different normalization producer. The comparison
+between models suggested an experiment. Only the within-Q2 control
+can measure its effect.
+
+**Scope and mechanism.** The new mixer uses the existing HC weight
+panel and writes the same F16 values directly in the layout consumed
+by both SSM readers. Skipping the unused F32 destination avoids
+34 × 2,048 × 2,560 × 4 bytes of logical stores (680 MiB). Physical DRAM
+traffic was not measured. The first two groups retain their fixed
+readers. The remaining 34 require a compatible deferred input,
+weight mirror, exact tensor types and shapes. A missing mirror falls
+back before enqueue. Failure after enqueue propagates. No row-major
+identity survives a packed write. The Q4 producer guard stays in place.
+The new selection is limited to the first full Q2 chunk in the short
+gfx1151 C1 geometry. It does not extend to the release allocation.
+
+**Synthetic check.** The previous and new mixer plus consumer chains
+used in the synthetic check agree on 5,242,880 F16 words after
+permutation, 33,554,432 raw QKV positions (16,515,072 written),
+20,971,520 convolved outputs and 196,608 alpha/beta values. The test
+checked guards, untouched F32 storage and detection of a one-bit fault.
+After eight warmups all 24 paired times decreased. Chain medians were
+5.1725 and 4.9697 ms, with a paired change of −4.123%. Seven existing
+device functions retained their instruction bytes. The eight selected
+function bodies in both new executables matched the fixture. The
+complete fixture and application GPU images have different hashes.
+
+**Rejected R1.** With source `bca3a7ecf` the bench and traces ran to
+completion. The independent reviewer rejected the run. Both Q2 arms
+issued 36 fixed SSM projections per profile. An extra check for the
+GDN output panel, which defaults on for the Q4 path, prevented the Q2
+input panel from running. R1 contributes no throughput measurement.
+Its failure receipt and external release are part of the replay.
+
+**Original Q2 R2.** Source `afe9b36ac`, bench SHA256
+`f9b09d13fc2324eb6565bb07dacf9969e0c84d7b2a44051a26abe1a6fd3ed965`.
+R2 removes that extra condition in the host selector. The device images
+match R1. A regression test composes the pinned executor and checks the
+Q2 gate independently of the Q4 output policy. Both runs use the same
+reviewer and decision thresholds.
+Control A disables `LIE_DIAG_QWEN_Q2_SSM_PANEL` with value 0.
+B is the candidate default in this measured binary. Both modes use
+ABBA then BAAB, retaining all first calls. C1 corpus walk, native
+capacity 4,096, first physical PP2048, chunk 2,048, TG128, caches off,
+one request per process. Four separate TG1 traces identify the launches
+and device cost. Require the archived token IDs and counts, at least
+three PP wins in four pairs, median paired PP gain ≥0.1%, no pair
+losing over 2% TG and a reduction of at least 1% in the traced
+34-group sum. PP and TG are medians in tokens/s. The paired changes
+use individual ratios. The final two timing columns are GPU milliseconds.
+
+| Mode | A PP | B PP | Paired PP | Wins | A TG | B TG | Worst TG change | A chain | B chain | Gate |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| q2-ar | 1613.72 | 1626.93 | +0.925% | 4/4 | 30.666 | 30.688 | -0.165% | 175.789 | 167.631 | pass |
+| q2-mtp | 1612.63 | 1620.55 | +0.332% | 4/4 | 37.174 | 37.155 | -0.129% | 177.355 | 169.356 | pass |
+
+Paired PP gains ranged from 0.163% to 1.725% in AR and 0.259% to
+0.730% in MTP. In the profiles, the summed device cost decreased
+4.641% in AR and 4.510% in MTP. Only the mixer and two readers
+changed in each of 34 groups. All 2,048 timed output IDs match the
+archived sequence across 16 requests. Drafted, accepted and decode
+call counts remained 0/0/128 in AR and 78/57/71 in MTP. The MTP
+median TG is slightly lower in B. Both modes meet the preset gate.
+Keep the selector for this geometry only. The sample covers a single
+input. It establishes neither general task quality nor recovery of the
+historical long-context release.
+
+**Verification.** Five focused host tests and four sanitizer tests
+passed. The pinned composition test caught the R1 dependency. An
+obsolete Q4 test also assumed AR-only prefill. It now checks the
+existing MTP target allowance separately from the predictor. The
+Q4 runtime is unchanged. The relink used the previous GPU objects
+and regenerated the client build identities. Build logs retain the
+existing narrowing and libcrypto link warnings.
+
+R2 ran from 01:00:10 to 01:05:57 UTC on December 13. The sampled CPU
+peak was 89.625 °C. All 141 hashes verified. Strong retirement, release
+and two empty external process and KFD checks passed. The replay data
+include receipt digests for the synthetic test, the failed selection
+and the corrected run. Keep both native runs, their build records and
+the synthetic fixture under the same evidence parent. Run in the
+unified worktree with the report and offline receipts present.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+v=docs/development/validation
+d=evidence/g01-unified-ssm-q2-native-20261213-r2
+python3 -B "$q/c1_ssm_model.py" "$d" --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+    cmp - "$v/g01-halo-c1-ssm-2026-12-13.json"
+python3 -B "$d/review.py" "$d/remote" "$(cat "$d/plan.sha256")" | cmp - "$d/remote/review.stdout"
+```
+
 #### Halo Q4 short MTP cold PLE attribution
 
 The host relink of `ab45b9fcd` keeps its exact HIP device image and
