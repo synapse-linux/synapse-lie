@@ -1,3 +1,19 @@
+## December 13 — Deferred GDN update on eight original Q2 sessions
+
+The [model replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-original-weight-comparison)
+checks one physical 8K input per user and 128 generated tokens each.
+All six samples match all 1,024 expected IDs. Each MTP pass accepts
+330 of 686 proposals. The separate witness confirms 76 full pairs
+and an ordinary 15-position tail.
+
+With the update enabled, decode takes 2.64% and 5.13% less time across
+the two comparison orders. Median aggregate MTP TG rises from 79.33
+to 82.53 tok/s. The single AR observation reaches 89.96. Median PP
+falls 0.83% and the median sample takes 70.596 s versus 70.606 s.
+Wall time changes in opposite directions between pairs. Keep the
+switch disabled by default pending replication, task quality and
+real cache, cancellation and serial handoff checks.
+
 ## December 13 — Halo Q2 eight-user verification
 
 [Replay the position and GDN checks](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-positions-and-recurrent-rollback).
@@ -9,8 +25,8 @@ more per call than AR at equal emitted count on this input.
 An isolated GDN fixture cuts median chain latency by 49.88% across
 12 paired comparisons. The first state survives rejection and a compact
 update carries the second state through acceptance. All tested state
-comparisons pass bitwise. Production dispatch stays unchanged pending
-lifecycle and original-weight checks.
+comparisons pass bitwise. The original-weight screen above tests the
+same approach inside the provider.
 
 ## December 13 — Q2 prefill on Halo
 

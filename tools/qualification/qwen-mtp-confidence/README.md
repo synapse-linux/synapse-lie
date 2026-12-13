@@ -825,3 +825,29 @@ original synthetic replay reads the immutable recurrence from
 comparison verify the linked device code independently. Enable
 `LIE_DIAG_QWEN_BATCH_WITNESS=1` only in a separate diagnostic to count
 `LIE_QWEN_GDN_PAIR` dispatches. Both diagnostics default to off.
+
+### Q2 C8 original-weight comparison
+
+Replay the retained comparison from the qualification worktree.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q"
+python3 -B "$q/c8_gdn_model.py" evidence
+```
+
+Keep both `g01-unified-gdn-c8{,-build}-20261213-r1` directories, the
+preceding fixture evidence and the sibling Halo serving worktree's
+`g01-halo-q2-combined-c8-8k-20261211-r1` reference. The reader binds
+the release chain to the build, physical prompt IDs and eight output
+sequences. It checks draft and acceptance counts per user. Only the
+separate witness can log activations. Each of the 76 full pairs must
+match a 16-position verification. The final 15-position group follows
+the ordinary path.
+
+The AR control is a separate single observation. The two comparisons
+pair MTP off/on and on/off for the **deferred update switch**. Both
+arms use MTP. Report 65,536 tokens divided by prefill time, 1,024
+emitted tokens divided by decode time and the whole sample duration
+separately. A decode improvement in both orders qualifies this screen
+only. Recheck prefill, quality and state handoff before any default change.
