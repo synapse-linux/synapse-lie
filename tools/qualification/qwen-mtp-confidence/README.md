@@ -956,6 +956,51 @@ python3 -B -m unittest discover -s "$q"
 python3 -B "$q/gdn_serving.py" --cache evidence/g01-unified-gdn-cache-20261213-r1
 ```
 
+### Q2 generated checkpoint export and SSD restore
+
+The SSD replay uses the same eight prompts and continuations as the
+RAM test. Both live reuse and RAM retention are disabled. Each SSD
+process uses its own empty temporary directory with a 3,072 MiB quota
+and 1,024 MiB staging limit. Check eight completed writes before the
+follow-ups, eight reads with the expected per-request SSD token counts,
+and zero outstanding operations, errors, skipped writes or evictions.
+The async store publishes `prefill_reused` after the upload. RAM uses
+the owner's restore events. A suffix after verified reuse must run
+without cold ownership in both cases.
+
+The first window retains both cold controls. SSD readiness exceeded
+the client's 100 s limit before any SSD request. The client stopped its
+own server after the shutdown grace interval. The second window raises
+only the readiness wait in the client to the previous SSD limit of 480 s.
+It checks the output hashes of the two cold controls without rerunning
+them. The offline replay also checks the release chain, original model
+identity, instrumented server, failed startup, trace and scratch retirement.
+This tests session turnover within one process per arm. Restart durability
+and the independent native provider snapshot remain separate.
+
+**Frozen review failed.** The expected eight simultaneous deferred
+exports did not occur. During asynchronous writes other peers progressed.
+The last producing batch for each exported row had width 8, 8, 7, 6, 5,
+4, 3 and 2 in capture order. The separate diagnostic checks each job's
+last two-token commit. Two captures flush a deferred bank. Seven flushes
+occur during the seven-row decode. Neither those transitions nor the six
+narrower captures count as additional deferred exports. The strict RAM
+check still rejects this geometry.
+
+Both SSD arms read 775 tokens and compute 585 across eight continuations.
+All four arms give the same 896 output IDs and streamed text. Ordinary
+MTP accepts 438/438 proposals on both controls and the deferred run
+accepts 435/435. The latter has six more singleton outputs. The replay
+checks each count against actual two-position advances. Its exit code
+covers reproduction of these observations including review exit 1.
+Keep the all-eight SSD gate open.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+r=evidence/g01-unified-gdn-ssd-20261213
+python3 -B "$q/gdn_serving.py" --ssd "$r-r1" "$r-r2"
+~~~
+
 ## Uneven C8 answers and the last AR row
 
 The [client](gdn_pair/quality_cases.py) issues eight different questions

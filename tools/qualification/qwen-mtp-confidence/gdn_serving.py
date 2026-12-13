@@ -8,7 +8,7 @@ from pathlib import Path
 from gdn_cache import cache_review
 from gdn_handoff import handoff, physical_outputs
 from gdn_mixed import mixed_review
-from q4_serving import inventory, tokens
+from q4_serving import inventory, released_assets, tokens
 from report import check, read, sha
 from seed_peers.serving import review
 
@@ -18,6 +18,9 @@ MIXED_PLAN = "d295d9a39e347f840f1b04957cdba0e794a3f888556fc61eefad6c2ca6ae5b74"
 MIXED_PHASES = ["mixed-q2-" + suffix for suffix in ("ar", "mtp", "pair")]
 CACHE_PLAN = "fcd0cf14554e88aec185df03f9e1e89a79a9ece9ea37122f41baab2df5997ffa"
 CACHE_PHASES = ["cold-q2-ar", "cold-q2-mtp", "cache-q2-mtp", "cache-q2-pair"]
+SSD_CONTROL = "15a5391cea62866f59a156c8ba850de4547aa6f93de3005a3571a9294d090faf"
+SSD_PLAN = "54700b0ba85a5aa3ef2c3154a6c8d425ab68cebd261346d3a6cfb1d7e3e9d84d"
+SSD_PHASES = ["cold-q2-ar", "cold-q2-mtp", "ssd-q2-mtp", "ssd-q2-pair"]
 
 
 def first_tail(events, lines):
@@ -121,40 +124,93 @@ def mixed_report(scope):
     return result
 
 
-def cache_report(scope):
-    check(__debug__, "Trace assertions must be enabled")
+def cold_controls(scope, retry, plan):
+    """Keep both successful cold runs and the SSD startup failure in the chain."""
     root = scope / "remote"
-    result = inventory(scope, CACHE_PLAN, CACHE_PHASES)
-    check(result["review_exit"] == 0 and result["failure"] is None, "cache review failed")
+    first, closure, post = released_assets(scope, SSD_CONTROL, SSD_PHASES)
+    check(plan["predecessor_release_sha256"] == post["release_sha256"]
+          and plan["predecessor_strong_sha256"] == post["strong_sha256"]
+          and plan["model_assets"] == first["model_assets"]
+          and plan["assets"]["trace"]["sha256"] == first["assets"]["trace"]["sha256"],
+          "SSD predecessor or server changed")
+    check((root / "driver.py").read_bytes().replace(b"eventually(readiness, 100,",
+          b"eventually(readiness, 480,") == (retry / "driver.py").read_bytes(),
+          "client drift beyond the startup deadline")
+    check(closure["failure"] == "Phase failed: ssd-q2-mtp"
+          and set(closure["phases"]) == {"preflight-trace", *SSD_PHASES[:3]}
+          and "RuntimeError: Original-weights server not ready" in (root / "ssd-q2-mtp.stderr").read_text()
+          and read(root / "ssd-q2-mtp.server-exit.json") == {"returncode": -9}
+          and not (root / "ssd-q2-mtp.result.json").exists(), "unexpected failure scope")
+    for w in first["work"][:-1]:
+        cmd = read(root / (w["name"] + "-command.json"))
+        status = read(root / (w["name"] + "-exit.json"))
+        check(cmd["argv"] == w["argv"] and all(cmd["env"].get(k) == v for k, v in w["env"].items())
+              and status["peak_cpu_mc"] <= first["cpu_limit_mc"] and not status["error"]
+              and status["actual_exit_code"] == int(w["name"] == "ssd-q2-mtp"), "control drift")
+    return dict(plan_sha256=SSD_CONTROL, strong_sha256=post["strong_sha256"],
+                release_sha256=post["release_sha256"], failure=closure["failure"],
+                files=len(closure["artifact_hashes"]))
+
+
+def cache_report(scope, *, control=None):
+    check(__debug__, "Trace assertions must be enabled")
+    disk = control is not None
+    root = scope / "remote"
+    digest, names = (SSD_PLAN, SSD_PHASES) if disk else (CACHE_PLAN, CACHE_PHASES)
+    reviewed = names[2:] if disk else names
+    result = inventory(scope, digest, reviewed)
     plan = read(root / "plan.json")
-    original = read(root / "serving-review.json")
-    check(original["plan_sha256"] == CACHE_PLAN and set(original["phases"]) == set(CACHE_PHASES),
-          "unexpected cache comparison")
+    if disk:
+        result["control"] = cold_controls(control, root, plan)
+        err = (root / "review.stderr").read_text()
+        check(result["review_exit"] == 1 and result["failure"] == "Independent review failed"
+              and 'assert previous and len(previous["rows"]) == 8' in err
+              and err.rstrip().endswith("AssertionError") and not (root / "serving-review.json").exists(),
+              "unknown SSD review outcome")
+        result["all_eight_deferred_exports"] = False
+    else:
+        check(result["review_exit"] == 0 and result["failure"] is None, "cache review failed")
+        original = read(root / "serving-review.json")
+        check(original["plan_sha256"] == digest and set(original["phases"]) == set(reviewed),
+              "unexpected cache comparison")
     phases = {}
-    for name in CACHE_PHASES:
-        row = cache_review(root, name)
-        check(row == original["phases"][name], "cache replay differs")
-        trial = read(root / (name + ".result.json"))
-        warm = name.startswith("cache-")
+    for name in names:
+        run = root if name in reviewed else control / "remote"
+        row = cache_review(run, name, diagnose_ssd=disk and name in reviewed)
+        if not disk:
+            check(row == original["phases"][name], "cache replay differs")
+        trial = read(run / (name + ".result.json"))
+        warm = name.startswith(("cache-", "ssd-"))
+        if disk and warm:
+            check(read(root / (name + ".ssd-retired.json")) == {"removed": True},
+                  "temporary SSD directory retirement missing")
+            row["ssd"] = {tag: trial[tag]["ssd"] for tag in ("middle", "final")}
         check(all(r["usage"]["prompt_tokens"] == 47 for r in trial["generated"])
               and all(r["usage"]["prompt_tokens"] == 170 for r in trial["resumed"]),
               "unexpected generated or resumed prompt length")
         check(sorted(row["reused"]) == ([96] + [97]*7 if warm else [0]*8),
-              "unexpected RAM frontiers")
+              "unexpected generated frontiers")
         executor = trial["final"]["executor"]
         row["drafted"] = executor["mtp_drafted_tokens"]
         row["accepted"] = executor["mtp_accepted_tokens"]
-        check(row["drafted"] == row["accepted"] == (0 if name.endswith("-ar") else 438),
+        expected = 0 if name.endswith("-ar") else 435 if name == "ssd-q2-pair" else 438
+        check(row["drafted"] == row["accepted"] == expected,
               "unexpected repetitive MTP acceptance")
         row["computed_suffix_tokens"] = sum(r["timings"]["prefill_tokens"] for r in trial["resumed"])
         check(row["computed_suffix_tokens"] + sum(row["reused"]) == 8*170,
               "resumed token accounting")
-        status = read(root / (name + "-exit.json"))
-        row.update(peak_cpu_mc=status["peak_cpu_mc"], trace_sha256=sha(root / (name + ".trace.jsonl")),
-                   log_sha256=sha(root / (name + ".server.log")))
+        status = read(run / (name + "-exit.json"))
+        row.update(peak_cpu_mc=status["peak_cpu_mc"], trace_sha256=sha(run / (name + ".trace.jsonl")),
+                   log_sha256=sha(run / (name + ".server.log")))
         phases[name] = row
+    if disk:
+        pair = phases["ssd-q2-pair"]
+        check(pair["producing_widths"] == [8, 8, 7, 6, 5, 4, 3, 2]
+              and pair["deferred_exports"] == 2 and pair["handoff"]["narrower_flushes"] == {"7": 7}
+              and pair["handoff"]["pending_at_last_observation"] == 0,
+              "SSD export coverage changed")
     for field in ("physical", "text_sha256"):
-        check(all(r[field] == phases[CACHE_PHASES[0]][field] for r in phases.values()),
+        check(all(r[field] == phases[names[0]][field] for r in phases.values()),
               "cache and cold output mismatch")
     result.update(phases=phases, build=plan["assets"]["trace"]["identity"]["build_id"])
     return result
@@ -166,6 +222,10 @@ if __name__ == "__main__":
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--mixed", action="store_true")
     group.add_argument("--cache", action="store_true")
+    group.add_argument("--ssd", type=Path, metavar="COLD_CONTROL")
     args = parser.parse_args()
-    run = cache_report if args.cache else mixed_report if args.mixed else report
-    print(json.dumps(run(args.scope), sort_keys=True, indent=2))
+    if args.cache or args.ssd:
+        result = cache_report(args.scope, control=args.ssd)
+    else:
+        result = (mixed_report if args.mixed else report)(args.scope)
+    print(json.dumps(result, sort_keys=True, indent=2))

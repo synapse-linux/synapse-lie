@@ -1,13 +1,51 @@
 # SPDX-License-Identifier: MIT
-"""Counterexamples for generated RAM frontiers and the between-call witness."""
+"""Counterexamples for generated RAM and SSD frontiers and the between-call witness."""
 import unittest
 
-from gdn_cache import checkpoints, verify_row
+from gdn_cache import checkpoints, disk_counters, disk_exports, paired_counts, verify_row
 from gdn_handoff import handoff
 from test_gdn_handoff import fixture
 
 
 class ExportTest(unittest.TestCase):
+    def test_count_proposals_per_row_even_when_the_cohort_shrinks(self):
+        calls = [("decode", {}, dict(rows=[[1, 41, 1, 0], [2, 42, 2, 0]])),
+                 ("decode", {}, dict(rows=[[2, 44, 2, 0]]))]
+        self.assertEqual(paired_counts(calls, [1, 2]), {1: 0, 2: 2})
+        calls[-1][2]["rows"][0][2] = 3
+        with self.assertRaises(AssertionError):
+            paired_counts(calls, [1, 2])
+
+    def test_ssd_wait_does_not_change_the_producing_width(self):
+        rows = [[job, 97, 2, 0] for job in range(1, 9)]
+        calls = [("decode", {}, dict(ns=10, rows=rows)),
+                 ("decode", {}, dict(ns=12, rows=[[1, 99, 2, 0]]))]
+        row = [[2, 97, 0, 0]]
+        calls.append(("capture", dict(ns=15, rows=row), dict(ns=18, rows=row)))
+        log = ["G01_GDN 1 16 flush 2 1 0 40 0 0 1"]
+        with self.assertRaises(AssertionError):
+            checkpoints(calls, {2}, log, True)
+        self.assertEqual(disk_exports(calls, {2}, log, True)[2],
+                         dict(producing_widths=[8], deferred_exports=1))
+        with self.assertRaises(AssertionError):
+            disk_exports(calls, {2}, [], True)
+        rows[1][1] = 95
+        with self.assertRaises(AssertionError):
+            disk_exports(calls, {2}, log, True)
+
+    def test_ssd_needs_drained_writes_and_all_eight_reads(self):
+        middle = dict(enabled=True, quota_bytes=3072 << 20, pending=0, staging_bytes=0,
+                      errors=0, cancelled=0, evictions=0, skipped=0, disk_bytes=800,
+                      writes=8, entries=8, hits=0, read_bytes=0)
+        final = dict(middle, hits=8, read_bytes=800, read_ns=123)
+        disk_counters(middle, final)
+        for field in ("pending", "skipped", "errors", "entries", "writes"):
+            with self.assertRaises(AssertionError):
+                disk_counters(dict(middle, **{field: 1}), final)
+        for field in ("hits", "read_bytes", "read_ns"):
+            with self.assertRaises(AssertionError):
+                disk_counters(middle, dict(final, **{field: 0}))
+
     def test_between_call_flush_requires_a_capture_and_is_not_a_tail(self):
         events, records = fixture()
         events[-2]["ns"] += 1
@@ -42,6 +80,12 @@ class ExportTest(unittest.TestCase):
             ("prefill_begin", 97, 46), ("prefill_end", 143, 46),
             ("decode_begin", 143, 2), ("decode_end", 145, 2), ("retired", 145, 0))]
         verify_row(events, 9, 97, 143, 2)
+        disk = events[:1] + events[2:]
+        verify_row(disk, 9, 97, 143, 2, disk=True)
+        with self.assertRaises(AssertionError):
+            verify_row(events, 9, 97, 143, 2, disk=True)
+        with self.assertRaises(AssertionError):
+            verify_row(disk, 9, 97, 143, 2)
         for bad in (events[:2]+events[3:], events[:3]+[dict(kind="cold_acquired", rows=[[9]])]+events[3:]):
             with self.assertRaises(AssertionError):
                 verify_row(bad, 9, 97, 143, 2)

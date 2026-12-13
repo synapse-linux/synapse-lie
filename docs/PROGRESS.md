@@ -1,3 +1,14 @@
+## December 13 — SSD continuation and partial deferred export coverage
+
+The [Q2 C8 SSD diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#q2-generated-checkpoint-export-and-ssd-restore)
+preserves two negative results. R1 exceeded a 100 s readiness deadline
+after two successful cold controls. R2 ran both SSD arms with the previous
+480 s startup allowance. The reviewer rejected the all-eight export claim.
+Both arms restore all eight continuations and match cold AR and MTP IDs.
+Only two captures actually flush a deferred bank. Seven flushes occur
+during a narrower decode. Keep the candidate opt-in. The 123 local reader
+tests pass. No throughput conclusion follows from this observer.
+
 ## December 13 — C8 correction inputs verified independently
 
 The [GGUF replay](../tools/qualification/qwen-mtp-confidence/README.md#independent-check-of-the-c8-correction-prompts)
