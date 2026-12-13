@@ -1,3 +1,12 @@
+## December 13 — C1 after the AR singleton repair
+
+The [incremental replay](../tools/qualification/qwen-mtp-confidence/README.md#c1-after-the-singleton-repair)
+checks 16 Halo commands at four frontiers against the retained 256K
+walk. All 64 generated streams and speculation counts match. No PP or TG
+cell crosses the repeated loss screen. Q4 AR controls range from 603.19
+to 1,234.44 tok/s on the first block. The two paired PP differences have
+opposite signs at all four Q4 AR frontiers. Recovery remains open.
+
 ## December 13 — Retained Qwen control and the AR singleton failure
 
 The [historical comparison](../tools/qualification/qwen-mtp-confidence/README.md#retained-december-5-server)

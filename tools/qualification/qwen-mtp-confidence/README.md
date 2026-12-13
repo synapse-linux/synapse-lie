@@ -13,6 +13,32 @@ the selected logit using 32 waves of 32 lanes. On the subset path the
 distribution covers 98,304 prefix rows plus 1,024 table entries. Its
 denominator can differ from a softmax over the full 248,320 rows.
 
+## C1 after the singleton repair
+
+On Halo, compare the retained `795e47d80` bench with `36c51ff1f`, the
+build containing the repair for the last remaining AR row. This is a
+multi-change integration check. Use the same allocation of 262,273 tokens,
+YaRN2, 2,048-token increments, 128 generated IDs and original Q2 and Q4
+GGUFs. Each ABBA invocation visits 2K, 4K, 6K and 8K. Persistent reuse
+is off. The last three points restore temporary snapshots outside PP/TG.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence
+python3 -B "$tool/c1_release.py" \
+  evidence/g01-unified-ar-tail-first2k-20261213-r1 \
+  evidence/g01-unified-halo-walk256k-20261212-r1
+```
+
+The reader checks the plans, artifacts, release, original token prefixes,
+timers, 128 output IDs and MTP counts against the first four points of
+the long walk. All 64 comparisons match. A separated loss requires both
+new samples below 97% of the slower control. No row crosses that screen.
+Keep both paired deltas. At 2K Q2 AR PP changes by +22.22% and +0.35%.
+Q4 AR changes by +31.98% and −31.24%. The controls themselves vary
+by 104.65% on that Q4 block. System VM counter deltas cover whole
+commands including load. They cannot assign a cause to the PP interval.
+The prior 256K results still describe the earlier build.
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.
