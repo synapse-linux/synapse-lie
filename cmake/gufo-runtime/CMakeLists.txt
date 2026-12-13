@@ -298,7 +298,12 @@ set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/recurrent.hip"
   "LIE_QWEN_GDN_LOCAL_QK_C1_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/attention.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
-  "LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>"
+  "LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>")
+# The C1 engine selects the first SSM panel using the same build capability.
+set_property(SOURCE
+  "${LIE_ROOT}/kernels/hip/qwen_flash/attention.hip"
+  "${GUFO_SOURCE}/src/models/qwen38_flash_next/engine.cpp"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_F32_HEAD_PAIR_ENABLED=$<BOOL:${LIE_QWEN_F32_HEAD_PAIR_ENABLED}>")
 if(LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
   set(packed_v "${LIE_ROOT}/kernels/hip/qwen_flash/attention_packed_v.hip")

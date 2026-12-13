@@ -21,6 +21,13 @@ string(FIND "${engine}" [=[exec.lie_c1_q2_ssm_panel = options.decode_concurrency
 if(long_panel LESS 0)
   message(FATAL_ERROR "The Q2 release panel default requires C1 and the optimized F32 provider")
 endif()
+file(READ "${REPOSITORY}/cmake/gufo-runtime/CMakeLists.txt" provider)
+string(FIND "${provider}" [=["${GUFO_SOURCE}/src/models/qwen38_flash_next/engine.cpp"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_F32_HEAD_PAIR_ENABLED=$<BOOL:${LIE_QWEN_F32_HEAD_PAIR_ENABLED}>"]=] engine_flag)
+if(engine_flag LESS 0)
+  message(FATAL_ERROR "The engine translation unit needs the same F32 capability as attention")
+endif()
 string(FIND "${code}" "lie_qwen_ssm_q2_panel_dispatch(options_.lie_c1_q2_ssm_panel,
                 q2_panel, start_pos, n, session.max_context_, hc_state_.deferred.rows,
                 options_.lie_c1_q2_ssm_long_panel)" q2_ssm)
