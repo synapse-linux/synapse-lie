@@ -993,12 +993,46 @@ MTP accepts 438/438 proposals on both controls and the deferred run
 accepts 435/435. The latter has six more singleton outputs. The replay
 checks each count against actual two-position advances. Its exit code
 covers reproduction of these observations including review exit 1.
-Keep the all-eight SSD gate open.
+That fixture leaves the all-eight SSD gate open.
 
 ~~~sh
 q=tools/qualification/qwen-mtp-confidence
 r=evidence/g01-unified-gdn-ssd-20261213
 python3 -B "$q/gdn_serving.py" --ssd "$r-r1" "$r-r2"
+~~~
+
+### Q2 SSD export at a common terminal batch
+
+The two interval runs first reached eight rows at positions 76, 73, 69,
+65, 61, 57, 53 and 49. The terminal fixture uses the same eight 47-token
+requests in parse order. Cap their outputs at 49, 46, 42, 38, 34, 30, 26
+and 22 tokens respectively. Ten further accepted pairs per row would
+then end the cohort together. The driver waits only for each request
+witness before submitting the next. The trace determines whether this
+geometry actually occurred.
+
+Enable finish capture with a 64-token minimum. Disable continued and
+cold capture, live state and RAM retention. Both SSD arms must export
+eight distinct frontiers after the **same** width-eight call, with
+two committed tokens on every row and no intervening decode. Only the
+experimental arm must flush eight distinct pending banks inside those
+capture intervals. Verify a separate SSD read per continuation, with
+27 new prompt tokens and 16 output tokens. Compare the complete prompt
+and output IDs and streamed text with cold AR and MTP. This protocol
+tests semantic continuity. The observer changes timing.
+
+The December 13 run passes. In 11 full pair batches 88 updates commit,
+80 chain to a later pair and eight flush on export. Both SSD arms
+reuse 663 of 879 continuation tokens and prefill 216. Each records 24
+writes. The first eight preserve the generated prefixes. The other
+16 preserve the eight resumed prompts and their final outputs. All 415
+output IDs and streamed text agree across the four arms. There is no
+claim of a speedup or persistence across a GPU process restart.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q"
+python3 -B "$q/gdn_serving.py" --ssd-finish evidence/g01-unified-gdn-ssd-cohort-20261213-r1
 ~~~
 
 ## Uneven C8 answers and the last AR row

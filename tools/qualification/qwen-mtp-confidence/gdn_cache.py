@@ -91,7 +91,7 @@ def verify_row(events, job, cached, tokens, generated, *, disk=False):
     assert pos == tokens + generated
 
 
-def checkpoints(calls, jobs, records, enabled):
+def checkpoints(calls, jobs, records, enabled, *, terminal=None):
     """Only generation exports directly following accepted eight-way calls count."""
     captured = {}
     windows = []
@@ -105,9 +105,14 @@ def checkpoints(calls, jobs, records, enabled):
         job, pos, _, _ = begin["rows"][0]
         if job not in jobs:
             continue
-        assert end["rows"] == begin["rows"] and job not in captured and pos in (96, 97)
+        assert end["rows"] == begin["rows"] and job not in captured
         assert previous and len(previous["rows"]) == 8
         assert [job, pos, 2, 0] in previous["rows"]
+        if terminal is None:
+            assert pos in (96, 97)
+        else:
+            assert set(terminal) == jobs and pos == terminal[job]
+            assert not windows or previous["ns"] < windows[0][0]
         lo, hi = begin["ns"], end["ns"]
         assert previous["ns"] < lo < hi
         windows.append((lo, hi))
@@ -181,8 +186,9 @@ def paired_counts(calls, jobs):
     return counts
 
 
-def cache_review(root, name, *, diagnose_ssd=False):
+def cache_review(root, name, *, diagnose_ssd=False, finish_cohort=False):
     assert __debug__
+    assert not (finish_cohort and diagnose_ssd)
     def load(suffix):
         return json.loads((root / (name + suffix)).read_bytes())
 
@@ -198,6 +204,11 @@ def cache_review(root, name, *, diagnose_ssd=False):
     assert ("--kv-disk-dir" in argv) == disk and ("--mtp" in argv) == (mode == "mtp")
     if disk:
         disk_counters(sample["middle"]["ssd"], sample["final"]["ssd"])
+        if finish_cohort:
+            for flag, value in (("capture-finish", "on"), ("continued-interval-tokens", "0"),
+                                ("cold-max-tokens", "0"), ("min-tokens", "64")):
+                key = "--kv-cache-" + flag
+                assert argv.count(key) == 1 and argv[argv.index(key)+1] == value
     lines = (root / (name + ".trace.jsonl")).read_text().splitlines()
     events, calls = intervals(lines)
     jobs = [e["rows"][0][0] for e in events if e["kind"] == "admitted"]
@@ -205,11 +216,13 @@ def cache_review(root, name, *, diagnose_ssd=False):
     assert any(op == "decode" and len(b["rows"]) == 8 for op, b, _ in calls)
     records = [s for s in (root / (name + ".server.log")).read_text().splitlines() if "G01_GDN" in s]
     coverage = {}
+    positions = (96, 93, 89, 85, 81, 77, 73, 69) if finish_cohort else None
     if diagnose_ssd:
         assert disk
         captured, windows, coverage = disk_exports(calls, set(jobs[:8]), records, enabled)
     elif cached:
-        captured, windows = checkpoints(calls, set(jobs[:8]), records, enabled)
+        terminal = dict(zip(jobs[:8], positions)) if finish_cohort else None
+        captured, windows = checkpoints(calls, set(jobs[:8]), records, enabled, terminal=terminal)
     else:
         assert not any(op in ("capture", "restore") for op, _, _ in calls)
         captured, windows = {}, []
@@ -236,7 +249,14 @@ def cache_review(root, name, *, diagnose_ssd=False):
         assert meta["prefill_tokens"] == timing["prefill_tokens"] == len(prompt)-count
         assert len(prompt) == meta["prompt_tokens"] == reply["usage"]["prompt_tokens"]
         assert len(output) == meta["output_tokens"] == reply["usage"]["completion_tokens"]
-        assert len(output) == (96 if index < 8 else 16)
+        if finish_cohort:
+            assert job == jobs[index]
+            initial = index < 8
+            assert reply["case"] == ("survivor-" if initial else "resume-") + str(index % 8)
+            assert len(prompt) == (47 if initial else positions[index-8] + 27)
+            assert len(output) == (positions[index]-47 if initial else 16)
+        else:
+            assert len(output) == (96 if index < 8 else 16)
         verify_row(events, job, count, len(prompt), len(output), disk=disk)
         if index < 8:
             assert count == 0 and job in jobs[:8] and len(prompt) < 64

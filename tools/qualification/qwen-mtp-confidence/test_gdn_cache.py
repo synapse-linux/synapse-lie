@@ -4,10 +4,46 @@ import unittest
 
 from gdn_cache import checkpoints, disk_counters, disk_exports, paired_counts, verify_row
 from gdn_handoff import handoff
+from gdn_serving import finish_writes
 from test_gdn_handoff import fixture
 
 
 class ExportTest(unittest.TestCase):
+    def test_follow_up_writes_are_identified_per_session(self):
+        trace = [dict(kind="admitted", rows=[[job]]) for job in range(16)]
+        positions = [96, 93, 89, 85, 81, 77, 73, 69]
+        for job, pos in enumerate(positions):
+            for index, frontier in [(job, pos), (job+8, pos+27), (job+8, pos+43)]:
+                trace.append(dict(kind="capture_end", rows=[[index, frontier, 0, 0]]))
+        finish_writes(trace, positions, 24)
+        with self.assertRaises(ValueError):
+            finish_writes(trace, positions, 23)
+        trace[-1]["rows"][0][0] -= 1
+        with self.assertRaises(ValueError):
+            finish_writes(trace, positions, 24)
+
+    def test_terminal_exports_require_one_shared_last_batch(self):
+        terminal = dict(enumerate((96, 93, 89, 85, 81, 77, 73, 69), 1))
+        jobs = set(terminal)
+        rows = [[job, pos, 2, 0] for job, pos in terminal.items()]
+        calls = [("decode", {}, dict(ns=10, rows=rows))]
+        log = []
+        for job, pos in terminal.items():
+            row = [[job, pos, 0, 0]]
+            calls.append(("capture", dict(ns=job*10+1, rows=row), dict(ns=job*10+3, rows=row)))
+            log.append(f"G01_GDN {job} {job*10+2} flush {job} 1 0 40 0 0 1")
+        self.assertEqual(checkpoints(calls, jobs, log, True, terminal=terminal)[0], terminal)
+        with self.assertRaises(AssertionError):
+            checkpoints(calls, jobs, log, True)
+        with self.assertRaises(AssertionError):
+            checkpoints(calls, jobs, log, True, terminal={**terminal, 8: 70})
+        with self.assertRaises(AssertionError):
+            checkpoints(calls, jobs, log[:-1], True, terminal=terminal)
+        for group in (rows, rows[1:]):
+            interrupted = calls[:2] + [("decode", {}, dict(ns=15, rows=group))] + calls[2:]
+            with self.assertRaises(AssertionError):
+                checkpoints(interrupted, jobs, log, True, terminal=terminal)
+
     def test_count_proposals_per_row_even_when_the_cohort_shrinks(self):
         calls = [("decode", {}, dict(rows=[[1, 41, 1, 0], [2, 42, 2, 0]])),
                  ("decode", {}, dict(rows=[[2, 44, 2, 0]]))]

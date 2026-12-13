@@ -1,3 +1,14 @@
+## December 13 — All eight Q2 GDN banks exported at a shared SSD finish
+
+The [terminal cohort](../tools/qualification/qwen-mtp-confidence/README.md#q2-ssd-export-at-a-common-terminal-batch)
+uses ordered requests with separate output limits. Both SSD arms reach
+one final eight-row pair. The experimental path flushes eight distinct
+banks during those exports. All eight follow-ups restore a combined
+663 tokens and compute 216. The 415 output IDs and streamed text agree
+with cold AR and MTP. The review, 321 hashes, release checks and 125
+reader tests pass. The original staggered capture still covers two
+deferred exports. The scheduler, binary and defaults are unchanged.
+
 ## December 13 — SSD continuation and partial deferred export coverage
 
 The [Q2 C8 SSD diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#q2-generated-checkpoint-export-and-ssd-restore)

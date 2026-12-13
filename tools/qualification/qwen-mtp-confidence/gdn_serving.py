@@ -20,6 +20,7 @@ CACHE_PLAN = "fcd0cf14554e88aec185df03f9e1e89a79a9ece9ea37122f41baab2df5997ffa"
 CACHE_PHASES = ["cold-q2-ar", "cold-q2-mtp", "cache-q2-mtp", "cache-q2-pair"]
 SSD_CONTROL = "15a5391cea62866f59a156c8ba850de4547aa6f93de3005a3571a9294d090faf"
 SSD_PLAN = "54700b0ba85a5aa3ef2c3154a6c8d425ab68cebd261346d3a6cfb1d7e3e9d84d"
+SSD_FINISH = "ab230609289cba50e6f7cc29574ce8954913bfccf429a95ccca537ee8b910364"
 SSD_PHASES = ["cold-q2-ar", "cold-q2-mtp", "ssd-q2-mtp", "ssd-q2-pair"]
 
 
@@ -152,15 +153,35 @@ def cold_controls(scope, retry, plan):
                 files=len(closure["artifact_hashes"]))
 
 
-def cache_report(scope, *, control=None):
+def finish_writes(trace, positions, total):
+    """Reconcile the initial eight writes separately from follow-up saves."""
+    jobs = [e["rows"][0][0] for e in trace if e.get("kind") == "admitted"]
+    check(len(jobs) == 16 and len(set(jobs)) == 16 and len(positions) == 8,
+          "terminal cohort admission count")
+    saved = {job: [] for job in jobs}
+    for event in trace:
+        if event.get("kind") == "capture_end":
+            (job, position, _, _), = event["rows"]
+            saved[job].append(position)
+    check(total == sum(map(len, saved.values())) == 24, "terminal SSD write count")
+    for i, position in enumerate(positions):
+        check(saved[jobs[i]] == [position] and saved[jobs[8+i]] == [position+27, position+43],
+              "unexpected SSD prompt or output write")
+
+
+def cache_report(scope, *, control=None, finish=False):
     check(__debug__, "Trace assertions must be enabled")
-    disk = control is not None
+    diagnostic = control is not None
+    check(not (diagnostic and finish), "choose one SSD protocol")
+    disk = diagnostic or finish
     root = scope / "remote"
     digest, names = (SSD_PLAN, SSD_PHASES) if disk else (CACHE_PLAN, CACHE_PHASES)
-    reviewed = names[2:] if disk else names
+    if finish:
+        digest = SSD_FINISH
+    reviewed = names[2:] if diagnostic else names
     result = inventory(scope, digest, reviewed)
     plan = read(root / "plan.json")
-    if disk:
+    if diagnostic:
         result["control"] = cold_controls(control, root, plan)
         err = (root / "review.stderr").read_text()
         check(result["review_exit"] == 1 and result["failure"] == "Independent review failed"
@@ -176,8 +197,8 @@ def cache_report(scope, *, control=None):
     phases = {}
     for name in names:
         run = root if name in reviewed else control / "remote"
-        row = cache_review(run, name, diagnose_ssd=disk and name in reviewed)
-        if not disk:
+        row = cache_review(run, name, diagnose_ssd=diagnostic and name in reviewed, finish_cohort=finish)
+        if not diagnostic:
             check(row == original["phases"][name], "cache replay differs")
         trial = read(run / (name + ".result.json"))
         warm = name.startswith(("cache-", "ssd-"))
@@ -185,25 +206,43 @@ def cache_report(scope, *, control=None):
             check(read(root / (name + ".ssd-retired.json")) == {"removed": True},
                   "temporary SSD directory retirement missing")
             row["ssd"] = {tag: trial[tag]["ssd"] for tag in ("middle", "final")}
-        check(all(r["usage"]["prompt_tokens"] == 47 for r in trial["generated"])
-              and all(r["usage"]["prompt_tokens"] == 170 for r in trial["resumed"]),
-              "unexpected generated or resumed prompt length")
-        check(sorted(row["reused"]) == ([96] + [97]*7 if warm else [0]*8),
-              "unexpected generated frontiers")
+        if finish:
+            frontiers = [47 + r["usage"]["completion_tokens"] for r in trial["generated"]]
+            check(frontiers == [96, 93, 89, 85, 81, 77, 73, 69] and row["physical"]["ids"] == 415
+                  and row["reused"] == (frontiers if warm else [0]*8), "terminal frontier mismatch")
+            if warm:
+                trace = (run / (name + ".trace.jsonl")).read_text().splitlines()
+                finish_writes([json.loads(line) for line in trace], frontiers, row["ssd"]["final"]["writes"])
+        else:
+            check(all(r["usage"]["prompt_tokens"] == 47 for r in trial["generated"])
+                  and all(r["usage"]["prompt_tokens"] == 170 for r in trial["resumed"]),
+                  "unexpected generated or resumed prompt length")
+            check(sorted(row["reused"]) == ([96] + [97]*7 if warm else [0]*8),
+                  "unexpected generated frontiers")
         executor = trial["final"]["executor"]
         row["drafted"] = executor["mtp_drafted_tokens"]
         row["accepted"] = executor["mtp_accepted_tokens"]
-        expected = 0 if name.endswith("-ar") else 435 if name == "ssd-q2-pair" else 438
-        check(row["drafted"] == row["accepted"] == expected,
-              "unexpected repetitive MTP acceptance")
+        if finish:
+            check(row["drafted"] == row["accepted"] and
+                  (row["drafted"] == 0 if name.endswith("-ar") else row["drafted"] > 0),
+                  "terminal MTP acceptance")
+        else:
+            expected = 0 if name.endswith("-ar") else 435 if name == "ssd-q2-pair" else 438
+            check(row["drafted"] == row["accepted"] == expected,
+                  "unexpected repetitive MTP acceptance")
         row["computed_suffix_tokens"] = sum(r["timings"]["prefill_tokens"] for r in trial["resumed"])
-        check(row["computed_suffix_tokens"] + sum(row["reused"]) == 8*170,
+        check(row["computed_suffix_tokens"] + sum(row["reused"]) == (879 if finish else 8*170),
               "resumed token accounting")
         status = read(run / (name + "-exit.json"))
         row.update(peak_cpu_mc=status["peak_cpu_mc"], trace_sha256=sha(run / (name + ".trace.jsonl")),
                    log_sha256=sha(run / (name + ".server.log")))
         phases[name] = row
-    if disk:
+    if finish:
+        pair = phases["ssd-q2-pair"]["handoff"]
+        check(pair["pending_at_last_observation"] == 0 and pair["flushes"] == 8
+              and not pair["narrower_flushes"], "terminal SSD export coverage")
+        result["all_eight_deferred_exports"] = True
+    if diagnostic:
         pair = phases["ssd-q2-pair"]
         check(pair["producing_widths"] == [8, 8, 7, 6, 5, 4, 3, 2]
               and pair["deferred_exports"] == 2 and pair["handoff"]["narrower_flushes"] == {"7": 7}
@@ -223,9 +262,10 @@ if __name__ == "__main__":
     group.add_argument("--mixed", action="store_true")
     group.add_argument("--cache", action="store_true")
     group.add_argument("--ssd", type=Path, metavar="COLD_CONTROL")
+    group.add_argument("--ssd-finish", action="store_true")
     args = parser.parse_args()
-    if args.cache or args.ssd:
-        result = cache_report(args.scope, control=args.ssd)
+    if args.cache or args.ssd or args.ssd_finish:
+        result = cache_report(args.scope, control=args.ssd, finish=args.ssd_finish)
     else:
         result = (mixed_report if args.mixed else report)(args.scope)
     print(json.dumps(result, sort_keys=True, indent=2))
