@@ -38,10 +38,13 @@ lie_qwen_quad_variant lie_qwen_attention_f32_quad_scores(lie_qwen_quad_variant b
 /* Dense four-head plan for the short, initial 2,048-row F32 chunk. */
 bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_request*,
                                            lie_qwen_attention_plan*);
-/* The release allocation needs an independent, explicit opt-in. The short
- * selector alone must never expand to a larger context. */
+/* Keep the explicit diagnostic entry point independent of the model default. */
 bool lie_qwen_attention_f32_quad_dispatch(const lie_qwen_attention_model_request*,
     bool short_dpp, const char *release_override, lie_qwen_attention_plan*);
+/* The optimized Halo provider admits the release allocation for an ordinary
+ * C1 Antirez Q2 prompt. The model check is independent of draft decoding. */
+bool lie_qwen_attention_f32_quad_select(const lie_qwen_attention_model_request*,
+    bool short_dpp, bool q2_c1, const char *release_override, lie_qwen_attention_plan*);
 enum { LIE_QWEN_ATTENTION_COMPACT_BLOCKS = 512 };
 /* Size of the borrowed indexer score span for a qualified sparse chunk.
  * Zero keeps the paired bitmap path. Reuse starts after the last score

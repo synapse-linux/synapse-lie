@@ -12,7 +12,7 @@
     {
       "path": "src/models/qwen38_flash_next/engine.cpp",
       "old": "        exec.lie_c1_q2_mtp_gdn_panel16 = options.decode_concurrency == 1 &&",
-      "new": "        exec.lie_c1_q2_ssm_panel = options.decode_concurrency == 1 &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_SSM_PANEL\"));\n        exec.lie_c1_q2_ssm_long_panel = exec.lie_c1_q2_ssm_panel &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_SSM_LONG_PANEL\"));\n        exec.lie_c1_q2_mtp_gdn_panel16 = options.decode_concurrency == 1 &&",
+      "new": "        exec.lie_c1_q2_ssm_panel = options.decode_concurrency == 1 &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_SSM_PANEL\"));\n        exec.lie_c1_q2_ssm_long_panel = exec.lie_c1_q2_ssm_panel &&\n            lie_kernel_variant_enabled(LIE_QWEN_F32_HEAD_PAIR_ENABLED, std::getenv(\"LIE_DIAG_QWEN_Q2_SSM_LONG_PANEL\"));\n        exec.lie_c1_q2_mtp_gdn_panel16 = options.decode_concurrency == 1 &&",
       "count": 1
     },
     {

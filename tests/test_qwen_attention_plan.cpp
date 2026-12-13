@@ -524,12 +524,20 @@ static int mtp_first_chunk_default() {
     CHECK(candidate.launch.x == 0);
    }
    CHECK(lie_qwen_attention_f32_quad_dispatch(&qualified, enabled, knob, &candidate) == enabled);
+   for (bool q2_c1 : {false,true}) {
+    const bool automatic = knob ? opt_in : q2_c1;
+    candidate.launch.x = 37;
+    CHECK(lie_qwen_attention_f32_quad_select(&full, enabled, q2_c1, knob, &candidate) == automatic);
+    CHECK(candidate.launch.x == (automatic ? 6u : 37u));
+    CHECK(lie_qwen_attention_f32_quad_select(&qualified, enabled, q2_c1, knob, &candidate) == enabled);
+   }
   }
  }
  auto reject = [](const lie_qwen_attention_model_request& r) {
   lie_qwen_attention_plan sentinel{};
   sentinel.launch.x = 37;
   return !lie_qwen_attention_f32_quad_dispatch(&r, true, "1", &sentinel) &&
+         !lie_qwen_attention_f32_quad_select(&r, true, true, nullptr, &sentinel) &&
          sentinel.launch.x == 37;
  };
  CHECK(!lie_qwen_attention_f32_quad_dispatch(nullptr, true, "1", &wide));

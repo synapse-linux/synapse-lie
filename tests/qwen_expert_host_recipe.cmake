@@ -14,10 +14,12 @@ string(JSON code GET "${changed}" "${executor}")
 # On IQ2_XXS/Q2_K, automatic_q4_profile is false. Its fused_gdn default
 # must never decide whether the two upstream SSM readers can share input.
 string(JSON engine GET "${changed}" "src/models/qwen38_flash_next/engine.cpp")
-string(FIND "${engine}" [=[exec.lie_c1_q2_ssm_long_panel = exec.lie_c1_q2_ssm_panel &&
-            lie_kernel_variant_enabled(false, std::getenv("LIE_DIAG_QWEN_Q2_SSM_LONG_PANEL"));]=] long_panel)
+string(FIND "${engine}" [=[exec.lie_c1_q2_ssm_panel = options.decode_concurrency == 1 &&
+            lie_kernel_variant_enabled(true, std::getenv("LIE_DIAG_QWEN_Q2_SSM_PANEL"));
+        exec.lie_c1_q2_ssm_long_panel = exec.lie_c1_q2_ssm_panel &&
+            lie_kernel_variant_enabled(LIE_QWEN_F32_HEAD_PAIR_ENABLED, std::getenv("LIE_DIAG_QWEN_Q2_SSM_LONG_PANEL"));]=] long_panel)
 if(long_panel LESS 0)
-  message(FATAL_ERROR "The release allocation must require explicit opt-in under the Q2 C1 gate")
+  message(FATAL_ERROR "The Q2 release panel default requires C1 and the optimized F32 provider")
 endif()
 string(FIND "${code}" "lie_qwen_ssm_q2_panel_dispatch(options_.lie_c1_q2_ssm_panel,
                 q2_panel, start_pos, n, session.max_context_, hc_state_.deferred.rows,
