@@ -91,8 +91,8 @@ def check_receipts(run, build, reference, source):
                       sampled_both_before_after=overlap)
 
 
-def check_window(run, build, reference):
-    plan, result = check_receipts(run, build, reference, Path(__file__).resolve().parent)
+def check_window(run, build, reference, *, source=Path(__file__).resolve().parent):
+    plan, result = check_receipts(run, build, reference, source)
     remote = run / 'remote'
     strong = read(remote / 'strong-closure.json')
     receipt = read(remote / 'review-exit.json')
@@ -107,10 +107,12 @@ def check_window(run, build, reference):
 def measure(paths, spec, mode, tokens, expected, plan, *, reader=None):
     remote, reference = paths
     name = spec['name']
-    trial = '-new-' in name if reader is None else reader == 'trial'
+    trial = '-new-' in name if reader is None else reader in ('trial', 'demand')
     actual = read(remote / (name + '-command.json'))
     prior = read(reference / f'q4-{mode}-new-a-command.json')
     env = actual['env'].copy()
+    if reader == 'demand':
+        require(env.pop('G01_DEMAND_MISS', None) == '1', 'demand selector')
     if reader == 'auto':
         require(env.pop('XDG_CACHE_HOME') == str(Path(plan['alternate']['entry']).parents[2]),
                 'default backing root')
@@ -208,8 +210,9 @@ def check_order(plan, previous):
     return [mode for mode, _ in modes]
 
 
-def replay(run, build, reference, previous=None):
-    plan, result = check_window(run, build, reference)
+def replay(run, build, reference, previous=None, *, source=Path(__file__).resolve().parent,
+           measure_run=measure, compare_runs=compare):
+    plan, result = check_window(run, build, reference, source=source)
     remote = run / 'remote'
     tokens = read(remote / 'tokens.json')
     ref = reference / 'remote'
@@ -224,9 +227,9 @@ def replay(run, build, reference, previous=None):
         expected = [v['output_ids'] for v in map(json.loads, retained.read_text().splitlines())
                     if v['event'] == 'job']
         require(digest(expected) == plan['expected_output_sha256'][mode], 'output anchor')
-        runs = {spec['name'][len(name)+1:]: measure((remote,ref), spec, mode, tokens, expected, plan)
+        runs = {spec['name'][len(name)+1:]: measure_run((remote,ref), spec, mode, tokens, expected, plan)
                 for spec in plan['work'] if spec['name'].startswith(name+'-')}
-        case = compare(runs,mode)
+        case = compare_runs(runs,mode)
         prior = report['cases'][name]
         require(prior['reached'] == case['reached'] and prior['timing_screen'] == case['timing_screen']
                 and prior['archived_match'] == (case['changed_ids'] == 0), 'review mismatch')
