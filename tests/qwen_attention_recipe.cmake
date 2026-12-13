@@ -36,6 +36,17 @@ set(engine src/models/qwen38_flash_next/engine.cpp)
 lie_variant_files(ON ON guarded guarded_changed)
 string(JSON guarded_executor GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 string(JSON guarded_batch_tail GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
+# An uneven AR cohort can retire down to one row. The last output must
+# carry the same decode flag as direct C1, without widening verification.
+foreach(fragment IN ITEMS
+    "if (rows == 1 && !items.front().speculative && !items.front().session->mtp_enabled_)"
+    "return Dense(model_->output(), base.mixed, batch_logits_, rows, error, true);"
+    "return DenseBatch(model_->output(), base.mixed, batch_logits_, rows, error);")
+  string(FIND "${guarded_batch_tail}" "${fragment}" present)
+  if(present LESS 0)
+    message(FATAL_ERROR "Singleton AR vocabulary contract missing from ForwardBatch: ${fragment}")
+  endif()
+endforeach()
 # Only the wide verifier in the guarded recipe may request packed HC rows.
 string(JSON earlier_batch GET "${before_changed}" src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
 foreach(fragment IN ITEMS "false, std::getenv(\"LIE_DIAG_QWEN_Q4_GATE_ONE\")"

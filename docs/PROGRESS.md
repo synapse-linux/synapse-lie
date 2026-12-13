@@ -1,3 +1,19 @@
+## December 13 — Last AR row of an uneven cohort
+
+The clean `d43bae038` server stopped during the first eight Q2 answers
+in `g01-unified-gdn-quality-20261213-r1`. A host-only observation wrapper
+in r2 recorded the first failing call after the real observer returned.
+It saw the bound output in decode, K2560 M248320 Q8, one row, variant
+12 (planar), route 2 (native vector). Both windows retired and released
+with 50 verified artifacts each. Both failures precede the MTP tests.
+
+`ForwardBatch` lost the ordinary-decode flag when the cohort shrank to
+one AR row. Route that output through the same flagged Dense call as C1.
+The [binding](../src/models/qwen_q8_planar_owner.c) still checks source,
+mirror and geometry. Preserve all matrix checks, multi-row dispatch,
+speculative verification, prefill and numerical kernels. The host regression
+covers shrink and refill. GPU qualification requires the same uneven tasks.
+
 ## December 13 — Q2 generated RAM frontiers
 
 The [RAM replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-generated-checkpoint-export-and-ram-restore)
