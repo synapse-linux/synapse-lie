@@ -507,6 +507,46 @@ static int mtp_first_chunk_default() {
  CHECK(wide.heads_per_block == 4 && !wide.sparse &&
        wide.launch.x == 6 && wide.launch.y == chunk &&
        wide.launch.z == 1 && wide.launch.threads == 256);
+ auto full = qualified;
+ full.context_capacity = 262273;
+ full.mask_words = ((full.context_capacity + 3u) / 4u + 31u) / 32u;
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&full, &wide));
+ for (const char* knob : {static_cast<const char*>(nullptr), "", "0", "1", "10", "invalid"}) {
+  for (bool enabled : {false,true}) {
+   lie_qwen_attention_plan candidate{};
+   const bool opt_in = knob && knob[0]=='1' && knob[1]=='\0';
+   CHECK(lie_qwen_attention_f32_quad_dispatch(&full, enabled, knob, &candidate) == opt_in);
+   if (opt_in) {
+    CHECK(!candidate.sparse && candidate.heads_per_block == 4 &&
+          candidate.launch.x == 6 && candidate.launch.y == chunk &&
+          candidate.launch.z == 1 && candidate.launch.threads == 256);
+   } else {
+    CHECK(candidate.launch.x == 0);
+   }
+   CHECK(lie_qwen_attention_f32_quad_dispatch(&qualified, enabled, knob, &candidate) == enabled);
+  }
+ }
+ auto reject = [](const lie_qwen_attention_model_request& r) {
+  lie_qwen_attention_plan sentinel{};
+  sentinel.launch.x = 37;
+  return !lie_qwen_attention_f32_quad_dispatch(&r, true, "1", &sentinel) &&
+         sentinel.launch.x == 37;
+ };
+ CHECK(!lie_qwen_attention_f32_quad_dispatch(nullptr, true, "1", &wide));
+ CHECK(!lie_qwen_attention_f32_quad_dispatch(&full, true, "1", nullptr));
+ for (unsigned other : {8192u,16384u,262144u,262272u,262274u}) {
+  auto wrong=full; wrong.context_capacity=other; CHECK(reject(wrong));
+ }
+ auto bad=full; bad.ordinary_prefill=false; CHECK(reject(bad));
+ bad=full; bad.last_only=true; CHECK(reject(bad));
+ bad=full; bad.sparse=true; CHECK(reject(bad));
+ bad=full; bad.start_pos=chunk; CHECK(reject(bad));
+ bad.sparse=true; CHECK(reject(bad));
+ bad=full; bad.rows=1; CHECK(reject(bad));
+ bad=full; bad.rows=chunk-1; CHECK(reject(bad));
+ bad=full; bad.scratch_rows=chunk-1; CHECK(reject(bad));
+ bad=full; bad.kv_heads=4; CHECK(reject(bad));
+ bad=full; bad.head_dim=128; CHECK(reject(bad));
  for (unsigned allocation : {capacity-1,capacity+1,8192u}) {
   auto request=qualified;
   request.context_capacity=allocation;

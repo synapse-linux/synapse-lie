@@ -256,8 +256,21 @@ lie_qwen_quad_variant lie_qwen_attention_f32_quad_scores(lie_qwen_quad_variant b
 }
 bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_request *r,
         lie_qwen_attention_plan *out) {
-    if (!r || !out || r->start_pos || r->context_capacity != 2u * F32_CHUNK_ROWS)
+    return lie_qwen_attention_f32_quad_dispatch(r, true, NULL, out);
+}
+bool lie_qwen_attention_f32_quad_dispatch(const lie_qwen_attention_model_request *r,
+        bool short_dpp, const char *release_override, lie_qwen_attention_plan *out) {
+    if (!r || !out || r->start_pos || r->sparse)
         return false;
+    /* The dense kernel bounds each KV read by row + 1 and uses the same
+     * 2 x 256 stride for both allocations. Later chunks require a mask. */
+    if (r->context_capacity == 2u * F32_CHUNK_ROWS) {
+        if (!short_dpp)
+            return false;
+    } else if (r->context_capacity != F32_COMPACT_FRONTIER + 129u ||
+               !lie_kernel_variant_enabled(false, release_override)) {
+        return false;
+    }
     lie_qwen_attention_plan plan;
     if (!lie_qwen_attention_f32_prefill_plan(r, true, &plan))
         return false;

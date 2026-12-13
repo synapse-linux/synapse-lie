@@ -21,7 +21,7 @@ bool lie_qwen_attention_head_pair_prefill_plan(const lie_qwen_attention_model_re
  * qualified chunks through 8192 physical tokens when enabled. */
 bool lie_qwen_attention_f32_prefill_plan(const lie_qwen_attention_model_request*,
                                         bool enable_three_heads, lie_qwen_attention_plan*);
-/* Only after the short first-chunk plan succeeds. Overrides can disable
+/* Only after the dense first-chunk plan succeeds. Overrides can disable
  * a qualified choice but cannot admit a new phase or weight layout. */
 typedef enum {
     LIE_QWEN_QUAD_DENSE_DPP,
@@ -38,6 +38,10 @@ lie_qwen_quad_variant lie_qwen_attention_f32_quad_scores(lie_qwen_quad_variant b
 /* Dense four-head plan for the short, initial 2,048-row F32 chunk. */
 bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_request*,
                                            lie_qwen_attention_plan*);
+/* The release allocation needs an independent, explicit opt-in. The short
+ * selector alone must never expand to a larger context. */
+bool lie_qwen_attention_f32_quad_dispatch(const lie_qwen_attention_model_request*,
+    bool short_dpp, const char *release_override, lie_qwen_attention_plan*);
 enum { LIE_QWEN_ATTENTION_COMPACT_BLOCKS = 512 };
 /* Size of the borrowed indexer score span for a qualified sparse chunk.
  * Zero keeps the paired bitmap path. Reuse starts after the last score
