@@ -20,7 +20,7 @@ PLAN = '4050a8a968d67084e32a5fdb35bd91782fe11740fd5d9d01476ff2d80e7d74c6'
 HERE = Path(__file__).resolve().parent
 
 
-def proof_of_build(build, plan, ref):
+def proof_of_build(build, plan, ref, generator=generate):
     proof = read(build/'proof.json')
     asset = plan['assets']['observed']
     check(sha(build/'proof.json') == plan['observer_build_sha256']
@@ -33,7 +33,7 @@ def proof_of_build(build, plan, ref):
         for filename, digest in files.items():
             check(sha(HERE/folder/filename) == digest, filename)
     source = HERE.parents[2]/'src/row_reader.c'
-    check(generate(source.read_bytes()) == (build/'trial-reader.c').read_text()
+    check(generator(source.read_bytes()) == (build/'trial-reader.c').read_text()
           and sha(build/'trial-reader.c') == proof['trial_sha256']
           and sha(build/'reference.o') == proof['baseline_object'] ==
           'a60f62217a798428b7b05aae2c2bdb1f9b8509e86e5e13f3475f09af0b3be6fb'
@@ -96,19 +96,19 @@ def attribution(pairs):
                 remaining_change_ns=delta['tg_remaining'], stream_change_ns=delta['stream'])
 
 
-def audit(evidence):
+def panel(evidence, scope_name, digest, predecessor, parent, candidate, generator):
     def folder(suffix):
         return evidence/('g01-unified-'+suffix+'-20261213-r1')
 
-    scope, previous = folder('ple-cold'), folder('quad-quality')
+    scope, previous = folder(scope_name), folder(predecessor)
     ref = read(folder('long-quad-reverse')/'plan.json')
     base = original.report(folder('long-quad-first2k'), folder('long-quad-build'),
                            folder('ar-tail-first2k'), evidence/'g01-unified-halo-walk256k-20261212-r1')
-    plan, review, record = release(scope, PLAN, read(previous/'post-release.json'))
+    plan, review, record = release(scope, digest, read(previous/'post-release.json'))
     remote = scope/'remote'
     check(set(read(remote/'strong-closure.json')['artifact_hashes']) ==
           {f.name for f in remote.iterdir()} - {'strong-closure.json', 'release.json'}, 'inventory')
-    check(plan['parent_plan_sha256'] == sha(previous/'plan.json') == PREVIOUS
+    check(plan['parent_plan_sha256'] == sha(previous/'plan.json') == parent
           and plan['reference_plan_sha256'] == sha(folder('long-quad-reverse')/'plan.json') == reverse.PLAN
           and plan['orders'] == ORDERS
           and all(plan[k] == ref[k] for k in ('archived_outputs', 'expected_counts', 'model_assets',
@@ -117,13 +117,21 @@ def audit(evidence):
           and plan['qualification'] == base['gate']
           and read(remote/'preflight-observed.stdout') == plan['assets']['observed']['identity']
           and sha(scope/'offline-review.json') == sha(remote/'review.stdout'), 'reference drift')
-    proof = proof_of_build(folder('ple-cold-build'), plan, ref)
-    names = [name.replace('timing-', 'observe-') for name in timing_names()]
+    proof = proof_of_build(folder(scope_name+'-build'), plan, ref, generator)
+    names = [name.replace('timing-', 'observe-').replace('-quad-', '-'+candidate+'-')
+             for name in timing_names()]
     check([w['name'] for w in plan['work']] == ['preflight-observed', *names]
           and set(names) == set(review['probes']) and base['binary'] == proof['production'],
           'unexpected order, reviewer or source')
     steps = {w['name']: w for w in plan['work']}
     tokens = read(remote/'tokens.json')
+    return plan, ref, base, steps, tokens, review['probes'], record, proof
+
+
+def audit(evidence):
+    plan, ref, base, steps, tokens, probes, record, proof = panel(
+        evidence, 'ple-cold', PLAN, 'quad-quality', PREVIOUS, 'quad', generate)
+    remote = evidence/'g01-unified-ple-cold-20261213-r1/remote'
     samples, results = {}, {}
     for label, order in ORDERS.items():
         model, mode = label.split('-')
@@ -140,7 +148,7 @@ def audit(evidence):
                 check(step['argv'][0] == plan['assets']['observed']['path'], 'wrong observer')
                 job, note = reverse.one_job(remote, key, tokens, mode, ids, ref['expected_counts'][label])
                 jobs[arm].append(job)
-                obs, samples[key] = observation(remote, key, job, note, review['probes'][key], model, plan)
+                obs, samples[key] = observation(remote, key, job, note, probes[key], model, plan)
                 inputs.append(obs)
             pair = compare(*inputs)
             pair['per_call'] = {}
