@@ -1,0 +1,496 @@
+{
+  "binary": "404cf973b13afab8441a105e152b59678812c0f8a6f857f4aeea1d9af8a538e6",
+  "fixtures": {
+    "ar": {
+      "candidate_ms": 9.827669499999999,
+      "control_ms": 10.8753735,
+      "exact_words": 37748736,
+      "improving_pairs": 8,
+      "isa": {
+        "candidate": {
+          "dpp": 8,
+          "ds_bpermute": 80,
+          "sgprs": 33,
+          "symbol": "_ZN3lie8qwen_hip9attention32AttentionScalarHeadQuadScatterArEPKfPK6__halfS6_PfPKj",
+          "text_sha256": "f2683957fa87290735fa57462f19ae9d4df40d9736aa23e4a8b021ad87f682ca",
+          "vgprs": 119
+        },
+        "control": {
+          "dpp": 32,
+          "ds_bpermute": 80,
+          "sgprs": 37,
+          "symbol": "_ZN3lie8qwen_hip9attention31AttentionScalarHeadQuadDenseDppEPKfPK6__halfS6_PfPKj",
+          "text_sha256": "96a95955588d19bf1e275bf02ec93d5f1af6d1d13044e984d31ce33011310812",
+          "vgprs": 113
+        }
+      },
+      "paired_latency_pct": -9.505145189831627,
+      "passed": true,
+      "window": {
+        "hashes": 18,
+        "plan_sha256": "dd9374881b83a9b1a78e7514ce985efd6a40408af319e49bedebabf20acce385",
+        "release_sha256": "3c823be365aabdd72246c50e06d41c03de3709d1c63e36a4ffb1f06ba3c25ec4",
+        "released": "2026-12-12T23:50:00.652862+00:00",
+        "strong_sha256": "97a3a792596be986862c390d9a7fce81ddcb57c8b80523be8f177aadc39f2591"
+      }
+    },
+    "mtp": {
+      "candidate_ms": 9.1422965,
+      "control_ms": 10.715798,
+      "exact_words": 37748736,
+      "improving_pairs": 8,
+      "isa": {
+        "candidate": {
+          "dpp": 12,
+          "ds_bpermute": 80,
+          "sgprs": 34,
+          "symbol": "_ZN3lie8qwen_hip9attention30AttentionScalarHeadQuadScatterEPKfPK6__halfS6_PfPKj",
+          "text_sha256": "d7fbde77369217bef50fc268218d0892a67667152d97e75ef9f34d7a69636900",
+          "vgprs": 120
+        },
+        "control": {
+          "dpp": 48,
+          "ds_bpermute": 80,
+          "sgprs": 38,
+          "symbol": "_ZN3lie8qwen_hip9attention36AttentionScalarHeadQuadScorePrefetchEPKfPK6__halfS6_PfPKj",
+          "text_sha256": "c1e3e8286cd7e577b5624301479d3869f0cb1561a01e52aa38c454c9779ce37c",
+          "vgprs": 114
+        }
+      },
+      "paired_latency_pct": -14.565900686540006,
+      "passed": true,
+      "window": {
+        "hashes": 18,
+        "plan_sha256": "03d6cd88f6b3b2ec49c3ece65f5aecfaf3bb6d79ab3c74502c788d60c90c42a6",
+        "release_sha256": "ddf28a077769c83fd4943a96650bee1041d175698696d430db9ddec708f37884",
+        "released": "2026-12-12T23:48:37.772354+00:00",
+        "strong_sha256": "f07828a90e485d16434de67f8be1e5c9abca340aa5e64ecb52af6d3bd2d06e85"
+      }
+    }
+  },
+  "gate": {
+    "device_gain_pct": 1.0,
+    "improving_pairs": 3,
+    "max_tg_loss_pct": 2.0,
+    "median_pp_gain_pct": 0.1
+  },
+  "lowest_available_bytes": 49850941440,
+  "masked_rebuild": {
+    "gpu_execution": false,
+    "modes": {
+      "ar": {
+        "code_sha256": {
+          "candidate": "f2683957fa87290735fa57462f19ae9d4df40d9736aa23e4a8b021ad87f682ca",
+          "control": "96a95955588d19bf1e275bf02ec93d5f1af6d1d13044e984d31ce33011310812"
+        },
+        "identity": {
+          "engine": "gfx1151-hip",
+          "mode": "ar",
+          "synthetic": true
+        },
+        "program_sha256": "4749dbc200914c48acde5ce799ad66ace6fc4129e3896a3c4899e633e23ca844"
+      },
+      "mtp": {
+        "code_sha256": {
+          "candidate": "d7fbde77369217bef50fc268218d0892a67667152d97e75ef9f34d7a69636900",
+          "control": "c1e3e8286cd7e577b5624301479d3869f0cb1561a01e52aa38c454c9779ce37c"
+        },
+        "identity": {
+          "engine": "gfx1151-hip",
+          "mode": "mtp",
+          "synthetic": true
+        },
+        "program_sha256": "bdf8754863b57f56c3f75667df822ec9850cf4bd07b380e383827a4aa17e86bb"
+      }
+    },
+    "provider_flags_sha256": "430ca7925b920d4603f16d1c3486fd1514065019563eb44113fdda3e7df5e41f",
+    "source_sha256": "a0e1e9aaa6755b47b35dac3f3f25f27dce3b73f7d7274f5535a460661be32bed"
+  },
+  "matched_attention_functions": 30,
+  "passed": true,
+  "peak_cpu_mc": 89125,
+  "results": {
+    "q2-ar": {
+      "attention_ns": {
+        "control": 138509426,
+        "default": 124003794
+      },
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "default_ssm_grid": {
+        "DenseF16SsmGrid4FixedKernel": {
+          "calls": 36,
+          "ns": 145783846
+        }
+      },
+      "default_top_five": {
+        "AttentionScalarHeadQuadScatterAr": {
+          "calls": 12,
+          "ns": 124003794
+        },
+        "DenseF16GEMMKernel": {
+          "calls": 172,
+          "ns": 106850493
+        },
+        "DenseF16SsmGrid4FixedKernel": {
+          "calls": 36,
+          "ns": 145783846
+        },
+        "RoutedIq2FeatureWideKernel": {
+          "calls": 48,
+          "ns": 130827663
+        },
+        "RoutedQ2HalfStorageKernel": {
+          "calls": 48,
+          "ns": 148249540
+        }
+      },
+      "device_gain_pct": 10.472667759088106,
+      "launches": {
+        "control": "AttentionScalarHeadQuadDenseDpp",
+        "default": "AttentionScalarHeadQuadScatterAr"
+      },
+      "matched_timed_ids": 1024,
+      "order": "ABBABAAB",
+      "passed": true,
+      "pp": {
+        "control": [
+          1592.4865278808386,
+          1598.6676691156,
+          1599.0807621774532,
+          1592.2377315921442
+        ],
+        "default": [
+          1615.9997254315467,
+          1612.861330483506,
+          1615.3841029321616,
+          1608.4775197230151
+        ],
+        "median_pct": 1.0197397190100155,
+        "paired_pct": [
+          1.4765084124132466,
+          0.8878431485236815,
+          1.0195445496141264,
+          1.0199348884059045
+        ]
+      },
+      "prefill_dispatches": 1551,
+      "tg": {
+        "control": [
+          30.568232815324194,
+          30.694436168303888,
+          30.684064419323438,
+          30.69916043734573
+        ],
+        "default": [
+          30.752918275535517,
+          30.70864535800099,
+          30.710355061666423,
+          30.606882622874863
+        ],
+        "median_pct": 0.06598707093633527,
+        "paired_pct": [
+          0.6041744752700806,
+          0.046292395205393966,
+          0.08568174666727657,
+          -0.3005874204905279
+        ]
+      },
+      "timing_pass": true
+    },
+    "q2-mtp": {
+      "attention_ns": {
+        "control": 133952538,
+        "default": 112939271
+      },
+      "counts": [
+        78,
+        57,
+        71
+      ],
+      "default_ssm_grid": {
+        "DenseF16SsmGrid4FixedKernel": {
+          "calls": 36,
+          "ns": 146558585
+        }
+      },
+      "default_top_five": {
+        "AttentionScalarHeadQuadScatter": {
+          "calls": 12,
+          "ns": 112939271
+        },
+        "DenseF16GEMMKernel": {
+          "calls": 172,
+          "ns": 108001190
+        },
+        "DenseF16SsmGrid4FixedKernel": {
+          "calls": 36,
+          "ns": 146558585
+        },
+        "RoutedIq2FeatureWideKernel": {
+          "calls": 48,
+          "ns": 130680622
+        },
+        "RoutedQ2HalfStorageKernel": {
+          "calls": 48,
+          "ns": 149481029
+        }
+      },
+      "device_gain_pct": 15.687098814059052,
+      "launches": {
+        "control": "AttentionScalarHeadQuadScorePrefetch",
+        "default": "AttentionScalarHeadQuadScatter"
+      },
+      "matched_timed_ids": 1024,
+      "order": "ABBABAAB",
+      "passed": true,
+      "pp": {
+        "control": [
+          1592.9344942494738,
+          1586.7154345204992,
+          1585.0825601706163,
+          1583.705402350329
+        ],
+        "default": [
+          1613.4053057054061,
+          1607.2088250436555,
+          1608.8743712906053,
+          1606.8185268868826
+        ],
+        "median_pct": 1.375496939239229,
+        "paired_pct": [
+          1.2851006447429203,
+          1.2915605455964707,
+          1.500982454656996,
+          1.4594333328819875
+        ]
+      },
+      "prefill_dispatches": 1552,
+      "tg": {
+        "control": [
+          37.19881839011225,
+          37.20025042325079,
+          37.117660817177054,
+          37.11946834564997
+        ],
+        "default": [
+          37.2196502755706,
+          37.119992239323224,
+          37.248463573555746,
+          37.23108884400484
+        ],
+        "median_pct": 0.1783537756901432,
+        "paired_pct": [
+          0.056001470906630324,
+          -0.21574635389390862,
+          0.3524003223774219,
+          0.3007060804736561
+        ]
+      },
+      "timing_pass": true
+    },
+    "q4-ar": {
+      "attention_ns": {
+        "control": 139013814,
+        "default": 123383369
+      },
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "default_ssm_grid": {
+        "DenseF16SsmGrid4FixedKernel": {
+          "calls": 2,
+          "ns": 7942001
+        },
+        "DenseF16SsmGrid4VectorWindowKernel": {
+          "calls": 34,
+          "ns": 129699089
+        }
+      },
+      "default_top_five": {
+        "AttentionScalarHeadQuadScatterAr": {
+          "calls": 12,
+          "ns": 123383369
+        },
+        "DenseF16SsmGrid4VectorWindowKernel": {
+          "calls": 34,
+          "ns": 129699089
+        },
+        "Q4DimensionOwnerNextInject": {
+          "calls": 46,
+          "ns": 99573484
+        },
+        "RoutedDownPadAliasKernel": {
+          "calls": 96,
+          "ns": 141383471
+        },
+        "RoutedPairDsHalfWaveKernel": {
+          "calls": 48,
+          "ns": 197173904
+        }
+      },
+      "device_gain_pct": 11.243807036328057,
+      "launches": {
+        "control": "AttentionScalarHeadQuadDenseDpp",
+        "default": "AttentionScalarHeadQuadScatterAr"
+      },
+      "matched_timed_ids": 1024,
+      "order": "BAABABBA",
+      "passed": true,
+      "pp": {
+        "control": [
+          1697.4559861618748,
+          1703.2482984291682,
+          1698.65138053607,
+          1702.0292850543794
+        ],
+        "default": [
+          1718.41858337863,
+          1716.248907659527,
+          1717.401894020578,
+          1716.291341028354
+        ],
+        "median_pct": 0.9708956434748339,
+        "paired_pct": [
+          1.2349420183879856,
+          0.7632832654140165,
+          1.103847069467001,
+          0.8379442174826668
+        ]
+      },
+      "prefill_dispatches": 1395,
+      "tg": {
+        "control": [
+          28.874116593075545,
+          28.92722442437561,
+          28.971044121767157,
+          28.936888287420796
+        ],
+        "default": [
+          28.9638420826161,
+          28.94338784001727,
+          28.88460709992335,
+          28.98506642526128
+        ],
+        "median_pct": 0.11118499099901369,
+        "paired_pct": [
+          0.31074713316796565,
+          0.05587613731803387,
+          -0.2983565986800718,
+          0.1664938446799935
+        ]
+      },
+      "timing_pass": true
+    },
+    "q4-mtp": {
+      "attention_ns": {
+        "control": 133431911,
+        "default": 111843139
+      },
+      "counts": [
+        89,
+        67,
+        61
+      ],
+      "default_ssm_grid": {
+        "DenseF16SsmGrid4FixedKernel": {
+          "calls": 2,
+          "ns": 7841682
+        },
+        "DenseF16SsmGrid4VectorWindowKernel": {
+          "calls": 34,
+          "ns": 129671212
+        }
+      },
+      "default_top_five": {
+        "AttentionScalarHeadQuadScatter": {
+          "calls": 12,
+          "ns": 111843139
+        },
+        "DenseF16SsmGrid4VectorWindowKernel": {
+          "calls": 34,
+          "ns": 129671212
+        },
+        "Q4DimensionOwnerNextInject": {
+          "calls": 46,
+          "ns": 99559530
+        },
+        "RoutedDownPadAliasKernel": {
+          "calls": 96,
+          "ns": 141563385
+        },
+        "RoutedPairDsHalfWaveKernel": {
+          "calls": 48,
+          "ns": 197229548
+        }
+      },
+      "device_gain_pct": 16.17961688340055,
+      "launches": {
+        "control": "AttentionScalarHeadQuadScorePrefetch",
+        "default": "AttentionScalarHeadQuadScatter"
+      },
+      "matched_timed_ids": 1024,
+      "order": "BAABABBA",
+      "passed": true,
+      "pp": {
+        "control": [
+          1708.6730318335772,
+          1705.5457138017275,
+          1707.8329913586786,
+          1704.3444348815112
+        ],
+        "default": [
+          1733.0986818138588,
+          1731.4041379152131,
+          1731.8735156113578,
+          1735.968920792445
+        ],
+        "median_pct": 1.4728238699981855,
+        "paired_pct": [
+          1.429509890143832,
+          1.516137849852539,
+          1.4076624807179527,
+          1.8555219980010973
+        ]
+      },
+      "prefill_dispatches": 1396,
+      "tg": {
+        "control": [
+          37.00769930120671,
+          36.9704086477878,
+          36.959918263972355,
+          37.03158931093277
+        ],
+        "default": [
+          36.95107674004323,
+          36.98277147593888,
+          36.99108702127964,
+          37.00904257695039
+        ],
+        "median_pct": -0.013722672093285926,
+        "paired_pct": [
+          -0.15300211100028882,
+          0.03343979307575129,
+          0.0843312398167928,
+          -0.06088513726232314
+        ]
+      },
+      "timing_pass": true
+    }
+  },
+  "shared_attention_image": "7f5e8a3d1a3aac197d3a187f25c0f5d946cec71de405a4ae7842c24f035009c2",
+  "source": "0ac672d25d82ca184fc9a888640342de28dcf028",
+  "tokens_sha256": "e6d20d94f0ec251a0c2db2988aae96f7cd204fa71533b6de766717be0f758ab5",
+  "window": {
+    "hashes": 269,
+    "plan_sha256": "fe48396a7b0f2a026f0cdf7e2511e1e1bc0ba241feef0ce4eb9a7480fa51bb1c",
+    "release_sha256": "2f35badf5a812cca2bcf68cdd090fa396b7dd310889daf3e0f077bb63a7e34c0",
+    "released": "2026-12-13T00:18:04.058968+00:00",
+    "strong_sha256": "29886bd5d034186671a8d8be13230f42e59c92faa96706fdb94bbcf1b4226a60"
+  }
+}

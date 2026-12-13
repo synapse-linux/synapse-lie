@@ -24,7 +24,7 @@ feeds the development table in README and the Pages preview.
 | Contract | Verified evidence | Evidence still required |
 | --- | --- | --- |
 | Comparable baselines | [Fixed-2K recovery](#fixed-2048-recovery-and-release-references), [Halo release walk](#matched-halo-c1-release-walk-through-256k) and [matched Spark MLX engines](#matched-mlx-fixed-2k-c1-and-c5) distinguish physical inputs, warmup, KV, timer and weight formats. | Reconcile the final integrated Halo matrix with the release and matched controls. Preserve unresolved peak claims as separate leads when the original protocol cannot be reconstructed. |
-| Repair confirmed regressions | [Short Halo attention attribution](#current-halo-2k-mtp-recovery-recheck) and [Q4 blocked-read observer](#halo-q4-device-counters-during-the-cold-ple-gather) distinguish the extra F32 device work and the intermittent storage cost. [Spark original Q4 C8](#spark-original-q4-c8-with-aligned-direct-gateup-loads) qualifies a matched decode gain with output parity. | The Halo short-MTP PP deficit and long-allocation Q4 variability remain open. Keep the current precision and storage contracts until a candidate passes the relevant numerical, quality and paired timing checks. |
+| Repair confirmed regressions | [Short Halo attention attribution](#current-halo-2k-mtp-recovery-recheck), [four-head F32 reduction](#halo-c1-four-head-f32-score-reduction) and [Q4 blocked-read observer](#halo-q4-device-counters-during-the-cold-ple-gather) distinguish the extra F32 device work and the intermittent storage cost. [Spark original Q4 C8](#spark-original-q4-c8-with-aligned-direct-gateup-loads) qualifies a matched decode gain with output parity. | The Halo short-MTP PP deficit and long-allocation Q4 variability remain open. Keep the current precision and storage contracts until a candidate passes the relevant numerical, quality and paired timing checks. |
 | Cold ownership and concurrent decode | [Eight-user real-model admission](#halo-seven-decoders-and-eight-cold-prompts), [policy comparison](#uninstrumented-halo-policy-comparison), [SSD exemption](#real-ssd-hits-alongside-cold-prefill), [live reuse](#real-live-kv-continuation-alongside-cold-work) and [unified host qualification](#unified-halo-and-spark-host-qualification). | The [unified serving replay](#unified-halo-server-and-embedded-predictor-admission) passes offline. Preserve the remote wrapper failure and repeat affected cases on the final candidate. Confirm the final report's latency populations retain staggered arrivals. |
 | Spark SP qualification | [SP12 and SP16 scope](#spark-sp12-and-retained-sp16-inputs), [unified automatic Q4 trace](#spark-original-q4-c8-with-aligned-direct-gateup-loads), [deep Q2 C4](#spark-original-q2-matched-c1-and-c4-at-256k) and [deep Q4 C2](#spark-original-q4-c2-at-256k). | Finish SP12 and SP16–SP18 in their existing scopes. Keep memory-refused geometries separate from executed cohorts and keep the shared task-quality failures visible. |
 | Point | [Correct gfx1150 cross-build and hardware baseline](#point-current-source-cross-build). | Original-weight load, selected path, output, memory, PP and TG on Point. The active router holds the GPU. |
@@ -557,6 +557,132 @@ v=docs/development/validation
 d=evidence/g01-unified-c1-q2-dpp-model2k-20261212-r1
 python3 -B "$q/c1_integrated.py" "$d" --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
     cmp - "$v/g01-halo-c1-q2-dpp-2026-12-12.json"
+python3 -B "$d/review.py" "$d/remote" "$(cat "$d/plan.sha256")" | cmp - "$d/remote/review.stdout"
+```
+
+#### Halo C1 four-head F32 score reduction
+
+A previous softmax change saved device time but missed the full-prompt
+gate. The next comparison changes the score sum alone, keeping the
+corrected F32 path for split prompts. In the previous control traces,
+12 eligible dispatches took 138.35/138.20 ms on Q2/Q4 AR and
+134.48/131.57 ms on Q2/Q4 MTP. This was 10.17–11.30% of the
+respective first prefill spans. The recurrent
+updates, expert kernels and token sampler are outside this change.
+
+**Mechanism.** Each wave previously reduced four independent head
+sums in five steps per head for each key. The existing
+`scatter_reduce_sum<4>` helper shares the work. Each group of eight
+lanes finishes one head. Two exchanges across lane offsets 8 and
+16 restore all 128 head/key slots per tile. The symbolic check
+loses 64 slots when the second exchange is omitted. Pair order is
+preserved up to commutation. Both paths retain the scale, invalid-key
+mask, F32 softmax and ordered value accumulation. AR retains ordinary
+key loads. MTP retains the full-tile key lookahead. Both run on the
+first dense 2,048 positions with 24 query heads, two KV heads, D256,
+no sparse mask and capacity 4,096 on gfx1151. Longer allocations
+do not select this specialization.
+
+**Isolated checks.** The first header-only build produced different
+control instructions. It was excluded before GPU timing. Rebuilding
+with the provider definitions and includes reproduced the control.
+The resulting AR and MTP fixtures each matched all 37,748,736 finite
+F32 words across three inputs and detected a one-bit error. Event
+timings use eight pairs each. Static instruction counts describe the
+compiled functions. They do not measure executed instructions or
+DRAM bandwidth.
+
+| Mode | Median A → B (ms) | Paired time change | Faster pairs | VGPR A → B | Static v_add_f32_dpp A → B |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR | 10.8754 → 9.8277 | -9.505% | 8/8 | 113 → 119 | 32 → 8 |
+| MTP | 10.7158 → 9.1423 | -14.566% | 8/8 | 114 → 120 | 48 → 12 |
+
+Neither version spills. Each uses 12,544 bytes of LDS. At
+`0ac672d25`, 30 prior attention functions retain their exact device
+code. The two added functions match the isolated fixtures byte for
+byte. Bench and server share the attention image. The
+[portable replay](g01-halo-c1-scatter-2026-12-12.json) includes
+the image and kernel hashes, per-run rates, pair changes, input hash,
+gates and closure records. The versioned HIP fixture reproduces the
+four function hashes in a masked build. Only the original two
+synthetic executables were timed in isolation.
+
+**Original models.** A sets `LIE_DIAG_F32_SCORE_SCATTER=0`. B
+uses the tested build's default. All other settings are identical
+within a pair. The two sets run Q2 MTP, Q4 MTP, Q2 AR and Q4 AR
+in that order. Q2 uses ABBA then BAAB, Q4 uses BAAB then ABBA.
+All 32 measurements include first uses with no warmup. Each process
+runs one native C1 corpus-walk point with 2,048 physical tokens,
+chunk 2,048, native RoPE, EOS ignored, cache off and TG128.
+The eight separate TG1 traces must match every other launch and
+show exactly twelve calls to the selected leaf. These traces
+provide the device time change only.
+
+Each row requires exact output and speculative counters, at least
+1% less attention time, a median paired PP gain of at least 0.1%,
+three or more PP wins and no individual TG loss over 2%. Rates
+are medians in tokens/s. Delta columns summarize the four paired
+rate changes. The device column gives the reduction in attention
+time, with positive values indicating savings.
+
+| Case | Device saving | PP A → B | Δ PP | PP wins | TG A → B | Δ TG | Worst TG | Gate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| Q2-AR | +10.47% | 1595.58 → 1614.12 | +1.020% | 4/4 | 30.69 → 30.71 | +0.066% | -0.301% | Pass |
+| Q2-MTP | +15.69% | 1585.90 → 1608.04 | +1.375% | 4/4 | 37.16 → 37.23 | +0.178% | -0.216% | Pass |
+| Q4-AR | +11.24% | 1700.34 → 1716.85 | +0.971% | 4/4 | 28.93 → 28.95 | +0.111% | -0.298% | Pass |
+| Q4-MTP | +16.18% | 1706.69 → 1732.49 | +1.473% | 4/4 | 36.99 → 36.99 | -0.014% | -0.153% | Pass |
+
+All 4,096 timed output IDs matched the archived reference.
+The Q2 MTP runs proposed 78 tokens, accepted 57 and used 71 decode
+calls each. Q4 proposed 89, accepted 67 and used 61 calls. AR made
+128 calls with no proposals. This is a fixed-input regression check.
+Task quality, other contexts, serving and C8 still require their own
+evidence.
+
+**Decision.** Keep the four-head score reduction on the eligible
+short C1 path. All 16 PP pairs improved. The smallest PP gain
+was 0.76%. The largest individual TG loss was 0.30%. This supports
+a prefill improvement only. Keep the existing softmax and leave its
+separate DPP diagnostic off. Even the new Q2 and Q4 AR medians
+remain below the approximate 1,700 and 1,800 PP leads. The results
+do not establish equivalent historical quality or full recovery.
+
+The TG1 traces also identify a separate difference in the shared
+SSM projection. Q2 uses 36 fixed Grid4 launches, 145.78 ms in AR and
+146.56 ms in MTP. Q4 uses 34 vector-window launches **plus two
+fixed launches**, 137.64 and 137.51 ms in total. The five largest
+kernel families and the complete Grid4 breakdown are available in
+the replay. The latter overlaps the former. The Q4 input uses a
+deferred HC normalization buffer. Verify whether Q2 can provide
+equivalent data and lifetime before comparing this path on Q2.
+Cross-model timing alone does not isolate a cause.
+
+**Verification.** All three normal host tests and two ASan/UBSan
+launch tests passed. The local masked link retained the libcrypto
+3/4 warning through libcurl. TLS compatibility remains untested.
+Rebuilding the portable fixture initially used an absent clang alias
+(exit 127). With the configured clang-22 the audit helper then lacked
+two Python imports. The corrected checks pass. No model job was
+restarted for these local checks. The model window reached
+89.125 °C peak CPU with at least
+46.43 GiB available. The sealed model
+inventory contains 269 hashes. The external check confirmed
+two empty owned process and KFD scans and unchanged model metadata.
+
+From the unified tree at `beb260ba3`, use the fixture instructions in
+`tools/qualification/qwen-mtp-confidence/README.md`.
+Raw inputs and logs are under `evidence/g01-unified-c1-scatter`
+with suffixes `-20261212-r1` (MTP), `-ar-20261212-r1` (AR) and
+`-native-20261212-r1` (original weights). Insert `-build` before
+the date for their build logs. The label dates the preparation.
+The native run took place on December 13 UTC.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+v=docs/development/validation
+d=evidence/g01-unified-c1-scatter-native-20261212-r1
+python3 -B "$q/c1_scatter.py" "$d" --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+    cmp - "$v/g01-halo-c1-scatter-2026-12-12.json"
 python3 -B "$d/review.py" "$d/remote" "$(cat "$d/plan.sha256")" | cmp - "$d/remote/review.stdout"
 ```
 
