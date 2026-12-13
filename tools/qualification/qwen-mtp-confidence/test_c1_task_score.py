@@ -3,6 +3,7 @@
 import unittest
 
 from c1_task_score import grade
+from c1_task_replay import TASKS, compare, normalized, preparation
 
 
 def tool(raw):
@@ -37,6 +38,37 @@ class Tasks(unittest.TestCase):
     def test_harness_typo(self):
         with self.assertRaisesRegex(ValueError, 'unknown task'):
             grade('tool', {}, 'stop')
+
+    def test_only_ephemeral_ids_are_ignored(self):
+        message = tool('{"id":731}')
+        choice = dict(message=message, finish_reason='tool_calls')
+        before = normalized(choice)
+        call = message['tool_calls'][0]
+        call['id'] = 'another-id'
+        self.assertEqual(normalized(choice), before)
+        call['function'] = dict(call['function'], arguments='{"id":732}')
+        self.assertNotEqual(normalized(choice), before)
+
+    def test_error_and_changed_counts_are_retained(self):
+        a = {name: dict(status=200, ok=True, answer='same', completion=3, drafted=1,
+                        accepted=1, calls=2) for name in TASKS}
+        b = a.copy()
+        b['typed_tool'] = dict(status=429, ok=False)
+        b['exact_recall'] = dict(a['exact_recall'], calls=3)
+        result = compare(a, b)
+        self.assertEqual(result['regressions'], ['typed_tool'])
+        self.assertEqual(result['passes'], [3,2])
+        self.assertEqual(result['identical_counts'], ['structured_math'])
+        self.assertEqual(result['identical_visible'], ['exact_recall', 'structured_math'])
+
+    def test_absence_is_distinct_from_zero_and_duplicate_is_rejected(self):
+        lines = [k+' {"state":"native"}' for k in
+                 ('LIE_HC_UP_PANEL_MODEL', 'LIE_HC_DOWN_TILE12', 'LIE_HC_UP_TILE12')]
+        self.assertIsNone(preparation(lines)['greedy_bytes_reported'])
+        self.assertEqual(preparation(lines+['LIE_Q8_SESSION_GREEDY pack_bytes=0'])
+                         ['greedy_bytes_reported'], 0)
+        with self.assertRaisesRegex(ValueError, 'ambiguous preparation'):
+            preparation(lines+lines[:1])
 
 
 if __name__ == '__main__':
