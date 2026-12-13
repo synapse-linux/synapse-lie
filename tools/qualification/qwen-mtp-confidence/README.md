@@ -901,3 +901,27 @@ python3 -B -m unittest discover -s "$q"
 python3 -B "$q/gdn_serving.py" evidence/g01-unified-gdn-http-20261213-r1
 python3 -B "$q/q4_serving.py" evidence/g01-unified-q4-serving-20261212-r1
 ```
+
+### Mixed output and decode disconnect
+
+The [client cases](gdn_pair/http_cases.py) run an initial C1 probe,
+four distinct free-response tasks alongside four repetitive streams,
+a drained boundary, seven peers and a disconnecting eighth client, then
+the same C1 probe. The client duplicates its own socket before receiving
+the HTTP headers because Python transfers ownership on `Connection: close`.
+The separate loopback fixture verifies EOF after eight content events.
+
+[Replay](gdn_mixed.py) checks the continuous clock and serial order
+across the idle boundary. The observer tracks anonymous storage separately
+per cohort because a new session may reuse an address. The mixed cohort
+must exercise both kept lengths. The disconnect cohort must show eight
+pending banks at shutdown and seven distinct successful flushes on
+resumption. The offline check additionally places both client timestamps
+inside the last wide dispatch and checks the per-row outcomes.
+Only completed replies enter the physical ID and text comparison.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/gdn_pair/test_http_close.py"
+python3 -B "$q/gdn_serving.py" --mixed evidence/g01-unified-gdn-mixed-20261213-r2
+```

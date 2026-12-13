@@ -1,3 +1,15 @@
+## December 13 — Mixed Q2 verification and cancellation during decode
+
+[The mixed HTTP run](../tools/qualification/qwen-mtp-confidence/README.md#mixed-output-and-decode-disconnect)
+exercises both MTP outcomes and a real socket close inside eight-row
+decode. AR and both MTP configurations agree on all 1,488 generated IDs
+and streamed text across the 17 completed replies per arm. The two MTP
+arms each accept 353 of 434 proposals through the first cohort including
+the initial probe. Deferred batches keep one position 58 times and both
+positions 302 times in that portion. All seven survivors make progress
+after the disconnect in the second cohort. Separate cache and quality
+checks remain open. No timing or default selection follows from this test.
+
 ## December 13 — Halo Q2 HTTP handoff with deferred GDN
 
 The [HTTP replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-http-handoff)

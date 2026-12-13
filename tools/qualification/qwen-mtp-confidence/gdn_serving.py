@@ -6,12 +6,15 @@ import json
 from pathlib import Path
 
 from gdn_handoff import handoff, physical_outputs
+from gdn_mixed import mixed_review
 from q4_serving import inventory, tokens
 from report import check, read, sha
 from seed_peers.serving import review
 
 PLAN = "86e041f0fd4af46cc9099a5bf2999b1ef768edb80a50617d311ff686745aee3a"
 PHASES = ["reentry-q2-" + suffix for suffix in ("ar", "mtp", "pair")]
+MIXED_PLAN = "d295d9a39e347f840f1b04957cdba0e794a3f888556fc61eefad6c2ca6ae5b74"
+MIXED_PHASES = ["mixed-q2-" + suffix for suffix in ("ar", "mtp", "pair")]
 
 
 def first_tail(events, lines):
@@ -69,8 +72,56 @@ def report(scope):
     return result
 
 
+def in_flight(events, victim):
+    """Require one cancelled row and seven published survivors on the same dispatch."""
+    i, = [i for i, e in enumerate(events) if e["kind"] == "retired" and e["status"] == 4]
+    check(i >= 2, "missing cancelled dispatch")
+    begin, end, stop = events[i-2:i+1]
+    job = stop["rows"][0][0]
+    check(begin["kind"] == "decode_begin" and end["kind"] == "decode_end"
+          and begin["ns"] < victim["sent_ns"] <= victim["closed_ns"] < end["ns"]
+          and [r[0] for r in begin["rows"]] == [r[0] for r in end["rows"]]
+          and len(end["rows"]) == 8 and job in {r[0] for r in end["rows"]},
+          "socket close outside C8 dispatch")
+    for row in end["rows"]:
+        check(row[2:] == [0, 4] if row[0] == job else row[2] > 0 and row[3] == 0,
+              "cancelled dispatch outcomes")
+    return dict(begin=begin["serial"], end=end["serial"], cancelled_job=job)
+
+
+def mixed_report(scope):
+    check(__debug__, "Trace assertions must be enabled")
+    root = scope / "remote"
+    result = inventory(scope, MIXED_PLAN, MIXED_PHASES)
+    check(result["review_exit"] == 0 and result["failure"] is None, "serving review failed")
+    plan = read(root / "plan.json")
+    original = read(root / "serving-review.json")
+    check(original["plan_sha256"] == MIXED_PLAN and set(original["phases"]) == set(MIXED_PHASES),
+          "unexpected mixed comparison")
+    phases = {}
+    for name in MIXED_PHASES:
+        row = mixed_review(root, name)
+        check(row == original["phases"][name], "mixed serving replay differs")
+        trial = read(root / (name + ".result.json"))
+        row["overlap"] = in_flight([json.loads(s) for s in (root / (name + ".trace.jsonl"))
+                                    .read_text().splitlines()[:-1]], trial["victim"])
+        check(all(r["usage"]["completion_tokens"] == 96 for r in trial["mixed"] + trial["survivors"])
+              and trial["single_before"]["usage"]["completion_tokens"] == 24
+              and row["physical"]["ids"] == 1488, "mixed request lengths")
+        status = read(root / (name + "-exit.json"))
+        row.update(peak_cpu_mc=status["peak_cpu_mc"], trace_sha256=sha(root / (name + ".trace.jsonl")),
+                   log_sha256=sha(root / (name + ".server.log")))
+        phases[name] = row
+    check(len({row["physical"]["digest"] for row in phases.values()}) == 1, "AR/MTP ID mismatch")
+    check(len({row["text_sha256"] for row in phases.values()}) == 1, "AR/MTP stream mismatch")
+    result.update(phases=phases, build=plan["assets"]["trace"]["identity"]["build_id"])
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
+    parser.add_argument("--mixed", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(report(args.scope), sort_keys=True, indent=2))
+    run = mixed_report if args.mixed else report
+    print(json.dumps(run(args.scope), sort_keys=True, indent=2))

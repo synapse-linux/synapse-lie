@@ -11,14 +11,15 @@ def _require(condition, message):
         raise ValueError(message)
 
 
-def handoff(events, log, enabled):
+def handoff(events, log, enabled, *, offset=0, require_tail=True):
     """Audit the no-cache re-entry fixture. Storage slots do not identify HTTP jobs."""
     starts = [e for e in events if e["kind"] == "decode_begin"]
     ends = [e for e in events if e["kind"] == "decode_end"]
     _require(starts and len(starts) == len(ends), "incomplete decode intervals")
     pending, issued = {}, {}
     seen = set()
-    serial = clock = index = pairs = chained = accepted = rejected = flushes = 0
+    serial = offset
+    clock = index = pairs = chained = accepted = rejected = flushes = 0
     tails = {}
     for line in log:
         if "G01_GDN" not in line:
@@ -69,10 +70,10 @@ def handoff(events, log, enabled):
     # Count it separately. The observer never proves a future cache restore.
     remaining = sum(bool(v) for v in pending.values())
     _require(accepted == chained + flushes + remaining, "unaccounted accepted bank")
-    _require(not enabled or (pairs and chained and tails), "handoff not exercised")
+    _require(not enabled or (pairs and chained and (tails or not require_tail)), "handoff not exercised")
     return dict(decodes=index, pair_batches=pairs, chained=chained, keep_two=accepted,
                 keep_one=rejected, flushes=flushes, narrower_flushes={str(k): v for k, v in tails.items()},
-                pending_at_last_observation=remaining, records=serial)
+                pending_at_last_observation=remaining, records=serial-offset)
 
 
 def physical_outputs(directory, replies):

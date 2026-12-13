@@ -8,7 +8,7 @@ import re
 import sys
 
 
-def trace(lines):
+def trace(lines, *, decode_cancel=None):
     """Validate ownership and dispatch ordering before interpreting any elapsed times."""
     *events, footer = map(json.loads, lines)
     assert footer == dict(finished=True, mode=2, records=len(events), dropped=0, pending=0, exact=1)
@@ -54,11 +54,17 @@ def trace(lines):
             assert pending == ('decode', ids) and owner is None and status == 0
             pending = None
         elif kind == 'retired':
-            assert job in releases and len(ids) == 1 and status == releases[job]['status']
+            assert job in releases and len(ids) == 1
+            if job == decode_cancel:
+                assert status == 4 and releases[job]['status'] == 0 and pending is None
+                assert any(job in batch for _, batch in decodes)
+            else:
+                assert status == releases[job]['status']
             retired[job] = event
         else:
             assert kind in ('admitted', 'output_blocked', 'output_resumed'), kind
     assert owner is pending is None and sorted(acquired) == sorted(admitted) == sorted(retired)
+    assert decode_cancel is None or decode_cancel in retired
     return admitted, starts, ends, releases, retired, decodes
 
 

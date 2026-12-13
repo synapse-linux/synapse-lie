@@ -26,6 +26,15 @@ def records(sequence, lost=0):
 
 
 class Serving(unittest.TestCase):
+    def test_disconnect_after_successful_prefill_requires_the_affected_decoder(self):
+        rows = [json.loads(row) for row in records(events())]
+        rows[-2]["status"] = 4
+        lines = list(map(json.dumps, rows))
+        trace(lines, decode_cancel=1)
+        for victim in (None, 2, 3):
+            with self.assertRaises(AssertionError):
+                trace(lines, decode_cancel=victim)
+
     def test_in_flight_batch_finishes_before_exclusive(self):
         jobs, starts, _, releases, _, decodes = trace(records(events()))
         self.assertEqual(jobs, [1, 2])
