@@ -39,6 +39,37 @@ by 104.65% on that Q4 block. System VM counter deltas cover whole
 commands including load. They cannot assign a cause to the PP interval.
 The prior 256K results still describe the earlier build.
 
+## First block at 262273 positions
+
+`ceb75776f` adds a diagnostic selection for the first dense block at the
+release allocation. With the existing plan guards satisfied, setting
+`LIE_DIAG_F32_LONG_QUAD=1` selects four F32 attention heads per group.
+The default keeps three. The 4,096-position policy is independent. The
+device code is unchanged across the 47 compared text sections.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence
+python3 -B "$tool/c1_long_quad.py" \
+  evidence/g01-unified-long-quad-first2k-20261213-r1 \
+  evidence/g01-unified-long-quad-build-20261213-r1 \
+  evidence/g01-unified-ar-tail-first2k-20261213-r1 \
+  evidence/g01-unified-halo-walk256k-20261212-r1
+```
+
+Four paired PP2048/TG128 measurements per model and mode use the same
+binary, corpus, YaRN2 and zero persistent cache. The eight TG1 traces
+check each leaf and its grid on all twelve layers. The other prefill
+dispatches and the trace suffix from the single-token embedding agree
+within each pair of traces. Those traces do not cover the full decode.
+
+All timed jobs match the archived 128 IDs and counts. Q2 AR passes
+with +7.393% paired median PP, Q4 MTP with +4.366%. Q2 MTP (+3.910%)
+and Q4 AR (+8.579%) fail the worst-pair TG limit. The outlying pairs
+add 208.02 and 123.39 ms inside completed executor calls respectively.
+They add only 0.28 and 0.08 ms outside those calls. Service time includes
+host work and waits. The current evidence cannot attribute those losses
+to a particular kernel. Keep this option diagnostic.
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

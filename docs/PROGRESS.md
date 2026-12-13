@@ -1,3 +1,12 @@
+## December 13 — Four-head first prefill at the release allocation
+
+The [opt-in comparison](../tools/qualification/qwen-mtp-confidence/README.md#first-block-at-262273-positions)
+matches all 4,096 timed output IDs and the original speculation counts.
+The first 2,048-token block uses the 262,273-position allocation. Median
+paired PP gains range from 3.91% to 8.58%. Q2 AR and Q4 MTP pass the
+screen. Q2 MTP and Q4 AR each lose over 2% TG in one pair. The three-head
+default stays in place. The second and later blocks were outside this test.
+
 ## December 13 — C1 after the AR singleton repair
 
 The [incremental replay](../tools/qualification/qwen-mtp-confidence/README.md#c1-after-the-singleton-repair)

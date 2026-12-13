@@ -86,7 +86,7 @@ def fixture(rows):
                 passed=wins >= 6 and median(deltas) <= -1)
 
 
-def workload(remote, name, tokens, count, mode="mtp"):
+def workload(remote, name, tokens, count, mode="mtp", *, release_geometry=False):
     rows = [json.loads(line) for line in (remote / (name + ".jsonl")).read_text().splitlines()]
 
     def event(tag):
@@ -96,6 +96,10 @@ def workload(remote, name, tokens, count, mode="mtp"):
     expected = dict(suite="corpus-walk-core", users=1, mode=mode, ctx_start=2048,
                     ctx_max=2048, prefill_chunk=2048, context_capacity=4096, rope_scaling="native",
                     output_limit=count, cache_policy="off", warmups=0, repetitions=1)
+    if release_geometry:
+        expected.update(context_capacity=262273, rope_scaling="yarn2",
+                        temporary_checkpoint_policy="snapshot-auto", input_kind="physical-tokens",
+                        step_incr=2048, frontier_count=1)
     identity = event("identity")
     check(all(identity.get(k) == v for k, v in expected.items()), "geometry")
     check(len(tokens) == 2048 and event("input")["physical_ids"] == tokens, "physical input")
@@ -113,7 +117,7 @@ def workload(remote, name, tokens, count, mode="mtp"):
     return job
 
 
-def leaf(path, symbol, excluded, *, costs=None):
+def leaf(path, symbol, excluded, *, costs=None, grid_x=1536):
     with path.open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     # rocprofv3 may flush a copy record before earlier dispatches in the same stream.
@@ -145,7 +149,7 @@ def leaf(path, symbol, excluded, *, costs=None):
             row["calls"] += 1
             row["ns"] += stop - begin
         if "::" + symbol + "(" in r["Kernel_Name"]:
-            check(shape == (1536, 2048, 1, 256, 1, 1), "unexpected attention shape")
+            check(shape == (grid_x, 2048, 1, 256, 1, 1), "unexpected attention shape")
             spans.append(stop-begin)
             geometry.append(("attention", shape))
         else:

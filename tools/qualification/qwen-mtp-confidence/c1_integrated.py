@@ -30,10 +30,10 @@ def selection(label, arm):
     return (CANDIDATE if label == "q2-mtp" and arm == "default" else CONTROL), env
 
 
-def verify_order(label, work, orders=ORDERS):
+def verify_order(label, work, orders=ORDERS, *, arms=ARMS):
     prefix = f"timing-{label}-"
     actual = [step["name"][len(prefix):] for step in work if step["name"].startswith(prefix)]
-    expected = [ARMS[ch == "B"] + "-" + "abcd"[i//2] for i, ch in enumerate(orders[label])]
+    expected = [arms[ch == "B"] + "-" + "abcd"[i//2] for i, ch in enumerate(orders[label])]
     check(actual == expected, "wrong timing order " + label)
 
 
@@ -52,11 +52,11 @@ def holdout(jobs, gate, pp_limit):
     return result
 
 
-def read_arm(remote, label, tokens, plan, source, arm, samples, env):
+def read_arm(remote, label, tokens, plan, source, arm, samples, env, *, counts=COUNTS, release_geometry=False):
     """Check all invocations and the archived decode before comparing timings."""
     model, mode = label.split("-")
     reference = plan["archived_outputs"][model]
-    check(len(reference) == 128 and plan["expected_counts"][label] == COUNTS[label], "invalid reference")
+    check(len(reference) == 128 and plan["expected_counts"][label] == counts[label], "invalid reference")
     files = [f"timing-{label}-{arm}-{s}" for s in samples]
     trace = f"trace-{label}-{arm}"
     for name in files + [trace]:
@@ -71,12 +71,13 @@ def read_arm(remote, label, tokens, plan, source, arm, samples, env):
               and ("--kernel-trace" in argv) == (name == trace), "wrong invocation " + name)
         with (remote / (name + ".jsonl")).open() as stream:
             check(json.loads(stream.readline())["build_id"] == source, "unexpected build")
-    jobs = [workload(remote, name, tokens, 128, mode) for name in files]
+    jobs = [workload(remote, name, tokens, 128, mode, release_geometry=release_geometry) for name in files]
     for j in jobs:
         check(j["output_ids"] == reference and
-              [j[k] for k in ("mtp_drafted_tokens", "mtp_accepted_tokens", "decode_calls")] == COUNTS[label],
+              [j[k] for k in ("mtp_drafted_tokens", "mtp_accepted_tokens", "decode_calls")] == counts[label],
               "output or speculation drift " + label)
-    check(workload(remote, trace, tokens, 1, mode)["output_ids"] == reference[:1], "trace mismatch")
+    witness = workload(remote, trace, tokens, 1, mode, release_geometry=release_geometry)
+    check(witness["output_ids"] == reference[:1], "trace mismatch")
     csv_path = remote / (trace + "_kernel_trace.csv")
     return jobs, csv_path
 

@@ -99,3 +99,7 @@ class AttentionReplay(unittest.TestCase):
             sample(path, CONTROL, 768)
             with self.assertRaisesRegex(ValueError, "shape"):
                 leaf(path, CONTROL, CANDIDATE)
+            sample(path, "AttentionScalarHeadTriple", 2048)
+            with self.assertRaisesRegex(ValueError, "shape"):
+                leaf(path, "AttentionScalarHeadTriple", CONTROL)
+            self.assertEqual(leaf(path, "AttentionScalarHeadTriple", CONTROL, grid_x=2048)[0], 12)
