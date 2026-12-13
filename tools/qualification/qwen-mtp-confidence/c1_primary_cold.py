@@ -96,7 +96,7 @@ def attribution(pairs):
                 remaining_change_ns=delta['tg_remaining'], stream_change_ns=delta['stream'])
 
 
-def panel(evidence, scope_name, digest, predecessor, parent, candidate, generator):
+def panel(evidence, scope_name, digest, predecessor, parent, candidate, generator, build=None):
     def folder(suffix):
         return evidence/('g01-unified-'+suffix+'-20261213-r1')
 
@@ -117,7 +117,7 @@ def panel(evidence, scope_name, digest, predecessor, parent, candidate, generato
           and plan['qualification'] == base['gate']
           and read(remote/'preflight-observed.stdout') == plan['assets']['observed']['identity']
           and sha(scope/'offline-review.json') == sha(remote/'review.stdout'), 'reference drift')
-    proof = proof_of_build(folder(scope_name+'-build'), plan, ref, generator)
+    proof = proof_of_build(folder(build or scope_name+'-build'), plan, ref, generator)
     names = [name.replace('timing-', 'observe-').replace('-quad-', '-'+candidate+'-')
              for name in timing_names()]
     check([w['name'] for w in plan['work']] == ['preflight-observed', *names]

@@ -52,19 +52,20 @@ def charges(remote, key, prompt, enabled, probe):
                 tg_disk=tg_disk, max_nvme_mc=max(temperatures, default=None))
 
 
-def screen(rates, blocks, limit):
+def screen(rates, blocks, limit, candidate='hint'):
     check(all(len(xs) == 4 and all(type(n) is int and n >= 0 for n in xs)
-              for xs in (blocks['control'], blocks['hint'])), 'invalid sample')
-    a, b = [median(blocks[k]) for k in ('control', 'hint')]
+              for xs in (blocks['control'], blocks[candidate])), 'invalid sample')
+    a, b = [median(blocks[k]) for k in ('control', candidate)]
     check(a > 0, 'invalid block denominator')
     return dict(pp_blocks_change_pct=100*(b/a-1),
                 follow_up=rates['timing_pass'] and b*100 <= a*(100+limit))
 
 
-def audit(evidence):
-    plan, ref, _, steps, tokens, probes, record, proof = cold.panel(
-        evidence, 'ple-hint', PLAN, 'ple-cold', cold.PLAN, 'hint', generate)
-    remote = evidence/'g01-unified-ple-hint-20261213-r1/remote'
+def comparison(evidence, scope, digest, predecessor, parent, candidate):
+    check(candidate in ('hint', 'quad'), 'unexpected candidate')
+    plan, ref, base, steps, tokens, probes, record, proof = cold.panel(
+        evidence, scope, digest, predecessor, parent, candidate, generate, build='ple-hint-build')
+    remote = evidence/('g01-unified-'+scope+'-20261213-r1')/'remote'
     rows = evidence/'g01-unified-ple-residency-20261213-r1/rows.json'
     check(sha(rows) == ROWS and plan['max_worker_block_gain_pct'] == 2, 'reference changed')
     prompt = read(rows)['pp']
@@ -73,7 +74,7 @@ def audit(evidence):
         model, mode = label.split('-')
         ids = ref['archived_outputs'][model]
         control, = (w for w in ref['work'] if w['name'] == f'timing-{label}-control-a')
-        jobs = {'control': [], 'hint': []}
+        jobs = {'control': [], candidate: []}
         blocks = {k: [] for k in jobs}
         pairs = {}
         for tag in 'abcd':
@@ -84,7 +85,7 @@ def audit(evidence):
                 env = step['env'].copy()
                 check(env.pop('G01_PLE_BATCH_HINT') == str(int(arm == 'hint'))
                       and step['argv'][0] == plan['assets']['observed']['path'], 'wrong arm')
-                reverse.check_command(dict(step, env=env), control, 'control', True)
+                reverse.check_command(dict(step, env=env), control, arm, True)
                 job, note = reverse.one_job(remote, key, tokens, mode, ids, ref['expected_counts'][label])
                 jobs[arm].append(job)
                 obs, details = cold.observation(remote, key, job, note, probes[key], model, plan)
@@ -94,16 +95,22 @@ def audit(evidence):
                 blocks[arm].append(data['worker']['pp']['blocks'])
                 samples[key] = dict(**data, **details)
             pair = compare(*inputs)
-            pair['hint_ns'] = pair.pop('quad_ns')
+            if candidate == 'hint':
+                pair['hint_ns'] = pair.pop('quad_ns')
             pairs[tag] = pair
-        rates = matched(jobs['control'], jobs['hint'], ids, plan['qualification'], mode)
+        rates = matched(jobs['control'], jobs[candidate], ids, plan['qualification'], mode)
         results[label] = dict(order=order, pairs=pairs, rates=rates,
-                              **screen(rates, blocks, plan['max_worker_block_gain_pct']))
+                              **screen(rates, blocks, plan['max_worker_block_gain_pct'], candidate))
     peak = max(s['peak_cpu_mc'] for s in samples.values())
     check(peak <= plan['cpu_limit_mc'] and len({s['direct'] for s in samples.values()}) == 1,
           'thermal or reader mode mismatch')
     return dict(window=record, peak_cpu_mc=peak, proof=proof, samples=samples, results=results,
-                preceding=earlier(evidence), promotion=False)
+                promotion=False), plan, probes, base
+
+
+def audit(evidence):
+    data, *_ = comparison(evidence, 'ple-hint', PLAN, 'ple-cold', cold.PLAN, 'hint')
+    return dict(data, preceding=earlier(evidence))
 
 
 def table(data):
