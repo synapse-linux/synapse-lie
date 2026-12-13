@@ -142,7 +142,14 @@ def audit(evidence):
                 jobs[arm].append(job)
                 obs, samples[key] = observation(remote, key, job, note, review['probes'][key], model, plan)
                 inputs.append(obs)
-            pairs[tag] = compare(*inputs)
+            pair = compare(*inputs)
+            pair['per_call'] = {}
+            for key, total in [('reader_ns', 'tg_wait'), ('stream_ns', 'stream')]:
+                changes = [b[key]-a[key] for a, b in zip(inputs[0][1], inputs[1][1], strict=True)]
+                check(sum(changes) == pair['change_ns'][total], 'call deltas')
+                pair['per_call'][key] = dict(higher=sum(v > 0 for v in changes),
+                                              median_ns=median(changes), max_ns=max(changes))
+            pairs[tag] = pair
         rates = matched(jobs['control'], jobs['quad'], ids, plan['qualification'], mode)
         results[label] = dict(order=order, pairs=pairs, rates=rates, attribution=attribution(pairs),
                               earlier_device_gain_pct=base['results'][label]['device_gain_pct'])
@@ -168,6 +175,8 @@ def table(data):
                f"{a['pp_remaining_saved_ns']/1e6:.2f}", a['worst_pair']]
         row.extend(f'{a[key]/1e6:+.2f}' for key in
                    ('tg_slowdown_ns', 'wait_change_ns', 'remaining_change_ns', 'stream_change_ns'))
+        worst = case['pairs'][a['worst_pair']]
+        row.extend(f"{worst['per_call'][k]['higher']}/{worst['calls']}" for k in ('reader_ns', 'stream_ns'))
         yield '| ' + ' | '.join(row) + ' |'
         for i, (tag, pair) in enumerate(case['pairs'].items()):
             row = ['Cold pair '+label.upper(), tag, case['order'][2*i:2*i+2]]
