@@ -40,6 +40,15 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>Model loading, tokenization, capture and restore or replay have separate timing. With <code>--concurrency N</code> the benchmark prefills the N independent sequences serially and reports aggregate decode over the common wall interval. Compare C1 and multiuser data under their own workload. <code>--suite corpus-walk-core</code> measures the physical-ID walk through the shared C17 core, using an explicit <code>--tokens-file</code> and C1.</p>
 </section>
+<section class="manual-section" id="g01-halo-q2-ssm">
+  <h2>Halo Q2 at C1 with packed prefill input</h2>
+  <p>December 13 development build <code>afe9b36ac</code>. The mixer writes the layout the next SSM operations consume. Each process runs the same 2,048-token prompt with native capacity 4,096, a single 2,048-token chunk, 128 generated tokens and cache off. The release walk above uses a larger allocation.</p>
+  <div class="suite-map-table"><table id="g01-halo-q2-ssm-table"><thead><tr><th scope="col">Mode</th><th scope="col">Control PP</th><th scope="col">Packed PP</th><th scope="col">Paired PP change</th><th scope="col">Control TG</th><th scope="col">Packed TG</th></tr></thead><tbody>
+    <tr><th scope="row">AR</th><td data-label="Control PP">1,613.72</td><td data-label="Packed PP">1,626.93</td><td data-label="Paired PP change">+0.925%</td><td data-label="Control TG">30.666</td><td data-label="Packed TG">30.688</td></tr>
+    <tr><th scope="row">MTP</th><td data-label="Control PP">1,612.63</td><td data-label="Packed PP">1,620.55</td><td data-label="Paired PP change">+0.332%</td><td data-label="Control TG">37.174</td><td data-label="Packed TG">37.155</td></tr>
+  </tbody></table></div>
+  <p>Rates are medians of four runs per arm in tokens/s. The change is the median of four paired ratios across both orders. All 16 outputs matched the reference. The first build never selected the packed path and was excluded. See the <a href="data/g01-halo-c1-ssm-2026-12-13.json">samples, dispatch checks and rejected build</a>.</p>
+</section>
 <section class="manual-section" id="g01-halo-shared-short-prefill">
   <h2>Halo shared short prefill</h2>
   <p>Original Antirez weights. Each rate is the median of two samples on the same development binary. Both modes use 2,048 physical prompt tokens, chunk2048, TG128, C1, a native 4,096-position allocation and cache off. The AR comparison preserves full logits and generated IDs.</p>
