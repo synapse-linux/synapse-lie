@@ -114,6 +114,47 @@ CPU time overlaps these durations. Category medians need not sum to the
 median service time. A host wait can include device work. Process read
 counters and prompt-stage waits cover separate intervals from decode.
 
+### C1 reader clock isolation
+
+The clock fixture compiles the pinned C17 reader in a separate build
+directory. It exercises a real eight-worker pool with synthetic BF16
+rows, 713 duplicates and 128 small requests. Run again with
+`-DCLOCK_SANITIZE=ON` in a separate directory for ASan and UBSan.
+The host test requires no weights or GPU.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence
+cmake -S "$tool/row_clock" -B build/c1-reader-test
+cmake --build build/c1-reader-test
+ctest --test-dir build/c1-reader-test --output-on-failure
+python3 -B "$tool/c1_row_clock.py" \
+  evidence/g01-unified-row-clock-20261213-r1 \
+  evidence/g01-unified-row-clock-build-20261213-r1 \
+  evidence/g01-unified-long-quad-reverse-20261213-r1
+```
+
+The last command replays archived original-weight diagnostics. Use the
+provider archive's reader object and its own C flags. In this build
+the application archive has another copy with different flags. Check
+the unmodified object digest, ordinary relink digest and link map first.
+The retained build directory contains the GPU-masked `relink.py`,
+compile commands, both maps and the exact diagnostic input sources.
+Replace the provider reader at link time with the private object from
+`instrument.py` and preserve the rest of the preceding owner probe.
+Verify that the HIP image and reported identity are unchanged. The
+test rejects a source hash mismatch. No clock hooks enter a default build.
+
+The diagnostic assumes a single reader pool. The fixed arrays allow
+257 tickets and 12,288 batches. Overflow aborts that process. Existing
+mutex boundaries serialize claims. Each worker records service in its
+own batch slot. File output occurs after retirement. The clock from
+submission through readiness excludes earlier hash and sort work.
+Worker union counts an interval once when any worker is servicing this
+ticket. For each batch only the longest synchronous read has both
+endpoints. The union of these reads bounds the time inside reads from
+below. Summed read durations overlap. All figures include any relevant
+host scheduling delays. None measures raw drive bandwidth.
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

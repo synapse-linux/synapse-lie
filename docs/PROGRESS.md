@@ -1,3 +1,14 @@
+## December 13 — Row-reader clocks inside C1
+
+The [reader probe](../tools/qualification/qwen-mtp-confidence/README.md#c1-reader-clock-isolation)
+reproduces all 1,536 IDs across six Q4 AR and six Q2 MTP requests.
+Q4's slowest observed decode call took 664.37 ms, including a 626.20 ms
+read. On Q2 one 84.81 ms call included a 36.12 ms read. Repeated
+calls also show prefill waiting on the same reader. Keep these as
+diagnostic attributions. Two Q2 positions have unequal reservations
+and are retained separately in the comparison. The production reader,
+storage policy and selected kernels are unchanged.
+
 ## December 13 — Opposite order and unchanged controls at 2K
 
 The [reverse-order check](../tools/qualification/qwen-mtp-confidence/README.md#opposite-order-at-the-first-block)
