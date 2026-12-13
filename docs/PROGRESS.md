@@ -1,3 +1,17 @@
+## December 13 — Halo Q2 eight-user verification
+
+[Replay the position and GDN checks](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-positions-and-recurrent-rollback).
+In the retained full eight-user groups, 292 of 615 proposals survive.
+A single target call covers the base and proposed positions. The trace
+records no accepted-token replay. The 16-position groups take 15.54 ms
+more per call than AR at equal emitted count on this input.
+
+An isolated GDN fixture cuts median chain latency by 49.88% across
+12 paired comparisons. The first state survives rejection and a compact
+update carries the second state through acceptance. All tested state
+comparisons pass bitwise. Production dispatch stays unchanged pending
+lifecycle and original-weight checks.
+
 ## December 13 — Q2 prefill on Halo
 
 [Replay the packed SSM input comparison](../tools/qualification/qwen-mtp-confidence/README.md#q2-direct-hc-output-for-the-two-packed-ssm-readers)

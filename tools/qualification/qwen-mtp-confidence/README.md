@@ -768,3 +768,40 @@ boundary remains inside the cost. The separate one-token profiles
 establish dispatch and device time. Only unprofiled TG128 runs supply
 PP and TG rates. A held result remains a valid experiment and does
 not qualify that mode for promotion.
+
+## Q2 C8 positions and recurrent rollback
+
+From the qualification worktree, replay the retained windows without a GPU.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q"
+python3 -B "$q/c8_positions.py" evidence
+python3 -B "$q/c8_gdn.py" evidence
+```
+
+The position report joins the December 12 Q2 traces by input, output,
+full-group order, width and rejection count. It keeps timings separate
+for the two source revisions. The host trace prices all eight-user
+verifications against AR at the observed number of emitted tokens.
+The device trace covers 16 groups after four skipped groups per arm.
+Kernel times must partition the observed device union. Unclassified
+symbols, unexpected copies and missing restores fail the replay.
+
+The [fixture](gdn_pair/fixture.cpp) runs synthetic data only. It writes the
+first position's GDN state in place and retains the second position as
+an update. On acceptance the next pair consumes it before the first
+iteration. On rejection the stored first position is ready. Two disjoint
+banks prevent a writer from overwriting an input still being read. The
+last accepted update is materialized inside the timed interval. The
+[generator](gdn_pair/compose.py) checks the source hash before reusing
+the existing recurrence and rollback formulas. See the [Gufo license](../../../third_party/gufo/LICENSE).
+The device entry has no production registration.
+
+Retain both `g01-unified-gdn-pair{,-build}-20261213-r1` evidence directories.
+The replay verifies the source manifest, generated include, control
+device symbol hashes, pinned reviewer, four warmups, six ABBA blocks,
+final states and release. A new measurement needs its own coordinated
+window. The observed 308.864 to 154.932 ms medians cover a 16-step GDN
+chain including final materialization. Model scheduling, other layers,
+cache exports and quality still require independent checks.
