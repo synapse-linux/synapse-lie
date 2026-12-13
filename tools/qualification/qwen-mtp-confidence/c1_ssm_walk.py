@@ -72,15 +72,16 @@ def jobs(path, timing_job, outputs, counts):
     return result
 
 
-def compare(evidence, remote, plan, tokens, label, sealed):
+def compare(evidence, remote, plan, tokens, label, sealed, *, automatic=False):
     mode = label.split("-")[1]
     measured, checkpoints, profiles = {}, {}, {}
     for arm, source, tag in (("base", "frontier-first2k", "control"), ("joint", "attention", "quad")):
+        revision = plan["assets"][arm]["identity"]["build_id"] if automatic else panel.SOURCE
         measured[arm] = []
         prefix = f"timing-{label}-{arm}-"
         for letter in "abcd":
             key = prefix+letter
-            points = ref.series(remote, key, panel.SOURCE, tokens, 8192)
+            points = ref.series(remote, key, revision, tokens, 8192)
             checkpoints[key] = jobs(remote/(key+".jsonl"), True, plan["archived_outputs"],
                                     plan["expected_counts"][label])
             for point, saved, verified in zip(points, checkpoints[key], sealed["runs"][key], strict=True):
@@ -91,7 +92,8 @@ def compare(evidence, remote, plan, tokens, label, sealed):
         jobs(remote/(key+".jsonl"), False, plan["archived_outputs"], plan["expected_counts"][label])
         original = evidence/f"g01-unified-ssm-{source}-20261213-r1"/"remote"
         profiles[arm] = trace.profile(remote/(key+"_kernel_trace.csv"), label, arm, sealed["traces"][key],
-                                      original/f"trace-{label}-{tag}_kernel_trace.csv")
+                                      original/f"trace-{label}-{tag}_kernel_trace.csv",
+                                      counts_templates=automatic)
     frontier = []
     for i, witness in enumerate(sealed["timing"][mode]):
         pairs = [{arm: measured[arm][j][i] for arm in ARMS} for j in range(4)]
@@ -131,6 +133,11 @@ def report(evidence):
             key = f"{label}-new-{tag}"
             ref.series(saved/"remote", key, old["assets"]["candidate"]["identity"]["build_id"], tokens, 8192)
             jobs(saved/"remote"/(key+".jsonl"), True, plan["archived_outputs"], plan["expected_counts"][label])
+    return dict(window=window, previous=previous["window"], archive=archive, binary=binary["sha256"],
+                build=panel.SOURCE, **evaluate(evidence, remote, plan, tokens, sealed))
+
+
+def evaluate(evidence, remote, plan, tokens, sealed, *, automatic=False):
     closed = read(remote/"strong-closure.json")
     check(len(closed["scans"]) == 2 and all(not (s["owned_pids"] or s["kfd"] or any(s["groups"].values()))
           for s in closed["scans"]) and set(closed["phases"]) == {w["name"] for w in plan["work"]} | {"review"},
@@ -143,19 +150,19 @@ def report(evidence):
         peak = max(peak, status["peak_cpu_mc"])
         if key.startswith(("timing-", "trace-")):
             observed[key], cursor = timing.observe(status, cursor)
-    results = {label: compare(evidence, remote, plan, tokens, label, sealed) for label in ORDERS}
+    results = {label: compare(evidence, remote, plan, tokens, label, sealed, automatic=automatic)
+               for label in ORDERS}
     check(peak <= plan["cpu_limit_mc"] == 100000 and sealed["timings_ok"] ==
           all(p["timing_pass"] for cell in results.values() for p in cell["frontiers"]), "joint verdict")
-    return dict(window=window, previous=previous["window"], archive=archive, binary=binary["sha256"],
-                build=panel.SOURCE, tokens_sha256=plan["tokens_sha256"], gate=plan["qualification"],
+    return dict(tokens_sha256=plan["tokens_sha256"], gate=plan["qualification"],
                 peak_cpu_mc=peak, observations=observed, results=results,
                 passed=all(cell["passed"] for cell in results.values()))
 
 
-def table(data):
+def table(data, prefix="Panel"):
     for label, item in data["results"].items():
         for i, point in enumerate(item["frontiers"]):
-            cells = ["Panel walk "+label.upper(), str(point["frontier"])]
+            cells = [prefix+" walk "+label.upper(), str(point["frontier"])]
             for phase in ("pp", "tg"):
                 r = point[phase]
                 cells.extend([f"{median(r['base']):.2f} → {median(r['joint']):.2f}",
@@ -163,7 +170,7 @@ def table(data):
             cells.extend(["/".join(map(str, point["counts"])), "Pass" if point["timing_pass"] else "Fail"])
             yield "| " + " | ".join(cells) + " |"
             a, b = (item["traces"][arm][i] for arm in ARMS)
-            routes = ["Panel trace "+label.upper(), str(point["frontier"])]
+            routes = [prefix+" trace "+label.upper(), str(point["frontier"])]
             routes += [f"{a[k]} → {b[k]}" for k in ("quad", "panel", "launches")]
             routes += [f"{a[k]/1e6:.2f} → {b[k]/1e6:.2f}" for k in ("device_ns", "gaps_ns")]
             routes += [f"{point['span_delta_ns']/1e6:+.2f}", "Pass" if point["selection_pass"] else "Fail"]

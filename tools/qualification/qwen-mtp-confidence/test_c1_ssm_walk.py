@@ -23,6 +23,10 @@ class FrontierGate(unittest.TestCase):
         route = dict(panel=2, quad=0, launches=2)
         original = dict(route, panel=1)
         self.assertEqual(reconcile(rows, route, original), dict(literal=1, templated=1))
+        self.assertEqual(reconcile(rows, route, route, counts_templates=True),
+                         dict(literal=1, templated=1))
+        with self.assertRaisesRegex(ValueError, "disagreement"):
+            reconcile(rows, route, original, counts_templates=True)
         for field in ("panel", "quad", "launches"):
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "disagreement"):
                 reconcile(rows, route, {**original, field: 99})

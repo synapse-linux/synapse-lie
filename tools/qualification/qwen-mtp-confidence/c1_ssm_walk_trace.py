@@ -60,25 +60,26 @@ def verify_route(rows, label, joint, index):
     return dict(quad=scatter, panel=vector, launches=len(rows))
 
 
-def reconcile(rows, route, witness):
+def reconcile(rows, route, witness, *, counts_templates=False):
     # The sealed review counted only "Kernel(" and missed "Kernel<...>(".
     # Reproduce that exact field and account for every missing dispatch.
     prefix = "::" + ssm.VECTOR
     literal = sum(prefix + "(" in r["Kernel_Name"] for r in rows)
     templated = sum(prefix + "<" in r["Kernel_Name"] for r in rows)
-    check(dict(route, panel=literal) == witness and literal + templated == route["panel"],
+    expected = route if counts_templates else dict(route, panel=literal)
+    check(expected == witness and literal + templated == route["panel"],
           "independent trace disagreement")
     return dict(literal=literal, templated=templated)
 
 
-def profile(path, label, arm, witness, initial):
+def profile(path, label, arm, witness, initial, *, counts_templates=False):
     check(sha(path) == witness["sha256"], "wrong trace")
     with path.open(newline="") as stream:
         rows = sorted(csv.DictReader(stream), key=lambda r: int(r["Start_Timestamp"]))
     records = []
     for i, (region, span) in enumerate(blocks(rows, 4)):
         route = verify_route(region, label, arm == "joint", i)
-        counts = reconcile(region, route, witness["blocks"][i])
+        counts = reconcile(region, route, witness["blocks"][i], counts_templates=counts_templates)
         records.append(dict(**route, **costs(region, span), signature=signature(region),
                             panel_symbols=counts))
     with initial.open(newline="") as stream:
