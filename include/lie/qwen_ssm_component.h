@@ -33,7 +33,7 @@ typedef struct {
 
 /* Additional producer on the Q2 target prompt. The projection type/shape
  * check and a successful deferred ticket take are still mandatory. */
-bool lie_qwen_ssm_q2_panel_scope(bool selected_c1, bool q2_gdn,
+bool lie_qwen_ssm_q2_panel_scope(bool selected_c1, bool q2_prompt,
     uint32_t start, uint32_t rows, uint32_t capacity, uint32_t deferred_rows);
 bool lie_qwen_ssm_packed_input_select(bool ordinary_prefill,
     uint32_t rows, uint32_t channels, uint32_t taps,

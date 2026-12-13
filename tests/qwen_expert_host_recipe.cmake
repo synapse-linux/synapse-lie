@@ -11,6 +11,13 @@ set(LIE_QWEN_Q2_OPTIMIZED ON)
 lie_variant_files(ON ON selected changed)
 set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 string(JSON code GET "${changed}" "${executor}")
+# On IQ2_XXS/Q2_K, automatic_q4_profile is false. Its fused_gdn default
+# must never decide whether the two upstream SSM readers can share input.
+string(FIND "${code}" "lie_qwen_ssm_q2_panel_scope(options_.lie_c1_q2_ssm_panel,
+                q2_panel, start_pos, n, session.max_context_, hc_state_.deferred.rows)" q2_ssm)
+if(q2_ssm LESS 0)
+  message(FATAL_ERROR "The Q2 SSM input selector must be independent of Q4 GDN output fusion")
+endif()
 foreach(call IN ITEMS lie_qwen_experts_route_select lie_qwen_gated_experts_route_select
     lie_qwen_moe_host_admit lie_qwen_moe_host_dispatch_select lie_qwen_moe_q4_wide_down_eligible
     lie_qwen_moe_mxfp4_wide_down_eligible lie_qwen_moe_mxfp4_mixed_prefill_eligible
@@ -85,8 +92,13 @@ string(FIND "${batch_code}" "verify_router || lie_kernel_variant_enabled(true, r
 string(FIND "${batch_code}" "lie_qwen_router_rows_candidate(" q4_router_shape)
 string(FIND "${batch_code}" "DenseBatch(l.router, x, base.router, rows, error)" q4_router_projection)
 string(FIND "${batch_code}" "false, router_projection);" q4_router_consumer)
-string(FIND "${batch_code}" "MoeBatch(l, base.mixed, base.block_out, rows, error, ordinary_ar, true)" q4_router_ar)
-if(q4_ar_guard LESS 0 OR q4_router_default LESS 0 OR q4_router_shape LESS 0 OR
+# qwen-mtp-q4-plain-edits also admits explicit plain Q4 target rows.
+# The separate predictor invocation below must still omit both permissions.
+string(FIND "${batch_code}" "return item.session->mtp_enabled_ || item.session->LieSteeringActive() ||
+           item.session->VisionLayout().PrefixLength() != 0;" ar_exclusions)
+string(FIND "${batch_code}" "MoeBatch(l, base.mixed, base.block_out, rows, error,
+                    ordinary_ar || plain_q4_layers != nullptr, true, plain_q4_layers)" q4_router_ar)
+if(ar_exclusions LESS 0 OR q4_ar_guard LESS 0 OR q4_router_default LESS 0 OR q4_router_shape LESS 0 OR
    q4_router_projection LESS 0 OR q4_router_consumer LESS 0 OR q4_router_ar LESS 0 OR
    NOT q4_ar_guard LESS q4_router_default OR NOT q4_router_default LESS q4_router_shape OR
    NOT q4_router_shape LESS q4_router_projection OR NOT q4_router_projection LESS q4_router_consumer)
@@ -110,7 +122,7 @@ if(decode_guard LESS 0 OR decode_rows4 LESS 0 OR raw_dispatch LESS 0 OR
 endif()
 string(FIND "${batch_code}" "true, std::getenv(\"LIE_DIAG_QWEN_Q2_IQ2_COHORT_GATE\")" cohort_default)
 string(FIND "${batch_code}" "if (wide_q2 && allow_iq2_cohort && iq2_cohort)" cohort_guard)
-string(FIND "${batch_code}" "MoeBatch(l, base.mixed, base.block_out, rows, error, ordinary_ar, true)" cohort_target)
+set(cohort_target "${q4_router_ar}")
 string(FIND "${batch_code}" "MoeBatch(l, tail.mixed, tail.block_out, tail_rows, error)" cohort_predictor)
 string(FIND "${batch_code}" "const bool ok = MoePrepared(l, x + offset, out + offset,\n            std::min(kDecodeRows, rows - first)" cohort_prepare)
 string(FIND "${batch_code}" "if (lie_qwen_mmq_moe_iq2_cohort(" cohort_gate)
