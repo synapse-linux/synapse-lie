@@ -27,7 +27,8 @@ def digest(values):
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
-def check_window(run, build, reference):
+def check_receipts(run, build, reference, source):
+    """Verify ownership, inventory and workload. Review outcome is checked separately."""
     remote = run / 'remote'
     plan = read(remote / 'plan.json')
     strong = read(remote / 'strong-closure.json')
@@ -36,7 +37,7 @@ def check_window(run, build, reference):
     identity = sha(remote / 'plan.json')
     require(identity == sha(run / 'plan.json') == (run / 'plan.sha256').read_text().strip()
             == release['plan_sha256'] == strong['plan_sha256'], 'plan')
-    require(not strong['failure'] and strong['retirement_passed'] and strong['registry_owned']
+    require(strong['retirement_passed'] and strong['registry_owned']
             and strong['model_metadata_unchanged'] and not release['future_grant'], 'closure')
     require(sha(remote / 'strong-closure.json') == release['strong_closure_sha256']
             == post['strong_sha256'] and post['passed']
@@ -49,7 +50,6 @@ def check_window(run, build, reference):
             'inventory')
     for name, value in hashes.items():
         require(Path(name).name == name and sha(remote / name) == value, name)
-    require(sha(run / 'offline-review.json') == hashes['matched-comparison.json'], 'review replay')
     require(plan['reference_plan_sha256'] == sha(reference / 'plan.json')
             and plan['tokens_sha256'] == hashes['tokens.json'] == sha(reference / 'tokens.json'),
             'retained corpus')
@@ -58,7 +58,9 @@ def check_window(run, build, reference):
     require(proof['bench'] == hashes['bench'] == plan['assets']['bench']['sha256']
             and proof['identity'] == read(remote / 'preflight-bench.stdout'), 'masked identity')
     for key, value in proof['inputs'].items():
-        require(sha(Path(__file__).with_name(key)) == value, key)
+        path = (source / key).resolve()
+        require(path.is_relative_to(Path(__file__).resolve().parents[2]) and
+                sha(path) == value, key)
     before = read(run / 'prestage.json')
     after = read(run / 'poststage.json')
     require(sha(run / 'prestage.json') == plan['prestage_sha256'] and
@@ -75,8 +77,8 @@ def check_window(run, build, reference):
                 'sample geometry')
         pages.append([s.count('1') for s in masks])
         overlap.append(sum(a == b == '1' for a,b in zip(*masks[:2],strict=True)))
-    require(len(plan['work']) == 9 and plan['cpu_limit_mc'] == 100000, 'scope')
-    for phase in plan['work'] + [dict(name='review')]:
+    require(plan['cpu_limit_mc'] == 100000, 'thermal limit')
+    for phase in plan['work']:
         name = phase['name']
         receipt = read(remote / (name + '-exit.json'))
         require(receipt['actual_exit_code'] == 0 and receipt['error'] is None
@@ -89,13 +91,29 @@ def check_window(run, build, reference):
                       sampled_both_before_after=overlap)
 
 
-def measure(paths, spec, mode, tokens, expected, plan):
+def check_window(run, build, reference):
+    plan, result = check_receipts(run, build, reference, Path(__file__).resolve().parent)
+    remote = run / 'remote'
+    strong = read(remote / 'strong-closure.json')
+    receipt = read(remote / 'review-exit.json')
+    require(len(plan['work']) == 9 and not strong['failure'], 'scope or review')
+    require(receipt['actual_exit_code'] == 0 and receipt['error'] is None
+            and receipt['peak_cpu_mc'] <= plan['cpu_limit_mc'], 'review')
+    require(sha(run / 'offline-review.json') == strong['artifact_hashes']['matched-comparison.json'],
+            'review replay')
+    return plan, result
+
+
+def measure(paths, spec, mode, tokens, expected, plan, *, reader=None):
     remote, reference = paths
     name = spec['name']
-    trial = '-new-' in name
+    trial = '-new-' in name if reader is None else reader == 'trial'
     actual = read(remote / (name + '-command.json'))
     prior = read(reference / f'q4-{mode}-new-a-command.json')
     env = actual['env'].copy()
+    if reader == 'auto':
+        require(env.pop('XDG_CACHE_HOME') == str(Path(plan['alternate']['entry']).parents[2]),
+                'default backing root')
     if trial:
         require(env.pop('G01_PP_REUSE_DIRECTORY') == str(Path(plan['alternate']['entry']).parent),
                 'backing directory')

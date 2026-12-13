@@ -40,15 +40,16 @@ def ticket_log(lines):
             lines,'G01_WALK',12):
         audit(g == len(tickets)+1 and 0 < submit <= ready <= collected and
               (start == end == 0 or submit <= start <= collected <= end), 'ticket times')
-        audit(0 < rows and jobs+copies <= rows and calls == jobs, 'read count')
+        audit(0 < rows and jobs+copies <= rows and calls <= jobs, 'read count')
         item = dict(g=g, rows=rows, jobs=jobs, copies=copies, submit=submit, ready=ready,
                     collected=collected, start=start, end=end, wait=end-start,
                     exposed=max(0,ready-start) if start else 0)
         if rows == 32768:
             audit(jobs+copies == rows and hits+alt in (0,calls), 'prefill coverage')
-            tickets.append(dict(**item, primary=hits, alternate=alt))
+            # Large gathers resolve cache hits inside read_one, after submission.
+            tickets.append(dict(**item, reads=calls, primary=hits, alternate=alt))
             continue
-        audit(rows <= 48 and hits == alt == 0 and g in stamps, 'decode routing')
+        audit(rows <= 48 and calls == jobs and hits == alt == 0 and g in stamps, 'decode routing')
         a,b = stamps.pop(g)
         audit(submit <= a <= b <= ready and start > 0, 'queue sampling')
         seen = set()
@@ -81,6 +82,24 @@ def ticket_log(lines):
                             blocks=blocks, switches=switches, max_read=max_ns, max_cpu=max_cpu))
     audit(not stamps and not physical and 4 < len(tickets) <= 516, 'unmatched jobs')
     return [device,inode,origin,size], tickets
+
+
+def check_preparation(steps, samples):
+    """The core samples the lifetime counters after PP, before this step's TG."""
+    audit(len(steps) == len(samples) == 4, 'sample count')
+    reads = hits = 0
+    for i, (step, sample) in enumerate(zip(steps, samples, strict=True), 1):
+        pp = step['prefill']
+        reads += pp['reads']
+        hits += pp['jobs'] - pp['reads']
+        audit(sample['available'] and sample['timing_valid'] and not sample['io_failures']
+              and sample['submitted'] == sample['bound'] == sample['consumed'] == i
+              and sample['read_calls'] == reads and sample['read_bytes'] == reads*320
+              and sample['cache_hits'] == hits, 'core preparation balance')
+        for call in step['calls']:
+            ticket = call['ticket']
+            reads += ticket['jobs']
+            hits += ticket['rows'] - ticket['copies'] - ticket['jobs']
 
 
 def timeline(lines, jobs):
