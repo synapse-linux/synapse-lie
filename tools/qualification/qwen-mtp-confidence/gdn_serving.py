@@ -5,6 +5,7 @@ import argparse
 import json
 from pathlib import Path
 
+from gdn_cache import cache_review
 from gdn_handoff import handoff, physical_outputs
 from gdn_mixed import mixed_review
 from q4_serving import inventory, tokens
@@ -15,6 +16,8 @@ PLAN = "86e041f0fd4af46cc9099a5bf2999b1ef768edb80a50617d311ff686745aee3a"
 PHASES = ["reentry-q2-" + suffix for suffix in ("ar", "mtp", "pair")]
 MIXED_PLAN = "d295d9a39e347f840f1b04957cdba0e794a3f888556fc61eefad6c2ca6ae5b74"
 MIXED_PHASES = ["mixed-q2-" + suffix for suffix in ("ar", "mtp", "pair")]
+CACHE_PLAN = "fcd0cf14554e88aec185df03f9e1e89a79a9ece9ea37122f41baab2df5997ffa"
+CACHE_PHASES = ["cold-q2-ar", "cold-q2-mtp", "cache-q2-mtp", "cache-q2-pair"]
 
 
 def first_tail(events, lines):
@@ -118,10 +121,51 @@ def mixed_report(scope):
     return result
 
 
+def cache_report(scope):
+    check(__debug__, "Trace assertions must be enabled")
+    root = scope / "remote"
+    result = inventory(scope, CACHE_PLAN, CACHE_PHASES)
+    check(result["review_exit"] == 0 and result["failure"] is None, "cache review failed")
+    plan = read(root / "plan.json")
+    original = read(root / "serving-review.json")
+    check(original["plan_sha256"] == CACHE_PLAN and set(original["phases"]) == set(CACHE_PHASES),
+          "unexpected cache comparison")
+    phases = {}
+    for name in CACHE_PHASES:
+        row = cache_review(root, name)
+        check(row == original["phases"][name], "cache replay differs")
+        trial = read(root / (name + ".result.json"))
+        warm = name.startswith("cache-")
+        check(all(r["usage"]["prompt_tokens"] == 47 for r in trial["generated"])
+              and all(r["usage"]["prompt_tokens"] == 170 for r in trial["resumed"]),
+              "unexpected generated or resumed prompt length")
+        check(sorted(row["reused"]) == ([96] + [97]*7 if warm else [0]*8),
+              "unexpected RAM frontiers")
+        executor = trial["final"]["executor"]
+        row["drafted"] = executor["mtp_drafted_tokens"]
+        row["accepted"] = executor["mtp_accepted_tokens"]
+        check(row["drafted"] == row["accepted"] == (0 if name.endswith("-ar") else 438),
+              "unexpected repetitive MTP acceptance")
+        row["computed_suffix_tokens"] = sum(r["timings"]["prefill_tokens"] for r in trial["resumed"])
+        check(row["computed_suffix_tokens"] + sum(row["reused"]) == 8*170,
+              "resumed token accounting")
+        status = read(root / (name + "-exit.json"))
+        row.update(peak_cpu_mc=status["peak_cpu_mc"], trace_sha256=sha(root / (name + ".trace.jsonl")),
+                   log_sha256=sha(root / (name + ".server.log")))
+        phases[name] = row
+    for field in ("physical", "text_sha256"):
+        check(all(r[field] == phases[CACHE_PHASES[0]][field] for r in phases.values()),
+              "cache and cold output mismatch")
+    result.update(phases=phases, build=plan["assets"]["trace"]["identity"]["build_id"])
+    return result
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("scope", type=Path)
-    parser.add_argument("--mixed", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--mixed", action="store_true")
+    group.add_argument("--cache", action="store_true")
     args = parser.parse_args()
-    run = mixed_report if args.mixed else report
+    run = cache_report if args.cache else mixed_report if args.mixed else report
     print(json.dumps(run(args.scope), sort_keys=True, indent=2))

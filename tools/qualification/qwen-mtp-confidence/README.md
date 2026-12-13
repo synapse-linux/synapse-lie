@@ -925,3 +925,33 @@ q=tools/qualification/qwen-mtp-confidence
 python3 -B "$q/gdn_pair/test_http_close.py"
 python3 -B "$q/gdn_serving.py" --mixed evidence/g01-unified-gdn-mixed-20261213-r2
 ```
+
+### Q2 generated checkpoint export and RAM restore
+
+The [HTTP case](gdn_pair/cache_cases.py) uses eight distinct short prompts
+and caps each repetitive stream at 96 tokens. After every job retires, it
+replays each complete assistant turn with a follow-up that requests 16
+output tokens. The test fixes the history format with `preserve_thinking`
+and disables thinking, live sessions and SSD. Two fresh controls use AR
+and MTP. Two more processes use ordinary and deferred MTP with 3,072 MiB
+of RAM retention, a 64-token minimum, a continued interval of 96, zero
+cold maximum, trim and alignment, text lookup off and finish capture off.
+
+[The verifier](gdn_cache.py) checks caller IDs, prompts, sampled tokens
+and visible text in submission order. A RAM hit must match the generated
+frontier from the same conversation, skip cold ownership and account for
+every token in the suffix. Each deferred export must flush exactly once
+inside its own capture interval after a two-token commit at width eight.
+The eight storage identities must be distinct. The observer separately
+counts flushes during decode. A later prompt capture alone cannot satisfy
+the generation check.
+
+Run from the unified qualification checkout with the released inventory.
+The observer is specific to the LIE state transfer through the adapter.
+This case does not exercise Gufo's separate native snapshot API.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q"
+python3 -B "$q/gdn_serving.py" --cache evidence/g01-unified-gdn-cache-20261213-r1
+```

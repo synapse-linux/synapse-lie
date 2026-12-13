@@ -1,3 +1,18 @@
+## December 13 — Q2 generated RAM frontiers
+
+The [RAM replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-generated-checkpoint-export-and-ram-restore)
+matched all 896 generated IDs and all 16 streamed answers in each
+of four HTTP processes. Each RAM arm recovered 775 of 1,360 input tokens
+across eight follow-ups. All eight deferred GDN updates materialized
+inside their respective capture calls. All 319 recorded artifacts and
+both retirement checks passed. Repetitive input accepted all 438 drafts
+per MTP process. Independent quality and clean integration remain open.
+This diagnostic does not establish a timing benefit.
+
+Two superseded C1 build directories now omit 202 duplicate object files.
+All objects were recovered byte for byte from the six preserved libraries.
+The four associated server and benchmark binaries retain their hashes.
+
 ## December 13 — Mixed Q2 verification and cancellation during decode
 
 [The mixed HTTP run](../tools/qualification/qwen-mtp-confidence/README.md#mixed-output-and-decode-disconnect)

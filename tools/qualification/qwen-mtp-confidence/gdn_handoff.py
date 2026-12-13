@@ -11,8 +11,8 @@ def _require(condition, message):
         raise ValueError(message)
 
 
-def handoff(events, log, enabled, *, offset=0, require_tail=True):
-    """Audit the no-cache re-entry fixture. Storage slots do not identify HTTP jobs."""
+def handoff(events, log, enabled, *, offset=0, require_tail=True, captures=()):
+    """Audit decode and any explicitly verified between-call export intervals."""
     starts = [e for e in events if e["kind"] == "decode_begin"]
     ends = [e for e in events if e["kind"] == "decode_end"]
     _require(starts and len(starts) == len(ends), "incomplete decode intervals")
@@ -32,8 +32,13 @@ def handoff(events, log, enabled, *, offset=0, require_tail=True):
         serial, clock = order, ns
         start, end = starts[index], ends[index]
         width = len(start["rows"])
-        _require(start["ns"] <= ns <= end["ns"] and 1 <= width <= 8,
-                 "event outside its decode")
+        export = any(lo <= ns <= hi for lo, hi in captures)
+        if export:
+            _require(op == "flush" and index > 0 and not issued and not seen
+                     and ends[index-1]["ns"] < ns < start["ns"], "unexpected export transition")
+        else:
+            _require(start["ns"] <= ns <= end["ns"] and 1 <= width <= 8,
+                     "event outside its decode")
         if op == "decode":
             _require((slot, before, inflight, arg, after, next_issue) == (0, 0, 0, width, 0, 0)
                      and not issued and len(seen) in (0, 8), "partial verification batch")
@@ -60,7 +65,7 @@ def handoff(events, log, enabled, *, offset=0, require_tail=True):
             _require(before and arg > 0 and not (inflight or after or next_issue),
                      "invalid flush")
             flushes += 1
-            if width < 8:
+            if not export and width < 8:
                 tails[width] = tails.get(width, 0) + 1
         else:
             raise ValueError("unrecognized GDN event")
