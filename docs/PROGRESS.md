@@ -1,3 +1,16 @@
+## December 13 — Q2 prefill on Halo
+
+[Replay the packed SSM input comparison](../tools/qualification/qwen-mtp-confidence/README.md#q2-direct-hc-output-for-the-two-packed-ssm-readers)
+at `afe9b36ac`. On the first 2,048 tokens at C1 with capacity 4,096,
+all eight pairs improve prefill. Median paired changes are +0.925% AR
+and +0.332% MTP. Every timed output matches the reference. The worst
+paired decode change is −0.165%. These checks cover one input.
+
+The first build ran the same fixed readers on both arms. Independent
+review rejected that comparison. Correcting the host condition kept
+both device images unchanged. The new path remains enabled only for
+the qualified geometry. The decode and Q4 selectors are unchanged.
+
 ## December 13 — Four-head F32 attention on Halo
 
 [Reproduce the C1 comparison](../tools/qualification/qwen-mtp-confidence/README.md#c1-four-head-f32-score-reduction)

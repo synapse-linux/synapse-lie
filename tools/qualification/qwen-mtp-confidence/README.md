@@ -735,3 +735,36 @@ python3 -B "$q/c1_scatter.py" "$d" --check-table "$v/G01-RETAINED-BASELINES-2026
     cmp - "$v/g01-halo-c1-scatter-2026-12-12.json"
 python3 -B -m unittest discover -s "$q" -p 'test_c1*.py'
 ```
+
+### Q2 direct HC output for the two packed SSM readers
+
+Use these commands from the unified qualification tree with the local
+archives present. They read collected data and do not start a GPU job.
+
+```sh
+set -eo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=docs/development/validation
+base=evidence/g01-unified-ssm-q2
+python3 -B "$q/c1_ssm.py" evidence/g01-unified-c1-scatter-native-20261212-r1 |
+    cmp - "$base-build-20261213-r1/attribution.json"
+python3 -B "$q/c1_ssm_model.py" "$base-native-20261213-r2" \
+    --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+    cmp - "$v/g01-halo-c1-ssm-2026-12-13.json"
+python3 -B -m unittest discover -s "$q" -p 'test_c1*.py'
+```
+
+The first command separates the two early groups and the 34 deferred
+groups on the previous Q2 and Q4 paths. The second verifies release
+identities, synthetic bounds and paired timings, the selected function
+bytes, physical model inputs, all emitted IDs and draft counters. It
+compares both Q2 arms within each mode. Keep the adjacent R1 and R2
+directories together. R1 failed independent review because both arms
+selected the fixed readers. The replay verifies its failure and release
+separately. Only R2 contributes to the comparison. The control explicitly sets
+`LIE_DIAG_QWEN_Q2_SSM_PANEL=0` on the measured build. In each deferred
+group only the mixer and the two readers may change. The convolution
+boundary remains inside the cost. The separate one-token profiles
+establish dispatch and device time. Only unprofiled TG128 runs supply
+PP and TG rates. A held result remains a valid experiment and does
+not qualify that mode for promotion.

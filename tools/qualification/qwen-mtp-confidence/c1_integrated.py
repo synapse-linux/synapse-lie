@@ -52,12 +52,40 @@ def holdout(jobs, gate, pp_limit):
     return result
 
 
+def read_arm(remote, label, tokens, plan, source, arm, samples, env):
+    """Check all invocations and the archived decode before comparing timings."""
+    model, mode = label.split("-")
+    reference = plan["archived_outputs"][model]
+    check(len(reference) == 128 and plan["expected_counts"][label] == COUNTS[label], "invalid reference")
+    files = [f"timing-{label}-{arm}-{s}" for s in samples]
+    trace = f"trace-{label}-{arm}"
+    for name in files + [trace]:
+        step, = [s for s in plan["work"] if s["name"] == name]
+        cmd = read(remote / (name + "-command.json"))
+        base = dict(PATH="/usr/bin:/bin", LANG="C", LC_ALL="C", LD_LIBRARY_PATH="/opt/rocm/lib")
+        check(step["env"] == env and cmd["env"] == {**base, **env}, "wrong overrides " + name)
+        argv = cmd["argv"]
+        check(("--mtp" in argv) == (mode == "mtp")
+              and plan["assets"]["bench"]["path"] in argv
+              and argv[argv.index("--model")+1] == plan["model_assets"]["qwen_" + model]["path"]
+              and ("--kernel-trace" in argv) == (name == trace), "wrong invocation " + name)
+        with (remote / (name + ".jsonl")).open() as stream:
+            check(json.loads(stream.readline())["build_id"] == source, "unexpected build")
+    jobs = [workload(remote, name, tokens, 128, mode) for name in files]
+    for j in jobs:
+        check(j["output_ids"] == reference and
+              [j[k] for k in ("mtp_drafted_tokens", "mtp_accepted_tokens", "decode_calls")] == COUNTS[label],
+              "output or speculation drift " + label)
+    check(workload(remote, trace, tokens, 1, mode)["output_ids"] == reference[:1], "trace mismatch")
+    csv_path = remote / (trace + "_kernel_trace.csv")
+    return jobs, csv_path
+
+
 def compare(root, label, tokens, plan, reviewed, *, orders=ORDERS, select=selection,
             source=SOURCE, symbols=frozenset((CONTROL, CANDIDATE, DENSE)), costs=None):
     model, mode = label.split("-")
     verify_order(label, plan["work"], orders)
     reference = plan["archived_outputs"][model]
-    check(len(reference) == 128 and plan["expected_counts"][label] == COUNTS[label], "invalid reference")
     remote = root / "remote"
     jobs, duration, geometry, dispatch = {}, {}, {}, {}
     samples = "abcd" if len(orders[label]) == 8 else "ab"
@@ -66,27 +94,7 @@ def compare(root, label, tokens, plan, reviewed, *, orders=ORDERS, select=select
     for arm in ARMS:
         symbol, env = select(label, arm)
         check(symbol in symbols, "unknown attention kernel")
-        files = [f"timing-{label}-{arm}-{s}" for s in samples]
-        trace = f"trace-{label}-{arm}"
-        for name in files + [trace]:
-            step, = [s for s in plan["work"] if s["name"] == name]
-            cmd = read(remote / (name + "-command.json"))
-            base = dict(PATH="/usr/bin:/bin", LANG="C", LC_ALL="C", LD_LIBRARY_PATH="/opt/rocm/lib")
-            check(step["env"] == env and cmd["env"] == {**base, **env}, "wrong overrides " + name)
-            argv = cmd["argv"]
-            check(("--mtp" in argv) == (mode == "mtp")
-                  and plan["assets"]["bench"]["path"] in argv
-                  and argv[argv.index("--model")+1] == plan["model_assets"]["qwen_" + model]["path"]
-                  and ("--kernel-trace" in argv) == (name == trace), "wrong invocation " + name)
-            with (remote / (name + ".jsonl")).open() as stream:
-                check(json.loads(stream.readline())["build_id"] == source, "unexpected build")
-        jobs[arm] = [workload(remote, name, tokens, 128, mode) for name in files]
-        for j in jobs[arm]:
-            check(j["output_ids"] == reference and
-                  [j[k] for k in ("mtp_drafted_tokens", "mtp_accepted_tokens", "decode_calls")] == COUNTS[label],
-                  "output or speculation drift " + label)
-        check(workload(remote, trace, tokens, 1, mode)["output_ids"] == reference[:1], "trace mismatch")
-        csv_path = remote / (trace + "_kernel_trace.csv")
+        jobs[arm], csv_path = read_arm(remote, label, tokens, plan, source, arm, samples, env)
         duration[arm], geometry[arm] = leaf(csv_path, symbol, symbols - {symbol},
                                             costs=costs if arm == "default" else None)
         sealed = reviewed["arms"][arm]

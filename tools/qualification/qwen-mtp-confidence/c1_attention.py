@@ -23,8 +23,8 @@ CANDIDATE = "AttentionScalarHeadQuadSoftmaxDpp"
 SWITCH = "LIE_DIAG_F32_SOFTMAX_DPP"
 
 
-def release(root, digest, predecessor=None):
-    """Check the closed inventory before reading any timing."""
+def closed_inventory(root, digest, predecessor=None):
+    """Verify retirement and all commands. Preserve a reviewer failure for diagnosis."""
     remote = root / "remote"
     plan = read(remote / "plan.json")
     post = read(root / "post-release.json")
@@ -33,7 +33,7 @@ def release(root, digest, predecessor=None):
     check(sha(remote / "plan.json") == sha(root / "plan.json") == digest
           == receipt["plan_sha256"] == strong["plan_sha256"], "wrong input plan")
     check(post["passed"] and post["scans"] == [dict(owned=[], kfd=[])] * 2
-          and not receipt["future_grant"] and strong["failure"] is None
+          and not receipt["future_grant"]
           and strong["registry_owned"] and strong["retirement_passed"]
           and strong["model_metadata_unchanged"]
           and post["strong_sha256"] == receipt["strong_closure_sha256"] == sha(remote / "strong-closure.json")
@@ -54,11 +54,19 @@ def release(root, digest, predecessor=None):
         status = read(remote / (name + "-exit.json"))
         check(status["actual_exit_code"] == 0 and not status["error"] and cmd["argv"] == step["argv"]
               and all(cmd["env"].get(k) == v for k, v in step["env"].items()), name)
+    record = dict(plan_sha256=digest, hashes=len(files), strong_sha256=post["strong_sha256"],
+                  release_sha256=post["release_sha256"], released=receipt["at"])
+    return plan, strong["failure"], record
+
+
+def release(root, digest, predecessor=None):
+    """Only a successful independent review can qualify the run."""
+    plan, failure, record = closed_inventory(root, digest, predecessor)
+    check(failure is None, "invalid retirement")
+    remote = root / "remote"
     review = read(remote / "review.stdout")
     check(read(remote / "review-exit.json")["actual_exit_code"] == 0
           and review["plan_sha256"] == digest, "review did not complete")
-    record = dict(plan_sha256=digest, hashes=len(files), strong_sha256=post["strong_sha256"],
-                  release_sha256=post["release_sha256"], released=receipt["at"])
     return plan, review, record
 
 
