@@ -98,9 +98,13 @@ def report(evidence):
           and sha(prev/'plan.json') == plan['parent_plan'] == TIMING
           and sha(remote/'review.stdout') == sha(run/'offline-review.json')
           and sha(Path(score.__file__)) == plan['grader_sha256'], 'input provenance')
-    bench, proof = read(witness), read(build)
+    return replay(remote, plan, review, record, read(witness), read(build), SOURCE)
+
+
+def replay(remote, plan, review, record, bench, proof, source, *, baseline=None):
+    """Replay two attention arms and, when provided, a paired unpacked Q2 baseline."""
     server = proof['binaries']['server']
-    check(server['identity']['build_id'] == plan['source'] == SOURCE and
+    check(server['identity']['build_id'] == plan['source'] == source and
           plan['assets']['server']['sha256'] == server['sha256'] and
           proof['binaries']['bench']['sha256'] == bench['assets']['bench']['sha256'] and
           server['hip'] == plan['server_hip'] == proof['binaries']['bench']['hip'] and
@@ -111,17 +115,21 @@ def report(evidence):
     check(len(closed['scans']) == 2 and all(not (s['listening_ports'] or s['owned_pids'] or
           s['kfd'] or any(s['groups'].values())) for s in closed['scans']), 'incomplete retirement')
     steps = {w['name']: w for w in plan['work']}
-    check(len(steps) == len(plan['work']) == 9 and 'preflight-server' in steps, 'phase count')
+    labels = ('q4-ar', 'q4-mtp', 'q2-ar', 'q2-mtp') if baseline is None else ('q2-ar', 'q2-mtp')
+    arms = ('control', 'quad') if baseline is None else ('control', 'quad', 'base')
+    check(len(steps) == len(plan['work']) == 1 + len(arms)*len(labels)
+          and 'preflight-server' in steps, 'phase count')
     result = {}
-    for label in ('q4-ar', 'q4-mtp', 'q2-ar', 'q2-mtp'):
+    for label in labels:
         quant, mode = label.split('-')
         parts = []
         observed = []
         available = {}
-        for arm in ('control','quad'):
+        for arm in arms:
             name = 'quality-'+label+'-'+arm
             step = steps[name]
-            same, = [w for w in bench['work'] if w['name'] == f'timing-{label}-{arm}-a']
+            reference, selector = (baseline, 'control') if arm == 'base' else (bench, arm)
+            same, = [w for w in reference['work'] if w['name'] == f'timing-{label}-{selector}-a']
             env = same['env'].copy()
             check(env.pop('LIE_BENCH_FORCE_SNAPSHOT') == '1' and env == step['env']
                   and env.get(SWITCH) == ('1' if arm == 'quad' else None), 'selector drift')
@@ -143,10 +151,17 @@ def report(evidence):
             parts.append(answers(read(remote/(name+'.result.json')), review['cases'][name], plan, mode))
             observed.append(preparation((remote/(name+'.server.log')).read_text().splitlines()))
             available[arm] = closed['phases'][name]['lowest_available_memory_bytes']
-        result[label] = compare(*parts)
-        check(observed[0] == observed[1], 'preparation changed within mode')
-        result[label].update(preparation=observed[0], min_host_available_bytes=available)
-        check(sorted(result[label]['regressions']) == sorted(review['regressions'][label]), 'regression')
+        check(all(value == observed[0] for value in observed), 'preparation changed within mode')
+        pairs = [(label, 0, 1)]
+        if baseline is not None:
+            pairs += [(label+'-panel', 2, 0), (label+'-joint', 2, 1)]
+        for key, a, b in pairs:
+            cell = result[key] = compare(parts[a], parts[b])
+            if baseline is not None:
+                cell['arms'] = [arms[a], arms[b]]
+                cell['candidate'] = cell.pop('quad')
+            cell.update(preparation=observed[0], min_host_available_bytes=available)
+            check(sorted(cell['regressions']) == sorted(review['regressions'][key]), 'regression')
     passed = all(cell['passes'] == [3,3] for cell in result.values())
     check(passed == review['all_tasks_passed'], 'task verdict')
     # The server child writes its exit code separately. The supervisor owns
@@ -157,7 +172,7 @@ def report(evidence):
     peak = max(phase['peak_cpu_mc'] for phase in closed['phases'].values())
     check(peak <= plan['cpu_limit_mc'] == 100000, 'temperature')
     return dict(cases=result, window=record, peak_cpu_mc=peak, passed=passed, binary=server['sha256'],
-                build=SOURCE, hip=server['hip'], inputs=plan['reference_inputs'],
+                build=source, hip=server['hip'], inputs=plan['reference_inputs'],
                 physical=plan['reference_tokens'], fixture_plan=plan['fixture_plan'])
 
 
