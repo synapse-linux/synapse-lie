@@ -14,6 +14,7 @@ from row_clock.instrument import PIN, instrument
 from row_clock.spans import clocks
 
 PLAN = "b88703619620ab18fd3c37e253a356289662e37aafb6cab04da9b27809d40928"
+PAGE_PLAN = "965359781d55690913e1de99fb6253dfb2827a5c9b354e2329c9eadd9e9d99ae"
 ORDERS = {"q4-ar": "ABBAAB", "q2-mtp": "BAABBA"}
 HERE = Path(__file__).resolve().parent
 
@@ -113,23 +114,39 @@ def proof_receipt(build, plan, ref):
         check(sha(build/name) == digest, name)
         if name not in ("spans.py", "check_fixture.py"):
             check(sha(HERE/"row_clock"/name) == digest, name)
+    generate = instrument
+    tests = ["reference", "baseline", "link", "relink", "ctest-ON", "ctest-OFF"]
+    if "clock_plan_sha256" in plan:
+        from row_pages.instrument import page_reader
+        generate = page_reader
+        check(plan["clock_plan_sha256"] == PLAN and
+              set(proof["pages"]) == {"instrument.py", "pages.inc", "check_fixture.py",
+                                      "CMakeLists.txt", "reads.py"}, "page probe")
+        for name, digest in proof["pages"].items():
+            check(sha(HERE/"row_pages"/name) == digest, name)
+    else:
+        tests.extend(("cache-ctest-ON", "cache-ctest-OFF"))
     source = HERE.parents[2]/"src/row_reader.c"
-    check(sha(source) == PIN and instrument(source.read_bytes()) == (build/"trial-reader.c").read_text()
+    check(sha(source) == PIN and generate(source.read_bytes()) == (build/"trial-reader.c").read_text()
           and sha(build/"trial-reader.c") == proof["trial_sha256"], "reader drift")
     check(sha(build/"reference.o") == proof["baseline_object"] ==
           "a60f62217a798428b7b05aae2c2bdb1f9b8509e86e5e13f3475f09af0b3be6fb"
           and sha(build/"trial-reader.o") == proof["trial_object"], "reader object")
-    for name in ("reference", "baseline", "link", "relink", "ctest-ON", "ctest-OFF",
-                 "cache-ctest-ON", "cache-ctest-OFF"):
+    for name in tests:
         check((build/(name+".exit")).read_text().strip() == "0", name)
     return {k: proof[k] for k in ("observed", "production", "image", "baseline_object",
                                   "trial_sha256", "trial_object")}
 
 
-def report(scope, build, previous):
+def report(scope, build, previous, page_parent=None):
     ref = read(previous/"plan.json")
     check(sha(previous/"plan.json") == PREVIOUS, "wrong prior window")
-    plan, review, record = release(scope, PLAN, read(previous/"post-release.json"))
+    if page_parent is None:
+        plan, review, record = release(scope, PLAN, read(previous/"post-release.json"))
+    else:
+        from row_pages.summary import characterize
+        release(page_parent, PLAN, read(previous/"post-release.json"))
+        plan, review, record = release(scope, PAGE_PLAN, read(page_parent/"post-release.json"))
     remote = scope/"remote"
     check(plan["reference_plan_sha256"] == PREVIOUS and plan["orders"] == ORDERS
           and read(remote/"preflight-observed.stdout") == plan["assets"]["observed"]["identity"]
@@ -144,7 +161,7 @@ def report(scope, build, previous):
     for label, order in ORDERS.items():
         model, mode = label.split("-")
         base, = (w for w in ref["work"] if w["name"] == f"timing-{label}-control-a")
-        series, prompt = {}, {}
+        series, prompt, pages = {}, {}, {}
         for i, letter in enumerate(order):
             arm = "quad" if letter == "B" else "control"
             tag = arm+"-"+"abc"[i//2]
@@ -160,6 +177,8 @@ def report(scope, build, previous):
             stage = prefill(lines)
             first, series[tag] = reconcile(lines, calls, stage)
             validated = review["probes"][name]
+            if page_parent is not None:
+                pages[tag] = characterize(lines, series[tag], validated, plan["model_assets"]["qwen_"+model])
             check(validated["executor_ns"] == note["executor_ns"] and
                   validated["tickets"] == len(calls)+1 and validated["issued"] ==
                   first["calls"]+sum(t["calls"] for t in series[tag]), "independent disagreement")
@@ -167,6 +186,8 @@ def report(scope, build, previous):
         decode = compare(series)
         rows[label] = dict(prefill=prompt, decode=decode, counts=ref["expected_counts"][label],
                            summary=summary(prompt, decode))
+        if pages:
+            rows[label]["pages"] = pages
     check([w["name"] for w in plan["work"]] ==
           ["preflight-observed"]+[n for _, _, n in sorted(orders, key=lambda x: x[0])], "command order")
     return dict(window=record, peak_cpu_mc=peak, proof=proof, results=rows, cutoff_ns=LIMIT)
@@ -175,6 +196,10 @@ def report(scope, build, previous):
 def table(data):
     for label, order in ORDERS.items():
         info = data["results"][label]
+        if "pages" in info:
+            from row_pages.summary import page_rows
+            yield from page_rows(label, info["pages"])
+            continue
         for i, letter in enumerate(order):
             key = ("control" if letter == "A" else "quad")+"-"+"abc"[i//2]
             pp, tg = info["prefill"][key], info["decode"][key]
@@ -191,8 +216,9 @@ if __name__ == "__main__":
     for key in ("scope", "build", "previous"):
         cli.add_argument(key, type=Path)
     cli.add_argument("--check-table", type=Path)
+    cli.add_argument("--page-parent", type=Path, help="Preceding clock window for the decode page study")
     opts = cli.parse_args()
-    data = report(opts.scope, opts.build, opts.previous)
+    data = report(opts.scope, opts.build, opts.previous, opts.page_parent)
     if opts.check_table:
         lines = opts.check_table.read_text().splitlines()
         for row in table(data):
