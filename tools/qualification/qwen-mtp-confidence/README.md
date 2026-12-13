@@ -1007,3 +1007,27 @@ r=evidence/g01-unified-gdn-quality-20261213
 python3 -B -m unittest discover -s "$q"
 python3 -B "$q/gdn_quality_report.py" "$r-r1" "$r-r2" "$r-r3"
 ```
+
+### Independent check of the C8 correction prompts
+
+Use the first 12 MiB of each original GGUF, identified by the released
+plan. The Q4 prefix from the Spark snapshot has the exact Halo header hash.
+The replay uses local Jinja2 and Python BPE over the ASCII fixture only.
+It checks each request against the sealed messages and generation settings,
+renders the embedded template with thinking disabled and preserved history,
+then compares the token sequence with the physical input. Removing preserved
+history must change each corrected prompt. Generated IDs must decode to
+the concatenated content frames.
+
+All 96 inputs (8,988 IDs) and outputs (3,231 IDs) match. All 48 history
+controls differ as expected. Template, vocabulary and merge hashes match
+between Q2 and Q4. The value errors remain. This excludes a dropped
+correction or a rendering mismatch on this fixture. It gives no result
+for tool calls, media, non-ASCII input, or live multi-turn KV reuse.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/gdn_template.py" evidence/g01-unified-gdn-quality-20261213-r3 \
+  evidence/g01-unified-template-20261213-r1/header-q2.bin \
+  ../g01-spark-serving/evidence/g01-spark-q4-core-snapshot64k-20261211-r1/header-prefix.bin
+~~~

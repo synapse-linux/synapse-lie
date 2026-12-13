@@ -1,3 +1,11 @@
+## December 13 — C8 correction inputs verified independently
+
+The [GGUF replay](../tools/qualification/qwen-mtp-confidence/README.md#independent-check-of-the-c8-correction-prompts)
+matches all 96 physical prompts and all 96 streamed answers. Removing
+history preservation changes all 48 corrected prompts. Q2 still scores
+12/16 and Q4 13/16 on each mode. This rules out a lost correction in
+the measured text inputs. The cause of the wrong values remains open.
+
 ## December 13 — Q2 and Q4 uneven cohorts recovered
 
 The [quality comparison](../tools/qualification/qwen-mtp-confidence/README.md#uneven-c8-answers-and-the-last-ar-row)
