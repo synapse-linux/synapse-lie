@@ -27,7 +27,7 @@ def digest(values):
     return hashlib.sha256(raw.encode()).hexdigest()
 
 
-def check_receipts(run, build, reference, source):
+def check_receipts(run, build, reference, source, *, poststage='poststage.json'):
     """Verify ownership, inventory and workload. Review outcome is checked separately."""
     remote = run / 'remote'
     plan = read(remote / 'plan.json')
@@ -62,7 +62,7 @@ def check_receipts(run, build, reference, source):
         require(path.is_relative_to(Path(__file__).resolve().parents[2]) and
                 sha(path) == value, key)
     before = read(run / 'prestage.json')
-    after = read(run / 'poststage.json')
+    after = read(run / poststage)
     require(sha(run / 'prestage.json') == plan['prestage_sha256'] and
             before['plan'] == after['plan'], 'page sample')
     pages = []
@@ -91,8 +91,9 @@ def check_receipts(run, build, reference, source):
                       sampled_both_before_after=overlap)
 
 
-def check_window(run, build, reference, *, source=Path(__file__).resolve().parent):
-    plan, result = check_receipts(run, build, reference, source)
+def check_window(run, build, reference, *, source=Path(__file__).resolve().parent,
+                 poststage='poststage.json'):
+    plan, result = check_receipts(run, build, reference, source, poststage=poststage)
     remote = run / 'remote'
     strong = read(remote / 'strong-closure.json')
     receipt = read(remote / 'review-exit.json')
@@ -211,8 +212,8 @@ def check_order(plan, previous):
 
 
 def replay(run, build, reference, previous=None, *, source=Path(__file__).resolve().parent,
-           measure_run=measure, compare_runs=compare):
-    plan, result = check_window(run, build, reference, source=source)
+           measure_run=measure, compare_runs=compare, poststage='poststage.json'):
+    plan, result = check_window(run, build, reference, source=source, poststage=poststage)
     remote = run / 'remote'
     tokens = read(remote / 'tokens.json')
     ref = reference / 'remote'
