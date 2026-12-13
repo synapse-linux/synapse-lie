@@ -2,11 +2,13 @@
 # SPDX-License-Identifier: MIT
 """Audit the isolated pair-state experiment. No inference or device access."""
 import argparse
+from hashlib import sha256
 import json
 from math import isfinite
 from pathlib import Path
 import re
 from statistics import median
+import subprocess
 
 import c8_positions
 from c1_attention import release
@@ -17,6 +19,8 @@ PLAN = "eba6b55cd71bb429793a927db2fc15914b2d5dc17a098686ebdf4b0e4fc2d7fd"
 PREVIOUS = dict(release_sha256="2d6e46061c5c52967195002a7ecebc9b3d90b7f3448d49e954101552ab2d0214",
                 strong_sha256="d5e4706d60cffc91fc6d1ca86a66c1c5e4e9de204c76ea69350fee12e71ac4f9")
 GATE = dict(blocks=6, both_orders=True, maximum_paired_median_pct=-1, paired_minimum_wins=10, warmups=4)
+FIXTURE_REV = "d98062ae6ca81dddbcb3d94a532e1d908cc3b055"
+RECURRENCE = "kernels/hip/qwen_flash/recurrent.hpp"
 
 
 def summarize(rows):
@@ -61,12 +65,17 @@ def report(base):
                       ("compile_device", "pair.argv.json"), ("compile_argv", "fixture-build.argv.json"),
                       ("attribution", "attribution.json"), ("instrumented_body", "paired.inc")):
         check(sha(build/name) == plan[key+"_sha256"], name)
-    for name, digest in read(build/"fixture-hashes.json").items():
+    # This sealed numerical screen predates the provider integration. Its
+    # source is the original recurrence, even when the candidate changes it.
+    recurrence = subprocess.check_output(["git", "show", f"{FIXTURE_REV}:{RECURRENCE}"],
+                                         cwd=base.parent)
+    hashes = read(build/"fixture-hashes.json")
+    check(sha256(recurrence).hexdigest() == hashes.pop(RECURRENCE), "changed reference recurrence")
+    for name, digest in hashes.items():
         check(sha(base.parent/name) == digest, "changed input " + name)
     fixture = Path(__file__).parent/"gdn_pair/fixture.cpp"
     check(sha(fixture) == plan["fixture_source_sha256"]
-          and compose((base.parent/"kernels/hip/qwen_flash/recurrent.hpp").read_bytes())
-          == (build/"paired.inc").read_text(), "source drift")
+          and compose(recurrence) == (build/"paired.inc").read_text(), "source drift")
     attribution = c8_positions.report(base)
     check(read(build/"attribution.json") == json.loads(json.dumps(attribution)), "profile drift")
     counts, = re.findall(r"rejected\[steps\]=\{([0-9,]+)\}", fixture.read_text())

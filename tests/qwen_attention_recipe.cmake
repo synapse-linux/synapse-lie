@@ -89,6 +89,26 @@ endforeach()
 # Paired rejection can borrow row zero only inside a grouped Q2 target.
 # Both graph capture/replay and slot retirement require canonical addresses.
 string(JSON earlier_executor GET "${before_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
+foreach(fragment IN ITEMS "false, std::getenv(\"LIE_DIAG_QWEN_GDN_PAIR\")"
+    "lie_qwen_gdn_pair_shape(items.size(), rows" "item.speculative && item.tokens.size() == 2"
+    "!item.session->lie_gdn_rotated_" "item.session->VisionLayout().PrefixLength() == 0"
+    "lie_qwen_gdn_pair_begin(" "lie_qwen_gdn_pair_bind(" "else if (!s.LieFlushPair(error))"
+    "lie_hip_qwen_gdn_pair_batch(" "lie_hip_qwen_gdn_batch(")
+  string(FIND "${guarded_batch_tail}" "${fragment}" selected)
+  if(selected LESS 0 OR earlier_batch MATCHES "lie_qwen_gdn_pair_begin")
+    message(FATAL_ERROR "Deferred GDN pair escaped its guarded batch contract or lacks ${fragment}")
+  endif()
+endforeach()
+foreach(fragment IN ITEMS "if (!depth && !LieFlushPair(error))"
+    "if (!session.LieFlushPair(error_msg)) return false;\n  // Single-session graphs"
+    "if (!session.LieFlushPair(error_msg)) return false;\n  SnapshotHeader h"
+    "session.lie_gdn_pair_ = {}" "pair reset drain" "lie_qwen_gdn_pair_finish("
+    "else if (!deferred) {\n        RestoreGdnState(" "return commit_pair()")
+  string(FIND "${guarded_executor}" "${fragment}" selected)
+  if(selected LESS 0 OR earlier_executor MATCHES "LieFlushPair")
+    message(FATAL_ERROR "Missing guarded pair transition or incompatible executor: ${fragment}")
+  endif()
+endforeach()
 string(FIND "${guarded_batch_tail}" "batch_gdn && session.spec_tokens_ == 2 &&" paired_view)
 string(FIND "${guarded_batch_tail}" "MtpBatchTargetScope::Current() == MtpBatchTarget::kQ2" guarded_view)
 string(FIND "${guarded_executor}" "keep == 1 && n == 2 && LieBatchFirstView()" rejected_view)

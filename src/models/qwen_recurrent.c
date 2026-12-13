@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_recurrent.h"
+#include "lie/qwen_gdn_pair.h"
 #include "lie/gguf.h"
 #include <limits.h>
 lie_qwen_gdn_host_route lie_qwen_gdn_host_route_make(
@@ -274,6 +275,66 @@ static bool first_views_valid(const lie_qwen_linear_state *layers, size_t count)
         found = true;
     }
     return found;
+}
+
+enum { PAIR_WORDS = 16 * 128 + 48 * (128 + 2), PAIR_INVALID = 3 };
+_Static_assert(2 * PAIR_WORDS <= 48 * 128 * 128, "updates must fit in the first full row");
+
+bool lie_qwen_gdn_pair_shape(uint32_t count, uint32_t rows, uint32_t kh,
+                             uint32_t vh, uint32_t dim, uint32_t kernel) {
+    return count == 8 && rows == 16 && kh == 16 && vh == 48 && dim == 128 && kernel == 4;
+}
+
+bool lie_qwen_gdn_pair_begin(lie_qwen_gdn_pair *pair, const lie_qwen_linear_state *layers,
+                             size_t count) {
+    if (!pair || pair->issued || pair->pending > 2 || !first_views_valid(layers, count))
+        return false;
+    pair->issued = pair->pending == 1 ? 2 : 1;
+    return true;
+}
+
+bool lie_qwen_gdn_pair_bind(const lie_qwen_gdn_pair *pair, const lie_qwen_linear_state *layer,
+                            lie_qwen_rollback_rows *views) {
+    if (!pair || !pair->issued || pair->issued > 2 || pair->pending > 2 ||
+        pair->pending == pair->issued || !views || !first_views_valid(layer, 1)) return false;
+    float *base = layer->state_snapshots.rows[0];
+    *views = (lie_qwen_rollback_rows){0};
+    views->rows[0] = base + (pair->issued - 1) * PAIR_WORDS;
+    if (pair->pending) views->rows[1] = base + (pair->pending - 1) * PAIR_WORDS;
+    return true;
+}
+
+bool lie_qwen_gdn_pair_finish(lie_qwen_gdn_pair *pair, uint32_t keep) {
+    if (!pair || !pair->issued || pair->issued > 2 || pair->pending > 2 ||
+        pair->pending == pair->issued || (keep != 1 && keep != 2)) return false;
+    pair->pending = keep == 2 ? pair->issued : 0;
+    pair->issued = 0;
+    return true;
+}
+
+bool lie_qwen_gdn_pair_flush(lie_qwen_gdn_pair *pair, const lie_qwen_linear_state *layers,
+                             size_t count, void *ctx, lie_qwen_gdn_apply apply,
+                             lie_qwen_restore_wait wait) {
+    if (!pair || pair->issued || pair->pending > 2) return false;
+    if (!pair->pending) return true;
+    if (!apply || !wait || !first_views_valid(layers, count)) return false;
+    const size_t offset = (pair->pending - 1) * PAIR_WORDS;
+    pair->pending = PAIR_INVALID;
+    bool ok = true;
+    for (size_t i = 0; i < count; ++i) {
+        const lie_qwen_linear_state *l = &layers[i];
+        if (!l->state) continue;
+        lie_qwen_rollback_rows rows = {0};
+        rows.rows[0] = l->state;
+        rows.rows[1] = l->state_snapshots.rows[0] + offset;
+        if (!apply(ctx, l->state, rows)) {
+            ok = false;
+            break;
+        }
+    }
+    if (!wait(ctx) || !ok) return false;
+    pair->pending = 0;
+    return true;
 }
 
 static void exchange_first(lie_qwen_linear_state *layers, size_t count, bool *rotated) {

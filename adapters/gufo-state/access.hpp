@@ -67,6 +67,10 @@ class LieStateAccess {
     if constexpr(requires { s.lie_host_.statistics; }) s.lie_host_.statistics={};
     else s.stats_={};
   }
+  template<class D> static bool FlushRecurrentPair(D& d,std::string& error) {
+    if constexpr(requires { d.LieFlushPair(&error); }) return d.LieFlushPair(&error);
+    else return true;
+  }
   template<class D> static bool TrimRollback(D& d,std::string& error) {
     if constexpr(requires { d.TrimRollback(0,&error); })
       return d.TrimRollback(0,&error);
@@ -274,6 +278,7 @@ public:
     // All subsequent transfers complete before their source/destination can be
     // released. No borrowed buffer survives this call, even on cancellation.
     if(!checked(hipStreamSynchronize(stream)))return LIE_BACKEND_FAILED;
+    if(!restore && !FlushRecurrentPair(d,error))return LIE_BACKEND_FAILED;
     if(restore){
 #ifdef LIE_DS4_RUNTIME_CACHE
       if(vision)lie_gufo::RestoreVisionRope(d,s.image_prompt_->rope,stream);

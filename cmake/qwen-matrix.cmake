@@ -347,6 +347,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q8-fixed6144-model-edits.json)
 
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
+  kernels/hip/qwen_flash/gdn_apply_update.inc
+  kernels/hip/qwen_flash/gdn_save_update.inc
   kernels/hip/qwen_flash/gdn_rows_body.inc
   kernels/hip/qwen_flash/gdn_epilogue_body.inc
   kernels/hip/qwen_flash/gdn_local_qk_c1.inc)
@@ -522,6 +524,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-attention-fixed-surface-candidate-edits.json
   third_party/gufo/qwen-attention-fixed-surface.json)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/qwen_gdn_pair.h adapters/hip/qwen-gdn-pair.inc
+  adapters/gufo-state/qwen-mtp-deferred-pair-edits.json
   adapters/hip/qwen-rollback-views.inc adapters/gufo-state/qwen-mtp-first-view-edits.json
   adapters/gufo-state/qwen-mtp-target-q8-output-edits.json
   adapters/gufo-state/qwen-mtp-target-hc-up-edits.json)

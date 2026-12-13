@@ -1,0 +1,111 @@
+/* SPDX-License-Identifier: MIT */
+/* CPU ownership fixture. A scalar update stands in for device work. */
+#include "lie/qwen_gdn_pair.h"
+#include <assert.h>
+
+typedef struct {
+    unsigned applied, drained, fail_at;
+    bool fail_wait;
+} sink;
+
+static bool apply(void *ctx, float *to, lie_qwen_rollback_rows rows) {
+    sink *s = ctx;
+    assert(to == rows.rows[0] && rows.rows[1] && !rows.rows[2]);
+    if (++s->applied == s->fail_at) return false;
+    *to += *rows.rows[1];
+    return true;
+}
+
+static bool wait_for_stream(void *ctx) {
+    sink *s = ctx;
+    ++s->drained;
+    return !s->fail_wait;
+}
+
+enum { WIDTH = 8288 };
+static float banks[2][2 * WIDTH], state[2], history[2], saved[2];
+static lie_qwen_linear_state layers[3];
+
+static void issue(lie_qwen_gdn_pair *pair, unsigned step) {
+    assert(lie_qwen_gdn_pair_begin(pair, layers, 3));
+    assert(!lie_qwen_gdn_pair_begin(pair, layers, 3));
+    assert(!lie_qwen_gdn_pair_flush(pair, layers, 3, NULL, NULL, NULL));
+    for (unsigned i = 0; i < 2; ++i) {
+        lie_qwen_rollback_rows views = {0};
+        assert(lie_qwen_gdn_pair_bind(pair, layers + 2*i, &views));
+        assert(views.rows[0] == banks[i] + (pair->issued - 1) * WIDTH);
+        assert(views.rows[0] != views.rows[1] && !views.rows[2]);
+        if (pair->pending) {
+            assert(views.rows[1] == banks[i] + (pair->pending - 1) * WIDTH);
+            state[i] += *views.rows[1];
+        } else {
+            assert(!views.rows[1]);
+        }
+        state[i] += 1;
+        views.rows[0][0] = (float)(step * 2 + i);
+        views.rows[0][WIDTH-1] = -1;
+    }
+}
+
+static void history_test(unsigned mask, unsigned cut) {
+    lie_qwen_gdn_pair pair = {0};
+    float expected[2] = {0};
+    state[0] = state[1] = 0;
+    for (unsigned step = 1; step <= 8; ++step) {
+        issue(&pair, step);
+        const unsigned keep = 1 + ((mask >> (step-1)) & 1);
+        assert(!lie_qwen_gdn_pair_finish(&pair, 0) && !lie_qwen_gdn_pair_finish(&pair, 3));
+        assert(lie_qwen_gdn_pair_finish(&pair, keep));
+        assert(!lie_qwen_gdn_pair_finish(&pair, keep));
+        for (unsigned i = 0; i < 2; ++i) {
+            assert(state[i] == expected[i] + 1);
+            expected[i] = state[i] + (keep == 2 ? (float)(step * 2 + i) : 0);
+        }
+        if (step == cut || step == 8) {
+            sink s = {0};
+            assert(lie_qwen_gdn_pair_flush(&pair, layers, 3, &s, apply, wait_for_stream));
+            assert(lie_qwen_gdn_pair_flush(&pair, layers, 3, &s, apply, wait_for_stream));
+            assert(s.applied == 2 * (keep - 1) && s.drained == keep - 1);
+            assert(state[0] == expected[0] && state[1] == expected[1]);
+        }
+    }
+}
+
+int main(void) {
+    assert(lie_qwen_gdn_pair_shape(8,16,16,48,128,4));
+    assert(!lie_qwen_gdn_pair_shape(7,14,16,48,128,4));
+    assert(!lie_qwen_gdn_pair_shape(8,15,16,48,128,4));
+    assert(!lie_qwen_gdn_pair_shape(8,16,8,48,128,4));
+    assert(!lie_qwen_gdn_pair_shape(8,16,16,48,64,4));
+    assert(lie_qwen_gdn_rollback_floats(1,16,48,128) == WIDTH);
+    for (unsigned i = 0; i < 2; ++i) {
+        layers[2*i] = (lie_qwen_linear_state){
+            .state = state+i, .conv_state = history+i, .state_snapshots.rows = {banks[i]},
+            .conv_snapshots.rows = {saved+i}
+        };
+    }
+    for (unsigned mask = 0; mask < 256; ++mask)
+        for (unsigned cut = 1; cut <= 8; ++cut) history_test(mask, cut);
+
+    for (unsigned fail = 0; fail <= 2; ++fail) {
+        lie_qwen_gdn_pair pair = {0};
+        issue(&pair, 1);
+        assert(lie_qwen_gdn_pair_finish(&pair, 2));
+        sink s = {.fail_at=fail, .fail_wait=fail == 0};
+        assert(!lie_qwen_gdn_pair_flush(&pair, layers, 3, &s, apply, wait_for_stream));
+        assert(!lie_qwen_gdn_pair_flush(&pair, layers, 3, &s, apply, wait_for_stream));
+        assert(!lie_qwen_gdn_pair_begin(&pair, layers, 3));
+        assert(s.applied == (fail ? fail : 2) && s.drained == 1);
+    }
+    lie_qwen_gdn_pair pair = {0};
+    issue(&pair, 2);
+    /* Cancellation discards the session. A half-written issue cannot be exported. */
+    sink s = {0};
+    assert(!lie_qwen_gdn_pair_flush(&pair, layers, 3, &s, apply, wait_for_stream));
+    pair = (lie_qwen_gdn_pair){0};
+    assert(lie_qwen_gdn_pair_flush(&pair, layers, 3, &s, apply, wait_for_stream));
+    assert(!s.applied && !s.drained);
+    layers[2].state_snapshots.rows[0] = NULL;
+    assert(!lie_qwen_gdn_pair_begin(&pair, layers, 3) && !pair.issued);
+    return 0;
+}

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Gufo contributors; Synapse adaptations.
 #include "lie/hip_qwen_recurrent.h"
+#include "lie/qwen_gdn_pair.h"
 #include "lie/hip_qwen_ssm_project_conv.h"
 #include "lie/kernel_plan.h"
 #include "recurrent.hpp"
@@ -303,9 +304,10 @@ extern "C" bool lie_hip_qwen_gdn_prefill_boundary_panel16(const lie_qwen_gdn_bin
         hipGetLastError() == hipSuccess;
 }
 #endif
-extern "C" bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
-                                       uint32_t max_tokens, uint32_t active,
-                                       const lie_qwen_gdn_batch_parameters *b, void *queue) {
+template<bool Deferred>
+static bool gdn_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
+                      uint32_t max_tokens, uint32_t active,
+                      const lie_qwen_gdn_batch_parameters *b, void *queue) {
     lie_qwen_recurrent_plan p{};
     if (!items || !b || !lie_qwen_gdn_batch_plan(count, max_tokens, b->k_heads, b->v_heads, &p))
         return false;
@@ -326,7 +328,7 @@ extern "C" bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uin
                                p.channels, b->eps, items, active);
             break;
         case LIE_QWEN_RECURRENT_GDN:
-            hipLaunchKernelGGL(GdnKernel<true>, grid(s), dim3(s.grid.threads), 0, stream, nullptr,
+            hipLaunchKernelGGL((GdnKernel<true, Deferred>), grid(s), dim3(s.grid.threads), 0, stream, nullptr,
                                nullptr, nullptr, nullptr, b->a, b->dt, nullptr, nullptr,
                                RollbackRows{}, max_tokens, b->k_heads, b->v_heads, items, active);
             break;
@@ -341,3 +343,18 @@ extern "C" bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uin
     }
     return hipGetLastError() == hipSuccess;
 }
+
+extern "C" bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
+                                       uint32_t max_tokens, uint32_t active,
+                                       const lie_qwen_gdn_batch_parameters *b, void *queue) {
+    return gdn_batch<false>(items, count, max_tokens, active, b, queue);
+}
+
+#if defined(LIE_QWEN_GDN_PAIR_GFX1151) && LIE_QWEN_GDN_PAIR_GFX1151
+extern "C" bool lie_hip_qwen_gdn_pair_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
+                                            uint32_t active, const lie_qwen_gdn_batch_parameters *b,
+                                            void *queue) {
+    return b && lie_qwen_gdn_pair_shape(count, 16, b->k_heads, b->v_heads, 128, 4) &&
+        gdn_batch<true>(items, count, 2, active, b, queue);
+}
+#endif

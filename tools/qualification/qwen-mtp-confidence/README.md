@@ -805,3 +805,23 @@ final states and release. A new measurement needs its own coordinated
 window. The observed 308.864 to 154.932 ms medians cover a 16-step GDN
 chain including final materialization. Model scheduling, other layers,
 cache exports and quality still require independent checks.
+
+### Guarded provider trial
+
+`LIE_DIAG_QWEN_GDN_PAIR=1` opts into the Halo Q2 eight-user, two-position
+greedy verification experiment. Only a complete eligible group can issue
+the paired recurrence. An outstanding update lives in rollback row zero
+until the next pair or explicit materialization. A mixed group, a serial
+tail, a provider snapshot or LIE cache export requires canonical state.
+Rejection keeps the first position and still restores convolution and PLE.
+Session reset drains work before discarding scratch. A partial application
+failure invalidates the update to prevent duplicate application.
+
+Run the CTest cases `qwen-gdn-pair-lifetime`, `qwen-gdn-rollback-views`,
+`qwen-recurrent-original-launches` and `qwen-f32-prefill-source-contract`
+before a new device comparison. The first is a scalar ownership test. The
+original synthetic replay reads the immutable recurrence from
+`d98062ae6` and verifies it against the frozen manifest. For a provider
+comparison verify the linked device code independently. Enable
+`LIE_DIAG_QWEN_BATCH_WITNESS=1` only in a separate diagnostic to count
+`LIE_QWEN_GDN_PAIR` dispatches. Both diagnostics default to off.

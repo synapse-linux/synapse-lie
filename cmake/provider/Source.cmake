@@ -686,7 +686,8 @@ function(lie_variant_files state_access kvc out_files out_changed)
       list(APPEND manifests qwen-mtp-first-view-edits.json qwen-mtp-target-q8-output-edits.json
            qwen-mtp-target-hc-up-edits.json qwen-mtp-vector-kv-edits.json
            qwen-mtp-vector-filter-edits.json qwen-mtp-q4-plain-edits.json
-           qwen-mtp-q4-gate-one-edits.json qwen-mtp-q4-seed-peers-edits.json)
+           qwen-mtp-q4-gate-one-edits.json qwen-mtp-q4-seed-peers-edits.json
+           qwen-mtp-deferred-pair-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)
