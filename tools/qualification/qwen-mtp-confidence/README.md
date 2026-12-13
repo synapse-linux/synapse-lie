@@ -1087,6 +1087,47 @@ python3 -B -m unittest discover -s "$q"
 python3 -B "$q/gdn_quality_report.py" "$r-r1" "$r-r2" "$r-r3"
 ```
 
+### Retained December 5 server
+
+The [offline comparison](gdn_baseline.py) verifies the two release bench
+plans and hashes the entire HIP image in each executable. The retained
+server matches the later December 5 client inventory and both bench images.
+Its host hash differs from the original server entry in the release plans.
+The older executable lacks scheduler selection and policy telemetry.
+Keep its default distinct from the repaired server's explicit FAIR policy.
+
+In the first run the old Q2 AR server reaches eight rows and then a
+singleton. The worker exits with a matrix catalog mismatch. Six replies
+finish normally and two fail. All 262 emitted IDs match their respective
+prefixes in historical C1 and repaired FAIR C8. Exclude that incomplete
+cohort from task scores. The original process has no first-mismatch trace.
+
+The next run uses the same fixed turns, with one active slot and one
+client for serial AR. Each MTP arm uses eight clients and reaches a
+16-position verification batch. The two additional FAIR AR arms exercise
+the eight-to-one transition. Every completed arm uses 584 direct and
+914 correction prompt tokens. No answer or output ID changes within
+each format, including the comparison to repaired cold-exclusive C8.
+
+| Model | Direct | Correction | Accepted / drafted, old MTP | Accepted / drafted, FAIR MTP |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 | 8/8 | 4/8 | 257/277 | 257/276 |
+| Q4 | 8/8 | 5/8 | 252/270 | 252/270 |
+
+This bounds the attribution of the errors to before the repair. A shared
+failure could still originate in the model or a shared runtime component.
+The number of wide batches varies with arrivals. Do not compare timings
+from this diagnostic or treat the old default as observed policy.
+
+Run from the unified checkout with the sibling December 5 evidence tree.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+r=evidence/g01-unified-alpha-c8-quality-20261213
+python3 -B "$q/gdn_baseline.py" ../q4-deepseek41-integration/evidence \
+  evidence/g01-unified-gdn-quality-20261213-r3 "$r-r1" "$r-r2"
+```
+
 ### Independent check of the C8 correction prompts
 
 Use the first 12 MiB of each original GGUF, identified by the released

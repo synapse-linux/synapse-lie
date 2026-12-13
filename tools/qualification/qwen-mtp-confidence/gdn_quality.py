@@ -76,20 +76,34 @@ def dispatch(lines, enabled):
     return wide, pairs
 
 
-def evaluate(root, phase):
+def check_policy(argv, reported, expected, states):
+    """Keep legacy default (no flag or telemetry) separate from explicit modes."""
+    assert reported == expected
+    if expected == "dec5-default":
+        assert "--scheduler" not in argv
+        assert all("policy" not in state for state in states)
+    else:
+        assert expected in ("fair", "cold-exclusive")
+        assert argv.count("--scheduler") == 1 and argv[argv.index("--scheduler")+1] == expected
+        assert all(state.get("policy") == expected for state in states)
+
+
+def evaluate(root, phase, *, policy="cold-exclusive", active=8):
     assert __debug__
+    assert active in (1, 8)
     def load(suffix):
         return json.loads((root / (phase+suffix)).read_bytes())
     sample = load(".result.json")
     mode = "ar" if phase.endswith("-ar") else "mtp"
-    assert sample["mode"] == mode and sample["policy"] == "cold-exclusive" and sample["witness"]
+    assert sample["mode"] == mode and sample["witness"]
     assert load(".server-exit.json") == {"returncode": 0}
     assert len(sample["groups"]) == 2
     argv = load(".argv.json")
-    for option, value in (("--max-active", "8"), ("--kv-cache-ram-mb", "0"),
+    check_policy(argv, sample["policy"], policy, [g["state"] for g in sample["groups"]])
+    for option, value in (("--max-active", str(active)), ("--kv-cache-ram-mb", "0"),
                           ("--kv-live-session-cache", "off"), ("--thinking", "off"),
                           ("--prefill-chunk", "512"), ("--context", "4096"),
-                          ("--max-output-tokens", "128"), ("--scheduler", "cold-exclusive")):
+                          ("--max-output-tokens", "128")):
         assert argv.count(option) == 1 and argv[argv.index(option)+1] == value
     assert ("--mtp" in argv) == (mode == "mtp")
     lines = (root / (phase+".server.log")).read_text().splitlines()
@@ -100,6 +114,7 @@ def evaluate(root, phase):
     expected = oracle()
     for turn, group in enumerate(sample["groups"]):
         state = group["state"]
+        assert state["max_active"] == active
         assert state["completed"] == (turn+1)*8
         assert all(state[field] == 0 for field in ("active", "queued", "failed", "cancelled",
                                                    "output_blocked", "output_validation_errors"))
@@ -110,6 +125,7 @@ def evaluate(root, phase):
             req, meta, prompt, output = (json.loads((directory / (rid+suffix)).read_bytes()) for suffix in
                                          (".request.json", ".0.witness.json", ".0.prompt.json", ".0.output.json"))
             assert req["messages"] == messages and req["temperature"] == 0 and req["stream"]
+            assert req["chat_template_kwargs"] == {"preserve_thinking": True}
             assert req["max_tokens"] == 128 and req["model"] == "g01-original-qwen"
             assert meta["request_id"] == rid and meta["retired"] and meta["physical_ids_complete"]
             assert meta["job_id"] not in jobs and meta["cached_tokens"] == meta["live_cached_tokens"] == 0
@@ -135,6 +151,20 @@ def evaluate(root, phase):
                 input_digest=digest(prompts), output_digest=digest(outputs), text_digest=digest(answers),
                 per_case={key: digest(outputs[key]) for key in outputs},
                 output_tokens=sum(len(ids[0]) for ids in outputs.values()))
+
+
+def compare_answers(reference, candidate):
+    """Keep regressions and recoveries separate, even at the same task score."""
+    assert reference["input_digest"] == candidate["input_digest"]
+    keys = reference["grades"].keys()
+    assert keys == candidate["grades"].keys() == reference["per_case"].keys() == candidate["per_case"].keys()
+    def losses(a, b):
+        return sorted(k for k in keys if a["grades"][k] == "pass" and b["grades"][k] != "pass")
+    return dict(changed_ids=sorted(k for k in keys if reference["per_case"][k] != candidate["per_case"][k]),
+                text_equal=reference["text_digest"] == candidate["text_digest"],
+                lost=losses(reference, candidate), recovered=losses(candidate, reference),
+                shared_errors=sorted(k for k in keys if reference["grades"][k] != "pass"
+                                     and candidate["grades"][k] != "pass"))
 
 
 def compare(rows):

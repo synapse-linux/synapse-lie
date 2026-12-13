@@ -1,3 +1,17 @@
+## December 13 — Retained Qwen control and the AR singleton failure
+
+The [historical comparison](../tools/qualification/qwen-mtp-confidence/README.md#retained-december-5-server)
+reproduces the Q2 AR C8 failure after the cohort shrinks. Six requests
+finish and two fail. The repaired server finishes all eight. The earlier
+server retains a matching HIP image and a different host hash from the
+one recorded at release.
+
+All 160 replies in the second run finish normally. Per model, the retained
+and repaired servers match on AR C1 and MTP C8. The same incorrect
+corrections occur on both. Repaired FAIR and cold-exclusive C8 also agree
+on all tested outputs. This check covers a fixed set of short deterministic
+questions. Broader quality and uninstrumented timing remain open.
+
 ## December 13 — All eight Q2 GDN banks exported at a shared SSD finish
 
 The [terminal cohort](../tools/qualification/qwen-mtp-confidence/README.md#q2-ssd-export-at-a-common-terminal-batch)

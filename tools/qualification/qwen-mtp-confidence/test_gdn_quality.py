@@ -3,11 +3,41 @@ import json
 import unittest
 
 from gdn_pair.quality_cases import cases
-from gdn_quality import compare, dispatch, oracle, score
+from gdn_quality import check_policy, compare, compare_answers, dispatch, oracle, score
 from gdn_quality_report import prefix_agreement
 
 
 class QualityTest(unittest.TestCase):
+    def test_equal_totals_cannot_hide_a_lost_task(self):
+        a = dict(grades=dict(a="pass", b="value", c="value"), input_digest="ab", text_digest="x",
+                 per_case=dict(a="1", b="2", c="3"))
+        b = dict(a, grades=dict(a="value", b="pass", c="value"), text_digest="y",
+                 per_case=dict(a="2", b="1", c="3"))
+        self.assertEqual(compare_answers(a, b), dict(changed_ids=["a", "b"], lost=["a"],
+                         recovered=["b"], text_equal=False, shared_errors=["c"]))
+        for bad in (dict(b, input_digest="cd"), dict(b, per_case=dict(a="2", b="1"))):
+            with self.assertRaises(AssertionError):
+                compare_answers(a, bad)
+
+    def test_legacy_default_is_not_an_explicit_policy(self):
+        explicit = ["--scheduler", "fair"]
+        check_policy([], "dec5-default", "dec5-default", [{}, {}])
+        check_policy(explicit, "fair", "fair", [{"policy": "fair"}]*2)
+        for argv, reported, expected in (([], "fair", "fair"), (explicit, "dec5-default", "dec5-default"),
+                                         (explicit, "cold-exclusive", "cold-exclusive"),
+                                         (explicit, "fair", "cold-exclusive"),
+                                         (explicit * 2, "fair", "fair")):
+            with self.assertRaises(AssertionError):
+                check_policy(argv, reported, expected, [{"policy": expected}]*2)
+
+    def test_scheduler_telemetry_must_match_each_turn(self):
+        for expected, later in (("fair", {}), ("fair", {"policy": "cold-exclusive"}),
+                                ("dec5-default", {"policy": "fair"})):
+            legacy = expected == "dec5-default"
+            argv = [] if legacy else ["--scheduler", expected]
+            with self.assertRaises(AssertionError):
+                check_policy(argv, expected, expected, [{} if legacy else {"policy": expected}, later])
+
     def test_only_aborts_allow_a_partial_prefix(self):
         fixed = {"case": ([31, 32], [4, 5], 1, 6)}
         def replay(ids, finish=5, terminal=None):

@@ -23,11 +23,11 @@ SINGLE = "LIE_QWEN_AR_BATCH_WITNESS sessions=1 target_rows=1"
 WIDE = "LIE_QWEN_AR_BATCH_WITNESS sessions=8 target_rows=8"
 
 
-def direct(root):
+def direct(root, phase="quality-q2-ar"):
     """Request IDs change across launches. Match the fixed question first."""
     data = {}
     forms = {json.dumps(messages, sort_keys=True): name for name, messages in cases(0)}
-    for path in (root / "quality-q2-ar-witness").glob("*.request.json"):
+    for path in (root / (phase+"-witness")).glob("*.request.json"):
         req = read(path)
         messages = req["messages"]
         if len(messages) != 1:
