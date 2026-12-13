@@ -62,8 +62,16 @@ bool lie_qwen_ssm_grid4_fixed_plan(bool qualified,bool tile128,const void *weigh
 
 bool lie_qwen_ssm_q2_panel_scope(bool selected_c1, bool q2_prompt,
     uint32_t start, uint32_t rows, uint32_t capacity, uint32_t deferred_rows) {
+    return lie_qwen_ssm_q2_panel_dispatch(selected_c1, q2_prompt, start, rows,
+        capacity, deferred_rows, false);
+}
+
+bool lie_qwen_ssm_q2_panel_dispatch(bool selected_c1, bool q2_prompt,
+    uint32_t start, uint32_t rows, uint32_t capacity, uint32_t deferred_rows,
+    bool release_panel) {
     return selected_c1 && q2_prompt && !start && rows == 2048 &&
-           capacity == 4096 && deferred_rows == rows;
+           deferred_rows == rows && (capacity == 4096 ||
+           (release_panel && capacity == 262273));
 }
 
 bool lie_qwen_ssm_packed_input_select(bool ordinary_prefill,

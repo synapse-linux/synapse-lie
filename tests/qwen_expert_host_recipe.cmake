@@ -13,8 +13,15 @@ set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 string(JSON code GET "${changed}" "${executor}")
 # On IQ2_XXS/Q2_K, automatic_q4_profile is false. Its fused_gdn default
 # must never decide whether the two upstream SSM readers can share input.
-string(FIND "${code}" "lie_qwen_ssm_q2_panel_scope(options_.lie_c1_q2_ssm_panel,
-                q2_panel, start_pos, n, session.max_context_, hc_state_.deferred.rows)" q2_ssm)
+string(JSON engine GET "${changed}" "src/models/qwen38_flash_next/engine.cpp")
+string(FIND "${engine}" [=[exec.lie_c1_q2_ssm_long_panel = exec.lie_c1_q2_ssm_panel &&
+            lie_kernel_variant_enabled(false, std::getenv("LIE_DIAG_QWEN_Q2_SSM_LONG_PANEL"));]=] long_panel)
+if(long_panel LESS 0)
+  message(FATAL_ERROR "The release allocation must require explicit opt-in under the Q2 C1 gate")
+endif()
+string(FIND "${code}" "lie_qwen_ssm_q2_panel_dispatch(options_.lie_c1_q2_ssm_panel,
+                q2_panel, start_pos, n, session.max_context_, hc_state_.deferred.rows,
+                options_.lie_c1_q2_ssm_long_panel)" q2_ssm)
 if(q2_ssm LESS 0)
   message(FATAL_ERROR "The Q2 SSM input selector must be independent of Q4 GDN output fusion")
 endif()

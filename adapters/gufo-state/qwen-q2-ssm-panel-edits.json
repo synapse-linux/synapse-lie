@@ -6,13 +6,13 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "old": "    bool lie_c1_q2_mtp_gdn_panel16{false};",
-      "new": "    bool lie_c1_q2_mtp_gdn_panel16{false};\n    bool lie_c1_q2_ssm_panel{false};",
+      "new": "    bool lie_c1_q2_mtp_gdn_panel16{false};\n    bool lie_c1_q2_ssm_panel{false};\n    bool lie_c1_q2_ssm_long_panel{false};",
       "count": 1
     },
     {
       "path": "src/models/qwen38_flash_next/engine.cpp",
       "old": "        exec.lie_c1_q2_mtp_gdn_panel16 = options.decode_concurrency == 1 &&",
-      "new": "        exec.lie_c1_q2_ssm_panel = options.decode_concurrency == 1 &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_SSM_PANEL\"));\n        exec.lie_c1_q2_mtp_gdn_panel16 = options.decode_concurrency == 1 &&",
+      "new": "        exec.lie_c1_q2_ssm_panel = options.decode_concurrency == 1 &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_SSM_PANEL\"));\n        exec.lie_c1_q2_ssm_long_panel = exec.lie_c1_q2_ssm_panel &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_SSM_LONG_PANEL\"));\n        exec.lie_c1_q2_mtp_gdn_panel16 = options.decode_concurrency == 1 &&",
       "count": 1
     },
     {
@@ -24,7 +24,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "        l.linear && q4_next_norm.rows == n;",
-      "new": "        l.linear && (q4_next_norm.rows == n ||\n            lie_qwen_ssm_q2_panel_scope(options_.lie_c1_q2_ssm_panel,\n                q2_panel, start_pos, n, session.max_context_, hc_state_.deferred.rows));",
+      "new": "        l.linear && (q4_next_norm.rows == n ||\n            lie_qwen_ssm_q2_panel_dispatch(options_.lie_c1_q2_ssm_panel,\n                q2_panel, start_pos, n, session.max_context_, hc_state_.deferred.rows,\n                options_.lie_c1_q2_ssm_long_panel));",
       "count": 1
     },
     {
