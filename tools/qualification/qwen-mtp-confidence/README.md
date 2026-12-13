@@ -665,3 +665,73 @@ dispatch order, geometry and kernel identity. The performance gates
 apply to the unprofiled TG128 pairs and the Q2 MTP attention duration
 in its own trace. A failed gate is a valid result of a successful
 replay. Inspect `passed` per case and for the combined decision.
+
+### C1 four-head F32 score reduction
+
+At `0ac672d25`, run A with `LIE_DIAG_F32_SCORE_SCATTER=0` and B
+with the variable absent. These settings describe the tested revision.
+Check the retained decision before using a later build. Neither mode
+changes the softmax, the order of the value updates or the KV format.
+The MTP control reads the next key early. The AR control reads the
+current key. Each candidate retains its own load order.
+
+The stand-alone [HIP regression fixture](c1_scores.hip) includes the
+production kernels. For a fresh build use the HIP compiler recorded
+in the configured gfx1151 provider tree. The following example reads
+the trusted Unix Makefiles configuration from that build. It compiles
+two temporary executables with GPU visibility masked and inspects
+only their identities. Preserve the compiler arguments, output hashes
+and individual device symbol hashes for a new comparison.
+
+```sh
+export HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 CUDA_VISIBLE_DEVICES=-1
+provider=build/g01-unified-c1-scatter-native-prov-r1
+out=$(mktemp -d)
+python3 -B - "$provider" "$out" <<'PY'
+import os, shlex, subprocess, sys
+from pathlib import Path
+provider, out = map(Path, sys.argv[1:])
+compile_file, = provider.glob("CMakeFiles/*/CMakeHIPCompiler.cmake")
+compiler, = (line.split('"')[1] for line in compile_file.read_text().splitlines()
+             if line.startswith("set(CMAKE_HIP_COMPILER "))
+flags = provider / "src/models/qwen38_flash_next/CMakeFiles/gufo_qwen38_flash_next.dir/flags.make"
+args = []
+for key in ("HIP_DEFINES", "HIP_INCLUDES", "HIP_FLAGS"):
+    row, = (s for s in flags.read_text().splitlines() if s.startswith(key + " = "))
+    args.extend(shlex.split(row.split(" = ", 1)[1]))
+sdk, = (Path(s.split("=", 1)[1]) for s in args if s.startswith("--rocm-path="))
+for mode in ("ar", "mtp"):
+    target = out / mode
+    subprocess.run([compiler, "-DLIE_QWEN_F32_HEAD_PAIR_ENABLED=1", *args, "-x", "hip",
+                    "-DLIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151=1", "-Ikernels/hip/qwen_flash",
+                    f"-DSCORE_TEST_AR={int(mode == 'ar')}",
+                    "tools/qualification/qwen-mtp-confidence/c1_scores.hip",
+                    f"-L{sdk}/lib", "-lamdhip64", "-lstdc++", f"-Wl,-rpath-link,{sdk}/lib",
+                    "-o", target], check=True)
+    subprocess.run([target, "--build-info"], check=True,
+                   env={**os.environ, "LD_LIBRARY_PATH": str(sdk / "lib")})
+PY
+```
+
+Running either binary without arguments submits GPU work. Follow
+[coordination](../../../docs/COORDINATION.md) first. Compare every
+finite F32 word across three patterns and require detection of a
+one-bit error before timing four ABBA groups. A generator supplied
+the original private fixtures. The versioned fixture uses the same
+inputs and emitted the same four per-symbol code hashes in a masked
+build. Only the original fixtures have recorded GPU timings.
+
+Replay the closed windows from the unified tree using local evidence.
+The model run has four pairs per model and mode, retaining first uses,
+with separate TG1 traces. Validate total dispatch order and geometry,
+input and output IDs, draft counts, historical device code and single
+variable overrides. Preserve failures per case even if the others pass.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+v=docs/development/validation
+d=evidence/g01-unified-c1-scatter-native-20261212-r1
+python3 -B "$q/c1_scatter.py" "$d" --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+    cmp - "$v/g01-halo-c1-scatter-2026-12-12.json"
+python3 -B -m unittest discover -s "$q" -p 'test_c1*.py'
+```

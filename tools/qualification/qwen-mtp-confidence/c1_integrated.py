@@ -30,10 +30,10 @@ def selection(label, arm):
     return (CANDIDATE if label == "q2-mtp" and arm == "default" else CONTROL), env
 
 
-def verify_order(label, work):
+def verify_order(label, work, orders=ORDERS):
     prefix = f"timing-{label}-"
     actual = [step["name"][len(prefix):] for step in work if step["name"].startswith(prefix)]
-    expected = [ARMS[ch == "B"] + "-" + "abcd"[i//2] for i, ch in enumerate(ORDERS[label])]
+    expected = [ARMS[ch == "B"] + "-" + "abcd"[i//2] for i, ch in enumerate(orders[label])]
     check(actual == expected, "wrong timing order " + label)
 
 
@@ -52,16 +52,20 @@ def holdout(jobs, gate, pp_limit):
     return result
 
 
-def compare(root, label, tokens, plan, reviewed):
+def compare(root, label, tokens, plan, reviewed, *, orders=ORDERS, select=selection,
+            source=SOURCE, symbols=frozenset((CONTROL, CANDIDATE, DENSE)), costs=None):
     model, mode = label.split("-")
-    verify_order(label, plan["work"])
+    verify_order(label, plan["work"], orders)
     reference = plan["archived_outputs"][model]
     check(len(reference) == 128 and plan["expected_counts"][label] == COUNTS[label], "invalid reference")
     remote = root / "remote"
     jobs, duration, geometry, dispatch = {}, {}, {}, {}
-    samples = "abcd" if label == "q2-mtp" else "ab"
+    samples = "abcd" if len(orders[label]) == 8 else "ab"
+    treatment = select(label, "control")[0] != select(label, "default")[0]
+    check(not treatment or len(samples) == 4, "incomplete treatment")
     for arm in ARMS:
-        symbol, env = selection(label, arm)
+        symbol, env = select(label, arm)
+        check(symbol in symbols, "unknown attention kernel")
         files = [f"timing-{label}-{arm}-{s}" for s in samples]
         trace = f"trace-{label}-{arm}"
         for name in files + [trace]:
@@ -75,7 +79,7 @@ def compare(root, label, tokens, plan, reviewed):
                   and argv[argv.index("--model")+1] == plan["model_assets"]["qwen_" + model]["path"]
                   and ("--kernel-trace" in argv) == (name == trace), "wrong invocation " + name)
             with (remote / (name + ".jsonl")).open() as stream:
-                check(json.loads(stream.readline())["build_id"] == SOURCE, "unexpected build")
+                check(json.loads(stream.readline())["build_id"] == source, "unexpected build")
         jobs[arm] = [workload(remote, name, tokens, 128, mode) for name in files]
         for j in jobs[arm]:
             check(j["output_ids"] == reference and
@@ -83,7 +87,8 @@ def compare(root, label, tokens, plan, reviewed):
                   "output or speculation drift " + label)
         check(workload(remote, trace, tokens, 1, mode)["output_ids"] == reference[:1], "trace mismatch")
         csv_path = remote / (trace + "_kernel_trace.csv")
-        duration[arm], geometry[arm] = leaf(csv_path, symbol, {CONTROL, CANDIDATE, DENSE} - {symbol})
+        duration[arm], geometry[arm] = leaf(csv_path, symbol, symbols - {symbol},
+                                            costs=costs if arm == "default" else None)
         sealed = reviewed["arms"][arm]
         check(duration[arm] == sealed["device_attention_ns"] and symbol == sealed["kernel"] and
               sha(csv_path) == sealed["trace_sha256"], "device review mismatch")
@@ -91,8 +96,8 @@ def compare(root, label, tokens, plan, reviewed):
     check(geometry["control"] == geometry["default"], "unmatched dispatch sequence " + label)
     gate = plan["qualification"]
     gain = 100 * (1 - duration["default"]/duration["control"])
-    if label == "q2-mtp":
-        result = matched(jobs["control"], jobs["default"], reference, gate)
+    if treatment:
+        result = matched(jobs["control"], jobs["default"], reference, gate, mode)
         passed = result["timing_pass"] and gain >= gate["device_gain_pct"]
     else:
         result = holdout(jobs, gate, plan["control_max_median_pp_loss_pct"])
@@ -104,7 +109,7 @@ def compare(root, label, tokens, plan, reviewed):
         result[key]["default"] = result[key].pop("candidate")
     return dict(**result, attention_ns=duration, launches=dispatch, device_gain_pct=gain,
                 prefill_dispatches=len(geometry["default"]), counts=COUNTS[label],
-                matched_timed_ids=2*len(samples)*128, order=ORDERS[label], passed=passed)
+                matched_timed_ids=2*len(samples)*128, order=orders[label], passed=passed)
 
 
 def report(root):

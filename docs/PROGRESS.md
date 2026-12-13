@@ -1,3 +1,26 @@
+## December 13 — Four-head F32 attention on Halo
+
+[Reproduce the C1 comparison](../tools/qualification/qwen-mtp-confidence/README.md#c1-four-head-f32-score-reduction)
+at source `0ac672d25`. The two gfx1151 kernels share the F32 score
+reduction but retain the existing AR and MTP key load schedules.
+The ordinary 2,048-token first prefill in a 4,096-position allocation
+wins every one of the 16 matched pairs. Median paired prefill gains
+are 1.020% for Q2 AR, 1.375% for Q2 MTP, 0.971% for Q4 AR and
+1.473% for Q4 MTP. The largest TG loss in any pair is 0.301%.
+All 4,096 timed output IDs match the archived references. The default
+stays enabled for this geometry. The earlier softmax diagnostic stays
+off. General quality, larger capacities and concurrent users require
+independent qualification.
+
+The separate AR and MTP numerical fixtures each match 37,748,736
+finite words and detect the injected one-bit error. The portable
+fixture compiled with masked GPU visibility and matched the four
+device code hashes. This check is separate from the timed GPU runs.
+
+Four additional superseded builds now retain the 404 redundant
+objects in 12 verified archives. The eight corresponding benchmark
+and server executables remain byte-identical.
+
 ## December 12 — Integrated Q2 prefill and build retention
 
 [The native comparison](../tools/qualification/qwen-mtp-confidence/README.md#integrated-c1-q2-softmax-and-three-controls)

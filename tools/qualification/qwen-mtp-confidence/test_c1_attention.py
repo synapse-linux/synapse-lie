@@ -24,6 +24,19 @@ class AttentionReplay(unittest.TestCase):
         self.assertEqual(result["tg"]["median_pct"], 0)
         self.assertFalse(result["timing_pass"])
 
+    def test_ar_requires_zero_drafts_and_one_call_per_output(self):
+        for drafted, accepted, calls in ((0, 0, 128), (2, 1, 127), (0, 0, 127), (0, 1, 128)):
+            job = dict(self.job, mtp_drafted_tokens=drafted, mtp_accepted_tokens=accepted,
+                       decode_calls=calls)
+            groups = ([job] * 4, [job] * 4, self.ids, self.gate)
+            if (drafted, accepted, calls) == (0, 0, 128):
+                self.assertFalse(matched(*groups, mode="ar")["timing_pass"])
+                with self.assertRaisesRegex(ValueError, "speculation"):
+                    matched(*groups)
+            else:
+                with self.assertRaisesRegex(ValueError, "speculation"):
+                    matched(*groups, mode="ar")
+
     def test_omitted_pair(self):
         with self.assertRaisesRegex(ValueError, "incomplete pairs"):
             matched(self.control[1:], self.candidate[1:], self.ids, self.gate)
@@ -63,6 +76,9 @@ class AttentionReplay(unittest.TestCase):
 
         with TemporaryDirectory() as temp:
             path = Path(temp) / "trace.csv"
+            sample(path, "AttentionScalarHeadQuadScatterAr", 1536)
+            self.assertEqual(leaf(path, "AttentionScalarHeadQuadScatterAr",
+                                  "AttentionScalarHeadQuadScatter")[0], 12)
             sample(path, CONTROL, 1536)
             self.assertEqual(leaf(path, CONTROL, CANDIDATE)[0], 12)
             with self.assertRaisesRegex(ValueError, "other arm"):

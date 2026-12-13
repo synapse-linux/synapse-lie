@@ -105,7 +105,7 @@ def workload(remote, name, tokens, count, mode="mtp"):
     return job
 
 
-def leaf(path, symbol, excluded):
+def leaf(path, symbol, excluded, *, costs=None):
     with path.open(newline="") as stream:
         rows = list(csv.DictReader(stream))
     # rocprofv3 may flush a copy record before earlier dispatches in the same stream.
@@ -123,11 +123,19 @@ def leaf(path, symbol, excluded):
     excluded_symbols = (excluded,) if isinstance(excluded, str) else excluded
     spans, geometry = [], []
     for r in rows[start:end]:
-        check(not any(bad in r["Kernel_Name"] for bad in excluded_symbols), "other arm executed")
+        # A valid AR leaf can have the other mode's name as a prefix.
+        check(not any("::" + bad + "(" in r["Kernel_Name"] for bad in excluded_symbols),
+              "other arm executed")
         begin, stop = int(r["Start_Timestamp"]), int(r["End_Timestamp"])
         shape = tuple(int(r[key + "_" + axis]) for key in ("Grid_Size", "Workgroup_Size")
                       for axis in "XYZ")
         check(begin < stop <= int(rows[end]["Start_Timestamp"]), "invalid dispatch timing")
+        if costs is not None:
+            name = r["Kernel_Name"].replace("(anonymous namespace)::", "")
+            name = name.split("(", 1)[0].split("<", 1)[0].rsplit("::", 1)[-1].split()[-1]
+            row = costs.setdefault(name, {"calls": 0, "ns": 0})
+            row["calls"] += 1
+            row["ns"] += stop - begin
         if "::" + symbol + "(" in r["Kernel_Name"]:
             check(shape == (1536, 2048, 1, 256, 1, 1), "unexpected attention shape")
             spans.append(stop-begin)
@@ -138,13 +146,18 @@ def leaf(path, symbol, excluded):
     return sum(spans), geometry
 
 
-def matched(control, candidate, reference, gate):
+def matched(control, candidate, reference, gate, mode="mtp"):
+    check(mode in ("ar", "mtp"), "unknown decode mode")
     check(len(control) == len(candidate) == 4 and len(reference) == 128, "incomplete pairs")
     keys = ("mtp_drafted_tokens", "mtp_accepted_tokens", "decode_calls")
     for a, b in zip(control, candidate, strict=True):
         check(a["output_ids"] == b["output_ids"] == reference, "output drift")
-        check(all(a[k] == b[k] for k in keys) and a["mtp_drafted_tokens"] > 0
-              and 0 <= a["mtp_accepted_tokens"] <= a["mtp_drafted_tokens"], "speculation drift")
+        check(all(a[k] == b[k] for k in keys), "speculation drift")
+        if mode == "ar":
+            check([a[k] for k in keys] == [0, 0, len(reference)], "unexpected speculation in AR")
+        else:
+            check(a["mtp_drafted_tokens"] > 0
+                  and 0 <= a["mtp_accepted_tokens"] <= a["mtp_drafted_tokens"], "speculation drift")
         for job in (a, b):
             for phase in ("checkpoint_prefill_ns", "checkpoint_decode_ns"):
                 check(isfinite(job[phase]) and job[phase] > 0, "invalid phase time")
