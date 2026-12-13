@@ -13,7 +13,8 @@ PLAN = "e7df583efb231e3acd1e1fd0d4260a8eb7dd35ae0f2a7c266e1c5c376674387d"
 PHASES = ["reentry-q4-" + suffix for suffix in ("ar", "mtp", "split")]
 
 
-def inventory(scope, expected_plan=PLAN, phases=PHASES):
+def released_assets(scope, expected_plan, phases):
+    """Verify retirement and integrity even when a phase stopped the run."""
     root = scope / "remote"
     plan = read(root / "plan.json")
     closure = read(root / "strong-closure.json")
@@ -37,6 +38,12 @@ def inventory(scope, expected_plan=PLAN, phases=PHASES):
           and sha(root / "driver.py") == plan["assets"]["driver"]["sha256"]
           and sha(root / "server-trace") == plan["assets"]["trace"]["sha256"]
           and read(root / "preflight-trace.stdout") == plan["assets"]["trace"]["identity"], "asset identity")
+    return plan, closure, post
+
+
+def inventory(scope, expected_plan=PLAN, phases=PHASES):
+    root = scope / "remote"
+    plan, closure, post = released_assets(scope, expected_plan, phases)
     for w in plan["work"]:
         status = read(root / (w["name"] + "-exit.json"))
         cmd = read(root / (w["name"] + "-command.json"))

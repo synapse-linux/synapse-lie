@@ -1,3 +1,14 @@
+## December 13 — Q2 and Q4 uneven cohorts recovered
+
+The [quality comparison](../tools/qualification/qwen-mtp-confidence/README.md#uneven-c8-answers-and-the-last-ar-row)
+on clean `36c51ff1f` completes all 96 HTTP requests. Every Q2 AR
+prefix retained by the two stopped controls matches. No AR, MTP or
+deferred-MTP output diverges within a model. Task scores are 12/16
+for Q2 and 13/16 for Q4 including the missed corrections. The
+independent review, 465 artifact hashes and external release checks
+pass. Both host suites pass 18/18. These observations measure correctness
+on short tasks. Longer quality, SSD coverage and timing remain separate.
+
 ## December 13 — Last AR row of an uneven cohort
 
 The clean `d43bae038` server stopped during the first eight Q2 answers

@@ -955,3 +955,55 @@ q=tools/qualification/qwen-mtp-confidence
 python3 -B -m unittest discover -s "$q"
 python3 -B "$q/gdn_serving.py" --cache evidence/g01-unified-gdn-cache-20261213-r1
 ```
+
+## Uneven C8 answers and the last AR row
+
+The [client](gdn_pair/quality_cases.py) issues eight different questions
+concurrently. A second cohort repeats the initial questions with a fixed
+assistant acknowledgement and a user correction. This isolates the revised
+instruction from differences in earlier generated answers. It does not test
+live history reuse. The server uses cold-exclusive scheduling, context 4096,
+chunk 512, temperature zero, 128 output tokens maximum, thinking off, no
+live or RAM retention, and eight slots. No model output is executed.
+
+The [scorer](gdn_quality.py) independently derives all 16 arrays and checks
+element type, order and value. Truncation, invalid syntax, extra prose and
+wrong values count as failures. Tests also compare the derived key with
+hand-written answers. Token equality includes the terminal token and finish
+reason. Equal wrong answers are still wrong. Record differences across AR
+and MTP separately from the effect of enabling deferred GDN. Q4 is the
+negative control for the Q2-specific switch. The server logs batch widths
+and physical IDs, so these runs cannot establish throughput.
+
+The first Q2 AR control stopped on an uneven tail. The second linked a
+host-only wrapper around `lie_qwen_matrix_observer_record` and logged the
+first transition into the failed state after returning from the real
+observer. Both controls retained eight request records, six normal stops
+and two backend failures. Compare only the available prefix of an interrupted
+output. Never include these controls in task scores. The host regression in
+`tests/test_qwen_matrix.c` also verifies the return to a wider batch, while
+`tests/qwen_attention_recipe.cmake` checks the selected provider source.
+
+On the clean `36c51ff1f` server both AR cohorts reached eight rows,
+drained to one and refilled between groups. All comparable pre-repair
+prefixes match. The six successful processes use the same physical input
+(584 + 914 tokens). Every stream ends in a normal stop.
+
+| Model | Direct | Corrected | Output IDs per arm | Accepted / drafted, MTP | Accepted / drafted, switch on | Deferred calls |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 8/8 | 4/8 | 537 | 257/277 | 256/277 | 17 |
+| Q4 | 8/8 | 5/8 | 540 | 252/272 | 252/270 | 0 |
+
+Within each model, the three output sequences, finish reasons and streamed
+texts agree by task. Both models missed corrections to filtering, last
+occurrence and ranking. Q2 also misplaced a negative integer during the
+revised sort. None of these failures is unique to speculation. The small
+sample and varying batch membership limit the conclusion. Keep deferred
+GDN opt-in. Replay locally without model weights or network access.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+r=evidence/g01-unified-gdn-quality-20261213
+python3 -B -m unittest discover -s "$q"
+python3 -B "$q/gdn_quality_report.py" "$r-r1" "$r-r2" "$r-r3"
+```
