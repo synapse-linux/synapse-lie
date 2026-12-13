@@ -416,6 +416,13 @@
           value.y *= 0.25F;
           value.z *= 0.25F;
           value.w *= 0.25F;
+#if defined(LIE_HC_DEFERRED_SSM_PANEL)
+          // Both adjacent readers consume this one F16 panel. Keep the
+          // deferred normalization and the four F32 FMAs above unchanged.
+          __half* output = mixed_half + lie_ssm_packed_input_offset(token, h, hidden);
+          *reinterpret_cast<__half2*>(output) = __floats2half2_rn(value.x, value.y);
+          *reinterpret_cast<__half2*>(output + 2) = __floats2half2_rn(value.z, value.w);
+#else
           *reinterpret_cast<float4*>(y + token * hidden + h) = value;
           if (mixed_half != nullptr) {
             *reinterpret_cast<__half2*>(mixed_half + token * hidden + h) =
@@ -452,6 +459,7 @@
                                         tl * sizeof(float)) = d;
             }
           }
+#endif
         }
         __syncthreads();
       }

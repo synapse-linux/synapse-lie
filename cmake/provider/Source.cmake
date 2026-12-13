@@ -609,6 +609,7 @@ function(lie_variant_files state_access kvc out_files out_changed)
                               qwen-mtp-vector-cost-edits.json)
         list(APPEND manifests qwen-ar-attention-q8-reuse-edits.json
                               qwen-q2-gdn-panel16-edits.json
+                              qwen-q2-ssm-panel-edits.json
                               qwen-q2-guarded-rows4-down-edits.json
                               qwen-q4-guarded-narrow-vector-down-edits.json)
       endif()

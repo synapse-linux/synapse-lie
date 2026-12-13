@@ -23,7 +23,7 @@ bool Executor::LieDropHcUpPanels(std::string* error) {
 bool Executor::LieHcUpPanelMix(const DeviceMixer& m,const lie_qwen_hqv_binding* view,
     const float* residual,float* mixed,float* inject,std::uint32_t rows,
     bool ordinary,bool fused_inject,const float* scales,const float* gamma,
-    bool* handled,std::string* error) const {
+    bool* handled,std::string* error,bool ssm_panel) const {
   *handled=false;
   if(!ordinary||rows!=2048||model_->LieHcUpPanelMode()!=LIE_QWEN_HC_UP_PANEL_RESIDENT_PANEL||
      !lie_hc_panel_borrow_.owner)return true;
@@ -65,7 +65,7 @@ bool Executor::LieHcUpPanelMix(const DeviceMixer& m,const lie_qwen_hqv_binding* 
   }
   // No native retry after a private enqueue or a failed binding contract.
   *handled=true;
-  if(!lie_qualify_hcp_submit(&b,1,stream_)) {
+  if(!lie_qualify_hcp_submit(&b,ssm_panel ? LIE_HCP_SSM_PANEL : LIE_HCP_RESIDENT,stream_)) {
     if(error)*error="HC panel complete consumer failed";
     return false;
   }

@@ -105,6 +105,7 @@ list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q4-mixed-gate-edits.json
   adapters/gufo-state/qwen-packed-ssm-edits.json
+  adapters/gufo-state/qwen-q2-ssm-panel-edits.json
   adapters/gufo-state/qwen-gdn-panel16-edits.json
   adapters/gufo-state/qwen-q4-route-wait-edits.json
   adapters/gufo-state/qwen-q4-compact-final-edits.json

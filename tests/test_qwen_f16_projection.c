@@ -18,6 +18,14 @@ void lie_test_device_rope_offsets(size_t out[6]) {
     out[5]=sizeof(lie_qwen_device_rope);
 }
 static int test_ssm_packed_binding(void) {
+    CHECK(lie_qwen_ssm_q2_panel_scope(true, true, 0, 2048, 4096, 2048));
+    CHECK(!lie_qwen_ssm_q2_panel_scope(false, true, 0, 2048, 4096, 2048));
+    CHECK(!lie_qwen_ssm_q2_panel_scope(true, false, 0, 2048, 4096, 2048));
+    CHECK(!lie_qwen_ssm_q2_panel_scope(true, true, 2048, 2048, 4096, 2048));
+    CHECK(!lie_qwen_ssm_q2_panel_scope(true, true, 0, 2047, 4096, 2047));
+    CHECK(!lie_qwen_ssm_q2_panel_scope(true, true, 0, 2048, 262273, 2048));
+    CHECK(!lie_qwen_ssm_q2_panel_scope(true, true, 0, 2048, 4096, 0));
+    CHECK(!lie_qwen_ssm_q2_panel_scope(true, true, 0, 2048, 4096, 2047));
     CHECK(lie_qwen_ssm_packed_input_select(true, 2048, 10240, 4,
         LIE_GGUF_Q8_0, 16384, 2560, LIE_GGUF_F16, 96, 2560));
     CHECK(!lie_qwen_ssm_packed_input_select(false, 2048, 10240, 4,

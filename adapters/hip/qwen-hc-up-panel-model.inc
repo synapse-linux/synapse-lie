@@ -65,7 +65,8 @@ bool DeviceModel::LiePrepareHcUpPanels(std::uint64_t session_bytes,
   if(fit!=LIE_OK){if(error)*error=detail.message;return false;}
   // Both arms load the same complete native/private consumer images before
   // timing or capture. This query enqueues no numerical operation.
-  for(unsigned kind=0;kind<2;++kind)for(unsigned variant=0;variant<2;++variant) {
+  for(unsigned kind=0;kind<2;++kind)for(unsigned variant=0;
+      variant<=(kind==LIE_HCP_DEFERRED ? LIE_HCP_SSM_PANEL : LIE_HCP_RESIDENT);++variant) {
     hipFuncAttributes attributes{};
     if(hipFuncGetAttributes(&attributes,lie_qualify_hcp_function(kind,variant))!=hipSuccess) {
       if(error)*error="Cannot bind HC panel consumer image";
