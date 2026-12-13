@@ -871,3 +871,33 @@ these criteria against the sealed review. It also checks that prefill
 bucket totals and owner phase times reconcile, and that confirmed host
 attention counters agree across all runs. Clock changes, device execution
 and task quality require independent observations.
+
+### Q2 HTTP handoff
+
+The diagnostic links [observer.c](gdn_pair/observer.c) only into a
+qualification server. The GNU linker wraps `lie_inference_run` and
+`lie_qwen_gdn_pair_{begin,finish,flush}`. The server also uses the retained
+scheduler witness. The original C8 image and this server have the same
+HIP fat binary. Use ordinary executables for timing.
+
+Each `G01_GDN` record contains an ordinal, monotonic nanoseconds,
+operation, anonymous storage slot, previous pending and issued bank,
+argument, resulting pending and issued bank, and success bit. The argument
+is a layer count for begin/flush, kept positions for finish, or selected
+width for decode. A decode summary has slot zero. Slot identity is local
+to storage and can be recycled. The observer emits no client identifiers.
+
+After checking the frozen inventory, [the replay](gdn_serving.py) joins
+these records to lossless scheduler intervals, checks legal bank
+transitions and counts distinct flushes in the first narrower decode.
+It checks each request's original input and generated token IDs, including
+the single stream before and after the cohort. The run has no KV retention.
+An accepted bank last observed at retirement gives no evidence about later
+cache export. The prior Q4 receipt uses the same inventory and token checks.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q"
+python3 -B "$q/gdn_serving.py" evidence/g01-unified-gdn-http-20261213-r1
+python3 -B "$q/q4_serving.py" evidence/g01-unified-q4-serving-20261212-r1
+```

@@ -1,3 +1,20 @@
+## December 13 — Halo Q2 HTTP handoff with deferred GDN
+
+The [HTTP replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-http-handoff)
+checks 261 artifacts from three cold-exclusive server processes.
+AR, ordinary MTP and opt-in deferred MTP agree on 1,224 output IDs
+per process and on all physical prompts. After 23 full verification
+batches, seven distinct pending updates materialize during the first
+seven-row decode. One job has retired. The observer identifies storage
+within this run and cannot map a reused address back to a client.
+
+The owner handles a second-chunk disconnect with six active peers, rejects
+a ninth request at capacity, and reproduces the initial single-user stream
+after draining the cohort. The disconnect precedes the full cohort. All
+606 proposals per MTP arm were accepted on repetitive input. Keep the
+switch off pending mixed rejections, cancellation with pending state,
+cache export and restore, independent quality and clean integration.
+
 ## December 13 — Halo Q2 C8 reverse comparison
 
 The [reverse replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-original-weight-comparison)

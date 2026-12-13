@@ -13,26 +13,26 @@ PLAN = "e7df583efb231e3acd1e1fd0d4260a8eb7dd35ae0f2a7c266e1c5c376674387d"
 PHASES = ["reentry-q4-" + suffix for suffix in ("ar", "mtp", "split")]
 
 
-def inventory(scope):
+def inventory(scope, expected_plan=PLAN, phases=PHASES):
     root = scope / "remote"
     plan = read(root / "plan.json")
     closure = read(root / "strong-closure.json")
     post = read(scope / "post-release.json")
     release = read(root / "release.json")
-    check(sha(root / "plan.json") == sha(scope / "plan.json") == PLAN
-          and closure["plan_sha256"] == release["plan_sha256"] == PLAN
+    check(sha(root / "plan.json") == sha(scope / "plan.json") == expected_plan
+          and closure["plan_sha256"] == release["plan_sha256"] == expected_plan
           and release["strong_closure_sha256"] == sha(root / "strong-closure.json") == post["strong_sha256"]
           and post["release_sha256"] == sha(root / "release.json") and post["passed"]
           and post["scans"] == [dict(owned=[], kfd=[])] * 2 and not release["future_grant"]
           and closure["registry_owned"] and closure["retirement_passed"] and closure["model_metadata_unchanged"]
           and len(closure["scans"]) == 2 and all(not row["listening_ports"] and not row["kfd"]
               and not row["owned_pids"] and not any(row["groups"].values()) for row in closure["scans"]),
-          "Q4 serving release")
+          "HTTP serving release")
     for filename, digest in closure["artifact_hashes"].items():
         path = root / filename
         check(path.resolve().is_relative_to(root.resolve()) and not path.is_symlink()
               and sha(path) == digest, filename)
-    check([w["name"] for w in plan["work"]] == ["preflight-trace", *PHASES]
+    check([w["name"] for w in plan["work"]] == ["preflight-trace", *phases]
           and sha(root / "review.py") == plan["review_sha256"]
           and sha(root / "driver.py") == plan["assets"]["driver"]["sha256"]
           and sha(root / "server-trace") == plan["assets"]["trace"]["sha256"]
@@ -43,7 +43,7 @@ def inventory(scope):
         check(status["actual_exit_code"] == 0 and not status["error"] and cmd["argv"] == w["argv"]
               and status["peak_cpu_mc"] <= plan["cpu_limit_mc"]
               and all(cmd["env"].get(k) == v for k, v in w["env"].items()), "execution drift")
-    return dict(plan_sha256=PLAN, strong_sha256=post["strong_sha256"], release_sha256=post["release_sha256"],
+    return dict(plan_sha256=expected_plan, strong_sha256=post["strong_sha256"], release_sha256=post["release_sha256"],
                 files=len(closure["artifact_hashes"]), server_sha256=plan["assets"]["trace"]["sha256"],
                 review_exit=read(root / "review-exit.json")["actual_exit_code"], failure=closure["failure"])
 
