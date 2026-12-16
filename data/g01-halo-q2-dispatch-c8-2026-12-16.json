@@ -1,0 +1,787 @@
+{
+  "binary": "eb60e129c1642a9329b085b28b4a4102b662ee35dfe55f540f4c454938dbc268",
+  "build": "cb6048206f626129822c1b367b30df969b887779",
+  "corpus": "9488e607efd1ff261f446f984f94af8c71383b2e8a911cf6ca3055e3e27fe796",
+  "profiling_only": true,
+  "results": {
+    "ar": {
+      "blocks": [
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123473793,
+            "projection": 60361563,
+            "recurrence": 79054792,
+            "residual": 156492540
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123743020,
+            "projection": 59906137,
+            "recurrence": 78070020,
+            "residual": 156320906
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123823014,
+            "projection": 60128055,
+            "recurrence": 78132772,
+            "residual": 156080911
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123265157,
+            "projection": 60060976,
+            "recurrence": 78249331,
+            "residual": 155472449
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123457308,
+            "projection": 60123259,
+            "recurrence": 78277487,
+            "residual": 155897957
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 122969162,
+            "projection": 59768541,
+            "recurrence": 77910739,
+            "residual": 155773643
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123692302,
+            "projection": 58587210,
+            "recurrence": 75985386,
+            "residual": 155877145
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 122616606,
+            "projection": 58575815,
+            "recurrence": 75701751,
+            "residual": 155991751
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123596744,
+            "projection": 58872286,
+            "recurrence": 75954986,
+            "residual": 156264451
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123808346,
+            "projection": 58807242,
+            "recurrence": 76042627,
+            "residual": 155828261
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123723659,
+            "projection": 58964641,
+            "recurrence": 76009388,
+            "residual": 156319297
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123849867,
+            "projection": 58906883,
+            "recurrence": 76060744,
+            "residual": 156639165
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 124849468,
+            "projection": 58992963,
+            "recurrence": 76108542,
+            "residual": 156497165
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123819299,
+            "projection": 58971523,
+            "recurrence": 76110142,
+            "residual": 157102394
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123728185,
+            "projection": 59039120,
+            "recurrence": 76237336,
+            "residual": 156015617
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123950175,
+            "projection": 59126636,
+            "recurrence": 76520134,
+            "residual": 156276894
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123942654,
+            "projection": 59172598,
+            "recurrence": 76416417,
+            "residual": 156329773
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123918613,
+            "projection": 59239116,
+            "recurrence": 76478371,
+            "residual": 156700563
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 124053655,
+            "projection": 59304152,
+            "recurrence": 76726770,
+            "residual": 155139803
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123932011,
+            "projection": 59324630,
+            "recurrence": 76454335,
+            "residual": 157086113
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 124153609,
+            "projection": 59374671,
+            "recurrence": 76534651,
+            "residual": 156768327
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123771696,
+            "projection": 59535427,
+            "recurrence": 76722327,
+            "residual": 156937635
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 124327244,
+            "projection": 59464505,
+            "recurrence": 76628649,
+            "residual": 156657281
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 124136563,
+            "projection": 59507504,
+            "recurrence": 76847964,
+            "residual": 157006231
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123755419,
+            "projection": 59637507,
+            "recurrence": 76882563,
+            "residual": 156798271
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 124620843,
+            "projection": 59721020,
+            "recurrence": 77212317,
+            "residual": 156209335
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 124403043,
+            "projection": 59572469,
+            "recurrence": 76949363,
+            "residual": 156522046
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 123728137,
+            "projection": 59466946,
+            "recurrence": 76817847,
+            "residual": 157037514
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 124444127,
+            "projection": 59653627,
+            "recurrence": 77011082,
+            "residual": 155717187
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 124055529,
+            "projection": 59945975,
+            "recurrence": 77018241,
+            "residual": 156773846
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 124345125,
+            "projection": 59485225,
+            "recurrence": 76816207,
+            "residual": 156910962
+          },
+          "panel": true,
+          "resume": true
+        },
+        {
+          "deferred": 46,
+          "ns": {
+            "producer": 124581834,
+            "projection": 59680099,
+            "recurrence": 77000685,
+            "residual": 156757079
+          },
+          "panel": true,
+          "resume": true
+        }
+      ],
+      "chunks": 32,
+      "dispatches": 420747,
+      "fence": 0,
+      "fused": 0,
+      "matched_rows": 8,
+      "matching_counts": 8,
+      "ns": {
+        "producer": 3964536207,
+        "projection": 1901278321,
+        "recurrence": 2458943966,
+        "residual": 5004202512
+      },
+      "outputs": [
+        "05f9d635dff915c1d477c71d1f1961b1dc1052a9ab09426d3699ca30febec3e7",
+        "22d90b617fb9f5594cc1756537abde307b58d83d645968e8ff6cf88752fcc8c7",
+        "d993185d7927c26d04e0055d022c839cf269d4eb29c47b2c53c345592fb4d9c3",
+        "bd2ec2862ce13342f14dd5156767b3a24258a8282259f2bab8eff52820bc0214",
+        "143970379624276797c91e37a5a6c726034e615b2f7ea215d90cd08abd98bfa1",
+        "00fd9f539b3c635f6fc4d161a226717b7977a668da024200df89fb3d3abe988b",
+        "57dcc674483c771ac392477d1d13b96c2cf04e1c402fcf212957982838f0d83b",
+        "43ff27fe32d1a6e97ecd2650d84b871d0602b81e4ea9a6da57242af031195608"
+      ],
+      "panel": 1152,
+      "peak_cpu_mc": 98000,
+      "projection": 1152,
+      "rejected": 0,
+      "restore_ns": 0,
+      "restores": 0,
+      "resume": 1472,
+      "trace_sha256": "426dfe8cd6043ee0860f1886831962ca7e65c0394edff8a57d5867a92ff01ba3"
+    },
+    "mtp": {
+      "blocks": [
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 142924952,
+            "projection": 72964104,
+            "recurrence": 87486509,
+            "residual": 153153264
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 144139763,
+            "projection": 72926582,
+            "recurrence": 85134201,
+            "residual": 151997330
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143128702,
+            "projection": 71711452,
+            "recurrence": 85286917,
+            "residual": 152360804
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 142527400,
+            "projection": 72056721,
+            "recurrence": 85641315,
+            "residual": 152950032
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 142747309,
+            "projection": 72170400,
+            "recurrence": 85776030,
+            "residual": 153427617
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 142918625,
+            "projection": 70879428,
+            "recurrence": 83711597,
+            "residual": 151561186
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143237294,
+            "projection": 73524445,
+            "recurrence": 82641702,
+            "residual": 152190677
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143585497,
+            "projection": 72624464,
+            "recurrence": 82733980,
+            "residual": 152118843
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143726974,
+            "projection": 72433074,
+            "recurrence": 82431027,
+            "residual": 151192095
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 144634747,
+            "projection": 71807928,
+            "recurrence": 82533504,
+            "residual": 151874480
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143458936,
+            "projection": 72081323,
+            "recurrence": 82360706,
+            "residual": 152953053
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 144281154,
+            "projection": 73419169,
+            "recurrence": 82609385,
+            "residual": 152059275
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143859774,
+            "projection": 72991981,
+            "recurrence": 82507145,
+            "residual": 152459071
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143683086,
+            "projection": 72643950,
+            "recurrence": 82771058,
+            "residual": 153396731
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 145131739,
+            "projection": 72740143,
+            "recurrence": 82580785,
+            "residual": 153432726
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 144545030,
+            "projection": 73111056,
+            "recurrence": 82593425,
+            "residual": 153382921
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 144374913,
+            "projection": 72678745,
+            "recurrence": 82753381,
+            "residual": 152156245
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143743453,
+            "projection": 72676265,
+            "recurrence": 82773500,
+            "residual": 153166375
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143437413,
+            "projection": 71770607,
+            "recurrence": 82792580,
+            "residual": 152233717
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 145437973,
+            "projection": 73558684,
+            "recurrence": 82786336,
+            "residual": 153697476
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 144258922,
+            "projection": 73525679,
+            "recurrence": 82839658,
+            "residual": 153103970
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143002754,
+            "projection": 71224378,
+            "recurrence": 82842257,
+            "residual": 152089925
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143726289,
+            "projection": 71506497,
+            "recurrence": 82831495,
+            "residual": 152272397
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 144744634,
+            "projection": 72563108,
+            "recurrence": 82843580,
+            "residual": 153311609
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 144293563,
+            "projection": 72412354,
+            "recurrence": 82935295,
+            "residual": 151946640
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 144928985,
+            "projection": 72604587,
+            "recurrence": 83342249,
+            "residual": 152499630
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 144293875,
+            "projection": 71816448,
+            "recurrence": 83463722,
+            "residual": 152958580
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143654783,
+            "projection": 74322140,
+            "recurrence": 83752440,
+            "residual": 152886819
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 145003303,
+            "projection": 72466794,
+            "recurrence": 83164250,
+            "residual": 153118216
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 143931009,
+            "projection": 73523126,
+            "recurrence": 83276650,
+            "residual": 152274842
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 144871422,
+            "projection": 74017394,
+            "recurrence": 83343720,
+            "residual": 152969927
+          },
+          "panel": false,
+          "resume": false
+        },
+        {
+          "deferred": 0,
+          "ns": {
+            "producer": 145929839,
+            "projection": 72316077,
+            "recurrence": 83248768,
+            "residual": 152483345
+          },
+          "panel": false,
+          "resume": false
+        }
+      ],
+      "chunks": 32,
+      "dispatches": 427836,
+      "fence": 1472,
+      "fused": 1152,
+      "matched_rows": 8,
+      "matching_counts": 8,
+      "ns": {
+        "producer": 4608164112,
+        "projection": 2323069103,
+        "recurrence": 2667789167,
+        "residual": 4883679818
+      },
+      "outputs": [
+        "05f9d635dff915c1d477c71d1f1961b1dc1052a9ab09426d3699ca30febec3e7",
+        "22d90b617fb9f5594cc1756537abde307b58d83d645968e8ff6cf88752fcc8c7",
+        "d993185d7927c26d04e0055d022c839cf269d4eb29c47b2c53c345592fb4d9c3",
+        "bd2ec2862ce13342f14dd5156767b3a24258a8282259f2bab8eff52820bc0214",
+        "143970379624276797c91e37a5a6c726034e615b2f7ea215d90cd08abd98bfa1",
+        "00fd9f539b3c635f6fc4d161a226717b7977a668da024200df89fb3d3abe988b",
+        "57dcc674483c771ac392477d1d13b96c2cf04e1c402fcf212957982838f0d83b",
+        "43ff27fe32d1a6e97ecd2650d84b871d0602b81e4ea9a6da57242af031195608"
+      ],
+      "panel": 0,
+      "peak_cpu_mc": 97500,
+      "projection": 0,
+      "rejected": 356,
+      "restore_ns": 361899164,
+      "restores": 12816,
+      "resume": 0,
+      "trace_sha256": "b3807e5ba1efca7e09ebe5c579f9269cb6a796f24b1486c51ab07f76846cf29f"
+    }
+  },
+  "window": {
+    "hashes": 29,
+    "plan_sha256": "227baac580b259a1c52c1cc75b3ecf19039bcf33aba71da2a0e4b91aaebaba9e",
+    "release_sha256": "d251fc95ddac0345830a87887d7314df9acb0c9179f44456aeb93bea95b56501",
+    "released": "2026-12-16T19:49:18.410886+00:00",
+    "strong_sha256": "751077752c81254fa6cdb381adff9dbb710269c05785c504ce6e18a0536a2870"
+  }
+}
