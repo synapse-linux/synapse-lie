@@ -46,7 +46,17 @@ including hidden files and reflinks. It rejects nested directories, links,
 non-regular files and KV entries. It requires the free reserve plus the
 unspent budget. The checks sample space at the boundaries. Bound writes
 inside each step separately. A pass grants no device access or reservation.
-Use dedicated inventory checks for SSD stores and profiler trees.
+Use dedicated inventory checks for SSD stores. For a single rocprofv3
+capture, include `--profiler-mib` in **all** checks, including admission.
+Reserve that allowance in addition to the retained inventory. Pass
+`--capturing` only during that step. Only the stage owner's
+`.rocprofv3/` on the same filesystem is eligible. Count its regular
+files separately and reject nested trees, links and leftover files
+after capture. Charge the final CSV to the retained inventory. Keep
+failed captures identified and separate from completed evidence.
+These are sampled checks, so record the actual free-space change after
+retirement too. Do not equate the sum of file sizes with physical usage
+on a filesystem with shared extents.
 
 On December 16 the remote check and collected inventory both counted
 66,808,453 bytes for the released Q2 C8 witness. The 23:08 UTC volume
