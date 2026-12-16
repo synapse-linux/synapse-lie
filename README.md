@@ -16,6 +16,9 @@ four-head F32 attention and packed SSM input for the first dense
 the [matched Halo comparison](docs/PROGRESS.md#december-16--automatic-q2-first-block-selection)
 measured 1,688.04 PP / 30.20 TG in AR and 1,673.79 PP / 37.57 TG
 in greedy MTP, in tokens/s. This check covers increments through 8K.
+In [separate HTTP checks](docs/PROGRESS.md#december-16--q2-http-quality-on-the-automatic-build),
+all 18 responses matched their earlier controls across three small tasks,
+two decode modes and three prefill settings.
 
 Outside first-block specializations, the optimized gfx1151 F32 path for
 full 2,048-token AR C1 prefill chunks on original Antirez Q2 and Q4

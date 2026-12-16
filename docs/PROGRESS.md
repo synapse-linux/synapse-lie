@@ -1,3 +1,23 @@
+## December 16 — Q2 HTTP quality on the automatic build
+
+The [offline comparison](../tools/qualification/qwen-mtp-confidence/README.md#checking-http-answers-on-the-automatic-build)
+verified 18/18 answers on original Antirez Q2 at C1. Six came from the
+automatic settings. The other twelve isolate the baseline and the SSM
+change. Recall, structured arithmetic and typed tool arguments matched
+the corresponding December 13 results in AR and greedy MTP. The grader
+never executed a tool. Completion lengths, draft counts, accepted counts
+and decode calls also agreed. These short tasks leave long-context and
+general agent quality open.
+
+The server used the R4 build below. The target loader resolved curl and
+libcrypto.so.3 without loading libcrypto.so.4. The build host uses a
+different curl and requires separate packaging checks. The independent
+review and release passed with 80 hashes, two empty retirement scans
+and a peak sampled CPU temperature of 79.5 °C. The initial local replay
+test run found a circular import. Keeping the selector check with the
+automatic comparison restored the earlier replays. All 209 tests passed.
+See `evidence/g01-unified-ssm-auto-quality-20261216-r1/`.
+
 ## December 16 — Automatic Q2 first-block selection
 
 On Halo, the [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-first-block-dispatch-at-release-allocation)
@@ -14,8 +34,7 @@ The next three increments kept their prior launch signatures.
 
 Rates are medians in tokens/s. Four pairs per mode met the first-block
 and later PP and TG gates through 8K. All 8,192 timed output IDs and
-proposal counters matched. Task quality on the earlier forced combination
-remains separate. These results cover the measured C1 corpus only.
+proposal counters matched. These results cover the measured C1 corpus only.
 
 The local transport exited 143. The same supervised run finished all
 22 steps and the independent review. Two empty retirement scans, release,

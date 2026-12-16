@@ -101,12 +101,13 @@ def report(evidence):
     return replay(remote, plan, review, record, read(witness), read(build), SOURCE)
 
 
-def replay(remote, plan, review, record, bench, proof, source, *, baseline=None):
+def replay(remote, plan, review, record, bench, proof, source, *, baseline=None, automatic_check=None):
     """Replay two attention arms and, when provided, a paired unpacked Q2 baseline."""
     server = proof['binaries']['server']
+    bench_key = 'joint' if automatic_check else 'bench'
     check(server['identity']['build_id'] == plan['source'] == source and
           plan['assets']['server']['sha256'] == server['sha256'] and
-          proof['binaries']['bench']['sha256'] == bench['assets']['bench']['sha256'] and
+          proof['binaries']['bench']['sha256'] == bench['assets'][bench_key]['sha256'] and
           server['hip'] == plan['server_hip'] == proof['binaries']['bench']['hip'] and
           plan['model_assets'] == bench['model_assets'], 'server build or weights')
     closed = read(remote/'strong-closure.json')
@@ -128,11 +129,17 @@ def replay(remote, plan, review, record, bench, proof, source, *, baseline=None)
         for arm in arms:
             name = 'quality-'+label+'-'+arm
             step = steps[name]
-            reference, selector = (baseline, 'control') if arm == 'base' else (bench, arm)
-            same, = [w for w in reference['work'] if w['name'] == f'timing-{label}-{selector}-a']
-            env = same['env'].copy()
-            check(env.pop('LIE_BENCH_FORCE_SNAPSHOT') == '1' and env == step['env']
-                  and env.get(SWITCH) == ('1' if arm == 'quad' else None), 'selector drift')
+            if automatic_check:
+                automatic_check(step, bench, baseline, label, arm)
+                command = read(remote/(name+'-command.json'))
+                actual = {k:v for k,v in command['env'].items() if k.startswith('LIE_')}
+                check(actual == step['env'], 'unexpected runtime override')
+            else:
+                reference, selector = (baseline, 'control') if arm == 'base' else (bench, arm)
+                same, = [w for w in reference['work'] if w['name'] == f'timing-{label}-{selector}-a']
+                env = same['env'].copy()
+                check(env.pop('LIE_BENCH_FORCE_SNAPSHOT') == '1' and env == step['env']
+                      and env.get(SWITCH) == ('1' if arm == 'quad' else None), 'selector drift')
             argv = read(remote/(name+'.argv.json'))
             bindings = {'--host':'127.0.0.1', '--management-host':'127.0.0.1',
                         '--port':str(plan['ports'][0]), '--management-port':str(plan['ports'][1]),

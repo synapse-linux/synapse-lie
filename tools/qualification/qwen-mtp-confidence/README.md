@@ -971,6 +971,39 @@ cmp "$out/report.json" "$v/g01-halo-ssm-auto-2026-12-16.json"
 cmp "$out/stages.csv" "$v/g01-halo-ssm-auto-2026-12-16-stages.csv"
 ```
 
+### Checking HTTP answers on the automatic build
+
+Replay the original Q2 GGUF on the same release allocation. Each of six
+temporary loopback servers handled the same three requests in order.
+Exact recall used 3,051 prompt tokens, structured arithmetic 3,062 and
+typed function selection 3,369. Each request used two prefill calls with
+no cached tokens, thinking off, greedy sampling and a 96-token output cap.
+The scorer checks the tool name and typed arguments without executing it.
+
+| Arm in each mode | December 13 build | December 16 build |
+| --- | --- | --- |
+| base | Previous defaults | Disable long SSM and four-head attention |
+| control | Force long SSM | Disable four-head attention only |
+| quad | Force both | Use the new defaults |
+
+The selectors are `LIE_DIAG_QWEN_Q2_SSM_LONG_PANEL` and
+`LIE_DIAG_F32_LONG_QUAD`. The verifier checks the original driver, grader,
+plan, recorded environment and both binary identities. It compares each
+case once across builds, ignoring only ephemeral call IDs in the visible
+tool results. It also checks the stop reason and the counts for output,
+drafts, accepted tokens and decode calls. The command exits nonzero on
+any failed task or mismatch. Keep these records separate from timing.
+
+```bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+out=$(mktemp -d)
+python3 -B "$q/c1_ssm_auto_quality.py" evidence \
+    --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" > "$out/quality.json"
+cmp "$out/quality.json" "$v/g01-halo-ssm-auto-quality-2026-12-16.json"
+```
+
 ## Q2 C8 positions and recurrent rollback
 
 From the qualification worktree, replay the retained windows without a GPU.
