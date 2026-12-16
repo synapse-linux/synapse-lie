@@ -3,10 +3,14 @@
 """Replay the native 2K C1 MTP prefill comparison and the two numerical screens."""
 import argparse
 import csv
+import hashlib
 import json
 from math import isfinite
 from pathlib import Path
+import shutil
 from statistics import median
+import subprocess
+import tempfile
 
 from report import check, read, sha
 
@@ -23,8 +27,8 @@ CANDIDATE = "AttentionScalarHeadQuadSoftmaxDpp"
 SWITCH = "LIE_DIAG_F32_SOFTMAX_DPP"
 
 
-def closed_inventory(root, digest, predecessor=None):
-    """Verify retirement and all commands. Preserve a reviewer failure for diagnosis."""
+def retired_inventory(root, digest, predecessor=None):
+    """Verify custody through external release, including a failed window."""
     remote = root / "remote"
     plan = read(remote / "plan.json")
     post = read(root / "post-release.json")
@@ -48,15 +52,22 @@ def closed_inventory(root, digest, predecessor=None):
           and files["review.py"] == plan["review_sha256"], "changed corpus or reviewer")
     for item in plan["assets"].values():
         check(files[Path(item["path"]).name] == item["sha256"], "changed binary")
+    record = dict(plan_sha256=digest, hashes=len(files), strong_sha256=post["strong_sha256"],
+                  release_sha256=post["release_sha256"], released=receipt["at"])
+    return plan, strong["failure"], record
+
+
+def closed_inventory(root, digest, predecessor=None):
+    """Require every planned command to succeed before accepting review results."""
+    plan, failure, record = retired_inventory(root, digest, predecessor)
+    remote = root / "remote"
     for step in plan["work"]:
         name = step["name"]
         cmd = read(remote / (name + "-command.json"))
         status = read(remote / (name + "-exit.json"))
         check(status["actual_exit_code"] == 0 and not status["error"] and cmd["argv"] == step["argv"]
               and all(cmd["env"].get(k) == v for k, v in step["env"].items()), name)
-    record = dict(plan_sha256=digest, hashes=len(files), strong_sha256=post["strong_sha256"],
-                  release_sha256=post["release_sha256"], released=receipt["at"])
-    return plan, strong["failure"], record
+    return plan, failure, record
 
 
 def release(root, digest, predecessor=None):
@@ -277,17 +288,51 @@ def compare(root, model, tokens, plan, reviewed, env):
                 speculation=reviewed["arms"]["control"]["speculation"])
 
 
-def report(scope):
+def comparison_roots(scope):
     evidence = scope.parent
     worktrees = scope.parents[2]
     halo = worktrees / "g01-halo-serving/evidence"
-    roots = dict(
+    return dict(
         original=worktrees / "q4-deepseek41-integration/evidence/halo-qwen-first2k-historic-recheck-20261205-r1",
         shared=halo / "g01-halo-dense-dpp-head-sharing-ar-model2k-20261211-r1",
         repeat=halo / "g01-halo-mtp-current-historic-matched2k-20261212-r1",
         profile=halo / "g01-halo-mtp-current-historic-trace2k-20261212-r1",
         wave=evidence / "g01-unified-c1-full-wave-20261212-r1",
         softmax=evidence / "g01-unified-c1-softmax-20261212-r1", model=scope)
+
+
+def archived_report(archives):
+    """Recreate only this comparison in disposable storage. Never execute archive members."""
+    digests = dict(
+        original="971a98fe9812420e5ec68a3df1920e7f93ab20093cc2bff8100fe9e751ce5e11",
+        shared="c83dc30111a3e1b6e0d38c7cff5e48c09d49e485b34a69aeacf68b28fbecf7ca",
+        repeat="15f38d4c29dcf3bea17d244bac0c28d46c291e230f149c4ffd43fdce22997603",
+        profile="c579a4dc9dd9386e2f60f0c50ad865010d930f0327a313793f9616d30eb3b4ef",
+        wave="7139eafa62dd8406a652cb82a1b4aa31b14e5ebf536dcf08baee2628f325530b",
+        wave_build="06a6c92c230f38cfaa57c365e323ca937c600c9f5cef21e9f8d3c218f1f8affb",
+        softmax="c0574a329ede6db4c2d000cf968001cd42cfa85e8bba27ef297c8aee8340417d",
+        softmax_build="e7a478015133f696203b5e35326b610ea903ba71e381a407d4d08e59d4efc33d",
+        model="d9f5fa69cbd2bff99c365532f49f2141815856cf5a5bccfaee9faf68444663ea")
+    with tempfile.TemporaryDirectory(prefix="lie-c1-") as tmp:
+        # Nine pinned bundles, 1,399,429,594 logical bytes including hard links.
+        check(shutil.disk_usage(tmp).free >= 2 << 30, "insufficient temporary space")
+        scope = Path(tmp)/"unified/evidence/g01-unified-c1-softmax-model2k-20261212-r1"
+        paths = comparison_roots(scope)
+        for key in ("wave", "softmax"):
+            paths[key+"_build"] = paths[key].with_name(paths[key].name.replace("-20261212-", "-build-20261212-"))
+        for key, path in paths.items():
+            path.parent.mkdir(parents=True, exist_ok=True)
+            with (archives/(path.name+".tar.zst")).open("rb") as stream:
+                data = stream.read(32 << 20)
+                check(not stream.read(1) and hashlib.sha256(data).hexdigest() == digests[key],
+                      "archive digest mismatch "+key)
+            subprocess.run(["tar", "--zstd", "--no-same-owner", "--no-same-permissions",
+                            "-xf", "-", "-C", str(path.parent)], input=data, check=True)
+        return report(scope)
+
+
+def report(scope):
+    roots = comparison_roots(scope)
     digests = dict(original=ORIGINAL, shared=SHARED, repeat=TIMED, profile=PROFILE,
                    wave=WAVE, softmax=SOFTMAX, model=MODEL)
     previous = dict(profile="repeat", softmax="wave", model="softmax")
@@ -342,10 +387,12 @@ def table(data):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("scope", type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("scope", nargs="?", type=Path)
+    source.add_argument("--archives", type=Path, help="directory with the nine pinned tar.zst files")
     parser.add_argument("--check-table", type=Path)
     args = parser.parse_args()
-    data = report(args.scope.resolve())
+    data = archived_report(args.archives) if args.archives else report(args.scope.resolve())
     if args.check_table:
         lines = args.check_table.read_text().splitlines()
         for row in table(data):

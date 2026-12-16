@@ -4,11 +4,25 @@ import csv
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
-from c1_attention import CANDIDATE, CONTROL, fixture, leaf, matched
+from c1_attention import CANDIDATE, CONTROL, archived_report, fixture, leaf, matched
 
 
 class AttentionReplay(unittest.TestCase):
+    def test_bad_archive_rejected_before_extraction(self):
+        with TemporaryDirectory() as tmp, patch("c1_attention.subprocess.run") as extract:
+            path = Path(tmp)/"halo-qwen-first2k-historic-recheck-20261205-r1.tar.zst"
+            path.write_bytes(b"wrong source")
+            with patch("c1_attention.shutil.disk_usage") as disk:
+                disk.return_value.free = 2 << 30
+                with self.assertRaisesRegex(ValueError, "archive digest mismatch"):
+                    archived_report(Path(tmp))
+                disk.return_value.free -= 1
+                with self.assertRaisesRegex(ValueError, "insufficient temporary space"):
+                    archived_report(Path(tmp))
+            extract.assert_not_called()
+
     def setUp(self):
         self.gate = dict(median_pp_gain_pct=0.1, improving_pairs=3, max_tg_loss_pct=2)
         self.ids = list(range(128))

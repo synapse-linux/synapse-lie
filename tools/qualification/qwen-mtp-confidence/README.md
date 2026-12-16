@@ -1515,9 +1515,23 @@ saturation, cancellation, backpressure and work between chunks.
 
 ### C1 native MTP prefill at 2K
 
-From the unified qualification worktree, replay the seven closed archives
-with their original sibling worktrees present. This is a local read of
-retained logs and binary digests. It needs no model access.
+From the unified qualification worktree, replay the seven closed runs and
+two fixture builds without keeping extra trees on disk. The archive option
+checks each compressed input against a pinned digest before extraction.
+Use a temporary volume with at least 2 GiB available. The private tree
+is discarded on return, including failed checks. No model access is needed.
+
+```bash
+set -euo pipefail
+tool=tools/qualification/qwen-mtp-confidence/c1_attention.py
+v=../eco-p00-roadmap/docs/development/validation
+TMPDIR=/tmp python3 -B "$tool" --archives ../../evidence/archives-20261215 \
+    --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+    cmp - "$v/g01-halo-c1-softmax-2026-12-12.json"
+```
+
+For retained unpacked trees with the original sibling layout, use the
+same reader directly.
 
 ```sh
 tool=tools/qualification/qwen-mtp-confidence/c1_attention.py
