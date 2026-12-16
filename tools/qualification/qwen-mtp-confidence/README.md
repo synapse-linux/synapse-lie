@@ -370,6 +370,24 @@ python3 -B "$q/c1_q4_capacity_quad.py" evidence \
   cmp - "$v/g01-halo-q4-quad-capacity-2026-12-16.json"
 ~~~
 
+The [HTTP quality replay](c1_q4_quad_quality.py) checks the same
+server revision and device image, with the benchmark-only snapshot
+flag removed. Both private servers must use cold-exclusive C1,
+two PP calls per request, no reuse, greedy AR and the original
+three fixtures. Check status, choices, finish reason, typed arguments
+and counts through the retained task grader and independent receipts.
+Only generated tool call identifiers are ignored in visible answers.
+Require all six answers correct and retain differences against both
+December 13 arms. No per-request kernel trace is inferred from HTTP.
+
+~~~bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c1_q4_quad_quality.py" evidence |
+  cmp - "$v/g01-halo-q4-quad-quality-2026-12-16.json"
+~~~
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

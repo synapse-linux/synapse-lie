@@ -1,3 +1,18 @@
+## December 16 — Full-capacity Q4 AR HTTP quality
+
+G01.B, ECO-P0-05. Both long-attention selections on `261df4eb9`
+passed all three held-out tasks on the original Q4 C1 server with
+YaRN2 and 262,273 positions. The six visible answers and decode
+counts also agree with their respective December 13 controls.
+No cached tokens or tool execution. These are HTTP checks. The
+separate benchmark owns kernel selection and token-ID evidence.
+
+The [quality replay](../tools/qualification/qwen-mtp-confidence/c1_q4_quad_quality.py)
+verified 36 hashes and both server exits. The two external scans
+passed after release. Peak CPU 78.375 °C. Local evidence in
+`evidence/g01-q4-quad-capacity-quality-20261216-r1/`. All 243 Python
+tests passed, including rejection of count drift and mixed overrides.
+
 ## December 16 — Current Q4 AR at full capacity
 
 G01.B, ECO-P0-02/05. At 262,273 positions with YaRN2, the
