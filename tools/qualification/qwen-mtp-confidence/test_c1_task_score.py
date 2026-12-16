@@ -3,7 +3,8 @@
 import unittest
 
 from c1_task_score import grade
-from c1_task_replay import TASKS, compare, normalized, preparation
+from c1_task_replay import TASKS, check_prefill, compare, normalized, preparation
+from c1_bitmap_quality import verify_environment
 
 
 def tool(raw):
@@ -12,6 +13,31 @@ def tool(raw):
 
 
 class Tasks(unittest.TestCase):
+    def test_sparse_frontiers_require_four_full_chunks_and_a_tail(self):
+        counts = dict(prompt_tokens=8811)
+        clock = dict(prefill_tokens=8811, prefill_calls=5, cached_tokens=0, ssd_cached_tokens=0)
+        check_prefill(counts, clock, 8811, 4)
+        for field in clock:
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'unqualified prefill'):
+                check_prefill(counts, dict(clock, **{field: clock[field]+1}), 8811, 4)
+        for length in (3051, 8192, 10240):
+            with self.subTest(length=length), self.assertRaisesRegex(ValueError, 'unqualified prefill'):
+                check_prefill(dict(prompt_tokens=length), dict(clock, prefill_tokens=length),
+                              length, 4)
+        with self.assertRaisesRegex(ValueError, 'unqualified prefill'):
+            check_prefill(counts, clock, 8811, 1)
+
+    def test_http_bitmap_controls_reject_the_wrong_override(self):
+        bench = dict(work=[dict(name='timing-q2-ar-current-a', env={'LIE_BENCH_FORCE_SNAPSHOT': '1'})])
+        disabled = dict(env={'LIE_DIAG_F32_BITMAP_DPP': '0'})
+        automatic = dict(env={})
+        verify_environment(bench, disabled, 'ar', 'control')
+        verify_environment(bench, automatic, 'ar', 'auto')
+        for arm, step in [('auto', disabled), ('control', automatic),
+                          ('auto', dict(env={'LIE_DIAG_F32_BITMAP_DPP': '1'}))]:
+            with self.subTest(arm=arm), self.assertRaisesRegex(ValueError, 'server override'):
+                verify_environment(bench, step, 'ar', arm)
+
     def test_exact_recall(self):
         message = dict(role='assistant', content=' VIOLET-42\n')
         self.assertTrue(grade('exact_recall', message, 'stop'))

@@ -15,6 +15,8 @@ an ordered F32 score reduction for three sparse C1 prefill blocks
 on gfx1151. At 262,273 allocated positions, [paired measurements](docs/PROGRESS.md#december-16--automatic-sparse-attention-on-q2)
 show 3.12–3.37% higher median paired PP at 4K, 6K and 8K in AR and
 greedy MTP. The first 2K block and decode keep their earlier paths.
+[HTTP quality across the three blocks](docs/PROGRESS.md#december-16--q2-http-quality-beyond-8k)
+matched the control on all six paired requests.
 
 On the December 16 development build, original Antirez Q2 C1 selects
 four-head F32 attention and packed SSM input for the first dense

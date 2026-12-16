@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Replay sealed original Q2 and Q4 C1 first-chunk HTTP answers and retirement."""
+"""Replay sealed original Q2 and Q4 C1 HTTP answers and retirement."""
 import argparse
 import hashlib
 import json
@@ -23,7 +23,15 @@ def normalized(choice):
     return dict(content=msg.get('content'), calls=functions, finish=choice['finish_reason'])
 
 
-def answers(records, checked, plan, mode):
+def check_prefill(tokens, clock, expected, full_chunks):
+    """Every retained fixture ends in a partial block after the specified full chunks."""
+    whole, remainder = divmod(expected, 2048)
+    check(whole == full_chunks and remainder and clock['prefill_calls'] == whole + 1 and
+          clock['cached_tokens'] == clock['ssd_cached_tokens'] == 0 and
+          clock['prefill_tokens'] == tokens['prompt_tokens'] == expected, 'unqualified prefill')
+
+
+def answers(records, checked, plan, mode, *, full_chunks=1):
     check(set(records) == set(checked) == set(TASKS), 'task coverage')
     result = {}
     for task in TASKS:
@@ -37,10 +45,8 @@ def answers(records, checked, plan, mode):
         response = rec['output']
         choice, = response['choices']
         tokens, clock = response['usage'], response['lie_timings']
-        check(clock['valid'] and clock['decode_mode'] == mode and clock['prefill_calls'] == 2 and
-              clock['cached_tokens'] == clock['ssd_cached_tokens'] == 0 and
-              clock['prefill_tokens'] == tokens['prompt_tokens'] == plan['reference_tokens'][task] and
-              2048 < tokens['prompt_tokens'] < 4096, 'unqualified prefill')
+        check(clock['valid'] and clock['decode_mode'] == mode, 'invalid HTTP mode or clock')
+        check_prefill(tokens, clock, plan['reference_tokens'][task], full_chunks)
         check(0 <= clock['mtp_accepted_tokens'] <= clock['mtp_drafted_tokens'] and
               (clock['mtp_drafted_tokens'] > 0) == (mode == 'mtp'), 'decode activation')
         ok = score.grade(task, choice['message'], choice['finish_reason'])
@@ -121,7 +127,7 @@ def replay(remote, plan, review, record, bench, proof, source, *, baseline=None,
 
 
 def replay_cases(remote, plan, review, record, bench, proof, source, labels, arms, check_environment,
-                 *, bench_key='bench', native=False):
+                 *, bench_key='bench', native=False, full_chunks=1):
     """Validate HTTP controls at native 4096 or the release allocation."""
     server = proof['binaries']['server']
     check(server['identity']['build_id'] == plan['source'] == source and
@@ -169,7 +175,8 @@ def replay_cases(remote, plan, review, record, bench, proof, source, labels, arm
             check(ident in closed['owned_identities'] and
                   read(remote/(name+'.server-exit.json'))['exit'] == 0 and
                   ready['ready'] and ready['scheduler']['policy'] == 'cold-exclusive', 'server lifetime')
-            parts.append(answers(read(remote/(name+'.result.json')), review['cases'][name], plan, mode))
+            parts.append(answers(read(remote/(name+'.result.json')), review['cases'][name], plan, mode,
+                                 full_chunks=full_chunks))
             observed.append(preparation((remote/(name+'.server.log')).read_text().splitlines()))
             available[arm] = closed['phases'][name]['lowest_available_memory_bytes']
         check(all(value == observed[0] for value in observed), 'preparation changed within mode')
@@ -178,7 +185,7 @@ def replay_cases(remote, plan, review, record, bench, proof, source, labels, arm
             pairs += [(label+'-panel', 2, 0), (label+'-joint', 2, 1)]
         for key, a, b in pairs:
             cell = result[key] = compare(parts[a], parts[b])
-            if 'base' in arms or native:
+            if 'base' in arms or native or 'quad' not in arms:
                 cell['arms'] = [arms[a], arms[b]]
                 cell['candidate'] = cell.pop('quad')
             cell.update(preparation=observed[0], min_host_available_bytes=available)

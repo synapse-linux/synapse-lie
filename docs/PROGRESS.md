@@ -1,3 +1,21 @@
+## December 16 — Q2 HTTP quality beyond 8K
+
+The three retained short tasks ended before 4,096 tokens. On the
+`41dc051f6` Halo server, extending their log passages to 370 entries
+reaches every affected sparse increment. Each request reports five
+prefill calls and zero cached tokens. Control disables the bitmap
+reduction. Automatic leaves it unset. Both use C1 cold-exclusive.
+
+All 12 requests passed. The two settings agreed within each mode on
+recall at 8,811 tokens, JSON arithmetic at 8,822 and typed tool selection
+at 9,129. Visible answers and token and call counts matched. The test
+never executed the tool. This covers the three prompts only.
+
+Run `bash evidence/g01-q2-sparse-dpp-auto-quality-20261216-r1/replay.sh`
+with the local archives and roadmap. [Quality review](../tools/qualification/qwen-mtp-confidence/README.md#extended-http-checks-for-sparse-q2).
+58 hashes verified, independent review exit 0, peak CPU 85.25 °C,
+two clear external scans after release.
+
 ## December 16 — Automatic sparse attention on Q2
 
 G01.B, ECO-P0-02/05. Original Antirez Q2 C1, 262,273 positions,

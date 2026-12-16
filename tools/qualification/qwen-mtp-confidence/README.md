@@ -592,6 +592,22 @@ python3 -B "$tool/c1_bitmap_auto.py" evidence --table
 python3 -B "$tool/c1_bitmap_auto.py" evidence --stages
 ```
 
+### Extended HTTP checks for sparse Q2
+
+`c1_bitmap_quality.py` compares the automatic setting with the bitmap
+override disabled on the same rebuilt server. It verifies the only
+fixture change against the earlier HTTP driver, 370 numbered lines
+in place of 130. The extra 5,760 tokens bring each request beyond
+8K. Require four complete blocks, a partial tail and no cache hits.
+Compare responses, structured arguments and speculation counts using
+the earlier task grader. Preserve the two-call limit in short replays.
+Use the benchmark traces for launch identity. The HTTP checks only
+grade the server outcomes.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/c1_bitmap_quality.py evidence
+```
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.
