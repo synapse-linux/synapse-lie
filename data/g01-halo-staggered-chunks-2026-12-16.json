@@ -1,0 +1,894 @@
+{
+  "excess_refused": 16,
+  "observed": 128,
+  "order": "ABBA",
+  "parent_plan": "8581477a4f036aa756add46056d965f860518c69c3c50f383ba3bf5fcc25e38c",
+  "sizes": [
+    512,
+    512,
+    512,
+    380
+  ],
+  "starts": [
+    {
+      "name": "metric-A0-mtp-cold-exclusive",
+      "peak_cpu_mc": 88000,
+      "trials": [
+        {
+          "chunks": [
+            {
+              "executor": 519509386,
+              "other": 143797,
+              "pp": 519653183
+            },
+            {
+              "executor": 536803229,
+              "other": 105797,
+              "pp": 536909026
+            },
+            {
+              "executor": 588666726,
+              "other": 91048,
+              "pp": 588757774
+            },
+            {
+              "executor": 526458925,
+              "other": 93728,
+              "pp": 526552653
+            },
+            {
+              "executor": 519732382,
+              "other": 344172,
+              "pp": 520076554
+            },
+            {
+              "executor": 539977452,
+              "other": 97267,
+              "pp": 540074719
+            },
+            {
+              "executor": 588573660,
+              "other": 103737,
+              "pp": 588677397
+            },
+            {
+              "executor": 525695406,
+              "other": 2670,
+              "pp": 525698076
+            }
+          ],
+          "old_prompt_ns": 2184912056,
+          "old_window_calls": 2,
+          "old_window_ns": 1120021868,
+          "prepared_ns": [
+            2171872636,
+            2174526746
+          ],
+          "resume_ns": 111259968,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 522547708,
+              "other": 110107,
+              "pp": 522657815
+            },
+            {
+              "executor": 540576302,
+              "other": 194175,
+              "pp": 540770477
+            },
+            {
+              "executor": 592552087,
+              "other": 94618,
+              "pp": 592646705
+            },
+            {
+              "executor": 527845127,
+              "other": 214335,
+              "pp": 528059462
+            },
+            {
+              "executor": 519894165,
+              "other": 319482,
+              "pp": 520213647
+            },
+            {
+              "executor": 540338899,
+              "other": 290633,
+              "pp": 540629532
+            },
+            {
+              "executor": 596026443,
+              "other": 294773,
+              "pp": 596321216
+            },
+            {
+              "executor": 532281229,
+              "other": 5770,
+              "pp": 532286999
+            }
+          ],
+          "old_prompt_ns": 2206907910,
+          "old_window_calls": 1,
+          "old_window_ns": 533756313,
+          "prepared_ns": [
+            2184134459,
+            2189451394
+          ],
+          "resume_ns": 111226880,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 523975869,
+              "other": 128577,
+              "pp": 524104446
+            },
+            {
+              "executor": 538602918,
+              "other": 97928,
+              "pp": 538700846
+            },
+            {
+              "executor": 596914947,
+              "other": 281023,
+              "pp": 597195970
+            },
+            {
+              "executor": 533701640,
+              "other": 293722,
+              "pp": 533995362
+            },
+            {
+              "executor": 522629793,
+              "other": 594785,
+              "pp": 523224578
+            },
+            {
+              "executor": 547777662,
+              "other": 281683,
+              "pp": 548059345
+            },
+            {
+              "executor": 598444780,
+              "other": 336272,
+              "pp": 598781052
+            },
+            {
+              "executor": 533541855,
+              "other": 7510,
+              "pp": 533549365
+            }
+          ],
+          "old_prompt_ns": 2214747165,
+          "old_window_calls": 1,
+          "old_window_ns": 534945856,
+          "prepared_ns": [
+            2193996624,
+            2203614340
+          ],
+          "resume_ns": 119126936,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 522175669,
+              "other": 121457,
+              "pp": 522297126
+            },
+            {
+              "executor": 541064643,
+              "other": 252993,
+              "pp": 541317636
+            },
+            {
+              "executor": 602042317,
+              "other": 282263,
+              "pp": 602324580
+            },
+            {
+              "executor": 534674581,
+              "other": 317143,
+              "pp": 534991724
+            },
+            {
+              "executor": 526771107,
+              "other": 538147,
+              "pp": 527309254
+            },
+            {
+              "executor": 548146150,
+              "other": 306022,
+              "pp": 548452172
+            },
+            {
+              "executor": 599611179,
+              "other": 285193,
+              "pp": 599896372
+            },
+            {
+              "executor": 533099052,
+              "other": 5880,
+              "pp": 533104932
+            }
+          ],
+          "old_prompt_ns": 2215521523,
+          "old_window_calls": 1,
+          "old_window_ns": 534615976,
+          "prepared_ns": [
+            2200931066,
+            2208762730
+          ],
+          "resume_ns": 119600405,
+          "resume_tokens": 14
+        }
+      ]
+    },
+    {
+      "name": "metric-B1-mtp-cold-exclusive",
+      "peak_cpu_mc": 92375,
+      "trials": [
+        {
+          "chunks": [
+            {
+              "executor": 525760164,
+              "other": 320522,
+              "pp": 526080686
+            },
+            {
+              "executor": 543675202,
+              "other": 106887,
+              "pp": 543782089
+            },
+            {
+              "executor": 595622969,
+              "other": 109938,
+              "pp": 595732907
+            },
+            {
+              "executor": 531328337,
+              "other": 3300,
+              "pp": 531331637
+            },
+            {
+              "executor": 525386584,
+              "other": 371221,
+              "pp": 525757805
+            },
+            {
+              "executor": 544331167,
+              "other": 95587,
+              "pp": 544426754
+            },
+            {
+              "executor": 595815896,
+              "other": 103607,
+              "pp": 595919503
+            },
+            {
+              "executor": 532214296,
+              "other": 3120,
+              "pp": 532217416
+            }
+          ],
+          "old_prompt_ns": 2194762582,
+          "old_window_calls": 2,
+          "old_window_ns": 1125204315,
+          "prepared_ns": [
+            2196927319,
+            2198321478
+          ],
+          "resume_ns": 111640164,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 527679692,
+              "other": 319312,
+              "pp": 527999004
+            },
+            {
+              "executor": 545756676,
+              "other": 107008,
+              "pp": 545863684
+            },
+            {
+              "executor": 596791158,
+              "other": 97027,
+              "pp": 596888185
+            },
+            {
+              "executor": 529929957,
+              "other": 5300,
+              "pp": 529935257
+            },
+            {
+              "executor": 526716867,
+              "other": 1303338,
+              "pp": 528020205
+            },
+            {
+              "executor": 552005323,
+              "other": 285803,
+              "pp": 552291126
+            },
+            {
+              "executor": 601716677,
+              "other": 282603,
+              "pp": 601999280
+            },
+            {
+              "executor": 535076432,
+              "other": 7109,
+              "pp": 535083541
+            }
+          ],
+          "old_prompt_ns": 2217859732,
+          "old_window_calls": 1,
+          "old_window_ns": 536598252,
+          "prepared_ns": [
+            2200686130,
+            2217394152
+          ],
+          "resume_ns": 120294622,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 525252708,
+              "other": 200325,
+              "pp": 525453033
+            },
+            {
+              "executor": 547793702,
+              "other": 316432,
+              "pp": 548110134
+            },
+            {
+              "executor": 603035290,
+              "other": 278783,
+              "pp": 603314073
+            },
+            {
+              "executor": 537704221,
+              "other": 6750,
+              "pp": 537710971
+            },
+            {
+              "executor": 530220986,
+              "other": 530427,
+              "pp": 530751413
+            },
+            {
+              "executor": 550970335,
+              "other": 290163,
+              "pp": 551260498
+            },
+            {
+              "executor": 603503420,
+              "other": 284603,
+              "pp": 603788023
+            },
+            {
+              "executor": 536682348,
+              "other": 6999,
+              "pp": 536689347
+            }
+          ],
+          "old_prompt_ns": 2219187033,
+          "old_window_calls": 1,
+          "old_window_ns": 535063129,
+          "prepared_ns": [
+            2214588211,
+            2222489281
+          ],
+          "resume_ns": 119531373,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 523640343,
+              "other": 191975,
+              "pp": 523832318
+            },
+            {
+              "executor": 554315427,
+              "other": 277463,
+              "pp": 554592890
+            },
+            {
+              "executor": 603845266,
+              "other": 302013,
+              "pp": 604147279
+            },
+            {
+              "executor": 538554135,
+              "other": 6630,
+              "pp": 538560765
+            },
+            {
+              "executor": 530020106,
+              "other": 534677,
+              "pp": 530554783
+            },
+            {
+              "executor": 551841409,
+              "other": 282673,
+              "pp": 552124082
+            },
+            {
+              "executor": 604859212,
+              "other": 270404,
+              "pp": 605129616
+            },
+            {
+              "executor": 537010826,
+              "other": 8409,
+              "pp": 537019235
+            }
+          ],
+          "old_prompt_ns": 2218501155,
+          "old_window_calls": 1,
+          "old_window_ns": 535754614,
+          "prepared_ns": [
+            2221133252,
+            2224827716
+          ],
+          "resume_ns": 119521944,
+          "resume_tokens": 14
+        }
+      ]
+    },
+    {
+      "name": "metric-B2-mtp-cold-exclusive",
+      "peak_cpu_mc": 91250,
+      "trials": [
+        {
+          "chunks": [
+            {
+              "executor": 524891054,
+              "other": 287293,
+              "pp": 525178347
+            },
+            {
+              "executor": 544330785,
+              "other": 95868,
+              "pp": 544426653
+            },
+            {
+              "executor": 594136679,
+              "other": 100938,
+              "pp": 594237617
+            },
+            {
+              "executor": 531006114,
+              "other": 3180,
+              "pp": 531009294
+            },
+            {
+              "executor": 525425722,
+              "other": 344561,
+              "pp": 525770283
+            },
+            {
+              "executor": 545670144,
+              "other": 98087,
+              "pp": 545768231
+            },
+            {
+              "executor": 596488983,
+              "other": 103797,
+              "pp": 596592780
+            },
+            {
+              "executor": 533160273,
+              "other": 3169,
+              "pp": 533163442
+            }
+          ],
+          "old_prompt_ns": 2214704996,
+          "old_window_calls": 2,
+          "old_window_ns": 1133774211,
+          "prepared_ns": [
+            2194851911,
+            2201294736
+          ],
+          "resume_ns": 111789817,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 527502905,
+              "other": 192265,
+              "pp": 527695170
+            },
+            {
+              "executor": 546833820,
+              "other": 97427,
+              "pp": 546931247
+            },
+            {
+              "executor": 592600683,
+              "other": 88368,
+              "pp": 592689051
+            },
+            {
+              "executor": 533609465,
+              "other": 5590,
+              "pp": 533615055
+            },
+            {
+              "executor": 529062668,
+              "other": 567806,
+              "pp": 529630474
+            },
+            {
+              "executor": 551774519,
+              "other": 289403,
+              "pp": 552063922
+            },
+            {
+              "executor": 601859036,
+              "other": 302363,
+              "pp": 602161399
+            },
+            {
+              "executor": 534587412,
+              "other": 5240,
+              "pp": 534592652
+            }
+          ],
+          "old_prompt_ns": 2238303241,
+          "old_window_calls": 1,
+          "old_window_ns": 538109271,
+          "prepared_ns": [
+            2200930523,
+            2218448447
+          ],
+          "resume_ns": 119335672,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 525795312,
+              "other": 302373,
+              "pp": 526097685
+            },
+            {
+              "executor": 554107815,
+              "other": 299113,
+              "pp": 554406928
+            },
+            {
+              "executor": 605098552,
+              "other": 380620,
+              "pp": 605479172
+            },
+            {
+              "executor": 537693480,
+              "other": 5790,
+              "pp": 537699270
+            },
+            {
+              "executor": 528176175,
+              "other": 588165,
+              "pp": 528764340
+            },
+            {
+              "executor": 551516980,
+              "other": 286713,
+              "pp": 551803693
+            },
+            {
+              "executor": 603694937,
+              "other": 289733,
+              "pp": 603984670
+            },
+            {
+              "executor": 535816727,
+              "other": 8650,
+              "pp": 535825377
+            }
+          ],
+          "old_prompt_ns": 2240327207,
+          "old_window_calls": 1,
+          "old_window_ns": 539266674,
+          "prepared_ns": [
+            2223683055,
+            2220378080
+          ],
+          "resume_ns": 119343923,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 526564128,
+              "other": 425530,
+              "pp": 526989658
+            },
+            {
+              "executor": 554013033,
+              "other": 295923,
+              "pp": 554308956
+            },
+            {
+              "executor": 606021645,
+              "other": 293533,
+              "pp": 606315178
+            },
+            {
+              "executor": 538122095,
+              "other": 5750,
+              "pp": 538127845
+            },
+            {
+              "executor": 530291407,
+              "other": 600665,
+              "pp": 530892072
+            },
+            {
+              "executor": 552126931,
+              "other": 291932,
+              "pp": 552418863
+            },
+            {
+              "executor": 603595916,
+              "other": 295462,
+              "pp": 603891378
+            },
+            {
+              "executor": 536184733,
+              "other": 5400,
+              "pp": 536190133
+            }
+          ],
+          "old_prompt_ns": 2241628908,
+          "old_window_calls": 1,
+          "old_window_ns": 538423675,
+          "prepared_ns": [
+            2225741637,
+            2223392446
+          ],
+          "resume_ns": 119275117,
+          "resume_tokens": 14
+        }
+      ]
+    },
+    {
+      "name": "metric-A3-mtp-cold-exclusive",
+      "peak_cpu_mc": 93625,
+      "trials": [
+        {
+          "chunks": [
+            {
+              "executor": 525778508,
+              "other": 126487,
+              "pp": 525904995
+            },
+            {
+              "executor": 545306868,
+              "other": 99868,
+              "pp": 545406736
+            },
+            {
+              "executor": 593882615,
+              "other": 103287,
+              "pp": 593985902
+            },
+            {
+              "executor": 532196141,
+              "other": 98617,
+              "pp": 532294758
+            },
+            {
+              "executor": 524979298,
+              "other": 205875,
+              "pp": 525185173
+            },
+            {
+              "executor": 545593083,
+              "other": 95287,
+              "pp": 545688370
+            },
+            {
+              "executor": 596750895,
+              "other": 97447,
+              "pp": 596848342
+            },
+            {
+              "executor": 530779377,
+              "other": 2420,
+              "pp": 530781797
+            }
+          ],
+          "old_prompt_ns": 2196903757,
+          "old_window_calls": 2,
+          "old_window_ns": 1127299648,
+          "prepared_ns": [
+            2197592391,
+            2198503682
+          ],
+          "resume_ns": 111985748,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 527271165,
+              "other": 149417,
+              "pp": 527420582
+            },
+            {
+              "executor": 546676799,
+              "other": 97988,
+              "pp": 546774787
+            },
+            {
+              "executor": 592679779,
+              "other": 119417,
+              "pp": 592799196
+            },
+            {
+              "executor": 538431132,
+              "other": 416560,
+              "pp": 538847692
+            },
+            {
+              "executor": 530164796,
+              "other": 749931,
+              "pp": 530914727
+            },
+            {
+              "executor": 553346326,
+              "other": 291823,
+              "pp": 553638149
+            },
+            {
+              "executor": 603525015,
+              "other": 306802,
+              "pp": 603831817
+            },
+            {
+              "executor": 536619858,
+              "other": 5750,
+              "pp": 536625608
+            }
+          ],
+          "old_prompt_ns": 2219896646,
+          "old_window_calls": 1,
+          "old_window_ns": 535946408,
+          "prepared_ns": [
+            2205842257,
+            2225010301
+          ],
+          "resume_ns": 120119769,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 528035831,
+              "other": 174076,
+              "pp": 528209907
+            },
+            {
+              "executor": 554009744,
+              "other": 294562,
+              "pp": 554304306
+            },
+            {
+              "executor": 605528069,
+              "other": 411630,
+              "pp": 605939699
+            },
+            {
+              "executor": 538056366,
+              "other": 306673,
+              "pp": 538363039
+            },
+            {
+              "executor": 530179940,
+              "other": 602526,
+              "pp": 530782466
+            },
+            {
+              "executor": 551628894,
+              "other": 301092,
+              "pp": 551929986
+            },
+            {
+              "executor": 604359199,
+              "other": 297512,
+              "pp": 604656711
+            },
+            {
+              "executor": 536808258,
+              "other": 7870,
+              "pp": 536816128
+            }
+          ],
+          "old_prompt_ns": 2222620634,
+          "old_window_calls": 1,
+          "old_window_ns": 535443291,
+          "prepared_ns": [
+            2226816951,
+            2224185291
+          ],
+          "resume_ns": 120710645,
+          "resume_tokens": 14
+        },
+        {
+          "chunks": [
+            {
+              "executor": 525366942,
+              "other": 130426,
+              "pp": 525497368
+            },
+            {
+              "executor": 556621945,
+              "other": 292252,
+              "pp": 556914197
+            },
+            {
+              "executor": 605436516,
+              "other": 295393,
+              "pp": 605731909
+            },
+            {
+              "executor": 538152479,
+              "other": 306642,
+              "pp": 538459121
+            },
+            {
+              "executor": 528231312,
+              "other": 745202,
+              "pp": 528976514
+            },
+            {
+              "executor": 553409654,
+              "other": 290023,
+              "pp": 553699677
+            },
+            {
+              "executor": 604827352,
+              "other": 289463,
+              "pp": 605116815
+            },
+            {
+              "executor": 536684336,
+              "other": 5739,
+              "pp": 536690075
+            }
+          ],
+          "old_prompt_ns": 2221834629,
+          "old_window_calls": 1,
+          "old_window_ns": 537835175,
+          "prepared_ns": [
+            2226602595,
+            2224483081
+          ],
+          "resume_ns": 120445913,
+          "resume_tokens": 14
+        }
+      ]
+    }
+  ],
+  "warmup_index": 0,
+  "window": {
+    "hashes": 59,
+    "plan_sha256": "3aaa0e0cc5b77029e336f93c751ddb73dfb305d408948e68c20e1e1f6f05f999",
+    "release_sha256": "f3debf99b9c136e5ba6042153b7985faab8e4b226e494e95b4e222bf97530622",
+    "released": "2026-12-16T17:47:19.289998+00:00",
+    "strong_sha256": "2b18568b3fd7a6ab7e9e6292d8e9478c4e5c4ba48a2f040f21fbc9c89d1fcd5d"
+  }
+}

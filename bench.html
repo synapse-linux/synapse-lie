@@ -91,6 +91,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>In both policies the TG ranges overlap in one of the two pairs. The cold-exclusive HTTP output rate fell in both orders, by 1.00% and 0.38%. Peer p99 gaps grew by 3.79 and 20.07 ms. The cause remains open.</p>
   <p>Under cold-exclusive, B spent 19.96 ms more on the two late prompts together in AB and 32.33 ms more in BA (median per cohort). Both builds consumed 14 preparation tickets and 42,127,360 bytes per cohort. Reader wait overlaps computation.</p>
+  <p>In a <a href="data/g01-halo-staggered-chunks-2026-12-16.json">separate diagnostic run</a>, the second late prefill took 18.875 ms longer in AB and 4.105 ms less in BA. None of its four executor calls slowed consistently across orders.</p>
   <p>All 256 visible replies matched the original replies. The service refused all 32 excess requests. Each cohort accepted 334 draft tokens. See the <a href="data/g01-halo-staggered-pairs-2026-12-16.json">individual samples, proposal counts and binary comparison</a>.</p>
 </section>
 
