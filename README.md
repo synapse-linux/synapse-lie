@@ -13,8 +13,12 @@ on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
 On [eight simultaneous 8K prompts](docs/PROGRESS.md#physical-c8-comparison-on-december-16), development
 build `cb6048206` with FAIR reached aggregate decode rates of
 89.14 AR / 79.02 MTP on Q2 and 72.84 / 70.67 on Q4 in tokens/s.
-MTP saved dispatches but increased time per dispatch. The first Q4
-AR prefill was slow. Its cause is still open.
+MTP saved dispatches but increased time per dispatch.
+The [reverse-order comparison](docs/PROGRESS.md#halo-c8-start-order-on-december-16)
+did not reproduce the initial Q4 AR prefill loss. On Q2, MTP prefill
+was 1.83% and 1.99% below AR in the two windows. The repeat measured
+89.33 AR / 79.48 MTP on Q2 and 72.99 / 71.34 on Q4 in aggregate decode.
+The mode order remained fixed.
 
 On the [six-stream HTTP test](docs/PROGRESS.md#december-16--staggered-halo-http-replay),
 two late prompts received first content 24–29% sooner with

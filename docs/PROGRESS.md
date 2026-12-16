@@ -28,6 +28,95 @@ Local logs and exits are under `evidence/g01-http-contract-20261216-r1/`
 in the unified worktree. The roadmap Pages check passed and rejected
 copies with the old 64 MiB quota or a zero default RAM budget.
 
+## Halo C8 start order on December 16
+
+G01.B/C/D, ECO-P0-02/03/05. Reversing all eight process pairs
+did not reproduce the first Q4 AR loss. The earlier 1,083.88 tok/s
+reading remains in the first window. Q2 still shows lower prefill
+with MTP on the development build in both windows.
+
+The comparison uses the [same two executables](#physical-c8-comparison-on-december-16),
+original Q2 and Q4 weights, boot, disk layout and physical tokens.
+A is the December 11 source rebuilt for this client. B is `cb6048206`.
+The core FAIR benchmark runs eight distinct simultaneous prompts
+(8,192 tokens each, chunk 2,048, TG128, context 16,384, no KV reuse).
+AB starts A first and BA starts B first. Both windows run AR, MTP,
+MTP, AR in pairs per model. The first table shows B relative to A
+in PP tokens/s. The last column checks whether the process launched
+first in each pair lost in both windows, regardless of magnitude.
+The next table pools two runs per build in the **reverse** window.
+Divide 131,072 by summed diagnostic PP seconds and 2,048 by summed
+diagnostic decode or wall seconds. Wall includes prefill and excludes
+startup. The final table sums 32 row-stage reads per process in ms.
+
+| Model | AR pair | Initial order | Initial PP change | New order | New PP change | First slower twice |
+| --- | --- | --- | ---: | --- | ---: | --- |
+| Q2 | First | AB | +5.004% | BA | +0.253% | No |
+| Q2 | Later | BA | -0.473% | AB | +0.060% | Yes |
+| Q4 | First | BA | -8.625% | AB | -0.002% | No |
+| Q4 | Later | AB | -0.049% | BA | +0.047% | No |
+
+| Model | Mode | PP A / B | TG A / B | TG range B | Wall TG A / B |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Q2 | AR | 1162.60 / 1164.41 | 89.26 / 89.33 | 88.62–90.05 | 15.03 / 15.05 |
+| Q2 | MTP | 1141.04 / 1141.28 | 79.79 / 79.48 | 79.33–79.64 | 14.51 / 14.50 |
+| Q4 | AR | 1185.90 / 1186.16 | 73.02 / 72.99 | 72.93–73.06 | 14.72 / 14.72 |
+| Q4 | MTP | 1186.89 / 1187.54 | 71.29 / 71.34 | 71.31–71.37 | 14.65 / 14.66 |
+
+| Model | Window | Opening build | First reader (ms) | Other seven (ms) |
+| --- | --- | --- | ---: | ---: |
+| Q2 | Original | A | 4301.3 | 157.3–174.6 |
+| Q2 | Reverse | B | 166.9 | 155.8–169.5 |
+| Q4 | Original | B | 6458.7 | 154.7–161.1 |
+| Q4 | Reverse | A | 157.4 | 155.0–163.0 |
+
+* **Opening pairs.** Q4 AR started at 1,186.72 on A and reached
+  1,186.70 on B. The B minus A prepared-time differences across the
+  eight users ran from −4.28 to +6.45 ms. Q2 AR started at 1,174.52
+  on B against 1,171.55 on A. The first-launch penalty did not repeat
+  on either model. Both later Q2 pairs penalized the first process
+  slightly. All A/B ranges overlap on PP, decode and wall rates in
+  each cell of the reverse window. Two readings per build are a screen.
+* **Reader.** Both original outliers coincide with longer submission
+  to ready intervals in `src/row_stage.c`. Each process consumed 640 MiB
+  of prepared rows without a failed or discarded request. The reader
+  includes queueing and can overlap other work. Its elapsed time cannot
+  be subtracted from PP. Only the reverse window sampled process I/O.
+  No additional process read bytes or major faults were observed between
+  the first and last samples on the flushed `core_ready` boundary
+  (at least 150 samples per run). This covers part of PP and TG together.
+  Whole-file residency cannot identify missing rows. The original slow
+  starts lack these observations. Neither a device cause nor a general
+  cold-start fix follows.
+* **MTP on B.** Q2 PP was 1.83% below AR originally and 1.99% below
+  in the repeat. A also lost 1.85% in the repeat. Q4 changed from
+  +4.64% to +0.12%. Reversing builds leaves mode order unchanged.
+  Isolate mode order and the actual prefill dispatch before attribution.
+  Q2 TG fell 11.02% in the repeat. MTP used 99 dispatches per cohort
+  against 135 AR, averaging 130.13 ms against a break-even 115.79 ms.
+  Q4 TG fell 2.27% with 94 dispatches averaging 152.71 ms against a
+  break-even 149.25 ms. All output IDs and speculation counts agreed
+  with the archive across 128 sequences per window. This checks these
+  prompts only. Keep the staggered HTTP result separate.
+
+Replay with `python3 -B tools/qualification/qwen-mtp-confidence/c8_start.py evidence --check-table docs/PROGRESS.md --table`
+in the unified tree. Local evidence is in
+`evidence/g01-c8-reverse-start-20261216-r1/`. The initial observer lost
+its SSH connection. A second observer found the same supervisor. No job
+was restarted. Both masked checks and all 16 runs exited zero. Independent
+review, byte-for-byte replay and 114 artifact hashes passed. Peak CPU
+was 97.25 °C. Strong closure
+`b58010e440ea63630178e3201db23021e64163ad1e30ea3e04a4a90c4df57b2e`,
+release `dc41ec584bc32d61fcfcea3360df29a44feab0351f193313e4bff53ee1da3ecf`
+at 19:24:13 UTC. Two independent scans found no owned processes or KFD
+clients. No reservation remains.
+
+Eight host checks for Q8, attention, n-gram I/O, GDN selection, QSA
+and scheduling passed in Debug and with ASan/UBSan. The first sanitizer
+attempt exited 8 because LeakSanitizer cannot run under the sandbox
+tracer. The untraced repeat passed with leak detection enabled. Point
+and Spark still require device qualification.
+
 ## Physical C8 comparison on December 16
 
 On development Halo gfx1151, the core benchmark ran eight simultaneous

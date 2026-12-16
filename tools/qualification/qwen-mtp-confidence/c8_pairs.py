@@ -22,10 +22,11 @@ ARMS = ("prior", "bench")
 COUNTS = dict(prefill=65536, decode=1024, wall=1024)
 
 
-def order(model):
+def order(model, *, reverse=False):
     check(model in ("q2", "q4"), "unknown model")
     for index, suffix in enumerate(ORDER):
-        for arm in (ARMS if (index % 2 == 0) == (model == "q2") else ARMS[::-1]):
+        prior_first = (index % 2 == 0) == (model == "q2")
+        for arm in (ARMS if prior_first != reverse else ARMS[::-1]):
             yield f"{model}-{suffix}-{arm}"
 
 
@@ -159,10 +160,9 @@ def rebuild_trial(remote, archived, step, historical, reviewed):
                 scalar_attention=reviewed["dispatch"], log_sha256=sha(remote/(name+".jsonl")))
 
 
-def report(evidence):
-    scope = evidence/RUN
+def comparison(evidence, scope, pin, previous, *, reverse):
     remote = scope/"remote"
-    plan, review, record = release(scope, PLAN, PREVIOUS)
+    plan, review, record = release(scope, pin, previous)
     proof = read(evidence/BUILD/"proof.log")
     check(plan["historical"] == PLAN_RELEASE and sha(evidence/BUILD/"proof.log") == plan["proof"]
           and sha(evidence/BUILD/"device.log") == plan["device"] and
@@ -177,7 +177,8 @@ def report(evidence):
               "changed GPU image")
         versions[arm] = dict(build=x["identity"]["build_id"], binary=x["sha256"])
     steps = plan["work"][2:]
-    check([s["name"] for s in steps] == [*order("q2"),*order("q4")], "wrong pair ordering")
+    check([s["name"] for s in steps] == [*order("q2", reverse=reverse), *order("q4", reverse=reverse)],
+          "wrong pair ordering")
     verified = {row["name"]: row for pair in review["trials"].values() for row in pair}
     trials, archived_rates = [], {}
     for folder in PLAN_RELEASE:
@@ -203,6 +204,10 @@ def report(evidence):
                 decode_cost=costs,
                 matched=sum(t["identical"] for t in trials), matching_counts=sum(t["matching_counts"] for t in trials),
                 summary=summary, trials=trials, protocol="C8 simultaneous FAIR, 8 x PP8192 chunk2048 TG128, cache off")
+
+
+def report(evidence):
+    return comparison(evidence, evidence/RUN, PLAN, PREVIOUS, reverse=False)
 
 
 def table(data):

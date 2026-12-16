@@ -22,6 +22,7 @@ the sibling roadmap worktree. These checks do not start a GPU job.
 q=tools/qualification/qwen-mtp-confidence
 v=../eco-p00-roadmap/docs/development/validation
 python3 -B "$q/c8_pairs.py" evidence --check-table docs/PROGRESS.md --table
+python3 -B "$q/c8_start.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c1_factored_walk.py" evidence "$v" |
   cmp - evidence/g01-physical-long-reference-20261216-r1/verified.log
 ```
@@ -31,6 +32,22 @@ uses simultaneous, distinct prompts under FAIR. Pool diagnostic time once
 per batch even if several users advance. Check accepted tokens plus actual
 row calls against generated tokens. The break-even time divides AR decode
 time by the observed MTP dispatch count for the same output length.
+
+For the [reversed starts](../../../docs/PROGRESS.md#halo-c8-start-order-on-december-16),
+compare adjacent launches in each window before pooling. The first pair
+follows model selection. The last follows four MTP runs. Each window uses
+the same binaries, eight inputs, sampling and storage. Check all 128 output
+hashes and proposal counts per window. The two windows ran on the same day.
+Only one includes page residency and process sampling. Neither is a
+cold-boot measurement.
+
+The row stage accumulates submission to ready across 32 reads, including
+queueing. The owner collects completions later. The broader observed wait
+overlaps computation. Never add those clocks to PP or subtract them as a
+correction. In the second window the last flushed JSONL record stays at
+`core_ready` until the cohort ends. The read counter difference between
+the first and last samples with that extent covers part of PP and TG
+together. Whole-file page counts do not identify which rows are cached.
 
 The separate December 12 C1 archive stores the corpus once. Each input
 array in the eight JSONL streams carries its original byte length between
