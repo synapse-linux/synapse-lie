@@ -18,6 +18,18 @@ lie_variant_files(ON ON selected changed)
 string(JSON code GET "${changed}" "${executor}")
 string(JSON batch_code GET "${changed}" "${batch}")
 string(JSON engine_code GET "${changed}" "src/models/qwen38_flash_next/engine.cpp")
+file(READ "${REPOSITORY}/adapters/gufo.cpp" adapter)
+# The 2K final call of a wider allocation can take either C8 diagnostic path.
+# The two bits must remain distinct in checkpoint identity at that capacity.
+foreach(guard "m->runtime->state_quant==2 && m->runtime->width==8;"
+              "c8_panel=c8_q2_prompt &&\n                lie_kernel_variant_enabled(false,std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"))"
+              "c8_hc=c8_q2_prompt &&\n                lie_kernel_variant_enabled(false,std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"))"
+              "c8_panel?\"/q2-c8-panel16-v1\"" "c8_hc?\"/q2-c8-hc-v1\"")
+  string(FIND "${adapter}" "${guard}" at)
+  if(at LESS 0)
+    message(FATAL_ERROR "C8 MTP checkpoint identity lost ${guard}")
+  endif()
+endforeach()
 foreach(guard "exec.lie_c1_q2_native_gdn = LIE_QWEN_F32_HEAD_PAIR_ENABLED &&\n            options.decode_concurrency == 1 && !static_cast<bool>(m->vision_ && *m->vision_)"
               "exec.lie_c1_q2_mtp_gdn_panel16 = options.decode_concurrency == 1 &&"
               "lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_GDN_PANEL16\"))")

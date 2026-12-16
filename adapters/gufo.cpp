@@ -821,9 +821,11 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_PANEL16"));
             const bool late_hc=resumed_hc &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_HC"));
+            // The configured capacity can exceed a 2K execution chunk.
+            // Separate C8 opt-ins even when only a final chunk is eligible.
             const bool c8_q2_prompt=LIE_QWEN_Q2_OPTIMIZED &&
                 std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
-                m->runtime->state_quant==2 && m->runtime->width==8 && m->runtime->chunk==2048;
+                m->runtime->state_quant==2 && m->runtime->width==8;
             const bool c8_panel=c8_q2_prompt &&
                 lie_kernel_variant_enabled(false,std::getenv("LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16"));
             const bool c8_hc=c8_q2_prompt &&
