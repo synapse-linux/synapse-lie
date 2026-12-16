@@ -55,6 +55,27 @@ There is no established decode gain between builds.
   activity. Isolate startup and backing residency before assigning a
   cause to prefill. Keep the first sample in the report.
 
+### First start by model
+
+The first AR start on **each** model lost time for all eight users.
+A ran first on Q2 and B ran first on Q4. The table shows signed B
+minus A per-user durations in milliseconds. Each duration covers
+the four prepared phases for one request. The diagnostic PP clock
+excludes preparation. Do not divide tokens by the sum of user times.
+
+| Model | Order | Slower users on B | Min Δ ms | Max Δ ms |
+| --- | --- | ---: | ---: | ---: |
+| Q2 AR | AB | 0/8 | -416.02 | -301.34 |
+| Q2 AR | BA | 8/8 | +24.19 | +40.22 |
+| Q4 AR | BA | 8/8 | +454.55 | +1076.59 |
+| Q4 AR | AB | 5/8 | -5.82 | +10.47 |
+
+This pattern spans the whole cohort. Only one first start was observed
+per model. A cold backing, power state or build effect cannot be
+separated here. Repeat with the starting build reversed for each model
+and record readiness and residency separately. Preserve the unmodified
+first samples and the predeclared warm comparison.
+
 The independent reviewer, 114 file hashes, release and external
 retirement checks passed. Peak CPU temperature was 97.375 °C. For
 offline verification in the unified worktree run

@@ -4,7 +4,7 @@ import copy
 import unittest
 
 from c8_images import diagnostic_change
-from c8_pairs import clocks, compare_rows, decode_cost, order, summarize
+from c8_pairs import clocks, compare_rows, decode_cost, order, prepared_times, summarize
 
 
 def fixture():
@@ -23,6 +23,14 @@ def cohort():
 
 
 class PhysicalPairs(unittest.TestCase):
+    def test_prepared_clocks_need_all_users_and_one_scope(self):
+        jobs = [dict(user=i, prefill_scope="prepared_phase_elapsed", prefill_ns=i+1)
+                for i in range(8)]
+        self.assertEqual(prepared_times(jobs), list(range(1, 9)))
+        for bad in (dict(user=6), dict(prefill_scope="executor"), dict(prefill_ns=0)):
+            with self.assertRaisesRegex(ValueError, "prepared"):
+                prepared_times(jobs[:-1] + [dict(jobs[-1], **bad)])
+
     def test_batch_is_charged_once_for_all_eight_users(self):
         samples = [dict(logical="q2-"+mode, arm="bench", dispatches=calls, accepted=accepted,
                         drafted=accepted, calls_by_user=[calls]*8, ns={"decode": duration})

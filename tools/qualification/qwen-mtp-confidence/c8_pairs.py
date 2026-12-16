@@ -82,6 +82,15 @@ def decode_cost(trials, model, arm):
                 per_cohort_extra_ms=(mtp["decode_ns"]-ar["decode_ns"])/2e6)
 
 
+def prepared_times(jobs):
+    """Keep the per-user timer separate from the diagnostic prefill clock."""
+    check([job["user"] for job in jobs] == list(range(8)), "wrong prepared row order")
+    check(all(job["prefill_scope"] == "prepared_phase_elapsed" and
+              type(job["prefill_ns"]) is int and job["prefill_ns"] > 0 for job in jobs),
+          "invalid prepared phase")
+    return [job["prefill_ns"] for job in jobs]
+
+
 def compare_rows(log, reference):
     def events(data, kind):
         return [r for r in data if r["event"] == kind]
@@ -141,6 +150,7 @@ def rebuild_trial(remote, archived, step, historical, reviewed):
     return dict(name=name, arm=arm, logical=model+"-"+mode, rep=rep, ns=ns, identical=equal,
                 matching_counts=drafts, peak_cpu_mc=host["peak_cpu_mc"], dispatches=calls,
                 ready_ns=startup["load_to_ready_ns"], system_delta=counters,
+                prepared_ns_by_user=prepared_times(jobs),
                 lowest_available_bytes=host["lowest_available_bytes"],
                 calls_by_user=[j["decode_calls"] for j in jobs],
                 accepted=sum(j["mtp_accepted_tokens"] for j in jobs),
