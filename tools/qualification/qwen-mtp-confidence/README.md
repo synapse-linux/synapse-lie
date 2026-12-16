@@ -23,6 +23,7 @@ q=tools/qualification/qwen-mtp-confidence
 v=../eco-p00-roadmap/docs/development/validation
 python3 -B "$q/c8_pairs.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c8_start.py" evidence --check-table docs/PROGRESS.md --table
+python3 -B "$q/c8_modes.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c1_factored_walk.py" evidence "$v" |
   cmp - evidence/g01-physical-long-reference-20261216-r1/verified.log
 ```
@@ -48,6 +49,31 @@ correction. In the second window the last flushed JSONL record stays at
 `core_ready` until the cohort ends. The read counter difference between
 the first and last samples with that extent covers part of PP and TG
 together. Whole-file page counts do not identify which rows are cached.
+
+### Fixed-build C8 mode order
+
+The [Q2 control](../../../docs/PROGRESS.md#q2-c8-mode-order-on-december-16)
+changes mode order while holding the B executable, storage, environment,
+eight physical inputs and output length fixed. Keep the first launch.
+Compare MTP with AR inside each adjacent pair. Report a consistent loss
+only when all four differences are negative and the ranges are disjoint.
+Check the archived outputs and speculation counts for each mode separately.
+Run `bash evidence/g01-c8-q2-mode-order-20261216-r1/replay.sh` with the
+retained evidence and both documentation worktrees to verify the review,
+tables, JSON copies and earlier controls.
+
+The CPU selector check requires the composed provider from that exact build.
+It extracts hash-pinned expressions and tests four full chunks for each
+capacity and width. It assumes eligible text input and compatible tensors.
+Only a separate device trace can establish which kernels executed.
+
+```sh
+provider=$(sed -n 's/^GUFO_SOURCE:PATH=//p' build/g01-c8-client-new-r1/CMakeCache.txt)
+python3 -B "$q/c8_prefill_gates.py" "$provider"
+python3 -B "$q/c8_prefill_gates.py" "$provider" --sanitize
+```
+
+### December 12 C1 archive
 
 The separate December 12 C1 archive stores the corpus once. Each input
 array in the eight JSONL streams carries its original byte length between

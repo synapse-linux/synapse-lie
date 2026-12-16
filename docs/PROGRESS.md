@@ -28,6 +28,59 @@ Local logs and exits are under `evidence/g01-http-contract-20261216-r1/`
 in the unified worktree. The roadmap Pages check passed and rejected
 copies with the old 64 MiB quota or a zero default RAM budget.
 
+## Q2 C8 mode order on December 16
+
+In four adjacent pairs on the same Halo executable, MTP was slower in both
+phases whichever mode ran first. All four PP differences were negative and
+the ranges were disjoint, meeting the decision rule frozen before the run.
+The fastest MTP PP (1,147.43) was below the slowest AR PP (1,152.79).
+The order of starts alone cannot explain this result.
+
+| Pair | Order | AR PP | MTP PP | PP change | AR TG | MTP TG | TG change |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | MTP → AR | 1169.51 | 1147.43 | -1.89% | 89.99 | 80.33 | -10.73% |
+| 2 | AR → MTP | 1167.22 | 1141.13 | -2.23% | 89.96 | 79.00 | -12.18% |
+| 3 | AR → MTP | 1152.79 | 1133.50 | -1.67% | 89.23 | 78.89 | -11.59% |
+| 4 | MTP → AR | 1152.93 | 1133.16 | -1.72% | 88.52 | 78.90 | -10.87% |
+| Pooled | All eight | 1160.56 | 1138.77 | -1.88% | 89.42 | 79.28 | -11.34% |
+
+Rates in tokens/s are aggregate over eight simultaneous distinct 8,192-token
+prompts under FAIR, 2,048-token chunks and 128 generated IDs per user.
+PP and TG divide 65,536 and 1,024 tokens by the respective diagnostic
+intervals. Pool by total time, retaining the opening process. Each launch
+used B (`cb6048206`, ELF `eb60e129c164`), context 16,384, no KV reuse or
+warmup, the same diagnostic overrides and the original Q2 weights. This
+control has different arrivals and clocks from the staggered HTTP test.
+
+Median PP was 1,160.08 AR and 1,137.31 MTP. The high/low spreads were
+1.45% and 1.26%. Median TG was 89.60 AR and 78.95 MTP, with ranges
+88.52–89.99 and 78.89–80.33. All 64 rows (8,192 generated IDs) and
+per-user draft counts matched the respective archived runs. This checks
+replay on these prompts. Task quality needs a separate check.
+
+MTP accepted 1,320 of 2,744 proposals. It reduced dispatches from 540 to
+396 over four cohorts. Each MTP dispatch cost 130.47 ms on average, above
+the 115.67 ms needed to match AR at that count. The extra decode time per
+cohort was 1.465 s. Reader submission-to-ready totals ranged from 154 to
+177 ms per launch. The sampled cohort saw no additional read bytes or major
+faults. The attention counters agreed at 96 dense and 288 sparse scalar
+calls per launch. They do not identify the recurrent kernels.
+
+A CPU check compiled the measured provider's selector expressions. With
+eligible full text chunks, width eight and capacity 16,384, AR admits
+Panel16 recurrence and deferred residuals on four of four chunks. MTP
+admits neither. At capacity 262,273 only the single-user MTP control
+admits four Panel16 and three deferred chunks. Check actual device
+dispatch and numerical equivalence before changing either selector.
+
+Reproduce with `python3 -B tools/qualification/qwen-mtp-confidence/c8_modes.py evidence --table`
+in the unified qualification worktree. The review, 61 file hashes and two
+external retirement scans passed. Peak CPU temperature was 97.375 °C.
+The supervisor released at 19:41:55 UTC.
+Scope `evidence/g01-c8-q2-mode-order-20261216-r1/`.
+Plan `6127dc915354a4ed609ae1fd1af13a1ad92d865d4989d6787c38ebf244287baf`.
+Release `88f6ea628879da7582da20b0a85d3db06f3e1b48dad9f5cafd2b7197859ae6dd`.
+
 ## Halo C8 start order on December 16
 
 G01.B/C/D, ECO-P0-02/03/05. Reversing all eight process pairs

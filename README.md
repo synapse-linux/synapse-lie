@@ -20,6 +20,11 @@ was 1.83% and 1.99% below AR in the two windows. The repeat measured
 89.33 AR / 79.48 MTP on Q2 and 72.99 / 71.34 on Q4 in aggregate decode.
 The mode order remained fixed.
 
+The [fixed-build Q2 comparison](docs/PROGRESS.md#q2-c8-mode-order-on-december-16)
+alternated the starting mode. MTP trailed AR in all four pairs. Aggregate
+prefill was 1,160.56 AR / 1,138.77 MTP and decode was 89.42 / 79.28
+tokens/s. All 64 sequences matched their archived controls.
+
 On the [six-stream HTTP test](docs/PROGRESS.md#december-16--staggered-halo-http-replay),
 two late prompts received first content 24–29% sooner with
 `cold-exclusive` than with FAIR. Peer p99 content gaps rose to 2.31–2.36 s
