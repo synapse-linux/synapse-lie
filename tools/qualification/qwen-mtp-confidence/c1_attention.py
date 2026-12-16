@@ -86,7 +86,8 @@ def fixture(rows):
                 passed=wins >= 6 and median(deltas) <= -1)
 
 
-def workload(remote, name, tokens, count, mode="mtp", *, release_geometry=False):
+def workload(remote, name, tokens, count, mode="mtp", *, release_geometry=False,
+             yarn2_capacity=None):
     rows = [json.loads(line) for line in (remote / (name + ".jsonl")).read_text().splitlines()]
 
     def event(tag):
@@ -96,8 +97,11 @@ def workload(remote, name, tokens, count, mode="mtp", *, release_geometry=False)
     expected = dict(suite="corpus-walk-core", users=1, mode=mode, ctx_start=2048,
                     ctx_max=2048, prefill_chunk=2048, context_capacity=4096, rope_scaling="native",
                     output_limit=count, cache_policy="off", warmups=0, repetitions=1)
-    if release_geometry:
-        expected.update(context_capacity=262273, rope_scaling="yarn2",
+    if release_geometry or yarn2_capacity is not None:
+        check(yarn2_capacity is None or
+              (not release_geometry and yarn2_capacity in (4096, 262273)), "conflicting geometry")
+        expected.update(context_capacity=262273 if release_geometry else yarn2_capacity,
+                        rope_scaling="yarn2",
                         temporary_checkpoint_policy="snapshot-auto", input_kind="physical-tokens",
                         step_incr=2048, frontier_count=1)
     identity = event("identity")

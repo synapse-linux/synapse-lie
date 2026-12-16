@@ -29,18 +29,23 @@ def verify(evidence, plan):
           checks['indices'] == sha(root/'indices.inc') and
           header(original.read_bytes()) == (root/'indices.inc').read_text() and
           set(WRAPPERS) <= set(source['wrappers']), 'altered observer')
-    check((HERE/'startup/check.py').read_text() in (evidence/RUN/'review.py').read_text(),
+    check((HERE/'startup/check.py').read_text() in (evidence/plan['label']/'review.py').read_text(),
           'reviewer changed')
     return dict(**proof, observer=checks['startup'], page_indices=checks['indices'])
 
 
-def audit(evidence):
-    result = ordinary.audit(evidence, run=RUN, digest=PLAN, previous=ordinary.PLAN, verify=verify)
-    remote = evidence/RUN/'remote'
+def audit(evidence, *, run=RUN, digest=PLAN, previous=ordinary.PLAN,
+          prior_run='g01-ple-ordinary-20261216-r1', capacities=(262273,)*4):
+    result = ordinary.audit(evidence, run=run, digest=digest, previous=previous, verify=verify,
+                            capacities=capacities)
+    remote = evidence/run/'remote'
     plan = read(remote/'plan.json')
-    prior = read(evidence/'g01-ple-ordinary-20261216-r1/plan.json')
-    check(sha(evidence/'g01-ple-ordinary-20261216-r1/plan.json') == ordinary.PLAN and
-          plan['work'] == json.loads(json.dumps(prior['work']).replace(prior['label'], RUN))
+    prior = read(evidence/prior_run/'plan.json')
+    expected = json.loads(json.dumps(prior['work']).replace(prior['label'], run))
+    for arm, capacity in zip(expected[1:], capacities, strict=True):
+        argv = arm['argv']
+        argv[argv.index('--ctx-alloc')+1] = str(capacity)
+    check(sha(evidence/prior_run/'plan.json') == previous and plan['work'] == expected
           and all(plan[k] == prior[k] for k in ('tokens_sha256','archived_outputs',
                   'model_assets','start_control','expected_counts')), 'changed conditions')
     probes = read(remote/'review.stdout')['probes']

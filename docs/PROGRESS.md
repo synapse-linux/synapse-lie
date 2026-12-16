@@ -1,3 +1,24 @@
+## December 16 — Halo Q4 capacity at constant YaRN2
+
+G01.B, ECO-P0-02/05. The [allocation control](../tools/qualification/qwen-mtp-confidence/README.md#q4-capacity-with-yarn2-held-fixed)
+used original Q4 C1 AR, fixed PP2048, chunk2048 and TG128. With
+262,273 positions session creation requested 9.070 GiB more through
+hipMalloc than at 4,096. Only the larger arms saw background scans
+there. The two large arms lost 5,295 and 428 required pages by issue.
+Only the first waited for the reader (221.13 ms). Neither short
+control lost a page. After subtracting the wait the prefill stage
+still took 88.25 and 101.81 ms longer. The first dense attention
+selector depends on capacity. Keep its long Q4 override diagnostic
+pending a matched check of the actual leaf and decode guard.
+
+The four host dispatch summaries and all 512 expected IDs match.
+The [source and clocks](../tools/qualification/qwen-mtp-confidence/c1_ple_capacity.py)
+replay the independently reviewed 45 hashes. All 237 Python tests
+passed. The earlier startup replay remains byte-identical.
+Evidence in `evidence/g01-ple-capacity-20261216-r1/`. The GPU was
+released and two external retirement checks passed. No change to
+production capacity, model precision or cache policy.
+
 ## December 16 — Q4 prompt pages during session allocation
 
 G01.B, ECO-P0-02/05. [Four C1 AR startup traces](../tools/qualification/qwen-mtp-confidence/README.md#q4-residency-during-session-creation)

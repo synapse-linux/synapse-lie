@@ -316,6 +316,31 @@ python3 -B "$q/c1_ple_startup.py" evidence \
   cmp - "$v/g01-halo-ple-startup-2026-12-16.json"
 ~~~
 
+### Q4 capacity with YaRN2 held fixed
+
+The second startup plan varies only `--ctx-alloc` in release, short,
+short, release order. The short control uses the same YaRN2 as the
+release shape. In each adjacent pair require an allocation gap of
+at least 8 GiB, every prompt page present through sequence start
+and no observed table advice. Look for more background scans during
+creation and more missing pages by issue in both larger arms.
+Report the consumer wait separately. Neither counter implies a stall.
+
+`c1_ple_capacity.py` compares the other identity fields and the host
+dispatch records. It partitions the 128 completed calls in each
+process using the existing owner clocks. The stream category can
+include GPU work. An equal host summary cannot identify the device
+function. Use the same evidence layout as the startup replay.
+
+~~~bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c1_ple_capacity.py" evidence \
+  --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+  cmp - "$v/g01-halo-ple-capacity-2026-12-16.json"
+~~~
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

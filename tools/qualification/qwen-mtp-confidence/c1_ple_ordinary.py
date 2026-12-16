@@ -79,7 +79,7 @@ def verify_build(evidence, plan, *, build_name='g01-ple-ordinary-build-20261216-
 
 
 def audit(evidence, *, run='g01-ple-ordinary-20261216-r1', digest=PLAN, previous=PREVIOUS,
-          verify=verify_build):
+          verify=verify_build, capacities=(262273,)*4):
     scope = evidence/run
     remote = scope/'remote'
     plan, review, receipt = release(scope, digest, read(scope/'predecessor.json'))
@@ -98,12 +98,14 @@ def audit(evidence, *, run='g01-ple-ordinary-20261216-r1', digest=PLAN, previous
     rules = plan['qualification']
     check(len(steps) == len(review['probes']) == rules['processes'] == 4, 'incomplete series')
     result = {}
-    for key, step in zip('abcd', steps, strict=True):
+    for key, step, capacity in zip('abcd', steps, capacities, strict=True):
         name = step['name']
+        expected = [x.replace(steps[0]['name'], name) for x in steps[0]['argv']]
+        expected[expected.index('--ctx-alloc')+1] = str(capacity)
         check(name == 'observe-q4-ar-ordinary-'+key and step['env'] == steps[0]['env']
-              and step['argv'] == [x.replace(steps[0]['name'], name) for x in steps[0]['argv']],
+              and step['argv'] == expected,
               'arm mismatch')
-        job = workload(remote, name, read(remote/'tokens.json'), 128, 'ar', release_geometry=True)
+        job = workload(remote, name, read(remote/'tokens.json'), 128, 'ar', yarn2_capacity=capacity)
         check(job['output_ids'] == plan['archived_outputs']['q4'] and job['decode_calls'] == 128
               and not job['mtp_drafted_tokens'] and not job['mtp_accepted_tokens'], 'target drift')
         lines = (remote/(name+'.stderr')).read_text().splitlines()
