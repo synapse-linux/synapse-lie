@@ -286,6 +286,13 @@ diagnostic suffixes follow the same capacity rule. A per-request chunk
 or an aligned tail can still execute exactly 2,048 rows. Runtime switches
 must remain fixed for the lifetime of the process.
 
+The [C8 restart check](../PROGRESS.md#q2-c8-ssd-restarts-on-december-16)
+used 4K session capacity. The C8 identity includes the permitted switches
+at this size. The Panel16 and deferred HC dispatches both require a 16K
+session. Switching the policy still invalidated all eight prompts. Each
+compatible restart reproduced every output ID but changed two users'
+speculative counts. Output equality alone cannot qualify draft parity.
+
 The [Q2 C1 restart check](../PROGRESS.md#q2-c1-ssd-restarts-on-december-16)
 changes policy between processes on the same physical prompt. The text
 key can stay the same while the stored identity no longer matches. Expect

@@ -371,6 +371,21 @@ static void prepare_cases(void) {
     assert(lie_qwen_decode_prepare(&ds4, &state, prepare_leaf, &f, NULL) == LIE_OK);
     assert(state.width == 1 && f.count == 5 &&
         f.events[4] == LIE_QWEN_PREPARE_INIT_PENDING);
+    /* A fixed vector group can propose on this same unseeded frontier.
+     * Compare independent owner copies before either publishes a token. */
+    lie_qwen_mtp_length grouped = ds4;
+    lie_qwen_mtp_length_set_ds4_cycle(&grouped, false);
+    lie_qwen_decode_prepare_state row = state;
+    row.has_batch_drafts = row.defer_head = true;
+    row.batch_drafts = 1;
+    prepare_fixture vector = {.speculative_limit = 2};
+    assert(lie_qwen_decode_prepare(&grouped, &row, prepare_leaf, &vector, NULL) == LIE_OK);
+    assert(row.base == state.base && row.width == 2);
+    assert(vector.events[vector.count - 1] == LIE_QWEN_PREPARE_INIT_PENDING);
+    row.max_tokens = 1;
+    vector.count = 0;
+    assert(lie_qwen_decode_prepare(&grouped, &row, prepare_leaf, &vector, NULL) == LIE_OK);
+    assert(row.width == 1 && row.base == state.base);
     lie_qwen_mtp_length_observe_ar_token(&ds4);
     f = (prepare_fixture){.speculative_limit = 3};
     assert(lie_qwen_decode_prepare(&ds4, &state, prepare_leaf, &f, NULL) == LIE_OK);

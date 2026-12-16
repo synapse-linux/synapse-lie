@@ -50,6 +50,7 @@ int main(void) {
   assert(!lie_qwen_q2_mtp_later_full_chunk(4096, 2048, 16384));
   for (uint32_t p = 0; p <= 6144; p += 2048) {
     assert(lie_qwen_q2_mtp_c8_prompt(true, true, p, 2048, 16384));
+    assert(!lie_qwen_q2_mtp_c8_prompt(true, true, p, 2048, 4096));
     assert(!lie_qwen_q2_mtp_c8_prompt(false, true, p, 2048, 16384));
     assert(!lie_qwen_q2_mtp_c8_prompt(true, false, p, 2048, 16384));
     assert(!lie_qwen_q2_mtp_c8_prompt(true, true, p, 2048, 262273));

@@ -2,7 +2,7 @@
 """Counterexamples for the C1 restart audit. These inputs are synthetic."""
 import unittest
 
-from q2_ssd_restart import digest, trial
+from q2_ssd_restart import digest, signature, trial
 
 
 PROMPT = list(range(2048))
@@ -94,3 +94,50 @@ class RestartTest(unittest.TestCase):
                 rows[index][field] += 1
                 with self.subTest(field=field, hot=hot), self.assertRaises(ValueError):
                     trial(rows, PROMPT, hot)
+
+
+def cohort(hot):
+    identity, ready, physical, job, sample, drained, complete = fixture(hot)
+    identity.update(users=8, input_kind='physical-token-cohort', cohort_kind='physical-token-cohort',
+                    cohort_prompt_tokens=2048, cohort_stride_tokens=2048)
+    sample.update(users=8, output_tokens=1024, ssd_hits=8*int(hot), ssd_misses=8*int(not hot),
+                  decode_batches=85, decode_batch_rows=680, decode_single_calls=0,
+                  decode_service=dict(calls=85, tokens=1024, duration_ns=100))
+    drained.update(entries=8, writes=8*int(not hot))
+    rows, tokens = [identity, ready], []
+    for user in range(8):
+        prompt = [user] + PROMPT[1:]
+        tokens.extend(prompt)
+        rows.extend([dict(physical, user=user, physical_ids=prompt, physical_ids_sha256=digest(prompt)),
+                     dict(job, user=user, output_ids=[user]*128)])
+    return rows+[sample, drained, complete], tokens
+
+
+class CohortTest(unittest.TestCase):
+    def test_require_matched_restarts_by_user(self):
+        cold, tokens = cohort(False)
+        hot, _ = cohort(True)
+        before = signature(trial(cold, tokens, False, 8))
+        self.assertEqual(len(before), 8)
+        self.assertEqual(before, signature(trial(hot, tokens, True, 8)))
+        hot[3]['output_ids'], hot[17]['output_ids'] = hot[17]['output_ids'], hot[3]['output_ids']
+        self.assertNotEqual(before, signature(trial(hot, tokens, True, 8)))
+
+    def test_disallow_duplicate_prompts(self):
+        rows, tokens = cohort(False)
+        rows[16] = dict(rows[2], user=7)
+        tokens[-2048:] = tokens[:2048]
+        with self.assertRaisesRegex(ValueError, 'duplicate input'):
+            trial(rows, tokens, False, 8)
+
+    def test_no_missing_or_miscounted_user(self):
+        for hot in (False, True):
+            for index, field in ((0, 'cohort_stride_tokens'), (2, 'user'), (17, 'user'),
+                                 (17, 'ssd_cached_tokens'), (17, 'prefill_tokens'),
+                                 (17, 'live_cached_tokens'), (17, 'checkpoint_replayed_tokens'),
+                                 (18, 'decode_batches'), (18, 'decode_batch_rows'),
+                                 (18, 'output_tokens'), (19, 'writes'), (19, 'pending')):
+                rows, tokens = cohort(hot)
+                rows[index][field] += 1
+                with self.subTest(field=field, hot=hot), self.assertRaises(ValueError):
+                    trial(rows, tokens, hot, 8)

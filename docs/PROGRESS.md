@@ -66,6 +66,69 @@ The first status lookup preceded admission. The unchanged submission
 completed, with 29 verified artifacts, peak CPU 97.75 °C, strong closure,
 release and two empty retirement scans. No change to either default.
 
+## Q2 C8 SSD restarts on December 16
+
+G01.B / ECO-P0-02 and ECO-P0-05. **The strict restart check failed.**
+Every user generated the same 128 IDs across all four starts, but two
+users had different MTP counts on restart. The independent reviewer
+and its local replay both exited 1 on the first hot start. The offline
+diagnostic below checks both pairs and keeps that failure visible.
+
+Halo build `4e70ddd51` ran four independent processes on original Q2
+weights. Each prompt was the first 2,048 physical IDs of its own 8K
+segment from the C8 trace input. The eight distinct prompts used greedy
+MTP, native RoPE, chunk 2K, context and prefill capacity 4K. Live and
+RAM retention and capture at finish were off. A private 3 GiB SSD store
+persisted across starts. Both switches were off for A and on for B.
+The identity includes these flags. The C8 dispatch condition in
+`include/lie/qwen_hc_moe_next.h` requires **16K session capacity**.
+At 4K both arms are ineligible, so the switch tests conservative key
+invalidation only. See the separate 16K device trace for kernel selection.
+
+| C8 switches | Start | Ready (s) | Computed | SSD tokens | Median read (ms) | Median restore (ms) | Batches + singles | Accepted / drafted |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Off | cold | 97.88 | 16384 | 0 | 0.01 | 0.00 | 98 + 15 | 333 / 683 |
+| Off | hot | 85.39 | 0 | 16384 | 98.25 | 5.95 | 98 + 5 | 332 / 684 |
+| Both | cold | 85.45 | 16384 | 0 | 0.02 | 0.00 | 98 + 15 | 333 / 683 |
+| Both | hot | 86.56 | 0 | 16384 | 106.46 | 7.56 | 97 + 5 | 332 / 684 |
+
+Read and restore are the medians of eight per-user clocks, measured
+separately from process startup. A miss still incurs a lookup. Each cold
+start wrote eight entries. Each hot start restored them all, with no new
+writes, replay or prefill dispatch. Both cold starts recorded 1,664 tracked
+host prefill dispatches. The store held 1,514,529,332 bytes at the same
+eight text keys, with no pending writes, errors, skipped writes or evictions.
+The second cold start replaced the entries from the first pair.
+
+For both arms, zero-based user 1 accepted 39 proposals out of 87 cold and
+88 hot. User 3 accepted 38 then 37 out of 89. The other six users matched.
+Total target rows rose from 691 to 692. Rows plus acceptances always give
+1,024 tokens. Singles fell from 15 to 5. The C17 decode fixture demonstrates
+that an unseeded serial DS4 cycle can start with one anchor while a fixed
+vector group allows a draft at the same frontier. The aggregate counters
+cannot attribute individual transitions to those branches. Record group
+membership, anchor positions and draft widths on a matched replay before
+ascribing the change to restore, scheduling or numerics. No speed or
+quality promotion follows from this window.
+
+All four model commands exited 0. Peak CPU temperature was 88.25 °C.
+The supervisor released at 21:23:49 UTC. All 42 artifact hashes and two
+external scans passed. The review error was `q2-ssd-a-hot restart drift`.
+The transfer and external check exited 0. The collection wrapper exited 1
+when it replayed the same error. From the unified worktree, reconstruct
+the negative result without launching a model.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q2_ssd_cohort_report.py evidence --check-table docs/PROGRESS.md --table
+```
+
+Local receipts in `evidence/g01-q2-mtp-ssd-c8-20261216-r1/` retain the frozen
+review, commands, inputs, outputs, storage inventories, closure and release.
+The benchmark binary used a verified reflink. After release a separate
+disposal audit checked both copies of the failed run and the eight temporary
+prefix files against the inventory. Only those untracked cache files were
+removed. The negative result remains reproducible.
+
 ## Q2 C1 SSD restarts on December 16
 
 On Halo build `4e70ddd51`, three pairs of independent bench processes
