@@ -106,6 +106,9 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>The 4K context tests cache identity. The two experimental C8 prefill paths require 16K capacity. <a href="data/g01-halo-q2-mtp-ssd-c8-2026-12-16.json">Four C8 starts and per-user counts (JSON)</a></p>
   <p>A separate diagnostic traced five starts. All eight outputs matched, including after growth from 4K to 16K capacity. At 16K one user switched to single decode after 120 tokens in the cold run. Both restores kept that user in a group and rejected one extra proposal. Counts still differ. <a href="data/g01-halo-q2-mtp-ssd-rows-2026-12-16.json">Decode groups and restart checks (JSON)</a></p>
   <p>Three cold starts compared the same eight 2K prefixes at 4K and 16K capacity. Each pair matched all 1,088 checkpoint sections after normalizing three capacity fields. Proposal counts changed for two users during decode even with zero restored tokens. Output IDs matched. <a href="data/g01-halo-q2-mtp-ssd-components-2026-12-16.json">Checkpoint comparisons and decode transitions (JSON)</a></p>
+  <h3 id="g01-halo-c8-gdn-recheck">How much does deferring the second GDN update save?</h3>
+  <p>With eight distinct 8K prompts, aggregate MTP decode rose from 78.80 to 82.57 tokens/s. AR reached 88.61 tokens/s. All output IDs matched. Both MTP paths accepted 330 of 686 proposals per group of eight users.</p>
+  <p>The change saved 6.01 ms per decode call. MTP still spent 0.84 seconds more than AR generating 1,024 tokens. Median prefill fell 0.58% with deferred updates. The direct benchmark ran twice per setting, with no cache reuse. The experimental path remains opt-in. <a href="data/g01-halo-q2-gdn-c8-recovery-2026-12-16.json">Q2 C8 timings and output checks (JSON)</a></p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-halo-modes-c8">
