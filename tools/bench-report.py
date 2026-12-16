@@ -285,7 +285,16 @@ def read_core_result(path,rows):
         raise ValueError('synthetic state format in a model benchmark')
     users=identity['users'];reps=identity['warmups']+identity['repetitions']
     cohort_kind=identity.get('cohort_kind','independent-users')
-    if cohort_kind not in ('independent-users','chat-choices') or (cohort_kind=='chat-choices' and (identity.get('input_kind') not in ('chat-messages','chat-messages-with-image') or users<2)):
+    cohort=cohort_kind=='physical-token-cohort'
+    if cohort != (identity.get('input_kind')=='physical-token-cohort'):
+        raise ValueError('mismatched physical cohort declaration')
+    if cohort:
+        if users<2 or any(type(identity.get(k)) is not int or not 1<=identity[k]<=1048576
+                          for k in ('cohort_prompt_tokens','cohort_stride_tokens')):
+            raise ValueError('invalid physical cohort dimensions')
+    elif 'cohort_prompt_tokens' in identity or 'cohort_stride_tokens' in identity:
+        raise ValueError('unexpected physical cohort dimensions')
+    if cohort_kind not in ('independent-users','chat-choices','physical-token-cohort') or (cohort_kind=='chat-choices' and (identity.get('input_kind') not in ('chat-messages','chat-messages-with-image') or users<2)):
         raise ValueError('invalid core cohort kind')
     image_inputs=identity.get('image_inputs',[])
     if identity.get('input_kind')=='chat-messages-with-image':
@@ -355,16 +364,21 @@ def read_core_result(path,rows):
         raise ValueError('invalid core sample configuration')
     inputs=[r for r in rows if r['event']=='input']
     samples=[r for r in rows if r['event']=='sample'];jobs=[r for r in rows if r['event']=='job']
-    if len(inputs)!=1 or len(samples)!=reps or len(jobs)!=reps*users or [r['rep'] for r in samples]!=list(range(reps)):
+    if len(inputs)!=(users if cohort else 1) or len(samples)!=reps or len(jobs)!=reps*users or [r['rep'] for r in samples]!=list(range(reps)):
         raise ValueError('missing/duplicate core samples')
+    for user,item in enumerate(inputs):
+        if cohort and (type(item.get('user')) is not int or item['user']!=user or
+                       item['prompt_tokens']!=identity['cohort_prompt_tokens']):
+            raise ValueError('invalid ordered cohort input')
+        ids=item['physical_ids']
+        if not ids or len(ids)!=item['prompt_tokens'] or len(ids)+identity['output_limit']>identity['context_capacity']:
+            raise ValueError('core physical input count/capacity')
+        if any(type(i) is not int or i<0 or i>2147483647 for i in ids):
+            raise ValueError('core physical input IDs')
+        packed=b''.join(i.to_bytes(4,'little',signed=True) for i in ids)
+        if hashlib.sha256(packed).hexdigest()!=item['physical_ids_sha256']:
+            raise ValueError('core physical input hash')
     p=inputs[0]
-    if not p['physical_ids'] or len(p['physical_ids'])!=p['prompt_tokens'] or p['prompt_tokens']+identity['output_limit']>identity['context_capacity']:
-        raise ValueError('core physical input count/capacity')
-    if any(type(i) is not int or i<0 or i>2147483647 for i in p['physical_ids']):
-        raise ValueError('core physical input IDs')
-    packed=b''.join(i.to_bytes(4,'little',signed=True) for i in p['physical_ids'])
-    if hashlib.sha256(packed).hexdigest()!=p['physical_ids_sha256']:
-        raise ValueError('core physical input hash')
     service_rates=[]
     for sample in samples:
         rep=sample['rep'];group=[r for r in jobs if r['rep']==rep]
@@ -400,7 +414,7 @@ def read_core_result(path,rows):
             first=r['first_token_ns']
             if (r['output_tokens']==0 and first is not None) or (r['output_tokens']>0 and (type(first) is not int or not 0<=first<=r['total_ns'])):
                 raise ValueError('core first-token timing')
-            reference=jobs[r['user']] if cohort_kind=='chat-choices' else jobs[0]
+            reference=jobs[r['user']] if cohort or cohort_kind=='chat-choices' else jobs[0]
             if r['output_ids']!=reference['output_ids']:raise ValueError('core output drift')
         if ram:
             hits=sum(r.get('cached_tokens',0)>0 and
@@ -476,6 +490,11 @@ def read_core_result(path,rows):
         output_per_total_wall_tps=distribution([r['output_per_total_wall_tps'] for r in samples if not r['warmup']]),
         decode_service_tps=distribution(service_rates))
     if cohort_kind=='chat-choices':point['choice_output_ids']=[r['output_ids'] for r in jobs[:users]]
+    if cohort:
+        point.update(cohort_input_sha256=[item['physical_ids_sha256'] for item in inputs],
+                     cohort_output_ids=[r['output_ids'] for r in jobs[:users]],
+                     cohort_prompt_tokens=identity['cohort_prompt_tokens'],
+                     cohort_stride_tokens=identity['cohort_stride_tokens'])
     return {'identity':identity,'source':str(Path(path).resolve()),'source_sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest(),
         'configurations':[point],'jobs':jobs,'samples':samples,'loading':[r for r in rows if r['event']=='core_ready']}
 
@@ -488,10 +507,13 @@ def compare_core(a,b,compare_cache_build=False):
         if p[k]!=q[k]:raise ValueError('core comparison input/settings mismatch')
     if p['loop_policy']!=q['loop_policy']:raise ValueError('core loop policy mismatch')
     if p['reasoning_policy']!=q['reasoning_policy']:raise ValueError('core reasoning policy mismatch')
+    if p['cohort_kind']=='physical-token-cohort' and any(
+            p[k]!=q[k] for k in ('cohort_input_sha256','cohort_prompt_tokens','cohort_stride_tokens')):
+        raise ValueError('core cohort input/settings mismatch')
     differences={k:{'primary':p[k],'reference':q[k]} for k in ('cache_retention_policy','checkpoint_compression','checkpoint_codec','checkpoint_policy','checkpoint_parameters','checkpoint_flags','state_format') if p[k]!=q[k]}
     if differences and not compare_cache_build:raise ValueError('core cache build mismatch; use explicit cache-build comparison')
-    equal=(p['choice_output_ids']==q['choice_output_ids'] if p['cohort_kind']=='chat-choices'
-           else p['output_ids']==q['output_ids'])
+    output_key={'chat-choices':'choice_output_ids','physical-token-cohort':'cohort_output_ids'}.get(p['cohort_kind'],'output_ids')
+    equal=p[output_key]==q[output_key]
     eligible=equal and p['full_output_budget'] and q['full_output_budget']
     denominator=q['output_per_total_wall_tps']['median']
     return [{'tokens_equal':equal,'eligible':eligible,'cache_build_comparison':compare_cache_build,'build_setting_differences':differences,

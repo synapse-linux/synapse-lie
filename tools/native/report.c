@@ -494,12 +494,18 @@ static json_object *core(json_object *rows, nb_error *e) {
   json_object_object_add(out, "loading", select_rows(rows, "core_ready"));
   int64_t chunk,capacity;
   json_object *probe = NULL;
+  bool cohort=eqs(id,"cohort_kind","physical-token-cohort");
+  CHECK(cohort == eqs(id,"input_kind","physical-token-cohort") &&
+        (cohort || (!nb_get(id,"cohort_stride_tokens") && !nb_get(id,"cohort_prompt_tokens"))),
+        "Mismatched cohort declaration");
   CHECK(!json_object_object_get_ex(id, "prefill_probe", &probe),
         "Functional prefill qualification is not a performance benchmark");
   CHECK(repetition_config(id) && eqs(id, "suite", "core") &&
             eqs(id, "execution", "shared-reactive-core") &&
             nb_count(id, "users", 1, 8, NULL) &&
             (!nb_get(id,"cohort_kind") || eqs(id,"cohort_kind","independent-users") ||
+             (cohort && nb_number(id,"users")>=2 &&
+              nb_count(id,"cohort_stride_tokens",1,1048576,NULL)) ||
              (eqs(id,"cohort_kind","chat-choices") &&
               (eqs(id,"input_kind","chat-messages") ||
                eqs(id,"input_kind","chat-messages-with-image")) &&
@@ -529,7 +535,7 @@ static json_object *core(json_object *rows, nb_error *e) {
          reps =
              (size_t)(nb_number(id, "warmups") + nb_number(id, "repetitions"));
   bool chat_choices=eqs(id,"cohort_kind","chat-choices");
-  CHECK(json_object_array_length(input) == 1 &&
+  CHECK(json_object_array_length(input) == (cohort ? users : 1) &&
             json_object_array_length(samples) == reps &&
             json_object_array_length(jobs) == reps * users,
         "Missing or duplicate core samples");
@@ -608,6 +614,14 @@ static json_object *core(json_object *rows, nb_error *e) {
             pp + nb_number(id, "output_limit") <=
                 nb_number(id, "context_capacity"),
         "Invalid core physical inputs or capacity");
+  if(cohort){
+    CHECK(nb_count(id,"cohort_prompt_tokens",pp,pp,NULL),"Cohort prompt length mismatch");
+    for(size_t u=0;u<users;u++){
+      json_object *row=json_object_array_get_idx(input,u);
+      CHECK(nb_count(row,"user",u,u,NULL) && nb_count(row,"prompt_tokens",pp,pp,NULL) &&
+            (u==0 || ids(row)), "Invalid ordered cohort input");
+    }
+  }
   json_object *first = json_object_array_get_idx(jobs, 0);
   bool full = true;
   double service_rates[100];
@@ -683,7 +697,7 @@ static json_object *core(json_object *rows, nb_error *e) {
                 (!tg || tg_calls > 0) && total > 0 && pp_ns <= total &&
                 tg_ns <= total - pp_ns,
             "Invalid core phase timing or dispatch count");
-      json_object *reference=chat_choices?json_object_array_get_idx(jobs,u):first;
+      json_object *reference=(chat_choices||cohort)?json_object_array_get_idx(jobs,u):first;
       CHECK(total > 0 && tg <= nb_number(id, "output_limit") &&
                 output_ids(nb_get(r, "output_ids"), tg) &&
                 nb_same(r, reference, "output_ids"),
@@ -806,9 +820,16 @@ static json_object *core(json_object *rows, nb_error *e) {
       json_object_new_boolean(flag(id, "checkpoint_compression")));
   fields(point, in, "prompt_tokens physical_ids_sha256");
   nb_add(point, "output_ids", nb_get(first, "output_ids"));
-  if(chat_choices){json_object *outputs=json_object_new_array();
+  if(cohort){
+    fields(point,id,"cohort_prompt_tokens cohort_stride_tokens");
+    json_object *hashes=json_object_new_array();
+    for(size_t u=0;u<users;u++)
+      json_object_array_add(hashes,json_object_get(nb_get(json_object_array_get_idx(input,u),"physical_ids_sha256")));
+    json_object_object_add(point,"cohort_input_sha256",hashes);
+  }
+  if(chat_choices||cohort){json_object *outputs=json_object_new_array();
     for(size_t u=0;u<users;++u)json_object_array_add(outputs,nb_copy(nb_get(json_object_array_get_idx(jobs,u),"output_ids")));
-    json_object_object_add(point,"choice_output_ids",outputs);}
+    json_object_object_add(point,cohort?"cohort_output_ids":"choice_output_ids",outputs);}
   json_object_object_add(point, "full_output_budget",
                          json_object_new_boolean(full));
   json_object *params = json_object_new_object(),
@@ -1165,6 +1186,7 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
     }
     CHECK(q, "Missing comparison point");
     const char *samecore[] = {"users",           "cohort_kind", "context_capacity",
+                              "cohort_input_sha256", "cohort_stride_tokens", "cohort_prompt_tokens",
                               "prefill_chunk",   "prefill_capacity", "input_kind",
                               "output_limit",    "physical_ids_sha256",
                               "cache_policy",    "prefix_cache_bytes",
@@ -1185,6 +1207,7 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
     json_object *r = json_object_new_object();
     json_object_array_add(out, r);
     bool equal = nb_same(p, q, http ? "output_hashes" :
+                         iscore&&eqs(p,"cohort_kind","physical-token-cohort") ? "cohort_output_ids" :
                          iscore&&eqs(p,"cohort_kind","chat-choices") ? "choice_output_ids" : "output_ids"),
          full = flag(p, "full_output_budget") && flag(q, "full_output_budget"),
          eligible = equal && full;

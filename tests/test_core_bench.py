@@ -25,6 +25,100 @@ RUNNER=runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/run-bench.p
 
 
 class CoreBench(unittest.TestCase):
+    def test_physical_cohort_inputs_and_reports(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-cohort-') as tmp:
+            root = Path(tmp)
+            source = root/'tokens.json'
+            tokens = [65536+i for i in range(160)]
+            source.write_text(json.dumps(tokens))
+            args = [BINARY, '--suite','core', '--model',':physical-cohort:',
+                    '--tokens-file',str(source), '--users','8', '--context','128',
+                    '--prefill-chunk','4', '--warmups','1', '--repetitions','2',
+                    '--kv-cache-ram-mb','0', '--kv-live-session-cache','off',
+                    '--ignore-eos', '--tg','8', '--cohort-length','16', '--cohort-stride','20']
+            def native(path, label, reference=None, success=True):
+                out = root/label
+                cmd = [NATIVE_REPORT, str(path), '--output',str(out)]
+                if reference:
+                    cmd.extend(['--compare',str(reference)])
+                result = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode == 0, success, result.stderr)
+                if success:
+                    return json.loads((out/'summary.json').read_text())
+
+            for mode in ('ar','mtp'):
+                path = root/(mode+'.jsonl')
+                cmd = args+['--output',str(path)]+(['--mtp'] if mode=='mtp' else [])
+                run = subprocess.run(cmd, capture_output=True, text=True, timeout=15)
+                self.assertEqual(run.returncode,0,run.stderr)
+                rows = [json.loads(line) for line in path.read_text().splitlines()]
+                inputs = [r for r in rows if r['event']=='input']
+                self.assertEqual([r['user'] for r in inputs],list(range(8)))
+                self.assertEqual([r['physical_ids'] for r in inputs],
+                                 [tokens[i:i+16] for i in range(0,160,20)])
+                reference = REPORT['read_result'](path)
+                point = reference['configurations'][0]
+                self.assertTrue(all(j['prefill_calls']==4 for j in reference['jobs']))
+                self.assertEqual([ids[0] for ids in point['cohort_output_ids']],list(range(0,160,20)))
+                self.assertEqual(point['cohort_input_sha256'],[r['physical_ids_sha256'] for r in inputs])
+                if NATIVE_REPORT:
+                    other = native(path,mode)['primary']['configurations'][0]
+                    for key in ('cohort_input_sha256','cohort_output_ids','cohort_stride_tokens'):
+                        self.assertEqual(point[key],other[key])
+
+            # A change in the last stream must never be hidden by row zero.
+            for field in ('input-hash','user','length','last-stream','stride','last-answer'):
+                altered = copy.deepcopy(rows)
+                last = [r for r in altered if r['event']=='input'][-1]
+                if field=='input-hash':
+                    last['physical_ids'][0]+=1
+                if field=='user':
+                    last['user']=0
+                if field=='length':
+                    altered[0]['cohort_prompt_tokens']=15
+                if field=='last-stream':
+                    last['physical_ids'][0]+=1
+                    packed=b''.join(i.to_bytes(4,'little') for i in last['physical_ids'])
+                    last['physical_ids_sha256']=hashlib.sha256(packed).hexdigest()
+                if field=='stride':
+                    altered[0]['cohort_stride_tokens']=21
+                if field=='last-answer':
+                    for job in altered:
+                        if job['event']=='job' and job['user']==7:
+                            job['output_ids'][0]+=1
+                changed=root/(field+'.jsonl')
+                changed.write_text(''.join(json.dumps(r)+'\n' for r in altered))
+                if field=='last-answer':
+                    compared=REPORT['compare_core'](reference, REPORT['read_result'](changed))
+                    self.assertFalse(compared[0]['eligible'])
+                    if NATIVE_REPORT:
+                        self.assertFalse(native(changed,field,path)['comparison'][0]['eligible'])
+                else:
+                    with self.assertRaises(ValueError):
+                        REPORT['compare_core'](reference, REPORT['read_result'](changed))
+                    if NATIVE_REPORT:
+                        native(changed,field,path,success=False)
+
+    def test_physical_cohort_rejects_bad_geometry(self):
+        with tempfile.TemporaryDirectory(prefix='lie-core-cohort-invalid-') as tmp:
+            root=Path(tmp)
+            source=root/'tokens.json'
+            source.write_text(json.dumps([1]*32))
+            for users,length,stride in ((1,16,16),(2,None,16),(2,16,None),(2,16,17),
+                                        (2,16,0),(2,125,1),(8,1,1048576),(2,16,16)):
+                output=root/'invalid.jsonl'
+                cmd=[BINARY,'--suite','core','--model',':fixture:','--tokens-file',str(source),
+                     '--users',str(users),'--context','128','--tg','8','--output',str(output)]
+                if length is not None:
+                    cmd.extend(['--cohort-length',str(length)])
+                if stride is not None:
+                    cmd.extend(['--cohort-stride',str(stride)])
+                if (users,length,stride)==(2,16,16):
+                    cmd.extend(['--cohort-length','16'])
+                run=subprocess.run(cmd,capture_output=True,text=True,timeout=10)
+                self.assertEqual(run.returncode,2,(cmd,run.stderr))
+                self.assertFalse(output.exists())
+
     def test_ar_frontier_details_retains_unsupported_capture(self):
         with tempfile.TemporaryDirectory(prefix='lie-ar-frontier-') as tmp:
             root = Path(tmp)

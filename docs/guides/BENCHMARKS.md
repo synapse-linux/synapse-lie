@@ -202,6 +202,19 @@ a differing output witness. The diagnostic is limited to raw JSONL and is
 unavailable in corpus walks and functional probes. Keep its output drift
 counts alongside PP, TG and cohort-wall rates.
 
+For **different physical prompts** in a single core cohort, supply
+`--suite core --tokens-file tokens.json --users 8 --cohort-length 8192
+--cohort-stride 8192`. Both cohort flags are required together. For C2–C8,
+user `i` (zero based) consumes exactly `length` IDs starting at
+`i * stride`. The last slice must fit the file. Each prompt plus its
+output budget must fit one context. Without these flags the same prompt
+is submitted to all users. Corpus walks and probes have separate protocols.
+
+For a physical cohort, compare repetitions within each user. In both
+reports `cohort_input_sha256` and `cohort_output_ids` preserve user order.
+The single input digest and output stream describe user zero. Check all
+rows when comparing runs, including the stride and output budget.
+
 The physical-ID `corpus-walk-core` default uses a separate temporary checkpoint,
 even with a zero serving RAM budget. To measure genuinely cold full prefixes,
 select `--restore cold` with RAM and idle-live reuse disabled. That diagnostic

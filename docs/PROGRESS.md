@@ -1,3 +1,17 @@
+## Physical C8 benchmark recovery on December 16
+
+The [core benchmark](guides/BENCHMARKS.md) now supports a distinct slice
+per user. The previous default repeated one input across the cohort.
+The [host replay](../tools/qualification/qwen-mtp-confidence/README.md#host-replay-of-the-reconstructed-physical-cohort)
+reproduced 64/64 archived input slices with four calls per prompt in
+Debug, ASan/UBSan and Release. The native contract passed in all three
+builds, including drift confined to the last row. In each of Debug and
+ASan/UBSan, 52 Python checks passed and two plotting checks were skipped.
+The initial byte fixture rejected the corpus. The separate physical
+fixture covers the archived ID range. Local logs and replay are under
+`evidence/g01-c8-frontend-recovery-20261216-r1/`. GPU parity for
+simultaneous 8K prompts remains open.
+
 ## Q2 MTP cold prompt diagnostics on December 16
 
 G01.C, diagnostic only. Both sealed executables from the

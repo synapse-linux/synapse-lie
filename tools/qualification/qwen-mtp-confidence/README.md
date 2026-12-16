@@ -256,6 +256,30 @@ From `worktrees/g01-unified-qualification`, run
 Raw inputs and the search log are in
 `evidence/g01-c8-reference-audit-20261216-r1/`.
 
+### Host replay of the reconstructed physical cohort
+
+Build `test-synthetic-lie-bench` and `synapse-lie-bench-report` in the
+chosen test build. With the verified December 11 receipts in place, run
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+out=$(mktemp -d)
+python3 -B "$q/c8_client.py" evidence build/g01-q2-gdn-normal "$out/replay"
+~~~
+
+The verifier reuses the eight recorded argument vectors, substitutes
+local paths and the synthetic provider, and pins `--thinking on` to match
+the recorded reasoning mode. The test provider accepts the archived token
+range and emits a predictable first ID for each user. The ordinary byte
+fixture keeps its original limits. Both reporters must agree on every
+input hash and output stream within each file, archived or synthetic.
+
+On December 16 all 64 input slices matched in Debug, ASan/UBSan and Release.
+This tests the host interface only. Before comparing GPU timings, verify
+real output IDs, accepted drafts, cache state, Q4 backing, phase boundaries
+and selected execution paths against the original build. Keep the retained
+and reconstructed frontend identities distinct.
+
 
 ## Staggered HTTP policy comparison
 
