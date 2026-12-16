@@ -79,6 +79,22 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>Each rate in tokens/s uses the sum of four phase times per walk, covering 8,192 prompt tokens and four 128-token decode probes. Medians and ranges cover four walks per row. Snapshot capture and restore are outside the timers. Both modes missed timing limits at individual depths. The smaller reservation did not establish a stable speedup. See the <a href="data/g01-halo-q4-index-storage-2026-12-16.json">paired measurements, clocks and limits</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-halo-q2-bitmap-auto">
+  <h2 id="g01-halo-q2-bitmap-auto">Q2 automatic selection through 8K</h2>
+  <p>December 16 on Strix Halo. The development builds <code>a34d51395</code> and <code>41dc051f6</code> ran with the attention override unset. On original Antirez Q2 at C1 with 262,273 allocated positions, the new build selects a faster sum for sparse attention scores at 4K, 6K and 8K. Both builds keep the same dense kernel at 2K within each mode.</p>
+  <div class="suite-map-table"><table id="g01-halo-q2-bitmap-auto-table"><thead><tr><th scope="col">Mode and depth</th><th scope="col">PP prior / new</th><th scope="col">Paired PP</th><th scope="col">Worst TG</th><th scope="col">Attention prior / new (ms)</th><th scope="col">Timing</th></tr></thead><tbody>
+    <tr><th scope="row">AR 2K</th><td data-label="PP prior / new">1,683.56 / 1,681.89</td><td data-label="Paired PP">-0.099%</td><td data-label="Worst TG">-0.367%</td><td data-label="Attention prior / new (ms)">125.86 / 126.46</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">AR 4K</th><td data-label="PP prior / new">1,327.23 / 1,371.11</td><td data-label="Paired PP">+3.307%</td><td data-label="Worst TG">-0.226%</td><td data-label="Attention prior / new (ms)">426.18 / 372.79</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">AR 6K</th><td data-label="PP prior / new">1,320.61 / 1,362.29</td><td data-label="Paired PP">+3.156%</td><td data-label="Worst TG">-0.347%</td><td data-label="Attention prior / new (ms)">428.52 / 378.29</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">AR 8K</th><td data-label="PP prior / new">1,328.08 / 1,369.53</td><td data-label="Paired PP">+3.121%</td><td data-label="Worst TG">-0.306%</td><td data-label="Attention prior / new (ms)">432.08 / 381.85</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">MTP 2K</th><td data-label="PP prior / new">1,675.36 / 1,676.84</td><td data-label="Paired PP">+0.196%</td><td data-label="Worst TG">+0.174%</td><td data-label="Attention prior / new (ms)">114.46 / 114.10</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">MTP 4K</th><td data-label="PP prior / new">1,323.96 / 1,368.51</td><td data-label="Paired PP">+3.365%</td><td data-label="Worst TG">-0.260%</td><td data-label="Attention prior / new (ms)">424.92 / 373.18</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">MTP 6K</th><td data-label="PP prior / new">1,317.85 / 1,361.14</td><td data-label="Paired PP">+3.317%</td><td data-label="Worst TG">-0.033%</td><td data-label="Attention prior / new (ms)">428.84 / 378.60</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">MTP 8K</th><td data-label="PP prior / new">1,324.39 / 1,366.92</td><td data-label="Paired PP">+3.173%</td><td data-label="Worst TG">+0.040%</td><td data-label="Attention prior / new (ms)">434.85 / 382.12</td><td data-label="Timing">pass</td></tr>
+  </tbody></table></div>
+  <p>PP shows median tokens/s for each 2,048-token increment. The percentages show the median PP change and worst TG change across four pairs with 128 generated tokens per block. Capture and restore are outside the timers. The separate one-token traces sum 12 attention launches per cell. All 8,192 output IDs matched. Separate Q4 traces confirmed the previous kernel in both modes. These results cover prompts through 8K. See the <a href="data/g01-halo-q2-bitmap-auto-2026-12-16.json">measurements and thresholds</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-q2-bitmap">
   <h2 id="g01-halo-q2-bitmap">Q2 sparse attention through 8K</h2>
   <p>December 16 development test on Strix Halo. One Q2 binary, C1 and 262,273 allocated positions. The switch changes how the GPU sums attention scores on sparse blocks from 4K through 8K. At 2K both arms keep the same dense path within each mode. The spread there shows how much the timings can vary even with that path fixed.</p>
@@ -92,7 +108,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">MTP 6K</th><td data-label="PP off / on">1,318.52 / 1,360.32</td><td data-label="Paired PP">+3.224%</td><td data-label="Worst TG">-0.109%</td><td data-label="Attention off / on (ms)">429.63 / 377.26</td><td data-label="Timing">pass</td></tr>
     <tr><th scope="row">MTP 8K</th><td data-label="PP off / on">1,324.01 / 1,365.17</td><td data-label="Paired PP">+3.109%</td><td data-label="Worst TG">-0.327%</td><td data-label="Attention off / on (ms)">434.16 / 383.79</td><td data-label="Timing">pass</td></tr>
   </tbody></table></div>
-  <p>PP shows median tokens/s for each 2,048-token increment. The percentages show the median PP change and worst TG change across four pairs with 128 generated tokens per block. Capture and restore are outside the timers. The separate one-token traces sum 12 attention launches per cell. All 8,192 output IDs matched. All eight timing checks passed with the switch set explicitly. Automatic selection needs its own check. See the <a href="data/g01-halo-q2-bitmap-2026-12-16.json">measurements and thresholds</a>.</p>
+  <p>PP shows median tokens/s for each 2,048-token increment. The percentages show the median PP change and worst TG change across four pairs with 128 generated tokens per block. Capture and restore are outside the timers. The separate one-token traces sum 12 attention launches per cell. All 8,192 output IDs matched. All eight timing checks passed with the switch set explicitly. See the <a href="#g01-halo-q2-bitmap-auto">separate automatic check</a>. See the <a href="data/g01-halo-q2-bitmap-2026-12-16.json">measurements and thresholds</a>.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-halo-q4-bitmap">
