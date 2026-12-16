@@ -47,6 +47,49 @@ loading, cache identity checks and generation. Use `ssd_read_ns` for the
 store worker and `cache_restore_ns` for the restore call. Neither clock
 includes the cost of starting the model.
 
+## Reconcile a C8 restart by user and token position
+
+Use the strict inventory first. It preserves the failed count comparison
+even when all generated tokens match. The second report checks a separate
+diagnostic with two private stores and one cross-capacity restart.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q" -p test_q2_ssd_rows.py
+python3 -B "$q/q2_ssd_cohort_report.py" evidence --check-table docs/PROGRESS.md --table
+python3 -B "$q/q2_ssd_row_report.py" evidence --verify-storage --check-table docs/PROGRESS.md --table
+```
+
+Use `--verify-storage` after disposal to check the inventories against both
+receipts. Omit `--table` to see per-user counts and the first changed proposal at a
+shared frontier. Offsets count tokens emitted after the 2,048-token prompt.
+The comparison matches complete, unique output streams to job IDs. Comparing
+row indices directly would shift all later rows after one extra acceptance.
+The verification checks all selected rows against the per-job counts and the
+batch and single-call totals. It keeps output and proposal parity separate.
+
+The test binary links `seed_peers/ssd-rows.c` with
+`-Wl,--wrap=lie_qwen_decode_prepare -Wl,--wrap=lie_inference_run` against
+the unchanged benchmark objects. Its fixed buffer assumes one synchronous
+owner, one C8 cohort, 128 generated tokens each and zero warmups. Use the
+sealed binary for replay. The observer records the batch, position, proposal
+budget and acceptance on the host. It cannot certify device state or speed.
+
+Run the observer alone with synthetic outcomes to check the wrapper order
+and clipped final rows. The last line should report nine groups, sixteen
+rows and eight distinct flows.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+tmp=$(mktemp -d)
+cc -std=c17 -Wall -Wextra -Werror -Iinclude -O1 -g -fsanitize=address,undefined \
+  -fno-omit-frame-pointer "$q/seed_peers/ssd-rows.c" \
+  "$q/seed_peers/ssd-rows-fixture.c" -o "$tmp/fixture"
+"$tmp/fixture"
+rm "$tmp/fixture"
+rmdir "$tmp"
+```
+
 ## Verify the December 16 C8 measurements and the December 12 C1 reference
 
 From the unified qualification worktree, use the local evidence and

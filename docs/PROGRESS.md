@@ -66,6 +66,79 @@ The first status lookup preceded admission. The unchanged submission
 completed, with 29 verified artifacts, peak CPU 97.75 °C, strong closure,
 release and two empty retirement scans. No change to either default.
 
+## Q2 C8 SSD proposal tracking on December 16
+
+G01.B / ECO-P0-02 and ECO-P0-05. Five processes generated identical
+128-token sequences per user, including a 16K process that loaded all
+eight prefixes written at 4K. **Strict proposal counts still differ.**
+The observer locates the first difference at the transition from a group
+to a single user. The previous failed restart review remains a separate
+negative control.
+
+These are capacities. Each process used the same eight distinct physical
+2,048-token prompts, chunk 2K, prefill capacity 4K, original Antirez Q2,
+native RoPE and greedy MTP. Panel16, deferred HC and shared target prefill
+were requested throughout. The C8 specializations require 16K capacity.
+Live and RAM retention and capture at finish were disabled. Store A served
+both 4K processes and the last 16K process (growth). Store B served the
+other two 16K processes. Each cold start recorded 1,664 tracked host
+prefill dispatches. Each full hit recorded zero.
+
+| Q2 diagnostic | SSD hits | Computed | Restored | Batches + singles | Decode rows | Accepted / drafted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4k-cold | 0 | 16384 | 0 | 105 + 11 | 692 | 332 / 684 |
+| 4k-hot | 8 | 0 | 16384 | 98 + 5 | 692 | 332 / 684 |
+| 16k-cold | 0 | 16384 | 0 | 98 + 14 | 691 | 333 / 683 |
+| 16k-hot | 8 | 0 | 16384 | 100 + 3 | 691 | 333 / 684 |
+| growth | 8 | 0 | 16384 | 101 + 2 | 691 | 333 / 684 |
+
+Offsets below count generated tokens from zero. The observer maps each flow
+to a user through its entire unique output. Matching by token position
+avoids an index shift when a proposal is accepted.
+
+* At 16K, user 1 entered a single unseeded cycle at offset 120 in the
+  cold run. It emitted the anchor with no draft. In the two restores
+  the group still had seven and six users respectively. Each proposed one
+  token and rejected it. The user accepted 39 out of 87 proposals cold and
+  39 out of 88 on both restores. This accounts for the entire count change.
+* The 4K totals hide a shift. At offset 123, user 3 made no proposal when
+  alone cold, then accepted one at 124. On restart a two-user group
+  accepted one at 123 and the first unseeded single followed at 125.
+  The two paths rejoined at 126. All eight users' totals matched at 4K.
+
+The C17 controller in `src/models/qwen_session_control.c` uses the group's
+draft budget when supplied. In `src/models/qwen_mtp_length.c`, the first
+unseeded serial DS4 cycle chooses zero. Both had room for a proposal here.
+This explains the observed counts in these runs. The earlier uninstrumented
+window lacks row events. Neither exact output nor identical file names
+establishes identical hidden state across capacity-dependent dispatch.
+The remaining checks concern the cache compatibility boundary and the
+cost of switching from vector to serial verification.
+
+The test-only observer in `tools/qualification/qwen-mtp-confidence/seed_peers/ssd-rows.c`
+links against the benchmark objects from `4e70ddd51`. All 47 device images
+and 1,381 entries matched the control for code and descriptors. This is
+host-side diagnostic evidence. The run carries no speed or quality claim.
+The local r1 validator rejected a stale storage clause before submission.
+Only r2 reached the GPU. Its masked check, five model calls, independent
+review and offline replay exited 0. The review requires exact output and
+row accounting and reports count parity separately as false.
+
+Reproduce from the unified qualification worktree.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q2_ssd_row_report.py evidence --verify-storage --check-table docs/PROGRESS.md --table
+```
+
+Local evidence in `evidence/g01-q2-mtp-ssd-rows-20261216-r2/` retains the raw rows,
+five commands, outputs, review, release and two empty retirement scans.
+Peak CPU temperature was 88.25 °C. Both copies of all 49 artifacts were
+checked before disposal. The two private stores used 3,029,058,664 bytes
+in 16 temporary prefix files. After removing only those files the release
+and model metadata still matched. Available space on the whole filesystem
+was 376,574,300,160 bytes before admission and 376,548,704,256 after
+reclamation. The 24.41 MiB difference includes other filesystem activity.
+
 ## Q2 C8 SSD restarts on December 16
 
 G01.B / ECO-P0-02 and ECO-P0-05. **The strict restart check failed.**

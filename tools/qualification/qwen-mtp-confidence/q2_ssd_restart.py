@@ -64,7 +64,7 @@ def check_row(physical, job, prompt, hot):
                 drafted=job['mtp_drafted_tokens'], accepted=job['mtp_accepted_tokens'])
 
 
-def trial(rows, prompt, hot, users=1):
+def trial(rows, prompt, hot, users=1, context=4096):
     real = rows[0]['synthetic'] is False
     events = ['identity', 'core_ready'] + ['input', 'job'] * users + ['sample']
     if real:
@@ -76,7 +76,7 @@ def trial(rows, prompt, hot, users=1):
     observed = dispatches(ready['kernel_plan'], rows[-3]['kernel_plan'], hot) if real else None
     expected = dict(suite='core', execution='shared-reactive-core', mode='mtp',
                     input_kind='physical-tokens', users=users, output_limit=128,
-                    context_capacity=4096, prefill_capacity=4096, prefill_chunk=2048,
+                    context_capacity=context, prefill_capacity=4096, prefill_chunk=2048,
                     warmups=0, repetitions=1, eos_policy='ignore', rope_scaling='native',
                     reasoning_mode='on', cache_policy='ssd', checkpoint_policy='ds4',
                     cache_capture_finish=False, live_session_cache=False,
