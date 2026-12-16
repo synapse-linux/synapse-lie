@@ -11,6 +11,7 @@ from c8_decode_work import vector_groups
 import c8_gdn_recovery as source
 from c8_gdn_model import witness
 from c8_pairs import compare_rows
+from halo_storage import budget, inventory
 from q2_ssd_row_report import check_space
 from report import check, read, sha
 
@@ -38,10 +39,10 @@ def storage_check(root, prior, plan, parent):
           storage["quota"] == policy["stores"] == policy["ssd_max_bytes"] == 0,
           "stage lineage or SSD budget")
     changed = delta_bytes(old, new)
-    used = sum(p.stat().st_size for p in root.iterdir())
-    check(used <= policy["max_run_bytes"] and
-          storage["before_bytes"] >= policy["min_free_bytes"] + policy["max_run_bytes"] and
-          storage["changed_bytes"] == changed, "stage byte accounting")
+    budget(policy, storage["before_bytes"])
+    used = inventory(root)
+    check(used <= policy["max_run_bytes"] and storage["changed_bytes"] == changed,
+          "stage byte accounting")
     baseline = (root.parent.parent/"g01-q2-draft-head-c8-20261216-r1"/"ranges-settled.log")
     start = baseline.read_text().splitlines()[2]
     scope = root.parent

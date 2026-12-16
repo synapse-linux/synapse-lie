@@ -25,6 +25,37 @@ a 96 MiB inventory budget and a 300 GiB free-space reserve for this pair.
 Replay the storage and release checks offline with
 `python3 -B tools/qualification/qwen-mtp-confidence/c8_pending_head.py evidence`.
 
+### Space checks for flat cold stages
+
+Use the [read-only storage check](../tools/qualification/qwen-mtp-confidence/halo_storage.py)
+on the run host. For a cold stage with the witness budget, set `stage` to
+the exact path in the frozen plan. Under the registry guard, check before
+creation, between steps and after collection. For example, with 4 MiB
+set aside for review and release, the three checks are
+
+```sh
+check=tools/qualification/qwen-mtp-confidence/halo_storage.py
+python3 -B "$check" "$stage" --before --reserve-gib 300 --budget-mib 96
+python3 -B "$check" "$stage" --reserve-gib 300 --budget-mib 96 --closeout-mib 4
+python3 -B "$check" "$stage" --reserve-gib 300 --budget-mib 96
+```
+
+Stop new work on failure and preserve the release procedure. Budget each
+scope from its actual outputs. The check charges full logical file sizes,
+including hidden files and reflinks. It rejects nested directories, links,
+non-regular files and KV entries. It requires the free reserve plus the
+unspent budget. The checks sample space at the boundaries. Bound writes
+inside each step separately. A pass grants no device access or reservation.
+Use dedicated inventory checks for SSD stores and profiler trees.
+
+On December 16 the remote check and collected inventory both counted
+66,808,453 bytes for the released Q2 C8 witness. The 23:08 UTC volume
+sample and subsequent check found 376,898,064,384 bytes available,
+298,430,824,448 bytes more than before the cleanup. This net change also
+includes other writes on the volume. Reproduce the two cleanup audits with
+`python3 -B evidence/g01-157-retention-20261216-r1/verify.py` and
+`python3 -B evidence/g01-q2-draft-head-c8-20261216-r1/verify-retention.py`.
+
 ## November 22 — High-thinking cached-prompt replay released
 
 R1363 ran four numerical continuations. Independent review passed and the
