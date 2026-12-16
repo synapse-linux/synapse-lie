@@ -1,0 +1,151 @@
+{
+  "binary": "2a5adb9307e632141247760b7a26c7838fcc4998e3846cb00b5b96c3b550c611",
+  "build": "4e70ddd519a8ef7e0aa578cba84edce3c7175385",
+  "distinct_outputs": 1,
+  "offline_review_passed": true,
+  "original_error": "ValueError: incomplete C1 trial",
+  "original_review_exit": 1,
+  "peak_model_cpu_mc": 80000,
+  "prompt_sha256": "d2e8f5496d51449ab4e252db3993ff7de6837f0cf47fc85dfe26a8e4ec97e168",
+  "trials": {
+    "q2-ssd-a-cold": {
+      "accepted": 43,
+      "checkpoint_files": [
+        "0b97e8dba8ecd21ba5c686aa688f79e6bd86eb1f.kv"
+      ],
+      "computed": 2048,
+      "disk_bytes": 189316324,
+      "drafted": 84,
+      "entries": 1,
+      "host_dispatch": {
+        "decode": 1162,
+        "prefill": 174
+      },
+      "last_sampled_read_bytes": 186884833280,
+      "load_to_ready_ns": 144078591765,
+      "output_sha256": "a1627aacf67d15d975c51e513e25dcef4fbe687fd23c64de4ee037c24d6097a5",
+      "prefill_calls": 1,
+      "read_ns": 280,
+      "restore_ns": 0,
+      "restored": 0,
+      "writes": 1
+    },
+    "q2-ssd-a-hot": {
+      "accepted": 43,
+      "checkpoint_files": [
+        "0b97e8dba8ecd21ba5c686aa688f79e6bd86eb1f.kv"
+      ],
+      "computed": 0,
+      "disk_bytes": 189316324,
+      "drafted": 84,
+      "entries": 1,
+      "host_dispatch": {
+        "decode": 1162,
+        "prefill": 0
+      },
+      "last_sampled_read_bytes": 189398573056,
+      "load_to_ready_ns": 86762613690,
+      "output_sha256": "a1627aacf67d15d975c51e513e25dcef4fbe687fd23c64de4ee037c24d6097a5",
+      "prefill_calls": 0,
+      "read_ns": 114482387,
+      "restore_ns": 10662634,
+      "restored": 2048,
+      "writes": 0
+    },
+    "q2-ssd-b-cold": {
+      "accepted": 43,
+      "checkpoint_files": [
+        "0b97e8dba8ecd21ba5c686aa688f79e6bd86eb1f.kv"
+      ],
+      "computed": 2048,
+      "disk_bytes": 189316324,
+      "drafted": 84,
+      "entries": 1,
+      "host_dispatch": {
+        "decode": 1162,
+        "prefill": 208
+      },
+      "last_sampled_read_bytes": 189366403072,
+      "load_to_ready_ns": 83434460648,
+      "output_sha256": "a1627aacf67d15d975c51e513e25dcef4fbe687fd23c64de4ee037c24d6097a5",
+      "prefill_calls": 1,
+      "read_ns": 950,
+      "restore_ns": 0,
+      "restored": 0,
+      "writes": 1
+    },
+    "q2-ssd-b-hot": {
+      "accepted": 43,
+      "checkpoint_files": [
+        "0b97e8dba8ecd21ba5c686aa688f79e6bd86eb1f.kv"
+      ],
+      "computed": 0,
+      "disk_bytes": 189316324,
+      "drafted": 84,
+      "entries": 1,
+      "host_dispatch": {
+        "decode": 1162,
+        "prefill": 0
+      },
+      "last_sampled_read_bytes": 187727953920,
+      "load_to_ready_ns": 82196069768,
+      "output_sha256": "a1627aacf67d15d975c51e513e25dcef4fbe687fd23c64de4ee037c24d6097a5",
+      "prefill_calls": 0,
+      "read_ns": 110127460,
+      "restore_ns": 10175337,
+      "restored": 2048,
+      "writes": 0
+    },
+    "q2-ssd-c-cold": {
+      "accepted": 43,
+      "checkpoint_files": [
+        "0b97e8dba8ecd21ba5c686aa688f79e6bd86eb1f.kv"
+      ],
+      "computed": 2048,
+      "disk_bytes": 189316324,
+      "drafted": 84,
+      "entries": 1,
+      "host_dispatch": {
+        "decode": 1162,
+        "prefill": 208
+      },
+      "last_sampled_read_bytes": 187364134912,
+      "load_to_ready_ns": 81932960577,
+      "output_sha256": "a1627aacf67d15d975c51e513e25dcef4fbe687fd23c64de4ee037c24d6097a5",
+      "prefill_calls": 1,
+      "read_ns": 1370,
+      "restore_ns": 0,
+      "restored": 0,
+      "writes": 1
+    },
+    "q2-ssd-c-hot": {
+      "accepted": 43,
+      "checkpoint_files": [
+        "0b97e8dba8ecd21ba5c686aa688f79e6bd86eb1f.kv"
+      ],
+      "computed": 0,
+      "disk_bytes": 189316324,
+      "drafted": 84,
+      "entries": 1,
+      "host_dispatch": {
+        "decode": 1162,
+        "prefill": 0
+      },
+      "last_sampled_read_bytes": 186449002496,
+      "load_to_ready_ns": 82696721892,
+      "output_sha256": "a1627aacf67d15d975c51e513e25dcef4fbe687fd23c64de4ee037c24d6097a5",
+      "prefill_calls": 0,
+      "read_ns": 112890855,
+      "restore_ns": 10093329,
+      "restored": 2048,
+      "writes": 0
+    }
+  },
+  "window": {
+    "hashes": 55,
+    "plan_sha256": "4822e0c3b55cfd416301f595beab560f780b74e014959a07a7e4fab443201109",
+    "release_sha256": "9873365a5bd3f873475a9506e51455673ebe63b38464ecaa2ce72de96d336906",
+    "released": "2026-12-16T20:56:04.866563+00:00",
+    "strong_sha256": "9bb892da6615157e770ebdf0c61f99a7ab462c56a9157153532d1495f6a4dfb3"
+  }
+}

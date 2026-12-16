@@ -98,6 +98,10 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>Of 427,836 launches in each trace, 6,720 changed in prefill and 215 startup copy or fill operations changed order. All remaining symbols and launch dimensions matched. Each setting still needed 12,816 restore calls for 356 rejected drafts.</p>
   <p><a href="data/g01-halo-q2-mtp-traces-c8-2026-12-16.json">Per-chunk timings and launch comparison (JSON)</a></p>
+  <h3 id="g01-halo-ssd-restarts">Can a restart reuse the whole prompt?</h3>
+  <p>In a separate Halo Q2 C1 test, changing the MTP prefill policy forced a fresh calculation. All three compatible restarts recovered 2,048 tokens with zero prefill calls. All six 128-token outputs matched.</p>
+  <p>Reading the checkpoint took 110.13–114.48 ms. Restoring it took another 10.09–10.66 ms. Both exclude model startup. The initial reviewer rejected an extra dispatch event. The offline review checked that event against the recorded prefill calls.</p>
+  <p><a href="data/g01-halo-q2-mtp-ssd-c1-2026-12-16.json">Six process starts and original review status (JSON)</a></p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-halo-modes-c8">
