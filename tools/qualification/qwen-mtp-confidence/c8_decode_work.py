@@ -5,13 +5,14 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import re
 
 import c8_dispatch as dispatch
 import c8_gdn_recovery as recovery
 import c8_pairs
 from c8_positions import FAMILY
 import c8_selector_trace as selector
-from analyze import FULL, SUBSET
+from analyze import FULL, PREFIX, SUBSET
 from report import check, read, sha
 
 EXTRA = {
@@ -69,16 +70,93 @@ def segment(rows):
     return dict(kind="target", width=width, rejected=rejected, ns=ns)
 
 
-def split(rows, sample, trial):
+def vector_groups(lines):
+    """Match the separate host witness. A one-row predictor emits no batch marker."""
+    pending = None
+    groups = []
+    for line in lines:
+        if line.startswith("LIE_QWEN_MTP_PREDICTOR_BATCH "):
+            hit = re.fullmatch(r"LIE_QWEN_MTP_PREDICTOR_BATCH sessions=([2-8])", line)
+            check(hit and pending is None, "out-of-order predictor")
+            pending = int(hit[1])
+        elif line.startswith("LIE_QWEN_MTP_BATCH_WITNESS "):
+            hit = re.fullmatch(r"LIE_QWEN_MTP_BATCH_WITNESS sessions=([2-8]) target_rows=(\d+)", line)
+            check(hit, "invalid target")
+            users, positions = map(int, hit.groups())
+            check(positions-users == (pending or 1) <= users, "unmatched predictor")
+            groups.append((users, positions))
+            pending = None
+    check(groups and pending is None, "unfinished witness")
+    return groups
+
+
+def reconcile(events, groups, delivered):
+    """Price only the two unused projections in this exact staggered cohort."""
+    pending, vector = [], []
+    emitted = matched = 0
+    extras = {}
+    for step, event in enumerate(events):
+        if event["kind"] == "draft":
+            pending.append(event)
+            continue
+        users, width = event["users"], event["width"]
+        drafts = width-users
+        check(0 <= event["rejected"] <= drafts <= users, "invalid target fanout")
+        if users > 1:
+            vector.append((users, width))
+        if step == 3:
+            # The singleton predictor already advanced. Only the joining user
+            # needs a body, but the vector head projects both rows together.
+            check(emitted == 1 and (users, width) == (2, 4) and len(pending) == 2
+                  and pending[0]["head"] == "full" and pending[0]["decisions"] == 1
+                  and pending[0]["bodies"] == pending[1]["bodies"] == 1,
+                  "missing single-to-vector boundary")
+            extras["join_ns"] = pending.pop(0)["projection_ns"]
+        if step == len(events)-1:
+            check(emitted == delivered-1 and users == width == 1 and len(pending) == 1
+                  and pending[0]["head"] == "subset" and pending[0]["decisions"] == 1,
+                  "missing final singleton")
+            extras["last_ns"] = pending.pop()["projection_ns"]
+        check([p["decisions"] for p in pending] == ([drafts] if drafts else []),
+              "projection count differs from offered drafts")
+        pending.clear()
+        emitted += width-event["rejected"]
+        matched += drafts
+    check(not pending and vector == groups and emitted == delivered and len(extras) == 2,
+          "unfinished or mismatched cohort")
+    return dict(matched=matched, vector_groups=len(groups),
+                vector_proposals=sum(w-u for u, w in vector), **extras)
+
+
+def split(rows, sample, trial, groups=None):
     starts = [i for i, row in enumerate(rows) if row[1] == "EmbedKernel"]
     counts, ns, widths, heads = Counter(), Counter(), Counter(), Counter()
     full_width = 16 if trial["drafted"] else 8
+    events = []
     for start, end in zip(starts, starts[1:]+[len(rows)], strict=True):
         if rows[start][2] == 2048*256:
             counts["prompt"] += 1
             continue
         block = rows[start:end]
         part = segment(block)
+        if groups is not None:
+            kernels = Counter(r[1] for r in block)
+            if part["kind"] == "target":
+                scalar = kernels["BatchedArgmaxKernel"] == 2
+                users = 1 if scalar else kernels["PleInjectKernel"]
+                check((not scalar or part["width"] == 2) and
+                      kernels["RollingSnapshotKernel"] == (part["width"]-users if users > 1 else 0),
+                      "inconsistent target snapshots")
+                events.append(dict(part, users=users))
+            else:
+                # Count the projection alone, excluding the predictor body
+                # which supplies hidden state even when its head is unused.
+                grids = [FULL_HEAD] if part["head"] != "subset" else [PREFIX*32, (SUBSET-PREFIX)*32]
+                projections = [r for r in block if r[1] == "mul_mat_vec_q8" and r[2] in grids]
+                check([r[2] for r in projections] == grids,
+                      "draft projection shape mismatch")
+                events.append(dict(part, bodies=kernels["MtpHiddenVec4Kernel"],
+                                   projection_ns=sum(r[3] for r in projections)))
         counts[part["kind"]] += 1
         counts["kernel_ns"] += sum(row[3] for row in block)
         ns.update(part["ns"])
@@ -103,12 +181,22 @@ def split(rows, sample, trial):
           "inconsistent phase accounting")
     # A mixed batch reads every weight row for at least one request.
     # These are scalar logit counts, never bytes or predicted time saved.
+    boundaries = {}
+    if groups is not None:
+        detail = reconcile(events, groups, sample["output_tokens"])
+        check(detail["matched"] == trial["drafted"] == counts["draft_choices"]-2 and
+              detail["vector_groups"] == sample["decode_batches"], "unmatched selections")
+        boundaries["boundaries"] = detail
     return dict(counts=dict(counts), target_widths=dict(widths), heads=dict(heads), ns=dict(ns),
+                **boundaries,
                 projected_logits=counts["full_head_choices"] * FULL,
                 excess_logits=counts["gathered"] * (FULL - SUBSET))
 
+
 def report(evidence):
     control = recovery.report(evidence)
+    witness_log = evidence/recovery.RUN/"remote"/(recovery.NAMES[0]+".stderr")
+    groups = vector_groups(witness_log.read_text().splitlines())
     base = read(evidence/recovery.RUN/"plan.json")
     results = {}
     for source, keys in ((dispatch, ("AR", "MTP")), (selector, ("Off", "Both"))):
@@ -132,7 +220,7 @@ def report(evidence):
             check(sha(path) == witness["sha256"], "trace digest")
             rows = dispatch.launches(path)
             trace = dispatch.analyze(rows, witness, trial["drafted"]-trial["accepted"])
-            result = split(rows, sample, trial)
+            result = split(rows, sample, trial, groups if key != "AR" else None)
             del rows
             check(trace["restore_ns"] == result["ns"].get("Rollback", 0), "restore mismatch")
             results[key] = dict(window=record, trace_sha256=witness["sha256"],

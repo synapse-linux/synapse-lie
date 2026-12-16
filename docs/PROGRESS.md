@@ -162,9 +162,33 @@ A candidate could share the prefix projection, then evaluate the remaining
 vocabulary only for full rows and the exact per-session table for small
 rows. Compare split launches, table reads and copies with the current
 single projection. Preserve FP32 accumulation order, index remapping,
-tie handling and cancellation. The 688 draft argmax completions count
-device work. Only 686 proposals entered verification. The two additional
-completions need a host-side explanation before changing reuse policy.
+tie handling and cancellation.
+
+The device traces contain 688 draft selections. All 686 verified proposals
+are accounted for. A separate host witness agrees on 92 vector groups,
+687 base rows and 682 proposals. Four more proposals come from the seven
+single calls. Each vector group has at most one proposal per user.
+
+Two selections have no associated verification. After the first plain
+token, one eager full head runs before the next prompt chunk. When the
+second user joins, only one new predictor body runs. The vector head
+projects both rows. At the end an eager reduced head runs after output
+1,023, with just one base token left. The two projection kernels for this
+last selection cover the 98,304-row prefix and the 1,024-row table.
+
+| MTP trace | Join projection (ms) | Final projection (ms) |
+| --- | ---: | ---: |
+| MTP | 2.988 | 1.194 |
+| Off | 2.988 | 1.190 |
+| Both | 2.981 | 1.185 |
+
+The replay matches device intervals against the independently captured
+host group sizes. It excludes the predictor bodies and labels these
+numbers as projection cost only. A 4.17–4.18 ms sum cannot explain the
+whole decode gap. In the C17 controller a change in DS4 cycle mode clears
+the pending parent, and a one-token grant has no draft slot. A short
+grant may be a temporary credit limit. Any deferred head must still be
+available on demand if the next call remains serial and has room.
 
 Rebuild `g01-halo-q2-c8-decode-work-2026-12-16.json` with
 `python3 -B tools/qualification/qwen-mtp-confidence/c8_decode_work.py evidence`
