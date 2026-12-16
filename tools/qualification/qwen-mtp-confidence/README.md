@@ -25,6 +25,7 @@ python3 -B "$q/c8_pairs.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c8_start.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c8_modes.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c8_dispatch.py" evidence --check-table docs/PROGRESS.md --table
+python3 -B "$q/c8_factorial.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c1_factored_walk.py" evidence "$v" |
   cmp - evidence/g01-physical-long-reference-20261216-r1/verified.log
 ```
@@ -86,6 +87,16 @@ the first four aligned 2,048-row lazy Q2 MTP target chunks at capacity
 16,384 and width eight. Both default off. Separate SSD identity suffixes
 isolate the diagnostic selections. Keep the two opt-ins out of deployment
 until the numerical, restore, task and unprofiled performance checks pass.
+
+The [unprofiled selector comparison](../../../docs/PROGRESS.md#q2-c8-prefill-selectors-on-december-16)
+changes only these two switches within one build. The mask assigns
+Panel16 bit zero and HC bit one. Replay all eight cohorts in order
+`0 1 3 2 2 3 1 0`. Use the archived physical sequences and per-user draft
+counts, even for the first launch. Both halves must improve PP. Compare
+the pooled effects to the preceding MTP spreads fixed before launch.
+`further_validation` identifies candidates for more tests.
+With the retained evidence and sibling worktrees, run
+`bash evidence/g01-c8-q2-prefill-factorial-20261216-r1/replay.sh` to check the review, data, tables and earlier controls.
 
 ### December 12 C1 archive
 

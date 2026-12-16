@@ -87,16 +87,23 @@ def summarize(trials):
 
 def report(evidence):
     scope = evidence/RUN
-    remote = scope/"remote"
     parent = evidence/startup.RUN
     plan, review, record = pairs.release(scope, PLAN, PREVIOUS)
     check(sha(parent/"plan.json") == startup.PLAN, "wrong control")
     controls(read(parent/"plan.json"), plan)
+    trials = replay(scope, plan, review, names())
+    return dict(window=record, **trials, **summarize(trials["trials"]))
+
+
+def replay(scope, plan, review, expected_names, *, flags=None):
+    """Rebuild the eight physical Q2 trials against the same archived corpus."""
+    remote = scope/"remote"
+    evidence = scope.parent
     check(sha(scope/"offline-review.json") == sha(remote/"review.stdout")
           and review["matched_rows"] == 64 and review["exact"] and review["exact_drafts"]
           and review["timings_ok"], "independent review")
     checked = {r["name"]:r for group in review["trials"].values() for r in group}
-    check(set(checked) == set(names()), "missing reviewed trial")
+    check(len(checked) == 8 and set(checked) == set(expected_names), "missing reviewed trial")
     folders = [evidence/pairs.ORIGINAL/"receipts"/name for name in pairs.PLAN_RELEASE]
     archived, = [f for f in folders if read(f/"plan.json")["benchmark"]["model"] == "q2"]
     original = read(archived/"plan.json")
@@ -108,13 +115,17 @@ def report(evidence):
         name = step["name"]
         mode, rep = name.split("-")[1:3]
         old = "q2-"+mode+"-"+("a" if rep in "ac" else "b")
-        trial = pairs.rebuild_trial(remote, archived, step, reference[old], checked[name])
+        ref = reference[old]
+        if flags is not None:
+            check(not ref["env"].keys() & flags[name].keys(), "overridden baseline flags")
+            ref = dict(ref, env={**ref["env"], **flags[name]})
+        trial = pairs.rebuild_trial(remote, archived, step, ref, checked[name])
         trial["observations"] = startup.telemetry(remote, trial, plan)
         trials.append(trial)
     stages = startup.row_stages(remote, trials)
     build = plan["assets"]["bench"]
-    return dict(window=record, build=build["identity"]["build_id"], binary=build["sha256"],
-                corpus=plan["tokens_sha256"], trials=trials, row_stages=stages, **summarize(trials))
+    return dict(build=build["identity"]["build_id"], binary=build["sha256"],
+                corpus=plan["tokens_sha256"], trials=trials, row_stages=stages)
 
 
 def table(data):

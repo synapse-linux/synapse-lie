@@ -28,6 +28,56 @@ Local logs and exits are under `evidence/g01-http-contract-20261216-r1/`
 in the unified worktree. The roadmap Pages check passed and rejected
 copies with the old 64 MiB quota or a zero default RAM budget.
 
+## Q2 C8 prefill selectors on December 16
+
+On Halo, the combined selectors raised aggregate MTP prefill **1.39%**.
+Decode changed by **−0.11%**. Only this combination passed the screen
+for further testing. Both selectors remain off by default.
+
+| Selectors | PP forward / reverse | PP pooled | PP vs off | TG forward / reverse | TG pooled | TG vs off |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Off | 1156.27 / 1133.62 | 1144.83 | control | 80.36 / 78.89 | 79.62 | control |
+| Panel16 | 1161.74 / 1144.95 | 1153.29 | +0.74% | 80.41 / 78.72 | 79.56 | -0.08% |
+| HC | 1147.87 / 1138.69 | 1143.26 | -0.14% | 78.32 / 78.56 | 78.44 | -1.48% |
+| Both | 1167.91 / 1153.67 | 1160.74 | +1.39% | 80.44 / 78.65 | 79.54 | -0.11% |
+
+One executable from `7fa4b0386` ran eight unprofiled cohorts on the
+original Q2 weights. The first four starts used Off, Panel16, Both, HC.
+The last four reversed that order. Keep the first start. The two switches
+select the recurrent panel and deferred HC residual path independently
+during eligible MTP text prefill. Each FAIR cohort submitted eight distinct
+8,192-token prompts together, with 2,048-token chunks, capacity 16,384,
+128 generated tokens per user and cache off. Divide 65,536 PP or 1,024 TG
+tokens by the corresponding diagnostic seconds. Pool by summing tokens and
+times. These rates exclude the other phase. They do not measure HTTP latency.
+
+Against the controls in the respective halves, Both gained 1.01% and
+1.77% in PP. The predeclared screen required two positive effects, pooled
+PP above +1.26% and pooled TG at least −1.83% relative to Off. These limits
+came from the earlier fixed-build MTP spreads. Off varied by 2.00% in PP
+in this run, more than the pooled improvement. With just two observations
+per setting, repeat the comparison before changing a default. Panel16
+alone gained 0.47% and 1.00%. HC alone changed sign. Adding HC to Panel16
+gained 0.65% pooled, while adding Panel16 to HC gained 1.53%. Do not add
+the isolated effects or infer AR parity from the earlier run.
+
+All 64 output sequences (8,192 IDs) and proposal counts matched the
+archive. Each cohort accepted 330 of 686 proposals in 99 decode dispatches.
+The sampled cohort intervals recorded no additional process read bytes
+or major faults. Median GPU busy was 99% and peak CPU temperature was
+94.50 °C. These samples exclude part of startup. Review and offline replay
+agreed, with 61 artifact hashes and two empty retirement scans. The raw
+receipts are in `evidence/g01-c8-q2-prefill-factorial-20261216-r1/` in the unified worktree.
+
+The measured binary predates `5dfa38121`. That follow-up separates the
+opt-in SSD policy suffixes even if the configured prefill capacity is
+larger than the final 2,048-token call. The previous selector identities
+collided at capacity 4,096 in the CPU fixture. All 256 cases passed after
+the change, including the sanitizer run. Bench and server rebuilt with
+devices masked. The bench retained the same device code and descriptors
+across 1,381 entries in 47 images. Candidate dispatch traces, numerical
+frontiers, restore with real weights and task quality remain open.
+
 ## Q2 C8 prefill dispatch on December 16
 
 Two rocprofv3 runs confirm the path split suggested by the selector
