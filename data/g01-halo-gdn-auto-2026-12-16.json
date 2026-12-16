@@ -1,0 +1,328 @@
+{
+  "binary": "281c1011443fea9ceef9bbea6fd06ab64c5dcb62d54cf36cc159901243afcb0b",
+  "cases": {
+    "q2-ar": {
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "device_gain_pct": 24.176137994046677,
+      "matched_ids": 1024,
+      "order": "ABBABAAB",
+      "passed": true,
+      "pp": {
+        "candidate": [
+          1691.4207231986609,
+          1686.4643305613438,
+          1684.7497127271404,
+          1689.781789682052
+        ],
+        "control": [
+          1627.7072188598977,
+          1629.708511576999,
+          1625.555042217232,
+          1624.0767680660424
+        ],
+        "median_pct": 3.7779075083909874,
+        "paired_pct": [
+          3.914309870996968,
+          3.482574864226784,
+          3.6415051457850067,
+          4.045684471815414
+        ]
+      },
+      "tg": {
+        "candidate": [
+          30.74158630906469,
+          30.632335135959224,
+          30.714082917183244,
+          30.60803877172305
+        ],
+        "control": [
+          30.706852360026225,
+          30.672950332064342,
+          30.64609795223863,
+          30.714854409242093
+        ],
+        "median_pct": -0.009649536747119436,
+        "paired_pct": [
+          0.11311465151564448,
+          -0.13241372500988335,
+          0.22183889463045503,
+          -0.34776540398284705
+        ]
+      },
+      "timing_pass": true,
+      "traces": {
+        "control": {
+          "blocks": 36,
+          "by_symbol_ns": {
+            "DenseF16GEMMKernel": 69775762,
+            "GdnEpilogueKernel": 22076653,
+            "GdnPrepAbKernel": 240873,
+            "GdnPrepKqKernel": 6535075,
+            "GdnRowSplitKernel": 84294079
+          },
+          "calls": 180,
+          "device_ns": 182922442,
+          "prefill_dispatches": 1551,
+          "signature": "c9c364c8ddca8cf7ea4d72005c758e01c5f49e6ecb2638dd821dd471a7a7ab75",
+          "span_ns": 1280102605,
+          "surrounding_signature": "59d18b491f1a15d6c12c52b5be02909c4a38fab7d2e9919dcd9f29ad04b45ad7",
+          "trace_sha256": "ae7ff395f237106838541526ad620506c8dcfc40626899c79bb9e78b5f7ba508"
+        },
+        "panel": {
+          "blocks": 36,
+          "by_symbol_ns": {
+            "DenseF16GdnPanel16InputKernel": 60148876,
+            "GdnPrefillFull2048Panel16Kernel": 78549984
+          },
+          "calls": 72,
+          "device_ns": 138698860,
+          "prefill_dispatches": 1443,
+          "signature": "f0ed8e4e309c42a94403ef27882f1e117dcd06708c79db94c19428d5b3dd2e91",
+          "span_ns": 1238488250,
+          "surrounding_signature": "59d18b491f1a15d6c12c52b5be02909c4a38fab7d2e9919dcd9f29ad04b45ad7",
+          "trace_sha256": "f3672ffaca62d6a60152b9ffbf027de2e69667cd89a6cc54855fc7821418700c"
+        }
+      }
+    },
+    "q2-mtp": {
+      "counts": [
+        78,
+        57,
+        71
+      ],
+      "device_gain_pct": 24.486765780804298,
+      "matched_ids": 1024,
+      "order": "ABBABAAB",
+      "passed": true,
+      "pp": {
+        "candidate": [
+          1681.2089972529661,
+          1686.026386439729,
+          1684.797890365843,
+          1681.9758208732085
+        ],
+        "control": [
+          1622.9736651752248,
+          1621.6332116252474,
+          1621.0043538768064,
+          1618.2300147291407
+        ],
+        "median_pct": 3.9373315048343738,
+        "paired_pct": [
+          3.588187123877562,
+          3.9708840663139178,
+          3.9354327665109157,
+          3.939230243157832
+        ]
+      },
+      "tg": {
+        "candidate": [
+          37.1690441125099,
+          37.19764831317815,
+          37.20910336504439,
+          37.19906604014275
+        ],
+        "control": [
+          37.23548232259571,
+          37.280863745512974,
+          37.123859647406235,
+          37.17400014440821
+        ],
+        "median_pct": -0.05549929156448141,
+        "paired_pct": [
+          -0.1784271505071655,
+          -0.22321218977884305,
+          0.22961976057387368,
+          0.06742856737820269
+        ]
+      },
+      "timing_pass": true,
+      "traces": {
+        "control": {
+          "blocks": 36,
+          "by_symbol_ns": {
+            "DenseF16GEMMKernel": 71308880,
+            "GdnEpilogueKernel": 21982702,
+            "GdnPrepAbKernel": 238753,
+            "GdnPrepKqKernel": 6580875,
+            "GdnRowSplitKernel": 84599876
+          },
+          "calls": 180,
+          "device_ns": 184711086,
+          "prefill_dispatches": 1552,
+          "signature": "3706a97a086f99e9026ac53b66925c1c1f717d53238a45df6f83e6add122cd72",
+          "span_ns": 1290629893,
+          "surrounding_signature": "8bdd29c1f376f865675355548ceb5dbd8c2fc169e102000fa6800d006e9c1488",
+          "trace_sha256": "04d30444555a9670e6885378bcd5584dbccbf2392dc727f0b01a468454618725"
+        },
+        "panel": {
+          "blocks": 36,
+          "by_symbol_ns": {
+            "DenseF16GdnPanel16InputKernel": 60373190,
+            "GdnPrefillFull2048Panel16Kernel": 79108125
+          },
+          "calls": 72,
+          "device_ns": 139481315,
+          "prefill_dispatches": 1444,
+          "signature": "44529683c37ebec58649ee2675afb5112dd86633937efb9b285295395c199145",
+          "span_ns": 1249007666,
+          "surrounding_signature": "8bdd29c1f376f865675355548ceb5dbd8c2fc169e102000fa6800d006e9c1488",
+          "trace_sha256": "7f8106624f50c47ce4adf85185c453893c29018b55ce3985ef174c7e4bce1a54"
+        }
+      }
+    }
+  },
+  "gate": {
+    "device_gain_pct": 1.0,
+    "improving_pairs": 3,
+    "max_tg_loss_pct": 2.0,
+    "median_pp_gain_pct": 0.1
+  },
+  "matched_traces": 4,
+  "output_ids": [
+    11,
+    198,
+    1789,
+    11,
+    198,
+    1789,
+    11,
+    198,
+    1789,
+    11,
+    248046,
+    198,
+    248045,
+    74455,
+    198,
+    248068,
+    198,
+    760,
+    1156,
+    682,
+    3106,
+    1092,
+    7701,
+    310,
+    381,
+    264,
+    16421,
+    47739,
+    4691,
+    277,
+    36412,
+    1414,
+    303,
+    14382,
+    13,
+    1049,
+    5686,
+    1040,
+    77796,
+    318,
+    20711,
+    908,
+    15174,
+    46013,
+    8,
+    2468,
+    494,
+    264,
+    45867,
+    2128,
+    11,
+    466,
+    10451,
+    264,
+    1414,
+    421,
+    682,
+    978,
+    33654,
+    19510,
+    1472,
+    10845,
+    5787,
+    11,
+    38645,
+    362,
+    4562,
+    11,
+    466,
+    1010,
+    975,
+    20600,
+    1817,
+    13,
+    271,
+    9764,
+    728,
+    1380,
+    310,
+    22903,
+    1092,
+    411,
+    2493,
+    381,
+    25,
+    271,
+    16,
+    13,
+    1049,
+    7701,
+    310,
+    381,
+    14382,
+    1414,
+    11,
+    10451,
+    494,
+    264,
+    30333,
+    944,
+    466,
+    13263,
+    2128,
+    198,
+    17,
+    13,
+    42618,
+    310,
+    328,
+    7751,
+    1,
+    318,
+    59713,
+    15210,
+    1051,
+    681,
+    328,
+    217796,
+    35991,
+    487,
+    328,
+    38,
+    51795,
+    487,
+    328,
+    34,
+    526,
+    335
+  ],
+  "passed": true,
+  "peak_cpu_mc": 91625,
+  "reference_plan": "119b240bc69f87f6bea2988dc733db6cf7058d837f33120b566f9ee4af44527c",
+  "source": "261df4eb9a0f69c6b2ebb8d7e5ba7bfaad3a7e3c",
+  "tokens_sha256": "e6d20d94f0ec251a0c2db2988aae96f7cd204fa71533b6de766717be0f758ab5",
+  "window": {
+    "hashes": 141,
+    "plan_sha256": "b3b91d6f0ba6c4967726a7af1f62425a20789f842451b5ba25b0649dbd7cdbf3",
+    "release_sha256": "d816f0e5cb5dff42f381850aa17c811779a6b03f21b3455ba60b1c34da1a13a5",
+    "released": "2026-12-16T11:49:59.949541+00:00",
+    "strong_sha256": "d594e0ea5c205d832e7008b667d9413d2a6abe3e759cba16e3938801c0ebaba0"
+  }
+}

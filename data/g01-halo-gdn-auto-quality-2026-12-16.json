@@ -1,0 +1,319 @@
+{
+  "binary": "896ae748db5f345b7812c79bdb91d90ec38287596d0b30f3bba875be3e322e9c",
+  "build": "261df4eb9a0f69c6b2ebb8d7e5ba7bfaad3a7e3c",
+  "cases": {
+    "q2-ar": {
+      "arms": [
+        "control",
+        "panel"
+      ],
+      "candidate": {
+        "exact_recall": {
+          "accepted": 0,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 7,
+          "completion": 6,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 0,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 9,
+          "completion": 8,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 0,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 18,
+          "completion": 17,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "control": {
+        "exact_recall": {
+          "accepted": 0,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 7,
+          "completion": 6,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 0,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 9,
+          "completion": 8,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 0,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 18,
+          "completion": 17,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "identical_counts": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "identical_visible": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "matched": true,
+      "min_host_available_bytes": {
+        "control": 79501930496,
+        "panel": 79488774144
+      },
+      "passes": [
+        3,
+        3
+      ],
+      "preparation": {
+        "greedy_bytes_reported": 400308000,
+        "packs": {
+          "LIE_HC_DOWN_TILE12": {
+            "consumer": "packed",
+            "mirror_bytes": 645756160,
+            "profile": 2,
+            "state": "ready"
+          },
+          "LIE_HC_UP_PANEL_MODEL": {
+            "consumer": "panel",
+            "mirror_bytes": 629145600,
+            "state": "ready"
+          },
+          "LIE_HC_UP_TILE12": {
+            "consumer": "packed",
+            "mirror_bytes": 639672320,
+            "state": "ready"
+          }
+        }
+      },
+      "qualified": true,
+      "regressions": []
+    },
+    "q2-mtp": {
+      "arms": [
+        "control",
+        "panel"
+      ],
+      "candidate": {
+        "exact_recall": {
+          "accepted": 1,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 5,
+          "completion": 6,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 3,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 6,
+          "completion": 8,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 7,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 10,
+          "completion": 17,
+          "drafted": 9,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "control": {
+        "exact_recall": {
+          "accepted": 1,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 5,
+          "completion": 6,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 3,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 6,
+          "completion": 8,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 7,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 10,
+          "completion": 17,
+          "drafted": 9,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "identical_counts": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "identical_visible": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "matched": true,
+      "min_host_available_bytes": {
+        "control": 80525365248,
+        "panel": 80486690816
+      },
+      "passes": [
+        3,
+        3
+      ],
+      "preparation": {
+        "greedy_bytes_reported": null,
+        "packs": {
+          "LIE_HC_DOWN_TILE12": {
+            "reason": "request_mode",
+            "state": "native"
+          },
+          "LIE_HC_UP_PANEL_MODEL": {
+            "consumer": "panel",
+            "mirror_bytes": 629145600,
+            "state": "ready"
+          },
+          "LIE_HC_UP_TILE12": {
+            "reason": "model_scope",
+            "state": "native"
+          }
+        }
+      },
+      "qualified": true,
+      "regressions": []
+    }
+  },
+  "fixture_plan": "0e2e2e9513f229856754c3333e75d7410173da61693347b542e46f9e6e5d4e57",
+  "hip": "c9aa645b9bcd7e011798c44166ba65f4474bc27509be2e33c476f20fe6fefe24",
+  "inputs": {
+    "exact_recall": "9990a9abb239038e4dc3ecb01906b0bcff920c74138d55c4419a792c6904f22e",
+    "structured_math": "6856782a09f149268f2784987535bf1b1559f5ca00e90ece366513b51e5f0fa2",
+    "typed_tool": "92f5b20bfb0aec4031550cdf0c4fd9a5a14b8163e360da519c82820f1e19beed"
+  },
+  "passed": true,
+  "peak_cpu_mc": 78500,
+  "physical": {
+    "exact_recall": 3051,
+    "structured_math": 3062,
+    "typed_tool": 3369
+  },
+  "qualified": true,
+  "reference_quality": "d3250e3ee312947b650b44e36b053baeef6340e6b6f5f56e4edba920381f08fa",
+  "timing_plan": "b3b91d6f0ba6c4967726a7af1f62425a20789f842451b5ba25b0649dbd7cdbf3",
+  "window": {
+    "hashes": 58,
+    "plan_sha256": "a0a2d91888ed9b14ec9a756ee578204347978d9248cfcccd7b2b58f2af9720b5",
+    "release_sha256": "35aeed2bdb976e3673054b402b44a47aed38fe01e512de1051af3d44f701308f",
+    "released": "2026-12-16T11:52:58.915164+00:00",
+    "strong_sha256": "77da5841ad712de819837e0cec010c8b9c1acfa2a02238b222aa5b161d0715b9"
+  }
+}
