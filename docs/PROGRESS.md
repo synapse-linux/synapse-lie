@@ -117,6 +117,62 @@ and two empty external scans. Peak CPU was 94.5 °C. The verified binary
 clone shared storage and the disk cache budget was zero. Available space
 on the entire volume fell by 1,474,560 bytes. No runtime default changed.
 
+## Q2 C8 target and draft work on December 16
+
+G01.B / ECO-P0-02. The same 1,024 delivered IDs cost 1,024 target
+positions in AR and 1,380 in MTP. The MTP executor grouped 694 base rows
+and 686 verification positions in 99 calls. It accepted 330 proposals.
+The remaining 356 positions explain the extra target evaluations.
+Q2 down cost about 29% more in total even though its cost per position
+was about 4% lower. A smaller call count alone cannot predict decode speed.
+
+| Trace | Targets | Positions | Draft (ms) | Full head within draft (ms) | Restore (ms) | Q2 down (ms) | Q2 down per position (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 135 | 1024 | 0.00 | 0.00 | 0.00 | 1408.17 | 1.375 |
+| MTP | 99 | 1380 | 583.27 | 294.64 | 361.90 | 1823.93 | 1.322 |
+| Off | 99 | 1380 | 584.26 | 294.82 | 361.74 | 1821.64 | 1.320 |
+| Both | 99 | 1380 | 583.44 | 294.85 | 361.24 | 1822.26 | 1.320 |
+
+These are sums of profiled kernel durations on ordinary GDN. AR and MTP
+share build `cb6048206`. Off and Both use `4e70ddd51` in MTP mode,
+with the two prefill controls disabled or enabled together. The input,
+per-user outputs and counts agree across the applicable arms. The sums
+exclude the 32 prompt blocks and include narrow groups and single calls.
+They can include adjacent buffer operations between embeddings. They
+are unsuitable for computing throughput, estimating time saved by
+deferred GDN or subtracting costs from the unprofiled comparison.
+
+Each MTP trace contains 76 targets of width 16 and 23 narrower targets.
+The latter account for 1,698–1,701 ms of summed kernel time. Each trace
+has 12,816 restore launches, one per recurrent layer per rejection.
+The draft head and restore are separate. The full head column is a
+subset of the draft column. Its 95 projections include 90 mixed batches
+and five full-only batches. Three more used only the small head.
+
+In the integrated provider, `Executor::MtpHeads` in `rocm/batch.cpp`
+projects all 248,320 logits for each row in a mixed batch. It then
+gathers the small vocabulary for some rows. The trace shows 460 such
+gathers. The reduced path uses 98,304 prefix rows plus a 1,024-row
+table. Relative to computing just those outputs, the mixed path creates
+68,536,320 additional scalar logits out of 170,099,200 in full projections.
+At least one request in each mixed group still needs every weight row.
+This ratio gives neither a bandwidth saving nor an expected speedup.
+
+A candidate could share the prefix projection, then evaluate the remaining
+vocabulary only for full rows and the exact per-session table for small
+rows. Compare split launches, table reads and copies with the current
+single projection. Preserve FP32 accumulation order, index remapping,
+tie handling and cancellation. The 688 draft argmax completions count
+device work. Only 686 proposals entered verification. The two additional
+completions need a host-side explanation before changing reuse policy.
+
+Rebuild `g01-halo-q2-c8-decode-work-2026-12-16.json` with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_decode_work.py evidence`
+in the unified worktree. The reader verifies both retained trace windows
+and the unprofiled control, then counts all target positions, restores,
+mixed gathers and draft selections. Use `--table --check-table docs/PROGRESS.md`.
+No model run or new device trace was needed.
+
 ## Q2 C8 SSD section comparison on December 16
 
 G01.B / ECO-P0-02 and ECO-P0-05. All 136 checkpoint sections per user
