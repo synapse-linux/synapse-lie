@@ -79,6 +79,35 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>Each rate in tokens/s uses the sum of four phase times per walk, covering 8,192 prompt tokens and four 128-token decode probes. Medians and ranges cover four walks per row. Snapshot capture and restore are outside the timers. Both modes missed timing limits at individual depths. The smaller reservation did not establish a stable speedup. See the <a href="data/g01-halo-q4-index-storage-2026-12-16.json">paired measurements, clocks and limits</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-halo-reverse-c8">
+  <h2 id="g01-halo-reverse-c8">Does the first start affect prefill?</h2>
+  <p>Halo, December 16. Eight simultaneous 8K prompts under FAIR, 2,048 tokens per chunk and 128 generated per user. A is the rebuilt December 11 source. B is the development build <code>cb6048206</code>. Each pair runs the same two executables. AB starts A first and BA starts B first. Changes compare B against A in tokens/s.</p>
+  <p>The first Q4 AR loss did not recur. On B, Q2 prefill with MTP was 1.83% below AR originally and 1.99% below AR here. Both windows ran AR, MTP, MTP, AR pairs. Mode order is still a possible influence.</p>
+  <div class="suite-map-table"><table id="g01-halo-reverse-c8-table"><thead><tr><th scope="col">Model</th><th scope="col">AR pair</th><th scope="col">Initial order</th><th scope="col">Initial PP change</th><th scope="col">New order</th><th scope="col">New PP change</th><th scope="col">First slower twice</th></tr></thead><tbody>
+    <tr><th scope="row">Q2</th><td data-label="AR pair">First</td><td data-label="Initial order">AB</td><td data-label="Initial PP change">+5.004%</td><td data-label="New order">BA</td><td data-label="New PP change">+0.253%</td><td data-label="First slower twice">No</td></tr>
+    <tr><th scope="row">Q2</th><td data-label="AR pair">Later</td><td data-label="Initial order">BA</td><td data-label="Initial PP change">-0.473%</td><td data-label="New order">AB</td><td data-label="New PP change">+0.060%</td><td data-label="First slower twice">Yes</td></tr>
+    <tr><th scope="row">Q4</th><td data-label="AR pair">First</td><td data-label="Initial order">BA</td><td data-label="Initial PP change">-8.625%</td><td data-label="New order">AB</td><td data-label="New PP change">-0.002%</td><td data-label="First slower twice">No</td></tr>
+    <tr><th scope="row">Q4</th><td data-label="AR pair">Later</td><td data-label="Initial order">AB</td><td data-label="Initial PP change">-0.049%</td><td data-label="New order">BA</td><td data-label="New PP change">+0.047%</td><td data-label="First slower twice">No</td></tr>
+  </tbody></table></div>
+  <h3>Second window, aggregate tokens/s</h3>
+  <p>Each rate pools two runs per build. PP and TG use diagnostic phase timing. Wall TG includes prefill. Both first starts remain in the totals.</p>
+  <div class="suite-map-table"><table id="g01-halo-reverse-c8-rates"><thead><tr><th scope="col">Model</th><th scope="col">Mode</th><th scope="col">PP A / B</th><th scope="col">TG A / B</th><th scope="col">TG range B</th><th scope="col">Wall TG A / B</th></tr></thead><tbody>
+    <tr><th scope="row">Q2</th><td data-label="Mode">AR</td><td data-label="PP A / B">1162.60 / 1164.41</td><td data-label="TG A / B">89.26 / 89.33</td><td data-label="TG range B">88.62–90.05</td><td data-label="Wall TG A / B">15.03 / 15.05</td></tr>
+    <tr><th scope="row">Q2</th><td data-label="Mode">MTP</td><td data-label="PP A / B">1141.04 / 1141.28</td><td data-label="TG A / B">79.79 / 79.48</td><td data-label="TG range B">79.33–79.64</td><td data-label="Wall TG A / B">14.51 / 14.50</td></tr>
+    <tr><th scope="row">Q4</th><td data-label="Mode">AR</td><td data-label="PP A / B">1185.90 / 1186.16</td><td data-label="TG A / B">73.02 / 72.99</td><td data-label="TG range B">72.93–73.06</td><td data-label="Wall TG A / B">14.72 / 14.72</td></tr>
+    <tr><th scope="row">Q4</th><td data-label="Mode">MTP</td><td data-label="PP A / B">1186.89 / 1187.54</td><td data-label="TG A / B">71.29 / 71.34</td><td data-label="TG range B">71.31–71.37</td><td data-label="Wall TG A / B">14.65 / 14.66</td></tr>
+  </tbody></table></div>
+  <h3>Time spent preparing rows</h3>
+  <p>Each value sums 32 intervals from submission to readiness, including queueing. These intervals can overlap inference. The range covers the seven later runs of each model.</p>
+  <div class="suite-map-table"><table id="g01-halo-reverse-c8-readers"><thead><tr><th scope="col">Model</th><th scope="col">Window</th><th scope="col">Opening build</th><th scope="col">First reader (ms)</th><th scope="col">Other seven (ms)</th></tr></thead><tbody>
+    <tr><th scope="row">Q2</th><td data-label="Window">Original</td><td data-label="Opening build">A</td><td data-label="First reader (ms)">4301.3</td><td data-label="Other seven (ms)">157.3–174.6</td></tr>
+    <tr><th scope="row">Q2</th><td data-label="Window">Reverse</td><td data-label="Opening build">B</td><td data-label="First reader (ms)">166.9</td><td data-label="Other seven (ms)">155.8–169.5</td></tr>
+    <tr><th scope="row">Q4</th><td data-label="Window">Original</td><td data-label="Opening build">B</td><td data-label="First reader (ms)">6458.7</td><td data-label="Other seven (ms)">154.7–161.1</td></tr>
+    <tr><th scope="row">Q4</th><td data-label="Window">Reverse</td><td data-label="Opening build">A</td><td data-label="First reader (ms)">157.4</td><td data-label="Other seven (ms)">155.0–163.0</td></tr>
+  </tbody></table></div>
+  <p>The two original slow starts had higher reader times. The measurements cannot isolate disk service. All 128 sequences and speculation counts matched the archive in the repeat. See the <a href="data/g01-halo-reverse-c8-2026-12-16.json">durations, stream hashes and sampled I/O</a> and the <a href="#g01-halo-physical-c8">original comparison</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-physical-c8">
   <h2 id="g01-halo-physical-c8">Eight simultaneous 8K prompts on Halo</h2>
   <p>Development comparison on December 16. The FAIR core ran eight different prompts with 2,048-token chunks and 128 generated tokens each, without KV reuse. A is the rebuilt December 11 runtime. B is <code>cb6048206</code>. Both use the same cohort client.</p>
@@ -89,7 +118,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">Q4</th><td data-label="Mode">AR</td><td data-label="PP A / B">1185.92 / 1132.22</td><td data-label="TG A / B">72.95 / 72.84</td><td data-label="TG range B">72.58–73.11</td><td data-label="Wall TG A / B">14.72 / 14.18</td></tr>
     <tr><th scope="row">Q4</th><td data-label="Mode">MTP</td><td data-label="PP A / B">1185.70 / 1184.75</td><td data-label="TG A / B">70.81 / 70.67</td><td data-label="TG range B">70.36–70.99</td><td data-label="Wall TG A / B">14.62 / 14.60</td></tr>
   </tbody></table></div>
-  <p>All 128 output sequences matched the archive. MTP used fewer dispatches but spent longer in decode. Q4 AR prefill on B reached 1,083.88 then 1,185.07 tokens/s. The first run remains in the totals pending investigation. See the <a href="data/g01-halo-physical-c8-2026-12-16.json">sample times and proposal counts</a>. The HTTP tests below use staggered arrivals.</p>
+  <p>All 128 output sequences matched the archive. MTP used fewer dispatches but spent longer in decode. Q4 AR prefill on B reached 1,083.88 then 1,185.07 tokens/s. The first run remains in the totals in both windows. See the <a href="data/g01-halo-physical-c8-2026-12-16.json">sample times and proposal counts</a>. The HTTP tests below use staggered arrivals.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-halo-staggered-pairs">
