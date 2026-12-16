@@ -40,6 +40,15 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>Model loading, tokenization, capture and restore or replay have separate timing. With <code>--concurrency N</code> the benchmark prefills the N independent sequences serially and reports aggregate decode over the common wall interval. Compare C1 and multiuser data under their own workload. <code>--suite corpus-walk-core</code> measures the physical-ID walk through the shared C17 core, using an explicit <code>--tokens-file</code> and C1.</p>
 </section>
+<section class="manual-section" aria-labelledby="g01-halo-q2-auto">
+  <h2 id="g01-halo-q2-auto">Automatic first-block selection on Halo Q2</h2>
+  <p>December 16 development comparison. The first 2,048 tokens use four-head attention and packed SSM input in both AR and MTP. The next three increments keep their previous kernel sequences. Each C1 walk uses 262,273 allocated positions, YaRN2, 2,048-token chunks and 128 generated tokens per point. Serving cache reuse is off. Snapshot capture and restore are outside PP and TG.</p>
+  <div class="suite-map-table"><table id="g01-halo-q2-auto-table"><thead><tr><th scope="col">Mode at 2K</th><th scope="col">Control PP / TG</th><th scope="col">Automatic PP / TG</th><th scope="col">Paired PP change</th></tr></thead><tbody>
+    <tr><th scope="row">AR</th><td data-label="Control PP / TG">1,552.23 / 30.25</td><td data-label="Automatic PP / TG">1,688.04 / 30.20</td><td data-label="Paired PP change">+8.603%</td></tr>
+    <tr><th scope="row">MTP</th><td data-label="Control PP / TG">1,602.01 / 37.57</td><td data-label="Automatic PP / TG">1,673.79 / 37.57</td><td data-label="Paired PP change">+4.475%</td></tr>
+  </tbody></table></div>
+  <p>Rates are medians in tokens/s. The last column uses the median of four paired changes per mode. Both builds used the same release flags. All 8,192 timed output IDs matched. See the <a href="data/g01-halo-ssm-auto-2026-12-16.json">paired samples and separate kernel profiles through 8K</a> and the <a href="qwen-q2-q4-release-20261205.html">December 5 release</a> for the full historical walk.</p>
+</section>
 <section class="manual-section" id="g01-halo-q2-ssm">
   <h2>Halo Q2 at C1 with packed prefill input</h2>
   <p>December 13 development build <code>afe9b36ac</code>. The mixer writes the layout the next SSM operations consume. Each process runs the same 2,048-token prompt with native capacity 4,096, a single 2,048-token chunk, 128 generated tokens and cache off. The release walk above uses a larger allocation.</p>
