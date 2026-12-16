@@ -4357,6 +4357,11 @@ The original Q2 profile admits up to eight sequences, with a configured
 (omit temperature or set it to zero). This profile disables cross-request
 KV retention. Each active generation still has its own KV state.
 [Serving checks and limits](docs/PROGRESS.md#december-16--spark-q2-serving-at-eight-slots).
+At 12:42 UTC on December 16, 19 completed requests averaged 1,628.23
+computed prompt tokens/s over executor prefill time. The eight-slot build
+uses generic QSA even with a single active prompt. The earlier deep QSA
+results above apply to the single-slot configuration.
+[Serial prefill qualification](docs/DGX-SPARK.md#serial-prefill-with-multiple-state-slots).
 
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive

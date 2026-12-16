@@ -58,6 +58,51 @@ static lie_cuda_qwen4exp_attention_args descriptor(unsigned rows,unsigned contex
     a.index.scores=a.selection.scores=loan(z.index.scores);
     return a;
 }
+void lie_test_qsa_phase_binding(uint32_t slots,uint32_t native,uint32_t refine);
+static void check_serial_windows(unsigned native) {
+    /* Hold the prefix constant. The three short calls have the lengths of
+     * the observed service tails, without importing private prompt tokens. */
+    const unsigned start=233472u,capacity=262144u;
+    const unsigned rows[]={532u,1220u,1884u,2048u};
+    const unsigned full_tiles[]={2u,4u,7u,8u};
+    const uint64_t scores=256u*65536u*4u;
+    for(unsigned slots=0;slots<=9u;++slots) {
+        int enabled=slots==1u;
+#if LIE_SPARK_QSA_MULTISLOT_PREFILL
+        enabled=slots>=1u&&slots<=8u;
+#endif
+        unsigned mask=lie_cuda_qsa_native_prefill_variants(12,1,48,slots,8,256,capacity);
+        unsigned deep=lie_cuda_qsa_refine_geometry(slots,8,256,capacity);
+        assert(mask==(enabled?native:0u)&&deep==(unsigned)enabled);
+        assert(!lie_cuda_qsa_window_variants(LIE_CUDA_QMM_DECODE,mask,deep));
+        if(!slots||slots>8u)continue;
+        lie_test_qsa_phase_binding(slots,mask,deep);
+        const unsigned pp=lie_cuda_qsa_window_variants(LIE_CUDA_QMM_PREFILL,mask,deep);
+        assert(pp==(enabled?(native|LIE_CUDA_QWEN4EXP_QSA_REFINE):0u));
+        for(unsigned j=0;j<sizeof(rows)/sizeof(*rows);j++) {
+            unsigned n=rows[j],eligible=0;
+            lie_cuda_qwen4exp_attention_args a=descriptor(n,start+n,capacity,LIE_CUDA_QMM_PREFILL,pp);
+            assert(lie_cuda_qwen4exp_attention_validate(&a,NULL,NULL)==LIE_OK);
+            for(unsigned at=0;at<n;at+=256u) {
+                unsigned tile=n-at<256u?n-at:256u;
+                eligible+=(pp&LIE_CUDA_QWEN4EXP_QSA_REFINE)&&
+                    lie_cuda_qsa_refine_prefill_regime(a.mode,tile,start+at+tile,capacity);
+            }
+            assert(eligible==(enabled?full_tiles[j]:0u));
+            assert(a.index.scores.bytes==scores+(enabled?scores+256u*(8192u+12u):0u));
+            /* The runtime can replan without the refinement tail on pressure. */
+            a=descriptor(n,start+n,capacity,LIE_CUDA_QMM_PREFILL,
+                lie_cuda_qsa_window_variants(LIE_CUDA_QMM_PREFILL,mask,0u));
+            assert(a.index.scores.bytes==scores);
+            assert(lie_cuda_qwen4exp_attention_validate(&a,NULL,NULL)==LIE_OK);
+        }
+    }
+    assert(!lie_cuda_qsa_refine_geometry(1,4,256,capacity));
+    assert(!lie_cuda_qsa_refine_geometry(1,8,128,capacity));
+    assert(!lie_cuda_qsa_refine_geometry(1,8,256,131327u));
+    assert(lie_cuda_qsa_refine_geometry(1,8,256,131328u));
+    assert(!lie_cuda_qsa_refine_geometry(1,8,256,capacity+1u));
+}
 int main(void) {
     (void)lie_test_attn_block_spans; /* Other consumers use this shared helper. */
     unsigned cases=0,defects=0;
@@ -106,7 +151,7 @@ int main(void) {
         LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE);
     assert(!lie_cuda_qsa_native_prefill_variants(12,0,48,1,8,256,131072));
     assert(!lie_cuda_qsa_native_prefill_variants(12,1,47,1,8,256,131072));
-    assert(!lie_cuda_qsa_native_prefill_variants(12,1,48,2,8,256,131072));
+    check_serial_windows(native);
     assert(!lie_cuda_qsa_native_prefill_variants(12,1,48,1,16,256,131072));
     assert(!lie_cuda_qsa_native_prefill_variants(12,1,48,1,8,128,131072));
     assert(!lie_cuda_qsa_native_prefill_variants(12,1,48,1,8,256,262145));

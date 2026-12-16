@@ -36,7 +36,10 @@ uint32_t lie_cuda_qwen4exp_shared_q8_vector_enabled(void){return variants[4];}
 uint32_t lie_cuda_qwen4exp_hc_q8_variant(void){return variants[5];}
 uint32_t lie_cuda_q8_0_paired_stage_enabled(void){return variants[6];}
 cudaError_t cudaGetDevice(int *d){*d=0;return cudaSuccess;}
-cudaError_t cudaGetDeviceProperties(struct cudaDeviceProp *p,int d){assert(d==0);memset(p,0,sizeof(*p));p->major=12;p->minor=1;return cudaSuccess;}
+cudaError_t cudaGetDeviceProperties(struct cudaDeviceProp *p,int d){
+    assert(d==0);memset(p,0,sizeof(*p));p->major=12;p->minor=1;
+    p->multiProcessorCount=48;return cudaSuccess;
+}
 cudaError_t cudaRuntimeGetVersion(int *v){*v=13030;return cudaSuccess;}
 cudaError_t cudaDriverGetVersion(int *v){*v=13030;return cudaSuccess;}
 lie_status lie_state_identity_files(const int *fds,size_t n,const char *policy,
@@ -65,6 +68,33 @@ static lie_status cohort_start_status=LIE_OK;
 static int32_t pick=260;
 static lie_sequence *running;
 static lie_qwen4exp_config config={.vocabulary=263};
+#if LIE_SPARK_QSA_MULTISLOT_PREFILL
+static void check_multislot_identity(lie_model *m) {
+    lie_state_identity id;uint64_t domain;lie_error e={0};
+    const lie_cuda_qwen4exp_admission saved=m->plan;
+    const lie_qwen4exp_config original=config;
+    config.down_physical_width=768;config.expert_width=640;
+    m->plan.resolved.context=262144;m->plan.resolved.chunk=2048;
+    m->plan.runtime.qsa_tile_rows=256;m->plan.resolved.kv_bits=8;
+    for(unsigned slots=1;slots<=8;slots++) {
+        m->plan.resolved.sessions=slots;
+        assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
+        assert(strstr(identity_policy,"/qsa-refine-deep=1"));
+        assert(strstr(identity_policy,"/qsa-fullwarp=1"));
+        assert(strstr(identity_policy,"/qsa-register-select=1"));
+        assert(!!strstr(identity_policy,"/qsa-multislot=1")==(slots>1));
+    }
+    m->plan.resolved.context=65536;
+    assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
+    assert(strstr(identity_policy,"/qsa-fullwarp=1/qsa-multislot=1"));
+    assert(!strstr(identity_policy,"/qsa-refine-deep="));
+    m->plan.resolved.context=262144;
+    config.down_physical_width=config.expert_width; /* Q4 */
+    assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
+    assert(!strstr(identity_policy,"/qsa-"));
+    config=original;m->plan=saved;
+}
+#endif
 const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m){assert(m);return &config;}
 lie_status lie_cuda_qwen4exp_runtime_create(const lie_qwen4exp_gguf *m,lie_cuda_qwen4exp_weights *w,
     lie_qwen4exp_ple_table *p,lie_io *i,lie_cuda_memory *a,const lie_cuda_qwen4exp_runtime_options *o,
@@ -173,6 +203,9 @@ int main(void) {
     m.plan.resolved.context=32;m.plan.resolved.chunk=4;
     assert(lie_gguf_open(path,&m.file,&e)==LIE_OK);
     check_variant_identity(&m);
+#if LIE_SPARK_QSA_MULTISLOT_PREFILL
+    check_multislot_identity(&m);
+#endif
     assert(lie_qwen_gguf_tokenizer_create(m.file,1048576,&m.tokenizer,&e)==LIE_OK);
     lie_sequence *q=NULL;assert(lie_sequence_create(&m,&q,&e)==LIE_OK);running=q;
     lie_generation_options generation=q->generation;

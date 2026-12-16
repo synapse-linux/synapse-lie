@@ -1,3 +1,53 @@
+## December 16 — Spark serial prefill across slots
+
+G01.B, SP14/17/18. The shared core passes max-active through batch
+admission to CUDA state slots. In the retained eight-slot server,
+two comparisons with one bypass the three native QSA prefill leaves.
+At 12:42:02 UTC the unchanged service was idle with 19 completed
+requests, zero failures and 2,141,379 computed prompt tokens over
+1,315.158 seconds. Three observed partial calls account for 5.680 s
+in total. The larger question is how the slot policy affects full
+calls at depth. The [candidate](DGX-SPARK.md#serial-prefill-with-multiple-state-slots)
+is disabled by default.
+
+Seven host tests passed in GCC Release, Clang Debug and Clang Debug
+with ASan/UBSan. The
+fixtures use opaque loans and CUDA declarations. They exercise the
+real C17 attention planner, phase binding and checkpoint identity.
+At a fixed prefix of 233,472 tokens, calls of 532, 1,220, 1,884 and
+2,048 tokens admit 2, 4, 7 and 8 full refinement tiles in the
+candidate with sufficient workspace. The three partial shapes still
+exclude the fixed-2048 IQ2 gate/up and Q2 down projections. Both
+configurations reject invalid layouts. On a constrained plan the
+fixture rebinds without deep refinement and checks the next slot.
+No new CUDA build, GPU result or service change follows from these tests.
+
+From the unified checkout with the documented host dependencies, run
+
+~~~bash
+set -eu
+for san in OFF ON; do
+  b="build/qsa-serial-$san"
+  cmake -S . -B "$b" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=clang \
+    -DBUILD_TESTING=ON -DLIE_SANITIZERS="$san"
+  cmake --build "$b" --parallel 3 --target test-qsa-refine-model-arena \
+    test-qsa-refine-multislot test-qwen4exp-executor test-qwen4exp-executor-multislot \
+    test-qwen4exp-q2-experts-contract test-qwen4exp-resources test-qwen4exp-attention-multi
+  ctest --test-dir "$b" --no-tests=error --output-on-failure \
+    -R '^(qsa-refine-(model-arena|multislot)|qwen4exp-(executor-(lifecycle|multislot)|q2-experts-output-tile-contract|resource-lifecycle|attention-multi-storage))-cpu$'
+done
+~~~
+
+Local receipts in `evidence/g01-spark-serial-qsa-20261216-r1/` include
+the control, both test runs, two expected CMake rejections and the
+server disassembly. The first configure lacked libyaml metadata.
+The repeat used the retained package through PKG_CONFIG_PATH. The
+older GCC build directory needed explicit reconfiguration to discover
+the new targets after an incremental make failed.
+LeakSanitizer failed under tracing. All seven passed outside tracing
+with leak detection enabled. The AArch64 offset check uses only
+the project header and stddef after the host stdio probe failed.
+
 ## December 16 — Q4 cold handoff and Spark service counters
 
 The [Q4 diagnostic replay](../tools/qualification/qwen-mtp-confidence/README.md#cold-q4-handoff-timing)

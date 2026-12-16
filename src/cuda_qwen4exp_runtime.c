@@ -623,8 +623,8 @@ static lie_status cohort_bind_and_submit(lie_cuda_qwen4exp_runtime *r,
  * bootstrap plan. No CUDA query or registry lookup occurs in this hot path. */
 static void bind_phase_policy(lie_cuda_qwen4exp_runtime *r,uint32_t mode,
     uint32_t refine_prefill) {
-    const uint32_t qsa_variants=mode==LIE_CUDA_QMM_PREFILL?
-        (r->qsa_native_prefill|(refine_prefill?LIE_CUDA_QWEN4EXP_QSA_REFINE:0u)):0u;
+    const uint32_t qsa_variants=lie_cuda_qsa_window_variants(mode,
+        r->qsa_native_prefill,refine_prefill);
     for(uint32_t i=0;i<LIE_QWEN4EXP_Q2_LAYERS;++i) {
         lie_cuda_qwen4exp_decoder_layer *layer=&r->layers[i];
         lie_cuda_qwen4exp_ffn_args *ffn=layer->kind==LIE_QWEN4EXP_RECURRENT?
@@ -906,12 +906,10 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     if(r->device!=o->gdn_launch.device)
         return fail(e,LIE_INVALID,"Qwen4Exp runtime launch belongs to another CUDA device");
 #if LIE_SPARK_QSA_REFINE_PREFILL
-    /* This candidate is qualified separately for the original Q2 C1
-     * prefill shape. Both decode descriptors and other model/slot
-     * configurations keep the generic attention workspace. */
-    if(state_slots==1u&&config->down_physical_width!=config->expert_width&&
-       o->kv_bits==8u&&qsa_tile==256u&&o->context_capacity>=131328u&&
-       o->context_capacity<=262144u) {
+    /* Only the serial prefill descriptor may borrow the refinement arena.
+     * The workspace budget check in begin() still applies per window. */
+    if(config->down_physical_width!=config->expert_width&&
+       lie_cuda_qsa_refine_geometry(state_slots,o->kv_bits,qsa_tile,o->context_capacity)) {
         s=lie_cuda_qsa_refine_prepare(&r->qsa_refine_prefill,e);
         if(s!=LIE_OK)return s;
     }
@@ -928,7 +926,7 @@ lie_status lie_cuda_qwen4exp_runtime_create(
     if(sms<=0||threads<=0||(uint32_t)sms!=o->gdn_launch.sms)
         return fail(e,LIE_BACKEND_FAILED,"Qwen4Exp runtime reduction device attributes differ from its launch profile");
 #if LIE_SPARK_QSA_NATIVE_SCORE || LIE_SPARK_QSA_NATIVE_SELECT
-    if(state_slots==1u&&config->down_physical_width!=config->expert_width) {
+    if(lie_cuda_qsa_prefill_slots(state_slots)&&config->down_physical_width!=config->expert_width) {
         struct cudaDeviceProp prop={0};
         s=cuda_ok(cudaGetDeviceProperties(&prop,r->device),e);if(s!=LIE_OK)return s;
         r->qsa_native_prefill=lie_cuda_qsa_native_prefill_variants(prop.major,prop.minor,

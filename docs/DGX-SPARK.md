@@ -40,6 +40,37 @@ on Q2 and 5.71 tok/s on Q4. The average decode batch contains 6.86 rows on
 both models. This screen closes the short cohort observation. The remaining
 long-context cohort and integrated acceptance gates stay open.
 
+## Serial prefill with multiple state slots
+
+SP14 supplies the attention implementations. SP17 and SP18 still need
+device qualification for the following change. The December 16 Q2 server
+allocates eight state slots. Build `162ab9784` uses that capacity to
+exclude the full-warp scorer, register selector and deep refinement even
+when the cold-exclusive scheduler admits one prompt at a time. Full
+2,048-token calls on two long prompts slow by 10.19% and 9.76% between
+the 142K–194K and 194K–228K intervals. The counters alone cannot
+attribute the slowdown to a kernel.
+
+The private build switch `LIE_SPARK_QSA_MULTISLOT_PREFILL` defaults to
+OFF. With all three native QSA options enabled, ON admits original Q2
+serial prefill at two through eight resident slots under the existing
+GB10, KV8, depth and tile conditions. Each window owns one selected
+sequence. The runtime binds generic decode descriptors for both single
+and cohort decode. The workspace planner may drop refinement before
+submission under memory pressure. The checkpoint identity separates
+the experimental policy. Expert dispatch, precision and the release
+preset stay unchanged.
+
+Before any promotion, run fixed-operand QSA parity, check original
+Q2 output IDs, prefill logits, task quality and peak memory, then
+capture the selected kernels in a separate trace. Compare OFF and ON
+with the same slot capacity, prompt, context, chunk and cache state.
+Use one active prompt first, then staggered users, cancellation and
+decode resumption. Keep the fixed physical PP2048/chunk2048 gain
+comparison separate from long-context diagnostics. Keep Q4 and C1 as
+unchanged controls.
+[Host checks and pending GPU evidence](PROGRESS.md#december-16--spark-serial-prefill-across-slots).
+
 ## Original Antirez Q4 AR integration
 
 The existing Q2 and Q4 catalogue validators admit the same 48-layer trunk
