@@ -90,6 +90,14 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>We tested both options off, the Panel16 recurrent path, both paths together and the deferred HC residual path, then reversed the order. The combination improved prefill in both halves. Its 1.39% pooled gain was smaller than the 2.00% spread between control starts. Decode changed by −0.11%. All 64 sequences matched. Both options remain off by default.</p>
   <p><a href="data/g01-halo-q2-prefill-c8-2026-12-16.json">Eight observations, proposal counts and selection criteria (JSON)</a></p>
+  <h3 id="g01-halo-selector-traces-c8">What changed on the GPU?</h3>
+  <p>Two separate MTP profiles using the rebuilt adapter confirmed the selected paths in all 32 full prompt chunks. The table sums device durations across the cohort. Use the unprofiled runs above for speed.</p>
+  <div class="suite-map-table"><table id="g01-halo-selector-traces-c8-table"><thead><tr><th scope="col">MTP paths</th><th scope="col">Panel16 / fused</th><th scope="col">Resume / fence</th><th scope="col">GDN + projection (ms)</th><th scope="col">HC groups (ms)</th><th scope="col">Restores</th><th scope="col">Restore (ms)</th></tr></thead><tbody>
+    <tr><th scope="row">Off</th><td data-label="Panel16 / fused">0 / 1152</td><td data-label="Resume / fence">0 / 1472</td><td data-label="GDN + projection (ms)">4920.73</td><td data-label="HC groups (ms)">9463.24</td><td data-label="Restores">12816</td><td data-label="Restore (ms)">361.74</td></tr>
+    <tr><th scope="row">Both</th><td data-label="Panel16 / fused">1152 / 0</td><td data-label="Resume / fence">1472 / 0</td><td data-label="GDN + projection (ms)">4381.28</td><td data-label="HC groups (ms)">9000.53</td><td data-label="Restores">12816</td><td data-label="Restore (ms)">361.24</td></tr>
+  </tbody></table></div>
+  <p>Of 427,836 launches in each trace, 6,720 changed in prefill and 215 startup copy or fill operations changed order. All remaining symbols and launch dimensions matched. Each setting still needed 12,816 restore calls for 356 rejected drafts.</p>
+  <p><a href="data/g01-halo-q2-mtp-traces-c8-2026-12-16.json">Per-chunk timings and launch comparison (JSON)</a></p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-halo-modes-c8">
