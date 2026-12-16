@@ -271,6 +271,21 @@ row IDs for each forward. It retains the staged rows until the final
 copy completes or the owner cancels the ticket. The provider recipe
 hash also identifies this numerical prefill policy.
 
+On the optimized HIP provider, MTP models with a configured prefill
+capacity of at least 2,048 record `/target-2k-on-v1` or
+`/target-2k-off-v1` in the SSD policy. These distinguish the shared
+target prefill setting for all widths and quantizations in that build.
+The key describes the permitted path. A given call can still be ineligible.
+Both values deliberately miss older entries that omitted the setting.
+The first request may need to recompute the prefix. No file migration
+or deletion is required. AR and sub-2K allocations retain their normal keys.
+
+For gfx1151 Q2 the C1 Panel16 and deferred HC choices, including the
+later-chunk options, also apply to wider allocations. The independent C8
+diagnostic suffixes follow the same capacity rule. A per-request chunk
+or an aligned tail can still execute exactly 2,048 rows. Runtime switches
+must remain fixed for the lifetime of the process.
+
 ## Reasoning prompt identity
 
 Thinking mode, effort and retained assistant reasoning affect rendered prompt

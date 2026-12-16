@@ -98,6 +98,16 @@ the pooled effects to the preceding MTP spreads fixed before launch.
 With the retained evidence and sibling worktrees, run
 `bash evidence/g01-c8-q2-prefill-factorial-20261216-r1/replay.sh` to check the review, data, tables and earlier controls.
 
+### MTP checkpoint identity
+
+Run `python3 -B "$q/q2_mtp_identity.py" --sanitize` from the unified
+worktree. This compiles the adapter's suffix calculation with a synthetic
+runtime. It checks both target prefill settings with the Panel16 and HC
+selectors for Q2/Q4, simulated gfx1151/gfx1150, widths 1/2/7/8 and five
+chunk capacities. Each process starts with a clean selector environment.
+It checks the [SSD policy](../../../docs/reference/STATE.md#numerical-provider-identity).
+Actual checkpoint capture and restore require separate model evidence.
+
 ### December 12 C1 archive
 
 The separate December 12 C1 archive stores the corpus once. Each input

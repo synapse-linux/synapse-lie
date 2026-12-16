@@ -809,23 +809,25 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
         if(m->runtime->drafts){
             const bool grouped_target=lie_kernel_variant_enabled(
                 true,std::getenv("LIE_DIAG_QWEN_MTP_C1_Q4_ROUTED"));
-            const bool panel16=LIE_QWEN_Q2_OPTIMIZED &&
-                std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
-                m->runtime->state_quant==2 && m->runtime->width==1 && m->runtime->chunk==2048 &&
+            // The provider checks the actual call length. A larger allocation
+            // can still serve an aligned 2K tail or a smaller per-request chunk.
+            const bool full_prompt=LIE_QWEN_Q2_OPTIMIZED && m->runtime->chunk>=2048;
+            // Both settings get a distinct suffix. Old keys did not distinguish
+            // the two policies, so neither can safely import an unmarked entry.
+            const bool share_target=lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_MTP_TARGET_PREFILL"));
+            const char *target_policy=!full_prompt?"":share_target?"/target-2k-on-v1":"/target-2k-off-v1";
+            const bool q2_prompt=full_prompt && m->runtime->state_quant==2 &&
+                std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0;
+            const bool c1_q2_prompt=q2_prompt && m->runtime->width==1;
+            const bool panel16=c1_q2_prompt &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_GDN_PANEL16"));
-            const bool resumed_hc=LIE_QWEN_Q2_OPTIMIZED &&
-                std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
-                m->runtime->state_quant==2 && m->runtime->width==1 && m->runtime->chunk==2048 &&
+            const bool resumed_hc=c1_q2_prompt &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC"));
             const bool late_panel=panel16 &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_PANEL16"));
             const bool late_hc=resumed_hc &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_HC"));
-            // The configured capacity can exceed a 2K execution chunk.
-            // Separate C8 opt-ins even when only a final chunk is eligible.
-            const bool c8_q2_prompt=LIE_QWEN_Q2_OPTIMIZED &&
-                std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
-                m->runtime->state_quant==2 && m->runtime->width==8;
+            const bool c8_q2_prompt=q2_prompt && m->runtime->width==8;
             const bool c8_panel=c8_q2_prompt &&
                 lie_kernel_variant_enabled(false,std::getenv("LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16"));
             const bool c8_hc=c8_q2_prompt &&
@@ -840,8 +842,8 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
                 std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
                 m->runtime->state_quant==2 && m->runtime->width==1;
             const char *hc_policy=hc_pair_forced?"/hc-pair-forced-v1":serial_q2_hc?"/q2-serial-hc-v1":"";
-            const int length=std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s%s%s",
-                m->runtime->drafts,grouped_target?"":"/q4-routed-control-v1",
+            const int length=std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s%s%s%s",
+                m->runtime->drafts,target_policy,grouped_target?"":"/q4-routed-control-v1",
                 serial_q2_gate?"/q2-serial-gate-v1":"",
                 c8_panel?"/q2-c8-panel16-v1":late_panel?"/q2-prompt-panel16-v3":panel16?"/q2-prompt-panel16-v2":"",
                 c8_hc?"/q2-c8-hc-v1":late_hc?"/q2-prompt-hc-v2":resumed_hc?"/q2-prompt-hc-v1":"",hc_policy);

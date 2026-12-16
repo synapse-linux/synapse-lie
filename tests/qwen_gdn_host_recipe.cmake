@@ -21,7 +21,10 @@ string(JSON engine_code GET "${changed}" "src/models/qwen38_flash_next/engine.cp
 file(READ "${REPOSITORY}/adapters/gufo.cpp" adapter)
 # The 2K final call of a wider allocation can take either C8 diagnostic path.
 # The two bits must remain distinct in checkpoint identity at that capacity.
-foreach(guard "m->runtime->state_quant==2 && m->runtime->width==8;"
+foreach(guard "full_prompt=LIE_QWEN_Q2_OPTIMIZED && m->runtime->chunk>=2048;"
+              "c1_q2_prompt=q2_prompt && m->runtime->width==1;"
+              "c8_q2_prompt=q2_prompt && m->runtime->width==8;"
+              "m->runtime->drafts,target_policy,grouped_target?"
               "c8_panel=c8_q2_prompt &&\n                lie_kernel_variant_enabled(false,std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"))"
               "c8_hc=c8_q2_prompt &&\n                lie_kernel_variant_enabled(false,std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"))"
               "c8_panel?\"/q2-c8-panel16-v1\"" "c8_hc?\"/q2-c8-hc-v1\"")
