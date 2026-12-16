@@ -48,6 +48,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">MTP</th><td data-label="Control PP / TG">1,602.01 / 37.57</td><td data-label="Automatic PP / TG">1,673.79 / 37.57</td><td data-label="Paired PP change">+4.475%</td></tr>
   </tbody></table></div>
   <p>Rates are medians in tokens/s. The last column uses the median of four paired changes per mode. Both builds used the same release flags. All 8,192 timed output IDs matched. See the <a href="data/g01-halo-ssm-auto-2026-12-16.json">paired samples and separate kernel profiles through 8K</a> and the <a href="qwen-q2-q4-release-20261205.html">December 5 release</a> for the full historical walk.</p>
+  <p>In a <a href="data/g01-halo-ssm-auto-quality-2026-12-16.json">separate HTTP check</a>, 18/18 responses matched the December 13 controls. Six exercised the new defaults. The three tasks covered recall, JSON arithmetic and tool selection in AR and MTP.</p>
 </section>
 <section class="manual-section" id="g01-halo-q2-ssm">
   <h2>Halo Q2 at C1 with packed prefill input</h2>
