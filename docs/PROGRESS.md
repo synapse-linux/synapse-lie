@@ -1,3 +1,72 @@
+## Q2 MTP cold prompt diagnostics on December 16
+
+G01.C, diagnostic only. Both sealed executables from the
+unprofiled comparison below
+ran in ABBA order with the same six streaming clients, two late
+1,916-token requests and one excess request. Added `--diagnostics`
+and a bounded observer of `/actuator/llm` at 75 ms intervals.
+Deltas use the internal server counters. The sampling interval
+does not determine the duration. The two builds ran 16 cohorts
+in total, including four warmups, in sequence. All 128 visible answers
+matched the original replies. The service refused all 16 excess
+requests with `429 queue_full`.
+
+Each row compares the median of three post-warmup observations on
+B (`41dc051f6`) minus A (`77c9273b2`) in a pair of adjacent starts.
+Prepared time covers the whole phase. Executor time covers a
+synchronous call. Other time is their difference **per sample**,
+reported in microseconds. It can include submission and owner delay.
+The dagger marks disjoint sample ranges in that pair.
+
+| Request | Call | Tokens | AB prepared ms | AB executor ms | AB other µs | BA prepared ms | BA executor ms | BA other µs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| cold-A | 1 | 512 | +2.795 | +2.705 | +78.868† | -0.431 | -0.707 | +152.956† |
+| cold-A | 2 | 512 | +7.340† | +7.217† | +83.288 | +0.005 | +0.003 | +3.671 |
+| cold-A | 3 | 512 | +6.118 | +6.120 | -2.240 | -0.253 | -0.338 | -1.860 |
+| cold-A | 4 | 380 | +3.716 | +4.003 | -287.092† | -0.760† | -0.459 | -300.923† |
+| cold-B | 1 | 512 | +7.330† | +7.390 | -3.470 | -1.152 | -1.102 | -157.037† |
+| cold-B | 2 | 512 | +4.065† | +4.064† | -4.830 | -1.574 | -1.572 | -2.420 |
+| cold-B | 3 | 512 | +5.007† | +5.059† | -12.170† | -0.765 | -0.763 | -2.050 |
+| cold-B | 4 | 380 | +3.584† | +3.583† | +1.229 | -0.865† | -0.868† | -0.350 |
+
+All 128 prepared increments reconcile exactly to the 32 individual
+prompt clocks. For cold-B the median of the four-call sum changed
+by +18.875 ms in AB and −4.105 ms in BA. The executor changed by
++18.983 and −3.948 ms. The two other-time medians changed by
+−0.023 and −0.157 ms. No individual call shows a slower executor
+with separated ranges in both pairs. Preserve the earlier HTTP
+slowdown as an observation. Neither a specific kernel nor the
+scheduler is established as its cause. Keep normal measurements
+separate from these instrumented samples.
+
+Between the two cold spans the decode counter advanced by one call
+returning 14 tokens in every cohort. Its median duration changed by
++0.404 ms and −1.110 ms. No decode completion occurred between the
+first and third sampled chunk completions within either prompt.
+For dispatch ordering use the lossless owner traces and C17 tests.
+A sampled counter cannot exclude a new submission at a boundary.
+
+**Counter semantics.** `src/throughput.c` rolls the short rate
+window on the first update after it accumulates one second. In the
+unprofiled run it covered one 380-token call in every measured
+cohort and two calls (892 tokens) during warmup. The isolated
+final call on cold-B changed by +1.139 and +2.477 ms. The first
+three calls together changed by +2.945 and +17.061 ms.
+One post-warmup diagnostic cohort also has a two-call tail.
+The first offline attempt assumed this happened only at warmup
+and failed. The corrected verifier checks the rollover on every
+published increment, including that cohort, on the same raw files.
+
+Two masked identity checks, four server starts and independent CPU
+review passed. Peak sampled CPU temperature was 93.625 °C. All 59
+hashes, the review replay, both retirement scans and both external
+checks passed. Plan `3aaa0e0cc5b77029e336f93c751ddb73dfb305d408948e68c20e1e1f6f05f999`.
+Strong closure `2b18568b3fd7a6ab7e9e6292d8e9478c4e5c4ba48a2f040f21fbc9c89d1fcd5d`,
+release `f3debf99b9c136e5ba6042153b7985faab8e4b226e494e95b4e222bf97530622`
+at 17:47:19 UTC. In `worktrees/g01-unified-qualification` use
+`python3 -B tools/qualification/qwen-mtp-confidence/serving_chunks.py evidence --table`.
+Raw scope `evidence/g01-q2-mtp-staggered-chunks-20261216-r1/`.
+
 ## December 16 — Q2 MTP staggered pairs
 
 G01.C. The same two retained servers ran sequentially in one window
