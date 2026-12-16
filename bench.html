@@ -79,6 +79,18 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>Each rate in tokens/s uses the sum of four phase times per walk, covering 8,192 prompt tokens and four 128-token decode probes. Medians and ranges cover four walks per row. Snapshot capture and restore are outside the timers. Both modes missed timing limits at individual depths. The smaller reservation did not establish a stable speedup. See the <a href="data/g01-halo-q4-index-storage-2026-12-16.json">paired measurements, clocks and limits</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-halo-modes-c8">
+  <h2 id="g01-halo-modes-c8">Does Q2 prefill change when MTP starts first?</h2>
+  <p>On December 16, AR led in all four pairs, even when the order changed. The fastest MTP prefill was below the slowest AR result. These are aggregate tokens/s on one development build with eight simultaneous 8K prompts, FAIR, 2K chunks and 128 generated tokens per user. Each change compares MTP with AR.</p>
+  <div class="suite-map-table"><table id="g01-halo-modes-c8-table"><thead><tr><th scope="col">Pair</th><th scope="col">Order</th><th scope="col">AR PP</th><th scope="col">MTP PP</th><th scope="col">PP change</th><th scope="col">AR TG</th><th scope="col">MTP TG</th><th scope="col">TG change</th></tr></thead><tbody>
+    <tr><th scope="row">1</th><td data-label="Order">MTP → AR</td><td data-label="AR PP">1169.51</td><td data-label="MTP PP">1147.43</td><td data-label="PP change">-1.89%</td><td data-label="AR TG">89.99</td><td data-label="MTP TG">80.33</td><td data-label="TG change">-10.73%</td></tr>
+    <tr><th scope="row">2</th><td data-label="Order">AR → MTP</td><td data-label="AR PP">1167.22</td><td data-label="MTP PP">1141.13</td><td data-label="PP change">-2.23%</td><td data-label="AR TG">89.96</td><td data-label="MTP TG">79.00</td><td data-label="TG change">-12.18%</td></tr>
+    <tr><th scope="row">3</th><td data-label="Order">AR → MTP</td><td data-label="AR PP">1152.79</td><td data-label="MTP PP">1133.50</td><td data-label="PP change">-1.67%</td><td data-label="AR TG">89.23</td><td data-label="MTP TG">78.89</td><td data-label="TG change">-11.59%</td></tr>
+    <tr><th scope="row">4</th><td data-label="Order">MTP → AR</td><td data-label="AR PP">1152.93</td><td data-label="MTP PP">1133.16</td><td data-label="PP change">-1.72%</td><td data-label="AR TG">88.52</td><td data-label="MTP TG">78.90</td><td data-label="TG change">-10.87%</td></tr>
+    <tr><th scope="row">Pooled</th><td data-label="Order">All eight</td><td data-label="AR PP">1160.56</td><td data-label="MTP PP">1138.77</td><td data-label="PP change">-1.88%</td><td data-label="AR TG">89.42</td><td data-label="MTP TG">79.28</td><td data-label="TG change">-11.34%</td></tr>
+  </tbody></table></div>
+  <p>All 64 outputs and per-user draft counts matched their archived controls. MTP reduced the dispatch count from 540 to 396, but each dispatch averaged 130.47 ms. Break-even was 115.67 ms. The staggered HTTP test below uses different arrivals and timers. <a href="data/g01-halo-q2-modes-c8-2026-12-16.json">Inspect the eight runs and phase clocks (JSON)</a>.</p>
+</section>
 <section class="manual-section" aria-labelledby="g01-halo-reverse-c8">
   <h2 id="g01-halo-reverse-c8">Does the first start affect prefill?</h2>
   <p>Halo, December 16. Eight simultaneous 8K prompts under FAIR, 2,048 tokens per chunk and 128 generated per user. A is the rebuilt December 11 source. B is the development build <code>cb6048206</code>. Each pair runs the same two executables. AB starts A first and BA starts B first. Changes compare B against A in tokens/s.</p>
