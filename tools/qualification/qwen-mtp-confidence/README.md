@@ -242,6 +242,40 @@ least one second saved. Each predeclared bound is in the result.
 Neither immediate arm saw writes during the wait. Keep the negative
 result separate from ordinary original-file benchmarks.
 
+### Q4 startup page transitions on the original GGUF
+
+The private C1 build uses the row clock on the ordinary reader. The
+wrapper in `ordinary/generate.py` opens the same file read-only before
+model load. `ordinary/residency.inc` queries a PROT_NONE mapping with
+mincore in 64 MiB intervals. The initial vector costs about 24 MiB.
+After sorting the first ticket it checks only required pages, including
+both ends of a spanning row. It samples them again when main returns.
+Each page contributes once to a three-bit histogram, with the oldest
+observation in bit 2. No backing, clone, advice, sleep or forced eviction
+is requested by this probe. Concurrent changes during each scan are
+possible. The probe changes timing and memory use.
+
+The input set comes from the earlier hold directory. Reconstruct the
+page list independently and match its signature and every worker batch
+against the ordinary run. A long readiness wait begins at 50 ms for
+classification. Assign its absent pages to an interval only for a strict
+majority. A long wait with no misses remains unexplained. The stage timer
+less that wait includes all remaining work in the sequence-prefill call.
+It excludes the survey, which precedes the call. Preserve the observed
+checkpoint rates as diagnostics.
+
+~~~bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/ordinary/fixture.py"
+CC=clang python3 -B "$q/ordinary/fixture.py" -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer
+python3 -B -m unittest discover -s "$q" -p 'test_c1_ple*.py'
+python3 -B "$q/c1_ple_ordinary.py" evidence \
+  --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+  cmp - "$v/g01-halo-ple-ordinary-2026-12-16.json"
+~~~
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

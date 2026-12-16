@@ -6,6 +6,10 @@ CUDA executor in both server and benchmark. The owner requested an update
 of the R23 reference service on `.156`. The [December 16 serving check](PROGRESS.md#december-16--spark-q2-serving-at-eight-slots)
 covers original Q2 with eight active sequences at a configured 256K.
 The longest request in that check had 5,560 prompt tokens.
+In [later live traffic](PROGRESS.md#december-16--halo-q4-startup-and-spark-live-prefill)
+one active prompt reached 243,492 computed tokens at 1,623.20 tok/s.
+That observation covers executor prefill only. It cannot qualify eight
+simultaneous long prompts or establish a matched 2K gain.
 Development qualification uses `.158`. Expanded IQ2 remains disabled.
 The SP01–SP18 checklist retains its original numbering and SP18 is open.
 [Service and qualification status](development/ROADMAP.md#current-work--resume-here).

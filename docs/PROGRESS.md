@@ -1,3 +1,30 @@
+## December 16 — Halo Q4 startup and Spark live prefill
+
+G01.B, ECO-P0-02/05. Four identical C1 AR launches at release capacity
+read the original Q4 table. Of the 34,002 required pages, all were
+absent at the first launch. All were present at entry to each later
+process. Between entry and first submission 5,729, 2,149 and zero
+disappeared in those repeats. Waiting for the reader cost 1,193.39,
+204.52, 65.42 and zero ms respectively. The rest of the sequence
+prefill call varied by 13.09 ms. This localizes an intermittent delay
+without identifying the evictor. Keep the existing storage policy.
+The [diagnostic replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-startup-page-transitions-on-the-original-gguf)
+checks all 512 output IDs, unchanged HIP bytes, 45 artifacts and release.
+No inference change. CPU and ASan/UBSan fixtures and 229 replay tests
+passed. Local evidence lives in `evidence/g01-ple-ordinary-20261216-r1/`
+and `evidence/g01-ple-ordinary-build-20261216-r1/`. The initial offline
+negative control extended the last interval legally. Reversing its end
+correctly triggered rejection. An early status read preceded admission.
+Only one plan was submitted. External retirement checks passed.
+
+SP14/17/18 observation on the unchanged eight-slot reference service.
+At 13:03:20 UTC a single active Q2 AR request entered decode after
+243,492 computed prompt tokens in 150.007 s (1,623.20 tok/s). At
+13:12:07 UTC, 21 requests had completed with no failures or cancellations.
+The lifetime executor PP rate was 1,636.98 tok/s. Replay the counter
+extract with `python3 -B evidence/g01-ple-ordinary-20261216-r1/spark-report.py`.
+No traffic was generated to obtain these counters.
+
 ## December 16 — Spark serial prefill across slots
 
 G01.B, SP14/17/18. The shared core passes max-active through batch
