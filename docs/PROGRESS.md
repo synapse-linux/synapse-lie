@@ -28,6 +28,51 @@ Local logs and exits are under `evidence/g01-http-contract-20261216-r1/`
 in the unified worktree. The roadmap Pages check passed and rejected
 copies with the old 64 MiB quota or a zero default RAM budget.
 
+## Q2 C8 prefill dispatch on December 16
+
+Two rocprofv3 runs confirm the path split suggested by the selector
+fixture. The executable, inputs, flags and output lengths match pair 1
+of the mode comparison below. AR ran first in this diagnostic. All 16
+outputs (2,048 IDs) and proposal counts matched the unprofiled references.
+These are sums of device durations from one trace per mode. Do not use
+them as throughput or subtract them from unprofiled wall time.
+
+| Mode | Panel16 / fused | Resume / fence | GDN + projection (ms) | HC groups (ms) | Restores | Restore (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 1152 / 0 | 1472 / 0 | 4360.22 | 8968.74 | 0 | 0.00 |
+| MTP | 0 / 1152 | 0 / 1472 | 4990.86 | 9491.84 | 12816 | 361.90 |
+
+Each of the 32 full text chunks has 36 recurrent layers and 46 deferred
+residual opportunities. Delimit each block by the 2,048-row embedding
+and the next embedding of any size. This excludes the interleaved decode
+work once the first user finishes prefill. Count the projection immediately
+following each recurrence. AR used the dedicated Panel16 projection every
+time. MTP used the generic dense GEMM. The independent name counter misses
+the anonymous-namespace projection template. The offline reader strips that
+qualifier and checks the actual neighbor of each recurrent dispatch.
+
+The extra 630.64 ms in the recurrent chain splits into 208.85 ms for GDN
+and 421.79 ms for its projection. For HC, sum the 46 resume or fence
+chains and all 48 producer chains per chunk. Include the adjacent down
+and mix in each group. Exclude the two unpaired down projections. Comparing
+only the resume and fence groups would favor MTP by 120.52 ms, while
+including the producers gives AR a 523.11 ms advantage. Check the two
+selectors independently before attributing a speedup.
+
+The MTP run had 686 proposals, 330 accepted and 356 rejected. The trace
+contains 12,816 state restores, consistent with 36 layers per rejection.
+Their 361.90 ms sum covers only the restore kernel. It cannot explain the
+whole decode difference or establish the cost of full verification.
+Keep rollback correctness separate from any attempt to reduce this cost.
+
+Reproduce from the unified worktree with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_dispatch.py evidence --table`.
+The original review, 29 hashes and two external scans passed. Peak CPU
+was 98 °C. Release at 19:49:18 UTC. No inference code or setting changed.
+Scope `evidence/g01-c8-q2-dispatch-20261216-r1/`.
+Plan `227baac580b259a1c52c1cc75b3ecf19039bcf33aba71da2a0e4b91aaebaba9e`.
+Release `d251fc95ddac0345830a87887d7314df9acb0c9179f44456aeb93bea95b56501`.
+
 ## Q2 C8 mode order on December 16
 
 In four adjacent pairs on the same Halo executable, MTP was slower in both

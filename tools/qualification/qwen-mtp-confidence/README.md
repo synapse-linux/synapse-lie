@@ -24,6 +24,7 @@ v=../eco-p00-roadmap/docs/development/validation
 python3 -B "$q/c8_pairs.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c8_start.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c8_modes.py" evidence --check-table docs/PROGRESS.md --table
+python3 -B "$q/c8_dispatch.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c1_factored_walk.py" evidence "$v" |
   cmp - evidence/g01-physical-long-reference-20261216-r1/verified.log
 ```
@@ -65,7 +66,11 @@ tables, JSON copies and earlier controls.
 The CPU selector check requires the composed provider from that exact build.
 It extracts hash-pinned expressions and tests four full chunks for each
 capacity and width. It assumes eligible text input and compatible tensors.
-Only a separate device trace can establish which kernels executed.
+The [separate device traces](../../../docs/PROGRESS.md#q2-c8-prefill-dispatch-on-december-16)
+verify all 36 recurrent layers and 46 residual opportunities per chunk.
+The replay checks dispatch IDs, stream ordering and immediate neighbors.
+It rejects incomplete blocks, changed outputs and inconsistent rollback
+counts. Never use profiled samples for the throughput table.
 
 ```sh
 provider=$(sed -n 's/^GUFO_SOURCE:PATH=//p' build/g01-c8-client-new-r1/CMakeCache.txt)

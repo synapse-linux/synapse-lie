@@ -24,6 +24,8 @@ The [fixed-build Q2 comparison](docs/PROGRESS.md#q2-c8-mode-order-on-december-16
 alternated the starting mode. MTP trailed AR in all four pairs. Aggregate
 prefill was 1,160.56 AR / 1,138.77 MTP and decode was 89.42 / 79.28
 tokens/s. All 64 sequences matched their archived controls.
+The [paired GPU traces](docs/PROGRESS.md#q2-c8-prefill-dispatch-on-december-16)
+confirm different recurrent and residual kernels in all 32 prefill chunks.
 
 On the [six-stream HTTP test](docs/PROGRESS.md#december-16--staggered-halo-http-replay),
 two late prompts received first content 24–29% sooner with
