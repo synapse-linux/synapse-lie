@@ -1,0 +1,3782 @@
+{
+ "before": {
+  "build": "77c9273b248efc19d5b77d1a69e1aafa1d1e18bb",
+  "sha256": "2e2e11e0b7fef1432d74a34fd9d2723e60605e1ce3517417ebbabed8c52f2fe4"
+ },
+ "client_order": [
+  "peer-0",
+  "peer-1",
+  "peer-2",
+  "peer-3",
+  "peer-4",
+  "peer-5",
+  "cold-A",
+  "cold-B"
+ ],
+ "driver_sha256": "d2a3f84878538f40f1a098a04ddb38926de2c4c6644280b1d781fe7b5d16b120",
+ "images": {
+  "added": [
+   "_ZN12_GLOBAL__N_115DraftConfidenceEPKfPKijS3_Pj",
+   "_ZN3lie8qwen_hip10moe_vectorL21mul_mat_vec_moe_batchILb0ELb1EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPKiPfiiii",
+   "_ZN3lie8qwen_hip2hc27HcMixDeferredSsmPanelKernelEPKvPK6__halfPKfPS4_S8_S8_",
+   "_ZN3lie8qwen_hip9attention30AttentionScalarHeadQuadScatterEPKfPK6__halfS6_PfPKj",
+   "_ZN3lie8qwen_hip9attention31AttentionScalarHeadQuadDenseDppEPKfPK6__halfS6_PfPKj",
+   "_ZN3lie8qwen_hip9attention32AttentionScalarHeadQuadScatterArEPKfPK6__halfS6_PfPKj",
+   "_ZN3lie8qwen_hip9attention33AttentionScalarHeadQuadSoftmaxDppEPKfPK6__halfS6_PfPKj",
+   "_ZN3lie8qwen_hip9attention33AttentionScalarHeadTripleDenseDppEPKfPK6__halfS6_PfPKj",
+   "_ZN3lie8qwen_hip9attention34AttentionScalarHeadTripleBitmapDppEPKfPK6__halfS6_PKjjPfS8_",
+   "_ZN3lie8qwen_hip9attention36AttentionScalarHeadQuadScorePrefetchEPKfPK6__halfS6_PfPKj",
+   "_ZN3lie8qwen_hip9attention39AttentionScalarHeadTripleDenseFinalizedEPKfPK6__halfS6_PfPKj",
+   "_ZN3lie8qwen_hip9attention39AttentionScalarHeadTripleDenseFullTilesEPKfPK6__halfS6_PfPKj",
+   "_ZN3lie8qwen_hip9recurrent9GdnKernelILb1ELb1EEEvPKfS4_S4_S4_S4_S4_PfS5_22lie_qwen_rollback_rowsjjjPK23lie_qwen_gdn_batch_itemj"
+  ],
+  "common": 1167,
+  "current_entries": 1381,
+  "current_objects": 47,
+  "prior_entries": 1368,
+  "prior_objects": 46,
+  "renamed": {
+   "_ZN3lie8qwen_hip10moe_vectorL21mul_mat_vec_moe_batchILb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPKiPfiiii": "_ZN3lie8qwen_hip10moe_vectorL21mul_mat_vec_moe_batchILb0ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPKiPfiiii",
+   "_ZN3lie8qwen_hip10moe_vectorL21mul_mat_vec_moe_batchILb1EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPKiPfiiii": "_ZN3lie8qwen_hip10moe_vectorL21mul_mat_vec_moe_batchILb1ELb0EEEvPKvS4_PKNS_11hip_formats10block_q8_1EPKiPfiiii",
+   "_ZN3lie8qwen_hip9recurrent9GdnKernelILb0EEEvPKfS4_S4_S4_S4_S4_PfS5_22lie_qwen_rollback_rowsjjjPK23lie_qwen_gdn_batch_itemj": "_ZN3lie8qwen_hip9recurrent9GdnKernelILb0ELb0EEEvPKfS4_S4_S4_S4_S4_PfS5_22lie_qwen_rollback_rowsjjjPK23lie_qwen_gdn_batch_itemj",
+   "_ZN3lie8qwen_hip9recurrent9GdnKernelILb1EEEvPKfS4_S4_S4_S4_S4_PfS5_22lie_qwen_rollback_rowsjjjPK23lie_qwen_gdn_batch_itemj": "_ZN3lie8qwen_hip9recurrent9GdnKernelILb1ELb0EEEvPKfS4_S4_S4_S4_S4_PfS5_22lie_qwen_rollback_rowsjjjPK23lie_qwen_gdn_batch_itemj"
+  }
+ },
+ "now": {
+  "build": "41dc051f6c2cba2d72f0b1dd498d84cd6f5d67fd",
+  "sha256": "0cd9fd50acd8b3ba6224aaa27d3e09b98f39d3fb2f47abf3b9f1bd2fe2f031f2"
+ },
+ "observed": 256,
+ "parent_plan": "6e19124d5f7654cc99d29ac4a6ab8cc179b165cf47509a4c7437ecfb12aa2fb0",
+ "pp_tokens": 4114,
+ "refusals": 32,
+ "results": {
+  "cold-exclusive": {
+   "direction": {
+    "aggregate_decode_tps": "unresolved",
+    "cohort_goodput_tps": "below",
+    "cold_ttft_p50_ms": "unresolved",
+    "peer_sse_gap_max_ms": "above",
+    "peer_sse_gap_p99_ms": "above",
+    "prefill_tps": "unresolved"
+   },
+   "median_pair_change_pct": {
+    "aggregate_decode_tps": -0.7968548508168916,
+    "cohort_goodput_tps": -0.6933049835870897,
+    "cold_ttft_p50_ms": 0.523673768888977,
+    "peer_sse_gap_max_ms": 0.509801306404678,
+    "peer_sse_gap_p99_ms": 0.5052009789392464,
+    "prefill_tps": -0.5518934403933029
+   },
+   "order": "ABBA",
+   "pairs": [
+    {
+     "aggregate_decode_tps": {
+      "before": 124.33512927508608,
+      "before_range": [
+       124.02364155339424,
+       124.6314311038799
+      ],
+      "delta_pct": -1.4398923550977272,
+      "now": 122.54483725395323,
+      "now_range": [
+       122.4813025816686,
+       122.66302225189747
+      ],
+      "relation": "below"
+     },
+     "cohort_goodput_tps": {
+      "before": 61.78473891385392,
+      "before_range": [
+       61.601177787825456,
+       62.00286568812083
+      ],
+      "delta_pct": -1.0029865859023435,
+      "now": 61.16504627041318,
+      "now_range": [
+       61.143426441657816,
+       61.37256197159653
+      ],
+      "relation": "below"
+     },
+     "cold_ttft_p50_ms": {
+      "before": 3578.038872,
+      "before_range": [
+       3564.5146915,
+       3588.428468
+      ],
+      "delta_pct": 0.3089381891991927,
+      "now": 3589.0928005,
+      "now_range": [
+       3586.1662929999998,
+       3592.5092335
+      ],
+      "relation": "overlap"
+     },
+     "peer_sse_gap_max_ms": {
+      "before": 2356.20326,
+      "before_range": [
+       2341.946929,
+       2356.802092
+      ],
+      "delta_pct": 0.16657467828138373,
+      "now": 2360.128098,
+      "now_range": [
+       2360.079119,
+       2361.022451
+      ],
+      "relation": "above"
+     },
+     "peer_sse_gap_p99_ms": {
+      "before": 2356.089003,
+      "before_range": [
+       2341.696665,
+       2356.633515
+      ],
+      "delta_pct": 0.16091497372010544,
+      "now": 2359.880303,
+      "now_range": [
+       2359.864114,
+       2360.822006
+      ],
+      "relation": "above"
+     },
+     "prefill_tps": {
+      "before": 765.1261417309369,
+      "before_range": [
+       763.3117358687338,
+       767.8172113130058
+      ],
+      "delta_pct": -0.460646627757344,
+      "now": 761.6016139609634,
+      "now_range": [
+       761.5959348853966,
+       765.6872876645414
+      ],
+      "relation": "overlap"
+     }
+    },
+    {
+     "aggregate_decode_tps": {
+      "before": 122.74504370139738,
+      "before_range": [
+       122.65497983735567,
+       124.14237833581159
+      ],
+      "delta_pct": -0.15381734653605594,
+      "now": 122.55624053217137,
+      "now_range": [
+       122.11939287971657,
+       122.69707448495765
+      ],
+      "relation": "overlap"
+     },
+     "cohort_goodput_tps": {
+      "before": 61.17944074169116,
+      "before_range": [
+       61.15024136895683,
+       61.685455634966395
+      ],
+      "delta_pct": -0.38362338127183593,
+      "now": 60.944742102474684,
+      "now_range": [
+       60.79858968175073,
+       61.12023984944225
+      ],
+      "relation": "below"
+     },
+     "cold_ttft_p50_ms": {
+      "before": 3594.9985669999996,
+      "before_range": [
+       3569.3222180000002,
+       3623.0795435
+      ],
+      "delta_pct": 0.7384093485787613,
+      "now": 3621.5443725,
+      "now_range": [
+       3601.182111,
+       3622.391844
+      ],
+      "relation": "overlap"
+     },
+     "peer_sse_gap_max_ms": {
+      "before": 2362.989204,
+      "before_range": [
+       2361.57675,
+       2364.288669
+      ],
+      "delta_pct": 0.8530279345279723,
+      "now": 2383.146162,
+      "now_range": [
+       2380.258757,
+       2383.352601
+      ],
+      "relation": "above"
+     },
+     "peer_sse_gap_p99_ms": {
+      "before": 2362.793118,
+      "before_range": [
+       2361.496042,
+       2363.977326
+      ],
+      "delta_pct": 0.8494869841583874,
+      "now": 2382.864738,
+      "now_range": [
+       2379.907715,
+       2383.114497
+      ],
+      "relation": "above"
+     },
+     "prefill_tps": {
+      "before": 760.8799923780169,
+      "before_range": [
+       760.3935097554981,
+       763.9414020585913
+      ],
+      "delta_pct": -0.6431402530292618,
+      "now": 755.9864668697879,
+      "now_range": [
+       755.3757053862302,
+       759.0329059679675
+      ],
+      "relation": "below"
+     }
+    }
+   ],
+   "starts": [
+    {
+     "lowest_host_available": 78203510784,
+     "peak_cpu_mc": 90375,
+     "request_prefill_ns": [
+      [
+       280558656,
+       160804137,
+       160815727,
+       159315433,
+       159206616,
+       158665378,
+       2183654513,
+       2184912056
+      ],
+      [
+       158494103,
+       160426557,
+       159888220,
+       158043184,
+       158978422,
+       158285378,
+       2197022307,
+       2206907910
+      ],
+      [
+       158291738,
+       159043531,
+       160546264,
+       160604052,
+       158669249,
+       159236636,
+       2205752541,
+       2214747165
+      ],
+      [
+       159939979,
+       159593817,
+       159384312,
+       159962319,
+       159138239,
+       159443842,
+       2216688113,
+       2215521523
+      ]
+     ],
+     "samples": [
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2346.053253,
+         "p50": 1208.937294,
+         "p95": 2346.053253,
+         "p99": 2346.053253
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7349.711011,
+         "p50": 7306.65203,
+         "p95": 7349.711011,
+         "p99": 7349.711011
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.83814403922251,
+         "p50": 13.828596269980144,
+         "p95": 17.83814403922251,
+         "p99": 17.83814403922251
+        },
+        "jain_fairness": 0.9224507211168498,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2310.860975,
+         "p50": 116.9172725,
+         "p95": 119.001527,
+         "p99": 2310.860975
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4658.848111,
+         "p50": 3516.9918955000003,
+         "p95": 4658.848111,
+         "p99": 4658.848111
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1291.190022,
+         "p50": 673.7886555,
+         "p95": 1291.190022,
+         "p99": 1291.190022
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10918.653769,
+         "p50": 10744.758506999999,
+         "p95": 10918.653769,
+         "p99": 10918.653769
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.25381987749525,
+         "p50": 9.766154858954437,
+         "p95": 10.25381987749525,
+         "p99": 10.25381987749525
+        },
+        "jain_fairness": 0.9989894451786195,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2311.569838,
+         "p50": 115.645368,
+         "p95": 264.232709,
+         "p99": 2311.229196
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1556.289192,
+         "p50": 914.1061025,
+         "p95": 1556.289192,
+         "p99": 1556.289192
+        }
+       },
+       "pp_ns": 5447932516,
+       "tg_ns": 5381875195,
+       "wall_ns": 10920496904
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2378.509105,
+         "p50": 1234.546084,
+         "p95": 2378.509105,
+         "p99": 2378.509105
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7422.313665,
+         "p50": 7379.443895,
+         "p95": 7422.313665,
+         "p99": 7422.313665
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.77253029997592,
+         "p50": 13.755346496845675,
+         "p95": 17.77253029997592,
+         "p99": 17.77253029997592
+        },
+        "jain_fairness": 0.9214123394656716,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2341.959009,
+         "p50": 117.5742615,
+         "p95": 119.654811,
+         "p99": 2341.959009
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4721.516469,
+         "p50": 3564.5146915,
+         "p95": 4721.516469,
+         "p99": 4721.516469
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1153.240776,
+         "p50": 538.8754795,
+         "p95": 1153.240776,
+         "p99": 1153.240776
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10836.858399,
+         "p50": 10661.9520515,
+         "p95": 10836.858399,
+         "p99": 10836.858399
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.19318688949138,
+         "p50": 9.71264241397617,
+         "p95": 10.19318688949138,
+         "p99": 10.19318688949138
+        },
+        "jain_fairness": 0.9990169652752242,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2341.946929,
+         "p50": 115.625738,
+         "p95": 264.845716,
+         "p99": 2341.696665
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1418.802884,
+         "p50": 777.1729815,
+         "p95": 1418.802884,
+         "p99": 1418.802884
+        }
+       },
+       "pp_ns": 5358046081,
+       "tg_ns": 5391898288,
+       "wall_ns": 10838208727
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2395.181639,
+         "p50": 1242.9564894999999,
+         "p95": 2395.181639,
+         "p99": 2395.181639
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7458.560538,
+         "p50": 7415.570696,
+         "p95": 7458.560538,
+         "p99": 7458.560538
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.736236883406193,
+         "p50": 13.718601634389177,
+         "p95": 17.736236883406193,
+         "p99": 17.736236883406193
+        },
+        "jain_fairness": 0.921007729640942,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2356.060784,
+         "p50": 117.7059385,
+         "p95": 120.108001,
+         "p99": 2356.060784
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4752.236738,
+         "p50": 3588.428468,
+         "p95": 4752.236738,
+         "p99": 4752.236738
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1156.041412,
+         "p50": 540.0877015,
+         "p95": 1156.041412,
+         "p99": 1156.041412
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10875.233848,
+         "p50": 10700.0431975,
+         "p95": 10875.233848,
+         "p99": 10875.233848
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.15435838293665,
+         "p50": 9.677629231401081,
+         "p95": 10.15435838293665,
+         "p99": 10.15435838293665
+        },
+        "jain_fairness": 0.9990165265711333,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2356.20326,
+         "p50": 115.5816795,
+         "p95": 263.893469,
+         "p99": 2356.089003
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1421.165321,
+         "p50": 779.487087,
+         "p95": 1421.165321,
+         "p99": 1421.165321
+        }
+       },
+       "pp_ns": 5376891176,
+       "tg_ns": 5404747668,
+       "wall_ns": 10876472278
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2384.074602,
+         "p50": 1226.4287505,
+         "p95": 2384.074602,
+         "p99": 2384.074602
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7458.35916,
+         "p50": 7415.340083499999,
+         "p95": 7458.35916,
+         "p99": 7458.35916
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.674470966298987,
+         "p50": 13.677095608005644,
+         "p95": 17.674470966298987,
+         "p99": 17.674470966298987
+        },
+        "jain_fairness": 0.9213019307671027,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2356.43771,
+         "p50": 118.042701,
+         "p95": 119.976574,
+         "p99": 2356.43771
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4742.577732,
+         "p50": 3578.038872,
+         "p95": 4742.577732,
+         "p99": 4742.577732
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1157.637796,
+         "p50": 541.8911694999999,
+         "p95": 1157.637796,
+         "p99": 1157.637796
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10907.477176,
+         "p50": 10727.4303265,
+         "p95": 10907.477176,
+         "p99": 10907.477176
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.123290031859016,
+         "p50": 9.652632902451975,
+         "p95": 10.123290031859016,
+         "p99": 10.123290031859016
+        },
+        "jain_fairness": 0.9990319021881593,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2356.802092,
+         "p50": 116.7230975,
+         "p95": 265.508681,
+         "p99": 2356.633515
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1424.394137,
+         "p50": 781.1936575,
+         "p95": 1424.394137,
+         "p99": 1424.394137
+        }
+       },
+       "pp_ns": 5389672144,
+       "tg_ns": 5418321794,
+       "wall_ns": 10908882332
+      }
+     ]
+    },
+    {
+     "lowest_host_available": 78183170048,
+     "peak_cpu_mc": 89125,
+     "request_prefill_ns": [
+      [
+       160569285,
+       160798869,
+       161762076,
+       283050779,
+       157740123,
+       158998643,
+       2192433459,
+       2194762582
+      ],
+      [
+       158942324,
+       160157955,
+       159356595,
+       158974604,
+       160096757,
+       159387114,
+       2198175556,
+       2217859732
+      ],
+      [
+       159261267,
+       159374664,
+       161594671,
+       160177715,
+       160332152,
+       160148315,
+       2221698450,
+       2219187033
+      ],
+      [
+       158984813,
+       161457464,
+       160843589,
+       160716012,
+       159126530,
+       160225854,
+       2221959130,
+       2218501155
+      ]
+     ],
+     "samples": [
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2376.274431,
+         "p50": 1234.9470655,
+         "p95": 2376.274431,
+         "p99": 2376.274431
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7394.322141,
+         "p50": 7351.2402955,
+         "p95": 7394.322141,
+         "p99": 7394.322141
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.80894702324148,
+         "p50": 13.799508174816442,
+         "p95": 17.80894702324148,
+         "p99": 17.80894702324148
+        },
+        "jain_fairness": 0.9221528223697602,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2321.580692,
+         "p50": 116.917074,
+         "p95": 120.358165,
+         "p99": 2321.580692
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4699.047685,
+         "p50": 3552.1393239999998,
+         "p95": 4699.047685,
+         "p99": 4699.047685
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 335,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1296.05611,
+         "p50": 679.9937990000001,
+         "p95": 1296.05611,
+         "p99": 1296.05611
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10955.203045,
+         "p50": 10780.4199885,
+         "p95": 10955.203045,
+         "p99": 10955.203045
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.220383428845844,
+         "p50": 9.738060250184025,
+         "p95": 10.220383428845844,
+         "p99": 10.220383428845844
+        },
+        "jain_fairness": 0.9989987020317633,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2321.647281,
+         "p50": 115.7840855,
+         "p95": 264.041727,
+         "p99": 2321.438296
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1562.209067,
+         "p50": 921.4273225,
+         "p95": 1562.209067,
+         "p99": 1562.209067
+        }
+       },
+       "pp_ns": 5470115816,
+       "tg_ns": 5395207426,
+       "wall_ns": 10956350048
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2406.227954,
+         "p50": 1245.2778795,
+         "p95": 2406.227954,
+         "p99": 2406.227954
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7536.663832,
+         "p50": 7479.195594000001,
+         "p95": 7536.663832,
+         "p99": 7536.663832
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.336900212735685,
+         "p50": 13.457392861845772,
+         "p95": 17.336900212735685,
+         "p99": 17.336900212735685
+        },
+        "jain_fairness": 0.923270844592633,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2359.601,
+         "p50": 120.138496,
+         "p95": 122.045145,
+         "p99": 2359.601
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4768.002802,
+         "p50": 3589.0928005,
+         "p95": 4768.002802,
+         "p99": 4768.002802
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1156.13655,
+         "p50": 540.4152185,
+         "p95": 1156.13655,
+         "p99": 1156.13655
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10948.790784,
+         "p50": 10772.956942,
+         "p95": 10948.790784,
+         "p99": 10948.790784
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.078424425043957,
+         "p50": 9.607161673458194,
+         "p95": 10.078424425043957,
+         "p99": 10.078424425043957
+        },
+        "jain_fairness": 0.9990319215215452,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2360.079119,
+         "p50": 118.8549215,
+         "p95": 265.966392,
+         "p99": 2359.864114
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1423.492389,
+         "p50": 779.6573255,
+         "p95": 1423.492389,
+         "p99": 1423.492389
+        }
+       },
+       "pp_ns": 5372950637,
+       "tg_ns": 5478423633,
+       "wall_ns": 10949518456
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2390.177116,
+         "p50": 1230.3428574999998,
+         "p95": 2390.177116,
+         "p99": 2390.177116
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7523.443217,
+         "p50": 7478.6262135,
+         "p95": 7523.443217,
+         "p99": 7523.443217
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.323797988655514,
+         "p50": 13.448339167270337,
+         "p95": 17.323797988655514,
+         "p99": 17.323797988655514
+        },
+        "jain_fairness": 0.9233234095568962,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2360.694319,
+         "p50": 120.5847905,
+         "p95": 122.332258,
+         "p99": 2360.694319
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4752.688211,
+         "p50": 3586.1662929999998,
+         "p95": 4752.688211,
+         "p99": 4752.688211
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1162.346743,
+         "p50": 540.61167,
+         "p95": 1162.346743,
+         "p99": 1162.346743
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10985.721748,
+         "p50": 10809.4999395,
+         "p95": 10985.721748,
+         "p99": 10985.721748
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.049114632192078,
+         "p50": 9.572926696797534,
+         "p95": 10.049114632192078,
+         "p99": 10.049114632192078
+        },
+        "jain_fairness": 0.9990173091482423,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2361.022451,
+         "p50": 118.90414150000001,
+         "p95": 269.261473,
+         "p99": 2360.822006
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1432.641351,
+         "p50": 780.4476725,
+         "p95": 1432.641351,
+         "p99": 1432.641351
+        }
+       },
+       "pp_ns": 5401774267,
+       "tg_ns": 5486551709,
+       "wall_ns": 10986667075
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2397.017886,
+         "p50": 1236.8578825,
+         "p95": 2397.017886,
+         "p99": 2397.017886
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7532.033427,
+         "p50": 7487.3246705,
+         "p95": 7532.033427,
+         "p99": 7532.033427
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.306348267980574,
+         "p50": 13.43778476022146,
+         "p95": 17.306348267980574,
+         "p99": 17.306348267980574
+        },
+        "jain_fairness": 0.9234642751396395,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2360.114958,
+         "p50": 120.21808,
+         "p95": 122.822897,
+         "p99": 2360.114958
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4758.484712,
+         "p50": 3592.5092335,
+         "p95": 4758.484712,
+         "p99": 4758.484712
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1163.313111,
+         "p50": 541.3755665,
+         "p95": 1163.313111,
+         "p99": 1163.313111
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10990.030646,
+         "p50": 10809.2177075,
+         "p95": 10990.030646,
+         "p99": 10990.030646
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.04493337159648,
+         "p50": 9.574797957398278,
+         "p95": 10.04493337159648,
+         "p99": 10.04493337159648
+        },
+        "jain_fairness": 0.9990268918924251,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2360.128098,
+         "p50": 119.258253,
+         "p95": 267.874977,
+         "p99": 2359.880303
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1432.973725,
+         "p50": 782.1220229999999,
+         "p95": 1432.973725,
+         "p99": 1432.973725
+        }
+       },
+       "pp_ns": 5401814547,
+       "tg_ns": 5483707148,
+       "wall_ns": 10990551873
+      }
+     ]
+    },
+    {
+     "lowest_host_available": 78180618240,
+     "peak_cpu_mc": 90375,
+     "request_prefill_ns": [
+      [
+       160983546,
+       161361487,
+       285181910,
+       160539727,
+       159100592,
+       160428920,
+       2211899843,
+       2214704996
+      ],
+      [
+       158983665,
+       160820961,
+       159786356,
+       160165456,
+       158928906,
+       160257004,
+       2222809283,
+       2238303241
+      ],
+      [
+       159655749,
+       159791806,
+       161201222,
+       161308699,
+       158855928,
+       160562128,
+       2240193618,
+       2240327207
+      ],
+      [
+       159977862,
+       161095784,
+       161621712,
+       160310744,
+       159028304,
+       159424975,
+       2243208131,
+       2241628908
+      ]
+     ],
+     "samples": [
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2380.060316,
+         "p50": 1229.4328625,
+         "p95": 2380.060316,
+         "p99": 2380.060316
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7419.173431,
+         "p50": 7376.3396445,
+         "p95": 7419.173431,
+         "p99": 7419.173431
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.798047750236957,
+         "p50": 13.772715334728582,
+         "p95": 17.798047750236957,
+         "p99": 17.798047750236957
+        },
+        "jain_fairness": 0.9213015530501526,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2341.181145,
+         "p50": 117.1105,
+         "p95": 119.880159,
+         "p99": 2341.181145
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4722.248427,
+         "p50": 3565.6777810000003,
+         "p95": 4722.248427,
+         "p99": 4722.248427
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1300.249703,
+         "p50": 680.5416230000001,
+         "p95": 1300.249703,
+         "p99": 1300.249703
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10998.814171,
+         "p50": 10824.3734585,
+         "p95": 10998.814171,
+         "p99": 10998.814171
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.178527052408674,
+         "p50": 9.69554982686039,
+         "p95": 10.178527052408674,
+         "p99": 10.178527052408674
+        },
+        "jain_fairness": 0.9989943881050389,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2341.307202,
+         "p50": 115.939153,
+         "p95": 265.259261,
+         "p99": 2341.143835
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1567.194104,
+         "p50": 922.1440745,
+         "p95": 1567.194104,
+         "p99": 1567.194104
+        }
+       },
+       "pp_ns": 5514201021,
+       "tg_ns": 5394176267,
+       "wall_ns": 10999753088
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2396.070224,
+         "p50": 1235.212865,
+         "p95": 2396.070224,
+         "p99": 2396.070224
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7548.790439,
+         "p50": 7504.064648,
+         "p95": 7548.790439,
+         "p99": 7548.790439
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.319777407202217,
+         "p50": 13.427121728078722,
+         "p95": 17.319777407202217,
+         "p99": 17.319777407202217
+        },
+        "jain_fairness": 0.9224685844806402,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2379.854197,
+         "p50": 120.2188855,
+         "p95": 122.975934,
+         "p99": 2379.854197
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4777.392235,
+         "p50": 3601.182111,
+         "p95": 4777.392235,
+         "p99": 4777.392235
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1159.591879,
+         "p50": 541.5990859999999,
+         "p95": 1159.591879,
+         "p99": 1159.591879
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10993.97717,
+         "p50": 10817.9888305,
+         "p95": 10993.97717,
+         "p99": 10993.97717
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.03316743483664,
+         "p50": 9.566500091465635,
+         "p95": 10.03316743483664,
+         "p99": 10.03316743483664
+        },
+        "jain_fairness": 0.9990364316046063,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2380.258757,
+         "p50": 119.174866,
+         "p95": 264.490821,
+         "p99": 2379.907715
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1425.712649,
+         "p50": 782.2067325,
+         "p95": 1425.712649,
+         "p99": 1425.712649
+        }
+       },
+       "pp_ns": 5420054872,
+       "tg_ns": 5476903201,
+       "wall_ns": 10994721252
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2414.891325,
+         "p50": 1245.6488160000001,
+         "p95": 2414.891325,
+         "p99": 2414.891325
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7570.679726,
+         "p50": 7526.064892,
+         "p95": 7570.679726,
+         "p99": 7570.679726
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.318463305301155,
+         "p50": 13.423563439846747,
+         "p95": 17.318463305301155,
+         "p99": 17.318463305301155
+        },
+        "jain_fairness": 0.922348145307557,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2383.042784,
+         "p50": 120.092674,
+         "p95": 123.193419,
+         "p99": 2383.042784
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4799.071232,
+         "p50": 3621.5443725,
+         "p95": 4799.071232,
+         "p99": 4799.071232
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1164.363926,
+         "p50": 544.7312915,
+         "p95": 1164.363926,
+         "p99": 1164.363926
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 11025.063682,
+         "p50": 10850.1274005,
+         "p95": 11025.063682,
+         "p99": 11025.063682
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.007738951171811,
+         "p50": 9.539546111286494,
+         "p95": 10.007738951171811,
+         "p99": 10.007738951171811
+        },
+        "jain_fairness": 0.999030233373403,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2383.146162,
+         "p50": 118.71548200000001,
+         "p95": 267.055539,
+         "p99": 2382.864738
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1432.48733,
+         "p50": 785.9876825,
+         "p95": 1432.48733,
+         "p99": 1432.48733
+        }
+       },
+       "pp_ns": 5441896357,
+       "tg_ns": 5483196915,
+       "wall_ns": 11026381880
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2415.366638,
+         "p50": 1244.9504705,
+         "p95": 2415.366638,
+         "p99": 2415.366638
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7576.255716,
+         "p50": 7531.5411895,
+         "p95": 7576.255716,
+         "p99": 7576.255716
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.288405306628032,
+         "p50": 13.404339913918784,
+         "p95": 17.288405306628032,
+         "p99": 17.288405306628032
+        },
+        "jain_fairness": 0.9225416594712187,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2383.220424,
+         "p50": 120.526348,
+         "p95": 123.247048,
+         "p99": 2383.220424
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4799.828443,
+         "p50": 3622.391844,
+         "p95": 4799.828443,
+         "p99": 4799.828443
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1163.949408,
+         "p50": 542.4808115000001,
+         "p95": 1163.949408,
+         "p99": 1163.949408
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 11051.357079,
+         "p50": 10871.765459499999,
+         "p95": 11051.357079,
+         "p99": 11051.357079
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 9.97881058820782,
+         "p50": 9.517173724786145,
+         "p95": 9.97881058820782,
+         "p99": 9.97881058820782
+        },
+        "jain_fairness": 0.9990406516973086,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2383.352601,
+         "p50": 119.31722300000001,
+         "p95": 266.23062,
+         "p99": 2383.114497
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1430.972049,
+         "p50": 783.963818,
+         "p95": 1430.972049,
+         "p99": 1430.972049
+        }
+       },
+       "pp_ns": 5446296420,
+       "tg_ns": 5502811504,
+       "wall_ns": 11052887962
+      }
+     ]
+    },
+    {
+     "lowest_host_available": 78194249728,
+     "peak_cpu_mc": 93000,
+     "request_prefill_ns": [
+      [
+       284513149,
+       162072362,
+       161173093,
+       159700600,
+       160375753,
+       161398698,
+       2195538908,
+       2196903757
+      ],
+      [
+       159078424,
+       160049791,
+       161698541,
+       160247867,
+       158990346,
+       159939954,
+       2205328226,
+       2219896646
+      ],
+      [
+       159207821,
+       159811667,
+       160469151,
+       160394033,
+       159284140,
+       159003246,
+       2226106639,
+       2222620634
+      ],
+      [
+       160785414,
+       160323915,
+       160890501,
+       160483062,
+       159892156,
+       159791588,
+       2226355277,
+       2221834629
+      ]
+     ],
+     "samples": [
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2360.804883,
+         "p50": 1217.8055244999998,
+         "p95": 2360.804883,
+         "p99": 2360.804883
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7379.291934,
+         "p50": 7336.2975255,
+         "p95": 7379.291934,
+         "p99": 7379.291934
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.820866957599694,
+         "p50": 13.805132274636783,
+         "p95": 17.820866957599694,
+         "p99": 17.820866957599694
+        },
+        "jain_fairness": 0.9219858908318141,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2324.184907,
+         "p50": 116.95448999999999,
+         "p95": 119.344183,
+         "p99": 2324.184907
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4685.82028,
+         "p50": 3537.929739,
+         "p95": 4685.82028,
+         "p99": 4685.82028
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1302.59877,
+         "p50": 682.4424535,
+         "p95": 1302.59877,
+         "p99": 1302.59877
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10963.014611,
+         "p50": 10786.695467,
+         "p95": 10963.014611,
+         "p99": 10963.014611
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.220468808388071,
+         "p50": 9.734313273912623,
+         "p95": 10.220468808388071,
+         "p99": 10.220468808388071
+        },
+        "jain_fairness": 0.9989820666522968,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2324.288075,
+         "p50": 115.981684,
+         "p95": 265.610876,
+         "p99": 2324.032401
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1570.0991,
+         "p50": 923.8905715,
+         "p95": 1570.0991,
+         "p99": 1570.0991
+        }
+       },
+       "pp_ns": 5481676320,
+       "tg_ns": 5390902614,
+       "wall_ns": 10964013666
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2373.380614,
+         "p50": 1221.319442,
+         "p95": 2373.380614,
+         "p99": 2373.380614
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7449.598591,
+         "p50": 7406.639212,
+         "p95": 7449.598591,
+         "p99": 7449.598591
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.690576862143658,
+         "p50": 13.682705788542993,
+         "p95": 17.690576862143658,
+         "p99": 17.690576862143658
+        },
+        "jain_fairness": 0.920980556069912,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2361.827554,
+         "p50": 118.1531715,
+         "p95": 119.965098,
+         "p99": 2361.827554
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4736.289671,
+         "p50": 3569.3222180000002,
+         "p95": 4736.289671,
+         "p99": 4736.289671
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1159.217099,
+         "p50": 542.928319,
+         "p95": 1159.217099,
+         "p99": 1159.217099
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10892.881541,
+         "p50": 10717.965053,
+         "p95": 10892.881541,
+         "p99": 10892.881541
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.139069944191295,
+         "p50": 9.662682735256709,
+         "p95": 10.139069944191295,
+         "p99": 10.139069944191295
+        },
+        "jain_fairness": 0.9990176072545496,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2361.57675,
+         "p50": 116.537725,
+         "p95": 264.349986,
+         "p99": 2361.496042
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1424.557471,
+         "p50": 782.074948,
+         "p95": 1424.557471,
+         "p99": 1424.557471
+        }
+       },
+       "pp_ns": 5385229795,
+       "tg_ns": 5413139405,
+       "wall_ns": 10893978055
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2439.017056,
+         "p50": 1264.140122,
+         "p95": 2439.017056,
+         "p99": 2439.017056
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7572.56628,
+         "p50": 7515.4258425,
+         "p95": 7572.56628,
+         "p99": 7572.56628
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.33805995095493,
+         "p50": 13.453512212574122,
+         "p95": 17.33805995095493,
+         "p99": 17.33805995095493
+        },
+        "jain_fairness": 0.9230457191693474,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2364.330427,
+         "p50": 120.08585,
+         "p95": 122.804159,
+         "p99": 2364.330427
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4804.090445,
+         "p50": 3623.0795435,
+         "p95": 4804.090445,
+         "p99": 4804.090445
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1157.086443,
+         "p50": 540.7833065,
+         "p95": 1157.086443,
+         "p99": 1157.086443
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10983.666151,
+         "p50": 10806.987381,
+         "p95": 10983.666151,
+         "p99": 10983.666151
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.043384101864744,
+         "p50": 9.574677030399489,
+         "p95": 10.043384101864744,
+         "p99": 10.043384101864744
+        },
+        "jain_fairness": 0.9990372964021004,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2364.288669,
+         "p50": 118.5606315,
+         "p95": 265.940358,
+         "p99": 2363.977326
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1425.13498,
+         "p50": 779.77974,
+         "p95": 1425.13498,
+         "p99": 1425.13498
+        }
+       },
+       "pp_ns": 5406897331,
+       "tg_ns": 5478782850,
+       "wall_ns": 10984082101
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 2398.428879,
+         "p50": 1236.140844,
+         "p95": 2398.428879,
+         "p99": 2398.428879
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7520.462839,
+         "p50": 7475.6528295,
+         "p95": 7520.462839,
+         "p99": 7520.462839
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.404932498258113,
+         "p50": 13.499137724631424,
+         "p95": 17.404932498258113,
+         "p99": 17.404932498258113
+        },
+        "jain_fairness": 0.922751255748954,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 2362.979564,
+         "p50": 119.601997,
+         "p95": 122.311432,
+         "p99": 2362.979564
+        },
+        "ttft": {
+         "count": 2,
+         "max": 4762.623933,
+         "p50": 3594.9985669999996,
+         "p95": 4762.623933,
+         "p99": 4762.623933
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1164.766119,
+         "p50": 544.164581,
+         "p95": 1164.766119,
+         "p99": 1164.766119
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10988.751678,
+         "p50": 10808.1465515,
+         "p95": 10988.751678,
+         "p99": 10988.751678
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.0495372162517,
+         "p50": 9.578983196775653,
+         "p95": 10.0495372162517,
+         "p99": 10.0495372162517
+        },
+        "jain_fairness": 0.9990267223536371,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 2362.989204,
+         "p50": 118.38170600000001,
+         "p95": 269.522922,
+         "p99": 2362.793118
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1436.072989,
+         "p50": 785.436865,
+         "p95": 1436.072989,
+         "p99": 1436.072989
+        }
+       },
+       "pp_ns": 5410356542,
+       "tg_ns": 5474762807,
+       "wall_ns": 10989327024
+      }
+     ]
+    }
+   ]
+  },
+  "fair": {
+   "direction": {
+    "aggregate_decode_tps": "unresolved",
+    "cohort_goodput_tps": "unresolved",
+    "cold_ttft_p50_ms": "unresolved",
+    "peer_sse_gap_max_ms": "unresolved",
+    "peer_sse_gap_p99_ms": "unresolved",
+    "prefill_tps": "unresolved"
+   },
+   "median_pair_change_pct": {
+    "aggregate_decode_tps": -0.35990336138294055,
+    "cohort_goodput_tps": -0.14240364909614,
+    "cold_ttft_p50_ms": -0.019345215072802402,
+    "peer_sse_gap_max_ms": 0.10231527877703206,
+    "peer_sse_gap_p99_ms": 0.0675421628710593,
+    "prefill_tps": 0.10887567438526702
+   },
+   "order": "BAAB",
+   "pairs": [
+    {
+     "aggregate_decode_tps": {
+      "before": 123.47750692785941,
+      "before_range": [
+       122.98700214393467,
+       123.53296506327963
+      ],
+      "delta_pct": -0.8236686263051407,
+      "now": 122.46046144275087,
+      "now_range": [
+       122.433958297103,
+       122.85319790828493
+      ],
+      "relation": "below"
+     },
+     "cohort_goodput_tps": {
+      "before": 61.25544596886286,
+      "before_range": [
+       61.2404199601605,
+       61.25828639324537
+      ],
+      "delta_pct": -0.31421470817930564,
+      "now": 61.062972348067866,
+      "now_range": [
+       60.95805224628265,
+       61.2699425589438
+      ],
+      "relation": "overlap"
+     },
+     "cold_ttft_p50_ms": {
+      "before": 5044.8431885,
+      "before_range": [
+       5042.7602575,
+       5065.956212
+      ],
+      "delta_pct": -0.13892664723408332,
+      "now": 5037.834557,
+      "now_range": [
+       5019.7727495,
+       5064.3136115
+      ],
+      "relation": "overlap"
+     },
+     "peer_sse_gap_max_ms": {
+      "before": 704.825539,
+      "before_range": [
+       704.673072,
+       706.182435
+      ],
+      "delta_pct": 0.05099049057017968,
+      "now": 705.184933,
+      "now_range": [
+       703.986093,
+       705.675294
+      ],
+      "relation": "overlap"
+     },
+     "peer_sse_gap_p99_ms": {
+      "before": 704.78602,
+      "before_range": [
+       704.649913,
+       705.942311
+      ],
+      "delta_pct": 0.0037304939731974684,
+      "now": 704.812312,
+      "now_range": [
+       703.867826,
+       705.036079
+      ],
+      "relation": "overlap"
+     },
+     "prefill_tps": {
+      "before": 757.6125560155018,
+      "before_range": [
+       757.5010402603068,
+       759.7897990806629
+      ],
+      "delta_pct": 0.20245074986813272,
+      "now": 759.1463483162503,
+      "now_range": [
+       757.6531890262698,
+       760.994898737658
+      ],
+      "relation": "overlap"
+     }
+    },
+    {
+     "aggregate_decode_tps": {
+      "before": 122.98568058614232,
+      "before_range": [
+       122.73636260270993,
+       123.29132174022797
+      ],
+      "delta_pct": 0.10386190353925961,
+      "now": 123.11341585507981,
+      "now_range": [
+       121.9644266810436,
+       123.73479179885955
+      ],
+      "relation": "overlap"
+     },
+     "cohort_goodput_tps": {
+      "before": 61.26237332905557,
+      "before_range": [
+       61.236780808950584,
+       61.28444327911346
+      ],
+      "delta_pct": 0.029407409987025623,
+      "now": 61.28038900634822,
+      "now_range": [
+       60.66442648105779,
+       61.52260805252868
+      ],
+      "relation": "overlap"
+     },
+     "cold_ttft_p50_ms": {
+      "before": 5027.347546,
+      "before_range": [
+       5019.024125,
+       5043.774696500001
+      ],
+      "delta_pct": 0.10023621708847852,
+      "now": 5032.386769000001,
+      "now_range": [
+       5024.4309015,
+       5098.374301
+      ],
+      "relation": "overlap"
+     },
+     "peer_sse_gap_max_ms": {
+      "before": 701.710837,
+      "before_range": [
+       700.914647,
+       702.339874
+      ],
+      "delta_pct": 0.15364006698388444,
+      "now": 702.788946,
+      "now_range": [
+       702.473792,
+       712.388425
+      ],
+      "relation": "above"
+     },
+     "peer_sse_gap_p99_ms": {
+      "before": 701.61029,
+      "before_range": [
+       700.713012,
+       702.07563
+      ],
+      "delta_pct": 0.13135383176892113,
+      "now": 702.531882,
+      "now_range": [
+       702.434954,
+       712.325377
+      ],
+      "relation": "above"
+     },
+     "prefill_tps": {
+      "before": 760.0485244094086,
+      "before_range": [
+       759.8099224850283,
+       761.5718001820254
+      ],
+      "delta_pct": 0.015300598902401319,
+      "now": 760.1648163855922,
+      "now_range": [
+       753.8117207466413,
+       761.1787034654421
+      ],
+      "relation": "overlap"
+     }
+    }
+   ],
+   "starts": [
+    {
+     "lowest_host_available": 78197743616,
+     "peak_cpu_mc": 89000,
+     "request_prefill_ns": [
+      [
+       283423068,
+       161756341,
+       161414719,
+       161375130,
+       160838043,
+       159613493,
+       2205850968,
+       2203610495
+      ],
+      [
+       159738200,
+       160887312,
+       160027923,
+       160979870,
+       159523915,
+       160488051,
+       2221986944,
+       2222448702
+      ],
+      [
+       159575664,
+       160364255,
+       160403644,
+       160325566,
+       159515696,
+       160313527,
+       2228424403,
+       2230322176
+      ],
+      [
+       161089628,
+       159847547,
+       160777495,
+       161197435,
+       160507412,
+       160873903,
+       2231840804,
+       2233790786
+      ]
+     ],
+     "samples": [
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 675.182535,
+         "p50": 373.405824,
+         "p95": 675.182535,
+         "p99": 675.182535
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7986.011854,
+         "p50": 7942.779416,
+         "p95": 7986.011854,
+         "p99": 7986.011854
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.710282631272122,
+         "p50": 16.242134157302658,
+         "p95": 17.710282631272122,
+         "p99": 17.710282631272122
+        },
+        "jain_fairness": 0.991895621004691,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 652.57622,
+         "p50": 117.9674865,
+         "p95": 119.250066,
+         "p99": 652.57622
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5275.721962,
+         "p50": 4963.157466,
+         "p95": 5275.721962,
+         "p99": 5275.721962
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1301.153426,
+         "p50": 681.9589015,
+         "p95": 1301.153426,
+         "p99": 1301.153426
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10983.188649,
+         "p50": 10809.784999,
+         "p95": 10983.188649,
+         "p99": 10983.188649
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.195394085119077,
+         "p50": 9.710218521631749,
+         "p95": 10.195394085119077,
+         "p99": 10.195394085119077
+        },
+        "jain_fairness": 0.9989866407123755,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 694.096819,
+         "p50": 117.628635,
+         "p95": 653.096127,
+         "p99": 693.848906
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1567.172044,
+         "p50": 922.5028235,
+         "p95": 1567.172044,
+         "p99": 1567.172044
+        }
+       },
+       "pp_ns": 5497882257,
+       "tg_ns": 5397266354,
+       "wall_ns": 10985574221
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 678.226353,
+         "p50": 376.0418815,
+         "p95": 678.226353,
+         "p99": 678.226353
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8110.644543,
+         "p50": 8065.834478000001,
+         "p95": 8110.644543,
+         "p99": 8110.644543
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.32404168463269,
+         "p50": 15.887873294172142,
+         "p95": 17.32404168463269,
+         "p99": 17.32404168463269
+        },
+        "jain_fairness": 0.9918951504167983,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 668.244734,
+         "p50": 120.242707,
+         "p95": 122.022959,
+         "p99": 668.244734
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5339.928513,
+         "p50": 5019.7727495,
+         "p95": 5339.928513,
+         "p99": 5339.928513
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1161.931724,
+         "p50": 542.591347,
+         "p95": 1161.931724,
+         "p99": 1161.931724
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10966.765542,
+         "p50": 10792.0782175,
+         "p95": 10966.765542,
+         "p99": 10966.765542
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.064909209678337,
+         "p50": 9.592196510883596,
+         "p95": 10.064909209678337,
+         "p99": 10.064909209678337
+        },
+        "jain_fairness": 0.9990209160525095,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 705.184933,
+         "p50": 120.047901,
+         "p95": 668.083807,
+         "p99": 704.812312
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1428.676524,
+         "p50": 783.1666025,
+         "p95": 1428.676524,
+         "p99": 1428.676524
+        }
+       },
+       "pp_ns": 5406080917,
+       "tg_ns": 5469943082,
+       "wall_ns": 10967857516
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 680.532528,
+         "p50": 377.29011199999997,
+         "p95": 680.532528,
+         "p99": 680.532528
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8138.696719,
+         "p50": 8094.155807499999,
+         "p95": 8138.696719,
+         "p99": 8138.696719
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.259506975480804,
+         "p50": 15.833571791670018,
+         "p95": 17.259506975480804,
+         "p99": 17.259506975480804
+        },
+        "jain_fairness": 0.9919548584848227,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 667.732867,
+         "p50": 120.8422175,
+         "p95": 123.370317,
+         "p99": 667.732867
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5357.620755,
+         "p50": 5037.834557,
+         "p95": 5357.620755,
+         "p99": 5357.620755
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1162.258287,
+         "p50": 543.782154,
+         "p95": 1162.258287,
+         "p99": 1162.258287
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 11004.192828,
+         "p50": 10828.0800925,
+         "p95": 11004.192828,
+         "p99": 11004.192828
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.026349456297842,
+         "p50": 9.5578348129714,
+         "p95": 10.026349456297842,
+         "p99": 10.026349456297842
+        },
+        "jain_fairness": 0.9990323201691033,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 703.986093,
+         "p50": 120.52111,
+         "p95": 667.687718,
+         "p99": 703.867826
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1429.421829,
+         "p50": 783.2073035000001,
+         "p95": 1429.421829,
+         "p99": 1429.421829
+        }
+       },
+       "pp_ns": 5419244931,
+       "tg_ns": 5487485447,
+       "wall_ns": 11005032578
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 703.859557,
+         "p50": 397.1449485,
+         "p95": 703.859557,
+         "p99": 703.859557
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8154.15029,
+         "p50": 8109.9836589999995,
+         "p95": 8154.15029,
+         "p99": 8154.15029
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.32534628997998,
+         "p50": 15.88977615224865,
+         "p95": 17.32534628997998,
+         "p99": 17.32534628997998
+        },
+        "jain_fairness": 0.9919037704278133,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 666.289893,
+         "p50": 120.54842,
+         "p95": 122.133176,
+         "p99": 666.289893
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5383.642896,
+         "p50": 5064.3136115,
+         "p95": 5383.642896,
+         "p99": 5383.642896
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1170.637138,
+         "p50": 544.669093,
+         "p95": 1170.637138,
+         "p99": 1170.637138
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 11022.498714,
+         "p50": 10841.755498999999,
+         "p95": 11022.498714,
+         "p99": 11022.498714
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.023681372204157,
+         "p50": 9.547858850138915,
+         "p95": 10.023681372204157,
+         "p99": 10.023681372204157
+        },
+        "jain_fairness": 0.9990099149785538,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 705.675294,
+         "p50": 120.356055,
+         "p95": 666.257043,
+         "p99": 705.036079
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1445.179121,
+         "p50": 786.3603740000001,
+         "p95": 1445.179121,
+         "p99": 1445.179121
+        }
+       },
+       "pp_ns": 5429925010,
+       "tg_ns": 5488673317,
+       "wall_ns": 11023974278
+      }
+     ]
+    },
+    {
+     "lowest_host_available": 78177062912,
+     "peak_cpu_mc": 94500,
+     "request_prefill_ns": [
+      [
+       283580646,
+       162069504,
+       162125424,
+       161598606,
+       160661919,
+       159749020,
+       2210335519,
+       2208331377
+      ],
+      [
+       159977885,
+       159781700,
+       161109328,
+       160463704,
+       159668972,
+       159384810,
+       2227391810,
+       2226877272
+      ],
+      [
+       159273452,
+       161243255,
+       160500883,
+       161014070,
+       161122568,
+       160766046,
+       2233779170,
+       2233316200
+      ],
+      [
+       159205155,
+       160809216,
+       161122928,
+       160086294,
+       159819970,
+       159444098,
+       2233256675,
+       2236471897
+      ]
+     ],
+     "samples": [
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 674.481287,
+         "p50": 372.84716549999996,
+         "p95": 674.481287,
+         "p99": 674.481287
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7989.494132,
+         "p50": 7946.3023675,
+         "p95": 7989.494132,
+         "p99": 7989.494132
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.729821729135768,
+         "p50": 16.25397627403885,
+         "p95": 17.729821729135768,
+         "p99": 17.729821729135768
+        },
+        "jain_fairness": 0.9918229495997242,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 655.082065,
+         "p50": 117.880664,
+         "p95": 118.876726,
+         "p99": 655.082065
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5282.191107,
+         "p50": 4968.6295025,
+         "p95": 5282.191107,
+         "p99": 5282.191107
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1301.943067,
+         "p50": 682.9014485,
+         "p95": 1301.943067,
+         "p99": 1301.943067
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10988.068717,
+         "p50": 10814.063538999999,
+         "p95": 10988.068717,
+         "p99": 10988.068717
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.19214092854682,
+         "p50": 9.7073286992241,
+         "p95": 10.19214092854682,
+         "p99": 10.19214092854682
+        },
+        "jain_fairness": 0.9989852451320617,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 694.477766,
+         "p50": 117.578152,
+         "p95": 655.019506,
+         "p99": 694.437396
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1569.046681,
+         "p50": 923.843108,
+         "p95": 1569.046681,
+         "p99": 1569.046681
+        }
+       },
+       "pp_ns": 5508452015,
+       "tg_ns": 5391808349,
+       "wall_ns": 10990482109
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 698.372073,
+         "p50": 395.7011955,
+         "p95": 698.372073,
+         "p99": 698.372073
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8124.90429,
+         "p50": 8079.722589000001,
+         "p95": 8124.90429,
+         "p99": 8124.90429
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.394584418139797,
+         "p50": 15.947435833659878,
+         "p95": 17.394584418139797,
+         "p99": 17.394584418139797
+        },
+        "jain_fairness": 0.9918326172626567,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 667.870608,
+         "p50": 119.75145950000001,
+         "p95": 121.5987,
+         "p99": 667.870608
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5365.424739,
+         "p50": 5044.8431885,
+         "p95": 5365.424739,
+         "p99": 5365.424739
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1159.614989,
+         "p50": 541.8466085,
+         "p95": 1159.614989,
+         "p99": 1159.614989
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10969.08459,
+         "p50": 10793.2917805,
+         "p95": 10969.08459,
+         "p99": 10969.08459
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.059058991291414,
+         "p50": 9.589197555479517,
+         "p95": 10.059058991291414,
+         "p99": 10.059058991291414
+        },
+        "jain_fairness": 0.9990324419660123,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 706.182435,
+         "p50": 119.509885,
+         "p95": 668.053843,
+         "p99": 705.942311
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1425.448343,
+         "p50": 781.267105,
+         "p95": 1425.448343,
+         "p99": 1425.448343
+        }
+       },
+       "pp_ns": 5414655481,
+       "tg_ns": 5463992034,
+       "wall_ns": 10970453147
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 704.368449,
+         "p50": 398.34533250000004,
+         "p95": 704.368449,
+         "p99": 704.368449
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8114.444694,
+         "p50": 8071.038775,
+         "p95": 8114.444694,
+         "p99": 8114.444694
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.5921124989558,
+         "p50": 16.109406715232616,
+         "p95": 17.5921124989558,
+         "p99": 17.5921124989558
+        },
+        "jain_fairness": 0.9915998445946189,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 667.463219,
+         "p50": 118.7934025,
+         "p95": 119.717435,
+         "p99": 667.463219
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5385.949182,
+         "p50": 5065.956212,
+         "p95": 5385.949182,
+         "p99": 5385.949182
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1172.584678,
+         "p50": 545.1474900000001,
+         "p95": 1172.584678,
+         "p99": 1172.584678
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10971.652134,
+         "p50": 10796.6429655,
+         "p95": 10971.652134,
+         "p99": 10971.652134
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.079178604395059,
+         "p50": 9.591859720204464,
+         "p95": 10.079178604395059,
+         "p99": 10.079178604395059
+        },
+        "jain_fairness": 0.998984400424755,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 704.673072,
+         "p50": 118.4992245,
+         "p95": 667.657654,
+         "p99": 704.649913
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1447.066474,
+         "p50": 787.3668895000001,
+         "p95": 1447.066474,
+         "p99": 1447.066474
+        }
+       },
+       "pp_ns": 5431015644,
+       "tg_ns": 5442286751,
+       "wall_ns": 10973144868
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 679.183787,
+         "p50": 375.91465350000004,
+         "p95": 679.183787,
+         "p99": 679.183787
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8105.347664,
+         "p50": 8061.4880355000005,
+         "p95": 8105.347664,
+         "p99": 8105.347664
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.50355813514908,
+         "p50": 16.035197553320927,
+         "p95": 17.50355813514908,
+         "p99": 17.50355813514908
+        },
+        "jain_fairness": 0.9916844627365452,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 667.824081,
+         "p50": 119.21955249999999,
+         "p95": 121.772616,
+         "p99": 667.824081
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5363.048091,
+         "p50": 5042.7602575,
+         "p95": 5363.048091,
+         "p99": 5363.048091
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1161.533326,
+         "p50": 541.830466,
+         "p95": 1161.533326,
+         "p99": 1161.533326
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10969.221427,
+         "p50": 10788.143879,
+         "p95": 10969.221427,
+         "p99": 10969.221427
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.063441588906402,
+         "p50": 9.595540644595767,
+         "p95": 10.063441588906402,
+         "p99": 10.063441588906402
+        },
+        "jain_fairness": 0.9990319762211091,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 704.825539,
+         "p50": 118.977873,
+         "p95": 667.794511,
+         "p99": 704.78602
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1429.741404,
+         "p50": 782.7203314999999,
+         "p95": 1429.741404,
+         "p99": 1429.741404
+        }
+       },
+       "pp_ns": 5430216233,
+       "tg_ns": 5439843524,
+       "wall_ns": 10969944469
+      }
+     ]
+    },
+    {
+     "lowest_host_available": 78176870400,
+     "peak_cpu_mc": 89500,
+     "request_prefill_ns": [
+      [
+       160381997,
+       285325516,
+       161900950,
+       161472050,
+       160516563,
+       160219360,
+       2199055206,
+       2198174686
+      ],
+      [
+       161140548,
+       160303899,
+       162090805,
+       161610187,
+       161251865,
+       159092587,
+       2219003798,
+       2217492045
+      ],
+      [
+       160596281,
+       161385913,
+       161007381,
+       159213615,
+       159130427,
+       159580916,
+       2223881653,
+       2228016112
+      ],
+      [
+       159709903,
+       161003722,
+       161492670,
+       161256926,
+       160688250,
+       160181992,
+       2226441404,
+       2223737208
+      ]
+     ],
+     "samples": [
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 685.062267,
+         "p50": 384.9566665,
+         "p95": 685.062267,
+         "p99": 685.062267
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 7988.253058,
+         "p50": 7944.847023,
+         "p95": 7988.253058,
+         "p99": 7988.253058
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.70545594775885,
+         "p50": 16.23642416783539,
+         "p95": 17.70545594775885,
+         "p99": 17.70545594775885
+        },
+        "jain_fairness": 0.9918802835639687,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 653.314752,
+         "p50": 117.893115,
+         "p95": 119.286467,
+         "p99": 653.314752
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5277.224314,
+         "p50": 4964.130356,
+         "p95": 5277.224314,
+         "p99": 5277.224314
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1302.082603,
+         "p50": 680.852718,
+         "p95": 1302.082603,
+         "p99": 1302.082603
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10974.598738,
+         "p50": 10800.5756195,
+         "p95": 10974.598738,
+         "p99": 10974.598738
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.208166680980394,
+         "p50": 9.71952028396839,
+         "p95": 10.208166680980394,
+         "p99": 10.208166680980394
+        },
+        "jain_fairness": 0.9989809173916142,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 692.254794,
+         "p50": 117.762043,
+         "p95": 653.886629,
+         "p99": 692.192126
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1570.36358,
+         "p50": 922.7574005,
+         "p95": 1570.36358,
+         "p99": 1570.36358
+        }
+       },
+       "pp_ns": 5487046328,
+       "tg_ns": 5399701933,
+       "wall_ns": 10977332932
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 684.1179,
+         "p50": 382.769164,
+         "p95": 684.1179,
+         "p99": 684.1179
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8104.855729,
+         "p50": 8060.430883999999,
+         "p95": 8104.855729,
+         "p99": 8104.855729
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.351534724539263,
+         "p50": 15.912338940563657,
+         "p95": 17.351534724539263,
+         "p99": 17.351534724539263
+        },
+        "jain_fairness": 0.9918860283257257,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 666.423747,
+         "p50": 120.367111,
+         "p95": 122.012901,
+         "p99": 666.423747
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5338.529824,
+         "p50": 5019.024125,
+         "p95": 5338.529824,
+         "p99": 5338.529824
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1167.035187,
+         "p50": 544.1730065,
+         "p95": 1167.035187,
+         "p99": 1167.035187
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10968.224516,
+         "p50": 10792.423555000001,
+         "p95": 10968.224516,
+         "p99": 10968.224516
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.070468953047747,
+         "p50": 9.593967558263872,
+         "p95": 10.070468953047747,
+         "p99": 10.070468953047747
+        },
+        "jain_fairness": 0.999011301906363,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 701.710837,
+         "p50": 120.060573,
+         "p95": 667.165259,
+         "p99": 701.61029
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1435.401323,
+         "p50": 785.3647715,
+         "p95": 1435.401323,
+         "p99": 1435.401323
+        }
+       },
+       "pp_ns": 5401985734,
+       "tg_ns": 5475150035,
+       "wall_ns": 10969212642
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 678.824179,
+         "p50": 376.302551,
+         "p95": 678.824179,
+         "p99": 678.824179
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8106.716634,
+         "p50": 8062.6202865,
+         "p95": 8106.716634,
+         "p99": 8106.716634
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.386575684300222,
+         "p50": 15.944492576792339,
+         "p95": 17.386575684300222,
+         "p99": 17.386575684300222
+        },
+        "jain_fairness": 0.9918862607183198,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 665.274435,
+         "p50": 120.155191,
+         "p95": 122.221276,
+         "p99": 665.274435
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5345.965991,
+         "p50": 5027.347546,
+         "p95": 5345.965991,
+         "p99": 5345.965991
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1164.587668,
+         "p50": 542.120922,
+         "p95": 1164.587668,
+         "p99": 1164.587668
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10972.486797,
+         "p50": 10797.0982315,
+         "p95": 10972.486797,
+         "p99": 10972.486797
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.061480531103454,
+         "p50": 9.587789116835635,
+         "p95": 10.061480531103454,
+         "p99": 10.061480531103454
+        },
+        "jain_fairness": 0.999017634340592,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 700.914647,
+         "p50": 119.857118,
+         "p95": 665.691306,
+         "p99": 700.713012
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1431.147458,
+         "p50": 783.5771804999999,
+         "p95": 1431.147458,
+         "p99": 1431.147458
+        }
+       },
+       "pp_ns": 5412812298,
+       "tg_ns": 5464050748,
+       "wall_ns": 10973796975
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 698.037317,
+         "p50": 393.43467350000003,
+         "p95": 698.037317,
+         "p99": 698.037317
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8100.67917,
+         "p50": 8057.5023545,
+         "p95": 8100.67917,
+         "p99": 8100.67917
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.528858982084564,
+         "p50": 16.061227507400446,
+         "p95": 17.528858982084564,
+         "p99": 17.528858982084564
+        },
+        "jain_fairness": 0.9917193325155611,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 665.033782,
+         "p50": 119.015548,
+         "p95": 121.046215,
+         "p99": 665.033782
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5362.337784,
+         "p50": 5043.774696500001,
+         "p95": 5362.337784,
+         "p99": 5362.337784
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1169.525031,
+         "p50": 544.91245,
+         "p95": 1169.525031,
+         "p99": 1169.525031
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10964.432094,
+         "p50": 10784.301717999999,
+         "p95": 10964.432094,
+         "p99": 10964.432094
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.083224130729336,
+         "p50": 9.603019424767016,
+         "p95": 10.083224130729336,
+         "p99": 10.083224130729336
+        },
+        "jain_fairness": 0.9989988009248565,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 702.339874,
+         "p50": 118.8501125,
+         "p95": 665.177769,
+         "p99": 702.07563
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1443.667827,
+         "p50": 786.6573975,
+         "p95": 1443.667827,
+         "p99": 1443.667827
+        }
+       },
+       "pp_ns": 5414512075,
+       "tg_ns": 5450505279,
+       "wall_ns": 10965262374
+      }
+     ]
+    },
+    {
+     "lowest_host_available": 78192160768,
+     "peak_cpu_mc": 94500,
+     "request_prefill_ns": [
+      [
+       160707230,
+       284330792,
+       162527076,
+       161679416,
+       161537019,
+       161435632,
+       2202309741,
+       2199234865
+      ],
+      [
+       158877034,
+       161211977,
+       160496025,
+       160748098,
+       159415921,
+       160762148,
+       2223887955,
+       2219376332
+      ],
+      [
+       159274545,
+       160751759,
+       160353228,
+       159770302,
+       159462640,
+       159683005,
+       2223077935,
+       2229610818
+      ],
+      [
+       159599177,
+       161148649,
+       161365614,
+       160260681,
+       160665142,
+       158921193,
+       2244767827,
+       2250867940
+      ]
+     ],
+     "samples": [
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 693.594536,
+         "p50": 393.25253899999996,
+         "p95": 693.594536,
+         "p99": 693.594536
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8002.569262,
+         "p50": 7959.321044,
+         "p95": 8002.569262,
+         "p99": 8002.569262
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.683226039696216,
+         "p50": 16.221147839967458,
+         "p95": 17.683226039696216,
+         "p99": 17.683226039696216
+        },
+        "jain_fairness": 0.9919413179950824,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 652.431788,
+         "p50": 118.06441699999999,
+         "p95": 119.381195,
+         "p99": 652.431788
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5288.132434,
+         "p50": 4975.9838715000005,
+         "p95": 5288.132434,
+         "p99": 5288.132434
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1308.062087,
+         "p50": 683.3900564999999,
+         "p95": 1308.062087,
+         "p99": 1308.062087
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10988.641708,
+         "p50": 10814.473092,
+         "p95": 10988.641708,
+         "p99": 10988.641708
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.200234394373721,
+         "p50": 9.70897096735532,
+         "p95": 10.200234394373721,
+         "p99": 10.200234394373721
+        },
+        "jain_fairness": 0.9989679385325778,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 692.811245,
+         "p50": 117.808183,
+         "p95": 652.574264,
+         "p99": 692.551301
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1577.093278,
+         "p50": 925.9041804999999,
+         "p95": 1577.093278,
+         "p99": 1577.093278
+        }
+       },
+       "pp_ns": 5493761771,
+       "tg_ns": 5404933416,
+       "wall_ns": 10990607861
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 694.630731,
+         "p50": 394.19310199999995,
+         "p95": 694.630731,
+         "p99": 694.630731
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8084.159787,
+         "p50": 8040.7067635,
+         "p95": 8084.159787,
+         "p99": 8084.159787
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.570129555118267,
+         "p50": 16.091599813002897,
+         "p95": 17.570129555118267,
+         "p99": 17.570129555118267
+        },
+        "jain_fairness": 0.9916283585083668,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 667.985074,
+         "p50": 118.6237035,
+         "p95": 120.199045,
+         "p99": 667.985074
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5352.250506,
+         "p50": 5032.386769000001,
+         "p95": 5352.250506,
+         "p99": 5352.250506
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1160.326947,
+         "p50": 542.378013,
+         "p95": 1160.326947,
+         "p99": 1160.326947
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10922.489074,
+         "p50": 10746.5080515,
+         "p95": 10922.489074,
+         "p99": 10922.489074
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.113102761702546,
+         "p50": 9.634544114885337,
+         "p95": 10.113102761702546,
+         "p99": 10.113102761702546
+        },
+        "jain_fairness": 0.9990133799546466,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 702.473792,
+         "p50": 118.525216,
+         "p95": 667.890966,
+         "p99": 702.434954
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1429.853405,
+         "p50": 781.6004765,
+         "p95": 1429.853405,
+         "p99": 1429.853405
+        }
+       },
+       "pp_ns": 5404775490,
+       "tg_ns": 5430970467,
+       "wall_ns": 10922813926
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 675.122353,
+         "p50": 372.81147749999997,
+         "p95": 675.122353,
+         "p99": 675.122353
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8100.029884,
+         "p50": 8055.7869245,
+         "p95": 8100.029884,
+         "p99": 8100.029884
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.41891254793694,
+         "p50": 15.96659933118385,
+         "p95": 17.41891254793694,
+         "p99": 17.41891254793694
+        },
+        "jain_fairness": 0.9917942681828531,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 667.705041,
+         "p50": 119.7724405,
+         "p95": 121.861805,
+         "p99": 667.705041
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5344.404361,
+         "p50": 5024.4309015,
+         "p95": 5344.404361,
+         "p99": 5344.404361
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1159.252833,
+         "p50": 541.4228365,
+         "p95": 1159.252833,
+         "p99": 1159.252833
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 10964.362498,
+         "p50": 10789.700309,
+         "p95": 10964.362498,
+         "p99": 10964.362498
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 10.064125676586258,
+         "p50": 9.592323849284725,
+         "p95": 10.064125676586258,
+         "p99": 10.064125676586258
+        },
+        "jain_fairness": 0.9990287008778139,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 702.788946,
+         "p50": 119.554716,
+         "p95": 667.550384,
+         "p99": 702.531882
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1425.530901,
+         "p50": 780.9454284999999,
+         "p95": 1425.530901,
+         "p99": 1425.530901
+        }
+       },
+       "pp_ns": 5411984232,
+       "tg_ns": 5458381569,
+       "wall_ns": 10965987829
+      },
+      {
+       "cold": {
+        "admission_queue_ms": {
+         "count": 2,
+         "max": 716.518876,
+         "p50": 398.123833,
+         "p95": 716.518876,
+         "p99": 716.518876
+        },
+        "end_to_end_ms": {
+         "count": 2,
+         "max": 8211.051219,
+         "p50": 8153.531639000001,
+         "p95": 8211.051219,
+         "p99": 8211.051219
+        },
+        "experienced_tg_tps": {
+         "count": 2,
+         "max": 17.292861650241534,
+         "p50": 15.843689639702898,
+         "p95": 17.292861650241534,
+         "p99": 17.292861650241534
+        },
+        "jain_fairness": 0.9917032319179161,
+        "sse_inter_content_ms": {
+         "count": 46,
+         "max": 675.470045,
+         "p50": 120.566032,
+         "p95": 122.237936,
+         "p99": 675.470045
+        },
+        "ttft": {
+         "count": 2,
+         "max": 5435.339427,
+         "p50": 5098.374301,
+         "p95": 5435.339427,
+         "p99": 5435.339427
+        }
+       },
+       "counts": {
+        "decode_batch_rows": 335,
+        "decode_batches": 51,
+        "decode_returned": 54,
+        "decode_single_calls": 3,
+        "decode_started": 54,
+        "mtp_accepted_tokens": 334,
+        "mtp_drafted_tokens": 334,
+        "prefill_returned": 14,
+        "prefill_started": 14
+       },
+       "peer": {
+        "admission_queue_ms": {
+         "count": 6,
+         "max": 1174.268583,
+         "p50": 542.700831,
+         "p95": 1174.268583,
+         "p99": 1174.268583
+        },
+        "end_to_end_ms": {
+         "count": 6,
+         "max": 11076.312114,
+         "p50": 10896.323768,
+         "p95": 11076.312114,
+         "p99": 11076.312114
+        },
+        "experienced_tg_tps": {
+         "count": 6,
+         "max": 9.972670135383716,
+         "p50": 9.495292450072835,
+         "p95": 9.972670135383716,
+         "p99": 9.972670135383716
+        },
+        "jain_fairness": 0.9990056997450708,
+        "sse_inter_content_ms": {
+         "count": 284,
+         "max": 712.388425,
+         "p50": 120.391396,
+         "p95": 675.732528,
+         "p99": 712.325377
+        },
+        "ttft": {
+         "count": 6,
+         "max": 1450.003543,
+         "p50": 785.2521555000001,
+         "p95": 1450.003543,
+         "p99": 1450.003543
+        }
+       },
+       "pp_ns": 5457596223,
+       "tg_ns": 5509803295,
+       "wall_ns": 11077332120
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tg_tokens": 672,
+ "warmup_index": 0,
+ "window": {
+  "hashes": 99,
+  "plan_sha256": "8581477a4f036aa756add46056d965f860518c69c3c50f383ba3bf5fcc25e38c",
+  "release_sha256": "3b5561369df7a697fa011f00a3cd8c813d57bff1b58403962c619042e3752960",
+  "released": "2026-12-16T17:29:59.525315+00:00",
+  "strong_sha256": "13b1167b24cb3bdb6806288ba26965ce4d51d5f859adef3b82e16f6c2e39fd54"
+ }
+}

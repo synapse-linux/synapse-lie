@@ -79,6 +79,20 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>Each rate in tokens/s uses the sum of four phase times per walk, covering 8,192 prompt tokens and four 128-token decode probes. Medians and ranges cover four walks per row. Snapshot capture and restore are outside the timers. Both modes missed timing limits at individual depths. The smaller reservation did not establish a stable speedup. See the <a href="data/g01-halo-q4-index-storage-2026-12-16.json">paired measurements, clocks and limits</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-halo-staggered-pairs">
+  <h2 id="g01-halo-staggered-pairs">Q2 MTP on Halo in one session</h2>
+  <p>The <a href="#g01-halo-staggered">six-stream comparison</a> showed lower aggregate decode rates across dates. We ran both versions sequentially on December 16. A is <code>77c9273b2</code> and B is <code>41dc051f6</code>. Each row gives the start order. Rate pairs always show A / B.</p>
+  <p>PP, aggregate TG and end-to-end HTTP rates use tokens/s. Each server start has one warmup and three measured cohorts. The table shows medians. The range column compares all three TG values from B with those from A.</p>
+  <div class="suite-map-table"><table id="g01-halo-staggered-pairs-table"><thead><tr><th scope="col">Policy</th><th scope="col">Order</th><th scope="col">PP A / B</th><th scope="col">TG A / B</th><th scope="col">TG change</th><th scope="col">B range</th><th scope="col">HTTP A / B</th></tr></thead><tbody>
+    <tr><th scope="row">cold-exclusive</th><td data-label="Order">AB</td><td data-label="PP A / B">765.13 / 761.60</td><td data-label="TG A / B">124.34 / 122.54</td><td data-label="TG change">-1.440%</td><td data-label="B range">below</td><td data-label="HTTP A / B">61.78 / 61.17</td></tr>
+    <tr><th scope="row">cold-exclusive</th><td data-label="Order">BA</td><td data-label="PP A / B">760.88 / 755.99</td><td data-label="TG A / B">122.75 / 122.56</td><td data-label="TG change">-0.154%</td><td data-label="B range">overlap</td><td data-label="HTTP A / B">61.18 / 60.94</td></tr>
+    <tr><th scope="row">fair</th><td data-label="Order">BA</td><td data-label="PP A / B">757.61 / 759.15</td><td data-label="TG A / B">123.48 / 122.46</td><td data-label="TG change">-0.824%</td><td data-label="B range">below</td><td data-label="HTTP A / B">61.26 / 61.06</td></tr>
+    <tr><th scope="row">fair</th><td data-label="Order">AB</td><td data-label="PP A / B">760.05 / 760.16</td><td data-label="TG A / B">122.99 / 123.11</td><td data-label="TG change">+0.104%</td><td data-label="B range">overlap</td><td data-label="HTTP A / B">61.26 / 61.28</td></tr>
+  </tbody></table></div>
+  <p>In both policies the TG ranges overlap in one of the two pairs. The cold-exclusive HTTP output rate fell in both orders, by 1.00% and 0.38%. Peer p99 gaps grew by 3.79 and 20.07 ms. The cause remains open.</p>
+  <p>All 256 visible replies matched the original replies. The service refused all 32 excess requests. Each cohort accepted 334 draft tokens. See the <a href="data/g01-halo-staggered-pairs-2026-12-16.json">individual samples, proposal counts and binary comparison</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-staggered">
   <h2 id="g01-halo-staggered">Six streams and two new prompts on Halo</h2>
   <p>Each pair shows December 10 / December 16 on development builds <code>77c9273b2</code> and <code>41dc051f6</code>. Six clients began streaming before two new prompts arrived. Each new prompt took four chunks. A ninth client received HTTP 429. This short server workload uses a 4,096-token context and 512-token chunks with prefix reuse disabled.</p>
