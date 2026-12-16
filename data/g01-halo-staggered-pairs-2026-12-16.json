@@ -247,6 +247,64 @@
     {
      "lowest_host_available": 78203510784,
      "peak_cpu_mc": 90375,
+     "preparation": [
+      {
+       "bound": 14,
+       "cache_hits": 9729,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5443202849,
+       "prepared_bytes": 42127360,
+       "read_bytes": 1696960,
+       "read_calls": 5303,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13881,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5345926414,
+       "prepared_bytes": 42127360,
+       "read_bytes": 619200,
+       "read_calls": 1935,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13875,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5369525556,
+       "prepared_bytes": 42127360,
+       "read_bytes": 621120,
+       "read_calls": 1941,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13882,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5381972290,
+       "prepared_bytes": 42127360,
+       "read_bytes": 618880,
+       "read_calls": 1934,
+       "submitted": 14
+      }
+     ],
      "request_prefill_ns": [
       [
        280558656,
@@ -663,6 +721,64 @@
     {
      "lowest_host_available": 78183170048,
      "peak_cpu_mc": 89125,
+     "preparation": [
+      {
+       "bound": 14,
+       "cache_hits": 9736,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5457357804,
+       "prepared_bytes": 42127360,
+       "read_bytes": 1694720,
+       "read_calls": 5296,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13896,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5356879342,
+       "prepared_bytes": 42127360,
+       "read_bytes": 619520,
+       "read_calls": 1936,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13883,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5387034905,
+       "prepared_bytes": 42127360,
+       "read_bytes": 618560,
+       "read_calls": 1933,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13877,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5224415806,
+       "prepared_bytes": 42127360,
+       "read_bytes": 620480,
+       "read_calls": 1939,
+       "submitted": 14
+      }
+     ],
      "request_prefill_ns": [
       [
        160569285,
@@ -1079,6 +1195,64 @@
     {
      "lowest_host_available": 78180618240,
      "peak_cpu_mc": 90375,
+     "preparation": [
+      {
+       "bound": 14,
+       "cache_hits": 9744,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5510109648,
+       "prepared_bytes": 42127360,
+       "read_bytes": 1692160,
+       "read_calls": 5288,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13893,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5408087450,
+       "prepared_bytes": 42127360,
+       "read_bytes": 615360,
+       "read_calls": 1923,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13885,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5428937290,
+       "prepared_bytes": 42127360,
+       "read_bytes": 617920,
+       "read_calls": 1931,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13878,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5437238847,
+       "prepared_bytes": 42127360,
+       "read_bytes": 620160,
+       "read_calls": 1938,
+       "submitted": 14
+      }
+     ],
      "request_prefill_ns": [
       [
        160983546,
@@ -1495,6 +1669,64 @@
     {
      "lowest_host_available": 78194249728,
      "peak_cpu_mc": 93000,
+     "preparation": [
+      {
+       "bound": 14,
+       "cache_hits": 9733,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5474481023,
+       "prepared_bytes": 42127360,
+       "read_bytes": 1695680,
+       "read_calls": 5299,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13882,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5378166024,
+       "prepared_bytes": 42127360,
+       "read_bytes": 618880,
+       "read_calls": 1934,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13878,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5402542055,
+       "prepared_bytes": 42127360,
+       "read_bytes": 620160,
+       "read_calls": 1938,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 13881,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5402018420,
+       "prepared_bytes": 42127360,
+       "read_bytes": 619200,
+       "read_calls": 1935,
+       "submitted": 14
+      }
+     ],
      "request_prefill_ns": [
       [
        284513149,
@@ -2106,6 +2338,64 @@
     {
      "lowest_host_available": 78197743616,
      "peak_cpu_mc": 89000,
+     "preparation": [
+      {
+       "bound": 14,
+       "cache_hits": 10251,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5497832789,
+       "prepared_bytes": 42127360,
+       "read_bytes": 1560640,
+       "read_calls": 4877,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14311,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5406024048,
+       "prepared_bytes": 42127360,
+       "read_bytes": 481600,
+       "read_calls": 1505,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14304,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5419188002,
+       "prepared_bytes": 42127360,
+       "read_bytes": 483840,
+       "read_calls": 1512,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14304,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5429866600,
+       "prepared_bytes": 42127360,
+       "read_bytes": 483840,
+       "read_calls": 1512,
+       "submitted": 14
+      }
+     ],
      "request_prefill_ns": [
       [
        283423068,
@@ -2522,6 +2812,64 @@
     {
      "lowest_host_available": 78177062912,
      "peak_cpu_mc": 94500,
+     "preparation": [
+      {
+       "bound": 14,
+       "cache_hits": 10239,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5508402357,
+       "prepared_bytes": 42127360,
+       "read_bytes": 1564480,
+       "read_calls": 4889,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14299,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5414597122,
+       "prepared_bytes": 42127360,
+       "read_bytes": 485440,
+       "read_calls": 1517,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14301,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5430951918,
+       "prepared_bytes": 42127360,
+       "read_bytes": 484800,
+       "read_calls": 1515,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14311,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5430137516,
+       "prepared_bytes": 42127360,
+       "read_bytes": 481600,
+       "read_calls": 1505,
+       "submitted": 14
+      }
+     ],
      "request_prefill_ns": [
       [
        283580646,
@@ -2938,6 +3286,64 @@
     {
      "lowest_host_available": 78176870400,
      "peak_cpu_mc": 89500,
+     "preparation": [
+      {
+       "bound": 14,
+       "cache_hits": 10241,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5486996890,
+       "prepared_bytes": 42127360,
+       "read_bytes": 1563840,
+       "read_calls": 4887,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14307,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5401926406,
+       "prepared_bytes": 42127360,
+       "read_bytes": 482880,
+       "read_calls": 1509,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14312,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5412753599,
+       "prepared_bytes": 42127360,
+       "read_bytes": 481280,
+       "read_calls": 1504,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14305,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5414452877,
+       "prepared_bytes": 42127360,
+       "read_bytes": 483520,
+       "read_calls": 1511,
+       "submitted": 14
+      }
+     ],
      "request_prefill_ns": [
       [
        160381997,
@@ -3354,6 +3760,64 @@
     {
      "lowest_host_available": 78192160768,
      "peak_cpu_mc": 94500,
+     "preparation": [
+      {
+       "bound": 14,
+       "cache_hits": 10251,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5493715461,
+       "prepared_bytes": 42127360,
+       "read_bytes": 1560640,
+       "read_calls": 4877,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14310,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5404727981,
+       "prepared_bytes": 42127360,
+       "read_bytes": 481920,
+       "read_calls": 1506,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14302,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5411929673,
+       "prepared_bytes": 42127360,
+       "read_bytes": 484480,
+       "read_calls": 1514,
+       "submitted": 14
+      },
+      {
+       "bound": 14,
+       "cache_hits": 14308,
+       "consumed": 14,
+       "consumed_bytes": 42127360,
+       "discarded": 0,
+       "discarded_bytes": 0,
+       "io_failures": 0,
+       "observed_wait_ns": 5457541593,
+       "prepared_bytes": 42127360,
+       "read_bytes": 482560,
+       "read_calls": 1508,
+       "submitted": 14
+      }
+     ],
      "request_prefill_ns": [
       [
        160707230,
