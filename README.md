@@ -32,6 +32,11 @@ repeated the first-block AR gain (1,588.36 → 1,707.77 PP in tok/s).
 AR at 4K and 6K and all four MTP depths missed timing limits.
 All 8,192 generated IDs matched. Longer-context stability remains open.
 
+The [Q4 storage experiment](docs/PROGRESS.md#december-16--q4-index-storage-at-release-capacity)
+saved 1.50 GiB per AR session and 1.62 GiB with MTP in the admission
+estimate. Just one of eight timing checks passed. The original layout
+remains the default.
+
 At native capacity 4,096 the optimized Halo Q2 C1 path now selects
 Panel16 GDN and the following Q8 projection for the first 2,048-token
 text chunk. [The controlled test](docs/PROGRESS.md#december-16--native-q2-gdn-selection)

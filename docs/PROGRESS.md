@@ -1,3 +1,44 @@
+## December 16 — Q4 index storage at release capacity
+
+G01.B, ECO-P0-02/05. The
+[replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-raw-index-storage-at-release-capacity)
+compares `a34d51395` against `4224c0e07` in 16 Q4 C1 processes on
+Halo. Original model, YaRN2, 262,273 allocated positions and automatic
+attention selection in both arms. The compact layout saves raw index
+padding while keeping all valid F32 rows, including the predictor.
+All 47 device instruction sections matched. Six descriptors in one
+object changed address and still resolve to the same functions.
+
+Rates use total tokens divided by the corresponding total phase
+seconds per walk. Each walk has four PP2048 increments and four
+TG128 probes. Snapshot capture and restore stay outside both clocks.
+The table gives medians and ranges in tok/s, the median host
+low-water mark in GiB and whole-command background scan ranges.
+
+| Mode and layout | Reserved bytes | Low GiB | Scans | PP | PP range | TG | TG range |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Storage AR control | 9,986,313,236 | 36.692 | 477,908–750,403 | 1,240.22 | 883.94–1,423.34 | 28.41 | 28.11–28.52 |
+| Storage AR current | 8,376,493,076 | 38.108 | 403,968–525,108 | 1,145.20 | 1,114.65–1,218.75 | 28.10 | 26.21–28.48 |
+| Storage MTP control | 11,077,833,492 | 36.734 | 558,386–657,963 | 1,166.87 | 1,051.55–1,241.59 | 32.31 | 31.81–33.26 |
+| Storage MTP current | 9,333,861,652 | 38.314 | 448,669–487,831 | 1,212.51 | 1,057.77–1,317.55 | 33.06 | 31.63–33.28 |
+
+Only MTP 6K met the loss limits across all four pairs. AR 4K lost
+up to 30.013% PP and 19.025% TG. Higher available memory did not
+establish a stable throughput gain. Leave `LIE_QWEN_KVC_COMPACT_INDEX`
+off (`ce25ffb8d`). Both provider selections configure successfully.
+A crossed configuration and three unsupported scopes fail as intended.
+This experiment does not qualify Q2, C8 or GPU access at 256K.
+
+All 8,192 generated IDs and draft accounting matched the archive.
+The frozen review, offline replay, 114 hashes and two retirement
+checks passed. CPU peak 88.250 °C. See
+`evidence/g01-q4-index-storage-walk8k-20261216-r1/`. The two source contracts,
+six KVC checks in both normal and sanitizer builds and 259 Python
+tests pass. The original failing source test and the unchanged
+preexisting linker warning about libcrypto are in the build logs
+`evidence/g01-qwen-index-storage-build-20261216-r1/` and
+`evidence/g01-qwen-index-storage-build-20261216-r2/`.
+
 ## December 16 — Q4 waits on the original GGUF through 8K
 
 G01.B, ECO-P0-02/05. [Reader and clock replay](../tools/qualification/row-backing/residency/README.md)

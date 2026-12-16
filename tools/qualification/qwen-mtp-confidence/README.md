@@ -462,6 +462,61 @@ python3 -B "$q/c1_q4_quad_walk.py" evidence \
   cmp - "$v/g01-halo-q4-quad-walk8k-2026-12-16.json"
 ~~~
 
+### Q4 raw index storage at release capacity
+
+`c1_index_storage.py` reconciles successful allocation requests from
+the four fixed-YaRN2 capacity controls and panel reservations from
+eight uninstrumented Q4 processes. In the adapted KVC session, the
+raw index holds one F32 vector of width 128 for each position in 12
+attention layers, plus a thirteenth layer with the predictor. The
+kernel mask rounds the number of positions up to a power of two.
+With 262,273 positions the mask covers 524,288 rows. The last 262,015
+rows in each layer are unreachable. Power-of-two capacities have no
+padding. The storage experiment preserves the mask and bounds both the
+allocation and the admission estimate by the actual context.
+
+The trunk, batch and predictor reject positions past the context.
+Pooling reads complete blocks only. Snapshot restore checks the trunk
+frontier against the destination capacity and the draft frontier
+against the trunk. The auxiliary C tests exercise raw and pooled wire
+lengths at 4,096 and 262,144 positions, on both sides of each boundary,
+and at release capacity with no draft, a lagging draft and a full draft.
+These host checks do not qualify GPU execution at the last position.
+
+The measured executables use `a34d51395` (control) and `4224c0e07`
+(compact). From `ce25ffb8d` onward the original layout is the default.
+To reproduce the experimental layout, add
+`-DLIE_QWEN_KVC_COMPACT_INDEX=ON` to **both** the provider build
+and client configuration for optimized gfx1151 with DS4 runtime cache.
+A mismatched provider must fail verification. This affects storage for
+both Q2 and Q4. The comparison below exercises only original Q4 C1.
+
+Run the same automatic selection and corpus as the preceding walk.
+Use ABBABAAB in AR and BAABABBA in MTP. A denotes control. Use one
+fresh process per walk without a warmup. Require all output IDs, draft
+counts, accepted counts and decode calls to match at each point.
+Check the HC panel reservation, row backing and tile choices within
+each mode. For every depth require a paired PP median loss of at most
+1%, no individual PP loss over 3% and no TG loss over 2%. Keep every
+outlier. Total PP uses 8,192 divided by the sum of the four PP times.
+Exclude checkpoint capture, restore and TG from that denominator.
+
+From the unified checkout with the sealed archives, run
+
+~~~bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c1_index_storage.py" evidence
+python3 -B "$q/c1_index_walk.py" evidence \
+  --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+  cmp - "$v/g01-halo-q4-index-storage-2026-12-16.json"
+~~~
+
+The replay uses `readelf` and `objcopy` to compare the archived device
+images without running either binary. Check `timing_pass` in the
+result even when the replay succeeds.
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.
