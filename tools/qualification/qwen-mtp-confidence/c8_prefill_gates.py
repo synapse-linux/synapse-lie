@@ -15,13 +15,17 @@ def piece(source, begin, end):
     return source[start:source.index(end, start)]
 
 
-def fixture(root):
+def fixture(root, candidate):
     folder = root/"src/models/qwen38_flash_next"
     engine = folder/"engine.cpp"
     executor = folder/"kernels/rocm/executor.cpp"
-    # Compile only the pinned expressions of the measured B build.
-    check(sha(engine) == "b68befa9be0a4c29c583c5b5bdb50912b6a543ccbc4d2e762ac2d22e4873b239" and
-          sha(executor) == "626f74a4b186287377d0199817ecb11d635f6bbd19f9650ffe29492eb48cfa49",
+    # Keep both the measured control and the opt-in recipe reproducible.
+    expected = (("27f5c9f382ccfe19b09cb2efddb9b090cd863777afa05271cce489141a19fd0d",
+                 "257f634697cf85557dba30c40d5b0bc17fb92089834c4335426a19f50f81d6a9")
+                if candidate else
+                ("b68befa9be0a4c29c583c5b5bdb50912b6a543ccbc4d2e762ac2d22e4873b239",
+                 "626f74a4b186287377d0199817ecb11d635f6bbd19f9650ffe29492eb48cfa49"))
+    check((sha(engine), sha(executor)) == expected,
           "different provider, inspect the composed source again")
     code = executor.read_text()
     flags = piece(engine.read_text(), "exec.lie_c1_q2_mtp_gdn_panel16 =", "exec.lie_c1_grouped_q4_verify =")
@@ -40,7 +44,10 @@ namespace lie_gufo { static void* activation_observer = nullptr; }
 enum class GgmlType { kIQ2_XXS, kQ2_K };
 struct Tensor { GgmlType type; };
 struct Layer { Tensor ffn_gate_exps, ffn_up_exps, ffn_down_exps; };
-struct Options { bool lie_c1_q2_mtp_gdn_panel16, lie_c1_q2_mtp_prefill_hc; };
+struct Options {
+    bool lie_c1_q2_mtp_gdn_panel16, lie_c1_q2_mtp_prefill_hc;
+    bool lie_c8_q2_mtp_gdn_panel16, lie_c8_q2_mtp_prefill_hc;
+};
 struct Gates { bool panel, hc; };
 static Gates select_gates(unsigned width, unsigned capacity, unsigned start_pos, bool mtp) {
     struct { unsigned decode_concurrency; } options{width};
@@ -55,8 +62,10 @@ static Gates select_gates(unsigned width, unsigned capacity, unsigned start_pos,
 """ + panel + hc + r"""
     return {q2_panel, defer_q2_residual && retain_q2_residual};
 }
-int main() {
-    for (unsigned w : {1u, 8u}) {
+int main(int argc, char**) {
+    const bool panel_opt = argc > 1 && std::getenv("LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16");
+    const bool hc_opt = argc > 1 && std::getenv("LIE_DIAG_QWEN_Q2_MTP_C8_HC");
+    for (unsigned w : {1u, 2u, 7u, 8u}) {
         for (unsigned capacity : {16384u, 262273u}) {
             unsigned ar_panel=0, ar_hc=0, mtp_panel=0, mtp_hc=0;
             for (unsigned i=0; i<4; ++i) {
@@ -64,7 +73,9 @@ int main() {
                 Gates mtp = select_gates(w,capacity,2048*i,true);
                 assert(ar.panel && ar.hc);
                 bool allowed = w==1 && capacity==262273;
-                assert(mtp.panel==allowed && mtp.hc==(allowed && i>0));
+                bool c8 = w==8 && capacity==16384;
+                assert(mtp.panel==(allowed || (c8 && panel_opt)));
+                assert(mtp.hc==((allowed && i>0) || (c8 && hc_opt)));
                 ar_panel+=ar.panel; ar_hc+=ar.hc;
                 mtp_panel+=mtp.panel; mtp_hc+=mtp.hc;
             }
@@ -80,8 +91,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("provider", type=Path)
     parser.add_argument("--sanitize", action="store_true")
+    parser.add_argument("--candidate", action="store_true")
     args = parser.parse_args()
-    source = fixture(args.provider)
+    source = fixture(args.provider, args.candidate)
     include = Path(__file__).resolve().parents[3]/"include"
     with tempfile.TemporaryDirectory() as temp:
         output = Path(temp)/"gates"
@@ -89,5 +101,10 @@ if __name__ == "__main__":
         subprocess.run(["c++", "-std=c++17", "-I", str(include), *flags,
                         "-x", "c++", "-", "-o", str(output)], input=source, text=True, check=True)
         print("CPU only. Eligible full chunks out of four, Panel16 and deferred residual.", flush=True)
-        subprocess.run([str(output)], env={"ASAN_OPTIONS":"detect_leaks=1:halt_on_error=1",
-                                         "UBSAN_OPTIONS":"halt_on_error=1"}, check=True)
+        for mask in range(4):
+            env = {"ASAN_OPTIONS":"detect_leaks=1:halt_on_error=1", "UBSAN_OPTIONS":"halt_on_error=1"}
+            for bit, suffix in enumerate(("PANEL16", "HC")):
+                if mask & (1 << bit):
+                    env["LIE_DIAG_QWEN_Q2_MTP_C8_"+suffix] = "1"
+            print("Panel16 opt-in", bool(mask & 1), "HC opt-in", bool(mask & 2), flush=True)
+            subprocess.run([str(output)] + (["candidate"] if args.candidate else []), env=env, check=True)

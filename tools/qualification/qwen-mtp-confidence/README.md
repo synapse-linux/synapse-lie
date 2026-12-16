@@ -76,7 +76,16 @@ counts. Never use profiled samples for the throughput table.
 provider=$(sed -n 's/^GUFO_SOURCE:PATH=//p' build/g01-c8-client-new-r1/CMakeCache.txt)
 python3 -B "$q/c8_prefill_gates.py" "$provider"
 python3 -B "$q/c8_prefill_gates.py" "$provider" --sanitize
+python3 -B "$q/c8_prefill_gates.py" .deps/gufo-state-access-g01-c8-q2-prefill-prov-r1 --candidate --sanitize
 ```
+
+The candidate test launches a fresh process for each pair of switches.
+`LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16=1` and `LIE_DIAG_QWEN_Q2_MTP_C8_HC=1`
+independently select the recurrent panel and deferred HC opportunity for
+the first four aligned 2,048-row lazy Q2 MTP target chunks at capacity
+16,384 and width eight. Both default off. Separate SSD identity suffixes
+isolate the diagnostic selections. Keep the two opt-ins out of deployment
+until the numerical, restore, task and unprofiled performance checks pass.
 
 ### December 12 C1 archive
 

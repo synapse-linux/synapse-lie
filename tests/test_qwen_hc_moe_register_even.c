@@ -48,6 +48,15 @@ int main(void) {
   assert(!lie_qwen_q2_mtp_later_full_chunk(8192, 2048, 262273));
   assert(!lie_qwen_q2_mtp_later_full_chunk(4096, 2047, 262273));
   assert(!lie_qwen_q2_mtp_later_full_chunk(4096, 2048, 16384));
+  for (uint32_t p = 0; p <= 6144; p += 2048) {
+    assert(lie_qwen_q2_mtp_c8_prompt(true, true, p, 2048, 16384));
+    assert(!lie_qwen_q2_mtp_c8_prompt(false, true, p, 2048, 16384));
+    assert(!lie_qwen_q2_mtp_c8_prompt(true, false, p, 2048, 16384));
+    assert(!lie_qwen_q2_mtp_c8_prompt(true, true, p, 2048, 262273));
+    assert(!lie_qwen_q2_mtp_c8_prompt(true, true, p, 2047, 16384));
+    assert(!lie_qwen_q2_mtp_c8_prompt(true, true, p+1, 2048, 16384));
+  }
+  assert(!lie_qwen_q2_mtp_c8_prompt(true, true, 8192, 2048, 16384));
   lie_qwen_hc_moe_next_binding b={.rows=2048,.hidden=2560,.streams=4,
                                 .used=10,.parts=3,.gate_stride=513};
   assert(lie_qwen_hc_moe_register_even_shape(&b));
