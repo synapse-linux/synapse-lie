@@ -66,6 +66,57 @@ The first status lookup preceded admission. The unchanged submission
 completed, with 29 verified artifacts, peak CPU 97.75 °C, strong closure,
 release and two empty retirement scans. No change to either default.
 
+## Q2 C8 deferred GDN recheck on December 16
+
+G01.B / ECO-P0-02 and ECO-P0-05. On Halo, deferring the second GDN state
+update until the speculative decision improved median MTP decode by
+**4.78%**. The paired gains were 3.29% and 6.30%. AR remained faster.
+Both MTP arms accepted 330 of 686 proposals per cohort. Neither the number
+of accepted tokens nor the number of decode calls changed between them.
+
+| Q2 C8 | PP median | TG median | TG range | Wall median (s) | Mean decode call (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR | 1152.95 | 88.61 | 87.41–89.82 | 68.725 | 85.62 |
+| MTP ordinary | 1158.26 | 78.80 | 77.67–79.94 | 69.946 | 131.28 |
+| MTP deferred | 1151.58 | 82.57 | 82.56–82.57 | 69.699 | 125.27 |
+
+These are aggregate tokens/s for eight distinct 8,192-token prompts and
+128 output tokens per user on the direct FAIR bench. PP uses 65,536 tokens
+across 32 calls. TG uses 1,024 delivered tokens. Wall is the sample clock.
+Two independent processes per arm ran in order AR, ordinary, deferred,
+deferred, ordinary, AR. An earlier instrumented run supplied dispatch
+evidence only. The original Antirez Q2 weights, native RoPE, 16K context,
+2,048-token prefill chunk and capacity, greedy output, ignored EOS and
+cold starts were fixed. There were no warmups or cache restores.
+
+Build `4e70ddd51` used shared target prefill, Panel16 and deferred HC
+in both MTP arms. Only `LIE_DIAG_QWEN_GDN_PAIR` varied between them.
+The dispatch check found 76 full two-position batches and a 15-position
+tail using the ordinary path. All 56 rows matched the archived controls,
+including 7,168 output IDs and the per-user proposal counts for each mode.
+This fixture does not establish mixed-task quality or SSD restart parity.
+
+Median PP moved by −0.58% and both paired PP changes were negative.
+Median sample time improved by 0.247 s. Both directions passed the
+predeclared TG check, the median TG gain exceeded 1.83%, the PP change
+stayed within the 1.26% loss allowance and median wall time did not grow.
+Two samples support further validation only. Keep the default unchanged.
+
+MTP used 99 decode calls per cohort against AR's 135. With that call
+count, matching pooled AR time requires 116.75 ms per call. Deferred MTP
+still cost 125.27 ms, or 0.844 s extra per cohort (−6.80% pooled TG).
+The next check must include the draft and verification work, plus small
+tail batches. Separate kernel sums from elapsed time.
+
+Rebuild `g01-halo-q2-gdn-c8-recovery-2026-12-16.json` from the unified worktree
+with `python3 -B tools/qualification/qwen-mtp-confidence/c8_gdn_recovery.py evidence`.
+Use `--table --check-table docs/PROGRESS.md` to check the table. The receipts
+in `evidence/g01-q2-gdn-c8-recovery-20261216-r1/` include all 56 verified hashes,
+the frozen review and its byte-identical replay, strong closure, release
+and two empty external scans. Peak CPU was 94.5 °C. The verified binary
+clone shared storage and the disk cache budget was zero. Available space
+on the entire volume fell by 1,474,560 bytes. No runtime default changed.
+
 ## Q2 C8 SSD section comparison on December 16
 
 G01.B / ECO-P0-02 and ECO-P0-05. All 136 checkpoint sections per user
