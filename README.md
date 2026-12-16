@@ -10,10 +10,17 @@ on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
 `LIE_DIAG_QWEN_MTP_BATCH=0` select the isolated reference for diagnosis.
 [Benchmark and regression notes](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md#guarded-default-decode).
 
-The optimized gfx1151 F32 provider reuses K/V loads across three query
-heads through 8,192 physical tokens and across two through 262,144.
-This applies to full 2,048-token AR C1 prefill chunks on original
-Antirez Q2 and Q4.
+On the December 16 development build, original Antirez Q2 C1 selects
+four-head F32 attention and packed SSM input for the first dense
+2,048-token block at 262,273 allocated positions. With the release flags
+the [matched Halo comparison](docs/PROGRESS.md#december-16--automatic-q2-first-block-selection)
+measured 1,688.04 PP / 30.20 TG in AR and 1,673.79 PP / 37.57 TG
+in greedy MTP, in tokens/s. This check covers increments through 8K.
+
+Outside first-block specializations, the optimized gfx1151 F32 path for
+full 2,048-token AR C1 prefill chunks on original Antirez Q2 and Q4
+reuses K/V loads across three query heads through 8,192 physical tokens
+and across two through 262,144.
 For full sparse chunks starting at 32K or later it shares one compact
 block list between the head pairs, using the existing indexer scratch.
 Beyond 64K the paired route requires that scratch span. If the span

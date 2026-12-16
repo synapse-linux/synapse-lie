@@ -938,6 +938,39 @@ release recipe both use two. The release environment already requests fused
 GDN. Testing a new native default requires its own same-model control with
 matching context allocation and unprofiled timings.
 
+### Automatic Q2 first-block dispatch at release allocation
+
+The December 16 comparison loads the original Q2 GGUF on gfx1151. Arm A
+uses `059984a8a` and arm B uses `4df7fe6a3`. Both retain the December 13
+release environment. Neither sets the two long-allocation overrides. The
+test compares automatic selection against the earlier control and checks
+both arms against the corresponding December 13 launch sequences.
+
+The benchmark runs C1, four 2,048-token increments, 262,273 allocated
+positions, YaRN2, 128 generated tokens and no warmup. Each pair starts in
+fresh processes. The four additional TG1 profiles qualify the kernel
+sequence only. Capture and restore sit outside the PP/TG intervals. The
+controls for AR and MTP have different histories and must be paired within
+each mode. The two historical columns come from the pinned release CSV.
+Only the current pairs enter the timing decision.
+
+Run the offline replay in this worktree with the sealed inventories present.
+The report includes the result under `passed`. The process can exit zero
+for an intact comparison that failed a timing criterion.
+
+```bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+out=$(mktemp -d)
+python3 -B -m unittest discover -s "$q" -p 'test_*.py'
+python3 -B "$q/c1_ssm_auto.py" evidence \
+    --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" \
+    --stages "$out/stages.csv" > "$out/report.json"
+cmp "$out/report.json" "$v/g01-halo-ssm-auto-2026-12-16.json"
+cmp "$out/stages.csv" "$v/g01-halo-ssm-auto-2026-12-16-stages.csv"
+```
+
 ## Q2 C8 positions and recurrent rollback
 
 From the qualification worktree, replay the retained windows without a GPU.

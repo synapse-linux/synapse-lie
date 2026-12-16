@@ -1,3 +1,28 @@
+## December 16 — Automatic Q2 first-block selection
+
+On Halo, the [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-first-block-dispatch-at-release-allocation)
+compares `059984a8a` with `4df7fe6a3` on original Q2 at C1. The release
+recipe already requests fused GDN. Both builds have identical GPU code
+and constants in all 47 images. The automatic first block selected 12
+four-head attention launches and 34 packed SSM readers in both modes.
+The next three increments kept their prior launch signatures.
+
+| First PP2048, TG128 | Control PP / TG | Automatic PP / TG | Median paired PP change |
+| --- | ---: | ---: | ---: |
+| AR | 1,552.23 / 30.25 | 1,688.04 / 30.20 | +8.603% |
+| Greedy MTP | 1,602.01 / 37.57 | 1,673.79 / 37.57 | +4.475% |
+
+Rates are medians in tokens/s. Four pairs per mode met the first-block
+and later PP and TG gates through 8K. All 8,192 timed output IDs and
+proposal counters matched. Task quality on the earlier forced combination
+remains separate. These results cover the measured C1 corpus only.
+
+The local transport exited 143. The same supervised run finished all
+22 steps and the independent review. Two empty retirement scans, release,
+146 hashes and a second local replay passed. See the sealed receipts in
+`evidence/g01-unified-ssm-auto-walk8k-20261216-r1/` and the
+recovered build proof in `evidence/g01-unified-ssm-auto-build-20261216-r4/`.
+
 ## December 16 — Spark Q2 serving at eight slots
 
 The owner authorized updating the persistent reference service. Spark
