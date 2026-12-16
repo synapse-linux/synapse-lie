@@ -1,3 +1,33 @@
+## HTTP and cache contract check on December 16
+
+G01.D / ECO-P0-06. The HTTP reference described stateless Responses,
+no stored Chat output and fully buffered function streams. The current
+server accepts stored Chat output, defaults to retained Responses and
+streams provisional argument fragments. Execute only validated calls.
+The historical telemetry label still says `buffered-complete-turn`.
+The record defaults in `src/http/server_options.c` are 128 records,
+256 MiB and one hour. The OpenAI page previously said 64 MiB.
+These records expire on restart. The independent KV settings default to
+live retention, automatic RAM budgeting and opt-in SSD persistence.
+Requesting automatic retention does not guarantee a cache hit.
+
+The unified tree at `1b6ec6e35` passed 17/17 targeted CTests and
+`tests/test_ssd_http.py` in each of Debug and Debug with ASan/UBSan.
+Use the CTest selection below and run the Python fixture against each
+tree's synthetic server. The SSD test checks cross-request cached-token
+usage, telemetry and refusal of incomplete configuration. These are
+CPU fixtures with no model and give no GPU timing or quality evidence.
+
+```sh
+ctest --test-dir "$build" --output-on-failure --no-tests=error \
+  -R '^(cache-ram-auto-admission|core-prefix-cache|chat-parser-wire|http-synthetic|http-context-limits|http-responses-synthetic|http-prefix-cache|http-tools-synthetic|openai-generation-state-http|openai-sampling-defaults-http|openai-generation-state-mtp-http|semantic-http-contract|stored-admission-http|semantic-mtp-http-contract|mtp-http-contract|vision-http-contract|mtp-vision-http-contract)$'
+python3 -B tests/test_ssd_http.py "$build/test-synthetic-server"
+```
+
+Local logs and exits are under `evidence/g01-http-contract-20261216-r1/`
+in the unified worktree. The roadmap Pages check passed and rejected
+copies with the old 64 MiB quota or a zero default RAM budget.
+
 ## Physical C8 comparison on December 16
 
 On development Halo gfx1151, the core benchmark ran eight simultaneous

@@ -61,9 +61,11 @@ See the [resident-session contract](STATE.md#resident-gpu-sessions).
 Backend metadata identifies engine, source pin, build label and ownership
 (`delegated`, `none`, or test-only `synthetic-test-fixture`). Unsupported native
 batching, MTP and snapshot restore are explicit. `tools:true` denotes protocol
-support, not model quality or server-side tool execution. `tool_streaming` is
-`buffered-complete-turn`; context/output/request/message limits are reported. `hardware_qualified:false`
-and `inference_verified:false` are not changed merely because a request succeeded.
+support. Only the client executes tools. The legacy `tool_streaming`
+label still reads `buffered-complete-turn`. See [output and cancellation](#output-and-cancellation)
+for provisional SSE fragments and final validation. Metadata also reports
+context, output, request and message limits. A successful response alone leaves
+`hardware_qualified:false` and `inference_verified:false` unchanged.
 Readiness is operational model/executor open, not a quality certificate. No probe
 inference, device synchronization or filesystem scan occurs in a health/scrape.
 The model loads on the worker; loading/failed/unconfigured instances stay unready.
@@ -166,37 +168,41 @@ Management routes do not exist here; model routes do not exist on management.
 Without a ready backend, framed chat requests return 503 `backend_unavailable`,
 not a fabricated completion or an SSE header.
 
-Ready `POST /v1/chat/completions` accepts this deliberately narrow JSON subset:
+For `POST /v1/chat/completions`, use the model ID returned by `GET /v1/models`.
+This example requests a short streaming reply.
 
 ```json
 {"model":"qwen3.8-flash-next","messages":[{"role":"user","content":"Reply briefly."}],"temperature":0,"max_tokens":32,"stream":true,"stream_options":{"include_usage":true},"chat_template_kwargs":{"enable_thinking":false}}
 ```
 
-- Required exact configured `model`; 1–1024 messages. Roles: leading
-  `system`/`developer`, `user`, `assistant`, `tool`. Content is a string or a
-  nonempty array of text parts (joined with newlines); valid UTF-8, no NUL. No
-  image parts. A real user message must exist. Assistant content may be null
-  when carrying tool calls. Message `name` is optional and validated.
-- `max_tokens`: integer 1–4096, default 128. `max_completion_tokens` is an alias;
-  sending both is refused. `store:false` is accepted; `store:true` is refused. Physical rendered prompt plus output
-  budget must fit configured context (128–262144, default 4096). No silent
-  truncation. Template/tokenization/context refusal precedes forward.
-- `temperature`: omitted defaults to greedy zero; numeric 0–2 selects the
-  per-sequence sampler. `top_p` defaults to 1 and accepts >0–1. Frequency and
-  presence penalties accept −2–2. Optional nonnegative `seed` initializes the
-  per-sequence draw state; omission selects provider entropy for stochastic draws.
-- `stream`: boolean, default false. `stream_options` may contain only boolean
-  `include_usage` and only for a streaming request.
-- `chat_template_kwargs` may contain only `enable_thinking:false`; thinking is
-  disabled even when omitted. Rendering/tokenization uses the pinned upstream
-  Qwen implementation inside the adapter, after GGUF template validation.
-- `tools`: up to 128 OpenAI `type:function` definitions with name, optional
-  description and object parameter schema. No server-side execution. Explicit
-  `strict:true` is refused: no constrained-sampling or full JSON-Schema guarantee.
-- `tool_choice`: `auto` (default), `none`, `required`, or a named function object.
-  Named choice renders only the selected declaration; required/named turns must
-  actually generate a valid call. `parallel_tool_calls:false` rejects multiple
-  generated calls rather than executing a partial set.
+- Send 1–1024 messages with at least one user message. Leading `system` or
+  `developer` instructions, `assistant` history and correlated `tool` results
+  are supported. Text must be valid UTF-8 without NUL. Assistant content may
+  be null when carrying tool calls. Image parts require an admitted vision
+  profile and matching [projector](../development/VISION.md#use).
+- Choose at most one positive integer limit, `max_tokens` or
+  `max_completion_tokens`. An explicit budget and the rendered prompt must
+  fit the configured context. Omission uses remaining space up to the engine
+  ceiling (default 16,384 tokens). Reasoning and answer share that budget.
+  Template, tokenization and context checks precede forward.
+- Model serving defaults to thinking on with effort `xhigh`. The booleans
+  `chat_template_kwargs.enable_thinking` and `preserve_thinking` control
+  generation and history. See [thinking and output limits](../guides/USAGE.md#thinking-and-output-limits)
+  for `reasoning_effort`, `reasoning_budget` and their interaction.
+- Default sampling uses `temperature:0` and `top_p:1`. Temperature accepts
+  0–2, top-p accepts 0–1 and frequency and presence penalties accept −2–2.
+  See [generation controls](../guides/USAGE.md#generation-controls-and-stored-responses)
+  for seed, top-k, min-p, bias, logprobs and JSON/schema output. Up to four
+  stop sequences of 256 UTF-8 bytes each are supported.
+- `stream` defaults to false. With streaming enabled, `stream_options` accepts
+  only the boolean `include_usage`. Chat defaults to `store:false` and accepts
+  `store:true` for [bounded retention](#retained-responses-and-prefix-state).
+- Supply up to 128 function tools. `strict:true` constrains arguments to the
+  supported schema subset. Unsupported schema features are refused.
+  `tool_choice` supports `auto`, `none`, `required`, named functions and
+  [allowed tools](OPENAI-REACTIVE.md#responses-stream-ownership).
+  Required and named choices must produce a valid call.
+  `parallel_tool_calls:false` rejects multiple generated calls.
 - Assistant `tool_calls` carry nonempty unique IDs, `type:function`, function
   name and JSON-object arguments encoded as a string. Tool messages must match
   unresolved IDs (and name if supplied); all calls require results before the
@@ -204,10 +210,7 @@ Ready `POST /v1/chat/completions` accepts this deliberately narrow JSON subset:
   refused before forward. Up to 16 calls per turn, 128 IDs in history and 128
   parameters per call. Names match `[A-Za-z_][A-Za-z0-9_.-]{0,127}`; IDs are at
   most 128 UTF-8 bytes. Reserved Qwen argument delimiters are refused.
-- Temperature 0–2, top_p >0–1, frequency/presence penalties −2–2 and
-  nonnegative seed configure the per-sequence sampler.
-- Unknown fields, custom/non-function tools, unsupported image inputs, arbitrary stops, logprobs
-  and invalid/unsupported sampling are errors, not ignored options.
+- Unsupported controls, unknown fields and custom or hosted tools are refused.
 
 Malformed/unsupported requests are 400; bounded overload is 429. Preparation
 failures are 400 `invalid_request`; backend failures before headers are 503
@@ -224,28 +227,20 @@ ordered content deltas, a finish delta, optional usage-only chunk (`choices:[]`)
 then exactly one `data: [DONE]`. No enqueue-only/speculative output is exposed.
 `system_fingerprint` names the provider, including `NOT-INFERENCE` in fixtures.
 
-When tools are declared (including choice `none`), **the entire response is
-buffered** after the initial SSE role. Native Qwen calls are parsed/validated in
-the shared C17 core before any executable tool delta is published. HTTP projects
-[core events](EVENTS.md) without interpreting model tags. A valid response contains
-`tool_calls` with stable ID, function name and JSON-string arguments; SSE adds
-consecutive zero-based indices. String values preserve significant whitespace;
-other typed arguments use JSON. Basic type/required/additional-property checks
-are enforced, but the client must validate its full tool schema. Valid calls
-finish with `tool_calls`; partial/malformed, unlisted or disabled calls and
-budget-truncated call turns fail with JSON 502 `invalid_tool_output`, or an SSE
-error/DONE after headers, never success/usage/tool deltas. No parser repair or
-retry. The same JSON error applies when one of several Chat choices fails;
-remaining choices are cancelled. Ordinary text with no recognized call can
-still finish `length`.
+HTTP projects [semantic core events](EVENTS.md). Tool calls have stable IDs
+and zero-based indices. A stream may emit **provisional** call starts and
+argument fragments while the C17 core buffers and validates the turn.
+Accumulate fragments by index. Only execute calls after successful completion
+with `finish_reason: "tool_calls"` and client-side schema and permission checks.
+Discard provisional calls on failure, cancellation or an interrupted stream.
 
-Tool-enabled turns acknowledge core progress events while the bounded core turn
-buffer fills, rather than waiting for individual network tokens to drain. This
-is not argument-level streaming or the old text-stream backpressure profile. Model generation may be
-complete even when subsequent semantic validation fails. Those failures increment
-the core `output_validation_errors` counter and HTTP `llm.responses.tool_errors`;
-they do not poison a numerically healthy executor.
-All tools are executed by the requesting client, never by this server.
+Partial, malformed, unlisted, disabled or budget-truncated calls fail with
+HTTP 502 `invalid_tool_output` before headers or an SSE error and termination
+after headers. A failed choice cancels the remaining Chat choices. Ordinary
+text without a recognized call can finish with `length`. Validation errors
+increment the core `output_validation_errors` counter and HTTP
+`llm.responses.tool_errors`. Generation can finish before validation fails.
+No tool is executed by the server.
 
 Token byte boundaries need not be UTF-8 boundaries. The shared core decoder retains
 up to three pending bytes and applies replacement decoding to invalid/incomplete
@@ -359,15 +354,24 @@ The C and independent Python Prometheus subset parsers are checked; promtool
 was absent, so official validation is not claimed. No service is installed.
 The diagnostics page is not a finished 64-locale release GUI.
 
-Stateless `/v1/responses` text/functions use the same reactive worker/flow;
-see [Responses events and current limits](OPENAI-REACTIVE.md). Encoded network
-writes are bounded to 32 MiB, including repeated final Responses projections.
+## Retained responses and prefix state
 
+`POST /v1/responses` defaults to `store:true`. Chat defaults to `store:false`.
+Stored records share a bounded in-memory store (defaults of 128 records,
+256 MiB and one hour). A restart clears the store. Exhaustion returns 429.
+Background requests with `store:false` still use temporary records. With
+`previous_response_id`, resubmit top-level instructions for the new turn.
+See [Responses and replay](OPENAI-REACTIVE.md#api-surface-and-current-limits)
+for retrieval, input items, cancellation, deletion and SSE cursors.
+Encoded network writes are bounded to 32 MiB.
 
-Idle live-session retention defaults on and is bounded by `max_active`.
-Serialized RAM snapshots default to 0 MiB and are enabled with
-`--kv-cache-ram-mb`; `--kv-live-session-cache off` disables idle session reuse.
-`/actuator/info` exposes `prefix_state`; `snapshot_restore:false` still denotes
-unsupported exact session resume. `/actuator/llm.cache` reports real RAM counters
-and `ssd_enabled:false`. [State](STATE.md) and [metrics](METRICS.md) define the
-completed owner phases, bounded storage and cache-aware PP/usage semantics.
+Inference state has separate controls. Idle live sessions default on within
+`max_active`. Serialized prefix retention defaults to an
+[automatic RAM budget](STATE.md#automatic-ram-budget-october21).
+`--kv-cache-ram-mb 0` disables that tier. `--kv-live-session-cache off`
+disables idle device reuse. SSD persistence requires a directory, space
+quota and staging budget. Inspect the `cache` object of `GET /actuator/llm`
+for `budget_mode` (`auto`, `explicit` or `off`), `budget_status`, effective
+counters and `ssd_enabled`. Enabling retention alone establishes no hit.
+See [state](STATE.md) and [metrics](METRICS.md) for admission, restoration
+and accounting.

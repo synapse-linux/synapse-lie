@@ -495,8 +495,9 @@ build/strix-halo/synapse-lie-server \
 
 The HTTP image request is the same as in the [vision guide](../development/VISION.md#use).
 Live device-session retention remains enabled and bounded by `--max-active`.
-Serialized RAM snapshots and SSD remain opt-in through `--kv-cache-ram-mb`,
-`--kv-disk-dir` and their budgets. Reuse after restart requires the matching images again.
+RAM retention follows the automatic state budget unless overridden. Enabling
+SSD requires a directory, quota and staging budget. Reuse after restart
+requires the matching images again.
 Changed images, placement, predictor, projector or draft policy cannot reuse
 that state. Prefix restore starts with the new request's sampler.
 
@@ -579,10 +580,13 @@ the FP8 budget, changes the SSD state identity so an earlier prefix is
 recomputed before reuse under the new policy.
 
 Live device-session retention defaults on and is bounded by `--max-active`.
-Serialized RAM snapshots default to zero; set `--kv-cache-ram-mb` to a positive
-value to retain them. `--kv-live-session-cache off` disables idle device-session
-reuse. A true cold run uses both settings together and omits SSD. Reuse does not
-eliminate the prefill of a new prompt.
+The server defaults to `--kv-cache-ram-mb auto`. The
+[automatic budget](../reference/STATE.md#automatic-ram-budget-october21)
+uses observed complete state sizes, admitted sessions and host headroom.
+It can decline retention under pressure. A positive integer fixes the MiB
+budget. For a cold server with no retained prefix reuse, pass
+`--kv-cache-ram-mb 0 --kv-live-session-cache off` and omit disk options.
+Even after a partial hit the new suffix still needs prefill.
 
 Active KV/session storage is sized from the admitted model/context, separately
 from this optional serialized RAM tier. The original-style core corpus walk
@@ -612,8 +616,9 @@ with the SSD options above. The original Q2 model has a verified 2,048-token
 SSD reuse at this configured context; a complete 256K-token prefill and
 cross-process restart have not been qualified by that check. Cold prompts
 still require prefill. Idle live sessions stay in their admitted device slots.
-Serialized RAM checkpoint retention is disabled until `--kv-cache-ram-mb`
-sets a positive budget.
+For isolated probes and cold corpus-walk restore, the core bench suppresses
+implicit automatic RAM retention. Explicit CLI or model profile settings
+remain subject to validation. Record the effective policy with each result.
 
 All `--kv-*` options configure inference state, never model weights. Budget
 options ending in `-mb` use binary MiB (1,048,576 bytes). These names also apply
@@ -623,7 +628,7 @@ and `--kv-disk-mode write|read`.
 | Option | Purpose | Default |
 | --- | --- | --- |
 | `--kv-live-session-cache on\|off` | Retain idle device sessions within `max_active`. | `on` |
-| `--kv-cache-ram-mb N` | Retained serialized KV checkpoints in host RAM. | `0` |
+| `--kv-cache-ram-mb auto\|N` | Host checkpoint budget in MiB. Zero disables this tier. | `auto` |
 | `--kv-disk-dir PATH` | Private directory for persistent KV checkpoints. | Disabled |
 | `--kv-disk-space-mb N` | Maximum retained KV disk space. | Required with directory |
 | `--kv-disk-staging-mb N` | RAM budget for KV disk transfers. | Required with directory |
