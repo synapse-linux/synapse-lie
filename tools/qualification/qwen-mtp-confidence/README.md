@@ -341,6 +341,35 @@ python3 -B "$q/c1_ple_capacity.py" evidence \
   cmp - "$v/g01-halo-ple-capacity-2026-12-16.json"
 ~~~
 
+### Current Q4 AR first-block attention
+
+Recheck the original long-allocation Q4 AR comparison on the current
+uninstrumented bench. Preserve the earlier BAABABBA timing order,
+same original GGUF, YaRN2, 262,273 positions, PP2048, chunk2048,
+TG128, one user, no warmup and no persistent cache. Arm B adds only
+`LIE_DIAG_F32_LONG_QUAD=1`. All 1,024 generated IDs must match the
+reference. Keep every pair. Require at least 1% device attention time
+saved, three positive PP pairs, at least 0.1% paired median PP gain
+and no TG loss greater than 2% in any pair.
+
+The three separate TG1 traces identify the release control, override
+and a short control with the same YaRN2. Compare the other prefill
+launches and the trace suffix from the single-token embedding.
+In timed samples, `observed_wait_ns` spans submission through observed
+completion in `src/models/qwen_preparation.c`. It can overlap compute.
+Never subtract it to derive an alternative gate or an exposed stall.
+Use the [session probe](#q4-residency-during-session-creation) for a
+separate observation of consumer readiness.
+
+~~~bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c1_q4_capacity_quad.py" evidence \
+  --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+  cmp - "$v/g01-halo-q4-quad-capacity-2026-12-16.json"
+~~~
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

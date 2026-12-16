@@ -68,15 +68,19 @@ def decode_trace(path):
 
 
 def compare(remote, label, tokens, plan, previous, counts, reviewed):
+    ref, = (w for w in previous["work"] if w["name"] == label+"-new-a")
+    return compare_cell(remote, label, tokens, plan, ref, counts, reviewed, SOURCE)
+
+
+def compare_cell(remote, label, tokens, plan, ref, counts, reviewed, source):
     verify_order(label, plan["work"], ORDERS, arms=ARMS)
     model, mode = label.split("-")
-    ref, = (w for w in previous["work"] if w["name"] == label+"-new-a")
     check(SWITCH not in ref["env"], "contaminated control")
     times, grids, jobs, names, observations, suffixes = {}, {}, {}, {}, {}, {}
     for arm, width in zip(ARMS, (2048, 1536), strict=True):
         symbol = TRIPLE[mode] if arm == "control" else LEAVES[mode][1]
         env = ref["env"] if arm == "control" else {**ref["env"], SWITCH: "1"}
-        jobs[arm], path = read_arm(remote, label, tokens, plan, SOURCE, arm, "abcd", env,
+        jobs[arm], path = read_arm(remote, label, tokens, plan, source, arm, "abcd", env,
                                    counts=counts, release_geometry=True)
         excluded = (SYMBOLS | set(TRIPLE.values())) - {symbol}
         duration, dispatches = leaf(path, symbol, excluded, grid_x=width)

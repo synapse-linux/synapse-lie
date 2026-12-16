@@ -1,3 +1,24 @@
+## December 16 — Current Q4 AR at full capacity
+
+G01.B, ECO-P0-02/05. At 262,273 positions with YaRN2, the
+[first-block comparison](../tools/qualification/qwen-mtp-confidence/README.md#current-q4-ar-first-block-attention)
+on `261df4eb9` reached median PP 1,594.44 → 1,709.21 tok/s and
+TG 28.539 → 28.538 tok/s. The four paired PP changes were −7.66%,
++7.14%, +7.37% and +7.25%. The weakest TG pair lost 0.69% within
+the 2% bound. Replay still rejects the December 13 binary under
+that bound. All 1,024 expected output IDs matched on this build.
+
+Separate traces show 215.64 → 124.68 ms across 12 attention launches.
+The other prefill dispatches and TG1 suffix match at full capacity.
+Reducing capacity to 4,096 also changes routed, residual and recurrent
+work. Keep the override diagnostic pending same-build HTTP quality
+and a guarded automatic path. No inference code changed here.
+
+The [replay](../tools/qualification/qwen-mtp-confidence/c1_q4_capacity_quad.py)
+checks 85 artifacts, independent review and release in
+`evidence/g01-q4-quad-capacity-20261216-r1/`. The CPU peaked at
+90.375 °C. Both external retirement scans passed.
+
 ## December 16 — Halo Q4 capacity at constant YaRN2
 
 G01.B, ECO-P0-02/05. The [allocation control](../tools/qualification/qwen-mtp-confidence/README.md#q4-capacity-with-yarn2-held-fixed)
