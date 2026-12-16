@@ -55,22 +55,23 @@ def check_lines(lines, diagnostic):
     return 0
 
 
-def group(trials, variant):
+def group(trials, variant, order=ORDER):
     result = {}
-    selected = [t for t, mode in zip(trials, ORDER, strict=True) if mode == variant]
+    selected = [t for t, mode in zip(trials, order, strict=True) if mode == variant]
     for phase, tokens in pairs.COUNTS.items():
         durations = [t["ns"][phase] for t in selected]
-        check(len(durations) == 2 and all(type(n) is int and n > 0 for n in durations),
-              "expected two measured cohorts per arm")
+        check(len(durations) >= 2 and all(type(n) is int and n > 0 for n in durations),
+              "expected repeated cohorts per arm")
         rates = [1e9*tokens/n for n in durations]
         result[phase] = dict(ns=durations, rates=rates, median=median(rates),
-                             pooled=2e9*tokens/sum(durations), spread_pct=100*(max(rates)/min(rates)-1))
+                             pooled=len(rates)*1e9*tokens/sum(durations),
+                             spread_pct=100*(max(rates)/min(rates)-1))
     return result
 
 
-def summarize(trials):
-    check(tuple(t["name"] for t in trials) == NAMES, "unexpected comparison order")
-    for t, mode in zip(trials, ORDER, strict=True):
+def verify_trials(trials, names, order):
+    check(tuple(t["name"] for t in trials) == names, "unexpected comparison order")
+    for t, mode in zip(trials, order, strict=True):
         check(t["logical"] == ("q2-ar" if mode == "ar" else "q2-mtp") and t["arm"] == "bench"
               and 0 < t["peak_cpu_mc"] <= 100000 and t["identical"] == t["matching_counts"] == 8,
               "unmatched row or temperature")
@@ -79,9 +80,17 @@ def summarize(trials):
               and t["scalar_attention"] == trials[0]["scalar_attention"]
               and all(t[k] == reference[k] for k in ("calls_by_user", "accepted", "drafted")),
               "changed output, attention or proposal accounting")
-    groups = {mode: group(trials, mode) for mode in ("ar", "off", "on")}
-    costs = {mode: pairs.decode_cost([t for t, v in zip(trials, ORDER, strict=True)
-                                     if v in ("ar", mode)], "q2", "bench") for mode in ("off", "on")}
+
+
+def summarize(trials, names=NAMES, order=ORDER):
+    verify_trials(trials, names, order)
+    check(order[:2] == ("witness", "ar") and order[-1] == "ar"
+          and all(set(order[i:i+2]) == {"off", "on"} for i in range(2, len(order)-1, 2)),
+          "expected adjacent timing pairs between two AR controls")
+    groups = {mode: group(trials, mode, order) for mode in ("ar", "off", "on")}
+    costs = {mode: pairs.decode_cost([t for t, v in zip(trials, order, strict=True)
+                                     if v in ("ar", mode)], "q2", "bench",
+                                     mtp_repetitions=order.count(mode)) for mode in ("off", "on")}
     effects = {}
     for phase in pairs.COUNTS:
         left, right = groups["off"][phase], groups["on"][phase]

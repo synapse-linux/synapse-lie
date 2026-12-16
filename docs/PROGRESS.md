@@ -278,6 +278,87 @@ deferred GDN fixed and paired controls before considering promotion.
 Verify the actual packed kernel independently of flag or binary presence.
 Keep AR, prefill and partial tails unchanged.
 
+## Halo storage and archived C1 replay on December 17
+
+The two maintenance audits in [Coordination](COORDINATION.md) reproduced
+their saved results byte for byte. Free space on the Halo volume rose
+from 78,467,239,936 to 376,905,515,008 bytes after both passes. The net
+increase was 277.94 GiB. Keep using filesystem free bytes for this measure.
+Shared extents still count in the sum of individual file sizes.
+
+The [C1 archive command](../tools/qualification/qwen-mtp-confidence/README.md#c1-native-mtp-prefill-at-2k)
+reproduced the 2K report and checked its table using nine pinned archives.
+The independent manifest check verified 907 file entries, 1,399,429,594
+logical bytes, in temporary memory on the workstation. The first mount
+check rejected two identical tmpfs lines. Checking the filesystem type
+at the target path resolved the ambiguity. The temporary tree was removed.
+The C8 physical comparison, GDN recovery, pending head and mixed projection
+reports also reproduced byte for byte without new captures.
+
+The first HC capture stopped on the previously unbudgeted `.rocprofv3`
+directory before any timing trial. The failed process exited with signal
+9 and all owned processes retired. Strong closure, release and both
+external scans passed. The retained failure evidence includes one private
+12,582,936-byte trace fragment outside the flat 15-file hash inventory.
+See `evidence/g01-q2-hc-gdn-c8-20261217-r1/profile-meta.log`. The retry
+kept the same workload and added explicit scratch accounting. Its plan
+reserves 300 GiB free, with 224 MiB for retained files, 96 MiB for temporary
+profiler data and zero SSD checkpoint budget.
+
+## Q2 C8 packed HC with deferred GDN on December 17
+
+G01.B / ECO-P0-02 and ECO-P0-05. On Halo, packing the HC up projection
+during Q2 target verification raised median aggregate MTP decode from
+82.67 to 86.06 tokens/s (+4.10%). Both AR controls were faster. The change
+passes the screen for further validation. The default remains unchanged.
+
+| Q2 C8 | PP median | TG median | TG range | Wall median (s) | Mean decode call (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR | 1144.19 | 88.67 | 87.49–89.84 | 69.162 | 85.56 |
+| MTP HC default | 1152.20 | 82.67 | 82.54–85.00 | 69.631 | 124.31 |
+| MTP HC packed | 1153.12 | 86.06 | 85.77–86.30 | 69.111 | 120.21 |
+
+One build (`6975adca9`), original Q2, FAIR, eight different physical
+8,192-token inputs, four chunks of 2,048 each, capacity 16,384, greedy
+TG128 per user and no prefix store. These are direct core diagnostic
+rates over 65,536 prompt and 1,024 delivered tokens. Wall time excludes
+model loading. AR bracketed two mirrored blocks, ABBA then BAAB, where A
+uses ordinary HC and B enables `LIE_DIAG_QWEN_BATCH_HC_UP`. Deferred GDN,
+panel16 and the HC prefill path stayed enabled in both MTP arms.
+
+The four adjacent TG changes were +1.53%, +4.14%, +4.23% and +3.74%.
+Median PP changed by +0.08%. The first pair lost 1.20% PP and took
+0.521 s longer overall. The other three pairs improved both measures.
+The frozen screen required four positive TG changes, median TG gain
+above 1.83%, median PP loss at most 1.26% and no median wall loss.
+The per-cohort decode gap to AR fell from 756 to 350 ms when pooling
+equal-output cohorts. Both MTP arms accepted 330 of 686 proposals in 99
+executor calls. Matching the two AR runs at that call count would require
+116.68 ms per call. AR used 135 calls per cohort.
+
+The separate trace confirms 32 prefill chunks and 76 deferred pairs.
+Across 416,424 dispatches, 7,372 packed HC projections handled two
+groups of eight positions, 970 handled one group and 970 generic
+projections handled the partial tails. The trace contributes no time
+to the table. The independent review and offline replay matched all
+11,264 output IDs and the per-user proposal counts for 88 rows, including
+the trace. This covers one workload. Broader task quality, restored
+prefixes and other models still need their own checks.
+
+The reviewer verified 82 artifact hashes. Both external retirement scans
+were empty. Peak CPU was 96.5 °C in the trace and 94.5 °C in the timed
+runs. The verified clone and results accounted for 178.42 MiB logical,
+including the trace CSV. Sampled scratch reached 84.00 MiB and the
+released stage had zero scratch bytes. At least 96% of the sampled
+process reads had already occurred by the first ready observation in
+each timed process. These reads do not measure retained storage.
+The volume had 376,880,717,824 bytes available after release, down
+12.375 MiB from admission and up 277.92 GiB from before maintenance.
+Other activity on the volume can affect both deltas.
+
+See the [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-packed-hc-with-deferred-gdn)
+and `evidence/g01-q2-hc-gdn-c8-20261217-r2/` in this worktree.
+
 ## Q2 C8 pending head on December 16
 
 G01.B / ECO-P0-02 and ECO-P0-05. Build `6975adca9` adds a diagnostic

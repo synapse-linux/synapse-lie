@@ -61,26 +61,31 @@ def summarize(group, phase):
     return result
 
 
-def decode_cost(trials, model, arm, *, repetitions=2):
+def decode_cost(trials, model, arm, *, repetitions=2, mtp_repetitions=None):
     """Pool equal-output cohorts. Count a batch once even if it serves many rows."""
     modes = {}
+    if mtp_repetitions is None:
+        mtp_repetitions = repetitions
     for mode in ("ar", "mtp"):
+        expected = repetitions if mode == "ar" else mtp_repetitions
         samples = [v for v in trials if v["logical"] == model+"-"+mode and v["arm"] == arm]
-        check(len(samples) == repetitions and repetitions >= 2, "both orders required")
+        check(len(samples) == expected and expected >= 2, "both orders required")
         n = sum(v["dispatches"] for v in samples)
         elapsed = sum(v["ns"]["decode"] for v in samples)
         accepted = sum(v["accepted"] for v in samples)
         proposed = sum(v["drafted"] for v in samples)
         rows = sum(sum(v["calls_by_user"]) for v in samples)
         check(n > 0 and n <= rows and 0 <= accepted <= proposed and
-              (proposed > 0) == (mode == "mtp") and rows+accepted == repetitions*COUNTS["decode"],
+              (proposed > 0) == (mode == "mtp") and rows+accepted == expected*COUNTS["decode"],
               "inconsistent speculative accounting")
         modes[mode] = dict(rows=rows, dispatches=n, accepted=accepted, proposed=proposed,
                            decode_ns=elapsed, mean_ms=elapsed/1e6/n)
     ar, mtp = modes["ar"], modes["mtp"]
-    return dict(**modes, break_even_ms=ar["decode_ns"]/1e6/mtp["dispatches"],
-                tg_gain_pct=100*(ar["decode_ns"]/mtp["decode_ns"]-1),
-                per_cohort_extra_ms=(mtp["decode_ns"]-ar["decode_ns"])/(repetitions*1e6))
+    # Normalize AR to the number of MTP cohorts before comparing pooled times.
+    equivalent_ar_ns = ar["decode_ns"] * mtp_repetitions / repetitions
+    return dict(**modes, break_even_ms=equivalent_ar_ns/1e6/mtp["dispatches"],
+                tg_gain_pct=100*(equivalent_ar_ns/mtp["decode_ns"]-1),
+                per_cohort_extra_ms=(mtp["decode_ns"]-equivalent_ar_ns)/(mtp_repetitions*1e6))
 
 
 def prepared_times(jobs):

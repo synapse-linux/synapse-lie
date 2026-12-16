@@ -13,6 +13,24 @@ the selected logit using 32 waves of 32 lanes. On the subset path the
 distribution covers 98,304 prefix rows plus 1,024 table entries. Its
 denominator can differ from a softmax over the full 248,320 rows.
 
+## Q2 C8 packed HC with deferred GDN
+
+Use the unified qualification worktree and the retained originals. The
+reader checks the first failed capture, the replacement window and the
+release chain including the source of the cloned executable. It matches
+the profiled groups and tails to their neighboring kernels. Only the ten
+unprofiled cohorts enter the comparison. Two AR and four observations per
+MTP arm require normalization by delivered tokens before pooling.
+
+```bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c8_hc_gdn.py" evidence --check-table docs/PROGRESS.md |
+    cmp - "$v/g01-halo-q2-hc-gdn-c8-2026-12-17.json"
+python3 -B -m unittest discover -s "$q" -p test_c8_hc_gdn.py
+```
+
 ## Recheck Q2 C1 MTP restarts with a private SSD store
 
 The six consecutive `--suite core` processes share a single private
