@@ -1,0 +1,206 @@
+{
+  "cases": {
+    "q4-ar": {
+      "passes": [
+        3,
+        3
+      ],
+      "identical_visible": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "identical_counts": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "regressions": [],
+      "control": {
+        "exact_recall": {
+          "ok": true,
+          "status": 200,
+          "answer": {
+            "content": "VIOLET-42",
+            "calls": [],
+            "finish": "stop"
+          },
+          "completion": 6,
+          "drafted": 0,
+          "accepted": 0,
+          "calls": 7
+        },
+        "structured_math": {
+          "ok": true,
+          "status": 200,
+          "answer": {
+            "content": "{\n  \"remaining\": 362\n}",
+            "calls": [],
+            "finish": "stop"
+          },
+          "completion": 12,
+          "drafted": 0,
+          "accepted": 0,
+          "calls": 13
+        },
+        "typed_tool": {
+          "ok": true,
+          "status": 200,
+          "answer": {
+            "content": null,
+            "calls": [
+              {
+                "kind": "function",
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                }
+              }
+            ],
+            "finish": "tool_calls"
+          },
+          "completion": 16,
+          "drafted": 0,
+          "accepted": 0,
+          "calls": 17
+        }
+      },
+      "quad": {
+        "exact_recall": {
+          "ok": true,
+          "status": 200,
+          "answer": {
+            "content": "VIOLET-42",
+            "calls": [],
+            "finish": "stop"
+          },
+          "completion": 6,
+          "drafted": 0,
+          "accepted": 0,
+          "calls": 7
+        },
+        "structured_math": {
+          "ok": true,
+          "status": 200,
+          "answer": {
+            "content": "{\n  \"remaining\": 362\n}",
+            "calls": [],
+            "finish": "stop"
+          },
+          "completion": 12,
+          "drafted": 0,
+          "accepted": 0,
+          "calls": 13
+        },
+        "typed_tool": {
+          "ok": true,
+          "status": 200,
+          "answer": {
+            "content": null,
+            "calls": [
+              {
+                "kind": "function",
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                }
+              }
+            ],
+            "finish": "tool_calls"
+          },
+          "completion": 16,
+          "drafted": 0,
+          "accepted": 0,
+          "calls": 17
+        }
+      },
+      "preparation": {
+        "packs": {
+          "LIE_HC_UP_PANEL_MODEL": {
+            "state": "ready",
+            "consumer": "panel",
+            "mirror_bytes": 629145600
+          },
+          "LIE_HC_DOWN_TILE12": {
+            "state": "ready",
+            "consumer": "packed",
+            "profile": 4,
+            "mirror_bytes": 645756160
+          },
+          "LIE_HC_UP_TILE12": {
+            "state": "ready",
+            "consumer": "packed",
+            "mirror_bytes": 639672320
+          }
+        },
+        "greedy_bytes_reported": 400308000
+      },
+      "min_host_available_bytes": {
+        "control": 39481253888,
+        "quad": 39521357824
+      }
+    }
+  },
+  "window": {
+    "plan_sha256": "c282b15243a3b5d8930705d572f1d0a9c752b9c0292c391cf0ac0ad8c26696bf",
+    "hashes": 36,
+    "strong_sha256": "f37c4eaaca0ba642bf53eac1dada0d40d5ab6aa9310e96e24191733c71b7a396",
+    "release_sha256": "7d032dbe0058f78cb51e788f699c56946bea56446bf8dc50cf173f4fb7575aff",
+    "released": "2026-12-16T14:17:28.631255+00:00"
+  },
+  "peak_cpu_mc": 78125,
+  "passed": true,
+  "binary": "d7bc87da2be2acf9b09fb769f9dd4d93f2f4dd45e4983cfa7cd5ab97aefb80c2",
+  "build": "a34d51395012683be63ccb0a3b01f91e910609e8",
+  "hip": "8781d35fc95f757c0923c73103a2e305b9f0189acc7438879fb70d5996c0b22f",
+  "inputs": {
+    "exact_recall": "9990a9abb239038e4dc3ecb01906b0bcff920c74138d55c4419a792c6904f22e",
+    "structured_math": "6856782a09f149268f2784987535bf1b1559f5ca00e90ece366513b51e5f0fa2",
+    "typed_tool": "92f5b20bfb0aec4031550cdf0c4fd9a5a14b8163e360da519c82820f1e19beed"
+  },
+  "physical": {
+    "exact_recall": 3051,
+    "structured_math": 3062,
+    "typed_tool": 3369
+  },
+  "fixture_plan": "0e2e2e9513f229856754c3333e75d7410173da61693347b542e46f9e6e5d4e57",
+  "retained": {
+    "control": {
+      "passes": [
+        3,
+        3
+      ],
+      "identical_visible": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "identical_counts": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "regressions": []
+    },
+    "quad": {
+      "passes": [
+        3,
+        3
+      ],
+      "identical_visible": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "identical_counts": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "regressions": []
+    }
+  },
+  "bench_plan": "78c006b30825ba15cb1852b9d5c8502f8fd747df0c2ec175cfff076d5f6d09e0",
+  "reference_plan": "5003000ee57f3e948618c37cb25b77d469ace745ac97497510ee3ef9a40081cf",
+  "qualified": true
+}

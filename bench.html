@@ -40,6 +40,17 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>Model loading, tokenization, capture and restore or replay have separate timing. With <code>--concurrency N</code> the benchmark prefills the N independent sequences serially and reports aggregate decode over the common wall interval. Compare C1 and multiuser data under their own workload. <code>--suite corpus-walk-core</code> measures the physical-ID walk through the shared C17 core, using an explicit <code>--tokens-file</code> and C1.</p>
 </section>
+<section class="manual-section" aria-labelledby="g01-halo-q4-quad">
+  <h2 id="g01-halo-q4-quad">Halo Q4 AR at the first 2K boundary</h2>
+  <p>December 16 development measurements. Both comparisons use the same original Q4 C1 prompt, 262,273 allocated positions, YaRN2, one 2,048-token chunk and 128 generated tokens. Each row compares three-head and four-head attention within one build. The first build forces four heads for the candidate. The second selects them automatically and uses an explicit opt-out for the control.</p>
+  <div class="suite-map-table"><table id="g01-halo-q4-quad-table"><thead><tr><th scope="col">Selection at 2K</th><th scope="col">Control PP / TG</th><th scope="col">Quad PP / TG</th><th scope="col">Paired PP change</th><th scope="col">Worst TG change</th></tr></thead><tbody>
+    <tr><th scope="row">Forced</th><td data-label="Control PP / TG">1,594.44 / 28.54</td><td data-label="Quad PP / TG">1,709.21 / 28.54</td><td data-label="Paired PP change">+7.194%</td><td data-label="Worst TG change">-0.689%</td></tr>
+    <tr><th scope="row">Automatic</th><td data-label="Control PP / TG">1,587.62 / 28.58</td><td data-label="Quad PP / TG">1,710.67 / 28.55</td><td data-label="Paired PP change">+7.810%</td><td data-label="Worst TG change">-0.301%</td></tr>
+  </tbody></table></div>
+  <p>Rates are medians in tokens/s. The last two columns summarize four paired changes per build, including the slowest pair. All four automatic pairs improved PP. TG fell slightly in each, within the 2% bound. The earlier forced series includes a 7.66% PP loss in its first pair. See the <a href="data/g01-halo-q4-quad-capacity-2026-12-16.json">forced results</a> and <a href="data/g01-halo-q4-quad-auto-2026-12-16.json">automatic results</a>. Separate one-token traces verify the kernels. The 4,096-position trace also changes other kernels and is excluded from these rates.</p>
+  <p>All six <a href="data/g01-halo-q4-quad-auto-quality-2026-12-16.json">HTTP answers</a> passed recall, structured math and tool selection on the new build. Visible answers and counts match the earlier controls. These three tasks sample a small part of model behavior.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-q2-auto">
   <h2 id="g01-halo-q2-auto">Automatic first-block selection on Halo Q2</h2>
   <p>December 16 development comparison. The first 2,048 tokens use four-head attention and packed SSM input in both AR and MTP. The next three increments keep their previous kernel sequences. Each C1 walk uses 262,273 allocated positions, YaRN2, 2,048-token chunks and 128 generated tokens per point. Serving cache reuse is off. Snapshot capture and restore are outside PP and TG.</p>
