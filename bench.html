@@ -93,6 +93,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">MTP 8K</th><td data-label="PP prior / new">1,324.39 / 1,366.92</td><td data-label="Paired PP">+3.173%</td><td data-label="Worst TG">+0.040%</td><td data-label="Attention prior / new (ms)">434.85 / 382.12</td><td data-label="Timing">pass</td></tr>
   </tbody></table></div>
   <p>PP shows median tokens/s for each 2,048-token increment. The percentages show the median PP change and worst TG change across four pairs with 128 generated tokens per block. Capture and restore are outside the timers. The separate one-token traces sum 12 attention launches per cell. All 8,192 output IDs matched. Separate Q4 traces confirmed the previous kernel in both modes. These results cover prompts through 8K. See the <a href="data/g01-halo-q2-bitmap-auto-2026-12-16.json">measurements and thresholds</a>.</p>
+  <p>Separate HTTP quality check on the rebuilt server. All <a href="data/g01-halo-q2-bitmap-quality-2026-12-16.json">12/12 answers</a> passed across recall, calculation and tool selection. Each prompt had 8,811–9,129 tokens with zero reuse. The control and automatic settings produced the same answers and counts in each mode.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-halo-q2-bitmap">
