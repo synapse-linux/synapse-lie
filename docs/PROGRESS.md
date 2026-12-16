@@ -1,3 +1,87 @@
+## December 16 — Staggered Halo HTTP replay
+
+In this Halo HTTP comparison, values within each cell follow December 10
+(`77c9273b2`) / December 16 (`41dc051f6`). The original driver, model
+metadata, command order and serving flags match. Six clients with 47
+prompt tokens and 96 output tokens each started streaming. Then A and B
+arrived with 1,916 tokens each, in chunks of 512 + 512 + 512 + 380,
+and generated 48 each. Context 4,096, eight slots, thinking off, no
+prefix reuse. All 384 completed streams matched the corresponding prior
+visible text. All 48 ninth requests received HTTP 429 `queue_full`.
+These counts include one warmup in each of 12 cells.
+
+Each figure is a median of three measured cohorts. PP divides 4,114
+tokens by the union of prepared prefill times. Aggregate TG divides
+672 output tokens by total executor decode time. HTTP uses the same
+672 tokens over the full cohort wall time. Rates are tokens/s. Cold
+TTFT uses the two new clients' median time to first content. Peer p99
+pools within-stream content gaps from the six earlier clients. These
+gaps can span several tokens during MTP.
+
+| Model | Mode | Policy | PP | TG | HTTP | Cold TTFT (ms) | Peer p99 (ms) |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | AR | fair | 768.42 / 766.14 | 95.46 / 95.26 | 53.88 / 53.74 | 4690.70 / 4707.63 | 664.54 / 669.35 |
+| Q2 | AR | sweep | 767.36 / 765.11 | 98.53 / 98.44 | 54.81 / 54.72 | 4721.06 / 4745.87 | 1265.13 / 1269.51 |
+| Q2 | AR | cold-exclusive | 764.64 / 765.75 | 95.36 / 95.33 | 53.72 / 53.73 | 3481.07 / 3476.67 | 2311.03 / 2305.89 |
+| Q2 | MTP | fair | 764.22 / 761.69 | 123.87 / 122.62 | 61.63 / 61.33 | 5018.73 / 5023.17 | 698.54 / 701.27 |
+| Q2 | MTP | sweep | 765.46 / 763.98 | 130.44 / 129.75 | 63.28 / 63.13 | 4927.92 / 4930.92 | 1298.15 / 1301.00 |
+| Q2 | MTP | cold-exclusive | 761.48 / 762.74 | 123.83 / 122.32 | 61.51 / 61.15 | 3587.65 / 3582.81 | 2363.71 / 2356.99 |
+| Q4 | AR | fair | 376.41 / 375.29 | 82.08 / 82.14 | 35.01 / 34.96 | 9846.59 / 9874.10 | 1398.52 / 1404.36 |
+| Q4 | AR | sweep | 376.09 / 375.28 | 88.54 / 88.64 | 36.12 / 36.08 | 10095.31 / 10102.69 | 2716.15 / 2722.73 |
+| Q4 | AR | cold-exclusive | 375.78 / 375.29 | 82.23 / 82.14 | 35.00 / 34.96 | 7500.47 / 7497.88 | 4976.52 / 4982.94 |
+| Q4 | MTP | fair | 375.30 / 375.02 | 99.26 / 99.27 | 37.67 / 37.66 | 10423.96 / 10425.83 | 1479.90 / 1477.67 |
+| Q4 | MTP | sweep | 375.38 / 375.30 | 123.26 / 123.18 | 40.70 / 40.69 | 10497.47 / 10478.18 | 2745.20 / 2744.00 |
+| Q4 | MTP | cold-exclusive | 375.80 / 374.97 | 99.58 / 99.51 | 37.75 / 37.70 | 7916.86 / 7922.95 | 5292.48 / 5302.49 |
+
+On December 16, cold-exclusive reduced cold TTFT by 24.0–28.7% relative
+to FAIR. The six peers' p99 content gap grew to 2.31–2.36 s on Q2 and
+4.98–5.30 s on Q4. HTTP output rate stayed within 0.30% of FAIR.
+SWEEP delivered the highest HTTP rate in all four groups. It permits
+decode during incomplete cold prompts.
+
+**Open drift.** The protocol flags disjoint three-sample ranges in
+either direction. 22 of 72 comparisons triggered, including Q4 AR PP
+under FAIR (−0.30%) and SWEEP (−0.22%). The largest TG loss was Q2 MTP
+cold-exclusive (−1.22%, 123.50–124.17 vs 122.24–122.73). FAIR also
+fell 1.01%. Both policies still return 334 accepted tokens and use 51
+batches plus three single calls. One current cold-exclusive trial
+offered 335 drafts, but both 334-draft trials were also slower than
+every prior trial. Several commits and machine conditions separate
+the two dates. A same-window comparison of the two server binaries
+is needed for attribution. The C1 bitmap change requires 262,273
+positions and cannot explain these 4,096-position results by selection.
+
+The Dec 10 replay rechecks 573 archive hashes across two owner-trace
+windows and the timing control. The original trace summaries
+reproduce with nearest-rank executor ITL, including the gap crossing
+A's admission and zero intervals for co-returned tokens. All eight
+staggered traces reach eight rows. Q2 FAIR and SWEEP start seven and
+three batches during incomplete prefill respectively. The exclusive
+Q2 and Q4 traces have no such starts. They resume seven rows between
+owners. Q2 RAM traces show a full 1,917-token hit with zero new prefill
+and a partial 1,853-token hit computing 13 + 64 without cold ownership.
+The new timings carry no owner instrumentation. The current C17
+synthetic tests at `b2c1cebc7` independently reproduce the 7 / 3 / 0
+counts. Same-prompt read preparation changed at `a2c114c58`. Its
+CPU retirement fixture passed five times in each of Debug, Release
+and ASan/UBSan with leak detection. The first attempt lacked CMake
+on PATH and ptrace blocked the first leak check. Both attempts remain
+in the evidence.
+
+Plan `6e19124d5f7654cc99d29ac4a6ab8cc179b165cf47509a4c7437ecfb12aa2fb0`.
+The reviewer replay is byte-identical. All 134 current hashes verify.
+Peak CPU 95.50 °C. Both retirement scans and both external checks
+were clean. Strong closure
+`474d3398d7071a7d15c7f68765e63a9c144402ee1586bc3e3f831b0d93d40bc6`,
+release `e8cc03a7f3a12afa89a0800bfffc5c52d7a01a0cc6865186d346840bb397de49`.
+In the unified worktree the local inputs are
+`evidence/g01-scheduler-reference-audit-20261216-r1/receipts/` and
+`evidence/g01-scheduler-metrics-20261216-r1/remote/`.
+Run `python3 -B tools/qualification/qwen-mtp-confidence/serving_metrics.py evidence --table`.
+This replay checks text, retirement and timing. It cannot establish
+raw token ID equivalence, general answer quality or throughput for
+eight simultaneous 8K prompts.
+
 ## December 16 — Matched scheduler controls with six peers
 
 G01.C, ECO-SCHED-02-P0. The earlier mixed-arrival tests checked

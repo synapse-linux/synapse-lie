@@ -208,6 +208,47 @@ with tempfile.TemporaryDirectory() as tmp:
 PY
 ~~~
 
+
+## Staggered HTTP policy comparison
+
+Use the sealed local evidence directories listed in the December 16
+progress entry. These commands only read the archives. The first
+command checks the historical owner and cache events. The second
+compares two uninstrumented server builds.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/serving_controls.py" evidence
+python3 -B "$q/serving_metrics.py" evidence --table
+python3 -B "$q/serving_metrics.py" evidence --check-table docs/PROGRESS.md
+python3 -B -m unittest discover -s "$q" -p 'test_*.py'
+~~~
+
+The trace reader checks contiguous event serials and matching dispatches.
+Count a decode at submission. For historical executor ITL, include the gap
+that crosses the first late arrival. Assign one timestamp to all tokens
+in a return. Keep both token intervals and intervals between nonempty
+returns. All owner percentiles use nearest rank.
+
+The HTTP reader pins both deployments' build identities, the driver,
+ordered commands and model metadata. It checks all four repetitions,
+including the warmup, and reconciles SSE frames with terminal counts,
+admitted clients, refusals and return counters. It compares visible
+text by case and repetition. These text checks cannot detect a change
+in tokenization with identical visible bytes.
+
+For each measured cohort, compute PP from 4,114 prompt tokens and the
+union of prepared prefill time. Compute aggregate TG from 672 tokens
+and completed executor time. Count a batch once. HTTP output rate
+divides 672 by elapsed time from first submission to last completion.
+The per-role experienced TG denominator runs from first content to
+completion. The JSON includes the four samples in order. Discard sample
+zero only when aggregating. HTTP p50 uses the median and p95/p99 use
+nearest rank. For peer SSE gaps, pool the six clients' within-stream
+intervals per cohort first. The comparison uses medians of three
+cohorts and records disjoint ranges in either direction. A drift flag
+requires investigation before attributing a change to one implementation.
+
 ### Cold Q4 handoff timing
 
 `cold_hold/generate.py` adds a timed handoff to the private diagnostic

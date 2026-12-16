@@ -10,6 +10,13 @@ on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
 `LIE_DIAG_QWEN_MTP_BATCH=0` select the isolated reference for diagnosis.
 [Benchmark and regression notes](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md#guarded-default-decode).
 
+On the [six-stream HTTP test](docs/PROGRESS.md#december-16--staggered-halo-http-replay),
+two late prompts received first content 24–29% sooner with
+`cold-exclusive` than with FAIR. Peer p99 content gaps rose to 2.31–2.36 s
+on Q2 and 4.98–5.30 s on Q4. With the exclusive policy, aggregate decode
+reached 95.33 AR / 122.32 MTP on Q2 and 82.14 / 99.51 on Q4 in tokens/s.
+Q2 MTP was 1.22% below the December 10 median. Attribution remains open.
+
 On development build `41dc051f6`, original Antirez Q2 also selects
 an ordered F32 score reduction for three sparse C1 prefill blocks
 on gfx1151. At 262,273 allocated positions, [paired measurements](docs/PROGRESS.md#december-16--automatic-sparse-attention-on-q2)
