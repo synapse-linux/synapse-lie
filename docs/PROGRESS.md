@@ -28,6 +28,33 @@ Local logs and exits are under `evidence/g01-http-contract-20261216-r1/`
 in the unified worktree. The roadmap Pages check passed and rejected
 copies with the old 64 MiB quota or a zero default RAM budget.
 
+## MTP SSD policy verification on December 16
+
+On the optimized HIP adapter at `f77f52cd8`, changing the target prefill
+setting left the SSD key unchanged at capacities of 2K, 4K, 8K and 32K.
+For Q2 C1 at 4K and above in that set, enabling both Panel16 and deferred
+HC also produced the same suffix as disabling both. The executor checks
+the actual 2K call. The adapter checked only the configured capacity.
+
+Revision `4e70ddd51` distinguishes both target settings at capacities of
+at least 2K. Old unmarked MTP entries on this provider deliberately miss
+even with default settings. Rebuild the prefix on demand. No cache file
+was deleted. The Q2 C1 and C8 policy bits now cover full calls inside
+larger allocations. The fixture found zero aliases in those reproductions.
+This protects reuse across configurations. It does not explain a speed
+difference with cache disabled.
+
+Run `python3 -B tools/qualification/qwen-mtp-confidence/q2_mtp_identity.py --sanitize`
+from the unified worktree. The CPU check covers 640 AR and 640 MTP
+suffixes with a stub runtime. Five file-identity, store, core SSD and
+MTP tests passed in both normal and sanitizer builds. The GDN source
+contract passed. See `evidence/g01-q2-mtp-ssd-identity-20261216-r1/` for the
+before/after cases, command statuses and masked rebuild. Both binaries
+built and reported their identities. The bench kept the control device
+code and descriptors across 1,381 entries in 47 images. The updated
+host code still needs capture, rejection and restore on real weights.
+All timing numbers below refer to earlier builds.
+
 ## Q2 C8 prefill selectors on December 16
 
 On Halo, the combined selectors raised aggregate MTP prefill **1.39%**.
