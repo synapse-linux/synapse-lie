@@ -18,6 +18,17 @@ void lie_test_device_rope_offsets(size_t out[6]) {
     out[5]=sizeof(lie_qwen_device_rope);
 }
 static int test_ssm_packed_binding(void) {
+    CHECK(lie_qwen_ssm_q2_native_chunk(true, true, 0, 2048, 4096));
+    CHECK(!lie_qwen_ssm_q2_native_chunk(false, true, 0, 2048, 4096));
+    CHECK(!lie_qwen_ssm_q2_native_chunk(true, false, 0, 2048, 4096));
+    CHECK(!lie_qwen_ssm_q2_native_chunk(true, true, 1, 2048, 4096));
+    CHECK(!lie_qwen_ssm_q2_native_chunk(true, true, 2048, 2048, 4096));
+    CHECK(!lie_qwen_ssm_q2_native_chunk(true, true, 0, 1, 4096));
+    CHECK(!lie_qwen_ssm_q2_native_chunk(true, true, 0, 2047, 4096));
+    CHECK(!lie_qwen_ssm_q2_native_chunk(true, true, 0, 2049, 4096));
+    CHECK(!lie_qwen_ssm_q2_native_chunk(true, true, 0, 2048, 4095));
+    CHECK(!lie_qwen_ssm_q2_native_chunk(true, true, 0, 2048, 4097));
+    CHECK(!lie_qwen_ssm_q2_native_chunk(true, true, 0, 2048, 262273));
     CHECK(lie_qwen_ssm_q2_panel_scope(true, true, 0, 2048, 4096, 2048));
     CHECK(!lie_qwen_ssm_q2_panel_scope(false, true, 0, 2048, 4096, 2048));
     CHECK(!lie_qwen_ssm_q2_panel_scope(true, false, 0, 2048, 4096, 2048));

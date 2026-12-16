@@ -10,11 +10,16 @@ set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 set(batch src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
 set(LIE_QWEN_Q2_OPTIMIZED ON)
 set(LIE_HIP_ARCHITECTURE gfx1151)
+lie_qwen_numerical_identity(ON native_identity)
+if(NOT native_identity MATCHES "/q2-native-gdn-")
+  message(FATAL_ERROR "Native Q2 GDN selection lost its checkpoint identity")
+endif()
 lie_variant_files(ON ON selected changed)
 string(JSON code GET "${changed}" "${executor}")
 string(JSON batch_code GET "${changed}" "${batch}")
 string(JSON engine_code GET "${changed}" "src/models/qwen38_flash_next/engine.cpp")
-foreach(guard "exec.lie_c1_q2_mtp_gdn_panel16 = options.decode_concurrency == 1 &&"
+foreach(guard "exec.lie_c1_q2_native_gdn = LIE_QWEN_F32_HEAD_PAIR_ENABLED &&\n            options.decode_concurrency == 1 && !static_cast<bool>(m->vision_ && *m->vision_)"
+              "exec.lie_c1_q2_mtp_gdn_panel16 = options.decode_concurrency == 1 &&"
               "lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_GDN_PANEL16\"))")
   string(FIND "${engine_code}" "${guard}" at)
   if(at LESS 0)
@@ -34,6 +39,8 @@ if(NOT count EQUAL 1)
   message(FATAL_ERROR "Selected GDN host route count changed")
 endif()
 foreach(fragment "gdn_route.probe_convolved_f16" "DenseF16Route(l.ssm_in, n_tokens)"
+                 "native_q2_gdn = !gdn_window8 && lie_qwen_ssm_q2_native_chunk(\n        options_.lie_c1_q2_native_gdn, q2_panel, start_pos, n, session.max_context_) &&\n        Q4PrefillPlan(true).fused_gdn"
+                 "profile_panel_gdn || native_q2_gdn, panel_gdn_override"
                  "gdn_route.tiled && !half_output ? s_.x_q8t : nullptr"
                  "gdn_route.row_split"
                  "gdn_route.output == LIE_QWEN_GDN_OUTPUT_SKIP"
@@ -119,19 +126,34 @@ foreach(guard "l.ffn_gate_exps.type == GgmlType::kQ4_K"
     message(FATAL_ERROR "Panel16 Q4 or shared request lost the guard ${guard}")
   endif()
 endforeach()
-foreach(fragment "GatedDeltaNetBatch(" "DenseBatch(l.linear ? l.ssm_out : l.attn_out"
-                 "true, false))")
+# Guarded batches defer the projection until all session rows are bound.
+# Verify both recurrent launches and the grouped and ordinary consumers in order.
+set(previous -1)
+foreach(fragment "else if (!LinearAttention(l, session.linear_[il], s_.mixed,\n                                      s_.block_out, n, item.speculative, error,\n                                      true, false))"
+                 "if (l.linear && batch_gdn && gdn_active != 0)"
+                 "if (!(deferred_pair\n              ? lie_hip_qwen_gdn_pair_batch(group, items.size(), gdn_active, &params, stream_)"
+                 ": lie_hip_qwen_gdn_batch(group, items.size(), max_tokens, gdn_active, &params, stream_)"
+                 "const auto& projection = l.linear ? l.ssm_out : l.attn_out"
+                 "const float* values = l.linear ? base.gdn_out : base.ctx"
+                 "grouped_output && lie_qwen_vector_target_output_plan_make(&request, &output_plan)"
+                 "lie_hip_qwen_q8_target_output(projection.data, base.x_q8t, base.block_out,"
+                 "else if (!DenseBatch(projection, values, base.block_out, rows, error))")
   string(FIND "${batch_code}" "${fragment}" at)
-  if(at LESS 0)
+  if(at LESS_EQUAL previous)
     message(FATAL_ERROR "Batched GDN numerical/deferred-output path lost ${fragment}")
   endif()
+  set(previous ${at})
 endforeach()
 set(LIE_QWEN_Q2_OPTIMIZED OFF)
+lie_qwen_numerical_identity(ON legacy_identity)
+if(legacy_identity MATCHES "/q2-native-gdn-")
+  message(FATAL_ERROR "Format-only source acquired native Q2 GDN checkpoint identity")
+endif()
 lie_variant_files(ON ON format_only changed)
 string(JSON code GET "${changed}" "${executor}")
 string(JSON batch_code GET "${changed}" "${batch}")
 if(code MATCHES "lie_qwen_gdn_host_route_make" OR
-   code MATCHES "q4_late_panel|late_residual_enabled|lie_c1_q2_mtp_gdn_panel16" OR
+   code MATCHES "q4_late_panel|late_residual_enabled|lie_c1_q2_mtp_gdn_panel16|lie_c1_q2_native_gdn" OR
    batch_code MATCHES "lie_qwen_gdn_host_route_make")
   message(FATAL_ERROR "Format-only source acquired selected GDN host route")
 endif()

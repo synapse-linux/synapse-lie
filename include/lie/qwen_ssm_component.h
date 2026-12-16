@@ -31,6 +31,11 @@ typedef struct {
     float *qkv, *convolved, *alpha_beta;
 } lie_qwen_ssm_packed_binding;
 
+/* Native C1 target chunk common to GDN output and packed SSM input.
+ * Only the input producer also needs a deferred HC ticket. */
+bool lie_qwen_ssm_q2_native_chunk(bool selected_c1, bool q2_prompt,
+    uint32_t start, uint32_t rows, uint32_t capacity);
+
 /* Additional producer on the Q2 target prompt. The projection type/shape
  * check and a successful deferred ticket take are still mandatory. */
 bool lie_qwen_ssm_q2_panel_scope(bool selected_c1, bool q2_prompt,
