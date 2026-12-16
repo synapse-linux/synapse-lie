@@ -1,3 +1,20 @@
+## December 16 — Direct waits across Q4 index layouts
+
+G01.B, ECO-P0-02/05. [Offline replay](../tools/qualification/row-backing/residency/README.md#physical-index-size-and-the-time-spent-waiting)
+of eight instrumented walks verifies all 4,096 generated IDs and
+the speculation counts. In 12 of 16 layout pairs for PP and 11 of
+16 for TG, the additional direct PLE wait accounts for over half the
+elapsed difference under the frozen rule. Repeats of a single layout
+also vary. Compact AR at 6K waited 11.86 and 1,404.35 ms. The candidate
+remains opt-in. The earlier uninstrumented losses still count.
+
+After subtracting survey and consumer wait, PP at 4K–8K still takes
+1,498–1,528 ms per increment. The retained GPU traces on `a34d51395`
+show 12 sparse three-head calls costing over 420 ms per increment.
+Qualify the existing ordered DPP variant at release capacity separately
+from the 16K native result. Archive `evidence/g01-q4-index-storage-observe-20261216-r1/`
+has 66 verified hashes, review exit 0 and two clean external scans.
+
 ## December 16 — Q4 index storage at release capacity
 
 G01.B, ECO-P0-02/05. The

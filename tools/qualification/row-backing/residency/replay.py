@@ -74,9 +74,9 @@ def provenance(evidence, plan):
     return keys[1:], {k: b[k] for k in ("production", "observed", "image", "clocks")}
 
 
-def instrumented(remote, key, plan, tokens, reviewed):
+def instrumented(remote, key, plan, tokens, reviewed, asset="bench"):
     path = remote/(key+".jsonl")
-    build = plan["assets"]["bench"]["identity"]["build_id"]
+    build = plan["assets"][asset]["identity"]["build_id"]
     mode = key.split("-")[2]
     base = [{k:row[k] for k in ("pp", "tg", "counts")} for row in reviewed]
     prior.clocks(remote, key, build, tokens, plan["archived_outputs"], plan["expected_counts"]["q4-"+mode], base)

@@ -58,3 +58,24 @@ wait in that direction strictly above half the elapsed difference.
 Other costs may offset the change. The PP remainder subtracts the
 survey and direct wait for diagnosis only. Keep the uninstrumented
 timing decision and its negative pairs separate.
+
+## Physical index size and the time spent waiting
+
+The eight December 16 diagnostic walks use the same control and compact
+layouts as the [storage test](../../qwen-mtp-confidence/README.md#q4-raw-index-storage-at-release-capacity).
+Build receipts are in `evidence/g01-q4-index-storage-observe-build-20261216-r1/`
+and the previous observer directory above. The release-capacity comparison
+keeps the original backing, fixed input, snapshot policy and both automatic
+prefill selectors. The second fixture checks layout order and distinguishes
+repeat noise from the signed compact-minus-control comparison.
+
+With the retained archives and roadmap worktree, run
+
+```bash
+set -euo pipefail
+p=tools/qualification/row-backing/residency
+v=../eco-p00-roadmap/docs/development/validation
+bash evidence/g01-q4-index-storage-walk8k-20261216-r1/replay.sh
+python3 -B "$p/index_waits.py" evidence --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+  cmp - "$v/g01-halo-q4-index-waits-2026-12-16.json"
+```
