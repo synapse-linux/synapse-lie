@@ -126,6 +126,16 @@ void lie_qwen_mtp_length_set_ds4_cycle(lie_qwen_mtp_length *owner,bool enabled) 
     owner->ds4_cycles=0;
     owner->ds4_reject2_streak=0;
 }
+bool lie_qwen_mtp_length_defer_head(const lie_qwen_mtp_length *owner, bool tagged,
+    bool speculative, size_t emitted, size_t grant) {
+    if (!owner || !owner->ds4_cycle_enabled || owner->concurrency != 8 ||
+        !tagged || !emitted || emitted >= grant)
+        return false;
+    /* A plain seed can be followed by a vector step that projects every
+     * active row. A short grant can leave only one base token. Avoid
+     * treating an ordinary full grant at a shallow depth as a short one. */
+    return !speculative || (grant <= owner->limit && grant - emitted == 1);
+}
 void lie_qwen_mtp_length_set_ds4_depth(lie_qwen_mtp_length *owner,uint8_t depth) {
     if(owner && (depth==0 || depth==2 || depth==3))
         owner->ds4_forced_depth=depth;
