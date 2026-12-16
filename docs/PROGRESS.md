@@ -1,3 +1,30 @@
+## December 16 — Q4 waits on the original GGUF through 8K
+
+G01.B, ECO-P0-02/05. [Reader and clock replay](../tools/qualification/row-backing/residency/README.md)
+uses the same HIP image as `a34d51395`. Four AR and two MTP C1
+processes used PP2048 increments and TG128 at full capacity.
+The two MTP processes ran the same executable with identical settings.
+
+| MTP second minus first | PP ms | PP wait ms | TG ms | TG wait ms |
+| --- | ---: | ---: | ---: | ---: |
+| 2K | +25.84 | +28.93 | −309.42 | −257.92 |
+| 4K | −0.25 | 0.00 | −18.91 | −8.87 |
+| 6K | +295.62 | +304.50 | +20.26 | +48.87 |
+| 8K | +933.14 | +953.75 | +24.35 | +76.64 |
+
+At 8K the second MTP process saw 17,284 missing pages out of
+33,973. Prompt workers incurred 1,642.03 MiB of input. The first
+saw all pages present and zero worker input. The 2K TG comparison
+has 259.36 ms of extra missing-page read coverage in the slower
+process. AR PP shows zero consumer wait at 4K and 6K in this sample.
+The earlier timing failures below remain open. No runtime policy changed.
+
+The sealed and local reviews agree on all 3,072 output IDs and
+speculation counts. All 49 hashes and both external scans passed
+in `evidence/g01-q4-residency-walk-20261216-r1/`. CPU peak 85.875 °C.
+The synthetic suite passed 86/86 in both normal and sanitizer builds.
+Five additional tests check the attribution rule.
+
 ## December 16 — Q4 stability through 8K
 
 G01.B, ECO-P0-02/05. [Replay the walk](../tools/qualification/qwen-mtp-confidence/README.md#q4-automatic-selection-through-8k)

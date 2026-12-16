@@ -10,17 +10,27 @@ find_package(Python3 REQUIRED COMPONENTS Interpreter)
 get_filename_component(ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../.." ABSOLUTE)
 add_subdirectory("../prefill" prefill)
 set(probes "${ROOT}/tools/qualification/qwen-mtp-confidence")
-add_custom_command(OUTPUT reader.c fixture.c owner.c
+set(survey "${CMAKE_CURRENT_SOURCE_DIR}/../residency")
+add_custom_command(OUTPUT reader.c fixture.c owner.c survey.c
     COMMAND ${Python3_EXECUTABLE} -B "${CMAKE_CURRENT_SOURCE_DIR}/generate.py" .
+    COMMAND ${Python3_EXECUTABLE} -B "${survey}/generate.py" survey.c
     DEPENDS generate.py walk.inc owner.inc ../prefill/instrument.py ../prefill/reuse.inc
+        "${survey}/generate.py" "${survey}/survey.inc"
         "${probes}/row_clock/fixture.c" "${probes}/row_pages/pages.inc"
         "${probes}/seed_peers/decode-waits.c" "${ROOT}/src/row_reader.c" VERBATIM)
+add_custom_target(walk-sources DEPENDS reader.c fixture.c owner.c survey.c)
 add_executable(walk-test reader.c fixture.c "${ROOT}/src/weight_decode.c")
-target_compile_options(walk-test PRIVATE -O2 -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
-target_link_libraries(walk-test PRIVATE lie_row_backing Threads::Threads m)
-if(LIE_SANITIZERS)
-    target_compile_options(walk-test PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
-    target_link_options(walk-test PRIVATE -fsanitize=address,undefined)
-endif()
+add_executable(walk-survey survey.c fixture.c "${ROOT}/src/weight_decode.c")
+foreach(target walk-test walk-survey)
+    add_dependencies(${target} walk-sources)
+    target_compile_options(${target} PRIVATE -O2 -Wall -Wextra -Wpedantic -Werror -UNDEBUG)
+    target_link_libraries(${target} PRIVATE lie_row_backing Threads::Threads m)
+    if(LIE_SANITIZERS)
+        target_compile_options(${target} PRIVATE -fsanitize=address,undefined -fno-omit-frame-pointer)
+        target_link_options(${target} PRIVATE -fsanitize=address,undefined)
+    endif()
+endforeach()
 add_test(NAME walk-boundaries COMMAND ${Python3_EXECUTABLE} -B
     "${CMAKE_CURRENT_SOURCE_DIR}/check.py" $<TARGET_FILE:walk-test>)
+add_test(NAME survey-four-prompts COMMAND ${Python3_EXECUTABLE} -B
+    "${survey}/check.py" $<TARGET_FILE:walk-survey>)

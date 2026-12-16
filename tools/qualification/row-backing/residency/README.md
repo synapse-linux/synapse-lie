@@ -1,0 +1,60 @@
+<!-- SPDX-License-Identifier: MIT -->
+# Q4 reader waits across four increments
+
+This private G01.B observer extends [the walk probe](../walk/generate.py).
+Only the qualification CMake project under `../walk` builds the synthetic
+reader. The normal server and benchmark have no added survey or logging.
+
+From the unified tree, run the CPU checks in separate build directories.
+Use a sanitizer-capable host outside a tracer for leak checking.
+
+```sh
+set -eu
+for option in OFF ON
+do
+  dir=build/g01-q4-walk-survey-$option
+  cmake -S tools/qualification/row-backing/walk -B "$dir" -DLIE_SANITIZERS="$option"
+  cmake --build "$dir" --parallel 2
+  ctest --test-dir "$dir" --output-on-failure
+done
+python3 -B tools/qualification/row-backing/residency/test_replay.py
+```
+
+On the December 16 build the local relink recipe and command logs are in
+`evidence/g01-q4-residency-walk-build-20261216-r1/`. It reproduced the production
+link first, regenerated the reader with `generate.py`, inserted the private
+owner clocks from `../walk` and checked the linked HIP image. The observer
+has its own binary SHA. Only the diagnostic process samples file pages,
+worker block counts, host service categories and device events. It reads
+the original GGUF. It has no alternate file or simulated cache eviction.
+
+The [preceding uninstrumented comparison](../../qwen-mtp-confidence/README.md#q4-automatic-selection-through-8k)
+and its dependencies must be available. The sealed survey archive is
+`evidence/g01-q4-residency-walk-20261216-r1/`. With the retained
+archives and the canonical roadmap worktree, check the exact commands,
+source hashes, predecessor, retirement, original model
+metadata, input tokens, all 3,072 generated IDs, speculation and clocks.
+
+```bash
+set -euo pipefail
+p=tools/qualification/row-backing/residency
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$p/replay.py" evidence --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+  cmp - "$v/g01-halo-q4-residency-walk-2026-12-16.json"
+```
+
+Each of the four PP2048 tickets per process has a separate sweep of sorted
+unique pages at submission. A sequential `mincore` survey can race with
+reclaim. The worker counter is thread-local input in 512-byte blocks.
+It can include filesystem work beyond the requested payload. The FNV
+fingerprint checks the sequence of pages across runs. Exact output and
+input validation use the retained IDs independently.
+
+A consumer wait counts from finding a ticket unfinished until its ready
+timestamp. Decode cold coverage clips and unions missing-page read
+intervals inside each such wait. Host and device spans can overlap. A
+majority requires at least 50 ms exposed in the slower arm and an excess
+wait in that direction strictly above half the elapsed difference.
+Other costs may offset the change. The PP remainder subtracts the
+survey and direct wait for diagnosis only. Keep the uninstrumented
+timing decision and its negative pairs separate.
