@@ -410,6 +410,17 @@ bool lie_qwen_attention_f32_bitmap_dpp_default(const lie_qwen_attention_model_re
         r->start_pos % F32_CHUNK_ROWS == 0;
 }
 
+bool lie_qwen_attention_f32_bitmap_dpp_select(const lie_qwen_attention_model_request *r,
+        bool antirez_q2) {
+    if (lie_qwen_attention_f32_bitmap_dpp_default(r))
+        return true;
+    /* Only the first three sparse increments passed at the release allocation.
+     * The caller has already selected the bitmap reader over compact attention. */
+    lie_qwen_attention_plan plan;
+    return antirez_q2 && r && r->sparse && r->context_capacity == F32_COMPACT_FRONTIER + 129u &&
+        f32_prefill_plan(r, true, F32_TRIPLE_FRONTIER, F32_TRIPLE_FRONTIER, &plan);
+}
+
 bool lie_qwen_attention_f32_prefill_compact_route(const lie_qwen_attention_model_request *r,
         bool enable_three_heads, uint32_t compact_heads,
         uint32_t selected_blocks, size_t available_bytes, lie_qwen_attention_plan *out,

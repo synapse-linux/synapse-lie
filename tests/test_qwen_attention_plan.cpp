@@ -334,6 +334,38 @@ static int head_pair_plan() {
  CHECK(!lie_qwen_attention_head_pair_compact_workspace(&plan,63488,512,workspace_bytes));
  return 0;
 }
+static int f32_bitmap_dpp_selection() {
+ constexpr unsigned chunk = 2048, full = 262144+129;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(nullptr,true));
+ for (unsigned capacity : {16384u,32768u,131201u,full-1,full,full+1}) {
+  for (unsigned start : {0u,2048u,2049u,4096u,6144u,8192u,30720u}) {
+   const lie_qwen_attention_model_request request{chunk,start,24,2,256,4,(capacity+127)/128,
+       chunk,capacity,start!=0,false,true};
+   const bool sparse_window = start==2048 || start==4096 || start==6144;
+   const bool native = capacity==16384 && sparse_window;
+   CHECK(lie_qwen_attention_f32_bitmap_dpp_default(&request)==native);
+   CHECK(lie_qwen_attention_f32_bitmap_dpp_select(&request,false)==native);
+   CHECK(lie_qwen_attention_f32_bitmap_dpp_select(&request,true)==
+         (native || (capacity==full && sparse_window)));
+  }
+ }
+ const lie_qwen_attention_model_request good{chunk,6144,24,2,256,4,2050,chunk,full,true,false,true};
+ auto bad=good;
+ bad.ordinary_prefill=false;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ bad=good; bad.last_only=true;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ bad=good; bad.sparse=false;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ bad=good; --bad.rows;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ bad=good; bad.mask_words=63;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ bad=good; bad.heads=12;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ return 0;
+}
+
 static int f32_compact_route() {
  constexpr unsigned chunk = 2048, bitmap_limit = 65536, compact_limit = 262144;
  constexpr std::size_t workspace_bytes = 4202496;
@@ -693,6 +725,7 @@ int main() {
  CHECK(compact_decode_native_capacity() == 0);
  CHECK(!head_pair_plan());
  CHECK(!f32_compact_route());
+ CHECK(!f32_bitmap_dpp_selection());
  CHECK(!grouped_softmax_default());
  CHECK(!q4_quad_finalize_default());
  lie_qwen_attention_plan plan;lie_qwen_indexer_plan index;

@@ -437,6 +437,12 @@ string(FIND "${paired_executor}" "lie_qwen_attention_f32_compact_default_heads(f
 string(FIND "${paired_executor}" "!compact_quad_override.has_value() && compact_triple && default_compact_heads == 6" six_default)
 string(FIND "${paired_executor}" "bitmap_32k_override.value_or(antirez_q2)" extended_bitmap)
 string(FIND "${paired_executor}"
+  "auto launch = lie_qwen_attention_f32_bitmap_dpp_select(&f32_request, antirez_q2)\n          ? lie_hip_qwen_attention_head_triple_bitmap_dpp\n          : lie_hip_qwen_attention_head_triple;"
+  ordered_bitmap)
+if(ordered_bitmap LESS 0)
+  message(FATAL_ERROR "The C1 sparse bitmap selector lost the Q2 binding or the original fallback")
+endif()
+string(FIND "${paired_executor}"
   "antirez_attention && !antirez_q2 && lie_qwen_attention_grouped_softmax_default(&f32_request, false)"
   q4_readlane_default)
 if(q4_readlane_default LESS 0 OR selected_executor MATCHES "lie_qwen_attention_grouped_softmax_default")
