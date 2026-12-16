@@ -155,6 +155,59 @@ endpoints. The union of these reads bounds the time inside reads from
 below. Summed read durations overlap. All figures include any relevant
 host scheduling delays. None measures raw drive bandwidth.
 
+### PLE wait and mapping-only control
+
+`c1_ple_storage.py` joins the two sealed observer inventories from
+December 13 to a separate CPU control on December 16. The replay reads
+local receipts only. Keep the original timings and failures in both
+windows. Use the consumer's own wait endpoints for the two write
+bounds. A counter sampled across a boundary cannot tighten the inner
+bound. Worker times overlap, so the analysis merges the longest timed
+read from each batch before measuring coverage.
+
+The storage control varies one operation on an empty anonymous inode.
+B uses the same Q4 range and offset as `primary_cold/generate.py`.
+Both arms keep the descriptor open for at least 37 seconds and sample
+for at least 37 seconds after close. The measurement requires a
+separate coordinated window. Neither the probe nor its review starts
+the engine. The frozen decision requires both ordered pairs to add
+at least 128 MiB of partition writes before close and independently
+during retirement. The result describes this setup on this filesystem.
+Do not infer a production speedup or individual write ownership.
+
+Run in the unified tree with the three evidence directories restored.
+The local archive of the hint run may be opened in temporary space
+with the commands below. The source archive is retained.
+
+~~~bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B -m unittest discover -s "$q" -p 'test_c1_ple*.py'
+python3 -B - "$q" "$v" <<'PY'
+from pathlib import Path
+import hashlib
+import subprocess
+import sys
+import tempfile
+q, v = map(Path, sys.argv[1:])
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    name = 'g01-unified-ple-hint-20261213-r1'
+    archive = Path('../../evidence/archives-20261215') / (name+'.tar.zst')
+    with archive.open('rb') as src:
+        digest = hashlib.file_digest(src,'sha256').hexdigest()
+    if digest != '9c5332b0ca34f201c68745a42be205d8033d1d47dd43a4465c376d320ddebea0':
+        raise ValueError('Hint archive changed')
+    subprocess.run(['tar','--zstd','-xf',archive,'-C',root], check=True)
+    for name in ('g01-unified-ple-paced-20261213-r1','g01-unified-ple-view-20261216-r1'):
+        (root/name).symlink_to(Path.cwd()/'evidence'/name)
+    data = subprocess.check_output([sys.executable,'-B',q/'c1_ple_storage.py',
+                                    root,'--check-table',v/'G01-RETAINED-BASELINES-2026-12-10.md'])
+    subprocess.run(['cmp','-',v/'g01-halo-ple-views-2026-12-16.json'],input=data,check=True)
+PY
+~~~
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

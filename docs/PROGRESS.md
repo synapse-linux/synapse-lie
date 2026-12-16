@@ -1,3 +1,31 @@
+## December 16 — Cold Q4 benchmark setup writes
+
+The [storage replay](../tools/qualification/qwen-mtp-confidence/README.md#ple-wait-and-mapping-only-control)
+reconciles all 32 retained Halo observer processes. During the five
+longest Q4 prefill waits (4.77–7.10 s), samples entirely inside the
+wait saw 208.66–342.25 MiB written to the model partition. Even samples
+bracketing the other eleven waits saw at most 21.04 MiB. All 16 Q2
+outer samples saw zero sectors written. None of these counters identifies
+the writer.
+
+A separate CPU-only ABBA test isolated the temporary Btrfs range clone
+used by the cold fixture. Empty anonymous inodes coincided with 3.97
+and 3.34 MiB of partition writes. Sharing the exact Q4 PLE extent gave
+739.71 and 739.20 MiB, including retirement. The middle 80% of held
+writes occurred within 7.06–7.46 and 9.57–9.98 s after the clone
+returned. Both ordered pairs cleared the predefined 128 MiB extra
+write threshold for setup plus hold and again for retirement.
+
+The CPU test reads no model rows. It cannot determine the cost in
+tokens/s or explain other workloads. Preserve the negative screen
+and the original release data. Separate view creation from inference
+and confirm cold pages before a repeat. No runtime policy changed.
+All 25 collected hashes, independent review and external retirement
+checks passed in `evidence/g01-unified-ple-view-20261216-r1/`. The
+offline archive replay, early partial-restore failure, timing tables
+and tests are in `evidence/g01-ple-pp-attribution-20261216-r1/`.
+Restoring the complete archive resolves its internal hard links.
+
 ## December 16 — Native Q2 GDN selection
 
 On Halo gfx1151, native capacity 4,096, C1 and one full 2,048-token
