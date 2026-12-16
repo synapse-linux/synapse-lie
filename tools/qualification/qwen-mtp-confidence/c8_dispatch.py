@@ -124,20 +124,27 @@ def analyze(rows, witness, rejected):
 
 def report(evidence):
     scope = evidence/RUN
-    remote = scope/"remote"
     plan, review, record = c8_pairs.release(scope, PLAN, PREVIOUS)
     control = evidence/c8_modes.RUN/"remote"
     check(sha(control/"plan.json") == c8_modes.PLAN, "wrong control")
     controls(read(control/"plan.json"), plan)
     baseline = c8_modes.report(evidence)
+    results = verified_traces(scope, plan, review, control, baseline, ("ar", "mtp"))
+    return dict(window=record, binary=baseline["binary"], build=baseline["build"],
+                corpus=baseline["corpus"], profiling_only=True, results=results)
+
+
+def verified_traces(scope, plan, review, control, baseline, labels):
+    """Match each trace by its full trial name, including same-mode comparisons."""
+    remote = scope/"remote"
     check(sha(scope/"offline-review.json") == sha(remote/"review.stdout")
           and review["matched_rows"] == 16 and review["exact"] and review["exact_drafts"]
           and review["profiling_only"], "review mismatch")
     results = {}
-    for step in plan["work"][1:]:
+    for label, step in zip(labels, plan["work"][1:], strict=True):
         key = step["name"]
         mode = key.split("-")[1]
-        stored, = review["trials"]["q2-"+mode+"-bench"]
+        stored, = [v for v in review["trials"]["q2-"+mode+"-bench"] if v["name"] == key]
         def log(path):
             return [json.loads(row) for row in (path/(key+".jsonl")).read_bytes().splitlines()]
         equal, drafts, jobs = c8_pairs.compare_rows(log(remote), log(control))
@@ -150,11 +157,10 @@ def report(evidence):
         path = remote/(key+"_kernel_trace.csv")
         witness = review["traces"][key]
         check(sha(path) == witness["sha256"], "wrong kernel trace")
-        results[mode] = dict(peak_cpu_mc=peak, trace_sha256=witness["sha256"],
-                             matched_rows=equal, matching_counts=drafts, outputs=stored["outputs"],
-                             **analyze(launches(path), witness, stored["drafted"]-stored["accepted"]))
-    return dict(window=record, binary=baseline["binary"], build=baseline["build"],
-                corpus=baseline["corpus"], profiling_only=True, results=results)
+        results[label] = dict(peak_cpu_mc=peak, trace_sha256=witness["sha256"],
+                              matched_rows=equal, matching_counts=drafts, outputs=stored["outputs"],
+                              **analyze(launches(path), witness, stored["drafted"]-stored["accepted"]))
+    return results
 
 
 def table(data):

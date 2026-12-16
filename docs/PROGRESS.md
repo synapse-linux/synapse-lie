@@ -28,6 +28,44 @@ Local logs and exits are under `evidence/g01-http-contract-20261216-r1/`
 in the unified worktree. The roadmap Pages check passed and rejected
 copies with the old 64 MiB quota or a zero default RAM budget.
 
+## MTP selector traces on December 16
+
+Two rocprofv3 captures on `4e70ddd51` confirm the selectors reached
+the intended kernels on **all 32 full prompt chunks**. The first run
+disabled both options and the second enabled both. Each used the same
+eight 8K physical prompts, FAIR, chunk 2K, capacity 16K, cache off and
+TG128 per user. All 16 sequences (2,048 output IDs) and proposal counts
+matched the corresponding unprofiled runs. This is diagnostic evidence.
+Use the separate repeated comparison for throughput.
+
+| MTP paths | Panel16 / fused | Resume / fence | GDN + projection (ms) | HC groups (ms) | Restores | Restore (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Off | 0 / 1152 | 0 / 1472 | 4920.73 | 9463.24 | 12816 | 361.74 |
+| Both | 1152 / 0 | 1472 / 0 | 4381.28 | 9000.53 | 12816 | 361.24 |
+
+Of 427,836 ordered launches per capture, 420,901 had the same complete
+symbol and grid and workgroup dimensions at the same dispatch index.
+The 6,720 changes inside full prompt calls comprise 1,152 GDN recurrences,
+1,152 immediate projections and 1,472 each of HC producer, mix and resume.
+The other 215 changed positions are runtime copy and fill launches before
+the first embedding (dispatch 1,891). The startup multisets of symbols
+and geometry match. This does not identify memory addresses or exact
+traffic. No later changes appeared outside a full prompt block.
+
+The summed GDN and projection duration fell by 539.45 ms. The HC
+producer chains saved 614.88 ms, while the residual chains cost 152.17 ms
+more. The net HC difference was 462.71 ms using unrounded timers.
+The total of these device differences is 1,002.16 ms across the cohort.
+It cannot be subtracted from a wall clock or treated as a decode gain.
+Both settings rejected 356 proposals and launched 12,816 restore kernels.
+This leaves the decode cost and broader quality qualification open.
+
+The local receipts in `evidence/g01-c8-q2-prefill-traces-20261216-r1/`
+include two independent launch counts, full traces and the reviewer.
+The first status lookup preceded admission. The unchanged submission
+completed, with 29 verified artifacts, peak CPU 97.75 °C, strong closure,
+release and two empty retirement scans. No change to either default.
+
 ## MTP SSD policy verification on December 16
 
 On the optimized HIP adapter at `f77f52cd8`, changing the target prefill

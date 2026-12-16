@@ -26,6 +26,7 @@ python3 -B "$q/c8_start.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c8_modes.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c8_dispatch.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c8_factorial.py" evidence --check-table docs/PROGRESS.md --table
+python3 -B "$q/c8_selector_trace.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/c1_factored_walk.py" evidence "$v" |
   cmp - evidence/g01-physical-long-reference-20261216-r1/verified.log
 ```
@@ -97,6 +98,13 @@ the pooled effects to the preceding MTP spreads fixed before launch.
 `further_validation` identifies candidates for more tests.
 With the retained evidence and sibling worktrees, run
 `bash evidence/g01-c8-q2-prefill-factorial-20261216-r1/replay.sh` to check the review, data, tables and earlier controls.
+
+The [paired MTP profiles](../../../docs/PROGRESS.md#mtp-selector-traces-on-december-16)
+compare each launch by dispatch index, full symbol, grid and workgroup.
+Sort by dispatch ID before aligning the traces. Check the startup
+multiset independently. Compare the expected substitutions only within
+full prompt calls and fail on any other post-startup mismatch. This
+does not check pointer values, register contents or memory traffic.
 
 ### MTP checkpoint identity
 

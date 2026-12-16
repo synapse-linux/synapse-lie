@@ -30,6 +30,9 @@ A [separate MTP experiment](docs/PROGRESS.md#q2-c8-prefill-selectors-on-december
 enabled both prefill paths together. Prefill rose 1.39% and decode changed
 by −0.11% against the same executable with both options off. The control
 varied by 2.00% in prefill. Both options remain experimental.
+The [device traces](docs/PROGRESS.md#mtp-selector-traces-on-december-16)
+confirm the intended changes in all 32 chunks. The two MTP runs had
+identical decode launch signatures and the same 12,816 restore calls.
 
 On the [six-stream HTTP test](docs/PROGRESS.md#december-16--staggered-halo-http-replay),
 two late prompts received first content 24–29% sooner with
