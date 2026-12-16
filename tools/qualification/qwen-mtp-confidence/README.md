@@ -280,6 +280,34 @@ real output IDs, accepted drafts, cache state, Q4 backing, phase boundaries
 and selected execution paths against the original build. Keep the retained
 and reconstructed frontend identities distinct.
 
+### Rebuilt C8 binary control
+
+The December 16 control applies the 49 inserted and 17 deleted lines
+of the cohort change to the December 11 source. It preserves the earlier
+clock implementation. The current build keeps its additional
+`decode_service` counters. Both builds retain their own original HIP
+sections byte for byte across the frontend change.
+
+The December 11 archived executable and its rebuilt parent differ in
+binary identity. All 1,373 kernel entry signatures match across 46
+device objects. In the one differing object the diagnostic filename
+moved relative to the error strings. The nine changed instruction words
+outside the entry bodies match those offsets. This comparison checks
+static content. The per-user and dispatch checks still require live logs.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+scope=evidence/g01-c8-binary-bridge-20261216-r1
+python3 -B "$scope/check.py"
+python3 -B "$q/c8_images.py" "$scope"
+python3 -B -m unittest discover -s "$q" -p test_c8_pairs.py
+~~~
+
+The standalone reviewer reads each physical input, output and phase
+record. The offline reducer independently cross-checks the raw rows and
+the archived clocks. It pairs both orders and keeps prompt processing,
+aggregate decode and output divided by cohort wall time separate.
+
 
 ## Staggered HTTP policy comparison
 
