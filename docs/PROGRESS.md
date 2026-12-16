@@ -197,6 +197,47 @@ and the unprofiled control, then counts all target positions, restores,
 mixed gathers and draft selections. Use `--table --check-table docs/PROGRESS.md`.
 No model run or new device trace was needed.
 
+## Q2 C8 pending head on December 16
+
+G01.B / ECO-P0-02 and ECO-P0-05. Build `6975adca9` adds a diagnostic
+switch, `LIE_DIAG_QWEN_Q2_C8_PENDING_HEAD`, disabled by default.
+For greedy Q2 with eight configured slots, a tagged draft vocabulary
+and a serial DS4 cycle, the predictor can advance without eagerly
+projecting the next token. A fresh seed or a short grant with one
+remaining token can take this path. An invalid projection tag forces a
+new head when the same parent returns alone with credit to speculate.
+An ordinary full grant keeps the existing speculative path.
+
+The same binary ran twice with eight distinct 8,192-token inputs,
+chunk 2,048 and 128 generated IDs per user. Both runs enabled the same
+host witnesses and deferred GDN. Only the new control changed. All 2,048
+output IDs matched the earlier run, as did each user's draft counts.
+Both runs proposed 686, accepted 330 and reproduced all 92 vector groups,
+including 76 full GDN pairs and the ordinary 15-position tail.
+
+| Position after the step | Vector groups completed | Candidate observation |
+| ---: | ---: | --- |
+| 8,193 | 0 | Deferred the seed head before the second user joined |
+| 8,313 | 92 | Deferred the last user's seed, then projected once on the next serial call |
+| 8,319 | 92 | Deferred the head with only one base token left |
+
+These are host decisions. Both runs were instrumented. The pair supports
+the lifetime change on these inputs only. It establishes neither a measured
+speedup nor general task quality. Keep the switch off for production.
+
+Reproduce with `python3 -B tools/qualification/qwen-mtp-confidence/c8_pending_head.py evidence`
+in the unified checkout. The report checks all 26 hashes, the predecessor,
+the release, the two external scans, the output IDs and the stage budget.
+`evidence/g01-q2-pending-c8-20261216-r1/` contains the plan, negative
+controls, review, collection and release. The first status request preceded
+admission. Two local reviewer indentation failures were corrected before
+freezing. A first offline check required free space to remain constant
+between cleanup and admission. Separate samples show an intervening
+increase of 11,280,384 bytes. The measured volume change from admission
+through final collection was −18,571,264 bytes. The run shared its base
+executable via Btrfs, wrote 36,278,808 changed bytes and used zero SSD
+cache. Its 66,808,453 logical bytes stayed inside the 96 MiB budget.
+
 ## Q2 C8 SSD section comparison on December 16
 
 G01.B / ECO-P0-02 and ECO-P0-05. All 136 checkpoint sections per user

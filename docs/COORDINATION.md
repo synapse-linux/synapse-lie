@@ -1,3 +1,30 @@
+## December 16 — Halo G01 storage and release checks
+
+Plan storage before staging a comparison. Check the actual run mount and
+record available bytes, a reserve, the largest retained inventory and the
+maximum disposable workspace. Use no disk prefix store for cold controls.
+Give an SSD experiment its own bounded store. Size trace captures separately
+from ordinary trials. Exclude unrelated services, original weights, other
+owners' data, mounted media and any active run from maintenance.
+
+Reuse a sealed executable by verified reflink on Btrfs when available.
+For a changed build, clone to an independent inode, write only the changed
+blocks and verify the complete resulting binary against the frozen SHA256
+before execution. Budget a full executable if sharing cannot be guaranteed.
+Keep builds local. A shared block count does not measure free space gained.
+
+After review, retirement and external verification, reconcile both copies
+of the inventory before retiring any explicitly disposable, unreferenced
+scratch files from that run. Preserve failed receipts, raw evidence, hashes
+and release history. Check settled free bytes on the same volume against
+the admission sample. Log intervening changes separately. Recheck the
+registry and active processes before any later maintenance.
+
+The [Q2 C8 witness](PROGRESS.md#q2-c8-pending-head-on-december-16) used
+a 96 MiB inventory budget and a 300 GiB free-space reserve for this pair.
+Replay the storage and release checks offline with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_pending_head.py evidence`.
+
 ## November 22 — High-thinking cached-prompt replay released
 
 R1363 ran four numerical continuations. Independent review passed and the
