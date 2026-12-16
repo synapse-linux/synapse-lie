@@ -517,6 +517,45 @@ The replay uses `readelf` and `objcopy` to compare the archived device
 images without running either binary. Check `timing_pass` in the
 result even when the replay succeeds.
 
+### Ordered bitmap score reduction at release capacity
+
+`c1_bitmap.py` compares `LIE_DIAG_F32_BITMAP_DPP=0` and `=1` on
+the same Q4 executable from `a34d51395`. Keep the original index layout,
+262,273 positions, YaRN2 and the physical prefix of the 8K walk. Both
+arms use 2,048-token increments and TG128 with temporary snapshots
+outside the phase timers. Each run starts a new process. Capture
+ABBABAAB for AR and BAABABBA for MTP. Only the 4K, 6K and 8K
+increments exercise the sparse leaf. Each needs three of four PP
+wins and at least +0.1% paired median PP. The unchanged dense 2K
+control allows a 1% median loss. No pair may lose over 3% PP or 2% TG.
+
+Build the synthetic fixture with C17 and `__HIP_PLATFORM_AMD__`,
+using the same HIP headers as the release build. Reproduce the original
+benchmark hash with the retained linker command before adding only
+`c1_bitmap_fixture.o` and `-Wl,--wrap=main` to a separate test binary.
+The local `evidence/g01-q4-sparse-dpp-build-20261216-r1/` archive
+retains the build and link commands, an image check and `proof.json`.
+The fixture tests the production entry points on finite operands and
+512 selected four-token blocks per row with a stride of 2,050 mask
+words. Reject non-finite results, changed guards or any changed bit.
+It exercises no model forward pass.
+
+The replay checks the embedded attention image with LLVM tools.
+Compare exact kernel names, grids and resources in the separate
+TG1 profiles. Only normalize the two sparse symbols for the
+cross-arm launch signature. Every launch must bind to exactly one
+stage. The sum of busy time and inter-launch gaps must equal each
+measured span. A trace describes device costs on that run. It cannot
+assign a cause to the timings of a different, unprofiled process.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$tool" -p test_c1_bitmap.py
+python3 -B "$tool/c1_bitmap.py" evidence
+python3 -B "$tool/c1_bitmap.py" evidence --table
+python3 -B "$tool/c1_bitmap.py" evidence --stages
+```
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

@@ -37,6 +37,11 @@ saved 1.50 GiB per AR session and 1.62 GiB with MTP in the admission
 estimate. Just one of eight timing checks passed. The original layout
 remains the default.
 
+The [Q4 sparse attention test](docs/PROGRESS.md#december-16--sparse-q4-attention-at-release-capacity)
+saved 49–54 ms in GPU attention per sparse increment. Three of
+eight full-path timing checks passed. The automatic selection
+at 262,273 positions stays unchanged.
+
 At native capacity 4,096 the optimized Halo Q2 C1 path now selects
 Panel16 GDN and the following Q8 projection for the first 2,048-token
 text chunk. [The controlled test](docs/PROGRESS.md#december-16--native-q2-gdn-selection)

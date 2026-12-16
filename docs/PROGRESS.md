@@ -1,3 +1,19 @@
+## December 16 — Sparse Q4 attention at release capacity
+
+G01.B, ECO-P0-02/05. [Offline replay](../tools/qualification/qwen-mtp-confidence/README.md#ordered-bitmap-score-reduction-at-release-capacity)
+compares the same Q4 C1 benchmark from `a34d51395` with the ordered
+bitmap score reduction off and on. Separate TG1 traces show 49.20–54.16
+ms less attention time per block at 4K–8K. All 37,748,736 finite
+fixture words, 8,192 generated IDs and proposal counts match.
+The unchanged dense 2K control lost up to 30.471% PP in AR.
+Only MTP at 2K, 4K and 8K passed the unprofiled limits.
+Retain the existing default. Quality beyond this corpus remains open.
+
+Run `bash evidence/g01-q4-sparse-dpp-walk8k-20261216-r1/replay.sh`
+with the archived input and local roadmap checkout. Independent review
+exit 0, 151 verified hashes, peak CPU 96.500 °C, both external scans
+empty. The 16K native qualification remains separate.
+
 ## December 16 — Direct waits across Q4 index layouts
 
 G01.B, ECO-P0-02/05. [Offline replay](../tools/qualification/row-backing/residency/README.md#physical-index-size-and-the-time-spent-waiting)
