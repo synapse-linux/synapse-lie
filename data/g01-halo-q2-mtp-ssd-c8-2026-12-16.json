@@ -1,0 +1,285 @@
+{
+  "binary": "2a5adb9307e632141247760b7a26c7838fcc4998e3846cb00b5b96c3b550c611",
+  "build": "4e70ddd519a8ef7e0aa578cba84edce3c7175385",
+  "original_review_exit": 1,
+  "passed": false,
+  "peak_model_cpu_mc": 88250,
+  "prompt_sha256": "3783b00fca90117bc4cfe3e3adfac8abf6d193dd2b94bd70241e400f434b3630",
+  "review_error": "q2-ssd-a-hot restart drift",
+  "same_file_names": true,
+  "trials": {
+    "q2-ssd-a-cold": {
+      "accepted": 333,
+      "changed_counts": [],
+      "computed": 16384,
+      "decode_batches": 98,
+      "decode_ns": 13304845703,
+      "decode_rows": 691,
+      "decode_single_calls": 15,
+      "disk_bytes": 1514529332,
+      "drafted": 683,
+      "entries": 8,
+      "host_dispatch": {
+        "decode": 43975,
+        "prefill": 1664
+      },
+      "load_to_ready_ns": 97881120845,
+      "matched_outputs": 8,
+      "per_user": [
+        [
+          43,
+          84
+        ],
+        [
+          39,
+          87
+        ],
+        [
+          44,
+          83
+        ],
+        [
+          38,
+          89
+        ],
+        [
+          40,
+          88
+        ],
+        [
+          43,
+          84
+        ],
+        [
+          42,
+          85
+        ],
+        [
+          44,
+          83
+        ]
+      ],
+      "prefill_calls": 8,
+      "read_ns": {
+        "max": 63979,
+        "median": 11550.0,
+        "min": 50
+      },
+      "restore_ns": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "restored": 0,
+      "writes": 8
+    },
+    "q2-ssd-a-hot": {
+      "accepted": 332,
+      "changed_counts": [
+        1,
+        3
+      ],
+      "computed": 0,
+      "decode_batches": 98,
+      "decode_ns": 12753669161,
+      "decode_rows": 692,
+      "decode_single_calls": 5,
+      "disk_bytes": 1514529332,
+      "drafted": 684,
+      "entries": 8,
+      "host_dispatch": {
+        "decode": 42995,
+        "prefill": 0
+      },
+      "load_to_ready_ns": 85391736686,
+      "matched_outputs": 8,
+      "per_user": [
+        [
+          43,
+          84
+        ],
+        [
+          39,
+          88
+        ],
+        [
+          44,
+          83
+        ],
+        [
+          37,
+          89
+        ],
+        [
+          40,
+          88
+        ],
+        [
+          43,
+          84
+        ],
+        [
+          42,
+          85
+        ],
+        [
+          44,
+          83
+        ]
+      ],
+      "prefill_calls": 0,
+      "read_ns": {
+        "max": 119496704,
+        "median": 98249114.5,
+        "min": 97205755
+      },
+      "restore_ns": {
+        "max": 16311956,
+        "median": 5953628.0,
+        "min": 5625701
+      },
+      "restored": 16384,
+      "writes": 0
+    },
+    "q2-ssd-b-cold": {
+      "accepted": 333,
+      "changed_counts": [],
+      "computed": 16384,
+      "decode_batches": 98,
+      "decode_ns": 13125168056,
+      "decode_rows": 691,
+      "decode_single_calls": 15,
+      "disk_bytes": 1514529332,
+      "drafted": 683,
+      "entries": 8,
+      "host_dispatch": {
+        "decode": 43975,
+        "prefill": 1664
+      },
+      "load_to_ready_ns": 85445968577,
+      "matched_outputs": 8,
+      "per_user": [
+        [
+          43,
+          84
+        ],
+        [
+          39,
+          87
+        ],
+        [
+          44,
+          83
+        ],
+        [
+          38,
+          89
+        ],
+        [
+          40,
+          88
+        ],
+        [
+          43,
+          84
+        ],
+        [
+          42,
+          85
+        ],
+        [
+          44,
+          83
+        ]
+      ],
+      "prefill_calls": 8,
+      "read_ns": {
+        "max": 75618,
+        "median": 19004.5,
+        "min": 720
+      },
+      "restore_ns": {
+        "max": 0,
+        "median": 0.0,
+        "min": 0
+      },
+      "restored": 0,
+      "writes": 8
+    },
+    "q2-ssd-b-hot": {
+      "accepted": 332,
+      "changed_counts": [
+        1,
+        3
+      ],
+      "computed": 0,
+      "decode_batches": 97,
+      "decode_ns": 12729183749,
+      "decode_rows": 692,
+      "decode_single_calls": 5,
+      "disk_bytes": 1514529332,
+      "drafted": 684,
+      "entries": 8,
+      "host_dispatch": {
+        "decode": 42539,
+        "prefill": 0
+      },
+      "load_to_ready_ns": 86556396277,
+      "matched_outputs": 8,
+      "per_user": [
+        [
+          43,
+          84
+        ],
+        [
+          39,
+          88
+        ],
+        [
+          44,
+          83
+        ],
+        [
+          37,
+          89
+        ],
+        [
+          40,
+          88
+        ],
+        [
+          43,
+          84
+        ],
+        [
+          42,
+          85
+        ],
+        [
+          44,
+          83
+        ]
+      ],
+      "prefill_calls": 0,
+      "read_ns": {
+        "max": 120108308,
+        "median": 106457416.0,
+        "min": 97753941
+      },
+      "restore_ns": {
+        "max": 11168204,
+        "median": 7560963.0,
+        "min": 5863415
+      },
+      "restored": 16384,
+      "writes": 0
+    }
+  },
+  "window": {
+    "hashes": 42,
+    "plan_sha256": "45b2123b495ae6faa7b55e6a5f4d9b9c28d875fa9388d030c5b9fb2e8cc751dd",
+    "release_sha256": "cbdabb3221b4ed0c1f4809e5c1aa5fb29a73640925e903cd99d906c4097dffa3",
+    "released": "2026-12-16T21:23:49.443057+00:00",
+    "strong_sha256": "c993c5e318e21c611a59971364048183c18757c4614e1e873c408adddc81b8cd"
+  }
+}
