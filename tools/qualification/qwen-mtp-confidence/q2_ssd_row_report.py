@@ -58,14 +58,14 @@ def summarize(rows, trial):
     return result
 
 
-def disposal(root, record, storage):
+def disposal(root, record, storage, final_stores=('q2-growth-store.json', 'q2-16k-hot-store.json')):
     """Reconcile the sealed inventories with the later cleanup, without host access."""
     audit, before, after = [read(root/(key+'.log')) for key in ('scratch-audit', 'inspect', 'retire')]
     check(audit['disposal_audit'] and audit['stored_files'] == record['hashes']
           and audit['raw_copies'] == 2, 'missing local copies')
     check(read(root/'post-release.json') == read(root/'confirm.log'), 'changed release')
     inventories = audit['inventories']
-    check(set(inventories) == {'q2-growth-store.json', 'q2-16k-hot-store.json'}, 'private stores')
+    check(set(inventories) == set(final_stores), 'private stores')
     total = 0
     for name, digest in inventories.items():
         path = root/'remote'/name

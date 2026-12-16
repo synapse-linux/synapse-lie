@@ -66,6 +66,62 @@ The first status lookup preceded admission. The unchanged submission
 completed, with 29 verified artifacts, peak CPU 97.75 °C, strong closure,
 release and two empty retirement scans. No change to either default.
 
+## Q2 C8 SSD section comparison on December 16
+
+G01.B / ECO-P0-02 and ECO-P0-05. All 136 checkpoint sections per user
+matched for eight distinct physical 2,048-token prefixes. This covers K,
+V, convolution, recurrent state, logits and both predictor tensors.
+Proposal counts changed even with **zero restored tokens**. Restoring
+a checkpoint is therefore unnecessary to reproduce that symptom.
+
+| Q2 checkpoint pair | Same identity | Sections compared | Changed sections | Users with different IDs |
+| --- | --- | ---: | ---: | ---: |
+| 16k-on / 16k-off | No | 1088 | 0 | 0 |
+| 4k-on / 16k-off | No | 1088 | 0 | 0 |
+| 4k-on / 16k-on | Yes | 1088 | 0 | 0 |
+
+Each of three fresh processes computed 16,384 input tokens and generated
+128 tokens for each user. All 3,072 output IDs matched by user and position
+across the three runs. Capacity was 4K or 16K with native RoPE, chunk 2K,
+prefill capacity 4K, original Antirez Q2, greedy MTP, shared target prefill
+and no live or RAM reuse. The two switches control Panel16 and deferred
+HC together. Only the 16K on case meets their capacity guard. The two
+16K starts used the same directory. Separate identities made the second
+a miss. This result preserves the existing native context growth policy
+for the tested prefixes. It cannot certify other lengths or devices.
+
+The observer validated each KVC checksum, length, section layout and
+physical token digest. It compared section SHA256 values after checking
+the three Qwen header capacity words against the allocation and zeroing
+only those words. Every tensor byte enters the comparison. Cache identity
+is reported separately. Both on runs accepted 333 of 683 drafts. The off
+run accepted 332 of 684. At output offset 119, user 1 had no proposal
+on the first serial step with the switches on. With them off a two-row
+batch proposed one token and rejected it. At offset 89, user 3 accepted
+a proposal in a batch of eight with the switches on. With them off a
+single row issued no proposal there and rejected one at offset 90.
+These observations locate the count differences at decode transitions.
+They do not establish that the switches caused those groupings. Strict
+proposal parity remains open. This diagnostic gives no throughput result.
+
+Component counts, aligned proposals and retirement in
+`evidence/g01-q2-mtp-ssd-components-20261216-r1/final-report.log`
+come from the instrumented build used in the five-start comparison.
+The sealed review and its offline replay agree. Two copies of 38 artifacts
+passed the independent storage audit. Both external scans were clear.
+This run reused the previous executable through a verified file
+clone. After collection, 16 private cache files (3,029,058,664 bytes)
+were retired against both inventories. Peak CPU temperature was 87.375 °C.
+Host free space moved from 376,548,704,256 to 376,548,311,040 bytes, a
+384 KiB decrease across the filesystem. Preserve the audit logs and
+section hashes without retaining private tensors for another run.
+
+Recheck the sealed evidence in the unified qualification worktree.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q2_ssd_component_report.py evidence --verify-storage --check-table docs/PROGRESS.md
+```
+
 ## Q2 C8 SSD proposal tracking on December 16
 
 G01.B / ECO-P0-02 and ECO-P0-05. Five processes generated identical
