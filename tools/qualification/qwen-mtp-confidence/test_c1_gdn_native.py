@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 import unittest
 
+from c1_gdn_auto import verify_traces
 from c1_gdn_native import PANEL, SHAPES, SPLIT, SWITCH, surroundings
 from c1_gdn_native_quality import verify_step
 
@@ -18,6 +19,28 @@ def series(arm, total=36):
 
 
 class RecurrentDispatch(unittest.TestCase):
+    def test_promoted_dispatch_replays_both_full_signatures(self):
+        baseline = {"traces": {arm: dict(calls=n, signature=arm, surrounding_signature="same",
+                                        prefill_dispatches=n + 1371)
+                               for arm, n in (("control", 180), ("panel", 72))}}
+        verify_traces(baseline, baseline)
+        for arm, values in baseline["traces"].items():
+            for key in values:
+                traces = dict(baseline["traces"])
+                traces[arm] = {**values, key: "different"}
+                with self.subTest(arm=arm, key=key), self.assertRaisesRegex(ValueError, "trace differs"):
+                    verify_traces({"traces": traces}, baseline)
+
+    def test_promoted_build_requires_unforced_panel_and_explicit_opt_out(self):
+        for arm, env in (("control", {SWITCH: "0"}), ("panel", {})):
+            step = dict(env=env)
+            work = dict(work=[dict(name=f"timing-q2-mtp-{arm}-a", env=env)])
+            verify_step(step, "q2-mtp", arm, work, automatic=True)
+            with self.assertRaisesRegex(ValueError, "override drift"):
+                verify_step(step, "q2-mtp", arm, work)
+            with self.assertRaisesRegex(ValueError, "override drift"):
+                verify_step(dict(env={SWITCH: "1"}), "q2-mtp", arm, work, automatic=True)
+
     def test_quality_must_match_the_single_timing_override(self):
         for arm, env in (("control", {}), ("panel", {SWITCH: "1"})):
             step = dict(env=env)

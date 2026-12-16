@@ -1,3 +1,63 @@
+## December 16 — Native Q2 GDN selection
+
+On Halo gfx1151, native capacity 4,096, C1 and one full 2,048-token
+chunk, original Q2 previously needed an explicit override to select the
+Panel16 GDN output and its Q8 projection. Both AR and greedy MTP reached
+the same opportunity. With `4df7fe6a3`, matched ABBABAAB runs with and
+without `LIE_DIAG_QWEN_GDN_SSM_PANEL16=1` gave these medians in tokens/s.
+Each run generated 128 tokens with cache off.
+
+| Mode | Split PP / TG | Panel16 PP / TG | Median paired PP change |
+|---|---:|---:|---:|
+| AR | 1,625.38 / 30.72 | 1,686.50 / 30.68 | +3.776% |
+| MTP | 1,621.21 / 37.18 | 1,682.46 / 37.21 | +3.839% |
+
+Separate traces show five calls dropping to two at each of 36 recurrent
+layers. All other prefill launches match in name, order and geometry.
+All 2,048 generated IDs and proposal counts match. Twelve HTTP checks
+passed across both modes and arms on three short tasks. These results
+do not establish long-context, C8 or general quality. Do not combine
+this gain with the larger allocation below.
+
+`261df4eb9` selects this pair for C1 text on the qualified build.
+Explicit profiles, Window8, the final diagnostic override and all
+format, request and output guards remain in force. Packed SSM input
+still requires the deferred HC ticket. The new checkpoint identity
+separates the numerical recipes. The fresh local HIP build matched all
+47 prior device text sections. The two source checks, three normal and
+three sanitizer checks passed. LeakSanitizer initially failed under
+ptrace and passed outside it. An obsolete batch assertion still expected
+the old GatedDeltaNetBatch call. Its replacement checks both current
+launches, the grouped Q8 projection and the dense fallback in order.
+
+See [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#native-q2-gdn-and-output-projection)
+and local evidence under `evidence/g01-unified-gdn-q2-native-20261216-r1/`,
+`evidence/g01-unified-gdn-q2-native-quality-20261216-r1/`,
+`evidence/g01-unified-gdn-native-host-20261216-r1/` and
+`evidence/g01-unified-gdn-native-build-20261216-r1/`. The two independent
+reviews, strong closures, releases and external checks passed with
+141 and 58 hashes verified.
+
+The follow-up on `261df4eb9` compared the explicit opt-out
+`LIE_DIAG_QWEN_GDN_SSM_PANEL16=0` against the defaults on the same
+binary. Each of the four PP pairs per mode improved. Median rates
+in tokens/s and the median of paired PP changes were
+
+| Mode | Split PP / TG | Automatic PP / TG | Median paired PP change |
+|---|---:|---:|---:|
+| AR | 1,626.63 / 30.69 | 1,688.12 / 30.67 | +3.778% |
+| MTP | 1,621.32 / 37.20 | 1,683.39 / 37.20 | +3.937% |
+
+The complete prefill launch sequences reproduced all four R4 traces.
+The 16 timed runs matched all 2,048 reference IDs. All 12 HTTP cases
+matched the prior build, including tool arguments, lengths and draft
+counts. The reviews and external checks passed with 141 timing and 58
+HTTP hashes. Logs are under `evidence/g01-unified-gdn-q2-automatic-20261216-r1/`
+and `evidence/g01-unified-gdn-q2-automatic-quality-20261216-r1/`. The
+initial wrapper opened the local submit log twice before SSH. The
+successful attempt left log creation to the runner. The first HTTP
+status read preceded admission. Neither incident duplicated a workload.
+
 ## December 16 — Q2 HTTP quality on the automatic build
 
 The [offline comparison](../tools/qualification/qwen-mtp-confidence/README.md#checking-http-answers-on-the-automatic-build)

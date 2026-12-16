@@ -65,12 +65,19 @@ def profile(path, label, arm):
                 signature=signature(rows), surrounding_signature=surroundings(rows, arm))
 
 
-def compare(remote, plan, sealed, tokens, label):
+def arm_env(arm, automatic=False):
+    check(arm in ARMS, "unknown GDN arm")
+    if automatic:
+        return {SWITCH: "0"} if arm == "control" else {}
+    return {} if arm == "control" else {SWITCH: "1"}
+
+
+def compare(remote, plan, sealed, tokens, label, *, source=timing.SOURCE, automatic=False):
     verify_order(label, plan["work"], reference.ORDERS, arms=ARMS)
     jobs, traces = {}, {}
     for arm in ARMS:
-        env = {} if arm == "control" else {SWITCH: "1"}
-        jobs[arm], path = read_arm(remote, label, tokens, plan, timing.SOURCE, arm, "abcd", env)
+        env = arm_env(arm, automatic)
+        jobs[arm], path = read_arm(remote, label, tokens, plan, source, arm, "abcd", env)
         info = traces[arm] = profile(path, label, arm)
         reviewed = sealed["arms"][arm]
         check(info["device_ns"] == reviewed["device_chain_ns"]

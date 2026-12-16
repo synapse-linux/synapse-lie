@@ -20,6 +20,14 @@ In [separate HTTP checks](docs/PROGRESS.md#december-16--q2-http-quality-on-the-a
 all 18 responses matched their earlier controls across three small tasks,
 two decode modes and three prefill settings.
 
+At native capacity 4,096 the optimized Halo Q2 C1 path now selects
+Panel16 GDN and the following Q8 projection for the first 2,048-token
+text chunk. [The controlled test](docs/PROGRESS.md#december-16--native-q2-gdn-selection)
+on the preceding build isolated this change with one override. The
+new default measured 1,688.12 PP / 30.67 TG in AR and 1,683.39 PP /
+37.20 TG in greedy MTP. The larger allocation above already used that
+pair through the release flags.
+
 Outside first-block specializations, the optimized gfx1151 F32 path for
 full 2,048-token AR C1 prefill chunks on original Antirez Q2 and Q4
 reuses K/V loads across three query heads through 8,192 physical tokens

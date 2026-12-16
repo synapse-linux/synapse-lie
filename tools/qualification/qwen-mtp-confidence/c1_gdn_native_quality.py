@@ -16,19 +16,25 @@ PLAN = "d3250e3ee312947b650b44e36b053baeef6340e6b6f5f56e4edba920381f08fa"
 SCOPE = "g01-unified-gdn-q2-native-quality-20261216-r1"
 
 
-def verify_step(step, label, arm, bench):
+def verify_step(step, label, arm, bench, *, automatic=False):
     same, = [w for w in bench["work"] if w["name"] == f"timing-{label}-{arm}-a"]
-    expected = {} if arm == "control" else {native.SWITCH: "1"}
-    check(arm in native.ARMS and step["env"] == same["env"] == expected, "GDN override drift")
+    expected = native.arm_env(arm, automatic)
+    check(step["env"] == same["env"] == expected, "GDN override drift")
 
 
 def report(evidence):
-    root, previous = evidence/SCOPE, evidence/prior.SCOPE
-    remote = root/"remote"
     measured = native.report(evidence)
-    plan, sealed, window = release(root, PLAN, measured["window"])
-    check(not plan["rehearsal"] and plan["label"] == SCOPE
-          and plan["parent_plan"] == plan["bench_plan"] == native.PLAN
+    return replay(evidence, measured, SCOPE, PLAN, native.SCOPE, native.PLAN, timing.BUILD,
+                  timing.SOURCE, automatic=False)
+
+
+def replay(evidence, measured, scope, signature, bench_scope, bench_plan, build, source,
+           *, automatic):
+    root, previous = evidence/scope, evidence/prior.SCOPE
+    remote = root/"remote"
+    plan, sealed, window = release(root, signature, measured["window"])
+    check(not plan["rehearsal"] and plan["label"] == scope
+          and plan["parent_plan"] == plan["bench_plan"] == bench_plan
           and plan["reference_quality_plan"] == prior.PLAN, "comparison identity")
     old = read(previous/"plan.json")
     for k in ("model_assets", "fixture_plan", "reference_inputs", "reference_tokens",
@@ -40,25 +46,25 @@ def report(evidence):
           sha(remote/"review.stdout") == sha(root/"offline-review.json") and
           sha(root/"window.py") == plan["runner_sha256"] and
           sha(Path(tasks.score.__file__)) == plan["grader_sha256"] and
-          sha(evidence/timing.BUILD/"proof.json") == plan["build_proof_sha256"], "quality provenance")
-    proof = read(evidence/timing.BUILD/"proof.json")
+          sha(evidence/build/"proof.json") == plan["build_proof_sha256"], "quality provenance")
+    proof = read(evidence/build/"proof.json")
     check(read(remote/"preflight-server.stdout") == proof["binaries"]["server"]["identity"]
           == plan["assets"]["server"]["identity"], "server build")
     names = ["quality-q2-" + suffix for suffix in ("ar-control", "ar-panel", "mtp-panel", "mtp-control")]
     check([s["name"] for s in plan["work"]] == ["preflight-server"] + names
           and sorted(sealed["cases"]) == sorted(names), "quality order or task coverage")
-    bench = read(evidence/native.SCOPE/"plan.json")
+    bench = read(evidence/bench_scope/"plan.json")
 
     def selection(step, label, arm):
-        verify_step(step, label, arm, bench)
+        verify_step(step, label, arm, bench, automatic=automatic)
 
-    result = tasks.replay_cases(remote, plan, sealed, window, bench, proof, timing.SOURCE,
+    result = tasks.replay_cases(remote, plan, sealed, window, bench, proof, source,
                                 ("q2-ar", "q2-mtp"), native.ARMS, selection, native=True)
     for label, item in result["cases"].items():
         item["matched"] = all(set(item[k]) == set(tasks.TASKS) for k in ("identical_visible", "identical_counts"))
         item["qualified"] = (item["passes"] == [3, 3] and item["matched"]
                              and measured["cases"][label]["passed"])
-    result["timing_plan"] = native.PLAN
+    result["timing_plan"] = bench_plan
     result["qualified"] = all(item["qualified"] for item in result["cases"].values())
     return result
 

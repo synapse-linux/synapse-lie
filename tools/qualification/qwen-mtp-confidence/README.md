@@ -995,6 +995,22 @@ including the typed call arguments without executing the tool. A later
 build must show the same dispatch without the override to qualify the
 automatic route. Keep the 262,273-position comparison below separate.
 
+For the `261df4eb9` confirmation, A instead sets
+`LIE_DIAG_QWEN_GDN_SSM_PANEL16=0` and B has no overrides. Compare the
+complete prefill launch sequences against the two earlier traces in each
+mode. Check both HTTP arms against their original results, including the
+decoded lengths and draft counters. Replay the two released plans with
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+table="$v/G01-RETAINED-BASELINES-2026-12-10.md"
+python3 -B "$q/c1_gdn_auto.py" evidence --check-table "$table" |
+  cmp - "$v/g01-halo-gdn-auto-2026-12-16.json"
+python3 -B "$q/c1_gdn_auto.py" evidence --quality --check-table "$table" |
+  cmp - "$v/g01-halo-gdn-auto-quality-2026-12-16.json"
+```
+
 ### Checking HTTP answers on the automatic build
 
 Replay the original Q2 GGUF on the same release allocation. Each of six
