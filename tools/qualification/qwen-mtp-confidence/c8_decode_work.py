@@ -193,7 +193,7 @@ def split(rows, sample, trial, groups=None):
                 excess_logits=counts["gathered"] * (FULL - SUBSET))
 
 
-def report(evidence):
+def report(evidence, inspect_trace=None):
     control = recovery.report(evidence)
     witness_log = evidence/recovery.RUN/"remote"/(recovery.NAMES[0]+".stderr")
     groups = vector_groups(witness_log.read_text().splitlines())
@@ -221,6 +221,8 @@ def report(evidence):
             rows = dispatch.launches(path)
             trace = dispatch.analyze(rows, witness, trial["drafted"]-trial["accepted"])
             result = split(rows, sample, trial, groups if key != "AR" else None)
+            if inspect_trace is not None:
+                inspect_trace(key, path, rows, result)
             del rows
             check(trace["restore_ns"] == result["ns"].get("Rollback", 0), "restore mismatch")
             results[key] = dict(window=record, trace_sha256=witness["sha256"],

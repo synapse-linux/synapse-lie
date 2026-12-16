@@ -160,9 +160,9 @@ This ratio gives neither a bandwidth saving nor an expected speedup.
 
 A candidate could share the prefix projection, then evaluate the remaining
 vocabulary only for full rows and the exact per-session table for small
-rows. Compare split launches, table reads and copies with the current
-single projection. Preserve FP32 accumulation order, index remapping,
-tie handling and cancellation.
+rows. The [cost comparison](#q2-c8-mixed-vocabulary-projection-on-december-17)
+favors retaining the single projection. Preserve FP32 accumulation order,
+index remapping, tie handling and cancellation in any future variant.
 
 The device traces contain 688 draft selections. All 686 verified proposals
 are accounted for. A separate host witness agrees on 92 vector groups,
@@ -196,6 +196,87 @@ in the unified worktree. The reader verifies both retained trace windows
 and the unprofiled control, then counts all target positions, restores,
 mixed gathers and draft selections. Use `--table --check-table docs/PROGRESS.md`.
 No model run or new device trace was needed.
+
+## Q2 C8 mixed vocabulary projection on December 17
+
+G01.B / ECO-P0-02 and ECO-P0-05. Keep the single mixed projection.
+Each of the three retained MTP traces has the same 90 mixed groups
+with 679 user rows. Of those rows, 460 use a reduced vocabulary. Every
+group has a full user. The trace reader checks the compiled vector width,
+32-thread workgroup, grid, zero scratch and ordered producer, gather and
+selection kernels. It excludes the separate target vocabulary projection.
+
+| Trace | Mixed projection (ms) | Gather (ms) | Table + mask estimate (ms) | Required saving (ms) | Estimated suffix saving (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MTP | 279.58 | 1.53 | 7.30 | 5.78 | 2.79 |
+| Off | 279.75 | 1.53 | 7.25 | 5.72 | 3.30 |
+| Both | 279.83 | 1.60 | 7.47 | 5.87 | 3.43 |
+
+Only the first two numeric columns are device timing sums. For each
+trace, multiply the sum of the median table and mask times from three
+single-user cases by 460, then subtract the measured gathers. That is
+the saving required before any extra copies, packing or submission.
+To estimate the saving on the suffix, take the difference between
+median full projections at the original width and at the number of
+full users in each group. Multiply by 150,016 / 248,320 and sum across
+groups. The estimate assumes uniform cost per vocabulary row. The
+width controls are sparse and include singleton calls. The resulting
+2.42–2.99 ms extra per cohort is a sensitivity estimate. A new kernel
+could change the tradeoff. No split kernel ran.
+
+The Q8_0 row contains 80 blocks of 34 bytes. A prefix/suffix partition
+still covers 60,788,736,000 logical weight bytes across these groups.
+Evaluating the 1,024-row tables adds 1,281,228,800 bytes of packed
+weights while avoiding 274,145,280 bytes of FP32 output stores. Staging
+and copying just the reduced users' prefixes would move another
+361,758,720 bytes. Using separate full and prefix calls instead would
+duplicate 24,064,819,200 bytes of common weights. These are tensor
+extents. Actual DRAM traffic depends on reuse and was not measured.
+
+The matched ordinary GDN MTP minus AR difference sums to +1,169.75 ms
+of profiled kernel durations. Major increases include Q2 down (+415.75),
+rollback (+361.90), draft full head (+294.64), other draft work (+288.63)
+and small GEMM (+197.03). Q8 projection (−366.71) and IQ2 gate/up
+(−115.21) offset part of that increase. The sums exclude prompt chunks
+and do not give elapsed time. Keep the unprofiled deferred GDN
+comparison separate. The observed proposal counts and outputs carry
+over from the position ledger. No new quality or throughput result.
+
+Reproduce from the unified checkout with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_mixed_head.py evidence`.
+The analysis uses the retained CSVs and produces a compact JSON report.
+It requires no GPU window, additional capture or model access.
+
+### Wide target HC up projections
+
+The same captures identify a separate cost in target verification.
+Each trace has 86 targets with 9–16 positions and 97 HC up projections
+per target. In `kernels/hip/qwen_flash/small.hip`, `SmallGemmForType`
+uses a grouped kernel for complete sets of eight and a separate kernel
+for the remainder. For 76 full targets both sets run in one launch.
+The other ten have one full set and a tail. This accounts for 8,342
+grouped submissions plus 970 tails per trace. A count by grid alone
+would include a draft launch with the same shape. The replay verifies
+target boundaries, F16 specialization, grid, SiluScale producer and
+HC mixer consumer on the same stream.
+
+| Trace | Excluded chains | Sum of timestamp overlaps (ns) | Eligible grouped kernels (ms) | Unchanged tails (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| MTP | 8 | 2,671 | 1,002.00 | 32.55 |
+| Off | 14 | 6,491 | 1,003.49 | 32.00 |
+| Both | 37 | 283,779 | 1,001.14 | 30.89 |
+
+The first strict replay failed on overlapping timestamps. Keep all
+dispatch identities, exclude the entire affected chain from these timing
+columns and report its overlaps. The earlier family totals sum individual
+kernel durations, including such records. Neither measure establishes
+concurrent execution or time saved. The remaining grouped projections
+account for about one second of kernel durations per profiled cohort.
+The December 12 packed HC trial had paired TG gains but both PP pairs
+lost and the controls drifted. Isolate `LIE_DIAG_QWEN_BATCH_HC_UP` with
+deferred GDN fixed and paired controls before considering promotion.
+Verify the actual packed kernel independently of flag or binary presence.
+Keep AR, prefill and partial tails unchanged.
 
 ## Q2 C8 pending head on December 16
 
