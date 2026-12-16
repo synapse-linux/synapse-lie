@@ -1,3 +1,29 @@
+## December 16 — Q4 prompt pages during session allocation
+
+G01.B, ECO-P0-02/05. [Four C1 AR startup traces](../tools/qualification/qwen-mtp-confidence/README.md#q4-residency-during-session-creation)
+used original Q4 at 262,273 positions. The same 34,002 pages were
+present at every observation through the start of sequence creation.
+During creation, 9.300 GiB in successful HIP allocation requests
+coincided with background scans. By first issue, 5,618, 5,840,
+233 and zero required pages were absent. Reader waits were 189.86,
+282.05, zero and zero ms. No linked discard calls were observed.
+This identifies a pressure interval. The allocator and capacity
+still need a control. No production change.
+
+All 512 output IDs matched. All 45 hashes, independent review and both
+external retirement scans passed. See `evidence/g01-ple-startup-20261216-r1/`
+and `evidence/g01-ple-startup-build-20261216-r1/`. The initial
+fixture lacked the declaration of ftruncate. The first overlap
+test used two adjacent intervals. With both corrected, the plain
+and ASan/UBSan CTests, 233 replay tests and 15 negative controls pass.
+
+Read-only SP14/17/18 observation on the unchanged Q2 AR service.
+From 13:16:26 to 13:29:08 UTC, 105 completed PP calls processed
+210,998 tokens in 105.092 s of executor time (2,007.74 tok/s).
+Lifetime PP reached 1,674.37 tok/s with 30 completed requests and
+no errors. This traffic has variable prompt lengths. Keep separate
+from the fixed 2,048-token comparison.
+
 ## December 16 — Halo Q4 startup and Spark live prefill
 
 G01.B, ECO-P0-02/05. Four identical C1 AR launches at release capacity

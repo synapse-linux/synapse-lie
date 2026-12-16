@@ -276,6 +276,46 @@ python3 -B "$q/c1_ple_ordinary.py" evidence \
   cmp - "$v/g01-halo-ple-ordinary-2026-12-16.json"
 ~~~
 
+### Q4 residency during session creation
+
+The private startup build adds link wrappers to the ordinary probe.
+`startup/generate.py` derives the expected prompt page order from
+the retained PP rows independently of the observer. It also picks
+one other page per stratum of the original table for context. The
+auxiliary 4,096 pages have a different starting residency. Do not
+extrapolate their miss rate to the prompt.
+
+`startup/startup.c` observes the device construction callback,
+upload completion, executor construction and sequence creation.
+Entry and issue reuse the corresponding ordinary observations of
+the 34,002 prompt pages. Samples are sequential. The system memory
+counters follow each sample. Successful HIP allocations are cumulative
+requested bytes. The advice counters cover calls from linked objects,
+excluding activity internal to shared libraries and other processes.
+Check the page balances, times, pressure and matching ticket in
+`startup/check.py`. Preserve the original reader and HIP image.
+The observer adds work and must stay outside performance builds.
+
+Run the CPU fixture in two fresh build directories. The replay needs
+the retained local evidence and validation tree used above.
+
+~~~bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+b=$(mktemp -d)
+cmake -S "$q/startup" -B "$b/plain"
+CC=clang cmake -S "$q/startup" -B "$b/san" -DSTARTUP_SANITIZE=ON
+for target in "$b/plain" "$b/san" ; do
+  cmake --build "$target"
+  ctest --test-dir "$target" --output-on-failure
+done
+python3 -B -m unittest discover -s "$q" -p 'test_*.py'
+python3 -B "$q/c1_ple_startup.py" evidence \
+  --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+  cmp - "$v/g01-halo-ple-startup-2026-12-16.json"
+~~~
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

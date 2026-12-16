@@ -53,8 +53,9 @@ def attribution(data, wait, rules):
     return 'mixed'
 
 
-def verify_build(evidence, plan):
-    build = evidence/'g01-ple-ordinary-build-20261216-r1'
+def verify_build(evidence, plan, *, build_name='g01-ple-ordinary-build-20261216-r1',
+                 generator=generate, checks=('fixture', 'san')):
+    build = evidence/build_name
     proof = read(build/'proof.json')
     asset = plan['assets']['observed']
     check(sha(build/'proof.json') == plan['observer_build_sha256']
@@ -64,9 +65,9 @@ def verify_build(evidence, plan):
           and proof['image'] == 'c9aa645b9bcd7e011798c44166ba65f4474bc27509be2e33c476f20fe6fefe24',
           'wrong image')
     for name in ('reference', 'baseline', 'trial-reader', 'link', 'image', 'info',
-                 'relink', 'fixture', 'san'):
+                 'relink', *checks):
         check((build/(name+'.exit')).read_text().strip() == '0', name)
-    check(generate((HERE.parents[2]/'src/row_reader.c').read_bytes()) ==
+    check(generator((HERE.parents[2]/'src/row_reader.c').read_bytes()) ==
           (build/'trial-reader.c').read_text() and
           sha(build/'trial-reader.c') == proof['trial_sha256'], 'reader changed')
     for filename, digest in proof['inputs'].items():
@@ -77,17 +78,18 @@ def verify_build(evidence, plan):
     return {k: proof[k] for k in ('observed', 'production', 'image', 'trial_sha256')}
 
 
-def audit(evidence):
-    scope = evidence/'g01-ple-ordinary-20261216-r1'
+def audit(evidence, *, run='g01-ple-ordinary-20261216-r1', digest=PLAN, previous=PREVIOUS,
+          verify=verify_build):
+    scope = evidence/run
     remote = scope/'remote'
-    plan, review, receipt = release(scope, PLAN, read(scope/'predecessor.json'))
+    plan, review, receipt = release(scope, digest, read(scope/'predecessor.json'))
     files = read(remote/'strong-closure.json')['artifact_hashes']
     check(set(files) == {p.name for p in remote.iterdir()} - {'strong-closure.json','release.json'}
-          and plan['source_plan_sha256'] == PREVIOUS
+          and plan['source_plan_sha256'] == previous
           and sha(scope/'offline-review.json') == sha(remote/'review.stdout')
           and sha(scope/'window.py') == plan['runner_sha256']
           and sha(scope/'submit.py') == plan['submit_sha256'], 'inventory')
-    proof = verify_build(evidence, plan)
+    proof = verify(evidence, plan)
     path = evidence/'g01-unified-ple-hold-20261216-r1/rows.json'
     check(sha(path) == ROWS, 'reference rows changed')
     prompt = read(path)['pp']
