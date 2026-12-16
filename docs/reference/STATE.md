@@ -286,6 +286,13 @@ diagnostic suffixes follow the same capacity rule. A per-request chunk
 or an aligned tail can still execute exactly 2,048 rows. Runtime switches
 must remain fixed for the lifetime of the process.
 
+The [Q2 C1 restart check](../PROGRESS.md#q2-c1-ssd-restarts-on-december-16)
+changes policy between processes on the same physical prompt. The text
+key can stay the same while the stored identity no longer matches. Expect
+a miss, recomputation and replacement of that entry. A subsequent process
+with the same policy can restore the full prefix. The store worker's
+read and the sequence restore have separate clocks.
+
 ## Reasoning prompt identity
 
 Thinking mode, effort and retained assistant reasoning affect rendered prompt

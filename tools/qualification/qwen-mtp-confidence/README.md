@@ -13,6 +13,40 @@ the selected logit using 32 waves of 32 lanes. On the subset path the
 distribution covers 98,304 prefix rows plus 1,024 table entries. Its
 denominator can differ from a softmax over the full 248,320 rows.
 
+## Recheck Q2 C1 MTP restarts with a private SSD store
+
+The six consecutive `--suite core` processes share a single private
+directory, the same native 4K allocation and a 2K physical input. The first
+process in each pair must compute the entire prefix and write a checkpoint.
+The second must read all 2,048 tokens without calling prefill or replay.
+The reviewers compare the 128 output IDs and proposal counts within each
+pair. Live retention, RAM and capture at finish are disabled.
+
+| Pair | Panel16 and deferred HC | Shared target prefill |
+| --- | --- | --- |
+| A | On | On |
+| B | Off | On |
+| C | Off | Off |
+
+Use the local inventory from the unified qualification worktree.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q" -p test_q2_ssd_restart.py
+python3 -B "$q/q2_ssd_report.py" evidence --check-table docs/PROGRESS.md --table
+```
+
+`q2_ssd_restart.py` checks the frozen invocation, physical input and
+per-process receipts. The original reviewer exited 1 because its fixture
+event list omitted the final host dispatch snapshot. This version requires
+the snapshot for every real trial and checks its counters against the
+prefill calls. `q2_ssd_report.py` verifies the sealed inventory, original
+failure and retirement scans, then repeats the checks offline. Its JSON output
+includes the last observed process I/O sample. Process I/O spans model
+loading, cache identity checks and generation. Use `ssd_read_ns` for the
+store worker and `cache_restore_ns` for the restore call. Neither clock
+includes the cost of starting the model.
+
 ## Verify the December 16 C8 measurements and the December 12 C1 reference
 
 From the unified qualification worktree, use the local evidence and

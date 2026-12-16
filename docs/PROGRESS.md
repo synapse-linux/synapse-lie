@@ -66,6 +66,51 @@ The first status lookup preceded admission. The unchanged submission
 completed, with 29 verified artifacts, peak CPU 97.75 °C, strong closure,
 release and two empty retirement scans. No change to either default.
 
+## Q2 C1 SSD restarts on December 16
+
+On Halo build `4e70ddd51`, three pairs of independent bench processes
+used the same 2,048 physical IDs and one private SSD directory. The core
+used native RoPE, chunk 2K, allocation and prefill capacity 4K, greedy
+MTP and TG128. Live and RAM retention and capture at finish were off.
+A enabled Panel16 and deferred HC with shared target prefill. B disabled
+both options together. C also disabled shared target prefill. Each pair
+started with a miss and ended with full reuse on the next process start.
+
+| Policy | Start | Ready (s) | Computed | SSD tokens | Read (ms) | Restore (ms) | Writes | Accepted / drafted |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | cold | 144.08 | 2048 | 0 | 0.00 | 0.00 | 1 | 43 / 84 |
+| A | hot | 86.76 | 0 | 2048 | 114.48 | 10.66 | 0 | 43 / 84 |
+| B | cold | 83.43 | 2048 | 0 | 0.00 | 0.00 | 1 | 43 / 84 |
+| B | hot | 82.20 | 0 | 2048 | 110.13 | 10.18 | 0 | 43 / 84 |
+| C | cold | 81.93 | 2048 | 0 | 0.00 | 0.00 | 1 | 43 / 84 |
+| C | hot | 82.70 | 0 | 2048 | 112.89 | 10.09 | 0 | 43 / 84 |
+
+All six processes returned identical 128-token sequences. In each pair
+the restart needed no replay and no new prefill. Host counters recorded
+174, 208 and 208 prefill dispatches on the misses and zero on the hits.
+All six recorded 1,162 decode dispatches. These counters cover tracked
+host calls. They cannot establish GPU kernel timing or output quality.
+The directory held one 189,316,324-byte checkpoint at the same text key
+throughout. Each new policy replaced the prior entry. This test does
+not demonstrate simultaneous retention of multiple variants.
+
+Ready includes model startup and SSD identity checks. Read measures
+`read_state` on the store worker, including lookup. Miss times round to
+0.00 ms. Restore measures `lie_state_restore` after a successful read.
+This cold/hot distinction refers only to checkpoint reuse. OS page cache
+and model residency varied. Neither startup nor cache time is PP or TG.
+
+The original reviewer exited 1 with `incomplete C1 trial`. Its CPU fixture
+omitted the real provider's final `kernel_dispatch` event from
+`tools/core-bench.c`. The updated offline check requires that event and
+matches it against the ready plan, job and store counters. All 55 original
+hashes, six model exits, closure and independent retirement checks passed.
+The original review failure remains recorded. The proof covers these
+two policy transitions and three restarts on C1. C8 and task quality
+remain separate. Replay from the unified worktree with
+`python3 -B tools/qualification/qwen-mtp-confidence/q2_ssd_report.py evidence --table`.
+Local evidence is in `evidence/g01-q2-mtp-ssd-restart-20261216-r1/`.
+
 ## MTP SSD policy verification on December 16
 
 On the optimized HIP adapter at `f77f52cd8`, changing the target prefill
@@ -89,9 +134,9 @@ MTP tests passed in both normal and sanitizer builds. The GDN source
 contract passed. See `evidence/g01-q2-mtp-ssd-identity-20261216-r1/` for the
 before/after cases, command statuses and masked rebuild. Both binaries
 built and reported their identities. The bench kept the control device
-code and descriptors across 1,381 entries in 47 images. The updated
-host code still needs capture, rejection and restore on real weights.
-All timing numbers below refer to earlier builds.
+code and descriptors across 1,381 entries in 47 images. The restart
+check above covers the C1 policy transitions on original weights.
+Real-weight C8 restart coverage remains open.
 
 ## Q2 C8 prefill selectors on December 16
 
