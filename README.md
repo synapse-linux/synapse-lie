@@ -4332,26 +4332,22 @@ For fixed-continuation quality diagnostics, `synapse-lie-bench --suite score
 raw-token NLL and conditional perplexity, separately from throughput. See the
 SP16 scoring note in [DGX Spark](docs/DGX-SPARK.md).
 
-The Spark Qwen worktree provides the shared C17/CUDA executor. Its admitted
-service is running at `http://192.168.5.156:8000/v1` with model
-`qwen3.8-flash-next-lie`. Local Pi defaults to this provider and model, so
-start it with `pi`.
-The newer SP17 CUDA defaults passed one functional public `synapse-lie-bench`
-run through the same C17 core on `.158`; the shared production policy is still
-open and has not been deployed to `.156`. Long-context and multi-session
-qualification is SP18; the current integration is still under qualification.
-Chat, SSE, reasoning and a Pi read-tool round trip are functionally verified.
-This deployment permits one active sequence, a262144-token configured context
-and4096 output tokens; long-context serving is not qualified by these smoke
-checks. Prefix snapshots, constrained grammar and active sampling penalties
-are not supported by this CUDA binding. See [progress](docs/PROGRESS.md).
+The December 16 Spark service runs the shared C17/CUDA executor at
+`http://192.168.5.156:8000/v1` with model `qwen3.8-flash-next-lie`.
+The original Q2 profile admits up to eight sequences, with a configured
+262,144-token context and a 32,768-token output limit. Use greedy sampling
+(omit temperature or set it to zero). This profile disables cross-request
+KV retention. Each active generation still has its own KV state.
+[Serving checks and limits](docs/PROGRESS.md#december-16--spark-q2-serving-at-eight-slots).
 
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive
 scheduling, concurrent requests, cancellation, metrics and prompt caching.
-The core now reconsiders ready decode between prefill chunks; the
-[scheduler contract](docs/reference/ABI.md#scheduling-and-trace-abi-1) also exposes
-the previous sweep policy and bounded diagnostic traces to direct clients.
+With the default cold-exclusive scheduler, a cold prompt runs through all
+its chunks after the current decode batch drains. Ready generations resume
+between cold prompts. Validated prefix reuse is exempt from acquiring this
+exclusive interval. The [scheduler contract](docs/reference/ABI.md#scheduling-and-trace-abi-1)
+also describes FAIR, SWEEP and the diagnostic traces.
 The current numerical backend is an embedded Gufo adapter using C++ and HIP,
 with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md),
 a [native C17 Qwen text renderer](docs/guides/USAGE.md#chat-template), and

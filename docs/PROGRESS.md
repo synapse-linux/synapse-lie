@@ -1,3 +1,47 @@
+## December 16 — Spark Q2 serving at eight slots
+
+The owner authorized updating the persistent reference service. Spark
+`.156` serves the original Qwen3.8 Flash Next Q2 with the CUDA build
+`162ab9784` from `feature/g01-spark-serving`. The R23 release and its
+store remain available for rollback. The service retains the GPU lease
+and the existing thermal guards. Keep this node out of test rotations.
+
+The service uses `--max-active 8 --context 262144 --prefill-chunk 2048
+--prefill-capacity 2048 --scheduler cold-exclusive --temperature 0`,
+a 32,768-token output limit and a 6 GiB runtime memory reserve.
+The multi-slot CUDA executor accepts greedy sampling. R23's cross-request
+checkpoint settings caused a fatal error on the first long prompt, even
+though the initial single request succeeded. The [executor](../src/cuda_qwen4exp_executor.c)
+rejects multi-slot checkpoint serialization. R2 uses
+`--kv-cache-ram-mb 0 --kv-live-session-cache off` and omits the SSD
+store. KV within each sequence is retained. Per-slot checkpoint support
+and cross-request reuse on this provider remain open.
+
+Six 40-token requests started first. Two cold arrivals used three chunks
+each. Actuator recorded the following cumulative dispatch counts.
+
+| Cold prompt tokens | Prefill calls | Decode starts and returns during each sampled chunk | Next decode batch |
+| ---: | --- | ---: | ---: |
+| 4,870 | 8–10 | 14 / 14 | 7 |
+| 5,560 | 11–13 | 15 / 15 | 8 |
+
+The six early clients each generated 96 tokens, the two arrivals 48 each.
+All eight returned HTTP 200. The ninth received HTTP 429 `queue_full`.
+The 118 sampled transitions establish at least 47 full eight-row batches.
+This checks application dispatch counters. The separate host scheduler
+test checks event order with a fake executor and passed three times each
+in regular and ASan/UBSan builds. A LAN completion also returned the
+expected answer. This run does not qualify eight full 256K prompts,
+sampling above zero, cache hits, MTP or SP18 throughput.
+
+[Service receipt](development/validation/g01-spark156-serving-2026-12-16.json).
+Private evidence in `worktrees/g01-unified-qualification/evidence/g01-spark156-c8-256k-20261216-r1/`.
+From that directory run `python3 -B review.py active` to check the saved
+counters and response lengths without sending any requests. The first
+client attempt failed before POST. The checkpoint failure and both returns
+to the original unit are retained separately. The final controller and
+offline replay exited zero.
+
 ## December 13 — Row-reader clocks inside C1
 
 The [reader probe](../tools/qualification/qwen-mtp-confidence/README.md#c1-reader-clock-isolation)

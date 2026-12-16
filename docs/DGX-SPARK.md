@@ -2,8 +2,10 @@
 
 The October 13 serving integration and SP17 functional benchmark are
 recorded in [Progress](PROGRESS.md). The shared C17 core binds the
-CUDA executor in both server and benchmark. The R23 reference service
-on `.156` was restored and passed a LAN inference check on December 12.
+CUDA executor in both server and benchmark. The owner requested an update
+of the R23 reference service on `.156`. The [December 16 serving check](PROGRESS.md#december-16--spark-q2-serving-at-eight-slots)
+covers original Q2 with eight active sequences at a configured 256K.
+The longest request in that check had 5,560 prompt tokens.
 Development qualification uses `.158`. Expanded IQ2 remains disabled.
 The SP01–SP18 checklist retains its original numbering and SP18 is open.
 [Service and qualification status](development/ROADMAP.md#current-work--resume-here).
@@ -177,7 +179,7 @@ separate ~77.5 ms difference. Use the unprofiled ABBA for the throughput
 comparison. Intake the two measured IQ2 leaves first, keep the current
 shared-core code as control and require fixed-route numerical evidence.
 Retain the numerical gate for FP8 in SP12 and keep SP16–SP18 qualification
-open. The reference service on `.156` remains frozen.
+open. The reference service on `.156` was frozen during those comparisons.
 
 The default-off `68a47c4b3` intake passes the fixed2048 synthetic oracle
 and both original-weight ABBA pairs. Runner protocol preserves input IDs,
@@ -1086,8 +1088,8 @@ Their decode-service rates are 59.33 and 44.79 tok/s. End-to-end rates
 including all cold prompts are 1.85 and 0.78 tok/s. The native JSON,
 CSV, SVG and PNG exports and independent releases are retained.
 [256K proof and replay](PROGRESS.md#december-12--qualify-matched-original-spark-q2-c1-and-c4-at-256k).
-The reference `.156` deployment serves R23. The new data are from
-qualification on `.158`. SP18 remains open.
+The reference deployment on `.156` served R23 during those measurements.
+The data come from qualification on `.158`. SP18 remains open.
 
 The December 12 SP17 Q4 default check selects grouped routed prefill for
 partial chunks from 1,024 to 2,047 rows in `162ab9784`. The normal build
