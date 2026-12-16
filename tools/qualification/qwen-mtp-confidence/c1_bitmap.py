@@ -30,6 +30,7 @@ PREDECESSOR = "8a2ec12f0dfb53611f9abdb847e96b5bf479ec1969812048399e87b7d40e171e"
 SWITCH = "LIE_DIAG_F32_BITMAP_DPP"
 LEAVES = ("AttentionScalarHeadTriple", "AttentionScalarHeadTripleBitmapDpp")
 DENSE = ("AttentionScalarHeadQuadScatterAr", "AttentionScalarHeadTripleDenseFinalized")
+Q2_DENSE = (DENSE[0], "AttentionScalarHeadQuadScatter")
 NUMERIC = [dict(start=n, words=2048*24*256, mask_stride=(262273+127)//128, differences=0)
            for n in (2048, 4096, 6144)]
 
@@ -100,19 +101,20 @@ def verify_build(evidence, remote, plan):
     return dict(**image, numeric=observed, fixture=values, production=plan["assets"]["bench"]["identity"])
 
 
-def normalized(region, mode, arm, index, witness):
+def normalized(region, mode, arm, index, witness, model="q4"):
     """Check all grids. Only the exact three-head sparse symbol may change."""
-    selected = LEAVES[base.ARMS.index(arm)] if index else DENSE[tuple(base.ORDERS).index(mode)]
+    dense = {"q4": DENSE, "q2": Q2_DENSE}[model]
+    selected = LEAVES[base.ARMS.index(arm)] if index else dense[tuple(base.ORDERS).index(mode)]
     names = [base.symbol(row) for row in region]
     check([k for k in names if k.startswith("AttentionScalarHead")] == [selected]*12,
           "unexpected attention path")
     counts = dict(bitmap=names.count(LEAVES[1]), original=names.count(LEAVES[0]),
-                  quad=names.count(DENSE[0]), launches=len(names))
+                  quad=sum(names.count(k) for k in Q2_DENSE), launches=len(names))
     check(counts == witness, "independent route counts")
     normalized_rows = []
     for row, name in zip(region, names, strict=True):
         if name == selected:
-            x = 1536 if selected == DENSE[0] else 2048
+            x = 1536 if selected in Q2_DENSE else 2048
             check(base.geometry(row) == (x, 2048, 1, 256, 1, 1), "different grid")
             if index:
                 check([int(row[key]) for key in ("VGPR_Count", "Scratch_Size", "LDS_Block_Size")] ==
@@ -122,14 +124,14 @@ def normalized(region, mode, arm, index, witness):
     return base.trace.signature(normalized_rows)
 
 
-def profile(remote, key, mode, arm, plan, reviewed):
+def profile(remote, key, mode, arm, plan, reviewed, model):
     path = remote/(key+"_kernel_trace.csv")
     check(sha(path) == reviewed["sha256"], "changed trace")
-    base.walk.jobs(remote/(key+".jsonl"), False, plan["archived_outputs"], plan["expected_counts"]["q4-"+mode])
+    base.walk.jobs(remote/(key+".jsonl"), False, plan["archived_outputs"], plan["expected_counts"][model+"-"+mode])
     blocks = base.trace.blocks(base.read_trace(path), 4)
     result = []
     for i, ((region, span), witness) in enumerate(zip(blocks, reviewed["blocks"], strict=True)):
-        sig = normalized(region, mode, arm, i, witness)
+        sig = normalized(region, mode, arm, i, witness, model)
         result.append(dict(**stages(region, span), trace_sha256=reviewed["sha256"],
                            normalized=sig, launches=len(region)))
     return result
@@ -147,15 +149,15 @@ def verdict(pairs, i):
     return dict(out, frontier=(i+1)*2048)
 
 
-def compare(remote, plan, tokens, sealed, mode):
+def compare(remote, plan, tokens, sealed, mode, model="q4"):
     runs, pairs, profiles = {}, [], {}
-    counts = plan["expected_counts"]["q4-"+mode]
+    counts = plan["expected_counts"][model+"-"+mode]
     build = plan["assets"]["bench"]["identity"]["build_id"]
     layout_tag = None
     for letter in "abcd":
         pair = {}
         for arm in base.ARMS:
-            key = f"timing-q4-{mode}-{arm}-{letter}"
+            key = f"timing-{model}-{mode}-{arm}-{letter}"
             pair[arm], points = base.clocks(remote, key, build, tokens, plan["archived_outputs"],
                                             counts, sealed["runs"][key])
             lines = (remote/(key+".stderr")).read_text().splitlines()
@@ -171,8 +173,8 @@ def compare(remote, plan, tokens, sealed, mode):
         check(reviewed == dict(pp=f["pp"]["paired_pct"], tg=f["tg"]["paired_pct"],
                                passed=f["timing_pass"]), "independent verdict")
     for arm in base.ARMS:
-        key = f"trace-q4-{mode}-{arm}"
-        profiles[arm] = profile(remote, key, mode, arm, plan, sealed["traces"][key])
+        key = f"trace-{model}-{mode}-{arm}"
+        profiles[arm] = profile(remote, key, mode, arm, plan, sealed["traces"][key], model)
     comparisons = []
     for a, b in zip(*profiles.values(), strict=True):
         check(a["normalized"] == b["normalized"], "other launches changed")

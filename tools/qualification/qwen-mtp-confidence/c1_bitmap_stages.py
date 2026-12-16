@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Disjoint stage binding for the gfx1151 Q4 C1 TG1 tracers."""
+"""Disjoint stage binding for the gfx1151 Qwen C1 TG1 tracers."""
 import csv
 from math import ceil
 from collections import defaultdict
@@ -10,7 +10,8 @@ from report import check
 # Bind only the observed prefill launch set. Never infer a stage from a loose substring.
 GROUPS = {
     "Attention": "AttentionScalarHeadQuadScatterAr AttentionScalarHeadTriple "
-                 "AttentionScalarHeadTripleDenseFinalized AttentionScalarHeadTripleBitmapDpp",
+                 "AttentionScalarHeadTripleDenseFinalized AttentionScalarHeadTripleBitmapDpp "
+                 "AttentionScalarHeadQuadScatter",
     "Attention preparation": "AttentionFixedShapeKernel RopeKernel",
     "Indexer": "IndexerQueryFloatCarry8Score PoolBlocksKernel SelectMarkKernel SelectScoreKernel StoreRowsKernel",
     "SSM input": "DenseF16SsmGrid4FixedKernel DenseF16SsmGrid4VectorWindowKernel",
@@ -19,14 +20,16 @@ GROUPS = {
     "HC down": "HcDownF16VecKernel HcDownFixedSurfaceKernel HcDownPackedPanel",
     "HC up": "HcScalarUpMixKernel",
     "HC mix": "HcMixEpilogueVec4Kernel HcQ4ResidualMoeKernel HcQ4ResidualPanelMix HcQ4ResidualProducer "
-              "HcQ8NormViewMix HcQ8NormViewPanelMix HcQ8NormViewRegisterEvenProducer HcResidualInputReuse",
-    "HC combine and norm": "HcCombineVec4Kernel HcNormViewWithSsmPanel",
-    "Residual injection": "Q4DimensionOwnerNextInject",
+              "HcQ8NormViewMix HcQ8NormViewPanelMix HcQ8NormViewRegisterEvenProducer HcResidualInputReuse "
+              "HcMixDeferredPanelKernel HcMixDeferredSsmPanelKernel",
+    "HC combine and norm": "HcCombineVec4Kernel HcNormViewWithSsmPanel HcCombineMoeHalfDeferredNormKernel",
+    "Residual injection": "Q4DimensionOwnerNextInject HcMoeHalfIssueFenceKernel HcMoeHalfResidualResume",
     "F16 GEMM": "DenseF16GEMMKernel",
     "Q8 projection": "W8A8BlockedWmmaGEMMKernel WKQuantA8BlockedWmmaGEMMKernel mul_mat_vec_q8",
     "Quantization": "QuantizeQ8TiledVec4Kernel quantize_q8_1",
-    "Expert gate/up": "RoutedPairMixedWidthKernel",
-    "Expert down": "RoutedDownWmmaZeroKernel",
+    "Expert gate/up": "RoutedPairMixedWidthKernel RoutedIq2FixedBoundsKernel RoutedIq2FeatureWideKernel",
+    "Expert packing": "PackQ2ScaledWaveRowsKernel",
+    "Expert down": "RoutedDownWmmaZeroKernel RoutedQ2HalfStorageKernel",
     "Expert routing": "RouterTopKKernel RoutedPadBoundsKernel RoutedScatterKernel ExpertCountsKernel",
     "Shared expert": "SharedQ8PairKernel",
     "MoE epilogue": "MoeEpilogueVec4Kernel",

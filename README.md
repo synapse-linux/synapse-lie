@@ -37,6 +37,11 @@ saved 1.50 GiB per AR session and 1.62 GiB with MTP in the admission
 estimate. Just one of eight timing checks passed. The original layout
 remains the default.
 
+The [Q2 sparse attention test](docs/PROGRESS.md#december-16--sparse-q2-attention-at-release-capacity)
+improved incremental PP by 3.11–3.47% at 4K, 6K and 8K on Halo
+in C1 AR and MTP. It used the explicit switch at 262,273 allocated
+positions. At 2K the dense path stays unchanged.
+
 The [Q4 sparse attention test](docs/PROGRESS.md#december-16--sparse-q4-attention-at-release-capacity)
 saved 49–54 ms in GPU attention per sparse increment. Three of
 eight full-path timing checks passed. The automatic selection

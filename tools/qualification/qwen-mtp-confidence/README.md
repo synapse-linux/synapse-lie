@@ -556,6 +556,26 @@ python3 -B "$tool/c1_bitmap.py" evidence --table
 python3 -B "$tool/c1_bitmap.py" evidence --stages
 ```
 
+### Q2 control for the same bitmap reduction
+
+`c1_bitmap_q2.py` reuses the Q4 executable and numeric proof. It binds
+each Q2 command to the original Q2 weights and archived Q2 outputs,
+then verifies each phase clock, launch signature and attention grid.
+The dense MTP control is `AttentionScalarHeadQuadScatter` for Q2.
+Q4 uses `AttentionScalarHeadTripleDenseFinalized` at that boundary.
+Mixing those contracts must fail the replay.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence
+python3 -B "$tool/c1_bitmap_q2.py" evidence
+python3 -B "$tool/c1_bitmap_q2.py" evidence --table
+python3 -B "$tool/c1_bitmap_q2.py" evidence --stages
+```
+
+The explicit override improved every affected Q2 pair. The per-depth
+median gain was 3.27–3.39% PP in AR and 3.11–3.47% in MTP. None of
+these measurements changes the default Q4 timing decision.
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

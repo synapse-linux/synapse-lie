@@ -62,6 +62,24 @@ class ReleaseBitmap(unittest.TestCase):
         with self.assertRaises(REJECT):
             trial.normalized(rows, "ar", "current", 0, witness)
 
+    def test_q2_mtp_keeps_its_own_quad_entry(self):
+        rows = [launch(trial.Q2_DENSE[1], 1536) for _ in range(12)]
+        witness = dict(bitmap=0, original=0, quad=12, launches=12)
+        for arm in trial.base.ARMS:
+            trial.normalized(rows, "mtp", arm, 0, witness, "q2")
+            for mode, model in (("mtp", "q4"), ("ar", "q2")):
+                with self.assertRaises(REJECT):
+                    trial.normalized(rows, mode, arm, 0, witness, model)
+        with self.assertRaises(REJECT):
+            trial.normalized(rows, "mtp", "current", 1, witness, "q2")
+
+    def test_q2_packing_and_experts_are_separate(self):
+        rows = [launch(k) for k in ("PackQ2ScaledWaveRowsKernel", "RoutedIq2FeatureWideKernel",
+                                    "RoutedQ2HalfStorageKernel", "RoutedIq2FixedBoundsKernel")]
+        groups = trial.stages(rows, 20)["stages"]
+        self.assertEqual({k: v["calls"] for k, v in groups.items()},
+                         {"Expert packing": 1, "Expert gate/up": 2, "Expert down": 1})
+
     def test_time_conservation_and_classification(self):
         rows = [launch(trial.LEAVES[0]), launch("PoolBlocksKernel")]
         a = trial.stages(rows, 20)

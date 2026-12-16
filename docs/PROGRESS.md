@@ -1,3 +1,20 @@
+## December 16 — Sparse Q2 attention at release capacity
+
+G01.B, ECO-P0-02/05. [Offline replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-control-for-the-same-bitmap-reduction)
+verifies a second window on the identical HIP binary from `a34d51395`.
+The original Q2 C1 corpus walk with explicit bitmap DPP selection
+passed all eight timing checks. PP improved in all 24 affected pairs.
+AR at 8K rose from 1,324.44 to 1,368.36 tok/s. MTP at 8K rose
+from 1,324.01 to 1,365.17 tok/s. Separate device traces show
+50.37–53.42 ms less attention work at 4K–8K. No 2K or TG gain
+is attributed to the sparse kernel. All 8,192 output IDs and counts
+match the original Q2 reference. Check automatic selection separately.
+
+Run `bash evidence/g01-q2-sparse-dpp-walk8k-20261216-r1/replay.sh`
+from this checkout with the archived runs and local roadmap. Independent
+review exit 0, 141 verified hashes, peak CPU 97.875 °C, both external
+scans empty.
+
 ## December 16 — Sparse Q4 attention at release capacity
 
 G01.B, ECO-P0-02/05. [Offline replay](../tools/qualification/qwen-mtp-confidence/README.md#ordered-bitmap-score-reduction-at-release-capacity)
