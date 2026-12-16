@@ -1706,6 +1706,14 @@ hit may compute its uncached suffix without acquiring cold ownership.
 Only previously validated reused state may advance that work during an
 existing cold interval, subject to provider and resource rules.
 
+The CPU control in `tests/test_core_scheduler.c` holds the first
+two-token chunk until a second eight-token prompt arrives and six
+existing decode rows have credit. FAIR starts seven decode batches
+while a prompt is incomplete and SWEEP starts three. COLD_EXCLUSIVE
+starts zero. It resumes the six peers and the first prompt together
+before the second exclusive interval. All three controls reach eight
+rows. These counts apply to this synthetic arrival sequence.
+
 `lie_core_trace_enable` enables the preallocated 128-record ring, disabled by
 default. Enabling/disabling neither clears pending records nor changes model
 state. `lie_core_trace_next` returns one for a copied record, zero for empty,

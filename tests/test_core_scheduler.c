@@ -212,12 +212,7 @@ static void release_output(lie_job *job){
     }
 }
 
-static void cold_pause_and_batch(unsigned cold_count){
-    lie_core *core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,LIE_SCHEDULER_ROWS,0);
-    assert(cold_count==1||cold_count==2);
-    const unsigned peers=LIE_SCHEDULER_ROWS-cold_count;
-    lie_job *decoding[LIE_SCHEDULER_ROWS];
-    for(unsigned i=0;i<peers;++i)decoding[i]=submit(core,2,64);
+static void wait_for_blocked(lie_core *core,unsigned peers){
     unsigned blocked=0;
     for(unsigned i=0;i<5000 && blocked<peers;++i){
         lie_core_info info;lie_core_snapshot(core,&info);
@@ -225,6 +220,94 @@ static void cold_pause_and_batch(unsigned cold_count){
         if(blocked<peers)pause_short();
     }
     assert(blocked==peers);
+}
+
+static void six_plus_two(lie_schedule_mode mode){
+    /* Hold A's first chunk until B is admitted and the peers have enough
+     * credits for all seven FAIR boundaries plus a full-width dispatch. */
+    lie_core *core=start_with(mode,8,0);
+    lie_job *jobs[8];
+    for(unsigned i=0;i<6;++i)jobs[i]=submit(core,2,64);
+    wait_for_blocked(core,6);
+    assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
+    fake_barrier_arm_phase(FAKE_PREFILL);
+    jobs[6]=submit_mode(core,8,64,1);
+    fake_barrier_wait();
+    jobs[7]=submit_mode(core,8,64,3);
+    for(unsigned i=0;i<6;++i){
+        release_output(jobs[i]);
+        assert(lie_flow_request(lie_job_flow(jobs[i]),8)==LIE_FLOW_OK);
+    }
+    fake_barrier_release();
+    wait_for_blocked(core,8);
+
+    const bool exclusive=mode==LIE_SCHEDULE_COLD_EXCLUSIVE;
+    const unsigned expected=mode==LIE_SCHEDULE_FAIR?7u:mode==LIE_SCHEDULE_SWEEP?3u:0u;
+    unsigned admitted=0,chunks=0,released=0,inside=0,between=0,peak=0;
+    unsigned done[2]={0};
+    uint64_t ids[2]={0},owner=0,dispatch=0,serial=0;
+    lie_schedule_event e;lie_schedule_event_init(&e);
+    while(lie_core_trace_next(core,&e)==1){
+        ++serial;
+        assert(e.clock_valid&&e.serial==serial);
+        if(e.kind==LIE_TRACE_ADMITTED){
+            assert(admitted<2&&e.jobs[0]&&e.jobs[0]!=ids[0]);
+            ids[admitted++]=e.jobs[0];
+        }else if(e.kind==LIE_TRACE_COLD_PREFILL_ACQUIRED){
+            assert(exclusive&&!owner&&released<admitted&&e.jobs[0]==ids[released]);
+            owner=e.jobs[0];
+        }else if(e.kind==LIE_TRACE_PREFILL_BEGIN){
+            assert(!dispatch&&e.rows==1&&e.jobs[0]);
+            dispatch=e.jobs[0];
+            assert(!exclusive||owner==dispatch);
+        }else if(e.kind==LIE_TRACE_PREFILL_END){
+            const unsigned index=exclusive?chunks/4:chunks%2;
+            assert(chunks<8&&index<admitted&&dispatch==ids[index]&&e.jobs[0]==dispatch);
+            assert(e.status==LIE_OK&&e.tokens[0]==2);
+            dispatch=0;
+            assert(!exclusive||owner==e.jobs[0]);
+            done[index]+=2;
+            assert(e.positions[0]==done[index]);
+            ++chunks;
+        }else if(e.kind==LIE_TRACE_COLD_PREFILL_RELEASED){
+            assert(owner&&owner==e.jobs[0]&&e.status==LIE_OK);
+            assert(released<2&&done[released]==8);
+            owner=0;
+            ++released;
+        }else if(e.kind==LIE_TRACE_DECODE_BEGIN){
+            assert(!owner&&!dispatch);
+            if((done[0]&&done[0]<8)||(done[1]&&done[1]<8))++inside;
+            if(done[0]==8&&!done[1]){
+                assert(e.rows==7);
+                bool resumed=false;
+                for(unsigned i=0;i<e.rows;++i){
+                    assert(e.jobs[i]!=ids[1]);
+                    if(e.jobs[i]==ids[0])resumed=true;
+                }
+                assert(resumed);
+                ++between;
+            }
+            if(e.rows>peak)peak=e.rows;
+        }
+    }
+    lie_schedule_info info=view(core);
+    assert(info.counters_exact&&!info.trace_dropped&&!info.trace_pending&&info.trace_records==serial);
+    assert(admitted==2&&chunks==8&&done[0]==8&&done[1]==8&&peak==8);
+    assert(released==(exclusive?2u:0u)&&!owner&&inside==expected&&between==(exclusive?1u:0u));
+    printf("Six plus two %s, decode during incomplete prefill %u, between owners %u, peak rows %u\n",
+           exclusive?"cold-exclusive":mode==LIE_SCHEDULE_FAIR?"FAIR":"SWEEP",inside,between,peak);
+    for(unsigned i=0;i<8;++i)lie_job_cancel(jobs[i]);
+    for(unsigned i=0;i<8;++i){retired(jobs[i]);lie_job_release(jobs[i]);}
+    stop(core);
+}
+
+static void cold_pause_and_batch(unsigned cold_count){
+    lie_core *core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,LIE_SCHEDULER_ROWS,0);
+    assert(cold_count==1||cold_count==2);
+    const unsigned peers=LIE_SCHEDULER_ROWS-cold_count;
+    lie_job *decoding[LIE_SCHEDULER_ROWS];
+    for(unsigned i=0;i<peers;++i)decoding[i]=submit(core,2,64);
+    wait_for_blocked(core,peers);
     assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
     fake_barrier_arm_phase(FAKE_PREFILL);
     lie_job *a=submit_mode(core,8,64,1);fake_barrier_wait();
@@ -464,6 +547,8 @@ int main(void){
     lie_diagnostics_info_init(&d);d.blocked_ns=UINT64_MAX;
     lie_diagnostics_add(&d,&d.blocked_ns,1);assert(!d.valid&&d.blocked_ns==UINT64_MAX);
     order(LIE_SCHEDULE_FAIR);order(LIE_SCHEDULE_SWEEP);
+    six_plus_two(LIE_SCHEDULE_FAIR);six_plus_two(LIE_SCHEDULE_SWEEP);
+    six_plus_two(LIE_SCHEDULE_COLD_EXCLUSIVE);
     cancel_trace(FAKE_PREFILL);cancel_trace(FAKE_DECODE);invalid_frontier_trace();batch_trace();
     cold_pause_and_batch(1);cold_pause_and_batch(2);cold_cancel();cold_fifo_at_capacity();
     validated_reuse();rejected_restore();cold_fatal_prefill_retires_peers();

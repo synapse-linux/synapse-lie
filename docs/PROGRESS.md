@@ -1,3 +1,35 @@
+## December 16 — Matched scheduler controls with six peers
+
+G01.C, ECO-SCHED-02-P0. The earlier mixed-arrival tests checked
+different prompt lengths. `six_plus_two` adds a common two-token
+chunk and eight-token prompts A and B on the real C core with a
+synthetic provider. It records both admissions, every chunk and
+the first full-width decode. The provider holds A's first chunk
+until B is admitted and the six peers have output credits.
+
+| Policy | Order of completed chunks | Decode batches with incomplete prefill | Peak rows |
+| --- | --- | ---: | ---: |
+| FAIR | A2 B2 A4 B4 A6 B6 A8 B8 | 7 | 8 |
+| SWEEP | A2 B2 A4 B4 A6 B6 A8 B8 | 3 | 8 |
+| COLD_EXCLUSIVE | A2 A4 A6 A8 B2 B4 B6 B8 | 0 | 8 |
+
+Exclusive mode gives the six peers and A one batch between the two
+intervals. The trace requires contiguous serials and zero drops.
+20 Debug and 12 ASan/UBSan repetitions passed. Release also passed
+all three focused tests with assertions enabled. The region test
+checks decode fences and retirement on cancellation. No numerical
+or performance assertion follows from this fixture.
+
+Reproduce after building `test-scheduler`, `test-core-scheduler` and
+`test-core-execution` in a CPU test tree.
+
+```sh
+ctest --test-dir "$build" -V --no-tests=error \
+  -R '^(core-scheduler-(bounded-contract|mixed-arrival)|expert-stream-core-region-lifetimes)$'
+```
+
+Commands and exits are under `evidence/g01-scheduler-six-two-20261216-r1/`.
+
 ## December 16 — Q2 HTTP quality beyond 8K
 
 The three retained short tasks ended before 4,096 tokens. On the
