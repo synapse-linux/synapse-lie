@@ -103,8 +103,27 @@ def report(evidence):
 
 def replay(remote, plan, review, record, bench, proof, source, *, baseline=None, automatic_check=None):
     """Replay two attention arms and, when provided, a paired unpacked Q2 baseline."""
+    labels = ('q4-ar', 'q4-mtp', 'q2-ar', 'q2-mtp') if baseline is None else ('q2-ar', 'q2-mtp')
+    arms = ('control', 'quad') if baseline is None else ('control', 'quad', 'base')
+
+    def check_environment(step, label, arm):
+        if automatic_check:
+            automatic_check(step, bench, baseline, label, arm)
+            return
+        reference, selector = (baseline, 'control') if arm == 'base' else (bench, arm)
+        same, = [w for w in reference['work'] if w['name'] == f'timing-{label}-{selector}-a']
+        env = same['env'].copy()
+        check(env.pop('LIE_BENCH_FORCE_SNAPSHOT') == '1' and env == step['env']
+              and env.get(SWITCH) == ('1' if arm == 'quad' else None), 'selector drift')
+
+    return replay_cases(remote, plan, review, record, bench, proof, source, labels, arms,
+                        check_environment, bench_key='joint' if automatic_check else 'bench')
+
+
+def replay_cases(remote, plan, review, record, bench, proof, source, labels, arms, check_environment,
+                 *, bench_key='bench', native=False):
+    """Validate HTTP controls at native 4096 or the release allocation."""
     server = proof['binaries']['server']
-    bench_key = 'joint' if automatic_check else 'bench'
     check(server['identity']['build_id'] == plan['source'] == source and
           plan['assets']['server']['sha256'] == server['sha256'] and
           proof['binaries']['bench']['sha256'] == bench['assets'][bench_key]['sha256'] and
@@ -116,8 +135,6 @@ def replay(remote, plan, review, record, bench, proof, source, *, baseline=None,
     check(len(closed['scans']) == 2 and all(not (s['listening_ports'] or s['owned_pids'] or
           s['kfd'] or any(s['groups'].values())) for s in closed['scans']), 'incomplete retirement')
     steps = {w['name']: w for w in plan['work']}
-    labels = ('q4-ar', 'q4-mtp', 'q2-ar', 'q2-mtp') if baseline is None else ('q2-ar', 'q2-mtp')
-    arms = ('control', 'quad') if baseline is None else ('control', 'quad', 'base')
     check(len(steps) == len(plan['work']) == 1 + len(arms)*len(labels)
           and 'preflight-server' in steps, 'phase count')
     result = {}
@@ -129,24 +146,21 @@ def replay(remote, plan, review, record, bench, proof, source, *, baseline=None,
         for arm in arms:
             name = 'quality-'+label+'-'+arm
             step = steps[name]
-            if automatic_check:
-                automatic_check(step, bench, baseline, label, arm)
-                command = read(remote/(name+'-command.json'))
-                actual = {k:v for k,v in command['env'].items() if k.startswith('LIE_')}
-                check(actual == step['env'], 'unexpected runtime override')
-            else:
-                reference, selector = (baseline, 'control') if arm == 'base' else (bench, arm)
-                same, = [w for w in reference['work'] if w['name'] == f'timing-{label}-{selector}-a']
-                env = same['env'].copy()
-                check(env.pop('LIE_BENCH_FORCE_SNAPSHOT') == '1' and env == step['env']
-                      and env.get(SWITCH) == ('1' if arm == 'quad' else None), 'selector drift')
+            check_environment(step, label, arm)
+            command = read(remote/(name+'-command.json'))
+            actual = {k:v for k,v in command['env'].items() if k.startswith('LIE_')}
+            check(actual == step['env'], 'unexpected runtime override')
             argv = read(remote/(name+'.argv.json'))
             bindings = {'--host':'127.0.0.1', '--management-host':'127.0.0.1',
                         '--port':str(plan['ports'][0]), '--management-port':str(plan['ports'][1]),
-                        '--context':'262273', '--rope-scaling':'yarn2', '--prefill-chunk':'2048',
+                        '--context':'4096' if native else '262273', '--prefill-chunk':'2048',
                         '--model':plan['model_assets']['qwen_'+quant]['path'],
                         '--thinking':'off', '--scheduler':'cold-exclusive', '--max-active':'1',
                         '--kv-live-session-cache':'off', '--kv-cache-ram-mb':'0', '--max-output-tokens':'96'}
+            if native:
+                check('--rope-scaling' not in argv, 'unexpected RoPE override')
+            else:
+                bindings['--rope-scaling'] = 'yarn2'
             check(argv[0] == plan['assets']['server']['path'] and
                   all(argv.count(k) == 1 and argv[argv.index(k)+1] == v for k,v in bindings.items())
                   and argv.count('--mtp') == int(mode == 'mtp'), 'server configuration')
@@ -160,11 +174,11 @@ def replay(remote, plan, review, record, bench, proof, source, *, baseline=None,
             available[arm] = closed['phases'][name]['lowest_available_memory_bytes']
         check(all(value == observed[0] for value in observed), 'preparation changed within mode')
         pairs = [(label, 0, 1)]
-        if baseline is not None:
+        if 'base' in arms:
             pairs += [(label+'-panel', 2, 0), (label+'-joint', 2, 1)]
         for key, a, b in pairs:
             cell = result[key] = compare(parts[a], parts[b])
-            if baseline is not None:
+            if 'base' in arms or native:
                 cell['arms'] = [arms[a], arms[b]]
                 cell['candidate'] = cell.pop('quad')
             cell.update(preparation=observed[0], min_host_available_bytes=available)

@@ -971,6 +971,30 @@ cmp "$out/report.json" "$v/g01-halo-ssm-auto-2026-12-16.json"
 cmp "$out/stages.csv" "$v/g01-halo-ssm-auto-2026-12-16-stages.csv"
 ```
 
+### Native Q2 GDN and output projection
+
+The December 16 R4 experiment changes only
+`LIE_DIAG_QWEN_GDN_SSM_PANEL16=1` on B at 4,096 positions. Use the
+archived plans and receipts from the unified checkout for offline replay.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+for part in native native_quality; do
+  python3 -B "$q/c1_gdn_$part.py" evidence \
+    --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+    cmp - "$v/g01-halo-gdn-$(echo "$part" | tr _ -)-2026-12-16.json" || exit 1
+done
+```
+
+The timing check verifies physical IDs, proposal counts and four pairs
+per mode. Separate one-token traces must replace all 36 GDN and Q8
+projection chains and preserve the order, geometry and names of all other
+prefill launches. The HTTP replay grades three tasks per arm and mode,
+including the typed call arguments without executing the tool. A later
+build must show the same dispatch without the override to qualify the
+automatic route. Keep the 262,273-position comparison below separate.
+
 ### Checking HTTP answers on the automatic build
 
 Replay the original Q2 GGUF on the same release allocation. Each of six
