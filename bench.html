@@ -79,6 +79,22 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>Each rate in tokens/s uses the sum of four phase times per walk, covering 8,192 prompt tokens and four 128-token decode probes. Medians and ranges cover four walks per row. Snapshot capture and restore are outside the timers. Both modes missed timing limits at individual depths. The smaller reservation did not establish a stable speedup. See the <a href="data/g01-halo-q4-index-storage-2026-12-16.json">paired measurements, clocks and limits</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-halo-q2-bitmap">
+  <h2 id="g01-halo-q2-bitmap">Q2 sparse attention through 8K</h2>
+  <p>December 16 development test on Strix Halo. One Q2 binary, C1 and 262,273 allocated positions. The switch changes how the GPU sums attention scores on sparse blocks from 4K through 8K. At 2K both arms keep the same dense path within each mode. The spread there shows how much the timings can vary even with that path fixed.</p>
+  <div class="suite-map-table"><table id="g01-halo-q2-bitmap-table"><thead><tr><th scope="col">Mode and depth</th><th scope="col">PP off / on</th><th scope="col">Paired PP</th><th scope="col">Worst TG</th><th scope="col">Attention off / on (ms)</th><th scope="col">Timing</th></tr></thead><tbody>
+    <tr><th scope="row">AR 2K</th><td data-label="PP off / on">1,675.78 / 1,678.79</td><td data-label="Paired PP">+0.180%</td><td data-label="Worst TG">-0.074%</td><td data-label="Attention off / on (ms)">127.21 / 126.25</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">AR 4K</th><td data-label="PP off / on">1,324.29 / 1,369.88</td><td data-label="Paired PP">+3.359%</td><td data-label="Worst TG">-0.087%</td><td data-label="Attention off / on (ms)">424.98 / 374.46</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">AR 6K</th><td data-label="PP off / on">1,316.65 / 1,361.33</td><td data-label="Paired PP">+3.394%</td><td data-label="Worst TG">-0.239%</td><td data-label="Attention off / on (ms)">429.42 / 377.53</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">AR 8K</th><td data-label="PP off / on">1,324.44 / 1,368.36</td><td data-label="Paired PP">+3.274%</td><td data-label="Worst TG">-0.139%</td><td data-label="Attention off / on (ms)">433.91 / 382.61</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">MTP 2K</th><td data-label="PP off / on">1,674.69 / 1,672.77</td><td data-label="Paired PP">-0.115%</td><td data-label="Worst TG">-0.355%</td><td data-label="Attention off / on (ms)">114.59 / 114.46</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">MTP 4K</th><td data-label="PP off / on">1,323.67 / 1,368.78</td><td data-label="Paired PP">+3.470%</td><td data-label="Worst TG">-0.402%</td><td data-label="Attention off / on (ms)">425.27 / 371.86</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">MTP 6K</th><td data-label="PP off / on">1,318.52 / 1,360.32</td><td data-label="Paired PP">+3.224%</td><td data-label="Worst TG">-0.109%</td><td data-label="Attention off / on (ms)">429.63 / 377.26</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">MTP 8K</th><td data-label="PP off / on">1,324.01 / 1,365.17</td><td data-label="Paired PP">+3.109%</td><td data-label="Worst TG">-0.327%</td><td data-label="Attention off / on (ms)">434.16 / 383.79</td><td data-label="Timing">pass</td></tr>
+  </tbody></table></div>
+  <p>PP shows median tokens/s for each 2,048-token increment. The percentages show the median PP change and worst TG change across four pairs with 128 generated tokens per block. Capture and restore are outside the timers. The separate one-token traces sum 12 attention launches per cell. All 8,192 output IDs matched. All eight timing checks passed with the switch set explicitly. Automatic selection needs its own check. See the <a href="data/g01-halo-q2-bitmap-2026-12-16.json">measurements and thresholds</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-q4-bitmap">
   <h2 id="g01-halo-q4-bitmap">Q4 sparse attention through 8K</h2>
   <p>December 16 development test on Strix Halo. One Q4 binary, C1 and 262,273 allocated positions. The switch changes how the GPU sums attention scores on sparse blocks from 4K through 8K. At 2K both arms keep the same dense path within each mode. The spread there shows how much the timings can vary even with that path fixed.</p>
