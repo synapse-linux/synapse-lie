@@ -10,6 +10,12 @@ on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
 `LIE_DIAG_QWEN_MTP_BATCH=0` select the isolated reference for diagnosis.
 [Benchmark and regression notes](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md#guarded-default-decode).
 
+On [eight simultaneous 8K prompts](docs/PROGRESS.md#physical-c8-comparison-on-december-16), development
+build `cb6048206` with FAIR reached aggregate decode rates of
+89.14 AR / 79.02 MTP on Q2 and 72.84 / 70.67 on Q4 in tokens/s.
+MTP saved dispatches but increased time per dispatch. The first Q4
+AR prefill was slow. Its cause is still open.
+
 On the [six-stream HTTP test](docs/PROGRESS.md#december-16--staggered-halo-http-replay),
 two late prompts received first content 24–29% sooner with
 `cold-exclusive` than with FAIR. Peer p99 content gaps rose to 2.31–2.36 s

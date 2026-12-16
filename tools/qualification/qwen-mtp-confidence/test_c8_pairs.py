@@ -4,7 +4,7 @@ import copy
 import unittest
 
 from c8_images import diagnostic_change
-from c8_pairs import clocks, compare_rows, order, summarize
+from c8_pairs import clocks, compare_rows, decode_cost, order, summarize
 
 
 def fixture():
@@ -23,6 +23,21 @@ def cohort():
 
 
 class PhysicalPairs(unittest.TestCase):
+    def test_batch_is_charged_once_for_all_eight_users(self):
+        samples = [dict(logical="q2-"+mode, arm="bench", dispatches=calls, accepted=accepted,
+                        drafted=accepted, calls_by_user=[calls]*8, ns={"decode": duration})
+                   for mode,calls,accepted,duration in
+                   (("ar",128,0,128000000),("mtp",64,512,160000000)) for _ in range(2)]
+        result = decode_cost(samples, "q2", "bench")
+        self.assertEqual(result["ar"]["mean_ms"], 1)
+        self.assertEqual(result["mtp"]["mean_ms"], 2.5)
+        self.assertEqual(result["break_even_ms"], 2)
+        self.assertAlmostEqual(result["tg_gain_pct"], -20)
+        self.assertEqual(result["per_cohort_extra_ms"], 32)
+        samples[2]["accepted"] -= 1
+        with self.assertRaisesRegex(ValueError, "speculative accounting"):
+            decode_cost(samples, "q2", "bench")
+
     def test_order_per_model_and_per_mode(self):
         for model in ("q2", "q4"):
             names = list(order(model))

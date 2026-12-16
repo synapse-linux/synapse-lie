@@ -13,6 +13,33 @@ the selected logit using 32 waves of 32 lanes. On the subset path the
 distribution covers 98,304 prefix rows plus 1,024 table entries. Its
 denominator can differ from a softmax over the full 248,320 rows.
 
+## Verify the December 16 C8 measurements and the December 12 C1 reference
+
+From the unified qualification worktree, use the local evidence and
+the sibling roadmap worktree. These checks do not start a GPU job.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c8_pairs.py" evidence --check-table docs/PROGRESS.md --table
+python3 -B "$q/c1_factored_walk.py" evidence "$v" |
+  cmp - evidence/g01-physical-long-reference-20261216-r1/verified.log
+```
+
+The [C8 report](../../../docs/PROGRESS.md#physical-c8-comparison-on-december-16)
+uses simultaneous, distinct prompts under FAIR. Pool diagnostic time once
+per batch even if several users advance. Check accepted tokens plus actual
+row calls against generated tokens. The break-even time divides AR decode
+time by the observed MTP dispatch count for the same output length.
+
+The separate December 12 C1 archive stores the corpus once. Each input
+array in the eight JSONL streams carries its original byte length between
+two `@` delimiters. Restore the exact bytes before checking the digest
+against the pinned strong closure. Verify the two original executables
+against the copies retained in the 8K evidence. This replay checks all
+128 increments, timing denominators, physical prefix hashes and outputs
+on the historical builds. It cannot qualify a newer executable.
+
 ## C1 after the singleton repair
 
 On Halo, compare the retained `795e47d80` bench with `36c51ff1f`, the

@@ -1,3 +1,73 @@
+## Physical C8 comparison on December 16
+
+On development Halo gfx1151, the core benchmark ran eight simultaneous
+streams under FAIR. Each used a distinct 8,192-token slice at stride
+8,192 with a 16,384-position context, native RoPE, chunk 2,048 and 128
+generated tokens. Serving KV reuse was off. The Q4 runs reused the
+lossless 102,400,491,520-byte disk layout. Q2 used the original layout
+without backing. The staggered HTTP test has different prompts, timers
+and scheduling.
+
+A is the December 11 source `67bce4242` rebuilt with the same physical
+cohort frontend as B, `cb6048206` (runtime from `41dc051f6`). The
+reconstructed executable differs from the original archived binary.
+All 1,373 GPU entry signatures matched the archive across 46 images.
+Nine MMQ words outside those entries differ, consistent with a change
+in diagnostic paths. The original client uses the default FAIR core.
+For each model the order was AR, MTP, MTP, AR with reversed A/B order
+in the second pair and reversed starting arm for Q4. No warmup was
+discarded. Keep both starts.
+
+Rates in tokens/s pool two equal-length repetitions by elapsed time.
+PP counts 65,536 tokens per cohort and TG counts 1,024. The first
+two columns of rates use the respective diagnostic phase clocks.
+Wall TG uses the full sample, including prefill and excluding startup.
+The range shows the two B decode rates.
+
+| Model | Mode | PP A / B | TG A / B | TG range B | Wall TG A / B |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Q2 | AR | 1136.94 / 1162.45 | 89.24 / 89.14 | 88.31–89.99 | 14.75 / 15.02 |
+| Q2 | MTP | 1134.50 / 1141.16 | 78.26 / 79.02 | 78.26–79.79 | 14.38 / 14.48 |
+| Q4 | AR | 1185.92 / 1132.22 | 72.95 / 72.84 | 72.58–73.11 | 14.72 / 14.18 |
+| Q4 | MTP | 1185.70 / 1184.75 | 70.81 / 70.67 | 70.36–70.99 | 14.62 / 14.60 |
+
+All 128 per-user streams matched the archived outputs, including
+16,384 token IDs. Per-user row calls and draft counts matched too.
+This is replay parity for this corpus. Each A/B decode range overlaps.
+There is no established decode gain between builds.
+
+* **Cost of MTP on B.** Q2 accepted 330 of 686 proposals per cohort.
+  Target row calls fell from 1,024 to 694 and dispatches from 135 to 99.
+  Mean decode time per dispatch rose from 85.09 to 130.90 ms. At 99
+  dispatches the break-even time was 116.03 ms. The cohort took 1.472 s
+  longer in decode (−11.36% TG). Q4 accepted 344 of 667 proposals,
+  used 680 row calls and 94 dispatches instead of 135. Mean time rose
+  from 104.13 to 154.14 ms against 149.55 ms at break-even (+0.431 s,
+  −2.98% TG). These ratios include singletons. Attribution to individual
+  kernels requires a separate trace.
+* **PP signal.** B changed pooled Q2 AR by +2.24% and MTP by +0.59%.
+  Q4 AR fell 4.53%. The first Q4 start was B at 1,083.88 against A at
+  1,186.20 (60.464 vs 55.249 s). In reverse order A reached 1,185.65
+  and B 1,185.07. Q4 MTP was slightly lower in both pairs (−0.08%
+  pooled). In Q4 AR the system recorded 26 and 19 major faults on the
+  first pair, then 45 and 1, with no direct or kswapd page scans and
+  no swap-out. The counters cover entire processes and other host
+  activity. Isolate startup and backing residency before assigning a
+  cause to prefill. Keep the first sample in the report.
+
+The independent reviewer, 114 file hashes, release and external
+retirement checks passed. Peak CPU temperature was 97.375 °C. For
+offline verification in the unified worktree run
+`bash evidence/g01-c8-physical-pairs-20261216-r1/replay.sh`.
+Build and image checks are in `evidence/g01-c8-binary-bridge-20261216-r1/`.
+
+The separate December 12 C1 reference was recovered offline in
+`evidence/g01-physical-long-reference-20261216-r1/`. Reconstructing the
+eight streams and checking all 67 hashes reproduced 512 paired
+frontiers and 256 AR/MTP pairs through 256K. The first 8,192 input IDs
+match the December 16 C1 walk. The current build still needs its own
+long-context qualification.
+
 ## Physical C8 benchmark recovery on December 16
 
 The [core benchmark](guides/BENCHMARKS.md) now supports a distinct slice
@@ -9,8 +79,8 @@ builds, including drift confined to the last row. In each of Debug and
 ASan/UBSan, 52 Python checks passed and two plotting checks were skipped.
 The initial byte fixture rejected the corpus. The separate physical
 fixture covers the archived ID range. Local logs and replay are under
-`evidence/g01-c8-frontend-recovery-20261216-r1/`. GPU parity for
-simultaneous 8K prompts remains open.
+`evidence/g01-c8-frontend-recovery-20261216-r1/`. The comparison
+above checks these slices on the original weights.
 
 ## Q2 MTP cold prompt diagnostics on December 16
 

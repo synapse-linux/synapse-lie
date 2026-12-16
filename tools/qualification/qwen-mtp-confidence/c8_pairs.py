@@ -8,6 +8,7 @@ from pathlib import Path
 from statistics import median
 
 from c1_attention import release
+from c1_release import pressure
 from c8_retained import ORDER, PLAN_RELEASE, id_hash, rebuild
 from report import check, read, sha
 
@@ -59,6 +60,28 @@ def summarize(group, phase):
     return result
 
 
+def decode_cost(trials, model, arm):
+    """Pool equal-output cohorts. Count a batch once even if it serves many rows."""
+    modes = {}
+    for mode in ("ar", "mtp"):
+        samples = [v for v in trials if v["logical"] == model+"-"+mode and v["arm"] == arm]
+        check(len(samples) == 2, "both orders required")
+        n = sum(v["dispatches"] for v in samples)
+        elapsed = sum(v["ns"]["decode"] for v in samples)
+        accepted = sum(v["accepted"] for v in samples)
+        proposed = sum(v["drafted"] for v in samples)
+        rows = sum(sum(v["calls_by_user"]) for v in samples)
+        check(n > 0 and n <= rows and 0 <= accepted <= proposed and
+              (proposed > 0) == (mode == "mtp") and rows+accepted == 2048,
+              "inconsistent speculative accounting")
+        modes[mode] = dict(rows=rows, dispatches=n, accepted=accepted, proposed=proposed,
+                           decode_ns=elapsed, mean_ms=elapsed/1e6/n)
+    ar, mtp = modes["ar"], modes["mtp"]
+    return dict(**modes, break_even_ms=ar["decode_ns"]/1e6/mtp["dispatches"],
+                tg_gain_pct=100*(ar["decode_ns"]/mtp["decode_ns"]-1),
+                per_cohort_extra_ms=(mtp["decode_ns"]-ar["decode_ns"])/2e6)
+
+
 def compare_rows(log, reference):
     def events(data, kind):
         return [r for r in data if r["event"] == kind]
@@ -108,8 +131,17 @@ def rebuild_trial(remote, archived, step, historical, reviewed):
     check(calls > 0 and sum(j["decode_calls"] for j in jobs) ==
           sample["decode_batch_rows"]+sample["decode_single_calls"], "unreconciled executor rows")
     status = read(remote/(name+"-exit.json"))
+    startup, = [line for line in log if line["event"] == "core_ready"]
+    # One OS sample per process, including startup. Keep it outside the PP denominator.
+    host = pressure(status)
+    counters = host["system_delta"]
+    for field in ("pswpin","pgscan_direct","pgsteal_kswapd"):
+        counters[field] = status["vm_after"]["counters"][field] - status["vm_before"]["counters"][field]
+        check(counters[field] >= 0, "counter reset")
     return dict(name=name, arm=arm, logical=model+"-"+mode, rep=rep, ns=ns, identical=equal,
-                matching_counts=drafts, peak_cpu_mc=status["peak_cpu_mc"], dispatches=calls,
+                matching_counts=drafts, peak_cpu_mc=host["peak_cpu_mc"], dispatches=calls,
+                ready_ns=startup["load_to_ready_ns"], system_delta=counters,
+                lowest_available_bytes=host["lowest_available_bytes"],
                 calls_by_user=[j["decode_calls"] for j in jobs],
                 accepted=sum(j["mtp_accepted_tokens"] for j in jobs),
                 drafted=sum(j["mtp_drafted_tokens"] for j in jobs),
@@ -156,7 +188,9 @@ def report(evidence):
     for cell in ("q2-ar","q2-mtp","q4-ar","q4-mtp"):
         group = [t for t in trials if t["logical"] == cell]
         summary[cell] = {k:summarize(group, k) for k in COUNTS}
+    costs = {model:{arm:decode_cost(trials, model, arm) for arm in ARMS} for model in ("q2","q4")}
     return dict(window=record, versions=versions, corpus=plan["tokens_sha256"], archived=archived_rates,
+                decode_cost=costs,
                 matched=sum(t["identical"] for t in trials), matching_counts=sum(t["matching_counts"] for t in trials),
                 summary=summary, trials=trials, protocol="C8 simultaneous FAIR, 8 x PP8192 chunk2048 TG128, cache off")
 
