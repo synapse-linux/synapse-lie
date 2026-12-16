@@ -1,0 +1,318 @@
+{
+  "binary": "49794a7f0ae30260bae09629e119ebf29147c9a9cbb9ce9a167353588e486346",
+  "build": "4df7fe6a30a93f442ecd055590c0d6da41b7db60",
+  "cases": {
+    "q2-ar": {
+      "arms": [
+        "control",
+        "panel"
+      ],
+      "candidate": {
+        "exact_recall": {
+          "accepted": 0,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 7,
+          "completion": 6,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 0,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 9,
+          "completion": 8,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 0,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 18,
+          "completion": 17,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "control": {
+        "exact_recall": {
+          "accepted": 0,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 7,
+          "completion": 6,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 0,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 9,
+          "completion": 8,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 0,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 18,
+          "completion": 17,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "identical_counts": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "identical_visible": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "matched": true,
+      "min_host_available_bytes": {
+        "control": 79500312576,
+        "panel": 79512981504
+      },
+      "passes": [
+        3,
+        3
+      ],
+      "preparation": {
+        "greedy_bytes_reported": 400308000,
+        "packs": {
+          "LIE_HC_DOWN_TILE12": {
+            "consumer": "packed",
+            "mirror_bytes": 645756160,
+            "profile": 2,
+            "state": "ready"
+          },
+          "LIE_HC_UP_PANEL_MODEL": {
+            "consumer": "panel",
+            "mirror_bytes": 629145600,
+            "state": "ready"
+          },
+          "LIE_HC_UP_TILE12": {
+            "consumer": "packed",
+            "mirror_bytes": 639672320,
+            "state": "ready"
+          }
+        }
+      },
+      "qualified": true,
+      "regressions": []
+    },
+    "q2-mtp": {
+      "arms": [
+        "control",
+        "panel"
+      ],
+      "candidate": {
+        "exact_recall": {
+          "accepted": 1,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 5,
+          "completion": 6,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 3,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 6,
+          "completion": 8,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 7,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 10,
+          "completion": 17,
+          "drafted": 9,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "control": {
+        "exact_recall": {
+          "accepted": 1,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 5,
+          "completion": 6,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 3,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 6,
+          "completion": 8,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 7,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 10,
+          "completion": 17,
+          "drafted": 9,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "identical_counts": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "identical_visible": [
+        "exact_recall",
+        "structured_math",
+        "typed_tool"
+      ],
+      "matched": true,
+      "min_host_available_bytes": {
+        "control": 80525590528,
+        "panel": 80507559936
+      },
+      "passes": [
+        3,
+        3
+      ],
+      "preparation": {
+        "greedy_bytes_reported": null,
+        "packs": {
+          "LIE_HC_DOWN_TILE12": {
+            "reason": "request_mode",
+            "state": "native"
+          },
+          "LIE_HC_UP_PANEL_MODEL": {
+            "consumer": "panel",
+            "mirror_bytes": 629145600,
+            "state": "ready"
+          },
+          "LIE_HC_UP_TILE12": {
+            "reason": "model_scope",
+            "state": "native"
+          }
+        }
+      },
+      "qualified": true,
+      "regressions": []
+    }
+  },
+  "fixture_plan": "0e2e2e9513f229856754c3333e75d7410173da61693347b542e46f9e6e5d4e57",
+  "hip": "846e3eea0ac51662cfbd9208e021a2d2f496a4771482d2d525c23144bd04a7ac",
+  "inputs": {
+    "exact_recall": "9990a9abb239038e4dc3ecb01906b0bcff920c74138d55c4419a792c6904f22e",
+    "structured_math": "6856782a09f149268f2784987535bf1b1559f5ca00e90ece366513b51e5f0fa2",
+    "typed_tool": "92f5b20bfb0aec4031550cdf0c4fd9a5a14b8163e360da519c82820f1e19beed"
+  },
+  "passed": true,
+  "peak_cpu_mc": 78000,
+  "physical": {
+    "exact_recall": 3051,
+    "structured_math": 3062,
+    "typed_tool": 3369
+  },
+  "qualified": true,
+  "timing_plan": "119b240bc69f87f6bea2988dc733db6cf7058d837f33120b566f9ee4af44527c",
+  "window": {
+    "hashes": 58,
+    "plan_sha256": "d3250e3ee312947b650b44e36b053baeef6340e6b6f5f56e4edba920381f08fa",
+    "release_sha256": "de4383836a78993ac3d3001683bd88c3f530b842d640894af26014127d71e32d",
+    "released": "2026-12-16T11:28:05.270138+00:00",
+    "strong_sha256": "c105eca0b86133643b32888f0b8703a9a448dffca2774fa96300538f6f4677a8"
+  }
+}

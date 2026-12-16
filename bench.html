@@ -50,6 +50,15 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>Rates are medians in tokens/s. The last column uses the median of four paired changes per mode. Both builds used the same release flags. All 8,192 timed output IDs matched. See the <a href="data/g01-halo-ssm-auto-2026-12-16.json">paired samples and separate kernel profiles through 8K</a> and the <a href="qwen-q2-q4-release-20261205.html">December 5 release</a> for the full historical walk.</p>
   <p>In a <a href="data/g01-halo-ssm-auto-quality-2026-12-16.json">separate HTTP check</a>, 18/18 responses matched the December 13 controls. Six exercised the new defaults. The three tasks covered recall, JSON arithmetic and tool selection in AR and MTP.</p>
 </section>
+<section class="manual-section" aria-labelledby="g01-halo-q2-native">
+  <h2 id="g01-halo-q2-native">Halo Q2 prefill at 4,096 positions</h2>
+  <p>On December 16 we compared two ways to process the same 2,048-token prompt on build <code>4df7fe6a3</code>. A single override selected Panel16 for the recurrent layers and the following Q8 projection. Both arms used packed SSM input, C1, native RoPE, cache off and 128 generated tokens.</p>
+  <div class="suite-map-table"><table id="g01-halo-q2-native-table"><thead><tr><th scope="col">Mode</th><th scope="col">Split PP / TG</th><th scope="col">Panel16 PP / TG</th><th scope="col">Paired PP change</th></tr></thead><tbody>
+    <tr><th scope="row">AR</th><td data-label="Split PP / TG">1,625.38 / 30.72</td><td data-label="Panel16 PP / TG">1,686.50 / 30.68</td><td data-label="Paired PP change">+3.776%</td></tr>
+    <tr><th scope="row">MTP</th><td data-label="Split PP / TG">1,621.21 / 37.18</td><td data-label="Panel16 PP / TG">1,682.46 / 37.21</td><td data-label="Paired PP change">+3.839%</td></tr>
+  </tbody></table></div>
+  <p>Rates are medians in tokens/s. The last column gives the median of four paired changes per mode. All 2,048 generated IDs matched. <a href="data/g01-halo-gdn-native-2026-12-16.json">Separate traces</a> show 180 calls falling to 72 across 36 recurrent layers. All 12 <a href="data/g01-halo-gdn-native-quality-2026-12-16.json">HTTP checks</a> passed on three short tasks. The larger allocation above already used this pair, so the gains overlap.</p>
+</section>
 <section class="manual-section" id="g01-halo-q2-ssm">
   <h2>Halo Q2 at C1 with packed prefill input</h2>
   <p>December 13 development build <code>afe9b36ac</code>. The mixer writes the layout the next SSM operations consume. Each process runs the same 2,048-token prompt with native capacity 4,096, a single 2,048-token chunk, 128 generated tokens and cache off. The release walk above uses a larger allocation.</p>
