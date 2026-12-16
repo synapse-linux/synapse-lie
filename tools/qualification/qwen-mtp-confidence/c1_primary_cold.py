@@ -20,14 +20,16 @@ PLAN = '4050a8a968d67084e32a5fdb35bd91782fe11740fd5d9d01476ff2d80e7d74c6'
 HERE = Path(__file__).resolve().parent
 
 
-def proof_of_build(build, plan, ref, generator=generate):
+def proof_of_build(build, plan, ref, generator=generate, *,
+                   image='ee63c867bd9c938b9cf2da6c3dfac525bc998b00b16d7155c4905d61ee990737',
+                   reader='a60f62217a798428b7b05aae2c2bdb1f9b8509e86e5e13f3475f09af0b3be6fb'):
     proof = read(build/'proof.json')
     asset = plan['assets']['observed']
     check(sha(build/'proof.json') == plan['observer_build_sha256']
           and proof['production'] == ref['assets']['bench']['sha256']
           and proof['observed'] == asset['sha256']
           and proof['identity'] == asset['identity'] == ref['assets']['bench']['identity']
-          and proof['image'] == 'ee63c867bd9c938b9cf2da6c3dfac525bc998b00b16d7155c4905d61ee990737',
+          and proof['image'] == image,
           'wrong base or GPU image')
     for folder, files in [('seed_peers', proof['inputs']), ('row_clock', proof['clocks'])]:
         for filename, digest in files.items():
@@ -35,8 +37,7 @@ def proof_of_build(build, plan, ref, generator=generate):
     source = HERE.parents[2]/'src/row_reader.c'
     check(generator(source.read_bytes()) == (build/'trial-reader.c').read_text()
           and sha(build/'trial-reader.c') == proof['trial_sha256']
-          and sha(build/'reference.o') == proof['baseline_object'] ==
-          'a60f62217a798428b7b05aae2c2bdb1f9b8509e86e5e13f3475f09af0b3be6fb'
+          and sha(build/'reference.o') == proof['baseline_object'] == reader
           and sha(build/'trial-reader.o') == proof['trial_object'], 'reader changed')
     for name in ('reference', 'baseline', 'trial-reader', 'link', 'relink', 'ctest-ON', 'ctest-OFF'):
         check((build/(name+'.exit')).read_text().strip() == '0', name)

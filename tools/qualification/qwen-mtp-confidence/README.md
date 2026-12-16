@@ -208,6 +208,40 @@ with tempfile.TemporaryDirectory() as tmp:
 PY
 ~~~
 
+### Cold Q4 handoff timing
+
+`cold_hold/generate.py` adds a timed handoff to the private diagnostic
+reader. Both arms share the same executable. A proceeds immediately.
+B waits 37 seconds after cloning the anonymous extent and before checking
+all pages with `mincore`. The small CPU fixture uses 10 ms. Only the
+test reader accepts `G01_VIEW_HOLD`. No release binary needs this variable.
+The [earlier mapping control](#ple-wait-and-mapping-only-control)
+motivated the delay. It adds to process time even when PP excludes it.
+
+The offline replay checks the generated reader, reference object,
+HIP image identity, exact PP row signatures, dispatch counters, output
+IDs, reader timestamps and release receipts. It needs the local December
+16 hold, hold-build and automatic Q2 GDN directories. The latter pins
+the production binary built before the test reader was linked. The hold
+directory includes `rows.json` extracted from the archived December 13
+PLE residency run and verified against the retained SHA256.
+
+~~~bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B -m unittest discover -s "$q" -p 'test_c1_ple*.py'
+python3 -B "$q/c1_ple_hold.py" evidence \
+  --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+  cmp - "$v/g01-halo-ple-hold-2026-12-16.json"
+~~~
+
+The two ordered pairs must each show writes during the immediate
+arm's wait, writes during the hold, a quiet subsequent wait and at
+least one second saved. Each predeclared bound is in the result.
+Neither immediate arm saw writes during the wait. Keep the negative
+result separate from ordinary original-file benchmarks.
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

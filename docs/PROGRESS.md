@@ -1,3 +1,33 @@
+## December 16 — Q4 cold handoff and Spark service counters
+
+The [Q4 diagnostic replay](../tools/qualification/qwen-mtp-confidence/README.md#cold-q4-handoff-timing)
+checks two orders of the same PP2048/TG128 original-weight AR process.
+Even the immediate arms allowed 18.67 and 18.93 seconds for other setup
+between the cold-view marker and the first ticket. At least 437.29 and
+435.58 MiB of partition writes completed before submission. All four
+waits had zero writes even in their outer sample bounds. Adding 37 s
+to setup prolonged the two waits by 12.0 and 10.4 ms. This fails the
+overlap and savings criteria in both orders. Preserve the earlier
+outliers and the default reader. Do not add a production delay.
+
+All 512 output IDs matched the archived sequence across four processes.
+This only checks reproducibility on one prompt. All 45 hashes, review
+and external retirement checks passed in
+`evidence/g01-unified-ple-hold-20261216-r1/`.
+CPU peak 74.875 °C. Both CPU fixtures passed after resolving local
+tool path, include, record selection and sanitizer tracing issues.
+The build receipts and earlier failures remain in
+`evidence/g01-unified-ple-hold-build-20261216-r1/`.
+
+Separately, five completed requests on the running Spark Q2 service
+added 1,192,356 tokens over 731.243 s of executor prefill (1,630.59
+tok/s). At 12:25:47 UTC it was idle with 19 completions. The final
+1,884-token chunk ran at 730.76 tok/s. The accumulated rate was
+1,628.23 tok/s with zero reused tokens or failed prefill calls.
+Replay the counter differences with
+`python3 -B evidence/g01-ssm-auto-recover-20261216-r1/verify-live-pp-19.py`.
+These readings use existing traffic and exclude decode and idle time.
+
 ## December 16 — Cold Q4 benchmark setup writes
 
 The [storage replay](../tools/qualification/qwen-mtp-confidence/README.md#ple-wait-and-mapping-only-control)
