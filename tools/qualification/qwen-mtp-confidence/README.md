@@ -209,6 +209,54 @@ PY
 ~~~
 
 
+### Counterbalanced Q2 MTP control
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/serving_pairs.py" evidence --table
+python3 -B "$q/serving_pairs.py" evidence --check-table docs/PROGRESS.md
+~~~
+
+Both sealed servers run the same Q2 prompts on the same host in one
+session. Compare adjacent starts. A is always the December 10 executable
+and B the December 16 executable, including in the reverse order.
+Require both pairs' ranges to separate in the same direction for
+a repeated drift signal. This is a screen with two starts per binary
+per policy. The device image check compares entry instruction bytes and
+64-byte descriptors after resolving their relative addresses. The report
+covers code presence. Dynamic selection, external calls and launch costs
+need separate evidence.
+
+### Independent replay of the retained 8K C8 inputs
+
+The December 16 offline check covers the December 11 `67bce4242`
+executions only. The read-only collector verified 37 hashes per
+model, checking the executable in place. Both scopes used corpus
+`9488e607efd1ff261f446f984f94af8c71383b2e8a911cf6ca3055e3e27fe796`.
+The reducer reconstructs eight distinct 8,192-ID slices, each row's
+four 2,048-token prefill calls, 128 generated IDs and zero reuse.
+It verifies the Q4 backing and Q2 unbacked route separately. All
+64 streams match their corresponding output receipts and agree
+within each model. Harmonic aggregate TG is 89.27 AR / 80.20 MTP
+on Q2 and 72.86 / 71.13 on Q4. In these longer prompts MTP accepts
+330/686 drafts on Q2 and 344/667 on Q4. The staggered HTTP test
+has a different workload and acceptance rate.
+
+The historical frontend SHA256 is
+`79d2465ca0d1476f423b5290daa2fdef6cc0580760b8cb901117d9e179fa5c94`.
+The original path was absent after cleanup. None of the 91 reachable
+`tools/core-bench.c` blobs supplies that hash or `--cohort-stride`.
+A new run needs the retained client source or a separately qualified
+replacement that reproduces the physical cohort, diagnostics, output
+streams and phase boundaries against the retained build. Keep the
+historical result separate until then.
+
+From `worktrees/g01-unified-qualification`, run
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_retained.py evidence`.
+Raw inputs and the search log are in
+`evidence/g01-c8-reference-audit-20261216-r1/`.
+
+
 ## Staggered HTTP policy comparison
 
 Use the sealed local evidence directories listed in the December 16

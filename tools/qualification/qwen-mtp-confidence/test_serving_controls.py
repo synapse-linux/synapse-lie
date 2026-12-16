@@ -7,6 +7,8 @@ import unittest
 
 import serving_controls as controls
 import serving_metrics as metrics
+import serving_pairs as pairs
+import serving_images as images
 
 
 def event(kind, *jobs, at=0, size=0):
@@ -54,6 +56,36 @@ def ram():
 
 
 class ServingControls(unittest.TestCase):
+    def test_prepared_clocks(self):
+        requests = [dict(case=k, timings=dict(prefill_scope="prepared_phase_elapsed",
+                                              prefill_ms=0.012345)) for k in metrics.CLIENTS]
+        self.assertEqual(pairs.split_prefill(requests, 8*12345), [12345]*8)
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            pairs.split_prefill(requests, 8*12345-1)
+
+    def test_device_entry_multiplicity(self):
+        x = ("function", "descriptor", 100)
+        y = ("new_kernel", "new_descriptor", 112)
+        before = {"shared": (x, x), "old": (x,)}
+        now = {"shared": (x, x), "replacement": (x,), "added": (y,)}
+        self.assertEqual(images.reconcile(before, now)["renamed"], {"old": "replacement"})
+        for altered in (dict(now, shared=(x,)), dict(now, shared=(y, y)), dict(now, another=(x,))):
+            with self.assertRaises(ValueError):
+                images.reconcile(before, altered)
+
+    def test_adjacent_counterbalance(self):
+        def cell(rate):
+            return dict(medians=dict(tg=rate), ranges=dict(tg=[rate-1, rate+1]))
+        for order, values in (("ABBA", [100, 96, 95, 100]), ("BAAB", [96, 100, 100, 95])):
+            report = pairs.paired(list(map(cell, values)), order)
+            self.assertEqual(report["direction"]["tg"], "below")
+            self.assertAlmostEqual(report["median_pair_change_pct"]["tg"], -4.5)
+        for values in ([100, 95, 105, 100], [100, 98, 97, 100]):
+            report = pairs.paired(list(map(cell, values)), "ABBA")
+            self.assertEqual(report["direction"]["tg"], "unresolved")
+        with self.assertRaises(ValueError):
+            pairs.paired([], "BAAB")
+
     def test_return_intervals(self):
         data = [dict(ns=1, **event("decode_end", *range(1, 7), size=94)),
                 event("admitted", 7),

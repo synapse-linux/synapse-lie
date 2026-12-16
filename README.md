@@ -16,6 +16,10 @@ two late prompts received first content 24–29% sooner with
 on Q2 and 4.98–5.30 s on Q4. With the exclusive policy, aggregate decode
 reached 95.33 AR / 122.32 MTP on Q2 and 82.14 / 99.51 on Q4 in tokens/s.
 Q2 MTP was 1.22% below the December 10 median. Attribution remains open.
+The [same-window Q2 MTP recheck](docs/PROGRESS.md#december-16--q2-mtp-staggered-pairs)
+found overlapping decode ranges in one of two pairs per policy.
+Cold-exclusive HTTP output still fell 1.00% and 0.38%, with longer
+p99 content gaps for existing clients.
 
 On development build `41dc051f6`, original Antirez Q2 also selects
 an ordered F32 score reduction for three sparse C1 prefill blocks

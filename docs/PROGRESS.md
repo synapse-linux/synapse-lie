@@ -1,3 +1,76 @@
+## December 16 — Q2 MTP staggered pairs
+
+G01.C. The same two retained servers ran sequentially in one window
+on December 16. A is `77c9273b2`, B is `41dc051f6`. Cold-exclusive
+started in ABBA order and FAIR in BAAB order. Every rate pair lists A
+first even if B ran first. Use the same 6 + 2 HTTP workload and timer
+definitions as the twelve-cell comparison. Each start has a warmup
+and three measurements. Each row compares adjacent starts by median.
+“Below” requires the highest TG on B to be below the lowest TG on A.
+A repeated directional signal requires both pairs to separate the same way.
+
+| Policy | Order | PP A / B | TG A / B | TG change | B range | HTTP A / B |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| cold-exclusive | AB | 765.13 / 761.60 | 124.34 / 122.54 | -1.440% | below | 61.78 / 61.17 |
+| cold-exclusive | BA | 760.88 / 755.99 | 122.75 / 122.56 | -0.154% | overlap | 61.18 / 60.94 |
+| fair | BA | 757.61 / 759.15 | 123.48 / 122.46 | -0.824% | below | 61.26 / 61.06 |
+| fair | AB | 760.05 / 760.16 | 122.99 / 123.11 | +0.104% | overlap | 61.26 / 61.28 |
+
+**Result.** Both policies have overlapping executor TG ranges in one
+order. Neither shows a repeated directional signal for TG alone.
+The old cold-exclusive server moved from 124.34 to 122.75 tok/s
+between starts. The 1.22% drop across dates cannot be assigned to
+a single change from these measurements.
+
+**Repeated cost.** Cold-exclusive HTTP output fell 1.003% and 0.384%
+in the two adjacent comparisons. The corresponding peer p99
+content gaps increased from 2,356.09 to 2,359.88 ms and from
+2,362.79 to 2,382.86 ms. These ranges separate in both orders.
+Prepared PP fell 0.461% and 0.643%, with overlap in one order.
+The second pair's median prefill costs were 5,406.9 and 5,441.9 ms.
+Separate the cold chunks from the between-owner resume on the actual
+builds before assigning the increase to a specific dispatch. Retain
+the intended pause through the entire cold prompt.
+
+The per-request prepared durations add up to the exact PP phase time
+in all 32 cohorts. Median combined time for the two cold prompts
+increased by 19.96 ms in AB and 32.33 ms in BA. Median combined
+prefill for the first six requests grew by 4.50 and 1.37 ms. Compute
+each median after adding its per-cohort times. Medians of subsets
+need not sum to the median of the full cohort. The continuous cold
+span is the next interval to profile.
+
+All 256 visible replies match the archived text. All 32 ninth
+requests were refused as expected. Each cohort accepted 334 tokens
+in 51 batches and three single executor calls. All 24 timed cohorts
+offered 334 drafts each. This fixture has very high acceptance. The
+[retained simultaneous 8K workload](../tools/qualification/qwen-mtp-confidence/README.md#independent-replay-of-the-retained-8k-c8-inputs)
+offers much harder predictions on both models.
+
+The image audit found 46 and 47 embedded gfx1151 code objects.
+All 1,167 common kernel names and four renamed MoE/GDN entries match in
+instruction bytes and normalized entry descriptors, including repeated
+entries. The newer executable also has 13 additional names. This does
+not prove identical dispatch, device memory traffic, code placement,
+synchronization or host work. A separate path witness is necessary
+before attributing a speed difference to a kernel.
+
+Plan `8581477a4f036aa756add46056d965f860518c69c3c50f383ba3bf5fcc25e38c`.
+The reviewer is the original staggered reviewer with the expected number
+of starts changed from 12 to 8. The two retained executables were
+verified by SHA256 at admission, preflight and collection. Raw files
+under `worktrees/g01-unified-qualification/evidence/g01-q2-mtp-staggered-pairs-20261216-r1/`.
+Replay locally using
+`python3 -B tools/qualification/qwen-mtp-confidence/serving_pairs.py evidence --table`.
+
+All eight starts, both preflights and independent review exited 0.
+The reviewer replay and 99 hashes matched. The peak sampled CPU
+temperature was 94.50 °C. Both retirement scans and both external
+checks passed. Strong closure
+`13b1167b24cb3bdb6806288ba26965ce4d51d5f859adef3b82e16f6c2e39fd54`,
+release `3b5561369df7a697fa011f00a3cd8c813d57bff1b58403962c619042e3752960`
+at 17:29:59 UTC.
+
 ## December 16 — Staggered Halo HTTP replay
 
 In this Halo HTTP comparison, values within each cell follow December 10
