@@ -87,6 +87,29 @@ def split_prefill(rows, duration):
     return values
 
 
+def preparation(trial):
+    """Reconcile the reader without counting overlapped preparation as a separate phase."""
+    initial, final = [trial[t]["preparation"] for t in ("initial", "final")]
+    keys = ("submitted", "bound", "consumed", "discarded", "io_failures", "prepared_bytes",
+            "consumed_bytes", "discarded_bytes", "read_calls", "read_bytes", "cache_hits", "observed_wait_ns")
+    for snap in (initial, final):
+        check(snap["io_outstanding"] == snap["tickets"] == 0, "unfinished preparation")
+        # A newly started server has no reader sample before its first warmup.
+        if snap is initial and not snap["available"]:
+            check(trial["warmup"] and trial["repetition"] == 0 and not snap["timing_valid"]
+                  and all(snap[k] == 0 for k in keys), "invalid reader baseline")
+            continue
+        check(snap["available"] and snap["timing_valid"] and
+              "overlaps_compute" in snap["wait_scope"], "invalid preparation timer")
+    delta = {key: final[key]-initial[key] for key in keys}
+    check(delta["submitted"] == delta["bound"] == delta["consumed"] == 14 and
+          delta["prepared_bytes"] == delta["consumed_bytes"] == 42127360 and
+          delta["discarded"] == delta["discarded_bytes"] == delta["io_failures"] == 0 and
+          delta["read_bytes"] == 320 * delta["read_calls"] > 0 and
+          delta["observed_wait_ns"] > 0 and delta["cache_hits"] >= 0, "preparation accounting")
+    return delta
+
+
 def report(evidence):
     control = http.report(evidence)
     check(not control["changed_visible"], "unmatched reference answers")
@@ -120,11 +143,13 @@ def report(evidence):
                       counts["decode_batch_rows"] == 335 and counts["decode_single_calls"] == 3,
                       "changed target work")
             trial_data = read(folder/(step["name"]+".result.json"))["trials"]
+            cell["preparation"] = [preparation(t) for t in trial_data]
             cell["prepared"] = [split_prefill(t["completed"], s["prefill"]["duration_ns"])
                                 for t, s in zip(trial_data, cell["samples"], strict=True)]
             starts.append(cell)
         result[policy] = dict(**paired(starts, order), starts=[
-            dict(**http.summarize(s), request_prefill_ns=s["prepared"]) for s in starts])
+            dict(**http.summarize(s), request_prefill_ns=s["prepared"], preparation=s["preparation"])
+            for s in starts])
     check(total == 256, "missing client streams")
     images = serving_images.inspect(folder/"server-dec10", folder/"server-normal")
     return dict(window=window, before=control["before"], now=control["now"], images=images,

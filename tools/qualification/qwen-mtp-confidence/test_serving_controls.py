@@ -56,6 +56,22 @@ def ram():
 
 
 class ServingControls(unittest.TestCase):
+    def test_only_cold_warmup_may_lack_a_reader_sample(self):
+        final = dict(available=True, timing_valid=True, io_outstanding=0, tickets=0,
+                     wait_scope="overlaps_compute", submitted=14, bound=14, consumed=14,
+                     discarded=0, io_failures=0, prepared_bytes=42127360, consumed_bytes=42127360,
+                     discarded_bytes=0, read_calls=1935, read_bytes=619200, cache_hits=13881,
+                     observed_wait_ns=5000000000)
+        first = dict.fromkeys(final, 0)
+        trial = dict(warmup=True, repetition=0, initial=dict(preparation=first), final=dict(preparation=final))
+        self.assertEqual(pairs.preparation(trial)["read_calls"], 1935)
+        for field in ("tickets", "io_failures", "discarded_bytes", "read_bytes"):
+            altered = dict(trial, final=dict(preparation=dict(final, **{field: 1})))
+            with self.assertRaises(ValueError):
+                pairs.preparation(altered)
+        with self.assertRaisesRegex(ValueError, "baseline"):
+            pairs.preparation(dict(trial, warmup=False, repetition=1))
+
     def test_prepared_clocks(self):
         requests = [dict(case=k, timings=dict(prefill_scope="prepared_phase_elapsed",
                                               prefill_ms=0.012345)) for k in metrics.CLIENTS]

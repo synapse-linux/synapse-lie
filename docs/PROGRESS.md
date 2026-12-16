@@ -47,6 +47,18 @@ offered 334 drafts each. This fixture has very high acceptance. The
 [retained simultaneous 8K workload](../tools/qualification/qwen-mtp-confidence/README.md#independent-replay-of-the-retained-8k-c8-inputs)
 offers much harder predictions on both models.
 
+**Preparation.** The two executables submit, bind and consume 14
+tickets and 42,127,360 bytes per cohort. All 32 cohorts retire with
+zero outstanding I/O, discards or failures. Cold-exclusive median
+reader calls in start order were 1,935 / 1,936 / 1,931 / 1,935.
+FAIR had 1,512 / 1,515 / 1,509 / 1,508. Reads averaged 320 bytes
+per call. The extra calls track scheduling policy across both builds.
+The reader volume does not show a consistent increase with B. Reader
+hits are distinct from prompt reuse. Submission-to-observation
+time includes owner delay and overlaps compute, so adding it to PP
+would double count. Only the empty pre-warmup sample on a newly
+started server has no reader timing.
+
 The image audit found 46 and 47 embedded gfx1151 code objects.
 All 1,167 common kernel names and four renamed MoE/GDN entries match in
 instruction bytes and normalized entry descriptors, including repeated
