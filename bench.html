@@ -79,6 +79,22 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>Each rate in tokens/s uses the sum of four phase times per walk, covering 8,192 prompt tokens and four 128-token decode probes. Medians and ranges cover four walks per row. Snapshot capture and restore are outside the timers. Both modes missed timing limits at individual depths. The smaller reservation did not establish a stable speedup. See the <a href="data/g01-halo-q4-index-storage-2026-12-16.json">paired measurements, clocks and limits</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-halo-q4-bitmap">
+  <h2 id="g01-halo-q4-bitmap">Q4 sparse attention through 8K</h2>
+  <p>December 16 development test on Strix Halo. One Q4 binary, C1 and 262,273 allocated positions. The switch changes how the GPU sums attention scores on sparse blocks from 4K through 8K. At 2K both arms keep the same dense path within each mode. The spread there shows how much the timings can vary even with that path fixed.</p>
+  <div class="suite-map-table"><table id="g01-halo-q4-bitmap-table"><thead><tr><th scope="col">Mode and depth</th><th scope="col">PP off / on</th><th scope="col">Paired PP</th><th scope="col">Worst TG</th><th scope="col">Attention off / on (ms)</th><th scope="col">Timing</th></tr></thead><tbody>
+    <tr><th scope="row">AR 2K</th><td data-label="PP off / on">1,361.51 / 1,609.87</td><td data-label="Paired PP">+4.984%</td><td data-label="Worst TG">-10.716%</td><td data-label="Attention off / on (ms)">124.03 / 123.67</td><td data-label="Timing">hold</td></tr>
+    <tr><th scope="row">AR 4K</th><td data-label="PP off / on">989.57 / 1,095.11</td><td data-label="Paired PP">+11.815%</td><td data-label="Worst TG">-14.327%</td><td data-label="Attention off / on (ms)">423.01 / 368.85</td><td data-label="Timing">hold</td></tr>
+    <tr><th scope="row">AR 6K</th><td data-label="PP off / on">1,331.00 / 768.90</td><td data-label="Paired PP">-40.245%</td><td data-label="Worst TG">-15.391%</td><td data-label="Attention off / on (ms)">420.90 / 371.11</td><td data-label="Timing">hold</td></tr>
+    <tr><th scope="row">AR 8K</th><td data-label="PP off / on">1,084.80 / 1,015.15</td><td data-label="Paired PP">-9.704%</td><td data-label="Worst TG">-0.341%</td><td data-label="Attention off / on (ms)">426.89 / 377.69</td><td data-label="Timing">hold</td></tr>
+    <tr><th scope="row">MTP 2K</th><td data-label="PP off / on">1,363.13 / 1,544.88</td><td data-label="Paired PP">+13.122%</td><td data-label="Worst TG">-0.541%</td><td data-label="Attention off / on (ms)">161.16 / 161.81</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">MTP 4K</th><td data-label="PP off / on">1,118.88 / 1,375.99</td><td data-label="Paired PP">+24.814%</td><td data-label="Worst TG">-0.056%</td><td data-label="Attention off / on (ms)">421.35 / 369.74</td><td data-label="Timing">pass</td></tr>
+    <tr><th scope="row">MTP 6K</th><td data-label="PP off / on">1,117.79 / 1,385.72</td><td data-label="Paired PP">+9.502%</td><td data-label="Worst TG">-0.103%</td><td data-label="Attention off / on (ms)">424.24 / 371.56</td><td data-label="Timing">hold</td></tr>
+    <tr><th scope="row">MTP 8K</th><td data-label="PP off / on">986.41 / 1,298.81</td><td data-label="Paired PP">+11.489%</td><td data-label="Worst TG">-0.110%</td><td data-label="Attention off / on (ms)">424.36 / 375.01</td><td data-label="Timing">pass</td></tr>
+  </tbody></table></div>
+  <p>PP shows median tokens/s for each 2,048-token increment. The percentages show the median PP change and worst TG change across four pairs with 128 generated tokens per block. Capture and restore are outside the timers. The separate one-token traces sum 12 attention launches per cell. All 8,192 output IDs matched. Timing fell outside the limits, so the ordered DPP reduction stays off by default at this capacity. See the <a href="data/g01-halo-q4-bitmap-2026-12-16.json">measurements and thresholds</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-q2-auto">
   <h2 id="g01-halo-q2-auto">Automatic first-block selection on Halo Q2</h2>
   <p>December 16 development comparison. The first 2,048 tokens use four-head attention and packed SSM input in both AR and MTP. The next three increments keep their previous kernel sequences. Each C1 walk uses 262,273 allocated positions, YaRN2, 2,048-token chunks and 128 generated tokens per point. Serving cache reuse is off. Snapshot capture and restore are outside PP and TG.</p>
