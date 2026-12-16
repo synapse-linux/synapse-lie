@@ -1,0 +1,279 @@
+{
+  "binary": "ccf16a11807ba9a6e1025b3df1babd7d58b1ec54c61ffd197982c603bc195f5e",
+  "comparisons": {
+    "16k-on / 16k-off": {
+      "changed": {},
+      "changed_users": [],
+      "count_changes": [
+        1,
+        3
+      ],
+      "output_changes": [],
+      "same_identity": false,
+      "sections_compared": 1088,
+      "transitions": {
+        "1": {
+          "changed": 1,
+          "first": [
+            {
+              "accepted": 0,
+              "configured": 0,
+              "drafted": 0,
+              "group": 107,
+              "limit": 8,
+              "mode": "cycle",
+              "offset": 119,
+              "seeded": false,
+              "size": 1,
+              "width": 1
+            },
+            {
+              "accepted": 0,
+              "configured": 1,
+              "drafted": 1,
+              "group": 205,
+              "limit": 7,
+              "mode": "batch",
+              "offset": 119,
+              "seeded": false,
+              "size": 2,
+              "width": 2
+            }
+          ],
+          "left_only": 0,
+          "right_only": 0,
+          "shared": 89,
+          "unmatched": [
+            [],
+            []
+          ]
+        },
+        "3": {
+          "changed": 1,
+          "first": [
+            {
+              "accepted": 1,
+              "configured": 1,
+              "drafted": 1,
+              "group": 82,
+              "limit": 7,
+              "mode": "batch",
+              "offset": 89,
+              "seeded": false,
+              "size": 8,
+              "width": 2
+            },
+            {
+              "accepted": 0,
+              "configured": 0,
+              "drafted": 0,
+              "group": 212,
+              "limit": 7,
+              "mode": "cycle",
+              "offset": 89,
+              "seeded": false,
+              "size": 1,
+              "width": 1
+            }
+          ],
+          "left_only": 0,
+          "right_only": 1,
+          "shared": 90,
+          "unmatched": [
+            [],
+            [
+              {
+                "accepted": 0,
+                "configured": 0,
+                "drafted": 1,
+                "group": 213,
+                "limit": 7,
+                "mode": "cycle",
+                "offset": 90,
+                "seeded": true,
+                "size": 1,
+                "width": 2
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "4k-on / 16k-off": {
+      "changed": {},
+      "changed_users": [],
+      "count_changes": [
+        1,
+        3
+      ],
+      "output_changes": [],
+      "same_identity": false,
+      "sections_compared": 1088,
+      "transitions": {
+        "1": {
+          "changed": 1,
+          "first": [
+            {
+              "accepted": 0,
+              "configured": 0,
+              "drafted": 0,
+              "group": 107,
+              "limit": 8,
+              "mode": "cycle",
+              "offset": 119,
+              "seeded": false,
+              "size": 1,
+              "width": 1
+            },
+            {
+              "accepted": 0,
+              "configured": 1,
+              "drafted": 1,
+              "group": 205,
+              "limit": 7,
+              "mode": "batch",
+              "offset": 119,
+              "seeded": false,
+              "size": 2,
+              "width": 2
+            }
+          ],
+          "left_only": 0,
+          "right_only": 0,
+          "shared": 89,
+          "unmatched": [
+            [],
+            []
+          ]
+        },
+        "3": {
+          "changed": 1,
+          "first": [
+            {
+              "accepted": 1,
+              "configured": 1,
+              "drafted": 1,
+              "group": 82,
+              "limit": 7,
+              "mode": "batch",
+              "offset": 89,
+              "seeded": false,
+              "size": 8,
+              "width": 2
+            },
+            {
+              "accepted": 0,
+              "configured": 0,
+              "drafted": 0,
+              "group": 212,
+              "limit": 7,
+              "mode": "cycle",
+              "offset": 89,
+              "seeded": false,
+              "size": 1,
+              "width": 1
+            }
+          ],
+          "left_only": 0,
+          "right_only": 1,
+          "shared": 90,
+          "unmatched": [
+            [],
+            [
+              {
+                "accepted": 0,
+                "configured": 0,
+                "drafted": 1,
+                "group": 213,
+                "limit": 7,
+                "mode": "cycle",
+                "offset": 90,
+                "seeded": true,
+                "size": 1,
+                "width": 2
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "4k-on / 16k-on": {
+      "changed": {},
+      "changed_users": [],
+      "count_changes": [],
+      "output_changes": [],
+      "same_identity": true,
+      "sections_compared": 1088,
+      "transitions": {}
+    }
+  },
+  "peak_cpu_mc": 87375,
+  "prompt_sha256": "3783b00fca90117bc4cfe3e3adfac8abf6d193dd2b94bd70241e400f434b3630",
+  "sections_per_user": {
+    "K": 13,
+    "PLE": 1,
+    "V": 13,
+    "auxiliary": 1,
+    "block keys": 13,
+    "conv": 36,
+    "header": 1,
+    "index": 13,
+    "logits": 1,
+    "ngram": 1,
+    "positions": 1,
+    "predictor hidden": 1,
+    "predictor residual": 1,
+    "recurrent": 36,
+    "scalar": 2,
+    "scope": 1,
+    "tokens": 1
+  },
+  "storage": {
+    "quota_per_store": 3221225472,
+    "removed": 16,
+    "scratch_bytes": 3029058664
+  },
+  "trials": {
+    "16k-off": {
+      "accepted": 332,
+      "capacity": 16384,
+      "computed": 16384,
+      "drafted": 684,
+      "enabled": false,
+      "entries": 8,
+      "prefill_dispatch": 1664,
+      "store": "b",
+      "written": 8
+    },
+    "16k-on": {
+      "accepted": 333,
+      "capacity": 16384,
+      "computed": 16384,
+      "drafted": 683,
+      "enabled": true,
+      "entries": 8,
+      "prefill_dispatch": 1664,
+      "store": "b",
+      "written": 8
+    },
+    "4k-on": {
+      "accepted": 333,
+      "capacity": 4096,
+      "computed": 16384,
+      "drafted": 683,
+      "enabled": true,
+      "entries": 8,
+      "prefill_dispatch": 1664,
+      "store": "a",
+      "written": 8
+    }
+  },
+  "window": {
+    "hashes": 38,
+    "plan_sha256": "b296f20f01f3a863740b5299e0da7db41846dd241f79501ea6cd318230e8b1f7",
+    "release_sha256": "7ac48842054b10cb0907a1a65bb4a9fdb5d1e843cb8ddd924c4acc66bec26ab0",
+    "released": "2026-12-16T22:04:42.786305+00:00",
+    "strong_sha256": "d7ee01f8476d740e7c9b2e4998412ee499fcea57a614cf757d7692de036c0354"
+  },
+  "witness_verified": true
+}

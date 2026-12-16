@@ -105,6 +105,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>With eight users, both restarts restored all 16,384 tokens without prefill. The median restore per user took 5.95–7.56 ms after reading from SSD. All outputs matched. The stricter MTP check failed on two users. Accepted proposals changed from 333/683 to 332/684 across the cohort.</p>
   <p>The 4K context tests cache identity. The two experimental C8 prefill paths require 16K capacity. <a href="data/g01-halo-q2-mtp-ssd-c8-2026-12-16.json">Four C8 starts and per-user counts (JSON)</a></p>
   <p>A separate diagnostic traced five starts. All eight outputs matched, including after growth from 4K to 16K capacity. At 16K one user switched to single decode after 120 tokens in the cold run. Both restores kept that user in a group and rejected one extra proposal. Counts still differ. <a href="data/g01-halo-q2-mtp-ssd-rows-2026-12-16.json">Decode groups and restart checks (JSON)</a></p>
+  <p>Three cold starts compared the same eight 2K prefixes at 4K and 16K capacity. Each pair matched all 1,088 checkpoint sections after normalizing three capacity fields. Proposal counts changed for two users during decode even with zero restored tokens. Output IDs matched. <a href="data/g01-halo-q2-mtp-ssd-components-2026-12-16.json">Checkpoint comparisons and decode transitions (JSON)</a></p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-halo-modes-c8">
