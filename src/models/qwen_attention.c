@@ -263,7 +263,7 @@ bool lie_qwen_attention_f32_quad_dispatch(const lie_qwen_attention_model_request
     return lie_qwen_attention_f32_quad_select(r, short_dpp, false, release_override, out);
 }
 bool lie_qwen_attention_f32_quad_select(const lie_qwen_attention_model_request *r,
-        bool short_dpp, bool q2_c1, const char *release_override, lie_qwen_attention_plan *out) {
+        bool short_dpp, bool release_default, const char *release_override, lie_qwen_attention_plan *out) {
     if (!r || !out || r->start_pos || r->sparse)
         return false;
     /* The dense kernel bounds each KV read by row + 1 and uses the same
@@ -272,7 +272,7 @@ bool lie_qwen_attention_f32_quad_select(const lie_qwen_attention_model_request *
         if (!short_dpp)
             return false;
     } else if (r->context_capacity != F32_COMPACT_FRONTIER + 129u ||
-               !lie_kernel_variant_enabled(q2_c1, release_override)) {
+               !lie_kernel_variant_enabled(release_default, release_override)) {
         return false;
     }
     lie_qwen_attention_plan plan;

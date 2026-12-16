@@ -524,12 +524,16 @@ static int mtp_first_chunk_default() {
     CHECK(candidate.launch.x == 0);
    }
    CHECK(lie_qwen_attention_f32_quad_dispatch(&qualified, enabled, knob, &candidate) == enabled);
-   for (bool q2_c1 : {false,true}) {
-    const bool automatic = knob ? opt_in : q2_c1;
+   for (bool release_default : {false,true}) {
+    const bool automatic = knob ? opt_in : release_default;
     candidate.launch.x = 37;
-    CHECK(lie_qwen_attention_f32_quad_select(&full, enabled, q2_c1, knob, &candidate) == automatic);
+    CHECK(lie_qwen_attention_f32_quad_select(&full, enabled, release_default, knob, &candidate) == automatic);
     CHECK(candidate.launch.x == (automatic ? 6u : 37u));
-    CHECK(lie_qwen_attention_f32_quad_select(&qualified, enabled, q2_c1, knob, &candidate) == enabled);
+    if (automatic) {
+     CHECK(candidate.heads_per_block == 4 && !candidate.sparse && candidate.launch.y == chunk &&
+           candidate.launch.z == 1 && candidate.launch.threads == 256);
+    }
+    CHECK(lie_qwen_attention_f32_quad_select(&qualified, enabled, release_default, knob, &candidate) == enabled);
    }
   }
  }

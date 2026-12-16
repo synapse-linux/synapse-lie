@@ -41,10 +41,10 @@ bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_reque
 /* Keep the explicit diagnostic entry point independent of the model default. */
 bool lie_qwen_attention_f32_quad_dispatch(const lie_qwen_attention_model_request*,
     bool short_dpp, const char *release_override, lie_qwen_attention_plan*);
-/* The optimized Halo provider admits the release allocation for an ordinary
- * C1 Antirez Q2 prompt. The model check is independent of draft decoding. */
+/* At release capacity the Halo provider selects ordinary C1 AR for Antirez
+ * Q2 and Q4, plus automatic C1 MTP for Q2 only. Short DPP is independent. */
 bool lie_qwen_attention_f32_quad_select(const lie_qwen_attention_model_request*,
-    bool short_dpp, bool q2_c1, const char *release_override, lie_qwen_attention_plan*);
+    bool short_dpp, bool release_default, const char *release_override, lie_qwen_attention_plan*);
 enum { LIE_QWEN_ATTENTION_COMPACT_BLOCKS = 512 };
 /* Size of the borrowed indexer score span for a qualified sparse chunk.
  * Zero keeps the paired bitmap path. Reuse starts after the last score
