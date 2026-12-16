@@ -79,6 +79,19 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>Each rate in tokens/s uses the sum of four phase times per walk, covering 8,192 prompt tokens and four 128-token decode probes. Medians and ranges cover four walks per row. Snapshot capture and restore are outside the timers. Both modes missed timing limits at individual depths. The smaller reservation did not establish a stable speedup. See the <a href="data/g01-halo-q4-index-storage-2026-12-16.json">paired measurements, clocks and limits</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-halo-physical-c8">
+  <h2 id="g01-halo-physical-c8">Eight simultaneous 8K prompts on Halo</h2>
+  <p>Development comparison on December 16. The FAIR core ran eight different prompts with 2,048-token chunks and 128 generated tokens each, without KV reuse. A is the rebuilt December 11 runtime. B is <code>cb6048206</code>. Both use the same cohort client.</p>
+  <p>Rates pool two runs in tokens/s. PP and TG use diagnostic phase times. Wall TG includes prefill and excludes startup. The range shows both B decode runs.</p>
+  <div class="suite-map-table"><table id="g01-halo-physical-c8-table"><thead><tr><th scope="col">Model</th><th scope="col">Mode</th><th scope="col">PP A / B</th><th scope="col">TG A / B</th><th scope="col">TG range B</th><th scope="col">Wall TG A / B</th></tr></thead><tbody>
+    <tr><th scope="row">Q2</th><td data-label="Mode">AR</td><td data-label="PP A / B">1136.94 / 1162.45</td><td data-label="TG A / B">89.24 / 89.14</td><td data-label="TG range B">88.31–89.99</td><td data-label="Wall TG A / B">14.75 / 15.02</td></tr>
+    <tr><th scope="row">Q2</th><td data-label="Mode">MTP</td><td data-label="PP A / B">1134.50 / 1141.16</td><td data-label="TG A / B">78.26 / 79.02</td><td data-label="TG range B">78.26–79.79</td><td data-label="Wall TG A / B">14.38 / 14.48</td></tr>
+    <tr><th scope="row">Q4</th><td data-label="Mode">AR</td><td data-label="PP A / B">1185.92 / 1132.22</td><td data-label="TG A / B">72.95 / 72.84</td><td data-label="TG range B">72.58–73.11</td><td data-label="Wall TG A / B">14.72 / 14.18</td></tr>
+    <tr><th scope="row">Q4</th><td data-label="Mode">MTP</td><td data-label="PP A / B">1185.70 / 1184.75</td><td data-label="TG A / B">70.81 / 70.67</td><td data-label="TG range B">70.36–70.99</td><td data-label="Wall TG A / B">14.62 / 14.60</td></tr>
+  </tbody></table></div>
+  <p>All 128 output sequences matched the archive. MTP used fewer dispatches but spent longer in decode. Q4 AR prefill on B reached 1,083.88 then 1,185.07 tokens/s. The first run remains in the totals pending investigation. See the <a href="data/g01-halo-physical-c8-2026-12-16.json">sample times and proposal counts</a>. The HTTP tests below use staggered arrivals.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-staggered-pairs">
   <h2 id="g01-halo-staggered-pairs">Q2 MTP on Halo in one session</h2>
   <p>The <a href="#g01-halo-staggered">six-stream comparison</a> showed lower aggregate decode rates across dates. We ran both versions sequentially on December 16. A is <code>77c9273b2</code> and B is <code>41dc051f6</code>. Each row gives the start order. Rate pairs always show A / B.</p>
