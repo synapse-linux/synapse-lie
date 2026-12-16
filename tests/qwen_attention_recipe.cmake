@@ -38,14 +38,17 @@ string(JSON guarded_executor GET "${guarded_changed}" src/models/qwen38_flash_ne
 string(JSON guarded_batch_tail GET "${guarded_changed}" src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
 # DS4 snapshots retain the unrounded context. The kernel address mask
 # still needs bit_ceil, while both allocations and admission must agree.
-string(JSON earlier_executor GET "${before_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
+set(LIE_QWEN_KVC_COMPACT_INDEX ON)
+lie_variant_files(ON ON compact compact_changed)
+unset(LIE_QWEN_KVC_COMPACT_INDEX)
+string(JSON compact_executor GET "${compact_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 foreach(fragment IN ITEMS
     "return static_cast<std::uint32_t>(std::bit_ceil(context))"
     "s->index_capacity_ = IndexerCapacity(c, options_.max_batch, max_context)"
     "static_cast<std::size_t>(max_context) * c.indexer_head_dim"
     "std::size_t{max_context} * c.indexer_head_dim,"
     "std::size_t{max_context} * c.indexer_head_dim * sizeof(float)")
-  string(FIND "${guarded_executor}" "${fragment}" present)
+  string(FIND "${compact_executor}" "${fragment}" present)
   if(present LESS 0)
     message(FATAL_ERROR "KVC index storage or mask changed: ${fragment}")
   endif()
@@ -53,8 +56,8 @@ endforeach()
 foreach(fragment IN ITEMS "static_cast<std::size_t>(s->index_capacity_) * c.indexer_head_dim"
     "std::size_t{s->index_capacity_} * c.indexer_head_dim"
     "std::size_t{IndexerCapacity(c, options_.max_batch, max_context)}")
-  string(FIND "${earlier_executor}" "${fragment}" before_at)
-  string(FIND "${guarded_executor}" "${fragment}" after_at)
+  string(FIND "${guarded_executor}" "${fragment}" before_at)
+  string(FIND "${compact_executor}" "${fragment}" after_at)
   if(before_at LESS 0 OR NOT after_at LESS 0)
     message(FATAL_ERROR "KVC index storage escaped the optimized Halo path: ${fragment}")
   endif()

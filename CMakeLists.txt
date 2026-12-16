@@ -54,6 +54,7 @@ option(LIE_QWEN_C1_F16_STACK_SCREEN "Build the private AR C1 F16 stack compariso
 option(LIE_QWEN_C1_FUSED_ROUTER "Enable exact fused F16 router selection on the qualified gfx1151 provider" OFF)
 option(LIE_QWEN_C1_MOE_Q8_REUSE "Share exact Q8_1 MoE activations on the qualified gfx1151 provider" OFF)
 option(LIE_QWEN_C1_GREEDY_VOCABULARY "Enable exact greedy Q8 vocabulary selection on the qualified gfx1151 provider" OFF)
+option(LIE_QWEN_KVC_COMPACT_INDEX "Qualify exact-context raw index storage on gfx1151 with DS4 snapshots" OFF)
 option(LIE_QWEN_INDEXER_PACKED_F16_SCREEN "Build the private long-context gfx1151 packed F16 indexer candidate" OFF)
 option(LIE_QWEN_MXFP4_MMQ_DIAGNOSTIC "Build the Qwen Q4 MXFP4 prefill MMQ comparison" OFF)
 option(LIE_QWEN_IQ2_WEIGHT_GLOBAL32_MODEL_DIAGNOSTIC
@@ -103,6 +104,9 @@ option(LIE_CACHE_UTILITY "Retain prefixes by decaying reuse and token/byte utili
 option(LIE_CHECKPOINT_COMPRESSION "Enable bounded lossless numeric checkpoint compression" ON)
 option(LIE_KVC_INTERCHANGE "Build shared DS4 KVC interchange codecs and offline tool" ON)
 option(LIE_DS4_RUNTIME_CACHE "Use exact DS4 model payloads for runtime checkpoints" ${LIE_KVC_INTERCHANGE})
+if(LIE_QWEN_KVC_COMPACT_INDEX AND NOT LIE_GUFO_RUNTIME)
+  message(FATAL_ERROR "Compact Qwen index storage requires the verified Gufo provider")
+endif()
 if(LIE_DS4_RUNTIME_CACHE AND NOT LIE_KVC_INTERCHANGE)
   message(FATAL_ERROR "DS4 runtime cache requires LIE_KVC_INTERCHANGE")
 endif()
