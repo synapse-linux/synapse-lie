@@ -79,6 +79,19 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>Each rate in tokens/s uses the sum of four phase times per walk, covering 8,192 prompt tokens and four 128-token decode probes. Medians and ranges cover four walks per row. Snapshot capture and restore are outside the timers. Both modes missed timing limits at individual depths. The smaller reservation did not establish a stable speedup. See the <a href="data/g01-halo-q4-index-storage-2026-12-16.json">paired measurements, clocks and limits</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-halo-prefill-c8">
+  <h2 id="g01-halo-prefill-c8">Q2 MTP with both prefill paths enabled</h2>
+  <p>December 16 development experiment on Strix Halo. Eight distinct prompts started together under FAIR. Each used 8,192 input tokens, chunks of 2,048 and 128 generated tokens with the cache off. Each row pools two starts on one executable. PP and TG are aggregate tokens per second on separate phase clocks.</p>
+  <div class="suite-map-table"><table id="g01-halo-prefill-c8-table"><thead><tr><th scope="col">Selectors</th><th scope="col">PP forward / reverse</th><th scope="col">PP pooled</th><th scope="col">PP vs off</th><th scope="col">TG forward / reverse</th><th scope="col">TG pooled</th><th scope="col">TG vs off</th></tr></thead><tbody>
+    <tr><th scope="row">Off</th><td data-label="PP forward / reverse">1156.27 / 1133.62</td><td data-label="PP pooled">1144.83</td><td data-label="PP vs off">control</td><td data-label="TG forward / reverse">80.36 / 78.89</td><td data-label="TG pooled">79.62</td><td data-label="TG vs off">control</td></tr>
+    <tr><th scope="row">Panel16</th><td data-label="PP forward / reverse">1161.74 / 1144.95</td><td data-label="PP pooled">1153.29</td><td data-label="PP vs off">+0.74%</td><td data-label="TG forward / reverse">80.41 / 78.72</td><td data-label="TG pooled">79.56</td><td data-label="TG vs off">-0.08%</td></tr>
+    <tr><th scope="row">HC</th><td data-label="PP forward / reverse">1147.87 / 1138.69</td><td data-label="PP pooled">1143.26</td><td data-label="PP vs off">-0.14%</td><td data-label="TG forward / reverse">78.32 / 78.56</td><td data-label="TG pooled">78.44</td><td data-label="TG vs off">-1.48%</td></tr>
+    <tr><th scope="row">Both</th><td data-label="PP forward / reverse">1167.91 / 1153.67</td><td data-label="PP pooled">1160.74</td><td data-label="PP vs off">+1.39%</td><td data-label="TG forward / reverse">80.44 / 78.65</td><td data-label="TG pooled">79.54</td><td data-label="TG vs off">-0.11%</td></tr>
+  </tbody></table></div>
+  <p>We tested both options off, the Panel16 recurrent path, both paths together and the deferred HC residual path, then reversed the order. The combination improved prefill in both halves. Its 1.39% pooled gain was smaller than the 2.00% spread between control starts. Decode changed by −0.11%. All 64 sequences matched. Both options remain off by default.</p>
+  <p><a href="data/g01-halo-q2-prefill-c8-2026-12-16.json">Eight observations, proposal counts and selection criteria (JSON)</a></p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-modes-c8">
   <h2 id="g01-halo-modes-c8">Does Q2 prefill change when MTP starts first?</h2>
   <p>On December 16, AR led in all four pairs, even when the order changed. The fastest MTP prefill was below the slowest AR result. These are aggregate tokens/s on one development build with eight simultaneous 8K prompts, FAIR, 2K chunks and 128 generated tokens per user. Each change compares MTP with AR.</p>
