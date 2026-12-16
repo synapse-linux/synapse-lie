@@ -4,6 +4,7 @@
 import argparse
 import json
 from pathlib import Path
+import re
 
 from c1_attention import release
 from q2_ssd_restart import signature
@@ -58,8 +59,43 @@ def summarize(rows, trial):
     return result
 
 
+def check_store(files, quota):
+    """Accept only the eight private entries and their empty lock."""
+    check(len(files) == 9 and files.get('.lie-prefix.lock') == 0, 'private store layout')
+    total = 0
+    for name, size in files.items():
+        if name != '.lie-prefix.lock':
+            check(re.fullmatch(r'[0-9a-f]{40}\.kv', name) and type(size) is int and size > 0,
+                  'unexpected private entry')
+            total += size
+    check(total <= quota, 'per-store quota exceeded')
+    return total
+
+
+def check_space(start, end, floor):
+    """Compare settled df -B1 readings on the same volume, independently of logical sizes."""
+    def volume(text):
+        rows = [line.split() for line in text.splitlines() if line.endswith(' /home')]
+        check(len(rows) == 1 and len(rows[0]) == 6, 'missing or ambiguous home volume')
+        device, capacity, _, free, _, _ = rows[0]
+        check(floor <= int(free) <= int(capacity), 'outside storage budget')
+        return (device, int(capacity)), int(free)
+
+    before, initial = volume(start)
+    after, final = volume(end)
+    check(before == after, 'home volume changed')
+    return final - initial
+
+
 def disposal(root, record, storage, final_stores=('q2-growth-store.json', 'q2-16k-hot-store.json')):
     """Reconcile the sealed inventories with the later cleanup, without host access."""
+    for step in ('scratch-audit', 'inspect', 'retire', 'confirm', 'space-settled'):
+        check((root/(step+'.exit')).read_text().strip() == '0', 'failed storage step '+step)
+    policy = read(root/'remote/plan.json')['retention']
+    check(policy['stores'] == len(final_stores) and
+          policy['stores'] * storage['quota'] <= policy['min_free_bytes'], 'scratch budget')
+    check_space((root/'space.log').read_text(), (root/'space-settled.log').read_text(),
+                policy['min_free_bytes'])
     audit, before, after = [read(root/(key+'.log')) for key in ('scratch-audit', 'inspect', 'retire')]
     check(audit['disposal_audit'] and audit['stored_files'] == record['hashes']
           and audit['raw_copies'] == 2, 'missing local copies')
@@ -70,9 +106,8 @@ def disposal(root, record, storage, final_stores=('q2-growth-store.json', 'q2-16
     for name, digest in inventories.items():
         path = root/'remote'/name
         files = read(path)
-        check(sha(path) == digest and len(files) == 9 and files['.lie-prefix.lock'] == 0
-              and 0 < sum(files.values()) <= storage['quota'], 'final inventory')
-        total += sum(files.values())
+        check(sha(path) == digest, 'final inventory')
+        total += check_store(files, storage['quota'])
     for receipt in (audit, before, after):
         check(all(receipt[k] == record[k] for k in ('plan_sha256', 'strong_sha256', 'release_sha256'))
               and receipt['registry_sha256'] == read(root/'post-release.json')['registry_sha256']

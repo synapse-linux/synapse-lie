@@ -58,6 +58,7 @@ q=tools/qualification/qwen-mtp-confidence
 python3 -B -m unittest discover -s "$q" -p test_q2_ssd_rows.py
 python3 -B "$q/q2_ssd_cohort_report.py" evidence --check-table docs/PROGRESS.md --table
 python3 -B "$q/q2_ssd_row_report.py" evidence --verify-storage --check-table docs/PROGRESS.md --table
+python3 -B "$q/q2_ssd_component_report.py" evidence --verify-storage --check-table docs/PROGRESS.md --table
 ```
 
 Use `--verify-storage` after disposal to check the inventories against both
@@ -67,6 +68,34 @@ The comparison matches complete, unique output streams to job IDs. Comparing
 row indices directly would shift all later rows after one extra acceptance.
 The verification checks all selected rows against the per-job counts and the
 batch and single-call totals. It keeps output and proposal parity separate.
+
+The component report uses three cold starts. It compares all eight
+checkpoints by physical prompt digest. A normalized Qwen header still
+requires three correct capacity words. Inspect `transitions` for every
+change in proposed or accepted tokens at a shared position and any
+step that appears on just one side.
+
+### Limit temporary storage during these C8 checks
+
+Before admission, record `df -B1 /home` in `space.log`. Both two-store plans
+use a minimum of 10 GiB available and cap each private store at 3 GiB.
+Reuse an identical closed executable via a verified copy-on-write clone
+where possible. Keep separate inodes. The initial storage receipt belongs
+to the sealed collection. Record the inventory of each private store
+under its own lock. Preserve section hashes for the component comparison.
+
+After review, retirement and release, independently verify both copies of
+the evidence and the external scans. Match the private inventories to the
+released window before removing any scratch. Preserve failures and every
+file in the sealed collection. Record inspection, removal and confirmation
+separately. Wait for deferred filesystem reclamation before recording
+`space-settled.log`. Compare the two readings on the same volume. Other
+writers can affect the difference. File lengths alone cannot measure
+physical recovery. The offline checks never delete files or access a host.
+
+```sh
+python3 -B -m unittest discover -s tools/qualification/qwen-mtp-confidence -p 'test_q2_ssd_storage.py'
+```
 
 The test binary links `seed_peers/ssd-rows.c` with
 `-Wl,--wrap=lie_qwen_decode_prepare -Wl,--wrap=lie_inference_run` against
