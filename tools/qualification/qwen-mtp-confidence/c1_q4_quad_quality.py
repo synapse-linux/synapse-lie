@@ -15,11 +15,12 @@ PLAN = '26607952e0a04bde7a84134ade2374f3bf9ebf1e4cab3aa6bcd2f47b4f6c9513'
 REFERENCE = 'g01-unified-quad-quality-20261213-r1'
 
 
-def verify_environment(step, label, arm, bench):
+def verify_environment(step, label, arm, bench, *, automatic=False):
     same, = [w for w in bench['work'] if w['name'] == f'timing-{label}-{arm}-a']
     env = same['env'].copy()
+    base = {k: v for k, v in env.items() if k != timing.quad.SWITCH}
     check(env.pop('LIE_BENCH_FORCE_SNAPSHOT') == '1' and env == step['env']
-          and env.get(timing.quad.SWITCH) == ('1' if arm == 'quad' else None),
+          and same['env'] == timing.quad.arm_env(base, arm, automatic=automatic),
           'different Q4 selection')
 
 
@@ -29,22 +30,26 @@ def agreement(pair):
 
 
 def report(evidence):
-    measured = timing.report(evidence)
+    return replay(evidence, timing, timing.build, RUN, PLAN, automatic=False)
+
+
+def replay(evidence, comparison, build, run, signature, *, automatic):
+    measured = comparison.report(evidence)
     base = tasks.report(evidence)
-    d = evidence/RUN
+    d = evidence/run
     remote = d/'remote'
-    plan, review, record = release(d, PLAN, measured['receipt'])
+    plan, review, record = release(d, signature, measured['receipt'])
     old = read(evidence/REFERENCE/'plan.json')
-    bench = read(evidence/timing.RUN/'plan.json')
-    check(plan['label'] == RUN and not plan['rehearsal']
-          and plan['parent_plan'] == plan['bench_plan'] == timing.PLAN
+    bench = read(evidence/comparison.RUN/'plan.json')
+    check(plan['label'] == run and not plan['rehearsal']
+          and plan['parent_plan'] == plan['bench_plan'] == comparison.PLAN
           and plan['reference_quality_plan'] == tasks.PLAN
           and plan['assets']['driver']['sha256'] == old['assets']['driver']['sha256'],
           'different quality protocol')
     for key in ('model_assets', 'fixture_plan', 'reference_inputs', 'reference_tokens',
                 'tokens_sha256', 'grader_sha256', 'cpu_limit_mc', 'time_limit_s'):
         check(plan[key] == old[key], 'different fixture ' + key)
-    proof_path = evidence/timing.build.BUILD/'proof.json'
+    proof_path = evidence/build.BUILD/'proof.json'
     proof = read(proof_path)
     check(sha(proof_path) == plan['build_proof_sha256'] == bench['isa_receipt_sha256']
           and sha(remote/'review.stdout') == sha(d/'offline-review.json')
@@ -57,9 +62,9 @@ def report(evidence):
           and set(review['cases']) == set(names), 'quality coverage')
 
     def check_arm(step, label, arm):
-        verify_environment(step, label, arm, bench)
+        verify_environment(step, label, arm, bench, automatic=automatic)
 
-    result = tasks.replay_cases(remote, plan, review, record, bench, proof, timing.build.SOURCE,
+    result = tasks.replay_cases(remote, plan, review, record, bench, proof, build.SOURCE,
                                 (timing.LABEL,), timing.quad.ARMS, check_arm)
     current = result['cases'][timing.LABEL]
     previous = base['cases'][timing.LABEL]
@@ -67,7 +72,7 @@ def report(evidence):
     for arm in timing.quad.ARMS:
         pair = tasks.compare(previous[arm], current[arm])
         comparisons[arm] = {k: pair[k] for k in ('passes', 'identical_visible', 'identical_counts', 'regressions')}
-    result.update(retained=comparisons, bench_plan=timing.PLAN, reference_plan=tasks.PLAN,
+    result.update(retained=comparisons, bench_plan=comparison.PLAN, reference_plan=tasks.PLAN,
                   qualified=measured['result']['passed'] and agreement(current)
                   and all(agreement(pair) for pair in comparisons.values()))
     return result
@@ -76,5 +81,12 @@ def report(evidence):
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('evidence', type=Path)
+    parser.add_argument('--automatic', action='store_true', help='Verify the opt-out and automatic pair')
     args = parser.parse_args()
-    print(json.dumps(report(args.evidence), indent=2))
+    if args.automatic:
+        import c1_q4_quad_auto as candidate
+        data = replay(args.evidence, candidate, candidate, 'g01-q4-quad-auto-quality-20261216-r1',
+                      'c282b15243a3b5d8930705d572f1d0a9c752b9c0292c391cf0ac0ad8c26696bf', automatic=True)
+    else:
+        data = report(args.evidence)
+    print(json.dumps(data, indent=2))

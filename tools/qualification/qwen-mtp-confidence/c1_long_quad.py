@@ -72,14 +72,20 @@ def compare(remote, label, tokens, plan, previous, counts, reviewed):
     return compare_cell(remote, label, tokens, plan, ref, counts, reviewed, SOURCE)
 
 
-def compare_cell(remote, label, tokens, plan, ref, counts, reviewed, source):
+def arm_env(base, arm, *, automatic=False):
+    check(arm in ARMS and SWITCH not in base, "contaminated attention control")
+    if automatic:
+        return {**base, SWITCH: "0"} if arm == "control" else base
+    return base if arm == "control" else {**base, SWITCH: "1"}
+
+
+def compare_cell(remote, label, tokens, plan, ref, counts, reviewed, source, *, automatic=False):
     verify_order(label, plan["work"], ORDERS, arms=ARMS)
     model, mode = label.split("-")
-    check(SWITCH not in ref["env"], "contaminated control")
     times, grids, jobs, names, observations, suffixes = {}, {}, {}, {}, {}, {}
     for arm, width in zip(ARMS, (2048, 1536), strict=True):
         symbol = TRIPLE[mode] if arm == "control" else LEAVES[mode][1]
-        env = ref["env"] if arm == "control" else {**ref["env"], SWITCH: "1"}
+        env = arm_env(ref["env"], arm, automatic=automatic)
         jobs[arm], path = read_arm(remote, label, tokens, plan, source, arm, "abcd", env,
                                    counts=counts, release_geometry=True)
         excluded = (SYMBOLS | set(TRIPLE.values())) - {symbol}

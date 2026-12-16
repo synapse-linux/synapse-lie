@@ -388,6 +388,42 @@ python3 -B "$q/c1_q4_quad_quality.py" evidence |
   cmp - "$v/g01-halo-q4-quad-quality-2026-12-16.json"
 ~~~
 
+### Halo Q4 automatic first-block selection
+
+Compare the automatic route at `a34d51395` against its same-build
+opt-out. The [forced comparison](#current-q4-ar-first-block-attention)
+above fixes all eight unprofiled commands, the three separate TG1
+traces and the gate. Here A sets `LIE_DIAG_F32_LONG_QUAD=0`, B
+leaves it unset and the short control retains its own default.
+Use the same physical IDs, phase clocks and capacity. Confirm all
+1,024 output IDs, the attention symbol, launch grids and surrounding
+work. The retained build proof also checks the 47 device code
+sections against the previous binary.
+
+~~~bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c1_q4_quad_auto.py" evidence \
+  --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+  cmp - "$v/g01-halo-q4-quad-auto-2026-12-16.json"
+~~~
+
+### Q4 automatic HTTP check
+
+Replay the unchanged three HTTP prompts under both selections on the
+same revised server. The grader verifies the environment against the
+benchmark, the build ID against the masked preflight and the answer
+and count comparisons against the retained controls.
+
+~~~bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c1_q4_quad_quality.py" evidence --automatic |
+  cmp - "$v/g01-halo-q4-quad-auto-quality-2026-12-16.json"
+~~~
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

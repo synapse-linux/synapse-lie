@@ -114,10 +114,15 @@ def report(evidence):
                   for k in ('sha256','identity','bytes'))
           and asset['identity']['build_id'] == build.SOURCE
           and read(remote/'preflight-bench.stdout') == asset['identity'], 'unverified executable')
+    return replay_cell(d, plan, sealed, receipt, old, build.SOURCE, automatic=False)
+
+
+def replay_cell(d, plan, sealed, receipt, old, source, *, automatic):
+    remote = d/'remote'
     tokens = read(remote/'tokens.json')
     ref, = (w for w in old['work'] if w['name'] == 'timing-q4-ar-control-a')
     result = quad.compare_cell(remote, LABEL, tokens, plan, ref, old['expected_counts'],
-                               sealed['workloads'][LABEL], build.SOURCE)
+                               sealed['workloads'][LABEL], source, automatic=automatic)
     check(result['passed'] == sealed['qualified'], 'different decision')
     profiles = witnesses(remote, tokens, plan, sealed)
     peak = max(read(remote/(w['name']+'-exit.json'))['peak_cpu_mc'] for w in plan['work'])
@@ -130,21 +135,23 @@ def report(evidence):
             identity, = (e for e in events if e['event'] == 'identity')
             check(not identity['diagnostics_enabled'], 'instrumented timing')
             row['ple_observation_ns'] = preparation(record)
-    return dict(receipt=receipt, peak_cpu_mc=peak, build=build.SOURCE, binary=asset['sha256'],
+    return dict(receipt=receipt, peak_cpu_mc=peak, build=source, binary=plan['assets']['bench']['sha256'],
                 gate=plan['qualification'], token_sha256=plan['tokens_sha256'],
                 profiles=profiles, result=result)
 
 
-def table(data):
+def table(data, *, automatic=False):
     cell = data['result']
     for i, key in enumerate('abcd'):
         values = [cell['observations'][arm][i]['ple_observation_ns']/1e6 for arm in quad.ARMS]
         for phase in ('pp', 'tg'):
             rates = cell[phase]
             values.extend((rates['control'][i], rates['quad'][i], rates['paired_pct'][i]))
-        yield '| current Q4 '+key+' | '+' | '.join(f'{v:.2f}' for v in values)+' |'
+        tag = 'automatic' if automatic else 'current'
+        yield f'| {tag} Q4 {key} | '+' | '.join(f'{v:.2f}' for v in values)+' |'
     for arm, x in data['profiles']['arms'].items():
-        yield (f"| device Q4 {arm} | {x['capacity']} | {x['kernel']} | {x['calls']} | "
+        tag = 'automatic device' if automatic else 'device'
+        yield (f"| {tag} Q4 {arm} | {x['capacity']} | {x['kernel']} | {x['calls']} | "
                f"{x['attention_ns']/1e6:.2f} | {x['all_other_kernel_ns']/1e6:.2f} |")
 
 

@@ -20,6 +20,13 @@ In [separate HTTP checks](docs/PROGRESS.md#december-16--q2-http-quality-on-the-a
 all 18 responses matched their earlier controls across three small tasks,
 two decode modes and three prefill settings.
 
+For original Antirez Q4 C1 AR, the optimized Halo development build
+selects four-head F32 attention on the first dense 2,048-token
+chunk at 262,273 positions. The [matched check](docs/PROGRESS.md#december-16--automatic-first-block-selection-on-q4-ar)
+measured 1,587.62 → 1,710.67 PP and 28.58 → 28.55 TG in tok/s.
+This comparison covers the first block only. Use
+`LIE_DIAG_F32_LONG_QUAD=0` for the diagnostic opt-out.
+
 At native capacity 4,096 the optimized Halo Q2 C1 path now selects
 Panel16 GDN and the following Q8 projection for the first 2,048-token
 text chunk. [The controlled test](docs/PROGRESS.md#december-16--native-q2-gdn-selection)

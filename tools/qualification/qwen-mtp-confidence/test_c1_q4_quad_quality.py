@@ -20,3 +20,12 @@ class Quality(unittest.TestCase):
         for env in ({}, dict(base, LIE_BENCH_FORCE_SNAPSHOT='1')):
             with self.assertRaises(ValueError):
                 verify_environment(dict(env=env), 'q4-ar', 'quad', bench)
+
+    def test_default_candidate_must_have_no_force_flag(self):
+        baseline = dict(LIE_BENCH_FORCE_SNAPSHOT='1')
+        bench = dict(work=[dict(name='timing-q4-ar-quad-a', env=baseline)])
+        verify_environment(dict(env={}), 'q4-ar', 'quad', bench, automatic=True)
+        baseline['LIE_DIAG_F32_LONG_QUAD'] = '1'
+        with self.assertRaises(ValueError):
+            verify_environment(dict(env={'LIE_DIAG_F32_LONG_QUAD': '1'}),
+                               'q4-ar', 'quad', bench, automatic=True)

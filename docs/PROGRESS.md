@@ -1,3 +1,44 @@
+## December 16 — Automatic first-block selection on Q4 AR
+
+G01.B, ECO-P0-02/05. At `a34d51395` the optimized gfx1151 provider
+selects four heads on the first dense 2,048-token block of ordinary
+C1 Antirez Q4 AR at 262,273 positions. The compiled executor comparison
+against `261df4eb9` changes the selection predicate alone. The layout
+check requires Q4_K gate/up and MXFP4 down. Existing Q2, Q4 MTP,
+4,096-position and sparse paths retain their conditions. Four-head
+attention can be disabled at the release allocation with
+`LIE_DIAG_F32_LONG_QUAD=0`. The numerical recipe fingerprint changes.
+
+The [matched automatic comparison](../tools/qualification/qwen-mtp-confidence/README.md#halo-q4-automatic-first-block-selection)
+used the same original Q4 C1 walk first point, PP2048, chunk2048,
+TG128, YaRN2 and four pairs on one build. Median PP rose from
+1,587.62 to 1,710.67 tok/s. All four PP pairs improved (+7.810%
+median). All TG pairs slipped (−0.097% median, worst −0.301%).
+Median TG was 28.58 → 28.55 tok/s. Every expected output ID matched.
+Separate device traces show 12 attention launches taking 216.24 →
+124.52 ms. All other first-block launches and TG1 suffixes match
+between the two full allocations. The short allocation changes other
+work and is excluded from the rates.
+
+Evidence in `evidence/g01-q4-quad-auto-build-20261216-r1/` and
+`evidence/g01-q4-quad-auto-20261216-r1/`. Both attention launch tests
+passed normally and under ASan/UBSan. The F32 and expert provider
+source contracts passed. All 47 device instruction sections match.
+The 85 verified artifacts include separate traces. Peak CPU
+90.875 °C. Both external retirement scans passed.
+
+The [HTTP replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-automatic-http-check)
+in `evidence/g01-q4-quad-auto-quality-20261216-r1/` checked six responses.
+Both selections passed exact recall, structured math and typed tool
+arguments. All three visible answers and counts match across settings
+and against the December 13 controls. The 36 hashes passed review,
+peak CPU was 78.125 °C and both external retirement scans were clear.
+The offline suite passed 246 tests.
+
+This qualifies first-block Q4 AR on the tested allocation. HTTP samples
+do not establish broad task quality or which kernel a request ran.
+Longer prompts, Q4 MTP and concurrency need their own comparisons.
+
 ## December 16 — Full-capacity Q4 AR HTTP quality
 
 G01.B, ECO-P0-05. Both long-attention selections on `261df4eb9`
