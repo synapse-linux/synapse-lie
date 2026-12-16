@@ -20,10 +20,19 @@ and cross-request reuse on this provider remain open.
 Six 40-token requests started first. Two cold arrivals used three chunks
 each. Actuator recorded the following cumulative dispatch counts.
 
-| Cold prompt tokens | Prefill calls | Decode starts and returns during each sampled chunk | Next decode batch |
-| ---: | --- | ---: | ---: |
-| 4,870 | 8–10 | 14 / 14 | 7 |
-| 5,560 | 11–13 | 15 / 15 | 8 |
+| Cold prompt tokens | Prefill calls | Decode starts and returns during each sampled chunk | Next decode batch | First chunk sample to observed resume (ms) |
+| ---: | --- | ---: | ---: | ---: |
+| 4,870 | 8–10 | 14 / 14 | 7 | 2,654 |
+| 5,560 | 11–13 | 15 / 15 | 8 | 3,135 |
+
+The eight slots cover both prefill and decode. Sessions keep their state
+while the cold prompt holds the executor. The previous batch finished
+before the first chunk. Between prompts one batch ran for seven sessions.
+The next batch covered all eight. In the linked receipt, subtract the first
+sample's `elapsed_ms` from the resume sample (5391 − 2737 and 8619 − 5484)
+and take the change in cumulative `rows` (57 − 50 and 65 − 57). These
+intervals include polling uncertainty. They measure neither client TTFT
+nor exact GPU execution time.
 
 The six early clients each generated 96 tokens, the two arrivals 48 each.
 All eight returned HTTP 200. The ninth received HTTP 429 `queue_full`.
