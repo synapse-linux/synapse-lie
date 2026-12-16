@@ -911,6 +911,33 @@ establish dispatch and device time. Only unprofiled TG128 runs supply
 PP and TG rates. A held result remains a valid experiment and does
 not qualify that mode for promotion.
 
+### First-block GDN cost on original Q2 and Q4
+
+Use the native, packed-reader and release profiles to distinguish the GDN
+selection from the upstream change to the SSM input. The first 2,048 tokens
+contain 36 recurrent layers. For each layer, count only the GDN update and
+its immediately following output projection. Other generic GEMMs are outside
+that cost. Reject any unaccounted GDN operation. Verify the three experiment
+reports and the original dispatch order before reading kernel durations.
+
+Run from the unified qualification worktree with the verified receipts present.
+
+```sh
+set -eo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B -m unittest discover -s "$q" -p test_c1_gdn_costs.py
+python3 -B "$q/c1_gdn_costs.py" evidence \
+    --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+    cmp - "$v/g01-halo-gdn-costs-2026-12-13.json"
+```
+
+The eight one-token profiles establish selection and cost. Native Q2 uses
+five calls per layer even with the packed SSM input. Native Q4 and the Q2
+release recipe both use two. The release environment already requests fused
+GDN. Testing a new native default requires its own same-model control with
+matching context allocation and unprofiled timings.
+
 ## Q2 C8 positions and recurrent rollback
 
 From the qualification worktree, replay the retained windows without a GPU.
