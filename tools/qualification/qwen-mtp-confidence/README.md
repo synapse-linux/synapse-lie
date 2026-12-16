@@ -424,6 +424,44 @@ python3 -B "$q/c1_q4_quad_quality.py" evidence --automatic |
   cmp - "$v/g01-halo-q4-quad-auto-quality-2026-12-16.json"
 ~~~
 
+### Q4 automatic selection through 8K
+
+Use the original Q4 AR and MTP walks from the December 12 comparison.
+Keep all 8,192 physical input IDs, four 2,048-token increments, TG128,
+C1, chunk 2,048, YaRN2 and 262,273 allocated positions. Each fresh
+process starts at 2K and uses temporary prefix snapshots to reach 4K,
+6K and 8K without replay, persistent KV hits or a warmup. Time capture
+and restore separately. Preserve the full Q4 release environment.
+
+* AR compares `LIE_DIAG_F32_LONG_QUAD=0` (A) with the default (B),
+  both on `a34d51395`. Run ABBABAAB.
+* MTP compares `261df4eb9` (A) with `a34d51395` (B) in BAABABBA
+  order. Both use `--mtp` and leave the quad override unset. Neither
+  arm requests a new MTP kernel.
+* Run TG1 traces separately for all four combinations. Check kernels,
+  launch order and geometry at each boundary, including the first AR
+  block against the standalone traces. Allow exactly twelve three-head
+  to four-head substitutions there. Keep all other dispatches in the
+  comparison. Each timing point must match the 128 archived output IDs
+  plus draft, acceptance and decode call counts. Each profile must match
+  the first ID.
+
+Reuse the Q2 walk limits. The changed AR point needs at least three
+positive PP pairs and a paired median gain of at least 0.1%. Other PP
+points allow at most 1% median and 3% individual loss. Every TG pair
+allows at most 2% loss. A failed gate stays in the report. The replay
+can succeed for a valid negative result. Check `passed` and each
+`timing_pass`. From the unified worktree with the sealed archives run
+
+~~~bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c1_q4_quad_walk.py" evidence \
+  --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+  cmp - "$v/g01-halo-q4-quad-walk8k-2026-12-16.json"
+~~~
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

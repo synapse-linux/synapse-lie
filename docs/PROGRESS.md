@@ -1,3 +1,38 @@
+## December 16 — Q4 stability through 8K
+
+G01.B, ECO-P0-02/05. [Replay the walk](../tools/qualification/qwen-mtp-confidence/README.md#q4-automatic-selection-through-8k)
+in `evidence/g01-q4-quad-walk8k-20261216-r1/`.
+Four pairs per mode use original Antirez Q4 on Halo, C1, YaRN2,
+262,273 positions, 2,048-token increments and TG128. AR uses the
+first-block opt-out against the default on `a34d51395`. MTP compares
+`261df4eb9` with `a34d51395` at their defaults. Median rates in tok/s
+for each increment follow. A hold records a failed timing limit.
+
+| Mode and depth | A PP | B PP | PP median Δ | PP min Δ | A TG | B TG | TG median Δ | TG min Δ | Gate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| AR 2K | 1,588.36 | 1,707.77 | +7.359% | +7.190% | 28.55 | 28.55 | -0.060% | -0.257% | pass |
+| AR 4K | 1,219.62 | 1,201.28 | +0.078% | -12.830% | 28.10 | 28.41 | +0.779% | -0.137% | hold |
+| AR 6K | 1,213.98 | 1,344.52 | +11.980% | -29.361% | 28.57 | 28.48 | -0.160% | -0.335% | hold |
+| AR 8K | 1,350.30 | 1,350.32 | -0.008% | -0.298% | 28.54 | 28.34 | -0.055% | -1.960% | pass |
+| MTP 2K | 1,033.63 | 1,058.37 | -5.444% | -16.714% | 33.22 | 32.75 | -2.291% | -7.897% | hold |
+| MTP 4K | 1,344.69 | 1,346.42 | +0.231% | -4.666% | 33.13 | 32.93 | +0.170% | -2.406% | hold |
+| MTP 6K | 1,342.39 | 1,343.57 | +0.080% | -4.253% | 34.48 | 34.42 | -0.110% | -0.385% | hold |
+| MTP 8K | 1,348.03 | 1,341.43 | +0.126% | -2.110% | 30.29 | 31.03 | +1.476% | -3.617% | hold |
+
+AR gained PP at 2K in every pair. Separate TG1 traces match the
+standalone first block and isolate the 12 attention substitutions.
+Later AR and every MTP prefill keep the same launch sequences
+between arms. All 8,192 generated IDs and speculation counts match.
+The large variation at identical dispatch still needs attribution.
+In particular, MTP at 2K ranged from 932.00 to 1,656.16 PP on the
+current build. Its worst paired TG loss adds 320.148 ms inside decode
+calls. The preparation clock overlaps PP. It cannot isolate I/O.
+
+The offline review agrees with the sealed failure verdict.
+All 250 qualification unit tests passed. The supervisor verified
+146 hashes. Peak CPU was 94.750 °C. Both external scans passed.
+This check leaves Q4 stability open.
+
 ## December 16 — Automatic first-block selection on Q4 AR
 
 G01.B, ECO-P0-02/05. At `a34d51395` the optimized gfx1151 provider

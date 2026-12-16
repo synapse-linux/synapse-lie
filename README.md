@@ -27,6 +27,11 @@ measured 1,587.62 → 1,710.67 PP and 28.58 → 28.55 TG in tok/s.
 This comparison covers the first block only. Use
 `LIE_DIAG_F32_LONG_QUAD=0` for the diagnostic opt-out.
 
+The [Q4 walk through 8K](docs/PROGRESS.md#december-16--q4-stability-through-8k)
+repeated the first-block AR gain (1,588.36 → 1,707.77 PP in tok/s).
+AR at 4K and 6K and all four MTP depths missed timing limits.
+All 8,192 generated IDs matched. Longer-context stability remains open.
+
 At native capacity 4,096 the optimized Halo Q2 C1 path now selects
 Panel16 GDN and the following Q8 projection for the first 2,048-token
 text chunk. [The controlled test](docs/PROGRESS.md#december-16--native-q2-gdn-selection)

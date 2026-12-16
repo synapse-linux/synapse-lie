@@ -78,15 +78,16 @@ def replay(evidence, comparison, build, run, signature, *, automatic):
     return result
 
 
+def automatic_report(evidence):
+    import c1_q4_quad_auto as candidate
+    return replay(evidence, candidate, candidate, 'g01-q4-quad-auto-quality-20261216-r1',
+                  'c282b15243a3b5d8930705d572f1d0a9c752b9c0292c391cf0ac0ad8c26696bf', automatic=True)
+
+
 if __name__ == '__main__':
     parser = ArgumentParser(description=__doc__)
     parser.add_argument('evidence', type=Path)
     parser.add_argument('--automatic', action='store_true', help='Verify the opt-out and automatic pair')
     args = parser.parse_args()
-    if args.automatic:
-        import c1_q4_quad_auto as candidate
-        data = replay(args.evidence, candidate, candidate, 'g01-q4-quad-auto-quality-20261216-r1',
-                      'c282b15243a3b5d8930705d572f1d0a9c752b9c0292c391cf0ac0ad8c26696bf', automatic=True)
-    else:
-        data = report(args.evidence)
+    data = automatic_report(args.evidence) if args.automatic else report(args.evidence)
     print(json.dumps(data, indent=2))
