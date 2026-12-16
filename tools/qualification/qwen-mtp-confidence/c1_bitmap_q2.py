@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 """Replay the Q2 comparison on the same production binary as the Q4 bitmap fixture."""
-from argparse import ArgumentParser
 import json
 from pathlib import Path
-import sys
 
 import c1_bitmap as bitmap
 from c1_attention import release
@@ -66,10 +64,7 @@ def report(evidence):
     numeric = bitmap.report(evidence)
     plan, sealed, window = release(root, PLAN, numeric["window"])
     protocol(plan, read(evidence/bitmap.RUN/"plan.json"), original(evidence, plan))
-    check(sha(root/"window.py") == plan["runner_sha256"] and sha(root/"submit.py") == plan["submit_sha256"]
-          and sha(root/"offline-review.json") == sha(remote/"review.stdout")
-          and sealed["route"] and sealed["exact"] and len(sealed["runs"]) == 16 and len(sealed["traces"]) == 4,
-          "missing or altered review")
+    bitmap.verify_review(root, plan, sealed)
     check(read(remote/"preflight-bench.stdout") == numeric["build"]["production"], "binary identity")
     tokens = read(remote/"tokens.json")
     modes = {mode: bitmap.compare(remote, plan, tokens, sealed, mode, "q2") for mode in base.ORDERS}
@@ -83,21 +78,4 @@ def report(evidence):
 
 
 if __name__ == "__main__":
-    parser = ArgumentParser(description=__doc__)
-    parser.add_argument("evidence", type=Path)
-    parser.add_argument("--check-table", type=Path)
-    parser.add_argument("--stages", action="store_true")
-    parser.add_argument("--table", action="store_true")
-    args = parser.parse_args()
-    result = report(args.evidence)
-    rows = [r.replace("| Bitmap ", "| Q2 bitmap ", 1) for r in bitmap.table(result)]
-    if args.check_table:
-        lines = args.check_table.read_text().splitlines()
-        for row in rows:
-            check(lines.count(row) == 1, "stale or duplicate row "+row)
-    if args.stages:
-        bitmap.emit(result, sys.stdout)
-    elif args.table:
-        print("\n".join(rows))
-    else:
-        print(json.dumps(result, indent=2))
+    bitmap.render(__doc__, report, "Q2 bitmap")

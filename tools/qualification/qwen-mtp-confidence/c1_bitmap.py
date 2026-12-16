@@ -149,7 +149,7 @@ def verdict(pairs, i):
     return dict(out, frontier=(i+1)*2048)
 
 
-def compare(remote, plan, tokens, sealed, mode, model="q4"):
+def compare(remote, plan, tokens, sealed, mode, model="q4", *, control_build=None):
     runs, pairs, profiles = {}, [], {}
     counts = plan["expected_counts"][model+"-"+mode]
     build = plan["assets"]["bench"]["identity"]["build_id"]
@@ -158,7 +158,8 @@ def compare(remote, plan, tokens, sealed, mode, model="q4"):
         pair = {}
         for arm in base.ARMS:
             key = f"timing-{model}-{mode}-{arm}-{letter}"
-            pair[arm], points = base.clocks(remote, key, build, tokens, plan["archived_outputs"],
+            revision = control_build if arm == "control" and control_build else build
+            pair[arm], points = base.clocks(remote, key, revision, tokens, plan["archived_outputs"],
                                             counts, sealed["runs"][key])
             lines = (remote/(key+".stderr")).read_text().splitlines()
             settings = layout.bindings(lines)
@@ -184,6 +185,14 @@ def compare(remote, plan, tokens, sealed, mode, model="q4"):
                 timing_pass=all(v["timing_pass"] for v in frontiers))
 
 
+def verify_review(root, plan, sealed, *, traces=4):
+    remote = root/"remote"
+    check(sha(root/"window.py") == plan["runner_sha256"] and sha(root/"submit.py") == plan["submit_sha256"]
+          and sha(root/"offline-review.json") == sha(remote/"review.stdout")
+          and sealed["route"] and sealed["exact"] and len(sealed["runs"]) == 16 and len(sealed["traces"]) == traces,
+          "missing or altered review")
+
+
 def report(evidence):
     root = evidence/RUN
     remote = root/"remote"
@@ -192,10 +201,7 @@ def report(evidence):
     check(sha(evidence/base.RUN/"plan.json") == base.PLAN, "changed parent plan")
     parent = read(evidence/base.RUN/"plan.json")
     protocol(plan, parent)
-    check(sha(root/"window.py") == plan["runner_sha256"] and sha(root/"submit.py") == plan["submit_sha256"]
-          and sha(root/"offline-review.json") == sha(remote/"review.stdout")
-          and sealed["route"] and sealed["exact"] and len(sealed["runs"]) == 16 and len(sealed["traces"]) == 4,
-          "missing or altered review")
+    verify_review(root, plan, sealed)
     tokens = read(remote/"tokens.json")
     base.verify_reference(evidence, plan, tokens)
     build = verify_build(evidence, remote, plan)
@@ -221,21 +227,27 @@ def table(data):
             yield "| " + " | ".join(cells) + " |"
 
 
-if __name__ == "__main__":
-    parser = ArgumentParser(description=__doc__)
+def render(description, evaluate, label):
+    parser = ArgumentParser(description=description)
     parser.add_argument("evidence", type=Path)
     parser.add_argument("--check-table", type=Path)
-    parser.add_argument("--stages", action="store_true")
-    parser.add_argument("--table", action="store_true")
+    output = parser.add_mutually_exclusive_group()
+    output.add_argument("--stages", action="store_true")
+    output.add_argument("--table", action="store_true")
     args = parser.parse_args()
-    result = report(args.evidence)
+    result = evaluate(args.evidence)
+    rows = [r.replace("| Bitmap ", f"| {label} ", 1) for r in table(result)]
     if args.check_table:
         lines = args.check_table.read_text().splitlines()
-        for row in table(result):
+        for row in rows:
             check(lines.count(row) == 1, "stale or duplicate row "+row)
     if args.stages:
         emit(result, sys.stdout)
     elif args.table:
-        print("\n".join(table(result)))
+        print("\n".join(rows))
     else:
         print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    render(__doc__, report, "Bitmap")

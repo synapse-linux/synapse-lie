@@ -10,6 +10,12 @@ on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
 `LIE_DIAG_QWEN_MTP_BATCH=0` select the isolated reference for diagnosis.
 [Benchmark and regression notes](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md#guarded-default-decode).
 
+On development build `41dc051f6`, original Antirez Q2 also selects
+an ordered F32 score reduction for three sparse C1 prefill blocks
+on gfx1151. At 262,273 allocated positions, [paired measurements](docs/PROGRESS.md#december-16--automatic-sparse-attention-on-q2)
+show 3.12–3.37% higher median paired PP at 4K, 6K and 8K in AR and
+greedy MTP. The first 2K block and decode keep their earlier paths.
+
 On the December 16 development build, original Antirez Q2 C1 selects
 four-head F32 attention and packed SSM input for the first dense
 2,048-token block at 262,273 allocated positions. With the release flags

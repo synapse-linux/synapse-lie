@@ -2,8 +2,11 @@
 """Counterexamples for the full-allocation bitmap comparison."""
 import unittest
 from copy import deepcopy
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import c1_bitmap as trial
+import c1_bitmap_auto as automatic
 
 REJECT = (ValueError, AssertionError)
 
@@ -20,6 +23,33 @@ def launch(name, width=2048):
 
 
 class ReleaseBitmap(unittest.TestCase):
+    def test_exact_review_inventory_for_automatic_selection(self):
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root/"remote").mkdir()
+            for name in ("submit.py", "window.py", "offline-review.json", "remote/review.stdout"):
+                (root/name).write_bytes(b"fixture")
+            digest = trial.sha(root/"submit.py")
+            plan = dict(runner_sha256=digest, submit_sha256=digest)
+            sealed = dict(route=True, exact=True, runs=list(range(16)), traces=list(range(6)))
+            trial.verify_review(root, plan, sealed, traces=6)
+            with self.assertRaises(REJECT):
+                trial.verify_review(root, plan, sealed)
+            (root/"offline-review.json").write_bytes(b"altered")
+            with self.assertRaises(REJECT):
+                trial.verify_review(root, plan, sealed, traces=6)
+
+    def test_automatic_launch_sequence_and_count(self):
+        expected = [dict(normalized="dense", launches=12), dict(normalized="sparse", launches=12)]
+        automatic.compare_profiles(deepcopy(expected), expected)
+        for field, value in (("normalized", "other"), ("launches", 11)):
+            changed = deepcopy(expected)
+            changed[1][field] = value
+            with self.assertRaises(REJECT):
+                automatic.compare_profiles(changed, expected)
+        with self.assertRaises(ValueError):
+            automatic.compare_profiles(expected[:-1], expected)
+
     def test_control_cell_and_sparse_requirements(self):
         same = pairs(100.)
         self.assertTrue(trial.verdict(same, 0)["timing_pass"])

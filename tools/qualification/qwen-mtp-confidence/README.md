@@ -576,6 +576,22 @@ The explicit override improved every affected Q2 pair. The per-depth
 median gain was 3.27–3.39% PP in AR and 3.11–3.47% in MTP. None of
 these measurements changes the default Q4 timing decision.
 
+### Automatic Q2 bitmap selection
+
+`c1_bitmap_auto.py` reconstructs the comparison from both explicit
+switch archives. It removes the override, requires the two measured
+executables, compares all 47 embedded HIP code and read-only sections,
+and checks all 16 walks against the archived Q2 outputs. The four Q2
+and two Q4 single-output traces must match their respective launch
+sequences. Use the Q4 traces for dispatch verification only.
+
+```sh
+tool=tools/qualification/qwen-mtp-confidence
+python3 -B "$tool/c1_bitmap_auto.py" evidence
+python3 -B "$tool/c1_bitmap_auto.py" evidence --table
+python3 -B "$tool/c1_bitmap_auto.py" evidence --stages
+```
+
 ## Reproduction
 
 Run the log tests without ROCm from the repository root.

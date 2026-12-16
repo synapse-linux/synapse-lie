@@ -1,3 +1,25 @@
+## December 16 — Automatic sparse attention on Q2
+
+G01.B, ECO-P0-02/05. Original Antirez Q2 C1, 262,273 positions,
+PP2048, chunk 2048 and TG128. With the bitmap override unset,
+`41dc051f6` beat `a34d51395` in all 24 sparse pairs at 4K, 6K and 8K.
+Median paired PP improved 3.12–3.37%. At 8K, AR PP rose from
+1,328.08 to 1,369.53 tok/s and MTP from 1,324.39 to 1,366.92.
+The unchanged 2K path measured 1,681.89 PP / 30.24 TG in AR
+and 1,676.84 / 37.63 in MTP on the rebuilt binary. All 8,192
+output IDs and counts matched the archived controls.
+
+Six separate TG1 traces show the expected Q2 reduction and the
+previous Q4 path. The Q2 attention savings were 50.23–53.40 ms per
+sparse increment. The benchmark and server call the same selector.
+These measurements cover the benchmark through 8K. Both CPU scheduler
+tests passed normally and with ASan/UBSan.
+
+Run `bash evidence/g01-q2-sparse-dpp-auto-walk8k-20261216-r1/replay.sh`
+with the local archives and roadmap. [Replay contract](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-bitmap-selection).
+Independent review exit 0, 162 verified hashes, peak CPU 98 °C and two
+clean external scans. The window is released.
+
 ## December 16 — Sparse Q2 attention at release capacity
 
 G01.B, ECO-P0-02/05. [Offline replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-control-for-the-same-bitmap-reduction)
@@ -8,7 +30,7 @@ AR at 8K rose from 1,324.44 to 1,368.36 tok/s. MTP at 8K rose
 from 1,324.01 to 1,365.17 tok/s. Separate device traces show
 50.37–53.42 ms less attention work at 4K–8K. No 2K or TG gain
 is attributed to the sparse kernel. All 8,192 output IDs and counts
-match the original Q2 reference. Check automatic selection separately.
+match the original Q2 reference. The automatic comparison above uses two builds.
 
 Run `bash evidence/g01-q2-sparse-dpp-walk8k-20261216-r1/replay.sh`
 from this checkout with the archived runs and local roadmap. Independent
