@@ -67,6 +67,18 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>Worst change is the smallest paired percentage. Hold means at least one timing requirement failed. All 8,192 generated IDs matched. All four AR pairs improved prefill at 2K (+7.359% paired median). At 4K and 6K some AR pairs lost more than 3%. MTP missed a timing limit at every depth. Separate traces showed a change in the attention kernels only for AR at 2K. The timing variation remains unresolved. See the <a href="data/g01-halo-q4-quad-walk8k-2026-12-16.json">December 16 walk, traces and limits</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-halo-q4-storage">
+  <h2 id="g01-halo-q4-storage">Q4 memory and timing across four blocks</h2>
+  <p>A separate December 16 experiment kept the same Q4 weights, automatic attention selection and 262,273 positions. The compact layout removed unused raw index rows in the session reservation. The original layout remains the default. All 8,192 output IDs across the two layouts matched the archived controls.</p>
+  <div class="suite-map-table"><table id="g01-halo-q4-storage-table"><thead><tr><th scope="col">Mode and layout</th><th scope="col">Reserved GiB</th><th scope="col">Median PP</th><th scope="col">PP range</th><th scope="col">Median TG</th></tr></thead><tbody>
+    <tr><th scope="row">AR original</th><td data-label="Reserved GiB">9.300</td><td data-label="Median PP">1,240.22</td><td data-label="PP range">883.94–1,423.34</td><td data-label="Median TG">28.41</td></tr>
+    <tr><th scope="row">AR compact</th><td data-label="Reserved GiB">7.801</td><td data-label="Median PP">1,145.20</td><td data-label="PP range">1,114.65–1,218.75</td><td data-label="Median TG">28.10</td></tr>
+    <tr><th scope="row">MTP original</th><td data-label="Reserved GiB">10.317</td><td data-label="Median PP">1,166.87</td><td data-label="PP range">1,051.55–1,241.59</td><td data-label="Median TG">32.31</td></tr>
+    <tr><th scope="row">MTP compact</th><td data-label="Reserved GiB">8.693</td><td data-label="Median PP">1,212.51</td><td data-label="PP range">1,057.77–1,317.55</td><td data-label="Median TG">33.06</td></tr>
+  </tbody></table></div>
+  <p>Each rate in tokens/s uses the sum of four phase times per walk, covering 8,192 prompt tokens and four 128-token decode probes. Medians and ranges cover four walks per row. Snapshot capture and restore are outside the timers. Both modes missed timing limits at individual depths. The smaller reservation did not establish a stable speedup. See the <a href="data/g01-halo-q4-index-storage-2026-12-16.json">paired measurements, clocks and limits</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-q2-auto">
   <h2 id="g01-halo-q2-auto">Automatic first-block selection on Halo Q2</h2>
   <p>December 16 development comparison. The first 2,048 tokens use four-head attention and packed SSM input in both AR and MTP. The next three increments keep their previous kernel sequences. Each C1 walk uses 262,273 allocated positions, YaRN2, 2,048-token chunks and 128 generated tokens per point. Serving cache reuse is off. Snapshot capture and restore are outside PP and TG.</p>
