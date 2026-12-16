@@ -1,0 +1,6053 @@
+{
+  "window": {
+    "plan_sha256": "62c932b70f72be5208dca174eb9f3ac87e365f81852366ec48f169a3448aa0f3",
+    "hashes": 146,
+    "strong_sha256": "6698536428e226b6532a5c372977e54043378fbaf6716152658b3dd8a93f40bc",
+    "release_sha256": "81fc491549967021a29d3409ee2bbdabb0f4ae9b509b3de930f416a0d3639c6f",
+    "released": "2026-12-16T14:42:35.660688+00:00"
+  },
+  "revisions": {
+    "bench": {
+      "build": "a34d51395012683be63ccb0a3b01f91e910609e8",
+      "binary": "809fd229e1b471c8223245411e24e2205ca19318201629200b346a0cfe62cc84"
+    },
+    "prior": {
+      "build": "261df4eb9a0f69c6b2ebb8d7e5ba7bfaad3a7e3c",
+      "binary": "281c1011443fea9ceef9bbea6fd06ab64c5dcb62d54cf36cc159901243afcb0b"
+    }
+  },
+  "gate": {
+    "median_pp_gain_pct": 0.1,
+    "improving_pairs": 3,
+    "max_tg_loss_pct": 2.0,
+    "median_later_loss_pct": 1.0,
+    "max_later_loss_pct": 3.0
+  },
+  "peak_cpu_mc": 94750,
+  "release": {
+    "binary": "b0450556c335fd2fbc7a3066e2f0c294568f96c7954dd2d77b50d236b9b43cf2",
+    "input_sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+    "csv_sha256": "e300e991359460e21610f2a7e1f4e3e8d23450fceb2faaefb12746a0e522f9b0",
+    "observations": {
+      "ar": [
+        {
+          "historical": [
+            828.062214623702,
+            22.523648490934363
+          ],
+          "published": [
+            881.0603741600897,
+            28.11188519061109
+          ]
+        },
+        {
+          "historical": [
+            821.8016013259243,
+            21.03293501366404
+          ],
+          "published": [
+            817.4791540620336,
+            27.486371584840555
+          ]
+        },
+        {
+          "historical": [
+            813.1578807826332,
+            25.62586276361452
+          ],
+          "published": [
+            822.2957639619218,
+            28.359265041225157
+          ]
+        },
+        {
+          "historical": [
+            903.8364234651834,
+            25.7755803717827
+          ],
+          "published": [
+            822.3022160244905,
+            28.117855002481928
+          ]
+        }
+      ],
+      "mtp": [
+        {
+          "historical": [
+            889.8348447367174,
+            31.259633034454186
+          ],
+          "published": [
+            456.0133360298536,
+            30.053046522065067
+          ]
+        },
+        {
+          "historical": [
+            868.102788551653,
+            32.338370453414406
+          ],
+          "published": [
+            743.2851395475313,
+            29.72145148777393
+          ]
+        },
+        {
+          "historical": [
+            852.8078548087332,
+            32.04616074804179
+          ],
+          "published": [
+            760.9074008306691,
+            30.69018294294093
+          ]
+        },
+        {
+          "historical": [
+            885.760694285805,
+            29.40384293088722
+          ],
+          "published": [
+            773.7563648285213,
+            28.060288482099832
+          ]
+        }
+      ]
+    }
+  },
+  "tokens_sha256": "86544731ce691ff0d1e64535328c74c6e002ea749eb43e309db0caf9b6d43dcf",
+  "counts": {
+    "q4-ar": [
+      [
+        0,
+        0,
+        128
+      ],
+      [
+        0,
+        0,
+        128
+      ],
+      [
+        0,
+        0,
+        128
+      ],
+      [
+        0,
+        0,
+        128
+      ]
+    ],
+    "q4-mtp": [
+      [
+        77,
+        57,
+        71
+      ],
+      [
+        75,
+        55,
+        73
+      ],
+      [
+        76,
+        57,
+        71
+      ],
+      [
+        80,
+        50,
+        78
+      ]
+    ]
+  },
+  "output_ids_checked": 8192,
+  "modes": {
+    "ar": {
+      "frontiers": [
+        {
+          "pp": {
+            "paired_pct": [
+              7.1896151582655055,
+              7.5422443423402985,
+              7.527661064591906,
+              7.1905989185209185
+            ],
+            "median_pct": 7.359129991556412,
+            "control": [
+              1596.064574849316,
+              1587.9857279937773,
+              1588.2313434742923,
+              1588.4935595090963
+            ],
+            "control_median": 1588.3624514916942,
+            "current": [
+              1710.8154754583884,
+              1707.7554917205596,
+              1707.7880159326514,
+              1702.7157602199318
+            ],
+            "current_median": 1707.7717538266056
+          },
+          "tg": {
+            "paired_pct": [
+              -0.11340340346326361,
+              0.03490625985178575,
+              -0.2572863318439311,
+              -0.007299233436464103
+            ],
+            "median_pct": -0.060351318449863856,
+            "control": [
+              28.615793021427166,
+              28.52627876926082,
+              28.52243583805415,
+              28.56466176883259
+            ],
+            "control_median": 28.545470269046703,
+            "current": [
+              28.583341738212866,
+              28.536236226254065,
+              28.44905150913388,
+              28.562576767489745
+            ],
+            "current_median": 28.549406496871903
+          },
+          "pp_wins": 4,
+          "timing_pass": true,
+          "frontier": 2048
+        },
+        {
+          "pp": {
+            "paired_pct": [
+              39.992966384636915,
+              -12.830471201915717,
+              -0.08160633945417661,
+              0.23671713691348906
+            ],
+            "median_pct": 0.07755539872965622,
+            "control": [
+              753.0082027827146,
+              1092.7948572587381,
+              1349.5082386048068,
+              1346.4487867872185
+            ],
+            "control_median": 1219.6218220229784,
+            "current": [
+              1054.1585201951643,
+              952.5841278021397,
+              1348.406954330649,
+              1349.6360618053077
+            ],
+            "current_median": 1201.2827372629067
+          },
+          "tg": {
+            "paired_pct": [
+              1.6318813917457708,
+              25.038711643108602,
+              -0.13673106601249652,
+              -0.07421991721443533
+            ],
+            "median_pct": 0.7788307372656678,
+            "control": [
+              27.761123603803494,
+              22.710351112396893,
+              28.47060041034863,
+              28.44756791154095
+            ],
+            "control_median": 28.10434575767222,
+            "current": [
+              28.214152214033504,
+              28.396730440567456,
+              28.431672254907404,
+              28.426454150187485
+            ],
+            "current_median": 28.41159229537747
+          },
+          "pp_wins": 2,
+          "timing_pass": false,
+          "frontier": 4096
+        },
+        {
+          "pp": {
+            "paired_pct": [
+              74.78966282161875,
+              23.803420446202004,
+              -29.36103305766148,
+              0.15618952821809806
+            ],
+            "median_pct": 11.979804987210052,
+            "control": [
+              771.0352944534602,
+              1085.7394403037679,
+              1342.2180601461623,
+              1342.7644069913881
+            ],
+            "control_median": 1213.978750224965,
+            "current": [
+              1347.6899914108783,
+              1344.1825642295141,
+              948.1289718007449,
+              1344.8616643837486
+            ],
+            "current_median": 1344.5221143066315
+          },
+          "tg": {
+            "paired_pct": [
+              14.066169993737976,
+              -0.335352871915906,
+              -0.27139166821794625,
+              -0.04949902332548328
+            ],
+            "median_pct": -0.16044534577171476,
+            "control": [
+              24.807215054927784,
+              28.573591279764795,
+              28.560006545061,
+              28.582281704009763
+            ],
+            "control_median": 28.5667989124129,
+            "current": [
+              28.296640095266085,
+              28.477768920798592,
+              28.482497066855206,
+              28.56813375372214
+            ],
+            "current_median": 28.4801329938269
+          },
+          "pp_wins": 3,
+          "timing_pass": false,
+          "frontier": 6144
+        },
+        {
+          "pp": {
+            "paired_pct": [
+              94.39589464741529,
+              -0.007210274494262592,
+              -0.29792999308434487,
+              -0.008255444443960869
+            ],
+            "median_pct": -0.00773285946911173,
+            "control": [
+              696.6994677459298,
+              1351.5372537167673,
+              1351.2922501481282,
+              1349.3050279603244
+            ],
+            "control_median": 1350.2986390542264,
+            "current": [
+              1354.3551633284808,
+              1351.439804170882,
+              1347.2663452407126,
+              1349.1936368333616
+            ],
+            "current_median": 1350.3167205021218
+          },
+          "tg": {
+            "paired_pct": [
+              21.394750951267948,
+              -1.960261672819008,
+              -0.095662220317283,
+              -0.014452510108919903
+            ],
+            "median_pct": -0.05505736521310145,
+            "control": [
+              23.21753389262404,
+              28.586098210473605,
+              28.524259035718785,
+              28.55974309117017
+            ],
+            "control_median": 28.542001063444477,
+            "current": [
+              28.18486744597718,
+              28.02573588349929,
+              28.496972096196163,
+              28.555615491412837
+            ],
+            "current_median": 28.34091977108667
+          },
+          "pp_wins": 1,
+          "timing_pass": true,
+          "frontier": 8192
+        }
+      ],
+      "whole_pp": {
+        "control": [
+          853.4526881583643,
+          1247.7606901397155,
+          1400.702623520887,
+          1399.5427976253864
+        ],
+        "current": [
+          1327.3559513478235,
+          1282.364434966249,
+          1280.3600560530504,
+          1421.9735094274777
+        ],
+        "paired_pct": [
+          55.52777204464356,
+          2.7732677507783077,
+          -8.591585783236177,
+          1.602717104482232
+        ]
+      },
+      "timing_pass": false,
+      "order": "ABBABAAB",
+      "profiles": {
+        "control": {
+          "blocks": [
+            {
+              "device_ns": 1318486897,
+              "span_ns": 2402393491,
+              "gaps_ns": 1083906594,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 507147,
+                  "p95_ns": 507147
+                },
+                "RmsNormKernel": {
+                  "calls": 6,
+                  "ns": 4542326,
+                  "p95_ns": 1012495
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1276568,
+                  "p95_ns": 579426
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 49,
+                  "ns": 39636447,
+                  "p95_ns": 967416
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 35175595,
+                  "p95_ns": 398550
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 794180,
+                  "p95_ns": 397230
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7953120,
+                  "p95_ns": 4060458
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5535538,
+                  "p95_ns": 157036
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 109638,
+                  "p95_ns": 3520
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 71120,
+                  "p95_ns": 2280
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 79065617,
+                  "p95_ns": 2255824
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 60601763,
+                  "p95_ns": 1717996
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1165850,
+                  "p95_ns": 1165850
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 906817,
+                  "p95_ns": 906817
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 3038246,
+                  "p95_ns": 67558
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 256236,
+                  "p95_ns": 2240
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 138635,
+                  "p95_ns": 3400
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 98,
+                  "ns": 224672,
+                  "p95_ns": 3240
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20832359,
+                  "p95_ns": 466908
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 262752,
+                  "p95_ns": 5320
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 249638,
+                  "p95_ns": 5880
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 202143610,
+                  "p95_ns": 4741122
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 148575108,
+                  "p95_ns": 2019629
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1151931,
+                  "p95_ns": 1151931
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 830499,
+                  "p95_ns": 830499
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1827354,
+                  "p95_ns": 1827354
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1175771,
+                  "p95_ns": 1175771
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1521162,
+                  "p95_ns": 1521162
+                },
+                "HcResidualInputReuse": {
+                  "calls": 47,
+                  "ns": 38283841,
+                  "p95_ns": 828899
+                },
+                "HcDownPackedPanel": {
+                  "calls": 47,
+                  "ns": 32470747,
+                  "p95_ns": 718822
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 48048995,
+                  "p95_ns": 1039933
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 100405605,
+                  "p95_ns": 2221145
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 28387842,
+                  "p95_ns": 848619
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 129461390,
+                  "p95_ns": 3898542
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2485861,
+                  "p95_ns": 75558
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10528338,
+                  "p95_ns": 902377
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46204201,
+                  "p95_ns": 3909382
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6182329,
+                  "p95_ns": 339631
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 829379,
+                  "p95_ns": 70478
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 76759,
+                  "p95_ns": 7000
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 88117,
+                  "p95_ns": 7719
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 220683189,
+                  "p95_ns": 18648813
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7240339,
+                  "p95_ns": 613145
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 21806609,
+                  "p95_ns": 1841273
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2556016,
+                  "p95_ns": 2556016
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 51559,
+                  "p95_ns": 51559
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1520,
+                  "p95_ns": 1520
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 52079,
+                  "p95_ns": 52079
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 2000,
+                  "p95_ns": 2000
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3070483,
+                  "p95_ns": 3070483
+                }
+              },
+              "attention_ns": 220683189,
+              "signature": "b188dc8de19e606adc9da1a09dffef8b39d3c581c354c84a555ab3703d3958af",
+              "normalized": "dafe8a98a078129f6188a9f0e816d3208d92aa9ef436bc827b44e0eb46d72359",
+              "launches": 1395
+            },
+            {
+              "device_ns": 1546550155,
+              "span_ns": 1576719050,
+              "gaps_ns": 30168895,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 486228,
+                  "p95_ns": 486228
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5103152,
+                  "p95_ns": 1113652
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1326528,
+                  "p95_ns": 606065
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 74577803,
+                  "p95_ns": 966574
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 34518264,
+                  "p95_ns": 409990
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 817460,
+                  "p95_ns": 420790
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 8071877,
+                  "p95_ns": 4134336
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5528100,
+                  "p95_ns": 157596
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 103354,
+                  "p95_ns": 3320
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 66117,
+                  "p95_ns": 2200
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 78295960,
+                  "p95_ns": 2219025
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 60378327,
+                  "p95_ns": 1720036
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1170291,
+                  "p95_ns": 1170291
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 919457,
+                  "p95_ns": 919457
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 3054842,
+                  "p95_ns": 69278
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 245828,
+                  "p95_ns": 2240
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 136519,
+                  "p95_ns": 3400
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 98,
+                  "ns": 213992,
+                  "p95_ns": 3320
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20850553,
+                  "p95_ns": 466068
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 240638,
+                  "p95_ns": 5360
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 231714,
+                  "p95_ns": 5560
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 201130319,
+                  "p95_ns": 4788160
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 147391254,
+                  "p95_ns": 2002390
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1186890,
+                  "p95_ns": 1186890
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 833020,
+                  "p95_ns": 833020
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1844194,
+                  "p95_ns": 1844194
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1107492,
+                  "p95_ns": 1107492
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1537081,
+                  "p95_ns": 1537081
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37322340,
+                  "p95_ns": 810940
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 47708361,
+                  "p95_ns": 1044374
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 100317556,
+                  "p95_ns": 2218825
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 27968219,
+                  "p95_ns": 844299
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 128955605,
+                  "p95_ns": 3820465
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2439102,
+                  "p95_ns": 74918
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10489416,
+                  "p95_ns": 902897
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46191678,
+                  "p95_ns": 3961221
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6177041,
+                  "p95_ns": 338671
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3510235,
+                  "p95_ns": 229114
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 78316,
+                  "p95_ns": 7080
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 86077,
+                  "p95_ns": 7480
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 141637,
+                  "p95_ns": 13039
+                },
+                "SelectScoreKernel": {
+                  "calls": 48,
+                  "ns": 20065821,
+                  "p95_ns": 436749
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 1609522,
+                  "p95_ns": 35960
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 426715661,
+                  "p95_ns": 35807943
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7063663,
+                  "p95_ns": 593745
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22609755,
+                  "p95_ns": 1900393
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2554536,
+                  "p95_ns": 2554536
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 50318,
+                  "p95_ns": 50318
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1480,
+                  "p95_ns": 1480
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 55279,
+                  "p95_ns": 55279
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 2000,
+                  "p95_ns": 2000
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3069283,
+                  "p95_ns": 3069283
+                }
+              },
+              "attention_ns": 426715661,
+              "signature": "d94995350c3cfb1616d6a88e07643d82964ce7652d2371f348e7d207f3a5a4fa",
+              "normalized": "d94995350c3cfb1616d6a88e07643d82964ce7652d2371f348e7d207f3a5a4fa",
+              "launches": 1527
+            },
+            {
+              "device_ns": 1532690333,
+              "span_ns": 1558169334,
+              "gaps_ns": 25479001,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 578425,
+                  "p95_ns": 578425
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5114470,
+                  "p95_ns": 1097372
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1290447,
+                  "p95_ns": 584825
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 72855691,
+                  "p95_ns": 845499
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 33689313,
+                  "p95_ns": 382591
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 795980,
+                  "p95_ns": 398310
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7902522,
+                  "p95_ns": 4030699
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5512662,
+                  "p95_ns": 159076
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 103960,
+                  "p95_ns": 3200
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 65039,
+                  "p95_ns": 2120
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 77409618,
+                  "p95_ns": 2185425
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 59447426,
+                  "p95_ns": 1678598
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1207570,
+                  "p95_ns": 1207570
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 908578,
+                  "p95_ns": 908578
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 2964526,
+                  "p95_ns": 67758
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 236995,
+                  "p95_ns": 2080
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 132759,
+                  "p95_ns": 3400
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 98,
+                  "ns": 212273,
+                  "p95_ns": 3160
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20453564,
+                  "p95_ns": 456428
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 233193,
+                  "p95_ns": 5160
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 225437,
+                  "p95_ns": 5240
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 199559357,
+                  "p95_ns": 4775840
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 144263423,
+                  "p95_ns": 1912872
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1123572,
+                  "p95_ns": 1123572
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 798580,
+                  "p95_ns": 798580
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1860114,
+                  "p95_ns": 1860114
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1124531,
+                  "p95_ns": 1124531
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1523602,
+                  "p95_ns": 1523602
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37079749,
+                  "p95_ns": 803260
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 46875946,
+                  "p95_ns": 1023614
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99724105,
+                  "p95_ns": 2195265
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 27919020,
+                  "p95_ns": 833219
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 130038623,
+                  "p95_ns": 3858263
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2425057,
+                  "p95_ns": 73799
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10491776,
+                  "p95_ns": 894257
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46259121,
+                  "p95_ns": 3923782
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6180203,
+                  "p95_ns": 339431
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3538469,
+                  "p95_ns": 232674
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 75118,
+                  "p95_ns": 6719
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 86799,
+                  "p95_ns": 8040
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 139355,
+                  "p95_ns": 12120
+                },
+                "SelectScoreKernel": {
+                  "calls": 48,
+                  "ns": 21044236,
+                  "p95_ns": 446149
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 1864316,
+                  "p95_ns": 42079
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 422387685,
+                  "p95_ns": 35499510
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7030825,
+                  "p95_ns": 592145
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22238406,
+                  "p95_ns": 1866913
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2535977,
+                  "p95_ns": 2535977
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 50518,
+                  "p95_ns": 50518
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1360,
+                  "p95_ns": 1360
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 48399,
+                  "p95_ns": 48399
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 1760,
+                  "p95_ns": 1760
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3059883,
+                  "p95_ns": 3059883
+                }
+              },
+              "attention_ns": 422387685,
+              "signature": "8f1f5ad38827a7665d194b292b7ad89a7e151dab81c2772ac97cd49e4613c489",
+              "normalized": "8f1f5ad38827a7665d194b292b7ad89a7e151dab81c2772ac97cd49e4613c489",
+              "launches": 1527
+            },
+            {
+              "device_ns": 1537185858,
+              "span_ns": 1548234075,
+              "gaps_ns": 11048217,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 579785,
+                  "p95_ns": 579785
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5315548,
+                  "p95_ns": 1217370
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1464603,
+                  "p95_ns": 629184
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 74519736,
+                  "p95_ns": 924697
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 33766668,
+                  "p95_ns": 385990
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 825220,
+                  "p95_ns": 426030
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 8268792,
+                  "p95_ns": 4337371
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5497941,
+                  "p95_ns": 157516
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 101798,
+                  "p95_ns": 3280
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 66959,
+                  "p95_ns": 2840
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 78778384,
+                  "p95_ns": 2317822
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 60441044,
+                  "p95_ns": 1779755
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1209930,
+                  "p95_ns": 1209930
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 953176,
+                  "p95_ns": 953176
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 3004131,
+                  "p95_ns": 67759
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 241034,
+                  "p95_ns": 2160
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 133754,
+                  "p95_ns": 3440
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 98,
+                  "ns": 205231,
+                  "p95_ns": 3040
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20823082,
+                  "p95_ns": 468948
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 236396,
+                  "p95_ns": 5480
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 245356,
+                  "p95_ns": 5560
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 202948714,
+                  "p95_ns": 4901518
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 146702119,
+                  "p95_ns": 1937672
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1172931,
+                  "p95_ns": 1172931
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 876337,
+                  "p95_ns": 876337
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1866673,
+                  "p95_ns": 1866673
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1123412,
+                  "p95_ns": 1123412
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1536762,
+                  "p95_ns": 1536762
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37257587,
+                  "p95_ns": 814420
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 47146779,
+                  "p95_ns": 1025775
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99972658,
+                  "p95_ns": 2204745
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 28004654,
+                  "p95_ns": 834259
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 130447489,
+                  "p95_ns": 3898263
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2476656,
+                  "p95_ns": 76438
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10530055,
+                  "p95_ns": 897617
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46450917,
+                  "p95_ns": 3947901
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6184485,
+                  "p95_ns": 340472
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3534187,
+                  "p95_ns": 236394
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 77400,
+                  "p95_ns": 6800
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 88917,
+                  "p95_ns": 8600
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 141275,
+                  "p95_ns": 12960
+                },
+                "IndexerQueryFloatCarry8Score": {
+                  "calls": 48,
+                  "ns": 6253645,
+                  "p95_ns": 136276
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 2179944,
+                  "p95_ns": 49879
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 428341896,
+                  "p95_ns": 36429606
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7001704,
+                  "p95_ns": 588425
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22477797,
+                  "p95_ns": 1904873
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2535056,
+                  "p95_ns": 2535056
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 48119,
+                  "p95_ns": 48119
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1480,
+                  "p95_ns": 1480
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 51879,
+                  "p95_ns": 51879
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 1800,
+                  "p95_ns": 1800
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3073963,
+                  "p95_ns": 3073963
+                }
+              },
+              "attention_ns": 428341896,
+              "signature": "7f4b1e7731875e4aeae4cd29b9fa609c94bf96704edeec667381c301777f6d09",
+              "normalized": "7f4b1e7731875e4aeae4cd29b9fa609c94bf96704edeec667381c301777f6d09",
+              "launches": 1527
+            }
+          ],
+          "trace_sha256": "935bb6a25b8b4bae9420bf1590fb723c121778a4635fa27fec695bc27c5b5d57"
+        },
+        "current": {
+          "blocks": [
+            {
+              "device_ns": 1201377617,
+              "span_ns": 2134828637,
+              "gaps_ns": 933451020,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 500627,
+                  "p95_ns": 500627
+                },
+                "RmsNormKernel": {
+                  "calls": 6,
+                  "ns": 4538926,
+                  "p95_ns": 989816
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1286447,
+                  "p95_ns": 581585
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 49,
+                  "ns": 38779506,
+                  "p95_ns": 1014735
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 34155258,
+                  "p95_ns": 388470
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 830939,
+                  "p95_ns": 431069
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7944761,
+                  "p95_ns": 4001899
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5634660,
+                  "p95_ns": 159476
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 117158,
+                  "p95_ns": 3480
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 65278,
+                  "p95_ns": 2000
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 76623359,
+                  "p95_ns": 2181506
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 59003958,
+                  "p95_ns": 1718237
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1143611,
+                  "p95_ns": 1143611
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 901577,
+                  "p95_ns": 901577
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 2952768,
+                  "p95_ns": 65839
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 241834,
+                  "p95_ns": 2160
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 132796,
+                  "p95_ns": 3280
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 98,
+                  "ns": 209953,
+                  "p95_ns": 3120
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20650842,
+                  "p95_ns": 464748
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 239873,
+                  "p95_ns": 5280
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 227069,
+                  "p95_ns": 5560
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 198538587,
+                  "p95_ns": 4669322
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 143433356,
+                  "p95_ns": 1923752
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1156491,
+                  "p95_ns": 1156491
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 826899,
+                  "p95_ns": 826899
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1830754,
+                  "p95_ns": 1830754
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1173451,
+                  "p95_ns": 1173451
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1518001,
+                  "p95_ns": 1518001
+                },
+                "HcResidualInputReuse": {
+                  "calls": 47,
+                  "ns": 37666976,
+                  "p95_ns": 819259
+                },
+                "HcDownPackedPanel": {
+                  "calls": 47,
+                  "ns": 31472528,
+                  "p95_ns": 694783
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 46992025,
+                  "p95_ns": 1017495
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99643702,
+                  "p95_ns": 2187545
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 27881341,
+                  "p95_ns": 830700
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 129327317,
+                  "p95_ns": 3833824
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2403741,
+                  "p95_ns": 72758
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10487217,
+                  "p95_ns": 885338
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 45819731,
+                  "p95_ns": 3958180
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6194043,
+                  "p95_ns": 338952
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 834859,
+                  "p95_ns": 71238
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 74277,
+                  "p95_ns": 7159
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 84879,
+                  "p95_ns": 7520
+                },
+                "AttentionScalarHeadQuadScatterAr": {
+                  "calls": 12,
+                  "ns": 122370609,
+                  "p95_ns": 10536256
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7213221,
+                  "p95_ns": 605985
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22524794,
+                  "p95_ns": 1894392
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2544817,
+                  "p95_ns": 2544817
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 51879,
+                  "p95_ns": 51879
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1400,
+                  "p95_ns": 1400
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 48199,
+                  "p95_ns": 48199
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 1760,
+                  "p95_ns": 1760
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3079563,
+                  "p95_ns": 3079563
+                }
+              },
+              "attention_ns": 122370609,
+              "signature": "c6a4810c7ba52cd097cbe2d81599318f1280e1610f77c1090de1bb6c55d93f0f",
+              "normalized": "dafe8a98a078129f6188a9f0e816d3208d92aa9ef436bc827b44e0eb46d72359",
+              "launches": 1395
+            },
+            {
+              "device_ns": 1535875483,
+              "span_ns": 1557110232,
+              "gaps_ns": 21234749,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 565745,
+                  "p95_ns": 565745
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5291948,
+                  "p95_ns": 1263689
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1333327,
+                  "p95_ns": 603785
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 73012014,
+                  "p95_ns": 857459
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 34225390,
+                  "p95_ns": 402190
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 801419,
+                  "p95_ns": 403709
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7986520,
+                  "p95_ns": 4023619
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5656538,
+                  "p95_ns": 163276
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 117236,
+                  "p95_ns": 3640
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 65957,
+                  "p95_ns": 2240
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 78240642,
+                  "p95_ns": 2233904
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 60072012,
+                  "p95_ns": 1740597
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1207249,
+                  "p95_ns": 1207249
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 942776,
+                  "p95_ns": 942776
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 3004925,
+                  "p95_ns": 68318
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 243431,
+                  "p95_ns": 2200
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 134438,
+                  "p95_ns": 3480
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 98,
+                  "ns": 211632,
+                  "p95_ns": 3040
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20934754,
+                  "p95_ns": 471748
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 243075,
+                  "p95_ns": 5400
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 227554,
+                  "p95_ns": 5400
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 200701646,
+                  "p95_ns": 4780000
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 145144838,
+                  "p95_ns": 1948471
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1272408,
+                  "p95_ns": 1272408
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 890978,
+                  "p95_ns": 890978
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1848434,
+                  "p95_ns": 1848434
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1125732,
+                  "p95_ns": 1125732
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1518202,
+                  "p95_ns": 1518202
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37165986,
+                  "p95_ns": 805620
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 47068181,
+                  "p95_ns": 1027134
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99778137,
+                  "p95_ns": 2188905
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 27962340,
+                  "p95_ns": 839378
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 129764028,
+                  "p95_ns": 3862143
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2458057,
+                  "p95_ns": 75358
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10469578,
+                  "p95_ns": 893777
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 45996404,
+                  "p95_ns": 3944381
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6181802,
+                  "p95_ns": 338431
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3650106,
+                  "p95_ns": 239954
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 76358,
+                  "p95_ns": 7519
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 88718,
+                  "p95_ns": 9440
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 141277,
+                  "p95_ns": 13240
+                },
+                "SelectScoreKernel": {
+                  "calls": 48,
+                  "ns": 20187011,
+                  "p95_ns": 435669
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 1649318,
+                  "p95_ns": 37279
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 421094557,
+                  "p95_ns": 35700585
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7100585,
+                  "p95_ns": 617265
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22302283,
+                  "p95_ns": 1896873
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2530537,
+                  "p95_ns": 2530537
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 50559,
+                  "p95_ns": 50559
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1440,
+                  "p95_ns": 1440
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 52238,
+                  "p95_ns": 52238
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 1840,
+                  "p95_ns": 1840
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3083323,
+                  "p95_ns": 3083323
+                }
+              },
+              "attention_ns": 421094557,
+              "signature": "d94995350c3cfb1616d6a88e07643d82964ce7652d2371f348e7d207f3a5a4fa",
+              "normalized": "d94995350c3cfb1616d6a88e07643d82964ce7652d2371f348e7d207f3a5a4fa",
+              "launches": 1527
+            },
+            {
+              "device_ns": 1540514820,
+              "span_ns": 1565878030,
+              "gaps_ns": 25363210,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 498908,
+                  "p95_ns": 498908
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5097754,
+                  "p95_ns": 1095613
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1335325,
+                  "p95_ns": 615024
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 74016464,
+                  "p95_ns": 890538
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 34439055,
+                  "p95_ns": 393350
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 828420,
+                  "p95_ns": 431630
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7941881,
+                  "p95_ns": 4023859
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5642139,
+                  "p95_ns": 161676
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 118117,
+                  "p95_ns": 3600
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 64917,
+                  "p95_ns": 2040
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 78123282,
+                  "p95_ns": 2244984
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 59937895,
+                  "p95_ns": 1711597
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1185011,
+                  "p95_ns": 1185011
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 961735,
+                  "p95_ns": 961735
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 2992564,
+                  "p95_ns": 68158
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 237914,
+                  "p95_ns": 2120
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 133277,
+                  "p95_ns": 3440
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 98,
+                  "ns": 209753,
+                  "p95_ns": 3240
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20670920,
+                  "p95_ns": 467628
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 238911,
+                  "p95_ns": 5240
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 228436,
+                  "p95_ns": 5520
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 199762745,
+                  "p95_ns": 4783040
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 144671932,
+                  "p95_ns": 1933871
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1122892,
+                  "p95_ns": 1122892
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 797059,
+                  "p95_ns": 797059
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1827674,
+                  "p95_ns": 1827674
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1169251,
+                  "p95_ns": 1169251
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1524642,
+                  "p95_ns": 1524642
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37145670,
+                  "p95_ns": 807299
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 46998862,
+                  "p95_ns": 1019815
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99979490,
+                  "p95_ns": 2197145
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 27947300,
+                  "p95_ns": 838499
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 129851546,
+                  "p95_ns": 3863383
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2452059,
+                  "p95_ns": 75278
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10673768,
+                  "p95_ns": 1022133
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46032284,
+                  "p95_ns": 4029539
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6191155,
+                  "p95_ns": 340592
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3646707,
+                  "p95_ns": 238274
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 75399,
+                  "p95_ns": 6719
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 87120,
+                  "p95_ns": 7720
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 142475,
+                  "p95_ns": 13080
+                },
+                "SelectScoreKernel": {
+                  "calls": 48,
+                  "ns": 21220430,
+                  "p95_ns": 451549
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 1924709,
+                  "p95_ns": 43799
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 425301731,
+                  "p95_ns": 36000896
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7048064,
+                  "p95_ns": 591105
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22286842,
+                  "p95_ns": 1875993
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2548936,
+                  "p95_ns": 2548936
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 49759,
+                  "p95_ns": 49759
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1560,
+                  "p95_ns": 1560
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 48398,
+                  "p95_ns": 48398
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 1840,
+                  "p95_ns": 1840
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3079843,
+                  "p95_ns": 3079843
+                }
+              },
+              "attention_ns": 425301731,
+              "signature": "8f1f5ad38827a7665d194b292b7ad89a7e151dab81c2772ac97cd49e4613c489",
+              "normalized": "8f1f5ad38827a7665d194b292b7ad89a7e151dab81c2772ac97cd49e4613c489",
+              "launches": 1527
+            },
+            {
+              "device_ns": 1533067512,
+              "span_ns": 1538973716,
+              "gaps_ns": 5906204,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 574786,
+                  "p95_ns": 574786
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5114193,
+                  "p95_ns": 1129132
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1285889,
+                  "p95_ns": 570186
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 73937550,
+                  "p95_ns": 963416
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 34269333,
+                  "p95_ns": 394430
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 826979,
+                  "p95_ns": 429589
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 8003000,
+                  "p95_ns": 4005380
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5652495,
+                  "p95_ns": 161236
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 118919,
+                  "p95_ns": 3560
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 65720,
+                  "p95_ns": 2280
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 78231876,
+                  "p95_ns": 2248664
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 59943256,
+                  "p95_ns": 1714197
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1168970,
+                  "p95_ns": 1168970
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 918617,
+                  "p95_ns": 918617
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 2988242,
+                  "p95_ns": 67118
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 243754,
+                  "p95_ns": 2200
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 133678,
+                  "p95_ns": 3400
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 98,
+                  "ns": 223797,
+                  "p95_ns": 3000
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20736243,
+                  "p95_ns": 463988
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 241078,
+                  "p95_ns": 5480
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 228474,
+                  "p95_ns": 5400
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 202817551,
+                  "p95_ns": 4899317
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 146596444,
+                  "p95_ns": 1946151
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1191810,
+                  "p95_ns": 1191810
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 866898,
+                  "p95_ns": 866898
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1835274,
+                  "p95_ns": 1835274
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1101212,
+                  "p95_ns": 1101212
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1532161,
+                  "p95_ns": 1532161
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37120744,
+                  "p95_ns": 804860
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 46915825,
+                  "p95_ns": 1015415
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99818298,
+                  "p95_ns": 2201825
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 27989860,
+                  "p95_ns": 834779
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 129949101,
+                  "p95_ns": 3848344
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2446015,
+                  "p95_ns": 74158
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10458897,
+                  "p95_ns": 886737
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46021128,
+                  "p95_ns": 3895423
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6218002,
+                  "p95_ns": 345551
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3589948,
+                  "p95_ns": 234354
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 74357,
+                  "p95_ns": 6760
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 85638,
+                  "p95_ns": 7800
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 141477,
+                  "p95_ns": 13119
+                },
+                "IndexerQueryFloatCarry8Score": {
+                  "calls": 48,
+                  "ns": 6209045,
+                  "p95_ns": 135077
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 2157788,
+                  "p95_ns": 49959
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 427965065,
+                  "p95_ns": 36523484
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7060986,
+                  "p95_ns": 598465
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22248203,
+                  "p95_ns": 1875873
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2536176,
+                  "p95_ns": 2536176
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 49439,
+                  "p95_ns": 49439
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1440,
+                  "p95_ns": 1440
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 49399,
+                  "p95_ns": 49399
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 1840,
+                  "p95_ns": 1840
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3110642,
+                  "p95_ns": 3110642
+                }
+              },
+              "attention_ns": 427965065,
+              "signature": "7f4b1e7731875e4aeae4cd29b9fa609c94bf96704edeec667381c301777f6d09",
+              "normalized": "7f4b1e7731875e4aeae4cd29b9fa609c94bf96704edeec667381c301777f6d09",
+              "launches": 1527
+            }
+          ],
+          "trace_sha256": "97402ba23baa47aefb6783c2bf8b75c31e93efd585ace7500925500c276683d7"
+        }
+      },
+      "same_launches": [
+        false,
+        true,
+        true,
+        true
+      ],
+      "runs": {
+        "timing-q4-ar-control-a": {
+          "points": [
+            {
+              "capture_ns": 13044558,
+              "restore_ns": 0,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4472826492,
+              "outside_calls_ns": 227947,
+              "pp_ns": 1283156103,
+              "tg_ns": 4473054439,
+              "reader_observation_ns": 1283139283
+            },
+            {
+              "capture_ns": 13538846,
+              "restore_ns": 4354973,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4610435495,
+              "outside_calls_ns": 328890,
+              "pp_ns": 2719757889,
+              "tg_ns": 4610764385,
+              "reader_observation_ns": 2719736739
+            },
+            {
+              "capture_ns": 21612436,
+              "restore_ns": 4713394,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 5159357676,
+              "outside_calls_ns": 431511,
+              "pp_ns": 2656168939,
+              "tg_ns": 5159789187,
+              "reader_observation_ns": 2656152159
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5450516,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 5511578248,
+              "outside_calls_ns": 1496508,
+              "pp_ns": 2939574515,
+              "tg_ns": 5513074756,
+              "reader_observation_ns": 2939558175
+            }
+          ],
+          "seconds": 50.0321,
+          "peak_cpu_mc": 78250,
+          "lowest_available_bytes": 39204700160,
+          "system_delta": {
+            "pgmajfault": 5,
+            "pgscan_kswapd": 91316,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-ar-current-a": {
+          "points": [
+            {
+              "capture_ns": 10351713,
+              "restore_ns": 0,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4477870354,
+              "outside_calls_ns": 262440,
+              "pp_ns": 1197089943,
+              "tg_ns": 4478132794,
+              "reader_observation_ns": 1197074593
+            },
+            {
+              "capture_ns": 12726375,
+              "restore_ns": 4374482,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4536442844,
+              "outside_calls_ns": 287483,
+              "pp_ns": 1942781812,
+              "tg_ns": 4536730327,
+              "reader_observation_ns": 1942764632
+            },
+            {
+              "capture_ns": 20326377,
+              "restore_ns": 4706833,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4523212826,
+              "outside_calls_ns": 292423,
+              "pp_ns": 1519637315,
+              "tg_ns": 4523505249,
+              "reader_observation_ns": 1519619835
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5555952,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4541097011,
+              "outside_calls_ns": 347090,
+              "pp_ns": 1512158742,
+              "tg_ns": 4541444101,
+              "reader_observation_ns": 1512141253
+            }
+          ],
+          "seconds": 52.2294,
+          "peak_cpu_mc": 80375,
+          "lowest_available_bytes": 39154651136,
+          "system_delta": {
+            "pgmajfault": 25,
+            "pgscan_kswapd": 306339,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-ar-control-b": {
+          "points": [
+            {
+              "capture_ns": 11415566,
+              "restore_ns": 0,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4486839886,
+              "outside_calls_ns": 250808,
+              "pp_ns": 1289684135,
+              "tg_ns": 4487090694,
+              "reader_observation_ns": 1289668545
+            },
+            {
+              "capture_ns": 12410432,
+              "restore_ns": 4308553,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 5634263146,
+              "outside_calls_ns": 1933290,
+              "pp_ns": 1874093739,
+              "tg_ns": 5636196436,
+              "reader_observation_ns": 1874077680
+            },
+            {
+              "capture_ns": 21706041,
+              "restore_ns": 4664395,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4479414969,
+              "outside_calls_ns": 245944,
+              "pp_ns": 1886272087,
+              "tg_ns": 4479660913,
+              "reader_observation_ns": 1886255727
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5566272,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4477442269,
+              "outside_calls_ns": 258712,
+              "pp_ns": 1515311542,
+              "tg_ns": 4477700981,
+              "reader_observation_ns": 1515295473
+            }
+          ],
+          "seconds": 52.4168,
+          "peak_cpu_mc": 82125,
+          "lowest_available_bytes": 39243145216,
+          "system_delta": {
+            "pgmajfault": 0,
+            "pgscan_kswapd": 350968,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-ar-current-b": {
+          "points": [
+            {
+              "capture_ns": 10924219,
+              "restore_ns": 0,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4485289635,
+              "outside_calls_ns": 235330,
+              "pp_ns": 1199234908,
+              "tg_ns": 4485524965,
+              "reader_observation_ns": 1199220448
+            },
+            {
+              "capture_ns": 12891080,
+              "restore_ns": 4457150,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4507252877,
+              "outside_calls_ns": 308311,
+              "pp_ns": 2149941344,
+              "tg_ns": 4507561188,
+              "reader_observation_ns": 2149922924
+            },
+            {
+              "capture_ns": 20373575,
+              "restore_ns": 4620275,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4494479631,
+              "outside_calls_ns": 254502,
+              "pp_ns": 1523602563,
+              "tg_ns": 4494734133,
+              "reader_observation_ns": 1523587393
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5563022,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4566879224,
+              "outside_calls_ns": 351429,
+              "pp_ns": 1515420808,
+              "tg_ns": 4567230653,
+              "reader_observation_ns": 1515404029
+            }
+          ],
+          "seconds": 51.1508,
+          "peak_cpu_mc": 81000,
+          "lowest_available_bytes": 39280599040,
+          "system_delta": {
+            "pgmajfault": 6,
+            "pgscan_kswapd": 291759,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-ar-control-c": {
+          "points": [
+            {
+              "capture_ns": 12250185,
+              "restore_ns": 0,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4487451251,
+              "outside_calls_ns": 244005,
+              "pp_ns": 1289484689,
+              "tg_ns": 4487695256,
+              "reader_observation_ns": 1289468819
+            },
+            {
+              "capture_ns": 11433815,
+              "restore_ns": 4334292,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4495606006,
+              "outside_calls_ns": 259840,
+              "pp_ns": 1517589846,
+              "tg_ns": 4495865846,
+              "reader_observation_ns": 1517575496
+            },
+            {
+              "capture_ns": 19945864,
+              "restore_ns": 4661454,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4481557226,
+              "outside_calls_ns": 234464,
+              "pp_ns": 1525832546,
+              "tg_ns": 4481791690,
+              "reader_observation_ns": 1525816406
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5816955,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4487157299,
+              "outside_calls_ns": 251115,
+              "pp_ns": 1515586284,
+              "tg_ns": 4487408414,
+              "reader_observation_ns": 1515569665
+            }
+          ],
+          "seconds": 44.5549,
+          "peak_cpu_mc": 86250,
+          "lowest_available_bytes": 39187349504,
+          "system_delta": {
+            "pgmajfault": 0,
+            "pgscan_kswapd": 296895,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-ar-current-c": {
+          "points": [
+            {
+              "capture_ns": 10854170,
+              "restore_ns": 0,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4499022659,
+              "outside_calls_ns": 248607,
+              "pp_ns": 1199212069,
+              "tg_ns": 4499271266,
+              "reader_observation_ns": 1199198489
+            },
+            {
+              "capture_ns": 11815177,
+              "restore_ns": 4443349,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4501779864,
+              "outside_calls_ns": 241644,
+              "pp_ns": 1518829307,
+              "tg_ns": 4502021508,
+              "reader_observation_ns": 1518813348
+            },
+            {
+              "capture_ns": 22583568,
+              "restore_ns": 4649404,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4493742657,
+              "outside_calls_ns": 245342,
+              "pp_ns": 2160043687,
+              "tg_ns": 4493987999,
+              "reader_observation_ns": 2160028607
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5609480,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4491445614,
+              "outside_calls_ns": 259665,
+              "pp_ns": 1520115163,
+              "tg_ns": 4491705279,
+              "reader_observation_ns": 1520075834
+            }
+          ],
+          "seconds": 49.056,
+          "peak_cpu_mc": 82750,
+          "lowest_available_bytes": 39225434112,
+          "system_delta": {
+            "pgmajfault": 4,
+            "pgscan_kswapd": 330477,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-ar-control-d": {
+          "points": [
+            {
+              "capture_ns": 11350297,
+              "restore_ns": 0,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4480853392,
+              "outside_calls_ns": 207894,
+              "pp_ns": 1289271831,
+              "tg_ns": 4481061286,
+              "reader_observation_ns": 1289255771
+            },
+            {
+              "capture_ns": 11514074,
+              "restore_ns": 4281774,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4499263158,
+              "outside_calls_ns": 242754,
+              "pp_ns": 1521038171,
+              "tg_ns": 4499505912,
+              "reader_observation_ns": 1521022332
+            },
+            {
+              "capture_ns": 19903454,
+              "restore_ns": 4740792,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4478046460,
+              "outside_calls_ns": 252415,
+              "pp_ns": 1525211712,
+              "tg_ns": 4478298875,
+              "reader_observation_ns": 1525196213
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5463104,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4481584559,
+              "outside_calls_ns": 248474,
+              "pp_ns": 1517818401,
+              "tg_ns": 4481833033,
+              "reader_observation_ns": 1517802521
+            }
+          ],
+          "seconds": 44.2742,
+          "peak_cpu_mc": 85625,
+          "lowest_available_bytes": 39318568960,
+          "system_delta": {
+            "pgmajfault": 14,
+            "pgscan_kswapd": 226802,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-ar-current-d": {
+          "points": [
+            {
+              "capture_ns": 10876229,
+              "restore_ns": 0,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4481152861,
+              "outside_calls_ns": 235532,
+              "pp_ns": 1202784427,
+              "tg_ns": 4481388393,
+              "reader_observation_ns": 1202770547
+            },
+            {
+              "capture_ns": 11460874,
+              "restore_ns": 4336082,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4502580691,
+              "outside_calls_ns": 267231,
+              "pp_ns": 1517446116,
+              "tg_ns": 4502847922,
+              "reader_observation_ns": 1517430796
+            },
+            {
+              "capture_ns": 21048565,
+              "restore_ns": 4742752,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4480268123,
+              "outside_calls_ns": 248564,
+              "pp_ns": 1522833206,
+              "tg_ns": 4480516687,
+              "reader_observation_ns": 1522814367
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5708688,
+              "counts": [
+                0,
+                0,
+                128
+              ],
+              "executor_ns": 4482234340,
+              "outside_calls_ns": 246524,
+              "pp_ns": 1517943714,
+              "tg_ns": 4482480864,
+              "reader_observation_ns": 1517926174
+            }
+          ],
+          "seconds": 44.3422,
+          "peak_cpu_mc": 85750,
+          "lowest_available_bytes": 39330103296,
+          "system_delta": {
+            "pgmajfault": 38,
+            "pgscan_kswapd": 205105,
+            "pswpout": 0
+          }
+        }
+      }
+    },
+    "mtp": {
+      "frontiers": [
+        {
+          "pp": {
+            "paired_pct": [
+              81.44247469100338,
+              -15.278313052005398,
+              -16.713759837733644,
+              4.389785983467065
+            ],
+            "median_pct": -5.444263534269167,
+            "control": [
+              912.7746936107839,
+              1330.1098484857193,
+              1119.0378612133597,
+              948.222881719982
+            ],
+            "control_median": 1033.6303714666708,
+            "current": [
+              1656.1609924406303,
+              1126.8915018985165,
+              932.0045605968477,
+              989.8478368737532
+            ],
+            "current_median": 1058.3696693861348
+          },
+          "tg": {
+            "paired_pct": [
+              23.892527407053233,
+              -1.199380209436396,
+              -7.897499020183584,
+              -3.382233790591105
+            ],
+            "median_pct": -2.2908070000137504,
+            "control": [
+              27.52464737018434,
+              34.37567832713649,
+              34.248712817314676,
+              32.192267982506706
+            ],
+            "control_median": 33.22049039991069,
+            "current": [
+              34.10098128680039,
+              33.9633832444213,
+              31.54392105814176,
+              31.103450216844724
+            ],
+            "current_median": 32.75365215128153
+          },
+          "pp_wins": 2,
+          "timing_pass": false,
+          "frontier": 2048
+        },
+        {
+          "pp": {
+            "paired_pct": [
+              0.09905256135833707,
+              -4.666161875393926,
+              0.3635857555457589,
+              0.9651649615111557
+            ],
+            "median_pct": 0.23131915845204798,
+            "control": [
+              1345.2997023664982,
+              1350.6000560083555,
+              1344.0746035329064,
+              1333.3464593306064
+            ],
+            "control_median": 1344.6871529497023,
+            "current": [
+              1346.6322561796383,
+              1287.5788711058447,
+              1348.96146733526,
+              1346.215452171615
+            ],
+            "current_median": 1346.4238541756267
+          },
+          "tg": {
+            "paired_pct": [
+              -2.4058948088329313,
+              0.38106284046788286,
+              -0.04188415826854586,
+              1.1084946618618696
+            ],
+            "median_pct": 0.1695893410996685,
+            "control": [
+              33.01210994319052,
+              33.24959963702493,
+              33.33456817074301,
+              32.17576392325883
+            ],
+            "control_median": 33.13085479010772,
+            "current": [
+              32.217873303781076,
+              33.37630150584597,
+              33.32060626745224,
+              32.532430548761425
+            ],
+            "current_median": 32.92651840810683
+          },
+          "pp_wins": 3,
+          "timing_pass": false,
+          "frontier": 4096
+        },
+        {
+          "pp": {
+            "paired_pct": [
+              0.09188057705880048,
+              0.09648853068826568,
+              0.06767334745201303,
+              -4.25342284285507
+            ],
+            "median_pct": 0.07977696225540676,
+            "control": [
+              1341.9888952319197,
+              1342.789762386218,
+              1343.0180401468763,
+              1337.6861850809332
+            ],
+            "control_median": 1342.389328809069,
+            "current": [
+              1343.221922372924,
+              1344.0854004981768,
+              1343.926905411528,
+              1280.7887353189842
+            ],
+            "current_median": 1343.574413892226
+          },
+          "tg": {
+            "paired_pct": [
+              -0.029202640020742354,
+              -0.19031767428164814,
+              -0.3854481260567644,
+              1.5976189402018726
+            ],
+            "median_pct": -0.10976015715119525,
+            "control": [
+              34.42103632427331,
+              34.541607050540215,
+              34.55810815334632,
+              31.04417511054385
+            ],
+            "control_median": 34.48132168740676,
+            "current": [
+              34.41098447294412,
+              34.47586826734212,
+              34.424904573068574,
+              31.540142731939333
+            ],
+            "current_median": 34.41794452300635
+          },
+          "pp_wins": 3,
+          "timing_pass": false,
+          "frontier": 6144
+        },
+        {
+          "pp": {
+            "paired_pct": [
+              0.16820504310777196,
+              0.08304363851328045,
+              -2.1101842184804376,
+              0.30212855358142665
+            ],
+            "median_pct": 0.1256243408105262,
+            "control": [
+              1347.9521641526667,
+              1348.0994829855488,
+              1349.5926794202446,
+              1329.620958039203
+            ],
+            "control_median": 1348.0258235691076,
+            "current": [
+              1350.2194876714518,
+              1349.2189938469987,
+              1321.1137876853513,
+              1333.6381226078424
+            ],
+            "current_median": 1341.4285582274206
+          },
+          "tg": {
+            "paired_pct": [
+              3.0650278916823037,
+              -0.11235402609366396,
+              11.29428079738728,
+              -3.616684678388382
+            ],
+            "median_pct": 1.4763369327943199,
+            "control": [
+              30.035794268478362,
+              31.178045751679083,
+              27.943280083025893,
+              30.54584342111602
+            ],
+            "control_median": 30.290818844797194,
+            "current": [
+              30.95639974029554,
+              31.143015962019746,
+              31.099272599603232,
+              29.441096582220013
+            ],
+            "current_median": 31.02783616994939
+          },
+          "pp_wins": 3,
+          "timing_pass": false,
+          "frontier": 8192
+        }
+      ],
+      "whole_pp": {
+        "control": [
+          1202.6754220630912,
+          1342.8530513845362,
+          1280.7430056446244,
+          1210.5619635680582
+        ],
+        "current": [
+          1412.6796842637038,
+          1270.1565114963742,
+          1206.5301152555317,
+          1218.146637733279
+        ],
+        "paired_pct": [
+          17.461424616158496,
+          -5.413588613676601,
+          -5.794518499184765,
+          0.6265415892355852
+        ]
+      },
+      "timing_pass": false,
+      "order": "BAABABBA",
+      "profiles": {
+        "control": {
+          "blocks": [
+            {
+              "device_ns": 1246043584,
+              "span_ns": 2186740019,
+              "gaps_ns": 940696435,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 528027,
+                  "p95_ns": 528027
+                },
+                "RmsNormKernel": {
+                  "calls": 6,
+                  "ns": 4619284,
+                  "p95_ns": 1089132
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1431884,
+                  "p95_ns": 605945
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 49,
+                  "ns": 39991039,
+                  "p95_ns": 997215
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 34348425,
+                  "p95_ns": 398030
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 803420,
+                  "p95_ns": 405270
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7765365,
+                  "p95_ns": 3908062
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5428943,
+                  "p95_ns": 154796
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 115755,
+                  "p95_ns": 3360
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 64559,
+                  "p95_ns": 2280
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 77466661,
+                  "p95_ns": 2269223
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 59213633,
+                  "p95_ns": 1695958
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1173331,
+                  "p95_ns": 1173331
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 920777,
+                  "p95_ns": 920777
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 2967362,
+                  "p95_ns": 65838
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 240914,
+                  "p95_ns": 2200
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 134118,
+                  "p95_ns": 3440
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 99,
+                  "ns": 191914,
+                  "p95_ns": 2520
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20536442,
+                  "p95_ns": 461789
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 256989,
+                  "p95_ns": 5360
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 240518,
+                  "p95_ns": 5600
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 199216644,
+                  "p95_ns": 4700802
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 143859034,
+                  "p95_ns": 1933591
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1165051,
+                  "p95_ns": 1165051
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 901377,
+                  "p95_ns": 901377
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1841633,
+                  "p95_ns": 1841633
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1180851,
+                  "p95_ns": 1180851
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1532322,
+                  "p95_ns": 1532322
+                },
+                "HcResidualInputReuse": {
+                  "calls": 47,
+                  "ns": 37690013,
+                  "p95_ns": 821100
+                },
+                "HcDownPackedPanel": {
+                  "calls": 47,
+                  "ns": 32139872,
+                  "p95_ns": 703343
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 47119619,
+                  "p95_ns": 1022454
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99523656,
+                  "p95_ns": 2191905
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 27895498,
+                  "p95_ns": 832299
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 129725828,
+                  "p95_ns": 3932942
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2425901,
+                  "p95_ns": 73998
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10457298,
+                  "p95_ns": 891337
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46159842,
+                  "p95_ns": 3935741
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6184649,
+                  "p95_ns": 339512
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 823419,
+                  "p95_ns": 71398
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 75958,
+                  "p95_ns": 7160
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 87560,
+                  "p95_ns": 7880
+                },
+                "AttentionScalarHeadTripleDenseFinalized": {
+                  "calls": 12,
+                  "ns": 161411828,
+                  "p95_ns": 13973489
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7204261,
+                  "p95_ns": 616544
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 23274413,
+                  "p95_ns": 2023829
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2540896,
+                  "p95_ns": 2540896
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 47999,
+                  "p95_ns": 47999
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1560,
+                  "p95_ns": 1560
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 51759,
+                  "p95_ns": 51759
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 1840,
+                  "p95_ns": 1840
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3063643,
+                  "p95_ns": 3063643
+                }
+              },
+              "attention_ns": 161411828,
+              "signature": "14b87b456713175f690d35fa0682e1427840a4c746a9ae79e4f7d660b9960fcb",
+              "normalized": "14b87b456713175f690d35fa0682e1427840a4c746a9ae79e4f7d660b9960fcb",
+              "launches": 1396
+            },
+            {
+              "device_ns": 1532764873,
+              "span_ns": 1562475275,
+              "gaps_ns": 29710402,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 574306,
+                  "p95_ns": 574306
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5183872,
+                  "p95_ns": 1197970
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1501763,
+                  "p95_ns": 600385
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 73810753,
+                  "p95_ns": 947776
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 34045233,
+                  "p95_ns": 380111
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 795380,
+                  "p95_ns": 397910
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7913522,
+                  "p95_ns": 3992060
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5431462,
+                  "p95_ns": 157076
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 114476,
+                  "p95_ns": 3360
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 65119,
+                  "p95_ns": 2280
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 77749211,
+                  "p95_ns": 2219464
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 59648340,
+                  "p95_ns": 1687758
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1147811,
+                  "p95_ns": 1147811
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 933657,
+                  "p95_ns": 933657
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 2950487,
+                  "p95_ns": 63878
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 241315,
+                  "p95_ns": 2160
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 133200,
+                  "p95_ns": 3400
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 99,
+                  "ns": 193391,
+                  "p95_ns": 2679
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20745880,
+                  "p95_ns": 468788
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 239835,
+                  "p95_ns": 5520
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 222876,
+                  "p95_ns": 5280
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 199618235,
+                  "p95_ns": 4727802
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 144554529,
+                  "p95_ns": 1930991
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1174611,
+                  "p95_ns": 1174611
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 834339,
+                  "p95_ns": 834339
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1850873,
+                  "p95_ns": 1850873
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1121771,
+                  "p95_ns": 1121771
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1550361,
+                  "p95_ns": 1550361
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37046950,
+                  "p95_ns": 803780
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 47140293,
+                  "p95_ns": 1027735
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99729133,
+                  "p95_ns": 2189545
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 28001821,
+                  "p95_ns": 834739
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 129928741,
+                  "p95_ns": 3846303
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2442420,
+                  "p95_ns": 74278
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10527655,
+                  "p95_ns": 892017
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46407157,
+                  "p95_ns": 3929902
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6191520,
+                  "p95_ns": 340551
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3487073,
+                  "p95_ns": 227474
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 75356,
+                  "p95_ns": 6520
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 85840,
+                  "p95_ns": 7720
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 139594,
+                  "p95_ns": 12840
+                },
+                "SelectScoreKernel": {
+                  "calls": 48,
+                  "ns": 20016617,
+                  "p95_ns": 428469
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 1597081,
+                  "p95_ns": 35599
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 420726606,
+                  "p95_ns": 35801062
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7065464,
+                  "p95_ns": 608223
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22116807,
+                  "p95_ns": 1865633
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2535296,
+                  "p95_ns": 2535296
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 47879,
+                  "p95_ns": 47879
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1440,
+                  "p95_ns": 1440
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 48918,
+                  "p95_ns": 48918
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 2000,
+                  "p95_ns": 2000
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3056604,
+                  "p95_ns": 3056604
+                }
+              },
+              "attention_ns": 420726606,
+              "signature": "ee451a8ee35f001f4ee385cfe75ab934ddf717863156d1a9634c37e6cbe3879a",
+              "normalized": "ee451a8ee35f001f4ee385cfe75ab934ddf717863156d1a9634c37e6cbe3879a",
+              "launches": 1528
+            },
+            {
+              "device_ns": 1542179341,
+              "span_ns": 1567102209,
+              "gaps_ns": 24922868,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 581145,
+                  "p95_ns": 581145
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5215628,
+                  "p95_ns": 1210850
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1348604,
+                  "p95_ns": 615783
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 74408329,
+                  "p95_ns": 941057
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 34250063,
+                  "p95_ns": 399350
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 798979,
+                  "p95_ns": 401069
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7859243,
+                  "p95_ns": 3945741
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5443099,
+                  "p95_ns": 154836
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 114434,
+                  "p95_ns": 3360
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 63840,
+                  "p95_ns": 2120
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 78255516,
+                  "p95_ns": 2244104
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 60095332,
+                  "p95_ns": 1755316
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1165451,
+                  "p95_ns": 1165451
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 921697,
+                  "p95_ns": 921697
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 2972880,
+                  "p95_ns": 65398
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 239235,
+                  "p95_ns": 2160
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 134358,
+                  "p95_ns": 3320
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 99,
+                  "ns": 190236,
+                  "p95_ns": 2680
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20966953,
+                  "p95_ns": 472388
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 239794,
+                  "p95_ns": 5439
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 225512,
+                  "p95_ns": 5400
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 199756909,
+                  "p95_ns": 4823679
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 144612933,
+                  "p95_ns": 1920592
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1130972,
+                  "p95_ns": 1130972
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 817820,
+                  "p95_ns": 817820
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1835594,
+                  "p95_ns": 1835594
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1170331,
+                  "p95_ns": 1170331
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1534281,
+                  "p95_ns": 1534281
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37106668,
+                  "p95_ns": 805820
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 47241905,
+                  "p95_ns": 1022695
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99717100,
+                  "p95_ns": 2196865
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 27994259,
+                  "p95_ns": 831819
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 129913936,
+                  "p95_ns": 3843822
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2457137,
+                  "p95_ns": 75158
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10556374,
+                  "p95_ns": 913217
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46530754,
+                  "p95_ns": 3948541
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6182362,
+                  "p95_ns": 339952
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3494509,
+                  "p95_ns": 229794
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 74919,
+                  "p95_ns": 6919
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 86358,
+                  "p95_ns": 7680
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 140316,
+                  "p95_ns": 13040
+                },
+                "SelectScoreKernel": {
+                  "calls": 48,
+                  "ns": 21073192,
+                  "p95_ns": 454989
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 1872354,
+                  "p95_ns": 42119
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 425935394,
+                  "p95_ns": 36099694
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7027109,
+                  "p95_ns": 596145
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22711871,
+                  "p95_ns": 2178146
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2537216,
+                  "p95_ns": 2537216
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 46519,
+                  "p95_ns": 46519
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1720,
+                  "p95_ns": 1720
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 53358,
+                  "p95_ns": 53358
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 1840,
+                  "p95_ns": 1840
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3073003,
+                  "p95_ns": 3073003
+                }
+              },
+              "attention_ns": 425935394,
+              "signature": "840eb4c85612ae001891f57cf1386131afd6f865ea40cd0048bd12ba32367b84",
+              "normalized": "840eb4c85612ae001891f57cf1386131afd6f865ea40cd0048bd12ba32367b84",
+              "launches": 1528
+            },
+            {
+              "device_ns": 1537162385,
+              "span_ns": 1556197102,
+              "gaps_ns": 19034717,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 609105,
+                  "p95_ns": 609105
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5377143,
+                  "p95_ns": 1385885
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1362846,
+                  "p95_ns": 633344
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 74633008,
+                  "p95_ns": 916617
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 34042666,
+                  "p95_ns": 392670
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 794300,
+                  "p95_ns": 397310
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7956760,
+                  "p95_ns": 3993459
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5546622,
+                  "p95_ns": 156996
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 114557,
+                  "p95_ns": 3320
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 78839,
+                  "p95_ns": 2360
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 78443112,
+                  "p95_ns": 2270703
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 60211011,
+                  "p95_ns": 1733557
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1219010,
+                  "p95_ns": 1219010
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 955776,
+                  "p95_ns": 955776
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 2993608,
+                  "p95_ns": 67599
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 241276,
+                  "p95_ns": 2160
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 133913,
+                  "p95_ns": 3519
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 99,
+                  "ns": 190791,
+                  "p95_ns": 2640
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20623766,
+                  "p95_ns": 464068
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 240392,
+                  "p95_ns": 5480
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 224113,
+                  "p95_ns": 5360
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 202521838,
+                  "p95_ns": 4933157
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 146603726,
+                  "p95_ns": 1948432
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1129252,
+                  "p95_ns": 1129252
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 844339,
+                  "p95_ns": 844339
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1842154,
+                  "p95_ns": 1842154
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1123852,
+                  "p95_ns": 1123852
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1539641,
+                  "p95_ns": 1539641
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37069549,
+                  "p95_ns": 803900
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 47261093,
+                  "p95_ns": 1033214
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99871614,
+                  "p95_ns": 2205865
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 28020654,
+                  "p95_ns": 833739
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 130220371,
+                  "p95_ns": 3856142
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2510894,
+                  "p95_ns": 76678
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10511457,
+                  "p95_ns": 902498
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46510231,
+                  "p95_ns": 3987140
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6201440,
+                  "p95_ns": 340072
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3532551,
+                  "p95_ns": 235194
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 76318,
+                  "p95_ns": 6840
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 87237,
+                  "p95_ns": 7959
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 140355,
+                  "p95_ns": 12960
+                },
+                "IndexerQueryFloatCarry8Score": {
+                  "calls": 48,
+                  "ns": 6223564,
+                  "p95_ns": 139036
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 2170705,
+                  "p95_ns": 49439
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 430095809,
+                  "p95_ns": 37130269
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 6972230,
+                  "p95_ns": 585106
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22386600,
+                  "p95_ns": 1907432
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2541896,
+                  "p95_ns": 2541896
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 48678,
+                  "p95_ns": 48678
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1440,
+                  "p95_ns": 1440
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 47879,
+                  "p95_ns": 47879
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 1880,
+                  "p95_ns": 1880
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3060524,
+                  "p95_ns": 3060524
+                }
+              },
+              "attention_ns": 430095809,
+              "signature": "29e6e5385762e60bc73071a708d6e686c93def827a9af1eee8f9f5ef29af44c8",
+              "normalized": "29e6e5385762e60bc73071a708d6e686c93def827a9af1eee8f9f5ef29af44c8",
+              "launches": 1528
+            }
+          ],
+          "trace_sha256": "add48d77de15f8b7806de76c7cfe2c8f518df37510f87ca66f7ccd5ac6deb2a7"
+        },
+        "current": {
+          "blocks": [
+            {
+              "device_ns": 1243937400,
+              "span_ns": 2083786738,
+              "gaps_ns": 839849338,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 552026,
+                  "p95_ns": 552026
+                },
+                "RmsNormKernel": {
+                  "calls": 6,
+                  "ns": 4532727,
+                  "p95_ns": 987655
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1511872,
+                  "p95_ns": 654904
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 49,
+                  "ns": 39293415,
+                  "p95_ns": 1019015
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 34232374,
+                  "p95_ns": 377831
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 796700,
+                  "p95_ns": 398510
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7820003,
+                  "p95_ns": 3921461
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5482058,
+                  "p95_ns": 156676
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 116917,
+                  "p95_ns": 3480
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 65960,
+                  "p95_ns": 2120
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 77288617,
+                  "p95_ns": 2259703
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 59194438,
+                  "p95_ns": 1707877
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1161891,
+                  "p95_ns": 1161891
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 899417,
+                  "p95_ns": 899417
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 2962327,
+                  "p95_ns": 66198
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 239756,
+                  "p95_ns": 2160
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 132997,
+                  "p95_ns": 3320
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 99,
+                  "ns": 295229,
+                  "p95_ns": 7120
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20308132,
+                  "p95_ns": 456269
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 242911,
+                  "p95_ns": 5280
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 215873,
+                  "p95_ns": 5320
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 198792576,
+                  "p95_ns": 4693242
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 144043576,
+                  "p95_ns": 1916751
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1168091,
+                  "p95_ns": 1168091
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 813420,
+                  "p95_ns": 813420
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1830395,
+                  "p95_ns": 1830395
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1176411,
+                  "p95_ns": 1176411
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1515762,
+                  "p95_ns": 1515762
+                },
+                "HcResidualInputReuse": {
+                  "calls": 47,
+                  "ns": 37609694,
+                  "p95_ns": 817859
+                },
+                "HcDownPackedPanel": {
+                  "calls": 47,
+                  "ns": 31793801,
+                  "p95_ns": 709782
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 46997583,
+                  "p95_ns": 1027415
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99852695,
+                  "p95_ns": 2194185
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 28045940,
+                  "p95_ns": 841379
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 129560107,
+                  "p95_ns": 3876143
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2438176,
+                  "p95_ns": 75478
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10441217,
+                  "p95_ns": 897498
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46000848,
+                  "p95_ns": 3888463
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6171044,
+                  "p95_ns": 339552
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 860416,
+                  "p95_ns": 85838
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 74800,
+                  "p95_ns": 6840
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 86997,
+                  "p95_ns": 7920
+                },
+                "AttentionScalarHeadTripleDenseFinalized": {
+                  "calls": 12,
+                  "ns": 161026198,
+                  "p95_ns": 13877931
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7161583,
+                  "p95_ns": 600665
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 23158859,
+                  "p95_ns": 2027309
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2718691,
+                  "p95_ns": 2718691
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 55799,
+                  "p95_ns": 55799
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1520,
+                  "p95_ns": 1520
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 57479,
+                  "p95_ns": 57479
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 11760,
+                  "p95_ns": 11760
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3126322,
+                  "p95_ns": 3126322
+                }
+              },
+              "attention_ns": 161026198,
+              "signature": "14b87b456713175f690d35fa0682e1427840a4c746a9ae79e4f7d660b9960fcb",
+              "normalized": "14b87b456713175f690d35fa0682e1427840a4c746a9ae79e4f7d660b9960fcb",
+              "launches": 1396
+            },
+            {
+              "device_ns": 1531714404,
+              "span_ns": 1551093380,
+              "gaps_ns": 19378976,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 565986,
+                  "p95_ns": 565986
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5273869,
+                  "p95_ns": 1265368
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1342967,
+                  "p95_ns": 614585
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 73492958,
+                  "p95_ns": 903818
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 33337369,
+                  "p95_ns": 370191
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 796940,
+                  "p95_ns": 398710
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7835324,
+                  "p95_ns": 3928622
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5511864,
+                  "p95_ns": 160876
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 116155,
+                  "p95_ns": 3640
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 65317,
+                  "p95_ns": 2039
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 77764568,
+                  "p95_ns": 2218704
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 59557580,
+                  "p95_ns": 1688958
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1194610,
+                  "p95_ns": 1194610
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 936816,
+                  "p95_ns": 936816
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 2961044,
+                  "p95_ns": 65958
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 240279,
+                  "p95_ns": 2200
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 132356,
+                  "p95_ns": 3400
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 99,
+                  "ns": 324673,
+                  "p95_ns": 7920
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20879794,
+                  "p95_ns": 467148
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 241514,
+                  "p95_ns": 5279
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 214677,
+                  "p95_ns": 5080
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 199597708,
+                  "p95_ns": 4754761
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 144566169,
+                  "p95_ns": 1949351
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1279728,
+                  "p95_ns": 1279728
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 889377,
+                  "p95_ns": 889377
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1925471,
+                  "p95_ns": 1925471
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1096612,
+                  "p95_ns": 1096612
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1516162,
+                  "p95_ns": 1516162
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37062908,
+                  "p95_ns": 802660
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 46939782,
+                  "p95_ns": 1020855
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99673420,
+                  "p95_ns": 2180466
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 27955258,
+                  "p95_ns": 835899
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 129817308,
+                  "p95_ns": 3867823
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2455899,
+                  "p95_ns": 75718
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10489257,
+                  "p95_ns": 896577
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46388955,
+                  "p95_ns": 3937781
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6179526,
+                  "p95_ns": 341591
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3670067,
+                  "p95_ns": 242874
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 75717,
+                  "p95_ns": 6600
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 86798,
+                  "p95_ns": 7879
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 144116,
+                  "p95_ns": 13319
+                },
+                "SelectScoreKernel": {
+                  "calls": 48,
+                  "ns": 20032298,
+                  "p95_ns": 435549
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 1582199,
+                  "p95_ns": 35439
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 420464086,
+                  "p95_ns": 35614706
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7094502,
+                  "p95_ns": 601225
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22230686,
+                  "p95_ns": 1888953
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2535256,
+                  "p95_ns": 2535256
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 49558,
+                  "p95_ns": 49558
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1440,
+                  "p95_ns": 1440
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 51519,
+                  "p95_ns": 51519
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 1920,
+                  "p95_ns": 1920
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3074042,
+                  "p95_ns": 3074042
+                }
+              },
+              "attention_ns": 420464086,
+              "signature": "ee451a8ee35f001f4ee385cfe75ab934ddf717863156d1a9634c37e6cbe3879a",
+              "normalized": "ee451a8ee35f001f4ee385cfe75ab934ddf717863156d1a9634c37e6cbe3879a",
+              "launches": 1528
+            },
+            {
+              "device_ns": 1539494351,
+              "span_ns": 1564488963,
+              "gaps_ns": 24994612,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 573546,
+                  "p95_ns": 573546
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5306788,
+                  "p95_ns": 1285008
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1380925,
+                  "p95_ns": 667023
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 74000106,
+                  "p95_ns": 920257
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 33479636,
+                  "p95_ns": 390190
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 794820,
+                  "p95_ns": 398750
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7877842,
+                  "p95_ns": 3966900
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5489382,
+                  "p95_ns": 161356
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 115958,
+                  "p95_ns": 3480
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 65078,
+                  "p95_ns": 2120
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 78188476,
+                  "p95_ns": 2244303
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 59811618,
+                  "p95_ns": 1695877
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1201810,
+                  "p95_ns": 1201810
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 944935,
+                  "p95_ns": 944935
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 2969402,
+                  "p95_ns": 65638
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 239877,
+                  "p95_ns": 2240
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 149717,
+                  "p95_ns": 3480
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 99,
+                  "ns": 319149,
+                  "p95_ns": 7240
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20417962,
+                  "p95_ns": 455428
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 242912,
+                  "p95_ns": 5319
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 217673,
+                  "p95_ns": 5200
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 199985143,
+                  "p95_ns": 4791520
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 144772327,
+                  "p95_ns": 1950991
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1125772,
+                  "p95_ns": 1125772
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 798620,
+                  "p95_ns": 798620
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1837474,
+                  "p95_ns": 1837474
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1100012,
+                  "p95_ns": 1100012
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1519401,
+                  "p95_ns": 1519401
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37078588,
+                  "p95_ns": 800339
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 47064902,
+                  "p95_ns": 1021814
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99801294,
+                  "p95_ns": 2193225
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 28042053,
+                  "p95_ns": 835219
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 130039700,
+                  "p95_ns": 3845944
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2471737,
+                  "p95_ns": 75358
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10457978,
+                  "p95_ns": 890137
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46176121,
+                  "p95_ns": 3906782
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6172367,
+                  "p95_ns": 340071
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3662429,
+                  "p95_ns": 237714
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 76398,
+                  "p95_ns": 7479
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 86358,
+                  "p95_ns": 7760
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 144196,
+                  "p95_ns": 13439
+                },
+                "SelectScoreKernel": {
+                  "calls": 48,
+                  "ns": 21095151,
+                  "p95_ns": 455149
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 1887152,
+                  "p95_ns": 42079
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 425252645,
+                  "p95_ns": 36531683
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7091260,
+                  "p95_ns": 603225
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22261244,
+                  "p95_ns": 1882753
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2530337,
+                  "p95_ns": 2530337
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 48239,
+                  "p95_ns": 48239
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1600,
+                  "p95_ns": 1600
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 52678,
+                  "p95_ns": 52678
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 1800,
+                  "p95_ns": 1800
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3071763,
+                  "p95_ns": 3071763
+                }
+              },
+              "attention_ns": 425252645,
+              "signature": "840eb4c85612ae001891f57cf1386131afd6f865ea40cd0048bd12ba32367b84",
+              "normalized": "840eb4c85612ae001891f57cf1386131afd6f865ea40cd0048bd12ba32367b84",
+              "launches": 1528
+            },
+            {
+              "device_ns": 1532639685,
+              "span_ns": 1538662081,
+              "gaps_ns": 6022396,
+              "by_symbol": {
+                "EmbedKernel": {
+                  "calls": 1,
+                  "ns": 569665,
+                  "p95_ns": 569665
+                },
+                "RmsNormKernel": {
+                  "calls": 18,
+                  "ns": 5306986,
+                  "p95_ns": 1168731
+                },
+                "NarrowKernel": {
+                  "calls": 3,
+                  "ns": 1338207,
+                  "p95_ns": 605185
+                },
+                "HcDownFixedSurfaceKernel": {
+                  "calls": 96,
+                  "ns": 74212341,
+                  "p95_ns": 955216
+                },
+                "DenseF16GEMMKernel": {
+                  "calls": 102,
+                  "ns": 33785550,
+                  "p95_ns": 386510
+                },
+                "HcMixEpilogueVec4Kernel": {
+                  "calls": 2,
+                  "ns": 793220,
+                  "p95_ns": 396830
+                },
+                "DenseF16SsmGrid4FixedKernel": {
+                  "calls": 2,
+                  "ns": 7937081,
+                  "p95_ns": 3989860
+                },
+                "SsmConvBoundaryKernel": {
+                  "calls": 36,
+                  "ns": 5482461,
+                  "p95_ns": 156636
+                },
+                "HistoryShiftKernel": {
+                  "calls": 37,
+                  "ns": 116437,
+                  "p95_ns": 3600
+                },
+                "CopyKernel": {
+                  "calls": 37,
+                  "ns": 65559,
+                  "p95_ns": 2040
+                },
+                "GdnPrefillFull2048Panel16Kernel": {
+                  "calls": 36,
+                  "ns": 78121198,
+                  "p95_ns": 2253424
+                },
+                "DenseF16GdnPanel16InputKernel": {
+                  "calls": 36,
+                  "ns": 59954537,
+                  "p95_ns": 1725196
+                },
+                "HcQ8NormViewRegisterEvenProducer": {
+                  "calls": 1,
+                  "ns": 1196650,
+                  "p95_ns": 1196650
+                },
+                "HcQ8NormViewPanelMix": {
+                  "calls": 1,
+                  "ns": 930256,
+                  "p95_ns": 930256
+                },
+                "RouterTopKKernel": {
+                  "calls": 48,
+                  "ns": 3010246,
+                  "p95_ns": 66198
+                },
+                "__amd_rocclr_fillBufferAligned": {
+                  "calls": 144,
+                  "ns": 241230,
+                  "p95_ns": 2200
+                },
+                "ExpertCountsKernel": {
+                  "calls": 48,
+                  "ns": 133396,
+                  "p95_ns": 3480
+                },
+                "__amd_rocclr_copyBuffer": {
+                  "calls": 99,
+                  "ns": 329432,
+                  "p95_ns": 7600
+                },
+                "SharedQ8PairKernel": {
+                  "calls": 48,
+                  "ns": 20435447,
+                  "p95_ns": 461189
+                },
+                "RoutedPadBoundsKernel": {
+                  "calls": 48,
+                  "ns": 242115,
+                  "p95_ns": 5400
+                },
+                "RoutedScatterKernel": {
+                  "calls": 48,
+                  "ns": 217035,
+                  "p95_ns": 5239
+                },
+                "RoutedPairMixedWidthKernel": {
+                  "calls": 48,
+                  "ns": 202441276,
+                  "p95_ns": 4935836
+                },
+                "RoutedDownWmmaZeroKernel": {
+                  "calls": 96,
+                  "ns": 146191854,
+                  "p95_ns": 1935671
+                },
+                "MoeEpilogueVec4Kernel": {
+                  "calls": 1,
+                  "ns": 1199890,
+                  "p95_ns": 1199890
+                },
+                "HcCombineVec4Kernel": {
+                  "calls": 1,
+                  "ns": 916177,
+                  "p95_ns": 916177
+                },
+                "PleGateKernel": {
+                  "calls": 1,
+                  "ns": 1845434,
+                  "p95_ns": 1845434
+                },
+                "PleConvKernel": {
+                  "calls": 1,
+                  "ns": 1094332,
+                  "p95_ns": 1094332
+                },
+                "PleInjectKernel": {
+                  "calls": 1,
+                  "ns": 1524922,
+                  "p95_ns": 1524922
+                },
+                "HcQ4ResidualProducer": {
+                  "calls": 47,
+                  "ns": 37089146,
+                  "p95_ns": 802700
+                },
+                "HcQ4ResidualPanelMix": {
+                  "calls": 47,
+                  "ns": 47075730,
+                  "p95_ns": 1022814
+                },
+                "Q4DimensionOwnerNextInject": {
+                  "calls": 46,
+                  "ns": 99580465,
+                  "p95_ns": 2186506
+                },
+                "HcNormViewWithSsmPanel": {
+                  "calls": 34,
+                  "ns": 27934576,
+                  "p95_ns": 832939
+                },
+                "DenseF16SsmGrid4VectorWindowKernel": {
+                  "calls": 34,
+                  "ns": 129806182,
+                  "p95_ns": 3841903
+                },
+                "DenseF16AlphaBetaPackedOnlyKernel": {
+                  "calls": 34,
+                  "ns": 2456298,
+                  "p95_ns": 75358
+                },
+                "HcQ8NormViewMix": {
+                  "calls": 12,
+                  "ns": 10612935,
+                  "p95_ns": 1073413
+                },
+                "AttentionFixedShapeKernel": {
+                  "calls": 12,
+                  "ns": 46315156,
+                  "p95_ns": 3919222
+                },
+                "QuantizeQ8TiledVec4Kernel": {
+                  "calls": 24,
+                  "ns": 6200839,
+                  "p95_ns": 340991
+                },
+                "W8A8BlockedWmmaGEMMKernel": {
+                  "calls": 24,
+                  "ns": 3648748,
+                  "p95_ns": 238354
+                },
+                "StoreRowsKernel": {
+                  "calls": 12,
+                  "ns": 75038,
+                  "p95_ns": 6720
+                },
+                "PoolBlocksKernel": {
+                  "calls": 12,
+                  "ns": 85799,
+                  "p95_ns": 7680
+                },
+                "RopeKernel": {
+                  "calls": 12,
+                  "ns": 144116,
+                  "p95_ns": 13319
+                },
+                "IndexerQueryFloatCarry8Score": {
+                  "calls": 48,
+                  "ns": 6212763,
+                  "p95_ns": 136317
+                },
+                "SelectMarkKernel": {
+                  "calls": 48,
+                  "ns": 2157908,
+                  "p95_ns": 48279
+                },
+                "AttentionScalarHeadTriple": {
+                  "calls": 12,
+                  "ns": 428633963,
+                  "p95_ns": 37240826
+                },
+                "SigmoidMulKernel": {
+                  "calls": 12,
+                  "ns": 7029068,
+                  "p95_ns": 588344
+                },
+                "WKQuantA8BlockedWmmaGEMMKernel": {
+                  "calls": 12,
+                  "ns": 22238564,
+                  "p95_ns": 1886553
+                },
+                "HcQ4ResidualMoeKernel": {
+                  "calls": 1,
+                  "ns": 2537336,
+                  "p95_ns": 2537336
+                },
+                "HcDownF16VecKernel": {
+                  "calls": 1,
+                  "ns": 48039,
+                  "p95_ns": 48039
+                },
+                "SiluScaleKernel": {
+                  "calls": 1,
+                  "ns": 1440,
+                  "p95_ns": 1440
+                },
+                "HcScalarUpMixKernel": {
+                  "calls": 1,
+                  "ns": 52119,
+                  "p95_ns": 52119
+                },
+                "quantize_q8_1": {
+                  "calls": 1,
+                  "ns": 2000,
+                  "p95_ns": 2000
+                },
+                "mul_mat_vec_q8": {
+                  "calls": 1,
+                  "ns": 3068523,
+                  "p95_ns": 3068523
+                }
+              },
+              "attention_ns": 428633963,
+              "signature": "29e6e5385762e60bc73071a708d6e686c93def827a9af1eee8f9f5ef29af44c8",
+              "normalized": "29e6e5385762e60bc73071a708d6e686c93def827a9af1eee8f9f5ef29af44c8",
+              "launches": 1528
+            }
+          ],
+          "trace_sha256": "d0bd3a9b1d0a6d84c1eb44bfe0862b5435b0b4f0b5436a5d4b82a92c110bdc56"
+        }
+      },
+      "same_launches": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "runs": {
+        "timing-q4-mtp-control-a": {
+          "points": [
+            {
+              "capture_ns": 10929597,
+              "restore_ns": 0,
+              "counts": [
+                77,
+                57,
+                71
+              ],
+              "executor_ns": 4649746233,
+              "outside_calls_ns": 631237,
+              "pp_ns": 2243708129,
+              "tg_ns": 4650377470,
+              "reader_observation_ns": 2243693329
+            },
+            {
+              "capture_ns": 12956927,
+              "restore_ns": 4547767,
+              "counts": [
+                75,
+                55,
+                73
+              ],
+              "executor_ns": 3877100966,
+              "outside_calls_ns": 264044,
+              "pp_ns": 1522337362,
+              "tg_ns": 3877365010,
+              "reader_observation_ns": 1522322053
+            },
+            {
+              "capture_ns": 19523622,
+              "restore_ns": 4979765,
+              "counts": [
+                76,
+                57,
+                71
+              ],
+              "executor_ns": 3718433901,
+              "outside_calls_ns": 222295,
+              "pp_ns": 1526093105,
+              "tg_ns": 3718656196,
+              "reader_observation_ns": 1526067405
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5778425,
+              "counts": [
+                80,
+                50,
+                78
+              ],
+              "executor_ns": 4261154454,
+              "outside_calls_ns": 427539,
+              "pp_ns": 1519341750,
+              "tg_ns": 4261581993,
+              "reader_observation_ns": 1519318440
+            }
+          ],
+          "seconds": 43.7054,
+          "peak_cpu_mc": 87250,
+          "lowest_available_bytes": 39213211648,
+          "system_delta": {
+            "pgmajfault": 47,
+            "pgscan_kswapd": 740155,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-mtp-current-a": {
+          "points": [
+            {
+              "capture_ns": 11217500,
+              "restore_ns": 0,
+              "counts": [
+                77,
+                57,
+                71
+              ],
+              "executor_ns": 3753265033,
+              "outside_calls_ns": 292641,
+              "pp_ns": 1236594757,
+              "tg_ns": 3753557674,
+              "reader_observation_ns": 1236581038
+            },
+            {
+              "capture_ns": 12146617,
+              "restore_ns": 4665234,
+              "counts": [
+                75,
+                55,
+                73
+              ],
+              "executor_ns": 3972677879,
+              "outside_calls_ns": 272129,
+              "pp_ns": 1520830940,
+              "tg_ns": 3972950008,
+              "reader_observation_ns": 1520817660
+            },
+            {
+              "capture_ns": 20642325,
+              "restore_ns": 4850379,
+              "counts": [
+                76,
+                57,
+                71
+              ],
+              "executor_ns": 3719498550,
+              "outside_calls_ns": 243909,
+              "pp_ns": 1524692209,
+              "tg_ns": 3719742459,
+              "reader_observation_ns": 1524669500
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5776425,
+              "counts": [
+                80,
+                50,
+                78
+              ],
+              "executor_ns": 4134543300,
+              "outside_calls_ns": 304456,
+              "pp_ns": 1516790432,
+              "tg_ns": 4134847756,
+              "reader_observation_ns": 1516773563
+            }
+          ],
+          "seconds": 41.9133,
+          "peak_cpu_mc": 87750,
+          "lowest_available_bytes": 39314853888,
+          "system_delta": {
+            "pgmajfault": 3,
+            "pgscan_kswapd": 301464,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-mtp-control-b": {
+          "points": [
+            {
+              "capture_ns": 10780750,
+              "restore_ns": 0,
+              "counts": [
+                77,
+                57,
+                71
+              ],
+              "executor_ns": 3723308873,
+              "outside_calls_ns": 254013,
+              "pp_ns": 1539722454,
+              "tg_ns": 3723562886,
+              "reader_observation_ns": 1539708734
+            },
+            {
+              "capture_ns": 14013110,
+              "restore_ns": 4686642,
+              "counts": [
+                75,
+                55,
+                73
+              ],
+              "executor_ns": 3849395181,
+              "outside_calls_ns": 275233,
+              "pp_ns": 1516363035,
+              "tg_ns": 3849670414,
+              "reader_observation_ns": 1516347705
+            },
+            {
+              "capture_ns": 19768435,
+              "restore_ns": 4995015,
+              "counts": [
+                76,
+                57,
+                71
+              ],
+              "executor_ns": 3705447982,
+              "outside_calls_ns": 227895,
+              "pp_ns": 1525182912,
+              "tg_ns": 3705675877,
+              "reader_observation_ns": 1525168262
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5794696,
+              "counts": [
+                80,
+                50,
+                78
+              ],
+              "executor_ns": 4105190228,
+              "outside_calls_ns": 262725,
+              "pp_ns": 1519175718,
+              "tg_ns": 4105452953,
+              "reader_observation_ns": 1519153038
+            }
+          ],
+          "seconds": 43.0038,
+          "peak_cpu_mc": 88000,
+          "lowest_available_bytes": 39171514368,
+          "system_delta": {
+            "pgmajfault": 21,
+            "pgscan_kswapd": 723473,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-mtp-current-b": {
+          "points": [
+            {
+              "capture_ns": 10892138,
+              "restore_ns": 0,
+              "counts": [
+                77,
+                57,
+                71
+              ],
+              "executor_ns": 3768342651,
+              "outside_calls_ns": 422053,
+              "pp_ns": 1817388805,
+              "tg_ns": 3768764704,
+              "reader_observation_ns": 1817375805
+            },
+            {
+              "capture_ns": 13211830,
+              "restore_ns": 4651164,
+              "counts": [
+                75,
+                55,
+                73
+              ],
+              "executor_ns": 3834670100,
+              "outside_calls_ns": 386339,
+              "pp_ns": 1590582174,
+              "tg_ns": 3835056439,
+              "reader_observation_ns": 1590563235
+            },
+            {
+              "capture_ns": 20580405,
+              "restore_ns": 4909308,
+              "counts": [
+                76,
+                57,
+                71
+              ],
+              "executor_ns": 3712487605,
+              "outside_calls_ns": 254276,
+              "pp_ns": 1523712704,
+              "tg_ns": 3712741881,
+              "reader_observation_ns": 1523690654
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5815324,
+              "counts": [
+                80,
+                50,
+                78
+              ],
+              "executor_ns": 4109795499,
+              "outside_calls_ns": 275284,
+              "pp_ns": 1517915186,
+              "tg_ns": 4110070783,
+              "reader_observation_ns": 1517891677
+            }
+          ],
+          "seconds": 42.6554,
+          "peak_cpu_mc": 87625,
+          "lowest_available_bytes": 39251992576,
+          "system_delta": {
+            "pgmajfault": 3,
+            "pgscan_kswapd": 709018,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-mtp-control-c": {
+          "points": [
+            {
+              "capture_ns": 10670633,
+              "restore_ns": 0,
+              "counts": [
+                77,
+                57,
+                71
+              ],
+              "executor_ns": 3737098229,
+              "outside_calls_ns": 268506,
+              "pp_ns": 1830143618,
+              "tg_ns": 3737366735,
+              "reader_observation_ns": 1830130548
+            },
+            {
+              "capture_ns": 12266393,
+              "restore_ns": 4619974,
+              "counts": [
+                75,
+                55,
+                73
+              ],
+              "executor_ns": 3839587757,
+              "outside_calls_ns": 269995,
+              "pp_ns": 1523724944,
+              "tg_ns": 3839857752,
+              "reader_observation_ns": 1523705194
+            },
+            {
+              "capture_ns": 19860203,
+              "restore_ns": 4886458,
+              "counts": [
+                76,
+                57,
+                71
+              ],
+              "executor_ns": 3703655575,
+              "outside_calls_ns": 250884,
+              "pp_ns": 1524923671,
+              "tg_ns": 3703906459,
+              "reader_observation_ns": 1524908722
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5841903,
+              "counts": [
+                80,
+                50,
+                78
+              ],
+              "executor_ns": 4580351743,
+              "outside_calls_ns": 356020,
+              "pp_ns": 1517494894,
+              "tg_ns": 4580707763,
+              "reader_observation_ns": 1517478925
+            }
+          ],
+          "seconds": 43.4251,
+          "peak_cpu_mc": 86750,
+          "lowest_available_bytes": 39176929280,
+          "system_delta": {
+            "pgmajfault": 3,
+            "pgscan_kswapd": 727344,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-mtp-current-c": {
+          "points": [
+            {
+              "capture_ns": 10788970,
+              "restore_ns": 0,
+              "counts": [
+                77,
+                57,
+                71
+              ],
+              "executor_ns": 4057246536,
+              "outside_calls_ns": 587611,
+              "pp_ns": 2197414140,
+              "tg_ns": 4057834147,
+              "reader_observation_ns": 2197400611
+            },
+            {
+              "capture_ns": 12384150,
+              "restore_ns": 4551856,
+              "counts": [
+                75,
+                55,
+                73
+              ],
+              "executor_ns": 3841238794,
+              "outside_calls_ns": 227924,
+              "pp_ns": 1518204967,
+              "tg_ns": 3841466718,
+              "reader_observation_ns": 1518190337
+            },
+            {
+              "capture_ns": 20278322,
+              "restore_ns": 4974355,
+              "counts": [
+                76,
+                57,
+                71
+              ],
+              "executor_ns": 3717977337,
+              "outside_calls_ns": 261002,
+              "pp_ns": 1523892402,
+              "tg_ns": 3718238339,
+              "reader_observation_ns": 1523876522
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5832994,
+              "counts": [
+                80,
+                50,
+                78
+              ],
+              "executor_ns": 4115572543,
+              "outside_calls_ns": 279350,
+              "pp_ns": 1550207120,
+              "tg_ns": 4115851893,
+              "reader_observation_ns": 1550191931
+            }
+          ],
+          "seconds": 52.6569,
+          "peak_cpu_mc": 84875,
+          "lowest_available_bytes": 39364722688,
+          "system_delta": {
+            "pgmajfault": 14,
+            "pgscan_kswapd": 772861,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-mtp-control-d": {
+          "points": [
+            {
+              "capture_ns": 11681518,
+              "restore_ns": 0,
+              "counts": [
+                77,
+                57,
+                71
+              ],
+              "executor_ns": 3975379451,
+              "outside_calls_ns": 730591,
+              "pp_ns": 2159829761,
+              "tg_ns": 3976110042,
+              "reader_observation_ns": 2159815542
+            },
+            {
+              "capture_ns": 13785104,
+              "restore_ns": 4486827,
+              "counts": [
+                75,
+                55,
+                73
+              ],
+              "executor_ns": 3977616609,
+              "outside_calls_ns": 532917,
+              "pp_ns": 1535984879,
+              "tg_ns": 3978149526,
+              "reader_observation_ns": 1535969380
+            },
+            {
+              "capture_ns": 19770695,
+              "restore_ns": 5010534,
+              "counts": [
+                76,
+                57,
+                71
+              ],
+              "executor_ns": 4122257214,
+              "outside_calls_ns": 899531,
+              "pp_ns": 1531001832,
+              "tg_ns": 4123156745,
+              "reader_observation_ns": 1530987602
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5847874,
+              "counts": [
+                80,
+                50,
+                78
+              ],
+              "executor_ns": 4189959703,
+              "outside_calls_ns": 463139,
+              "pp_ns": 1540288597,
+              "tg_ns": 4190422842,
+              "reader_observation_ns": 1540272208
+            }
+          ],
+          "seconds": 51.2201,
+          "peak_cpu_mc": 82000,
+          "lowest_available_bytes": 39104466944,
+          "system_delta": {
+            "pgmajfault": 1,
+            "pgscan_kswapd": 873939,
+            "pswpout": 0
+          }
+        },
+        "timing-q4-mtp-current-d": {
+          "points": [
+            {
+              "capture_ns": 10740281,
+              "restore_ns": 0,
+              "counts": [
+                77,
+                57,
+                71
+              ],
+              "executor_ns": 4114669354,
+              "outside_calls_ns": 629724,
+              "pp_ns": 2069004875,
+              "tg_ns": 4115299078,
+              "reader_observation_ns": 2068991935
+            },
+            {
+              "capture_ns": 12558626,
+              "restore_ns": 4576705,
+              "counts": [
+                75,
+                55,
+                73
+              ],
+              "executor_ns": 3934195610,
+              "outside_calls_ns": 339801,
+              "pp_ns": 1521301807,
+              "tg_ns": 3934535411,
+              "reader_observation_ns": 1521284697
+            },
+            {
+              "capture_ns": 21141860,
+              "restore_ns": 4951146,
+              "counts": [
+                76,
+                57,
+                71
+              ],
+              "executor_ns": 4057656493,
+              "outside_calls_ns": 663759,
+              "pp_ns": 1599014688,
+              "tg_ns": 4058320252,
+              "reader_observation_ns": 1598992208
+            },
+            {
+              "capture_ns": 0,
+              "restore_ns": 5676958,
+              "counts": [
+                80,
+                50,
+                78
+              ],
+              "executor_ns": 4347107401,
+              "outside_calls_ns": 556744,
+              "pp_ns": 1535648963,
+              "tg_ns": 4347664145,
+              "reader_observation_ns": 1535633043
+            }
+          ],
+          "seconds": 52.0691,
+          "peak_cpu_mc": 86375,
+          "lowest_available_bytes": 39314440192,
+          "system_delta": {
+            "pgmajfault": 1,
+            "pgscan_kswapd": 830486,
+            "pswpout": 2
+          }
+        }
+      }
+    }
+  },
+  "passed": false
+}

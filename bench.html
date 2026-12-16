@@ -51,6 +51,22 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>All six <a href="data/g01-halo-q4-quad-auto-quality-2026-12-16.json">HTTP answers</a> passed recall, structured math and tool selection on the new build. Visible answers and counts match the earlier controls. These three tasks sample a small part of model behavior.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-halo-q4-walk">
+  <h2 id="g01-halo-q4-walk">Q4 stability through 8K</h2>
+  <p>Each row shows the median rates in tokens/s for the next 2,048 prompt tokens and the 128-token decode probe. Four pairs per row use the original Antirez Q4 on Halo, C1, YaRN2 and 262,273 allocated positions. A temporary snapshot restores each prefix without replay. AR compares the same build with and without the first-block opt-out. MTP compares the previous and current builds, both at their defaults.</p>
+  <div class="suite-map-table"><table id="g01-halo-q4-walk-table"><thead><tr><th scope="col">Frontier</th><th scope="col">Control PP / TG</th><th scope="col">Current PP / TG</th><th scope="col">Worst PP change</th><th scope="col">Worst TG change</th><th scope="col">Gate</th></tr></thead><tbody>
+    <tr><th scope="row">AR 2K</th><td data-label="Control PP / TG">1,588.36 / 28.55</td><td data-label="Current PP / TG">1,707.77 / 28.55</td><td data-label="Worst PP change">+7.190%</td><td data-label="Worst TG change">-0.257%</td><td data-label="Gate">Pass</td></tr>
+    <tr><th scope="row">AR 4K</th><td data-label="Control PP / TG">1,219.62 / 28.10</td><td data-label="Current PP / TG">1,201.28 / 28.41</td><td data-label="Worst PP change">-12.830%</td><td data-label="Worst TG change">-0.137%</td><td data-label="Gate">Hold</td></tr>
+    <tr><th scope="row">AR 6K</th><td data-label="Control PP / TG">1,213.98 / 28.57</td><td data-label="Current PP / TG">1,344.52 / 28.48</td><td data-label="Worst PP change">-29.361%</td><td data-label="Worst TG change">-0.335%</td><td data-label="Gate">Hold</td></tr>
+    <tr><th scope="row">AR 8K</th><td data-label="Control PP / TG">1,350.30 / 28.54</td><td data-label="Current PP / TG">1,350.32 / 28.34</td><td data-label="Worst PP change">-0.298%</td><td data-label="Worst TG change">-1.960%</td><td data-label="Gate">Pass</td></tr>
+    <tr><th scope="row">MTP 2K</th><td data-label="Control PP / TG">1,033.63 / 33.22</td><td data-label="Current PP / TG">1,058.37 / 32.75</td><td data-label="Worst PP change">-16.714%</td><td data-label="Worst TG change">-7.897%</td><td data-label="Gate">Hold</td></tr>
+    <tr><th scope="row">MTP 4K</th><td data-label="Control PP / TG">1,344.69 / 33.13</td><td data-label="Current PP / TG">1,346.42 / 32.93</td><td data-label="Worst PP change">-4.666%</td><td data-label="Worst TG change">-2.406%</td><td data-label="Gate">Hold</td></tr>
+    <tr><th scope="row">MTP 6K</th><td data-label="Control PP / TG">1,342.39 / 34.48</td><td data-label="Current PP / TG">1,343.57 / 34.42</td><td data-label="Worst PP change">-4.253%</td><td data-label="Worst TG change">-0.385%</td><td data-label="Gate">Hold</td></tr>
+    <tr><th scope="row">MTP 8K</th><td data-label="Control PP / TG">1,348.03 / 30.29</td><td data-label="Current PP / TG">1,341.43 / 31.03</td><td data-label="Worst PP change">-2.110%</td><td data-label="Worst TG change">-3.617%</td><td data-label="Gate">Hold</td></tr>
+  </tbody></table></div>
+  <p>Worst change is the smallest paired percentage. Hold means at least one timing requirement failed. All 8,192 generated IDs matched. All four AR pairs improved prefill at 2K (+7.359% paired median). At 4K and 6K some AR pairs lost more than 3%. MTP missed a timing limit at every depth. Separate traces showed a change in the attention kernels only for AR at 2K. The timing variation remains unresolved. See the <a href="data/g01-halo-q4-quad-walk8k-2026-12-16.json">December 16 walk, traces and limits</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-q2-auto">
   <h2 id="g01-halo-q2-auto">Automatic first-block selection on Halo Q2</h2>
   <p>December 16 development comparison. The first 2,048 tokens use four-head attention and packed SSM input in both AR and MTP. The next three increments keep their previous kernel sequences. Each C1 walk uses 262,273 allocated positions, YaRN2, 2,048-token chunks and 128 generated tokens per point. Serving cache reuse is off. Snapshot capture and restore are outside PP and TG.</p>
