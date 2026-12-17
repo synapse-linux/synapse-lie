@@ -1,3 +1,26 @@
+## December 17 — Verified duplicate data from closed Halo runs
+
+At 04:17 UTC the Halo home volume had 404,135,714,816 bytes available
+(376.38 GiB). The fourth pass recovered another 5.09 GiB on the volume.
+The net increase since December 16 was 303.30 GiB. Directory totals count
+shared extents more than once. Use free bytes on this volume to assess
+the effect of maintenance, allowing for unrelated writes.
+
+The inventory matched full SHA-256 values across 7,550 files from 258
+released experiments. Only test artifacts from before December were
+eligible. Btrfs verified equality on 5,887 destinations totaling
+9,017,505,944 logical bytes. Another 743 had shared or unclassified
+extents and were skipped. Every file passed a second digest check and
+an independent reread. The registry was unchanged, both process/KFD scans
+were empty and all five device error counters read zero. No path was
+removed. The two protected package directories remain outside the audit.
+
+Reproduce the check from this worktree with
+`python3 -B evidence/g01-157-retention-20261217-r4/verify.py`.
+The original G01 inventory remained 29,629,688,103 logical bytes.
+Keep the [cumulative and free-space checks](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+before staging. Never count deduplicated bytes as new logical allowance.
+
 ## December 17 — Q4 segment growth and Halo retention
 
 G01.B / ECO-P0-02/05. The [private 20K walk](../tools/qualification/row-backing/residency/context/README.md#ten-frontier-diagnostic)
