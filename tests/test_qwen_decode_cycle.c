@@ -304,6 +304,53 @@ static lie_status prepare_leaf(void *context,
     if (action == LIE_QWEN_PREPARE_SAMPLE_MODE) state->sampled = true;
     return action == f->fail_at ? LIE_BACKEND_FAILED : LIE_OK;
 }
+static void transition_case(size_t keep) {
+    lie_qwen_session_host host;
+    lie_qwen_session_host_init(&host);
+    const int32_t prompt = 7, chain[] = {11, 13}, anchor = 17;
+    assert(lie_session_buffer_append(&host.tokens, &prompt, 1) == LIE_OK);
+    lie_qwen_mtp_length length;
+    lie_qwen_mtp_length_init(&length, 2, 8);
+    lie_qwen_mtp_length_set_ds4_cycle(&length, true);
+    lie_qwen_mtp_length_set_ds4_pending(&length, 1, prompt);
+    lie_qwen_mtp_length_set_ds4_cycle(&length, false);
+    lie_qwen_mtp_length_set_exact_serial(&length, true);
+    const lie_qwen_decode_commit_plan plan = {.chain=chain, .chain_count=2,
+        .keep=keep, .base=1, .speculative=true};
+    commit_fixture commit = {.host=&host};
+    assert(lie_qwen_decode_commit(&host, &length, &plan, commit_leaf, &commit, NULL) == LIE_OK);
+    assert(commit.events[commit.count-1] == LIE_QWEN_DECODE_REWIND);
+    const uint32_t base = host.hidden_base;
+    const size_t count = host.tokens.count;
+    assert(base == plan.base && count == base + keep);
+    lie_qwen_mtp_length control = length;
+    lie_qwen_mtp_length_set_ds4_cycle(&control, true);
+    assert(lie_qwen_mtp_length_choose(&control, 2, (uint32_t)count) == 0);
+    lie_qwen_mtp_length_enter_from_batch(&length, base, count, base);
+    lie_qwen_mtp_length_set_exact_serial(&length, false);
+    assert(length.ds4_seeded && !length.ds4_pending_valid && !length.ds4_cycles);
+    assert(!memcmp(&length.state, &control.state, sizeof(length.state)));
+    lie_qwen_decode_prepare_state state = {
+        .max_tokens=3, .history_tokens=count, .has_result=true, .mtp_enabled=true
+    };
+    prepare_fixture f = {.speculative_limit=3};
+    assert(lie_qwen_decode_prepare(&length, &state, prepare_leaf, &f, NULL) == LIE_OK);
+    assert(state.width == 2 && f.count == 7 &&
+        f.events[4] == LIE_QWEN_PREPARE_CATCH_UP &&
+        f.events[6] == LIE_QWEN_PREPARE_APPEND_DRAFT);
+    lie_session_buffer replay = {.type=LIE_SESSION_STORAGE_I32};
+    int32_t row = -1;
+    assert(lie_qwen_draft_replay(&host, base, anchor, &replay, &row, NULL) == LIE_OK);
+    const int32_t *tokens = replay.data;
+    assert(row == 0 && replay.count == keep && tokens[keep-1] == anchor);
+    if (keep == 2) assert(tokens[0] == chain[1]);
+    lie_session_buffer_release(&replay);
+    f = (prepare_fixture){.speculative_limit=3};
+    state.max_tokens = 1;
+    assert(lie_qwen_decode_prepare(&length, &state, prepare_leaf, &f, NULL) == LIE_OK);
+    assert(state.width == 1 && f.count == 4);
+    lie_qwen_session_host_release(&host);
+}
 static void prepare_cases(void) {
     lie_qwen_mtp_length length;
     lie_qwen_mtp_length_init(&length, 7, 1);
@@ -688,6 +735,8 @@ int main(void) {
     batch_evaluate_publish_cases();
     snapshot_restore_commit_cases();
     prepare_cases();
+    transition_case(1);
+    transition_case(2);
     verify_cases();
     finish_cases();
     greedy_filter_cases();

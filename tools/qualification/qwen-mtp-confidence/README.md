@@ -13,6 +13,43 @@ the selected logit using 32 waves of 32 lanes. On the subset path the
 distribution covers 98,304 prefix rows plus 1,024 table entries. Its
 denominator can differ from a softmax over the full 248,320 rows.
 
+## Q2 C8 transition replay
+
+The two sealed C8 row and component inventories exercise 4K and 16K
+capacities, cold starts, exact restores and growth. To check one policy
+decision at a time, use an existing CPU Debug build from this revision.
+
+```bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+b=build/g01-q2-gdn-normal
+cmake --build "$b" -j2 --target test-qwen-decode-cycle test-qwen-mtp-seeds test-qwen-mtp-retry
+ctest --test-dir "$b" --no-tests=error --output-on-failure \
+    -R 'qwen-(decode-cycle-validity|mtp-(seed-groups|retry-isolation))$'
+cmake -DREPOSITORY="$PWD" -P tests/qwen_attention_recipe.cmake
+out=$(mktemp -d)
+cc -std=c17 -Wall -Wextra -Wpedantic -Werror -UNDEBUG -Iinclude \
+    "$q/seed_peers/transition.c" "$b"/{liblie_qwen_session_control,liblie_session_storage,liblie_qwen_mtp_batch}.a \
+    -lm -o "$out/transition"
+python3 -B "$q/q2_transition_report.py" evidence "$out/transition"
+python3 -B -m unittest discover -s "$q" -p test_q2_transition_report.py
+```
+
+For sanitizer builds link the driver with `-fsanitize=address,undefined`.
+The driver checks the recorded control width and seed, forks its policy
+before each preparation and advances only with the recorded outcome.
+The branch assumes predictor rewind to the previous base, as implemented
+in the provider's `MtpRewind`. No predictor buffer is read by this test.
+It cannot tell whether a new proposal would be accepted. A changed width
+may shift all later positions in a real run.
+
+`LIE_DIAG_QWEN_Q2_C8_RESUME=1` opts into an isolated greedy gfx1151
+comparison. Inspect the first single after a batch and verify the actual
+predictor position, prepared and accepted counts, per-user output IDs,
+cache behavior and dispatch before considering a default change. Preserve
+the initial solo seed and clipped grants. Check both prior acceptance and
+rejection. A mixed trace must include a real transition.
+
 ## HC task replay
 
 Use the unified worktree with its three retained

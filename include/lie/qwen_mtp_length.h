@@ -45,6 +45,10 @@ void lie_qwen_mtp_length_reset(lie_qwen_mtp_length *);
 bool lie_qwen_mtp_length_set_retry_period(lie_qwen_mtp_length *, uint32_t tokens);
 void lie_qwen_mtp_length_set_exact_serial(lie_qwen_mtp_length *, bool enabled);
 void lie_qwen_mtp_length_set_ds4_cycle(lie_qwen_mtp_length *, bool enabled);
+/* Enter the single-row cycle after a committed greedy C8 verification.
+ * Only the ability to propose survives. Rebuild the head from kept rows. */
+void lie_qwen_mtp_length_enter_from_batch(lie_qwen_mtp_length *,
+    uint32_t hidden_base, size_t tokens, uint32_t predictor);
 /* With a tagged vocabulary the next serial step can project from the
  * saved predictor hidden state. An untagged proposal cannot be deferred.
  * The grant bounds this step and may grow again on the next step. */

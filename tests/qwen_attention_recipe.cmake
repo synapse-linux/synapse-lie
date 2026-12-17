@@ -290,6 +290,19 @@ if(depth_call LESS 0 OR depth_default LESS 0 OR
    unguarded_engine MATCHES "LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT")
   message(FATAL_ERROR "Adaptive second draft escaped its opt-in guarded target")
 endif()
+foreach(fragment IN ITEMS "lie_qwen_mtp_length_enter_from_batch(&draft_length_"
+    "lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_C8_RESUME\"))"
+    "draft_length_.concurrency == 8 && depth == 0 && request.max_tokens > 1"
+    "model_->executor_->SelectMtpBatchTarget() == rocm::MtpBatchTarget::kQ2) {")
+  string(FIND "${guarded_engine}" "${fragment}" present)
+  if(present LESS 0 OR unguarded_engine MATCHES "lie_qwen_mtp_length_enter_from_batch")
+    message(FATAL_ERROR "C8 resume must stay opt-in on the guarded Q2 route: ${fragment}")
+  endif()
+endforeach()
+if(NOT q2_hc_identity MATCHES "/q2-c8-resume-v1" OR
+   NOT q2_hc_identity MATCHES "LIE_DIAG_QWEN_Q2_C8_RESUME")
+  message(FATAL_ERROR "Q2 C8 resume must use an isolated SSD identity")
+endif()
 set(LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE ON)
 lie_qwen_numerical_identity(ON replay_identity)
 if(replay_identity MATCHES "/guarded-batch-" OR NOT replay_identity MATCHES "/mtp-cache-replay-")

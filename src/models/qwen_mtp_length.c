@@ -126,6 +126,18 @@ void lie_qwen_mtp_length_set_ds4_cycle(lie_qwen_mtp_length *owner,bool enabled) 
     owner->ds4_cycles=0;
     owner->ds4_reject2_streak=0;
 }
+void lie_qwen_mtp_length_enter_from_batch(lie_qwen_mtp_length *owner,
+    uint32_t hidden_base, size_t tokens, uint32_t predictor) {
+    if (!owner || owner->ds4_cycle_enabled) return;
+    /* A one-draft verifier rewinds to the first kept hidden row on
+     * both acceptance and rejection. Let PREPARE_CATCH_UP replay the
+     * committed suffix and the new anchor before reading a proposal. */
+    const bool ready = owner->concurrency == 8 && owner->batch_seeded &&
+        owner->exact_serial_verifier && !owner->ds4_forced_depth &&
+        predictor == hidden_base && tokens > hidden_base && tokens - hidden_base <= 2;
+    lie_qwen_mtp_length_set_ds4_cycle(owner, true);
+    owner->ds4_seeded = ready;
+}
 bool lie_qwen_mtp_length_defer_head(const lie_qwen_mtp_length *owner, bool tagged,
     bool speculative, size_t emitted, size_t grant) {
     if (!owner || !owner->ds4_cycle_enabled || owner->concurrency != 8 ||

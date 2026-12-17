@@ -33,7 +33,40 @@ static void check_mask(size_t count, unsigned mask) {
     assert(!lie_qwen_mtp_split_seeds(rows, count, &groups));
 }
 
+static void check_transition_guards(void) {
+    lie_qwen_mtp_length ready;
+    lie_qwen_mtp_length_init(&ready, 2, 8);
+    lie_qwen_mtp_length_set_exact_serial(&ready, true);
+    lie_qwen_mtp_length_observe(&ready, 1, 1, 2048);
+    for (unsigned i = 0; i < 10; ++i) {
+        lie_qwen_mtp_length test = ready;
+        size_t tokens = 2050;
+        uint32_t predictor = 2048;
+        switch (i) {
+        case 0: lie_qwen_mtp_length_reset(&test); break;
+        case 1: lie_qwen_mtp_length_invalidate_ds4_draft(&test); break;
+        case 2: assert(lie_qwen_mtp_length_restore(&test, &ready.state)); break;
+        case 3: test.concurrency = 1; break;
+        case 4: lie_qwen_mtp_length_set_exact_serial(&test, false); break;
+        case 5: lie_qwen_mtp_length_set_ds4_depth(&test, 3); break;
+        case 6: tokens = 2048; break;
+        case 7: tokens = 2051; break;
+        case 8: predictor = 2047; break;
+        case 9: predictor = 2049; break;
+        }
+        lie_qwen_mtp_length_enter_from_batch(&test, 2048, tokens, predictor);
+        assert(test.ds4_cycle_enabled && !test.ds4_pending_valid);
+        assert(lie_qwen_mtp_length_choose(&test, 2, (uint32_t)tokens) == 0);
+    }
+    lie_qwen_mtp_length_set_ds4_cycle(&ready, true);
+    lie_qwen_mtp_length_set_ds4_pending(&ready, 2050, 7);
+    lie_qwen_mtp_length_enter_from_batch(&ready, 2048, 2050, 2048);
+    int32_t parent = -1;
+    assert(lie_qwen_mtp_length_get_ds4_pending(&ready, 2050, &parent) && parent == 7);
+}
+
 int main(void) {
+    check_transition_guards();
     for (size_t n = 1; n <= 8; ++n)
         for (unsigned mask = 0; mask < (1u << n); ++mask)
             check_mask(n, mask);

@@ -305,6 +305,50 @@ kept the same workload and added explicit scratch accounting. Its plan
 reserves 300 GiB free, with 224 MiB for retained files, 96 MiB for temporary
 profiler data and zero SSD checkpoint budget.
 
+## Q2 MTP transitions from two rows to one on December 17
+
+G01.B / ECO-P0-02 and ECO-P0-05. In the two December 16 row and
+component windows, all 8,192 output IDs agreed by user and position.
+The eight runs included 5,531 preparations. Of the 98 single-row
+decisions, eight were initial seeds. Six more issued only an anchor
+when two rows shrank to one and a draft still fit. Five happened
+without any SSD restore. At each of these six frontiers another
+recorded batch for the same user proposed a token.
+
+| Previous draft | User | Output offsets | Number of transitions |
+| --- | ---: | --- | ---: |
+| Rejected | 1 | 119 twice, 120 | 3 |
+| Rejected | 3 | 89 | 1 |
+| Accepted | 3 | 123, 125 | 2 |
+
+The isolated controller resets its seed when switching back from the
+group verifier. An unseeded cycle skips speculation. The fixed group
+budget allows one draft even at the same frontier. This explains the
+missed opportunities in the recorded controls. Whether the extra drafts
+improve throughput depends on verification cost and acceptance.
+
+The opt-in Q2 C8 adapter requests a new projection from the one or two
+kept hidden rows only after a committed frontier and matching predictor
+rewind. It clears the pending prediction and adaptive depth history.
+Initial seeds, prompt changes, mismatched positions, forced depth, C1,
+Q4, sampled generation, lookup, steering and vision retain their controls.
+The diagnostic has a separate SSD policy suffix. No checkpoint layout,
+kernel or default changed.
+
+CPU replay reproduced every recorded width and seed. Assuming the
+provider rewound to the previous base, only those six decisions grew
+from one to two rows. All later comparisons start from the recorded
+control again. This test provides no candidate token or speed evidence.
+The normal and ASan/UBSan outputs matched. The first sandbox sanitizer
+attempt failed under ptrace. Outside ptrace all three focused tests passed
+in each build. The first reader looked for the output cap in the readiness
+record. The corrected reader checks each job. The source composition
+check and both host syntax checks passed.
+
+[Replay instructions](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-transition-replay).
+See `evidence/g01-q2-mtp-transitions-20261217-r1/` for the CPU
+receipts, including `replay-normal-2.log` and `replay-san.log`.
+
 ## Q2 C8 packed HC task results on December 17
 
 G01.B / ECO-P0-05. On Halo, the 16 greedy tasks produced the same
