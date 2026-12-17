@@ -153,6 +153,16 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>The two original slow starts had higher reader times. The measurements cannot isolate disk service. All 128 sequences and speculation counts matched the archive in the repeat. See the <a href="data/g01-halo-reverse-c8-2026-12-16.json">durations, stream hashes and sampled I/O</a> and the <a href="#g01-halo-physical-c8">original comparison</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-q2-c8-http-turns">
+  <h2 id="g01-q2-c8-http-turns">A disconnect during an eight-user prefill</h2>
+  <p>Strix Halo development build <code>e689239b5</code>, December 17. Six Q2 streams paused while a cold prompt ran. A prefix hit arrived during that prompt, filling the last slot. The next request received HTTP 429. When the cold client disconnected during its second chunk, the six streams resumed together after the provider returned.</p>
+  <div class="suite-map-table"><table id="g01-q2-c8-http-turns-table"><thead><tr><th scope="col">HTTP Q2 C8</th><th scope="col">Cold turns</th><th scope="col">Prefill calls</th><th scope="col">Decode starts during cold turns</th><th scope="col">Suffix batches</th><th scope="col">Eight-row batches</th><th scope="col">Disconnect to retirement (ms)</th></tr></thead><tbody>
+    <tr><th scope="row">AR</th><td data-label="Cold turns">10</td><td data-label="Prefill calls">21</td><td data-label="Decode starts during cold turns">0</td><td data-label="Suffix batches">2</td><td data-label="Eight-row batches">47</td><td data-label="Disconnect to retirement (ms)">1761.40</td></tr>
+    <tr><th scope="row">MTP</th><td data-label="Cold turns">10</td><td data-label="Prefill calls">21</td><td data-label="Decode starts during cold turns">0</td><td data-label="Suffix batches">2</td><td data-label="Eight-row batches">23</td><td data-label="Disconnect to retirement (ms)">1769.52</td></tr>
+  </tbody></table></div>
+  <p>Only one prompt advanced at a time. Full RAM hits skipped prefill. After restoring 2,787 tokens of an 8,215-token prompt, two batches of peer decode ran between suffix chunks. Counts include setup, the cancelled call and a follow-up. Both modes emitted the same 720 tokens on this repetitive exercise. One trace per mode shows event order and cannot establish throughput or latency percentiles. <a href="data/g01-halo-q2-c8-http-turns-2026-12-17.json">HTTP and provider evidence</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-q2-c8-mixed-turns">
   <h2 id="g01-q2-c8-mixed-turns">When four of eight prompts reuse RAM</h2>
   <p>Strix Halo development build <code>e689239b5</code>, December 17. Each cohort alternated four validated 2K prefixes with four cold prompts. Each 8K request owned prefill until its last chunk. Across all four probes no decode started inside a cold turn. Twelve batches ran between chunks of restored suffixes.</p>
