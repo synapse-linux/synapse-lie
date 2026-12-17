@@ -161,6 +161,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><td data-label="HTTP Q2 SSD">MTP</td><td data-label="Cold turns">10</td><td data-label="Prefill calls">21</td><td data-label="Decode starts inside cold">0</td><td data-label="Full / partial reuse">2851 / 2787</td><td data-label="Suffix batches">3</td><td data-label="Eight-wide batches">20</td><td data-label="IDs matching RAM">720</td></tr>
   </tbody></table></div>
   <p>Each cold prompt paused decode until completion or safe cancellation. A full hit skipped prefill. The partial hit held the prefill turn for all four chunks of its 5,428 new tokens. Other users could decode between those chunks. The counts cover one diagnostic run per mode, including setup and follow-up. <a href="data/g01-halo-q2-c8-http-ssd-2026-12-17.json">Process traces, cache counters and output hashes</a>.</p>
+  <p>After the replacement cold prompt, the seven waiting streams resumed within 35 µs in each trace. RAM had already captured the eighth state. With SSD the eighth row joined after its capture, 244.05 ms after release in AR and 249.95 ms in MTP. Those intervals include peer decode and do not measure disk latency. <a href="data/g01-halo-q2-c8-http-pause-2026-12-17.json">Pause and recovery clocks</a>.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-q2-c8-http-turns">

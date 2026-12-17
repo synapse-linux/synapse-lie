@@ -1,0 +1,130 @@
+{
+  "AR RAM": {
+    "cancel": {
+      "cold_ns": 3276381290,
+      "first_batch": 153,
+      "gap_ns": 3288825993,
+      "grant": 145,
+      "job": 9,
+      "previous_return": 142,
+      "release": 151,
+      "resume_ns": 30429,
+      "width": 6
+    },
+    "plan_sha256": "6061b9380d22b79de8798598154eec28b8ead755face4468e3517ec315fa7978",
+    "replacement": {
+      "capture": 192,
+      "capture_ns": 23714334,
+      "captured": 193,
+      "cold_ns": 5530695891,
+      "first_batch": 195,
+      "first_wide": 195,
+      "gap_ns": 5543007298,
+      "grant": 179,
+      "intervening": 0,
+      "job": 11,
+      "previous_return": 176,
+      "release": 194,
+      "resume_ns": 19840,
+      "wide_ns": 19840,
+      "width": 8
+    },
+    "trace": "cb901fd53d85821e3f5fc99a7543d4b5b459ec9cc16cd02d45e5146297f22b31"
+  },
+  "AR SSD": {
+    "cancel": {
+      "cold_ns": 3230104130,
+      "first_batch": 101,
+      "gap_ns": 3230177479,
+      "grant": 93,
+      "job": 8,
+      "previous_return": 92,
+      "release": 99,
+      "resume_ns": 28480,
+      "width": 6
+    },
+    "plan_sha256": "0cadc72169250ffd586186a8537212f06c754d46791c38e7958fc7a05c348366",
+    "replacement": {
+      "capture": 153,
+      "capture_ns": 21542875,
+      "captured": 154,
+      "cold_ns": 5517198275,
+      "first_batch": 147,
+      "first_wide": 155,
+      "gap_ns": 5517254444,
+      "grant": 133,
+      "intervening": 3,
+      "job": 10,
+      "previous_return": 132,
+      "release": 146,
+      "resume_ns": 34709,
+      "wide_ns": 244053231,
+      "width": 7
+    },
+    "trace": "a89e78180e9c3b446754cc7dd2a02e31206ce659943ac48e16f68df98861472d"
+  },
+  "MTP RAM": {
+    "cancel": {
+      "cold_ns": 3253319984,
+      "first_batch": 125,
+      "gap_ns": 3266756713,
+      "grant": 117,
+      "job": 9,
+      "previous_return": 114,
+      "release": 123,
+      "resume_ns": 28109,
+      "width": 6
+    },
+    "plan_sha256": "6061b9380d22b79de8798598154eec28b8ead755face4468e3517ec315fa7978",
+    "replacement": {
+      "capture": 164,
+      "capture_ns": 26450557,
+      "captured": 165,
+      "cold_ns": 5566917133,
+      "first_batch": 167,
+      "first_wide": 167,
+      "gap_ns": 5579933312,
+      "grant": 151,
+      "intervening": 0,
+      "job": 11,
+      "previous_return": 148,
+      "release": 166,
+      "resume_ns": 18619,
+      "wide_ns": 18619,
+      "width": 8
+    },
+    "trace": "638b714ebdd6c2c7a35b07af0387fe9895c311157f7f71707efdeb1a1a5a5935"
+  },
+  "MTP SSD": {
+    "cancel": {
+      "cold_ns": 3242815908,
+      "first_batch": 87,
+      "gap_ns": 3242903356,
+      "grant": 79,
+      "job": 8,
+      "previous_return": 78,
+      "release": 85,
+      "resume_ns": 30060,
+      "width": 6
+    },
+    "plan_sha256": "0c27635d3c275b3701dd2da9c6e626a8762dc83cb1cda4480ca0321b3d148c9a",
+    "replacement": {
+      "capture": 135,
+      "capture_ns": 34976727,
+      "captured": 136,
+      "cold_ns": 5557592527,
+      "first_batch": 131,
+      "first_wide": 137,
+      "gap_ns": 5557665175,
+      "grant": 117,
+      "intervening": 2,
+      "job": 10,
+      "previous_return": 116,
+      "release": 130,
+      "resume_ns": 32059,
+      "wide_ns": 249947234,
+      "width": 7
+    },
+    "trace": "19547e5c8a2083b2eb67e5c50d21dccec8dd34f09f7accb35c627f0a4321cdb8"
+  }
+}
