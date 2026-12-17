@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Extend the pinned four-increment observer in a private host translation unit."""
+"""Generate matching private survey, CPU fixture and decode observer sources."""
+import argparse
 from pathlib import Path
 import sys
 
@@ -10,8 +11,8 @@ from walk import generate as walk
 from walk.generate import sub
 
 
-def reader(raw):
-    source = walk.reader(raw)
+def reader(raw, frontiers=4):
+    source = walk.reader(raw, frontiers)
     site = 'static void walk_submit('
     source = sub(source, site, (HERE/'survey.inc').read_text()+'\n'+site)
     source = sub(source, '    pages_submit(r, q);',
@@ -33,6 +34,15 @@ def reader(raw):
 
 
 if __name__ == '__main__':
-    out = Path(sys.argv[1])
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('out', type=Path)
+    parser.add_argument('--bundle-frontiers', type=int, choices=(4, 10))
+    args = parser.parse_args()
     raw = (HERE.parents[3]/'src/row_reader.c').read_bytes()
-    out.write_text(reader(raw))
+    if args.bundle_frontiers:
+        n = args.bundle_frontiers
+        args.out.mkdir(exist_ok=True, parents=True)
+        for name, source in [('survey', reader(raw, n)), ('fixture', walk.fixture(n)), ('owner', walk.owner(n))]:
+            (args.out/(name+'.c')).write_text(source)
+    else:
+        args.out.write_text(reader(raw))

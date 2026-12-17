@@ -20,8 +20,7 @@ def owner():
     text = (REPO / "src/gpu_resources.c").read_text()
     text = sub(text, "    size_t bytes;", "    size_t bytes;\n    context_span pages;")
     text = sub(text, "    uint32_t scopes;", """    uint32_t scopes;
-    bool pending_growth;
-    size_t page_arrays, page_bytes, first_bytes, high_water;""")
+    size_t segments, page_arrays, page_bytes, first_bytes, high_water;""")
     text = sub(text, "static lie_status take(lie_gpu_resources *r,const lie_gpu_resource_request *q,void **out,lie_error *e)",
                "static lie_status take(lie_gpu_resources *r,const lie_gpu_resource_request *q,void **out,lie_error *e,size_t first)")
     for request in ("q", "&q"):
@@ -34,8 +33,8 @@ def owner():
     text = sub(text, "rc=r->ops.release(", """rc=n->pages.first?retire_context(&n->pages,n->address,e):
         r->ops.release(""")
     return sub(text, "    lie_host_allocator allocator=r->options.allocator;", r'''    if(r->page_arrays)
-        fprintf(stderr,"G01_CONTEXT arrays=%zu logical=%zu first=%zu high=%zu grown=%d\n",
-            r->page_arrays,r->page_bytes,r->first_bytes,r->high_water,!r->pending_growth);
+        fprintf(stderr,"G01_CONTEXT arrays=%zu logical=%zu first=%zu high=%zu segments=%zu\n",
+            r->page_arrays,r->page_bytes,r->first_bytes,r->high_water,r->segments);
     lie_host_allocator allocator=r->options.allocator;''')
 
 

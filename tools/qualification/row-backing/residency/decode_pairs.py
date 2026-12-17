@@ -10,11 +10,11 @@ from replay import RUN, replay
 from timeline import audit, merged_ns, records, timeline
 
 
-def load(remote, name, reference):
+def load(remote, name, reference, *, frontiers=4):
     path = remote / ("timing-q4-" + name)
     lines = path.with_suffix(".stderr").read_text().splitlines()
     rows = map(json.loads, path.with_suffix(".jsonl").read_bytes().splitlines())
-    _, steps = timeline(lines, [j for j in rows if j["event"] == "job"])
+    _, steps = timeline(lines, [j for j in rows if j["event"] == "job"], frontiers=frontiers)
     physical = defaultdict(dict)
     for gen, _, offset, _, before, _, _, start, elapsed, *_ in records(lines, "G01_READ", 14):
         mask = 3 if offset % 4096 + 320 > 4096 else 1

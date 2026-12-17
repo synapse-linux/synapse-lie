@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Compose the pinned PLE reader and existing page probe for a four-point walk."""
+"""Compose the pinned PLE reader and existing page probe for one bounded C1 walk."""
 from pathlib import Path
 import sys
 
@@ -16,16 +16,28 @@ def sub(text, before, after):
     return text.replace(before, after)
 
 
-def reader(raw):
+def capacity(frontiers):
+    if frontiers not in (4, 10):
+        raise ValueError("unqualified walk length")
+    # One PP ticket plus at most one ticket per generated token.
+    return frontiers * 129, frontiers * 128
+
+
+def reader(raw, frontiers=4):
+    tickets, _ = capacity(frontiers)
     base = instrument(raw)
     pages = (PROBES/"row_pages/pages.inc").read_text()
-    pages = sub(pages, "PAGE_TICKETS = 129", "PAGE_TICKETS = 516")
+    pages = sub(pages, "PAGE_TICKETS = 129", f"PAGE_TICKETS = {tickets}")
     pages = sub(pages, "    if (!view || q->generation", """    if (q->count == 32768) return;
     if (!view || q->generation""")
     pages = sub(pages, "if (b->generation == 1)", "if (tickets[b->generation-1].rows == 32768)")
     pages = sub(pages, "        const page_ticket *t = page_log + k;",
                 "        if (tickets[k].rows == 32768) continue;\n        const page_ticket *t = page_log + k;")
     detail = sub((HERE/"walk.inc").read_text(), "/* Insert private page sampler. */", pages)
+    detail = sub(detail, "tickets[516]", f"tickets[{tickets}]")
+    if frontiers != 4:
+        detail = sub(detail, "four 2K increments and at most 4 x 128",
+                     f"{frontiers} 2K increments and at most {frontiers} x 128")
     site = "void lie_row_reader_options_init("
     base = sub(base, site, detail+"\n"+site)
     site = "    q->submitted_ns = monotonic_ns();"
@@ -55,19 +67,22 @@ def reader(raw):
     return sub(base, "    free(r->workers);", "    walk_retire(r);\n    free(r->workers);")
 
 
-def fixture():
+def fixture(frontiers=4):
+    capacity(frontiers)
     source = (PROBES/"row_clock/fixture.c").read_text()
-    source = sub(source, "k <= CALLS", "k < 4*(CALLS+1)")
+    source = sub(source, "k <= CALLS", f"k < {frontiers}*(CALLS+1)")
     source = sub(source, "k == 0 ? PROMPT : 16", "k % (CALLS+1) == 0 ? PROMPT : 16")
     return sub(source, "LIE_ROW_DEMAND,", "rows == PROMPT ? LIE_ROW_PREFETCH : LIE_ROW_DEMAND,")
 
 
-def owner():
+def owner(frontiers=4):
+    _, calls = capacity(frontiers)
     source = (PROBES/"seed_peers/decode-waits.c").read_text()
-    source = sub(source, "samples[128]", "samples[512]")
+    source = sub(source, "samples[128]", f"samples[{calls}]")
     start = source.index("TRACE_HIP(hipGraphLaunch,")
     end = source.index("TRACE_HIP(hipMemcpyAsync,",start)
-    return source[:start]+source[end:]+"\n"+(HERE/"owner.inc").read_text()
+    extra = sub((HERE/"owner.inc").read_text(), "executions[512]", f"executions[{calls}]")
+    return source[:start]+source[end:]+"\n"+extra
 
 
 if __name__ == "__main__":

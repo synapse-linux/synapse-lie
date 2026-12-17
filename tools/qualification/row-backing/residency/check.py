@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Exercise all four consecutive prefix surveys on the private CPU fixture."""
+"""Exercise consecutive prefix surveys on the private CPU fixture."""
 import json
 from pathlib import Path
 import subprocess
@@ -12,9 +12,11 @@ from analyze import survey
 assert __debug__
 run = subprocess.run([sys.argv[1]], capture_output=True, check=True, text=True, timeout=30)
 lines = run.stderr.splitlines()
-_, tickets = ticket_log(lines)
+n = int(sys.argv[2]) if len(sys.argv) > 2 else 4
+_, tickets = ticket_log(lines, frontiers=n)
+assert len(tickets) == n*129
 prompts = tickets[::129]
-points = survey(lines, prompts)
+points = survey(lines, prompts, frontiers=n)
 pages = (32055*320+4095)//4096
 signature = 14695981039346656037
 for page in range(pages):
@@ -28,8 +30,8 @@ for i, value in [(0,2), (1,0), (2,prompts[1]['collected']+1), (4,pages+1), (7,0)
     altered = [r.copy() for r in rows]
     altered[1][i] = value
     try:
-        survey(['G01_PREFILL_PAGES '+json.dumps(r) for r in altered], prompts)
+        survey(['G01_PREFILL_PAGES '+json.dumps(r) for r in altered], prompts, frontiers=n)
     except ValueError:
         continue
     raise AssertionError(i)
-print('CPU four-frontier survey passed')
+print(f'CPU survey passed over {n} frontiers and {len(tickets)} tickets')

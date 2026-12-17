@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Replay both ABBA walks. No model or machine access."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -19,6 +20,7 @@ CORRECTION = "7d79eed62700425e5577bcf202f821e868395c20b97258f7f8dbd07920b8e632"
 PRIOR = dict(strong_sha256="7ccad508a365c9585d949bb2ccc82172503bb6ad86559130b9c8add3ca601da7",
              release_sha256="32ea315c87c0a0885b203054585d5220bb63957e0862f14e5b7281abaab26071")
 CONTROL = "g01-q2-sparse-dpp-auto-walk8k-20261216-r1"
+OVERLAY_REVISION = "1e0dc63e85edaf354b3cc442c9be9836160b0925"
 SWITCH = "LIE_DIAG_Q4_CONTEXT_PAGES"
 ORDER = ("eager-a", "pages-a", "pages-b", "eager-b")
 METRICS = ("load", "capture", "restore", "pp", "wait", "tg", "tg_wait", "request")
@@ -106,12 +108,16 @@ def measure(remote, key, plan, reviewed):
                              restore=point["checkpoint_restore_ns"],
                              capture=point["checkpoint_capture_ns"], request=job["total_ns"],
                              payload=point["snapshot_payload_bytes"]))
+    return totals(by_depth, owner, ready, status), traces
+
+
+def totals(by_depth, owner, ready, status):
     ns = {m: sum(r[m] for r in by_depth) for m in METRICS if m != "load"}
     ns["load"] = ready["load_to_ready_ns"]
     scans = [status["vm_"+stage]["counters"]["pgscan_kswapd"] for stage in ("before", "after")]
     return dict(owner=owner, ns=ns, points=by_depth, peak_cpu_mc=status["peak_cpu_mc"],
                 lowest_available_bytes=status["lowest_available_memory_bytes"],
-                system_scans=scans[1]-scans[0], elapsed_s=status["seconds"]), traces
+                system_scans=scans[1]-scans[0], elapsed_s=status["seconds"])
 
 
 def report(evidence):
@@ -122,7 +128,10 @@ def report(evidence):
     proof = read(root/"proof.json")
     overlay = Path(__file__).parent / "context"
     for key, name in (("generator", "generate.py"), ("source", "context.c"), ("header", "context.h")):
-        check(proof[key] == sha(overlay/name), "private overlay mismatch " + name)
+        # This receipt predates segmented growth. Bind to the actual 8K source.
+        original = subprocess.check_output(
+            ["git", "show", f"{OVERLAY_REVISION}:./{name}"], cwd=overlay)
+        check(proof[key] == hashlib.sha256(original).hexdigest(), "private overlay mismatch " + name)
     asset = plan["assets"]["bench"]
     check(plan["label"] == RUN and plan["schema"] == "synapse-lie.q4-context-owner.v1"
           and plan["build_receipt_sha256"] == sha(root/"proof.json")
@@ -139,6 +148,13 @@ def report(evidence):
           ["preflight-bench"] + [f"timing-q4-{mode}-{name}" for mode in ("ar", "mtp")
                                  for name in ORDER], "order mismatch")
     storage = mtp_waits.retained(root, source, plan)
+    result = abba(remote, plan, review, prior["work"][2]["env"], measure)
+    return dict(schema="g01.q4.context-owner.v1", window=record, storage=storage,
+                build=proof["base"], binary=asset["sha256"], image=proof["hip"],
+                criterion=plan["qualification"]["criterion"], modes=result, promoted=False)
+
+
+def abba(remote, plan, review, controls, measure):
     result = {}
     for mode in ("ar", "mtp"):
         runs, clocks = {}, {}
@@ -147,7 +163,7 @@ def report(evidence):
             if not key.startswith("timing-q4-"+mode+"-"):
                 continue
             name = key.removeprefix("timing-q4-"+mode+"-")
-            expect = dict(prior["work"][2]["env"])
+            expect = dict(controls)
             if name.startswith("pages-"):
                 expect[SWITCH] = "1"
             check(step["env"] == expect and ("--mtp" in step["argv"]) == (mode == "mtp"),
@@ -163,9 +179,7 @@ def report(evidence):
                 reads, credits = mtp_waits.differences(left, right)
                 changes[suffix].append(dict(read_offsets=reads, credits=credits))
         result[mode] = dict(runs=runs, changes=changes, **compare(runs))
-    return dict(schema="g01.q4.context-owner.v1", window=record, storage=storage,
-                build=proof["base"], binary=asset["sha256"], image=proof["hip"],
-                criterion=plan["qualification"]["criterion"], modes=result, promoted=False)
+    return result
 
 
 def table(data):

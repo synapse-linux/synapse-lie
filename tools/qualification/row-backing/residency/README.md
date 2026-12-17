@@ -1,9 +1,11 @@
 <!-- SPDX-License-Identifier: MIT -->
-# Q4 reader waits across four increments
+# Q4 reader waits across four and ten increments
 
 The [Q4 C1 context experiment](context/README.md) compares eager backing
 with a smaller initial mapping using the same reader. See its separate
-review and the two failed timing criteria before interpreting the result.
+review and the two failed timing criteria before interpreting the 8K result.
+The [20K replay](context/README.md#ten-frontier-diagnostic) also checks
+the first growth during decode, prefill and snapshot restore.
 
 This private G01.B observer extends [the walk probe](../walk/generate.py).
 Only the qualification CMake project under `../walk` builds the synthetic

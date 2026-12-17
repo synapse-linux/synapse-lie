@@ -3,9 +3,9 @@
 from timeline import audit, records, timeline, check_preparation
 
 
-def survey(lines, prompts):
+def survey(lines, prompts, *, frontiers=4):
     rows = list(records(lines, 'G01_PREFILL_PAGES', 8))
-    audit(len(rows) == len(prompts) == 4, 'four prompt surveys required')
+    audit(len(rows) == len(prompts) == frontiers, 'missing or unexpected prompt surveys')
     result = []
     for row, pp in zip(rows, prompts, strict=True):
         g, begin, end, pages, missing, signature, blocks, batches = row
@@ -21,10 +21,10 @@ def survey(lines, prompts):
     return result
 
 
-def summarize(lines, jobs, observations):
-    view, steps = timeline(lines, jobs)
-    check_preparation(steps, observations)
-    probes = survey(lines, [s['prefill'] for s in steps])
+def summarize(lines, jobs, observations, *, frontiers=4):
+    view, steps = timeline(lines, jobs, frontiers=frontiers)
+    check_preparation(steps, observations, frontiers=frontiers)
+    probes = survey(lines, [s['prefill'] for s in steps], frontiers=frontiers)
     result = []
     for pp, step, job in zip(probes, steps, jobs, strict=True):
         calls = step['calls']

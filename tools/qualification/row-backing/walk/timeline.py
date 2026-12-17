@@ -25,7 +25,8 @@ def records(lines, tag, width):
             yield row
 
 
-def ticket_log(lines):
+def ticket_log(lines, *, frontiers=4):
+    audit(frontiers in (4, 10), 'unqualified walk length')
     (device, inode, origin, size), = records(lines, 'G01_VIEW', 4)
     audit(inode and size and size % 320 == 0, 'file')
     stamps = {}
@@ -80,13 +81,13 @@ def ticket_log(lines):
         audit(0 <= cold_overlap <= overlap <= item['exposed'] <= item['wait'], 'overlap')
         tickets.append(dict(**item, physical=overlap, cold=cold_overlap, cold_reads=cold_count,
                             blocks=blocks, switches=switches, max_read=max_ns, max_cpu=max_cpu))
-    audit(not stamps and not physical and 4 < len(tickets) <= 516, 'unmatched jobs')
+    audit(not stamps and not physical and frontiers < len(tickets) <= frontiers*129, 'unmatched jobs')
     return [device,inode,origin,size], tickets
 
 
-def check_preparation(steps, samples):
+def check_preparation(steps, samples, *, frontiers=4):
     """The core samples the lifetime counters after PP, before this step's TG."""
-    audit(len(steps) == len(samples) == 4, 'sample count')
+    audit(len(steps) == len(samples) == frontiers, 'sample count')
     reads = hits = 0
     for i, (step, sample) in enumerate(zip(steps, samples, strict=True), 1):
         pp = step['prefill']
@@ -102,13 +103,13 @@ def check_preparation(steps, samples):
             hits += ticket['rows'] - ticket['copies'] - ticket['jobs']
 
 
-def timeline(lines, jobs):
-    view, tickets = ticket_log(lines)
-    audit(len(jobs) == 4, 'frontiers')
+def timeline(lines, jobs, *, frontiers=4):
+    view, tickets = ticket_log(lines, frontiers=frontiers)
+    audit(len(jobs) == frontiers, 'frontiers')
     tg = [json.loads(v.split(' ',1)[1]) for v in lines if v.startswith('G01_TG ')]
     graphs = list(records(lines,'G01_GRAPH',10))
     audit(len(tg) == len(graphs) == sum(j['decode_calls'] for j in jobs), 'dispatch count')
-    audit(len(tickets) == 4+len(tg), 'unexpected reader multiplicity')
+    audit(len(tickets) == frontiers+len(tg), 'unexpected reader multiplicity')
     result = []
     ordinal = previous = 0
     for step, job in enumerate(jobs, 1):

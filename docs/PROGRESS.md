@@ -1,3 +1,35 @@
+## December 17 — Q4 segment growth and Halo retention
+
+G01.B / ECO-P0-02/05. The [private 20K walk](../tools/qualification/row-backing/residency/context/README.md#ten-frontier-diagnostic)
+on Halo extended the 8K experiment without changing the shipped binaries.
+The first attempt exited −6 in the first control after four increments.
+The CPU observer reproduction reached the 516-ticket limit at request
+517. The ten-increment reader now allows 1,290 tickets and both decode
+arrays allow 1,280 calls. The four-increment generated sources remain
+byte-identical. Both host configurations passed 87 walk checks and
+two context checks apiece, including sanitizer runs. The context mock
+exercised 219 injected failures through 17 possible segments.
+
+The second window used the same device image, model, PP2048, TG128,
+input IDs and protocol. All eight walks passed independent review and
+offline replay. All 10,240 IDs matched. Forty candidate sessions retired.
+The five growing sessions per candidate covered decode at 12K, prefill at
+14K and restore at 16K, 18K and 20K. Median paired PP fell 4.143 s in AR
+and 4.324 s in MTP over ten increments, in line with smaller PLE waits.
+Initial page residency differed. The summed restore time rose 13.40 ms
+and 6.00 ms respectively. MTP readiness took 1.552 s longer. Keep
+the current control. Long-lived sessions and task quality remain open.
+
+Local receipts are under `evidence/g01-q4-context-segments-20261217-r{1,2}/`.
+The 15 and 62 sealed hashes, both retirements and external scans passed.
+The second release was at 03:53:31 UTC. Both temporary transfer archives
+were discarded after verifying all members against the retained copies.
+The [three maintenance checks](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+replayed successfully. They retired 52 unused test checkpoints and shared
+equal file ranges on disk. Free space was 371.29 GiB after both windows,
+up 298.21 GiB from the original reading. G01 holds 27.59 GiB logical.
+Reconcile retained files before exhausting the remaining 414.93 MiB.
+
 ## December 17 — Halo storage after the Q4 checks
 
 The final volume reading at 03:22:57 UTC was 398,689,665,024 free

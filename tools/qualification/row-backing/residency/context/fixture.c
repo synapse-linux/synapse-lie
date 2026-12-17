@@ -107,7 +107,7 @@ static void *wrong_owner(void *root) {
     assert(g01_context_cover(root, G01_LIMIT + 1, NULL) == LIE_WRONG_OWNER);
     return NULL;
 }
-static void run(int fault, bool cancelled) {
+static void run(int fault, size_t retire_after) {
     assert(!maps && !allocations && !ranges);
     calls = drains = clear_calls = 0;
     inject = fault;
@@ -152,15 +152,43 @@ static void run(int fault, bool cancelled) {
         assert(lie_gpu_resources_close(&owner, NULL) == LIE_INVALID && owner);
         assert(!lie_gpu_resources_end_scope(owner, NULL));
     }
-    if (cancelled) goto close;
+    if (retire_after == 1) goto close;
     if (g01_context_cover(owner, G01_LIMIT + 1, NULL)) goto failed;
     assert(drains == 2 && maps == 4 && clear_calls == 4);
     assert(old[0] == 11 && old[first - 1] == 42 && !old[first]);
-    assert(!lie_gpu_resources_validate_span(owner, LIE_GPU_DEVICE, k, kv, NULL));
-    assert(!lie_gpu_resources_validate_span(owner, LIE_GPU_DEVICE, index, raw, NULL));
-    assert(lie_gpu_resources_validate_span(owner, LIE_GPU_DEVICE, k, kv + 1, NULL) == LIE_INVALID);
+    unsigned char *rows = index;
+    assert(!rows[first / 2] && !rows[first - 1]);
+    assert(!lie_gpu_resources_validate_span(owner, LIE_GPU_DEVICE, k, 2 * first, NULL));
+    assert(lie_gpu_resources_validate_span(owner, LIE_GPU_DEVICE, k, 2 * first + 1, NULL) == LIE_INVALID);
+    assert(lie_gpu_resources_validate_span(owner, LIE_GPU_DEVICE, rows, first + 1, NULL) == LIE_INVALID);
+    assert(g01_context_take(owner, G01_KV, kv, &extra, NULL) == LIE_INVALID && !extra);
+    // Simulate writing a restored suffix through the boundary. All old
+    // bytes, including skips in the predictor, survive a logical rewind.
+    unsigned char pattern[64];
+    for (size_t j = 0; j < sizeof pattern; ++j) pattern[j] = (unsigned char)(j + 1);
+    memcpy(old + first - 32, pattern, sizeof pattern);
+    memcpy(rows + first / 2 - 32, pattern, sizeof pattern);
     assert(!g01_context_cover(owner, 2, NULL));
-    assert(!g01_context_cover(owner, G01_CAPACITY, NULL) && maps == 4 && clear_calls == 4);
+    assert(!g01_context_cover(owner, 2 * G01_FIRST_ROWS - G01_GUARD, NULL));
+    assert(maps == 4 && clear_calls == 4 && drains == 2);
+    if (retire_after == 2) goto close;
+    // A long restore can skip several mapping thresholds in one call.
+    if (g01_context_cover(owner, 4 * G01_FIRST_ROWS, NULL)) goto failed;
+    assert(maps == 10 && clear_calls == 10 && drains == 4);
+    assert(!old[5 * first - 1] && !rows[5 * first / 2 - 1]);
+    assert(!memcmp(old + first - 32, pattern, sizeof pattern));
+    assert(!memcmp(rows + first / 2 - 32, pattern, sizeof pattern));
+    if (g01_context_cover(owner, G01_CAPACITY, NULL)) goto failed;
+    assert(maps == 2 * G01_SEGMENTS && clear_calls == maps && drains == 6);
+    assert(!old[kv - 1] && !rows[G01_CAPACITY * G01_INDEX - 1]);
+    assert(!memcmp(old + first - 32, pattern, sizeof pattern));
+    assert(!memcmp(rows + first / 2 - 32, pattern, sizeof pattern));
+    assert(!lie_gpu_resources_validate_span(owner, LIE_GPU_DEVICE, k, kv, NULL));
+    assert(!lie_gpu_resources_validate_span(owner, LIE_GPU_DEVICE, index, G01_CAPACITY * G01_INDEX, NULL));
+    assert(lie_gpu_resources_validate_span(owner, LIE_GPU_DEVICE, index, raw, NULL) == LIE_INVALID);
+    assert(lie_gpu_resources_validate_span(owner, LIE_GPU_DEVICE, k, kv + 1, NULL) == LIE_INVALID);
+    assert(!g01_context_cover(owner, G01_CAPACITY, NULL) && drains == 6);
+    assert(!lie_gpu_resources_inspect(owner, &info, NULL) && info.device_bytes == kv + raw + 16);
     goto close;
 failed:
     assert(fault && !lie_gpu_resources_inspect(owner, &info, NULL) && info.failed);
@@ -173,10 +201,12 @@ close:
     assert(!owner && !maps && !allocations && !ranges);
 }
 int main(void) {
-    run(0, true);
-    run(0, false);
+    run(0, 1);
+    run(0, 2);
+    run(0, 0);
     int total = calls;
-    for (int i = 1; i <= total; ++i) run(i, false);
-    printf("%d injected failures retired, both frontiers and early retirement passed\n", total);
+    for (int i = 1; i <= total; ++i) run(i, 0);
+    printf("%d injected failures retired, %d segments, restore and early retirement passed\n",
+           total, G01_SEGMENTS);
     return 0;
 }

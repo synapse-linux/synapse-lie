@@ -133,8 +133,11 @@ replayed one graph across two mappings and checked a copy across the
 page boundary. A [private Q4 C1 comparison](tools/qualification/row-backing/residency/context/README.md)
 then mapped a smaller initial range for selected arrays. Through 8K,
 both AR and MTP spent less time waiting for the reader in both pairs.
-AR restore and MTP load missed the acceptance criteria. The production
-path still allocates the full session at creation.
+AR restore and MTP load missed the acceptance criteria. A subsequent
+[20K diagnostic](tools/qualification/row-backing/residency/context/README.md#ten-frontier-diagnostic)
+matched all 10,240 archived token IDs across the first mapping extension.
+Restore regressed in both modes and MTP load remained slower. The
+production path still allocates the full session at creation.
 
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.
