@@ -1,0 +1,207 @@
+{
+  "frontiers": [
+    {
+      "changed": 0,
+      "draft_accept_calls": {
+        "base": [
+          77,
+          57,
+          71
+        ],
+        "fixed": [
+          77,
+          57,
+          71
+        ]
+      },
+      "first_ids": null,
+      "first_index": null,
+      "frontier": 2048
+    },
+    {
+      "changed": 0,
+      "draft_accept_calls": {
+        "base": [
+          75,
+          55,
+          73
+        ],
+        "fixed": [
+          75,
+          55,
+          73
+        ]
+      },
+      "first_ids": null,
+      "first_index": null,
+      "frontier": 4096
+    },
+    {
+      "changed": 0,
+      "draft_accept_calls": {
+        "base": [
+          76,
+          57,
+          71
+        ],
+        "fixed": [
+          76,
+          57,
+          71
+        ]
+      },
+      "first_ids": null,
+      "first_index": null,
+      "frontier": 6144
+    },
+    {
+      "changed": 0,
+      "draft_accept_calls": {
+        "base": [
+          80,
+          50,
+          78
+        ],
+        "fixed": [
+          80,
+          50,
+          78
+        ]
+      },
+      "first_ids": null,
+      "first_index": null,
+      "frontier": 8192
+    },
+    {
+      "changed": 126,
+      "draft_accept_calls": {
+        "base": [
+          76,
+          57,
+          71
+        ],
+        "fixed": [
+          74,
+          52,
+          76
+        ]
+      },
+      "first_ids": [
+        11,
+        1789
+      ],
+      "first_index": 2,
+      "frontier": 10240
+    },
+    {
+      "changed": 104,
+      "draft_accept_calls": {
+        "base": [
+          76,
+          53,
+          75
+        ],
+        "fixed": [
+          78,
+          49,
+          79
+        ]
+      },
+      "first_ids": [
+        11,
+        1789
+      ],
+      "first_index": 0,
+      "frontier": 12288
+    },
+    {
+      "changed": 122,
+      "draft_accept_calls": {
+        "base": [
+          75,
+          59,
+          69
+        ],
+        "fixed": [
+          76,
+          52,
+          76
+        ]
+      },
+      "first_ids": [
+        11,
+        248068
+      ],
+      "first_index": 6,
+      "frontier": 14336
+    },
+    {
+      "changed": 114,
+      "draft_accept_calls": {
+        "base": [
+          85,
+          62,
+          66
+        ],
+        "fixed": [
+          71,
+          57,
+          71
+        ]
+      },
+      "first_ids": [
+        11,
+        248046
+      ],
+      "first_index": 4,
+      "frontier": 16384
+    },
+    {
+      "changed": 126,
+      "draft_accept_calls": {
+        "base": [
+          77,
+          58,
+          70
+        ],
+        "fixed": [
+          71,
+          58,
+          70
+        ]
+      },
+      "first_ids": [
+        1789,
+        11
+      ],
+      "first_index": 1,
+      "frontier": 18432
+    },
+    {
+      "changed": 125,
+      "draft_accept_calls": {
+        "base": [
+          82,
+          64,
+          64
+        ],
+        "fixed": [
+          77,
+          56,
+          72
+        ]
+      },
+      "first_ids": [
+        11,
+        1789
+      ],
+      "first_index": 1,
+      "frontier": 20480
+    }
+  ],
+  "inputs": {
+    "g01-q4-context-lifecycle-20261217-r1": "005812d4dbf0e081a3b28b2a841d020ce888a8039f082000d2efa3f615eca5d8",
+    "g01-q4-profile-routing-20261217-r1": "87b5a7587be435d2c4c8fb1eff2a8ac92efa102beb4cb7823afbf12fd71986a7"
+  },
+  "streams": 120
+}

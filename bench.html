@@ -252,6 +252,17 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>PP shows median tokens/s for each 2,048-token increment. The percentages show the median PP change and worst TG change across four pairs with 128 generated tokens per block. Capture and restore are outside the timers. The separate one-token traces sum 12 attention launches per cell. All 8,192 output IDs matched. Timing fell outside the limits, so the ordered DPP reduction stays off by default at this capacity. See the <a href="data/g01-halo-q4-bitmap-2026-12-16.json">measurements and thresholds</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-halo-native-short">
+  <h2 id="g01-halo-native-short">Does speculative decode change short prefill?</h2>
+  <p>December 17 development check on Strix Halo, build <code>923475623</code>. Each process ran one warmup and three fresh 2,048-token prompts with 128 generated tokens, one user, 4,096 positions and no prefix reuse. The table shows median prefill and decode rates in tokens/s. The experimental AR column changes only how the attention kernel reads the next key.</p>
+  <div class="suite-map-table"><table id="g01-halo-native-short-table"><thead><tr><th scope="col">Model</th><th scope="col">AR PP / TG</th><th scope="col">Experimental AR PP / TG</th><th scope="col">MTP PP / TG</th><th scope="col">MTP vs AR PP</th><th scope="col">MTP vs AR TG</th></tr></thead><tbody>
+    <tr><th scope="row">Q2</th><td data-label="AR PP / TG">1,685.98 / 30.79</td><td data-label="Experimental AR PP / TG">1,693.48 / 30.64</td><td data-label="MTP PP / TG">1,679.43 / 37.38</td><td data-label="MTP vs AR PP">-0.39%</td><td data-label="MTP vs AR TG">+21.41%</td></tr>
+    <tr><th scope="row">Q4</th><td data-label="AR PP / TG">1,723.50 / 28.99</td><td data-label="Experimental AR PP / TG">1,719.16 / 28.99</td><td data-label="MTP PP / TG">1,733.30 / 37.12</td><td data-label="MTP vs AR PP">+0.57%</td><td data-label="MTP vs AR TG">+28.04%</td></tr>
+  </tbody></table></div>
+  <p>The dense predictor recorded zero calls during prefill. The common dense counters agree, but they cannot distinguish individual attention kernels. All 24 sequences matched their model’s reference. Experimental Q4 AR prefill ranged from 1,659.45 to 1,734.03 tokens/s. One process per setting leaves the small prefill differences unresolved. See the <a href="data/g01-halo-ar-key-native-2026-12-17.json">individual times and counters</a>.</p>
+  <p>In a <a href="data/g01-halo-q4-profile-join-2026-12-17.json">separate Q4 walk through 20K</a>, AR and MTP agreed in all 60 pairs with the same prefill settings. Changing the profile beyond 8K changed the third generated token at 10K. That extension remains experimental. The <a href="qwen-q2-q4-release-20261205.html">December 5 release walk</a> uses a different capacity and timer.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-q2-auto">
   <h2 id="g01-halo-q2-auto">Automatic first-block selection on Halo Q2</h2>
   <p>December 16 development comparison. The first 2,048 tokens use four-head attention and packed SSM input in both AR and MTP. The next three increments keep their previous kernel sequences. Each C1 walk uses 262,273 allocated positions, YaRN2, 2,048-token chunks and 128 generated tokens per point. Serving cache reuse is off. Snapshot capture and restore are outside PP and TG.</p>
