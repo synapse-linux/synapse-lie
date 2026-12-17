@@ -63,6 +63,45 @@ The selector affects decode. A passing screen alone cannot promote it.
 The host test `core-gdn-narrow-cancel` uses the real C core and resource
 ledger with a synthetic provider. It does not certify device retirement.
 
+## Full two-position verification at eight users
+
+Run `python3 -B tools/qualification/qwen-mtp-confidence/c8_full_target.py evidence`
+to recheck the separate HC/GDN witness at `6975adca9`. Its scheduler
+predates the current cold ownership checks. Its 416,424 dispatches
+include prompt chunks and predictor work. A grid for 16 positions
+alone is ambiguous. Exclude draft bodies, require the full target
+census, and verify packed up projections and adjacent down launches.
+
+Across 76 target blocks (1,216 positions examined), the mean sum of
+kernel durations was 110.760 ms. The rows below use this sum as the
+denominator. They cover only the seven largest families.
+
+| Target operation | Mean ms per block | Share of kernel time |
+|---|---:|---:|
+| Q8 projection | 26.363 | 23.80% |
+| Q2 down | 20.960 | 18.92% |
+| IQ2 gate/up | 19.978 | 18.04% |
+| Attention | 11.528 | 10.41% |
+| HC down | 8.568 | 7.74% |
+| HC up | 6.505 | 5.87% |
+| GDN recurrence | 4.826 | 4.36% |
+
+Within each block, take the union of timestamp intervals before
+counting gaps. Across all blocks 15,622 ns of apparent overlap and
+817,935,140 ns of uncovered intervals separate the inclusive sum from
+the measured spans. The trace cannot identify the cause of those gaps.
+Trace timings exclude draft blocks and must stay apart from ordinary
+throughput and the number of tokens actually emitted.
+
+The two successive eight-row HC down launches per projection took
+62.55 and 25.77 microseconds on average across 7,372 pairs.
+The sum of positive gaps between halves is just 15.40 ms over the
+entire capture. Removing that gap alone would save about 0.20 ms per
+full call at this cadence. Any larger gain requires reducing the
+work of the launches. No cache-hit rate or bandwidth follows from
+their time difference. Prioritize Q8 projection and routed experts
+when comparing the full target at fixed prompt and accepted output.
+
 ## Narrower Q2 verification
 
 Use the composed provider source from the narrow build for the
