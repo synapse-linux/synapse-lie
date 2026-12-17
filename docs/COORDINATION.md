@@ -1,3 +1,47 @@
+## December 17 — Q4 C8 reverse order
+
+Halo only, `g01-q4-c8-prompt-20261217-r2`, plan
+`3370f826f2d0aeb3d511dfd690d55eebf517215a07efd44dd334a92ff927377d`.
+Follow r1 with the same guards, binary, inputs, retention limits
+and review contract. Initial inventory 30,064,775,126 bytes. Invert
+the order to AR BAAB and MTP ABBA. Both control series varied more
+than the pooled prefill effect in r1. Keep all eight r1 observations.
+No other workload or grant.
+
+Released. Preflight, eight commands, review and external verification
+passed. Two local copies verified before removing 61 duplicate files.
+Kept 1,413 bytes. Strong closure
+`c08d80ab00f60aec3c97ab3a2d0cab1ae8b333ea4ec295a0075028372365f5bb`,
+release `baa904fc0a88f7f602675a406d7dd2482e424cf1d24b53fec3b20726802d014e`.
+The registry digest after retirement is
+`9bfb53682d1a475b9474f773ae2e97b8c436fbc8654c237614a65bf923aa5da4`.
+The retained inventory is 30,064,776,539 bytes, with 10,694 bytes
+left in the receipt allowance. This grants no additional window.
+
+## December 17 — Q4 C8 first dense prefill
+
+Halo only, `g01-q4-c8-prompt-20261217-r1`, plan
+`54bd8c9615cbcef49eed10646133ac50026a6834738fd836067c8cfd23d6cb71`.
+Follow the released r2 diagnostic below. Same owner waiver,
+exclusive registry, boot, KFD, model, RAM, disk, 100 °C CPU guards
+and verified export of this stage only. Initial retained inventory
+30,064,773,713 bytes. At most 64 MiB transient and 1,600 new receipt
+bytes in the shared ledger. Require at least 300 GiB free.
+
+One masked preflight and eight original Q4 C8 core cohorts, PP2048
+per user, TG128, context 16,384, AR ABBA and MTP BAAB on native
+`3a881efe6`. One independent masked review. Limit each cohort
+to 195 seconds, window to 1,750 seconds. No profiler, row cache
+creation, SSD store, remote build, service, tuning or future grant.
+No other work. Require two verified local copies before retiring
+temporary duplicates from this stage.
+
+Released. Preflight, eight commands, review and external verification
+passed. Two local copies verified before retiring temporary artifacts.
+Kept 1,413 bytes. Strong closure
+`2b0cb9733dceaca95afc0e15d980fcf835b8e3d97e729e1be059ed8b0a40e49f`,
+release `4b3b856df1800622b7c5461c7eddc87d08686fb9f6d2f86d29021a915cc3beb5`.
+
 ## December 17 — Q4 matched continuations without forced stop tokens
 
 Halo only, `g01-q4-components-14k-20261217-r2`, plan

@@ -15,6 +15,20 @@ also passed with ASan/UBSan. Syntax checks of both generated host
 translation units passed with a narrowing warning in HcProjection.
 These checks do not qualify device execution or rates.
 
+Two native GPU runs at `3a881efe6` now cover the option. See
+[commands and replay](../tools/qualification/qwen-mtp-confidence/README.md#native-prompt-selector-december-17)
+and local `evidence/g01-q4-c8-prompt-20261217-r{1,2}/`. Both plans
+kept the same prompts across AR and MTP and evaluated each phase
+separately. R1 PP gains of 22.43% AR and 15.29% MTP were smaller
+than the control spreads. R2 reversed the order and measured
+−2.42% AR and −7.70% MTP. All 128 streams of 128 IDs match their
+AR controls. Every MTP cohort accepted 471 of 539 drafts. There
+were 79 executor calls with MTP and 135 with AR, with either setting.
+Neither phase passed its own timing criterion. Keep the independent
+prefill option and the original decode policy. The 96 scalar dense
+observations in each cohort precede the grouped F32 decision. The
+timing records cannot attribute individual stalls to I/O or kernels.
+
 ## December 17 — Q4 expert arithmetic under matched decode
 
 The [component replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/README.md)

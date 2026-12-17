@@ -1819,6 +1819,46 @@ All four cohorts use tracing and are excluded from throughput gates.
 
 ### Q4 C8 dense attention
 
+#### Native prompt selector, December 17
+
+The two frozen plans use the same integrated gfx1151 build
+`3a881efe6`, original Antirez Q4 and one model instance per process.
+Each process consumes eight distinct contiguous 2,048-token slices
+of a retained physical stream. Each job generates 128 tokens.
+Use native RoPE, 16,384 positions, 2,048 scratch rows, zero warmups
+and no live, RAM or SSD hits. The bench uses shared core diagnostics.
+There is no profiler. See [the command matrix](c8_q4_prompt.py) for
+the exact arguments and environment. [The counterbalanced run](c8_q4_repeat.py)
+exchanges AR and MTP positions in the matrix. It retains all r1 data.
+
+The only within-mode switch is `LIE_DIAG_QWEN_Q4_C8_F32_PREFILL`.
+Score each mode and phase independently in each window. Pool equal
+token counts over the two elapsed times per arm. Use 16,384 prompt
+tokens per cohort for PP and 1,024 generated tokens for aggregate TG
+and wall rate. Phase clocks come from sample diagnostics. Per-job
+prefill clocks include extra overhead and serve only to check order
+effects. Require both pair gains positive and the pooled gain greater
+than the control spread (faster rate divided by slower rate minus one).
+Keep the gain in the phase where it qualifies. Report output identity,
+drafts, accepted tokens, and executor call counts separately. Two
+repeats measure order sensitivity and cannot establish general quality.
+Both grouped and ordinary attention contribute to the same scalar
+dispatch counter. It cannot identify a device symbol.
+
+Replay from the unified checkout with the private receipts, both
+archives and the original physical input in their evidence folders.
+The shared helpers require NumPy and `llvm-readelf`. These commands use no GPU.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+r=tools/qualification/row-backing/residency/late/profile
+export PYTHONPATH="$q:$r:$r/experts:$r/integrated/shared${PYTHONPATH:+:$PYTHONPATH}"
+python3 -B -m unittest test_c8_q4_prompt
+python3 -B "$q/c8_q4_prompt_result.py" evidence
+```
+
+#### Earlier linked diagnostic, December 12
+
 The private masked link uses `seed_peers/relink-reads.py <empty-evidence-dir> --c8-f32`.
 It pins the composed Gufo engine, executor and provider library,
 replaces one host member in a temporary archive, then checks the linked

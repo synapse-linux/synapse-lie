@@ -228,8 +228,14 @@ All 8,192 output IDs in that unprofiled comparison matched the AR
 control. The [development selector](docs/reference/ABI.md#q4-c8-dense-prefill-control)
 `LIE_DIAG_QWEN_Q4_C8_F32_PREFILL=1` now admits the initial dense
 prompt independently of decode and of the C1 MTP selector. The
-rates above belong to the earlier private build. The integrated
-selector requires its own AR and MTP GPU qualification.
+rates above belong to the earlier private build.
+
+In the [native C8 crossover](tools/qualification/qwen-mtp-confidence/README.md#native-prompt-selector-december-17),
+the median job prefill fell from 1,405 to 1,291 ms in AR and
+1,404 to 1,291 ms in MTP. Across 16 cohorts all 128 output
+streams matched their respective AR controls. Slower jobs
+reversed the pooled prefill effect when the order changed.
+The selector remains opt-in pending a reproducible phase gain.
 
 The [Halo Q2 C8 input comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-input-crossover)
 uses one binary with two sets of eight physical 8K prompts. MTP reaches
