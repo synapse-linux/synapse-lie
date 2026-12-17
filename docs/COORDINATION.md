@@ -1,3 +1,37 @@
+## December 17 — Matched Q4 continuation after the expert comparison
+
+The read-only inventory at 30,064,694,257 bytes leaves 76,815 bytes
+for G01 retention. The flat files comprise sealed artifacts and
+receipts. Keep all earlier directories intact. For
+`g01-q4-forced-10k-20261217-r1` only, apply
+[the fixed replay budget](../tools/qualification/row-backing/residency/late/profile/forced/quota.py).
+Charge a 56 MiB working set in full against the 300 GiB free-space
+reserve, with 40 KiB for the permanent record under 28 GiB.
+This covers one private host relink, four fixed-continuation calls
+and two separate scoring calls. No profiler, SSD store or remote build.
+Admission under the registry guard requires the exact inventory.
+
+Collect the entire sealed inventory and verify two local copies
+after release and external checks. Retain the plan, admission,
+storage, review output, strong closure and release on Halo. Only
+verified duplicates from this stage may be retired. Verify idle
+ownership, hashes and file identities under the registry guard and
+remeasure both limits. Preserve the full stage on failed validation
+or ambiguous ownership. No future allowance.
+
+Preflight, four fixed-token processes, two scoring processes,
+independent review and external verification exited zero. Two
+post-release scans found no owned process or KFD client. Release
+`3cbb817c97ea04c9ee84db3a148190e0e1fb4d182dcd266d743ec9f417f2c743`.
+All 51 sealed files rehash locally in both copies. Under the registry
+guard the verified export retired 45 duplicates from this stage.
+Six matching receipts occupy 25,448 of the original 48,376,299 bytes.
+The inventory is 30,064,719,705 bytes with 51,367 bytes of campaign
+headroom. The volume has 377.56 GiB free. Three service processes
+(systemd, PAM and the parent SSH session) denied inspection of private
+process files. Their identities were checked separately. No prior
+stage changed. No job or reservation remains from this window.
+
 ## December 17 — One temporary Q4 expert comparison
 
 The reconciled Halo inventory before the Q4 expert check is

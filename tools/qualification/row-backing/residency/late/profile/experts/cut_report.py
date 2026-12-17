@@ -53,6 +53,12 @@ def build(stage, parent, plan):
 
 
 def storage(stage, plan):
+    require(plan["retention"]["export"] == list(ws.EXPORT), "export scope")
+    return verified_storage(stage, ws, set(ws.EXPORT))
+
+
+def verified_storage(stage, policy, exported):
+    """Reconcile the archived bytes and the retained subset after release."""
     root = stage / "remote"
     files = {f.name: f for f in root.iterdir()}
     require(all(p.is_file() and not p.is_symlink() for p in files.values()), "files")
@@ -64,23 +70,23 @@ def storage(stage, plan):
                 require(hashlib.file_digest(src, "sha256").hexdigest() == digest(files[entry.name]),
                         "archive " + entry.name)
     sizes = {name: path.stat().st_size for name, path in files.items()}
-    active, kept = ws.export_sizes(sizes)
+    active, kept = policy.export_sizes(sizes)
     before = read(root / "admission.json")["storage"]
-    require(plan["retention"]["export"] == list(ws.EXPORT) and before["campaign_bytes"] == ws.INVENTORY and
-            before["remaining_bytes"] == ws.RETAINED and before["working_set_bytes"] == ws.ACTIVE and
-            before["available_bytes"] >= (300 << 30) + ws.ACTIVE, "temporary budget")
+    require(exported <= files.keys() and before["campaign_bytes"] == policy.INVENTORY and
+            before["remaining_bytes"] == policy.RETAINED and before["working_set_bytes"] == policy.ACTIVE and
+            before["available_bytes"] >= (300 << 30) + policy.ACTIVE, "temporary budget")
     preview = read(stage / "preview.log")
     ids = preview["identities"]
-    require(preview["retained"] == active and preview["count"] == ws.INVENTORY + active and
+    require(preview["retained"] == active and preview["count"] == policy.INVENTORY + active and
             {name: data[2] for name, data in ids.items()} == sizes, "working copy")
-    expected = {name: data for name, data in ids.items() if name not in ws.EXPORT}
+    expected = {name: data for name, data in ids.items() if name not in exported}
     for action in ("settle", "verify-remote"):
         record = read(stage / (action + ".log"))
         require(record["identities"] == expected and record["retained"] == kept and
-                record["count"] == ws.INVENTORY + kept, "settled files")
+                record["count"] == policy.INVENTORY + kept, "settled files")
     final = read(stage / "settled.log")
-    require(final["bytes_used"] == ws.INVENTORY + kept and
-            final["headroom"] == ws.G01_LIMIT_BYTES - final["bytes_used"] and
+    require(final["bytes_used"] == policy.INVENTORY + kept and
+            final["headroom"] == policy.G01_LIMIT_BYTES - final["bytes_used"] and
             final["registry"] == read(stage / "post-release.log")["registry_sha256"], "final inventory")
     return dict(working_bytes=active, retained_bytes=kept, headroom_bytes=final["headroom"],
                 archive_sha256=digest(stage / "verified-artifacts.tar.gz"), registry=final["registry"])
