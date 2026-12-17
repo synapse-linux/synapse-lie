@@ -25,12 +25,13 @@ ARMS = ("base", "panel", "hc", "both")
 ORDER = [arm+"-a" for arm in ARMS] + [arm+"-b" for arm in reversed(ARMS)]
 
 
-def binding(root, plan, prior):
+def host_overlay(root, plan, prior, *, label, schema, header, generator):
+    """Verify a pinned host-only change on the same ten-increment control."""
     parent = root.with_name(horizon.RUN)
     before = read(parent/"plan.json")
     proof = read(root/"proof.json")
     old = read(parent/"proof.json")
-    check(plan["label"] == RUN and plan["schema"] == "synapse-lie.q4-late-prefill.v1"
+    check(plan["label"] == label and plan["schema"] == schema
           and not plan["rehearsal"] and plan["historical_plan_sha256"] == horizon.PLAN
           and proof["parent"] == sha(parent/"proof.json"), "unexpected parent")
     for field in ("archived_outputs", "expected_counts", "storage", "model_assets",
@@ -47,11 +48,12 @@ def binding(root, plan, prior):
           and proof["hip"] == prior["image"] and proof["base"] == prior["build"]
           and plan["runner_sha256"] == sha(root/"window.py")
           and plan["submit_sha256"] == sha(root/"submit.py"), "build mismatch")
+    script = Path(generator.__file__)
     for f, source in (("executor.cpp", root), ("executor.o", root),
-                      ("selection.h", HERE/"late"), ("generate.py", HERE/"late")):
+                      (header, script.parent), (script.name, script.parent)):
         check(sha(source/f) == proof["diagnostic"][f], "diagnostic mismatch "+f)
     original = root.with_name("g01-q4-context-segments-20261217-r1")/"src/executor.cpp"
-    check(generate.generate(original.read_bytes()) == (root/"executor.cpp").read_bytes(),
+    check(generator.generate(original.read_bytes()) == (root/"executor.cpp").read_bytes(),
           "unexpected source overlay")
     check(plan["retention"]["stage_offset"] == proof["stage_offset"], "offset drift")
     with (root/"bench").open("rb") as binary:
@@ -59,7 +61,12 @@ def binding(root, plan, prior):
         image = binary.read(proof["bytes"])
     check(len(image) == proof["bytes"] and hashlib.sha256(image).hexdigest() == proof["hip"],
           "changed device image")
-    expected = json.loads(json.dumps(before["work"]).replace(horizon.RUN, RUN))
+    return proof, json.loads(json.dumps(before["work"]).replace(horizon.RUN, label))
+
+
+def binding(root, plan, prior):
+    proof, expected = host_overlay(root, plan, prior, label=RUN, schema="synapse-lie.q4-late-prefill.v1",
+                                   header="selection.h", generator=generate)
     work = [expected[0]]
     check(expected[5]["name"] == "timing-q4-mtp-fixed-a", "missing fixed control")
     for arm in ORDER:
@@ -97,14 +104,13 @@ def validate_runs(runs):
             check(run["dispatch"] == runs[arm+"-a"]["dispatch"], "dispatch varies by order")
 
 
-def measure(remote, name, plan, reviewed, layouts, targets):
-    key = "timing-q4-mtp-"+name
+def measure_step(remote, key, plan, reviewed, layouts, targets, summarize_calls):
     job, clocks = segments.measure(remote, key, plan, reviewed)
     sample = lifecycle.arm(remote/key, job)
     phases = horizon.phases(job, sample)
     job.update(start_residency=sample["start_residency"], ready_io_bounds=sample["ready_io_bounds"])
     summary = residence_cost.inspect(remote/key, job, layouts, targets)
-    summary.update(dispatch=dispatch([r["calls"] for r in reviewed]),
+    summary.update(dispatch=summarize_calls([r["calls"] for r in reviewed]),
                    peak_cpu_mc=job["peak_cpu_mc"], lowest_available_bytes=job["lowest_available_bytes"])
     for row, point, owner, phase in zip(summary["points"], job["points"], job["owner"], phases, strict=True):
         row.update(growth_ns=phase["growth"], mapped=owner["mapped"], payload=point["payload"],
@@ -185,7 +191,8 @@ def report(evidence, validation):
     runs, clocks = {}, {}
     for name in ORDER:
         checked = receipt["runs"]["timing-q4-mtp-"+name]
-        runs[name], clocks[name] = measure(remote, name, plan, checked, layouts, targets)
+        runs[name], clocks[name] = measure_step(remote, "timing-q4-mtp-"+name, plan, checked,
+                                                layouts, targets, dispatch)
     comparisons = pairs(runs, clocks)
     return dict(schema="g01.q4.late-prefill.v1", promoted=False, build=proof["base"],
                 binary=proof["binary_sha256"], image=proof["hip"], window=record, storage=storage,

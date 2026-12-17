@@ -1,3 +1,17 @@
+## December 17 — Verify the Q4 C1 automatic cutoff after 8K
+
+The [automatic profile replay](../tools/qualification/row-backing/residency/late/profile/README.md)
+compares eight original-weight AR and MTP walks with the same HIP
+image. Enabling the profile through 20K reproduced 5,120 archived
+IDs across four trial walks. All six default continuations after 8K
+differed from the archive in both modes and orders. Prefill improved
+in four pairs, decode time in one. No pair passed all comparability
+checks. Keep the production selector unchanged pending an equal-output
+control, numerical and task checks and uninstrumented confirmation.
+The canonical report's “Q4 automatic profile beyond 8K” tables
+separate the dispatch cutoff from the prior MTP exclusions. The local
+evidence directory is `evidence/g01-q4-profile-routing-20261217-r1/`.
+
 ## December 17 — Separate Q4 prefill settings in the SSD identity
 
 The real file identity routine returned the same digest with automatic

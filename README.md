@@ -157,6 +157,14 @@ remainder in the two orders. Published rates still use the full timers.
 Decode took 32 ms longer over six blocks in the reverse order, so the
 experimental predicates remain out of production.
 
+The [automatic Q4 profile check](tools/qualification/row-backing/residency/late/profile/README.md)
+removed the five explicit overrides. After 8K the default C1 path
+stopped issuing wide down calls. Extending it through 20K in a private
+benchmark reduced prefill time in both AR and MTP. The continuations
+changed in all four pairs and three failed the decode timing requirement.
+The production cutoff stays in place. This profile requires one configured
+slot, so the result does not cover an eight-slot server.
+
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.
 The existing F32 selector raised prefill throughput 8.88% and 8.01%.

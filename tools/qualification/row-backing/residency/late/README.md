@@ -1,6 +1,10 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q4 prefill selection after 8K
 
+This experiment forces five profile settings. See the [automatic
+selection check](profile/README.md) for the separate 8K eligibility
+limit without those overrides.
+
 This G01.B diagnostic asks whether two AR-only host predicates explain
 the extra prefill time on a shared MTP prompt. It uses the fixed mapping
 from the [ten-frontier experiment](../context/README.md#ten-frontier-diagnostic).
