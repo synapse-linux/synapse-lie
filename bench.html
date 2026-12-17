@@ -165,7 +165,19 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">MTP + GDN and HC</th><td data-label="Pooled PP">1152.28</td><td data-label="Median PP">1152.48</td><td data-label="Pooled TG">86.71</td><td data-label="Median TG">86.73</td><td data-label="Calls per cohort">99</td><td data-label="Mean ms per call">119.29</td></tr>
   </tbody></table></div>
   <p>Direct core rates cover 65,536 prompt and 1,024 generated tokens per cohort. Each MTP choice ran four times in balanced order between two AR controls. All 144 measured output streams matched. The combined path took 119.29 ms per decode call. Matching AR with 99 calls would require 116.95 ms. See the <a href="data/g01-halo-q2-c8-decode-serial-2026-12-17.json">individual clocks and scheduler events</a>.</p>
-  <p>These runs used explicit settings. A later source change also serializes partial cache suffixes, while allowing decode during a validated suffix. That change and the automatic settings still need a combined GPU check.</p>
+  <p>These runs used explicit settings. The following rebuild also serializes partial cache suffixes while allowing decode during a validated suffix.</p>
+</section>
+
+<section class="manual-section" aria-labelledby="g01-q2-c8-integrated">
+  <h2 id="g01-q2-c8-integrated">Rechecking automatic selection with eight users</h2>
+  <p>December 17 development build <code>e689239b5</code> on Strix Halo. Each row pools four direct Q2 cohorts. The same eight cold 8K prompts ran serially in 2K chunks at 16K capacity. Each user generated 128 tokens. Automatic leaves the two prompt and two verifier switches unset. Other settings stayed fixed.</p>
+  <div class="suite-map-table"><table id="g01-q2-c8-integrated-table"><thead><tr><th scope="col">Rebuilt Q2 C8</th><th scope="col">Pooled PP</th><th scope="col">PP range</th><th scope="col">Pooled TG</th><th scope="col">TG range</th><th scope="col">Calls per cohort</th><th scope="col">Mean ms per call</th></tr></thead><tbody>
+    <tr><th scope="row">AR explicit</th><td data-label="Pooled PP">1152.52</td><td data-label="PP range">1150.17–1155.96</td><td data-label="Pooled TG">88.55</td><td data-label="TG range">88.40–88.69</td><td data-label="Calls per cohort">135</td><td data-label="Mean ms per call">85.66</td></tr>
+    <tr><th scope="row">AR automatic</th><td data-label="Pooled PP">1154.24</td><td data-label="PP range">1151.13–1160.12</td><td data-label="Pooled TG">88.31</td><td data-label="TG range">88.00–88.57</td><td data-label="Calls per cohort">135</td><td data-label="Mean ms per call">85.89</td></tr>
+    <tr><th scope="row">MTP explicit</th><td data-label="Pooled PP">1151.06</td><td data-label="PP range">1146.78–1153.64</td><td data-label="Pooled TG">86.80</td><td data-label="TG range">86.44–87.05</td><td data-label="Calls per cohort">99</td><td data-label="Mean ms per call">119.16</td></tr>
+    <tr><th scope="row">MTP automatic</th><td data-label="Pooled PP">1151.58</td><td data-label="PP range">1151.20–1152.12</td><td data-label="Pooled TG">86.87</td><td data-label="TG range">86.67–87.06</td><td data-label="Calls per cohort">99</td><td data-label="Mean ms per call">119.07</td></tr>
+  </tbody></table></div>
+  <p>Ranges show individual cohort rates in tokens/s. Four separate traces covered 32 exclusive turns and 128 chunks. Decode resumed between prompts and reached eight rows after the last prompt. All 128 measured streams matched their controls. MTP needed fewer calls but each cost 119.07 ms, above the 117.12 ms needed to match AR. <a href="data/g01-halo-q2-c8-integrated-2026-12-17.json">Clocks, traces and comparisons</a>.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-q2-c8-ram">
