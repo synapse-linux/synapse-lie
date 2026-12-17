@@ -286,6 +286,18 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>In the <a href="data/g01-halo-q4-components-2026-12-17.json">14K matched-history comparison</a>, the wide expert path alone changed the seventh choice from 11 to 248068. Adding the GDN panel and deferred HC left 640/640 later corpus vectors unchanged relative to wide alone. Against the default, 15 of 640 top choices changed and corpus matches fell from 50 to 47. These scores cover one token stream. Broader task quality remains open.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-q4-c8-prompt">
+  <h2 id="g01-q4-c8-prompt">Halo Q4 · eight simultaneous 2K prompts</h2>
+  <p>December 17 development build <code>3a881efe6</code>. Each user generates 128 tokens at 16K capacity. The switch changes initial dense prefill only. The table shows aggregate tok/s with the switch off and on, pooled over two cohorts per setting. R2 reverses the order of the comparisons.</p>
+  <div class="suite-map-table"><table id="g01-q4-c8-prompt-table"><thead><tr><th scope="col">Series</th><th scope="col">PP off / on</th><th scope="col">TG off / on</th><th scope="col">PP pairs</th><th scope="col">PP spread</th></tr></thead><tbody>
+    <tr><th scope="row">R1 AR</th><td data-label="PP off / on">1,219.02 / 1,492.40</td><td data-label="TG off / on">71.69 / 72.01</td><td data-label="PP pairs">+37.78% / +5.95%</td><td data-label="PP spread">39.56%</td></tr>
+    <tr><th scope="row">R1 MTP</th><td data-label="PP off / on">1,309.90 / 1,510.21</td><td data-label="TG off / on">85.96 / 85.92</td><td data-label="PP pairs">+21.08% / +8.88%</td><td data-label="PP spread">23.31%</td></tr>
+    <tr><th scope="row">R2 AR</th><td data-label="PP off / on">1,436.40 / 1,401.70</td><td data-label="TG off / on">72.20 / 72.07</td><td data-label="PP pairs">-14.34% / +12.71%</td><td data-label="PP spread">3.74%</td></tr>
+    <tr><th scope="row">R2 MTP</th><td data-label="PP off / on">1,436.26 / 1,325.74</td><td data-label="TG off / on">84.31 / 84.86</td><td data-label="PP pairs">-1.09% / -13.25%</td><td data-label="PP spread">4.37%</td></tr>
+  </tbody></table></div>
+  <p>Both PP pairs must improve and the pooled gain must exceed the spread between control rates. R1 missed the spread requirement. R2 lost throughput overall. Median prefill per job fell from about 1.40 s to 1.29 s, but slow jobs still affected the whole cohort. Decode was assessed separately. All 128 output streams matched the corresponding AR controls. <a href="data/g01-halo-q4-c8-prompt-2026-12-17.json">Phase clocks, job times and output hashes (JSON)</a></p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-q2-auto">
   <h2 id="g01-halo-q2-auto">Automatic first-block selection on Halo Q2</h2>
   <p>December 16 development comparison. The first 2,048 tokens use four-head attention and packed SSM input in both AR and MTP. The next three increments keep their previous kernel sequences. Each C1 walk uses 262,273 allocated positions, YaRN2, 2,048-token chunks and 128 generated tokens per point. Serving cache reuse is off. Snapshot capture and restore are outside PP and TG.</p>
