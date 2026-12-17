@@ -58,7 +58,7 @@ def account(names, stats, model, mode):
                 calls=len(names), symbols={k: v for k, v in leaves.items() if k in assigned})
 
 
-def trace(root, plan, model, mode, arm):
+def trace(root, plan, model, mode, arm, *, shapes=None):
     key = f"trace-{model}-{mode}-{arm}"
     events = list(map(json.loads, (root / (key+".jsonl")).read_bytes().splitlines()))
     identity = events[0]
@@ -80,10 +80,12 @@ def trace(root, plan, model, mode, arm):
         raw = sorted(csv.DictReader(stream), key=lambda r: int(r["Start_Timestamp"]))
     (rows, span), = blocks(raw, 1)
     result = account([name(r) for r in rows], costs(rows, span), model, mode)
+    if shapes:
+        result["launches"] = shapes(rows, model, result["expert_ns"])
     return dict(result, sha256=sha(path))
 
 
-def report(evidence):
+def report(evidence, *, shapes=None):
     native = evidence / "g01-ar-key-native-20261217-r1"
     original, _, current = release(native, c1_ar_native.PLAN)
     results = {}
@@ -106,7 +108,7 @@ def report(evidence):
             check(all(image[k] == target[k] for k in common), "shared kernel bytes changed")
             experts = {k for k in image if "Routed" in k or "PackQ2Scaled" in k}
             check(len(experts) == 67 and experts <= common, "different routed kernel inventory")
-            cases = {f"{m}-{v}": trace(remote, plan, m, v, arm)
+            cases = {f"{m}-{v}": trace(remote, plan, m, v, arm, shapes=shapes)
                      for m in models for v in ("ar", "mtp")}
             results[label] = dict(window=record, source=plan["assets"]["bench"]["identity"]["build_id"],
                                   matching_names=len(common), reference_names=len(image),

@@ -203,6 +203,7 @@ Replay the original short prefill traces without touching a model.
 
 ```sh
 python3 -B tools/qualification/qwen-mtp-confidence/c1_expert_costs.py evidence
+python3 -B tools/qualification/qwen-mtp-confidence/c1_expert_shapes.py evidence
 ```
 
 Each trace has one 2,048-token prompt and TG1. The clock runs from
@@ -238,6 +239,28 @@ with the native diagnostic. Their 67 routed and packing symbols have
 matching entry signatures in that binary. This does not show which
 path the later provider selected. Keep profiled TG1 evidence separate
 from unprofiled TG128 results.
+
+The shape replay also checks the ordered kernel names and grids across
+AR and MTP within each layout. It separates the Q4 down widths, checks
+their tile count against each layer's mixed gate/up launch, and requires
+the same complete expert durations as the original disjoint totals.
+All four Q2 traces match in shape, including both GDN panel traces.
+The two Q4 traces agree with each other. Shape agreement alone leaves
+expert identity, tile fill, elapsed time and other kernel families open.
+
+| Same-source Q2 minus Q4 | Gate/up | Pack | Down | Expert sum | Rest of span |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR, ms | 13.051 | 14.255 | 6.866 | 34.173 | 39.992 |
+| MTP, ms | 13.417 | 14.383 | 7.918 | 35.718 | 61.387 |
+
+These are historical single-prompt costs at `0ac672d25`. The two
+IQ2 calls split the rows of the paired projections into two tile widths.
+They do not repeat the same calculation for the whole prompt. Each of
+the 48 Q2 scaling launches covers 20,480 routed rows of 640 values. The
+five feature workgroups on the 128-row path and ten on the 64-row path
+produce partial rows independently. A producer cannot infer the full
+row maximum from a local maximum. Preserve the power-of-two scale,
+rounding and matching inverse before accepting any alternative.
 
 ## Confidence diagnostic
 

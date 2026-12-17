@@ -1,3 +1,15 @@
+## December 17 — Routed prefill shapes
+
+The [offline breakdown](../tools/qualification/qwen-mtp-confidence/README.md#routed-work-and-hyperconnections)
+checks every expert launch in six historical traces. The Q2 grid and
+kernel sequence match in AR and MTP across both sources. Q4 agrees
+between modes on the common source. In the latter comparison, Q2
+packing accounts for 14.26 ms of the 34.17 ms AR expert gap. Gate/up
+and down together account for the remaining 19.92 ms before rounding.
+Other work and gaps account for a further 39.99 ms on this older build.
+These costs do not predict a speedup or characterize the new default.
+All 430 offline tests passed. No GPU activity or runtime changes.
+
 ## December 17 — Automatic Q2 first-block dispatch
 
 The [first-block protocol and offline replay](../tools/qualification/qwen-mtp-confidence/README.md#first-q2-residual-at-c1)
