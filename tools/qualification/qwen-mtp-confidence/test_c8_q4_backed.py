@@ -8,6 +8,16 @@ from c8_q4_backed_result import matched_jobs, match_plan
 
 
 class C8Backed(unittest.TestCase):
+    def test_only_order_changes(self):
+        first, second = b.reviewer(), b.reviewer(repeat=True)
+        self.assertNotEqual(first.LABEL, second.LABEL)
+        self.assertEqual(second.ORDER, b.reverse.ORDER)
+        self.assertNotEqual(first.ORDER, second.ORDER)
+        def commands(module):
+            return {job["name"]: job for job in module.commands(
+                Path("/stage"), "/user/ds4-launcher/models/gguf/example.gguf")}
+        self.assertEqual(commands(first), commands(second))
+
     def test_only_cache_root(self):
         trial = b.reviewer()
         stage = Path("/stage")

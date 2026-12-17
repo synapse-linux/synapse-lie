@@ -76,6 +76,25 @@ native control by mode. The first local freeze compared the checkout
 revision to the build ID and failed. The corrected script checks each
 revision independently before launch.
 
+The reverse order in `evidence/g01-q4-c8-backed-20261217-r2/`
+kept the executable and all inputs. AR passes its PP screen with
++8.87% and +8.77%. Aggregate AR TG is 72.13 tok/s in both arms.
+MTP PP gains 5.08% in one pair and loses 0.49% in the other.
+Six of the eight jobs in the second enabled MTP cohort take
+1.40–1.53 s. Native timings lack row readiness counters, so the
+exact cause of those particular delays remains unverified.
+
+Across both orders, 32/32 AR and 26/32 MTP jobs have lower prefill
+times. The paired median reductions are 114.97 ms and 112.88 ms.
+All 128 output streams, draft and batch counts match by user and
+mode. Keep the route available for both prefill modes independently
+of decode. The outstanding timing check concerns PP itself.
+The archived C1 HTTP answers for recall, integer JSON and typed tools
+still pass the original checks. Validate C8 execution and continuation
+on those prompts before any automatic promotion. Run
+`bash evidence/g01-q4-c8-backed-20261217-r2/restart.sh` to reconstruct
+the results. The C1 replay at the end of that script uses no GPU.
+
 ## December 17 — Q4 expert arithmetic under matched decode
 
 The [component replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/README.md)

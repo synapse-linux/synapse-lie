@@ -3,13 +3,14 @@
 import json
 from pathlib import Path
 from statistics import median
-import sys
+import argparse
 
 import c8_q4_backed as backed
 import c8_q4_prompt_result as native
 from c8_q4_prompt import require, read, digest
 
 PLAN = "3f8eba35089abda751a0d0ad1cd0d108fff0aed2a2bba85d428e169737ac8a73"
+REPEAT = "06c091e732ace514522b71b00ad3dedf6cd34e2146f2cade2afa509e20bfdea5"
 PREVIOUS = "g01-q4-c8-residency-20261217-r1"
 REFERENCE = "g01-c8-physical-pairs-20261216-r1"
 
@@ -39,13 +40,15 @@ def matched_jobs(runs, mode):
     return dict(faster=sum(t < 0 for t in out), delta_ns=out, median_change_ns=median(out))
 
 
-def report(evidence):
-    stage = evidence/backed.LABEL
+def report(evidence, *, repeat=False):
+    module = backed.reviewer(repeat=repeat)
+    stage = evidence/module.LABEL
     current = read(stage/"plan.json")
     history = evidence/REFERENCE/"remote/plan.json"
     storage = match_plan(current, read(history))
-    data = native.window(evidence, backed.reviewer(), PLAN, PREVIOUS, backed.source().encode())
-    base = native.report(evidence)["windows"][0]
+    pin, previous = (REPEAT, backed.LABEL) if repeat else (PLAN, PREVIOUS)
+    data = native.window(evidence, module, pin, previous, backed.source(repeat=repeat).encode())
+    base = native.report(evidence)["windows"][int(repeat)]
     require(all(data[k] == base[k] for k in ("source", "binaries", "hip", "inputs")) and
             data["receipt"]["order"] == base["receipt"]["order"], "different native crossover")
     for name, run in data["runs"].items():
@@ -59,4 +62,8 @@ def report(evidence):
 
 
 if __name__ == "__main__":
-    print(json.dumps(report(Path(sys.argv[1])), indent=2, sort_keys=True))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("evidence", type=Path)
+    parser.add_argument("--repeat", action="store_true", help="replay the counterbalanced window")
+    args = parser.parse_args()
+    print(json.dumps(report(args.evidence, repeat=args.repeat), indent=2, sort_keys=True))

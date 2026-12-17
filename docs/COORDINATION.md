@@ -1,3 +1,28 @@
+## December 17 — Q4 C8 native row table in reverse order
+
+Halo only, `g01-q4-c8-backed-20261217-r2`, plan
+`06c091e732ace514522b71b00ad3dedf6cd34e2146f2cade2afa509e20bfdea5`.
+Follow r1 below. Retain the same ownership waiver, live guards,
+original sealed row file, masked identity, executable, PP and TG
+criteria and all eight commands. Exchange positions of AR and MTP
+to check the first AR control delay. No creation, service, tuning,
+profiler, remote build, SSD store or future grant. CPU 100 °C,
+195 s each, 1,750 s total including review, strong closure and
+release. Require 300 GiB free, 30,064,780,779 bytes initially,
+64 MiB transient and at most 1,600 new receipt bytes. Verify
+retirement externally and preserve two local copies before
+removing temporary duplicates.
+
+Released 14:03:52 UTC. Masked identity, eight cohorts and the
+independent review passed. CPU peaked at 88.25 °C. Strong closure
+`28eea4dc92f97082ac83ac408a9b252e96cf37bfb19ce5ab4cde2495f356e1ce`,
+release `41970955879c57715055324cf6572992926d1f113b3f4d001bfea332be8c9f92`.
+Two external scans and both local copies verified. After retirement
+of the temporary duplicates the three receipts consume 1,412 bytes.
+Inventory 30,064,782,191 bytes. Receipt headroom 5,042 bytes.
+Registry `a61397d9b0ad3324831a1c6aac6011b2bc6509c21036b353b55b33bda89d170f`.
+No remaining reservation.
+
 ## December 17 — Q4 C8 native prefill with existing row storage
 
 Halo only, `g01-q4-c8-backed-20261217-r1`, plan

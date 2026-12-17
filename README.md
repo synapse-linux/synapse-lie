@@ -249,7 +249,13 @@ With the [existing lossless row table](tools/qualification/qwen-mtp-confidence/R
 available on both arms, all 64 streams matched. The first comparison
 measured 1,593.62 AR and 1,593.42 MTP prefill tok/s on the grouped path.
 MTP prefill cleared its timing screen. AR improved twice but the two
-controls varied by 36.35%. These are C8 development results.
+controls varied by 36.35%. In reverse order AR prefill improved from
+1,461.94 to 1,590.82 tok/s with aggregate decode at 72.13 in both
+arms. MTP improved by 2.21% overall but one pair lost 0.49%.
+Across both orders, 32/32 AR and 26/32 MTP jobs had lower prefill
+times. All 128 streams matched. These are C8 development results
+with the existing decoder in both arms. Task quality on the C8
+server remains open.
 
 The [Halo Q2 C8 input comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-input-crossover)
 uses one binary with two sets of eight physical 8K prompts. MTP reaches

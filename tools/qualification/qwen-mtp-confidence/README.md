@@ -1929,7 +1929,16 @@ export PYTHONPATH="$q:$r:$r/experts:$r/integrated/shared${PYTHONPATH:+:$PYTHONPA
 python3 -B -m unittest test_c8_q4_backed test_c8_q4_prompt
 python3 -B "$q/c8_q4_backed_result.py" evidence |
   cmp - "$v/g01-halo-q4-c8-backed-2026-12-17.json"
+python3 -B "$q/c8_q4_backed_result.py" evidence --repeat |
+  cmp - "$v/g01-halo-q4-c8-backed-reverse-2026-12-17.json"
 ```
+
+The repeat exchanges the AR and MTP positions with unchanged settings.
+Check the eight physical prompts by user against the corresponding
+native order. Use the job deltas to describe variation, never to drop
+the slowest job. Each PP and TG decision retains its own two pairs
+and spread. A timing gain on a prefill switch gives no evidence that
+the decode kernels changed.
 
 #### Earlier linked diagnostic, December 12
 
