@@ -64,6 +64,16 @@ int main(void) {
     assert(!lie_qwen_q2_mtp_c8_prompt(true, true, p+1, 2048, 16384));
   }
   assert(!lie_qwen_q2_mtp_c8_prompt(true, true, 8192, 2048, 16384));
+  for (uint32_t width = 1; width <= 8; ++width) {
+    bool selected = lie_qwen_q2_mtp_c8_default(width, 16384, 2048, false);
+    assert(selected == (width == 8));
+    assert(lie_kernel_variant_enabled(selected, NULL) == selected);
+    assert(!lie_kernel_variant_enabled(selected, "0"));
+    assert(!lie_qwen_q2_mtp_c8_default(width, 16384, 2048, true));
+    assert(!lie_qwen_q2_mtp_c8_default(width, 262273, 2048, false));
+    assert(!lie_qwen_q2_mtp_c8_default(width, 16384, 1024, false));
+    assert(!lie_qwen_q2_mtp_c8_default(width, 16384, 4096, false));
+  }
   lie_qwen_hc_moe_next_binding b={.rows=2048,.hidden=2560,.streams=4,
                                 .used=10,.parts=3,.gate_stride=513};
   assert(lie_qwen_hc_moe_register_even_shape(&b));

@@ -1,7 +1,7 @@
 {
   "SPDX-License-Identifier": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "Preserve qualified C1 lazy MTP prefill and isolate the short C1 HC and C8 target-prompt trials.",
+  "purpose": "Preserve C1 lazy MTP prefill and select the qualified Q2 C8 target-prompt routes independently of verification.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
@@ -11,8 +11,14 @@
     },
     {
       "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "#include \"src/models/qwen38_flash_next/engine.hpp\"",
+      "new": "#include \"src/models/qwen38_flash_next/engine.hpp\"\n#include \"lie/qwen_hc_moe_next.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
       "old": "        exec.lie_steering_values=options.lie_steering_values;",
-      "new": "        exec.lie_c1_q2_mtp_prefill_hc = options.decode_concurrency == 1 &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC\"));\n        exec.lie_c1_q2_mtp_short_hc = exec.lie_c1_q2_mtp_prefill_hc &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_SHORT_HC\"));\n        exec.lie_c8_q2_mtp_gdn_panel16 = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"));\n        exec.lie_c8_q2_mtp_prefill_hc = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"));\n        exec.lie_steering_values=options.lie_steering_values;",
+      "new": "        exec.lie_c1_q2_mtp_prefill_hc = options.decode_concurrency == 1 &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC\"));\n        exec.lie_c1_q2_mtp_short_hc = exec.lie_c1_q2_mtp_prefill_hc &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_SHORT_HC\"));\n        const bool c8_default = lie_qwen_q2_mtp_c8_default(\n            options.decode_concurrency, options.max_context, options.lie_prefill_capacity,\n            static_cast<bool>(m->vision_ && *m->vision_));\n        exec.lie_c8_q2_mtp_gdn_panel16 = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(c8_default, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"));\n        exec.lie_c8_q2_mtp_prefill_hc = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(c8_default, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"));\n        exec.lie_steering_values=options.lie_steering_values;",
       "count": 1
     },
     {

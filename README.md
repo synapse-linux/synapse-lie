@@ -26,6 +26,12 @@ The [Q2 C8 RAM check](docs/PROGRESS.md#december-17--q2-partial-ram-results)
 matched all 48 cold states and output streams after restoring 6,144 tokens
 per user and computing only the remaining 2,048.
 
+The [source default](docs/PROGRESS.md#december-17--automatic-c8-q2-prompt-selection)
+now enables Panel16 and deferred HC for the first four aligned 2K
+shared-target Q2 MTP text chunks on gfx1151 with eight slots, 16K context
+and 2K chunk capacity. AR already admitted both routes. The measurements
+below used explicit selectors on the preceding build.
+
 The [eight-user Q2 task check](docs/PROGRESS.md#december-17--q2-serial-task-quality)
 found no decode starts during 64 complete cold prefills. Eight rows
 resumed after the final prompt of each cohort. AR and all three MTP

@@ -15,7 +15,7 @@ def piece(source, begin, end):
     return source[start:source.index(end, start)]
 
 
-def fixture(root, candidate, serial=False):
+def fixture(root, candidate, serial=False, automatic=False):
     folder = root/"src/models/qwen38_flash_next"
     engine = folder/"engine.cpp"
     executor = folder/"kernels/rocm/executor.cpp"
@@ -28,6 +28,9 @@ def fixture(root, candidate, serial=False):
     if serial:
         expected = ("1614f5aa38ddec5649e49ae821aa921281d913b1ed08926b8a23fba3db7fcd9b",
                     "cccb7047932ec5261a349a979a8b0fe817105e9dd258419ada266adda1c07621")
+    if automatic:
+        check(serial and not candidate, "automatic C8 needs the shared prompt control")
+        expected = ("9d4a2ec594d2317c469896d207a5c819f5e0fc4ded9bf28df2eff7c8d3f1c838", expected[1])
     check((sha(engine), sha(executor)) == expected,
           "different provider, inspect the composed source again")
     code = executor.read_text()
@@ -57,7 +60,9 @@ struct Options {
 struct Gates { bool panel, hc; };
 static Gates select_gates(unsigned width, unsigned capacity, unsigned start_pos, bool mtp,
                           bool prefill_phase=true, bool speculative=false, bool correction_hidden=false) {
-    struct { unsigned decode_concurrency; } options{width};
+    struct { unsigned decode_concurrency, max_context, lie_prefill_capacity; } options{width,capacity,2048};
+    struct { const bool* vision_; } model{nullptr};
+    auto* m = &model;
     Options exec{};
 """ + flags + r"""
     const Options& options_ = exec;

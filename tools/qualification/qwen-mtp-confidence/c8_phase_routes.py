@@ -14,9 +14,9 @@ ROOT = Path(__file__).resolve().parents[3]
 SWITCHES = (*FLAGS, "LIE_DIAG_QWEN_GDN_PAIR", "LIE_DIAG_QWEN_BATCH_HC_UP")
 
 
-def source(provider):
+def source(provider, automatic=False):
     """Extract the actual branch predicates. Keep HIP and device pointers out of this check."""
-    prefill = fixture(provider, False, serial=True).split("int main(")[0]
+    prefill = fixture(provider, False, serial=True, automatic=automatic).split("int main(")[0]
     kernel = provider/"src/models/qwen38_flash_next/kernels/rocm"
     batch = kernel/"batch.cpp"
     check(sha(batch) == "4bb007f4af2edcdae9d7c1c3bcefd6f6fd2e5c86988d5e31e54b4d2e95bf39e4",
@@ -74,6 +74,9 @@ int main(int argc, char **argv) {
         const auto mtp = select_gates(8,16384,start,true);
         assert(ar.panel && ar.hc);
         assert(mtp.panel == bool(mask&1) && mtp.hc == bool(mask&2));
+        for (auto v : {select_gates(7,16384,start,true), select_gates(8,262273,start,true),
+                       select_gates(8,16384,8192,true)})
+            assert(!v.panel && !v.hc);
         for (auto v : {select_gates(8,16384,start,true,false),
                        select_gates(8,16384,start,true,true,true),
                        select_gates(8,16384,start,true,true,false,true)})
@@ -100,16 +103,19 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("provider", type=Path)
     parser.add_argument("--sanitize", action="store_true")
+    parser.add_argument("--automatic", action="store_true", help="Check the C8 prefill default source")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as temp:
         output = Path(temp)/"routes"
         flags = ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"] if args.sanitize else []
         subprocess.run(["c++", "-std=c++20", "-I", str(ROOT/"include"), *flags,
-                        "-x", "c++", "-", "-o", str(output)], input=source(args.provider), text=True, check=True)
+                        "-x", "c++", "-", "-o", str(output)], input=source(args.provider, args.automatic),
+                       text=True, check=True)
         # Some switches are read once per process. Exercise unset defaults separately.
         for mask in [None, *range(16)]:
             env = dict(ASAN_OPTIONS="detect_leaks=1:halt_on_error=1", UBSAN_OPTIONS="halt_on_error=1")
             if mask is not None:
                 env.update({flag: str(mask >> bit & 1) for bit, flag in enumerate(SWITCHES)})
-            subprocess.run([str(output), str(mask or 0)], env=env, check=True)
+            expected = (3 if args.automatic else 0) if mask is None else mask
+            subprocess.run([str(output), str(expected)], env=env, check=True)
     print("CPU selector checks passed. Defaults and 16 combinations. No model or GPU execution.")

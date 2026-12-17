@@ -25,8 +25,10 @@ foreach(guard "full_prompt=LIE_QWEN_Q2_OPTIMIZED && m->runtime->chunk>=2048;"
               "c1_q2_prompt=q2_prompt && m->runtime->width==1;"
               "c8_q2_prompt=q2_prompt && m->runtime->width==8;"
               "m->runtime->drafts,target_policy,grouped_target?"
-              "c8_panel=c8_q2_prompt &&\n                lie_kernel_variant_enabled(false,std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"))"
-              "c8_hc=c8_q2_prompt &&\n                lie_kernel_variant_enabled(false,std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"))"
+              "c8_default=c8_q2_prompt && share_target && lie_qwen_q2_mtp_c8_default("
+              "m->runtime->width,m->runtime->model->MaxContext(),m->runtime->chunk,m->runtime->vision_admitted)"
+              "c8_panel=c8_q2_prompt &&\n                lie_kernel_variant_enabled(c8_default,std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"))"
+              "c8_hc=c8_q2_prompt &&\n                lie_kernel_variant_enabled(c8_default,std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"))"
               "c8_panel?\"/q2-c8-panel16-v1\"" "c8_hc?\"/q2-c8-hc-v1\"")
   string(FIND "${adapter}" "${guard}" at)
   if(at LESS 0)
@@ -43,8 +45,11 @@ foreach(guard "exec.lie_c1_q2_native_gdn = LIE_QWEN_F32_HEAD_PAIR_ENABLED &&\n  
 endforeach()
 foreach(guard "exec.lie_c1_q2_mtp_prefill_hc = options.decode_concurrency == 1 &&"
               "exec.lie_c1_q2_mtp_short_hc = exec.lie_c1_q2_mtp_prefill_hc &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_SHORT_HC\"))"
-              "exec.lie_c8_q2_mtp_gdn_panel16 = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"))"
-              "exec.lie_c8_q2_mtp_prefill_hc = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"))"
+              "const bool c8_default = lie_qwen_q2_mtp_c8_default("
+              "options.decode_concurrency, options.max_context, options.lie_prefill_capacity,"
+              "static_cast<bool>(m->vision_ && *m->vision_));"
+              "exec.lie_c8_q2_mtp_gdn_panel16 = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(c8_default, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"))"
+              "exec.lie_c8_q2_mtp_prefill_hc = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(c8_default, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"))"
               "lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC\"))")
   string(FIND "${engine_code}" "${guard}" at)
   if(at LESS 0)

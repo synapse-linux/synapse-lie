@@ -132,8 +132,14 @@ static inline bool lie_qwen_q2_mtp_later_full_chunk(
     uint32_t prefix, uint32_t rows, uint32_t capacity) {
   return (prefix == 4096 || prefix == 6144) && rows == 2048 && capacity == 262273;
 }
-/* C8 diagnostic only. The caller supplies the width-specific opt-in and
- * the existing lazy, text-only target prefill eligibility. */
+/* Use the same allocation gate at provider construction and in SSD identity.
+ * The gfx1151 Q2 route still checks the actual target call and tensor types. */
+static inline bool lie_qwen_q2_mtp_c8_default(
+    uint32_t width, uint32_t capacity, uint32_t chunk, bool vision) {
+  return width == 8 && capacity == 16384 && chunk == 2048 && !vision;
+}
+/* Four qualified text chunks. Verification, correction and decode never
+ * supply shared_target. Diagnostic overrides cannot widen these bounds. */
 static inline bool lie_qwen_q2_mtp_c8_prompt(
     bool selected, bool shared_target, uint32_t prefix, uint32_t rows, uint32_t capacity) {
   return selected && shared_target && capacity == 16384 && rows == 2048 &&

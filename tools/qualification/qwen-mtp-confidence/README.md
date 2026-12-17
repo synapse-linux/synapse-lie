@@ -1,5 +1,29 @@
 # Greedy vector proposal confidence on Halo
 
+## Automatic Q2 C8 prompt check
+
+Use the composed gfx1151 provider with the same options as the retained
+serial control, including C1 greedy vocabulary and fused router. Compare
+the host selectors in two separate processes. The extractor pins all
+three source files. These checks do not run inference.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/c8_phase_routes.py" "$control" --sanitize
+python3 -B "$q/c8_phase_routes.py" "$candidate" --automatic --sanitize
+```
+
+In the candidate the unset mask selects the prompt pair only.
+`LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16=0` and
+`LIE_DIAG_QWEN_Q2_MTP_C8_HC=0` retain independent controls.
+At 16K context and 2K chunk capacity, the first four aligned target
+chunks can use the two prompt routes. Slots other than eight retain
+their previous policy. GDN pair verification and wide packed HC
+remain independent. The four switches do not alter AR prefill.
+Before comparing GPU timings check the uninstrumented binary and
+the separate route witness against the previous explicit mask,
+including restored state and the SSD policy identity.
+
 ## Q2 eight-user partial RAM diagnostic
 
 Replaying the same eight requests with ordinary benchmark repetitions

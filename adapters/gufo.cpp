@@ -29,6 +29,7 @@
 #endif
 #include "lie/mtp.h"
 #include "lie/kernel_plan.h"
+#include "lie/qwen_hc_moe_next.h"
 #include "lie/sampling_observer.h"
 #include "lie/activation_observer.h"
 #include "gufo_terminal_observer.hpp"
@@ -830,13 +831,15 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
             const bool late_hc=resumed_hc &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_HC"));
             const bool c8_q2_prompt=q2_prompt && m->runtime->width==8;
+            const bool c8_default=c8_q2_prompt && share_target && lie_qwen_q2_mtp_c8_default(
+                m->runtime->width,m->runtime->model->MaxContext(),m->runtime->chunk,m->runtime->vision_admitted);
             const bool c8_resume=LIE_QWEN_Q2_OPTIMIZED && m->runtime->width==8 &&
                 m->runtime->state_quant==2 && std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
                 lie_kernel_variant_enabled(false,std::getenv("LIE_DIAG_QWEN_Q2_C8_RESUME"));
             const bool c8_panel=c8_q2_prompt &&
-                lie_kernel_variant_enabled(false,std::getenv("LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16"));
+                lie_kernel_variant_enabled(c8_default,std::getenv("LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16"));
             const bool c8_hc=c8_q2_prompt &&
-                lie_kernel_variant_enabled(false,std::getenv("LIE_DIAG_QWEN_Q2_MTP_C8_HC"));
+                lie_kernel_variant_enabled(c8_default,std::getenv("LIE_DIAG_QWEN_Q2_MTP_C8_HC"));
             const bool serial_q2_gate=LIE_QWEN_Q2_OPTIMIZED &&
                 std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
                 m->runtime->state_quant==2 && m->runtime->width==1 &&

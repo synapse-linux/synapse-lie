@@ -1,3 +1,30 @@
+## December 17 — Automatic C8 Q2 prompt selection
+
+The [six-order comparison](#december-17--matched-q2-ar-and-mtp)
+measured a 1.75% MTP prefill gain, beyond the previous 1.36% control
+spread. All six orders favored the combined prompt path. The earlier
+two-order result alone was inconclusive. The [cold task](#december-17--q2-serial-task-quality)
+and [RAM](#december-17--q2-partial-ram-results) comparisons preserved
+the same IDs and grades, including the same four corrected errors.
+
+Enable the measured pair for optimized Halo Q2 lazy shared-target MTP
+text prefill at width eight, 16K capacity, 2K chunks and offsets
+0/2048/4096/6144. Preserve both diagnostic overrides. The provider
+and SSD policy use the same allocation guard. Existing per-call
+guards still exclude verification, correction, decode, steering and
+vision. No change to AR, C1, other capacities or the verifier selectors.
+
+The [CPU procedure](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-c8-prompt-check)
+passed for the unset defaults and 16 explicit combinations. The
+matched composition changed the host engine only among the three
+translation units compared. Both engine and adapter host objects
+compiled with the existing flags. Four shape and source checks and
+two instrumented shape checks passed. Private logs are in
+`evidence/g01-q2-c8-decode-serial-20261217-r1/`. The first automatic
+fixture invocation lacked the generated executor header (exit 1).
+Including that header in the matched composition fixed the fixture.
+Full GPU qualification of the rebuilt automatic default is pending.
+
 ## December 17 — Serial turns for restored suffixes
 
 G01.C, C17 core, synthetic providers. Starting from `dd1551cc6`,
