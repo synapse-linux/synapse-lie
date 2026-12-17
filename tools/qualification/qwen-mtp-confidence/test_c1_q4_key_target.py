@@ -2,12 +2,25 @@
 """Preserve first use and paired timings without inventing causal I/O evidence."""
 import unittest
 
+from c1_q4_key_auto import compare_results
 from c1_q4_key_target import io_summary, pairs
 from c1_hc_start import read_frontier
 from test_c1_hc_start import marks
 
 
 class Q4KeyChecks(unittest.TestCase):
+    def test_compare_to_explicit_build(self):
+        baseline = dict(process_order=["control", "candidate"], tokens_sha256="prompt",
+                        dense_prefill=[1], frontiers={"ar-base": "AR", "ar-trial": "AR",
+                                                       "mtp-base": "MTP"}, hc=[0, 0, 0])
+        compare_results(dict(baseline, runs=["new clocks"]), baseline)
+        for key in baseline:
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                compare_results(dict(baseline, **{key: None}), baseline)
+        altered = dict(baseline["frontiers"], **{"mtp-base": "AR"})
+        with self.assertRaises(ValueError):
+            compare_results(dict(baseline, frontiers=altered), baseline)
+
     def test_bounds_and_first_use(self):
         bounds = [dict(pre_token_read_floor=x, turn_read_ceiling=y)
                   for x, y in [(10, 90), (0, 0), (0, 17), (2, 4)]]

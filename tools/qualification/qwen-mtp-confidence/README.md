@@ -164,6 +164,24 @@ including the six relocated router descriptors and their resolved entry
 addresses, before comparing the two builds. The private witness rates
 are specific to this relink.
 
+## Automatic Q4 selection
+
+From the unified checkout with the private receipts present, run
+`python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_key_auto.py evidence`.
+The replay checks the prior HTTP release, source `c3e7edde6`,
+observer, benchmark identity, automatic workload and release hashes.
+It uses the shared device comparator to check 47 objects across builds.
+The comparison allows compilation unit ID changes while checking
+normalized symbols, code, descriptors and other allocated data.
+It also verifies the typed frontiers for both AR arms and MTP against
+the prior Q4 run. The two binaries have different raw HIP hashes.
+
+The private run is `g01-q4-ar-key-auto-20261217-r1`.
+Keep the process order, workload, clocks and warmup rule below.
+A sets `LIE_DIAG_F32_AR_KEY_PREFETCH=0`. B and M have no override.
+Recalculate the PP and TG decisions separately. A clean replay
+checks the report's accuracy even if a performance criterion fails.
+
 ## Q4 AR control and HTTP confirmation
 
 Run from the unified checkout with the private receipts present.

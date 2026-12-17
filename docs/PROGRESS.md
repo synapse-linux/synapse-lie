@@ -1,3 +1,28 @@
+## December 17 — Automatic Q4 verification and scheduler recheck
+
+[Automatic replay](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q4-selection)
+on Halo `c3e7edde6` measured ordinary versus automatic C1 AR at
+1,718.95 / 28.99 and 1,733.65 / 29.00 PP / TG in tokens/s.
+The four PP pairs improved. Paired PP gained 0.917% versus a 0.151%
+control spread. TG changed +0.033% within 0.163% spread. Both phase
+times summed per turn fell from 5,608.73 to 5,595.05 ms at the median.
+MTP brackets measured 1,738.32 / 37.21 and 1,734.19 / 37.20.
+All 43 streams and the three probe frontiers matched their references.
+The nine HTTP checks below were on the previous build.
+
+The initial whole-image equality check failed. The new benchmark
+and server match each other. Relative to the prior build, all 47
+objects match on code, allocated data and normalized symbols.
+Compilation unit identifiers changed. The raw hashes remain distinct.
+The link warning about libcrypto.so.4 and libcrypto.so.3 persists.
+
+Separate CPU rechecks with six active decoders and two arriving
+prompts gave 7, 3 and 0 decode starts inside incomplete prefill on
+FAIR, SWEEP and cold-exclusive. The default resumed one batch between
+prompts and reached eight rows. The Q4 C8 HTTP replay again checks
+44 exclusive intervals, including four groups of eight. These are
+retained HTTP traces, separate from the new C1 GPU comparison.
+
 ## December 17 — Shared automatic AR key selection on Halo
 
 The optimized gfx1151 build selects early key loads on the first

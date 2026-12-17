@@ -1,3 +1,32 @@
+## December 17 — Automatic Q4 AR check released
+
+The masked check, three probes, ten timed processes and independent
+review passed. Peak sampled CPU was 85.875 °C. All 92 hashes verified.
+Strong `6003731dc1ec9baedb0d617b44e278a8c15ddf336d386ff5192da359e8c72dc9`
+preceded release
+`9fc8c36f13f07a52d02c23b383fc42c0c2b3c30dae3a48b0e4847112483d5709`
+at 17:06:26 UTC. Two external scans clear. The runner wrote its
+legacy CCOB label. The staged 64,373,624-byte executable matches
+the native observer byte for byte with 47 uncompressed objects.
+Preserve the receipt and correct the label in any new runner.
+No job or reservation remains.
+
+## December 17 — Verify automatic Q4 AR key loading
+
+`g01-q4-ar-key-auto-20261217-r1` freezes
+`7eedab9b81c1e899bdf3d8f97160ace7b49ca8dfa7ccc3e294d493b9c5ecee9e`.
+Same Halo owner waiver of the five descriptors, exclusive registry,
+live boot, predecessor, KFD, RAM, CPU, model, backing and disk checks.
+One masked identity, three untimed captures and ten original Q4 C1
+processes at `c3e7edde6`. MTP brackets AR ABBA BAAB. A disables early
+key loads, B and M use defaults. Native capacity 4,096, PP2048,
+chunk2048, TG128, reuse off. Same gates as the forced run plus the
+previous typed states and logits. Limit each model command to 120 s,
+review to 90 s, total to 1,500 s, CPU to 100 °C and stage to 72 MiB
+within the 28 GiB campaign. Keep at least 300 GiB free. Review, collect,
+retire owned groups, release and verify externally. No remote build,
+tuning, profiling, deployment or future grant.
+
 ## December 17 — Q4 AR key loading HTTP checks released
 
 The masked check, three C1 lifetimes and independent review passed.

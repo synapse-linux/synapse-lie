@@ -662,6 +662,13 @@ with prefetch. The change to automatic selection covers only the
 Q4_K gate and up projections with MXFP4 down on this path. Multi-user
 serving keeps exclusive ownership across every chunk of a cold prompt.
 
+The [automatic Q4 comparison](tools/qualification/qwen-mtp-confidence/README.md#automatic-q4-selection)
+on `c3e7edde6` measured 1,718.95 / 28.99 with ordinary loads and
+1,733.65 / 29.00 with automatic AR selection. All four PP pairs
+improved. TG remained within control variation. The two MTP controls
+measured 1,738.32 / 37.21 and 1,734.19 / 37.20. No long-context
+or C8 speedup follows from this C1 measurement.
+
 ### Halo shared short prefill
 
 Same-binary medians in tokens/s at PP2048, chunk2048, TG128, C1, native

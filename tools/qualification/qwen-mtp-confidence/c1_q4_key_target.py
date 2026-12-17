@@ -59,7 +59,13 @@ def report(evidence):
     # Q2's numerical reference is inapplicable. Require exact agreement between
     # Q4 AR arms and independently check the Q4 IDs and counters from the earlier run.
     result = target.replay(remote, plan, review, record, control, None, integrated.SOURCE, model="q4")
-    result.update(control_plan=native.PLAN, hip=proof["hip"], hc=review["hc"],
+    result["control_plan"] = native.PLAN
+    return with_process_data(result, remote, proof, review)
+
+
+def with_process_data(result, remote, proof, review):
+    """Keep the same process-level accounting for the override and automatic builds."""
+    result.update(hip=proof["hip"], hc=review["hc"],
                   pairs=pairs(result["runs"]), storage=read(remote / "storage.json")["method"])
     reads = {}
     for key, bounds in result["io_bounds"].items():
