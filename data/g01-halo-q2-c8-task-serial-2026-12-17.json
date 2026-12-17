@@ -1,0 +1,1486 @@
+{
+  "build": "c3e7edde69f5516dd0bd749eff00e655bd50897d",
+  "inputs": {
+    "corrected": {
+      "cases": [
+        "sort-corrected",
+        "filter-corrected",
+        "deduplicate-corrected",
+        "join-corrected",
+        "prefix-corrected",
+        "trace-corrected",
+        "paths-corrected",
+        "order-corrected"
+      ],
+      "sha256": "5e6d4bc43894781fa159c3e6f75f78abaf002bed5c773f6cabdabea0f221db54",
+      "tokens": 65536
+    },
+    "direct": {
+      "cases": [
+        "sort-direct",
+        "filter-direct",
+        "deduplicate-direct",
+        "join-direct",
+        "prefix-direct",
+        "trace-direct",
+        "paths-direct",
+        "order-direct"
+      ],
+      "sha256": "2f8f3b8ef9bc8fd528e0b3f5f009574fcab5526a74b5d89dbbfb3236b350bc66",
+      "tokens": 65536
+    }
+  },
+  "mtp_sections": 135,
+  "probe": "d0907a1fef5acdd02cc3781be2f2326ad8ef8d589811f6afcc7e41da2eeedf18",
+  "shared_per_user": 127,
+  "tokenizer": {
+    "merges": "a03ec8e1a8fc69401c889dcbe881f59aa304a924aeb9e6a18e991d3ce771e218",
+    "template": "c3cf9e34abf4f9e36c2d72165aa9c132d3e2a725b6c2586aaa3a8af9d7a81041",
+    "tokens": "b7f4906b5bf6a845baf3f41fdcdcd70f0f2f234eb702aabb830ce1536604e5d6"
+  },
+  "trials": {
+    "corrected": {
+      "ar": {
+        "accepted": 0,
+        "different_from_ar": [],
+        "empty": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "grades": {
+          "deduplicate-corrected": "value",
+          "filter-corrected": "value",
+          "join-corrected": "pass",
+          "order-corrected": "value",
+          "paths-corrected": "value",
+          "prefix-corrected": "pass",
+          "sort-corrected": "pass",
+          "trace-corrected": "pass"
+        },
+        "host_per_chunk": [
+          36,
+          0,
+          46,
+          46
+        ],
+        "intervals": [
+          {
+            "chunk_ends": [
+              11,
+              13,
+              15,
+              17
+            ],
+            "grant": 9,
+            "next_decode": 19,
+            "owner": 1,
+            "release": 18,
+            "width": 1
+          },
+          {
+            "chunk_ends": [
+              23,
+              25,
+              27,
+              29
+            ],
+            "grant": 21,
+            "next_decode": 31,
+            "owner": 2,
+            "release": 30,
+            "width": 2
+          },
+          {
+            "chunk_ends": [
+              35,
+              37,
+              39,
+              41
+            ],
+            "grant": 33,
+            "next_decode": 43,
+            "owner": 3,
+            "release": 42,
+            "width": 3
+          },
+          {
+            "chunk_ends": [
+              47,
+              49,
+              51,
+              53
+            ],
+            "grant": 45,
+            "next_decode": 55,
+            "owner": 4,
+            "release": 54,
+            "width": 4
+          },
+          {
+            "chunk_ends": [
+              59,
+              61,
+              63,
+              65
+            ],
+            "grant": 57,
+            "next_decode": 67,
+            "owner": 5,
+            "release": 66,
+            "width": 5
+          },
+          {
+            "chunk_ends": [
+              71,
+              73,
+              75,
+              77
+            ],
+            "grant": 69,
+            "next_decode": 79,
+            "owner": 6,
+            "release": 78,
+            "width": 6
+          },
+          {
+            "chunk_ends": [
+              83,
+              85,
+              87,
+              89
+            ],
+            "grant": 81,
+            "next_decode": 91,
+            "owner": 7,
+            "release": 90,
+            "width": 7
+          },
+          {
+            "chunk_ends": [
+              95,
+              97,
+              99,
+              101
+            ],
+            "grant": 93,
+            "next_decode": 103,
+            "owner": 8,
+            "release": 102,
+            "width": 8
+          }
+        ],
+        "output_hashes": [
+          "4410954a86d9da2a6b53ce2bb4532c9a2cafe9b8604a470518c30bea5c555b70",
+          "c291de3edb3ff98af9c70cd503b493ac8606eed1340bc103f688a7c7fec8bbd3",
+          "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+          "08190ababd3b86dab95e17ca63b1616fc31a17d84a5f9cb147c4ac6407d8b1ea",
+          "bd9860c7ee16e5c17dcb7a3b0da9667b647c12679babbe3f3d4fdae1e8f70814",
+          "8d2e6a0d58b30c0b74cfbefe29488a37052ae2e850838ffe7aeacdfc5b8dcee5",
+          "203fcf663912d9ee52dfacb0d7f22abc68328529e2c69f48d0972e97425d1fef",
+          "7713847093ad170e4c4d764d1680b029c5c60aaf069ec5e95b78c0cdb40fa4eb"
+        ],
+        "pairs": 0,
+        "proposed": 0,
+        "records": 214,
+        "sizes": [
+          39,
+          24,
+          32,
+          55,
+          40,
+          44,
+          51,
+          46
+        ],
+        "widths": {
+          "1": 2,
+          "2": 5,
+          "3": 5,
+          "4": 6,
+          "5": 6,
+          "6": 6,
+          "7": 10,
+          "8": 19
+        }
+      },
+      "combined": {
+        "accepted": 159,
+        "different_from_ar": [],
+        "empty": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "grades": {
+          "deduplicate-corrected": "value",
+          "filter-corrected": "value",
+          "join-corrected": "pass",
+          "order-corrected": "value",
+          "paths-corrected": "value",
+          "prefix-corrected": "pass",
+          "sort-corrected": "pass",
+          "trace-corrected": "pass"
+        },
+        "host_per_chunk": [
+          36,
+          0,
+          46,
+          46
+        ],
+        "intervals": [
+          {
+            "chunk_ends": [
+              11,
+              13,
+              15,
+              17
+            ],
+            "grant": 9,
+            "next_decode": 19,
+            "owner": 1,
+            "release": 18,
+            "width": 1
+          },
+          {
+            "chunk_ends": [
+              23,
+              25,
+              27,
+              29
+            ],
+            "grant": 21,
+            "next_decode": 31,
+            "owner": 2,
+            "release": 30,
+            "width": 2
+          },
+          {
+            "chunk_ends": [
+              35,
+              37,
+              39,
+              41
+            ],
+            "grant": 33,
+            "next_decode": 43,
+            "owner": 3,
+            "release": 42,
+            "width": 3
+          },
+          {
+            "chunk_ends": [
+              47,
+              49,
+              51,
+              53
+            ],
+            "grant": 45,
+            "next_decode": 55,
+            "owner": 4,
+            "release": 54,
+            "width": 4
+          },
+          {
+            "chunk_ends": [
+              59,
+              61,
+              63,
+              65
+            ],
+            "grant": 57,
+            "next_decode": 67,
+            "owner": 5,
+            "release": 66,
+            "width": 5
+          },
+          {
+            "chunk_ends": [
+              71,
+              73,
+              75,
+              77
+            ],
+            "grant": 69,
+            "next_decode": 79,
+            "owner": 6,
+            "release": 78,
+            "width": 6
+          },
+          {
+            "chunk_ends": [
+              83,
+              85,
+              87,
+              89
+            ],
+            "grant": 81,
+            "next_decode": 91,
+            "owner": 7,
+            "release": 90,
+            "width": 7
+          },
+          {
+            "chunk_ends": [
+              95,
+              97,
+              99,
+              101
+            ],
+            "grant": 93,
+            "next_decode": 103,
+            "owner": 8,
+            "release": 102,
+            "width": 8
+          }
+        ],
+        "output_hashes": [
+          "4410954a86d9da2a6b53ce2bb4532c9a2cafe9b8604a470518c30bea5c555b70",
+          "c291de3edb3ff98af9c70cd503b493ac8606eed1340bc103f688a7c7fec8bbd3",
+          "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+          "08190ababd3b86dab95e17ca63b1616fc31a17d84a5f9cb147c4ac6407d8b1ea",
+          "bd9860c7ee16e5c17dcb7a3b0da9667b647c12679babbe3f3d4fdae1e8f70814",
+          "8d2e6a0d58b30c0b74cfbefe29488a37052ae2e850838ffe7aeacdfc5b8dcee5",
+          "203fcf663912d9ee52dfacb0d7f22abc68328529e2c69f48d0972e97425d1fef",
+          "7713847093ad170e4c4d764d1680b029c5c60aaf069ec5e95b78c0cdb40fa4eb"
+        ],
+        "pairs": 7,
+        "proposed": 171,
+        "records": 162,
+        "sizes": [
+          39,
+          24,
+          32,
+          55,
+          40,
+          44,
+          51,
+          46
+        ],
+        "widths": {
+          "1": 2,
+          "2": 2,
+          "3": 4,
+          "4": 4,
+          "5": 5,
+          "6": 3,
+          "7": 6,
+          "8": 7
+        }
+      },
+      "mtp": {
+        "accepted": 159,
+        "different_from_ar": [],
+        "empty": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "grades": {
+          "deduplicate-corrected": "value",
+          "filter-corrected": "value",
+          "join-corrected": "pass",
+          "order-corrected": "value",
+          "paths-corrected": "value",
+          "prefix-corrected": "pass",
+          "sort-corrected": "pass",
+          "trace-corrected": "pass"
+        },
+        "host_per_chunk": [
+          0,
+          46,
+          0,
+          0
+        ],
+        "intervals": [
+          {
+            "chunk_ends": [
+              11,
+              13,
+              15,
+              17
+            ],
+            "grant": 9,
+            "next_decode": 19,
+            "owner": 1,
+            "release": 18,
+            "width": 1
+          },
+          {
+            "chunk_ends": [
+              23,
+              25,
+              27,
+              29
+            ],
+            "grant": 21,
+            "next_decode": 31,
+            "owner": 2,
+            "release": 30,
+            "width": 2
+          },
+          {
+            "chunk_ends": [
+              35,
+              37,
+              39,
+              41
+            ],
+            "grant": 33,
+            "next_decode": 43,
+            "owner": 3,
+            "release": 42,
+            "width": 3
+          },
+          {
+            "chunk_ends": [
+              47,
+              49,
+              51,
+              53
+            ],
+            "grant": 45,
+            "next_decode": 55,
+            "owner": 4,
+            "release": 54,
+            "width": 4
+          },
+          {
+            "chunk_ends": [
+              59,
+              61,
+              63,
+              65
+            ],
+            "grant": 57,
+            "next_decode": 67,
+            "owner": 5,
+            "release": 66,
+            "width": 5
+          },
+          {
+            "chunk_ends": [
+              71,
+              73,
+              75,
+              77
+            ],
+            "grant": 69,
+            "next_decode": 79,
+            "owner": 6,
+            "release": 78,
+            "width": 6
+          },
+          {
+            "chunk_ends": [
+              83,
+              85,
+              87,
+              89
+            ],
+            "grant": 81,
+            "next_decode": 91,
+            "owner": 7,
+            "release": 90,
+            "width": 7
+          },
+          {
+            "chunk_ends": [
+              95,
+              97,
+              99,
+              101
+            ],
+            "grant": 93,
+            "next_decode": 103,
+            "owner": 8,
+            "release": 102,
+            "width": 8
+          }
+        ],
+        "output_hashes": [
+          "4410954a86d9da2a6b53ce2bb4532c9a2cafe9b8604a470518c30bea5c555b70",
+          "c291de3edb3ff98af9c70cd503b493ac8606eed1340bc103f688a7c7fec8bbd3",
+          "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+          "08190ababd3b86dab95e17ca63b1616fc31a17d84a5f9cb147c4ac6407d8b1ea",
+          "bd9860c7ee16e5c17dcb7a3b0da9667b647c12679babbe3f3d4fdae1e8f70814",
+          "8d2e6a0d58b30c0b74cfbefe29488a37052ae2e850838ffe7aeacdfc5b8dcee5",
+          "203fcf663912d9ee52dfacb0d7f22abc68328529e2c69f48d0972e97425d1fef",
+          "7713847093ad170e4c4d764d1680b029c5c60aaf069ec5e95b78c0cdb40fa4eb"
+        ],
+        "pairs": 0,
+        "proposed": 171,
+        "records": 162,
+        "sizes": [
+          39,
+          24,
+          32,
+          55,
+          40,
+          44,
+          51,
+          46
+        ],
+        "widths": {
+          "1": 2,
+          "2": 2,
+          "3": 4,
+          "4": 4,
+          "5": 5,
+          "6": 3,
+          "7": 6,
+          "8": 7
+        }
+      },
+      "prompt": {
+        "accepted": 159,
+        "different_from_ar": [],
+        "empty": [
+          0,
+          0,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "grades": {
+          "deduplicate-corrected": "value",
+          "filter-corrected": "value",
+          "join-corrected": "pass",
+          "order-corrected": "value",
+          "paths-corrected": "value",
+          "prefix-corrected": "pass",
+          "sort-corrected": "pass",
+          "trace-corrected": "pass"
+        },
+        "host_per_chunk": [
+          36,
+          0,
+          46,
+          46
+        ],
+        "intervals": [
+          {
+            "chunk_ends": [
+              11,
+              13,
+              15,
+              17
+            ],
+            "grant": 9,
+            "next_decode": 19,
+            "owner": 1,
+            "release": 18,
+            "width": 1
+          },
+          {
+            "chunk_ends": [
+              23,
+              25,
+              27,
+              29
+            ],
+            "grant": 21,
+            "next_decode": 31,
+            "owner": 2,
+            "release": 30,
+            "width": 2
+          },
+          {
+            "chunk_ends": [
+              35,
+              37,
+              39,
+              41
+            ],
+            "grant": 33,
+            "next_decode": 43,
+            "owner": 3,
+            "release": 42,
+            "width": 3
+          },
+          {
+            "chunk_ends": [
+              47,
+              49,
+              51,
+              53
+            ],
+            "grant": 45,
+            "next_decode": 55,
+            "owner": 4,
+            "release": 54,
+            "width": 4
+          },
+          {
+            "chunk_ends": [
+              59,
+              61,
+              63,
+              65
+            ],
+            "grant": 57,
+            "next_decode": 67,
+            "owner": 5,
+            "release": 66,
+            "width": 5
+          },
+          {
+            "chunk_ends": [
+              71,
+              73,
+              75,
+              77
+            ],
+            "grant": 69,
+            "next_decode": 79,
+            "owner": 6,
+            "release": 78,
+            "width": 6
+          },
+          {
+            "chunk_ends": [
+              83,
+              85,
+              87,
+              89
+            ],
+            "grant": 81,
+            "next_decode": 91,
+            "owner": 7,
+            "release": 90,
+            "width": 7
+          },
+          {
+            "chunk_ends": [
+              95,
+              97,
+              99,
+              101
+            ],
+            "grant": 93,
+            "next_decode": 103,
+            "owner": 8,
+            "release": 102,
+            "width": 8
+          }
+        ],
+        "output_hashes": [
+          "4410954a86d9da2a6b53ce2bb4532c9a2cafe9b8604a470518c30bea5c555b70",
+          "c291de3edb3ff98af9c70cd503b493ac8606eed1340bc103f688a7c7fec8bbd3",
+          "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+          "08190ababd3b86dab95e17ca63b1616fc31a17d84a5f9cb147c4ac6407d8b1ea",
+          "bd9860c7ee16e5c17dcb7a3b0da9667b647c12679babbe3f3d4fdae1e8f70814",
+          "8d2e6a0d58b30c0b74cfbefe29488a37052ae2e850838ffe7aeacdfc5b8dcee5",
+          "203fcf663912d9ee52dfacb0d7f22abc68328529e2c69f48d0972e97425d1fef",
+          "7713847093ad170e4c4d764d1680b029c5c60aaf069ec5e95b78c0cdb40fa4eb"
+        ],
+        "pairs": 0,
+        "proposed": 171,
+        "records": 162,
+        "sizes": [
+          39,
+          24,
+          32,
+          55,
+          40,
+          44,
+          51,
+          46
+        ],
+        "widths": {
+          "1": 2,
+          "2": 2,
+          "3": 4,
+          "4": 4,
+          "5": 5,
+          "6": 3,
+          "7": 6,
+          "8": 7
+        }
+      }
+    },
+    "direct": {
+      "ar": {
+        "accepted": 0,
+        "different_from_ar": [],
+        "empty": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "grades": {
+          "deduplicate-direct": "pass",
+          "filter-direct": "pass",
+          "join-direct": "pass",
+          "order-direct": "pass",
+          "paths-direct": "pass",
+          "prefix-direct": "pass",
+          "sort-direct": "pass",
+          "trace-direct": "pass"
+        },
+        "host_per_chunk": [
+          36,
+          0,
+          46,
+          46
+        ],
+        "intervals": [
+          {
+            "chunk_ends": [
+              11,
+              13,
+              15,
+              17
+            ],
+            "grant": 9,
+            "next_decode": 19,
+            "owner": 1,
+            "release": 18,
+            "width": 1
+          },
+          {
+            "chunk_ends": [
+              23,
+              25,
+              27,
+              29
+            ],
+            "grant": 21,
+            "next_decode": 31,
+            "owner": 2,
+            "release": 30,
+            "width": 2
+          },
+          {
+            "chunk_ends": [
+              35,
+              37,
+              39,
+              41
+            ],
+            "grant": 33,
+            "next_decode": 43,
+            "owner": 3,
+            "release": 42,
+            "width": 3
+          },
+          {
+            "chunk_ends": [
+              47,
+              49,
+              51,
+              53
+            ],
+            "grant": 45,
+            "next_decode": 55,
+            "owner": 4,
+            "release": 54,
+            "width": 4
+          },
+          {
+            "chunk_ends": [
+              59,
+              61,
+              63,
+              65
+            ],
+            "grant": 57,
+            "next_decode": 67,
+            "owner": 5,
+            "release": 66,
+            "width": 5
+          },
+          {
+            "chunk_ends": [
+              71,
+              73,
+              75,
+              77
+            ],
+            "grant": 69,
+            "next_decode": 79,
+            "owner": 6,
+            "release": 78,
+            "width": 6
+          },
+          {
+            "chunk_ends": [
+              83,
+              85,
+              87,
+              89
+            ],
+            "grant": 81,
+            "next_decode": 91,
+            "owner": 7,
+            "release": 90,
+            "width": 7
+          },
+          {
+            "chunk_ends": [
+              95,
+              97,
+              99,
+              101
+            ],
+            "grant": 93,
+            "next_decode": 103,
+            "owner": 8,
+            "release": 102,
+            "width": 8
+          }
+        ],
+        "output_hashes": [
+          "aa8c42f6e939a65b934cc98e49e2cc3becdb28b8d8d2e3f314a68fc6d002c633",
+          "4e89b3fd6a3d5c7542cbf786259c173f8d9e079c637669c73c3561c5af69039f",
+          "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+          "b0989b771e19bdd49448710f27f4811aff506f73fe8b29b9168f76168f9e8a7e",
+          "bc17507d4a4dd8eb187a24344849e5d344f7ce790851784bff27fe3c06d68dcf",
+          "f5ffecd72fdd3d599992a2cf4205c24054abe3391dbc12b295584816c7c321ff",
+          "bf37ce935d01729599956c44297623974efeba96e72249bcec038d6bd486d4a1",
+          "f7b22d0226986ba8c8658d3699503a19b827029ea08fd7df044eb57f7b67f45a"
+        ],
+        "pairs": 0,
+        "proposed": 0,
+        "records": 192,
+        "sizes": [
+          40,
+          27,
+          32,
+          34,
+          35,
+          42,
+          28,
+          27
+        ],
+        "widths": {
+          "1": 8,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 1,
+          "6": 1,
+          "7": 7,
+          "8": 22
+        }
+      },
+      "combined": {
+        "accepted": 128,
+        "different_from_ar": [],
+        "empty": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "grades": {
+          "deduplicate-direct": "pass",
+          "filter-direct": "pass",
+          "join-direct": "pass",
+          "order-direct": "pass",
+          "paths-direct": "pass",
+          "prefix-direct": "pass",
+          "sort-direct": "pass",
+          "trace-direct": "pass"
+        },
+        "host_per_chunk": [
+          36,
+          0,
+          46,
+          46
+        ],
+        "intervals": [
+          {
+            "chunk_ends": [
+              11,
+              13,
+              15,
+              17
+            ],
+            "grant": 9,
+            "next_decode": 19,
+            "owner": 1,
+            "release": 18,
+            "width": 1
+          },
+          {
+            "chunk_ends": [
+              23,
+              25,
+              27,
+              29
+            ],
+            "grant": 21,
+            "next_decode": 31,
+            "owner": 2,
+            "release": 30,
+            "width": 2
+          },
+          {
+            "chunk_ends": [
+              35,
+              37,
+              39,
+              41
+            ],
+            "grant": 33,
+            "next_decode": 43,
+            "owner": 3,
+            "release": 42,
+            "width": 3
+          },
+          {
+            "chunk_ends": [
+              47,
+              49,
+              51,
+              53
+            ],
+            "grant": 45,
+            "next_decode": 55,
+            "owner": 4,
+            "release": 54,
+            "width": 4
+          },
+          {
+            "chunk_ends": [
+              59,
+              61,
+              63,
+              65
+            ],
+            "grant": 57,
+            "next_decode": 67,
+            "owner": 5,
+            "release": 66,
+            "width": 5
+          },
+          {
+            "chunk_ends": [
+              71,
+              73,
+              75,
+              77
+            ],
+            "grant": 69,
+            "next_decode": 79,
+            "owner": 6,
+            "release": 78,
+            "width": 6
+          },
+          {
+            "chunk_ends": [
+              83,
+              85,
+              87,
+              89
+            ],
+            "grant": 81,
+            "next_decode": 91,
+            "owner": 7,
+            "release": 90,
+            "width": 7
+          },
+          {
+            "chunk_ends": [
+              95,
+              97,
+              99,
+              101
+            ],
+            "grant": 93,
+            "next_decode": 103,
+            "owner": 8,
+            "release": 102,
+            "width": 8
+          }
+        ],
+        "output_hashes": [
+          "aa8c42f6e939a65b934cc98e49e2cc3becdb28b8d8d2e3f314a68fc6d002c633",
+          "4e89b3fd6a3d5c7542cbf786259c173f8d9e079c637669c73c3561c5af69039f",
+          "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+          "b0989b771e19bdd49448710f27f4811aff506f73fe8b29b9168f76168f9e8a7e",
+          "bc17507d4a4dd8eb187a24344849e5d344f7ce790851784bff27fe3c06d68dcf",
+          "f5ffecd72fdd3d599992a2cf4205c24054abe3391dbc12b295584816c7c321ff",
+          "bf37ce935d01729599956c44297623974efeba96e72249bcec038d6bd486d4a1",
+          "f7b22d0226986ba8c8658d3699503a19b827029ea08fd7df044eb57f7b67f45a"
+        ],
+        "pairs": 8,
+        "proposed": 135,
+        "records": 150,
+        "sizes": [
+          40,
+          27,
+          32,
+          34,
+          35,
+          42,
+          28,
+          27
+        ],
+        "widths": {
+          "1": 5,
+          "2": 3,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 3,
+          "7": 5,
+          "8": 8
+        }
+      },
+      "mtp": {
+        "accepted": 128,
+        "different_from_ar": [],
+        "empty": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "grades": {
+          "deduplicate-direct": "pass",
+          "filter-direct": "pass",
+          "join-direct": "pass",
+          "order-direct": "pass",
+          "paths-direct": "pass",
+          "prefix-direct": "pass",
+          "sort-direct": "pass",
+          "trace-direct": "pass"
+        },
+        "host_per_chunk": [
+          0,
+          46,
+          0,
+          0
+        ],
+        "intervals": [
+          {
+            "chunk_ends": [
+              11,
+              13,
+              15,
+              17
+            ],
+            "grant": 9,
+            "next_decode": 19,
+            "owner": 1,
+            "release": 18,
+            "width": 1
+          },
+          {
+            "chunk_ends": [
+              23,
+              25,
+              27,
+              29
+            ],
+            "grant": 21,
+            "next_decode": 31,
+            "owner": 2,
+            "release": 30,
+            "width": 2
+          },
+          {
+            "chunk_ends": [
+              35,
+              37,
+              39,
+              41
+            ],
+            "grant": 33,
+            "next_decode": 43,
+            "owner": 3,
+            "release": 42,
+            "width": 3
+          },
+          {
+            "chunk_ends": [
+              47,
+              49,
+              51,
+              53
+            ],
+            "grant": 45,
+            "next_decode": 55,
+            "owner": 4,
+            "release": 54,
+            "width": 4
+          },
+          {
+            "chunk_ends": [
+              59,
+              61,
+              63,
+              65
+            ],
+            "grant": 57,
+            "next_decode": 67,
+            "owner": 5,
+            "release": 66,
+            "width": 5
+          },
+          {
+            "chunk_ends": [
+              71,
+              73,
+              75,
+              77
+            ],
+            "grant": 69,
+            "next_decode": 79,
+            "owner": 6,
+            "release": 78,
+            "width": 6
+          },
+          {
+            "chunk_ends": [
+              83,
+              85,
+              87,
+              89
+            ],
+            "grant": 81,
+            "next_decode": 91,
+            "owner": 7,
+            "release": 90,
+            "width": 7
+          },
+          {
+            "chunk_ends": [
+              95,
+              97,
+              99,
+              101
+            ],
+            "grant": 93,
+            "next_decode": 103,
+            "owner": 8,
+            "release": 102,
+            "width": 8
+          }
+        ],
+        "output_hashes": [
+          "aa8c42f6e939a65b934cc98e49e2cc3becdb28b8d8d2e3f314a68fc6d002c633",
+          "4e89b3fd6a3d5c7542cbf786259c173f8d9e079c637669c73c3561c5af69039f",
+          "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+          "b0989b771e19bdd49448710f27f4811aff506f73fe8b29b9168f76168f9e8a7e",
+          "bc17507d4a4dd8eb187a24344849e5d344f7ce790851784bff27fe3c06d68dcf",
+          "f5ffecd72fdd3d599992a2cf4205c24054abe3391dbc12b295584816c7c321ff",
+          "bf37ce935d01729599956c44297623974efeba96e72249bcec038d6bd486d4a1",
+          "f7b22d0226986ba8c8658d3699503a19b827029ea08fd7df044eb57f7b67f45a"
+        ],
+        "pairs": 0,
+        "proposed": 135,
+        "records": 150,
+        "sizes": [
+          40,
+          27,
+          32,
+          34,
+          35,
+          42,
+          28,
+          27
+        ],
+        "widths": {
+          "1": 5,
+          "2": 3,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 3,
+          "7": 5,
+          "8": 8
+        }
+      },
+      "prompt": {
+        "accepted": 128,
+        "different_from_ar": [],
+        "empty": [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0
+        ],
+        "finishes": [
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop",
+          "stop"
+        ],
+        "grades": {
+          "deduplicate-direct": "pass",
+          "filter-direct": "pass",
+          "join-direct": "pass",
+          "order-direct": "pass",
+          "paths-direct": "pass",
+          "prefix-direct": "pass",
+          "sort-direct": "pass",
+          "trace-direct": "pass"
+        },
+        "host_per_chunk": [
+          36,
+          0,
+          46,
+          46
+        ],
+        "intervals": [
+          {
+            "chunk_ends": [
+              11,
+              13,
+              15,
+              17
+            ],
+            "grant": 9,
+            "next_decode": 19,
+            "owner": 1,
+            "release": 18,
+            "width": 1
+          },
+          {
+            "chunk_ends": [
+              23,
+              25,
+              27,
+              29
+            ],
+            "grant": 21,
+            "next_decode": 31,
+            "owner": 2,
+            "release": 30,
+            "width": 2
+          },
+          {
+            "chunk_ends": [
+              35,
+              37,
+              39,
+              41
+            ],
+            "grant": 33,
+            "next_decode": 43,
+            "owner": 3,
+            "release": 42,
+            "width": 3
+          },
+          {
+            "chunk_ends": [
+              47,
+              49,
+              51,
+              53
+            ],
+            "grant": 45,
+            "next_decode": 55,
+            "owner": 4,
+            "release": 54,
+            "width": 4
+          },
+          {
+            "chunk_ends": [
+              59,
+              61,
+              63,
+              65
+            ],
+            "grant": 57,
+            "next_decode": 67,
+            "owner": 5,
+            "release": 66,
+            "width": 5
+          },
+          {
+            "chunk_ends": [
+              71,
+              73,
+              75,
+              77
+            ],
+            "grant": 69,
+            "next_decode": 79,
+            "owner": 6,
+            "release": 78,
+            "width": 6
+          },
+          {
+            "chunk_ends": [
+              83,
+              85,
+              87,
+              89
+            ],
+            "grant": 81,
+            "next_decode": 91,
+            "owner": 7,
+            "release": 90,
+            "width": 7
+          },
+          {
+            "chunk_ends": [
+              95,
+              97,
+              99,
+              101
+            ],
+            "grant": 93,
+            "next_decode": 103,
+            "owner": 8,
+            "release": 102,
+            "width": 8
+          }
+        ],
+        "output_hashes": [
+          "aa8c42f6e939a65b934cc98e49e2cc3becdb28b8d8d2e3f314a68fc6d002c633",
+          "4e89b3fd6a3d5c7542cbf786259c173f8d9e079c637669c73c3561c5af69039f",
+          "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+          "b0989b771e19bdd49448710f27f4811aff506f73fe8b29b9168f76168f9e8a7e",
+          "bc17507d4a4dd8eb187a24344849e5d344f7ce790851784bff27fe3c06d68dcf",
+          "f5ffecd72fdd3d599992a2cf4205c24054abe3391dbc12b295584816c7c321ff",
+          "bf37ce935d01729599956c44297623974efeba96e72249bcec038d6bd486d4a1",
+          "f7b22d0226986ba8c8658d3699503a19b827029ea08fd7df044eb57f7b67f45a"
+        ],
+        "pairs": 0,
+        "proposed": 135,
+        "records": 150,
+        "sizes": [
+          40,
+          27,
+          32,
+          34,
+          35,
+          42,
+          28,
+          27
+        ],
+        "widths": {
+          "1": 5,
+          "2": 3,
+          "3": 1,
+          "4": 1,
+          "5": 1,
+          "6": 3,
+          "7": 5,
+          "8": 8
+        }
+      }
+    }
+  },
+  "window": {
+    "hashes": 63,
+    "plan_sha256": "0ab46ec7976525b1dc2d2da02e0787a403a32f9b41241183879329891910ccd8",
+    "release_sha256": "0b10c7693a49dac1d543c9a50022ac53ce4c322aa950806070f3689d1ad01fd3",
+    "released": "2026-12-17T18:30:30.328355+00:00",
+    "strong_sha256": "53bf7dc85bd1703a0bcbf6617270651adc0a1b2073b0d736656c89819f2a9610"
+  }
+}
