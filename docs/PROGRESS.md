@@ -1,3 +1,35 @@
+## December 17 — Staggered Q2 HTTP turns
+
+The private Halo server linked from `e689239b5` used the ordinary
+`cold-exclusive` default. Each AR and MTP trial ran 13 HTTP attempts
+with eight slots, 16K context, 2K chunks, automatic RAM and live
+retention disabled. Eleven requests finished, the ninth concurrent
+client received `429 queue_full` and one client disconnected inside
+its second cold chunk. Six peers resumed in the first eligible batch.
+
+| HTTP Q2 C8 | Cold turns | Prefill calls | Decode starts during cold turns | Suffix batches | Eight-row batches | Disconnect to retirement (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 10 | 21 | 0 | 2 | 47 | 1761.40 |
+| MTP | 10 | 21 | 0 | 2 | 23 | 1769.52 |
+
+All 42 calls stayed in prompt order, including two cancelled calls.
+Each full hit restored 2,851 tokens and skipped prefill. Each partial
+hit restored 2,787 of 8,215 tokens. Its four remaining chunks excluded
+other prompts while permitting two decode batches between chunks.
+The executor counters agreed with the scheduler events and physical
+token counts. All 11 completed streams matched across modes (720 IDs
+each way). The six concurrent prompts had indistinguishable outputs,
+so no client name is inferred from arrival order.
+
+The compressed observer failed before readiness during extraction.
+The native observer kept all 47 device images byte-identical to the
+application. Both releases and command histories are retained. Run
+`bash evidence/g01-q2-c8-http-turns-20261217-r2/restart.sh` for offline
+verification. See [the audit](../tools/qualification/qwen-mtp-confidence/c8_http_turns_result.py)
+and [coordination history](COORDINATION.md#december-17--native-q2-observer-released).
+One repetitive trace per mode establishes scheduling order. Latency
+percentiles, task quality, other backends and SSD require separate evidence.
+
 ## December 17 — Mixed Q2 C8 prompt traces
 
 Halo `e689239b5`, direct core on the original Q2 weights. Four

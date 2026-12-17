@@ -1,3 +1,49 @@
+## December 17 — Native Q2 observer released
+
+The r2 masked check, AR, MTP and independent review all exited 0.
+Verified 39/39 hashes. The owned servers, processes and groups
+retired before release at 20:45:17 UTC. Two external scans were
+empty, both loopback ports were free, model metadata matched and
+the CPU peak was 86.25 °C. Strong closure
+`e7c2e5a4c27107641ce331fd1b2aaf95deefb0c07cf7bf6b76a7c854917e3fa4`,
+release `e43f5cf4712eb77570df0fc1c9dcb41e1b230f37a8e44318c8ffba027979182f`.
+The 28 GiB campaign has 500,213,488 bytes of headroom. The volume
+has 377.41 GiB free. No service change or reservation.
+
+## December 17 — Native Q2 C8 HTTP observer
+
+The preceding r1 masked check passed. The AR server exited on SIGXFSZ
+before readiness, with zero requests. Its COMGR output matched the
+first 2 MiB of the 3,002,032-byte HC panel image. The extra directory
+and 2,680,192 file bytes are charged in the new inventory. Two scans
+and the external check passed. Strong closure
+`2f45e45fbd9d8ba227442740fd9dea9fa61b3da27a2d6097c1cc58b0023cd5bf`,
+release `6354115dc96cc0a3216d73ac6e5cc2f40b5406dad7ad6e6f9d7062aabd61e5b4`.
+
+Freeze `g01-q2-c8-http-turns-20261217-r2` at
+`6061b9380d22b79de8798598154eec28b8ead755face4468e3517ec315fa7978`.
+Same owner waiver, registry and runtime checks, private ports, model,
+workload, time and thermal limits, review and retirement as r1 below.
+Use all 47 native device images verified byte for byte with the rebuilt
+application. The 46,382,744-byte observer fits a 64 MiB stage. Preserve
+the child file limit, 28 GiB campaign and 300 GiB free floor. No new
+service or future reservation.
+
+## December 17 — Q2 C8 staggered HTTP turns
+
+Halo only. Freeze `g01-q2-c8-http-turns-20261217-r1` at
+`1f3a9eb5adb46b28b5db53726c0368c3280f115e099694e0d4c7606b769b2a71`.
+Same owner descriptor waiver. Under exclusive registry ownership check boot,
+the preceding mixed release below, KFD, loopback ports, model, backing,
+CPU, memory and storage before staging. One masked identity check and two
+sequential private HTTP observers (original Q2, AR then MTP, localhost
+59805/37297, 16K context, 2K chunks, eight slots, RAM auto). Each has
+thirteen attempts including saturation, disconnect and follow-up. No
+throughput claims. CPU 100 °C, 320 s per mode, 60 s review, 800 s total.
+32 MiB stage within the 28 GiB campaign and 300 GiB free floor. Review,
+collect hashes, verify owned groups and ports, release and check externally.
+No deployment, remote build, installation, tuning, cleanup or future grant.
+
 ## December 17 — Mixed serial Q2 C8 prompts released
 
 Closed at 20:21:25 UTC. The masked check, all four original-model

@@ -56,7 +56,7 @@ def extend(key, messages, tokenize):
     return extended, tokens
 
 
-def native_check(header, build, samples, sanitize):
+def native_check(header, build, samples, sanitize, *, variable=False):
     """Compare with the C17 byte BPE on a temporary vocabulary fixture, without weights."""
     root = Path(__file__).resolve().parents[3]
     source = Path(__file__).with_name("c8_serial_encode.c")
@@ -76,7 +76,11 @@ def native_check(header, build, samples, sanitize):
         subprocess.run(["cc", "-std=c17", *flags, "-I", root/"include", source, "-o", checker,
                         *(build/f"liblie_{name}.a" for name in libs)], check=True)
         texts = b"".join(text.encode("ascii")+b"\0" for text, _ in samples)
-        result = subprocess.run([checker, catalog], input=texts, stdout=subprocess.PIPE, check=True)
+        sizes = []
+        if variable:
+            check(1 <= len(samples) <= 16, "expected up to 16 HTTP prompts")
+            sizes = [str(len(tokens)) for _, tokens in samples]
+        result = subprocess.run([checker, catalog, *sizes], input=texts, stdout=subprocess.PIPE, check=True)
         ids = [int(x) for x in result.stdout.split()]
         check(ids == [x for _, tokens in samples for x in tokens], "C17 physical token mismatch")
 

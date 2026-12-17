@@ -26,6 +26,12 @@ The [Q2 C8 RAM check](docs/PROGRESS.md#december-17--q2-partial-ram-results)
 matched all 48 cold states and output streams after restoring 6,144 tokens
 per user and computing only the remaining 2,048.
 
+The [staggered HTTP check](docs/PROGRESS.md#december-17--staggered-q2-http-turns)
+verified that six ongoing streams paused for a cold prompt and resumed
+after its cancellation. AR and MTP each reached eight-row decode.
+A ninth request received HTTP 429. A restored suffix held the prefill
+turn while other users could decode between its chunks.
+
 The [mixed C8 check](docs/PROGRESS.md#december-17--mixed-q2-c8-prompt-traces)
 alternated four cold prompts with four partial RAM hits in each cohort.
 Only one prefill advanced at a time across 112 chunks. No decode
