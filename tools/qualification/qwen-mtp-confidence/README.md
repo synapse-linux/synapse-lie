@@ -1,5 +1,46 @@
 # Greedy vector proposal confidence on Halo
 
+## First Q2 residual at C1
+
+The default HC residual route in AR admits aligned 2,048-token blocks.
+The C1 MTP path at this revision automatically admits the second through
+fourth blocks at capacity 262273. To test the first block at capacity
+4096, use `LIE_DIAG_QWEN_Q2_MTP_SHORT_HC=1` with `--mtp`. This still
+requires shared lazy target prefill, the parent MTP HC selector, exact
+Q2 expert types, full layers, text only and a valid resident panel.
+The diagnostic gets a distinct SSD policy suffix. No decode selector
+changes. Leave the environment unset for the control.
+
+For the private comparison, build [c1_hc_witness.c](c1_hc_witness.c) with
+`cc -std=c17 -O2 -Wall -Wextra -Werror -Iinclude -Isrc -c`. Put its object
+before the libraries on the native benchmark link line. Add one
+`-Wl,--wrap=` argument for each of `lie_sequence_prefill`,
+`lie_hip_qwen_hc_moe_register_even`, `lie_hip_qwen_hc_q4_residual_produce`
+and `lie_hip_qwen_hc_moe_half_resume`. Keep this relink out of installed
+clients. Verify device instructions, read-only data and entry descriptors.
+
+Use the frozen physical IDs with `--suite core --ctx-alloc 4096
+--prefill-chunk 2048 --gen-tokens 128 --users 1 --ignore-eos
+--kv-live-session-cache off --kv-cache-ram-mb 0`. Run three separate
+diagnostic processes with `G01_CAPTURE_HC=1 --warmups 0 --repetitions 1`
+(set the variable in the environment). Record successful host submissions,
+all finite logits and typed section hashes. Compare state within MTP only.
+AR has no predictor history. Never include these captures in timing.
+
+Unset `G01_CAPTURE_HC` and use one warmup plus three measured fresh
+requests per process. Bracket control, trial, trial, control with AR.
+Keep the process medians, both pair deltas, all individual times and
+the first requests. The two orders share a binary and a corpus. This
+screen cannot establish general task quality or a release rate.
+
+After closure, replay from the repository root.
+
+```bash
+python3 -B tools/qualification/qwen-mtp-confidence/c1_hc_start.py \
+  evidence/g01-q2-hc-start-20261217-r1
+python3 -B -m unittest discover -s tools/qualification/qwen-mtp-confidence -p 'test_c1*.py'
+```
+
 ## C1 key prefetch in AR
 
 Use the native C1 bench link line of `41dc051f6` with the C17 object

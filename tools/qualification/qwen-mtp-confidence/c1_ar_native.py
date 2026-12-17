@@ -41,10 +41,11 @@ def verify_dispatch(dispatch):
           "unexpected attention family or work")
 
 
-def measure(events, mode, tokens, expected, counts):
+def measure(events, mode, tokens, expected, counts, *, capture=False):
     identity = events[0]
+    warmups, repetitions = (0, 1) if capture else (1, 3)
     required = dict(event="identity", suite="core", mode=mode, context_capacity=4096,
-                    prefill_chunk=2048, output_limit=128, users=1, warmups=1, repetitions=3,
+                    prefill_chunk=2048, output_limit=128, users=1, warmups=warmups, repetitions=repetitions,
                     cache_policy="off", prefix_cache_bytes=0, live_session_cache=False,
                     eos_policy="ignore", synthetic=False)
     check(all(identity[k] == v for k, v in required.items()) and
@@ -55,11 +56,11 @@ def measure(events, mode, tokens, expected, counts):
           "physical token mismatch")
     jobs = [r for r in events if r["event"] == "job"]
     samples = [r for r in events if r["event"] == "sample"]
-    check(len(jobs) == len(samples) == 4, "incomplete sample series")
+    check(len(jobs) == len(samples) == warmups + repetitions, "incomplete sample series")
     for record in samples:
         verify_dispatch(record["prefill_attention_dispatch"])
     for i, job in enumerate(jobs):
-        check(job["warmup"] == (i == 0) and job["rep"] == i and job["finish"] == "length"
+        check(job["warmup"] == (i < warmups) and job["rep"] == i and job["finish"] == "length"
               and job["prefill_calls"] == 1 and job["prefill_tokens"] == job["prompt_tokens"] == 2048
               and job["output_tokens"] == 128 and job["output_ids"] == expected
               and job["prefill_scope"] == jobs[0]["prefill_scope"], "unexpected output or timer")
@@ -67,6 +68,8 @@ def measure(events, mode, tokens, expected, counts):
               == job["checkpoint_replayed_tokens"] == 0, "state reuse")
         check([job[k] for k in ("mtp_drafted_tokens", "mtp_accepted_tokens", "decode_calls")]
               == counts, "decode work changed")
+    if capture:
+        return None  # The diagnostic reads the entire state inside the prefill timer.
     rates = summarize([[r["prefill_ns"], r["decode_ns"]] for r in jobs])
     return dict(rates, counts=counts, scope=jobs[0]["prefill_scope"])
 

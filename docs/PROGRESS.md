@@ -1,3 +1,27 @@
+## December 17 — First Q2 MTP residual at 2K
+
+The [controlled C1 screen](../tools/qualification/qwen-mtp-confidence/README.md#first-q2-residual-at-c1)
+on `3f7fb6094` changed just the first-block HC selector on original Q2.
+Enabling it changed 46 ordinary host submissions into 46 producer and
+46 resume calls, as in AR. All 248,320 logits matched across three
+diagnostic processes. All 135 MTP sections matched between MTP arms.
+All 27 jobs matched the 128 archived IDs. MTP drafted 78, accepted 57
+and took 71 decode calls each time.
+
+At PP2048, chunk 2048, TG128 and capacity 4096 with reuse off, MTP
+prefill improved from 1,679.57 to 1,699.32 tokens/s. The two process
+pairs gave +1.22% and +1.13%. TG went from 37.373 to 37.357 tokens/s
+(−0.125% and +0.040%). Bracketing AR gave 1,685.50 and 30.729.
+These are medians of two process medians, three measured requests
+each. Diagnostic captures and warmups are excluded. The short selector
+remains opt-in pending task checks. The AR key-prefetch trial is separate.
+
+The review and independent replay verified 68 hashes. Both release
+scans passed. The retained stage cost 47,187,769 logical bytes. All
+30,037,747,526 campaign bytes are accounted for in sealed runs, leaving
+27,023,546 bytes under the current limit. The bench alone needs
+46,286,480 bytes. Reconcile storage before another Halo stage.
+
 ## December 17 — Which prefill kernels differ
 
 The [six retained GPU traces](../tools/qualification/qwen-mtp-confidence/README.md#routed-work-and-hyperconnections)
