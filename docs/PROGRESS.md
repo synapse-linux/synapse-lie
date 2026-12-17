@@ -1,3 +1,27 @@
+## December 17 — Q2 C8 verification per executor
+
+The [fixed-prompt comparison](#december-17--q2-c8-verifier-comparison-with-serial-prefill),
+[HC numerical checks](#halo-hc-numerical-coverage-on-december-17) and
+[mixed task results](#december-17--q2-serial-task-quality) support
+selecting the verifier paths on the measured gfx1151 allocation.
+This keeps AR and C1 unchanged. The two independent defaults are
+bound at executor construction, alongside the separate prompt choices.
+The former process-wide GDN selector could not carry an instance-specific
+default. The packed HC choice no longer reads the environment in the
+inner projection loop.
+
+Only the existing Q2 grouped verification routes can consume the flags.
+GDN still requires eight eligible two-position speculative rows. Packed HC
+up requires 9–16 target positions and the expected F16 projection.
+Retain the existing fallback, cancellation and pending-state rules.
+The [host fixture](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-verification-at-fixed-prompt-selection)
+tested the unset policy, all 16 masks, nonmatching widths, context,
+vision, geometry and non-target routes. Both source contracts and the
+sanitized selector fixture passed. The adapter, engine and batch host
+objects compiled in isolation. Rebuild the entire provider and client
+together before qualification because the internal options layout
+changed. This commit does not replace a running service.
+
 ## December 17 — Q2 C8 verifier comparison with serial prefill
 
 Halo `c3e7edde6`, original weights, direct core with one 8K prompt

@@ -1,5 +1,31 @@
 # Greedy vector proposal confidence on Halo
 
+## Q2 C8 verification at fixed prompt selection
+
+Replay the released experiment from the root of the qualification
+checkout. Keep the two AR brackets separate from the four paired MTP
+blocks. Each process runs one cohort of eight distinct 8K physical
+inputs. PP counts 65,536 tokens, aggregate TG counts 1,024. The
+separate diagnostic processes supply event order and prompt state.
+The verifier compares all timed rows to the same users in the earlier
+serial campaign.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+python3 -B "$q/c8_serial_decode_result.py" evidence --table
+python3 -B "$q/c8_phase_routes.py" "$paired" --paired --sanitize
+```
+
+In the final command `paired` is the matched provider source with
+per-executor verification options. The unset mask selects the prompt
+pair and verifier pair in the eligible configuration. Diagnostic
+`LIE_DIAG_QWEN_GDN_PAIR=0` and `LIE_DIAG_QWEN_BATCH_HC_UP=0`
+independently restore ordinary verification. They leave the prompt
+switches alone. The fixture checks the unset mask and all 16 explicit
+combinations, C8 boundaries and route exclusions. It runs on the CPU.
+Use a full rebuild after changes to executor options.
+
 ## Automatic Q2 C8 prompt check
 
 Use the composed gfx1151 provider with the same options as the retained
@@ -13,7 +39,7 @@ python3 -B "$q/c8_phase_routes.py" "$control" --sanitize
 python3 -B "$q/c8_phase_routes.py" "$candidate" --automatic --sanitize
 ```
 
-In the candidate the unset mask selects the prompt pair only.
+In the intermediate prefill-only revision the unset mask selects the prompt pair only.
 `LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16=0` and
 `LIE_DIAG_QWEN_Q2_MTP_C8_HC=0` retain independent controls.
 At 16K context and 2K chunk capacity, the first four aligned target

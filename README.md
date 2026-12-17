@@ -32,6 +32,13 @@ shared-target Q2 MTP text chunks on gfx1151 with eight slots, 16K context
 and 2K chunk capacity. AR already admitted both routes. The measurements
 below used explicit selectors on the preceding build.
 
+The [verification comparison](docs/PROGRESS.md#december-17--q2-c8-verifier-comparison-with-serial-prefill)
+held those prompt kernels fixed. MTP improved from 78.75 to 86.71
+aggregate decode tokens/s with deferred GDN and packed HC up, versus
+88.45 in AR. The source selects these verifier paths independently
+on the same eligible Q2 allocation. The rebuilt combination still
+needs a GPU check.
+
 The [eight-user Q2 task check](docs/PROGRESS.md#december-17--q2-serial-task-quality)
 found no decode starts during 64 complete cold prefills. Eight rows
 resumed after the final prompt of each cohort. AR and all three MTP

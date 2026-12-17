@@ -2,7 +2,7 @@
   "schema": 1,
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
   "license": "MIT",
-  "scope": "Opt-in gfx1151 grouped Q2 target HC up at 9 to 16 positions. Reuse the existing F16 packed rows kernel and generic tails. Preserve ordinary AR, predictor, C1 and prefill.",
+  "scope": "Guarded gfx1151 grouped Q2 target HC up at 9 to 16 positions. Reuse the existing F16 packed rows kernel and generic tails. Preserve ordinary AR, predictor, C1 and prefill.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
@@ -13,7 +13,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
       "old": "  if (!DenseBatch(m.up, s_.lo, s_.hc_gate, rows, error))\n    return false;",
-      "new": "  // Only grouped verification can exceed the eight ordinary decode rows.\n  const bool wide_q2 = target_forward && route == MtpBatchTarget::kQ2 &&\n      rows > kDecodeRows && rows <= 2 * kDecodeRows &&\n      m.up.type == core::GgmlType::kF16 && m.up.rows == 10240 && m.up.cols == 320;\n  const char* packed = wide_q2 ? std::getenv(\"LIE_DIAG_QWEN_BATCH_HC_UP\") : nullptr;\n  if (packed && std::strcmp(packed, \"1\") == 0) {\n    if (!lie_hip_qwen_small_gemm_rows_hc_packed(\n            m.up.data, static_cast<std::uint32_t>(m.up.type), s_.lo, s_.hc_gate,\n            rows, m.up.rows, m.up.cols, stream_))\n      return Fail(error, \"packed target HC up projection was refused\");\n    if (!Check(hipGetLastError(), error)) return false;\n  } else if (!DenseBatch(m.up, s_.lo, s_.hc_gate, rows, error)) {\n    return false;\n  }",
+      "new": "  // Only grouped verification can exceed the eight ordinary decode rows.\n  const bool wide_q2 = target_forward && route == MtpBatchTarget::kQ2 &&\n      rows > kDecodeRows && rows <= 2 * kDecodeRows &&\n      m.up.type == core::GgmlType::kF16 && m.up.rows == 10240 && m.up.cols == 320;\n  if (wide_q2 && options_.lie_q2_verify_hc_up) {\n    if (!lie_hip_qwen_small_gemm_rows_hc_packed(\n            m.up.data, static_cast<std::uint32_t>(m.up.type), s_.lo, s_.hc_gate,\n            rows, m.up.rows, m.up.cols, stream_))\n      return Fail(error, \"packed target HC up projection was refused\");\n    if (!Check(hipGetLastError(), error)) return false;\n  } else if (!DenseBatch(m.up, s_.lo, s_.hc_gate, rows, error)) {\n    return false;\n  }",
       "count": 1
     }
   ]

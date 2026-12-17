@@ -104,11 +104,11 @@ foreach(variant IN ITEMS earlier_batch guarded_batch_tail)
   endforeach()
 endforeach()
 foreach(fragment IN ITEMS "wide_q2 = target_forward && route == MtpBatchTarget::kQ2"
-    "rows > kDecodeRows && rows <= 2 * kDecodeRows" "wide_q2 ? std::getenv"
-    "LIE_DIAG_QWEN_BATCH_HC_UP" "lie_hip_qwen_small_gemm_rows_hc_packed("
+    "rows > kDecodeRows && rows <= 2 * kDecodeRows" "wide_q2 && options_.lie_q2_verify_hc_up"
+    "lie_hip_qwen_small_gemm_rows_hc_packed("
     "else if (!DenseBatch(m.up, s_.lo, s_.hc_gate, rows, error))")
   string(FIND "${guarded_batch_tail}" "${fragment}" present)
-  if(present LESS 0 OR earlier_batch MATCHES "LIE_DIAG_QWEN_BATCH_HC_UP")
+  if(present LESS 0 OR earlier_batch MATCHES "lie_q2_verify_hc_up")
     message(FATAL_ERROR "Packed HC up lost its guarded target or fallback: ${fragment}")
   endif()
 endforeach()
@@ -126,7 +126,7 @@ endforeach()
 # Paired rejection can borrow row zero only inside a grouped Q2 target.
 # Both graph capture/replay and slot retirement require canonical addresses.
 string(JSON earlier_executor GET "${before_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
-foreach(fragment IN ITEMS "false, std::getenv(\"LIE_DIAG_QWEN_GDN_PAIR\")"
+foreach(fragment IN ITEMS "options_.lie_q2_verify_gdn_pair && batch_gdn"
     "lie_qwen_gdn_pair_shape(items.size(), rows" "item.speculative && item.tokens.size() == 2"
     "!item.session->lie_gdn_rotated_" "item.session->VisionLayout().PrefixLength() == 0"
     "lie_qwen_gdn_pair_begin(" "lie_qwen_gdn_pair_bind(" "else if (!s.LieFlushPair(error))"

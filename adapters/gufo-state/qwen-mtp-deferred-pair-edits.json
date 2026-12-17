@@ -2,7 +2,7 @@
   "schema": "synapse-lie.gufo-source-edits.v1",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
   "license": "MIT",
-  "scope": "Opt-in Halo Q2 eight-user greedy verification. Keep the second GDN update in the existing rollback row. Preserve all history recovery and materialize before other consumers. See third_party/gufo/LICENSE.",
+  "scope": "Guarded Halo Q2 eight-user greedy verification. Keep the second GDN update in the existing rollback row. Preserve all history recovery and materialize before other consumers. See third_party/gufo/LICENSE.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
@@ -79,7 +79,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
       "old": "  batch_rows_ = 0;\n  for (std::size_t i = 0; i < items.size(); ++i) {",
-      "new": "  static const bool pair_requested = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_GDN_PAIR\"));\n  const bool deferred_pair = pair_requested && batch_gdn &&\n      MtpBatchTargetScope::Current() == MtpBatchTarget::kQ2 &&\n      lie_qwen_gdn_pair_shape(items.size(), rows, c.ssm_num_k_heads,\n                              c.ssm_num_v_heads, c.ssm_head_dim, c.ssm_conv_kernel) &&\n      !lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_BATCH_FIRST_VIEW\")) &&\n      std::ranges::all_of(items, [](const auto& item) {\n        return item.speculative && item.tokens.size() == 2 && item.session->mtp_enabled_ &&\n            !item.session->lie_gdn_rotated_ && !item.session->LieSteeringActive() &&\n            item.session->VisionLayout().PrefixLength() == 0;\n      });\n  for (const auto& item : items) {\n    auto& s = *item.session;\n    if (deferred_pair) {\n      if (!lie_qwen_gdn_pair_begin(&s.lie_gdn_pair_, s.linear_.data(), s.linear_.size()))\n        return Fail(error, \"missing recurrent pair storage\");\n    } else if (!s.LieFlushPair(error)) return false;\n  }\n  batch_rows_ = 0;\n  for (std::size_t i = 0; i < items.size(); ++i) {",
+      "new": "  const bool deferred_pair = options_.lie_q2_verify_gdn_pair && batch_gdn &&\n      MtpBatchTargetScope::Current() == MtpBatchTarget::kQ2 &&\n      lie_qwen_gdn_pair_shape(items.size(), rows, c.ssm_num_k_heads,\n                              c.ssm_num_v_heads, c.ssm_head_dim, c.ssm_conv_kernel) &&\n      !lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_BATCH_FIRST_VIEW\")) &&\n      std::ranges::all_of(items, [](const auto& item) {\n        return item.speculative && item.tokens.size() == 2 && item.session->mtp_enabled_ &&\n            !item.session->lie_gdn_rotated_ && !item.session->LieSteeringActive() &&\n            item.session->VisionLayout().PrefixLength() == 0;\n      });\n  for (const auto& item : items) {\n    auto& s = *item.session;\n    if (deferred_pair) {\n      if (!lie_qwen_gdn_pair_begin(&s.lie_gdn_pair_, s.linear_.data(), s.linear_.size()))\n        return Fail(error, \"missing recurrent pair storage\");\n    } else if (!s.LieFlushPair(error)) return false;\n  }\n  batch_rows_ = 0;\n  for (std::size_t i = 0; i < items.size(); ++i) {",
       "count": 1
     },
     {

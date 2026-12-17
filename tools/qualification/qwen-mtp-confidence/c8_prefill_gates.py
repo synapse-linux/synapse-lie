@@ -15,7 +15,7 @@ def piece(source, begin, end):
     return source[start:source.index(end, start)]
 
 
-def fixture(root, candidate, serial=False, automatic=False):
+def fixture(root, candidate, serial=False, automatic=False, paired=False):
     folder = root/"src/models/qwen38_flash_next"
     engine = folder/"engine.cpp"
     executor = folder/"kernels/rocm/executor.cpp"
@@ -31,6 +31,9 @@ def fixture(root, candidate, serial=False, automatic=False):
     if automatic:
         check(serial and not candidate, "automatic C8 needs the shared prompt control")
         expected = ("9d4a2ec594d2317c469896d207a5c819f5e0fc4ded9bf28df2eff7c8d3f1c838", expected[1])
+    if paired:
+        check(automatic, "verification needs the automatic prefill control")
+        expected = ("46bc6713facc72a995e858decee8b6bc62df3ff087de2c6ca0680d0cc6619252", expected[1])
     check((sha(engine), sha(executor)) == expected,
           "different provider, inspect the composed source again")
     code = executor.read_text()
@@ -56,16 +59,20 @@ struct Options {
     bool lie_c1_q2_mtp_gdn_panel16, lie_c1_q2_mtp_prefill_hc;
     bool lie_c1_q2_mtp_short_hc;
     bool lie_c8_q2_mtp_gdn_panel16, lie_c8_q2_mtp_prefill_hc;
+    bool lie_q2_verify_gdn_pair, lie_q2_verify_hc_up;
 };
-struct Gates { bool panel, hc; };
-static Gates select_gates(unsigned width, unsigned capacity, unsigned start_pos, bool mtp,
-                          bool prefill_phase=true, bool speculative=false, bool correction_hidden=false) {
-    struct { unsigned decode_concurrency, max_context, lie_prefill_capacity; } options{width,capacity,2048};
-    struct { const bool* vision_; } model{nullptr};
+static Options select_options(unsigned width, unsigned capacity, unsigned chunk=2048, bool vision=false) {
+    struct { unsigned decode_concurrency, max_context, lie_prefill_capacity; } options{width,capacity,chunk};
+    struct { const bool* vision_; } model{&vision};
     auto* m = &model;
     Options exec{};
 """ + flags + r"""
-    const Options& options_ = exec;
+    return exec;
+}
+struct Gates { bool panel, hc; };
+static Gates select_gates(unsigned width, unsigned capacity, unsigned start_pos, bool mtp,
+                          bool prefill_phase=true, bool speculative=false, bool correction_hidden=false) {
+    const Options options_ = select_options(width,capacity);
     struct {
         bool mtp_enabled_;
         unsigned max_context_;

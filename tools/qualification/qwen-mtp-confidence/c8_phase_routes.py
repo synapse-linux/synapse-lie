@@ -14,13 +14,14 @@ ROOT = Path(__file__).resolve().parents[3]
 SWITCHES = (*FLAGS, "LIE_DIAG_QWEN_GDN_PAIR", "LIE_DIAG_QWEN_BATCH_HC_UP")
 
 
-def source(provider, automatic=False):
+def source(provider, automatic=False, paired=False):
     """Extract the actual branch predicates. Keep HIP and device pointers out of this check."""
-    prefill = fixture(provider, False, serial=True, automatic=automatic).split("int main(")[0]
+    prefill = fixture(provider, False, serial=True, automatic=automatic, paired=paired).split("int main(")[0]
     kernel = provider/"src/models/qwen38_flash_next/kernels/rocm"
     batch = kernel/"batch.cpp"
-    check(sha(batch) == "4bb007f4af2edcdae9d7c1c3bcefd6f6fd2e5c86988d5e31e54b4d2e95bf39e4",
-          "changed verifier source")
+    expected = ("1a2c1f49bf165a31fded59842073ac972c9a71b65d026c47ec31e4946e407d46" if paired else
+                "4bb007f4af2edcdae9d7c1c3bcefd6f6fd2e5c86988d5e31e54b4d2e95bf39e4")
+    check(sha(batch) == expected, "changed verifier source")
     code = batch.read_text()
     shape = piece((ROOT/"src/models/qwen_recurrent.c").read_text(),
                   "bool lie_qwen_gdn_pair_shape(", "bool lie_qwen_gdn_pair_begin(")
@@ -28,7 +29,8 @@ def source(provider, automatic=False):
     target = piece((kernel/"executor.hpp").read_text(), "enum class MtpBatchTarget ", ";") + ";"
     packed = piece(code, "const bool wide_q2 = target_forward", "if (!lie_hip_qwen_small_gemm_rows_hc_packed")
     eligible = piece(code, "const bool batch_gdn =", "if (batch_gdn)")
-    defer = piece(code, "static const bool pair_requested =", "for (const auto& item : items)")
+    marker = "const bool deferred_pair =" if paired else "static const bool pair_requested ="
+    defer = piece(code, marker, "for (const auto& item : items)")
     return prefill + r"""
 #include <algorithm>
 #include <cstring>
@@ -40,6 +42,7 @@ struct MtpBatchTargetScope {
     static auto Current() { return route; }
 };
 static bool pack(unsigned rows, bool target_forward, MtpBatchTarget route, unsigned cols=320) {
+    const auto options_ = select_options(8,16384);
     struct { struct { core::GgmlType type; unsigned rows, cols; } up; }
         m{{core::GgmlType::kF16, 10240, cols}};
     """ + packed + r"""
@@ -63,12 +66,19 @@ static bool pair(unsigned sessions, unsigned positions, MtpBatchTarget route,
     const unsigned rows = sessions*positions;
     struct { unsigned ssm_num_k_heads, ssm_num_v_heads, ssm_head_dim, ssm_conv_kernel; } c{16,48,128,4};
     MtpBatchTargetScope::route = route;
+    const auto options_ = select_options(8,16384);
     """ + eligible + defer + r"""
     return deferred_pair;
 }
 int main(int argc, char **argv) {
     assert(argc == 2);
     const unsigned mask = std::atoi(argv[1]);
+    if (!std::getenv("LIE_DIAG_QWEN_GDN_PAIR")) {
+        for (auto v : {select_options(7,16384), select_options(8,262273),
+                       select_options(8,16384,1024), select_options(8,16384,2048,true)})
+            assert(!v.lie_q2_verify_gdn_pair && !v.lie_q2_verify_hc_up &&
+                   !v.lie_c8_q2_mtp_gdn_panel16 && !v.lie_c8_q2_mtp_prefill_hc);
+    }
     for (unsigned start : {0u,2048u,4096u,6144u}) {
         const auto ar = select_gates(8,16384,start,false);
         const auto mtp = select_gates(8,16384,start,true);
@@ -104,18 +114,20 @@ if __name__ == "__main__":
     parser.add_argument("provider", type=Path)
     parser.add_argument("--sanitize", action="store_true")
     parser.add_argument("--automatic", action="store_true", help="Check the C8 prefill default source")
+    parser.add_argument("--paired", action="store_true", help="Check per-executor C8 verifier defaults too")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as temp:
         output = Path(temp)/"routes"
         flags = ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"] if args.sanitize else []
         subprocess.run(["c++", "-std=c++20", "-I", str(ROOT/"include"), *flags,
-                        "-x", "c++", "-", "-o", str(output)], input=source(args.provider, args.automatic),
-                       text=True, check=True)
+                        "-x", "c++", "-", "-o", str(output)],
+                       input=source(args.provider, args.automatic or args.paired, args.paired), text=True, check=True)
         # Some switches are read once per process. Exercise unset defaults separately.
         for mask in [None, *range(16)]:
             env = dict(ASAN_OPTIONS="detect_leaks=1:halt_on_error=1", UBSAN_OPTIONS="halt_on_error=1")
             if mask is not None:
                 env.update({flag: str(mask >> bit & 1) for bit, flag in enumerate(SWITCHES)})
-            expected = (3 if args.automatic else 0) if mask is None else mask
+            default = 15 if args.paired else 3 if args.automatic else 0
+            expected = default if mask is None else mask
             subprocess.run([str(output), str(expected)], env=env, check=True)
     print("CPU selector checks passed. Defaults and 16 combinations. No model or GPU execution.")
