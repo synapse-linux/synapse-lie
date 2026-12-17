@@ -1,3 +1,40 @@
+## December 17 — Automatic Q2 first-block dispatch
+
+The [first-block protocol and offline replay](../tools/qualification/qwen-mtp-confidence/README.md#first-q2-residual-at-c1)
+now cover the trial, an HTTP quality screen and the default. The
+trial server on `3f7fb6094` passed three checks in each of AR, MTP
+control and MTP trial. Both MTP arms agreed on recall, structured
+arithmetic, the typed tool request and completion and proposal counts.
+These nine results cover three specific prompts, 3051–3369 tokens.
+
+On gfx1151, `d5d67001f` enables the residual path at zero prefix for
+the eligible original Q2 C1 lazy MTP target, 2048 rows and capacity
+4096. Set `LIE_DIAG_QWEN_Q2_MTP_SHORT_HC=0` to restore the control.
+AR already used the path. The separate key-prefetch switch stays
+opt-in given the mixed native results below. Q4 is unchanged.
+
+| Private core witness on the same binary | PP tokens/s | TG tokens/s |
+| --- | ---: | ---: |
+| AR | 1686.43 | 30.733 |
+| MTP explicit control | 1679.57 | 37.353 |
+| MTP default | 1698.11 | 37.346 |
+
+The two matched PP changes were +0.98% and +1.23%. TG moved in
+opposite directions. All three captures matched the trial frontiers,
+including the 46 producer/resume pairs in AR and default MTP. Each of
+27 jobs matched all 128 archived IDs. Only the diagnostic processes
+captured state. The rates above use two process medians per arm,
+three measured jobs each. No claim for long allocation, C8 or release
+throughput follows from these private links.
+
+Both post-release checks passed. Independent replay checked all 47
+HTTP and 68 automatic artifacts. LLVM compression preserved all
+device bundles. Across builds only six relative router descriptor
+offsets moved in the compared code and read-only sections. All 1,381
+kernel signatures matched. The Halo G01 inventory is 30,062,727,832
+logical bytes. Only 2,043,240 bytes remain under 28 GiB. Reconcile
+retention before staging more binaries.
+
 ## December 17 — First Q2 MTP residual at 2K
 
 The [controlled C1 screen](../tools/qualification/qwen-mtp-confidence/README.md#first-q2-residual-at-c1)
@@ -14,13 +51,13 @@ pairs gave +1.22% and +1.13%. TG went from 37.373 to 37.357 tokens/s
 (−0.125% and +0.040%). Bracketing AR gave 1,685.50 and 30.729.
 These are medians of two process medians, three measured requests
 each. Diagnostic captures and warmups are excluded. The short selector
-remains opt-in pending task checks. The AR key-prefetch trial is separate.
+was opt-in on this build. The AR key-prefetch trial is separate.
 
 The review and independent replay verified 68 hashes. Both release
 scans passed. The retained stage cost 47,187,769 logical bytes. All
 30,037,747,526 campaign bytes are accounted for in sealed runs, leaving
 27,023,546 bytes under the current limit. The bench alone needs
-46,286,480 bytes. Reconcile storage before another Halo stage.
+46,286,480 bytes. The next two windows used smaller compressed links.
 
 ## December 17 — Which prefill kernels differ
 

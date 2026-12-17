@@ -56,6 +56,12 @@ def paired(runs):
 
 def report(scope):
     plan, review, record = release(scope, PLAN)
+    reference = scope.with_name("g01-ar-key-lookahead-20261217-r1") / "remote" / "bench"
+    images = compare_images(reference, scope / "remote/bench")
+    return replay(scope, plan, review, record, images, automatic=False)
+
+
+def replay(scope, plan, review, record, images, *, automatic):
     remote = scope / "remote"
     tokens = read(remote / "tokens.json")
     proof = read(scope / "proof.json")
@@ -63,8 +69,6 @@ def report(scope):
           and proof["signature"] == sha(scope / "image.json")
           and proof["binary_sha256"] == sha(remote / "bench")
           and proof["probe"] == sha(Path(__file__).with_name("c1_hc_witness.c")), "bad build receipt")
-    reference = scope.with_name("g01-ar-key-lookahead-20261217-r1") / "remote" / "bench"
-    images = compare_images(reference, remote / "bench")
     order, frontiers, runs, ledgers = ["preflight-bench"], {}, {}, []
     for kind, suffix, arms in (("probe", "p", "RAB"), ("timing", "a", "RAB"), ("timing", "b", "BAR")):
         for arm in arms:
@@ -74,7 +78,9 @@ def report(scope):
             order.append(key)
             cmd = read(remote / (key + "-command.json"))
             env = dict(PATH="/usr/bin:/bin", LANG="C", LC_ALL="C", LD_LIBRARY_PATH="/opt/rocm/lib")
-            if arm == "B":
+            if automatic and arm == "A":
+                env[SELECTOR] = "0"
+            if not automatic and arm == "B":
                 env[SELECTOR] = "1"
             probe = kind == "probe"
             if probe:

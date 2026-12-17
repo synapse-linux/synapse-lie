@@ -39,8 +39,36 @@ After closure, replay from the repository root.
 ```bash
 python3 -B tools/qualification/qwen-mtp-confidence/c1_hc_start.py \
   evidence/g01-q2-hc-start-20261217-r1
+python3 -B tools/qualification/qwen-mtp-confidence/c1_hc_quality.py evidence
+python3 -B tools/qualification/qwen-mtp-confidence/c1_hc_auto.py evidence
 python3 -B -m unittest discover -s tools/qualification/qwen-mtp-confidence -p 'test_c1*.py'
 ```
+
+The HTTP check on `3f7fb6094` uses the retained Q2 fixture and grader for
+exact recall, JSON arithmetic and a typed tool request. The client never
+executes that request. Check the three task outcomes under AR, MTP and
+MTP with the short route enabled. Compare the two MTP answers, completion
+and speculation counts separately. Only the generated call ID can vary.
+This tests the first block followed by a suffix at capacity 4096.
+
+On `d5d67001f` the control sets `LIE_DIAG_QWEN_Q2_MTP_SHORT_HC=0`
+and the trial leaves it unset. Use the same probe and timing protocol.
+Compare the first three frontiers against the earlier trial too. Preserve
+both orders if the speed criterion fails.
+
+To keep remote staging small, repack the HIP objects for the HTTP and
+automatic checks with the LLVM offload bundler. For each member of each
+provider archive preserve the target IDs in order, unbundle the gfx1151
+image, then rebundle it with the original empty host entry using
+`--type=o --compress --bundle-align=4096`. Use compression level 7 for
+the server and 15 for the automatic witness. Check each extracted image,
+replace the member's `.hip_fatbin`, rebuild in order and relink locally.
+The model files are unchanged. Replay uses Python's Zstandard decoder
+or the `zstd` CLI to reconstruct the complete original section from
+sealed files without the build directory. Check all 47 device objects,
+including the six relocated router descriptors and their resolved entry
+addresses, before comparing the two builds. The private witness rates
+are specific to this relink.
 
 ## C1 key prefetch in AR
 

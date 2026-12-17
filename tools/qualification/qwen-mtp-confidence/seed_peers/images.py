@@ -57,18 +57,23 @@ def normalized_descriptors(path, section):
 def compare(before, after):
     with tempfile.TemporaryDirectory() as tmp:
         a, b = [extract(path, Path(tmp)/str(i)) for i, path in enumerate((before, after))]
-        equal = []
-        moved = {}
-        for old, new in zip(a, b, strict=True):
-            left, right = sections(old), sections(new)
-            if left[".text"] != right[".text"]:
-                raise ValueError(f"{old.name} device code changed")
-            equal.append(hashlib.sha256(left[".text"][1]).hexdigest())
-            if left.get(".rodata") != right.get(".rodata"):
-                first = normalized_descriptors(old, left[".rodata"])
-                if first != normalized_descriptors(new, right[".rodata"]):
-                    raise ValueError("changed descriptor contents")
-                moved[old.name] = len(first)
-        if len(equal) != 47 or moved != {"co35.hsaco": 6}:
-            raise ValueError("unexpected image set")
-        return dict(text_sha256=equal, relocated=moved)
+        return compare_objects(a, b)
+
+
+def compare_objects(a, b):
+    """Check unpacked device files, allowing only the six known relative relocations."""
+    equal = []
+    moved = {}
+    for old, new in zip(a, b, strict=True):
+        left, right = sections(old), sections(new)
+        if left[".text"] != right[".text"]:
+            raise ValueError(f"{old.name} device code changed")
+        equal.append(hashlib.sha256(left[".text"][1]).hexdigest())
+        if left.get(".rodata") != right.get(".rodata"):
+            first = normalized_descriptors(old, left[".rodata"])
+            if first != normalized_descriptors(new, right[".rodata"]):
+                raise ValueError("changed descriptor contents")
+            moved[old.name] = len(first)
+    if len(equal) != 47 or moved != {"co35.hsaco": 6}:
+        raise ValueError("unexpected image set")
+    return dict(text_sha256=equal, relocated=moved)
