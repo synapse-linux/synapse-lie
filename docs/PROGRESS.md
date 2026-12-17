@@ -1,3 +1,20 @@
+## December 17 — Eight cold prompts with active decode demand
+
+The real core with the synthetic provider in
+[`cold_fifo_at_capacity`](../tests/test_core_scheduler.c) now checks
+two output patterns. All eight prompts enter behind a barrier. Each
+holds the owner across three two-token chunks in FIFO order. One-token
+requests retire immediately. With successive output budgets of eight
+down to one the eligible decode batch grows from one to eight rows.
+Check every job ID, chunk boundary and decode completion before the
+next acquisition. The test rejects a decode start during a cold prompt.
+
+Run `ctest --test-dir BUILD --repeat until-fail:10 -R '^core-scheduler-mixed-arrival$' --output-on-failure`.
+The final fixture passed ten times in Debug and ten with ASan/UBSan.
+An earlier traced run failed at LeakSanitizer startup. Untraced runs
+kept leak detection enabled. Logs under
+`evidence/g01-q4-c8-exclusive-20261217-r1/cold-*` are CPU checks only.
+
 ## December 17 — Q4 HTTP cold intervals
 
 The retained server objects from `3a881efe6` ran with the original Halo

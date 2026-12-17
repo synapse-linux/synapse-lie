@@ -450,40 +450,63 @@ static void cold_fatal_prefill_retires_peers(void){
     lie_job_release(owner);lie_job_release(waiting);stop(core);
 }
 
-static void cold_fifo_at_capacity(void){
+/* Give successive users output budgets from eight tokens down to one.
+ * All can then decode together after the eighth release. The one-token
+ * case still tests immediate retirement. */
+static void cold_fifo_at_capacity(bool keep_decoders){
     lie_core *core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,LIE_SCHEDULER_ROWS,0);
     lie_job *jobs[LIE_SCHEDULER_ROWS];
     assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
     fake_barrier_arm_phase(FAKE_PREFILL);
-    jobs[0]=submit(core,6,1);
+    jobs[0]=submit(core,6,keep_decoders ? LIE_SCHEDULER_ROWS : 1);
     fake_barrier_wait();
     for(unsigned i=1;i<LIE_SCHEDULER_ROWS;++i)
-        jobs[i]=submit(core,6,1);
+        jobs[i]=submit(core,6,keep_decoders ? LIE_SCHEDULER_ROWS-i : 1);
     fake_barrier_release();
     for(unsigned i=0;i<LIE_SCHEDULER_ROWS;++i)retired(jobs[i]);
     lie_schedule_event event;lie_schedule_event_init(&event);
     uint64_t ids[LIE_SCHEDULER_ROWS]={0};
-    unsigned admitted=0,released=0,decoded=0;
-    bool owns=false;
+    unsigned admitted=0,released=0,decoded=0,chunks=0;
+    bool owns=false,in_prefill=false,in_decode=false;
     while(lie_core_trace_next(core,&event)==1){
         if(event.kind==LIE_TRACE_ADMITTED){
             assert(admitted<LIE_SCHEDULER_ROWS);
             ids[admitted++]=event.jobs[0];
         }else if(event.kind==LIE_TRACE_COLD_PREFILL_ACQUIRED){
             assert(!owns && released<admitted && event.jobs[0]==ids[released]);
+            assert(!in_decode && released==decoded);
             owns=true;
+            chunks=0;
         }else if(event.kind==LIE_TRACE_COLD_PREFILL_RELEASED){
-            assert(owns && event.jobs[0]==ids[released] &&
+            assert(owns && !in_prefill && chunks==3 && event.jobs[0]==ids[released] &&
                    event.positions[0]==6 && event.status==LIE_OK);
             owns=false;++released;
         }else if(event.kind==LIE_TRACE_PREFILL_BEGIN){
-            assert(owns && event.jobs[0]==ids[released]);
+            assert(owns && !in_prefill && event.rows==1 && event.jobs[0]==ids[released]);
+            assert(event.positions[0]==2*chunks && event.tokens[0]==2);
+            in_prefill=true;
+        }else if(event.kind==LIE_TRACE_PREFILL_END){
+            assert(in_prefill && event.jobs[0]==ids[released] && event.status==LIE_OK);
+            ++chunks;
+            assert(event.positions[0]==2*chunks && event.tokens[0]==2);
+            in_prefill=false;
         }else if(event.kind==LIE_TRACE_DECODE_BEGIN){
-            assert(!owns && event.rows==1 && released==decoded+1 &&
-                   event.jobs[0]==ids[decoded]);
+            assert(!owns && !in_decode && released==decoded+1);
+            in_decode=true;
+            assert(event.rows==(keep_decoders ? released : 1));
+            for(unsigned i=released-event.rows;i<released;++i){
+                unsigned hits=0;
+                for(unsigned r=0;r<event.rows;++r)
+                    hits+=event.jobs[r]==ids[i];
+                assert(hits==1);
+            }
             ++decoded;
+        }else if(event.kind==LIE_TRACE_DECODE_END){
+            assert(!owns && in_decode);
+            in_decode=false;
         }
     }
+    assert(!in_decode && !owns && !in_prefill);
     assert(admitted==LIE_SCHEDULER_ROWS&&released==admitted&&decoded==admitted);
     assert(!view(core).trace_dropped);
     for(unsigned i=0;i<LIE_SCHEDULER_ROWS;++i)lie_job_release(jobs[i]);
@@ -550,6 +573,7 @@ int main(void){
     six_plus_two(LIE_SCHEDULE_FAIR);six_plus_two(LIE_SCHEDULE_SWEEP);
     six_plus_two(LIE_SCHEDULE_COLD_EXCLUSIVE);
     cancel_trace(FAKE_PREFILL);cancel_trace(FAKE_DECODE);invalid_frontier_trace();batch_trace();
-    cold_pause_and_batch(1);cold_pause_and_batch(2);cold_cancel();cold_fifo_at_capacity();
+    cold_pause_and_batch(1);cold_pause_and_batch(2);cold_cancel();
+    cold_fifo_at_capacity(false);cold_fifo_at_capacity(true);
     validated_reuse();rejected_restore();cold_fatal_prefill_retires_peers();
     puts("Mixed arrivals, live controls, cancelled/faulted frontiers and batch trace: PASS (NOT-INFERENCE)");}
