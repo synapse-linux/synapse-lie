@@ -8,6 +8,9 @@ the same physical tokens on each arm. The diagnostic reads the raw
 of the F32 vector, and checks that decode emits exactly that ID and
 advances one position. No rate from this observer qualifies as PP or TG.
 
+Follow the [projection crossover](projection/README.md) for the separate
+gate/up and down controls behind the 14K decision.
+
 ## Component controls
 
 Halo C1 AR, original Antirez Q4, build `170342c0c` with a diagnostic

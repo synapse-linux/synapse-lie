@@ -291,6 +291,12 @@ GDN panel and deferred HC left all 640 later corpus score vectors
 unchanged relative to wide alone. Against the 8K cutoff, the wide
 path changed 15 top choices. Broader task quality remains open.
 
+The [projection crossover](tools/qualification/row-backing/residency/late/profile/integrated/choices/components/projection/README.md)
+kept ID 11 with either gate/up or down changed in isolation. Only
+the combination selected 248068 on this history. The combined
+projection was closest to the F64 reference on the sampled row.
+Keep the 8K cutoff pending independent task checks.
+
 The follow-up [late MTP target control](docs/reference/ABI.md)
 requires both the extended Q4 profile and
 `LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1`. It allows only the shared

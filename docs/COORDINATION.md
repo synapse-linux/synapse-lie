@@ -1,3 +1,29 @@
+## December 17 — Halo Q4 projection release
+
+Released at 21:39:42 UTC. Masked preflight, four forced histories,
+independent review, collection, closure and external verification
+all exited 0. Both scans were empty. Maximum observed CPU 84.375 °C.
+42 artifact hashes verified. Strong closure
+`8da758f0d469314e677ea0f17b36fecda0aaf4b77e00554cfd7bba41447fd673`,
+release `25fd03d06a5615e2ab327994482a606be3eac746086d66ba60b88c4b3daa7aee`.
+48,519,156 bytes added, 450,826,834 bytes remaining under the
+campaign cap. Volume free 377.40 GiB. No outstanding reservation.
+
+## December 17 — Halo Q4 projection crossover
+
+Single G01.B diagnostic `g01-q4-projection-20261217-r1` on Halo.
+Frozen plan `6c7d842318b601a221d5d6594e45c09023be64dc72eec19118dd48c0ea8cf41c`.
+Require the Q2 SSD MTP release above the previous registry records,
+its exact boot and registry digest, an exclusive registry lock, empty
+KFD, checked storage, RAM, model metadata and header before staging.
+Owner waiver of the five original descriptors continues. No other grant.
+One masked identity and four sequential original Q4 C1 jobs through
+18K with the same seven forced choices per frontier. Observe gate/up
+and down separately. No timing claims. Limit CPU to 100 °C and each
+job to 210 seconds within 1,000 seconds total, 64 MiB retained,
+300 GiB free floor, no SSD store or service. Review under ownership,
+retire owned groups, verify release and scan twice externally.
+
 ## December 17 — Q2 C8 SSD MTP release
 
 MTP closed at 21:16:10 UTC. Masked preflight, seed, resume and

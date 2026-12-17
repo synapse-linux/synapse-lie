@@ -1,3 +1,25 @@
+## December 17 — Separate Q4 prompt projections
+
+The [projection crossover](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/projection/README.md)
+replayed 252 score vectors in four C1 AR walks with one decoder.
+Both original endpoints matched 63/63 previous hashes each. The 14K
+margin for ID 11 over 248068 fell from +2.161860 to +0.072769 with
+only the gate/up change, +0.224381 with only down and −0.321753 with
+both. Only the combination flipped this choice. At layer zero of the
+10K frontier the relative L2 error in the ten observed expert outputs
+fell from 1.249697% to 0.055639% against a local F64 calculation on
+the same quantized weights. No speed or broad quality conclusion.
+Keep the two late prefill candidates separate from decode policy.
+
+Evidence `evidence/g01-q4-projection-20261217-r1` includes the failed
+initial link identity check, the corrected build with an identical HIP
+section, the released run and the failing stripped-environment replay
+(missing NumPy). The replay with the retained NumPy 2.4.6 path matched
+the receipt byte for byte. Five negative and positive controls passed.
+The scheduler remains unchanged. The retained Spark service replay
+confirmed 118 observations and two three-chunk cold intervals without
+a new decode. No live service was queried or changed for that replay.
+
 ## December 17 — Resume eligible peers after cold release
 
 The [owner-clock replay](../tools/qualification/qwen-mtp-confidence/c8_http_pause.py)
