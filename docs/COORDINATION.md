@@ -1,3 +1,14 @@
+## December 17 — Mixed serial Q2 C8 prompts released
+
+Closed at 20:21:25 UTC. The masked check, all four original-model
+commands and independent review exited 0. Verified all 40 hashes.
+Peak CPU 91.875 °C. Strong closure
+`84ceafa717697f235cbca15a3621ea1fac2baa406f55647aaac2e2041f710cbe`,
+release `93314d18be3981ccd6aa61f028c8ee2061817ff3677cc50070ec283bceb5aa5e`.
+Two external scans found no owned processes or KFD clients. Model
+metadata matched. Remaining campaign budget 562,645,567 bytes with
+377.44 GiB free on the filesystem. No additional reservation.
+
 ## December 17 — Mixed serial Q2 C8 prompts
 
 Halo only. `g01-q2-c8-mixed-turns-20261217-r1` freezes

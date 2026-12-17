@@ -1,3 +1,31 @@
+## December 17 — Mixed Q2 C8 prompt traces
+
+Halo `e689239b5`, direct core on the original Q2 weights. Four
+instrumented runs covered direct and corrected tasks in AR and MTP
+with automatic phase selectors, native 16K capacity, 2K chunks,
+thinking off and normal stop handling up to TG128. Each process
+seeded four 2K prefixes in RAM, then submitted eight 8K prompts.
+Exclude the seeds and their output from the following counts.
+
+| Mode | Cold turns | Validated RAM suffixes | Serial chunks | Matching states and outputs | Direct | Corrected |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 8 | 8 | 56 | 16/16 | 8/8 | 4/8 |
+| MTP | 8 | 8 | 56 | 16/16 | 8/8 | 4/8 |
+
+All 16 cold turns finished four chunks each without an intervening
+prompt or decode. All 16 partial hits finished three chunks each
+without another prompt advancing. Each cohort allowed a two-, four-
+and six-row decode between suffix chunks and reached eight rows.
+Reconstruction by event and job ID agreed with the independent
+review and the per-user cached and computed token counts. Four
+corrected tasks failed in both modes as in the cold control (filter,
+deduplicate, paths and order). The probes establish no speed result.
+
+The [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#mixed-c8-prompt-replay)
+checks the four released probes and chains to the earlier cold
+evidence. The mixed HTTP, SSD, cancellation and staggered cases
+still need separate evidence for this rebuilt candidate.
+
 ## December 17 — Rebuilt Q2 C8 controls
 
 The provider, benchmark and probe were built together from `e689239b5`.

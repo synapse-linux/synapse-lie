@@ -26,6 +26,13 @@ The [Q2 C8 RAM check](docs/PROGRESS.md#december-17--q2-partial-ram-results)
 matched all 48 cold states and output streams after restoring 6,144 tokens
 per user and computing only the remaining 2,048.
 
+The [mixed C8 check](docs/PROGRESS.md#december-17--mixed-q2-c8-prompt-traces)
+alternated four cold prompts with four partial RAM hits in each cohort.
+Only one prefill advanced at a time across 112 chunks. No decode
+started inside a cold turn. Twelve batches advanced between chunks
+of validated RAM suffixes. All 32 outputs and states matched cold
+controls, including four failed correction tasks per mode.
+
 The [source default](docs/PROGRESS.md#december-17--automatic-c8-q2-prompt-selection)
 now enables Panel16 and deferred HC for the first four aligned 2K
 shared-target Q2 MTP text chunks on gfx1151 with eight slots, 16K context

@@ -1,5 +1,24 @@
 # Greedy vector proposal confidence on Halo
 
+## Mixed C8 prompt replay
+
+From the qualification worktree with retained evidence, run
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/c8_mixed_turns_result.py evidence --table
+bash evidence/g01-q2-c8-mixed-turns-20261217-r1/restart.sh
+```
+
+The bounded diagnostic driver primes only users 0, 2, 4 and 6.
+It preserves the benchmark source. Verify the generated input IDs
+and link receipts before interpreting the trace. Each of four probes
+has four seed jobs, followed by eight measured requests. The offline
+reader reconstructs each prompt by job ID, checks that no other
+prefill began before completion and counts the decode starts only
+between chunks of validated suffixes. Compare the end state and
+stop-aware output of each user to the earlier all-cold AR or combined
+MTP task. Preserve every failed grade even when the controls agree.
+
 ## Rebuilt eight-user controls
 
 Run these checks at the qualification worktree root with the archived
