@@ -1677,6 +1677,22 @@ core/job-info layouts unchanged. Initialize `lie_schedule_info` and
 changing the output. Calls borrow the core, whose lifetime must cover the call.
 The existing core gate serializes configuration, snapshots and trace reads.
 
+### Multi-user benchmark scheduling
+
+`synapse-lie-bench --suite core` resolves the final user count after reading
+the profile and Chat choices. With two to eight users the default is
+`cold-exclusive`, as on the HTTP server. Single-user core samples keep
+`fair`. Use `--scheduler fair` or `--scheduler sweep` for diagnostic controls
+and `--scheduler cold-exclusive` to request exclusivity explicitly. The
+single-user corpus walk keeps its existing policy and rejects this override.
+
+The requested `identity.scheduler_policy` and the observed
+`core_ready.scheduler_policy` must match before sampling. The native and
+Python reports accept legacy pairs with both fields absent. They reject
+inconsistent receipts and comparisons across policies or between known
+and unknown policies. A policy snapshot identifies configuration. Use
+ordered owner events to prove that no decode started during a cold prompt.
+
 `lie_core_set_schedule_mode` selects `LIE_SCHEDULE_FAIR` (core default),
 historical `LIE_SCHEDULE_SWEEP`, or `LIE_SCHEDULE_COLD_EXCLUSIVE` (server
 default). A change applies at the next owner turn. Switching into or out of

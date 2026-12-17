@@ -271,6 +271,12 @@ def read_core_result(path,rows):
     if rows[-1]!={'event':'complete','exit_code':0}:
         raise ValueError('incomplete/failed core benchmark')
     identity=rows[0]
+    ready = [r for r in rows if r['event']=='core_ready']
+    if 'scheduler_policy' in identity or any('scheduler_policy' in r for r in ready):
+        policy = identity.get('scheduler_policy')
+        if (policy not in ('cold-exclusive', 'fair', 'sweep') or len(ready) != 1
+                or ready[0].get('scheduler_policy') != policy):
+            raise ValueError('core scheduler policy mismatch')
     if 'prefill_probe' in identity:
         raise ValueError('functional prefill qualification is not a performance benchmark')
     if identity.get('suite')!='core' or identity.get('execution')!='shared-reactive-core':
@@ -489,6 +495,8 @@ def read_core_result(path,rows):
         job_prefill_tps=distribution([r['prefill_tokens']*1e9/r['prefill_ns'] for r in measured if r['prefill_ns']]),
         output_per_total_wall_tps=distribution([r['output_per_total_wall_tps'] for r in samples if not r['warmup']]),
         decode_service_tps=distribution(service_rates))
+    if 'scheduler_policy' in identity:
+        point['scheduler_policy'] = identity['scheduler_policy']
     if cohort_kind=='chat-choices':point['choice_output_ids']=[r['output_ids'] for r in jobs[:users]]
     if cohort:
         point.update(cohort_input_sha256=[item['physical_ids_sha256'] for item in inputs],
@@ -496,13 +504,15 @@ def read_core_result(path,rows):
                      cohort_prompt_tokens=identity['cohort_prompt_tokens'],
                      cohort_stride_tokens=identity['cohort_stride_tokens'])
     return {'identity':identity,'source':str(Path(path).resolve()),'source_sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest(),
-        'configurations':[point],'jobs':jobs,'samples':samples,'loading':[r for r in rows if r['event']=='core_ready']}
+        'configurations':[point],'jobs':jobs,'samples':samples,'loading':ready}
 
 
 def compare_core(a,b,compare_cache_build=False):
     if a['identity']['suite']!='core' or b['identity']['suite']!='core' or a['identity']['synthetic']!=b['identity']['synthetic']:
         raise ValueError('core scope/provider-kind mismatch')
     p=a['configurations'][0];q=b['configurations'][0]
+    if p.get('scheduler_policy') != q.get('scheduler_policy'):
+        raise ValueError('core scheduler policy mismatch')
     for k in ['users','cohort_kind','context_capacity','prefill_chunk','input_kind','output_limit','physical_ids_sha256','vision_model','image_inputs','image_sha256','image_bytes','cache_policy','prefix_cache_bytes','live_session_cache','ssd_quota_bytes','ssd_staging_bytes']:
         if p[k]!=q[k]:raise ValueError('core comparison input/settings mismatch')
     if p['loop_policy']!=q['loop_policy']:raise ValueError('core loop policy mismatch')

@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "telemetry.h"
+#include "../scheduler_policy.h"
 #include "telemetry_state.h"
 #include "telemetry_detail.h"
 #include "json_text.h"
@@ -291,9 +292,8 @@ char *lie_http_llm_json_view(lie_http_telemetry_view *s) {
         lie_schedule_info schedule;
         lie_schedule_info_init(&schedule);
         if (lie_core_schedule_snapshot(s->worker, &schedule, NULL) == LIE_OK) {
-            const char *policy = schedule.mode == LIE_SCHEDULE_COLD_EXCLUSIVE
-                ? "cold-exclusive" : schedule.mode == LIE_SCHEDULE_SWEEP ? "sweep" : "fair";
-            json_object_object_add(scheduler,"policy",json_object_new_string(policy));
+            const char *policy = lie_schedule_name(schedule.mode);
+            if (policy) json_object_object_add(scheduler,"policy",json_object_new_string(policy));
         }
         json_object_object_add(scheduler,"queued",json_object_new_int(info.queued));
         json_object_object_add(scheduler,"active",json_object_new_int(info.active));

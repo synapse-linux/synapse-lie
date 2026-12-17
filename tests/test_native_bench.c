@@ -597,7 +597,7 @@ static void core_cohort_contract(char *bench) {
   save("cohort.json","[65536,1,11,2,22,3,33,4,44,5,55,6,66,7,77,8,99]");
   path(tokens,"cohort.json");path(output,"cohort.jsonl");path(graphs,"cohort-report");
   char *args[]={bench,"--suite","core","--model",":physical-cohort:","--tokens-file",tokens,
-    "--users","8","--cohort-length","2","--cohort-stride","2","--tg","8",
+    "--users","8","--cohort-length","2","--cohort-stride","2","--tg","8","--prefill-chunk","1",
     "--warmups","1","--repetitions","2","--ignore-eos","--kv-cache-ram-mb","0",
     "--kv-live-session-cache","off","--output",output,"--graphs",graphs,NULL};
   run(args,0);
@@ -605,6 +605,13 @@ static void core_cohort_contract(char *bench) {
   json_object *primary=nb_get(summary,"primary");
   json_object *point=json_object_array_get_idx(nb_get(primary,"configurations"),0);
   json_object *answers=nb_get(point,"cohort_output_ids");
+  json_object *ready=json_object_array_get_idx(nb_get(primary,"loading"),0);
+  require(ready && nb_string(point,"scheduler_policy") &&
+          !strcmp(nb_string(point,"scheduler_policy"),"cold-exclusive") &&
+          nb_same(point,ready,"scheduler_policy"), "C8 must load the server's cold-prefill policy");
+  for(size_t i=0;i<json_object_array_length(nb_get(primary,"jobs"));++i)
+    require(nb_number(json_object_array_get_idx(nb_get(primary,"jobs"),i),"prefill_calls")==2,
+            "expected two cold chunks per job");
   require(json_object_array_length(nb_get(primary,"jobs"))==24 &&
           json_object_array_length(nb_get(point,"cohort_input_sha256"))==8 &&
           json_object_array_length(answers)==8, "missing physical cohort row");

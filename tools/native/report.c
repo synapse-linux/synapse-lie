@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "bench_native.h"
 #include "lie/core.h"
+#include "../../src/scheduler_policy.h"
 #include <inttypes.h>
 #include <limits.h>
 #include <math.h>
@@ -492,6 +493,20 @@ static json_object *core(json_object *rows, nb_error *e) {
   nb_add(out, "samples", samples);
   nb_add(out, "jobs", jobs);
   json_object_object_add(out, "loading", select_rows(rows, "core_ready"));
+  json_object *loading = nb_get(out, "loading"), *declared = NULL;
+  bool has_policy = json_object_object_get_ex(id, "scheduler_policy", &declared);
+  if (has_policy) {
+    lie_schedule_mode policy;
+    CHECK(json_object_is_type(declared, json_type_string) &&
+          lie_schedule_parse(nb_string(id, "scheduler_policy"), &policy) &&
+          (size_t)json_object_get_string_len(declared) == strlen(lie_schedule_name(policy)) &&
+          json_object_array_length(loading) == 1, "Invalid core scheduler policy");
+  }
+  for (size_t i = 0; i < json_object_array_length(loading); ++i) {
+    json_object *loaded = json_object_array_get_idx(loading, i), *observed = NULL;
+    CHECK(has_policy == !!json_object_object_get_ex(loaded, "scheduler_policy", &observed) &&
+          nb_same(id, loaded, "scheduler_policy"), "Core scheduler policy mismatch");
+  }
   int64_t chunk,capacity;
   json_object *probe = NULL;
   bool cohort=eqs(id,"cohort_kind","physical-token-cohort");
@@ -788,6 +803,7 @@ static json_object *core(json_object *rows, nb_error *e) {
   nb_str(point,"cohort_kind",nb_get(id,"cohort_kind")?nb_string(id,"cohort_kind"):"independent-users");
   nb_str(point, "eos_policy", ignore_eos ? "ignore" : "stop");
   nb_num(point,"prefill_capacity",capacity);
+  if (has_policy) nb_add(point, "scheduler_policy", declared);
   fields(point, id,
          "mode mtp_model mtp_draft_tokens_requested vision_model image_sha256 image_bytes image_inputs users context_capacity prefill_chunk input_kind output_limit rope_scaling "
          "repetitions cache_policy cache_budget_mode prefix_cache_bytes cache_retention_policy "
@@ -1185,7 +1201,7 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
       }
     }
     CHECK(q, "Missing comparison point");
-    const char *samecore[] = {"users",           "cohort_kind", "context_capacity",
+    const char *samecore[] = {"users", "scheduler_policy", "cohort_kind", "context_capacity",
                               "cohort_input_sha256", "cohort_stride_tokens", "cohort_prompt_tokens",
                               "prefill_chunk",   "prefill_capacity", "input_kind",
                               "output_limit",    "physical_ids_sha256",

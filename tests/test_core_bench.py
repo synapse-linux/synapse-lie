@@ -58,13 +58,57 @@ class CoreBench(unittest.TestCase):
                                  [tokens[i:i+16] for i in range(0,160,20)])
                 reference = REPORT['read_result'](path)
                 point = reference['configurations'][0]
+                self.assertEqual(point['scheduler_policy'], 'cold-exclusive')
+                self.assertEqual(reference['loading'][0]['scheduler_policy'], 'cold-exclusive')
                 self.assertTrue(all(j['prefill_calls']==4 for j in reference['jobs']))
                 self.assertEqual([ids[0] for ids in point['cohort_output_ids']],list(range(0,160,20)))
                 self.assertEqual(point['cohort_input_sha256'],[r['physical_ids_sha256'] for r in inputs])
                 if NATIVE_REPORT:
                     other = native(path,mode)['primary']['configurations'][0]
-                    for key in ('cohort_input_sha256','cohort_output_ids','cohort_stride_tokens'):
+                    for key in ('cohort_input_sha256','cohort_output_ids','cohort_stride_tokens','scheduler_policy'):
                         self.assertEqual(point[key],other[key])
+
+            for policy in ('fair', 'sweep', 'cold-exclusive'):
+                other = root/(policy+'.jsonl')
+                run = subprocess.run(args+['--mtp','--scheduler',policy,'--output',str(other)],
+                                     capture_output=True,text=True,timeout=15)
+                self.assertEqual(run.returncode,0,run.stderr)
+                parsed = REPORT['read_result'](other)
+                self.assertEqual(parsed['loading'][0]['scheduler_policy'], policy)
+                if policy != 'cold-exclusive':
+                    with self.assertRaisesRegex(ValueError,'scheduler'):
+                        REPORT['compare_core'](reference, parsed)
+                if NATIVE_REPORT:
+                    native(other,policy,path,success=policy=='cold-exclusive')
+            for flags in (['--scheduler','unknown'], ['--scheduler','fair','--scheduler','sweep']):
+                run = subprocess.run(args+flags+['--output',str(root/'invalid.jsonl')],
+                                     capture_output=True,text=True,timeout=15)
+                self.assertEqual(run.returncode,2)
+            for damage in ('missing','mismatch','unknown','legacy'):
+                altered = copy.deepcopy(rows)
+                ready = next(r for r in altered if r['event']=='core_ready')
+                if damage in ('missing','legacy'):
+                    del ready['scheduler_policy']
+                if damage == 'legacy':
+                    del altered[0]['scheduler_policy']
+                elif damage == 'mismatch':
+                    ready['scheduler_policy'] = 'fair'
+                elif damage == 'unknown':
+                    ready['scheduler_policy'] = altered[0]['scheduler_policy'] = 'other'
+                bad = root/(damage+'.jsonl')
+                bad.write_text(''.join(json.dumps(r)+'\n' for r in altered))
+                if damage == 'legacy':
+                    old = REPORT['read_result'](bad)
+                    with self.assertRaisesRegex(ValueError,'scheduler'):
+                        REPORT['compare_core'](reference, old)
+                    if NATIVE_REPORT:
+                        native(bad,'legacy-ok')
+                        native(bad,'legacy-mixed',path,success=False)
+                else:
+                    with self.assertRaisesRegex(ValueError,'scheduler'):
+                        REPORT['read_result'](bad)
+                    if NATIVE_REPORT:
+                        native(bad,damage,success=False)
 
             # A change in the last stream must never be hidden by row zero.
             for field in ('input-hash','user','length','last-stream','stride','last-answer'):
@@ -1011,6 +1055,7 @@ class CoreBench(unittest.TestCase):
             self.assertEqual(run.returncode,0,run.stderr)
             result=REPORT['read_result'](output)
             self.assertEqual(result['identity']['cohort_kind'],'chat-choices')
+            self.assertEqual(result['identity']['scheduler_policy'],'cold-exclusive')
             self.assertEqual(result['identity']['users'],2)
             self.assertEqual([r['user'] for r in result['jobs']],[0,1,0,1])
             self.assertEqual(len(result['samples']),2)

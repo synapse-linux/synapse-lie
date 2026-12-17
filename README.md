@@ -10,6 +10,12 @@ on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
 `LIE_DIAG_QWEN_MTP_BATCH=0` select the isolated reference for diagnosis.
 [Benchmark and regression notes](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md#guarded-default-decode).
 
+The server and multi-user `synapse-lie-bench --suite core` now default to
+[`cold-exclusive`](docs/reference/ABI.md#multi-user-benchmark-scheduling).
+One cold prompt keeps the owner across all its chunks. Decode pauses until
+release and can then batch up to eight eligible sequences. Check the
+`scheduler_policy` fields before comparing historical benchmark results.
+
 In a [single-user prefill experiment](docs/PROGRESS.md#december-17--isolate-key-prefetch-in-ar),
 AR ran the same dense F32 attention kernel as MTP with zero draft tokens.
 Q2 improved in four paired trials. Q4 varied too much to pass the same

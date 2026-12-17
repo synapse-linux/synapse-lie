@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "server_options.h"
+#include "../scheduler_policy.h"
 #include "lie/cli_options.h"
 #include "lie/state.h"
 #include "lie/wire.h"
@@ -59,7 +60,7 @@ int lie_http_server_options_parse(int argc, char **argv,
 #endif
   lie_worker_options options;
   lie_core_options_init(&options);
-  lie_schedule_mode schedule_mode = LIE_SCHEDULE_COLD_EXCLUSIVE;
+  lie_schedule_mode schedule_mode = LIE_MULTIUSER_SCHEDULE_DEFAULT;
   lie_generation_policy generation_policy;
   lie_generation_policy_init(&generation_policy);
   lie_prefill_options prefill;
@@ -366,14 +367,7 @@ int lie_http_server_options_parse(int argc, char **argv,
     } else if (!strcmp(key, "--max-active"))
       options.max_active = (uint32_t)port_number(argv[++i]);
     else if (!strcmp(key, "--scheduler")) {
-      const char *mode = argv[++i];
-      if (!strcmp(mode, "cold-exclusive"))
-        schedule_mode = LIE_SCHEDULE_COLD_EXCLUSIVE;
-      else if (!strcmp(mode, "fair"))
-        schedule_mode = LIE_SCHEDULE_FAIR;
-      else if (!strcmp(mode, "sweep"))
-        schedule_mode = LIE_SCHEDULE_SWEEP;
-      else {
+      if (!lie_schedule_parse(argv[++i], &schedule_mode)) {
         fputs("Invalid scheduler policy\n", stderr);
         return 2;
       }

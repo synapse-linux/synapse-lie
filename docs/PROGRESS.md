@@ -1,3 +1,22 @@
+## December 17 — Match the server policy in multi-user core samples
+
+The direct core benchmark previously inherited FAIR. A single-chunk
+eight-user timing cannot establish exclusive ownership between chunks.
+The [multi-user client](reference/ABI.md#multi-user-benchmark-scheduling)
+now applies the server default at admission setup and verifies the effective
+policy at readiness. Keep the earlier timings under their original policies.
+The C1 corpus walk, model paths, public core default and HTTP default stay
+unchanged. This change carries no throughput claim.
+
+Local checks under `evidence/g01-q4-c8-http-20261217-r1/policy-*` cover
+eight two-chunk jobs in the native contract, four-chunk AR and MTP fixtures,
+Chat choices, diagnostic controls and rejection of mismatched reports.
+The two scheduler and four frontend/HTTP/native CTests passed normally and
+with ASan/UBSan. The Python core suite passed 41 tests in each build and
+skipped the optional matplotlib case. LeakSanitizer initially rejected the
+traced environment. The retry outside tracing kept leak checks enabled.
+All these tests use CPU fixtures.
+
 ## December 17 — Q4 C8 dense prefill selection
 
 The December 12 private experiment improved prefill in both orders
