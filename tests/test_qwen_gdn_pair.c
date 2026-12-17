@@ -120,11 +120,76 @@ static void mixed_last_position(void) {
     assert(s.applied == 4 && s.drained == 4);
 }
 
+/* Calls 85–93 in the same probes. Index by user, never by packed row.
+ * User 3 ends on an accepted second token at 85. Its bank must survive
+ * the other six users' subsequent work until its own export or reset. */
+static void shrinking_groups(void) {
+    static const char emitted[][9] = {
+        "222122-2", "12-122-2", "21-212-1", "11-211-1", "1--212-2",
+        "2--111-2", "1---21-2", "----11-2", "----21--"
+    };
+    static const unsigned positions[] = {14, 12, 12, 11, 10, 9, 7, 6, 3};
+    static float storage[8][2 * WIDTH];
+    float live[8] = {0}, conv[8] = {0}, prior[8] = {0}, expected[8] = {0};
+    lie_qwen_gdn_pair pairs[8] = {0};
+    lie_qwen_linear_state layer[8] = {0};
+    for (unsigned i = 0; i < 8; ++i) {
+        layer[i] = (lie_qwen_linear_state){
+            .state = &live[i], .state_snapshots.rows = {storage[i]},
+            .conv_state = &conv[i], .conv_snapshots.rows = {&prior[i]}
+        };
+    }
+    sink s = {0};
+    for (unsigned step = 0; step < sizeof positions / sizeof *positions; ++step) {
+        unsigned width = 0;
+        for (unsigned i = 0; i < 8; ++i) width += emitted[step][i] != '-';
+        bool paired = lie_qwen_gdn_pair_group_shape(width, positions[step], 16, 48, 128, 4);
+        assert(paired == (step < 3 || step == 4 || step == 7));
+        for (unsigned i = 0; i < 8; ++i) {
+            if (emitted[step][i] == '-') continue;
+            const unsigned keep = emitted[step][i] - '0';
+            const float delta = (float)(8 * step + i + 1);
+            if (paired) {
+                lie_qwen_rollback_rows views = {0};
+                assert(lie_qwen_gdn_pair_begin(&pairs[i], &layer[i], 1));
+                assert(lie_qwen_gdn_pair_bind(&pairs[i], &layer[i], &views));
+                if (views.rows[1]) live[i] += *views.rows[1];
+                assert(live[i] == expected[i]);
+                live[i] += 1;
+                *views.rows[0] = delta;
+                assert(lie_qwen_gdn_pair_finish(&pairs[i], keep));
+            } else {
+                assert(lie_qwen_gdn_pair_flush(&pairs[i], &layer[i], 1, &s, apply, wait_for_stream));
+                assert(live[i] == expected[i]);
+                live[i] += 1 + (keep == 2 ? delta : 0);
+            }
+            expected[i] += 1 + (keep == 2 ? delta : 0);
+        }
+        assert(pairs[2].pending && live[2] == 1 && expected[2] == 4);
+    }
+    for (unsigned pass = 0; pass < 2; ++pass) {
+        for (unsigned i = 0; i < 8; ++i) {
+            assert(lie_qwen_gdn_pair_flush(&pairs[i], &layer[i], 1, &s, apply, wait_for_stream));
+            assert(live[i] == expected[i] && !pairs[i].pending);
+        }
+        /* Three at call 88, three at 90, one at 93 and one at export. */
+        assert(s.applied == 8 && s.drained == 8);
+    }
+}
+
 int main(void) {
     mixed_last_position();
-    assert(lie_qwen_gdn_pair_shape(8,16,16,48,128,4));
-    assert(!lie_qwen_gdn_pair_shape(7,14,16,48,128,4));
-    assert(!lie_qwen_gdn_pair_shape(8,15,16,48,128,4));
+    shrinking_groups();
+    for (unsigned count = 0; count <= 9; ++count) {
+        for (unsigned rows = 0; rows <= 18; ++rows) {
+            assert(lie_qwen_gdn_pair_shape(count,rows,16,48,128,4) == (count == 8 && rows == 16));
+            assert(lie_qwen_gdn_pair_group_shape(count,rows,16,48,128,4) ==
+                   (count >= 2 && count <= 8 && rows == count * 2));
+        }
+    }
+    assert(!lie_qwen_gdn_pair_group_shape(UINT32_MAX,UINT32_MAX - 1,16,48,128,4));
+    assert(!lie_qwen_gdn_pair_group_shape(6,12,16,48,128,3));
+    assert(!lie_qwen_gdn_pair_group_shape(6,12,16,32,128,4));
     assert(!lie_qwen_gdn_pair_shape(8,16,8,48,128,4));
     assert(!lie_qwen_gdn_pair_shape(8,16,16,48,64,4));
     assert(lie_qwen_gdn_rollback_floats(1,16,48,128) == WIDTH);

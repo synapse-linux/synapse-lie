@@ -47,6 +47,7 @@ foreach(guard "exec.lie_c1_q2_mtp_prefill_hc = options.decode_concurrency == 1 &
               "exec.lie_c1_q2_mtp_short_hc = exec.lie_c1_q2_mtp_prefill_hc &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_SHORT_HC\"))"
               "const bool c8_default = lie_qwen_q2_mtp_c8_default("
               "exec.lie_q2_verify_gdn_pair = lie_kernel_variant_enabled(\n            c8_default, std::getenv(\"LIE_DIAG_QWEN_GDN_PAIR\"))"
+              "exec.lie_q2_verify_gdn_narrow = c8_default && exec.lie_q2_verify_gdn_pair &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_GDN_NARROW\"))"
               "exec.lie_q2_verify_hc_up = lie_kernel_variant_enabled(\n            c8_default, std::getenv(\"LIE_DIAG_QWEN_BATCH_HC_UP\"))"
               "options.decode_concurrency, options.max_context, options.lie_prefill_capacity,"
               "static_cast<bool>(m->vision_ && *m->vision_));"

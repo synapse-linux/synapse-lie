@@ -280,9 +280,15 @@ static bool first_views_valid(const lie_qwen_linear_state *layers, size_t count)
 enum { PAIR_WORDS = 16 * 128 + 48 * (128 + 2), PAIR_INVALID = 3 };
 _Static_assert(2 * PAIR_WORDS <= 48 * 128 * 128, "updates must fit in the first full row");
 
+bool lie_qwen_gdn_pair_group_shape(uint32_t count, uint32_t rows, uint32_t kh,
+                                   uint32_t vh, uint32_t dim, uint32_t kernel) {
+    return count >= 2 && count <= 8 && rows == 2 * count &&
+           kh == 16 && vh == 48 && dim == 128 && kernel == 4;
+}
+
 bool lie_qwen_gdn_pair_shape(uint32_t count, uint32_t rows, uint32_t kh,
                              uint32_t vh, uint32_t dim, uint32_t kernel) {
-    return count == 8 && rows == 16 && kh == 16 && vh == 48 && dim == 128 && kernel == 4;
+    return count == 8 && lie_qwen_gdn_pair_group_shape(count, rows, kh, vh, dim, kernel);
 }
 
 bool lie_qwen_gdn_pair_begin(lie_qwen_gdn_pair *pair, const lie_qwen_linear_state *layers,

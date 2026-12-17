@@ -127,7 +127,8 @@ endforeach()
 # Both graph capture/replay and slot retirement require canonical addresses.
 string(JSON earlier_executor GET "${before_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 foreach(fragment IN ITEMS "options_.lie_q2_verify_gdn_pair && batch_gdn"
-    "lie_qwen_gdn_pair_shape(items.size(), rows" "item.speculative && item.tokens.size() == 2"
+    "options_.lie_q2_verify_gdn_narrow ? lie_qwen_gdn_pair_group_shape : lie_qwen_gdn_pair_shape"
+    "pair_shape(items.size(), rows" "item.speculative && item.tokens.size() == 2"
     "!item.session->lie_gdn_rotated_" "item.session->VisionLayout().PrefixLength() == 0"
     "lie_qwen_gdn_pair_begin(" "lie_qwen_gdn_pair_bind(" "else if (!s.LieFlushPair(error))"
     "lie_hip_qwen_gdn_pair_batch(" "lie_hip_qwen_gdn_batch(")

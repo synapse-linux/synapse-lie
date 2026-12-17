@@ -15,6 +15,11 @@ typedef struct lie_qwen_gdn_pair {
     uint8_t issued;
 } lie_qwen_gdn_pair;
 
+/* Numerical shape only. The caller also checks the executor policy and
+ * requires exactly two speculative positions on every participating row. */
+bool lie_qwen_gdn_pair_group_shape(uint32_t count, uint32_t rows, uint32_t k_heads,
+                                   uint32_t v_heads, uint32_t dim, uint32_t kernel);
+/* Keep the original eight-session predicate for existing callers. */
 bool lie_qwen_gdn_pair_shape(uint32_t count, uint32_t rows, uint32_t k_heads,
                              uint32_t v_heads, uint32_t dim, uint32_t kernel);
 bool lie_qwen_gdn_pair_begin(lie_qwen_gdn_pair *pair, const lie_qwen_linear_state *layers,

@@ -354,7 +354,8 @@ extern "C" bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uin
 extern "C" bool lie_hip_qwen_gdn_pair_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
                                             uint32_t active, const lie_qwen_gdn_batch_parameters *b,
                                             void *queue) {
-    return b && lie_qwen_gdn_pair_shape(count, 16, b->k_heads, b->v_heads, 128, 4) &&
+    return b && lie_qwen_gdn_pair_group_shape(count, 2 * count, b->k_heads, b->v_heads, 128, 4) &&
+        active && !(active >> count) &&
         gdn_batch<true>(items, count, 2, active, b, queue);
 }
 #endif

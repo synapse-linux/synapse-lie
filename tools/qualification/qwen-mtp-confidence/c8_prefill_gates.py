@@ -15,7 +15,7 @@ def piece(source, begin, end):
     return source[start:source.index(end, start)]
 
 
-def fixture(root, candidate, serial=False, automatic=False, paired=False):
+def fixture(root, candidate, serial=False, automatic=False, paired=False, narrow=False):
     folder = root/"src/models/qwen38_flash_next"
     engine = folder/"engine.cpp"
     executor = folder/"kernels/rocm/executor.cpp"
@@ -34,6 +34,9 @@ def fixture(root, candidate, serial=False, automatic=False, paired=False):
     if paired:
         check(automatic, "verification needs the automatic prefill control")
         expected = ("46bc6713facc72a995e858decee8b6bc62df3ff087de2c6ca0680d0cc6619252", expected[1])
+    if narrow:
+        check(paired, "narrow verification needs the eight-user control")
+        expected = ("56c35f9526b3ce61279fadb3d5d74d40f8eb3ba1cad17a151e1793277e26297f", expected[1])
     check((sha(engine), sha(executor)) == expected,
           "different provider, inspect the composed source again")
     code = executor.read_text()
@@ -59,7 +62,7 @@ struct Options {
     bool lie_c1_q2_mtp_gdn_panel16, lie_c1_q2_mtp_prefill_hc;
     bool lie_c1_q2_mtp_short_hc;
     bool lie_c8_q2_mtp_gdn_panel16, lie_c8_q2_mtp_prefill_hc;
-    bool lie_q2_verify_gdn_pair, lie_q2_verify_hc_up;
+    bool lie_q2_verify_gdn_pair, lie_q2_verify_hc_up, lie_q2_verify_gdn_narrow;
 };
 static Options select_options(unsigned width, unsigned capacity, unsigned chunk=2048, bool vision=false) {
     struct { unsigned decode_concurrency, max_context, lie_prefill_capacity; } options{width,capacity,chunk};
