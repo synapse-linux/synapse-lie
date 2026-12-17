@@ -18,6 +18,11 @@ pauses decode. After release up to eight eligible sequences can decode
 together. A full KV hit skips prefill. Direct C1 and single-user benchmarks keep
 `fair`. Check the `scheduler_policy` fields before comparing historical
 benchmark results.
+The [fixed Q2 C8 comparison](docs/PROGRESS.md#december-17--fixed-q2-c8-prompt-ownership)
+checks 24 one-chunk prompts alongside the four-chunk controls. Raw
+decode grants differed between MTP probes and the frozen review failed.
+The offline analysis keeps the optional path experimental.
+
 The [Q4 HTTP trace](docs/PROGRESS.md#december-17--q4-http-cold-intervals)
 shows one uninterrupted cold prompt at a time and decode batches growing
 to eight rows. The earlier direct C8 rates used FAIR.

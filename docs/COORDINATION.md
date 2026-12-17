@@ -1,3 +1,30 @@
+## December 17 — Q2 fixed 2048 C8 release
+
+Released 23:12:22 UTC. Both masked checks and all 14 cohorts exited 0.
+The independent reviewer exited 1 on differing decode credit reservations.
+Preserve this failure. All 103 sealed hashes verified. Strong closure
+`68cd6abf4eba7d582eee09ee31155f69e00d98220bf18c2933b074a1132198f8`,
+release `4ba687b9d565392de49921cfd646f80e4610436d5f8997f9a52b735804d3ff20`.
+Two external scans were empty. Model metadata unchanged, peak CPU 93 °C.
+The post-release inventory passed with the refreshed registry digest,
+342,147,828 bytes remaining under the campaign limit and 377.33 GiB free.
+No ongoing grant, process or service change.
+
+## December 17 — Q2 fixed 2048 C8 comparison
+
+Halo G01.B/C window `g01-q2-c8-narrow-2k-20261217-r1`.
+Frozen plan `31e57b8cfdfb79a6618e85f3d15dcff4cc603c6858ce8b61e25bdc34ffdd3abc`.
+Same owner waiver of the five descriptors. Require exclusive boot
+registry ownership, the released narrow probe below, KFD, RAM, model,
+CPU and storage checks before stage. Two masked checks and three
+serial prompt probes precede eleven ordinary Q2 C8 measurements.
+Bracket MTP control and narrow ABBA then BAAB with AR. Use identical
+2048-token prompts, chunk and prefill capacity 2048, native 16K context,
+TG128, cache off. CPU limit 100 °C, 249 seconds per cohort, 2200 seconds
+overall. Cap at 40 MiB with 300 GiB free. Complete independent CPU
+review and owned retirement, strong closure, release and external check.
+No service changes or future grant.
+
 ## December 17 — Q2 complete group probe release
 
 Released at 22:51:20 UTC. Preflight, four probes and independent

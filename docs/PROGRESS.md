@@ -1,3 +1,26 @@
+## December 17 — Fixed Q2 C8 prompt ownership
+
+On Halo, all 24 observed 2048-token prompts ran one at a time under
+the default cold-exclusive scheduler. Batch widths resumed at 1 through
+8 after release. The eight retained 8K probes also passed the stricter
+check across 64 grants and 256 chunks. It matches every submit to its
+owner and return, rejects gaps and checks each release precedes decode.
+The host regression suite covers asynchronous execution, preparation,
+backpressure, SSD and mixed arrivals. Five tests passed three times
+each in normal and sanitizer builds. LeakSanitizer required execution
+outside the traced sandbox.
+
+The [offline report](../tools/qualification/qwen-mtp-confidence/README.md#fixed-c8-serial-prompt-comparison)
+reproduces the independent review failure. At seven MTP calls, some
+reserved outputs differed between six and eight. The observed target
+widths, cursors, users and emitted counts agree on all 93 calls. The
+14 cohorts matched all 14,336 reference IDs. Only the eleven unwrapped
+cohorts contribute rates. In pooled PP/aggregate TG tokens/s, AR reached
+1388.78/90.46, MTP 1387.67/92.97 and narrow MTP 1386.91/93.47.
+All four paired decode comparisons favored the narrow selector. Its
+prefill changes had mixed signs. Keep these diagnostic numbers separate
+from C1, 8K and task quality. No change to production or defaults.
+
 ## December 17 — Q2 narrower MTP groups
 
 G01.B/C, ECO-P0-02/05. The [narrow probe](../tools/qualification/qwen-mtp-confidence/README.md#narrower-q2-verification)

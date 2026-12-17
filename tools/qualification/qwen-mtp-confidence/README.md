@@ -1,5 +1,45 @@
 # Greedy vector proposal confidence on Halo
 
+## Fixed C8 serial prompt comparison
+
+Use the Q2 input archive from the first two-position resume trial.
+Its first remote review rejected an unexpected identity field.
+The offline inventory check preserves that failure and verifies user
+order and IDs. The old prefill capacity was 4096. Use only its input
+and output identities. Never pool its timings with this comparison.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/q2_resume_report.py" evidence
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+python3 -B "$q/c8_fixed_2k.py" evidence
+~~~
+
+The new comparison fixes eight users, one cold 2048-token chunk per
+user, native context 16384, TG128, thinking on and prefix retention off.
+In each trace require one complete FIFO prompt before resuming the
+eligible rows. Check both edges of each chunk and decode batch, including
+the identity of the owner, and reject skipped serial numbers. Keep the
+four-chunk 8K controls for coverage of inter-chunk waits. A single
+chunk cannot exercise those waits. Compare shared state by layer and
+role, including the predictor cursor relative to the actual prompt.
+
+R is ordinary AR. A and B are MTP with narrow verification disabled and
+enabled respectively. Only unwrapped runs enter the R ABBA R BAAB R
+comparison. Match the first A with the first B and so on. Compute PP
+from 16384 prompt tokens per cohort and aggregate TG from 1024 generated
+tokens. The wall rate includes both phases. Each phase uses its own
+timer. A shared decode interval contributes once even with eight users.
+The three AR runs provide a bracket for drift across the MTP blocks.
+These controls do not establish C1 throughput or general task quality.
+
+The frozen reviewer exited 1 when raw demand grants differed. Keep that
+failure visible. The offline audit reproduces it before comparing each
+row's consumed positions and emitted IDs. This two-position rule applies
+only to the traced fixed-depth batch. It rejects a grant that crosses the
+one-position boundary, changed singleton budgets and compensating changes
+between users. No selector default follows from this offline audit.
+
 ## Narrower Q2 verification
 
 Use the composed provider source from the narrow build for the
