@@ -64,6 +64,18 @@ def inventory(root):
     return usage(root)[0]
 
 
+def profiler_prefix(snapshot):
+    """Bound each new profiler file in the child, including writes between samples."""
+    scratch = snapshot["profiler_limit_bytes"]
+    output = snapshot["remaining_bytes"] - snapshot["closeout_bytes"]
+    if snapshot["profiler_bytes"] or min(scratch, output) <= 0:
+        raise ValueError("need a clean profiler stage and room for both scratch and output")
+    # The same process can write scratch and the final CSV. Restrict both
+    # to the smaller allowance. Keep sampling aggregate usage independently.
+    limit = min(scratch, output)
+    return ["/usr/bin/prlimit", "--core=0:0", f"--fsize={limit}:{limit}", "--"]
+
+
 def check_stage(root, policy, *, before=False, closeout=0, capturing=False):
     """Check under the existing registry guard. This neither leases nor reserves space."""
     if before and os.path.lexists(root):
@@ -92,9 +104,15 @@ if __name__ == "__main__":
     cli.add_argument("--closeout-mib", type=int, default=0)
     cli.add_argument("--profiler-mib", type=int, default=0)
     cli.add_argument("--capturing", action="store_true", help="count live profiler scratch")
+    cli.add_argument("--profiler-prefix", action="store_true",
+                     help="print the child file limit from an already staged, idle inventory")
     args = cli.parse_args()
+    if args.profiler_prefix and (args.before or args.capturing or args.closeout_mib <= 0):
+        cli.error("--profiler-prefix requires a staged inventory and positive closeout allowance")
     policy = dict(min_free_bytes=args.reserve_gib << 30, max_run_bytes=args.budget_mib << 20,
                   stores=0, ssd_max_bytes=0, profiler_scratch_bytes=args.profiler_mib << 20)
-    print(json.dumps(check_stage(args.stage, policy, before=args.before,
-                                 capturing=args.capturing,
-                                 closeout=args.closeout_mib << 20), sort_keys=True))
+    snapshot = check_stage(args.stage, policy, before=args.before, capturing=args.capturing,
+                           closeout=args.closeout_mib << 20)
+    if args.profiler_prefix:
+        snapshot["profiler_prefix"] = profiler_prefix(snapshot)
+    print(json.dumps(snapshot, sort_keys=True))

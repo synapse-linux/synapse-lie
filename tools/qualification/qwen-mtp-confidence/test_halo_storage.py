@@ -1,16 +1,49 @@
 # SPDX-License-Identifier: MIT
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
 
-from halo_storage import budget, check_stage, inventory
+from halo_storage import budget, check_stage, inventory, profiler_prefix
 
 POLICY = dict(min_free_bytes=4096, max_run_bytes=512, stores=0, ssd_max_bytes=0)
 
 
 class ColdStage(unittest.TestCase):
+    def test_limit_protects_both_outputs_and_closeout(self):
+        stage = dict(profiler_limit_bytes=32, remaining_bytes=22, closeout_bytes=6, profiler_bytes=0)
+        self.assertIn("--fsize=16:16", profiler_prefix(stage))
+        self.assertIn("--fsize=32:32", profiler_prefix(dict(stage, remaining_bytes=100)))
+        for change in (dict(profiler_bytes=1), dict(profiler_limit_bytes=0), dict(remaining_bytes=6)):
+            with self.assertRaises(ValueError):
+                profiler_prefix(dict(stage, **change))
+
+    @unittest.skipUnless(hasattr(os, "memfd_create") and Path("/usr/bin/prlimit").is_file(),
+                         "requires Linux memfd and prlimit")
+    def test_rapid_single_write_cannot_pass_limit(self):
+        args = profiler_prefix(dict(profiler_limit_bytes=4096, remaining_bytes=8192,
+                                    closeout_bytes=1024, profiler_bytes=0))
+        probe = """
+import errno, os, resource, signal
+signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+assert resource.getrlimit(resource.RLIMIT_FSIZE) == (4096, 4096)
+fd = os.memfd_create("hc-storage-limit")
+assert os.write(fd, bytes(8192)) == 4096
+try:
+    os.write(fd, b'x')
+except OSError as err:
+    assert err.errno == errno.EFBIG
+else:
+    raise AssertionError("file grew beyond the allowance")
+assert os.fstat(fd).st_size == 4096
+os.close(fd)
+"""
+        subprocess.run([*args, sys.executable, "-IB", "-c", probe], check=True, timeout=10)
+
     def test_isolated_profiler_scratch_and_release(self):
         policy = dict(POLICY, profiler_scratch_bytes=16)
         with tempfile.TemporaryDirectory() as parent:

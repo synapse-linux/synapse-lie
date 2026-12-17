@@ -1,3 +1,40 @@
+## December 17 — Prevent profiler growth between space checks
+
+The interrupted G01 HC task capture wrote 37,748,808 temporary bytes
+against a 32 MiB allowance. Its 85,827,002 retained bytes exceeded the
+80 MiB budget during finalization. A kernel name filter still yielded
+74,749 rows across many kernels. Do not rely on filtering to limit capture
+size. Use ordinary requests for scoring whenever a separate trace already
+establishes the dispatch.
+
+For future Halo captures, include the child file limit from
+[`halo_storage.py`](../tools/qualification/qwen-mtp-confidence/halo_storage.py)
+in the frozen command. Compute the prefix from the planned inventory,
+allowing for the full size of each cloned executable. Before launch under
+the registry guard, verify the prefix against `profiler_prefix(snapshot)`
+from the staged inventory. Reject an oversized planned limit. The prefix
+is a list of arguments for the child process. Prepend it to the profiler
+command only. This example shows how to inspect a staged inventory.
+
+```bash
+python3 -B "$check" "$stage" --reserve-gib 300 --budget-mib "$retained" \
+    --profiler-mib "$temporary" --closeout-mib "$closeout" --profiler-prefix
+```
+
+The Linux prefix sets a hard and soft file-size limit at the smaller
+of the scratch allowance and the remaining output allowance after
+closeout. It also disables core files in the child. It takes effect
+only when the supervisor launches the prefixed command. Continue sampling
+total storage and require zero scratch after capture. Multiple files can
+still exceed a shared budget. Never report a truncated trace as complete.
+During HTTP checks enforce the admission RAM requirement before loading
+the model. Record a separate in-flight floor if needed.
+
+The memory-only test passed locally and on the Halo host. A single 8 KiB
+write stopped at 4 KiB and a subsequent byte returned `EFBIG`. No GPU was
+used to check this limit. Reproduce locally with
+`python3 -B -m unittest discover -s tools/qualification/qwen-mtp-confidence -p test_halo_storage.py`.
+
 ## December 16 — Halo G01 storage and release checks
 
 Plan storage before staging a comparison. Check the actual run mount and
