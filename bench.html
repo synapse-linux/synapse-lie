@@ -260,6 +260,20 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">Q4</th><td data-label="AR PP / TG">1,723.50 / 28.99</td><td data-label="Experimental AR PP / TG">1,719.16 / 28.99</td><td data-label="MTP PP / TG">1,733.30 / 37.12</td><td data-label="MTP vs AR PP">+0.57%</td><td data-label="MTP vs AR TG">+28.04%</td></tr>
   </tbody></table></div>
   <p>The dense predictor recorded zero calls during prefill. The common dense counters agree, but they cannot distinguish individual attention kernels. All 24 sequences matched their model’s reference. Experimental Q4 AR prefill ranged from 1,659.45 to 1,734.03 tokens/s. One process per setting leaves the small prefill differences unresolved. See the <a href="data/g01-halo-ar-key-native-2026-12-17.json">individual times and counters</a>.</p>
+  <h3 id="g01-q2-ar-key">Q2 follow-up with four matched AR pairs</h3>
+  <p>On <code>d5d67001f</code> the same 2K protocol gave faster prefill in all four pairs with key prefetch enabled. The table shows medians in tokens/s across four processes per setting. The percentage is the median of the four paired changes.</p>
+  <div class="suite-map-table"><table id="g01-q2-ar-key-table"><thead><tr><th scope="col">Phase</th><th scope="col">Ordinary</th><th scope="col">Prefetch</th><th scope="col">Paired change</th></tr></thead><tbody>
+    <tr><th scope="row">Prefill</th><td data-label="Ordinary">1,679.33</td><td data-label="Prefetch">1,695.66</td><td data-label="Paired change">+0.934%</td></tr>
+    <tr><th scope="row">Decode</th><td data-label="Ordinary">30.74</td><td data-label="Prefetch">30.73</td><td data-label="Paired change">-0.053%</td></tr>
+  </tbody></table></div>
+  <p>Decode stayed within control variation. Both AR runs matched on the full prefill logits and all 128 state sections in separate captures. The <a href="data/g01-halo-q2-ar-key-target-2026-12-17.json">raw times and MTP controls</a> cover this short allocation. <a href="data/g01-halo-q2-ar-key-quality-2026-12-17.json">All nine HTTP checks</a> passed. Q4 and long contexts remain separate comparisons.</p>
+  <h3 id="g01-q2-ar-key-auto">Does automatic selection keep the gain?</h3>
+  <p>On <code>3cd7e3c8f</code> the <a href="data/g01-halo-q2-ar-key-auto-2026-12-17.json">automatic Q2 run</a> repeated the four pairs at C1 with 4,096 positions. Each prefill improved. The paired median gain exceeded the 0.404% control spread. The small decode decrease stayed within the 0.222% control spread.</p>
+  <div class="suite-map-table"><table id="g01-q2-ar-key-auto-table"><thead><tr><th scope="col">Phase</th><th scope="col">Ordinary</th><th scope="col">Automatic</th><th scope="col">Paired change</th></tr></thead><tbody>
+    <tr><th scope="row">Prefill</th><td data-label="Ordinary">1,682.33</td><td data-label="Automatic">1,697.66</td><td data-label="Paired change">+0.908%</td></tr>
+    <tr><th scope="row">Decode</th><td data-label="Ordinary">30.76</td><td data-label="Automatic">30.72</td><td data-label="Paired change">-0.045%</td></tr>
+  </tbody></table></div>
+  <p>MTP measured 1,704.68 / 37.37 and 1,696.42 / 37.40 PP / TG in tokens/s before and after the AR pairs. In three separate probes, automatic AR and MTP both selected key prefetch. Each capture matched its earlier state and logits for that mode.</p>
   <p>In a <a href="data/g01-halo-q4-profile-join-2026-12-17.json">separate Q4 walk through 20K</a>, AR and MTP agreed in all 60 pairs with the same prefill settings. Changing the profile beyond 8K changed the third generated token at 10K. That extension remains experimental. The <a href="qwen-q2-q4-release-20261205.html">December 5 release walk</a> uses a different capacity and timer.</p>
 </section>
 
