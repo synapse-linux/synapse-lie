@@ -10,7 +10,9 @@
 
 /* FAIR reconsiders decode after each owner action and rotates preparation/
  * prefill jobs. SWEEP preserves the previous prefill-all-then-decode control.
- * COLD_EXCLUSIVE pauses decode across all chunks of one cold prompt.
+ * COLD_EXCLUSIVE serializes prompts across chunks and asynchronous waits.
+ * Only a cold prompt pauses decode. Validated suffixes keep their turn
+ * without pausing decode. A full restore needs no prefill turn.
  * A direct core starts in FAIR with one slot and COLD_EXCLUSIVE with two
  * through eight slots. The server requests COLD_EXCLUSIVE even at C1.
  * The owner never preempts a running operation to switch phases. */

@@ -1719,14 +1719,25 @@ existing ready-row AR/MTP dispatcher and completed-return executor ABI.
 
 With COLD_EXCLUSIVE the owner waits for any accepted decode ticket to retire,
 then admits the oldest eligible cold prompt. The ownership interval spans
-all chunks, including readiness gaps. Another cold prompt cannot prefill
+all chunks, including readiness gaps. No other prompt can prefill
 and decode stays paused until the owner completes or safely retires.
 The owner gives ready decode rows one batch opportunity before the next
 cold prompt. The existing credit and provider limits still permit up to
-eight rows. A validated full KV hit does not prefill. A validated partial
-hit may compute its uncached suffix without acquiring cold ownership.
-Only previously validated reused state may advance that work during an
-existing cold interval, subject to provider and resource rules.
+eight rows. A validated full KV hit skips prefill. A validated partial
+hit holds the same serial turn for its entire remaining suffix, without
+acquiring cold ownership or pausing decode. Pending preparation and
+region fences keep the turn until completion or safe retirement. A full
+hit can restore and decode while an asynchronous suffix waits. During
+a cold turn even a full hit must wait to decode. The cold grant and
+release trace events continue to count only cold turns. Use the job IDs
+on prefill begin/end events to check serialization across both types.
+
+The eight-slot region fixtures in `tests/test_core_execution.c` hold
+a restored suffix at a provider fence, admit seven cold peers and
+verify that the suffix finishes before the next prompt starts. A second
+fixture retires a full hit while another suffix waits, cancels the
+current suffix and checks that the next one starts only after retirement.
+These are synthetic provider checks.
 
 The CPU control in `tests/test_core_scheduler.c` holds the first
 two-token chunk until a second eight-token prompt arrives and six

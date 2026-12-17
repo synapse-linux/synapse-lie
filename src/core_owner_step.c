@@ -149,7 +149,7 @@ bool lie_core_owner_step(lie_core *w, size_t index, lie_host_cpu_probe *host) {
       return transition == OWNER_PROGRESS;
   }
   if (wi.schedule_mode == LIE_SCHEDULE_COLD_EXCLUSIVE &&
-      !lie_core_schedule_cold_prefill(w, j))
+      !lie_core_schedule_prefill(w, j))
     return changed;
   if (j->fed < j->tokens)
     return lie_core_prefill_step(w, j, index, &error);

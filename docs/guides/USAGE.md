@@ -523,7 +523,7 @@ The current integration is covered by native fixtures and HIP build/link tests.
 | `--context 262144` | Maximum tokens per sequence, including prompt and reserved output; application range: 128–1,048,576; the model/profile sets the actual limit. |
 | `--rope-scaling native` | Explicit rotary profile: `native`, `yarn2` or `yarn4`; see [context configuration](CONTEXT.md). |
 | `--max-active 1` | Active sequences; set 2–8 to allow GPU decode batches when multiple requests are ready. |
-| `--scheduler cold-exclusive` | Server default. A cold prompt holds prefill exclusive across all chunks. Completed KV reuse is exempt from acquiring that interval. Ready decode sequences batch after it releases. Use `fair` or `sweep` for diagnostic comparisons. |
+| `--scheduler cold-exclusive` | Server default. Run one prefill at a time across all chunks. A cold prompt pauses decode until release. A validated partial KV hit takes a turn for its suffix without pausing decode. Full hits skip prefill. Use `fair` or `sweep` for diagnostic comparisons. |
 | `--prefill-chunk 2048` | Maximum new prompt tokens per completed prefill call; range 1–32,768. |
 | `--prefill-capacity N` | Scratch capacity reserved at model load; range 1–32,768, at least the initial chunk. Defaults to the initial chunk. |
 | `--request-timeout-ms 600000` | Request deadline, in milliseconds; allow enough time for long prompts. |

@@ -166,7 +166,10 @@ struct lie_core {
   lie_store *store;
   char *ssd_path;
   lie_job *dispatch; /* Pinned worker job, protected by owner gate. */
-  lie_job *cold_prefill_owner; /* Borrowed owner slot until prefill retirement. */
+  struct {
+    lie_job *owner; /* Borrowed until the last chunk or safe retirement. */
+    bool cold;      /* Only a cold owner pauses eligible decode rows. */
+  } prompt;
   bool cold_decode_due; /* One decode opportunity between cold prompts. */
   lie_scheduler scheduler; /* State/trace protected by the core gate. */
   lie_throughput_info throughput; /* Same completed-call clocks; core gate. */
@@ -298,15 +301,9 @@ lie_owner_transition lie_core_owner_restore_cache(
 void lie_core_schedule_owner_turn(lie_core *w, lie_schedule_mode mode,
                                   lie_host_cpu_probe *host, bool *progress,
                                   size_t *present);
-bool lie_core_schedule_cold_prefill(lie_core *w, lie_job *j);
-/* Only validated reuse and outstanding provider work can advance beside a
- * cold owner. The scheduler handles cancellations separately. */
-static inline bool lie_core_can_run_beside_cold_owner(const lie_job *peer) {
-  return peer->execution_ticket ||
-         (peer->info.cached_tokens && !peer->replay_until);
-}
+bool lie_core_schedule_prefill(lie_core *w, lie_job *j);
 /* Caller holds the core gate and has retired numerical/preparation loans. */
-void lie_core_schedule_release_cold_locked(lie_core *w, lie_job *j, lie_status status);
+void lie_core_schedule_release_prefill_locked(lie_core *w, lie_job *j, lie_status status);
 bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
                            lie_error *error);
 bool lie_core_prefill_execute(lie_core *w, lie_job *j, size_t index,

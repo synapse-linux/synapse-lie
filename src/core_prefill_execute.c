@@ -12,7 +12,7 @@
 extern void lie_sequence_isolated_prefill(lie_sequence *, bool) __attribute__((weak));
 
 static bool isolated_first_chunk(const lie_core *w, const lie_job *j) {
-    return w->cold_prefill_owner == j && !j->fed && !j->replay_until &&
+    return w->prompt.owner == j && w->prompt.cold && !j->fed && !j->replay_until &&
            !j->explicit_checkpoint && !j->resume_checkpoint && !j->info.cached_tokens &&
            !w->options.live_session_cache && !w->options.prefix_cache_bytes && !w->store &&
            !j->request.image_count && !j->schedule && !w->steering_path;
@@ -118,6 +118,14 @@ static lie_status dispatch_prefill_call(lie_core *w, lie_job *j, size_t add,
   return rc;
 }
 
+static void release_finished_prompt(lie_core *w, lie_job *j) {
+  if (w->prompt.owner != j || j->fed != j->tokens)
+    return;
+  pthread_mutex_lock(&w->gate);
+  lie_core_schedule_release_prefill_locked(w, j, LIE_OK);
+  pthread_mutex_unlock(&w->gate);
+}
+
 static void complete_prefill_call(lie_core *w, lie_job *j, size_t index,
                                   size_t add, lie_status rc, lie_error *error) {
   if (rc != LIE_OK) {
@@ -155,11 +163,7 @@ static void complete_prefill_call(lie_core *w, lie_job *j, size_t index,
       lie_core_finish_job(w,index,rc==LIE_CANCELLED?LIE_FINISH_CANCEL:LIE_FINISH_BACKEND,error->message);
       return;
     }
-    if (w->cold_prefill_owner == j && j->fed == j->tokens) {
-      pthread_mutex_lock(&w->gate);
-      lie_core_schedule_release_cold_locked(w, j, LIE_OK);
-      pthread_mutex_unlock(&w->gate);
-    }
+    release_finished_prompt(w, j);
     return;
   }
   bool cold = !j->capture_checked && j->checkpoint &&
@@ -198,11 +202,7 @@ static void complete_prefill_call(lie_core *w, lie_job *j, size_t index,
       return;
     }
   }
-  if (w->cold_prefill_owner == j && j->fed == j->tokens) {
-    pthread_mutex_lock(&w->gate);
-    lie_core_schedule_release_cold_locked(w, j, LIE_OK);
-    pthread_mutex_unlock(&w->gate);
-  }
+  release_finished_prompt(w, j);
 }
 
 static bool stream_prefill_call(lie_core *w,lie_job *j,size_t index,size_t add,lie_error *e) {

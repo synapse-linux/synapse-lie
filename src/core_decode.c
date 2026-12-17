@@ -96,7 +96,7 @@ bool lie_core_complete_decode_batch(lie_core *w,lie_inference_row *rows,const si
 }
 bool lie_core_decode_ready(lie_core *w) {
   if(w->execution_decode.ticket)return lie_core_stream_decode_step(w);
-  if(w->cold_prefill_owner)return false;
+  if(w->prompt.cold)return false;
   lie_inference_row rows[LIE_CORE_JOBS] = {0};
   bool forced_rows[LIE_CORE_JOBS] = {0};
   size_t indices[LIE_CORE_JOBS];

@@ -12,9 +12,10 @@ on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
 
 The server, multi-slot C17 core and multi-user `synapse-lie-bench --suite core` default to
 [`cold-exclusive`](docs/reference/ABI.md#multi-user-benchmark-scheduling).
-One cold prompt keeps the owner across all its chunks. Decode pauses until
-release and can then batch up to eight eligible sequences. A validated
-KV hit keeps its exemption. Direct C1 and single-user benchmarks keep
+One prompt at a time owns prefill across chunks and asynchronous waits,
+including the remaining suffix of a partial KV hit. Only a cold prompt
+pauses decode. After release up to eight eligible sequences can decode
+together. A full KV hit skips prefill. Direct C1 and single-user benchmarks keep
 `fair`. Check the `scheduler_policy` fields before comparing historical
 benchmark results.
 The [Q4 HTTP trace](docs/PROGRESS.md#december-17--q4-http-cold-intervals)
@@ -4636,8 +4637,8 @@ and a command-line benchmark tool. Its shared C17 core manages reactive
 scheduling, concurrent requests, cancellation, metrics and prompt caching.
 With the default cold-exclusive scheduler, a cold prompt runs through all
 its chunks after the current decode batch drains. Ready generations resume
-between cold prompts. Validated prefix reuse is exempt from acquiring this
-exclusive interval. The [scheduler contract](docs/reference/ABI.md#scheduling-and-trace-abi-1)
+between cold prompts. A validated partial hit takes its own prefill turn
+without pausing decode. The [scheduler contract](docs/reference/ABI.md#scheduling-and-trace-abi-1)
 also describes FAIR, SWEEP and the diagnostic traces.
 The current numerical backend is an embedded Gufo adapter using C++ and HIP,
 with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md),

@@ -1,3 +1,35 @@
+## December 17 — Serial turns for restored suffixes
+
+G01.C, C17 core, synthetic providers. Starting from `dd1551cc6`,
+`eight_slots_serialize_reused_suffix` in
+[`test_core_execution.c`](../tests/test_core_execution.c) exposed a cold
+grant while a restored suffix still owned an outstanding region. CTest
+exited 8. The earlier real RAM case had only a single synchronous suffix
+chunk and could not exercise this wait.
+
+The default multi-slot policy now holds one prompt turn, including across
+region fences. Only cold ownership pauses all decode. A complete restore
+can still decode while the suffix waits. The cancellation control holds a
+second suffix back through numerical retirement. Explicit FAIR and SWEEP
+remain diagnostic controls. No model or kernel changed.
+
+Local logs under `evidence/g01-q2-c8-decode-serial-20261217-r1/` include
+`region-original`, `serial-repeat`, `serial-san`, and `extended-{normal,sanitizer}`.
+The four scheduling, region and preparation cases passed 12 normal and
+five ASan/UBSan repetitions. The broader suite including HTTP, bench,
+MTP credits, resident state and SSD passed 21/21 in both builds (exit 0).
+To repeat the targeted checks use a Debug host build and repeat with
+`-DLIE_SANITIZERS=ON`.
+
+```sh
+cmake --build "$build" --target test-core-execution test-core-scheduler test-core-preparation test-core-preparation-owner -j3
+ctest --test-dir "$build" --output-on-failure -R '^(expert-stream-core-region-lifetimes|core-scheduler-mixed-arrival|core-preparation-reactive|core-preparation-owner-retirement)$'
+```
+
+Previous GPU receipts and the concurrent decoder campaign still describe
+the earlier binary. The new mixed multi-chunk case needs a real-provider
+check before any production qualification.
+
 ## December 17 — Q2 partial RAM results
 
 Halo G01.B/C, `c3e7edde6`. The [diagnostic client](../tools/qualification/qwen-mtp-confidence/README.md#q2-eight-user-partial-ram-diagnostic)

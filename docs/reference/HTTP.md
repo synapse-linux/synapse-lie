@@ -88,10 +88,10 @@ runs provide it and rejects a comparison if only one does. Pairs of older
 receipts without this field retain their historical comparison behavior.
 
 `scheduler.policy` records the effective server scheduling policy. The default
-`cold-exclusive` keeps decode paused and admits one cold prompt at a time
-through its last prefill chunk. Validated live/RAM/SSD reuse, including a
-partial hit, does not acquire cold ownership. Misses and replays from zero
-are cold. Any existing cold owner still pauses decode. At release, ready
+`cold-exclusive` runs one prefill at a time through the last chunk.
+Validated live/RAM/SSD reuse skips the restored prefix. A partial hit
+holds a turn for its suffix without pausing decode. Misses and replays
+from zero are cold. A cold owner pauses every decode. At release, ready
 sequences receive a decode-batch opportunity within existing credit and
 capacity limits. Previously buffered SSE remains deliverable throughout.
 
