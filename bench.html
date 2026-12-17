@@ -315,6 +315,19 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">Cold 2 MTP</th><td data-label="PP off / on">1,434.52 / 1,588.84</td><td data-label="TG off / on">85.91 / 85.94</td><td data-label="PP pairs">+12.75% / +8.77%</td><td data-label="PP spread">3.44%</td></tr>
   </tbody></table></div>
   <p>Across both orders, first-block grouping raised PP by 10.68% in AR and 10.64% in MTP. All 64 paired prompts completed prefill sooner. All 128 output streams matched. The switch leaves decode selection unchanged. Aggregate TG showed no repeatable gain. The option remains specific to this experiment. <a href="data/g01-halo-q4-c8-exclusive-2026-12-17.json">Cold-exclusive phase clocks, order and output hashes</a></p>
+  <h3 id="g01-q4-c8-first">When does each user get the first token?</h3>
+  <p>Median seconds from each submission to the first token observed by the native benchmark client. Users appear in submission order, with four samples per setting and the same prompt assigned to each position.</p>
+  <div class="suite-map-table"><table id="g01-q4-c8-first-table"><thead><tr><th scope="col">User</th><th scope="col">AR off / on (s)</th><th scope="col">MTP off / on (s)</th></tr></thead><tbody>
+    <tr><th scope="row">1</th><td data-label="AR off / on (s)">1.462 / 1.345</td><td data-label="MTP off / on (s)">1.475 / 1.357</td></tr>
+    <tr><th scope="row">2</th><td data-label="AR off / on (s)">2.935 / 2.701</td><td data-label="MTP off / on (s)">3.001 / 2.769</td></tr>
+    <tr><th scope="row">3</th><td data-label="AR off / on (s)">4.408 / 4.059</td><td data-label="MTP off / on (s)">4.587 / 4.238</td></tr>
+    <tr><th scope="row">4</th><td data-label="AR off / on (s)">5.890 / 5.425</td><td data-label="MTP off / on (s)">6.228 / 5.763</td></tr>
+    <tr><th scope="row">5</th><td data-label="AR off / on (s)">7.383 / 6.801</td><td data-label="MTP off / on (s)">7.954 / 7.350</td></tr>
+    <tr><th scope="row">6</th><td data-label="AR off / on (s)">8.887 / 8.188</td><td data-label="MTP off / on (s)">9.753 / 8.991</td></tr>
+    <tr><th scope="row">7</th><td data-label="AR off / on (s)">10.400 / 9.586</td><td data-label="MTP off / on (s)">11.601 / 10.687</td></tr>
+    <tr><th scope="row">8</th><td data-label="AR off / on (s)">11.932 / 10.997</td><td data-label="MTP off / on (s)">13.517 / 12.444</td></tr>
+  </tbody></table></div>
+  <p>Grouping shortened the wait in all eight positions. With grouping enabled, the eighth user waited 1.447 s longer in MTP than in AR, even though MTP finished the cohort sooner. The queue includes time for earlier cold prompts and the decode batches between them. HTTP delivery adds different costs.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-halo-q2-auto">
