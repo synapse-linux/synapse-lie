@@ -1,0 +1,2087 @@
+{
+  "build": "c3e7edde69f5516dd0bd749eff00e655bd50897d",
+  "inputs": {
+    "corrected": {
+      "cases": [
+        "sort-corrected",
+        "filter-corrected",
+        "deduplicate-corrected",
+        "join-corrected",
+        "prefix-corrected",
+        "trace-corrected",
+        "paths-corrected",
+        "order-corrected"
+      ],
+      "sha256": "5e6d4bc43894781fa159c3e6f75f78abaf002bed5c773f6cabdabea0f221db54",
+      "tokens": 65536
+    },
+    "direct": {
+      "cases": [
+        "sort-direct",
+        "filter-direct",
+        "deduplicate-direct",
+        "join-direct",
+        "prefix-direct",
+        "trace-direct",
+        "paths-direct",
+        "order-direct"
+      ],
+      "sha256": "2f8f3b8ef9bc8fd528e0b3f5f009574fcab5526a74b5d89dbbfb3236b350bc66",
+      "tokens": 65536
+    }
+  },
+  "probe": "4b5df9a6591c11833177cdf51fcf9d508b41165f29cdd390f0c59bbad5c0b05d",
+  "trials": {
+    "corrected": {
+      "ar": {
+        "tasks": {
+          "deduplicate-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+            "restore_ns": 5440716,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "filter-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "c291de3edb3ff98af9c70cd503b493ac8606eed1340bc103f688a7c7fec8bbd3",
+            "restore_ns": 5443066,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "join-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "08190ababd3b86dab95e17ca63b1616fc31a17d84a5f9cb147c4ac6407d8b1ea",
+            "restore_ns": 5675030,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "order-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "7713847093ad170e4c4d764d1680b029c5c60aaf069ec5e95b78c0cdb40fa4eb",
+            "restore_ns": 5430657,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "paths-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "203fcf663912d9ee52dfacb0d7f22abc68328529e2c69f48d0972e97425d1fef",
+            "restore_ns": 5485744,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "prefix-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "bd9860c7ee16e5c17dcb7a3b0da9667b647c12679babbe3f3d4fdae1e8f70814",
+            "restore_ns": 5530174,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "sort-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "4410954a86d9da2a6b53ce2bb4532c9a2cafe9b8604a470518c30bea5c555b70",
+            "restore_ns": 5574483,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "trace-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "8d2e6a0d58b30c0b74cfbefe29488a37052ae2e850838ffe7aeacdfc5b8dcee5",
+            "restore_ns": 5480045,
+            "same_finish": true,
+            "same_ids": true
+          }
+        },
+        "trace": {
+          "cold": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "gaps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "records": 350,
+          "restored": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "seed_routes": [
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ]
+          ],
+          "suffix_routes": [
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ]
+          ],
+          "suffixes": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "widths": {
+            "1": 10,
+            "2": 5,
+            "3": 5,
+            "4": 6,
+            "5": 6,
+            "6": 6,
+            "7": 10,
+            "8": 19
+          }
+        }
+      },
+      "mtp": {
+        "tasks": {
+          "deduplicate-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+            "restore_ns": 5894454,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "filter-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "c291de3edb3ff98af9c70cd503b493ac8606eed1340bc103f688a7c7fec8bbd3",
+            "restore_ns": 5711949,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "join-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "08190ababd3b86dab95e17ca63b1616fc31a17d84a5f9cb147c4ac6407d8b1ea",
+            "restore_ns": 5837386,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "order-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "7713847093ad170e4c4d764d1680b029c5c60aaf069ec5e95b78c0cdb40fa4eb",
+            "restore_ns": 5875205,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "paths-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "203fcf663912d9ee52dfacb0d7f22abc68328529e2c69f48d0972e97425d1fef",
+            "restore_ns": 5866445,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "prefix-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "bd9860c7ee16e5c17dcb7a3b0da9667b647c12679babbe3f3d4fdae1e8f70814",
+            "restore_ns": 5812646,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "sort-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "4410954a86d9da2a6b53ce2bb4532c9a2cafe9b8604a470518c30bea5c555b70",
+            "restore_ns": 5768268,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "trace-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "8d2e6a0d58b30c0b74cfbefe29488a37052ae2e850838ffe7aeacdfc5b8dcee5",
+            "restore_ns": 5986372,
+            "same_finish": true,
+            "same_ids": true
+          }
+        },
+        "trace": {
+          "cold": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "gaps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "records": 298,
+          "restored": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "seed_routes": [
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ]
+          ],
+          "suffix_routes": [
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ]
+          ],
+          "suffixes": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "widths": {
+            "1": 10,
+            "2": 2,
+            "3": 4,
+            "4": 4,
+            "5": 5,
+            "6": 3,
+            "7": 6,
+            "8": 7
+          }
+        }
+      },
+      "prompt": {
+        "tasks": {
+          "deduplicate-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+            "restore_ns": 5857475,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "filter-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "c291de3edb3ff98af9c70cd503b493ac8606eed1340bc103f688a7c7fec8bbd3",
+            "restore_ns": 5962353,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "join-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "08190ababd3b86dab95e17ca63b1616fc31a17d84a5f9cb147c4ac6407d8b1ea",
+            "restore_ns": 5887625,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "order-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "7713847093ad170e4c4d764d1680b029c5c60aaf069ec5e95b78c0cdb40fa4eb",
+            "restore_ns": 5850376,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "paths-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "value",
+            "output": "203fcf663912d9ee52dfacb0d7f22abc68328529e2c69f48d0972e97425d1fef",
+            "restore_ns": 5907435,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "prefix-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "bd9860c7ee16e5c17dcb7a3b0da9667b647c12679babbe3f3d4fdae1e8f70814",
+            "restore_ns": 5873885,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "sort-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "4410954a86d9da2a6b53ce2bb4532c9a2cafe9b8604a470518c30bea5c555b70",
+            "restore_ns": 5850025,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "trace-corrected": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "8d2e6a0d58b30c0b74cfbefe29488a37052ae2e850838ffe7aeacdfc5b8dcee5",
+            "restore_ns": 5750368,
+            "same_finish": true,
+            "same_ids": true
+          }
+        },
+        "trace": {
+          "cold": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "gaps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "records": 298,
+          "restored": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "seed_routes": [
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ]
+          ],
+          "suffix_routes": [
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ]
+          ],
+          "suffixes": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "widths": {
+            "1": 10,
+            "2": 2,
+            "3": 4,
+            "4": 4,
+            "5": 5,
+            "6": 3,
+            "7": 6,
+            "8": 7
+          }
+        }
+      }
+    },
+    "direct": {
+      "ar": {
+        "tasks": {
+          "deduplicate-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+            "restore_ns": 5604522,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "filter-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "4e89b3fd6a3d5c7542cbf786259c173f8d9e079c637669c73c3561c5af69039f",
+            "restore_ns": 5392277,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "join-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "b0989b771e19bdd49448710f27f4811aff506f73fe8b29b9168f76168f9e8a7e",
+            "restore_ns": 5595602,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "order-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "f7b22d0226986ba8c8658d3699503a19b827029ea08fd7df044eb57f7b67f45a",
+            "restore_ns": 5575162,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "paths-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "bf37ce935d01729599956c44297623974efeba96e72249bcec038d6bd486d4a1",
+            "restore_ns": 5567932,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "prefix-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "bc17507d4a4dd8eb187a24344849e5d344f7ce790851784bff27fe3c06d68dcf",
+            "restore_ns": 5445166,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "sort-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "aa8c42f6e939a65b934cc98e49e2cc3becdb28b8d8d2e3f314a68fc6d002c633",
+            "restore_ns": 5405387,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "trace-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "f5ffecd72fdd3d599992a2cf4205c24054abe3391dbc12b295584816c7c321ff",
+            "restore_ns": 5730029,
+            "same_finish": true,
+            "same_ids": true
+          }
+        },
+        "trace": {
+          "cold": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "gaps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "records": 328,
+          "restored": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "seed_routes": [
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ]
+          ],
+          "suffix_routes": [
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ]
+          ],
+          "suffixes": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "widths": {
+            "1": 16,
+            "2": 2,
+            "3": 3,
+            "4": 4,
+            "5": 1,
+            "6": 1,
+            "7": 7,
+            "8": 22
+          }
+        }
+      },
+      "mtp": {
+        "tasks": {
+          "deduplicate-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+            "restore_ns": 5706879,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "filter-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "4e89b3fd6a3d5c7542cbf786259c173f8d9e079c637669c73c3561c5af69039f",
+            "restore_ns": 5724008,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "join-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "b0989b771e19bdd49448710f27f4811aff506f73fe8b29b9168f76168f9e8a7e",
+            "restore_ns": 6004532,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "order-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "f7b22d0226986ba8c8658d3699503a19b827029ea08fd7df044eb57f7b67f45a",
+            "restore_ns": 5893224,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "paths-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "bf37ce935d01729599956c44297623974efeba96e72249bcec038d6bd486d4a1",
+            "restore_ns": 5744458,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "prefix-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "bc17507d4a4dd8eb187a24344849e5d344f7ce790851784bff27fe3c06d68dcf",
+            "restore_ns": 5699279,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "sort-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "aa8c42f6e939a65b934cc98e49e2cc3becdb28b8d8d2e3f314a68fc6d002c633",
+            "restore_ns": 5693280,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "trace-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "f5ffecd72fdd3d599992a2cf4205c24054abe3391dbc12b295584816c7c321ff",
+            "restore_ns": 5928634,
+            "same_finish": true,
+            "same_ids": true
+          }
+        },
+        "trace": {
+          "cold": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "gaps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "records": 286,
+          "restored": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "seed_routes": [
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ]
+          ],
+          "suffix_routes": [
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ],
+            [
+              0,
+              46,
+              0,
+              0
+            ]
+          ],
+          "suffixes": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "widths": {
+            "1": 13,
+            "2": 3,
+            "3": 1,
+            "4": 1,
+            "5": 1,
+            "6": 3,
+            "7": 5,
+            "8": 8
+          }
+        }
+      },
+      "prompt": {
+        "tasks": {
+          "deduplicate-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+            "restore_ns": 5884475,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "filter-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "4e89b3fd6a3d5c7542cbf786259c173f8d9e079c637669c73c3561c5af69039f",
+            "restore_ns": 5672950,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "join-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "b0989b771e19bdd49448710f27f4811aff506f73fe8b29b9168f76168f9e8a7e",
+            "restore_ns": 5901205,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "order-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "f7b22d0226986ba8c8658d3699503a19b827029ea08fd7df044eb57f7b67f45a",
+            "restore_ns": 5911274,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "paths-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "bf37ce935d01729599956c44297623974efeba96e72249bcec038d6bd486d4a1",
+            "restore_ns": 6000341,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "prefix-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "bc17507d4a4dd8eb187a24344849e5d344f7ce790851784bff27fe3c06d68dcf",
+            "restore_ns": 5821966,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "sort-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "aa8c42f6e939a65b934cc98e49e2cc3becdb28b8d8d2e3f314a68fc6d002c633",
+            "restore_ns": 5788907,
+            "same_finish": true,
+            "same_ids": true
+          },
+          "trace-direct": {
+            "cached": 6144,
+            "calls": 1,
+            "changed": [],
+            "computed": 2048,
+            "grade": "pass",
+            "output": "f5ffecd72fdd3d599992a2cf4205c24054abe3391dbc12b295584816c7c321ff",
+            "restore_ns": 5823177,
+            "same_finish": true,
+            "same_ids": true
+          }
+        },
+        "trace": {
+          "cold": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "gaps": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "records": 286,
+          "restored": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "seed_routes": [
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ]
+          ],
+          "suffix_routes": [
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ],
+            [
+              36,
+              0,
+              46,
+              46
+            ]
+          ],
+          "suffixes": [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16
+          ],
+          "widths": {
+            "1": 13,
+            "2": 3,
+            "3": 1,
+            "4": 1,
+            "5": 1,
+            "6": 3,
+            "7": 5,
+            "8": 8
+          }
+        }
+      }
+    }
+  },
+  "window": {
+    "hashes": 52,
+    "plan_sha256": "9f61c46d5270276a3737a7ad682916de921bb1f5026dcd5afabf007a4d365847",
+    "release_sha256": "0cd52f01134913c5226e04a9d1d7ee15fc9be59faf63e695169dbfa5861d98d4",
+    "released": "2026-12-17T18:50:32.055607+00:00",
+    "strong_sha256": "de8d30f3806f61b353230e3ed958717c0378cdb8bab15d1ef939b6bfc8d9fcc2"
+  }
+}

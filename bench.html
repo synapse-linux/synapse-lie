@@ -153,6 +153,18 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>The two original slow starts had higher reader times. The measurements cannot isolate disk service. All 128 sequences and speculation counts matched the archive in the repeat. See the <a href="data/g01-halo-reverse-c8-2026-12-16.json">durations, stream hashes and sampled I/O</a> and the <a href="#g01-halo-physical-c8">original comparison</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-q2-c8-ram">
+  <h2 id="g01-q2-c8-ram">Eight users with partial RAM hits</h2>
+  <p>On December 17, Halo core <code>c3e7edde6</code> saved eight separate 6,144-token prefixes in RAM, one cold prompt at a time. We then submitted eight complete 8,192-token inputs on the same core. Each request restored its own prefix and computed one new 2,048-token chunk. Live and disk reuse were off.</p>
+  <p>Totals per setting cover two groups of eight. Matching the cold state includes logits and all captured state sections. The same four correction errors persisted. This diagnostic gives no throughput estimate.</p>
+  <div class="suite-map-table"><table id="g01-q2-c8-ram-table"><thead><tr><th scope="col">Q2 C8 RAM</th><th scope="col">Restored IDs</th><th scope="col">New IDs</th><th scope="col">States matching cold</th><th scope="col">Streams matching cold</th><th scope="col">Direct</th><th scope="col">Corrected</th></tr></thead><tbody>
+    <tr><th scope="row">AR</th><td data-label="Restored IDs">98304</td><td data-label="New IDs">32768</td><td data-label="States matching cold">16/16</td><td data-label="Streams matching cold">16/16</td><td data-label="Direct">8/8</td><td data-label="Corrected">4/8</td></tr>
+    <tr><th scope="row">MTP</th><td data-label="Restored IDs">98304</td><td data-label="New IDs">32768</td><td data-label="States matching cold">16/16</td><td data-label="Streams matching cold">16/16</td><td data-label="Direct">8/8</td><td data-label="Corrected">4/8</td></tr>
+    <tr><th scope="row">MTP + prompt</th><td data-label="Restored IDs">98304</td><td data-label="New IDs">32768</td><td data-label="States matching cold">16/16</td><td data-label="Streams matching cold">16/16</td><td data-label="Direct">8/8</td><td data-label="Corrected">4/8</td></tr>
+  </tbody></table></div>
+  <p>See <a href="data/g01-halo-q2-c8-mixed-ram-2026-12-17.json">per-user RAM restores, dispatch counts and outcomes</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-q2-c8-tasks">
   <h2 id="g01-q2-c8-tasks">Eight Q2 users, one cold prompt at a time</h2>
   <p>On December 17, Halo core <code>c3e7edde6</code> completed 64 cold prompts in FIFO order. Each user had four 2,048-token chunks. No other cold prompt or decode started during those chunks. Between prompts one decode batch resumed. After the eighth prompt all eight users decoded together.</p>
