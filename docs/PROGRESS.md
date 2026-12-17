@@ -1,3 +1,21 @@
+## December 17 — Eight-slot SSD fallbacks on the host
+
+The [synthetic core SSD fixtures](../tests/test_core_ssd.c) hold the
+first read until eight slots are occupied, then check every chunk
+against the scheduler trace. With a full hit and a partial hit they
+restore 8 tokens and compute 60. With an injected read error they
+compute all 68 and require eight exclusive cold turns. Each case
+delivers eight output tokens and drains the store. A failed mutating
+upload still fails the core in a separate control.
+
+The first fixture used different token IDs that rendered as the same
+byte. The two KVC tests missed the read barrier (CTest exit 8).
+Distinct literal bytes fixed the fixture. The three tests passed
+10 repetitions each and five each under ASan/UBSan. Logs and exit
+codes are in `evidence/g01-c8-ssd-serial-host-20261217-r1/`. This
+uses the synthetic executor and private temporary stores only. It
+does not qualify real-model SSD reuse or measure device performance.
+
 ## December 17 — Staggered Q2 HTTP turns
 
 The private Halo server linked from `e689239b5` used the ordinary
