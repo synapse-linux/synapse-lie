@@ -38,14 +38,18 @@ def typed_sections(lines, count):
     return users
 
 
-def state_delta(ar, mtp):
+def state_delta(ar, mtp, *, prompt_tokens=8192):
     """Account for the predictor cursor explicitly. It is not a target tensor."""
     cursor = (12, 0)  # LIE_STATE_SCALAR, mtp_count_offset in kvc_qwen_state.c
     ancillary = {(13, 0), (65538, 0), (65539, 0)}
-    predictor = {(3, 48): 8387584, (4, 48): 8387584, (9, 48): 4193792, (10, 48): 524032}
+    check(prompt_tokens in (2048, 8192), "unsupported prompt length")
+    rows = prompt_tokens - 1
+    # kvc_qwen.c stores one block key per four complete predictor rows.
+    predictor = {(3, 48): rows*1024, (4, 48): rows*1024,
+                 (9, 48): rows*512, (10, 48): (rows//4)*256}
     check(ar.keys() <= mtp.keys() and mtp.keys()-ar.keys() == ancillary | predictor.keys(),
           "unmapped predictor component")
-    for parts, position in ((ar, 0), (mtp, 8191)):
+    for parts, position in ((ar, 0), (mtp, rows)):
         expected = hashlib.sha256(struct.pack("<I", position)).hexdigest()
         check(parts[cursor] == ((1, 1, 4, 4), expected), "wrong predictor cursor")
     for key, size in predictor.items():
@@ -57,25 +61,62 @@ def state_delta(ar, mtp):
     return len(common)
 
 
-def intervals(lines):
-    """Keep the event numbers of each FIFO grant, four returns, release and resumption."""
+def intervals(lines, *, prompt_tokens=8192):
+    """Audit the fixed C8 cohort from cold grant through the next decode."""
+    check(prompt_tokens in (2048, 8192), "unsupported prompt length")
     grants = []
+    active = pending = None
+    admitted = []
+    serial = 0
     for line in lines:
         if not line.startswith("G01_HTTP trace "):
             continue
-        seq, kind, _, width, *fields = map(int, line.split()[2:])
+        seq, kind, status, width, *fields = map(int, line.split()[2:])
+        check(seq == serial + 1 and status == 0 and 1 <= width <= 8
+              and len(fields) == 4*width, "lost or invalid trace event")
+        serial = seq
+        jobs = fields[::4]
+        if kind == 0:
+            check(width == 1 and jobs[0] not in admitted, "duplicate admission")
+            admitted.extend(jobs)
         if kind == 12:
+            check(active is None and pending is None and width == 1
+                  and jobs == admitted[len(grants):len(grants)+1]
+                  and (not grants or "next_decode" in grants[-1]), "overlap or wrong FIFO")
+            active = fields[0]
             grants.append(dict(owner=fields[0], grant=seq, chunk_ends=[]))
-        elif kind == 2:
+        elif kind in (1, 2):
+            check(active is not None and jobs == [active], "wrong prefill owner")
+            offset = len(grants[-1]["chunk_ends"])*2048
+            check(offset < prompt_tokens and fields[2] == 2048 and
+                  fields[1] == offset + (2048 if kind == 2 else 0), "wrong chunk frontier")
+            if kind == 1:
+                check(pending is None, "overlapping submissions")
+                pending = ("pp", jobs)
+                continue
+            check(pending == ("pp", jobs), "orphan chunk return")
+            pending = None
             grants[-1]["chunk_ends"].append(seq)
         elif kind == 13:
+            check(active is not None and pending is None and jobs == [active]
+                  and fields[1] == prompt_tokens and len(grants[-1]["chunk_ends"])*2048 == prompt_tokens,
+                  "early or foreign release")
             grants[-1]["release"] = seq
-        elif kind == 3 and "next_decode" not in grants[-1]:
+            active = None
+        elif kind == 3:
+            check(active is None and pending is None and grants, "overlap or incomplete resumption")
+            pending = ("tg", jobs)
+            if "next_decode" in grants[-1]:
+                continue
             grant = grants[-1]
             check("release" in grant and grant["release"] < seq and width == len(grants)
-                  and len(grant["chunk_ends"]) == 4, "overlap or incomplete resumption")
+                  and set(jobs) == set(admitted[:width]), "overlap or incomplete resumption")
             grant.update(next_decode=seq, width=width)
-    check(len(grants) == 8 and all("next_decode" in g for g in grants), "missing release witness")
+        elif kind == 4:
+            check(active is None and pending == ("tg", jobs), "orphan decode return")
+            pending = None
+    check(active is None and pending is None and len(admitted) == len(grants) == 8
+          and all("next_decode" in g for g in grants), "missing release witness")
     return grants
 
 
@@ -107,9 +148,10 @@ def probes(remote, review):
                 empty_predictor_sections=4, equal_logits=8)
 
 
-def clocks(values, repetitions=6):
+def clocks(values, repetitions=6, *, prompt_tokens=8192):
+    check(prompt_tokens in (2048, 8192), "unsupported prompt length")
     result = {}
-    for phase, tokens in pairs.COUNTS.items():
+    for phase, tokens in dict(pairs.COUNTS, prefill=8*prompt_tokens).items():
         ns = [row["ns"][phase] for row in values]
         check(len(ns) == repetitions and all(type(t) is int and t > 0 for t in ns), "bad phase clocks")
         rates = [1e9*tokens/t for t in ns]

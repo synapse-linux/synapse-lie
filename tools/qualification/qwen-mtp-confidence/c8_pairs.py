@@ -30,12 +30,13 @@ def order(model, *, reverse=False):
             yield f"{model}-{suffix}-{arm}"
 
 
-def clocks(sample):
+def clocks(sample, *, prompt_tokens=8192):
+    check(prompt_tokens in (2048, 8192), "unsupported prompt length")
     trace = sample["diagnostics"]
     pp = trace["prefill_sizes"]
     check(trace["valid"] and sample["output_tokens"] == 1024 and sample["users"] == 8
-          and not sample["warmup"] and sum(x["calls"] for x in pp) == 32
-          and sum(x["tokens"] for x in pp) == 65536
+          and not sample["warmup"] and sum(x["calls"] for x in pp) == 8*(prompt_tokens//2048)
+          and sum(x["tokens"] for x in pp) == 8*prompt_tokens
           and sum(x["duration_ns"] for x in pp) == trace["prefill_ns"], "wrong PP population")
     times = dict(prefill=trace["prefill_ns"], decode=trace["decode_ns"], wall=sample["wall_ns"])
     check(all(type(t) is int and t > 0 for t in times.values()) and

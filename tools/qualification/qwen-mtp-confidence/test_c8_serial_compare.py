@@ -31,8 +31,42 @@ class Compare(unittest.TestCase):
         grants = intervals(lines)
         self.assertEqual([g["width"] for g in grants], list(range(1, 9)))
         self.assertTrue(all(g["release"] < g["next_decode"] for g in grants))
-        with self.assertRaisesRegex(ValueError, "overlap"):
+        with self.assertRaisesRegex(ValueError, "lost"):
             intervals([line for line in lines if " 13 0 1 " not in line])
+
+    def test_interleaving_between_two_prefill_chunks(self):
+        lines = events()
+        second = next(i for i, line in enumerate(lines) if line.endswith(" 1 0 1 2 2048 2048 0"))
+        for replacement, reason in [
+                ("3 0 1 1 8192 1 0", "overlap"),
+                ("1 0 1 3 2048 2048 0", "owner"),
+                ("12 0 1 3 0 0 0", "overlap"),
+                ("13 0 1 2 2048 0 0", "early"),
+                ("1 0 1 2 4096 2048 0", "frontier")]:
+            with self.subTest(event=replacement), self.assertRaisesRegex(ValueError, reason):
+                bad = lines.copy()
+                bad[second] = " ".join(lines[second].split()[:3])+" "+replacement
+                intervals(bad)
+
+    def test_one_chunk_per_cold_user(self):
+        lines = []
+        def emit(kind, users, pos, size):
+            rows = " ".join(f"{u} {pos} {size} 0" for u in users)
+            lines.append(f"G01_HTTP trace {len(lines)+1} {kind} 0 {len(users)} {rows}")
+        for u in range(1, 9):
+            emit(0, [u], 0, 0)
+        for u in range(1, 9):
+            emit(12, [u], 0, 0)
+            emit(1, [u], 0, 2048)
+            emit(2, [u], 2048, 2048)
+            emit(13, [u], 2048, 0)
+            emit(3, range(1, u+1), 2048, 1)
+            emit(4, range(1, u+1), 2049, 1)
+        self.assertEqual([g["width"] for g in intervals(lines, prompt_tokens=2048)], list(range(1, 9)))
+        with self.assertRaisesRegex(ValueError, "early"):
+            intervals(lines)
+        with self.assertRaisesRegex(ValueError, "missing"):
+            intervals(lines[:-1], prompt_tokens=2048)
 
     def test_gap_population_is_per_user(self):
         diagnostic = dict(decode_gaps=686, decode_gap_ns=200, gap_other_service_ns=198, blocked_ns=0)
@@ -117,6 +151,13 @@ class Compare(unittest.TestCase):
         for role, size in ((3, 8387584), (4, 8387584), (9, 4193792), (10, 524032)):
             mtp[role, 48] = ((size,), hashlib.sha256(bytes(size)).hexdigest())
         self.assertEqual(state_delta(ar, mtp), 1)
+        short = dict(mtp)
+        short[12, 0] = cursor(2047)
+        for role, size in ((3, 2096128), (4, 2096128), (9, 1048064), (10, 130816)):
+            short[role, 48] = ((size,), hashlib.sha256(bytes(size)).hexdigest())
+        self.assertEqual(state_delta(ar, short, prompt_tokens=2048), 1)
+        with self.assertRaisesRegex(ValueError, "cursor"):
+            state_delta(ar, short)
         for key, value in [((12, 0), cursor(0)), ((3, 0), ("descriptor", "changed")),
                            ((9, 48), ((4193792,), "nonzero"))]:
             with self.assertRaises(ValueError):
