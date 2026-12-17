@@ -297,6 +297,11 @@ the combination selected 248068 on this history. The combined
 projection was closest to the F64 reference on the sampled row.
 Keep the 8K cutoff pending independent task checks.
 
+In two [14K natural-stop chat tasks](tools/qualification/row-backing/residency/late/profile/integrated/choices/components/projection/natural/README.md),
+both prompt profiles applied the corrected case label and returned
+the exact integer in JSON. Outputs matched in each pair. These C1
+results leave other tasks and multi-user quality open.
+
 The follow-up [late MTP target control](docs/reference/ABI.md)
 requires both the extended Q4 profile and
 `LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1`. It allows only the shared

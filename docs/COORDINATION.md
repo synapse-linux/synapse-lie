@@ -1,3 +1,28 @@
+## December 17 — Halo 14K chat release
+
+Released at 21:51:51 UTC after the masked preflight, four chat jobs
+and independent review all exited 0. Peak observed CPU 83.625 °C.
+Strong closure `117917309f702ca0c29812ecedab1bc5362fe5c50edd6968c1128dae1dffda9c`,
+release `bd5ef9edabff2f7742d77716d71a8f4f5921268fa49d8b29baa6ac0907c53533`.
+All 39 hashes and the two external scans passed. The campaign added
+45,826,598 logical bytes, leaving 405,000,236. Volume free 377.38 GiB.
+No outstanding Halo reservation or service change.
+
+## December 17 — Q4 natural stops at 14K
+
+One Halo G01.B window `g01-q4-natural-14k-20261217-r1`.
+Frozen plan `dac948881e0b9d18d230294e12b5c7ce5771dbb1caa560402e9f598395f53fd3`.
+Require the Q4 projection release, pinned registry and boot, exclusive
+registry lock, empty KFD, RAM, backing identity, model header and
+space checks before stage. Same owner waiver of the five original
+descriptors. Masked preflight and four original Q4 C1 chat jobs.
+Two independently rendered 14,336-token tasks with the standard
+and extended expert profiles, AR, 64-token limit, natural EOS.
+No server, SSD store, timing or new authorization. Each job has
+210 seconds, the window has 1,000 seconds and the CPU limit is 100 °C.
+Retain at most 64 MiB with a 300 GiB free floor. Require independent
+review, owned group retirement, release and two external checks.
+
 ## December 17 — Halo Q4 projection release
 
 Released at 21:39:42 UTC. Masked preflight, four forced histories,

@@ -78,6 +78,7 @@ python3 -B -m unittest discover -s "$c/projection"
 bash evidence/g01-q4-projection-20261217-r1/restart.sh
 ```
 
-Keep the automatic cutoff at 8K. Use held-out natural continuations
-and independently graded tasks before deciding on a longer horizon.
+The [natural-stop follow-up](natural/README.md) passed both 14K chat
+tasks with identical outputs. Keep the automatic cutoff at 8K while
+testing more varied tasks before deciding on a longer horizon.
 Retain beneficial prompt choices independently of decode timing.

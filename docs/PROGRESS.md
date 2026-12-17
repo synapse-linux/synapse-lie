@@ -1,3 +1,23 @@
+## December 17 — Two Q4 chat controls with natural stopping
+
+The [native chat replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/projection/natural/README.md)
+checks two 14,336-token inputs against the shared Qwen template.
+C1 AR build `170342c0c` ran with only the prefill observer. The
+decoder wrapper and token forcing were absent. All four requests
+stopped naturally, with identical answers within each task. Both
+profiles returned the corrected label VIOLET-42 (six IDs) and
+the single integer remaining = 362 in JSON (twelve IDs). Every late
+chunk selected 96 wide-down submissions in the extended profile
+and zero in the control. No late GDN panel or HC deferral in either.
+No automatic promotion, throughput or broader quality claim.
+
+Local evidence `evidence/g01-q4-natural-14k-20261217-r1` includes the
+rejected offline prompt length, the two corrected fixtures and a
+local linker warning about libcrypto major versions. The remote
+identity, four runs, review, collection, closure and independent
+grading all passed. Four focused fixture tests passed. The previous
+projection audit also passed after sharing the closure check.
+
 ## December 17 — Separate Q4 prompt projections
 
 The [projection crossover](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/projection/README.md)
