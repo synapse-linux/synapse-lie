@@ -1,3 +1,33 @@
+## December 17 — Q2 serial verifier comparison
+
+Closed at 19:29:03 UTC. Both masked build checks, 23 original-model
+commands and independent review exited 0. All 155 hashes verified.
+Peak CPU was 94 °C. Strong closure
+`f32521b1cf0daa53f29090fb7a8381e8157d55dac7a30ffdab7559fcb0769ba8`,
+release `d70fc353a5818941db371809b0d24e9e452cc4a9ab46f4bc04e1b668052dd650`.
+Two external checks found no remaining owned processes or KFD clients.
+Registry SHA256 `1731a7091ae97682d2a2ddf01c971a2bf19b2820fb92a7fbe686ad67d53430d6`.
+377.44 GiB free on the volume. This run used 13,780,563 bytes,
+leaving 5,441,404 bytes under the campaign limit. Reconcile retained
+duplicates before another stage that would exceed this allowance.
+No reservation or future grant.
+
+`g01-q2-c8-decode-serial-20261217-r1` freezes
+`b48ddeb47bcc539a68d3cc1ab3ede54f7df42f5ddb1a2f997c7b815861a1f3ca`.
+Same Halo descriptor waiver. Under exclusive registry ownership check
+the current boot, predecessor, four sealed releases to both retained
+binaries, KFD, model, backing, CPU, memory and disk before staging.
+Recheck retained binaries before use and retirement. Two masked build
+checks, five instrumented controls and eighteen uninstrumented original
+Q2 cohorts. Eight distinct 8,192-token inputs, 2K chunks, native 16K
+context, TG128, greedy, no reuse. Fixed prompt selectors, four balanced
+orders of GDN and packed HC verification, AR before and after timing.
+Up to 249 s per model command, 90 s for independent review, 4,200 s
+overall, 100 °C CPU. Stage at most 18 MiB inside the 28 GiB campaign
+with 300 GiB free. Hash, retire owned groups, release and check externally.
+No new binary transfer, build, install, tuning, cleanup, service,
+deployment or future grant.
+
 ## December 17 — Q2 partial RAM control released
 
 The masked preflight, six original-weight starts and independent review

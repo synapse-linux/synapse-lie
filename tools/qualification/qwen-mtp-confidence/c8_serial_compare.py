@@ -107,11 +107,11 @@ def probes(remote, review):
                 empty_predictor_sections=4, equal_logits=8)
 
 
-def clocks(values):
+def clocks(values, repetitions=6):
     result = {}
     for phase, tokens in pairs.COUNTS.items():
         ns = [row["ns"][phase] for row in values]
-        check(len(ns) == 6 and all(type(t) is int and t > 0 for t in ns), "bad phase clocks")
+        check(len(ns) == repetitions and all(type(t) is int and t > 0 for t in ns), "bad phase clocks")
         rates = [1e9*tokens/t for t in ns]
         result[phase] = dict(rates=rates, pooled=len(ns)*1e9*tokens/sum(ns), median=median(rates),
                              spread_pct=100*(max(rates)/min(rates)-1))
@@ -128,6 +128,26 @@ def compare(left, right):
     return delta
 
 
+def service(arm, cohort):
+    for sample in cohort:
+        advances = sample["calls_by_user"]
+        check(sample["name"].split("-")[1] == arm and len(advances) == 8
+              and all(0 < n <= 128 for n in advances)
+              and max(advances) <= sample["executor_calls"] <= sum(advances)
+              and sum(advances) + sample["accepted"] == 1024
+              and 0 <= sample["accepted"] <= sample["drafted"]
+              and (sample["drafted"] > 0) == (arm != "ar"), "invalid speculative row accounting")
+    calls = sum(s["executor_calls"] for s in cohort)
+    rows = sum(sum(s["calls_by_user"]) for s in cohort)
+    accepted = sum(s["accepted"] for s in cohort)
+    drafted = sum(s["drafted"] for s in cohort)
+    elapsed = sum(s["service_ns"] for s in cohort)
+    check(elapsed > 0 and all(0 < s["service_ns"] <= s["ns"]["wall"] for s in cohort),
+          "invalid service clocks")
+    return dict(calls=calls, rows=rows, accepted=accepted, drafted=drafted, service_ns=elapsed,
+                ms_per_call=elapsed/1e6/calls, tokens_per_call=len(cohort)*pairs.COUNTS["decode"]/calls)
+
+
 def summary(trials):
     check(set(ORDERS) == set(map("".join, permutations(ARMS))) and len(ORDERS) == 6, "unbalanced orders")
     check([s["name"] for s in trials] ==
@@ -137,23 +157,7 @@ def summary(trials):
     for arm in ARMS.values():
         cohort = [s for s in trials if s["arm"] == arm]
         groups[arm] = clocks(cohort)
-        for sample in cohort:
-            advances = sample["calls_by_user"]
-            check(sample["name"].split("-")[1] == arm and len(advances) == 8
-                  and all(0 < n <= 128 for n in advances)
-                  and max(advances) <= sample["executor_calls"] <= sum(advances)
-                  and sum(advances) + sample["accepted"] == 1024
-                  and 0 <= sample["accepted"] <= sample["drafted"]
-                  and (sample["drafted"] > 0) == (arm != "ar"), "invalid speculative row accounting")
-        calls = sum(s["executor_calls"] for s in cohort)
-        rows = sum(sum(s["calls_by_user"]) for s in cohort)
-        accepted = sum(s["accepted"] for s in cohort)
-        drafted = sum(s["drafted"] for s in cohort)
-        elapsed = sum(s["service_ns"] for s in cohort)
-        check(elapsed > 0 and all(0 < s["service_ns"] <= s["ns"]["wall"] for s in cohort),
-              "invalid service clocks")
-        costs[arm] = dict(calls=calls, rows=rows, accepted=accepted, drafted=drafted, service_ns=elapsed,
-                          ms_per_call=elapsed/1e6/calls, tokens_per_call=6144/calls)
+        costs[arm] = service(arm, cohort)
     for arm in ("mtp", "both"):
         value = costs[arm]
         target = costs["ar"]["service_ns"]

@@ -1,3 +1,45 @@
+## December 17 — Q2 C8 verifier comparison with serial prefill
+
+Halo `c3e7edde6`, original weights, direct core with one 8K prompt
+at a time, eight slots, chunk 2K, native 16K capacity, greedy TG128
+per user, no KV reuse. All five configurations used Panel16 and
+deferred prompt HC. Only target verification changed within MTP.
+Aggregate tokens/s count 65,536 PP and 1,024 TG per fresh process.
+
+| Fixed Q2 prefill | Pooled PP | Median PP | Pooled TG | Median TG | Calls per cohort | Mean ms per call |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR | 1151.58 | 1151.58 | 88.45 | 88.45 | 135 | 85.76 |
+| MTP | 1152.74 | 1151.83 | 78.75 | 78.76 | 99 | 131.35 |
+| MTP + GDN | 1151.94 | 1152.00 | 83.13 | 83.08 | 99 | 124.42 |
+| MTP + HC | 1151.94 | 1151.81 | 81.92 | 81.96 | 99 | 126.27 |
+| MTP + GDN and HC | 1152.28 | 1152.48 | 86.71 | 86.73 | 99 | 119.29 |
+
+Two AR brackets and four balanced orders of the MTP choices. GDN
+improved TG by 5.57%, packed HC by 4.02% and both by 10.11%. Every
+choice won four of four against ordinary verification and cleared
+the prior 2.160% spread. PP changes were within 0.07% in magnitude,
+inside the prior 1.361% spread. Combined TG ranged from 86.41 to
+86.96, still 1.96% below pooled AR. The same 330 of 686 proposals
+were accepted. At fixed call count the break-even cost is 116.95 ms.
+
+All 18,432 timed IDs matched. Five untimed probes showed 40 serial
+cold intervals with no competing prompt or decode start, 160 chunks,
+eight eligible rows after each last prompt and 76 GDN pairs per
+enabled probe. All 127 shared non-cursor sections per user and all
+135 MTP sections matched. Use the [earlier HC trace](#q2-c8-packed-hc-with-deferred-gdn-on-december-17)
+for device-level evidence on that build. The current probes check
+host events. The four corrected-task failures remain open.
+
+[Replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-verification-at-fixed-prompt-selection)
+in `evidence/g01-q2-c8-decode-serial-20261217-r1/`. The initial
+preflight comparison treated a tuple and its JSON list as different
+(exit 1). The corrected list comparison passed before admission. The
+first Pages check rejected a two-entry executable manifest (exit 1).
+Retaining both native and observer identities from the authenticated
+link record reconciled all four identities without changing a trial.
+The [closed window](COORDINATION.md#december-17--q2-serial-verifier-comparison)
+used explicit switches on the earlier binary.
+
 ## December 17 — Automatic C8 Q2 prompt selection
 
 The [six-order comparison](#december-17--matched-q2-ar-and-mtp)
