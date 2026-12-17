@@ -280,6 +280,12 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">Decode</th><td data-label="Ordinary">28.99</td><td data-label="Prefetch">28.99</td><td data-label="Paired change">+0.051%</td></tr>
   </tbody></table></div>
   <p>All 30 timed turns had zero process read ceilings. First turns were measured separately. Both AR paths matched on logits and 128 state sections. The <a href="data/g01-halo-q4-ar-key-quality-2026-12-17.json">Q4 HTTP checks</a> passed three distinct tasks in all three modes.</p>
+  <p>On <code>c3e7edde6</code>, the <a href="data/g01-halo-q4-ar-key-auto-2026-12-17.json">automatic Q4 run</a> used the same C1 workload. All four prefill pairs improved. The paired change exceeded the 0.151% control spread. Decode remained within its 0.163% spread.</p>
+  <div class="suite-map-table"><table id="g01-q4-ar-key-auto-table"><thead><tr><th scope="col">Phase</th><th scope="col">Ordinary</th><th scope="col">Automatic</th><th scope="col">Paired change</th></tr></thead><tbody>
+    <tr><th scope="row">Prefill</th><td data-label="Ordinary">1,718.95</td><td data-label="Automatic">1,733.65</td><td data-label="Paired change">+0.917%</td></tr>
+    <tr><th scope="row">Decode</th><td data-label="Ordinary">28.99</td><td data-label="Automatic">29.00</td><td data-label="Paired change">+0.033%</td></tr>
+  </tbody></table></div>
+  <p>MTP measured 1,738.32 / 37.21 and 1,734.19 / 37.20 PP / TG in tokens/s. All 43 streams matched their reference IDs. The three probes matched the prior build on logits and state for each mode.</p>
   <p>In a <a href="data/g01-halo-q4-profile-join-2026-12-17.json">separate Q4 walk through 20K</a>, AR and MTP agreed in all 60 pairs with the same prefill settings. Changing the profile beyond 8K changed the third generated token at 10K. That extension remains experimental. The <a href="qwen-q2-q4-release-20261205.html">December 5 release walk</a> uses a different capacity and timer.</p>
 </section>
 
