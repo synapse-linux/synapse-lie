@@ -153,6 +153,20 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>The two original slow starts had higher reader times. The measurements cannot isolate disk service. All 128 sequences and speculation counts matched the archive in the repeat. See the <a href="data/g01-halo-reverse-c8-2026-12-16.json">durations, stream hashes and sampled I/O</a> and the <a href="#g01-halo-physical-c8">original comparison</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-q2-c8-serial">
+  <h2 id="g01-q2-c8-serial">Eight users, one cold prompt at a time</h2>
+  <p>On December 17, the <a href="data/g01-halo-q2-c8-serial-2026-12-17.json">Q2 MTP core comparison</a> on Halo <code>c3e7edde6</code> used eight distinct 8K prompts, four 2K chunks each, 16K capacity, 128 generated tokens per user and no KV reuse.</p>
+  <p>Two separate traces covered 16 cold prompts. No other prompt or decode advanced during an exclusive interval. The first decode batch after each release grew from one to eight users. All eight prompt states and logits matched across the two paths.</p>
+  <p>The table excludes both traces. PP and aggregate TG use separate phase clocks in tokens/s. Pooled rates combine tokens and time over two runs. Earlier FAIR measurements use a different policy.</p>
+  <div class="suite-map-table"><table id="g01-q2-c8-serial-table"><thead><tr><th scope="col">Selectors</th><th scope="col">PP forward / reverse</th><th scope="col">PP pooled</th><th scope="col">PP vs off</th><th scope="col">TG forward / reverse</th><th scope="col">TG pooled</th><th scope="col">TG vs off</th></tr></thead><tbody>
+    <tr><th scope="row">Off</th><td data-label="PP forward / reverse">1148.69 / 1133.27</td><td data-label="PP pooled">1140.93</td><td data-label="PP vs off">control</td><td data-label="TG forward / reverse">80.46 / 78.76</td><td data-label="TG pooled">79.60</td><td data-label="TG vs off">control</td></tr>
+    <tr><th scope="row">Panel16</th><td data-label="PP forward / reverse">1149.57 / 1143.12</td><td data-label="PP pooled">1146.34</td><td data-label="PP vs off">+0.47%</td><td data-label="TG forward / reverse">78.45 / 78.82</td><td data-label="TG pooled">78.64</td><td data-label="TG vs off">-1.22%</td></tr>
+    <tr><th scope="row">HC</th><td data-label="PP forward / reverse">1143.32 / 1143.04</td><td data-label="PP pooled">1143.18</td><td data-label="PP vs off">+0.20%</td><td data-label="TG forward / reverse">78.46 / 78.45</td><td data-label="TG pooled">78.45</td><td data-label="TG vs off">-1.44%</td></tr>
+    <tr><th scope="row">Both</th><td data-label="PP forward / reverse">1154.04 / 1152.30</td><td data-label="PP pooled">1153.17</td><td data-label="PP vs off">+1.07%</td><td data-label="TG forward / reverse">78.25 / 78.58</td><td data-label="TG pooled">78.42</td><td data-label="TG vs off">-1.49%</td></tr>
+  </tbody></table></div>
+  <p>All 64 timed streams and speculation counts matched the earlier control. Panel16 plus deferred HC improved PP in both orders. The pooled gain of 1.07% was smaller than the 1.36% control spread. Both prefill selectors remain opt-in.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-physical-c8">
   <h2 id="g01-halo-physical-c8">Eight simultaneous 8K prompts on Halo</h2>
   <p>Development comparison on December 16. The FAIR core ran eight different prompts with 2,048-token chunks and 128 generated tokens each, without KV reuse. A is the rebuilt December 11 runtime. B is <code>cb6048206</code>. Both use the same cohort client.</p>
