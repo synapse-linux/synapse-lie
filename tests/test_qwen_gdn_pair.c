@@ -71,7 +71,57 @@ static void history_test(unsigned mask, unsigned cut) {
     }
 }
 
+/* Halo Q2 width probes, calls 82 and 83. User 7 has room for only
+ * one token at call 84. The transition to the ordinary target occurs
+ * while all eight sessions are still present. Model a single layer
+ * independently for each user so swapping two pending banks is visible. */
+static void mixed_last_position(void) {
+    static float storage[8][2 * WIDTH];
+    static const unsigned keep[2][8] = {
+        {1, 1, 2, 2, 2, 2, 2, 2},
+        {1, 2, 1, 2, 1, 1, 2, 2}
+    };
+    float live[8] = {0}, conv[8] = {0}, prior[8] = {0}, expected[8] = {0};
+    lie_qwen_gdn_pair pairs[8] = {0};
+    lie_qwen_linear_state layer[8] = {0};
+    for (unsigned i = 0; i < 8; ++i) {
+        layer[i] = (lie_qwen_linear_state){
+            .state = &live[i], .state_snapshots.rows = {storage[i]},
+            .conv_state = &conv[i], .conv_snapshots.rows = {&prior[i]}
+        };
+    }
+    for (unsigned step = 0; step < 2; ++step) {
+        assert(lie_qwen_gdn_pair_shape(8, 16, 16, 48, 128, 4));
+        for (unsigned i = 0; i < 8; ++i) {
+            lie_qwen_rollback_rows views = {0};
+            assert(lie_qwen_gdn_pair_begin(&pairs[i], &layer[i], 1));
+            assert(lie_qwen_gdn_pair_bind(&pairs[i], &layer[i], &views));
+            if (views.rows[1]) live[i] += *views.rows[1];
+            assert(live[i] == expected[i]);
+            live[i] += 1;
+            *views.rows[0] = (float)(step * 8 + i + 1);
+            assert(lie_qwen_gdn_pair_finish(&pairs[i], keep[step][i]));
+            expected[i] += 1 + (keep[step][i] == 2 ? (float)(step * 8 + i + 1) : 0);
+        }
+    }
+    assert(!lie_qwen_gdn_pair_shape(8, 15, 16, 48, 128, 4));
+    sink s = {0};
+    for (unsigned i = 0; i < 8; ++i) {
+        assert(lie_qwen_gdn_pair_flush(&pairs[i], &layer[i], 1, &s, apply, wait_for_stream));
+        assert(!pairs[i].pending && !pairs[i].issued && live[i] == expected[i]);
+    }
+    assert(s.applied == 4 && s.drained == 4);
+    /* A second materialization with the seven survivors must be a no-op. */
+    for (unsigned i = 0; i < 8; ++i) {
+        if (i == 6) continue;
+        assert(lie_qwen_gdn_pair_flush(&pairs[i], &layer[i], 1, &s, apply, wait_for_stream));
+        assert(live[i] == expected[i]);
+    }
+    assert(s.applied == 4 && s.drained == 4);
+}
+
 int main(void) {
+    mixed_last_position();
     assert(lie_qwen_gdn_pair_shape(8,16,16,48,128,4));
     assert(!lie_qwen_gdn_pair_shape(7,14,16,48,128,4));
     assert(!lie_qwen_gdn_pair_shape(8,15,16,48,128,4));

@@ -5,6 +5,7 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import re
 
 from c1_attention import closed_inventory
 import c1_corrected_result as previous
@@ -20,6 +21,53 @@ STAGES = ("start", "full", "tail")
 
 def summarize(items):
     return dict(calls=len(items), tokens=sum(r[1] for r in items), ns=sum(r[2] for r in items))
+
+
+def verify_transition(lines):
+    """Bind the host regression fixture to calls 82–85 of both original MTP probes."""
+    completed = []
+    current = None
+    for line in lines:
+        if line.startswith("G01_HTTP trace "):
+            _, kind, _, width, *fields = map(int, line.split()[2:])
+            if kind == 3:
+                check(current is None and 1 <= width <= 8 and len(fields) == 4 * width,
+                      "overlapping or incomplete decode")
+                current = dict(width=width, users=fields[::4], cursor=fields[1::4],
+                               credit=fields[2::4], pair=False, target=None)
+            elif kind == 4:
+                check(current and width == current["width"] and len(fields) == 4 * width
+                      and fields[::4] == current["users"], "unmatched return")
+                if width > 1:
+                    check(current["target"] == sum(min(c, 2) for c in current["credit"]),
+                          "target rows disagree with user budgets")
+                current["emitted"] = fields[2::4]
+                completed.append(current)
+                current = None
+        elif line.startswith("LIE_QWEN_GDN_PAIR "):
+            check(current and not current["pair"] and current["width"] == 8 and
+                  line == "LIE_QWEN_GDN_PAIR sessions=8 positions=16", "unmatched deferred pair")
+            current["pair"] = True
+        elif line.startswith("LIE_QWEN_MTP_BATCH_WITNESS "):
+            match = re.fullmatch(r"LIE_QWEN_MTP_BATCH_WITNESS sessions=(\d+) target_rows=(\d+)", line)
+            check(match and current and int(match[1]) == current["width"] and current["target"] is None,
+                  "target witness")
+            current["target"] = int(match[2])
+    check(current is None and len(completed) == 99 and
+          [i for i, t in enumerate(completed, 1) if t["pair"]] == list(range(8, 84)),
+          "changed paired interval")
+    check([(t["width"], t["target"]) for t in completed[81:85]] ==
+          [(8, 16), (8, 16), (8, 15), (7, 14)] and
+          [t["emitted"] for t in completed[81:83]] ==
+          [[1, 1, 2, 2, 2, 2, 2, 2], [1, 2, 1, 2, 1, 1, 2, 2]] and
+          all(t["users"] == list(range(1, 9)) for t in completed[81:84]) and
+          completed[84]["users"] == [1, 2, 3, 4, 5, 6, 8] and
+          completed[83]["credit"][6] == completed[83]["emitted"][6] == 1 and
+          [i for i, p in enumerate(completed[83]["cursor"], 1) if p == 8319] == [7],
+          "changed mixed-position fixture")
+    check([i for i, t in enumerate(completed, 1)
+           if 2 <= t["width"] < 8 and t["target"] == 2 * t["width"]] ==
+          [2, 3, 4, 5, 6, 7, 85, 86, 87, 89, 92], "changed narrower two-position calls")
 
 
 def verify_binary(origin, scope, plan, parent):
@@ -39,6 +87,8 @@ def measure(remote, base, trial, prior, name):
     mode = name.split("-")[1]
     path = remote/(name+".stderr")
     lines = path.read_text().splitlines()
+    if mode == "mtp":
+        verify_transition(lines)
     ref = (base/f"q2-{mode}-0-probe.stderr").read_text().splitlines()
     count = 128 if mode == "ar" else 135
     check(integrated.control.typed_sections(lines, count) == integrated.control.typed_sections(ref, count),

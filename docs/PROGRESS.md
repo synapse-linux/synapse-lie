@@ -1,3 +1,20 @@
+## December 17 — Last position with eight Q2 users
+
+G01.B/C, ECO-P0-02/05. Both released [width probes](#december-17--q2-decode-by-batch-width)
+used deferred GDN for decode calls 8–83. At call 84 all eight users
+were present. User 7 had one token left at position 8,319. The
+provider reported 15 target positions and switched to ordinary
+verification. Call 85 retained seven users with 14 target positions.
+The change occurred after serial prefill, before the first retirement.
+
+The CPU ownership test replays the previous two acceptance vectors
+with independent scalar state for each user. Four pending updates
+must materialize once. A second flush for the seven survivors must
+do nothing. Normal and three ASan/UBSan runs passed. These counts
+belong to the fixture. The device trace establishes dispatch shape
+and output, without measuring individual device drains. No provider
+or scheduler default changed.
+
 ## December 17 — Q2 decode by batch width
 
 G01.B/C, ECO-P0-02/05. [Clocks and replay](../tools/qualification/qwen-mtp-confidence/README.md#decode-service-by-width).

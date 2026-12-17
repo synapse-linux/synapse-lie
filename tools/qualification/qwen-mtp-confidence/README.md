@@ -26,6 +26,17 @@ number. Replay checks every row against the original trace, each user
 timer against its participating batches and the sum of unique batches
 against the service counter. Keep these probes out of release rates.
 
+For these two greedy Q2 probes, `verify_transition` also matches
+each multi-user target width to the sum of the per-user budgets
+capped at two. Calls 82–85 cover the 16, 16, 15, 14 transition.
+The CPU `qwen-gdn-pair-lifetime` fixture uses the emitted counts for
+calls 82 and 83 to check pending state on the first ordinary call.
+Only 11 narrower calls have two target positions for every user,
+six between complete prompt turns and five after the first user
+finishes. Of the three six-user calls in the tail only two qualify
+by shape. These counts establish neither numerical parity for a
+wider dispatch rule nor any speedup.
+
 The original remote parser rejected the additional record. The replay
 first verifies the closed inventory and reproduces the exact failure.
 It then passes the original stream to the cost validator and omits only
