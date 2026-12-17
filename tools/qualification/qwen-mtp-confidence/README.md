@@ -1,5 +1,25 @@
 # Greedy vector proposal confidence on Halo
 
+## Matched Q2 corrected requests
+
+Run from the qualification tree with the retained December 17 receipts.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q" -p test_c1_corrected.py
+python3 -B "$q/c1_corrected_result.py" evidence --table
+```
+
+`c1_corrected.py` is the frozen reviewer. The eight single-user AR
+commands derive from the C8 corrected arm with cohort-only flags removed
+and cold-exclusive selected explicitly. The cohort had that default.
+The comparison binds both releases, the same executable and tokenizer,
+each physical input, the host routes, complete observed state sections
+and generated IDs. Output digests cover signed little-endian 32-bit IDs
+excluding the stop. A natural stop includes a final zero-output decode.
+A matching answer can fail the task oracle. No rate comes from these
+instrumented processes. Use the paired timing runs for PP and TG.
+
 ## Mixed C8 prompt replay
 
 From the qualification worktree with retained evidence, run

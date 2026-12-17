@@ -66,6 +66,9 @@ The [eight-user Q2 task check](docs/PROGRESS.md#december-17--q2-serial-task-qual
 found no decode starts during 64 complete cold prefills. Eight rows
 resumed after the final prompt of each cohort. AR and all three MTP
 settings passed 8/8 direct and 4/8 corrected tasks with identical outputs.
+In [eight single-user controls](docs/PROGRESS.md#december-17--q2-corrected-tasks-at-one-and-eight-slots),
+the same four corrections failed. All 331 generated IDs and all 1,024
+observed sections at the end of prefill matched between C1 and C8 AR.
 
 The [matched Q2 AR and MTP run](docs/PROGRESS.md#december-17--matched-q2-ar-and-mtp)
 on the shared core confirmed 24 exclusive intervals across three probes.

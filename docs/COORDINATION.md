@@ -1,3 +1,27 @@
+## December 17 — Q2 C1 release
+
+Released at 22:03:41 UTC. The preflight, eight AR commands and review
+exited 0. Peak CPU sample 83.25 °C. All 69 hashes and two empty
+external scans verified. Strong closure
+`d239671f46e58ca89354ea8b9f398e30f065175c6b53d2df2c0f5391daabeaea`,
+release `6c24ff7853ef6d4d4c32262d78a774807c75b3f6aa5dac0552af93ab1c17ced5`.
+The campaign added 1,327,443 bytes, leaving 403,672,793 under the cap
+with 377.38 GiB free on the volume. No reservation carried over.
+
+## December 17 — Halo Q2 C1 corrected tasks
+
+One G01.B/C window `g01-q2-c1-corrected-20261217-r1`.
+Plan `6148e6179537475f98977ca8d047898b610d51d2421e0e63fa61ff0333f2e100`.
+Require the Q4 14K release, pinned registry and boot, exclusive registry
+lock, empty KFD, RAM, model identity, retained executable and space checks
+before staging. Same owner waiver of the five original descriptors.
+One masked preflight and eight single-user 8K AR jobs on the C8 probe
+with cold-exclusive scheduling, no SSD store or performance claims.
+Limit each model command to 249 seconds, the window to 2,180 seconds
+and CPU to 100 °C. Keep at most 14 MiB with a 300 GiB free floor.
+Require independent review, owned retirement, strong closure, release
+and external verification. No service changes or future grant.
+
 ## December 17 — Halo 14K chat release
 
 Released at 21:51:51 UTC after the masked preflight, four chat jobs

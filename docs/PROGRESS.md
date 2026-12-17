@@ -1,3 +1,27 @@
+## December 17 — Q2 corrected tasks at one and eight slots
+
+G01.B/C, ECO-P0-05. [Offline replay and scope](../tools/qualification/qwen-mtp-confidence/README.md#matched-q2-corrected-requests).
+The eight single-user controls used the same Halo Q2 probe from
+`c3e7edde6` as the earlier C8 cohort. Each fresh process consumed the
+same 8,192 physical IDs as its C8 row in four 2,048-token chunks with
+no KV reuse. All 128 observed sections per user matched at prefill
+return, including logits. All 331 output IDs and eight stops matched
+in AR. Filter omitted UV, deduplication used the wrong order, paths
+retained file.txt and order placed Eve before Gus in both modes.
+These failures reproduce without peers. The comparison cannot isolate
+a shared model, template or implementation issue.
+
+Local evidence `evidence/g01-q2-c1-corrected-20261217-r1/` includes the
+frozen plan, probe logs, 69 checked hashes, independent review, two
+external scans and four offline regression tests. Both scheduler CTests
+passed in the normal and ASan/UBSan builds. The first sandboxed run
+exited 8 because LeakSanitizer could not inspect the processes. The
+unrestricted repeat passed with leak detection. In the six-plus-two
+fixture, FAIR started seven decode batches inside incomplete prefills,
+SWEEP three and cold-exclusive zero. One batch ran between owners in
+cold-exclusive and eight rows resumed. These controls supply no GPU
+timings. No change to scheduling policy or kernel defaults.
+
 ## December 17 — Two Q4 chat controls with natural stopping
 
 The [native chat replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/projection/natural/README.md)
