@@ -348,6 +348,17 @@ core, C8 MTP, native 16K context per user, chunk 2048, prefill capacity
 No profiler ran. Peak CPU temperature across the six commands was
 91.375 °C. All three releases passed the independent retirement check.
 
+Across the eight historical cold and SSD controls the offline audit
+matched 5,531 preparations at 694 distinct user/offset pairs. Available
+grants varied at 520 pairs. At the five positions with different
+proposal counts, all six omissions had a peer with the same grant.
+Each omission followed a batch and used an unseeded single. Where a
+proposal was issued, its acceptance outcome agreed at the same position.
+The 21 absent anchors at user 3 offsets 90, 124, 125 and 126 each
+followed an accepted draft that covered that token. No difference in
+these counts remains unexplained. This does not establish hidden-state
+identity or validate the opt-in policy on restored sessions.
+
 The [replay](../tools/qualification/qwen-mtp-confidence/README.md#cold-handoff-audit)
 also checks the 80 MiB cap per window and 300 GiB free reserve.
 R1 wrote all executable blocks. R2 and R3 reused them without changes.

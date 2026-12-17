@@ -2,7 +2,7 @@
 import unittest
 
 from q2_transition_report import compare, decisions
-from q2_resume_report import handoffs
+from q2_resume_report import handoffs, reconcile
 
 
 def stream():
@@ -20,6 +20,23 @@ def recorded():
 
 
 class TransitionReport(unittest.TestCase):
+    def test_require_a_peer_with_the_same_grant(self):
+        baseline, peer = stream(), stream()
+        peer[1][2], peer[1][6], peer[1][9], peer[1][10], peer[1][12] = 2, 2, 0, 1, 1
+        streams = {"cold": (4096, 0, [baseline]), "hot": (4096, 8, [peer])}
+        gap, = reconcile(streams)["differences"]
+        self.assertEqual((gap["phase"], gap["offset"], gap["peers"]), ("cold", 2, ["hot"]))
+        peer[1][5] -= 1
+        with self.assertRaisesRegex(ValueError, "missing matched grant"):
+            reconcile(streams)
+
+    def test_missing_anchor_requires_a_prior_acceptance(self):
+        a = recorded()["case"][2][0]
+        b = a[:2] + a[3:]
+        streams = {"a": (4096, 0, [a]), "b": (4096, 0, [b])}
+        with self.assertRaisesRegex(ValueError, "missing anchor"):
+            reconcile(streams)
+
     def test_real_handoff_needs_the_previous_predictor_base(self):
         steps = stream()
         steps[1][6], steps[1][8], steps[1][12] = 2, 1, 1

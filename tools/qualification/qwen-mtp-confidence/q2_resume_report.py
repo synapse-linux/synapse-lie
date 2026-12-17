@@ -11,6 +11,7 @@ from halo_storage import budget, inventory
 from q2_ssd_restart import digest
 from q2_ssd_row_report import WINDOW as REFERENCE, PLAN as REFERENCE_PLAN
 from q2_ssd_rows import witness
+from q2_transition_report import decisions, load_streams
 from report import check, read, sha
 
 FIRST = "6c974f2ee888bec41e2aefe8cf119cae837106f5137bdc45a341899f54e592c4"
@@ -93,7 +94,46 @@ def trial(remote, plan, step, reference, order, enabled):
                 events=handoffs(streams, order, enabled, markers))
 
 
+def reconcile(streams):
+    """Compare only shared positions. An accepted draft skips the next anchor."""
+    at = {}
+    for name, (_, hits, users) in streams.items():
+        for user, history in enumerate(users):
+            for i, row in enumerate(history):
+                group_tail = bool(i and history[i-1][10] and row[9] and row[5] > 1)
+                point = at.setdefault((user, row[4]-2048), {})
+                check(name not in point, "repeated anchor")
+                point[name] = (row[5], row[12], row[13], group_tail, hits)
+    skipped, differences = [], []
+    for (user, offset), point in sorted(at.items()):
+        missing = streams.keys() - point.keys()
+        if missing:
+            preceding = at.get((user, offset-1), {})
+            check(all(name in preceding and preceding[name][2] == 1 for name in missing),
+                  "missing anchor without an acceptance")
+            skipped.append(dict(user=user, offset=offset, skipped=len(missing)))
+        values = set(point.values())
+        if len({(draft, accepted) for _, draft, accepted, _, _ in values}) == 1:
+            continue
+        check(len({accepted for _, draft, accepted, _, _ in values if draft}) == 1,
+              "inconsistent acceptance at the same frontier")
+        for name, (grant, draft, accepted, tail, hits) in point.items():
+            check(draft == int(not tail) and grant > 1, "unexplained proposal change")
+            if tail:
+                peers = sorted(k for k, item in point.items() if item[:2] == (grant, 1))
+                check(peers and not accepted, "missing matched grant")
+                differences.append(dict(user=user, offset=offset, phase=name, hits=hits,
+                                        grant=grant, peers=peers))
+    return dict(frontiers=len(at), unequal_grants=sum(len({r[0] for r in p.values()}) > 1
+                for p in at.values()), skipped=skipped, differences=differences)
+
+
 def report(evidence):
+    _, streams = load_streams(evidence)
+    gaps = reconcile(streams)
+    check({(x["phase"], x["user"], x["offset"]) for x in gaps["differences"]} ==
+          {(x["phase"], x["user"], x["offset"]) for _, x in decisions(streams) if x},
+          "unmatched transition")
     ref, _, _ = release(evidence / REFERENCE, REFERENCE_PLAN)
     path = evidence / REFERENCE / "remote" / "q2-16k-cold.jsonl"
     log = list(map(json.loads, path.read_bytes().splitlines()))
@@ -146,6 +186,7 @@ def report(evidence):
     disks = [row["disk"] for row in result.values()]
     delta = disks[-1]["free_after_bytes"] - disks[0]["available_at_admission"]
     return dict(reference=REFERENCE_PLAN, original_ids_matched=matched, timing_claim=False, windows=result,
+                historical_controls=gaps,
                 free_change_bytes=delta, between_windows_bytes=delta-sum(s["free_change_bytes"] for s in disks))
 
 
