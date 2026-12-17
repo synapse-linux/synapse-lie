@@ -1,3 +1,23 @@
+## December 17 — Q4 expert arithmetic under matched decode
+
+The [component replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/README.md)
+compares raw scores before forcing identical continuation tokens.
+At 14K the logit difference for 11 versus 248068 falls from
++2.16186 to −0.32175 without requiring either the GDN panel or HC
+deferral. All extended variants agree at all 35 later short-control
+positions. At 10K–18K on the held-out corpus, wide and full agree at
+640/640 positions. Against the automatic cutoff mean negative log
+likelihood rises by 0.000993 and top-1 matches fall from 50 to 47.
+Keep the prefill paths available independently of decode and retain
+the default until the numerical and quality gates are resolved.
+
+The first submission failed on a forbidden forced stop token.
+The corrected inputs preserve all decision prefixes. All 11 new
+commands and the review passed. The previous binary was relinked
+with a host observer. Its HIP image is unchanged. No throughput was
+collected for acceptance. The local replay passed 47 CPU tests and
+reconstructed both the 12K and component reports byte for byte.
+
 ## December 17 — Q4 prefill state and the first choice at 12K
 
 The [crossed prefill controls](../tools/qualification/row-backing/residency/late/profile/integrated/choices/README.md)

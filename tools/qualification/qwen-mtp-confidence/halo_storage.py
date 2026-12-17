@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: MIT
 """Read-only space checks for cold Halo runs and the retained G01 campaign."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -12,6 +13,38 @@ G01_LIMIT_BYTES = 28 << 30
 G01_RESERVE_BYTES = 300 << 30
 G01_STAGE_BYTES = 80 << 20
 G01_PROFILER_BYTES = 8 << 20
+
+# December 17 post-export inventory, including all earlier failures.
+# Charge only verified sets of three small receipts separately from now on.
+G01_SEALED_BYTES = 30064770849
+G01_LEDGER_BYTES = 16 << 10
+G01_RECEIPTS = ("admission.json", "strong-closure.json", "release.json")
+
+
+def receipt_headroom(root, policy, retained):
+    """Reserve only metadata after complete export to two verified local copies."""
+    requested = policy["max_run_bytes"]
+    if (policy.get("keep") != list(G01_RECEIPTS) or policy.get("retained_bytes") != requested
+            or not 0 < requested <= 2048 or policy.get("profiler_scratch_bytes", 0)
+            or policy.get("reconciled_bytes") != retained
+            or policy.get("campaign_limit_bytes") != G01_SEALED_BYTES + G01_LEDGER_BYTES):
+        raise ValueError("invalid receipt budget")
+    total = 0
+    for label, files in policy["archived_receipts"].items():
+        stage = root.parent/label
+        if (not label.startswith("g01-") or label != Path(label).name or stage.is_symlink()
+                or set(files) != set(G01_RECEIPTS) or {p.name for p in stage.iterdir()} != set(files)):
+            raise ValueError("unexpected receipt directory")
+        used = 0
+        for name, sha in files.items():
+            path = stage/name
+            used += _file_bytes(path, root.parent.stat().st_dev)
+            if used > 2048 or hashlib.sha256(path.read_bytes()).hexdigest() != sha:
+                raise ValueError("receipt changed")
+        total += used
+    if retained != G01_SEALED_BYTES + total or total + requested > G01_LEDGER_BYTES:
+        raise ValueError("unreconciled inventory or receipt limit")
+    return G01_LEDGER_BYTES - total - requested
 
 
 def campaign_inventory(parent):
@@ -129,9 +162,13 @@ def check_stage(root, policy, *, before=False, closeout=0, capturing=False):
     campaign = {}
     if retained is not None:
         headroom = G01_LIMIT_BYTES - retained - remaining - limit
+        ceiling = G01_LIMIT_BYTES
+        if "archived_receipts" in policy:
+            headroom = receipt_headroom(root, policy, retained)
+            ceiling = G01_SEALED_BYTES + G01_LEDGER_BYTES
         if headroom < 0:
             raise ValueError("G01 campaign limit exceeded, reconcile retained artifacts")
-        campaign = dict(campaign_bytes=retained, campaign_limit_bytes=G01_LIMIT_BYTES,
+        campaign = dict(campaign_bytes=retained, campaign_limit_bytes=ceiling,
                         campaign_headroom_bytes=headroom)
     return dict(available_bytes=free, logical_bytes=used, remaining_bytes=remaining,
                 profiler_bytes=scratch, profiler_limit_bytes=limit,

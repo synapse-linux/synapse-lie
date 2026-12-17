@@ -203,6 +203,13 @@ measure decode on identical continuations as well as free generation.
 The original CPU review failed on decimal rounding. The corrected
 offline review retained the failure and verified the recorded scores.
 
+The [14K component comparison](tools/qualification/row-backing/residency/late/profile/integrated/choices/components/README.md)
+reproduced the change from ID 11 to 248068 with six identical
+preceding draws. The wide expert path was sufficient. Adding the
+GDN panel and deferred HC left all 640 later corpus score vectors
+unchanged relative to wide alone. Against the 8K cutoff, the wide
+path changed 15 top choices. Broader task quality remains open.
+
 The follow-up [late MTP target control](docs/reference/ABI.md)
 requires both the extended Q4 profile and
 `LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1`. It allows only the shared

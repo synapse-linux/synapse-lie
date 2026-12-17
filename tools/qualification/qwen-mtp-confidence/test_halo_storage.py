@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: MIT
+import hashlib
 import os
 from pathlib import Path
 import subprocess
@@ -8,12 +9,50 @@ import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
 
-from halo_storage import budget, check_stage, inventory, profiler_prefix
+from halo_storage import G01_RECEIPTS, budget, check_stage, inventory, profiler_prefix
 
 POLICY = dict(min_free_bytes=4096, max_run_bytes=512, stores=0, ssd_max_bytes=0)
 
 
 class ColdStage(unittest.TestCase):
+    @patch("halo_storage.G01_RESERVE_BYTES", 4096)
+    @patch("halo_storage.G01_SEALED_BYTES", 100)
+    @patch("halo_storage.G01_LIMIT_BYTES", 100)
+    @patch("halo_storage.G01_LEDGER_BYTES", 2048)
+    def test_receipt_only_inventory_is_fixed_and_hash_bound(self):
+        with tempfile.TemporaryDirectory() as parent:
+            root = Path(parent)
+            (root/"g01-original").write_bytes(bytes(100))
+            stage = root/"g01-fresh"
+            policy = dict(POLICY, archived_receipts={}, reconciled_bytes=100,
+                          campaign_limit_bytes=2148, keep=list(G01_RECEIPTS), retained_bytes=512)
+            with self.assertRaisesRegex(ValueError, "campaign limit"):
+                check_stage(stage, POLICY, before=True)
+            self.assertEqual(check_stage(stage, policy, before=True)["campaign_headroom_bytes"], 1536)
+            last = root/"g01-released"
+            last.mkdir()
+            for name in G01_RECEIPTS:
+                (last/name).write_bytes(bytes(256))
+            policy["reconciled_bytes"] += 768
+            with self.assertRaisesRegex(ValueError, "unreconciled"):
+                check_stage(stage, policy, before=True)
+            policy["archived_receipts"][last.name] = dict.fromkeys(
+                G01_RECEIPTS, hashlib.sha256(bytes(256)).hexdigest())
+            self.assertEqual(check_stage(stage, policy, before=True)["campaign_headroom_bytes"], 768)
+            for change in (dict(keep=["bench"]), dict(profiler_scratch_bytes=1),
+                           dict(max_run_bytes=1281, retained_bytes=1281),
+                           dict(campaign_limit_bytes=2149), dict(max_run_bytes=5120)):
+                with self.assertRaises(ValueError):
+                    check_stage(stage, dict(policy, **change), before=True)
+            (last/"extra").touch()
+            with self.assertRaisesRegex(ValueError, "unexpected receipt"):
+                check_stage(stage, policy, before=True)
+            (last/"extra").unlink()
+            (last/G01_RECEIPTS[0]).write_bytes(b"x"*256)
+            with self.assertRaisesRegex(ValueError, "receipt changed"):
+                check_stage(stage, policy, before=True)
+            self.assertFalse(stage.exists())
+
     def test_campaign_cannot_relax_disk_policy(self):
         bounds = dict(POLICY, min_free_bytes=300 << 30, max_run_bytes=80 << 20,
                       profiler_scratch_bytes=8 << 20)

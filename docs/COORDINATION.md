@@ -1,3 +1,57 @@
+## December 17 — Q4 matched continuations without forced stop tokens
+
+Halo only, `g01-q4-components-14k-20261217-r2`, plan
+`79133f6f441ee473fd6f9e0e1a8b23e2565630bdde00fc4d427240d0ac2908aa`.
+Use the same scope, controls, limits and closeout as r1 below with
+fresh admission and its released predecessor. Replace only the TG7
+tails starting at the disallowed stop token (offset 4 at 10K, 6 at
+16K) with physical corpus IDs. No comparison to free AR beyond those
+decisions. Verify the three retained predecessor receipts by size
+and digest within the same cumulative ledger. Reconciled inventory
+30,064,772,290 bytes. No other work or future grant.
+
+Admitted 12:29:15 UTC and released 12:40:09 UTC. Masked preflight,
+11 model commands and masked review exited zero. Peak sampled CPU
+86.25 °C. Both external ownership and KFD scans clear.
+Strong `539f4729899707999c79d376153ff56b2b3430a1a66af7fe96be34c5e3d0e49b`,
+release `9dc7515a7c6d23fbcc3f32e58be5fdc853269926095c72640fcd0d89993d26b0`.
+Verified both local copies of all 82 files. After the same three
+service exclusions, retired only the 79 verified temporary duplicates.
+Three receipts total 1,423 bytes. The final inventory is 30,064,773,713
+bytes with 13,520 receipt bytes remaining and 377.56 GiB free.
+
+## December 17 — Q4 prefill components under identical continuation
+
+Halo only, `g01-q4-components-14k-20261217-r1`, plan
+`6e6b64e12f3c97a36de69678e455c5e97a5303e6acec2def2e7f9de080a95030`.
+Follow the released 12K window below, with the same owner waiver,
+exclusive registry, boot, KFD, model, RAM, disk and 100 °C CPU guards.
+One masked build check, eight original Q4 C1 AR TG7 controls,
+three TG128 held-out walks to 18K and one independent masked review.
+Limit each model command to 210 seconds and the window to 2,100 seconds.
+The host observer reads logits before imposing common tokens. No timing
+claim, service, SSD store, tuning, build on Halo, profiler or future grant.
+
+Seal the reconciled 30,064,770,849 bytes at the previous release.
+The usual 28 GiB cap stays in place for ordinary stages. For verified
+exports only, allow a separate cumulative 16 KiB for the three closure
+receipts per window, at most 1,600 new bytes here. No new retained
+workload bytes. Require 300 GiB free and at most 64 MiB transient.
+Retain previous evidence including the reconciled December 11 release.
+Verify both local copies, then retire only this stage's verified
+duplicates as below. Keep all artifacts on any verification failure.
+
+Admitted 12:24:49 UTC, released 12:25:26 UTC. Masked preflight
+exited zero. The first model command exited 1 when the diagnostic
+attempted to force stop ID 248046 at 10K. The runner stopped before
+the other commands and review. All 33 available raw vector digests
+match free AR. Peak sampled CPU 75.125 °C. Both external scans clear.
+Strong `8754702cb6d92da84a5d700c43df2dfb9f5b2f0edf3db3df10dbdbdec7f843f8`,
+release `ae8f3ceb802c1d4c4b47143c759193b213f8c2635b5a6608c79ed9aad6c59051`.
+Verified the exact failure and both local copies of all 17 artifacts
+before retiring 14 remote duplicates. The three receipts use 1,441
+bytes. Ordinary stop-token policy remains intact.
+
 ## December 17 — Q4 incremental scores across restored prefixes
 
 Halo only, `g01-q4-choice-12k-20261217-r1`, plan
