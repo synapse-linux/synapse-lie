@@ -209,6 +209,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">MTP automatic</th><td data-label="Pooled PP">1151.58</td><td data-label="PP range">1151.20–1152.12</td><td data-label="Pooled TG">86.87</td><td data-label="TG range">86.67–87.06</td><td data-label="Calls per cohort">99</td><td data-label="Mean ms per call">119.07</td></tr>
   </tbody></table></div>
   <p>Ranges show individual cohort rates in tokens/s. Four separate traces covered 32 exclusive turns and 128 chunks. Decode resumed between prompts and reached eight rows after the last prompt. All 128 measured streams matched their controls. MTP needed fewer calls but each cost 119.07 ms, above the 117.12 ms needed to match AR. <a href="data/g01-halo-q2-c8-integrated-2026-12-17.json">Clocks, traces and comparisons</a>.</p>
+  <p>The <a href="data/g01-halo-q2-c8-width-cost-2026-12-17.json">Q2 decode by batch width</a> diagnostic held prefill serial. With all eight users decoding, MTP reached 94.50 tokens/s versus 91.69 in AR. After the first user finished, MTP averaged 64.40 versus 69.14 in AR. It generated 75 tokens in this final stage versus 28 for AR. The original reviewer rejected the new timing record. A corrected offline replay reconciled all 468 calls. Keep these probes separate from the benchmark above.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-q2-c8-ram">
