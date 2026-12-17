@@ -591,6 +591,39 @@ static int mtp_first_chunk_default() {
  const lie_qwen_attention_model_request qualified{
      chunk,0,24,2,256,4,capacity/128,chunk,capacity,false,false,true};
  CHECK(lie_qwen_attention_mtp_f32_prefill_default(&qualified));
+ // Eight configured decode slots only affect prompt admission. A decode
+ // row, verifier, partial prompt or restored suffix must stay on its path.
+ auto c8 = qualified;
+ c8.context_capacity = 16384;
+ c8.mask_words = c8.context_capacity / 128;
+ CHECK(lie_qwen_attention_q4_c8_dense_prefill(&c8, true));
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(nullptr, true));
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&qualified, true));
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&c8, false));
+ for (unsigned rows : {1u,2u,3u,8u,16u,2047u,2049u}) {
+  auto other = c8;
+  other.rows = rows;
+  CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ }
+ auto other = c8;
+ other.ordinary_prefill = false;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ other = c8;
+ other.last_only = true;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ other = c8;
+ other.start_pos = chunk;
+ other.sparse = true;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ other = c8;
+ other.context_capacity = 262273;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ other = c8;
+ --other.scratch_rows;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ other = c8;
+ --other.heads;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
  lie_qwen_attention_plan wide{};
  CHECK(lie_qwen_attention_f32_quad_dense_plan(&qualified, &wide));
  CHECK(wide.heads_per_block == 4 && !wide.sparse &&

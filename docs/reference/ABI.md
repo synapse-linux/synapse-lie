@@ -4423,6 +4423,25 @@ from 2K through 8K. A diagnostic override can exercise the wider
 context bound independently.
 
 
+### Q4 C8 dense prefill control
+
+On the optimized gfx1151 provider with grouped F32 attention,
+`LIE_DIAG_QWEN_Q4_C8_F32_PREFILL=1` admits a diagnostic path.
+The engine reads it at construction. Require eight configured
+decode slots, 16,384 positions, 2,048 scratch rows, text only and
+all 48 routed layers in Q4_K / Q4_K / MXFP4 format. The existing
+SSD identity includes the Q4 diagnostic environment.
+
+The C17 guard `lie_qwen_attention_q4_c8_dense_prefill` validates
+the initial full dense prompt chunk and the attention geometry.
+Use the existing head-group dispatch only under ordinary prompt
+admission. This includes AR and eligible shared lazy MTP target
+prefill. Later sparse chunks, partial rows, draft and verification
+work, decode and last-only calls retain their prior selection.
+The switch never sets the C1 MTP mode or enables speculation.
+Keep the option off by default until the integrated comparison
+checks dispatch, demand, output quality and both phase timers.
+
 ### Qualified F32 head-group prefill on gfx1151
 
 `lie_qwen_attention_head_pair_prefill_plan` selects a grid of 12

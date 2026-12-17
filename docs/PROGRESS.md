@@ -1,3 +1,20 @@
+## December 17 — Q4 C8 dense prefill selection
+
+The December 12 private experiment improved prefill in both orders
+under FAIR and cold exclusion. Its aggregate TG loss exceeded the
+original allowance in three of the four comparisons. Keep those
+outcomes. The [new option](reference/ABI.md#q4-c8-dense-prefill-control)
+routes the measured geometry through the existing F32 prompt plan
+without borrowing a C1 MTP flag or changing any decode selector.
+AR and shared MTP target prefill can be measured independently.
+
+The pre-change composition test failed with CTest exit 8. After
+the change both launch fixtures, the expert route, the composed
+source contract and SSD identity passed. The four executable cases
+also passed with ASan/UBSan. Syntax checks of both generated host
+translation units passed with a narrowing warning in HcProjection.
+These checks do not qualify device execution or rates.
+
 ## December 17 — Q4 expert arithmetic under matched decode
 
 The [component replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/README.md)

@@ -388,6 +388,20 @@ if(ar_quad_owner_gate LESS 0 OR ar_quad_weight_gate LESS 0)
 endif()
 string(JSON paired_executor_header GET "${paired_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.hpp)
 string(FIND "${paired_engine}"
+  "if (options.decode_concurrency == 8 && options.max_context == 16384 &&\n            exec.max_batch == 2048 && !(m->vision_ && *m->vision_) &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q4_C8_F32_PREFILL\"))) {\n          const auto& layers = m->weights_->layers;\n          exec.lie_c8_q4_f32_prefill = layers.size() == 48"
+  c8_q4_owner)
+string(FIND "${paired_executor}"
+  "(options_.lie_c1_f16_stack || mtp_f32_prefill ||\n       (options_.lie_c8_q4_f32_prefill &&\n        lie_qwen_attention_q4_c8_dense_prefill(&f32_request, antirez_attention && !antirez_q2)))"
+  c8_q4_prompt)
+string(REGEX MATCHALL "options_\\.lie_c8_q4_f32_prefill" c8_q4_consumers "${paired_executor}")
+list(LENGTH c8_q4_consumers c8_q4_count)
+if(c8_q4_owner LESS 0 OR c8_q4_prompt LESS 0 OR NOT c8_q4_count EQUAL 1 OR
+   NOT paired_executor_header MATCHES "lie_c8_q4_f32_prefill\\{false\\}" OR
+   guarded_engine MATCHES "LIE_DIAG_QWEN_Q4_C8_F32_PREFILL" OR
+   selected_executor MATCHES "lie_c8_q4_f32_prefill")
+  message(FATAL_ERROR "C8 Q4 F32 must be opt-in and consumed only by target prefill")
+endif()
+string(FIND "${paired_engine}"
   "if (options.decode_concurrency == 1 && m->HasMtp() &&\n            !static_cast<bool>(m->vision_ && *m->vision_))"
   mtp_f32_owner_gate)
 string(FIND "${paired_executor}"

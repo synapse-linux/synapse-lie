@@ -333,6 +333,14 @@ static bool grouped_softmax_eligible(const lie_qwen_attention_model_request *r) 
         r->rows == F32_CHUNK_ROWS && lie_qwen_attention_f32_compact_four_default(r->start_pos);
 }
 
+bool lie_qwen_attention_q4_c8_dense_prefill(const lie_qwen_attention_model_request *r,
+                                          bool antirez_q4) {
+    lie_qwen_attention_plan plan;
+    return antirez_q4 && r && r->context_capacity == F32_EARLY_CAPACITY &&
+        r->start_pos == 0 &&
+        f32_prefill_plan(r, true, F32_TRIPLE_FRONTIER, F32_TRIPLE_FRONTIER, &plan);
+}
+
 bool lie_qwen_attention_mtp_f32_prefill_default(const lie_qwen_attention_model_request *r) {
     if (!r || !r->ordinary_prefill || r->last_only || r->rows != F32_CHUNK_ROWS)
         return false;

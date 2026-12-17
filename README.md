@@ -224,8 +224,12 @@ The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELI
 on Halo used eight 2K prompts, MTP and the same binary in both orders.
 The existing F32 selector raised prefill throughput 8.88% and 8.01%.
 Aggregate decode fell 0.26% and 0.59%, exceeding control variation.
-The selector stays private to this experiment. All 8,192 output IDs
-in the unprofiled comparison matched the AR control.
+All 8,192 output IDs in that unprofiled comparison matched the AR
+control. The [development selector](docs/reference/ABI.md#q4-c8-dense-prefill-control)
+`LIE_DIAG_QWEN_Q4_C8_F32_PREFILL=1` now admits the initial dense
+prompt independently of decode and of the C1 MTP selector. The
+rates above belong to the earlier private build. The integrated
+selector requires its own AR and MTP GPU qualification.
 
 The [Halo Q2 C8 input comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-input-crossover)
 uses one binary with two sets of eight physical 8K prompts. MTP reaches

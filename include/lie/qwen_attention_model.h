@@ -88,6 +88,10 @@ bool lie_qwen_attention_f32_compact_four_default(uint32_t first_position);
 uint32_t lie_qwen_attention_f32_compact_default_heads(uint32_t first_position, bool antirez_q2);
 bool lie_qwen_attention_grouped_softmax_default(const lie_qwen_attention_model_request *request, bool antirez_q2);
 bool lie_qwen_attention_mtp_f32_prefill_default(const lie_qwen_attention_model_request *request);
+/* Opt-in eight-slot text engine. Admit the first Q4 dense prompt chunk
+ * at the measured 16K allocation only. No draft or decode policy input. */
+bool lie_qwen_attention_q4_c8_dense_prefill(const lie_qwen_attention_model_request *request,
+                                          bool antirez_q4);
 /* Original Q2 wave-local keys at the measured 256K allocation. */
 bool lie_qwen_attention_q2_wave_keys_default(const lie_qwen_attention_model_request *request);
 /* Original Q4 four-head finalization at the measured 256K allocation. */
