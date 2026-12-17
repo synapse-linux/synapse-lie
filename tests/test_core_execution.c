@@ -184,8 +184,9 @@ static void cold_prefill_waits_for_decode_fence(void) {
 
 /* A restored prefix avoids the cold decode pause. Its remaining chunks still
  * form one prompt, even if an asynchronous region waits for a device fence. */
-static void eight_slots_serialize_reused_suffix(void) {
+static void eight_slots_serialize_reused_suffix(unsigned restored_mask) {
     enum { USERS=LIE_SCHEDULER_ROWS };
+    assert(restored_mask & 1u);
     execution_fixture_reset(5,EXEC_FIXTURE_OK);
     lie_core_options o=options(8,false);
     o.max_active=USERS;
@@ -193,47 +194,63 @@ static void eight_slots_serialize_reused_suffix(void) {
     o.prefix_cache_bytes=1u<<20;
     o.cache_policy.enabled=false;
     lie_core *core=start(&o);
-    lie_job *seed=submit(core,1,4,1);
-    retired(seed,LIE_FINISH_LENGTH);
-    lie_job_release(seed);
+    for(unsigned i=0;i<USERS;++i)if(restored_mask & (1u<<i)){
+        lie_job *seed=submit(core,(int32_t)i+1,4,1);
+        retired(seed,LIE_FINISH_LENGTH);
+        lie_job_release(seed);
+    }
     assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
     execution_fixture_hold(1,true);
     lie_job *jobs[USERS]={submit(core,1,16,1)};
     for(unsigned n=0;n<5000 && !execution_fixture_snapshot().waiting[1];++n)
         pause_short();
     assert(execution_fixture_snapshot().waiting[1]);
-    for(unsigned i=1;i<USERS;++i)jobs[i]=submit(core,(int32_t)i+1,12,1);
+    for(unsigned i=1;i<USERS;++i)
+        jobs[i]=submit(core,(int32_t)i+1,restored_mask & (1u<<i) ? 16 : 12,1);
     execution_fixture_hold(1,false);
     for(unsigned i=0;i<USERS;++i){
         lie_job_info j=retired(jobs[i],LIE_FINISH_LENGTH);
-        assert(j.cached_tokens==(i ? 0u : 4u) && j.prefill_tokens==12 && j.output_tokens==1);
+        assert(j.cached_tokens==(restored_mask & (1u<<i) ? 4u : 0u));
+        assert(j.prefill_tokens==12 && j.output_tokens==1);
         lie_job_release(jobs[i]);
     }
-    uint64_t suffix=0,active=0,cold=0;
-    unsigned grants=0,chunks=0,prompts=0;
+    uint64_t ids[USERS]={0},active=0,cold=0;
+    unsigned admitted=0,grants=0,chunks=0,reused=0,completed=0;
     lie_schedule_event e;lie_schedule_event_init(&e);
     while(lie_core_trace_next(core,&e)==1){
+        if(e.kind==LIE_TRACE_ADMITTED){
+            assert(admitted<USERS && e.jobs[0]);
+            ids[admitted++]=e.jobs[0];
+            continue;
+        }
+        unsigned i=0;
+        while(i<admitted && ids[i]!=e.jobs[0])++i;
+        assert(i<admitted);
+        unsigned bit=1u<<i;
         if(e.kind==LIE_TRACE_PREFILL_REUSED){
-            assert(!suffix && !cold && e.tokens[0]==4);
-            suffix=e.jobs[0];
+            /* Peer restores may finish while another suffix holds its turn. */
+            assert((restored_mask & bit) && !(reused & bit) && e.tokens[0]==4);
+            reused|=bit;
         }else if(e.kind==LIE_TRACE_COLD_PREFILL_ACQUIRED){
-            assert(!active && !cold && suffix && e.jobs[0]!=suffix);
-            cold=e.jobs[0];++grants;
+            assert(!active && !cold && !(restored_mask & bit) && !(grants & bit));
+            cold=e.jobs[0];grants|=bit;
         }else if(e.kind==LIE_TRACE_COLD_PREFILL_RELEASED){
-            assert(!active && cold==e.jobs[0]);
+            assert(!active && cold==e.jobs[0] && (completed & bit));
             cold=0;
         }else if(e.kind==LIE_TRACE_PREFILL_BEGIN){
             if(!active)active=e.jobs[0];
-            assert(active==e.jobs[0] && active==(cold ? cold : suffix));
-            assert(e.positions[0]==4*(chunks+(active==suffix)) && e.tokens[0]==4);
+            assert(active==e.jobs[0] && !(completed & bit));
+            assert(cold ? cold==active : (reused & bit)!=0);
+            assert(e.positions[0]==4*chunks+(cold ? 0u : 4u) && e.tokens[0]==4);
         }else if(e.kind==LIE_TRACE_PREFILL_END){
             assert(active && active==e.jobs[0] && e.status==LIE_OK);
-            if(++chunks==3){active=0;chunks=0;++prompts;}
+            if(++chunks==3){active=0;chunks=0;completed|=bit;}
         }else if(e.kind==LIE_TRACE_DECODE_BEGIN)assert(!cold);
     }
     lie_schedule_info schedule;lie_schedule_info_init(&schedule);
     assert(lie_core_schedule_snapshot(core,&schedule,NULL)==LIE_OK && !schedule.trace_dropped);
-    assert(!active && !cold && prompts==USERS && grants==USERS-1);
+    assert(!active && !cold && admitted==USERS && completed==(1u<<USERS)-1);
+    assert(reused==restored_mask && grants==(completed & ~reused));
     stop(core);
 }
 
@@ -404,7 +421,9 @@ int main(void) {
     for(unsigned i=0;i<sizeof(parts)/sizeof(*parts);++i)parts_and_windows(parts[i]);
     resident_and_seed();provider_window_limit();peer_and_cancel(LIE_SCHEDULE_FAIR);peer_and_cancel(LIE_SCHEDULE_SWEEP);
     decode_cancel();cold_prefill_waits_for_decode_fence();
-    eight_slots_serialize_reused_suffix();
+    eight_slots_serialize_reused_suffix(0x01);
+    eight_slots_serialize_reused_suffix(0x55);
+    eight_slots_serialize_reused_suffix(0xff);
     reused_turn_allows_full_hit_and_drains_on_cancel();
     cancelled_cold_prefill_waits_for_region_retirement();copy_wait_and_peer();
     file_wait_and_parent();separate_core_clients();failures();

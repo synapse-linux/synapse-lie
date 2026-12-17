@@ -1,3 +1,19 @@
+## December 17 — Mixed eight-slot prefill regression
+
+The C17 region fixture holds the first resumed prompt at a device
+fence, admits seven peers and then lets the provider proceed. The
+three cases restore one, four alternating or all eight prefixes. Each
+request computes three chunks. The test associates events with the
+admission ID, checks that the same prompt owns all three chunks, and
+rejects a decode start during a cold turn. Restore notifications alone
+do not grant another prompt a turn. This exercises the default core
+policy with a synthetic provider.
+
+The region lifetime, owner retirement, mixed arrival and reactive
+preparation tests passed five repetitions and three ASan/UBSan
+repetitions. Logs and exit codes are in
+`evidence/g01-q2-c8-mixed-turns-20261217-r1/core-{normal,sanitized}.*`.
+
 ## December 17 — Q2 C8 verification per executor
 
 The [fixed-prompt comparison](#december-17--q2-c8-verifier-comparison-with-serial-prefill),
