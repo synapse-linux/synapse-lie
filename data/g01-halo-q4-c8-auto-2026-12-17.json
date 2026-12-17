@@ -1,0 +1,528 @@
+{
+  "binaries": {
+    "bench": "0eb7ef09bdc46efed6ed9beed0e9b4ad4ce5b8f3a11fb6a3c9edad0dc827fbcf",
+    "native": "5c3f94c6633af3138a69e9ae3928c620bfb0b4ea61feb8576ecb96c6e5ff8c0d",
+    "object": "1ad1893a0242d1035dc3e125d2fb663f416f0db67c9767796f30e6ba29f1bba3",
+    "probe": "d2208e452d92f8810fb5f099cfbf5f11837754dd97d3493d2874d5942eb8f01e",
+    "provider": "35a25011e847b59ccdb9ec93428a7dc698cd927a5f9e013614ed6e0bfabfde69",
+    "server": "d57292a5a1447c44e64236862d8e5673d77fe1779e418d792cb18a656a34eff4"
+  },
+  "control": "e377afddbb41bb0d72f79b0732a1a7cfa0e328774189ddf7b514c45a31bd49d4",
+  "hip": [
+    40613616,
+    "d96fe8c45c3c5ad4eb3ede5605a7d1c6c80647f04a9b8027b823e0d597d73210"
+  ],
+  "inputs": "c360a9abfa70de9670e28497b91a44b289b586a8be790b6ae1e82ed8f92546c9",
+  "label": "g01-q4-c8-auto-20261217-r1",
+  "matches": 32,
+  "receipt": {
+    "details": "40ebd9985500af373e3ad8f3fe4c8240ce4c9832067aca672568cd5af5dec3c9",
+    "hashes": 38,
+    "order": [
+      "ar-off-a",
+      "mtp-auto-a",
+      "mtp-off-a",
+      "ar-auto-a"
+    ],
+    "peak_cpu_mc": 86375,
+    "plan": "7e70596d2b5bf59ccff8e720f0d02392a0e4d0d9a101f4fb60e2d5f5cf4d7073",
+    "release": "96da6a6e319c705bb076d196e2cd315ed33601da05c4ffeedc876648b7ef8cdc",
+    "strong": "26fdf73ea819c01e5cd98b250664a3d61f11246da5e1d571b40f8e2ebcc93e01"
+  },
+  "runs": {
+    "ar-auto-a": {
+      "batches": 133,
+      "counts": [
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        1309914873,
+        1359609914,
+        1409304656,
+        1353788748,
+        1287016076,
+        1288248965,
+        1290694556,
+        1289697599
+      ],
+      "latency": {
+        "first_token_ns": [
+          1362851215,
+          2791527446,
+          4271965867,
+          5703395500,
+          7077009131,
+          8462119252,
+          9857635976,
+          11267999106
+        ],
+        "queue_ns": [
+          17720,
+          1362783547,
+          2791487557,
+          4271929508,
+          5703359732,
+          7076978183,
+          8462090042,
+          9857605076
+        ],
+        "total_ns": [
+          24401353507,
+          24510494351,
+          24608378371,
+          24695922285,
+          24771308976,
+          24837942652,
+          24894200793,
+          24936924195
+        ]
+      },
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 10565635111,
+      "raw": "ba011d4cc089ab44e1d49ee3d5218d638de3cc73aaf2326576fcaedc9aef9659",
+      "singles": 2,
+      "tg_ns": 14198820096,
+      "triples": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "wall_ns": 24937009923
+    },
+    "ar-off-a": {
+      "batches": 133,
+      "counts": [
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        1399047643,
+        1392703909,
+        1392638299,
+        1393436080,
+        1396263671,
+        1394367078,
+        1398094186,
+        1397980869
+      ],
+      "latency": {
+        "first_token_ns": [
+          1453142596,
+          2913852225,
+          4377443016,
+          5849531607,
+          7331845257,
+          8823334502,
+          10326502381,
+          11845321947
+        ],
+        "queue_ns": [
+          31599,
+          1453084088,
+          2913815987,
+          4377411346,
+          5849502167,
+          7331812987,
+          8823301653,
+          10326487782
+        ],
+        "total_ns": [
+          24966731937,
+          25076075794,
+          25173600922,
+          25260851392,
+          25336063037,
+          25402559186,
+          25459215056,
+          25502528074
+        ]
+      },
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 11141398662,
+      "raw": "14d2860793ea20117e5a07b3752df6a1dfcda4d7ab10eed0f0b88d38240f543b",
+      "singles": 2,
+      "tg_ns": 14186497721,
+      "triples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wall_ns": 25502609462
+    },
+    "mtp-auto-a": {
+      "batches": 76,
+      "counts": [
+        [
+          71,
+          70,
+          57
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          65,
+          64,
+          63
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          66,
+          64,
+          62
+        ],
+        [
+          65,
+          63,
+          63
+        ],
+        [
+          73,
+          71,
+          55
+        ],
+        [
+          65,
+          63,
+          63
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        1287598728,
+        1285927359,
+        1282101143,
+        1285881681,
+        1286665451,
+        1286548244,
+        1287470472,
+        1287184669
+      ],
+      "latency": {
+        "first_token_ns": [
+          1352676052,
+          2774811530,
+          4239930254,
+          5761283299,
+          7343467221,
+          9010807965,
+          10703465430,
+          12464787119
+        ],
+        "queue_ns": [
+          10719,
+          1352614934,
+          2774772311,
+          4239894485,
+          5761252949,
+          7343423303,
+          9010770237,
+          10703431780
+        ],
+        "total_ns": [
+          21758273984,
+          22197613928,
+          21199702224,
+          22351745398,
+          21627940990,
+          21635873525,
+          22462308546,
+          21883295917
+        ]
+      },
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 10268214066,
+      "raw": "d418cec699e55f3c18d4fb809f5694dd9ef8d98af8ca0b0b1ec76a2864225870",
+      "singles": 3,
+      "tg_ns": 11981423503,
+      "triples": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "wall_ns": 22462381734
+    },
+    "mtp-off-a": {
+      "batches": 76,
+      "counts": [
+        [
+          71,
+          70,
+          57
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          65,
+          64,
+          63
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          66,
+          64,
+          62
+        ],
+        [
+          65,
+          63,
+          63
+        ],
+        [
+          73,
+          71,
+          55
+        ],
+        [
+          65,
+          63,
+          63
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        1404557111,
+        1398815731,
+        1546086600,
+        1401836028,
+        1403582735,
+        1399698390,
+        1436844779,
+        1402653768
+      ],
+      "latency": {
+        "first_token_ns": [
+          1470170761,
+          2990275168,
+          4716935409,
+          6354080806,
+          8051956903,
+          9802962507,
+          11644525999,
+          13505835358
+        ],
+        "queue_ns": [
+          18949,
+          1470106513,
+          2990235680,
+          4716902190,
+          6354047466,
+          8051915283,
+          9802925877,
+          11644490491
+        ],
+        "total_ns": [
+          22791215142,
+          23229931382,
+          22231962058,
+          23384092502,
+          22659866834,
+          22667812979,
+          23495208106,
+          22916438010
+        ]
+      },
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 11371299081,
+      "raw": "8c6c5fcc781dad58f04336bc699ad8fb095483c7fbffd342a4cdfd80d8df1372",
+      "singles": 3,
+      "tg_ns": 11912746446,
+      "triples": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "wall_ns": 23495282284
+    }
+  },
+  "schema": "synapse-lie.q4-c8-auto.v1",
+  "scope": "Host dispatch and exact output checks only. Instrumented clocks.",
+  "source": "a80caeb7a1b5404614273e188f085847c37a873d",
+  "storage": {
+    "archive_sha256": "61384163174775eb34b205a97980402162c6b5294190880922a06277623d2137",
+    "headroom_bytes": 786,
+    "registry": "1338930ee47b3f1c8a613bc82a73b1b16ffacc06e8a45c78fde29e22548ea6d9",
+    "retained_bytes": 1407,
+    "working_bytes": 64901307
+  }
+}
