@@ -288,6 +288,8 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
 
 <section class="manual-section" aria-labelledby="g01-q4-c8-prompt">
   <h2 id="g01-q4-c8-prompt">Halo Q4 · eight simultaneous 2K prompts</h2>
+  <p>The historical direct timings below used FAIR. The updated multi-user core benchmark defaults to cold-exclusive scheduling, matching the server. Keep the policies separate when comparing rates.</p>
+  <p>A separate <a href="data/g01-halo-q4-c8-http-2026-12-17.json">Q4 HTTP check with eight concurrent callers</a> recorded zero competing prefill or decode starts during 44 cold prompts. Each prompt held the owner through both chunks. Decode reached eight rows after the last release. The four arms passed 44/44 requests across three distinct tasks. The initial reviewer expected a suffix at a cumulative prefix boundary. Offline replay corrected that check. This instrumented run measures behavior only.</p>
   <p>December 17 development build <code>3a881efe6</code>. Each user generates 128 tokens at 16K capacity. The switch changes initial dense prefill only. The table shows aggregate tok/s with the switch off and on, pooled over two cohorts per setting. R2 reverses the order of the comparisons.</p>
   <div class="suite-map-table"><table id="g01-q4-c8-prompt-table"><thead><tr><th scope="col">Series</th><th scope="col">PP off / on</th><th scope="col">TG off / on</th><th scope="col">PP pairs</th><th scope="col">PP spread</th></tr></thead><tbody>
     <tr><th scope="row">R1 AR</th><td data-label="PP off / on">1,219.02 / 1,492.40</td><td data-label="TG off / on">71.69 / 72.01</td><td data-label="PP pairs">+37.78% / +5.95%</td><td data-label="PP spread">39.56%</td></tr>
