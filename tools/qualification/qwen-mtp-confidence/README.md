@@ -1,5 +1,55 @@
 # Greedy vector proposal confidence on Halo
 
+## C1 key prefetch in AR
+
+Use the native C1 bench link line of `41dc051f6` with the C17 object
+from [c1_ar_lookahead.c](c1_ar_lookahead.c) before its libraries. Pass
+`-Wl,--wrap=lie_hip_qwen_attention_head_quad_scatter_ar` and
+`-Wl,--wrap=lie_hip_qwen_attention_head_quad_scatter_prefetch`. Check
+the HIP image against the unmodified benchmark. This link is private
+to a single owner and a single 2K increment. It counts successful host
+submissions. It cannot establish GPU kernel time.
+
+Run the same physical IDs under `--suite corpus-walk-core --ctx-start 2048
+--ctx-max 2048 --ctx-alloc 4096 --step-incr 2048 --prefill-chunk 2048
+--gen-tokens 128 --users 1 --warmups 0 --repetitions 1 --restore replay
+--ignore-eos --kv-live-session-cache off --kv-cache-ram-mb 0` with separate
+output files. The sealed plan pins model, input, binary and order. Within
+each of Q4 then Q2 run ABBA, two MTP controls, BAAB. A sets
+`G01_AR_LOOKAHEAD=0`, B sets it to 1. Only the two controls pass `--mtp`,
+with the switch off. The selector in `src/models/qwen_attention.c` normally
+routes AR to the scatter implementation without key prefetch. The wrapper
+changes only that final submission in B.
+
+Replay locally from the checkout root after collection.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+d=evidence/g01-ar-key-lookahead-20261217-r1
+python3 -B "$q/c1_ar_lookahead.py" "$d"
+python3 -B -m unittest discover -s "$q" -p 'test_c1*py'
+```
+
+| Model | AR A PP / TG | AR B PP / TG | Native MTP PP / TG | PP wins | Median paired PP change by half |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 1682.31 / 30.68 | 1700.70 / 30.70 | 1679.25 / 36.64 | 4/4 | +10.92%, +1.26% |
+| Q4 | 1506.05 / 28.84 | 1721.77 / 28.71 | 1659.88 / 36.78 | 3/4 | −13.79%, +26.92% |
+
+Rates are medians in tokens/s. All AR launches used 128 decode calls,
+zero drafts and zero accepted drafts. All 128 IDs match the archived
+output per model across every arm. Q2 passes this screen. The first
+Q2 control was slow (1403.94), so the remaining paired changes of
++0.78%, +1.42% and +1.09% are important context. Q4 fails. In its first
+trial, at least 1,011,286,016 bytes of process reads fall between the
+first full poll after observed readiness and the earliest possible PP
+completion. The comparison uses the poll before readiness as an early
+bound on PP start. This is a conservative interval, not an attribution
+to a file or a measured wait duration. Zero measured bytes does not
+exclude reads outside it. Do not remove any launch or promote from
+these timings alone.
+
+## Confidence diagnostic
+
 This G01 diagnostic measures the probability of the draft head's local
 winner before verification. The target still makes the same decisions.
 It adds device work, a larger readback and host logging. Do not use

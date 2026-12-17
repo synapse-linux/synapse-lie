@@ -1,3 +1,17 @@
+## December 17 — Isolate key prefetch in AR
+
+The [2K crossover](../tools/qualification/qwen-mtp-confidence/README.md#c1-key-prefetch-in-ar)
+rerouted 12 dense F32 attention calls in a private host link of
+`41dc051f6`. The AR predictor counters stayed zero. The 128 output
+IDs matched within each model and against its archived sequence in
+all 20 launches. The same HIP image reached 1,700.70 versus 1,682.31
+median Q2 PP and 30.70 versus 30.68 TG. Q4 failed the first half of
+the paired gate, including 1,132.67 PP on the first trial. Neither
+the historical 1,732.49 Q4 MTP median nor a single 1,734.54 AR launch
+establishes an AR floor. Keep the two layouts separate and repeat
+with controlled residency before changing the selector. No change
+to production, precision, KV or speculative decoding.
+
 ## December 17 — Scope deferred Q2 prediction to guarded batch builds
 
 The Point build stopped in `engine.cpp` at two references to
