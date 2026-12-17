@@ -22,7 +22,7 @@ ARMS = [arm+"-"+cell for cell in CELLS for arm in ("dec5", "fair")] + ["fair-q2-
 FIRST = [arm+"-"+cell for cell in ("q2-ar", "q2-mtp", "q4-ar", "q4-mtp") for arm in ("dec5", "fair")]
 
 
-def image(path):
+def image(path, *, expected_size=40146792):
     """Hash the complete ELF device section without loading the executable."""
     lines = subprocess.check_output(["readelf", "-SW", path], text=True).splitlines()
     fields, = [line.split(".hip_fatbin")[1].split() for line in lines if " .hip_fatbin " in line]
@@ -30,7 +30,7 @@ def image(path):
     with path.open("rb") as file:
         file.seek(offset)
         body = file.read(size)
-    check(len(body) == size == 40146792, "unexpected HIP image size")
+    check(len(body) == size == expected_size, "unexpected HIP image size")
     return hashlib.sha256(body).hexdigest()
 
 

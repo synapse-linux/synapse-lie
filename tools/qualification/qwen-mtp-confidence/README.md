@@ -13,6 +13,33 @@ the selected logit using 32 waves of 32 lanes. On the subset path the
 distribution covers 98,304 prefix rows plus 1,024 table entries. Its
 denominator can differ from a softmax over the full 248,320 rows.
 
+## HC task replay
+
+Use the unified worktree with its three retained
+`evidence/g01-q2-hc-mixed-quality-20261217-r{1,2,3}/` inventories.
+The reader checks the preceding numerical and C8 releases and the
+December 16 server used for the reflink. It regrades each response
+from the three completed cohorts with the existing task oracle.
+The two interrupted windows remain failures. In R2 only the first two
+arms have complete HTTP receipts. The partial trace and request records
+are diagnostics. R3 checks only the unprofiled replacement. The reader
+also checks the archived profiler fragments and all eight Q2 comparisons
+from the retained December 13 summaries.
+
+```bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/hc_task_report.py" evidence "$v" |
+    cmp - "$v/g01-halo-q2-hc-task-2026-12-17.json"
+python3 -B -m unittest discover -s "$q" -p test_hc_task_gate.py
+```
+
+The client runs only under a private supervised window. The qualified
+inputs, controls and observed exits are in the frozen plans and logs.
+Keep the online review separate from the offline comparison, which
+joins the completed arms across releases. Do not resubmit those plans.
+
 ## HC numerical replay
 
 The private HIP fixture at `fbec82834` compares the two HC directions

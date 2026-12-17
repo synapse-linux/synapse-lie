@@ -46,7 +46,7 @@ def hc_trace(rows, widths):
     return dict(packed=len(groups), one_group=groups.count(1), two_groups=groups.count(2))
 
 
-def evaluate_tasks(root, plan, name):
+def answers_and_widths(root, plan, name):
     def read(suffix):
         return json.loads((root/(name+suffix)).read_bytes())
     mode = "ar" if name.endswith("-ar") else "mtp"
@@ -105,10 +105,36 @@ def evaluate_tasks(root, plan, name):
                   target_rows=Counter(widths), input_digest=digest(prompts), output_digest=digest(outputs),
                   text_digest=digest(answers), per_case={k: digest(v) for k, v in outputs.items()},
                   output_tokens=sum(len(ids[0]) for ids in outputs.values()))
+    return record, widths
+
+
+def evaluate_tasks(root, plan, name):
+    record, widths = answers_and_widths(root, plan, name)
     if name == "quality-packed":
         with (root/"hcq_kernel_trace.csv").open(newline="") as stream:
             record["trace"] = hc_trace(csv.DictReader(stream), widths)
     return record
+
+
+def unprofiled(root, signature):
+    """Audit the replacement HTTP responses only. This cannot satisfy a trace gate."""
+    plan = json.loads((root/"plan.json").read_bytes())
+    check(__debug__ and hashlib.sha256((root/"plan.json").read_bytes()).hexdigest() == signature
+          and json.loads((root/"tokens.json").read_bytes()) == inputs(), "workload mismatch")
+    check(json.loads((root/"preflight-server.stdout").read_bytes()) == plan["assets"]["server"]["identity"],
+          "server mismatch")
+    for step, name in zip(plan["work"], ("preflight-server", "quality-packed"), strict=True):
+        state = json.loads((root/(name+"-exit.json")).read_bytes())
+        cmd = json.loads((root/(name+"-command.json")).read_bytes())
+        check(name == step["name"] and state["actual_exit_code"] == 0 and state["error"] is None
+              and cmd["argv"] == step["argv"] and cmd["env"] == dict(
+                  PATH="/usr/bin:/bin", LANG="C", LC_ALL="C", LD_LIBRARY_PATH="/opt/rocm/lib", **step["env"]),
+              "unexpected command or exit")
+    check(cmd["argv"][0] == "/usr/bin/python3" and cmd["env"]["LIE_DIAG_QWEN_BATCH_HC_UP"] == "1"
+          and not list(root.glob("*kernel_trace.csv")), "unexpected trace or selector")
+    row, widths = answers_and_widths(root, plan, "quality-packed")
+    check(16 in widths and row["pairs"] > 0, "missing GDN pair")
+    return dict(plan_sha256=signature, profiled=False, candidate=row)
 
 
 def review(root, signature):

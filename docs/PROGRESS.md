@@ -305,6 +305,64 @@ kept the same workload and added explicit scratch accounting. Its plan
 reserves 300 GiB free, with 224 MiB for retained files, 96 MiB for temporary
 profiler data and zero SSD checkpoint budget.
 
+## Q2 C8 packed HC task results on December 17
+
+G01.B / ECO-P0-05. On Halo, the 16 greedy tasks produced the same
+physical prompts, output IDs, terminal tokens, text and grades across
+the three completed arms. Each produced 537 output IDs. The same
+four incorrect answers appear in all eight earlier Q2 controls in the
+December 13 reports, including the retained December 5 control.
+This matches answer evidence only. Host revisions, scheduling and
+transport differ across the historical tests.
+
+| Cold-exclusive Q2 HTTP | Direct | With correction | Accepted / drafted | Eight-session batches |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 8/8 | 4/8 | 0/0 | 43 |
+| MTP with deferred GDN | 8/8 | 4/8 | 256/277 | 18 |
+| MTP with deferred GDN and packed HC | 8/8 | 4/8 | 256/278 | 21 |
+
+The failures concern descending sort, the updated filter, keeping the
+last occurrence, and ranking after two times changed. The correction
+input contains a fixed assistant acknowledgement. This fixture does
+not measure adaptation to the model's own earlier answer. The evidence
+cannot separate a shared inference issue from a model limitation.
+
+One server build (`6975adca9`) shared the full 40,613,616-byte HIP
+image with the earlier bench. The HTTP run used original Q2, native
+4K context, chunk 512, eight concurrent requests per group, thinking
+off, 128 output tokens maximum, no cache reuse and buffered answers.
+No timing or general quality claim follows. Do not promote HC on this
+result alone.
+
+* R1 accidentally enforced the 90 GiB admission threshold during model
+  load and stopped before the first request. R2 kept that admission
+  check and used a separate 48 GiB in-flight floor. Its AR and ordinary
+  MTP cohorts completed with normal client and server exits.
+* R2's profiled HC process retired all 16 requests before exceeding the
+  scratch budget during shutdown. The client receipt is missing. Its
+  1,442 observed packed projections are partial. The run failed. It
+  contributes neither a score nor a complete trace. Its request records
+  matched the physical IDs of the three completed arms.
+* R3 repeated only packed HC without profiling. The client, server and
+  reviewer exited successfully. Host diagnostics recorded 21 deferred
+  pairs. The separate 8K trace established GPU execution on its own
+  workload. R3 supplies no new GPU trace.
+
+The offline review checked 18, 234 and 90 sealed hashes respectively.
+All three windows released with two empty external scans. The last two
+reused the server by verified reflink with zero executable bytes changed.
+The failed capture exceeded both sampled limits. Two unsealed profiler
+fragments from this attempt and the earlier C8 screen (50,331,744 bytes
+total) were archived locally in 5,186,588 bytes. Both hashes matched
+before removal. An audit then verified all 249 sealed files in those
+two windows and zero remaining scratch. Final free space on the volume
+was 376,860,930,048 bytes (350.98 GiB), up 277.90 GiB since the start of
+maintenance. Keep the 300 GiB reserve and the separate child file limit
+for future captures.
+
+See the [offline grade comparison](../tools/qualification/qwen-mtp-confidence/README.md#hc-task-replay)
+and [profiler limits](COORDINATION.md#december-17--prevent-profiler-growth-between-space-checks).
+
 ## Halo HC numerical coverage on December 17
 
 G01.B / ECO-P0-05. The packed F16 projection and the ordinary path
