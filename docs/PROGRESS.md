@@ -1,3 +1,15 @@
+## December 17 — Q4 AR decisions at 10K
+
+The [fifth-block diagnostic](../tools/qualification/row-backing/residency/late/profile/README.md#fifth-block-decisions-at-10k)
+reproduced the greedy change after IDs `[11, 198]` on a fresh prompt.
+The score margin for 11 over 1789 moved from +0.112916 to −0.037869.
+The panel, deferred residual and expert ordering controls left the
+three score rows unchanged within each profile. The two expert paths
+still differ in gate/up arithmetic and down projection. Two pre-rendered
+10K task checks passed under both profiles after the original chat
+control failed before inference. Keep the 8K cutoff pending separate
+numerical checks and broader qualification. No production change.
+
 ## December 17 — Integrated F32 attention on Point
 
 The [native benchmark](benchmarks/models/qwen3.8-flash-next/strix-point/README.md#integrated-f32-attention-on-point)

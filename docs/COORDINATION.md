@@ -56,7 +56,16 @@ bytes after settlement for the result of maintenance.
 
 ## December 17 — Reuse one binary across cold Halo diagnostics
 
-For the same build on the same filesystem, use the preceding sealed
+For a read-only replay of a sealed diagnostic, the runner can execute
+the original private file in place. Require owner-only mode 0500, one
+link, verified paths, device, inode, metadata, SHA256, plan, closure and
+release before admission and after use. Validate the token file as well.
+Keep that stage immutable. Use a fresh registered directory for all
+outputs and check the cumulative inventory under the registry lock.
+The inventory already charges the original executable in full. Count
+every new file, including any copy, at its full logical size.
+
+When a separate executable is needed on the same filesystem, use the preceding sealed
 binary as the copy-on-write source. Verify the release, closure and
 binary hashes before cloning. Require a private inode, zero changed
 binary bytes and the complete expected digest before execution.
