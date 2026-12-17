@@ -305,6 +305,57 @@ kept the same workload and added explicit scratch accounting. Its plan
 reserves 300 GiB free, with 224 MiB for retained files, 96 MiB for temporary
 profiler data and zero SSD checkpoint budget.
 
+## Q2 C8 cold handoff results on December 17
+
+G01.B / ECO-P0-02 and ECO-P0-05. Keep the handoff diagnostic off by
+default. On the original Q2 model it restored one proposal at each
+eligible transition, with **no reduction in decode calls**. The first
+extra proposal was accepted but changed subsequent frontiers. The
+second was rejected. All 6,144 output IDs matched the December 16
+16K cold reference by original prompt and position. These instrumented
+observations cover two transitions. They establish neither a throughput
+gain nor general quality or SSD restore parity.
+
+| Window | Original user and offset | Prior draft | Proposals off → on | Accepted off → on | Batches + singles in each arm |
+| --- | --- | --- | ---: | ---: | ---: |
+| R1, review failed | No eligible transition | — | 684 → 684 | 333 → 333 | 91 + 2 |
+| R2 | 3 at 116 | Accepted | 683 → 684 | 333 → 333 | 89 + 8 |
+| R3 | 1 at 121 | Rejected | 683 → 684 | 333 → 333 | 90 + 6 |
+
+The masked identity check and both model commands exited zero in each
+window. R1's frozen expected identity omitted `output_drift_policy`
+despite both commands specifying `--report-output-drift`. The reviewer
+exited 1 on that mismatch, reproduced offline. R1 remains failed. Its
+two singles were the initial seed and one final token. The offline audit
+checks the declared report policy and the actual IDs independently.
+R2 and R3 fixed the expected identity before launch. They reordered
+entire 2,048-token prefixes to put the selected user last, in identical
+order within each pair. The reviewer now requires eligible handoffs in
+both arms. Both reviews and byte-for-byte review replays passed.
+
+The provider rewound to 2,162 for the two retained hidden rows at
+position 2,164 in R2, and to 2,168 for one at 2,169 in R3. In R2 the
+candidate advanced at 116, 118 and 120, rejecting the draft at 120.
+The control advanced at 116, 117 and 119. Both resumed at 121. In R3
+both reached 122 on the next call. The proposal count alone cannot
+measure saved work.
+
+The instrumented build from `007c6c8aa` used the same 40,613,616-byte
+HIP image as the earlier control. The first relink reordered objects
+and was discarded before staging. All runs used the shared reactive
+core, C8 MTP, native 16K context per user, chunk 2048, prefill capacity
+4096, TG128, thinking on and zero live, RAM or SSD prefix reuse.
+No profiler ran. Peak CPU temperature across the six commands was
+91.375 °C. All three releases passed the independent retirement check.
+
+The [replay](../tools/qualification/qwen-mtp-confidence/README.md#cold-handoff-audit)
+also checks the 80 MiB cap per window and 300 GiB free reserve.
+R1 wrote all executable blocks. R2 and R3 reused them without changes.
+The volume lost 23.79 MiB across all three windows, including 132 KiB
+between them. Final free space was 350.96 GiB, up 277.88 GiB from
+before the December 16 cleanup. Btrfs reported zero device errors.
+See `evidence/g01-q2-mtp-resume-c8-20261217-r3/retention-final.log`.
+
 ## Q2 MTP transitions from two rows to one on December 17
 
 G01.B / ECO-P0-02 and ECO-P0-05. In the two December 16 row and

@@ -1,3 +1,20 @@
+## December 17 — Reuse one binary across cold Halo diagnostics
+
+For the same build on the same filesystem, use the preceding sealed
+binary as the copy-on-write source. Verify the release, closure and
+binary hashes before cloning. Require a private inode, zero changed
+binary bytes and the complete expected digest before execution.
+Keep the prior directory immutable. Charge the full logical inventory
+to the admission budget even though the file shares its extents.
+
+The Q2 handoff checks use a 300 GiB free reserve and an 80 MiB cap per
+window including the full executable. They have no profiler scratch
+or SSD prefix stores. Compare admission and settled free bytes on the
+same volume. Report aggregate drift across windows separately from
+per-window deltas. When a new build changes every block, count all of
+them even if the device compresses the result. Retire redundant transfer
+archives only after every member matches the sealed local inventory.
+
 ## December 17 — Prevent profiler growth between space checks
 
 The interrupted G01 HC task capture wrote 37,748,808 temporary bytes

@@ -50,6 +50,32 @@ cache behavior and dispatch before considering a default change. Preserve
 the initial solo seed and clipped grants. Check both prior acceptance and
 rejection. A mixed trace must include a real transition.
 
+### Cold handoff audit
+
+Run the following offline from the unified qualification worktree.
+The three sealed captures under
+`evidence/g01-q2-mtp-resume-c8-20261217-r{1,2,3}` include the failed
+first review. Preserve those inputs and the preceding reference
+inventories. Only the verified transfer archives are disposable.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/q2_resume_report.py" evidence
+python3 -B -m unittest discover -s "$q" -p test_q2_transition_report.py
+```
+
+In the diagnostic build, use the row observer and link
+[`observe-transition.c`](seed_peers/observe-transition.c) with
+`-Wl,--wrap=lie_qwen_mtp_length_enter_from_batch`. Each marker records
+the previous base, current frontier, actual predictor position, previous
+batch seed, new serial seed and pending flag. Check the original user
+after reversing the permutation. Entries in `singles_by_user` give
+output offset, drafted tokens and accepted tokens. The audit checks
+release hashes, physical inputs, exact output IDs, the handoff after
+acceptance and rejection, and the space retained on the same volume.
+The identity carries `output_drift_policy=report` when the diagnostic
+flag is present. Every output still has to match its reference.
+
 ## HC task replay
 
 Use the unified worktree with its three retained
