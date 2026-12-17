@@ -94,6 +94,36 @@ EOS fix and isolate the first numerical difference before acceptance.
 The owner released the node with its router stopped. It remained stopped
 after removal of this run's container and staged runtime files.
 
+### Isolating the Point prefill loss
+
+The control relink reproduced the first December executable byte for
+byte. A second link routed only the first 2,048-row attention calls to
+the already compiled half WMMA entry. Both executables have the same
+32-object HIP section (SHA256 `3cd167060fef41b6e8d6fc446e6b0ddaff005a1255f674c8d6dcfcc64411e410`).
+The diagnostic counted 432 successful dense host submissions
+(12 attention layers × 4 repetitions including warmup × 9 prompts)
+and zero sparse calls. C8 still made 128 decode batches.
+
+| Users | F32 control PP / TG | WMMA diagnostic PP / TG | Diagnostic PP range | PP change | TG change |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 407.149 / 10.436 | 511.654 / 10.397 | 510.578–512.041 | +25.67% | −0.37% |
+| 8 | 402.122 / 32.826 | 507.676 / 32.829 | 507.453–508.023 | +26.25% | +0.01% |
+
+These are separate runs of the December protocol above. The attention
+change alone was sufficient to exceed October PP. The comparison does
+not isolate small TG changes or account for all changes since October.
+The WMMA diagnostic first differs from October at token 93 in C1 and
+62 in C8. The two widths have the same prefill logit hash within each
+build, but the hash changes between builds. The diagnostic widths also
+diverge at token 62. Preserve the F32 cache-boundary EOS correction.
+This experiment cannot establish task quality or qualify half WMMA
+for production.
+
+Replay both sealed runs with
+`python3 -B tools/qualification/report-g01-point-ud.py evidence/g01-point-ud-20261217-r2 evidence/g01-point-ud-20261217-r3`.
+The second window closed with its original lock released, its temporary
+runtime removed and the router still inactive.
+
 ## Terminal Bench Core-19
 
 The unchanged `git-leak-recovery` smoke passes **1/1 at the first attempt**

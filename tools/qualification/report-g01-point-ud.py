@@ -5,11 +5,15 @@ from hashlib import sha256
 import json
 from pathlib import Path
 from statistics import median
+import subprocess
 import sys
+import tempfile
 
 REFERENCE = Path(__file__).resolve().parents[2] / "docs/benchmarks/2026-10-02/strix-point/rocm10-distrobox-multi/input/lie"
 PLAN = "bc87522508ff7ae61c347b68c403bee51190a03880064333d3e729eb5e40b0bf"
 RELEASE = "0ce1cbe5365ee29bbecdb561cf04ae452ca855f22f0e0fe59854285fc42b664c"
+WMMA_PLAN = "99aada5962b773279e183cbdc65e65c6ea71606d92e8382d94484032652dc188"
+WMMA_RELEASE = "ddaebdeff6d4feed116a9b126d8fde0a9e356813bac5bd356511e500f2053fe1"
 
 
 def check(ok, detail):
@@ -64,12 +68,12 @@ def measure(events, users, expected):
     return result, witness["output_ids"]
 
 
-def report(scope):
+def report(scope, *, plan_sha=PLAN, release_sha=RELEASE):
     remote = scope / "remote"
     post = read(scope / "post-check.log")
     release = read(remote / "release.json")
     strong = read(remote / "strong.json")
-    check(sha(remote / "release.json") == post["release"] == RELEASE and
+    check(sha(remote / "release.json") == post["release"] == release_sha and
           sha(remote / "strong.json") == release["strong"] and not release["future_grant"]
           and strong["passed"] and strong["container_retired"] and strong["unchanged"]
           and strong["kfd_scans"] == [[], []], "closure")
@@ -80,7 +84,7 @@ def report(scope):
         check(Path(name).name == name and sha(remote / name) == digest, name)
     plan = read(remote / "manifest.json")
     old = read(REFERENCE / "manifest.json")
-    check(sha(remote / "manifest.json") == PLAN and plan["historical_sha256"] ==
+    check(sha(remote / "manifest.json") == plan_sha and plan["historical_sha256"] ==
           sha(REFERENCE / "result.json") and plan["image"] == old["image"] and
           plan["model_plan"] == old["model_plan"], "input provenance")
     expected = next(x for x in rows(REFERENCE / "measurements.jsonl") if x["event"] == "input")
@@ -119,11 +123,53 @@ def report(scope):
                           delta_pct={k: 100 * (data["current"][case][k]["median"] /
                                      data["historical"][case][k]["median"] - 1)
                                      for k in ("prefill", "decode")})
-    return dict(plan_sha256=PLAN, release_sha256=RELEASE, strong_sha256=release["strong"],
+    return dict(plan_sha256=plan_sha, release_sha256=release_sha, strong_sha256=release["strong"],
                 image=plan["image"], model_revision=plan["model_plan"]["revision"],
                 input_sha256=expected["physical_ids_sha256"], benchmark_sha256=
                 plan["artifacts"]["runtime/bin/synapse-lie-bench"], results=data)
 
 
+def attention_comparison(control, diagnostic):
+    base = report(control)
+    trial = report(diagnostic, plan_sha=WMMA_PLAN, release_sha=WMMA_RELEASE)
+    normal, experiment = [read(p / "remote/manifest.json") for p in (control, diagnostic)]
+    for key in ("source_commit", "command", "transport", "image", "model_stat",
+                "model_plan", "build_info", "runner_sha256", "thermal_ceiling_c"):
+        check(normal[key] == experiment[key], f"diagnostic changed {key}")
+    info = experiment["diagnostic"]
+    check(info["control_sha256"] == base["benchmark_sha256"] and
+          trial["benchmark_sha256"] != base["benchmark_sha256"], "control provenance")
+    for path, key in (("point-pp.c", "source_sha256"), ("link.py", "link_sha256")):
+        check(sha(diagnostic / path) == info[key], "link input drift")
+    for scope, result in ((control, base), (diagnostic, trial)):
+        check(sha(scope / "bench") == result["benchmark_sha256"], "different client")
+    with tempfile.TemporaryDirectory() as work:
+        for scope in (control, diagnostic):
+            payload = Path(work) / "device.bin"
+            subprocess.run(["objcopy", "-O", "binary", "--only-section=.hip_fatbin",
+                            scope / "bench", payload], check=True)
+            check(sha(payload) == info["fatbin_sha256"], "HIP objects differ")
+    stderr = (diagnostic / "remote/stderr.log").read_text().splitlines()
+    markers = [line for line in stderr if line.startswith("G01_POINT_WMMA")]
+    check(markers == ["G01_POINT_WMMA dense=432 sparse=0"], "diagnostic coverage")
+    trial["diagnostic"] = dict(**info, host_counts=markers[0], control_release=RELEASE)
+    for name in ("C1", "C8"):
+        c = base["results"]["current"][name]
+        t = trial["results"]["current"][name]
+        h = trial["results"]["historical"][name]
+        check(all(c[key] == t[key] for key in
+                  ("decode_batches", "decode_single_calls", "decode_batch_rows")), "batch drift")
+        trial["results"][name].update(
+            vs_control_pct={phase: 100 * (t[phase]["median"] / c[phase]["median"] - 1)
+                            for phase in ("prefill", "decode")},
+            vs_october_logits_equal={phase: t[phase + "_logits_sha256"] == h[phase + "_logits_sha256"]
+                                     for phase in ("prefill", "decode")})
+    return trial
+
+
 if __name__ == "__main__":
-    print(json.dumps(report(Path(sys.argv[1])), indent=2, sort_keys=True))
+    if len(sys.argv) not in (2, 3):
+        sys.exit("Usage: report-g01-point-ud.py CONTROL [WMMA_DIAGNOSTIC]")
+    scopes = list(map(Path, sys.argv[1:]))
+    result = report(*scopes) if len(scopes) == 1 else attention_comparison(*scopes)
+    print(json.dumps(result, indent=2, sort_keys=True))

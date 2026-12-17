@@ -1,3 +1,12 @@
+## December 17 — Point prefill attribution
+
+The [controlled Point comparison](benchmarks/models/qwen3.8-flash-next/strix-point/README.md#isolating-the-point-prefill-loss)
+keeps the original UD shards, image, batch policy and device objects.
+Switching only the first-block attention route recovers the historical
+speed in the diagnostic. Both output streams still diverge. Keep the
+F32 correction and the Point qualification open. The fresh external
+check found the lock free and KFD empty. No service changes.
+
 ## December 17 — Routed prefill shapes
 
 The [offline breakdown](../tools/qualification/qwen-mtp-confidence/README.md#routed-work-and-hyperconnections)
