@@ -278,6 +278,31 @@ deferred GDN fixed and paired controls before considering promotion.
 Verify the actual packed kernel independently of flag or binary presence.
 Keep AR, prefill and partial tails unchanged.
 
+## December 17 — Halo storage and campaign limits
+
+At 01:15 UTC the Halo volume held 398,355,709,952 free bytes (371.00 GiB).
+That is 20.04 GiB more than before this pass and 297.92 GiB above the
+December 16 starting point. Btrfs verified equal ranges for 3,481 pairs
+of numerical outputs and 52 pairs of binaries. A separate SHA-256 pass
+matched all 3,533 pairs. Sixty-four mismatches stayed separate. We kept
+the original paths, including the sole archived sampling trace.
+
+The first cache check rejected nested witness paths before removing
+anything. After validating descendants within each stage, seven locked
+stores yielded 37 disposable checkpoints across four released runs.
+All 830 sealed artifact hashes matched before and after disposal. The
+failed numerical comparisons and caches referenced by manifests remain
+intact. Five Btrfs device error counts were zero and the registry was
+unchanged. No GPU work or service change took place during maintenance.
+
+Run `python3 -B evidence/g01-157-retention-20261217-r2/verify.py` for the
+local receipt audit. The [cumulative check](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+counted 29,229,391,642 logical bytes in 308 G01 directories with no SSD
+checkpoints or profiler scratch left. The read-only check for an 80 MiB
+stage plus 8 MiB scratch left 743,104,742 bytes below the 28 GiB limit.
+All 10 storage tests and all 394 offline checks in the MTP qualification
+directory passed.
+
 ## Halo storage and archived C1 replay on December 17
 
 The two maintenance audits in [Coordination](COORDINATION.md) reproduced

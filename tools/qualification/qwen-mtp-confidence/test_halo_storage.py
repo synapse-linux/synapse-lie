@@ -14,6 +14,43 @@ POLICY = dict(min_free_bytes=4096, max_run_bytes=512, stores=0, ssd_max_bytes=0)
 
 
 class ColdStage(unittest.TestCase):
+    @patch("halo_storage.G01_LIMIT_BYTES", 800)
+    def test_campaign_reserves_whole_next_window_and_scratch(self):
+        with tempfile.TemporaryDirectory() as parent:
+            root = Path(parent)
+            stage = root/"g01-next"
+            previous = root/"g01-old"
+            previous.mkdir()
+            (previous/"bench").write_bytes(bytes(128))
+            partial = root/"g01-aborted"/".rocprofv3"
+            partial.mkdir(parents=True)
+            (partial/"data").write_bytes(bytes(144))
+            (root/"unrelated").write_bytes(bytes(1024))
+            policy = dict(POLICY, profiler_scratch_bytes=16)
+            snap = check_stage(stage, policy, before=True, closeout=64)
+            self.assertEqual(snap["campaign_bytes"], 272)
+            self.assertEqual(snap["campaign_headroom_bytes"], 0)
+            self.assertEqual(snap["campaign_limit_bytes"], 800)
+            (partial/"extra").write_bytes(b"x")
+            with self.assertRaisesRegex(ValueError, "campaign limit"):
+                check_stage(stage, policy, before=True)
+            self.assertFalse(stage.exists())
+            self.assertEqual((partial/"extra").read_bytes(), b"x")
+
+    def test_campaign_rejects_links_and_never_rescans_during_work(self):
+        with tempfile.TemporaryDirectory() as parent:
+            root = Path(parent)
+            stage = root/"g01-next"
+            previous = root/"g01-old"
+            previous.mkdir()
+            (previous/"link").symlink_to(root)
+            with self.assertRaisesRegex(ValueError, "unexpected G01"):
+                check_stage(stage, POLICY, before=True)
+            self.assertNotIn("campaign_bytes", check_stage(root/"other", POLICY, before=True))
+            stage.mkdir()
+            with patch("halo_storage.campaign_inventory", side_effect=AssertionError):
+                self.assertEqual(check_stage(stage, POLICY)["logical_bytes"], 0)
+
     def test_limit_protects_both_outputs_and_closeout(self):
         stage = dict(profiler_limit_bytes=32, remaining_bytes=22, closeout_bytes=6, profiler_bytes=0)
         self.assertIn("--fsize=16:16", profiler_prefix(stage))

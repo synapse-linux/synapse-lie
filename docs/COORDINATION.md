@@ -1,3 +1,35 @@
+## December 17 — Check cumulative storage before a Halo G01 run
+
+The G01 cold-run helper now counts every regular file in sibling
+`run/g01-*` stages, including previous failures and shared executable
+extents. Its working limit is 28 GiB logical, chosen from the December 17
+inventory of 27.22 GiB plus room for short comparisons. The separate
+300 GiB free-space reserve applies to the whole filesystem. A change to
+one limit does not reset the other.
+
+Use the current [storage helper](../tools/qualification/qwen-mtp-confidence/halo_storage.py)
+in new frozen runners. Run `check_stage(..., before=True)` under the registry
+guard before creating the stage. The helper adds the entire planned inventory
+and profiler allowance to the retained bytes. Capture that result and stop
+on overflow, unreadable entries, links or volume changes. Reconcile retained
+data before retrying. Keep the existing per-stage checks during each job.
+The inventory walk runs once outside the timed interval. This is a runner
+check. Existing sealed runners and unrelated workloads have no new quota.
+
+For a read-only estimate on the host, with a fresh `g01-*` stage name under
+the real run directory, use
+
+```bash
+python3 -B "$check" "$stage" --before --reserve-gib 300 --budget-mib 80 \
+    --profiler-mib 8 --closeout-mib 4
+```
+
+Save private SSD cache inventories separately. After final release, retire
+only disposable entries outside the sealed evidence. Check exact paths,
+identity, ownership, store locks and idle processes first. Recheck sealed
+hashes afterwards. Keep records of failed attempts. Use filesystem free
+bytes after settlement for the result of maintenance.
+
 ## December 17 — Reuse one binary across cold Halo diagnostics
 
 For the same build on the same filesystem, use the preceding sealed

@@ -1,11 +1,33 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Read-only space gate for one cold Halo run, with optional profiler scratch."""
+"""Read-only space checks for cold Halo runs and the retained G01 campaign."""
 import argparse
 import json
 import os
 from pathlib import Path
 import stat
+
+
+G01_LIMIT_BYTES = 28 << 30
+
+
+def campaign_inventory(parent):
+    """Count all G01 artifacts, including interrupted runs and shared files."""
+    device = parent.stat().st_dev
+    pending = [p for p in parent.iterdir() if p.name.startswith("g01-")]
+    total = 0
+    while pending:
+        path = pending.pop()
+        info = path.lstat()
+        if info.st_dev != device:
+            raise ValueError("G01 inventory crosses volumes")
+        if stat.S_ISDIR(info.st_mode):
+            pending.extend(path.iterdir())
+        elif stat.S_ISREG(info.st_mode):
+            total += info.st_size
+        else:
+            raise ValueError("unexpected G01 inventory entry " + path.name)
+    return total
 
 
 def budget(policy, available, used=0, closeout=0):
@@ -87,12 +109,22 @@ def check_stage(root, policy, *, before=False, closeout=0, capturing=False):
     used, scratch = (0, 0) if before else usage(root, limit, capturing=capturing)
     if not before and root.lstat().st_dev != parent.st_dev:
         raise ValueError("stage is on another volume")
+    # The registry serializes stage creation. Scan siblings once at admission,
+    # never on the watchdog or timing path. A failed gate creates no files.
+    retained = campaign_inventory(root.parent) if before and root.name.startswith("g01-") else None
     fs = os.statvfs(root.parent)
     free = fs.f_bavail * fs.f_frsize
     remaining = budget(policy, free - (limit - scratch), used, closeout)
+    campaign = {}
+    if retained is not None:
+        headroom = G01_LIMIT_BYTES - retained - remaining - limit
+        if headroom < 0:
+            raise ValueError("G01 campaign limit exceeded, reconcile retained artifacts")
+        campaign = dict(campaign_bytes=retained, campaign_limit_bytes=G01_LIMIT_BYTES,
+                        campaign_headroom_bytes=headroom)
     return dict(available_bytes=free, logical_bytes=used, remaining_bytes=remaining,
                 profiler_bytes=scratch, profiler_limit_bytes=limit,
-                closeout_bytes=closeout, min_free_bytes=policy["min_free_bytes"])
+                closeout_bytes=closeout, min_free_bytes=policy["min_free_bytes"], **campaign)
 
 
 if __name__ == "__main__":
