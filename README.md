@@ -19,6 +19,13 @@ The [Q4 HTTP trace](docs/PROGRESS.md#december-17--q4-http-cold-intervals)
 shows one uninterrupted cold prompt at a time and decode batches growing
 to eight rows. The earlier direct C8 rates used FAIR.
 
+In the [Q4 C8 cold-exclusive measurement](docs/PROGRESS.md#december-17--q4-c8-cold-exclusive-timings)
+with eight distinct 2K prompts, grouped prefill improved pooled PP by
+10.68% in AR and 10.64% in MTP. The same 128 output streams matched the
+AR controls. Aggregate TG remained near 72 and 86 tok/s respectively.
+This result covers an opt-in prefill path with the existing Q4 row table
+and 16K capacity.
+
 In a [single-user prefill experiment](docs/PROGRESS.md#december-17--isolate-key-prefetch-in-ar),
 AR ran the same dense F32 attention kernel as MTP with zero draft tokens.
 Q2 improved in four paired trials. Q4 varied too much to pass the same

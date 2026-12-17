@@ -1,3 +1,38 @@
+## December 17 — Q4 cold-exclusive timing release
+
+`g01-q4-c8-exclusive-20261217-r1` ran from 14:41:25 to 14:53:13 UTC.
+The masked check, 16 cohorts, review and submission exited 0. Peak
+CPU 89.125 °C. Both external scans found no owned process or KFD
+client. Registry and model checks passed. Verified 110 hashes including
+closure details. Two matching local copies preceded the retirement of
+109 temporary duplicates. Three receipts (1,418 bytes) remain in this
+stage, 30,064,785,040 bytes in the campaign. The remaining 2,193 bytes
+are a receipt allowance. The filesystem has 377.55 GiB available.
+
+Strong `fbb72089fb448283d0e2b165633c18c05ba71545a7a95e128cef0dc1da24c369`
+and release `ff52d4655d8aace2d1c37b2fdb35e4c877085349fd01c2ea466b97db8b7f92c7`.
+No outstanding job or reservation. Recheck inventory and ownership
+before any future admission.
+
+## December 17 — Matched Q4 cold-exclusive C8 timings
+
+Halo only, `g01-q4-c8-exclusive-20261217-r1`, plan SHA256
+`e377afddbb41bb0d72f79b0732a1a7cfa0e328774189ddf7b514c45a31bd49d4`.
+Follow the released HTTP window below including its failed frozen review
+and verified offline correction. The existing five-descriptor waiver,
+single registry owner, boot, KFD, RAM, model header and metadata,
+sealed row backing and CPU guards apply. One masked identity and
+16 sequential original Q4 C8 cohorts in two opposite series, AR and MTP
+with the first dense prefill selector off and on. Require cold-exclusive
+in both requested and observed policy fields. Keep the same physical
+PP2048, chunk2048, TG128 and 16,384 positions. Independent masked review,
+owned retirement and registry release followed by external verification.
+195 seconds per cohort, 3,300 seconds total and 100 °C maximum CPU.
+Start at 30,064,783,622 bytes retained, 64 MiB transient and at most
+1,600 new receipt bytes. Verify two local copies before retiring any
+temporary duplicates. No new backing file, profiler, service, remote
+build, tuning, deployment or future grant.
+
 ## December 17 — Q4 cold ownership and prefill quality
 
 Halo only, `g01-q4-c8-http-20261217-r1`, SHA256

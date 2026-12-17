@@ -1,5 +1,39 @@
 # Greedy vector proposal confidence on Halo
 
+## Eight-user Q4 cold-exclusive timing replay
+
+The [frozen reviewer](c8_q4_exclusive.py) uses the multi-user default
+on the native core client. Only the four host client objects were
+rebuilt at `3b3ea9ea5`. The HIP image from `3a881efe6` is unchanged.
+Use `reviewer().commands(stage, model)` to reconstruct the ordered
+argument vectors and per-arm environment. Keep the original eight
+disjoint 2,048-token slices, chunk 2,048, TG128, 16,384 positions and
+the same sealed Q4 row file. The file backs model weights. All KV
+retention is off. Both policy records must say `cold-exclusive`.
+
+From the unified checkout with private archives, NumPy and
+`llvm-readelf`, the following commands run offline.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+r=tools/qualification/row-backing/residency/late/profile
+export PYTHONPATH="$q:$r:$r/experts:$r/integrated/shared${PYTHONPATH:+:$PYTHONPATH}"
+python3 -B "$q/test_c8_q4_exclusive.py"
+python3 -B "$q/c8_q4_exclusive_result.py" evidence
+```
+
+In each series compute PP with 16,384 input tokens per cohort and
+aggregate TG with 1,024 outputs. Pool token counts over total phase
+time for the two cohorts per setting. Require improvement in both
+pairs and a pooled gain greater than the spread of the two control
+rates (fast / slow minus one). Repeat in reverse order. Assess AR
+and MTP independently, with separate PP and TG decisions. Require
+matching output IDs and proposal counts. Preserve each slow job,
+delivery wall time and batch counts. Use the earlier FAIR records
+only to check model, backing, numerical image, IDs and counts.
+The [HTTP replay](#eight-user-q4-http-replay) checks the behavior
+between chunks that single-chunk timings cannot show.
+
 ## Eight-user Q4 HTTP replay
 
 Use the local `evidence/g01-q4-c8-http-20261217-r1` archive. Run

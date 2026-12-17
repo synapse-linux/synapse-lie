@@ -1,3 +1,35 @@
+## December 17 — Q4 C8 cold-exclusive timings
+
+The [native replay](../tools/qualification/qwen-mtp-confidence/README.md#eight-user-q4-cold-exclusive-timing-replay)
+uses the `3b3ea9ea5` client and unchanged `3a881efe6` HIP image on
+Halo. Both policy records show `cold-exclusive`. Eight distinct PP2048
+prompts, TG128 per user, 16K capacity, no KV reuse, sealed row table
+on all arms. The selector `LIE_DIAG_QWEN_Q4_C8_F32_PREFILL` changes the
+first dense prefill only. Each cell below pools four cohorts per arm.
+
+| Mode | PP off / on (tok/s) | Aggregate TG off / on (tok/s) | Mean cohort time off / on (s) |
+|---|---:|---:|---:|
+| AR | 1,436.35 / 1,589.72 | 72.15 / 72.12 | 25.775 / 24.679 |
+| MTP | 1,437.14 / 1,589.99 | 85.95 / 85.81 | 23.531 / 22.455 |
+
+PP passed independently of TG in both orders. The improvements
+were 12.70% and 8.66% for AR, 10.51% and 10.76% for MTP. All 64
+paired prompt jobs ran faster. No repeatable TG improvement. Each
+MTP cohort accepted 471/539 drafts with 79 executor calls versus
+135 AR calls. All 128 output streams matched the AR control. The
+[HTTP trace](#december-17--q4-http-cold-intervals) tests multi-chunk
+ownership separately. Keep the gain scoped to this configuration.
+The diagnostic opt-in also allows runs without the sealed table and
+with explicit FAIR, where results were mixed. Qualify an automatic
+selection separately before changing the default.
+
+Local archive `evidence/g01-q4-c8-exclusive-20261217-r1/`. The initial
+offline plan size check failed at 30,000 bytes. The unchanged 32,625-byte
+plan passed after correcting that local limit to 32,768 within the
+64 KiB transport bound. The masked relink retained a libcrypto version
+warning. Submission, review, external checks and archive replay passed.
+The 114 offline checks include six new review fixtures.
+
 ## December 17 — Eight cold prompts with active decode demand
 
 The real core with the synthetic provider in
