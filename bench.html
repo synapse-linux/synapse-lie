@@ -274,6 +274,12 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">Decode</th><td data-label="Ordinary">30.76</td><td data-label="Automatic">30.72</td><td data-label="Paired change">-0.045%</td></tr>
   </tbody></table></div>
   <p>MTP measured 1,704.68 / 37.37 and 1,696.42 / 37.40 PP / TG in tokens/s before and after the AR pairs. In three separate probes, automatic AR and MTP both selected key prefetch. Each capture matched its earlier state and logits for that mode.</p>
+  <p>The <a href="data/g01-halo-q4-ar-key-target-2026-12-17.json">Q4 matched pairs</a> on the same build compare ordinary AR with explicit early key loads at C1. With 4,096 positions, a 2,048-token prompt and 128 output tokens, all four prefill pairs improved. Decode stayed within the 0.257% control spread. Rates are in tokens/s.</p>
+  <div class="suite-map-table"><table id="g01-q4-ar-key-table"><thead><tr><th scope="col">Phase</th><th scope="col">Ordinary</th><th scope="col">Prefetch</th><th scope="col">Paired change</th></tr></thead><tbody>
+    <tr><th scope="row">Prefill</th><td data-label="Ordinary">1,716.80</td><td data-label="Prefetch">1,730.60</td><td data-label="Paired change">+0.802%</td></tr>
+    <tr><th scope="row">Decode</th><td data-label="Ordinary">28.99</td><td data-label="Prefetch">28.99</td><td data-label="Paired change">+0.051%</td></tr>
+  </tbody></table></div>
+  <p>All 30 timed turns had zero process read ceilings. First turns were measured separately. Both AR paths matched on logits and 128 state sections. The <a href="data/g01-halo-q4-ar-key-quality-2026-12-17.json">Q4 HTTP checks</a> passed three distinct tasks in all three modes.</p>
   <p>In a <a href="data/g01-halo-q4-profile-join-2026-12-17.json">separate Q4 walk through 20K</a>, AR and MTP agreed in all 60 pairs with the same prefill settings. Changing the profile beyond 8K changed the third generated token at 10K. That extension remains experimental. The <a href="qwen-q2-q4-release-20261205.html">December 5 release walk</a> uses a different capacity and timer.</p>
 </section>
 
