@@ -1,3 +1,17 @@
+## December 17 — Resume eligible peers after cold release
+
+The [owner-clock replay](../tools/qualification/qwen-mtp-confidence/c8_http_pause.py)
+checks the same RAM and SSD traces, without a new GPU run. A cancelled
+cold turn lasted 3.23–3.28 s and the replacement 5.52–5.57 s. In each
+trace the waiting peers resumed within 35 µs of the relevant release.
+With RAM the replacement already had its final capture. On SSD seven
+eligible rows resumed first, then the replacement joined after its
+capture. Time from release to eight rows included three AR or two MTP
+peer batches. The 244.05 / 249.95 ms intervals cannot be attributed
+to disk writes alone. These diagnostic observations are specific to
+the four runs. Reproduce with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_http_pause.py evidence --table`.
+
 ## December 17 — Q2 C8 HTTP SSD restart
 
 On the Halo `e689239b5` observer the default eight-slot policy
