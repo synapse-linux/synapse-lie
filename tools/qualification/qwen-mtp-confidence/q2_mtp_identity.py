@@ -60,6 +60,10 @@ int main() {
                 flag("LIE_DIAG_QWEN_Q2_MTP_C8_HC",mask&2);
                 flag("LIE_DIAG_QWEN_MTP_TARGET_PREFILL",!(mask&4));
                 auto text=policy({chunk,width,2,q},arch);
+                if (mask&8) {
+                    assert(!unsetenv("LIE_DIAG_QWEN_Q2_MTP_SHORT_HC"));
+                    assert(text==policy({chunk,width,2,q},arch));
+                }
                 assert(policy({chunk,width,0,q},arch).empty());
                 auto has=[&](const char *marker){return text.find(marker)!=std::string::npos;};
                 if (has("/q2-prompt-panel16-v3")!=(eligible && width==1 && (mask&1)) ||

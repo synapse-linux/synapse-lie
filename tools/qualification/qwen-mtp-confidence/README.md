@@ -3,13 +3,14 @@
 ## First Q2 residual at C1
 
 The default HC residual route in AR admits aligned 2,048-token blocks.
-The C1 MTP path at this revision automatically admits the second through
-fourth blocks at capacity 262273. To test the first block at capacity
-4096, use `LIE_DIAG_QWEN_Q2_MTP_SHORT_HC=1` with `--mtp`. This still
+The C1 MTP path admits the second through fourth blocks at capacity
+262273 and the first block at capacity 4096. On the original trial build
+`3f7fb6094`, `LIE_DIAG_QWEN_Q2_MTP_SHORT_HC=1` opted in. The current
+default selects that path. Set the variable to `0` for the control. This still
 requires shared lazy target prefill, the parent MTP HC selector, exact
 Q2 expert types, full layers, text only and a valid resident panel.
-The diagnostic gets a distinct SSD policy suffix. No decode selector
-changes. Leave the environment unset for the control.
+The selected policy gets a distinct SSD suffix. No decode selector
+changes. The suffix is conservative across sessions in a model instance.
 
 For the private comparison, build [c1_hc_witness.c](c1_hc_witness.c) with
 `cc -std=c17 -O2 -Wall -Wextra -Werror -Iinclude -Isrc -c`. Put its object

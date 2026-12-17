@@ -12,7 +12,7 @@
     {
       "path": "src/models/qwen38_flash_next/engine.cpp",
       "old": "        exec.lie_steering_values=options.lie_steering_values;",
-      "new": "        exec.lie_c1_q2_mtp_prefill_hc = options.decode_concurrency == 1 &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC\"));\n        exec.lie_c1_q2_mtp_short_hc = exec.lie_c1_q2_mtp_prefill_hc &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_SHORT_HC\"));\n        exec.lie_c8_q2_mtp_gdn_panel16 = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"));\n        exec.lie_c8_q2_mtp_prefill_hc = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"));\n        exec.lie_steering_values=options.lie_steering_values;",
+      "new": "        exec.lie_c1_q2_mtp_prefill_hc = options.decode_concurrency == 1 &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC\"));\n        exec.lie_c1_q2_mtp_short_hc = exec.lie_c1_q2_mtp_prefill_hc &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_SHORT_HC\"));\n        exec.lie_c8_q2_mtp_gdn_panel16 = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"));\n        exec.lie_c8_q2_mtp_prefill_hc = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"));\n        exec.lie_steering_values=options.lie_steering_values;",
       "count": 1
     },
     {

@@ -42,7 +42,7 @@ foreach(guard "exec.lie_c1_q2_native_gdn = LIE_QWEN_F32_HEAD_PAIR_ENABLED &&\n  
   endif()
 endforeach()
 foreach(guard "exec.lie_c1_q2_mtp_prefill_hc = options.decode_concurrency == 1 &&"
-              "exec.lie_c1_q2_mtp_short_hc = exec.lie_c1_q2_mtp_prefill_hc &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_SHORT_HC\"))"
+              "exec.lie_c1_q2_mtp_short_hc = exec.lie_c1_q2_mtp_prefill_hc &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_SHORT_HC\"))"
               "exec.lie_c8_q2_mtp_gdn_panel16 = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"))"
               "exec.lie_c8_q2_mtp_prefill_hc = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"))"
               "lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC\"))")

@@ -824,7 +824,7 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
             const bool resumed_hc=c1_q2_prompt &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC"));
             const bool short_hc=resumed_hc && share_target &&
-                lie_kernel_variant_enabled(false,std::getenv("LIE_DIAG_QWEN_Q2_MTP_SHORT_HC"));
+                lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_SHORT_HC"));
             const bool late_panel=panel16 &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_PANEL16"));
             const bool late_hc=resumed_hc &&
