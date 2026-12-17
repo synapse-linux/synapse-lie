@@ -234,6 +234,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">MTP + prompt + verifier</th><td data-label="Direct">8/8</td><td data-label="Corrected">4/8</td><td data-label="Output IDs">596</td><td data-label="Streams matching AR">16/16</td><td data-label="Accepted / proposed">287/306</td><td data-label="GDN C8 pairs">15</td></tr>
   </tbody></table></div>
   <p>The prompt switches enable Panel16 and deferred HC. The verifier setting adds GDN pairing and requests packed HC. All settings made the same four mistakes after a correction, in filtering, deduplication, path selection and ordering. The JSON was valid. See the <a href="data/g01-halo-q2-c8-task-serial-2026-12-17.json">per-task grades and scheduler events</a>.</p>
+  <p>In the <a href="data/g01-halo-q2-c1-corrected-2026-12-17.json">single-user Q2 controls</a> we ran each corrected input alone. All 1,024 observed prefill sections and 331 generated IDs matched the eight-user AR run. The same four corrections failed without peers. These checks measure task accuracy and state agreement only.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-q2-c8-modes">

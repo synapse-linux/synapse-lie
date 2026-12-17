@@ -1,0 +1,201 @@
+{
+  "build": "c3e7edde69f5516dd0bd749eff00e655bd50897d",
+  "cohort": {
+    "hashes": 63,
+    "plan_sha256": "0ab46ec7976525b1dc2d2da02e0787a403a32f9b41241183879329891910ccd8",
+    "release_sha256": "0b10c7693a49dac1d543c9a50022ac53ce4c322aa950806070f3689d1ad01fd3",
+    "released": "2026-12-17T18:30:30.328355+00:00",
+    "strong_sha256": "53bf7dc85bd1703a0bcbf6617270651adc0a1b2073b0d736656c89819f2a9610"
+  },
+  "order": [
+    "C1",
+    "C8"
+  ],
+  "probe": "d0907a1fef5acdd02cc3781be2f2326ad8ef8d589811f6afcc7e41da2eeedf18",
+  "sections_per_user": 128,
+  "tasks": {
+    "deduplicate": {
+      "differing_sections": [],
+      "finish": [
+        "stop",
+        "stop"
+      ],
+      "first_difference": null,
+      "grade": [
+        "value",
+        "value"
+      ],
+      "input_sha256": "2a821e29b027dd9cc5812f5c5763d3d7b08b4c56312dd76918109d8afc09c2bc",
+      "logits_equal": true,
+      "output_sha256": [
+        "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8",
+        "44f9746ac2993eaba190230fbc45a6431f91cb3c9b4aaa8367027645959220a8"
+      ],
+      "tokens": [
+        32,
+        32
+      ]
+    },
+    "filter": {
+      "differing_sections": [],
+      "finish": [
+        "stop",
+        "stop"
+      ],
+      "first_difference": null,
+      "grade": [
+        "value",
+        "value"
+      ],
+      "input_sha256": "6ea2ced2ddb45b8c01e336af4bbcf4ed8f880f010df51183aa46634982de2201",
+      "logits_equal": true,
+      "output_sha256": [
+        "c291de3edb3ff98af9c70cd503b493ac8606eed1340bc103f688a7c7fec8bbd3",
+        "c291de3edb3ff98af9c70cd503b493ac8606eed1340bc103f688a7c7fec8bbd3"
+      ],
+      "tokens": [
+        24,
+        24
+      ]
+    },
+    "join": {
+      "differing_sections": [],
+      "finish": [
+        "stop",
+        "stop"
+      ],
+      "first_difference": null,
+      "grade": [
+        "pass",
+        "pass"
+      ],
+      "input_sha256": "10e1f7679748ba7592d2bc3989e9c3062992101dfe95456b3eb9fb44d792a8cf",
+      "logits_equal": true,
+      "output_sha256": [
+        "08190ababd3b86dab95e17ca63b1616fc31a17d84a5f9cb147c4ac6407d8b1ea",
+        "08190ababd3b86dab95e17ca63b1616fc31a17d84a5f9cb147c4ac6407d8b1ea"
+      ],
+      "tokens": [
+        55,
+        55
+      ]
+    },
+    "order": {
+      "differing_sections": [],
+      "finish": [
+        "stop",
+        "stop"
+      ],
+      "first_difference": null,
+      "grade": [
+        "value",
+        "value"
+      ],
+      "input_sha256": "968d559a88f009fb8e24b72d144cf2233f80684bee66cd21a7cb4e1be89be6a4",
+      "logits_equal": true,
+      "output_sha256": [
+        "7713847093ad170e4c4d764d1680b029c5c60aaf069ec5e95b78c0cdb40fa4eb",
+        "7713847093ad170e4c4d764d1680b029c5c60aaf069ec5e95b78c0cdb40fa4eb"
+      ],
+      "tokens": [
+        46,
+        46
+      ]
+    },
+    "paths": {
+      "differing_sections": [],
+      "finish": [
+        "stop",
+        "stop"
+      ],
+      "first_difference": null,
+      "grade": [
+        "value",
+        "value"
+      ],
+      "input_sha256": "a478066452148ce72b8d42fa8cc0e1a6cd6c0c947a160b71ce82599e797376d0",
+      "logits_equal": true,
+      "output_sha256": [
+        "203fcf663912d9ee52dfacb0d7f22abc68328529e2c69f48d0972e97425d1fef",
+        "203fcf663912d9ee52dfacb0d7f22abc68328529e2c69f48d0972e97425d1fef"
+      ],
+      "tokens": [
+        51,
+        51
+      ]
+    },
+    "prefix": {
+      "differing_sections": [],
+      "finish": [
+        "stop",
+        "stop"
+      ],
+      "first_difference": null,
+      "grade": [
+        "pass",
+        "pass"
+      ],
+      "input_sha256": "5ef39acc314ef012aa11a46e2f019f9fe2fdde62aa7433efb51167cc5abe5dfa",
+      "logits_equal": true,
+      "output_sha256": [
+        "bd9860c7ee16e5c17dcb7a3b0da9667b647c12679babbe3f3d4fdae1e8f70814",
+        "bd9860c7ee16e5c17dcb7a3b0da9667b647c12679babbe3f3d4fdae1e8f70814"
+      ],
+      "tokens": [
+        40,
+        40
+      ]
+    },
+    "sort": {
+      "differing_sections": [],
+      "finish": [
+        "stop",
+        "stop"
+      ],
+      "first_difference": null,
+      "grade": [
+        "pass",
+        "pass"
+      ],
+      "input_sha256": "6bbc1fbb914bd2e4225e7029921bf79cde6f51bd883869531cfed39c1348c2e3",
+      "logits_equal": true,
+      "output_sha256": [
+        "4410954a86d9da2a6b53ce2bb4532c9a2cafe9b8604a470518c30bea5c555b70",
+        "4410954a86d9da2a6b53ce2bb4532c9a2cafe9b8604a470518c30bea5c555b70"
+      ],
+      "tokens": [
+        39,
+        39
+      ]
+    },
+    "trace": {
+      "differing_sections": [],
+      "finish": [
+        "stop",
+        "stop"
+      ],
+      "first_difference": null,
+      "grade": [
+        "pass",
+        "pass"
+      ],
+      "input_sha256": "efdd6ccfc27046f4d1cf170f2ff2b147c328cd11a11ca6f04e7e7c16e3d622b6",
+      "logits_equal": true,
+      "output_sha256": [
+        "8d2e6a0d58b30c0b74cfbefe29488a37052ae2e850838ffe7aeacdfc5b8dcee5",
+        "8d2e6a0d58b30c0b74cfbefe29488a37052ae2e850838ffe7aeacdfc5b8dcee5"
+      ],
+      "tokens": [
+        44,
+        44
+      ]
+    }
+  },
+  "window": {
+    "hashes": 69,
+    "plan_sha256": "6148e6179537475f98977ca8d047898b610d51d2421e0e63fa61ff0333f2e100",
+    "release_sha256": "6c24ff7853ef6d4d4c32262d78a774807c75b3f6aa5dac0552af93ab1c17ced5",
+    "released": "2026-12-17T22:03:41.158986+00:00",
+    "strong_sha256": "d239671f46e58ca89354ea8b9f398e30f065175c6b53d2df2c0f5391daabeaea"
+  }
+}
