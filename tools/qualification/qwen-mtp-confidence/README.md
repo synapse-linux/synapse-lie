@@ -13,6 +13,33 @@ the selected logit using 32 waves of 32 lanes. On the subset path the
 distribution covers 98,304 prefix rows plus 1,024 table entries. Its
 denominator can differ from a softmax over the full 248,320 rows.
 
+## HC numerical replay
+
+The private HIP fixture at `fbec82834` compares the two HC directions
+using zero, seeded dense, sparse and subnormal-weight cases. It poisons
+the output before each comparison, including separate graph launches.
+The numerical reviewer also requires the expected kernel symbol and
+grid at each dispatch, including the misaligned fallback. The prior
+control is the C8 run below. Replay both from their retained inventories.
+
+```bash
+set -euo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/hc_tail_report.py" evidence |
+    cmp - "$v/g01-halo-hc-tail-numeric-2026-12-17.json"
+python3 -B -m unittest discover -s "$q" -p test_hc_tail_gate.py
+```
+
+In the local ROCm toolchain the HIP link driver required an explicit
+standard library. Configure the isolated target with the pinned SDK
+and toolchain file, Release, `-DCMAKE_HIP_ARCHITECTURES=gfx1151` and
+`-DCMAKE_HIP_STANDARD_LIBRARIES=-lstdc++` under
+`tools/qualification/hc_cache`. The masked `--build-info` only identifies
+the executable. GPU qualification requires a new coordinated window.
+The closed window's plan, capture arguments, failures and registry
+receipts are in `evidence/g01-q2-hc-tail-numeric-20261217-r1/`.
+
 ## Q2 C8 packed HC with deferred GDN
 
 Use the unified qualification worktree and the retained originals. The

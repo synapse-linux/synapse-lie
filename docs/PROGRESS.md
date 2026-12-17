@@ -305,6 +305,37 @@ kept the same workload and added explicit scratch accounting. Its plan
 reserves 300 GiB free, with 224 MiB for retained files, 96 MiB for temporary
 profiler data and zero SSD checkpoint budget.
 
+## Halo HC numerical coverage on December 17
+
+G01.B / ECO-P0-05. The packed F16 projection and the ordinary path
+matched bit for bit in 336,515,520 F32 output positions on gfx1151.
+The check covered 148 direct comparisons and 44 HIP Graph replays.
+It filled the previously untested widths 10 through 14. The C8 trace
+had reached 10, 11, 12 and 14. Both 320 × 10,240 and 10,240 × 320
+projections were checked, including unaligned fallback, short tails
+and widths 2,047 and 2,048. Every result was finite. The guards, input
+and weight checks passed, and the detector caught a single flipped bit.
+
+The trace matched all 560 projection calls in order, including 164
+packed launches. The other 144 records were runtime operations.
+The check retained 454,291 bytes under an 8 MiB limit, with no profiler
+scratch remaining. Free space was 376,880,537,600 bytes at admission
+and after release. These are volume observations. Short-lived writes
+can fall between samples. Peak observed CPU temperature was 69 °C.
+
+The initial local link failed because the HIP driver omitted the C++
+runtime. Adding `-DCMAKE_HIP_STANDARD_LIBRARIES=-lstdc++` resolved it.
+The first offline test underestimated the projection count by 20.
+Both direct routes require 148 groups or standalone launches and 94
+tails each. Graphs add 44 groups and 32 tails. All 380 offline tests
+then passed. The independent review, 21 sealed file hashes and two
+external retirement scans passed. This is a synthetic operator check.
+Task quality and the SSD restore discrepancy remain open. No default
+changed.
+
+See the [replay](../tools/qualification/qwen-mtp-confidence/README.md#hc-numerical-replay)
+and `evidence/g01-q2-hc-tail-numeric-20261217-r1/` in this worktree.
+
 ## Q2 C8 packed HC with deferred GDN on December 17
 
 G01.B / ECO-P0-02 and ECO-P0-05. On Halo, packing the HC up projection
