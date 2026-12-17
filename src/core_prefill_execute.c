@@ -6,6 +6,18 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+/* Optional synchronous provider hint. Only the owner knows whether restore
+ * actually missed and the job holds the cold interval. Never carry the hint
+ * across calls, even if the provider refuses the first chunk. */
+extern void lie_sequence_isolated_prefill(lie_sequence *, bool) __attribute__((weak));
+
+static bool isolated_first_chunk(const lie_core *w, const lie_job *j) {
+    return w->cold_prefill_owner == j && !j->fed && !j->replay_until &&
+           !j->explicit_checkpoint && !j->resume_checkpoint && !j->info.cached_tokens &&
+           !w->options.live_session_cache && !w->options.prefix_cache_bytes && !w->store &&
+           !j->request.image_count && !j->schedule && !w->steering_path;
+}
+
 static void begin_prefill_call(lie_core *w, lie_job *j) {
     pthread_mutex_lock(&w->gate);
     if (w->dispatch) abort();
@@ -86,8 +98,11 @@ static lie_status dispatch_prefill_call(lie_core *w, lie_job *j, size_t add,
 
   uint64_t started = 0;
   bool started_ok = lie_worker_clock_ns(&started);
+  const bool isolated = lie_sequence_isolated_prefill && isolated_first_chunk(w, j);
+  if (isolated) lie_sequence_isolated_prefill(j->sequence, true);
   lie_status rc =
       lie_sequence_prefill(j->sequence, j->prompt, j->fed + add, error);
+  if (isolated) lie_sequence_isolated_prefill(j->sequence, false);
   record_prefill_call(j, started_ok, started, (unsigned)add,
               rc == LIE_OK ? (unsigned)add : 0, rc);
   lie_error release_error = {0};

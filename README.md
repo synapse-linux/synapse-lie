@@ -23,8 +23,9 @@ In the [Q4 C8 cold-exclusive measurement](docs/PROGRESS.md#december-17--q4-c8-co
 with eight distinct 2K prompts, grouped prefill improved pooled PP by
 10.68% in AR and 10.64% in MTP. The same 128 output streams matched the
 AR controls. Aggregate TG remained near 72 and 86 tok/s respectively.
-This result covers an opt-in prefill path with the existing Q4 row table
-and 16K capacity.
+Those measurements used an explicit switch, the existing Q4 row table
+and 16K capacity. The [automatic selection](docs/reference/ABI.md#q4-c8-dense-prefill-control)
+additionally checks cold ownership and disables itself with KV retention.
 
 In a [single-user prefill experiment](docs/PROGRESS.md#december-17--isolate-key-prefetch-in-ar),
 AR ran the same dense F32 attention kernel as MTP with zero draft tokens.

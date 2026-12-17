@@ -1583,6 +1583,12 @@ extern "C" lie_status lie_sequence_configure_prefill(lie_sequence *s,uint32_t ch
         return LIE_OK;
     });
 }
+#if defined(LIE_GUFO_STATE_ACCESS) && defined(LIE_GUFO_ISOLATED_PREFILL)
+extern "C" void lie_sequence_isolated_prefill(lie_sequence *s, bool active) noexcept {
+    if (s && s->session) qfn::LieStateAccess::IsolatedPrefill(*s->session, active);
+}
+#endif
+
 extern "C" lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *prefix, size_t n, lie_error *e) {
     if (!s || !prefix || !n) return error(e, LIE_INVALID, "empty/invalid prefill");
     return guarded(s->runtime, e, [&] {

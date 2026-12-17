@@ -1,3 +1,20 @@
+## December 17 — Select grouped Q4 prefill per cold owner
+
+The [provider contract](reference/ABI.md#q4-c8-dense-prefill-control)
+separates table eligibility at load time from the actual first call of
+an exclusive prompt. The decode selection stays independent. The
+multi-user core still releases exclusivity only after the whole cold
+prompt or safe retirement. A validated KV reuse keeps its exemption.
+
+Under `evidence/g01-q4-c8-auto-20261217-r1/`, the missing scope failed
+`red` with CTest exit 8. The scheduler fixture now checks each of the
+eight first chunks, a refused call, RAM retention and idle transitions
+through FAIR, cold exclusion and SWEEP. The scheduler, SSD identity and
+two attention fixtures passed five repetitions each in Debug and with
+ASan/UBSan (`normal-final`, `san-final`). The composed source contract
+passed (`recipe`). These are host checks. The measured rates below
+belong to the earlier forced arms.
+
 ## December 17 — Q4 C8 cold-exclusive timings
 
 The [native replay](../tools/qualification/qwen-mtp-confidence/README.md#eight-user-q4-cold-exclusive-timing-replay)

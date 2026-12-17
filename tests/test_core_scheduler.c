@@ -7,6 +7,23 @@
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
+/* Only one fixture core at a time. Read the counters after its worker stops. */
+static lie_sequence *isolated_sequence;
+static unsigned isolated_calls, prefill_before, isolated_at[LIE_SCHEDULER_ROWS];
+void lie_sequence_isolated_prefill(lie_sequence *sequence, bool active) {
+    assert(sequence);
+    if(active) {
+        assert(!isolated_sequence);
+        isolated_sequence=sequence;
+        prefill_before=fake_calls_snapshot().prefill;
+        if(isolated_calls<LIE_SCHEDULER_ROWS) isolated_at[isolated_calls]=prefill_before;
+        ++isolated_calls;
+    } else {
+        assert(isolated_sequence==sequence);
+        assert(fake_calls_snapshot().prefill==prefill_before+1);
+        isolated_sequence=NULL;
+    }
+}
 static void pause_short(void){struct timespec t={0,1000000};nanosleep(&t,NULL);}
 static lie_schedule_info view(lie_core *c){
     lie_schedule_info out;lie_schedule_info_init(&out);
@@ -450,10 +467,35 @@ static void cold_fatal_prefill_retires_peers(void){
     lie_job_release(owner);lie_job_release(waiting);stop(core);
 }
 
+static void isolated_prefill_scope(void){
+    isolated_calls=0;
+    lie_core *core=start_with(LIE_SCHEDULE_FAIR,LIE_SCHEDULER_ROWS,0);
+    const lie_schedule_mode modes[]={LIE_SCHEDULE_FAIR,LIE_SCHEDULE_COLD_EXCLUSIVE,
+                                     LIE_SCHEDULE_SWEEP,LIE_SCHEDULE_COLD_EXCLUSIVE};
+    for(unsigned i=0;i<4;++i){
+        assert(lie_core_set_schedule_mode(core,modes[i],NULL)==LIE_OK);
+        lie_job *job=submit_mode(core,6,1,i==3?28:1); /* Synthetic prefill refusal. */
+        retired(job);
+        lie_job_info info;lie_job_snapshot(job,&info);
+        if(i==3) assert(info.finish==LIE_FINISH_BACKEND && !info.prefill_tokens);
+        else assert(info.prefill_tokens==6 && info.output_tokens==1);
+        lie_job_release(job);
+    }
+    stop(core);
+    assert(!isolated_sequence && isolated_calls==2);
+    assert(isolated_at[0]==3 && isolated_at[1]==9);
+    core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,LIE_SCHEDULER_ROWS,1u<<20);
+    lie_job *miss=submit(core,6,1);
+    retired(miss);
+    lie_job_release(miss);
+    stop(core);
+    assert(!isolated_sequence && isolated_calls==2);
+}
 /* Give successive users output budgets from eight tokens down to one.
  * All can then decode together after the eighth release. The one-token
  * case still tests immediate retirement. */
 static void cold_fifo_at_capacity(bool keep_decoders){
+    isolated_calls=0;
     lie_core *core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,LIE_SCHEDULER_ROWS,0);
     lie_job *jobs[LIE_SCHEDULER_ROWS];
     assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
@@ -574,6 +616,11 @@ int main(void){
     six_plus_two(LIE_SCHEDULE_COLD_EXCLUSIVE);
     cancel_trace(FAKE_PREFILL);cancel_trace(FAKE_DECODE);invalid_frontier_trace();batch_trace();
     cold_pause_and_batch(1);cold_pause_and_batch(2);cold_cancel();
-    cold_fifo_at_capacity(false);cold_fifo_at_capacity(true);
+    isolated_prefill_scope();
+    for(unsigned keep=0;keep<2;++keep){
+        cold_fifo_at_capacity(keep!=0);
+        assert(!isolated_sequence && isolated_calls==LIE_SCHEDULER_ROWS);
+        for(unsigned i=0;i<LIE_SCHEDULER_ROWS;++i)assert(isolated_at[i]==3*i);
+    }
     validated_reuse();rejected_restore();cold_fatal_prefill_retires_peers();
     puts("Mixed arrivals, live controls, cancelled/faulted frontiers and batch trace: PASS (NOT-INFERENCE)");}

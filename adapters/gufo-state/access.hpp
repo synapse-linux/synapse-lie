@@ -102,6 +102,12 @@ public:
 #ifdef LIE_GUFO_GREEDY_VOCABULARY
   static bool GreedyVocabulary(const Model& m) noexcept { return m.executor_->LiePreviewActive(); }
 #endif
+#ifdef LIE_GUFO_ISOLATED_PREFILL
+  static void IsolatedPrefill(Session& s, bool active) noexcept {
+    if (s.session_)
+      for (auto& layer : s.session_->attention_) layer.lie_isolated_prefill = active;
+  }
+#endif
 #ifdef LIE_DS4_RUNTIME_CACHE
 #if LIE_C17_ROW_READER
   // Borrow only the row table and committed n-gram history. The C17
