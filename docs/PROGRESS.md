@@ -1,3 +1,15 @@
+## December 17 — Which prefill kernels differ
+
+The [six retained GPU traces](../tools/qualification/qwen-mtp-confidence/README.md#routed-work-and-hyperconnections)
+account for one prompt per cell. On `0ac672d25`, Q2 spent 34.17 ms
+more than Q4 in the routed gate/up, packing and down kernels in AR,
+35.72 ms more in MTP. With `261df4eb9` on Q2, the prefetching MTP
+attention kernel saved 10.41 ms relative to AR, but hyperconnection
+kernels cost 15.81 ms more. The first 2K prompt is outside the C1 MTP
+residual-resume admission in `include/lie/qwen_hc_moe_next.h`. Isolate
+that condition before changing kernel defaults. The symbol comparison
+to `923475623` checks code availability only. No new GPU run.
+
 ## December 17 — Native C1 prefill and decode
 
 The [integrated comparison](../tools/qualification/qwen-mtp-confidence/README.md#native-short-c1-replay)

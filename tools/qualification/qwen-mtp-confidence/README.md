@@ -127,6 +127,48 @@ read-only sections of all 47 device objects and all 1,381 entry signatures.
 python3 -B tools/qualification/qwen-mtp-confidence/c1_ar_native.py evidence/g01-ar-key-native-20261217-r1
 ```
 
+## Routed work and hyperconnections
+
+Replay the original short prefill traces without touching a model.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/c1_expert_costs.py evidence
+```
+
+Each trace has one 2,048-token prompt and TG1. The clock runs from
+the first 2,048-row embedding to the first one-row embedding on one
+ordered stream. The replay verifies full dispatch order for 48 routed
+groups, groups both Q4 down launches once each and reconciles every
+nanosecond including the gaps. The two common setup launches per layer
+are outside the expert columns. HC covers all 290 hyperconnection and
+residual launches. Attention here means the 12 four-head calls only.
+
+| Source | Model | Mode | Gate/up ms | Pack ms | Down ms | Expert total ms | Attention ms | HC ms | Span ms |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0ac672d25 | Q2 | AR | 210.22 | 14.26 | 148.25 | 372.73 | 124.00 | 285.51 | 1285.19 |
+| 0ac672d25 | Q2 | MTP | 210.65 | 14.38 | 149.48 | 374.51 | 112.94 | 301.14 | 1296.11 |
+| 0ac672d25 | Q4 | AR | 197.17 | 0.00 | 141.38 | 338.56 | 123.38 | 298.01 | 1211.03 |
+| 0ac672d25 | Q4 | MTP | 197.23 | 0.00 | 141.56 | 338.79 | 111.84 | 298.13 | 1199.01 |
+| 261df4eb9 | Q2 | AR | 213.22 | 14.35 | 150.19 | 377.76 | 124.37 | 282.89 | 1238.49 |
+| 261df4eb9 | Q2 | MTP | 212.36 | 14.39 | 151.01 | 377.77 | 113.96 | 298.70 | 1249.01 |
+
+Q2 uses two IQ2 gate/up calls, one scaled activation pack and one
+Q2_K down call per layer. Q4 uses one paired gate/up and two down
+calls without a separate pack. The full row maximum in
+`PackQ2ScaledWaveRowsKernel` determines a common scaling factor before
+conversion. Removing that launch would require preserving its scale and
+inverse for every row. The wave-max variant is absent from the native
+image. Do not equate an isolated pack cost with achievable time saved.
+
+Q2 AR uses 46 residual-resume calls while MTP uses 46 issue-fence
+calls. Q4 keeps 46 dimension-owner injections in both modes. The HC
+group includes downstream work, so attribution to one call would need
+a controlled comparison. The traces share input and model metadata
+with the native diagnostic. Their 67 routed and packing symbols have
+matching entry signatures in that binary. This does not show which
+path the later provider selected. Keep profiled TG1 evidence separate
+from unprofiled TG128 results.
+
 ## Confidence diagnostic
 
 This G01 diagnostic measures the probability of the draft head's local
