@@ -153,6 +153,27 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>The two original slow starts had higher reader times. The measurements cannot isolate disk service. All 128 sequences and speculation counts matched the archive in the repeat. See the <a href="data/g01-halo-reverse-c8-2026-12-16.json">durations, stream hashes and sampled I/O</a> and the <a href="#g01-halo-physical-c8">original comparison</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-q2-c8-modes">
+  <h2 id="g01-q2-c8-modes">Q2 at eight users, from one cold prompt to eight decoders</h2>
+  <p>On December 17, Halo build <code>c3e7edde6</code> ran all six orders
+  on the same eight 8K prompts. Each prompt held all four chunks. One
+  decode batch ran between owners. All 144 timed streams matched AR.</p>
+<div class="suite-map-table"><table id="g01-q2-c8-modes-table"><thead><tr><th scope="col">Eight-user Q2</th><th scope="col">Pooled PP</th><th scope="col">Median PP</th><th scope="col">Pooled TG</th><th scope="col">Median TG</th><th scope="col">Calls per cohort</th><th scope="col">Mean ms per call</th></tr></thead><tbody>
+    <tr><th scope="row">AR</th><td data-label="Pooled PP">1152.10</td><td data-label="Median PP">1151.65</td><td data-label="Pooled TG">88.29</td><td data-label="Median TG">88.37</td><td data-label="Calls per cohort">135</td><td data-label="Mean ms per call">85.92</td></tr>
+    <tr><th scope="row">MTP</th><td data-label="Pooled PP">1132.80</td><td data-label="Median PP">1132.91</td><td data-label="Pooled TG">78.58</td><td data-label="Median TG">78.70</td><td data-label="Calls per cohort">99</td><td data-label="Mean ms per call">131.63</td></tr>
+    <tr><th scope="row">MTP + Panel16 and HC</th><td data-label="Pooled PP">1152.65</td><td data-label="Median PP">1152.49</td><td data-label="Pooled TG">78.74</td><td data-label="Median TG">78.75</td><td data-label="Calls per cohort">99</td><td data-label="Mean ms per call">131.36</td></tr>
+  </tbody></table></div>
+  <p>Panel16 and deferred HC brought MTP prefill within the AR range
+  (+1.75% vs ordinary MTP). Decode remained slower. With
+  99 calls per cohort MTP would need 117.16 ms per call to match AR.
+  Both MTP settings accepted 330 of 686 drafts.</p>
+  <p><a href="data/g01-halo-q2-c8-mode-serial-2026-12-17.json">Raw phase clocks and owner intervals</a>
+  for the development core benchmark. PP counts 65,536 cold input tokens.
+  TG counts 1,024 delivered tokens over decode time across all users.
+  Pooled rates use total time, medians use six starts. The three
+  diagnostic probes are separate. No task quality or cache reuse claim.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-q2-c8-serial">
   <h2 id="g01-q2-c8-serial">Eight users, one cold prompt at a time</h2>
   <p>On December 17, the <a href="data/g01-halo-q2-c8-serial-2026-12-17.json">Q2 MTP core comparison</a> on Halo <code>c3e7edde6</code> used eight distinct 8K prompts, four 2K chunks each, 16K capacity, 128 generated tokens per user and no KV reuse.</p>
