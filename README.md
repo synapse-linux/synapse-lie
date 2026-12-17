@@ -174,6 +174,12 @@ changed in all four pairs and three failed the decode timing requirement.
 The production cutoff stays in place. This profile requires one configured
 slot, so the result does not cover an eight-slot server.
 
+The [10K score comparison](tools/qualification/row-backing/residency/late/profile/README.md#fifth-block-decisions-at-10k)
+reproduced the change at the third generated token in fresh AR.
+Both profiles passed two pre-rendered 10K tasks. The open question is
+how much of the score difference comes from the gate/up projections
+and how much comes from the down projection.
+
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.
 The existing F32 selector raised prefill throughput 8.88% and 8.01%.
@@ -4627,11 +4633,18 @@ with grouped down in both arms. Projection checks match bit for bit
 and all generated IDs match. `LIE_DIAG_QWEN_Q4_NARROW_GROUPED_GATE=0`
 selects scalar gate/up. `LIE_DIAG_QWEN_Q4_NARROW_VECTOR_DOWN=0`
 restores scalar routed submission for that geometry.
-The selected gfx1151 Q4 profile retains packed SSM, GDN Panel16 and
-deferred HC for full 2,048-token continuations through the 8K frontier.
-On the gfx1151 tagged-WMMA provider, GDN/SSM Panel16 and deferred
-HC stay selected on ordinary full AR chunks through 256K. In the
-original Q4 cold 256K comparison, Panel16 raises prefill from
+At capacity 262,273 the gfx1151 Q4 C1 planner automatically selects
+the wide profile for aligned 2,048-token chunks ending at or before
+8K. At capacity 4,096 only the initial full chunk qualifies.
+The [automatic selector](src/models/qwen_moe_vector.c) entered in
+`912c8b9ec`. The two late MTP exclusions for Panel16 and deferred HC
+were already present in `44d251d5d`.
+
+With the Q4 profile explicitly selected on the gfx1151 tagged-WMMA
+provider, GDN/SSM Panel16 and deferred HC remain eligible on ordinary
+full AR chunks through 256K. These individual kernel limits do not
+extend the [automatic profile](tools/qualification/row-backing/residency/late/profile/README.md).
+In the original Q4 cold 256K comparison, Panel16 raises prefill from
 1396.89 to 1409.43 tok/s with deferred residual active in both arms.
 The F32 attention provider retains the Panel16 limit at 32K.
 Use `LIE_DIAG_QWEN_LATE_GDN_PANEL16=0` or
