@@ -59,6 +59,29 @@ Other costs may offset the change. The PP remainder subtracts the
 survey and direct wait for diagnosis only. Keep the uninstrumented
 timing decision and its negative pairs separate.
 
+## Matched decode calls
+
+Use the December 16 observer data and its control evidence from the
+unified checkout. The command rechecks the sealed run and compares
+current-a and current-b within each mode at 2K, 4K, 6K and 8K.
+
+```bash
+set -eo pipefail
+r=tools/qualification/row-backing/residency
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$r/decode_pairs.py" evidence | cmp - "$v/g01-halo-q4-decode-pairs-2026-12-17.json"
+python3 -B -m unittest discover -s "$r" -p 'test_*.py'
+```
+
+Match position, emitted and reserved tokens, drafts and acceptances.
+Retain positions where physical offsets differ. Split only at a call
+boundary after 64 emitted tokens. In each call, intersect reads missing
+one or more pages at issue with the consumer wait and count the union
+once. The 1 ms subset uses the duration of the entire read before
+clipping. These overlaps do not establish device I/O latency. Keep
+results scoped to the observer build and distinguish service time
+from the full generation timer.
+
 ## Physical index size and the time spent waiting
 
 The eight December 16 diagnostic walks use the same control and compact

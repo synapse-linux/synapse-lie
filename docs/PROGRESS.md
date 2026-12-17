@@ -278,6 +278,34 @@ deferred GDN fixed and paired controls before considering promotion.
 Verify the actual packed kernel independently of flag or binary presence.
 Keep AR, prefill and partial tails unchanged.
 
+## December 17 — Q4 MTP first request and repeats
+
+G01.B / ECO-P0-02/05. Keep three heads by default. On the existing
+`41dc051f6` binary the four-head prefill diagnostic gained 4.82% PP
+and 0.03% TG by median paired change over repeats. One first request
+lost 13.74% TG against a maximum allowed loss of 2%. Each of the eight
+processes ran the same prompt four times without KV reuse. All 4,096
+output IDs matched. These are C1 prepared-phase timings at 262,273
+positions, separate from the published corpus walk.
+
+The [repeat replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-mtp-first-request-and-repeats)
+verifies the failed reviewer (exit 1), its offline environment check
+(exit 0), 62 hashes and release at 01:51:47 UTC. The stage shared the
+executable and added 64,981,198 logical bytes. Free space fell by 184 KiB
+at settlement. A subsequent read-only check at 02:03 UTC confirmed
+398,355,042,304 bytes free, up 297.92 GiB from the December 16 starting
+point. The [stage budget](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+has 670.52 MiB left before the next reservation. The local transfer
+archive was retired after checking all 64 entries.
+
+In the [December 16 reader data](../tools/qualification/row-backing/residency/README.md#matched-decode-calls),
+the first 2K MTP pair requested identical offsets. One arm spent
+259.36 ms waiting during reads of initially absent pages. The other
+spent zero. Check the current binary before attributing the variation
+to that mechanism. All 405 MTP and nine residency replay tests passed
+after isolating test discovery from a sibling module with the same name.
+No inference change or deployment.
+
 ## December 17 — Q4 MTP first block and storage reconciliation
 
 The 01:35 UTC read-only inventory on Halo found 398,355,263,488 bytes

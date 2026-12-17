@@ -1770,6 +1770,34 @@ apply to the unprofiled TG128 pairs and the Q2 MTP attention duration
 in its own trace. A failed gate is a valid result of a successful
 replay. Inspect `passed` per case and for the combined decision.
 
+### Q4 MTP first request and repeats
+
+Keep the inputs for the first-block check below, the sealed
+`evidence/g01-q4-mtp-quad-repeat-20261217-r1/remote/` inventory and
+the adjacent offline review and storage receipts. Run from the unified
+checkout with the canonical roadmap worktree beside it.
+
+```bash
+set -eo pipefail
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c1_q4_mtp_repeat.py" evidence \
+  --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" | cmp - "$v/g01-halo-q4-mtp-repeat-2026-12-17.json"
+python3 -B -m unittest discover -s "$q" -p 'test_*.py'
+```
+
+The original review compared a filtered set of variable names to the
+full preflight masks and failed before scoring. Preserve that exit 1.
+The offline check pins the exact one-line correction and all command
+environments. A successful replay can reproduce a rejected candidate.
+Check `passes` in the output and in each group.
+
+One process contributes one first rate and one median of three repeats
+per metric. Use the four paired changes within each group. The core
+suite measures prepared PP and TG with prefix retention off. Process
+read bounds and GPU polls describe activity within the recorded timing
+brackets. They cannot isolate blocking time or establish a cause.
+
 ### Q4 MTP first block at release capacity
 
 Replay the December 17 comparison from the unified checkout. The

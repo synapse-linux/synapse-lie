@@ -38,22 +38,22 @@ def commands(parent, run, prefix):
     return subset
 
 
-def capacity(policy, snapshot):
+def capacity(policy, snapshot, *, stage_mib=80, scratch_mib=8):
     remaining = budget(policy, snapshot["available_bytes"] - policy["profiler_scratch_bytes"],
                        snapshot["logical_bytes"], snapshot["closeout_bytes"])
     check(snapshot["profiler_bytes"] == snapshot["logical_bytes"] == 0
           and snapshot["min_free_bytes"] == policy["min_free_bytes"] == 300 << 30
-          and snapshot["profiler_limit_bytes"] == policy["profiler_scratch_bytes"] == 8 << 20
-          and snapshot["remaining_bytes"] == remaining == 80 << 20
+          and snapshot["profiler_limit_bytes"] == policy["profiler_scratch_bytes"] == scratch_mib << 20
+          and snapshot["remaining_bytes"] == remaining == stage_mib << 20
           and snapshot["closeout_bytes"] == 4 << 20, "invalid initial stage")
     check(min(snapshot["campaign_bytes"], snapshot["campaign_headroom_bytes"]) >= 0
           and snapshot["campaign_limit_bytes"] == policy["campaign_limit_bytes"] == 28 << 30
           and snapshot["campaign_bytes"] + remaining + snapshot["profiler_limit_bytes"]
           + snapshot["campaign_headroom_bytes"] == policy["campaign_limit_bytes"], "campaign budget")
-    return profiler_prefix(snapshot)
+    return profiler_prefix(snapshot) if scratch_mib else []
 
 
-def storage(root, prior, plan, snapshot):
+def storage(root, prior, plan, snapshot, *, stage_mib=80, scratch_mib=8):
     remote = root / "remote"
     policy = plan["retention"]
     info = read(remote / "storage.json")
@@ -73,7 +73,7 @@ def storage(root, prior, plan, snapshot):
                           policy["min_free_bytes"])
     latest = (root / "settled-audit.log").read_text()
     after = json.loads(latest.splitlines()[-1])
-    capacity(policy, after)
+    capacity(policy, after, stage_mib=stage_mib, scratch_mib=scratch_mib)
     delta = volume_delta(start, info["before_bytes"], latest, policy["min_free_bytes"])
     check(after["available_bytes"] == info["before_bytes"] + delta and
           after["campaign_bytes"] == snapshot["campaign_bytes"] + used, "unreconciled campaign")
