@@ -7,6 +7,30 @@ inventory of 27.22 GiB plus room for short comparisons. The separate
 300 GiB free-space reserve applies to the whole filesystem. A change to
 one limit does not reset the other.
 
+For new G01 cold runs the helper enforces at least 300 GiB free, at most
+80 MiB of retained data per stage including the binary and up to 8 MiB
+of separately charged temporary profiler output. Use zero scratch for
+ordinary measurements. A stricter plan is valid. These are working bounds
+for this campaign. Stop and reconcile storage when a check fails.
+When preparing a new runner from an old one, refresh the embedded body
+of `halo_storage.py` through the end of `check_stage` before freezing its
+hash. Verify the embedded body against the current helper. Never change a
+previously sealed runner.
+
+Check a prepared runner locally with the following command. Set `runner`
+to the new file and `check` to the helper path.
+
+```bash
+python3 -B - "$check" "$runner" <<'PY'
+from pathlib import Path
+import sys
+helper, runner = map(Path, sys.argv[1:])
+body, separator, _ = helper.read_text().partition('if __name__ == "__main__":')
+if not separator or runner.read_text().count(body.rstrip()) != 1:
+    raise SystemExit("Missing or stale Halo storage check")
+PY
+```
+
 Use the current [storage helper](../tools/qualification/qwen-mtp-confidence/halo_storage.py)
 in new frozen runners. Run `check_stage(..., before=True)` under the registry
 guard before creating the stage. The helper adds the entire planned inventory

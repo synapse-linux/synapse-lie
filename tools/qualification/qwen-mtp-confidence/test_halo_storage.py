@@ -14,6 +14,36 @@ POLICY = dict(min_free_bytes=4096, max_run_bytes=512, stores=0, ssd_max_bytes=0)
 
 
 class ColdStage(unittest.TestCase):
+    def test_campaign_cannot_relax_disk_policy(self):
+        bounds = dict(POLICY, min_free_bytes=300 << 30, max_run_bytes=80 << 20,
+                      profiler_scratch_bytes=8 << 20)
+        with tempfile.TemporaryDirectory() as parent:
+            stage = Path(parent)/"g01-test"
+            for before in (True, False):
+                if not before:
+                    stage.mkdir()
+                for key, delta in (("min_free_bytes", -1), ("max_run_bytes", 1),
+                                   ("profiler_scratch_bytes", 1)):
+                    with self.subTest(key=key, before=before), self.assertRaisesRegex(ValueError, "G01"):
+                        check_stage(stage, {**bounds, key: bounds[key]+delta}, before=before)
+                self.assertEqual(stage.exists(), not before)
+
+    def test_campaign_budget_exact_fit_and_tighter_plan(self):
+        policy = dict(POLICY, min_free_bytes=300 << 30, max_run_bytes=80 << 20,
+                      profiler_scratch_bytes=8 << 20)
+        with tempfile.TemporaryDirectory() as parent:
+            stage = Path(parent)/"g01-test"
+            volume = SimpleNamespace(f_frsize=1, f_bavail=(300 << 30)+(88 << 20))
+            with patch("halo_storage.os.statvfs", return_value=volume):
+                self.assertEqual(check_stage(stage, policy, before=True)["remaining_bytes"], 80 << 20)
+                volume.f_bavail -= 1
+                with self.assertRaisesRegex(ValueError, "below reserve"):
+                    check_stage(stage, policy, before=True)
+                tighter = dict(policy, min_free_bytes=(300 << 30)+1, max_run_bytes=79 << 20)
+                self.assertEqual(check_stage(stage, tighter, before=True)["remaining_bytes"], 79 << 20)
+            self.assertFalse(stage.exists())
+
+    @patch("halo_storage.G01_RESERVE_BYTES", 4096)
     @patch("halo_storage.G01_LIMIT_BYTES", 800)
     def test_campaign_reserves_whole_next_window_and_scratch(self):
         with tempfile.TemporaryDirectory() as parent:
@@ -37,6 +67,7 @@ class ColdStage(unittest.TestCase):
             self.assertFalse(stage.exists())
             self.assertEqual((partial/"extra").read_bytes(), b"x")
 
+    @patch("halo_storage.G01_RESERVE_BYTES", 4096)
     def test_campaign_rejects_links_and_never_rescans_during_work(self):
         with tempfile.TemporaryDirectory() as parent:
             root = Path(parent)

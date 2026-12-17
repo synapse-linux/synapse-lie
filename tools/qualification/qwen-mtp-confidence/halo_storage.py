@@ -9,6 +9,9 @@ import stat
 
 
 G01_LIMIT_BYTES = 28 << 30
+G01_RESERVE_BYTES = 300 << 30
+G01_STAGE_BYTES = 80 << 20
+G01_PROFILER_BYTES = 8 << 20
 
 
 def campaign_inventory(parent):
@@ -106,12 +109,20 @@ def check_stage(root, policy, *, before=False, closeout=0, capturing=False):
     limit = policy.get("profiler_scratch_bytes", 0)
     if type(limit) is not int or limit < 0 or (before and capturing):
         raise ValueError("invalid profiler allowance")
+    campaign_stage = root.name.startswith("g01-")
+    if campaign_stage:
+        # A caller may tighten the cold-run policy. Never let a stale plan
+        # spend the volume reserve or assign all campaign headroom to a trace.
+        if policy["min_free_bytes"] < G01_RESERVE_BYTES:
+            raise ValueError("G01 free space reserve too small")
+        if policy["max_run_bytes"] > G01_STAGE_BYTES or limit > G01_PROFILER_BYTES:
+            raise ValueError("G01 stage or profiler limit exceeded")
     used, scratch = (0, 0) if before else usage(root, limit, capturing=capturing)
     if not before and root.lstat().st_dev != parent.st_dev:
         raise ValueError("stage is on another volume")
     # The registry serializes stage creation. Scan siblings once at admission,
     # never on the watchdog or timing path. A failed gate creates no files.
-    retained = campaign_inventory(root.parent) if before and root.name.startswith("g01-") else None
+    retained = campaign_inventory(root.parent) if before and campaign_stage else None
     fs = os.statvfs(root.parent)
     free = fs.f_bavail * fs.f_frsize
     remaining = budget(policy, free - (limit - scratch), used, closeout)

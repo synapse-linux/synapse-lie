@@ -1,3 +1,22 @@
+## December 17 — Halo storage after closed build maintenance
+
+The fifth pass on the Halo run volume increased available space from
+404,126,629,888 to 405,517,725,696 bytes. Btrfs verified 1,875 equal
+ranges in 245 released runs. All 1,262 file digests matched before,
+after and in an independent read. The registry stayed unchanged.
+No evidence path was removed. The 5,164,761,088 bytes shared are logical.
+The net gain on the volume was 1.30 GiB this pass and 304.59 GiB since
+the initial December 16 reading. Replay the checks with
+`python3 -B evidence/g01-157-retention-20261217-r5/verify.py`.
+
+The [cold-run checks](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+now reject a weaker reserve, oversized stage or oversized profiler allowance.
+All three invalid plans failed before creation on Halo. The read-only
+probe left G01 at 29,702,336,157 bytes against 28 GiB. Free space and
+logical headroom are independent. The uncommitted allowance before a new
+reservation was 345.64 MiB. All 407 offline confidence tests passed,
+including 12 storage tests. No model or GPU work ran for this check.
+
 ## December 17 — Q4 creation cost and restore
 
 G01.B / ECO-P0-02/05. The [C1 lifetime experiment](../tools/qualification/row-backing/residency/context/README.md#session-lifetime-and-initial-mapping)
