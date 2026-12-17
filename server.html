@@ -14,6 +14,7 @@
   <p class="manual-kicker">Development · December 16</p>
   <h2 id="g01-cold-serving">When do eight sessions decode together?</h2>
   <p>On builds with <code>--scheduler cold-exclusive</code>, one cold prompt takes the executor after the current batch finishes. Other sessions keep their state. No new decode starts between chunks. Ready sessions get a turn between cold prompts. A validated KV hit can skip this queue, but cannot restart decode during another prompt’s exclusive prefill.</p>
+  <p>In the G01 candidate, the server uses this policy by default. From <code>06d580c04</code>, the direct C17 core and native benchmark also select it for two through eight slots. Both keep <code>fair</code> for a single slot. Check the recorded policy when comparing older results or explicit <code>fair</code> and <code>sweep</code> runs.</p>
   <p>The Spark Q2 check used greedy AR, <code>--max-active 8</code> and <code>--context 262144</code> with cross-request reuse off. Six sessions were generating when two more prompts arrived. Each needed three chunks. All eight finished. A ninth request received HTTP 429.</p>
   <div class="suite-map-table"><table id="g01-cold-serving-table"><thead><tr><th scope="col">Cold prompt</th><th scope="col">New decode batches during prefill</th><th scope="col">Rows at resume</th></tr></thead><tbody>
     <tr><th scope="row">4,870 tokens</th><td data-label="New decode batches during prefill">0</td><td data-label="Rows at resume">7</td></tr>
