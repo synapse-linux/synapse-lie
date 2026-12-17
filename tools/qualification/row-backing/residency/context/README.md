@@ -75,6 +75,70 @@ Use the local `evidence/g01-q4-context-segments-20261217-r{1,2}/`
 build and link receipts to reconstruct each arm. Keep observer
 overhead separate from production throughput. Replay uses no GPU.
 
+## Session lifetime and initial mapping
+
+`../lifecycle.py` reconciles all 112 prior 8K and 20K client intervals.
+It separates request time, queue, PP, TG, snapshot capture and restore.
+The remainder includes preparation, teardown and observation. The first
+visible token bounds the portion before generation. The original probes
+did not time both ends of a session directly. Use the bounds to locate
+a cost and the following experiment to test the attribution.
+
+The private C1 comparison keeps the full 262,273-token capacity and
+resource charge. For explicit physical input, `src/core_prompt.c` has
+validated the prompt and output limit by the time `src/core_admission.c`
+requests a resident sequence. The provider otherwise sees only the model
+capacity at creation. Link wrappers in [scope.c](horizon/scope.c) time
+that acquisition and the close of each non-null sequence. A synchronous
+thread-local scope passes one number to the experimental allocator. It
+rejects re-entry, clears the hint even on failure and keeps the stride
+on the resource owner. No thread-local selection survives the call.
+An asynchronous or reusable session would need explicit creation
+parameters with a defined lifetime before this approach could ship.
+
+Both arms map in segments with a 4,096-row guard. The fixed stride is
+16,384 rows. The sized arm uses 32,768 rows if the prompt plus output
+limit and eight verification positions would exceed 12,288. This
+changes the mapping from the 12K request onward. It does not read
+future input. Each request in this diagnostic ends with the same mapped
+capacity in both arms. At 12K the fixed arm grows in decode, at 14K
+in PP and at 16K, 18K and 20K during restore.
+
+The local build receipt is
+`evidence/g01-q4-context-lifecycle-20261217-r1/proof.json`.
+The sibling `link.py` uses the recorded C17 flags, five objects from the
+preceding ten-frontier run and GNU link wrappers for
+`lie_core_resident_acquire` and `lie_sequence_close`. Use a fresh output
+directory for rebuilds. Keep every sealed input intact. The verifier
+regenerates the C overlay, checks both object sets and hashes the entire
+device image including its unshared tail. No production target links
+this probe.
+
+For each mode, compare fixed/sized and then sized/fixed. At the final
+three frontiers the sized arm must reduce summed restore time, keep
+summed acquisition plus restore plus close from increasing, and keep
+summed client time from increasing. Apply all three checks to each pair.
+Report all ten points separately from this decision. The gate only tests
+the allocation hypothesis. The C1 trace cannot qualify live reuse,
+concurrent sessions or quality. The CPU fixtures inject mapping failures
+at both strides and overlap two acquisition scopes on separate threads.
+
+Run the following offline from the unified checkout.
+
+```bash
+set -eo pipefail
+z=tools/qualification/row-backing/residency
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B -m unittest discover -s "$z" -p 'test_*.py'
+python3 -B -m unittest discover -s "$z/context/horizon" -p 'test_*.py'
+for check in lifecycle horizon
+do
+  python3 -B "$z/$check.py" evidence "$v" \
+    --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
+    cmp - "$v/g01-halo-q4-context-$check-2026-12-17.json"
+done
+```
+
 ## Local checks
 
 Run the [isolated CTests](../README.md#fixed-address-context-growth)

@@ -139,6 +139,13 @@ matched all 10,240 archived token IDs across the first mapping extension.
 Restore regressed in both modes and MTP load remained slower. The
 production path still allocates the full session at creation.
 
+The [session lifetime check](tools/qualification/row-backing/residency/context/README.md#session-lifetime-and-initial-mapping)
+measured acquisition and close as well as restore. Sizing the initial
+mapping saved 6.83 and 13.74 ms combined over three late AR restores.
+Both MTP pairs missed a gate. The first 2K requests used identical
+mapping sizes but had very different waits for input pages. These
+results keep the alternative experimental.
+
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.
 The existing F32 selector raised prefill throughput 8.88% and 8.01%.

@@ -1,3 +1,33 @@
+## December 17 — Q4 creation cost and restore
+
+G01.B / ECO-P0-02/05. The [C1 lifetime experiment](../tools/qualification/row-backing/residency/context/README.md#session-lifetime-and-initial-mapping)
+compares a fixed initial mapping with a prompt-sized alternative. The
+core knows the prompt and the output limit before requesting a sequence.
+The experimental C17 wrappers measure acquisition and close. Production
+has no new dispatch option. The executable reuses the same HIP image.
+The prior 112 client intervals were reconciled separately.
+
+All eight 20K walks passed independent review. The 80 sessions matched
+10,240 archived IDs, snapshot lengths and final mapped sizes. Moving
+the allocation earlier removed 20 growth events. Counting acquisition,
+restore and close at the last three depths saved 6.83 and 13.74 ms in
+AR, with the full ten-request total 5.18 seconds slower in one pair.
+MTP missed the client gate in a and the combined gate in b. At 2K, a
+1,029 ms PP difference in MTP a included 1,028 ms of exposed input
+reader wait with equal initial stride. The opposite order reversed the
+sign. The effect of residence and order needs a separate control. No
+promotion or task-quality claim follows.
+
+Local receipts are under `evidence/g01-q4-context-lifecycle-20261217-r1/`.
+The original source check missed its stage argument. The initial local
+freeze stopped on an old output label. Both were corrected before the
+single admission. Release at 04:31:57 UTC, 62 sealed hashes checked,
+two empty process and KFD scans, zero retained work or reservation.
+After collecting and removing the redundant local archive, Halo had
+376.37 GiB free, down 7.77 MiB over the window. No SSD store or profiler.
+G01 retained 29,702,336,157 bytes, leaving 345.64 MiB inside the 28 GiB
+logical cap. Recheck the separate 300 GiB free reserve at admission.
+
 ## December 17 — Verified duplicate data from closed Halo runs
 
 At 04:17 UTC the Halo home volume had 404,135,714,816 bytes available
