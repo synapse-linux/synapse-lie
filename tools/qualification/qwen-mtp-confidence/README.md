@@ -48,6 +48,43 @@ to a file or a measured wait duration. Zero measured bytes does not
 exclude reads outside it. Do not remove any launch or promote from
 these timings alone.
 
+## Warm-process control
+
+`corpus-walk-core` admits one pass per process. To measure repeat
+requests separately use the exact same binary, token file and weights
+as the crossover, but switch to `--suite core --ctx-alloc 4096
+--prefill-chunk 2048 --gen-tokens 128 --users 1 --warmups 1
+--repetitions 3 --ignore-eos --kv-live-session-cache off
+--kv-cache-ram-mb 0`. Use a separate output per process. Order ABM
+then MBA per model, where M is native MTP. This measures the prepared
+prefill phase. Keep it separate from the checkpoint walk timer.
+
+The [reducer](c1_ar_steady.py) checks 48 successful host calls per
+process, the full physical input and output and per-mode counts. For
+each process, retain the first request and compute the median of the
+next three. Report the median of those two process medians per arm.
+
+| Model | AR A PP / TG | AR B PP / TG | Native MTP PP / TG | B vs A PP changes | B vs A TG changes |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 1681.78 / 30.76 | 1697.83 / 30.73 | 1678.78 / 37.37 | +0.90%, +1.01% | −0.26%, +0.05% |
+| Q4 | 1719.56 / 29.00 | 1735.95 / 28.97 | 1731.03 / 37.05 | +1.07%, +0.84% | −0.09%, −0.13% |
+
+Both pass the prespecified two-order timing screen. The roughly 1%
+improvement cannot explain the entire cold-run spread. Q2 with the
+same dense attention leaf still trails Q4. The measurement does not
+isolate the routed experts or the recurrent path.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/c1_ar_steady.py evidence/g01-ar-key-steady-20261217-r1
+```
+
+In a provider built with the later C17 binding, set
+`LIE_DIAG_F32_AR_KEY_PREFETCH=1` for the candidate and leave it
+unset for the control. Do not link the private wrappers in this
+comparison. Require a dispatch witness, numerical and task checks
+and controlled timings before changing any default. The release
+capacity and MTP selections do not consult this setting.
+
 ## Confidence diagnostic
 
 This G01 diagnostic measures the probability of the draft head's local

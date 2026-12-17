@@ -2,6 +2,7 @@
 import unittest
 
 from c1_ar_lookahead import early_reads, screen
+from c1_ar_steady import compare, summarize
 
 
 class PairedGate(unittest.TestCase):
@@ -32,6 +33,24 @@ class PairedGate(unittest.TestCase):
         self.assertIsNone(early_reads(samples, 128, 16))
         with self.assertRaises(ValueError):
             early_reads(samples[::-1], 128, 21)
+
+    def test_warmup_kept_but_excluded_from_process_median(self):
+        times = [[99, 90], [1, 2], [3, 4], [2, 3]]
+        result = summarize(times)
+        self.assertEqual(result["ns"], times)
+        self.assertEqual(result["pp"], 2048e9 / 2)
+        self.assertEqual(result["tg"], 128e9 / 3)
+        with self.assertRaises(ValueError):
+            summarize(times[1:])
+
+    def test_warmed_arms_require_both_orders(self):
+        samples = dict(base=self.base[:2], trial=self.fast[:2], native=self.base[:2])
+        self.assertTrue(compare(samples)["passed"])
+        self.fast[1]["pp"] = 100
+        self.assertFalse(compare(samples)["passed"])
+        samples["native"].pop()
+        with self.assertRaises(ValueError):
+            compare(samples)
 
 
 if __name__ == "__main__":

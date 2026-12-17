@@ -13,7 +13,8 @@ on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
 In a [single-user prefill experiment](docs/PROGRESS.md#december-17--isolate-key-prefetch-in-ar),
 AR ran the same dense F32 attention kernel as MTP with zero draft tokens.
 Q2 improved in four paired trials. Q4 varied too much to pass the same
-check. Neither result changes a release default.
+check. In the [separate warmed core comparison](tools/qualification/qwen-mtp-confidence/README.md#warm-process-control),
+both improved in both orders. The development switch is opt-in.
 
 On [eight simultaneous 8K prompts](docs/PROGRESS.md#physical-c8-comparison-on-december-16), development
 build `cb6048206` with FAIR reached aggregate decode rates of

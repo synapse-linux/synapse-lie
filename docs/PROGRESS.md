@@ -1,3 +1,21 @@
+## December 17 — Separate key prefetch from speculative decode
+
+The [warm-process replay](../tools/qualification/qwen-mtp-confidence/README.md#warm-process-control)
+isolates the same host redirection with the model already loaded.
+AR PP increased in both orders on both models. All 48 requests,
+including the first request per process, matched their archived
+output IDs and per-mode counts. This experiment used the private
+benchmark link. It precedes the provider change.
+
+The C17 key-load decision now accepts `LIE_DIAG_F32_AR_KEY_PREFETCH=1`
+only after ordinary dense AR scatter selection at 4,096 positions.
+This keeps MTP, the 262,273-position route, the sparse path and the
+default unchanged. Both workspace tests and the source contract pass.
+The sanitizer workspace tests passed outside the tracing sandbox
+after LeakSanitizer reported an incompatible tracer inside it. The
+host syntax check passes with the existing narrowing warning on
+`max_half_cols()`. No inference claim for the new provider binding.
+
 ## December 17 — Point UD load and output comparison
 
 The corrected gfx1150 build `9b95a36f1` loads all four original UD
