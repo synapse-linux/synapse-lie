@@ -283,6 +283,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>With both operations, prefill improved by 1.46% and 1.55% over wide alone. The direction of the TG change reversed. All five configurations generated identical token IDs. Recall and arithmetic passed in AR and in the two MTP endpoint configurations. These short checks leave broader quality and longer prompts open. The 8K default and the release charts are unchanged.</p>
   <p>A separate <a href="data/g01-halo-q4-choices-2026-12-17.json">12K AR diagnostic</a> changed only prefill. The first generated ID was 11 with the original profile, 198 with either the fifth or the sixth block extended alone, and 1789 with both extended. The restored prefix can therefore affect the first decision even when the last block uses the original path. The original review failed on decimal rounding. Offline replay verified the recorded scores. This diagnostic contributes no rates to the charts.</p>
+  <p>In the <a href="data/g01-halo-q4-components-2026-12-17.json">14K matched-history comparison</a>, the wide expert path alone changed the seventh choice from 11 to 248068. Adding the GDN panel and deferred HC left 640/640 later corpus vectors unchanged relative to wide alone. Against the default, 15 of 640 top choices changed and corpus matches fell from 50 to 47. These scores cover one token stream. Broader task quality remains open.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-halo-q2-auto">
