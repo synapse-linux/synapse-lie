@@ -263,6 +263,27 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>In a <a href="data/g01-halo-q4-profile-join-2026-12-17.json">separate Q4 walk through 20K</a>, AR and MTP agreed in all 60 pairs with the same prefill settings. Changing the profile beyond 8K changed the third generated token at 10K. That extension remains experimental. The <a href="qwen-q2-q4-release-20261205.html">December 5 release walk</a> uses a different capacity and timer.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-q4-ten">
+  <h2 id="g01-q4-ten">Halo Q4 at 10K · prefill and decode</h2>
+  <p>December 17 development checks. Each process reads the same fresh 10,240-token prompt in five chunks with one active sequence, 262,273 allocated positions and YaRN2. PP covers the whole prompt. TG covers 128 generated tokens with end markers ignored. Rates are median tokens/s across two runs in opposite orders. No cache hit or restore.</p>
+  <p>The <a href="data/g01-halo-q4-10k-integrated-2026-12-17.json">first comparison</a> extends the automatic profile beyond 8K. Both modes improved prefill. The third generated token changed and MTP required five more decode calls. The two continuations make a direct comparison of decode kernel speed unreliable.</p>
+  <div class="suite-map-table"><table id="g01-q4-ten-integrated"><thead><tr><th scope="col">Mode and profile</th><th scope="col">PP median</th><th scope="col">TG median</th><th scope="col">Decode calls</th><th scope="col">Accepted / drafted</th></tr></thead><tbody>
+    <tr><th scope="row">AR 8K cutoff</th><td data-label="PP median">1,039.65</td><td data-label="TG median">28.16</td><td data-label="Decode calls">128</td><td data-label="Accepted / drafted">—</td></tr>
+    <tr><th scope="row">AR extended</th><td data-label="PP median">1,382.43</td><td data-label="TG median">28.26</td><td data-label="Decode calls">128</td><td data-label="Accepted / drafted">—</td></tr>
+    <tr><th scope="row">MTP 8K cutoff</th><td data-label="PP median">1,075.15</td><td data-label="TG median">33.92</td><td data-label="Decode calls">71</td><td data-label="Accepted / drafted">57 / 76</td></tr>
+    <tr><th scope="row">MTP extended</th><td data-label="PP median">1,375.69</td><td data-label="TG median">33.22</td><td data-label="Decode calls">76</td><td data-label="Accepted / drafted">52 / 74</td></tr>
+  </tbody></table></div>
+  <p>A <a href="data/g01-halo-q4-10k-shared-2026-12-17.json">separate build</a> keeps the extended profile in every row. The fifth chunk always uses the wide expert down projection. MTP can also use the GDN input panel, the deferred HC residual or both. The AR reference uses both. Compare within this table.</p>
+  <div class="suite-map-table"><table id="g01-q4-ten-shared"><thead><tr><th scope="col">Mode and profile</th><th scope="col">PP median</th><th scope="col">TG median</th><th scope="col">Decode calls</th><th scope="col">Accepted / drafted</th></tr></thead><tbody>
+    <tr><th scope="row">AR reference</th><td data-label="PP median">1,406.56</td><td data-label="TG median">28.30</td><td data-label="Decode calls">128</td><td data-label="Accepted / drafted">—</td></tr>
+    <tr><th scope="row">MTP wide</th><td data-label="PP median">1,378.08</td><td data-label="TG median">32.84</td><td data-label="Decode calls">76</td><td data-label="Accepted / drafted">52 / 74</td></tr>
+    <tr><th scope="row">MTP wide + GDN</th><td data-label="PP median">1,385.94</td><td data-label="TG median">33.14</td><td data-label="Decode calls">76</td><td data-label="Accepted / drafted">52 / 74</td></tr>
+    <tr><th scope="row">MTP wide + HC</th><td data-label="PP median">1,387.28</td><td data-label="TG median">33.18</td><td data-label="Decode calls">76</td><td data-label="Accepted / drafted">52 / 74</td></tr>
+    <tr><th scope="row">MTP wide + both</th><td data-label="PP median">1,398.83</td><td data-label="TG median">33.01</td><td data-label="Decode calls">76</td><td data-label="Accepted / drafted">52 / 74</td></tr>
+  </tbody></table></div>
+  <p>With both operations, prefill improved by 1.46% and 1.55% over wide alone. The direction of the TG change reversed. All five configurations generated identical token IDs. Recall and arithmetic passed in AR and in the two MTP endpoint configurations. These short checks leave broader quality and longer prompts open. The 8K default and the release charts are unchanged.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-halo-q2-auto">
   <h2 id="g01-halo-q2-auto">Automatic first-block selection on Halo Q2</h2>
   <p>December 16 development comparison. The first 2,048 tokens use four-head attention and packed SSM input in both AR and MTP. The next three increments keep their previous kernel sequences. Each C1 walk uses 262,273 allocated positions, YaRN2, 2,048-token chunks and 128 generated tokens per point. Serving cache reuse is off. Snapshot capture and restore are outside PP and TG.</p>
