@@ -128,6 +128,11 @@ Its AR samples vary by run order.
 
 ## G01 development checkpoints
 
+On Strix Halo a [small HIP memory test](tools/qualification/row-backing/residency/README.md#fixed-address-context-growth)
+replayed one graph across two mappings and checked a copy across the
+page boundary. The model still allocates the full session at creation.
+This result establishes no change to throughput or supported context.
+
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.
 The existing F32 selector raised prefill throughput 8.88% and 8.01%.

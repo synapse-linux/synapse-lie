@@ -126,3 +126,63 @@ bash evidence/g01-q4-index-storage-walk8k-20261216-r1/replay.sh
 python3 -B "$p/index_waits.py" evidence --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" |
   cmp - "$v/g01-halo-q4-index-waits-2026-12-16.json"
 ```
+
+## Fixed-address context growth
+
+G01.B checks whether the runtime can grow the backing for one raw
+index while preserving the address already used by a HIP graph.
+The diagnostic does not link to the server or load a checkpoint.
+It reserves 256 MiB of virtual addresses, maps one granule, captures
+a 16-byte fill and launches it. After adding a second granule it
+checks the first page's tail and the new zeros before replaying the
+same executable. A final copy moves 64 distinct bytes across the
+boundary in both directions. An unsupported device reports zero
+launches. Failed operations, mismatches and failed retirement reject
+the probe.
+
+Run the CPU fixture with the matching HIP headers. The fixture
+supplies its own HIP functions and links no device runtime. Run
+LeakSanitizer outside a tracer.
+
+```bash
+set -euo pipefail
+p=tools/qualification/row-backing/residency
+sdk=$PWD/build/g01-hip-sdk-local
+for instrument in OFF ON
+do
+  out=build/g01-context-pages-$instrument
+  cmake -S "$p" -B "$out" -DHIP_INCLUDE_DIR="$sdk/include" \
+    -DCMAKE_BUILD_TYPE=Debug -DPAGES_SANITIZE="$instrument"
+  cmake --build "$out" -j2
+  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1 \
+    ctest --test-dir "$out" --output-on-failure
+done
+python3 -B -m unittest discover -s "$p" -p 'test_*.py'
+```
+
+Build the probe locally with the matching SDK. Only the identity
+command is part of the local smoke test. The separate `--probe`
+command requires fresh coordinated admission on the target.
+
+```bash
+cc -std=c17 -O2 -Wall -Wextra -Werror -D__HIP_PLATFORM_AMD__ \
+  -isystem "$sdk/include" "$p/context_pages.c" -L"$sdk/lib" \
+  -Wl,-rpath-link,"$sdk/lib" -lamdhip64 -o "$out/bench"
+LD_LIBRARY_PATH="$sdk/lib" HIP_VISIBLE_DEVICES=-1 ROCR_VISIBLE_DEVICES=-1 \
+  CUDA_VISIBLE_DEVICES=-1 "$out/bench" --build-info
+```
+
+With the retained evidence and roadmap worktree, replay the sealed
+provider observation and check the allocation formula against both
+historical pairs without contacting the host.
+
+```bash
+set -euo pipefail
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B tools/qualification/row-backing/residency/pages_replay.py evidence |
+  cmp - "$v/g01-halo-context-pages-2026-12-17.json"
+```
+
+The proof covers only a graph fill and adjacent 4 KiB mappings on
+the recorded host. Wider reads, full cache transfers, graph-captured
+attention, cancellation and ownership in the model remain unverified.

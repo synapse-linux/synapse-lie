@@ -1,3 +1,27 @@
+## December 17 — Q4 context allocation and retained space
+
+G01.B / ECO-P0-02/05. The 12 target attention layers account for the
+entire 9,739,296,768-byte difference in requested GPU allocations
+between 262,273 and 4,096 positions in both earlier Q4 AR pairs.
+This is an allocation difference. It does not measure storage or
+guarantee equivalent physical savings.
+
+The [fixed-address test](../tools/qualification/row-backing/residency/README.md#fixed-address-context-growth)
+on Halo reserved 256 MiB of address space and backed two 4 KiB pages.
+A captured fill replayed across growth and a 64-byte cross-page round
+trip matched. No inference, cache-format change or speed claim.
+The CPU fixture checked both capability states, 43 injected call
+failures and one bad copy. Debug and ASan/UBSan CTests passed. The
+first leak check stopped under ptrace. It passed outside the tracer.
+16 residency and 405 MTP tests passed.
+
+The runner released at 02:44:16 UTC. All 19 sealed hashes and two
+external PID, group and KFD scans passed. The stage retained 32,798
+logical bytes with 370.99 GiB free before and after the check.
+There was 599.40 MiB of logical headroom in the 28 GiB G01 inventory
+after adding this stage to the admission count. Keep the 300 GiB free
+reserve and check the inventory again before any new admission.
+
 ## HTTP and cache contract check on December 16
 
 G01.D / ECO-P0-06. The HTTP reference described stateless Responses,
