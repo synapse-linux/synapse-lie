@@ -1,3 +1,44 @@
+## December 17 — Halo storage after the Q4 checks
+
+The final volume reading at 03:22:57 UTC was 398,689,665,024 free
+bytes (371.31 GiB), up 298.23 GiB from the December 16 starting point.
+After five more stages the G01 inventory reached 29,510,450,150 logical
+bytes. The change in free space since the previous maintenance was
+−23.53 MiB before a final pass on older executables. Keep charging full
+logical sizes to the [28 GiB limit](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run).
+
+The first registry command used the wrong shell syntax. The corrected
+read checked the latest release. The first sharing attempt stopped before
+the first range because the occupancy check counted its two readers.
+Excluding only those two descriptors in that process allowed the kernel
+to share 163 equal ranges in 83 archived executables across 76 closed
+windows. All file hashes matched before, after and on an independent
+read. The registry stayed unchanged and five device error counters read
+zero. The free-space increase was 342.01 MiB. Replay the receipt with
+`python3 -B evidence/g01-157-retention-20261217-r3/verify.py`.
+
+## December 17 — Q4 C1 session backing through 8K
+
+G01.B / ECO-P0-02/05. The [private overlay](../tools/qualification/row-backing/residency/context/README.md)
+reserved the full session and initially mapped 480 MiB AR or 520 MiB
+MTP for K, V and the raw index. Pooled keys kept their full range.
+Both CTests passed in Debug and ASan/UBSan with leak checks. The new
+fixture retires resources after 35 injected failures. A first link
+changed device image order and was rejected before staging. Replacing
+objects in isolated archives preserved the exact HIP image.
+
+All eight original Q4 processes completed. The online review expected
+one session per walk and exited 1. The supervisor also exited 1 and
+released the window. Offline review checked each increment separately
+after verification of 62 sealed hashes. All 4,096 generated IDs and
+draft counters matched the controls. Both paired prefill times fell in
+each mode, explained by lower reader waits. The median paired AR restore
+delta was +0.24 ms and MTP load was +746.06 ms. Both miss the frozen
+criteria. No growth beyond the initial mapping occurred. No promotion.
+The [timing table](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-session-backing-through-8k)
+includes the slow first MTP candidate. Preserve all failures under
+`evidence/g01-q4-context-owner-20261217-r1/`.
+
 ## December 17 — Q4 context allocation and retained space
 
 G01.B / ECO-P0-02/05. The 12 target attention layers account for the
