@@ -1,5 +1,34 @@
 # Greedy vector proposal confidence on Halo
 
+## Q2 eight-user tasks with ordinary stops
+
+Use the released private evidence tree from the same qualification checkout.
+The [task probe](c8_serial_tasks.py) keeps the instrumented binary from
+the [matched run](c8_serial_compare.py). Test direct and corrected prompts
+independently with empty cache. Each arm uses eight distinct 8,192-token
+requests, four 2,048-token chunks, native 16K context, greedy selection,
+thinking off and an output limit of 128. Preserve stop handling. The
+prompt arm enables Panel16 and deferred HC prefill. The combined arm
+also requests GDN pairing and packed HC verification. Count full-width
+GDN pair witnesses separately from requested switches.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/c8_serial_task_result.py" evidence --table
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+```
+
+The [replay](c8_serial_task_result.py) verifies the released chain and
+the auditor before reconstructing every physical input independently.
+It checks the token decoder against 16 shorter archived completions.
+An EOS-only row may return zero tokens once at the end of a stopped
+sequence. Reconcile positions and requested credits, compare emitted IDs
+with AR and grade the decoded arrays against the task oracle including
+types, order and length. No output ID is inferred for an unreported stop.
+Compare typed state at the last prefill return, before any decode for
+that user. Keep this instrumented quality run separate from throughput,
+HTTP transport and cache restore tests.
+
 ## Automatic Q4 C8 dispatch
 
 The [automatic test](c8_q4_auto.py) uses the same eight original

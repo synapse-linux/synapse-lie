@@ -21,6 +21,11 @@ The [Q4 HTTP trace](docs/PROGRESS.md#december-17--q4-http-cold-intervals)
 shows one uninterrupted cold prompt at a time and decode batches growing
 to eight rows. The earlier direct C8 rates used FAIR.
 
+The [eight-user Q2 task check](docs/PROGRESS.md#december-17--q2-serial-task-quality)
+found no decode starts during 64 complete cold prefills. Eight rows
+resumed after the final prompt of each cohort. AR and all three MTP
+settings passed 8/8 direct and 4/8 corrected tasks with identical outputs.
+
 The [matched Q2 AR and MTP run](docs/PROGRESS.md#december-17--matched-q2-ar-and-mtp)
 on the shared core confirmed 24 exclusive intervals across three probes.
 For eight cold 8K prompts, Panel16 and deferred HC raised MTP prefill

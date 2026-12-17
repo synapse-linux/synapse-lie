@@ -1,3 +1,31 @@
+## December 17 — Q2 serial task quality
+
+G01.B/C on Halo `c3e7edde6`. The [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-eight-user-tasks-with-ordinary-stops)
+uses `evidence/g01-q2-c8-task-serial-20261217-r1/`. The unmodified default
+multi-user policy served the eight 8K inputs of each probe in FIFO order.
+Across 64 owners and 256 chunks there were zero overlapping cold prompts
+and zero decode starts during a grant. One batch resumed between prompts.
+The first batch after the last release contained eight rows in every run.
+
+| Q2 C8 probe | Direct | Corrected | Output IDs | Streams matching AR | Accepted / proposed | GDN C8 pairs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 8/8 | 4/8 | 596 | 16/16 | n/a | 0 |
+| MTP | 8/8 | 4/8 | 596 | 16/16 | 287/306 | 0 |
+| MTP + prompt | 8/8 | 4/8 | 596 | 16/16 | 287/306 | 0 |
+| MTP + prompt + verifier | 8/8 | 4/8 | 596 | 16/16 | 287/306 | 15 |
+
+The prompt switches select Panel16 and deferred HC. The verifier arm
+adds GDN pairing and requests packed HC. Only the GDN pairs have a
+direct full-width dispatch witness here. All 127 shared state sections
+per user matched at prefill completion, including logits. All 135 MTP
+sections matched across the three MTP arms. No phase rates from probes.
+
+Each mode passed 12 of 16 unique cases. Four corrected arrays had wrong
+values in every mode. Filter omitted UV, deduplication changed order,
+paths included file.txt and order interchanged Eve and Gus. Comparable
+output under these selectors leaves the shared errors open. This test
+does not qualify partial KV reuse, long-context retention or HTTP.
+
 ## December 17 — Matched Q2 AR and MTP
 
 G01.B/C on Halo `c3e7edde6`. The [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#matched-q2-ar-and-mtp-with-eight-serial-prompts)

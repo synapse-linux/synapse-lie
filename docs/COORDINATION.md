@@ -1,3 +1,31 @@
+## December 17 — Q2 serial task window released
+
+The masked check, eight cold cohorts and independent review exited zero.
+Peak CPU was 91.625 °C. All 63 collection hashes verified. Strong closure
+`53bf7dc85bd1703a0bcbf6617270651adc0a1b2073b0d736656c89819f2a9610`,
+release `0b10c7693a49dac1d543c9a50022ac53ce4c322aa950806070f3689d1ad01fd3`
+at 18:30:30 UTC. Two external scans found no owned processes or KFD
+clients. Registry
+`41b5ca30b122782faf1eeb6f755c2ef5e1656cc650c9925c636f809dc094bd1d`.
+377.45 GiB free, 36,750,350 bytes of campaign headroom. No reservation.
+
+## December 17 — Q2 serial task controls
+
+`g01-q2-c8-task-serial-20261217-r1` freezes
+`0ab46ec7976525b1dc2d2da02e0787a403a32f9b41241183879329891910ccd8`.
+Same Halo descriptor waiver. Exclusive registry and live boot, release,
+KFD, model, backing, CPU, memory and storage checks before stage. Follow
+the preceding two verified releases to the original instrumented binary.
+Recheck it before use and retirement. One masked identity and eight
+original Q2 cold core cohorts cover direct and corrected prompts in AR,
+ordinary MTP, MTP with both prompt selectors and that mode plus deferred
+GDN and packed HC verification. Eight physical 8K inputs, 16K context,
+2K chunks, greedy, thinking off, stop or 128 tokens. Quality only.
+Allow 249 s per command, 90 s for independent review, 2,280 s total,
+CPU up to 100 °C and 14 MiB under the 28 GiB cap with 300 GiB free.
+Hash, retire owned groups, release and verify externally. No build,
+installation, service, tuning, deletion, deployment or future grant.
+
 ## December 17 — Matched Q2 mode window released
 
 Both masked checks, three untimed probes, 18 timed starts and the
