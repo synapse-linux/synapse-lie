@@ -1,5 +1,38 @@
 # Greedy vector proposal confidence on Halo
 
+## Decode service by width
+
+Use the released eight-user controls and diagnostic ABBA on the same
+provider build. Every cold prefill holds a single prompt turn through
+all four chunks. Each of the first seven releases allows one decode
+batch before the next prompt. Start counts those batches. Full counts
+eight participating users. Tail covers the remaining batches once a
+user completes. Keep these stages separate from HTTP latency.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q" -p test_c8_width_cost.py
+python3 -B "$q/c8_width_cost.py" evidence --table
+python3 -B "$q/c8_width_result.py" evidence --table
+```
+
+In the first comparison each executor interval contributes once to
+the shared service clock and once to each selected user's ledger.
+The ratio of summed user time to shared time gives a duration-weighted
+row count. No start, full or tail duration can be read from this
+ratio alone. The second comparison uses separate instrumented probes
+that capture the existing `LIE_TRACE_DECODE_END` duration and serial
+number. Replay checks every row against the original trace, each user
+timer against its participating batches and the sum of unique batches
+against the service counter. Keep these probes out of release rates.
+
+The original remote parser rejected the additional record. The replay
+first verifies the closed inventory and reproduces the exact failure.
+It then passes the original stream to the cost validator and omits only
+its cost lines from the legacy trace parser. For any future capture
+build the reviewer with `corrected_reviewer(reviewer(original))` before
+freezing. Preserve the earlier reviewer for historical replay.
+
 ## Matched Q2 corrected requests
 
 Run from the qualification tree with the retained December 17 receipts.

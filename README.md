@@ -70,6 +70,14 @@ In [eight single-user controls](docs/PROGRESS.md#december-17--q2-corrected-tasks
 the same four corrections failed. All 331 generated IDs and all 1,024
 observed sections at the end of prefill matched between C1 and C8 AR.
 
+[Q2 decode by batch width](docs/PROGRESS.md#december-17--q2-decode-by-batch-width)
+shows why the full group and the end of a run need separate checks.
+With serial prefill, the diagnostic MTP probes delivered 94.50 tokens/s
+at eight rows and 64.40 after the first completion. AR delivered 91.69
+and 69.14 respectively. The original reviewer rejected the added clock
+record. Offline replay verified the clocks. Use the ordinary balanced
+comparison for end-to-end conclusions.
+
 The [matched Q2 AR and MTP run](docs/PROGRESS.md#december-17--matched-q2-ar-and-mtp)
 on the shared core confirmed 24 exclusive intervals across three probes.
 For eight cold 8K prompts, Panel16 and deferred HC raised MTP prefill

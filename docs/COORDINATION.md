@@ -1,3 +1,30 @@
+## December 17 — Q2 width probe retirement
+
+Released at 22:22:01 UTC. All four commands and preflight exited 0.
+Review and submission exited 1 on the new duration line. The unchanged
+failure receipt is retained. Collection verified all 38 hashes and
+both external scans were empty. The later CPU replay checked all 468
+decode intervals. CPU peak 92.375 °C. Strong closure
+`f7584ef65a166d64b96b8b29160f6d4d17fb99bfc58300ee8e9a4c3ec70e42f8`,
+release `cc6e7913ce9faade8f709cedbba2b85f3d2cdc8dfa5a4ed6dde8429dcb5e8036`.
+Added 16,702,001 bytes. Campaign headroom 386,970,792 bytes and
+volume free 377.37 GiB. No further reservation or service change.
+
+## December 17 — Q2 C8 decode service by width
+
+Halo G01.B/C window `g01-q2-c8-width-cost-20261217-r1`.
+Frozen plan `472dff6d6dbff1bd0373bc583e6cab1266195e794113ca1fd352a549aa53dc0c`.
+Use the Q2 C1 release as predecessor. Require pinned registry and boot,
+exclusive registry ownership, live KFD, RAM, model and space guards
+before stage. Same owner waiver of the five original descriptors.
+One masked preflight and four instrumented Q2 C8 controls in AR, MTP,
+MTP, AR order. Serial 8K prompts, chunk 2K, TG128, no cache. Use
+the recorded durations for attribution only. Preserve all 47 device
+images. Limit each model command to 249 seconds, the window to 1,150
+seconds and CPU to 100 °C. Retain at most 20 MiB with a 300 GiB free
+floor. Require independent review, retirement, strong closure, release
+and external verification. No service changes or future grant.
+
 ## December 17 — Q2 C1 release
 
 Released at 22:03:41 UTC. The preflight, eight AR commands and review

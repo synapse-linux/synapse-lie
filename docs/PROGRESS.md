@@ -1,3 +1,40 @@
+## December 17 — Q2 decode by batch width
+
+G01.B/C, ECO-P0-02/05. [Clocks and replay](../tools/qualification/qwen-mtp-confidence/README.md#decode-service-by-width).
+The [ordinary balanced comparison](#december-17--rebuilt-q2-c8-controls)
+on Halo `e689239b5` remains the reference. For 1,024 output IDs,
+automatic MTP reduced mean per-user participation in decode calls by
+299.76 ms. Time spent in calls without that user rose by 492.72 ms.
+This accounts for 192.95 ms more shared service per cohort, from the
+unrounded clocks. The time-weighted width was 7.75 AR and 7.42 MTP.
+
+The separate ABBA probes recorded one duration per completed batch.
+All 32 prompt turns held their four chunks with zero new decode.
+Each group resumed with eight rows after its last cold prompt. The
+rates below divide total tokens by summed service across two probes
+per mode. The ID counts and calls are per cohort.
+
+| Decode stage | AR calls | MTP calls | AR IDs | MTP IDs | AR tokens/s | MTP tokens/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Between cold grants | 7 | 7 | 28 | 41 | 61.04 | 59.06 |
+| Eight active rows | 121 | 77 | 968 | 908 | 91.69 | 94.50 |
+| After the first completion | 7 | 15 | 28 | 75 | 69.14 | 64.40 |
+
+MTP had six singleton calls in its tail. The three six-row calls cost
+about 340 ms together. The prompt path stayed fixed. The stage token
+mix differs, so no individual kernel or preferred width follows from
+these probes. The full-cohort diagnostic gap of +45.99 ms differs
+from the ordinary +192.95 ms. Do not mix the two populations.
+
+Evidence `evidence/g01-q2-c8-width-cost-20261217-r1/`. The local linker
+warned about libcrypto major versions. All 47 device images matched.
+The original review exited 1 because the legacy trace parser rejected
+the new G01_COST line. The CPU replay reproduces the failure and keeps
+the frozen reviewer intact. The corrected parser sends only those
+lines to the timing check. All 468 shared intervals reconciled with
+per-user clocks, output IDs, proposal counts and prompt sections.
+All 177 C8 tests passed. No kernel or automatic policy change.
+
 ## December 17 — Q2 corrected tasks at one and eight slots
 
 G01.B/C, ECO-P0-05. [Offline replay and scope](../tools/qualification/qwen-mtp-confidence/README.md#matched-q2-corrected-requests).
