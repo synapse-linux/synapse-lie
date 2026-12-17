@@ -1,3 +1,33 @@
+## December 17 — Q4 HTTP cold intervals
+
+The retained server objects from `3a881efe6` ran with the original Halo
+Q4 weights, 16,384 positions, 2,048-token chunks and eight slots. No
+scheduler override, live reuse, RAM snapshots or SSD retention. Test
+both settings of `LIE_DIAG_QWEN_Q4_C8_F32_PREFILL` under AR and MTP.
+Each arm completed three controls and eight simultaneous copies of the
+typed-tool request. Every prompt had a partial second chunk. The host
+trace shows zero peer prefill or decode starts in 44 cold intervals.
+Each gap in the concurrent cohort contained one decode batch, growing
+from one to seven rows. After the last release AR reached eight rows
+ten times and MTP three times in each corresponding arm.
+
+All 44 outputs passed the task checks and matched the corresponding
+AR control IDs. MTP accepted 60/91 proposals in both settings.
+Each enabled arm recorded 132 grouped head submissions, all on the
+first chunk, versus zero in either control. Tracing affects elapsed
+time. Keep the option experimental and the earlier FAIR measurements
+separate from this check of server semantics.
+
+The original review expected the second provider argument to equal the
+suffix size. The core passes `j->fed + add` in
+[`core_prefill_execute.c`](../src/core_prefill_execute.c). The frozen
+review and supervisor exited 1. The corrected offline review and six
+fixture tests passed without repeating inference. The archive helper
+initially imported a namesake of Python's inspect module. Renaming that
+private status script restored verification. See
+[replay instructions](../tools/qualification/qwen-mtp-confidence/README.md#eight-user-q4-http-replay)
+and [closure](COORDINATION.md#december-17--q4-cold-ownership-and-prefill-quality).
+
 ## December 17 — Match the server policy in multi-user core samples
 
 The direct core benchmark previously inherited FAIR. A single-chunk

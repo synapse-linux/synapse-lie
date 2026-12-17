@@ -1,3 +1,36 @@
+## December 17 — Q4 cold ownership and prefill quality
+
+Halo only, `g01-q4-c8-http-20261217-r1`, SHA256
+`fcd42811efca967366983fc54f3c771fa3a8f234dd6d844ccc974d1a47250bb7`.
+Follow the released reverse-order window below. Use its registry tail,
+the existing owner waiver of the five descriptors, a single registry
+holder and live boot, KFD, RAM, thermal, model, sealed row file and
+loopback port checks. One masked identity check and four temporary
+loopback servers, one at a time. Use the retained server objects from
+`3a881efe6` with a private trace link, without a scheduler override.
+Each AR and MTP control and candidate serves three fixed original inputs
+and eight simultaneous tool requests. The driver never executes tool
+output. Collect host events for qualification only. Maximum 275 s per
+arm, 1,200 s total, CPU ceiling 100 °C. Initial inventory 30,064,782,191
+bytes, 64 MiB transient, at most 1,600 additional retained bytes.
+Check both ports, process groups and KFD twice before release and again
+externally. Export and verify two copies before retiring duplicates.
+No profiler, remote build, deployment, model change or future grant.
+
+Released at 14:29:08 UTC, CPU peak 87.625 °C. All four servers exited
+zero. The frozen review and supervisor exited 1 on a prefix length check.
+Keep this failure. The [offline replay](PROGRESS.md#december-17--q4-http-cold-intervals)
+checks the cumulative provider argument against the scheduler increments.
+Both external scans passed. Strong closure
+`ca1942390bec965d6d3740dc2b391f3d48ce87c6ac21a2516095a2b42af91636`,
+release `950351b5e85489cecf12188b361165f3a48076b2f15beab9c6972e26af2c38c6`.
+The original success-only archive preview stopped before removal. The
+second preview verified this precise failure and all five successful phases.
+Two checked local copies retain the full evidence. Removing 62 temporary
+files leaves 1,431 bytes in three receipts on Halo. Inventory after
+retirement is 30,064,783,622 bytes with 3,611 bytes of receipt allowance.
+No further reservation.
+
 ## December 17 — Q4 C8 native row table in reverse order
 
 Halo only, `g01-q4-c8-backed-20261217-r2`, plan

@@ -1,5 +1,32 @@
 # Greedy vector proposal confidence on Halo
 
+## Eight-user Q4 HTTP replay
+
+Use the local `evidence/g01-q4-c8-http-20261217-r1` archive. Run
+`bash evidence/g01-q4-c8-http-20261217-r1/restart.sh` from the unified
+checkout with the existing NumPy and llvm-readelf prerequisites. For
+just the HTTP receipt, with no GPU, use
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+shared=tools/qualification/row-backing/residency/late/profile/integrated/shared
+python3 -B "$q/test_c8_q4_http.py"
+PYTHONPATH="$shared" python3 -B "$q/c8_q4_http_result.py" evidence
+```
+
+The private server link uses the flags of the retained server objects,
+`-Isrc` and `seed_peers/c8-http.c`. Add one linker `--wrap` for each of
+its six wrappers. Check the original build identity and exact HIP image.
+Only this diagnostic link enables and drains the trace at record time.
+Do not install it or report its timing. The driver binds loopback and
+never executes a tool. Its three inputs match the C1 fixtures. The last
+input repeats eight times behind a barrier. Compare the output streams
+in admission order only after verifying that all eight peers match the
+single typed answer. The offline check binds the frozen failed reviewer,
+the exact server and driver hashes, ordered events, per-job responses,
+Actuator snapshots, closure and independent external scans. Preserve the
+original exit 1 when reporting the corrected offline result.
+
 ## First Q2 residual at C1
 
 The default HC residual route in AR admits aligned 2,048-token blocks.

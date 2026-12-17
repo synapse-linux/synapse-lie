@@ -15,6 +15,9 @@ The server and multi-user `synapse-lie-bench --suite core` now default to
 One cold prompt keeps the owner across all its chunks. Decode pauses until
 release and can then batch up to eight eligible sequences. Check the
 `scheduler_policy` fields before comparing historical benchmark results.
+The [Q4 HTTP trace](docs/PROGRESS.md#december-17--q4-http-cold-intervals)
+shows one uninterrupted cold prompt at a time and decode batches growing
+to eight rows. The earlier direct C8 rates used FAIR.
 
 In a [single-user prefill experiment](docs/PROGRESS.md#december-17--isolate-key-prefetch-in-ar),
 AR ran the same dense F32 attention kernel as MTP with zero draft tokens.
