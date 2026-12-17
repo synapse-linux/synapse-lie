@@ -1,3 +1,27 @@
+## December 17 — Q2 complete group probe release
+
+Released at 22:51:20 UTC. Preflight, four probes and independent
+review exited 0. Verified all 38 hashes, model metadata and two
+empty external process and KFD scans. Peak CPU 92.375 °C. Strong
+closure `c9a5d2ebb299bd05c96173464a681077fa9f7c04e61abde04d4d5f3ce0bf785e`,
+release `57773641bf3e428d53f88bd92253a8db6f6421db6f580aa9a35a92a8b1e70720`.
+The campaign grew by 16,739,787 bytes. Remaining campaign budget
+370,231,005 bytes. Free volume 377.35 GiB. No outstanding reservation.
+
+## December 17 — Q2 complete target pairs in shrinking groups
+
+Halo G01.B/C window `g01-q2-gdn-narrow-20261217-r1`.
+Frozen plan `1b66defd60bd3e30fdc7982798bdad3ea866c752cbc51210caec5a810b5c2d93`.
+Same owner waiver of the five descriptors. Require exclusive boot
+registry ownership, the released width probe below, KFD, RAM, model,
+CPU and storage checks before stage. One masked identity check and
+four diagnostic Q2 MTP C8 probes, narrow verification 0/1/1/0.
+Use serial 8K physical prompts, chunk 2K, TG128, cache off. No
+throughput promotion. CPU limit 100 °C, 249 seconds per probe,
+1,150 seconds overall, 20 MiB maximum retained with 300 GiB free.
+Complete independent CPU review, owned retirement, strong closure,
+release and external verification. No service changes or future grant.
+
 ## December 17 — Q2 width probe retirement
 
 Released at 22:22:01 UTC. All four commands and preflight exited 0.

@@ -70,6 +70,11 @@ In [eight single-user controls](docs/PROGRESS.md#december-17--q2-corrected-tasks
 the same four corrections failed. All 331 generated IDs and all 1,024
 observed sections at the end of prefill matched between C1 and C8 AR.
 
+[Q2 narrower MTP groups](docs/PROGRESS.md#december-17--q2-narrower-mtp-groups)
+extended two-position verification to groups of two through seven
+users in a diagnostic run. The extra 11 calls saved about 63 ms per
+cohort. Mixed groups cost more. The option remains experimental.
+
 [Q2 decode by batch width](docs/PROGRESS.md#december-17--q2-decode-by-batch-width)
 shows why the full group and the end of a run need separate checks.
 With serial prefill, the diagnostic MTP probes delivered 94.50 tokens/s

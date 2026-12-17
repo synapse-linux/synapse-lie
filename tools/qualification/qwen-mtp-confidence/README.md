@@ -1,5 +1,29 @@
 # Greedy vector proposal confidence on Halo
 
+## Narrower Q2 verification
+
+Use the composed provider source from the narrow build for the
+selector fixture. The previous provider still uses `--paired`.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/c8_phase_routes.py" .deps/gufo-state-access-g01-q2-gdn-narrow-prov-r1 --narrow
+python3 -B -m unittest discover -s "$q" -p test_c8_narrow.py
+python3 -B "$q/c8_narrow_result.py" evidence --table
+```
+
+In the matched 8K diagnostic, only `LIE_DIAG_QWEN_GDN_NARROW` changes
+between controls and candidates. Hold cold grants through all four
+chunks. Check per-user accepted counts and IDs, target widths,
+all 135 prompt sections per user, and the 99 service intervals.
+Separate narrower calls from subsequent mixed groups that can pay
+for pending state. The first call and six final singleton calls keep
+ordinary verification. Interpret the clocks as diagnostic only.
+Each `batches` entry contains participating users, emitted IDs and
+elapsed nanoseconds. The first call is at index zero. Index the
+per-user ledger independently, since shared intervals count once
+per participant there.
+
 ## Decode service by width
 
 Use the released eight-user controls and diagnostic ABBA on the same

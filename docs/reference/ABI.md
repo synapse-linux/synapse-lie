@@ -4369,6 +4369,20 @@ when the geometry, capacity or ordinary prefill checks refuse the
 route. The Q4 diagnostic can request the earlier 8K control or the
 256K test range independently of the ordinary limit.
 
+On gfx1151, `LIE_DIAG_QWEN_GDN_NARROW=1` is sampled at executor
+creation only for the eligible Q2 C8 MTP profile with GDN pairing
+enabled. It permits two through seven participating users on the
+same two-position verification path as eight. The existing
+`lie_qwen_gdn_pair_shape` predicate still requires eight users.
+`lie_qwen_gdn_pair_group_shape` checks the numerical dimensions
+and total positions. The provider separately checks two speculative
+tokens per session, ordinary storage orientation, no steering and
+no vision prefix. A mixed group uses ordinary verification for all
+rows after materializing their pending updates. Pending banks belong
+to sessions, so a packed row index cannot identify an update after
+a user leaves. The switch leaves prefill, AR, single-user decode,
+saved-state layout and the cold prompt policy unchanged.
+
 The separate gfx1151 C1 Q4 automatic prefill profile retains its
 8K cutoff at capacity 262273. At engine creation the diagnostic
 `LIE_DIAG_QWEN_Q4_PREFILL_20K=1` extends eligibility through 20480

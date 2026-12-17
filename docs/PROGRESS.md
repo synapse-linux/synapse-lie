@@ -1,3 +1,29 @@
+## December 17 — Q2 narrower MTP groups
+
+G01.B/C, ECO-P0-02/05. The [narrow probe](../tools/qualification/qwen-mtp-confidence/README.md#narrower-q2-verification)
+increased paired verifier calls from 76 to 87 per 99-call cohort.
+On Halo, `5711c91c6` used the `c8d173849` dispatch change. Only
+`LIE_DIAG_QWEN_GDN_NARROW` varied in order off, on, on, off.
+Each process received eight 8K physical prompts, cold-exclusive
+chunk 2K, capacity 16K, no cache and greedy TG128 per user. All
+32 grants ran serially. No new decode started within any grant.
+All 4,096 output IDs and the 135 prompt sections per user matched.
+Each cohort accepted 330 of 686 proposals.
+
+The 11 extra pair calls saved 62.91 and 63.03 ms. Four mixed groups
+in the tail cost 8.50 and 8.36 ms more. Calls 88 and 90 account
+for most of that increase. The cost of the 76 unchanged full pairs
+moved by +34.90 and −23.17 ms. Shared service across all 99 calls
+fell by 21.10 and 77.88 ms. Treat these as diagnostic intervals.
+Keep the option off pending ordinary matched timings and state checks.
+
+The first freeze rejected different whole-image hashes. Comparing
+all 47 native device images showed identical code, constants, kernel
+metadata and normalized symbol bindings. Compilation-unit identities
+and linker indices differ. Compact links preserve their own native
+payloads. The client link still warns about mixed libcrypto versions.
+Both external release scans were empty. No service was changed.
+
 ## December 17 — Last position with eight Q2 users
 
 G01.B/C, ECO-P0-02/05. Both released [width probes](#december-17--q2-decode-by-batch-width)
