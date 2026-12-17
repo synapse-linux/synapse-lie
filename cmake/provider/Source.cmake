@@ -119,6 +119,32 @@ function(lie_qwen_f32_head_pair_selection state_access out)
   set(${out} "${enabled}" PARENT_SCOPE)
 endfunction()
 
+# Separate the portable Point leaf from the gfx1151 provider profile.
+# Its fingerprint also binds cached states and the provider receipt.
+function(lie_qwen_point_f32_identity state_access out)
+  set(id "")
+  if(LIE_HIP_ARCHITECTURE STREQUAL "gfx1150")
+    lie_qwen_f32_prefill_selection("${state_access}" precise)
+    lie_qwen_q2_optimized_selection("${state_access}" optimized)
+    include("${LIE_SOURCE_ROOT}/cmake/qwen-isolated-build.cmake")
+    lie_qwen_isolated_build(isolated ON)
+    if(precise AND optimized AND NOT isolated)
+      set(inputs "")
+      foreach(name IN ITEMS adapters/gufo-state/qwen-point-f32-prefill-edits.json
+          include/lie/qwen_point_attention.h include/lie/qwen_attention_model.h
+          src/models/qwen_attention.c kernels/hip/qwen_flash/attention_point.hip
+          kernels/hip/qwen_flash/attention_scalar_head_triple.hpp
+          kernels/hip/qwen_flash/attention_scalar_head_triple_body.inc
+          kernels/hip/qwen_flash/q8_native_math.hpp kernels/hip/qwen_flash/scalar.hpp)
+        file(SHA256 "${LIE_SOURCE_ROOT}/${name}" hash)
+        string(APPEND inputs "${hash}")
+      endforeach()
+      string(SHA256 id "${inputs}")
+    endif()
+  endif()
+  set(${out} "${id}" PARENT_SCOPE)
+endfunction()
+
 # SSD checkpoints may include the decoded suffix. Bind them to the
 # numerical recipes composed into the provider.
 function(lie_qwen_numerical_identity state_access out)
@@ -180,6 +206,10 @@ function(lie_qwen_numerical_identity state_access out)
     file(SHA256 "${LIE_SOURCE_ROOT}/adapters/gufo-state/qwen-mxfp4-mmq-candidate-edits.json" hash)
     file(SHA256 "${LIE_SOURCE_ROOT}/cmake/qwen-isolated-build.cmake" shared_profile_hash)
     string(APPEND identity "/mxfp4-mmq-${hash}/shared-prefill-${shared_profile_hash}")
+  endif()
+  lie_qwen_point_f32_identity("${state_access}" point_f32)
+  if(point_f32)
+    string(APPEND identity "/point-f32-${point_f32}")
   endif()
   set(${out} "${identity}" PARENT_SCOPE)
 endfunction()
@@ -706,6 +736,10 @@ function(lie_variant_files state_access kvc out_files out_changed)
            qwen-mtp-q4-gate-one-edits.json qwen-mtp-q4-seed-peers-edits.json
            qwen-mtp-deferred-pair-edits.json qwen-mtp-q2-single-resume-edits.json
            qwen-mtp-q2-pending-head-edits.json)
+    endif()
+    lie_qwen_point_f32_identity("${state_access}" point_f32)
+    if(point_f32)
+      list(APPEND manifests qwen-point-f32-prefill-edits.json)
     endif()
     foreach(edit_manifest IN LISTS manifests)
       if(NOT CMAKE_SCRIPT_MODE_FILE)

@@ -296,6 +296,15 @@ set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/recurrent.hip"
   "LIE_QWEN_GDN_PAIR_GFX1151=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>"
   "LIE_QWEN_GDN_PREFILL_FUSED_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>"
   "LIE_QWEN_GDN_LOCAL_QK_C1_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
+file(STRINGS "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+  point_f32_binding REGEX "^#include \"lie/qwen_point_attention.h\"$")
+if(point_f32_binding)
+  if(NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1150" OR NOT LIE_QWEN_F32_PREFILL_ATTENTION OR
+     NOT LIE_QWEN_Q2_OPTIMIZED OR LIE_QWEN_F32_HEAD_PAIR_ENABLED)
+    message(FATAL_ERROR "Point F32 prefill requires the optimized gfx1150 provider")
+  endif()
+  target_sources(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/kernels/hip/qwen_flash/attention_point.hip")
+endif()
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/attention.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>")

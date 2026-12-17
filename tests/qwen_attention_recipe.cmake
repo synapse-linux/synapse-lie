@@ -585,6 +585,29 @@ lie_qwen_f32_head_pair_selection(ON point_pair)
 lie_variant_files(ON ON point point_changed)
 string(JSON point_engine GET "${point_changed}" "${engine}")
 string(JSON point_api GET "${point_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.hpp)
+string(JSON point_executor GET "${point_changed}" "${executor}")
+lie_qwen_point_f32_identity(ON point_id)
+lie_qwen_numerical_identity(ON point_identity)
+lie_qwen_point_f32_identity(OFF upstream_point_id)
+if(NOT point_id OR upstream_point_id OR NOT point_identity MATCHES "/point-f32-${point_id}" OR
+   paired_identity MATCHES "/point-f32-" OR paired_executor MATCHES "lie_qwen_point_f32_plan")
+  message(FATAL_ERROR "Point F32 identity or provider isolation failed")
+endif()
+foreach(fragment IN ITEMS "lie_qwen_point_f32_plan(" "lie_hip_qwen_point_f32("
+    "!point_ar || !ordinary_indexer_prefill || !prefill_phase || split"
+    "lie_gufo::activation_observer || !project_output" "!session.mtp_enabled_)) {"
+    "rocm::Attention(" "SigmoidMul(s_.ctx, s_.attn_gate")
+  string(FIND "${point_executor}" "${fragment}" present)
+  if(present LESS 0)
+    message(FATAL_ERROR "Point F32 scope or fallback missing: ${fragment}")
+  endif()
+endforeach()
+set(LIE_QWEN_F32_PREFILL_ATTENTION OFF)
+lie_qwen_point_f32_identity(ON point_wmma_id)
+set(LIE_QWEN_F32_PREFILL_ATTENTION ON)
+if(point_wmma_id OR NOT point_api MATCHES "bool point_ar = false")
+  message(FATAL_ERROR "Half control or draft entered Point F32 selection")
+endif()
 # A disabled diagnostic still needs a declaration at compile time. Keep
 # the shared draft-vocabulary fallback usable without the Halo batch API.
 foreach(fragment IN ITEMS "SelectMtpBatchTarget(" "LIE_DIAG_QWEN_Q2_C8_PENDING_HEAD")

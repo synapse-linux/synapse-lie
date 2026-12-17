@@ -1,0 +1,37 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Use the shared three-head F32 kernel for the first Point UD AR block",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "#include \"lie/qwen_attention.h\"",
+      "new": "#include \"lie/qwen_attention.h\"\n#include \"lie/qwen_point_attention.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "bool ordinary_indexer_prefill = false, bool compact_q4_final = false) const;",
+      "new": "bool ordinary_indexer_prefill = false, bool compact_q4_final = false,\n                 bool point_ar = false) const;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool ordinary_indexer_prefill, bool compact_q4_final) const {",
+      "new": "bool ordinary_indexer_prefill, bool compact_q4_final,\n                         bool point_ar) const {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "session.VisionLayout().PrefixLength()==0, compact_q4_final)) {",
+      "new": "session.VisionLayout().PrefixLength()==0, compact_q4_final,\n                          !session.mtp_enabled_)) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  rocm::Attention(s_.q, s.k_cache, s.v_cache, mask, mask_words_, s_.ctx,\n                  split ? s_.attn_partials : nullptr, kAttnSplits, n_tokens,\n                  pos, c.num_heads, c.num_kv_heads, c.head_dim,\n                  c.compress_ratio, stream_);",
+      "new": "  lie_qwen_attention_plan point_plan{};\n  const auto point_prefill = [&] {\n    if (!point_ar || !ordinary_indexer_prefill || !prefill_phase || split ||\n        lie_gufo::activation_observer || !project_output || l.ffn_gate_exps.experts != 512 ||\n        l.ffn_gate_exps.cols != 2560 || l.ffn_gate_exps.rows != 640)\n      return false;\n    const lie_qwen_attention_model_request request{\n        n_tokens, start_pos, c.num_heads, c.num_kv_heads, c.head_dim, c.compress_ratio,\n        mask_words_, static_cast<std::uint32_t>(options_.max_batch), max_context,\n        mask != nullptr, last_only, true};\n    return lie_qwen_point_f32_plan(&request,\n        static_cast<std::uint32_t>(l.ffn_gate_exps.type),\n        static_cast<std::uint32_t>(l.ffn_up_exps.type),\n        static_cast<std::uint32_t>(l.ffn_down_exps.type), &point_plan);\n  };\n  if (point_prefill()) {\n    if (!lie_hip_qwen_point_f32(&point_plan, s_.q, s.k_cache, s.v_cache, s_.ctx, pos, stream_)) {\n      AssignError(error_msg, \"Point F32 attention binding refused\");\n      return false;\n    }\n    if (!Check(hipGetLastError(), \"Point F32 attention\", error_msg)) return false;\n  } else {\n    rocm::Attention(s_.q, s.k_cache, s.v_cache, mask, mask_words_, s_.ctx,\n                    split ? s_.attn_partials : nullptr, kAttnSplits, n_tokens,\n                    pos, c.num_heads, c.num_kv_heads, c.head_dim,\n                    c.compress_ratio, stream_);\n  }",
+      "count": 1
+    }
+  ]
+}

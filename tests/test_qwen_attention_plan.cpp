@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "lie/qwen_attention_model.h"
+#include "lie/qwen_point_attention.h"
 #include "lie/qwen_indexer.h"
 #include "reference/qwen_attention_launch.hpp"
 #include <cstdio>
@@ -10,6 +11,41 @@ namespace ref=lie::attention_reference;
 static bool grid(const lie_qwen_launch_grid& actual,const ref::Launch& old) {
  return actual.x==old.grid.x&&actual.y==old.grid.y&&actual.z==old.grid.z&&
      actual.threads==old.block.x&&old.block.y==1&&old.block.z==1;
+}
+static int point_first_block() {
+ const lie_qwen_attention_model_request valid{
+     2048,0,24,2,256,4,0,2048,4096,false,false,true};
+ lie_qwen_attention_plan plan{};
+ for (auto gate : {LIE_GGUF_Q4_K, LIE_GGUF_Q5_K})
+  for (auto down : {LIE_GGUF_Q5_1, LIE_GGUF_Q8_0}) {
+   CHECK(lie_qwen_point_f32_plan(&valid,gate,gate,down,&plan));
+   CHECK(plan.heads_per_block==3 && !plan.sparse && plan.launch.x==8 &&
+         plan.launch.y==2048 && plan.launch.z==1 && plan.launch.threads==256);
+  }
+ CHECK(!lie_qwen_point_f32_plan(&valid,LIE_GGUF_IQ2_XXS,LIE_GGUF_IQ2_XXS,LIE_GGUF_Q2_K,&plan));
+ CHECK(!lie_qwen_point_f32_plan(&valid,LIE_GGUF_Q4_K,LIE_GGUF_Q4_K,LIE_GGUF_MXFP4,&plan));
+ CHECK(!lie_qwen_point_f32_plan(&valid,LIE_GGUF_Q5_K,LIE_GGUF_Q4_K,LIE_GGUF_Q5_1,&plan));
+ CHECK(!lie_qwen_point_f32_plan(&valid,LIE_GGUF_Q4_K,LIE_GGUF_Q4_K,LIE_GGUF_Q5_1,nullptr));
+ auto admitted = [&](const lie_qwen_attention_model_request *r) {
+   return lie_qwen_point_f32_plan(r,LIE_GGUF_Q4_K,LIE_GGUF_Q4_K,LIE_GGUF_Q5_1,&plan);
+ };
+ CHECK(!admitted(nullptr));
+ auto r=valid;
+ r.rows=1; CHECK(!admitted(&r));
+ r=valid; r.ordinary_prefill=false; CHECK(!admitted(&r));
+ r=valid; r.last_only=true; CHECK(!admitted(&r));
+ r=valid; r.sparse=true; CHECK(!admitted(&r));
+ r=valid; r.scratch_rows=4096; CHECK(!admitted(&r));
+ r=valid; r.context_capacity=262273; CHECK(!admitted(&r));
+ r=valid; r.kv_heads=4; CHECK(!admitted(&r));
+ r=valid; r.head_dim=128; CHECK(!admitted(&r));
+ r=valid; r.start_pos=2048; CHECK(!admitted(&r));
+ for (unsigned split=1;split<2048;++split) {
+   r=valid; r.rows=split; CHECK(!admitted(&r));
+   r.start_pos=split; r.rows=2048-split; CHECK(!admitted(&r));
+   r.rows=2048; CHECK(!admitted(&r));
+ }
+ return 0;
 }
 static int q8_merge_plan() {
  const lie_qwen_dense_request output{LIE_GGUF_Q8_0, 6144, 2560, 1, false, 8192};
@@ -729,6 +765,7 @@ static int grouped_softmax_default() {
 int main() {
  CHECK(mtp_first_chunk_default() == 0);
  CHECK(mtp_16k_prefill_default() == 0);
+ CHECK(point_first_block() == 0);
  CHECK(q8_merge_plan() == 0);
  CHECK(compact_decode_plan() == 0);
  CHECK(compact_decode_native_capacity() == 0);
