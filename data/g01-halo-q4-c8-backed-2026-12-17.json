@@ -1,0 +1,833 @@
+{
+  "binaries": {
+    "bench": "b33489334650fd101ac947682047534d4fc6edf2cb8c4e8677ed86fb47900a41",
+    "provider": "f6c466a99392fa2280fc619d686ded63bb05d9b15c2a7d9d7ea0b42de6cbe929",
+    "server": "67566ce7c320892105656cd1f892c9792cd2e079276171dd90428cfbf47cde83"
+  },
+  "hip": [
+    40613616,
+    "bfda69ca76cd8e61de61b1753c20f92bddc24ef01ec2be91e57b52d0ffdffa34"
+  ],
+  "inputs": "c360a9abfa70de9670e28497b91a44b289b586a8be790b6ae1e82ed8f92546c9",
+  "jobs": {
+    "ar": {
+      "delta_ns": [
+        -872230091,
+        -613095745,
+        -596686705,
+        -571860283,
+        -593301611,
+        -588021193,
+        -586728341,
+        -580212353,
+        -117067105,
+        -112875121,
+        -116099538,
+        -115043196,
+        -116865019,
+        -117104212,
+        -113130613,
+        -114303972
+      ],
+      "faster": 16,
+      "median_change_ns": -344482247.5
+    },
+    "mtp": {
+      "delta_ns": [
+        -115605104,
+        -113635035,
+        -113413022,
+        -117533455,
+        -114319058,
+        -117383991,
+        -112913465,
+        -120538688,
+        -115858549,
+        -116117123,
+        -112842238,
+        -115266517,
+        -114996944,
+        -113707897,
+        -113759016,
+        -114579817
+      ],
+      "faster": 16,
+      "median_change_ns": -114788380.5
+    }
+  },
+  "label": "g01-q4-c8-backed-20261217-r1",
+  "modes": {
+    "ar": {
+      "ar_control_matches": 32,
+      "executor_calls": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "pp": {
+        "candidate": 1593.617850054089,
+        "change": 28.819358587841695,
+        "control": 1237.095004604765,
+        "pairs": [
+          48.68176102126111,
+          8.970762303465461
+        ],
+        "passed": false,
+        "spread": 36.347044599072866
+      },
+      "stable_counts": true,
+      "tg": {
+        "candidate": 72.12902254496821,
+        "change": 0.887240707789825,
+        "control": 71.49469252894225,
+        "pairs": [
+          1.7978047490823754,
+          -0.02307434238550296
+        ],
+        "passed": false,
+        "spread": 1.793456602968351
+      },
+      "wall": {
+        "candidate": 41.53681665387508,
+        "change": 12.526642841354425,
+        "control": 36.912872902851745,
+        "pairs": [
+          21.338685428859574,
+          3.7188625189487294
+        ],
+        "passed": false,
+        "spread": 16.931474769637557
+      },
+      "within_mode_matches": 16
+    },
+    "mtp": {
+      "ar_control_matches": 32,
+      "executor_calls": [
+        79,
+        79,
+        79,
+        79
+      ],
+      "pp": {
+        "candidate": 1593.4173476997637,
+        "change": 8.946107643089517,
+        "control": 1462.5739112404485,
+        "pairs": [
+          9.013460280675968,
+          8.878927820557166
+        ],
+        "passed": true,
+        "spread": 0.13351600250221973
+      },
+      "stable_counts": true,
+      "tg": {
+        "candidate": 85.97738666251676,
+        "change": 0.10049864401499295,
+        "control": 85.8910673045457,
+        "pairs": [
+          0.10609464323148601,
+          0.09490255452117168
+        ],
+        "passed": true,
+        "spread": 0.01279490528002136
+      },
+      "wall": {
+        "candidate": 45.69710723223435,
+        "change": 4.16313915335272,
+        "control": 43.87070858622783,
+        "pairs": [
+          4.195052267182386,
+          4.131267479283238
+        ],
+        "passed": true,
+        "spread": 0.06872434841265962
+      },
+      "within_mode_matches": 16
+    }
+  },
+  "promoted": false,
+  "receipt": {
+    "details": "275904bcd6f021023b64d3e9f14c6ba50c564238639b3c1221aa7def952d11cc",
+    "hashes": 62,
+    "order": [
+      "ar-off-a",
+      "mtp-on-a",
+      "mtp-off-a",
+      "ar-on-a",
+      "ar-on-b",
+      "mtp-off-b",
+      "mtp-on-b",
+      "ar-off-b"
+    ],
+    "peak_cpu_mc": 87375,
+    "plan": "3f8eba35089abda751a0d0ad1cd0d108fff0aed2a2bba85d428e169737ac8a73",
+    "release": "8820301a2f52113eac3f7c4536218f0057fd6ce76dd2e4ec1ff4e6fa3926bdab",
+    "strong": "bfaf77d4e7ef42d3398f8139f86955bc8c802f928ea8f4e2c5387e03bfc1dec8"
+  },
+  "reference": "54bd8c9615cbcef49eed10646133ac50026a6834738fd836067c8cfd23d6cb71",
+  "reused": {
+    "data": 102400491520,
+    "receipt": 256
+  },
+  "runs": {
+    "ar-off-a": {
+      "batches": 133,
+      "counts": [
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        2162300693,
+        1899452965,
+        1881134227,
+        1858782324,
+        1880834259,
+        1875764137,
+        1875489341,
+        1869687548
+      ],
+      "matches": 8,
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 15280671325,
+      "raw": "384f5a5a7dc3e33cc67342f02578bc683bcb2e552a6ca1bc15e9318ccb2a2b9c",
+      "same_counts": true,
+      "singles": 2,
+      "tg_ns": 14450036094,
+      "wall_ns": 29906181408
+    },
+    "ar-off-b": {
+      "batches": 133,
+      "counts": [
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        1408315055,
+        1399955810,
+        1400374612,
+        1403277690,
+        1405914085,
+        1404026725,
+        1404389747,
+        1403680457
+      ],
+      "matches": 8,
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 11207189250,
+      "raw": "b80c1d06e6cf51cfa2915bf14d577cccdc85fd1351a277dfaa3beba99bde1ddf",
+      "same_counts": true,
+      "singles": 2,
+      "tg_ns": 14195446914,
+      "wall_ns": 25575818202
+    },
+    "ar-on-a": {
+      "batches": 133,
+      "counts": [
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        1290070602,
+        1286357220,
+        1284447522,
+        1286922041,
+        1287532648,
+        1287742944,
+        1288761000,
+        1289475195
+      ],
+      "matches": 8,
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 10277434986,
+      "raw": "cef6e2d328c8784ea30ff74ebc9e9b3619f8fca295f780ef5fa3831d0f84fbde",
+      "same_counts": true,
+      "singles": 2,
+      "tg_ns": 14194840576,
+      "wall_ns": 24646864520
+    },
+    "ar-on-b": {
+      "batches": 133,
+      "counts": [
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ],
+        [
+          128,
+          0,
+          0
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        1291247950,
+        1287080689,
+        1284275074,
+        1288234494,
+        1289049066,
+        1286922513,
+        1291259134,
+        1289376485
+      ],
+      "matches": 8,
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 10284583693,
+      "raw": "8eae8656312eaead58a0dacf36817b3ccb53a9bfe4517415943469b4ab0f0400",
+      "same_counts": true,
+      "singles": 2,
+      "tg_ns": 14198723176,
+      "wall_ns": 24658791642
+    },
+    "mtp-off-a": {
+      "batches": 76,
+      "counts": [
+        [
+          71,
+          70,
+          57
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          65,
+          64,
+          63
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          66,
+          64,
+          62
+        ],
+        [
+          65,
+          63,
+          63
+        ],
+        [
+          73,
+          71,
+          55
+        ],
+        [
+          65,
+          63,
+          63
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        1402369062,
+        1399039291,
+        1397823576,
+        1402383761,
+        1401637584,
+        1402236863,
+        1401979453,
+        1408196736
+      ],
+      "matches": 8,
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 11194695557,
+      "raw": "2ae1bb52f1fd8bb38142ca1e3cea11fec4b0ec1cc9835ec1f451edf1e636e6fd",
+      "same_counts": true,
+      "singles": 3,
+      "tg_ns": 11922840615,
+      "wall_ns": 23333296525
+    },
+    "mtp-off-b": {
+      "batches": 76,
+      "counts": [
+        [
+          71,
+          70,
+          57
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          65,
+          64,
+          63
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          66,
+          64,
+          62
+        ],
+        [
+          65,
+          63,
+          63
+        ],
+        [
+          73,
+          71,
+          55
+        ],
+        [
+          65,
+          63,
+          63
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        1407768251,
+        1404977255,
+        1400416355,
+        1402229021,
+        1405259556,
+        1403217271,
+        1405332310,
+        1405751883
+      ],
+      "matches": 8,
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 11209642267,
+      "raw": "f9d0c2defac238f44bc7bf8c35a962914a17dc92c78fee42fe6429e42481ec42",
+      "same_counts": true,
+      "singles": 3,
+      "tg_ns": 11921315294,
+      "wall_ns": 23349332181
+    },
+    "mtp-on-a": {
+      "batches": 76,
+      "counts": [
+        [
+          71,
+          70,
+          57
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          65,
+          64,
+          63
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          66,
+          64,
+          62
+        ],
+        [
+          65,
+          63,
+          63
+        ],
+        [
+          73,
+          71,
+          55
+        ],
+        [
+          65,
+          63,
+          63
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        1286763958,
+        1285404256,
+        1284410554,
+        1284850306,
+        1287318526,
+        1284852872,
+        1289065988,
+        1287658048
+      ],
+      "matches": 8,
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 10269094778,
+      "raw": "00248e74a62dbb59c42794956c6a625bc668292621d26b202aa7bbe4cf01ffd2",
+      "same_counts": true,
+      "singles": 3,
+      "tg_ns": 11910204526,
+      "wall_ns": 22393862297
+    },
+    "mtp-on-b": {
+      "batches": 76,
+      "counts": [
+        [
+          71,
+          70,
+          57
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          65,
+          64,
+          63
+        ],
+        [
+          74,
+          72,
+          54
+        ],
+        [
+          66,
+          64,
+          62
+        ],
+        [
+          65,
+          63,
+          63
+        ],
+        [
+          73,
+          71,
+          55
+        ],
+        [
+          65,
+          63,
+          63
+        ]
+      ],
+      "dispatch": {
+        "attention_rows": 196608,
+        "geometry_refusals": 0,
+        "mask_pitch_refusals": 0,
+        "matrix_dense": 0,
+        "matrix_sparse": 0,
+        "scalar_dense": 96,
+        "scalar_sparse": 0
+      },
+      "job_prefill_ns": [
+        1291909702,
+        1288860132,
+        1287574117,
+        1286962504,
+        1290262612,
+        1289509374,
+        1291573294,
+        1291172066
+      ],
+      "matches": 8,
+      "outputs": [
+        "56f6dc7355346a11f045a9e2b04deb3bf75f85029078ad26c0b57de6c2b86f69",
+        "dbd77609d2a7cd6ab89eea45003562835fe458e6f5e9419cbb8af8188fbb1462",
+        "7082c5c4ea1da9d0835604daa15d09b00d8d64ee638dc289a10806ed0d406ba7",
+        "198d705bbe4486b7865149ff3aaf8b854d86dd40c748bb2ee6c1a3bd65c899e7",
+        "7e103777b3bb42d22c48c68d56372b2cf34d763846d26e6f95fd5c223565f6ee",
+        "ea4a80efee6a3ce013d4cebe6180c94ca4c3a016dffc80d8b89fe202466aa9c3",
+        "7b09f912a0c6a703dd5d89f83e4870e871c069c8050757f07108355462f7d3d9",
+        "3cb07a045359028decd82fe67c497b46155ba3d6a70f0ccd932b19eeb552186b"
+      ],
+      "pp_ns": 10295511254,
+      "raw": "c3a87eb7df7ee29918355de845d9c1a6098e34e9a280ecf785f73f988175df80",
+      "same_counts": true,
+      "singles": 3,
+      "tg_ns": 11910012388,
+      "wall_ns": 22422978944
+    }
+  },
+  "schema": "g01.q4.c8.backed.v1",
+  "source": "3a881efe662b4fe5cdf0bc008d87164b7aca5485",
+  "storage": {
+    "archive_sha256": "4e89bc0905a5d7f9e2b82c65ec7a5c7af33c1c18d4ece549df47c95d096ef36e",
+    "headroom_bytes": 6454,
+    "registry": "23e9381cf1b61fe3d59c47f75718603e5831976daaa903602da780f11038c5e5",
+    "retained_bytes": 1412,
+    "working_bytes": 65398716
+  },
+  "storage_reference": "6e725f58ed1348bd5afae134996b1e0ecdf9d030136a42bff61d0460fa2feb38"
+}
