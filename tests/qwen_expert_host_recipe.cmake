@@ -76,7 +76,16 @@ string(FIND "${engine}" [=[exec.lie_c1_q4_extended_prefill = exec.lie_c1_q4_pref
 if(q4_extension LESS 0 OR code MATCHES "LIE_DIAG_QWEN_Q4_PREFILL_20K")
   message(FATAL_ERROR "The Q4 extension must be opt-in at engine creation, outside the forward path")
 endif()
+string(FIND "${engine}" [=[exec.lie_c1_q4_share_late_prefill = exec.lie_c1_q4_extended_prefill &&
+            lie_kernel_variant_enabled(false, std::getenv("LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL"));]=] q4_share)
+string(REGEX MATCHALL "share_late_q4" q4_consumers "${code}")
+list(LENGTH q4_consumers q4_occurrences)
+if(q4_share LESS q4_extension OR NOT q4_occurrences EQUAL 3 OR code MATCHES "LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL")
+  message(FATAL_ERROR "Late Q4 sharing requires an explicit extended prompt and exactly two consumers")
+endif()
 foreach(expression IN ITEMS
+    "const bool share_late_q4 = share_mtp_prompt && automatic_q4_profile &&\n      options_.lie_c1_q4_share_late_prefill;"
+    "LazyMtpPrefill() && prefill_phase && !speculative && !correction_hidden"
     "lie_qwen_q4_prefill_chunk_selected(start_pos, n, session.max_context_, options_.lie_c1_q4_extended_prefill)"
     "const bool optimized_prompt = prefill_phase && !speculative &&"
     "options_.lie_c1_q4_prefill_profile && ordinary_prompt && !correction_hidden"
@@ -165,7 +174,7 @@ endif()
 set(LIE_QWEN_Q2_OPTIMIZED OFF)
 lie_variant_files(ON ON format_only format_changed)
 string(JSON code GET "${format_changed}" "${executor}")
-if(code MATCHES "lie_qwen_experts_route_select|lie_qwen_gated_experts_route_select|lie_qwen_moe_host_admit|lie_qwen_moe_host_dispatch_select|lie_hip_qwen_routed_mixed_pair")
+if(code MATCHES "share_late_q4|lie_qwen_experts_route_select|lie_qwen_gated_experts_route_select|lie_qwen_moe_host_admit|lie_qwen_moe_host_dispatch_select|lie_hip_qwen_routed_mixed_pair")
   message(FATAL_ERROR "Format-only Qwen source acquired selected expert policy")
 endif()
 message(STATUS "Selected expert host route and format-only isolation PASS; NOT-INFERENCE")

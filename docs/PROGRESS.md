@@ -1,3 +1,21 @@
+## December 17 — Isolate shared MTP target prefill on the fifth Q4 chunk
+
+The [provider edit](../adapters/gufo-state/qwen-q4-mtp-late-prefill-edits.json)
+keeps the previous trial intact and adds an independently selectable
+comparison for the two remaining late operations. Only the guarded
+gfx1151 C1 lazy target prompt qualifies. It must pass both the
+shared-prompt and automatic Q4 checks. Existing individual GDN and
+residual overrides remain available. No change to decode, predictor,
+Q2, C8 or default selection. Both Q4 recipes enter the dispatch receipt.
+
+The two modified translation units compiled against the measured
+provider inputs with GPUs masked. The five focused host checks passed,
+including the two composed-source tests and the saved-state identity
+check. The sanitizer build's three executable tests initially failed
+under ptrace and passed outside it with leak detection intact. The
+new route still needs an independent native build and GPU comparison.
+The speed figures below belong to the previous revision.
+
 ## December 17 — Check the Q4 prefill cutoff on the integrated client
 
 The [10K comparison](../tools/qualification/row-backing/residency/late/profile/integrated/README.md)

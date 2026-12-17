@@ -4349,6 +4349,18 @@ seen by subsequent decode. The public C selector
 `lie_qwen_q4_prefill_chunk_selected` accepts an explicit extension
 flag. Neither selector grants admission to a provider on its own.
 
+On the guarded gfx1151 build, the independent diagnostic
+`LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1` requires the preceding 20K
+extension. At engine creation it opts in only the lazy MTP target
+prompt to the two late AR checks for the GDN panel and deferred HC
+residual. Both require the C1 automatic Q4 profile and shared full
+prompt. The late checks start at prefix 8192. Their individual
+overrides, expert formats and panel requirements still apply.
+The option never admits predictor replay, correction, speculative
+verification or decode. It participates in saved-state identity
+through the Q4 diagnostic prefix. It is off by default. The 10K
+results for the preceding extension predate this control.
+
 The optional gfx1151 C1 Q8 merge uses the same eight F32 partials
 and admits a one-row Q8_0 output projection of shape K6144/M2560.
 The ordinary adapter selects the route through the C17 planner and

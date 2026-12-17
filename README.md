@@ -195,6 +195,12 @@ continuation at the third token. The default stays at 8K pending
 broader quality checks and evidence for the remaining frontiers.
 The option does not select a decode kernel.
 
+The follow-up [late MTP target control](docs/reference/ABI.md)
+requires both the extended Q4 profile and
+`LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1`. It allows only the shared
+lazy target prompt to use the late AR panel and residual paths.
+This additional opt-in has host checks only.
+
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.
 The existing F32 selector raised prefill throughput 8.88% and 8.01%.

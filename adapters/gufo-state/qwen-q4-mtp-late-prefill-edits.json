@@ -1,0 +1,32 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Let an eligible lazy Q4 target prompt use the late AR prefill routes in a separate C1 control. Keep speculative passes, verification and decode unchanged.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    bool lie_c1_q4_extended_prefill{false};",
+      "new": "    bool lie_c1_q4_extended_prefill{false};\n    bool lie_c1_q4_share_late_prefill{false};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        exec.lie_steering_values=options.lie_steering_values;",
+      "new": "        exec.lie_c1_q4_share_late_prefill = exec.lie_c1_q4_extended_prefill &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL\"));\n        exec.lie_steering_values=options.lie_steering_values;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  [[maybe_unused]] const auto& q4_profile = Q4PrefillPlan(automatic_q4_profile);",
+      "new": "  [[maybe_unused]] const auto& q4_profile = Q4PrefillPlan(automatic_q4_profile);\n  [[maybe_unused]] const bool share_late_q4 = share_mtp_prompt && automatic_q4_profile &&\n      options_.lie_c1_q4_share_late_prefill;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const bool q4_late_panel = late_panel_position && start_pos < q4_panel_limit &&\n        !session.mtp_enabled_ &&",
+      "new": "    const bool q4_late_panel = late_panel_position && start_pos < q4_panel_limit &&\n        (!session.mtp_enabled_ || share_late_q4) &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const bool late_residual = late_residual_enabled && !session.mtp_enabled_ &&",
+      "new": "    const bool late_residual = late_residual_enabled && (!session.mtp_enabled_ || share_late_q4) &&"
+    }
+  ]
+}
