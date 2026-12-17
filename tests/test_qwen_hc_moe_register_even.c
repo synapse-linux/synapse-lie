@@ -37,6 +37,12 @@ int main(void) {
   assert(!lie_qwen_hc_moe_half_resume_default(131073, 2048, 262273));
   assert(!lie_qwen_hc_moe_half_resume_default(1, 2048, 8192));
   assert(!lie_qwen_hc_moe_half_resume_default(0, 2047, 8192));
+  assert(lie_qwen_q2_mtp_short_hc(true, 0, 2048, 4096));
+  assert(!lie_qwen_q2_mtp_short_hc(false, 0, 2048, 4096));
+  assert(!lie_qwen_q2_mtp_short_hc(true, 2048, 2048, 4096));
+  assert(!lie_qwen_q2_mtp_short_hc(true, 0, 2047, 4096));
+  assert(!lie_qwen_q2_mtp_short_hc(true, 0, 2048, 16384));
+  assert(!lie_qwen_q2_mtp_short_hc(true, 0, 2048, 262273));
   assert(lie_qwen_hc_moe_half_resume_mtp_default(2048, 2048, 262273));
   assert(!lie_qwen_hc_moe_half_resume_mtp_default(0, 2048, 262273));
   assert(!lie_qwen_hc_moe_half_resume_mtp_default(4096, 2048, 262273));

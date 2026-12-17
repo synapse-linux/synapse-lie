@@ -42,6 +42,7 @@ foreach(guard "exec.lie_c1_q2_native_gdn = LIE_QWEN_F32_HEAD_PAIR_ENABLED &&\n  
   endif()
 endforeach()
 foreach(guard "exec.lie_c1_q2_mtp_prefill_hc = options.decode_concurrency == 1 &&"
+              "exec.lie_c1_q2_mtp_short_hc = exec.lie_c1_q2_mtp_prefill_hc &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_SHORT_HC\"))"
               "exec.lie_c8_q2_mtp_gdn_panel16 = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"))"
               "exec.lie_c8_q2_mtp_prefill_hc = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"))"
               "lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC\"))")
@@ -72,6 +73,7 @@ foreach(fragment "gdn_route.probe_convolved_f16" "DenseF16Route(l.ssm_in, n_toke
                  "lie_qwen_q2_mtp_c8_prompt(options_.lie_c8_q2_mtp_prefill_hc, share_mtp_prompt,\n            start_pos, n, session.max_context_) ||"
                  "lie_qwen_q2_mtp_c8_prompt(options_.lie_c8_q2_mtp_gdn_panel16,\n        share_mtp_prompt, start_pos, n, session.max_context_)"
                  "lie_qwen_hc_moe_half_resume_mtp_default(start_pos, n, session.max_context_) ||"
+                 "lie_qwen_q2_mtp_short_hc(options_.lie_c1_q2_mtp_short_hc, start_pos, n, session.max_context_) ||"
                  "true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_LATE_HC\")"
                  "q2_mtp_late_hc && lie_qwen_q2_mtp_later_full_chunk(start_pos, n, session.max_context_)"
                  "retain_q2_residual && !speculative && !correction_hidden"

@@ -116,6 +116,12 @@ static inline bool lie_qwen_hc_moe_half_resume_default(
   return rows == 2048 && prefix % 2048 == 0 &&
       lie_kernel_context_allowed(&scope, prefix, rows, capacity);
 }
+/* C1 lazy MTP diagnostic. Keep the 2K cold start separate from the
+ * qualified restored chunks and from larger context allocations. */
+static inline bool lie_qwen_q2_mtp_short_hc(
+    bool selected, uint32_t prefix, uint32_t rows, uint32_t capacity) {
+  return selected && prefix == 0 && rows == 2048 && capacity == 4096;
+}
 /* Original Q2 C1 lazy MTP with release allocation and a restored first chunk. */
 static inline bool lie_qwen_hc_moe_half_resume_mtp_default(
     uint32_t prefix, uint32_t rows, uint32_t capacity) {

@@ -52,7 +52,8 @@ int main() {
             const bool eligible = q==2 && !strcmp(arch,"gfx1151") && chunk>=2048 &&
                                   (width==1 || width==8);
             std::set<std::string> policies;
-            for (unsigned mask=0; mask<8; ++mask) {
+            for (unsigned mask=0; mask<16; ++mask) {
+                flag("LIE_DIAG_QWEN_Q2_MTP_SHORT_HC",mask&8);
                 flag("LIE_DIAG_QWEN_Q2_MTP_GDN_PANEL16",mask&1);
                 flag("LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC",mask&2);
                 flag("LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16",mask&1);
@@ -63,6 +64,7 @@ int main() {
                 auto has=[&](const char *marker){return text.find(marker)!=std::string::npos;};
                 if (has("/q2-prompt-panel16-v3")!=(eligible && width==1 && (mask&1)) ||
                     has("/q2-prompt-hc-v2")!=(eligible && width==1 && (mask&2)) ||
+                    has("/q2-first-hc-v1")!=(eligible && width==1 && (mask&14)==10) ||
                     has("/q2-c8-panel16-v1")!=(eligible && width==8 && (mask&1)) ||
                     has("/q2-c8-hc-v1")!=(eligible && width==8 && (mask&2)) ||
                     has("/target-2k-off-v1")!=(chunk>=2048 && (mask&4)) ||
@@ -74,7 +76,7 @@ int main() {
                 policies.insert(text);
                 ++cases;
             }
-            assert(policies.size()==(eligible?8:chunk>=2048?2:1));
+            assert(policies.size()==(eligible?(width==1?10:8):chunk>=2048?2:1));
           }
         }
       }

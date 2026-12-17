@@ -1,24 +1,24 @@
 {
   "SPDX-License-Identifier": "MIT",
   "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
-  "purpose": "Retain qualified C1 lazy MTP prefill and isolate the two optional Q2 C8 target-prompt selectors.",
+  "purpose": "Preserve qualified C1 lazy MTP prefill and isolate the short C1 HC and C8 target-prompt trials.",
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "old": "    bool lie_c1_q2_mtp_gdn_panel16{false};\n",
-      "new": "    bool lie_c1_q2_mtp_gdn_panel16{false};\n    bool lie_c1_q2_mtp_prefill_hc{false};\n    bool lie_c8_q2_mtp_gdn_panel16{false};\n    bool lie_c8_q2_mtp_prefill_hc{false};\n",
+      "new": "    bool lie_c1_q2_mtp_gdn_panel16{false};\n    bool lie_c1_q2_mtp_prefill_hc{false};\n    bool lie_c1_q2_mtp_short_hc{false};\n    bool lie_c8_q2_mtp_gdn_panel16{false};\n    bool lie_c8_q2_mtp_prefill_hc{false};\n",
       "count": 1
     },
     {
       "path": "src/models/qwen38_flash_next/engine.cpp",
       "old": "        exec.lie_steering_values=options.lie_steering_values;",
-      "new": "        exec.lie_c1_q2_mtp_prefill_hc = options.decode_concurrency == 1 &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC\"));\n        exec.lie_c8_q2_mtp_gdn_panel16 = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"));\n        exec.lie_c8_q2_mtp_prefill_hc = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"));\n        exec.lie_steering_values=options.lie_steering_values;",
+      "new": "        exec.lie_c1_q2_mtp_prefill_hc = options.decode_concurrency == 1 &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC\"));\n        exec.lie_c1_q2_mtp_short_hc = exec.lie_c1_q2_mtp_prefill_hc &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_SHORT_HC\"));\n        exec.lie_c8_q2_mtp_gdn_panel16 = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16\"));\n        exec.lie_c8_q2_mtp_prefill_hc = options.decode_concurrency == 8 &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_C8_HC\"));\n        exec.lie_steering_values=options.lie_steering_values;",
       "count": 1
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "    if (defer_q2_residual && allow_q8_view && prefill_phase &&\n        !session.mtp_enabled_ && !speculative && !correction_hidden &&",
-      "new": "    static const bool q2_mtp_late_hc = lie_kernel_variant_enabled(\n        true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_LATE_HC\"));\n    const bool retain_q2_residual = !session.mtp_enabled_ ||\n        lie_qwen_q2_mtp_c8_prompt(options_.lie_c8_q2_mtp_prefill_hc, share_mtp_prompt,\n            start_pos, n, session.max_context_) ||\n        (options_.lie_c1_q2_mtp_prefill_hc && share_mtp_prompt &&\n         (lie_qwen_hc_moe_half_resume_mtp_default(start_pos, n, session.max_context_) ||\n          (q2_mtp_late_hc && lie_qwen_q2_mtp_later_full_chunk(start_pos, n, session.max_context_))));\n    if (defer_q2_residual && allow_q8_view && prefill_phase &&\n        retain_q2_residual && !speculative && !correction_hidden &&",
+      "new": "    static const bool q2_mtp_late_hc = lie_kernel_variant_enabled(\n        true, std::getenv(\"LIE_DIAG_QWEN_Q2_MTP_LATE_HC\"));\n    const bool retain_q2_residual = !session.mtp_enabled_ ||\n        lie_qwen_q2_mtp_c8_prompt(options_.lie_c8_q2_mtp_prefill_hc, share_mtp_prompt,\n            start_pos, n, session.max_context_) ||\n        (options_.lie_c1_q2_mtp_prefill_hc && share_mtp_prompt &&\n         (lie_qwen_hc_moe_half_resume_mtp_default(start_pos, n, session.max_context_) ||\n          lie_qwen_q2_mtp_short_hc(options_.lie_c1_q2_mtp_short_hc, start_pos, n, session.max_context_) ||\n          (q2_mtp_late_hc && lie_qwen_q2_mtp_later_full_chunk(start_pos, n, session.max_context_))));\n    if (defer_q2_residual && allow_q8_view && prefill_phase &&\n        retain_q2_residual && !speculative && !correction_hidden &&",
       "count": 1
     },
     {
