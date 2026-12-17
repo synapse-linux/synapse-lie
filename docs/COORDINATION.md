@@ -1,3 +1,35 @@
+## December 17 — One temporary Q4 expert comparison
+
+The reconciled Halo inventory before the Q4 expert check is
+30,064,647,457 logical bytes. All prior sealed directories remain
+immutable. The remaining 123,615 bytes cannot hold a private relink.
+For `g01-q4-expert-cuts-20261217-r1` only, separate a temporary
+working copy from the permanent record. The
+[admission check](../tools/qualification/row-backing/residency/late/profile/experts/workspace.py)
+requires that exact inventory under the registry guard, 300 GiB free
+in addition to the whole 48 MiB working set and room for 96 KiB of
+permanent metadata under the 28 GiB retention limit. Count every
+logical byte, including the complete binary, throughout the run.
+This permits a temporary peak of 30,114,979,105 bytes on the host.
+No profiler, prefix store or other concurrent stage is admitted.
+
+Collect the full sealed inventory to the qualification worktree.
+After release, verify both copies, the closed registry tail, file
+identities and two empty retirement scans. Only the five listed
+working copies in this new stage may then be retired. Keep all raw
+outputs locally and all receipts, hashes, commands and logs on the
+host. Record the settled inventory and check the retention limit
+again. On an incomplete transfer preserve the files for recovery.
+Outstanding bytes count against every future admission.
+
+The check closed and released on December 17 at 09:44:46 UTC.
+The complete sealed directory measured 46,914,204 bytes. Its five
+temporary copies were retired after local verification. The host
+kept 46,800 bytes, leaving 76,815 bytes of G01 retention headroom.
+The temporary allowance expired. Three service processes denied
+descriptor inspection, documented in the local preview logs. The
+owned process, KFD and registry checks passed independently.
+
 ## December 17 — Check cumulative storage before a Halo G01 run
 
 The G01 cold-run helper now counts every regular file in sibling

@@ -1,3 +1,16 @@
+## December 17 — Matched Q4 expert inputs in the fifth block
+
+The [10K comparison](../tools/qualification/row-backing/residency/late/profile/experts/README.md)
+matched all 30 weight slices, 2,560 input values and the ten routed
+expert IDs. All six full logits hashes matched the earlier controls
+within each profile. On this one layer-zero row, the extended path
+reduced relative down error from 1.24970% to 0.05564% against F64
+arithmetic on the same stored weights. Both standard activation
+conversions to Q8_1 contribute. Independent scalar decoding checked
+90 products. The first end marker also differs between the two TG128
+walks. The automatic C1 selector remains unchanged pending wider
+quality and same-work timing checks. This probe contributes no rates.
+
 ## December 17 — Q4 AR decisions at 10K
 
 The [fifth-block diagnostic](../tools/qualification/row-backing/residency/late/profile/README.md#fifth-block-decisions-at-10k)

@@ -27,7 +27,8 @@ def scores(run):
                 id_11=choices[11], id_1789=choices[1789], margin=choices[11] - choices[1789])
 
 
-def check_release(stage, expected, order):
+def check_receipts(stage, expected, order):
+    """Verify the common sealed files and execution before applying the storage policy."""
     root = stage / "remote"
     plan = read(root / "plan.json")
     require(plan["label"] == stage.name and digest(root / "plan.json") ==
@@ -60,13 +61,19 @@ def check_release(stage, expected, order):
         command = read(root / (step["name"] + "-command.json"))
         require(command == dict(argv=step["argv"], env=environment), "command or environment drift")
     require(digest(root / "review.py") == plan["review_sha256"], "deployed reviewer")
+    return dict(plan=expected, release=digest(release), strong=digest(close), hashes=len(files), order=order,
+                peak_cpu_mc=max(r["peak_cpu_mc"] for r in strong["phases"].values()))
+
+
+def check_release(stage, expected, order):
+    receipt = check_receipts(stage, expected, order)
+    root = stage / "remote"
     retained = sum(p.stat().st_size for p in root.iterdir())
     before = read(root / "admission.json")["storage"]
     require(retained <= before["remaining_bytes"] <= (1536 << 10) and
             before["campaign_bytes"] + before["remaining_bytes"] <= (28 << 30)
             and before["available_bytes"] >= (300 << 30) + before["remaining_bytes"], "storage")
-    return dict(plan=expected, release=digest(release), strong=digest(close), hashes=len(files), order=order,
-                retained_bytes=retained, peak_cpu_mc=max(r["peak_cpu_mc"] for r in strong["phases"].values()))
+    return dict(receipt, retained_bytes=retained)
 
 
 def historical(source):

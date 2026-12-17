@@ -176,9 +176,13 @@ slot, so the result does not cover an eight-slot server.
 
 The [10K score comparison](tools/qualification/row-backing/residency/late/profile/README.md#fifth-block-decisions-at-10k)
 reproduced the change at the third generated token in fresh AR.
-Both profiles passed two pre-rendered 10K tasks. The open question is
-how much of the score difference comes from the gate/up projections
-and how much comes from the down projection.
+Both profiles passed two pre-rendered 10K tasks. A subsequent
+[first-layer comparison](tools/qualification/row-backing/residency/late/profile/experts/README.md)
+found smaller errors with the extended profile for all ten routed
+experts on the last prompt token. Relative down error fell from
+1.2497% to 0.0556% against the decoded Q4 weights. This local result
+leaves task quality on differing continuations and matched decode
+cost open.
 
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.

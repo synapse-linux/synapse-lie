@@ -119,8 +119,10 @@ profile, `Executor::MoeExperts` follows the Q4 pair MMQ, F32 SwiGLU
 and MXFP4/Q8_1 vector path. The wide path narrows inputs to F16,
 pairs gate/up, then feeds F16 activations to tiled MXFP4 down.
 This changes arithmetic without changing the model file. These controls
-cannot separate the gate/up and down contributions or establish which
-answer is better. Keep the 8K cutoff until quality and timing qualify.
+cannot establish which answer is better. The later
+[expert comparison](experts/README.md) separates the arithmetic
+contributions on the same first-layer row. Keep the 8K cutoff
+until quality and timing qualify.
 
 Run the local replay from the same worktree. The SHA checks bind the
 source, immutable inputs, observer rows, paired runs, releases and
