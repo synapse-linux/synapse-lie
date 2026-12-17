@@ -188,6 +188,16 @@ calls per request. These counters do not resolve individual attention
 or expert kernels. Keep the switch off pending direct selection, quality
 and repeated timing checks.
 
+For the AR decision, add the two phase durations within each measured
+request, then take the median. On Q2 that sum was 5,372.411 ms by
+default and 5,386.655 ms with key prefetch. The prefill saving of
+5.385 ms coincided with 20.281 ms more decode time when each phase
+was considered separately. On Q4 the respective sums were 5,603.791
+and 5,608.216 ms with overlapping ranges. This single order cannot
+attribute the TG change to a prefill selector. The AR option was
+introduced as a diagnostic in `923475623`. The independent Q2 MTP
+residual change became automatic in `d5d67001f`.
+
 Replay using both the sealed native evidence and its sibling
 `g01-ar-key-lookahead-20261217-r1/remote/bench`. The two HIP containers
 differ by eight bytes in size. The replay compares executable and
