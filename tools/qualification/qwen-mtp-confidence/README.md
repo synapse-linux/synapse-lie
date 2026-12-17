@@ -164,6 +164,33 @@ including the six relocated router descriptors and their resolved entry
 addresses, before comparing the two builds. The private witness rates
 are specific to this relink.
 
+## Q2 AR control and HTTP confirmation
+
+The later `d5d67001f` Q2-only test keeps the 4,096-position allocation
+and runs MTP, AR ABBA BAAB, then MTP on the same binary. A leaves
+`LIE_DIAG_F32_AR_KEY_PREFETCH` unset, B sets it to `1`. Record the
+effective policy when reproducing this with later defaults. The timing
+gate uses the median of three fresh jobs per process after one recorded
+warmup. Three independent single-job captures compare the full vocabulary
+and typed state. Never include these captures in PP.
+
+The HTTP observer links only into a private server. Use
+`-Wl,--wrap=lie_hip_qwen_attention_head_quad_scatter_ar` and
+`-Wl,--wrap=lie_hip_qwen_attention_head_quad_scatter_prefetch`
+with `c1_ar_key_observer.c`. Both wrappers call the original entry and
+return its result. Check 36 host submissions per process and the three
+answers independently. This confirms host binding, with no device
+timing inference. HTTP and benchmark reuse identical packed device
+images. From the unified checkout with the private receipts present,
+replay with
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/c1_ar_key_target.py" evidence
+python3 -B "$q/c1_ar_key_quality.py" evidence
+python3 -B -m unittest discover -s "$q" -p 'test_c1_*.py'
+```
+
 ## C1 key prefetch in AR
 
 Use the native C1 bench link line of `41dc051f6` with the C17 object

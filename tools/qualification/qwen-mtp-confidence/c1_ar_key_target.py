@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Replay the Q2 first-block key load, keeping AR, MTP and frontier probes separate."""
+import argparse
+import json
+from math import isfinite
+from pathlib import Path
+from statistics import median
+
+from c1_ar_native import common_dense, measure, telemetry
+from c1_attention import release
+from c1_hc_auto import PLAN as HC_PLAN, SOURCE
+from c1_hc_start import capture
+from report import check, read, sha
+
+PLAN = "5c21413aab83cb69f495462fbe9d5cc0f33bf1aefd3285947443e4206ccab74f"
+ORDER = (("probe", "p", "ABM"), ("timing", "a", "MAB"), ("timing", "b", "BA"),
+         ("timing", "c", "BA"), ("timing", "d", "ABM"))
+ROUTES = {"A": "ar-base", "B": "ar-trial", "M": "mtp-base"}
+
+
+def phase(control, trial):
+    check(len(control) == len(trial) == 4 and
+          all(isfinite(x) and x > 0 for x in [*control, *trial]), "invalid matched series")
+    deltas = [100 * (y-x)/x for x, y in zip(control, trial, strict=True)]
+    return dict(control=control, trial=trial, paired_pct=deltas,
+                half_pct=[median(deltas[:2]), median(deltas[2:])],
+                median_pct=median(deltas), wins=sum(v > 0 for v in deltas),
+                spread_pct=100 * (max(control)-min(control))/min(control),
+                median_control=median(control), median_trial=median(trial))
+
+
+def decision(pp, tg):
+    # The PP criterion and the TG guard have different denominators.
+    return dict(pp_pass=pp["wins"] >= 3 and min(pp["half_pct"]) > 0.1
+                and pp["median_pct"] > pp["spread_pct"],
+                tg_guard=tg["median_pct"] >= -1 and min(tg["paired_pct"]) >= -2)
+
+
+def require_frontiers(actual, previous):
+    check(set(actual) == set(ROUTES.values()), "missing frontier")
+    for route, row in actual.items():
+        ref = previous["mtp-trial" if route == "mtp-base" else "ar-base"]
+        check(row == ref, "wrong logits or typed state for " + route)
+
+
+def report(evidence):
+    scope = evidence / "g01-q2-ar-key-target-20261217-r1"
+    remote = scope / "remote"
+    old = evidence / "g01-q2-hc-auto-20261217-r1"
+    prior, ref_review, _ = release(old, HC_PLAN)
+    plan, review, record = release(scope, PLAN)
+    check(plan["source_plan"] == HC_PLAN and
+          sha(remote / "bench") == sha(old / "remote/bench") == prior["assets"]["bench"]["sha256"]
+          and sha(scope / "proof.json") == plan["build_receipt_sha256"] == prior["build_receipt_sha256"]
+          and read(scope / "proof.json")["source"] == SOURCE, "unmatched build")
+    for name in ("model_assets", "tokens_sha256", "expected_counts", "archived_outputs", "storage"):
+        check(plan[name] == prior[name], name + " changed")
+    tokens = read(remote / "tokens.json")
+    runs, probes, clocks, ledgers = {}, {}, {}, []
+    order = ["preflight-bench"]
+    for kind, suffix, variants in ORDER:
+        for variant in variants:
+            route = ROUTES[variant]
+            mode = route.split("-")[0]
+            key = f"{kind}-q2-{route}-{suffix}"
+            order.append(key)
+            probe = kind == "probe"
+            env = dict(PATH="/usr/bin:/bin", LANG="C", LC_ALL="C", LD_LIBRARY_PATH="/opt/rocm/lib")
+            if probe:
+                env["G01_CAPTURE_HC"] = "1"
+            if variant == "B":
+                env["LIE_DIAG_F32_AR_KEY_PREFETCH"] = "1"
+            command = read(remote / (key + "-command.json"))
+            check(command["env"] == env and ("--mtp" in command["argv"]) == (mode == "mtp"), key)
+            events = list(map(json.loads, (remote / (key + ".jsonl")).read_bytes().splitlines()))
+            check(events[0]["build_id"] == SOURCE, "wrong binary")
+            row = measure(events, mode, tokens, plan["archived_outputs"]["q2"],
+                          plan["expected_counts"]["q2-" + mode], capture=probe)
+            lines = (remote / (key + ".stderr")).read_text().splitlines()
+            if probe:
+                # The HC witness labels resumed AR as R and resumed MTP as B.
+                frontier = capture(lines, "R" if mode == "ar" else "B")
+                probes[route] = {k: v for k, v in frontier.items() if k != "calls"}
+            else:
+                check(not any(s.startswith(("G01_HC", "G01_PART")) for s in lines), "timed capture")
+                ledger, = [e["kernel_plan"] for e in events if e["event"] == "kernel_dispatch"]
+                ledgers.append(common_dense(ledger, mode == "mtp"))
+                runs[key] = row
+                clocks[key] = [{k: v for k, v in stamp.items() if k != "pre_token_freq_hz"}
+                               for stamp in telemetry(remote, key)]
+    require_frontiers(probes, ref_review["frontier"])
+    check(order == [s["name"] for s in plan["work"]] and runs == review["runs"]
+          and probes == review["frontier"] and len(ledgers) == 10
+          and all(row == ledgers[0] for row in ledgers), "order, review or dense path changed")
+    def rates(route, metric):
+        return [runs[f"timing-q2-{route}-{suffix}"][metric]
+                for suffix in ("ad" if route == "mtp-base" else "abcd")]
+    ar = {k: phase(rates("ar-base", k), rates("ar-trial", k)) for k in ("pp", "tg")}
+    return dict(window=record, source=SOURCE, reference_plan=HC_PLAN, bench_sha256=sha(remote / "bench"),
+                tokens_sha256=plan["tokens_sha256"], criterion=plan["qualification"]["criterion"],
+                process_order=order[1:], dense_prefill=ledgers[0], frontiers=probes, runs=runs,
+                io_bounds=clocks, ar=ar, outcome=decision(**ar),
+                mtp_brackets={k: rates("mtp-base", k) for k in ("pp", "tg")})
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("evidence", type=Path)
+    print(json.dumps(report(parser.parse_args().evidence), indent=2, sort_keys=True, allow_nan=False))

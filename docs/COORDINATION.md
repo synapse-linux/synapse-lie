@@ -1,3 +1,61 @@
+## December 17 — Q2 C1 key loading HTTP release
+
+The three servers exited normally. Independent review, collection
+and external checks passed with two empty owned, KFD and listener
+scans. All 47 hashes verified. CPU peak 81.375 °C. Release at
+16:02:05 UTC, strong closure
+`a1e6e82f9eb4c99978c0059c67d462933087d04bd41f3eceaea6add5085de794`,
+release `445dd2a4c76983d2be574f14e8c2d24656e9829b898bd57a2138565b3898122c`.
+No deployment, reservation or future grant.
+
+## December 17 — Q2 C1 key loading HTTP checks
+
+`g01-q2-ar-key-quality-20261217-r1` freezes
+`f48587a5ccec28415c638dc4017f73e6493590af453c2a05f71ecb23df4c3425`.
+Same owner waiver, registry, KFD, model, memory, temperature and
+retirement controls as the preceding Halo Q2 window. Require both
+private loopback ports idle before admission and after shutdown.
+One masked identity and three sequential temporary Q2 servers use
+AR control, AR key prefetch and MTP. Three requests each, C1, chunk
+2048, 4096 positions, cold-exclusive, cache and thinking off. No
+tool execution or timing claim. Grade retained requests independently
+and check returned host submissions. CPU 100 °C, 210 s per group,
+1,800 s total, 20 MiB stage, 28 GiB campaign and 300 GiB free reserve.
+No remote build, deployment, tuning, unrelated cleanup or future grant.
+
+## December 17 — Q2 C1 short AR key loading released
+
+The original Q2 screen, review and submission exited 0. Release
+at 15:59:15 UTC. All 92 hashes verified, CPU peak 84.375 °C,
+two empty external owned and KFD scans, unchanged model metadata.
+Strong `4bfe0f925eb338c853bd5d2586caaad14b05b1a5b0ea23f7b84ab78cc53f7b26`,
+release `bb35a6e3dab2a87c25315ec87eb192bdafe7189beb6a127f0e2dcf822329b972`.
+Retained campaign inventory 29,755,842,333 bytes.
+
+## December 17 — Q2 C1 short AR key loading
+
+The read-only inventory matched the last release and six archived
+copies of the same retired `a34d51395` executable. After verifying
+two distinct local files per stage, idle state, terminal receipts
+and identical SHA256, five remote copies were retired. Keep the
+`g01-q4-quad-auto-20261216-r1/bench` copy. All original plans, reports,
+traces, failures, collection hashes and release records remain intact.
+The inventory fell to 29,743,194,807 logical bytes. Resume the
+ordinary 28 GiB campaign accounting, with a 300 GiB free reserve.
+
+`g01-q2-ar-key-target-20261217-r1` freezes
+`5c21413aab83cb69f495462fbe9d5cc0f33bf1aefd3285947443e4206ccab74f`.
+Same owner waiver and live registry, boot, CPU, KFD, RAM, model and
+row backing checks as the preceding Halo window. One masked identity,
+three untimed captures, then ten sequential processes on the original
+Q2 with PP2048, chunk2048, 4096 positions, TG128 and no reuse.
+MTP brackets AR ABBA BAAB. One excluded warmup and three fresh jobs per
+timing process. Only AR key loading changes. Require exact frontiers
+within AR and archived outputs and counters by mode. Limit each process
+to 120 s, total 1,500 s, CPU 100 °C and stage 16 MiB. Independent
+review, owned retirement, release and external check. No remote build,
+profiling, tuning, service changes or future grant.
+
 ## December 17 — Automatic Q4 cold prefill released
 
 `g01-q4-c8-auto-20261217-r1` ran from 15:23:18 to 15:26:20 UTC.
