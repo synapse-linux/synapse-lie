@@ -562,6 +562,79 @@ static void cold_fifo_at_capacity(bool keep_decoders){
     stop(core);
 }
 
+/* Fill all slots while the first miss holds the provider. The same cache
+ * is enabled for every request. Only the two actual restores are exempt. */
+static void mixed_ram_at_capacity(void){
+    enum { FULL=1, PARTIAL=2, USERS=LIE_SCHEDULER_ROWS };
+    lie_core *core=start_default(USERS,1u<<20);
+    lie_job *seed=submit(core,6,1);
+    retired(seed);
+    lie_job_release(seed);
+    assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
+    lie_job *jobs[USERS]={0};
+    fake_barrier_arm_phase(FAKE_PREFILL);
+    for(unsigned i=0;i<USERS;++i){
+        int32_t tokens[]={1,1,1,1,1,1,2,2};
+        if(i!=FULL && i!=PARTIAL)tokens[1]=2+(int32_t)i;
+        lie_core_request r;lie_core_request_init(&r);
+        r.kind=LIE_INPUT_TOKENS;r.tokens=tokens;
+        r.token_count=i==FULL ? 6 : 8;r.max_tokens=1;
+        assert(lie_core_submit(core,&r,&jobs[i])==LIE_OK);
+        if(!i)fake_barrier_wait();
+    }
+    fake_barrier_release();
+    for(unsigned i=0;i<USERS;++i){
+        retired(jobs[i]);
+        lie_job_info info;lie_job_snapshot(jobs[i],&info);
+        assert(info.cached_tokens==((i==FULL || i==PARTIAL) ? 6u : 0u));
+        assert(!info.ssd_cached_tokens && !info.live_cached_tokens);
+        assert(info.prefill_tokens==(i==FULL ? 0u : i==PARTIAL ? 2u : 8u));
+        assert(info.output_tokens==1);
+    }
+    uint64_t ids[USERS]={0},owner=0;
+    unsigned admitted=0,grants[USERS]={0},hits[USERS]={0},chunks[USERS]={0};
+    lie_schedule_event e;lie_schedule_event_init(&e);
+    while(lie_core_trace_next(core,&e)==1){
+        if(e.kind==LIE_TRACE_ADMITTED){
+            assert(admitted<USERS);
+            ids[admitted++]=e.jobs[0];
+            continue;
+        }
+        if(e.kind==LIE_TRACE_DECODE_BEGIN){
+            assert(!owner);
+            continue;
+        }
+        if(e.kind!=LIE_TRACE_COLD_PREFILL_ACQUIRED && e.kind!=LIE_TRACE_COLD_PREFILL_RELEASED &&
+           e.kind!=LIE_TRACE_PREFILL_REUSED && e.kind!=LIE_TRACE_PREFILL_BEGIN)continue;
+        unsigned i=0;
+        while(i<admitted && ids[i]!=e.jobs[0])++i;
+        assert(e.rows==1 && i<admitted);
+        if(e.kind==LIE_TRACE_PREFILL_REUSED){
+            assert((i==FULL || i==PARTIAL) && e.tokens[0]==6 && e.positions[0]==6);
+            ++hits[i];
+        }else if(e.kind==LIE_TRACE_COLD_PREFILL_ACQUIRED){
+            assert(!owner && i!=FULL && i!=PARTIAL);
+            owner=ids[i];
+            ++grants[i];
+        }else if(e.kind==LIE_TRACE_COLD_PREFILL_RELEASED){
+            assert(owner==ids[i] && chunks[i]==4 && e.positions[0]==8);
+            owner=0;
+        }else{
+            assert(e.tokens[0]==2 && e.positions[0]==6*hits[i]+2*chunks[i]);
+            assert(i==PARTIAL ? hits[i]==1 : owner==ids[i]);
+            ++chunks[i];
+        }
+    }
+    assert(admitted==USERS && !owner && !view(core).trace_dropped);
+    for(unsigned i=0;i<USERS;++i){
+        assert(grants[i]==(i!=FULL && i!=PARTIAL));
+        assert(hits[i]==(i==FULL || i==PARTIAL));
+        assert(chunks[i]==(i==FULL ? 0u : i==PARTIAL ? 1u : 4u));
+        lie_job_release(jobs[i]);
+    }
+    stop(core);
+}
+
 static void validated_reuse(void){
     lie_core *core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,2,1u<<20);
     assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
@@ -630,5 +703,5 @@ int main(void){
         assert(!isolated_sequence && isolated_calls==LIE_SCHEDULER_ROWS);
         for(unsigned i=0;i<LIE_SCHEDULER_ROWS;++i)assert(isolated_at[i]==3*i);
     }
-    validated_reuse();rejected_restore();cold_fatal_prefill_retires_peers();
+    mixed_ram_at_capacity();validated_reuse();rejected_restore();cold_fatal_prefill_retires_peers();
     puts("Mixed arrivals, live controls, cancelled/faulted frontiers and batch trace: PASS (NOT-INFERENCE)");}

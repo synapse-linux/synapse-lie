@@ -1,3 +1,18 @@
+## December 17 — Mixed RAM reuse at capacity
+
+The [scheduler test](../tests/test_core_scheduler.c) fills eight slots
+while the first cold dispatch is held at a barrier. With cache enabled
+for every job, six misses each acquired an exclusive grant spanning four
+chunks. A full RAM hit used no prefill. The partial RAM hit processed just
+its final two tokens. Neither restored request acquired a cold grant.
+No decode started inside a grant. This fixture uses the real C core and
+a synthetic provider. The RAM result is independent of the cold GPU probes.
+
+Logs in `evidence/g01-q2-c8-mixed-ram-20261217-r1/`. The two scheduler
+CTest cases passed ten repetitions each. The traced sanitizer attempt
+exited 8 because LeakSanitizer rejected ptrace. Five repetitions each
+passed outside ptrace with ASan, UBSan and leak detection enabled.
+
 ## December 17 — Q2 serial task quality
 
 G01.B/C on Halo `c3e7edde6`. The [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-eight-user-tasks-with-ordinary-stops)
