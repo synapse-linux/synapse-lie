@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Replay the Q2 first-block key load, keeping AR, MTP and frontier probes separate."""
+"""Replay first-block key loads, keeping AR, MTP and frontier probes separate."""
 import argparse
 import json
 from math import isfinite
@@ -10,7 +10,7 @@ from statistics import median
 from c1_ar_native import common_dense, measure, telemetry
 from c1_attention import release
 from c1_hc_auto import PLAN as HC_PLAN, SOURCE
-from c1_hc_start import capture
+from c1_hc_start import capture, read_frontier
 from report import check, read, sha
 
 PLAN = "5c21413aab83cb69f495462fbe9d5cc0f33bf1aefd3285947443e4206ccab74f"
@@ -57,8 +57,9 @@ def report(evidence):
     return replay(remote, plan, review, record, prior, ref_review["frontier"], SOURCE)
 
 
-def replay(remote, plan, review, record, prior, expected, source, *, automatic=False):
-    """Keep process order, timers, output and prefill state checks identical for both builds."""
+def replay(remote, plan, review, record, prior, expected, source, *, automatic=False, model="q2"):
+    """Use one timing protocol for both formats. Keep their numerical references separate."""
+    check(model in ("q2", "q4"), "unknown key loading comparison")
     for name in ("model_assets", "tokens_sha256", "expected_counts", "archived_outputs", "storage"):
         check(plan[name] == prior[name], name + " changed")
     tokens = read(remote / "tokens.json")
@@ -68,7 +69,7 @@ def replay(remote, plan, review, record, prior, expected, source, *, automatic=F
         for variant in variants:
             route = ROUTES[variant]
             mode = route.split("-")[0]
-            key = f"{kind}-q2-{route}-{suffix}"
+            key = f"{kind}-{model}-{route}-{suffix}"
             order.append(key)
             probe = kind == "probe"
             env = dict(PATH="/usr/bin:/bin", LANG="C", LC_ALL="C", LD_LIBRARY_PATH="/opt/rocm/lib")
@@ -77,16 +78,23 @@ def replay(remote, plan, review, record, prior, expected, source, *, automatic=F
             if variant == ("A" if automatic else "B"):
                 env["LIE_DIAG_F32_AR_KEY_PREFETCH"] = "0" if automatic else "1"
             command = read(remote / (key + "-command.json"))
-            check(command["env"] == env and ("--mtp" in command["argv"]) == (mode == "mtp"), key)
+            argv = command["argv"]
+            check(command["env"] == env and ("--mtp" in argv) == (mode == "mtp")
+                  and argv.count("--model") == 1
+                  and argv[argv.index("--model") + 1] == plan["model_assets"]["qwen_" + model]["path"], key)
             events = list(map(json.loads, (remote / (key + ".jsonl")).read_bytes().splitlines()))
             check(events[0]["build_id"] == source, "wrong binary")
-            row = measure(events, mode, tokens, plan["archived_outputs"]["q2"],
-                          plan["expected_counts"]["q2-" + mode], capture=probe)
+            row = measure(events, mode, tokens, plan["archived_outputs"][model],
+                          plan["expected_counts"][model + "-" + mode], capture=probe)
             lines = (remote / (key + ".stderr")).read_text().splitlines()
-            require_path(lines, variant, automatic and probe)
+            require_path(lines, variant, (automatic or model == "q4") and probe)
             if probe:
-                # The HC witness labels resumed AR as R and resumed MTP as B.
-                frontier = capture(lines, "R" if mode == "ar" else "B")
+                if model == "q4":
+                    frontier = read_frontier(lines, 128 if mode == "ar" else 135)
+                    check(frontier["calls"] == review["hc"][route], "residual witness mismatch")
+                else:
+                    # The Q2 HC witness labels resumed AR as R and resumed MTP as B.
+                    frontier = capture(lines, "R" if mode == "ar" else "B")
                 probes[route] = {k: v for k, v in frontier.items() if k != "calls"}
             else:
                 check(not any(s.startswith(("G01_HC", "G01_PART")) for s in lines), "timed capture")
@@ -95,12 +103,17 @@ def replay(remote, plan, review, record, prior, expected, source, *, automatic=F
                 runs[key] = row
                 clocks[key] = [{k: v for k, v in stamp.items() if k != "pre_token_freq_hz"}
                                for stamp in telemetry(remote, key)]
-    require_frontiers(probes, expected)
+    if model == "q4":
+        check(probes["ar-base"] == probes["ar-trial"]
+              and probes["ar-base"]["logits"] == probes["mtp-base"]["logits"]
+              and review["hc"]["ar-base"] == review["hc"]["ar-trial"], "Q4 frontiers differ")
+    else:
+        require_frontiers(probes, expected)
     check(order == [s["name"] for s in plan["work"]] and runs == review["runs"]
           and probes == review["frontier"] and len(ledgers) == 10
           and all(row == ledgers[0] for row in ledgers), "order, review or dense path changed")
     def rates(route, metric):
-        return [runs[f"timing-q2-{route}-{suffix}"][metric]
+        return [runs[f"timing-{model}-{route}-{suffix}"][metric]
                 for suffix in ("ad" if route == "mtp-base" else "abcd")]
     ar = {k: phase(rates("ar-base", k), rates("ar-trial", k)) for k in ("pp", "tg")}
     return dict(window=record, source=source, reference_plan=plan["source_plan"], bench_sha256=sha(remote / "bench"),

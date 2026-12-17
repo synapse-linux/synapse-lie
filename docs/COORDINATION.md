@@ -1,3 +1,55 @@
+## December 17 — Q4 AR key loading HTTP checks released
+
+The masked check, three C1 lifetimes and independent review passed.
+All 47 hashes verified. Peak CPU was 84.125 °C. Strong closure
+`74aa901a34c3145e4f73426adba7cfe13cfd7b5d99c9dad3dd49458bdb61da40`
+preceded release
+`ea83417e9a8abd5cc7408cded3645d619f01ef6de58e554ec4fe3ce6a0d41646`
+at 16:43:40 UTC. Both external scans passed. The local replay
+confirmed all three answers in all three modes. No reservation remains.
+
+## December 17 — Q4 AR key loading HTTP checks
+
+`g01-q4-ar-key-quality-20261217-r1` freezes
+`400490870e45a8ac7d708a7fdf5e0ef02be62e008dbec70db25237c463887016`.
+Same Halo owner waiver, registry, boot, KFD, RAM, model, backing,
+100 °C and disk controls. Verify both private loopback ports before
+admission and after retirement. One masked identity and three isolated
+Q4 C1 server lifetimes at native 4096, chunk2048, greedy, no reuse.
+Repeat the three original HTTP fixtures on ordinary AR, prefetched AR
+and MTP. No tools executed. Bind only to loopback. Limit each server
+test to 210 s, total to 1,800 s and stage to
+20 MiB. Independent grading, collection, owned retirement, release and
+external verification. No build, tuning, deployment or future grant.
+
+## December 17 — Q4 AR key loading timings released
+
+The private executable used a filesystem clone from its verified
+predecessor. Three probes and ten processes returned 0. Review and
+92 hashes passed, both external scans empty. CPU peak 86 °C.
+Strong closure `23162ad207362df42fcc154d1b12fadfa9ce2dcd0501f7e2acab7f0fd6a1b537`,
+release `9e8edb04413d89e30adcbacb0e1b56dfbd70e7f934523f69b83be604b6381f70`
+at 16:40:31 UTC. No ongoing reservation.
+
+## December 17 — Q4 AR controls with fixed key loading
+
+`g01-q4-ar-key-target-20261217-r1` freezes
+`050055abca3486c9385104de39f703f53c63cf4746bd82ea97e74ae1032e5e92`.
+Same Halo owner waiver, exclusive registry admission, boot, KFD, CPU,
+RAM, model and row backing checks after Q2. Reuse its verified
+`3cd7e3c8f` observer binary via a read-only source and private file
+clone if supported. Count the full size against the 72 MiB stage and
+28 GiB campaign. Keep 300 GiB free. Original Q4 C1, native 4096,
+PP2048, chunk2048, TG128, reuse off. One masked identity, three
+untimed probes, then ten timing processes in M ABBA BAAB M order.
+A and M use defaults. B enables AR key prefetch. Compare all
+typed AR sections and target logits, returned calls, IDs and counts.
+Keep one warmup apart from three measured jobs per process. Report
+read bounds and residency including warmups. Each command up to
+120 s, window 1,500 s, CPU 100 °C. Collect, review independently,
+retire owned groups, release and verify externally. No remote build,
+profiling, tuning, service changes or future grant.
+
 ## December 17 — Automatic Q2 AR path released
 
 All commands and the independent review exited 0. The external check

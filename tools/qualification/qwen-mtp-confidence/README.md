@@ -164,6 +164,37 @@ including the six relocated router descriptors and their resolved entry
 addresses, before comparing the two builds. The private witness rates
 are specific to this relink.
 
+## Q4 AR control and HTTP confirmation
+
+Run from the unified checkout with the private receipts present.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/c1_q4_key_target.py" evidence
+python3 -B "$q/c1_q4_key_quality.py" evidence
+```
+
+The first replay checks `g01-q4-ar-key-target-20261217-r1` on
+`3cd7e3c8f`. A uses ordinary keys, B requests early loads with
+`LIE_DIAG_F32_AR_KEY_PREFETCH=1`, M preserves automatic MTP.
+Three separate probes precede M ABBA BAAB M. At native C1 4,096,
+PP2048, chunk2048 and TG128, take the median of three measured
+turns after one warmup per process. All 30 timed turns have a zero
+process read ceiling. The median PP rose from 1,716.80 to 1,730.60
+tokens/s, with 28.99 TG on both arms. Four pairs improved PP
+and reduced the sum of phase times. First-turn observations are
+separate and do not establish cold storage behavior. All 43 output
+streams match by mode. Compare all 248,320 logits and 128 AR state
+sections. Keep MTP's 135 sections independent.
+
+The second replay checks `g01-q4-ar-key-quality-20261217-r1`
+against the measured build and plan. Three 3,051 to 3,369 token
+prompts cover recall, integer JSON and a typed tool call without
+execution. Each mode shows 36 successful first-block submissions
+on its expected route. All nine visible answers and counts match.
+This tests three tasks with reuse disabled. It cannot qualify C8,
+long contexts or a general quality guarantee.
+
 ## Q2 AR control and HTTP confirmation
 
 The later `d5d67001f` Q2-only test keeps the 4,096-position allocation

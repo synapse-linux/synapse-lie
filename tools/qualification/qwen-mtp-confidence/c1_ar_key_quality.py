@@ -26,14 +26,19 @@ def submissions(arm, lines):
 
 def report(evidence):
     root = evidence / "g01-q2-ar-key-quality-20261217-r1"
-    remote = root / "remote"
     base = evidence / "g01-q2-hc-auto-20261217-r1"
+    bench = device_payload(base / "remote/bench", read(base / "compact.json"))
+    return replay(evidence, root, PLAN, timing.report(evidence), "q2", bench,
+                  read(base / "proof.json")["server"])
+
+
+def replay(evidence, root, signature, prior, model, bench_image, server_sha, *, backing=None):
+    remote = root / "remote"
     control = evidence / "g01-unified-gdn-q2-automatic-quality-20261216-r1"
-    prior = timing.report(evidence)
-    plan, review, record = release(root, PLAN, prior["window"])
+    plan, review, record = release(root, signature, prior["window"])
     original = read(control / "plan.json")
     proof = read(root / "compact.json")
-    check(plan["bench_plan"] == timing.PLAN and plan["source"] == prior["source"]
+    check(plan["bench_plan"] == prior["window"]["plan_sha256"] and plan["source"] == prior["source"]
           and sha(root / "compact.json") == plan["build_proof_sha256"]
           and plan["reference_quality_plan"] == FIXTURE == sha(control / "plan.json")
           and plan["observer_sha256"] == sha(Path(__file__).with_name("c1_ar_key_observer.c"))
@@ -43,17 +48,25 @@ def report(evidence):
     for k in ("model_assets", "reference_inputs", "reference_tokens", "grader_sha256"):
         check(plan[k] == original[k], "fixture changed " + k)
     server = device_payload(remote / "server", proof)
-    bench = device_payload(base / "remote/bench", read(base / "compact.json"))
-    check(server == bench and digest(server) == plan["server_hip"] and
-          proof["original"] == read(base / "proof.json")["server"], "device code changed")
+    check(digest(server) == plan["server_hip"] and proof["original"] == server_sha,
+          "server image changed")
+    if model == "q4":
+        check(backing and plan["storage"] == backing, "Q4 backing changed")
+        # Q4 used the uncompressed native benchmark. Its exact section size
+        # and digest have already been checked by the timing replay.
+        check([len(server), digest(server)] == prior["hip"] and bench_image.find(server) % 4096 == 0,
+              "native Q4 benchmark and server images differ")
+    else:
+        check(model == "q2" and server == bench_image, "compact Q2 device image changed")
     closed = read(remote / "strong-closure.json")
     check(len(closed["scans"]) == 2 and all(not (s["listening_ports"] or s["owned_pids"]
           or s["kfd"] or any(s["groups"].values())) for s in closed["scans"]), "incomplete retirement")
+    prefix = f"quality-{model}-"
     check([s["name"] for s in plan["work"]] ==
-          ["preflight-server"] + ["quality-q2-" + arm for arm in ORDER], "unexpected order")
+          ["preflight-server"] + [prefix + arm for arm in ORDER], "unexpected order")
     results, calls, prep = {}, {}, {}
     for arm in ORDER:
-        key = "quality-q2-" + arm
+        key = prefix + arm
         env = read(remote / (key+"-command.json"))["env"]
         expected = {"LIE_DIAG_F32_AR_KEY_PREFETCH": "1"} if arm == "ar-prefetch" else {}
         check({k: v for k, v in env.items() if k.startswith("LIE_")} == expected, "extra selector")
@@ -73,7 +86,7 @@ def report(evidence):
           "task regression or changed AR preparation")
     return dict(window=record, source=prior["source"], device_sha256=plan["server_hip"],
                 prompts=plan["reference_tokens"], inputs=plan["reference_inputs"],
-                cases=results, submissions=calls, bench_plan=timing.PLAN,
+                cases=results, submissions=calls, bench_plan=plan["bench_plan"],
                 visible=comparison["identical_visible"], counts=comparison["identical_counts"])
 
 

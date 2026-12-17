@@ -8,7 +8,7 @@ from pathlib import Path
 import c1_ar_key_target as target
 from c1_ar_key_quality import PLAN as HTTP_PLAN
 from c1_attention import release
-from cut_report import image
+from gdn_baseline import image
 from report import check, read, sha
 
 PLAN = "ff71685ba9f717c0b55942b039b9162264c3aadac00e8407e2afbbda3da64876"
@@ -27,7 +27,8 @@ def report(evidence):
           and proof["identity"] == plan["assets"]["bench"]["identity"]
           and proof["sha256"]["probe"] == sha(root / "probe.c")
           and proof["sha256"]["bench"] == sha(remote / "bench")
-          and proof["hip"] == list(image(remote / "bench")), "wrong client, observer or HIP payload")
+          and proof["hip"][1] == image(remote / "bench", expected_size=proof["hip"][0]),
+          "wrong client, observer or HIP payload")
     expected = previous["frontier"]
     check(expected["ar-base"] == expected["ar-trial"], "AR control disagrees with explicit prefetch")
     reference = {"ar-base": expected["ar-base"], "mtp-trial": expected["mtp-base"]}

@@ -19,13 +19,20 @@ ROUTES = {"R": "ar-base", "A": "mtp-base", "B": "mtp-trial"}
 
 def capture(lines, arm):
     """Compare only submitted prefill work and complete typed state."""
+    frontier = read_frontier(lines, 128 if arm == "R" else 135)
+    check(frontier["calls"] == ([46, 0, 0] if arm == "A" else [0, 46, 46]), "wrong HC submissions")
+    return frontier
+
+
+def read_frontier(lines, expected_sections):
+    """Parse the shared typed layout. Each experiment validates its own HC submissions."""
     marks = [line.split()[1:] for line in lines if line.startswith("G01_HC ")]
     parts = [line.split() for line in lines if line.startswith("G01_PART ")]
     check(len(marks) == 1 and len(marks[0]) == 6, "ambiguous prefill count")
     ordinary, producer, resume, sections, vocab, logits = marks[0]
     calls = list(map(int, (ordinary, producer, resume)))
-    check(calls == ([46, 0, 0] if arm == "A" else [0, 46, 46]), "wrong HC submissions")
-    check(int(sections) == len(parts) == (128 if arm == "R" else 135)
+    check(all(value >= 0 for value in calls), "negative HC count")
+    check(int(sections) == len(parts) == expected_sections
           and int(vocab) == 248320 and re.fullmatch("[0-9a-f]{64}", logits), "wrong frontier")
     for i, part in enumerate(parts):
         check(len(part) >= 8 and int(part[1]) == i and len(part) == 8 + int(part[5])

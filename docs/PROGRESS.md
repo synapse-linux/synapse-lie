@@ -1,3 +1,12 @@
+## December 17 — Q4 AR key loading
+
+The [Q4 controls](../tools/qualification/qwen-mtp-confidence/README.md#q4-ar-control-and-http-confirmation)
+on Halo at `3cd7e3c8f` improved all four paired PP measurements at
+2,048 tokens. The paired median rose 0.802% with TG inside the observed
+spread. The candidate matched AR logits, typed snapshot and output
+IDs. Nine HTTP responses passed on three distinct tasks. The earlier
+unmatched first-load results remain open. No multi-user policy changed.
+
 ## December 17 — Automatic Q2 AR verification
 
 The [integrated replay](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-selection)
