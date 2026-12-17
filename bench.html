@@ -153,6 +153,16 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>The two original slow starts had higher reader times. The measurements cannot isolate disk service. All 128 sequences and speculation counts matched the archive in the repeat. See the <a href="data/g01-halo-reverse-c8-2026-12-16.json">durations, stream hashes and sampled I/O</a> and the <a href="#g01-halo-physical-c8">original comparison</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-q2-c8-mixed-turns">
+  <h2 id="g01-q2-c8-mixed-turns">When four of eight prompts reuse RAM</h2>
+  <p>Strix Halo development build <code>e689239b5</code>, December 17. Each cohort alternated four validated 2K prefixes with four cold prompts. Each 8K request owned prefill until its last chunk. Across all four probes no decode started inside a cold turn. Twelve batches ran between chunks of restored suffixes.</p>
+  <div class="suite-map-table"><table id="g01-q2-c8-mixed-turns-table"><thead><tr><th scope="col">Mixed Q2 C8</th><th scope="col">Cold turns</th><th scope="col">RAM suffixes</th><th scope="col">Chunks</th><th scope="col">States matching cold</th><th scope="col">Streams matching cold</th><th scope="col">Direct</th><th scope="col">Corrected</th></tr></thead><tbody>
+    <tr><th scope="row">AR</th><td data-label="Cold turns">8</td><td data-label="RAM suffixes">8</td><td data-label="Chunks">56</td><td data-label="States matching cold">16/16</td><td data-label="Streams matching cold">16/16</td><td data-label="Direct">8/8</td><td data-label="Corrected">4/8</td></tr>
+    <tr><th scope="row">MTP</th><td data-label="Cold turns">8</td><td data-label="RAM suffixes">8</td><td data-label="Chunks">56</td><td data-label="States matching cold">16/16</td><td data-label="Streams matching cold">16/16</td><td data-label="Direct">8/8</td><td data-label="Corrected">4/8</td></tr>
+  </tbody></table></div>
+  <p>Rows combine two cohorts per mode, excluding cache setup. The corrected tasks introduce a later change to the instructions. Both modes repeated the same four mistakes as the cold controls. These probes measure order and correctness only. <a href="data/g01-halo-q2-c8-mixed-turns-2026-12-17.json">Turn intervals and task results</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-q2-c8-decode">
   <h2 id="g01-q2-c8-decode">Eight users, one prompt at a time</h2>
   <p>December 17 development comparison on Strix Halo, build <code>c3e7edde6</code>. Each of eight users sent a different 8K Q2 prompt in four 2K chunks at 16K capacity, with no cache reuse. Each generated 128 tokens. Five separate traces showed 40 serial cold prompts. No decode started during a prompt. After the last prompt all eight rows decoded together.</p>
