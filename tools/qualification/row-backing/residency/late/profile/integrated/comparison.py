@@ -27,11 +27,11 @@ def difference(left, right, end):
                 same_visible_prefix=left[:boundary(left)] == right[:boundary(right)])
 
 
-def compare(rows, outputs, end):
+def measure(rows, outputs, end, arms):
     """Treat the fixed-length throughput stream separately from natural chat."""
     rates = {}
     diagnostics = {}
-    for arm in CROSS:
+    for arm in arms:
         probe = rows["probe-" + arm]
         names = [f"walk-{arm}-{pair}" for pair in ("a", "b")]
         for name in names:
@@ -59,6 +59,11 @@ def compare(rows, outputs, end):
         cost[name] = dict(pp_plus_tg_ms=(row["pp_ns"] + row["tg_ns"])*1e-6,
                           tg_ms_per_call=row["tg_ns"]*1e-6 / row["calls"],
                           accepted_fraction=row["accepted"]/row["drafted"] if row["drafted"] else None)
-    return dict(timed_tps=rates, phase_cost=cost, within_arm=diagnostics,
-                trial_vs_base={m: pair(m+"-base", m+"-trial") for m in ("ar", "mtp")},
-                mtp_vs_ar={p: pair("ar-"+p, "mtp-"+p) for p in ("base", "trial")})
+    return dict(timed_tps=rates, phase_cost=cost, within_arm=diagnostics), pair
+
+
+def compare(rows, outputs, end):
+    results, pair = measure(rows, outputs, end, CROSS)
+    results["trial_vs_base"] = {m: pair(m+"-base", m+"-trial") for m in ("ar", "mtp")}
+    results["mtp_vs_ar"] = {p: pair("ar-"+p, "mtp-"+p) for p in ("base", "trial")}
+    return results

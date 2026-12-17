@@ -69,6 +69,44 @@ The corrected observer uses native bundles. Gzip is used only for
 archival after the observer retires. No throughput comes from a
 diagnostic or failed process.
 
+## Separate MTP prefill paths at 10K
+
+The next screen on `170342c0c` keeps the extension on in every
+case. The fifth block always takes the wide expert down projection.
+The AR reference already includes the GDN input panel and deferred
+HC residual. The four MTP settings use the same decoder. The table
+reports two full fresh prompts per arm in forward and reverse order.
+
+| Arm | PP tok/s a / b | TG tok/s a / b | PP change vs MTP wide a / b |
+| --- | --- | --- | --- |
+| AR reference | 1407.39 / 1405.73 | 28.32 / 28.27 | separate control |
+| MTP wide | 1378.74 / 1377.42 | 32.48 / 33.20 | baseline |
+| MTP wide + GDN | 1386.49 / 1385.39 | 33.15 / 33.13 | +0.563% / +0.579% |
+| MTP wide + HC | 1386.03 / 1388.53 | 33.14 / 33.23 | +0.529% / +0.807% |
+| MTP wide + both | 1398.86 / 1398.80 | 32.89 / 33.12 | +1.460% / +1.553% |
+
+Set `LIE_DIAG_QWEN_Q4_PREFILL_20K=1` for the wide arm. Add
+`LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1` for both. With those two
+switches set, `LIE_DIAG_QWEN_Q4_LATE_RESIDUAL=0` isolates GDN,
+and `LIE_DIAG_QWEN_LATE_GDN_PANEL16=0` isolates HC. Use clean
+processes and the recorded settings for these diagnostic controls.
+
+Each probe records 36 GDN, 47 HC and 96 wide submissions per
+block through 8K. At 10K the MTP rows have respectively 0/0,
+36/0, 0/47 and 36/47 GDN/HC submissions. All retain 96 wide
+submissions. All 15 walks including the probes agree on every
+generated ID. MTP always accepted 52 of 74 proposals in 76 calls.
+The two natural-stop tasks passed in AR, MTP wide and MTP with
+both operations. The isolated variants have no separate chat score.
+
+Keep both paths for prefill qualification. Adding GDN after HC
+improves PP by 0.926% and 0.740%. Adding HC after GDN improves PP
+by 0.892% and 0.968%. TG with both changes by +1.267% and −0.233%
+against wide. This provides no consistent decode gain. Two pairs
+on one input cannot establish general performance or quality.
+The earlier extension changes the third token against the original
+8K cutoff. That finding still applies. The default stays unchanged.
+
 ## Reproduce the offline checks
 
 Use the unified worktree with the retained private evidence, Python
@@ -81,8 +119,12 @@ i=$r/integrated
 v=../eco-p00-roadmap/docs/development/validation
 export PYTHONPATH="$i:$r:$r/experts:tools/qualification/qwen-mtp-confidence${PYTHONPATH:+:$PYTHONPATH}"
 python3 -B -m unittest discover -s "$i"
+python3 -B -m unittest discover -s "$i/shared"
 python3 -B "$i/result.py" evidence "$v" > evidence/g01-q4-integrated-10k-20261217-r2/recheck.json
 cmp evidence/g01-q4-integrated-10k-20261217-r2/recheck.json "$v/g01-halo-q4-10k-integrated-2026-12-17.json"
+stage=evidence/g01-q4-mtp-share-10k-20261217-r1
+python3 -B "$i/shared/shared_result.py" evidence "$v" > "$stage/recheck.json"
+cmp "$stage/recheck.json" "$v/g01-halo-q4-10k-shared-2026-12-17.json"
 ```
 
 [The reviewer](integrated_review.py) reconstructs the exact command
@@ -95,3 +137,20 @@ renders and grades the chat fixtures and compares each phase.
 The private plan, binaries, outputs, build and closure receipts are
 in `evidence/g01-q4-integrated-10k-20261217-r{1,2}/`. The two
 frozen windows have ended.
+
+The [shared target screen](shared/screen.py) builds a standalone
+reviewer from the pinned integrated protocol. In the unified checkout
+the native observer and throughput client both come from `170342c0c`.
+The first attempt to compare raw HIP sections to `d4b7a1403` failed.
+The [device check](shared/device.py) independently verifies the
+47 native images in order. Debug paths, HIP compilation unit identifiers
+and symbol tables differ across builds. The allocated instruction,
+read-only data and note sections agree, as do the normalized dynamic
+symbols. Within the new build the measured and diagnostic clients
+have identical HIP sections. Only the diagnostic has submission counters.
+
+The [new replay](shared/shared_result.py) checks the SHA256 link from
+the strong receipt to the separate phase details, ownership scans and
+artifact inventory. It validates both archived copies and reads the
+reviewer from pinned local source. Neither the collected code nor the
+model is executed during replay.

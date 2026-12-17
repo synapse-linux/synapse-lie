@@ -27,7 +27,7 @@ def scores(run):
                 id_11=choices[11], id_1789=choices[1789], margin=choices[11] - choices[1789])
 
 
-def check_receipts(stage, expected, order):
+def check_receipts(stage, expected, order, *, bind_details=None):
     """Verify the common sealed files and execution before applying the storage policy."""
     root = stage / "remote"
     plan = read(root / "plan.json")
@@ -44,9 +44,14 @@ def check_receipts(stage, expected, order):
             digest(release) == external["release_sha256"] and external["passed"] and
             external["model_stat"]["qwen_q4"] == plan["model_assets"]["qwen_q4"]["stat"] and
             external["scans"] == [{"kfd": [], "owned": []}] * 2, "closure")
+    extra = {}
+    if bind_details is not None:
+        detail = root / "closure-details.json"
+        extra[detail.name] = strong["details_sha256"]
+        strong = bind_details(strong, detail.read_bytes())
     require(len(strong["scans"]) == 2 and all(not row["owned_pids"] and not row["kfd"]
             and not any(row["groups"].values()) for row in strong["scans"]), "owned work")
-    files = strong["artifact_hashes"]
+    files = {**strong["artifact_hashes"], **extra}
     require({p.name for p in root.iterdir()} == files.keys() | {close.name, release.name}
             and all(digest(root / f) == h for f, h in files.items()), "inventory")
     require(all((stage / (n + ".exit")).read_text().strip() == "0"

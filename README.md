@@ -199,7 +199,11 @@ The follow-up [late MTP target control](docs/reference/ABI.md)
 requires both the extended Q4 profile and
 `LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1`. It allows only the shared
 lazy target prompt to use the late AR panel and residual paths.
-This additional opt-in has host checks only.
+In the [10K shared prefill screen](tools/qualification/row-backing/residency/late/profile/integrated/README.md#separate-mtp-prefill-paths-at-10k)
+both operations together improved MTP PP from 1,378.08 to 1,398.83
+tokens/s. AR measured 1,406.56. All 128 generated IDs matched across
+the five settings. The TG change within MTP reversed sign between
+orders. Keep this option scoped to prefill qualification.
 
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.

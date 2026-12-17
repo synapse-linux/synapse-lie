@@ -13,8 +13,19 @@ provider inputs with GPUs masked. The five focused host checks passed,
 including the two composed-source tests and the saved-state identity
 check. The sanitizer build's three executable tests initially failed
 under ptrace and passed outside it with leak detection intact. The
-new route still needs an independent native build and GPU comparison.
-The speed figures below belong to the previous revision.
+new native build on `170342c0c` subsequently passed both masked
+preflights. The linker warned about libcrypto.so.4 and libcrypto.so.3.
+Both local clients and the two remote executables reported the expected
+build identity. No compatibility claim for other systems follows.
+
+The [shared target comparison](../tools/qualification/row-backing/residency/late/profile/integrated/README.md#separate-mtp-prefill-paths-at-10k)
+retains the two prefill improvements individually and together.
+MTP median PP rose from 1378.08 to 1398.83 tok/s with both operations.
+The two TG changes were +1.267% and −0.233%. All timed and diagnostic
+streams agree, including AR. Six natural stops passed. Preserve
+the independent decode path and the existing default pending broader
+qualification. Replay with `shared/shared_result.py` from the linked
+instructions. The following earlier comparison used `d4b7a1403`.
 
 ## December 17 — Check the Q4 prefill cutoff on the integrated client
 

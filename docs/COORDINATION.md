@@ -1,3 +1,44 @@
+## December 17 — Separate Q4 target prefill controls for MTP
+
+Halo only, `g01-q4-mtp-share-10k-20261217-r1`, plan
+`81bac3f3ec4dc5df743490f2638fa74dd3e2691f173ec0bec3f6dfe00dc5d41a`.
+Follow the released native observer window below. Keep its owner's
+five-FD waiver, boot, exclusive registry, KFD, model, RAM, disk and
+100 °C CPU guards. Limit each model call to 210 seconds and this
+window to 1800 seconds. Use one masked check per executable, five
+diagnostic walks, ten uninstrumented walks in opposite orders, six
+natural chat controls and an independent masked review. No service,
+SSD store, tuning, remote build, profiler, other job or future grant.
+Keep the 72 MiB temporary stage, 300 GiB free reserve and guarded
+executable turnover. All 47 device objects match in instruction bytes
+and kernel notes across builds. The observer and measured client
+share the identical HIP section within this build.
+
+The retained inventory is 30,064,767,997 bytes. Cap new permanent
+receipts at 3,072 bytes total. Before release, bind the full inventory,
+phase results, scans and owned identities in `closure-details.json`
+by SHA256 in the strong receipt. Release only after owned retirement,
+model and registry checks. After external verification, retain two
+independently checked local copies including those details. Only
+verified duplicates from this stage may retire after an exact guarded
+preview. Keep admission, strong and release on Halo. Preserve all
+evidence on error. No changes to earlier receipts.
+
+Released at 11:36:17 UTC after admission at 11:24:41. All 24 phases
+including review exited zero. Peak sampled CPU temperature was
+84.875 °C. Both external scans were empty. Strong SHA256
+`0fe435ecf83db8ea23858f841dcc9b83518c268ff6c33b0480a81ea4aa7c29ef`,
+release `a2f6d1cfbd8fa59d150d001604a5460b9405b21ebaa1fa3d0759f3931d251cbd`.
+The 147 bound hashes and both receipts verified against two local
+copies. The preview counted 61,720,560 bytes. The guarded removal
+retired only 146 duplicates. The three receipts total 1,417 bytes.
+Descriptor access remained restricted for the same three service
+roles as in the previous check. Final inventory 30,064,769,414 bytes,
+1,658 bytes of retention headroom and 377.55 GiB free on the volume.
+For another check use the local archived plan and closure details
+verified against the remote receipts. Reconcile the remaining storage
+before any further admission. The temporary allowance has ended.
+
 ## December 17 — Native Q4 observer and separate throughput client
 
 The preceding compressed observer stopped during ROCm extraction.

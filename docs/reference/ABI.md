@@ -4358,8 +4358,10 @@ prompt. The late checks start at prefix 8192. Their individual
 overrides, expert formats and panel requirements still apply.
 The option never admits predictor replay, correction, speculative
 verification or decode. It participates in saved-state identity
-through the Q4 diagnostic prefix. It is off by default. The 10K
-results for the preceding extension predate this control.
+through the Q4 diagnostic prefix. It is off by default. The
+[10K host dispatch observations](../../tools/qualification/row-backing/residency/late/profile/integrated/README.md#separate-mtp-prefill-paths-at-10k)
+confirm independent GDN and HC selection at the fifth chunk for
+the guarded build. They do not qualify other chunk sizes or depths.
 
 The optional gfx1151 C1 Q8 merge uses the same eight F32 partials
 and admits a one-row Q8_0 output projection of shape K6144/M2560.

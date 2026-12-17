@@ -69,11 +69,12 @@ def failure(previous, plan):
                 input_bytes=len(packed), sealed_files=len(files), retained_bytes=read(previous/"settle.log")["retained"])
 
 
-def binaries(stage, plan):
+def binaries(stage, plan, *, build=review.BUILD, reviewer=None):
     proof = read(stage/"proof.json")
-    require(proof["source"] == review.BUILD and digest(stage/"proof.json") == plan["build_receipt_sha256"]
+    expected = digest(HERE/"integrated_review.py") if reviewer is None else hashlib.sha256(reviewer).hexdigest()
+    require(proof["source"] == build and digest(stage/"proof.json") == plan["build_receipt_sha256"]
             and digest(HERE/"route.c") == plan["qualification"]["route"]
-            and digest(HERE/"integrated_review.py") == plan["review_sha256"], "build identity")
+            and expected == plan["review_sha256"], "build identity")
     for name, h in proof["sha256"].items():
         if name != "synapse-lie-bench":  # Original unstripped client identified by its build receipt.
             require(digest((HERE if name == "route.c" else stage)/name) == h, "build input "+name)
@@ -91,7 +92,7 @@ def binaries(stage, plan):
                 device_images=proof["device_images"], sha256=proof["sha256"])
 
 
-def responses(evidence, validation, root, rows, outputs):
+def responses(evidence, validation, root, rows, outputs, *, arms=review.CROSS):
     header = evidence / "g01-q2-sparse-dpp-auto-quality-20261216-r1" / "q2-prefix.bin"
     asset = read(evidence / "g01-q2-hc-auto-20261217-r1" / "plan.json")["model_assets"]["qwen_q2"]
     reference = read(validation/"g01-halo-qwen-c8-template-2026-12-13.json")
@@ -107,7 +108,7 @@ def responses(evidence, validation, root, rows, outputs):
         require(read(root/(task+".json"))["messages"] == messages, "changed task")
         expected = encode(render(messages=messages, add_generation_prompt=True, enable_thinking=False), ids, ranks)
         require(len(expected) == 10240 and tasks.ids_hash(expected) == review.PROMPTS[task], "template")
-        for arm in review.CROSS:
+        for arm in arms:
             name = task+"-"+arm
             actual, = [v["physical_ids"] for v in records(root, name) if v["event"] == "input"]
             out = outputs[name]
