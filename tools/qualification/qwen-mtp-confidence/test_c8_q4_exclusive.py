@@ -4,10 +4,21 @@ import unittest
 from pathlib import Path
 
 import c8_q4_exclusive as exclusive
-from c8_q4_exclusive_result import compare
+from c8_q4_exclusive_result import compare, latency
 
 
 class Exclusive(unittest.TestCase):
+    def test_queue_and_first_output_have_separate_clocks(self):
+        jobs = [dict(user=i, queue_timing_valid=True, queue_ns=10*i, first_token_ns=10*i+8,
+                     total_ns=90) for i in range(8)]
+        result = latency(jobs)
+        self.assertEqual(result["queue_ns"][0], 0)
+        self.assertEqual(result["first_token_ns"][-1], 78)
+        for change in (dict(user=0), dict(queue_timing_valid=False), dict(first_token_ns=None),
+                       dict(first_token_ns=69), dict(total_ns=77)):
+            with self.assertRaises(ValueError):
+                latency(jobs[:-1]+[{**jobs[-1], **change}])
+
     def test_only_loaded_cold_policy(self):
         module = exclusive.reviewer()
         cold = {"scheduler_policy": "cold-exclusive"}

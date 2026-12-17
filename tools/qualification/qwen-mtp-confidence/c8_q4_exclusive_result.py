@@ -7,11 +7,24 @@ import sys
 import c8_q4_backed_result as backed
 import c8_q4_exclusive as exclusive
 import c8_q4_prompt_result as native
-from c8_q4_prompt import read, require
+from c8_q4_prompt import digest, read, require
 
 PLAN = "e377afddbb41bb0d72f79b0732a1a7cfa0e328774189ddf7b514c45a31bd49d4"
 PREVIOUS = "g01-q4-c8-http-20261217-r1"
 MODES = ("ar", "mtp")
+
+
+def latency(jobs):
+    """Keep admission wait distinct from the direct client's time to first output."""
+    require([j["user"] for j in jobs] == list(range(8)), "latency rows")
+    for row in jobs:
+        require(row.get("queue_timing_valid") is True
+                and all(type(row.get(field)) is int
+                        for field in ("queue_ns", "first_token_ns", "total_ns"))
+                and 0 <= row["queue_ns"] <= row["first_token_ns"] <= row["total_ns"]
+                and row["first_token_ns"] > 0, "job clock")
+    return {field: [row[field] for row in jobs]
+            for field in ("queue_ns", "first_token_ns", "total_ns")}
 
 
 def compare(runs, reference):
@@ -60,6 +73,11 @@ def report(evidence):
     require(provider == reference["source"] and data["hip"] == reference["hip"]
             and data["inputs"] == reference["inputs"] and reference["reused"] == storage
             and tuple(data["receipt"]["order"]) == exclusive.ORDER, "comparison identity")
+    for name, run in data["runs"].items():
+        path = stage/"remote"/(name+".jsonl")
+        require(digest(path) == run["raw"], "cohort receipt changed")
+        events = map(json.loads, path.read_bytes().splitlines())
+        run["latency"] = latency([row for row in events if row["event"] == "job"])
     data.update(schema="g01.q4.c8.exclusive.v1", promoted=False, policy="cold-exclusive",
                 provider_source=provider, reference=reference["receipt"]["plan"], reused=storage,
                 **compare(data["runs"], reference["runs"]))

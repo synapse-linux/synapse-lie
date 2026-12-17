@@ -28,7 +28,15 @@ offline plan size check failed at 30,000 bytes. The unchanged 32,625-byte
 plan passed after correcting that local limit to 32,768 within the
 64 KiB transport bound. The masked relink retained a libcrypto version
 warning. Submission, review, external checks and archive replay passed.
-The 114 offline checks include six new review fixtures.
+The first offline replay ran 114 checks. A subsequent clock regression
+fixture brings the total to 115. All 128 rows have valid admission
+waits, first output times and completion times. The benchmark measures
+from each submission to the first token-bearing event it observes.
+For user eight the median fell from 11.932 to 10.997 s in AR and from
+13.517 to 12.444 s in MTP. With grouped prefill, the corresponding
+queue medians were 9.586 and 10.686 s. The last user waits longer
+in MTP despite the faster aggregate decode. Each setting has four
+samples per user. Do not infer tail latency or HTTP timing from them.
 
 ## December 17 — Eight cold prompts with active decode demand
 

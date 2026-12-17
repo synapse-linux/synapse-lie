@@ -34,6 +34,14 @@ only to check model, backing, numerical image, IDs and counts.
 The [HTTP replay](#eight-user-q4-http-replay) checks the behavior
 between chunks that single-chunk timings cannot show.
 
+For each cohort, `latency` contains arrays indexed by the same
+zero-based user as the output hashes. `queue_ns` spans admission to
+the first worker step. `first_token_ns` and `total_ns` start before
+individual submission and end when the native client observes the
+first token-bearing event and the terminal event, respectively.
+Report medians by submission position. These overlapping clocks
+cannot be added to compute throughput.
+
 ## Eight-user Q4 HTTP replay
 
 Use the local `evidence/g01-q4-c8-http-20261217-r1` archive. Run
