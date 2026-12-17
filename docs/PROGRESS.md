@@ -1,3 +1,27 @@
+## December 17 — Q2 partial RAM results
+
+Halo G01.B/C, `c3e7edde6`. The [diagnostic client](../tools/qualification/qwen-mtp-confidence/README.md#q2-eight-user-partial-ram-diagnostic)
+used separate warmup witnesses and the same 47 GPU images as the cold
+task controls. Logs in `evidence/g01-q2-c8-mixed-ram-20261217-r1/`.
+The first local compile used the log tail by mistake and exited 1.
+The full source compiled and linked. The linker warned about possible
+libcrypto.so.3 and .4 coexistence. Masked identity and all six runs passed.
+
+| Q2 C8 RAM | Restored IDs | New IDs | States matching cold | Streams matching cold | Direct | Corrected |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 98304 | 32768 | 16/16 | 16/16 | 8/8 | 4/8 |
+| MTP | 98304 | 32768 | 16/16 | 16/16 | 8/8 | 4/8 |
+| MTP + prompt | 98304 | 32768 | 16/16 | 16/16 | 8/8 | 4/8 |
+
+Each setting covers 16 users over two separate eight-user groups. Each
+6,144-token seed held a cold grant for all three chunks. Every validated
+RAM hit computed just its 2,048-token suffix without taking a cold grant.
+One completed suffix at a time, one decode batch between consecutive
+suffixes and eight rows at peak. Live and disk reuse were disabled.
+The one-chunk observations do not impose a new policy for longer suffixes.
+All typed state sections, output IDs, stop reasons and grades matched the
+cold controls. The same four corrected cases failed. No timing comparison.
+
 ## December 17 — Mixed RAM reuse at capacity
 
 The [scheduler test](../tests/test_core_scheduler.c) fills eight slots

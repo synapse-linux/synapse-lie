@@ -1,3 +1,33 @@
+## December 17 — Q2 partial RAM control released
+
+The masked preflight, six original-weight starts and independent review
+exited zero. Peak CPU was 89.5 °C. All 52 collection hashes verified.
+Strong closure
+`de8d30f3806f61b353230e3ed958717c0378cdb8bab15d1ef939b6bfc8d9fcc2`,
+release `0cd52f01134913c5226e04a9d1d7ee15fc9be59faf63e695169dbfa5861d98d4`
+at 18:50:32 UTC. Two external scans found no owned processes or KFD
+clients. Registry
+`c92c72938e7d6ce213f31a0323f4d083acacc36f6e354190f09ff54fb081bcc9`.
+377.44 GiB free, 19,221,967 bytes of campaign headroom. No reservation.
+
+## December 17 — Q2 partial RAM control
+
+`g01-q2-c8-mixed-ram-20261217-r1` freezes
+`9f61c46d5270276a3737a7ad682916de921bb1f5026dcd5afabf007a4d365847`.
+Same Halo descriptor waiver. Validate boot, predecessor, registry under
+exclusive ownership, KFD, model metadata, backing, CPU, memory and disk
+before staging. One masked identity and six original Q2 diagnostic
+starts. AR, ordinary MTP and MTP with the two prompt switches, each on
+the direct and corrected task groups. Seed eight 6,144-token prefixes,
+then submit the full 8,192-token inputs on the same core. Automatic RAM,
+live and SSD off, native 16K context, 2K chunks, greedy, thinking off,
+one seed output token and at most 128 continuation tokens. No timing
+claim. Local host driver, same 47 GPU images. At most 300 s per model
+command, 90 s for independent review and 2,120 s overall. CPU 100 °C.
+30 MiB stage within the 28 GiB campaign and 300 GiB free floor. Hash,
+retire owned groups, release and verify externally. No remote build,
+installation, service, tuning, deletion, deployment or future grant.
+
 ## December 17 — Q2 serial task window released
 
 The masked check, eight cold cohorts and independent review exited zero.

@@ -1,5 +1,37 @@
 # Greedy vector proposal confidence on Halo
 
+## Q2 eight-user partial RAM diagnostic
+
+Replaying the same eight requests with ordinary benchmark repetitions
+can hit the entire prompt. To require a new suffix, the [diagnostic
+driver](c8_ram_driver.py) generates a temporary C17 client from the
+pinned core driver. A single substitution in its caller runs two samples
+with independent witnesses. Keep the production source and samples
+unchanged. This diagnostic inherits the core build ID and has its own
+executable digest. Never use its times for a throughput claim.
+
+1. Use the same 65,536 physical IDs per group as the cold task control.
+   Submit the first 6,144 IDs of each slice with a one-token output cap.
+   Require a separate grant covering three successive chunks per user.
+2. With the same core submit all eight 8,192-token inputs. Use automatic
+   RAM accounting, no live reuse and no SSD. Require a completed RAM
+   restore of 6,144 tokens, a reuse event and one 2,048-token suffix.
+   Match every dispatch and decode credit to its owner. No cold grant
+   may be acquired on an actual hit. A miss invalidates this comparison.
+3. Match the captured state by job ID, then compare typed descriptors,
+   payload hashes, actual output IDs, stop reasons and grades against
+   the original cold probe with identical mode and physical input.
+   The [independent review](c8_ram_review.py) checks commands and jobs.
+   The [replay](c8_ram_result.py) checks the released evidence and traces.
+
+From the qualification checkout with its private evidence retained, run
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/c8_ram_result.py" evidence --table
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+```
+
 ## Q2 eight-user tasks with ordinary stops
 
 Use the released private evidence tree from the same qualification checkout.

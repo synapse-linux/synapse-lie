@@ -21,6 +21,10 @@ The [Q4 HTTP trace](docs/PROGRESS.md#december-17--q4-http-cold-intervals)
 shows one uninterrupted cold prompt at a time and decode batches growing
 to eight rows. The earlier direct C8 rates used FAIR.
 
+The [Q2 C8 RAM check](docs/PROGRESS.md#december-17--q2-partial-ram-results)
+matched all 48 cold states and output streams after restoring 6,144 tokens
+per user and computing only the remaining 2,048.
+
 The [eight-user Q2 task check](docs/PROGRESS.md#december-17--q2-serial-task-quality)
 found no decode starts during 64 complete cold prefills. Eight rows
 resumed after the final prompt of each cohort. AR and all three MTP
