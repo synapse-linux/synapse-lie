@@ -1,3 +1,21 @@
+## December 17 — Q2 fixed 2048 C8 credit qualification
+
+Halo G01.B/C window `g01-q2-c8-narrow-2k-20261217-r2`, plan
+`a4b80ae2c84e83fea24fc8d1dd4855502193e4e1053a1f57baa7a9fb509cb953`.
+Same owner waiver of the five descriptors. Require exclusive boot
+registry ownership, the released R1 inventory below, KFD, RAM, model,
+CPU and storage checks before stage. Clone the two pinned R1 binaries
+into separate inodes by FICLONE only. No rebuild or overwrite. Two
+masked checks, three wrapped probes, eleven ordinary cohorts, R ABBA R
+BAAB R. R is AR. A/B are fixed MTP with narrow pairs off/on. Serial
+2048-token prompts, chunk and capacity 2048, native 16K context per
+user, greedy TG128, no cache. Preserve different raw credits in review.
+Require all four TG gains, positive pooled wall effect and absolute PP
+change below 0.5% for the speed screen. CPU limit 100 °C, 249 seconds
+per cohort, 2200 seconds overall. Cap at 40 MiB with 300 GiB free.
+Independent CPU review, owned retirement, strong closure, release and
+external verification. No service changes, promotion or future grant.
+
 ## December 17 — Q2 fixed 2048 C8 release
 
 Released 23:12:22 UTC. Both masked checks and all 14 cohorts exited 0.
