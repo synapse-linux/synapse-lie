@@ -7,7 +7,10 @@ from pathlib import Path
 import sys
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE.parents[1]/"qwen-mtp-confidence"), str(HERE.parent), str(HERE.parent/"walk")]
+# report needs the confidence package's analyze. Keep this directory ahead
+# of walk, whose replay and test_replay have the same names as ours.
+sys.path[:0] = [str(HERE.parents[1]/"qwen-mtp-confidence"), str(HERE.parent)]
+sys.path.append(str(HERE.parent/"walk"))
 from report import check, read, sha
 from c1_attention import release
 from c1_model_order import ORIGINS, LENGTH

@@ -59,6 +59,30 @@ Other costs may offset the change. The PP remainder subtracts the
 survey and direct wait for diagnosis only. Keep the uninstrumented
 timing decision and its negative pairs separate.
 
+## MTP waits with the current GPU image
+
+The December 17 private observer uses the `41dc051f6` production GPU
+image. Keep `evidence/g01-q4-mtp-walk-waits-build-20261217-r1/`, its
+sibling run `g01-q4-mtp-walk-waits-20261217-r1` and the preceding
+repeat and walk receipts. From the unified checkout run
+
+```bash
+set -eo pipefail
+r=tools/qualification/row-backing/residency
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$r/mtp_waits.py" evidence --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" | \
+  cmp - "$v/g01-halo-q4-mtp-walk-waits-2026-12-17.json"
+python3 -B -m unittest discover -s "$r" -p 'test_*.py'
+```
+
+In `depths`, `pp` and `tg` retain all within-selector pairs. A change
+of decode credits makes a TG pair unmatched. Compare `same_reads` as a
+second restriction on individual call offsets. Physical read masks and
+consumer waits can differ under the same settings. Only sample brackets
+wholly inside the measured interval contribute to its GPU observations.
+Each half spans exactly 64 emitted tokens. The poll count can be zero.
+GPU graph duration overlaps stream waits. Keep the two clocks separate.
+
 ## Matched decode calls
 
 Use the December 16 observer data and its control evidence from the

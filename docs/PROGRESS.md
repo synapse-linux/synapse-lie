@@ -278,6 +278,31 @@ deferred GDN fixed and paired controls before considering promotion.
 Verify the actual packed kernel independently of flag or binary presence.
 Keep AR, prefill and partial tails unchanged.
 
+## December 17 — Q4 MTP readiness and graph intervals
+
+G01.B / ECO-P0-02/05. The [four-increment comparison](../tools/qualification/row-backing/residency/README.md#mtp-waits-with-the-current-gpu-image)
+measured the original Q4 GGUF on the GPU image from `41dc051f6`.
+Within each selector, blocked PLE time explains more than half of
+35/35 prefill and 5/6 decode differences of at least 100 ms. At 2K,
+two four-head trials differ by 114.36 ms in TG and just 2.02 ms inside
+GPU graphs. The reader difference is 141.86 ms. These intervals overlap.
+The prefill remainder still rises from about 1.2 s to 1.5 s after 2K.
+No dispatch, precision or storage default changed.
+
+All eight walks, 4,096 generated IDs, independent review, 62 hashes
+and external retirement passed. The first offline comparison detected
+different output reservations in one call at position 4,202. The replay
+reports those three affected TG pairs separately. It also checks
+physical read sets. Fifteen residency tests and 405 MTP tests passed.
+The earlier replay tables reproduced after resolving module discovery.
+
+The runner released at 02:24:05 UTC. The stage shared 40,611,840 bytes
+of its executable, used 74,539,671 logical bytes and left 599.43 MiB
+under the cumulative limit. Free space fell by 11.44 MiB across the
+volume. No SSD store or profiler scratch was needed. At 02:32 UTC
+read-only checks still found the Point router and Spark qualification
+server occupying their respective GPUs. Both processes were left running.
+
 ## December 17 — Q4 MTP first request and repeats
 
 G01.B / ECO-P0-02/05. Keep three heads by default. On the existing
