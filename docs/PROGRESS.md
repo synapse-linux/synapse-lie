@@ -1,3 +1,15 @@
+## December 17 — Shared automatic AR key selection on Halo
+
+The optimized gfx1151 build selects early key loads on the first
+dense AR block for the two qualified Antirez layouts. The existing
+C1, native 4,096-position and scatter guards stay in place. A zero
+diagnostic override still selects ordinary loads. The four matched
+Q4 pairs below used explicit selection on the previous build.
+The masked provider built successfully. Both attention launch tests,
+the composed source contract and the two scheduler tests passed
+in Debug and under ASan/UBSan. Eight cold arrivals still take FIFO
+ownership one prompt at a time in the CPU fixture.
+
 ## December 17 — Q4 AR key loading
 
 The [Q4 controls](../tools/qualification/qwen-mtp-confidence/README.md#q4-ar-control-and-http-confirmation)

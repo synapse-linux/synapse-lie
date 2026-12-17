@@ -574,13 +574,13 @@ static int mtp_first_chunk_default() {
          (opt_in ? LIE_QWEN_QUAD_SCATTER_PREFETCH : variant));
    CHECK(lie_qwen_attention_f32_quad_key_load(variant, 262273, knob) == variant);
    CHECK(lie_qwen_attention_f32_quad_key_load(variant, 4095, knob) == variant);
-   for (bool halo_q2_c1 : {false, true}) {
+   for (bool halo_antirez_c1 : {false, true}) {
     const bool prefetch = variant == LIE_QWEN_QUAD_SCATTER_AR &&
-                          (knob ? enabled : halo_q2_c1);
-    CHECK(lie_qwen_attention_f32_quad_key_select(variant, 4096, halo_q2_c1, knob) ==
+                          (knob ? enabled : halo_antirez_c1);
+    CHECK(lie_qwen_attention_f32_quad_key_select(variant, 4096, halo_antirez_c1, knob) ==
           (prefetch ? LIE_QWEN_QUAD_SCATTER_PREFETCH : variant));
     for (auto cap : {4095u, 4097u, 16384u, 262273u})
-     CHECK(lie_qwen_attention_f32_quad_key_select(variant, cap, halo_q2_c1, knob) == variant);
+     CHECK(lie_qwen_attention_f32_quad_key_select(variant, cap, halo_antirez_c1, knob) == variant);
    }
   }
  }

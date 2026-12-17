@@ -639,14 +639,14 @@ within each comparison. [Matched prefill data](docs/development/validation/g01-p
 [Results and receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md)
 · [checkpoint data](docs/development/validation/g01-fixed2048-checkpoints-2026-12-10.json).
 
-### Q2 AR first-block key prefetch
+### Q2 and Q4 AR first-block key prefetch
 
 The optimized gfx1151 provider prefetches the next key for original
-Antirez Q2 AR C1 on the initial dense 2,048-token block at 4,096
+Antirez Q2 and Q4 AR C1 on the initial dense 2,048-token block at 4,096
 positions. The [matched comparison](tools/qualification/qwen-mtp-confidence/README.md#q2-ar-control-and-http-confirmation)
 on `d5d67001f` selected this path explicitly. Control and candidate
 measured 1,679.33 / 30.74 and 1,695.66 / 30.73 PP / TG in tokens/s.
-All four PP pairs improved. The selector leaves Q4, MTP, other
+All four Q2 PP pairs improved. The selector leaves MTP, other
 capacities and decode unchanged. The diagnostic
 `LIE_DIAG_F32_AR_KEY_PREFETCH=0` restores ordinary AR key loading.
 
@@ -655,6 +655,12 @@ measured 1,682.33 / 30.76 with ordinary loads and 1,697.66 / 30.72
 with the default. All four AR prefill pairs improved. The paired
 median decode change was −0.045%. MTP controls measured 1,704.68 / 37.37
 and 1,696.42 / 37.40. These figures apply to the short C1 workload.
+
+On the same build, [Q4 with an explicit override](tools/qualification/qwen-mtp-confidence/README.md#q4-ar-control-and-http-confirmation)
+measured 1,716.80 / 28.99 with ordinary loads and 1,730.60 / 28.99
+with prefetch. The change to automatic selection covers only the
+Q4_K gate and up projections with MXFP4 down on this path. Multi-user
+serving keeps exclusive ownership across every chunk of a cold prompt.
 
 ### Halo shared short prefill
 
