@@ -23,7 +23,7 @@ def summarize(items):
     return dict(calls=len(items), tokens=sum(r[1] for r in items), ns=sum(r[2] for r in items))
 
 
-def verify_transition(lines):
+def verify_transition(lines, narrow=False):
     """Bind the host regression fixture to calls 82–85 of both original MTP probes."""
     completed = []
     current = None
@@ -45,16 +45,21 @@ def verify_transition(lines):
                 completed.append(current)
                 current = None
         elif line.startswith("LIE_QWEN_GDN_PAIR "):
-            check(current and not current["pair"] and current["width"] == 8 and
-                  line == "LIE_QWEN_GDN_PAIR sessions=8 positions=16", "unmatched deferred pair")
+            check(current and not current["pair"], "unmatched deferred pair")
+            width = current["width"]
+            check((width == 8 or narrow and 2 <= width < 8) and
+                  line == f"LIE_QWEN_GDN_PAIR sessions={width} positions={2 * width}",
+                  "wrong deferred shape")
             current["pair"] = True
         elif line.startswith("LIE_QWEN_MTP_BATCH_WITNESS "):
             match = re.fullmatch(r"LIE_QWEN_MTP_BATCH_WITNESS sessions=(\d+) target_rows=(\d+)", line)
             check(match and current and int(match[1]) == current["width"] and current["target"] is None,
                   "target witness")
             current["target"] = int(match[2])
+    extra = [2, 3, 4, 5, 6, 7, 85, 86, 87, 89, 92]
+    paired = sorted(list(range(8, 84)) + (extra if narrow else []))
     check(current is None and len(completed) == 99 and
-          [i for i, t in enumerate(completed, 1) if t["pair"]] == list(range(8, 84)),
+          [i for i, t in enumerate(completed, 1) if t["pair"]] == paired,
           "changed paired interval")
     check([(t["width"], t["target"]) for t in completed[81:85]] ==
           [(8, 16), (8, 16), (8, 15), (7, 14)] and
@@ -67,7 +72,12 @@ def verify_transition(lines):
           "changed mixed-position fixture")
     check([i for i, t in enumerate(completed, 1)
            if 2 <= t["width"] < 8 and t["target"] == 2 * t["width"]] ==
-          [2, 3, 4, 5, 6, 7, 85, 86, 87, 89, 92], "changed narrower two-position calls")
+          extra, "changed narrower two-position calls")
+    emitted = [dict(zip(t["users"], t["emitted"])) for t in completed[84:93]]
+    check(["".join(str(row.get(i, "-")) for i in range(1, 9)) for row in emitted] ==
+          ["222122-2", "12-122-2", "21-212-1", "11-211-1", "1--212-2",
+           "2--111-2", "1---21-2", "----11-2", "----21--"], "changed retirement fixture")
+    return paired
 
 
 def verify_binary(origin, scope, plan, parent):
