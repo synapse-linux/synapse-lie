@@ -297,6 +297,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>Both PP pairs must improve and the pooled gain must exceed the spread between control rates. R1 missed the spread requirement. R2 lost throughput overall. Median prefill per job fell from about 1.40 s to 1.29 s, but slow jobs still affected the whole cohort. Decode was assessed separately. All 128 output streams matched the corresponding AR controls. <a href="data/g01-halo-q4-c8-prompt-2026-12-17.json">Phase clocks, job times and output hashes (JSON)</a></p>
   <p>A separate <a href="data/g01-halo-q4-c8-cross-2026-12-17.json">per-prompt diagnostic</a> observed 12 grouped attention submissions on each enabled prompt and zero on each control. Prefill finished sooner in 7/8 AR and 6/8 MTP pairs. Longer row-reader waits outweighed the benefit in three pairs. All 32 output streams matched. The rates above include waits.</p>
+  <p>A second <a href="data/g01-halo-q4-c8-residency-2026-12-17.json">worker survey</a> matched worker input to process reads on 32/32 calls. The longest wait was 860 ms. With this instrumentation the grouped path won 16/16 pairs outside the wait and 10/16 overall. All streams matched. These observations explain variability and carry no throughput claim.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-halo-q2-auto">
