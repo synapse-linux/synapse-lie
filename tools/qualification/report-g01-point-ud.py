@@ -14,6 +14,8 @@ PLAN = "bc87522508ff7ae61c347b68c403bee51190a03880064333d3e729eb5e40b0bf"
 RELEASE = "0ce1cbe5365ee29bbecdb561cf04ae452ca855f22f0e0fe59854285fc42b664c"
 WMMA_PLAN = "99aada5962b773279e183cbdc65e65c6ea71606d92e8382d94484032652dc188"
 WMMA_RELEASE = "ddaebdeff6d4feed116a9b126d8fde0a9e356813bac5bd356511e500f2053fe1"
+TRIPLE_PLAN = "3ca4f40ba3dedf8f435e3a01da2a347280eef24e95a1f0e48789ef968754ab5a"
+TRIPLE_RELEASE = "92631df057940c2389c560fbebd1c1f84e383bb9b5838119bf14f7676534b27c"
 
 
 def check(ok, detail):
@@ -129,9 +131,40 @@ def report(scope, *, plan_sha=PLAN, release_sha=RELEASE):
                 plan["artifacts"]["runtime/bin/synapse-lie-bench"], results=data)
 
 
+def device_comparison(control, diagnostic, info, triple):
+    with tempfile.TemporaryDirectory() as work:
+        if triple:
+            from hip_codeobjects import extract_codeobjects
+            left, right = [
+                sorted(map(sha, extract_codeobjects(scope / "bench", Path(work) / scope.name)))
+                for scope in (control, diagnostic)]
+            check(len(left) == 32 and sorted(left + [info["additional_object"]]) == right,
+                  "expected exactly one additional shared F32 object")
+        else:
+            for scope in (control, diagnostic):
+                payload = Path(work) / "device.bin"
+                subprocess.run(["objcopy", "-O", "binary", "--only-section=.hip_fatbin",
+                                scope / "bench", payload], check=True)
+                check(sha(payload) == info["fatbin_sha256"], "HIP objects differ")
+
+
+def check_f32_results(control, trial, width, reference, selected):
+    def outputs(scope):
+        return [r["output_ids"] for r in rows(scope / "remote/measurements.jsonl")
+                if r["event"] == "sample" and r["users"] == width]
+
+    ids = outputs(control)
+    check(len(ids) == 4 and all(len(row) == 128 for row in ids) and ids == outputs(trial)
+          and all(reference[k] == selected[k] for k in ("prefill_logits_sha256", "decode_logits_sha256")),
+          f"F32 output drift at C{width}")
+    return sha256(json.dumps(ids[0], separators=(",", ":")).encode("ascii")).hexdigest()
+
+
 def attention_comparison(control, diagnostic):
     base = report(control)
-    trial = report(diagnostic, plan_sha=WMMA_PLAN, release_sha=WMMA_RELEASE)
+    triple = sha(diagnostic / "remote/manifest.json") == TRIPLE_PLAN
+    plan, release = (TRIPLE_PLAN, TRIPLE_RELEASE) if triple else (WMMA_PLAN, WMMA_RELEASE)
+    trial = report(diagnostic, plan_sha=plan, release_sha=release)
     normal, experiment = [read(p / "remote/manifest.json") for p in (control, diagnostic)]
     for key in ("source_commit", "command", "transport", "image", "model_stat",
                 "model_plan", "build_info", "runner_sha256", "thermal_ceiling_c"):
@@ -139,19 +172,19 @@ def attention_comparison(control, diagnostic):
     info = experiment["diagnostic"]
     check(info["control_sha256"] == base["benchmark_sha256"] and
           trial["benchmark_sha256"] != base["benchmark_sha256"], "control provenance")
-    for path, key in (("point-pp.c", "source_sha256"), ("link.py", "link_sha256")):
+    sources = [("point-pp.hip" if triple else "point-pp.c", "source_sha256"),
+               ("link.py", "link_sha256")]
+    if triple:
+        sources.append(("hip.py", "compile_sha256"))
+    for path, key in sources:
         check(sha(diagnostic / path) == info[key], "link input drift")
     for scope, result in ((control, base), (diagnostic, trial)):
         check(sha(scope / "bench") == result["benchmark_sha256"], "different client")
-    with tempfile.TemporaryDirectory() as work:
-        for scope in (control, diagnostic):
-            payload = Path(work) / "device.bin"
-            subprocess.run(["objcopy", "-O", "binary", "--only-section=.hip_fatbin",
-                            scope / "bench", payload], check=True)
-            check(sha(payload) == info["fatbin_sha256"], "HIP objects differ")
+    device_comparison(control, diagnostic, info, triple)
     stderr = (diagnostic / "remote/stderr.log").read_text().splitlines()
-    markers = [line for line in stderr if line.startswith("G01_POINT_WMMA")]
-    check(markers == ["G01_POINT_WMMA dense=432 sparse=0"], "diagnostic coverage")
+    markers = [line for line in stderr if line.startswith("G01_POINT_")]
+    expected = "G01_POINT_F32 triples=432" if triple else "G01_POINT_WMMA dense=432 sparse=0"
+    check(markers == [expected], "diagnostic coverage")
     trial["diagnostic"] = dict(**info, host_counts=markers[0], control_release=RELEASE)
     for name in ("C1", "C8"):
         c = base["results"]["current"][name]
@@ -159,6 +192,10 @@ def attention_comparison(control, diagnostic):
         h = trial["results"]["historical"][name]
         check(all(c[key] == t[key] for key in
                   ("decode_batches", "decode_single_calls", "decode_batch_rows")), "batch drift")
+        if triple:
+            trial["results"][name].update(
+                output_ids_compact_json_sha256=check_f32_results(control, diagnostic, int(name[1:]), c, t),
+                control_ids_and_frontier_hashes_equal=True)
         trial["results"][name].update(
             vs_control_pct={phase: 100 * (t[phase]["median"] / c[phase]["median"] - 1)
                             for phase in ("prefill", "decode")},
@@ -169,7 +206,7 @@ def attention_comparison(control, diagnostic):
 
 if __name__ == "__main__":
     if len(sys.argv) not in (2, 3):
-        sys.exit("Usage: report-g01-point-ud.py CONTROL [WMMA_DIAGNOSTIC]")
+        sys.exit("Usage: report-g01-point-ud.py CONTROL [ATTENTION_DIAGNOSTIC]")
     scopes = list(map(Path, sys.argv[1:]))
     result = report(*scopes) if len(scopes) == 1 else attention_comparison(*scopes)
     print(json.dumps(result, indent=2, sort_keys=True))

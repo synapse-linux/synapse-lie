@@ -124,6 +124,31 @@ Replay both sealed runs with
 The second window closed with its original lock released, its temporary
 runtime removed and the router still inactive.
 
+### Shared F32 attention on Point
+
+The same December control also supports a precision-preserving comparison.
+The diagnostic link uses the existing portable `AttentionScalarHeadTriple`
+for dense PP2048, sharing each KV packet across three query heads.
+It retains all 32 original GPU objects and adds a single gfx1150 object
+from the shared header. The gfx1151 specializations stay disabled.
+The wrapper reports 432 host submissions. The regular scalar path still
+handles decode. These are separate windows with the same multi protocol.
+
+| Users | Scalar F32 PP / TG | Three heads F32 PP / TG | Three heads PP range | PP change | TG change | PP vs October |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 407.149 / 10.436 | 432.513 / 10.406 | 431.805–433.206 | +6.23% | −0.28% | −9.87% |
+| 8 | 402.122 / 32.826 | 426.862 / 32.922 | 426.513–427.312 | +6.15% | +0.29% | −9.96% |
+
+Within each width, all four samples (including warmup) reproduce the
+control's 128 output IDs and both frontier logit hashes. The December
+differences from October and between widths remain. The small opposite
+TG movements do not establish a decode gain. This is a linked qualification
+probe. Production routing, split/EOS behavior, longer inputs and task
+quality require independent checks.
+
+Replay using `python3 -B tools/qualification/report-g01-point-ud.py evidence/g01-point-ud-20261217-r2 evidence/g01-point-ud-20261217-r4`.
+The original lock and external retirement checks passed again.
+
 ## Terminal Bench Core-19
 
 The unchanged `git-leak-recovery` smoke passes **1/1 at the first attempt**

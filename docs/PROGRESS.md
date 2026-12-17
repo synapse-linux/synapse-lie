@@ -1,3 +1,12 @@
+## December 17 — Shared F32 attention on Point
+
+The [F32 comparison](benchmarks/models/qwen3.8-flash-next/strix-point/README.md#shared-f32-attention-on-point)
+reproduces the December control's IDs and logit hashes per width with
+6.23% higher C1 and 6.15% higher C8 aggregate prefill throughput. The
+diagnostic still trails October by about 10%. No default changed. The
+replay rejects altered device objects, output IDs and frontier hashes.
+Point's original lock was released and the router remained inactive.
+
 ## December 17 — Point prefill attribution
 
 The [controlled Point comparison](benchmarks/models/qwen3.8-flash-next/strix-point/README.md#isolating-the-point-prefill-loss)
