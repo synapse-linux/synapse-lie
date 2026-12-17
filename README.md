@@ -236,6 +236,10 @@ the median job prefill fell from 1,405 to 1,291 ms in AR and
 streams matched their respective AR controls. Slower jobs
 reversed the pooled prefill effect when the order changed.
 The selector remains opt-in pending a reproducible phase gain.
+In a [separate diagnostic](tools/qualification/qwen-mtp-confidence/README.md#per-prompt-crossover-inside-one-process),
+the grouped path finished prefill sooner on 13 of 16 matched pairs.
+Higher row-reader waits outweighed the advantage on the other three.
+All 32 streams matched the original outputs.
 
 The [Halo Q2 C8 input comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-input-crossover)
 uses one binary with two sets of eight physical 8K prompts. MTP reaches

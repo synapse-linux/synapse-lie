@@ -1857,6 +1857,49 @@ python3 -B -m unittest test_c8_q4_prompt
 python3 -B "$q/c8_q4_prompt_result.py" evidence
 ```
 
+#### Per-prompt crossover inside one process
+
+The [link-only observer](seed_peers/c8-prompt.c) reuses the C8 row
+reader probe. It calls the native selection function first. It can
+veto a granted prefill decision on selected slots. It cannot grant
+an ineligible prompt or change the decode selector. A second hook
+counts successful dense triple-head host submissions independently.
+Require 12 decisions per admitted 2K prompt. An enabled prompt needs
+12 successful grouped calls. An excluded one needs zero. The same
+HIP image and these counts alone cannot prove device kernel time.
+
+For a diagnostic build start from the native bench link command
+in `CMakeFiles/synapse-lie-bench.dir/link.txt`. From the checkout
+compile the observer with the following command using a fresh
+private output directory. Set `out` to its absolute path.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+cc -O2 -std=c17 -Wall -Wextra -Werror -Iinclude -c "$q/seed_peers/c8-prompt.c" -o "$out/probe.o"
+nm "$out/probe.o" | awk '$2 == "T" && sub(/^__wrap_/, "", $3) {print "-Wl,--wrap=" $3}'
+```
+
+In the original build directory insert the object and all seven
+printed flags immediately after the linker driver. Remove its
+`-Wl,--dependency-file=...` argument and redirect `-o` to the private
+binary. Keep the masked build identity and verify that the
+`.hip_fatbin` section matches the native bench. This executable
+refuses model work without a valid `G01_C8_ORDER`.
+
+[The frozen schedule](c8_q4_cross.py) uses AR 01100110,
+MTP 10011001, MTP 01100110, AR 10011001. Each position sees each
+setting once per mode. Pair by physical slice and require matching
+reader tags. Time spent inside the row wait includes potential host
+descheduling and overlap with other work. Process read bytes span
+preparation submit through copy completion. The remaining interval
+includes all other work and can still include I/O. Use the same
+Python environment as above for offline reconstruction.
+
+```sh
+python3 -B -m unittest test_c8_q4_cross
+python3 -B "$q/c8_q4_cross_result.py" evidence
+```
+
 #### Earlier linked diagnostic, December 12
 
 The private masked link uses `seed_peers/relink-reads.py <empty-evidence-dir> --c8-f32`.

@@ -1,3 +1,29 @@
+## December 17 — Q4 C8 paired read and dispatch observation
+
+Halo only, `g01-q4-c8-cross-20261217-r1`, plan
+`543596ad9b73f85249db864e2c198583b42c01e39a0813549b1b2fea4dac8a61`.
+Follow the released reverse order below with the same guards and
+limits on storage. Initial inventory 30,064,776,539 bytes. One masked
+preflight and four original Q4 C8 cohorts with the same physical
+slices and TG128. Diagnostic host link with the same HIP image.
+Within each loaded model, leave four prompts on the reference path
+and allow grouped attention on four. Exchange assignments per mode.
+Observe host calls, row waits and process reads. No profiler, server,
+remote build, tuning, SSD store, other work or future grant. At most
+195 seconds each and 950 seconds total including masked review,
+strong closure and release. Verify external retirement and both
+local copies before removing temporary duplicates.
+
+Released. Masked preflight, four cohorts, independent review and
+external verification passed. Strong closure
+`7f4a99e9b6c661205035e09f2e46a4d1aae698e46478f958b772d0694f1c8519`,
+release `6df00bd19911f2ead489d7469790f435955c397f7fa7f7a30c16ee2f7bbe3daa`.
+After two local copies and duplicate retirement the three receipts
+occupy 1,410 bytes. Registry
+`dabb09a8f266b2ac55cec59adb2401d618c4af7f3b3c8bab013ae64bab2724f5`.
+Retained inventory 30,064,777,949 bytes. Receipt headroom 9,284
+bytes. No further use reserved.
+
 ## December 17 — Q4 C8 reverse order
 
 Halo only, `g01-q4-c8-prompt-20261217-r2`, plan

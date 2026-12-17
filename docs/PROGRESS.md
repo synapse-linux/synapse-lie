@@ -29,6 +29,20 @@ prefill option and the original decode policy. The 96 scalar dense
 observations in each cohort precede the grouped F32 decision. The
 timing records cannot attribute individual stalls to I/O or kernels.
 
+The [paired host probe](../tools/qualification/qwen-mtp-confidence/README.md#per-prompt-crossover-inside-one-process)
+in `evidence/g01-q4-c8-cross-20261217-r1/` isolates prompt selection
+within a loaded instance. It confirms 192 grouped triple-head
+submissions in 16 enabled prompts and zero in 16 controls. All
+32 output streams, draft counts and batch counts match the native
+cohorts. Total call time improves in 7/8 AR and 6/8 MTP pairs. Time
+outside the reader wait improves in 8/8 for each mode. The median
+reductions outside the wait are 114.03 ms AR and 112.34 ms MTP.
+Keep all waits in user-facing results. Separate read residency
+qualification is needed before choosing an automatic default.
+The host relink preserved the HIP image and inherited the libcrypto
+3/4 linker warning. Both masked build identity and original-weight
+execution passed.
+
 ## December 17 — Q4 expert arithmetic under matched decode
 
 The [component replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/README.md)

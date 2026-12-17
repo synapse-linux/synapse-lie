@@ -54,7 +54,7 @@ def job_times(groups, mode, flag):
                 max_ns=max(values), per_user_median_ns=list(map(median, zip(*jobs, strict=True))))
 
 
-def window(evidence, c, pin, previous_label, reviewer):
+def window(evidence, c, pin, previous_label, reviewer, *, phase_scores=True):
     from compare_frontiers import check_receipts
     from cut_report import image, verified_storage
     from frontiers import SOURCE
@@ -104,9 +104,11 @@ def window(evidence, c, pin, previous_label, reviewer):
         require(len(times) == 8 and all(type(t) is int and t > 0 for t in times), "job clocks")
         # Preserve these clocks to expose order drift. They include job overhead.
         rows[name]["job_prefill_ns"] = times
-    return dict(label=c.LABEL, source=c.BUILD,
-                receipt=receipt, storage=storage, inputs=c.INPUT, hip=proof["hip"], binaries=proof["sha256"],
-                modes={mode: summary(rows, mode) for mode in ("ar", "mtp")}, runs=rows)
+    result = dict(label=c.LABEL, source=c.BUILD, receipt=receipt, storage=storage, inputs=c.INPUT,
+                  hip=proof["hip"], binaries=proof["sha256"], runs=rows)
+    if phase_scores:
+        result["modes"] = {mode: summary(rows, mode) for mode in ("ar", "mtp")}
+    return result
 
 
 def compare(first, second):
