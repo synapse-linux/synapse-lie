@@ -639,6 +639,17 @@ within each comparison. [Matched prefill data](docs/development/validation/g01-p
 [Results and receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md)
 · [checkpoint data](docs/development/validation/g01-fixed2048-checkpoints-2026-12-10.json).
 
+### Q2 AR first-block key prefetch
+
+The optimized gfx1151 provider prefetches the next key for original
+Antirez Q2 AR C1 on the initial dense 2,048-token block at 4,096
+positions. The [matched comparison](tools/qualification/qwen-mtp-confidence/README.md#q2-ar-control-and-http-confirmation)
+on `d5d67001f` selected this path explicitly. Control and candidate
+measured 1,679.33 / 30.74 and 1,695.66 / 30.73 PP / TG in tokens/s.
+All four PP pairs improved. The selector leaves Q4, MTP, other
+capacities and decode unchanged. The diagnostic
+`LIE_DIAG_F32_AR_KEY_PREFETCH=0` restores ordinary AR key loading.
+
 ### Halo shared short prefill
 
 Same-binary medians in tokens/s at PP2048, chunk2048, TG128, C1, native

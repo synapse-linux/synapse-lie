@@ -36,9 +36,13 @@ lie_qwen_quad_variant lie_qwen_attention_f32_quad_variant(bool automatic_mtp, bo
 lie_qwen_quad_variant lie_qwen_attention_f32_quad_scores(lie_qwen_quad_variant base,
     bool mtp_prefill, const char *scatter_override);
 /* After dense four-head admission and score selection, only short AR
- * scatter can opt into lookahead. This never enables a predictor. */
+ * scatter can change key loading. Keep the explicit diagnostic API. */
 lie_qwen_quad_variant lie_qwen_attention_f32_quad_key_load(lie_qwen_quad_variant scores,
     uint32_t context_capacity, const char *ar_key_prefetch);
+/* The tuned default is restricted to the optimized gfx1151 Antirez Q2
+ * C1 target. It borrows the key load without invoking a predictor. */
+lie_qwen_quad_variant lie_qwen_attention_f32_quad_key_select(lie_qwen_quad_variant scores,
+    uint32_t context_capacity, bool halo_q2_c1, const char *ar_key_prefetch);
 /* Dense four-head plan for the short, initial 2,048-row F32 chunk. */
 bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_request*,
                                            lie_qwen_attention_plan*);

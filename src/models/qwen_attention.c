@@ -256,8 +256,12 @@ lie_qwen_quad_variant lie_qwen_attention_f32_quad_scores(lie_qwen_quad_variant b
 }
 lie_qwen_quad_variant lie_qwen_attention_f32_quad_key_load(lie_qwen_quad_variant scores,
         uint32_t context_capacity, const char *ar_key_prefetch) {
+    return lie_qwen_attention_f32_quad_key_select(scores, context_capacity, false, ar_key_prefetch);
+}
+lie_qwen_quad_variant lie_qwen_attention_f32_quad_key_select(lie_qwen_quad_variant scores,
+        uint32_t context_capacity, bool halo_q2_c1, const char *ar_key_prefetch) {
     if (scores == LIE_QWEN_QUAD_SCATTER_AR && context_capacity == 2u * F32_CHUNK_ROWS &&
-        lie_kernel_variant_enabled(false, ar_key_prefetch))
+        lie_kernel_variant_enabled(halo_q2_c1, ar_key_prefetch))
         return LIE_QWEN_QUAD_SCATTER_PREFETCH;
     return scores;
 }

@@ -1,3 +1,21 @@
+## December 17 — Q2 AR C1 key loading
+
+On `d5d67001f` a counterbalanced comparison isolated the same F32 key
+load used by the MTP target. All four AR prefill pairs improved, with
+a median gain of 0.934% against 0.266% control spread. The paired TG
+median moved −0.053%. All 43 jobs matched their 128 reference IDs.
+The AR captures agreed on 248,320 logits and all 128 state sections.
+Nine HTTP tasks passed on the same HIP payload. See the [replay
+instructions](../tools/qualification/qwen-mtp-confidence/README.md#q2-ar-control-and-http-confirmation).
+
+The automatic C17 decision runs after the four-head dense plan and AR
+scatter selection. The optimized gfx1151 provider passes the Antirez
+IQ2_XXS / IQ2_XXS / Q2_K and C1 stack checks to the selector.
+At 4,096 positions this permits the first 2,048-row prefill to use
+`AttentionScalarHeadQuadScatter` in AR. Later chunks, Q4, MTP,
+multi-user work and other capacities retain their prior defaults.
+These rates describe the explicit selection on the earlier build.
+
 ## December 17 — Serial cold prompts at direct core creation
 
 The C17 core now starts with cold exclusion for two through eight
