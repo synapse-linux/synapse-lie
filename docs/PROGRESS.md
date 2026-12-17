@@ -1,3 +1,15 @@
+## December 17 — Integrated F32 attention on Point
+
+The [native benchmark](benchmarks/models/qwen3.8-flash-next/strix-point/README.md#integrated-f32-attention-on-point)
+on `9e624ce1b` recovered 6.20% PP at C1 and 6.24% at C8 over the
+December scalar control. Output IDs and both logit hashes agree per
+width. The October gap and cross-width difference remain. Two
+ASan/UBSan planner tests and the CMake composition check passed. The
+generated Halo source and numerical identity match the parent.
+The separate host counter recorded 12 successful submissions at C1
+and 96 at C8 on an identical HIP payload. It contributed no timings.
+Both runs passed two independent post-release scans each.
+
 ## December 17 — Shared F32 attention on Point
 
 The [F32 comparison](benchmarks/models/qwen3.8-flash-next/strix-point/README.md#shared-f32-attention-on-point)

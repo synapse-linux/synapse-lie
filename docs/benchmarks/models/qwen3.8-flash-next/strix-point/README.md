@@ -149,6 +149,57 @@ quality require independent checks.
 Replay using `python3 -B tools/qualification/report-g01-point-ud.py evidence/g01-point-ud-20261217-r2 evidence/g01-point-ud-20261217-r4`.
 The original lock and external retirement checks passed again.
 
+### Integrated F32 attention on Point
+
+The ordinary benchmark on `9e624ce1b` uses the portable three-head
+kernel for the first eligible UD text block on gfx1150. The C17 planner
+checks dense AR prefill starting at zero, 2,048 rows, 2,048 scratch
+rows and 4,096 positions. The executor checks the UD expert layout,
+prefill state and exclusions for speculative work, vision, steering
+and activation observation. Partial restores and later blocks keep
+the existing attention implementation. Decode remains unchanged.
+Provider and SSD identities include the new binding.
+
+The same physical IDs, original four shards, ROCm 10 image and
+reactive multi command were used for both December builds in separate
+windows. Medians in tokens/s cover three repetitions after a warmup.
+PP2048 and TG128 are per user. C8 rates are aggregate.
+
+| Users | October PP / TG | Scalar PP / TG | Integrated PP / TG | PP vs scalar |
+| --- | ---: | ---: | ---: | ---: |
+| C1 | 479.881 / 10.440 | 407.149 / 10.436 | 432.390 / 10.415 | +6.20% |
+| C8 | 474.092 / 32.837 | 402.122 / 32.826 | 427.195 / 32.910 | +6.24% |
+
+Across widths, the integrated PP ranges are 432.179–434.073 at C1
+and 426.668–427.488 at C8. The eight samples reproduce all 128 output
+IDs and both logit hashes for the corresponding December scalar width.
+The first disagreement with October remains at index 11 and the first
+disagreement between C1 and C8 at index 52. The roughly 10% PP deficit
+against October remains open. This comparison does not establish
+task quality or a decode improvement.
+
+Both planner tests exercise every split inside 2K and exclude the
+[retained immediate-EOS cases](../../../../development/validation/q2-eos-f32-attention-gpu-2026-10-10.json).
+These CPU checks establish the route exclusions. No new GPU result
+for the original EOS prompts follows from them.
+
+For a separate count, the native link command was reproduced byte
+for byte and then repeated with the C17
+[counter](../../../../../tools/qualification/point-f32-count.c)
+before the libraries and `-Wl,--wrap=lie_hip_qwen_point_f32`.
+The complete HIP payload stayed identical. With one request per width
+and no warmup, the wrapper recorded 12 successful host submissions
+at C1 and 96 at C8. The dispatch trial reproduced the native IDs,
+both logit hashes and decode batch counts per width. The rates above
+exclude the counter run. The counter does not measure device time.
+
+```sh
+p=evidence/g01-point-ud-20261217
+python3 -B tools/qualification/report-g01-point-ud.py "$p-r2" "$p-r4" "$p-r5"
+python3 -B tools/qualification/report-g01-point-ud.py "$p-r2" "$p-r4" "$p-r5" "$p-r6"
+python3 -B tools/qualification/test-point-f32.py
+```
+
 ## Terminal Bench Core-19
 
 The unchanged `git-leak-recovery` smoke passes **1/1 at the first attempt**

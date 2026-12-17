@@ -45,6 +45,18 @@ static int point_first_block() {
    r.start_pos=split; r.rows=2048-split; CHECK(!admitted(&r));
    r.rows=2048; CHECK(!admitted(&r));
  }
+ // Retained Q2 immediate-EOS cases, q2-eos-f32-attention-gpu-2026-10-10.json.
+ // Check selection for the complete and restored paths, including chunk zero.
+ for (unsigned length : {9765u,9753u}) {
+   for (unsigned start : {0u,9475u}) {
+     for (unsigned pos=start;pos<length;pos+=2048) {
+       r=valid; r.start_pos=pos; r.context_capacity=length;
+       r.rows=(length-pos<2048) ? length-pos : 2048;
+       CHECK(!admitted(&r));
+       CHECK(!lie_qwen_point_f32_plan(&r,LIE_GGUF_IQ2_XXS,LIE_GGUF_IQ2_XXS,LIE_GGUF_Q2_K,&plan));
+     }
+   }
+ }
  return 0;
 }
 static int q8_merge_plan() {
