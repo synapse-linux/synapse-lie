@@ -128,7 +128,9 @@ def compare(left, right):
     return delta
 
 
-def service(arm, cohort):
+def service(arm, cohort, *, speculative=None):
+    if speculative is None:
+        speculative = arm != "ar"
     for sample in cohort:
         advances = sample["calls_by_user"]
         check(sample["name"].split("-")[1] == arm and len(advances) == 8
@@ -136,7 +138,7 @@ def service(arm, cohort):
               and max(advances) <= sample["executor_calls"] <= sum(advances)
               and sum(advances) + sample["accepted"] == 1024
               and 0 <= sample["accepted"] <= sample["drafted"]
-              and (sample["drafted"] > 0) == (arm != "ar"), "invalid speculative row accounting")
+              and (sample["drafted"] > 0) == speculative, "invalid speculative row accounting")
     calls = sum(s["executor_calls"] for s in cohort)
     rows = sum(sum(s["calls_by_user"]) for s in cohort)
     accepted = sum(s["accepted"] for s in cohort)

@@ -1,3 +1,36 @@
+## December 17 — Rebuilt Q2 C8 controls
+
+The provider, benchmark and probe were built together from `e689239b5`.
+On Halo, the core selected cold-exclusive scheduling without a policy
+override. Each direct process ran eight distinct 8K inputs, 2K chunks,
+16K native context, no reuse, greedy TG128, thinking on. Pooled rates
+in tokens/s use four balanced cohorts of 65,536 PP and 1,024 TG each.
+
+| Q2 C8 | Explicit PP | Automatic PP | Explicit TG | Automatic TG |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 1152.52 | 1154.24 | 88.55 | 88.31 |
+| MTP | 1151.06 | 1151.58 | 86.80 | 86.87 |
+
+Automatic leaves four C8 selectors unset on the same tuned build.
+The AR and MTP prefill difference was 0.23%. The remaining 1.64%
+MTP decode deficit accompanies 99 calls at 119.07 ms per call,
+versus 135 calls at 85.89 ms in AR. At this workload MTP needs a
+mean of 117.12 ms to match AR service time. All 128 timed sequences
+matched the earlier cold controls, including proposal counts.
+
+Four separate probes captured 32 exclusive prompt intervals and
+128 chunks with no interleaved prefill or new decode. One decode
+batch followed each release. Width rose from one to eight. All
+127 common target sections per user and the prompt logits matched
+across modes. These results cover the direct Halo core only.
+
+Replay the [linked controls](../tools/qualification/qwen-mtp-confidence/README.md#rebuilt-eight-user-controls)
+from `evidence/g01-q2-c8-integrated-20261217-r1/`. The initial
+payload identity assertion failed. Rechecking loaded sections and
+normalized symbols across 47 gfx1151 images passed, with distinct
+linker metadata. The first LeakSanitizer selector check failed under
+ptrace and passed outside it. All failures and exit codes are retained.
+
 ## December 17 — Mixed eight-slot prefill regression
 
 The C17 region fixture holds the first resumed prompt at a device

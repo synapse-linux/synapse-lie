@@ -1,5 +1,26 @@
 # Greedy vector proposal confidence on Halo
 
+## Rebuilt eight-user controls
+
+Run these checks at the qualification worktree root with the archived
+inputs. They perform offline verification only.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+python3 -B "$q/c8_integrated_result.py" evidence --table
+bash evidence/g01-q2-c8-integrated-20261217-r1/restart.sh
+```
+
+The replay checks build receipts, 47 gfx1151 objects, raw logs,
+review and release. It compares default and explicit values of
+the four C8 options for Panel16, prompt HC, paired GDN and packed
+verifier HC. Each of four orders has both configurations under AR
+and MTP. Other options stay fixed. Only the sixteen regular benchmark
+processes enter the clocks. Four separate observers check prompt
+ownership, ordered chunks, release, state and decode width. A passing
+replay does not qualify a different build, HTTP or cache configuration.
+
 ## Q2 C8 verification at fixed prompt selection
 
 Replay the released experiment from the root of the qualification

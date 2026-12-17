@@ -1,3 +1,53 @@
+## December 17 — Mixed serial Q2 C8 prompts
+
+Halo only. `g01-q2-c8-mixed-turns-20261217-r1` freezes
+`8eab1665484cd6ea0dce5cd41819a0c00aae1e993a7a952e5350a73205827fda`.
+The verified predecessor is the integrated window below. Same owner
+descriptor waiver. Acquire the registry exclusively and check boot,
+predecessor, KFD, model, backing, CPU, memory and storage before staging.
+One masked identity check, four original Q2 probes (direct and corrected
+tasks, AR and MTP). Seed four alternating 2K prefixes then run eight 8K
+requests with 2K chunks, 16K capacity, automatic RAM, no live or SSD hit,
+stop or TG128. Diagnostic only. CPU limit 100 °C, 300 s per model command,
+90 s review, 1,540 s total, 30 MiB stage within the 28 GiB campaign and
+300 GiB free floor. Collect hashes, review, retire owned groups under the
+registry, release and verify externally. No remote build, install, tuning,
+cleanup, service change or future grant.
+
+## December 17 — Rebuilt controls released
+
+Closed at 20:14:54 UTC. Two masked checks, 20 original-model commands
+and independent review exited 0. Verified all 139 artifact hashes.
+Peak CPU 92.375 °C. Strong closure
+`c951ba2b04a743de8f622d91874cf65ee615886e20e11abbb0d9a8b12ca35f79`,
+release `e06add738a380ec0c45abaf27d8a76a515b886544354f30ad221ae28d76cc6c3`.
+Two external scans found no owned processes or KFD clients. Model
+metadata matched. Remaining campaign budget 578,226,119 bytes.
+
+## December 17 — Rebuilt serial Q2 C8 controls
+
+Two verified copies of each December 16 Q2 dispatch and prefill trace
+collection (62 files) preserved on the build host. After a read-only
+preview, registry exclusion and identity, digest, KFD and usage checks,
+retired only the two duplicate bench images and four duplicate kernel
+trace CSVs from those two released stages. Empty profiler directories,
+release and strong receipts, manifests and other records remain intact.
+External recount confirmed 609,829,646 logical bytes retired and
+615,271,050 bytes of campaign headroom. Registry unchanged.
+
+Halo only. `g01-q2-c8-integrated-20261217-r1` freezes
+`3d3500d76077efd8b5a7a3d9ce101c52d226801d4dda8a31ff2297204ae61825`.
+Same owner descriptor waiver. Hold the registry exclusively, verify boot,
+predecessor, KFD, model, backing, CPU, memory and storage before stage.
+Two masked build checks. Four diagnostic probes and sixteen timed
+original Q2 cohorts, C8, 8K each, PP2048, TG128, native 16K. Compare
+automatic and explicit prompt and verifier selectors on the same rebuilt
+image in AR and MTP. Four balanced orders, no reuse. CPU 100 °C maximum,
+249 s per model command, 90 s independent review, 3,900 s total.
+48 MiB stage within the 28 GiB campaign, 300 GiB free floor. Hash,
+retire owned groups, release and verify externally. No remote build,
+install, tuning, cleanup, service, deployment or future grant.
+
 ## December 17 — Q2 serial verifier comparison
 
 Closed at 19:29:03 UTC. Both masked build checks, 23 original-model

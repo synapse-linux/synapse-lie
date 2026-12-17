@@ -36,8 +36,13 @@ The [verification comparison](docs/PROGRESS.md#december-17--q2-c8-verifier-compa
 held those prompt kernels fixed. MTP improved from 78.75 to 86.71
 aggregate decode tokens/s with deferred GDN and packed HC up, versus
 88.45 in AR. The source selects these verifier paths independently
-on the same eligible Q2 allocation. The rebuilt combination still
-needs a GPU check.
+on the same eligible Q2 allocation.
+
+The [rebuilt C8 comparison](docs/PROGRESS.md#december-17--rebuilt-q2-c8-controls)
+measured 1,154.24 PP and 88.31 aggregate TG in automatic AR, and
+1,151.58 PP and 86.87 aggregate TG in automatic MTP. Four separate
+traces showed 32 consecutive cold turns, with decode paused for
+all four chunks of each prompt. Eight rows decoded after the last turn.
 
 The [eight-user Q2 task check](docs/PROGRESS.md#december-17--q2-serial-task-quality)
 found no decode starts during 64 complete cold prefills. Eight rows
