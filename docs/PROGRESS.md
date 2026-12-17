@@ -278,6 +278,31 @@ deferred GDN fixed and paired controls before considering promotion.
 Verify the actual packed kernel independently of flag or binary presence.
 Keep AR, prefill and partial tails unchanged.
 
+## December 17 — Q4 MTP first block and storage reconciliation
+
+The 01:35 UTC read-only inventory on Halo found 398,355,263,488 bytes
+free (371.00 GiB). It counted 29,296,697,478 logical bytes under G01
+against the 28 GiB cap. The increase of 67,305,836 bytes exactly matches
+the new stage, including the 64,319,384-byte shared executable. The
+volume had 288 KiB less free at settlement than on admission. Later
+volume readings include any other writers. The
+[storage checks](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+still reserve 300 GiB free. No new SSD store was created.
+
+On the existing `41dc051f6` build, the Q4 MTP first PP2048 block at
+262,273 positions reached a median 814.13 tok/s with three heads and
+869.07 with four. The four paired PP differences span −41.20% to +17.35%.
+Two TG128 pairs lost more than 2%. **Keep three heads** for this case.
+All eight requests matched the reference output IDs and MTP counts.
+Two separate traces show 51.75 ms less attention work and gaps of
+788–901 ms before the first PLE gate sequence. Process reads occur
+inside both timed phases. Their file and stall cost remain unknown.
+
+The [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-mtp-first-block-at-release-capacity)
+checks 78 sealed hashes and the independent review. The runner released
+at 01:27:39 UTC and passed both external checks. All 399 offline tests
+passed. No dispatch or default changed.
+
 ## December 17 — Halo storage and campaign limits
 
 At 01:15 UTC the Halo volume held 398,355,709,952 free bytes (371.00 GiB).

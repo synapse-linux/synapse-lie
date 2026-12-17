@@ -1770,6 +1770,44 @@ apply to the unprofiled TG128 pairs and the Q2 MTP attention duration
 in its own trace. A failed gate is a valid result of a successful
 replay. Inspect `passed` per case and for the combined decision.
 
+### Q4 MTP first block at release capacity
+
+Replay the December 17 comparison from the unified checkout. The
+evidence root must retain `g01-q4-mtp-quad-first2k-20261217-r1`, the
+December 13 `g01-unified-long-quad-first2k-20261213-r1` control and the
+December 16 `g01-q2-sparse-dpp-auto-walk8k-20261216-r1` source image.
+The latter supplied the identical executable for both Q4 arms.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+val=../eco-p00-roadmap/docs/development/validation
+python3 -B -m unittest discover -s "$q" -p test_c1_q4_mtp_quad.py
+python3 -B "$q/c1_q4_mtp_quad.py" evidence --table
+set -o pipefail
+python3 -B "$q/c1_q4_mtp_quad.py" evidence \
+  --check-table "$val/G01-RETAINED-BASELINES-2026-12-10.md" |
+  cmp - "$val/g01-halo-q4-mtp-quad-2026-12-17.json"
+```
+
+The first request in each process uses the corpus walk with no restored
+tokens. Only arm B sets `LIE_DIAG_F32_LONG_QUAD=1`. Record PP/TG outside
+the profiler. Use the TG1 captures to check dispatch identity. Replay
+also verifies the stage inventory against the read-only post-release
+count. It leaves the host and the campaign registry untouched.
+
+For these serial C1 jobs the supervisor starts before the load timer.
+The bench publishes the input record after job completion. Let E be
+the load-to-ready duration, P and T the checkpoint PP and TG durations.
+Bound completion above by the earlier of the first observed publication
+and process exit, allowing for rounding and excluding the pre-launch
+residency scan. Call this limit L. All unassigned time S = L − E − P − T
+could precede or follow a phase. The guaranteed windows therefore run
+from E + S to E + P and from E + P + S to E + P + T. Each counter read
+lies between the previous timestamp and the end of the current sampled
+millisecond. Use differences only between two or more fully enclosed
+samples. Missing coverage remains unknown. These lower bounds include
+all process reads charged to storage. They cannot establish a PLE wait.
+
 ### C1 four-head F32 score reduction
 
 At `0ac672d25`, run A with `LIE_DIAG_F32_SCORE_SCATTER=0` and B
