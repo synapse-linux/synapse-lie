@@ -4,7 +4,7 @@
 [Model platforms](../README.md) · [Benchmark index](../../../README.md)
 
 Original Unsloth UD-Q4_K_XL weights, four verified shards, run on
-`pop@192.168.5.161` with Radeon 890M (`gfx1150`). The current ROCm 10
+`pop@192.168.5.161` with Radeon 890M (`gfx1150`). The October ROCm 10
 campaign uses Pop!_OS kernel `7.1.5-76070105-generic`, a pinned Fedora 43
 image through Docker-managed Distrobox. The initial AR baselines below use the
 older Point runtime. The later [modern MTP section](#modern-c17-core-mtp-vs-ar-on-the-gpu)
@@ -57,6 +57,42 @@ and full prefill/decode frontiers in the three-arm campaign. Earlier ROCm 7.2
 frontiers differ at every point, so the cross-stack rates are observations
 across changed kernel/runtime/container configurations, not a controlled
 quality-equivalent comparison.
+
+## December 17 development replay
+
+G01.D compared development build `9b95a36f1` with the October
+[`1877b03` multi-user reference](../../../2026-10-02/strix-point/rocm10-distrobox-multi/input/lie/measurements.jsonl).
+Both used the original Unsloth UD-Q4_K_XL shards (revision `38bb39ee`),
+the same Fedora 43 ROCm 10 image, identical physical IDs, 4,096 positions
+and no cached prefix. One warmup preceded three measurements per width.
+Use `synapse-lie-bench --suite multi --pp 2048 --prefill-chunk 2048 --tg 128
+--warmups 1 --repetitions 3 --users 1,8 --execution reactive` with the
+first shard as `--model` and a private JSONL path as `--output`. The original
+also tested C2, C4 and C6. This is the direct executor protocol.
+
+| Users | October PP / TG | December PP / TG | PP change | TG change |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 479.881 / 10.440 | 407.149 / 10.436 | −15.16% | −0.04% |
+| 8 | 474.092 / 32.837 | 402.122 / 32.826 | −15.18% | −0.03% |
+
+Rates are median aggregate tokens/s. C8 used 128 batches. All repeated
+outputs and logit hashes were stable within each width. Both new outputs
+first differ from October at token 12 (30825 → 4364). The two new widths
+share a prefill logit hash but first differ at generated token 53
+(13398 versus 27224). October matched across widths. Numerical and task
+qualification remain open.
+
+The new binary contains 32 gfx1150 HIP objects. The benchmark process
+was the only observed KFD client in 340 active samples. Peak sampled
+device GTT was 87,971,520,512 bytes. The highest sampled sensor was
+81 °C. These readings do not identify individual kernels. All four
+shards retained the same device, inode, size, mtime and ctime as October.
+The December run used Docker directly. October used Distrobox. The
+current provider also enables the F32 prefill correction from
+`b7344f790`. Neither difference alone establishes cause. Preserve the
+EOS fix and isolate the first numerical difference before acceptance.
+The owner released the node with its router stopped. It remained stopped
+after removal of this run's container and staged runtime files.
 
 ## Terminal Bench Core-19
 

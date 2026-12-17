@@ -1,3 +1,15 @@
+## December 17 — Point UD load and output comparison
+
+The corrected gfx1150 build `9b95a36f1` loads all four original UD
+shards and completes C1 and C8. The [matched subset](benchmarks/models/qwen3.8-flash-next/strix-point/README.md#december-17-development-replay)
+has slower prefill and divergent output at both widths. These findings
+keep ECO-P0-03 open. Independently replay the sealed Point release from
+the qualification worktree with
+`python3 -B tools/qualification/report-g01-point-ud.py evidence/g01-point-ud-20261217-r2`.
+The pinned image, shard identities, 2,048 prompt IDs, decode budget,
+precision change and container transport difference are recorded separately.
+Two external checks found no remaining client, container or lease.
+
 ## December 17 — Isolate key prefetch in AR
 
 The [2K crossover](../tools/qualification/qwen-mtp-confidence/README.md#c1-key-prefetch-in-ar)

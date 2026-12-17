@@ -365,7 +365,9 @@ to the recurrent state of decoder layer 0. The corrected build records
 2,303.93/28.99 tok/s at C1 and preserves all 45 output streams at C1–C8.
 Its matched C1 walk reaches 1,367.81/25.85 tok/s at 262,015 physical tokens
 and preserves all 768 output IDs across six frontiers. The long walk has
-one sample per frontier. Broader Spark acceptance and Point remain open.
+one sample per frontier. Broader Spark acceptance remains open.
+The [Point UD replay](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#december-17-development-replay)
+shows a 15% prefill loss and diverging tokens with nearly unchanged decode rates.
 The later Spark release-preset comparison at 262,015 physical tokens
 measures 1,393.65 → 1,738.34 tok/s prefill with exact output IDs and prefill
 logits on the tested original Q2 C1 AR walks.
