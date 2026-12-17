@@ -1,6 +1,20 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Q4 reader waits across four and ten increments
 
+## Q4 profile and mode comparison
+
+Run `python3 -B tools/qualification/row-backing/residency/profile_join.py evidence ../eco-p00-roadmap/docs/development/validation`
+from the qualification tree. The replay rechecks both sealed walks and
+compares each 128-token sequence across AR and MTP within one profile.
+Both orders agree. The extended and explicit profiles match in all 40
+comparisons, including the per-mode counters. Default and explicit
+outputs differ in 24 of 40 comparisons, all after the 8K frontier.
+At 10K, output ID 11 becomes 1789 at zero-based index 2. Capture the
+frontier logits and compare both continuations under the same prefix
+before drawing a quality conclusion.
+
+## Reader and context experiments
+
 The [Q4 C1 context experiment](context/README.md) compares eager backing
 with a smaller initial mapping using the same reader. See its separate
 review and the two failed timing criteria before interpreting the 8K result.

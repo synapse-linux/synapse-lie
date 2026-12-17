@@ -85,6 +85,48 @@ comparison. Require a dispatch witness, numerical and task checks
 and controlled timings before changing any default. The release
 capacity and MTP selections do not consult this setting.
 
+## Native short C1 replay
+
+Build `923475623` for gfx1151. Use the warm-process command above with
+the native provider and no private relink. A is ordinary AR, B sets
+only `LIE_DIAG_F32_AR_KEY_PREFETCH=1` in AR and M adds only `--mtp`
+to A. Run Q4 ABM, then Q2 MBA. One process per arm, one recorded
+warmup and three fresh measured requests per process. Report medians
+in tokens/s for the prepared prefill phase and decode service.
+
+| Layout | A PP / TG | B PP / TG | M PP / TG | B vs A PP | B vs A TG |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 1,685.98 / 30.79 | 1,693.48 / 30.64 | 1,679.43 / 37.38 | +0.45% | −0.49% |
+| Q4 | 1,723.50 / 28.99 | 1,719.16 / 28.99 | 1,733.30 / 37.12 | −0.25% | +0.01% |
+
+Q4 B ranged from 1,659.45 to 1,734.03 PP. No sample was removed.
+The first Q4 A and B submissions accumulated at least 100,532,224
+and 537,804,800 bytes of process reads before the first emitted token.
+For the slowest measured B the corresponding lower bound is zero and
+the whole-turn upper bound is 21,745,664 bytes. The six frequency polls
+inside that initial interval span 2,783–2,786 MHz. These samples
+establish neither a cause for the delay nor the instantaneous kernel
+clock. The replay uses the previous sample's publication, the job's
+publication and its duration to bound the interval.
+
+All 24 requests matched 128 archived IDs. AR made 128 decode calls with
+zero proposals. MTP proposed / accepted 78 / 57 in 71 calls on Q2 and
+89 / 67 in 61 calls on Q4. The four predictor entries had zero dispatches
+in the prefill ledger. The 20 common dense entries agree across all six
+processes, with 696 calls per process. Attention reports 12 scalar dense
+calls per request. These counters do not resolve individual attention
+or expert kernels. Keep the switch off pending direct selection, quality
+and repeated timing checks.
+
+Replay using both the sealed native evidence and its sibling
+`g01-ar-key-lookahead-20261217-r1/remote/bench`. The two HIP containers
+differ by eight bytes in size. The replay compares executable and
+read-only sections of all 47 device objects and all 1,381 entry signatures.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/c1_ar_native.py evidence/g01-ar-key-native-20261217-r1
+```
+
 ## Confidence diagnostic
 
 This G01 diagnostic measures the probability of the draft head's local

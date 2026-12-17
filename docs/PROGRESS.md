@@ -1,3 +1,23 @@
+## December 17 — Native C1 prefill and decode
+
+The [integrated comparison](../tools/qualification/qwen-mtp-confidence/README.md#native-short-c1-replay)
+of `923475623` used the ordinary benchmark with no private link wrapper.
+At 2K with 4,096 positions, Q2 AR PP was 1,685.98 → 1,693.48 and
+Q4 AR PP was 1,723.50 → 1,719.16 tokens/s. MTP measured 1,679.43
+and 1,733.30 PP respectively. The predictor had zero observed dense
+prefill calls. Each process submitted the same 696 common dense calls.
+The family counters cannot identify the attention leaf or MoE work.
+Keep the setting off by default. All 24 jobs matched the archived
+output IDs and per-mode counts. Independent review, 50 artifact hashes
+and two external release scans passed. Neither a task-quality check
+nor a full allocation run was part of this comparison.
+
+The separate [long Q4 replay](../tools/qualification/row-backing/residency/README.md#q4-profile-and-mode-comparison)
+holds the profile fixed across 60 AR/MTP pairs. Output differences
+track the change of profile after 8K. The first is at token 3 of the
+10K continuation. Keep the extension experimental pending numerical
+and task evidence.
+
 ## December 17 — Separate key prefetch from speculative decode
 
 The [warm-process replay](../tools/qualification/qwen-mtp-confidence/README.md#warm-process-control)
@@ -14,7 +34,7 @@ default unchanged. Both workspace tests and the source contract pass.
 The sanitizer workspace tests passed outside the tracing sandbox
 after LeakSanitizer reported an incompatible tracer inside it. The
 host syntax check passes with the existing narrowing warning on
-`max_half_cols()`. No inference claim for the new provider binding.
+`max_half_cols()`. The subsequent native comparison above covers C1.
 
 ## December 17 — Point UD load and output comparison
 
