@@ -153,6 +153,16 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>The two original slow starts had higher reader times. The measurements cannot isolate disk service. All 128 sequences and speculation counts matched the archive in the repeat. See the <a href="data/g01-halo-reverse-c8-2026-12-16.json">durations, stream hashes and sampled I/O</a> and the <a href="#g01-halo-physical-c8">original comparison</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-q2-c8-http-ssd">
+  <h2 id="g01-q2-c8-http-ssd">One prompt at a time after a server restart</h2>
+  <p>Strix Halo development build <code>e689239b5</code>, December 17. Each Q2 run saved two checkpoints to a private SSD store, stopped the server and started a new process with eight slots. Live and RAM reuse were disabled. Six streams were already generating when a cold prompt arrived.</p>
+  <div class="suite-map-table"><table id="g01-q2-c8-http-ssd-table"><thead><tr><th scope="col">HTTP Q2 SSD</th><th scope="col">Cold turns</th><th scope="col">Prefill calls</th><th scope="col">Decode starts inside cold</th><th scope="col">Full / partial reuse</th><th scope="col">Suffix batches</th><th scope="col">Eight-wide batches</th><th scope="col">IDs matching RAM</th></tr></thead><tbody>
+    <tr><td data-label="HTTP Q2 SSD">AR</td><td data-label="Cold turns">10</td><td data-label="Prefill calls">21</td><td data-label="Decode starts inside cold">0</td><td data-label="Full / partial reuse">2851 / 2787</td><td data-label="Suffix batches">3</td><td data-label="Eight-wide batches">43</td><td data-label="IDs matching RAM">720</td></tr>
+    <tr><td data-label="HTTP Q2 SSD">MTP</td><td data-label="Cold turns">10</td><td data-label="Prefill calls">21</td><td data-label="Decode starts inside cold">0</td><td data-label="Full / partial reuse">2851 / 2787</td><td data-label="Suffix batches">3</td><td data-label="Eight-wide batches">20</td><td data-label="IDs matching RAM">720</td></tr>
+  </tbody></table></div>
+  <p>Each cold prompt paused decode until completion or safe cancellation. A full hit skipped prefill. The partial hit held the prefill turn for all four chunks of its 5,428 new tokens. Other users could decode between those chunks. The counts cover one diagnostic run per mode, including setup and follow-up. <a href="data/g01-halo-q2-c8-http-ssd-2026-12-17.json">Process traces, cache counters and output hashes</a>.</p>
+</section>
+
 <section class="manual-section" aria-labelledby="g01-q2-c8-http-turns">
   <h2 id="g01-q2-c8-http-turns">A disconnect during an eight-user prefill</h2>
   <p>Strix Halo development build <code>e689239b5</code>, December 17. Six Q2 streams paused while a cold prompt ran. A prefix hit arrived during that prompt, filling the last slot. The next request received HTTP 429. When the cold client disconnected during its second chunk, the six streams resumed together after the provider returned.</p>
