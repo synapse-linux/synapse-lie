@@ -7,6 +7,10 @@ review and the two failed timing criteria before interpreting the 8K result.
 The [20K replay](context/README.md#ten-frontier-diagnostic) also checks
 the first growth during decode, prefill and snapshot restore.
 
+The [late prefill comparison](late/README.md) holds the initial mapping
+fixed and changes two explicit MTP dispatch conditions independently.
+It preserves the original timers and shows which repeat missed each gate.
+
 This private G01.B observer extends [the walk probe](../walk/generate.py).
 Only the qualification CMake project under `../walk` builds the synthetic
 reader. The normal server and benchmark have no added survey or logging.

@@ -1,3 +1,20 @@
+## December 17 — Q4 shared MTP prompts after 8K
+
+The [C1 host comparison](../tools/qualification/row-backing/residency/late/README.md)
+passed independent review and offline replay. All eight walks matched
+10,240 archived token IDs and exact draft counts. Both late paths
+together cut summed PP time by 471 and 2,531 ms. Reader waits account
+for 2,032 ms of the second difference. That order missed the full TG
+gate by 32 ms. Neither path alone passed both orders. Automatic profile
+selection also changes after 8K. Keep it separate from the MTP exclusions
+in the next test. Production and the device image are unchanged.
+
+Logs in `evidence/g01-q4-late-prefill-20261217-r1/` include all 62
+verified artifacts, release and two empty post-release scans. Available
+space finished at 377.66 GiB, up 304.58 GiB net since December 16.
+The inventory charged 69.90 MiB for this stage. It leaves 275.74 MiB
+under the cumulative 28 GiB cap before any further reservation.
+
 ## December 17 — Q4 page coverage from sealed walks
 
 The [offline page replay](../tools/qualification/row-backing/residency/context/README.md#prompt-pages-and-waits)

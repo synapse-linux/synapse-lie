@@ -149,8 +149,13 @@ results keep the alternative experimental.
 An [offline replay of the same Q4 walks](tools/qualification/row-backing/residency/context/README.md#prompt-pages-and-waits)
 also found a gap after 8K. With observed waits and page surveys
 accounted for separately, the MTP prefill remainder exceeded AR by
-82–87 ms per 2,048-token block at 10K–20K. The cause remains open.
-Published throughput still uses the full prefill timer.
+82–87 ms per 2,048-token block at 10K–20K. A subsequent
+[Q4 dispatch comparison](tools/qualification/row-backing/residency/late/README.md)
+enabled the packed GDN panel and deferred residual for the shared MTP
+prompt under explicit overrides. It recovered 85 and 82 ms of that
+remainder in the two orders. Published rates still use the full timers.
+Decode took 32 ms longer over six blocks in the reverse order, so the
+experimental predicates remain out of production.
 
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.
