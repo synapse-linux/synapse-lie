@@ -21,6 +21,13 @@ The [Q4 HTTP trace](docs/PROGRESS.md#december-17--q4-http-cold-intervals)
 shows one uninterrupted cold prompt at a time and decode batches growing
 to eight rows. The earlier direct C8 rates used FAIR.
 
+The [matched Q2 AR and MTP run](docs/PROGRESS.md#december-17--matched-q2-ar-and-mtp)
+on the shared core confirmed 24 exclusive intervals across three probes.
+For eight cold 8K prompts, Panel16 and deferred HC raised MTP prefill
+from 1,132.80 to 1,152.65 tokens/s (+1.75%) against 1,152.10 in AR.
+Aggregate decode reached 88.29 tokens/s in AR, 78.58 in ordinary MTP
+and 78.74 with both prompt switches. Verification stayed unchanged.
+
 The [Q2 C8 MTP traces](docs/PROGRESS.md#december-17--eight-serial-q2-prompts)
 cover eight distinct 8K prompts in each of two runs. All 16 cold
 intervals completed four chunks without another prompt or a decode

@@ -2927,6 +2927,99 @@ python3 -B -m unittest discover -s "$q"
 python3 -B "$q/gdn_serving.py" --ssd-finish evidence/g01-unified-gdn-ssd-cohort-20261213-r1
 ~~~
 
+## Matched Q2 AR and MTP with eight serial prompts
+
+The comparison uses the preceding serial test's two executables. The
+timed one has no capture wrappers. A is AR, M is ordinary greedy MTP and
+B is MTP with Panel16 and deferred HC enabled for eligible target prompt
+chunks. To reproduce B, set `LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16=1` and
+`LIE_DIAG_QWEN_Q2_MTP_C8_HC=1` on the optimized gfx1151 build at
+16,384 positions and eight slots, with shared target prefill enabled.
+Use zero for both switches in M. The input corpus is the same in A, M
+and B. These switches do not enable deferred GDN pairs or packed HC up
+projection during verification. The CPU check compiles the corresponding
+predicates from the pinned provider. Each selector combination gets its
+own process because some selectors are read once. This checks eligibility
+only. In particular a packed HC call requires more than eight target
+positions, whereas a deferred GDN pair requires eight eligible sessions
+with two positions each.
+
+The three probes compare eight cold prompts per mode. Each trace starts
+with eight admissions. The replay pairs the grant with the same user's
+four host returns, the final state, the release and the next decode.
+It checks each reservation, token advance and input position. The
+frontiers use role and layer as keys because the predictor adds sections
+to the layout. The scalar in the AR layout is zero. Lazy MTP sets the
+predictor cursor to 8,191, with four zero-filled layer 48 histories.
+Both MTP probes must agree on every section. A matching frontier checks
+this prompt and does not qualify different inputs or restored state.
+
+The 18 timed starts cover each permutation once. Keep all six
+observations in each mode. The phase rates use 65,536 processed input
+tokens and 1,024 delivered output tokens per cohort. Pool equal work by
+summing nanoseconds before dividing. Each batch counts once in the
+executor cost. Break-even divides AR service time by the number of MTP
+calls at equal output length. Per-user gaps include service for peers.
+Summing gaps can count the same pause many times. Use the wall clock
+for whole-cohort throughput.
+
+From the unified worktree with the retained December 16–17 evidence,
+including `g01-q2-c8-mode-serial-20261217-r1` and the controls below,
+replay locally without adding a GPU window.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+provider=.deps/gufo-state-access-g01-q4-key-auto-prov-r1
+python3 -B "$q/c8_phase_routes.py" "$provider" --sanitize
+python3 -B -m unittest discover -s "$q" -p 'test_c8_serial*.py'
+doc=../eco-p00-roadmap/docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+python3 -B "$q/c8_serial_compare.py" evidence --table --check-table "$doc"
+```
+
+### Long task inputs for the next Q2 check
+
+The earlier packed HC HTTP test used 4K capacity and 512-token chunks.
+Even with the switches set it could not qualify the two C8 prefill
+selectors. Use a distinct fixture for task checks at 16K capacity.
+Start from the 16 archived short prompts. Reproduce their exact IDs
+using the original template before constructing longer inputs. Prefix
+the first user turn with unrelated, deterministic numbered records.
+For each task the direct and corrected prompts have identical first
+three chunks, then differ within the fourth. The corrected turn keeps
+the original fixed acknowledgement. These are separate task variants.
+Keep the original scores separate.
+
+The optional native replay builds a temporary metadata fixture from
+the pinned 12 MiB GGUF prefix with a single stub tensor. It runs only
+the C17 tokenizer against the trusted rendered text and compares every
+ID with the independent ASCII BPE result. Neither encoder runs the model.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+build=build/g01-q2-gdn-normal
+cmake --build "$build" --target test-qwen-gguf-tokenizer
+"$build/test-qwen-gguf-tokenizer"
+python3 -B "$q/c8_serial_quality_inputs.py" evidence --check-native "$build"
+```
+
+Use the corresponding sanitizer build with `--sanitize`. The inputs
+require `g01-q2-sparse-dpp-auto-quality-20261216-r1/q2-prefix.bin`
+and the `g01-q2-hc-mixed-quality-20261217-r3/remote` request witnesses.
+With an explicit `--output` pointing to a new directory, the generator
+also writes two JSON arrays of 65,536 tokens each. Expected SHA256
+
+* `direct.json` — `2f8f3b8ef9bc8fd528e0b3f5f009574fcab5526a74b5d89dbbfb3236b350bc66`
+* `corrected.json` — `5e6d4bc43894781fa159c3e6f75f78abaf002bed5c773f6cabdabea0f221db54`
+
+For a future coordinated comparison keep eight users, 8,192 physical
+tokens per user and stride 8,192, chunk 2,048, native RoPE, thinking
+off, greedy output capped at 128 and ordinary stopping. Compare the
+same eight answers per group in AR, ordinary MTP and prefill-only MTP
+with the independent `gdn_quality.oracle()` and `score()` checks.
+Report all errors and terminal IDs. Run cold comparisons before testing
+reuse. For a suffix test confirm an actual compatible 6,144-token hit
+and report recomputation separately. Common text alone proves no hit.
+
 ## Eight serial Q2 prompts on December 17
 
 The direct core uses the default multi-user scheduler. Eight users each

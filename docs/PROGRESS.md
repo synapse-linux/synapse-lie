@@ -1,3 +1,43 @@
+## December 17 — Matched Q2 AR and MTP
+
+G01.B/C on Halo `c3e7edde6`. The [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#matched-q2-ar-and-mtp-with-eight-serial-prompts)
+uses `evidence/g01-q2-c8-mode-serial-20261217-r1/`. Six orders of three
+modes used the preceding bench executable with the default cold-exclusive
+policy. Each of eight users supplied a distinct 8,192-token prompt in four
+chunks of 2,048 and received 128 generated tokens. Native 16K context,
+no cache reuse. Phase rates in tokens/s, with one charge per completed
+batch.
+
+| Eight-user Q2 | Pooled PP | Median PP | Pooled TG | Median TG | Calls per cohort | Mean ms per call |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 1152.10 | 1151.65 | 88.29 | 88.37 | 135 | 85.92 |
+| MTP | 1132.80 | 1132.91 | 78.58 | 78.70 | 99 | 131.63 |
+| MTP + Panel16 and HC | 1152.65 | 1152.49 | 78.74 | 78.75 | 99 | 131.36 |
+
+The prefill-only switches raised pooled MTP PP from 1132.80 to 1152.65
+(+1.75%) against 1152.10 AR. Aggregate TG was 88.29 AR, 78.58
+ordinary MTP and 78.74 with both switches. The two switches left the
+verification path unchanged.
+
+The prefill gain repeated in all six orders and exceeded the preceding
+1.361% control spread. The +0.20% pooled TG change between MTP modes
+stayed inside the separate 2.160% spread. Both MTP arms
+accepted 330 of 686 proposals per cohort. Their 99 calls cost more
+than the 135 AR calls. To match AR with the combined prefill selection
+would require 117.16 ms per call, a 10.81% reduction at fixed output.
+The two prompt switches remain available independently. No change
+to the default or the decoder follows from this measurement.
+
+All 144 timed outputs matched. The three separate probes showed
+24 complete FIFO prompt intervals and zero conflicting starts.
+One batch resumed between owners. The eighth release admitted eight
+decode rows. All 127 common non-cursor sections per user matched,
+including the logits. Both MTP captures matched on all 135 sections.
+The older short HTTP fixture could not exercise the 16K / 2K selector.
+The long fixture reproduced the original 16 task inputs before
+extension, then verified 131,072 physical IDs with both encoders.
+Long task grades and partial KV restore still require model runs.
+
 ## December 17 — Eight serial Q2 prompts
 
 G01.B/C on Halo `c3e7edde6`.

@@ -1,3 +1,32 @@
+## December 17 — Matched Q2 mode window released
+
+Both masked checks, three untimed probes, 18 timed starts and the
+independent reviewer exited zero. All 143 collection hashes verified.
+Peak CPU was 92.75 °C. Strong closure
+`f23832f2e632860cf5aa79d2905d7727f26ca8b3a375822a993a3d2855f28676`
+preceded release
+`f0043b1f2bd3098edc3da28a170b6c76fc92063b2ab856139ddf579c5f34ad67`
+at 2026-12-17T18:12:07.856404+00:00. Two empty external scans. No remaining job
+or grant. Host free space was 377.46 GiB with
+41,756,964 bytes left under the campaign limit.
+Recount before further staging.
+
+## December 17 — Matched AR and MTP with serial Q2 prompts
+
+`g01-q2-c8-mode-serial-20261217-r1` freezes
+`a6de01d1a63fc71f25b615809a7eb60809960d25382d008003e86f896ac5262b`.
+Same Halo owner waiver for the descriptors, exclusive registry admission
+and live boot, predecessor, KFD, RAM, CPU, model, backing and space checks.
+Reuse only the two verified executables from the immediately preceding
+inventory, read-only. Check each hash before staging, on each invocation
+and at retirement. Two masked identities and three untimed witnesses precede
+all six orders of AR, MTP and MTP with Panel16 and deferred HC. Original Q2
+at eight cold 8K prompts, 2K chunks, 16K capacity, TG128, no cache hit.
+Limit each model command to 249 s, review to 90 s, total to 3,900 s,
+CPU to 100 °C and stage to 24 MiB under 28 GiB with 300 GiB free.
+Review, hash, retire owned groups, release and verify externally. No
+remote build, tuning, deployment, deletion or future grant.
+
 ## December 17 — Serial Q2 check released
 
 The two masked checks, two probes, eight core cohorts and independent
