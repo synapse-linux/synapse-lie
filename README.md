@@ -245,6 +245,12 @@ worker I/O matched process read bytes on 32/32 calls. The largest
 wait reached 860 ms. All 16 pairs improved outside the wait and
 10/16 improved with the full cost included.
 
+With the [existing lossless row table](tools/qualification/qwen-mtp-confidence/README.md#native-c8-prefill-with-a-sealed-row-table)
+available on both arms, all 64 streams matched. The first comparison
+measured 1,593.62 AR and 1,593.42 MTP prefill tok/s on the grouped path.
+MTP prefill cleared its timing screen. AR improved twice but the two
+controls varied by 36.35%. These are C8 development results.
+
 The [Halo Q2 C8 input comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-input-crossover)
 uses one binary with two sets of eight physical 8K prompts. MTP reaches
 100.42 tok/s on the December 4 inputs and 79.16 on December 11 inputs.

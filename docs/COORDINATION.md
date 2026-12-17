@@ -1,3 +1,31 @@
+## December 17 — Q4 C8 native prefill with existing row storage
+
+Halo only, `g01-q4-c8-backed-20261217-r1`, plan
+`3f8eba35089abda751a0d0ad1cd0d108fff0aed2a2bba85d428e169737ac8a73`.
+Follow the released residency diagnostic below with the same ownership
+waiver, registry exclusion, boot, KFD, model, RAM, disk and 100 °C
+guards. One masked identity and eight original Q4 C8 cohorts on the
+same production image and eight distinct 2K slices, TG128, AR ABBA
+and MTP BAAB. Both arms require reuse of the existing row table and
+the recorded receipt with unchanged metadata. No new backing, profiler,
+server, remote build, SSD store, tuning or future grant. Separate PP
+and TG decisions. Allow 195 s per cohort, 1,750 s total including
+review under ownership, strong closure and release. Require 300 GiB
+free, 30,064,779,367 bytes initially, at most 64 MiB transient and
+1,600 new receipt bytes. Verify two local copies before retiring
+temporary duplicates and checking externally.
+
+Released 13:55:02 UTC. All eight cohorts, masked identity and
+independent review passed. The review confirmed reuse with zero
+setup bytes. Strong closure
+`bfaf77d4e7ef42d3398f8139f86955bc8c802f928ea8f4e2c5387e03bfc1dec8`,
+release `8820301a2f52113eac3f7c4536218f0057fd6ce76dd2e4ec1ff4e6fa3926bdab`.
+After external checks and verified duplicate retirement, three
+receipts consume 1,412 bytes. Inventory 30,064,780,779 bytes,
+receipt headroom 6,454 bytes, registry
+`23e9381cf1b61fe3d59c47f75718603e5831976daaa903602da780f11038c5e5`.
+No remaining reservation.
+
 ## December 17 — Q4 C8 sorted jobs and page residency
 
 Halo only, `g01-q4-c8-residency-20261217-r1`, plan

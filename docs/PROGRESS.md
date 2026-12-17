@@ -63,6 +63,19 @@ The isolated environment lacked both HOME and XDG_CACHE_HOME.
 The older C8 run used an existing 102,400,491,520-byte row table.
 Both its data and receipt still match the recorded metadata.
 
+The [native backed comparison](../tools/qualification/qwen-mtp-confidence/README.md#native-c8-prefill-with-a-sealed-row-table)
+in `evidence/g01-q4-c8-backed-20261217-r1/` restores the verified row
+table on all eight commands with no creation or scratch. MTP prefill
+passes both pairs (+9.01% and +8.88%) and the spread check. The AR
+pairs improve by 48.68% and 8.97%, but the 28.82% pooled change falls
+below the 36.35% spread. The eight first-control jobs took 1.86–2.16 s
+each. The second control took 1.40–1.41 s each. Retain the slow runs.
+Aggregate TG changes by +0.89% AR and +0.10% MTP, with no decoder
+change. All 64 streams, proposals and batch counts match the original
+native control by mode. The first local freeze compared the checkout
+revision to the build ID and failed. The corrected script checks each
+revision independently before launch.
+
 ## December 17 — Q4 expert arithmetic under matched decode
 
 The [component replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/README.md)

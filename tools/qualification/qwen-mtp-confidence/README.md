@@ -1900,6 +1900,37 @@ python3 -B -m unittest test_c8_q4_cross
 python3 -B "$q/c8_q4_cross_result.py" evidence
 ```
 
+#### Native C8 prefill with a sealed row table
+
+The [backed crossover](c8_q4_backed.py) repeats the first native order.
+Set the same XDG_CACHE_HOME on all eight commands to expose the
+already verified PLE rows. This tests the initial prefill route with
+either decoder. The backing is independent of KV reuse, which stays off.
+Do not infer a storage speedup by comparing separate windows.
+
+The qualified host already has both the 102,400,491,520-byte data file
+and its 256-byte receipt. Before admission require the original data
+and receipt identities from the physical C8 comparison. Recheck them
+throughout the window. An arbitrary empty cache directory could initiate
+a large copy and is unsuitable for this protocol. Reject any run with
+creation, a fallback, copy time, setup verification time or scratch space.
+Keep the same native binary and prior command order. Check raw streams,
+proposals and calls against the first native run. Score each phase against
+its own control spread and both paired orders. Include every job.
+
+Replay locally with the same dependencies as the native crossover.
+
+```sh
+set -eo pipefail
+q=tools/qualification/qwen-mtp-confidence
+r=tools/qualification/row-backing/residency/late/profile
+v=../eco-p00-roadmap/docs/development/validation
+export PYTHONPATH="$q:$r:$r/experts:$r/integrated/shared${PYTHONPATH:+:$PYTHONPATH}"
+python3 -B -m unittest test_c8_q4_backed test_c8_q4_prompt
+python3 -B "$q/c8_q4_backed_result.py" evidence |
+  cmp - "$v/g01-halo-q4-c8-backed-2026-12-17.json"
+```
+
 #### Earlier linked diagnostic, December 12
 
 The private masked link uses `seed_peers/relink-reads.py <empty-evidence-dir> --c8-f32`.
