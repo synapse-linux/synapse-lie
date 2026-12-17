@@ -15,7 +15,7 @@ def piece(source, begin, end):
     return source[start:source.index(end, start)]
 
 
-def fixture(root, candidate):
+def fixture(root, candidate, serial=False):
     folder = root/"src/models/qwen38_flash_next"
     engine = folder/"engine.cpp"
     executor = folder/"kernels/rocm/executor.cpp"
@@ -25,12 +25,17 @@ def fixture(root, candidate):
                 if candidate else
                 ("b68befa9be0a4c29c583c5b5bdb50912b6a543ccbc4d2e762ac2d22e4873b239",
                  "626f74a4b186287377d0199817ecb11d635f6bbd19f9650ffe29492eb48cfa49"))
+    if serial:
+        expected = ("1614f5aa38ddec5649e49ae821aa921281d913b1ed08926b8a23fba3db7fcd9b",
+                    "cccb7047932ec5261a349a979a8b0fe817105e9dd258419ada266adda1c07621")
     check((sha(engine), sha(executor)) == expected,
           "different provider, inspect the composed source again")
     code = executor.read_text()
     flags = piece(engine.read_text(), "exec.lie_c1_q2_mtp_gdn_panel16 =", "exec.lie_c1_grouped_q4_verify =")
     panel = piece(code, "static const bool q2_panel_enabled =", "const bool q4_late_panel =")
     hc = piece(code, "static const char* q2_residual_override =", "if (defer_q2_residual &&")
+    shared = (piece(code, "const bool share_mtp_prompt =", "const bool optimized_prompt =")
+              if serial else "const bool share_mtp_prompt = mtp;")
     # Positive prerequisites for an eligible unobserved, full Q2 text chunk.
     # This deliberately ends before shape, tensor binding and launch validation.
     return r"""
@@ -46,20 +51,30 @@ struct Tensor { GgmlType type; };
 struct Layer { Tensor ffn_gate_exps, ffn_up_exps, ffn_down_exps; };
 struct Options {
     bool lie_c1_q2_mtp_gdn_panel16, lie_c1_q2_mtp_prefill_hc;
+    bool lie_c1_q2_mtp_short_hc;
     bool lie_c8_q2_mtp_gdn_panel16, lie_c8_q2_mtp_prefill_hc;
 };
 struct Gates { bool panel, hc; };
-static Gates select_gates(unsigned width, unsigned capacity, unsigned start_pos, bool mtp) {
+static Gates select_gates(unsigned width, unsigned capacity, unsigned start_pos, bool mtp,
+                          bool prefill_phase=true, bool speculative=false, bool correction_hidden=false) {
     struct { unsigned decode_concurrency; } options{width};
     Options exec{};
 """ + flags + r"""
     const Options& options_ = exec;
-    struct { bool mtp_enabled_; unsigned max_context_; } session{mtp, capacity};
-    const bool share_mtp_prompt = mtp, speculative = false, correction_hidden = false;
+    struct {
+        bool mtp_enabled_;
+        unsigned max_context_;
+        bool LieSteeringActive() const { return false; }
+        unsigned PrefixLength() const { return 0; }
+        auto VisionLayout() const { return *this; }
+    } session{mtp, capacity};
+    const bool share_prefill = true;
+    auto LazyMtpPrefill = [] { return true; };
+    auto MtpTracePosition = [] { return UINT32_MAX; };
     const unsigned n = 2048, first_layer = 0, end_layer = 48;
     struct { unsigned num_layers; } c{end_layer};
     const Layer l{{GgmlType::kIQ2_XXS}, {GgmlType::kIQ2_XXS}, {GgmlType::kQ2_K}};
-""" + panel + hc + r"""
+""" + shared + panel + hc + r"""
     return {q2_panel, defer_q2_residual && retain_q2_residual};
 }
 int main(int argc, char**) {
@@ -76,6 +91,12 @@ int main(int argc, char**) {
                 bool c8 = w==8 && capacity==16384;
                 assert(mtp.panel==(allowed || (c8 && panel_opt)));
                 assert(mtp.hc==((allowed && i>0) || (c8 && hc_opt)));
+                if (argc > 2) {
+                    for (auto v : {select_gates(w,capacity,2048*i,true,false),
+                                   select_gates(w,capacity,2048*i,true,true,true),
+                                   select_gates(w,capacity,2048*i,true,true,false,true)})
+                        assert(!v.panel && !v.hc);
+                }
                 ar_panel+=ar.panel; ar_hc+=ar.hc;
                 mtp_panel+=mtp.panel; mtp_hc+=mtp.hc;
             }
@@ -91,9 +112,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("provider", type=Path)
     parser.add_argument("--sanitize", action="store_true")
-    parser.add_argument("--candidate", action="store_true")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--candidate", action="store_true")
+    version.add_argument("--serial", action="store_true")
     args = parser.parse_args()
-    source = fixture(args.provider, args.candidate)
+    source = fixture(args.provider, args.candidate, args.serial)
     include = Path(__file__).resolve().parents[3]/"include"
     with tempfile.TemporaryDirectory() as temp:
         output = Path(temp)/"gates"
@@ -107,4 +130,5 @@ if __name__ == "__main__":
                 if mask & (1 << bit):
                     env["LIE_DIAG_QWEN_Q2_MTP_C8_"+suffix] = "1"
             print("Panel16 opt-in", bool(mask & 1), "HC opt-in", bool(mask & 2), flush=True)
-            subprocess.run([str(output)] + (["candidate"] if args.candidate else []), env=env, check=True)
+            extra = ["candidate", "serial"] if args.serial else (["candidate"] if args.candidate else [])
+            subprocess.run([str(output), *extra], env=env, check=True)

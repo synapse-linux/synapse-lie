@@ -1,3 +1,32 @@
+## December 17 — Serial Q2 check released
+
+The two masked checks, two probes, eight core cohorts and independent
+review all exited zero. One read-only SSH observation timed out. The
+same supervisor finished the original plan. All 79 hashes verified.
+Peak CPU was 91 °C. Strong closure
+`fc9e8a5956c3353ac75f45d283b11eba927d2b5364adca4c3f1425aa093d0297`
+preceded release
+`d462c4180565ac8d1682fa8a5f85cf66adaf63da5975699abaa16211bbd71657`
+at 17:35:01 UTC. Two clear external scans. No remaining job or grant.
+The host had 377.46 GiB available. The retained campaign had just
+54,191,998 bytes left under its separate cap. Recount before staging.
+
+## December 17 — Verify serial Q2 prefill with eight users
+
+`g01-q2-c8-serial-20261217-r1` freezes
+`abe1747527c3b7f6bb4620d8beb118e57f332218992d9cfbf9a4b218f06cbffa`.
+Same Halo owner waiver for the five descriptors. Require exclusive
+registry access and live predecessor, boot, KFD, RAM, CPU, model,
+backing and disk checks. Two masked checks, two untimed captures
+and eight Q2 MTP core cohorts on `c3e7edde6`. Eight distinct 8K prompts
+with four 2K chunks each, TG128, reuse off, cold-exclusive default.
+Compare Panel16 and deferred HC independently in both orders. Require
+FIFO, no peer prefill or decode during ownership, resumption and eight
+rows outside it. Limit model commands to 249 s, review to 90 s, window
+to 2,700 s, CPU to 100 °C and stage to 48 MiB within 28 GiB total.
+Leave 300 GiB free. Review, collect, retire owned groups, release and
+check externally. No remote build, tuning, deployment or future grant.
+
 ## December 17 — Automatic Q4 AR check released
 
 The masked check, three probes, ten timed processes and independent

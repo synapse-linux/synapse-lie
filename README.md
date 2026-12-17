@@ -21,6 +21,12 @@ The [Q4 HTTP trace](docs/PROGRESS.md#december-17--q4-http-cold-intervals)
 shows one uninterrupted cold prompt at a time and decode batches growing
 to eight rows. The earlier direct C8 rates used FAIR.
 
+The [Q2 C8 MTP traces](docs/PROGRESS.md#december-17--eight-serial-q2-prompts)
+cover eight distinct 8K prompts in each of two runs. All 16 cold
+intervals completed four chunks without another prompt or a decode
+starting. Each release let every eligible sequence decode together,
+from one row after the first prompt to eight after the last.
+
 In the [Q4 C8 cold-exclusive measurement](docs/PROGRESS.md#december-17--q4-c8-cold-exclusive-timings)
 with eight distinct 2K prompts, grouped prefill improved pooled PP by
 10.68% in AR and 10.64% in MTP. The same 128 output streams matched the

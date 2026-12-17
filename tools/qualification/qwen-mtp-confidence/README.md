@@ -2927,6 +2927,44 @@ python3 -B -m unittest discover -s "$q"
 python3 -B "$q/gdn_serving.py" --ssd-finish evidence/g01-unified-gdn-ssd-cohort-20261213-r1
 ~~~
 
+## Eight serial Q2 prompts on December 17
+
+The direct core uses the default multi-user scheduler. Eight users each
+have a different 8,192-token input, four chunks, 128 generated tokens and
+16,384 positions. No KV reuse. The four selector masks follow the same
+order as the December 16 FAIR comparison. Record the first control even
+if it looks unusual. Use the two controls in this window for deltas.
+
+The CPU fixture extracts selection conditions from the measured provider.
+It checks the two independent switches at widths 1, 2, 7 and 8. At width
+eight and 16K capacity, AR already admits both paths for the first four
+full chunks. The two MTP switches act on eligible prompt work. The
+fixture rejects the MTP choices outside prefill and in verification or
+correction. Shape eligibility alone cannot establish device execution.
+
+The separate probe drains the scheduler trace, counts host calls at
+each provider return and hashes all typed sections and logits before
+the first decode. It links wrappers only into the diagnostic executable.
+The timing executable contains no wrappers. The replay checks each cold
+interval from acquisition through release, all seven gaps, batch width,
+token positions, reservations, per-user outputs and speculation counts.
+The two probes contribute no times to the table.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+provider=.deps/gufo-state-access-g01-q4-key-auto-prov-r1
+python3 -B "$q/c8_prefill_gates.py" "$provider" --serial --sanitize
+python3 -B -m unittest discover -s "$q" -p test_c8_serial.py
+doc=../eco-p00-roadmap/docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md
+python3 -B "$q/c8_serial_result.py" evidence --table --check-table "$doc"
+```
+
+The replay requires the retained private directories
+`g01-q2-c8-serial-20261217-r1` and the December 16 factorial controls.
+Inspect the individual PP and TG pairs before interpreting the pooled
+rates. A selection that clears the original screen needs independent
+task and restore checks before changing a default.
+
 ## Uneven C8 answers and the last AR row
 
 The [client](gdn_pair/quality_cases.py) issues eight different questions

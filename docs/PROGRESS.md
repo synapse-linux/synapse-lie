@@ -1,3 +1,31 @@
+## December 17 — Eight serial Q2 prompts
+
+G01.B/C on Halo `c3e7edde6`.
+[Replay the C8 checks](../tools/qualification/qwen-mtp-confidence/README.md#eight-serial-q2-prompts-on-december-17).
+With KV reuse off, all eight cold owners held four consecutive 2,048-token
+chunks in both traces. Zero competing prefill or decode starts occurred
+inside the 16 intervals. One batch ran in each gap, with all eligible
+users. Both runs reached eight rows, 99 decode calls and 694 rows total.
+All eight prompt states and logits matched. The diagnostic probes are
+separate from the timed processes.
+
+| Q2 MTP at 16K capacity | Pooled PP | Aggregate TG | PP vs off | TG vs off |
+| --- | ---: | ---: | ---: | ---: |
+| Off | 1140.93 | 79.60 | control | control |
+| Panel16 | 1146.34 | 78.64 | +0.47% | -1.22% |
+| Deferred HC | 1143.18 | 78.45 | +0.20% | -1.44% |
+| Both | 1153.17 | 78.42 | +1.07% | -1.49% |
+
+Two starts per setting. The combined path improved PP in both
+orders but fell below the +1.26% follow-up criterion. The controls
+varied by 1.36% PP and 2.16% TG. Both selectors remain available
+independently for prefill. The TG observation alone cannot identify
+a decode regression. The CPU fixture verifies selection separately
+for target prefill, speculative verification, correction and decode.
+All 64 timed output streams and per-user speculation counts matched
+the current control and the December 16 FAIR archive. Each cohort
+accepted 330 of 686 proposals. No task, restore or AR speed claim.
+
 ## December 17 — Automatic Q4 verification and scheduler recheck
 
 [Automatic replay](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q4-selection)
