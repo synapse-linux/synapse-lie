@@ -1,3 +1,58 @@
+## December 17 — Q2 C8 SSD MTP release
+
+MTP closed at 21:16:10 UTC. Masked preflight, seed, resume and
+independent review exited 0. Both copies matched all 40 hashes.
+Strong closure `6a3c3c761afb8dd52bb09aeccd1191e7667eb10759e2444d31e48283f5d9c583`
+and release `c69d4367ded45a8d1ad08f0952222c74367cd8cd66b7944689cd5dd52dac29de`.
+Two external scans were empty. Both ports were free. The maximum
+observed CPU temperature was 83.25 °C. With the registry and private
+store locked, retired the remaining 330,055,976-byte checkpoint
+after checking the inventory. No lease or reservation remains.
+The logical campaign has 499,345,990 bytes left, with 377.11 GiB
+free on the volume immediately after retirement. The settled read
+showed 377.41 GiB free with the same registry and inventory. Across
+the two probes the campaign grew by 867,498 logical bytes. Keep the
+two empty lock files and both receipts.
+
+## December 17 — Q2 C8 SSD AR release and MTP control
+
+AR exited 0 with review 0, 40 hashes, two empty external scans and
+free ports. Strong closure
+`20455443e262c2826d050c6226e2ab9f2559fe977e261890b0bd58cf78c95e96`,
+release `4b543828e1b215b473f8cf752017f870d8377165debed40c87fd41ae924eb38e`.
+After matching both copies and locking the registry and private store,
+retired its single remaining disposable snapshot (313,496,836 bytes).
+Keep the empty lock file. The campaign has 499,723,009 bytes left.
+Free space was 377.12 GiB. Logical retirement does not guarantee
+immediate physical reclamation.
+
+Freeze `g01-q2-c8-http-ssd-20261217-r2` (MTP) at
+`0c27635d3c275b3701dd2da9c6e626a8762dc83cb1cda4480ca0321b3d148c9a`.
+Same owner waiver, admission, AR reference executable, two lifetimes,
+storage, request, identity, retirement and time limits as the previous
+window. Enable embedded MTP and compare with its own RAM control.
+Use a distinct private directory. No other workload or future grant.
+
+## December 17 — Q2 C8 HTTP restart on private SSD
+
+Freeze `g01-q2-c8-http-ssd-20261217-r1` (AR) at
+`0cadc72169250ffd586186a8537212f06c754d46791c38e7958fc7a05c348366`.
+Same owner descriptor waiver and exclusive boot registry, live KFD,
+model, backing, private port, memory and CPU gates as the native
+observer below. Recheck that released binary and receipts. One masked
+identity check, two sequential localhost lifetimes (seed then resume)
+of the original Q2 observer, ports 59805/37297. Allow its ordinary
+SSD model identity check, read only. Same 13 attempts, max-active
+eight, 16K context and 2K chunks. Live and RAM reuse off. Limits of
+100 °C CPU, 500/620 s, 60 s review and 1,300 s overall. Reserve 16 MiB
+for evidence plus 440 MiB for a single new private sibling store
+named after the run with suffix `-ssd`. Bound staging RAM to 1 GiB.
+Charge both directories against 28 GiB and keep 300 GiB free.
+After collection, review, owned retirement, release, two external scans
+and duplicate inventory checks, retire only this unreferenced private
+store under the unchanged registry. Preserve all receipts and hashes.
+No shared cache change, remote build, install, deployment or future grant.
+
 ## December 17 — Native Q2 observer released
 
 The r2 masked check, AR, MTP and independent review all exited 0.

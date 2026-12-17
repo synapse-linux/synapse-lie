@@ -26,6 +26,11 @@ The [Q2 C8 RAM check](docs/PROGRESS.md#december-17--q2-partial-ram-results)
 matched all 48 cold states and output streams after restoring 6,144 tokens
 per user and computing only the remaining 2,048.
 
+The [eight-user HTTP restart](docs/PROGRESS.md#december-17--q2-c8-http-ssd-restart)
+verified the same serial prefill rule after a real SSD restore. One
+prompt owns all of its chunks. Cold turns pause decode. A validated
+partial hit lets peer decodes run between chunks of its own suffix.
+
 The [staggered HTTP check](docs/PROGRESS.md#december-17--staggered-q2-http-turns)
 verified that six ongoing streams paused for a cold prompt and resumed
 after its cancellation. AR and MTP each reached eight-row decode.

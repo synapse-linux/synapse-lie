@@ -1,3 +1,27 @@
+## December 17 — Q2 C8 HTTP SSD restart
+
+On the Halo `e689239b5` observer the default eight-slot policy
+kept all prefill turns serial after restart. Each mode wrote two SSD
+states, closed the first server and repeated the same HTTP bodies as
+the RAM control. We observed 10 cold turns, 21 provider prefill calls
+and zero new decode dispatches under cold ownership per mode. Six
+ongoing streams resumed after cancellation in chunk two. Request
+nine received 429. The 2,851-token hit skipped prefill. The partial
+hit restored 2,787 tokens and kept one turn for all four suffix chunks,
+with three peer decode batches between chunks. AR reached 43 eight-row
+batches and MTP 20. Both matched all 720 control IDs per mode.
+These diagnostic counts do not measure throughput or task quality.
+
+The [fixture](../tools/qualification/qwen-mtp-confidence/c8_http_ssd.py)
+reuses the released RAM driver and audits separately restarted job
+IDs. The [offline report](../tools/qualification/qwen-mtp-confidence/c8_http_ssd_result.py)
+recounts cold intervals and checks both sealed inventories, the cache
+source, output hashes and retirement of private files. Run
+`bash evidence/g01-q2-c8-http-ssd-20261217-r2/restart.sh` for the
+release chain, table and offline regression suite. The first AR
+status reader failed on a server-exit schema. Its corrected read
+passed independently of the observer. No provider or scheduler change.
+
 ## December 17 — Eight-slot SSD fallbacks on the host
 
 The [synthetic core SSD fixtures](../tests/test_core_ssd.c) hold the
