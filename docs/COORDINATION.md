@@ -1,3 +1,34 @@
+## December 17 — Q4 C8 sorted jobs and page residency
+
+Halo only, `g01-q4-c8-residency-20261217-r1`, plan
+`6f878217dca972af738c8db19f495587820ba2b10c832506942619403dba6a24`.
+Follow the released crossover below. Same owner waiver, registry
+exclusion, boot, KFD, model, RAM, disk and 100 °C CPU guards.
+One masked preflight and four original Q4 C8 cohorts with the same
+complementary masks and HIP section. Sample the sorted pages through
+a read-only file mapping before the pool starts each 2K gather.
+Count completed physical jobs, local cache hits and worker input
+blocks. All times are diagnostic. No profiler, server, tuning,
+remote build, SSD store, other work or future grant.
+
+195 seconds per cohort, 950 seconds total including masked review,
+strong closure and release. Initial inventory 30,064,777,949 bytes.
+At most 64 MiB transient and 1,600 new receipt bytes. Require 300 GiB
+free and two verified local copies before retiring temporary
+duplicates. Check retirement externally.
+
+Released at 13:36:46 UTC. All four cohorts and the independent review
+passed. The external check confirmed two empty scans, unchanged model
+metadata and the registry tail. Strong closure
+`10621c87b6bdd3c5a6fb5ec73bbd461b535794c4b32b38630297b753117767d2`,
+release `5a04d91d9749ffb50f457feda319ec8d6c73f485f584eccca7803a28991978c2`.
+After two local copies and retirement of the verified duplicates,
+three receipts consume 1,418 bytes. Retained inventory 30,064,779,367
+bytes, receipt headroom 7,866 bytes. Registry
+`a3a0db9c0215a9f0e1db9cf3839d27fa7d862e557a3e610679263f75511c4546`.
+The follow-up read-only extent query used the same file and release.
+No remaining reservation.
+
 ## December 17 — Q4 C8 paired read and dispatch observation
 
 Halo only, `g01-q4-c8-cross-20261217-r1`, plan

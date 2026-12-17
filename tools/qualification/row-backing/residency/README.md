@@ -230,3 +230,42 @@ python3 -B -m unittest discover -s "$z"
 python3 -B "$z/c8_read_cost.py" evidence "$v" |
   cmp - "$v/g01-halo-q4-c8-pages-2026-12-17.json"
 ```
+
+### C8 worker reads
+
+The private [generator](c8_instrument.py) checks the source hash
+before adding the [C8 observer](c8_survey.inc) and the existing
+sorted page survey to the buffered reader. Link its C17 object after
+the [prompt probe](../../qwen-mtp-confidence/seed_peers/c8-prompt.c)
+in the private benchmark. Preserve the native HIP image. Eight 32,768-row
+gathers are required. The observer maps the original table with
+PROT_NONE, samples mincore before dispatch and records worker hits
+and thread input blocks. Samples span time. A page may change state
+after observation. Decode uses the ordinary reader.
+
+The [review](../../qwen-mtp-confidence/c8_q4_survey.py) verifies the
+eight independent row and page signatures and bitmap lengths.
+The [offline join](c8_measure.py) removes cached jobs before counting
+missing pages, including rows crossing a 4 KiB boundary. A metadata-only
+FIEMAP query with flags zero records logical runs relative to the PLE
+view as [pages per extent, flags, repetitions]. The query stores no
+physical addresses. Count an intersecting extent once per prompt.
+This span cannot stand in for physical disk reads. Compare worker
+input in 512-byte units with the actual process counter separately.
+
+Run from the unified checkout with the sealed archives mounted under
+`evidence/`. The diagnostic relink preserves the GPU code. Use native
+cohorts for timing decisions. The shared helpers require NumPy
+and `llvm-readelf`.
+
+```bash
+set -eo pipefail
+z=tools/qualification/row-backing/residency
+v=../eco-p00-roadmap/docs/development/validation
+q=tools/qualification/qwen-mtp-confidence
+r=$z/late/profile
+export PYTHONPATH="$q:$r:$r/experts:$r/integrated/shared${PYTHONPATH:+:$PYTHONPATH}"
+python3 -B -m unittest discover -s "$z" -p 'test_c8_*.py'
+python3 -B "$z/c8_measure.py" evidence |
+  cmp - "$v/g01-halo-q4-c8-residency-2026-12-17.json"
+```

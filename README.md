@@ -240,6 +240,10 @@ In a [separate diagnostic](tools/qualification/qwen-mtp-confidence/README.md#per
 the grouped path finished prefill sooner on 13 of 16 matched pairs.
 Higher row-reader waits outweighed the advantage on the other three.
 All 32 streams matched the original outputs.
+In a [second instrumented check](tools/qualification/row-backing/residency/README.md#c8-worker-reads),
+worker I/O matched process read bytes on 32/32 calls. The largest
+wait reached 860 ms. All 16 pairs improved outside the wait and
+10/16 improved with the full cost included.
 
 The [Halo Q2 C8 input comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-input-crossover)
 uses one binary with two sets of eight physical 8K prompts. MTP reaches

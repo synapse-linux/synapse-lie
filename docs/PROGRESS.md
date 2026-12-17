@@ -50,6 +50,19 @@ exceeded this footprint in 11 of 32 observations and were zero
 in six. Reconcile issued jobs and physical page residency before
 assigning these reads to a specific cause.
 
+The [worker survey](../tools/qualification/row-backing/residency/README.md#c8-worker-reads)
+in `evidence/g01-q4-c8-residency-20261217-r1/` confirmed all 32 input
+signatures, output streams and decode counts. Of 79,470 initially
+missing pages needed after row hits, 79,440 fall in encoded extents.
+On all 32 prompts the workers' input blocks account for the process
+read bytes. Total call time improved on 6/8 AR and 4/8 MTP pairs.
+Time outside the reader wait improved on every pair. The median
+reductions there were 112.79 ms AR and 113.34 ms MTP. The survey
+adds its own cost. Keep the uninstrumented phase results above.
+The isolated environment lacked both HOME and XDG_CACHE_HOME.
+The older C8 run used an existing 102,400,491,520-byte row table.
+Both its data and receipt still match the recorded metadata.
+
 ## December 17 — Q4 expert arithmetic under matched decode
 
 The [component replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/README.md)
