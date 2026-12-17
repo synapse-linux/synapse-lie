@@ -65,6 +65,21 @@ static int library(struct dl_phdr_info *info,size_t size,void *opaque){
     return c->ok?0:1;
 }
 static int compare(const void *a,const void *b){return strcmp(*(const char *const *)a,*(const char *const *)b);}
+/* These startup selectors can change a homogeneous Q4 prompt's numerical
+ * path without changing the model, executable or AR/MTP policy string.
+ * Hash presence as well as value: any explicit profile field disables
+ * automatic filling of the other fields. Exclude unrelated LIE settings. */
+static bool qwen_prefill_setting(const char *entry) {
+    static const char *const prefixes[] = {
+        "LIE_QWEN_Q4_", "LIE_QWEN_GDN_", "LIE_DIAG_QWEN_Q4_",
+        "LIE_DIAG_QWEN_MIXED_GATE_ORDER=", "LIE_DIAG_QWEN_LATE_GDN_PANEL16=",
+        "LIE_DIAG_QWEN_GDN_SSM_PANEL16="
+    };
+    for (size_t i = 0; i < sizeof(prefixes)/sizeof(*prefixes); ++i)
+        if (!strncmp(entry, prefixes[i], strlen(prefixes[i]))) return true;
+    return false;
+}
+
 lie_status lie_state_identity_files(const int *fds,size_t count,const char *policy,lie_state_identity *out,lie_error *e){
     if(!fds||!count||count>65535||!policy||strlen(policy)>16384||!out)return LIE_INVALID;
     EVP_MD_CTX *hash=EVP_MD_CTX_new();if(!hash)return LIE_RESOURCE_LIMIT;
@@ -85,7 +100,8 @@ lie_status lie_state_identity_files(const int *fds,size_t count,const char *poli
     for(char **p=environ;ok&&p&&*p;++p){
         if(strncmp(*p,"GUFO_",5)&&strncmp(*p,"HIP",3)&&strncmp(*p,"HSA_",4)&&strncmp(*p,"ROCR_",5)&&
            strncmp(*p,"ROCBLAS",7)&&strncmp(*p,"AMD",3)&&strncmp(*p,"GPU_",4)&&strncmp(*p,"CUDA_",5)&&
-           strncmp(*p,"CUBLAS_",7)&&strncmp(*p,"NVIDIA_",7)&&strncmp(*p,"OMP_",4)&&strncmp(*p,"OPENBLAS_",9))continue;
+           strncmp(*p,"CUBLAS_",7)&&strncmp(*p,"NVIDIA_",7)&&strncmp(*p,"OMP_",4)&&strncmp(*p,"OPENBLAS_",9)&&
+           !qwen_prefill_setting(*p))continue;
         if(used==256||strlen(*p)>16384){ok=false;break;}env[used++]=*p;
     }
     qsort(env,used,sizeof(*env),compare);

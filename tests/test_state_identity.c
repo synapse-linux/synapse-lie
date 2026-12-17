@@ -35,6 +35,34 @@ static lie_state_identity identity(int a, int b, const char *policy, size_t expe
     return value;
 }
 
+/* A single executable can select different prefill arithmetic on restart.
+ * The descriptors and provider policy text remain identical in this test. */
+static void check_prefill_identity(int a, int b, size_t size) {
+    static const char *const keys[] = {
+        "LIE_DIAG_QWEN_Q4_AUTO_PREFILL", "LIE_QWEN_Q4_DEFER_RESIDUAL",
+        "LIE_QWEN_Q4_MXFP4_WIDE_DOWN", "LIE_QWEN_Q4_WIDE_MIXED_TILES",
+        "LIE_QWEN_Q4_WIDE_PAIR", "LIE_QWEN_GDN_PREFILL_FUSED",
+        "LIE_DIAG_QWEN_MIXED_GATE_ORDER", "LIE_DIAG_QWEN_Q4_LATE_RESIDUAL",
+        "LIE_DIAG_QWEN_LATE_GDN_PANEL16", "LIE_DIAG_QWEN_GDN_SSM_PANEL16",
+        "LIE_QWEN_GDN_WINDOW8"
+    };
+    for (size_t i = 0; i < sizeof(keys)/sizeof(*keys); ++i) assert(!unsetenv(keys[i]));
+    lie_state_identity base = identity(a, b, "policy", size);
+    for (size_t i = 0; i < sizeof(keys)/sizeof(*keys); ++i) {
+        assert(!setenv(keys[i], "0", 1));
+        lie_state_identity off = identity(a, b, "policy", size);
+        assert(!setenv(keys[i], "1", 1));
+        lie_state_identity on = identity(a, b, "policy", size);
+        assert(memcmp(&off, &on, sizeof(off)) && memcmp(&base, &off, sizeof(off)) &&
+               memcmp(&base, &on, sizeof(on)));
+        assert(!unsetenv(keys[i]));
+    }
+    assert(!setenv("LIE_DIAG_QWEN_MIXED_GATE_ORDER_EXTRA", "1", 1));
+    lie_state_identity restored = identity(a, b, "policy", size);
+    assert(!memcmp(&restored, &base, sizeof(restored)));
+    assert(!unsetenv("LIE_DIAG_QWEN_MIXED_GATE_ORDER_EXTRA"));
+}
+
 int main(void) {
     char first[] = "target-XXXXXX", other[] = "sidecar-XXXXXX";
     int a = mkstemp(first), side = mkstemp(other);
@@ -44,6 +72,8 @@ int main(void) {
     const off_t size = 1024 * 1024 + 17;
     assert(ftruncate(a, size) == 0 && ftruncate(side, size) == 0);
     assert(lseek(a, 123, SEEK_SET) == 123);
+    check_prefill_identity(a, -1, size);
+    check_prefill_identity(a, b, size);
     lie_state_identity pair = identity(a, b, "policy", size);
     lie_state_identity reversed = identity(b, a, "policy", size);
     assert(!memcmp(&pair, &reversed, sizeof(pair)));

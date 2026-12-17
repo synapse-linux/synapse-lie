@@ -258,6 +258,17 @@ cannot reuse a prefix calculated by a different numerical implementation. RAM
 checkpoints remain confined to the loaded model's state domain. DS4KVC framing
 and tensor layout do not change.
 
+The same build can resolve the routed Q4 and GDN prompt profile differently
+at process startup. The sorted SSD environment digest includes
+`LIE_QWEN_Q4_*`, `LIE_QWEN_GDN_*`, `LIE_DIAG_QWEN_Q4_*` and the individual
+`LIE_DIAG_QWEN_MIXED_GATE_ORDER`, `LIE_DIAG_QWEN_GDN_SSM_PANEL16` and
+`LIE_DIAG_QWEN_LATE_GDN_PANEL16` settings. It distinguishes an absent
+setting from an explicit zero. A single explicit profile field can change
+the defaults of the other four. Keep startup settings fixed for the process
+lifetime. A key change causes a conservative miss even if a particular
+request does not use the affected path. Recompute the prefix on demand.
+No cached payload is rewritten or deleted by the identity check.
+
 The guarded gfx1151 Qwen decode recipe adds its own numerical identity
 suffix. Finished checkpoints can include tokens produced during decode.
 Each build therefore selects SSD entries with its matching recipe hash.

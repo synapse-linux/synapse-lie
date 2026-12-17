@@ -1,3 +1,15 @@
+## December 17 — Separate Q4 prefill settings in the SSD identity
+
+The real file identity routine returned the same digest with automatic
+Q4 prefill disabled and enabled in one build. The new
+`state-ssd-bound-file-identity` assertions reproduced this before the
+fix. [The SSD key](reference/STATE.md) now distinguishes the Q4/GDN
+settings on both a single file and a shared target/predictor file.
+Eight focused checks passed in normal and ASan/UBSan builds. Logs and
+the negative fixture are in `evidence/g01-q4-profile-routing-20261217-r1/`.
+This is CPU identity coverage. A cache-disabled walk cannot prove SSD
+restart behavior or attribute a prefill slowdown to the SSD store.
+
 ## December 17 — Q4 shared MTP prompts after 8K
 
 The [C1 host comparison](../tools/qualification/row-backing/residency/late/README.md)
