@@ -210,3 +210,23 @@ python3 -B tools/qualification/row-backing/residency/pages_replay.py evidence |
 The proof covers only a graph fill and adjacent 4 KiB mappings on
 the recorded host. Wider reads, full cache transfers, graph-captured
 attention, cancellation and ownership in the model remain unverified.
+
+## Independent Q4 C8 page sets
+
+The complementary C8 probe uses eight independent 2,048-token
+requests. Restore the initial n-gram history for each request.
+The [offline reconstruction](c8_read_cost.py) checks the first
+row set against the retained original fixture. It counts every page
+touched by each predicted 320-byte row, including crossing rows,
+before any resident row hits or deduplication between users.
+The eight signatures are predictions for a future pre-submit
+survey. These records contain no direct page residency samples.
+
+```bash
+set -eo pipefail
+z=tools/qualification/row-backing/residency
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B -m unittest discover -s "$z"
+python3 -B "$z/c8_read_cost.py" evidence "$v" |
+  cmp - "$v/g01-halo-q4-c8-pages-2026-12-17.json"
+```

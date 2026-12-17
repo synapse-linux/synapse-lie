@@ -43,6 +43,13 @@ The host relink preserved the HIP image and inherited the libcrypto
 3/4 linker warning. Both masked build identity and original-weight
 execution passed.
 
+The [independent page reconstruction](../tools/qualification/row-backing/residency/README.md#independent-q4-c8-page-sets)
+resets n-gram history at each C8 user boundary. Predicted demand
+is 33,815–34,063 distinct 4 KiB pages per prompt. Process reads
+exceeded this footprint in 11 of 32 observations and were zero
+in six. Reconcile issued jobs and physical page residency before
+assigning these reads to a specific cause.
+
 ## December 17 — Q4 expert arithmetic under matched decode
 
 The [component replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/README.md)
