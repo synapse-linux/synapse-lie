@@ -191,6 +191,28 @@ python3 -B "$q/c1_ar_key_quality.py" evidence
 python3 -B -m unittest discover -s "$q" -p 'test_c1_*.py'
 ```
 
+### Automatic Q2 selection
+
+On `3cd7e3c8f`, repeat the same order and token stream. A now sets
+`LIE_DIAG_F32_AR_KEY_PREFETCH=0`, B leaves it unset and MTP stays
+automatic. Reuse the timing and output checks above. Compare each
+frontier with its earlier capture by mode. The expected MTP state
+includes the predictor sections.
+
+The private bench observer combines `c1_hc_witness.c` with the two
+attention wrappers in `c1_ar_key_observer.c`. Log key submissions
+only when `G01_CAPTURE_HC` is set. The executor loads a function pointer
+before its indirect call. Count returned calls in the three probes
+instead of counting direct call instructions. Require twelve successful
+ordinary submissions in A and twelve successful prefetch submissions
+in each of B and MTP. The linked observer shares the native device
+image. Both AR arms use the same host instrumentation. Keep the
+instrumented measurements separate from deployment claims.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/c1_ar_key_auto.py evidence
+```
+
 ## C1 key prefetch in AR
 
 Use the native C1 bench link line of `41dc051f6` with the C17 object

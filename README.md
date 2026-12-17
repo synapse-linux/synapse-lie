@@ -650,6 +650,12 @@ All four PP pairs improved. The selector leaves Q4, MTP, other
 capacities and decode unchanged. The diagnostic
 `LIE_DIAG_F32_AR_KEY_PREFETCH=0` restores ordinary AR key loading.
 
+On `3cd7e3c8f` the [automatic comparison](tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-selection)
+measured 1,682.33 / 30.76 with ordinary loads and 1,697.66 / 30.72
+with the default. All four AR prefill pairs improved. The paired
+median decode change was −0.045%. MTP controls measured 1,704.68 / 37.37
+and 1,696.42 / 37.40. These figures apply to the short C1 workload.
+
 ### Halo shared short prefill
 
 Same-binary medians in tokens/s at PP2048, chunk2048, TG128, C1, native

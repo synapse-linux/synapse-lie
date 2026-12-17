@@ -1,3 +1,30 @@
+## December 17 — Automatic Q2 AR path released
+
+All commands and the independent review exited 0. The external check
+verified all 92 artifact hashes and found no owned process or KFD
+client in either scan. Peak observed CPU 85.750 °C. Strong closure
+`2fe43aec085036592e9dae7742b2f7970112cebb5e9914e7e909e3c2cc033ffc`,
+release at 16:22:46 UTC
+`af31e35aaa01385ae15446ab2caa3be96a9f8871de7df8d6a900c4803a203fe9`.
+No ongoing reservation, deployment or future grant.
+
+## December 17 — Verify the automatic Q2 AR path
+
+`g01-q2-ar-key-auto-20261217-r1` freezes
+`ff71685ba9f717c0b55942b039b9162264c3aadac00e8407e2afbbda3da64876`.
+Same Halo owner waiver, registry, boot, CPU, KFD, RAM, model and row
+backing guards after the HTTP release. Bench from `3cd7e3c8f`, matching
+the native client device image. One masked identity, three untimed
+route and frontier probes and ten C1 processes on original Q2 weights.
+PP2048, chunk2048, capacity 4096, TG128, no reuse. MTP brackets AR
+ABBA BAAB, A disables prefetch and B uses the default. Keep the same
+timing and exactness criteria as the previous matched run. Require
+twelve successful target submissions per probe. 120 s per command,
+1,500 s total, CPU 100 °C. Allow 72 MiB for this uncompressed stage
+within the 28 GiB campaign and keep 300 GiB free. Review, collect,
+retire owned groups, release and verify externally. No remote build,
+profiling, tuning, service changes or future grant.
+
 ## December 17 — Q2 C1 key loading HTTP release
 
 The three servers exited normally. Independent review, collection

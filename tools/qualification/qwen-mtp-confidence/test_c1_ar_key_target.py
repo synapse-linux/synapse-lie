@@ -2,7 +2,7 @@
 """Counterexamples for the two independent phase gates and exact frontiers."""
 import unittest
 
-from c1_ar_key_target import decision, phase, require_frontiers
+from c1_ar_key_target import decision, phase, require_frontiers, require_path
 from c1_ar_key_quality import submissions
 
 
@@ -52,6 +52,21 @@ class KeyTarget(unittest.TestCase):
                 require_frontiers(dict(current, **{"ar-trial": wrong}), previous)
         with self.assertRaises(ValueError):
             require_frontiers(previous, previous)
+
+
+class KeyDispatchTests(unittest.TestCase):
+    def test_returned_targets(self):
+        for variant in "ABM":
+            path = "ordinary" if variant == "A" else "prefetch"
+            rows = [f"G01_KEY {path} 1 1"] * 12
+            require_path(rows, variant, True)
+            require_path([], variant, False)
+            for other in (rows[:-1], rows + rows[:1], rows[1:] + [f"G01_KEY {path} 0 1"],
+                          rows[1:] + [f"G01_KEY {path} 1 0"], ["G01_KEY wrong 1 1"] * 12):
+                with self.assertRaises(ValueError):
+                    require_path(other, variant, True)
+            with self.assertRaises(ValueError):
+                require_path(rows, variant, False)
 
 
 if __name__ == "__main__":

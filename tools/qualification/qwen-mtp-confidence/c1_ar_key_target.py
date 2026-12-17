@@ -54,6 +54,11 @@ def report(evidence):
           sha(remote / "bench") == sha(old / "remote/bench") == prior["assets"]["bench"]["sha256"]
           and sha(scope / "proof.json") == plan["build_receipt_sha256"] == prior["build_receipt_sha256"]
           and read(scope / "proof.json")["source"] == SOURCE, "unmatched build")
+    return replay(remote, plan, review, record, prior, ref_review["frontier"], SOURCE)
+
+
+def replay(remote, plan, review, record, prior, expected, source, *, automatic=False):
+    """Keep process order, timers, output and prefill state checks identical for both builds."""
     for name in ("model_assets", "tokens_sha256", "expected_counts", "archived_outputs", "storage"):
         check(plan[name] == prior[name], name + " changed")
     tokens = read(remote / "tokens.json")
@@ -69,15 +74,16 @@ def report(evidence):
             env = dict(PATH="/usr/bin:/bin", LANG="C", LC_ALL="C", LD_LIBRARY_PATH="/opt/rocm/lib")
             if probe:
                 env["G01_CAPTURE_HC"] = "1"
-            if variant == "B":
-                env["LIE_DIAG_F32_AR_KEY_PREFETCH"] = "1"
+            if variant == ("A" if automatic else "B"):
+                env["LIE_DIAG_F32_AR_KEY_PREFETCH"] = "0" if automatic else "1"
             command = read(remote / (key + "-command.json"))
             check(command["env"] == env and ("--mtp" in command["argv"]) == (mode == "mtp"), key)
             events = list(map(json.loads, (remote / (key + ".jsonl")).read_bytes().splitlines()))
-            check(events[0]["build_id"] == SOURCE, "wrong binary")
+            check(events[0]["build_id"] == source, "wrong binary")
             row = measure(events, mode, tokens, plan["archived_outputs"]["q2"],
                           plan["expected_counts"]["q2-" + mode], capture=probe)
             lines = (remote / (key + ".stderr")).read_text().splitlines()
+            require_path(lines, variant, automatic and probe)
             if probe:
                 # The HC witness labels resumed AR as R and resumed MTP as B.
                 frontier = capture(lines, "R" if mode == "ar" else "B")
@@ -89,7 +95,7 @@ def report(evidence):
                 runs[key] = row
                 clocks[key] = [{k: v for k, v in stamp.items() if k != "pre_token_freq_hz"}
                                for stamp in telemetry(remote, key)]
-    require_frontiers(probes, ref_review["frontier"])
+    require_frontiers(probes, expected)
     check(order == [s["name"] for s in plan["work"]] and runs == review["runs"]
           and probes == review["frontier"] and len(ledgers) == 10
           and all(row == ledgers[0] for row in ledgers), "order, review or dense path changed")
@@ -97,11 +103,17 @@ def report(evidence):
         return [runs[f"timing-q2-{route}-{suffix}"][metric]
                 for suffix in ("ad" if route == "mtp-base" else "abcd")]
     ar = {k: phase(rates("ar-base", k), rates("ar-trial", k)) for k in ("pp", "tg")}
-    return dict(window=record, source=SOURCE, reference_plan=HC_PLAN, bench_sha256=sha(remote / "bench"),
+    return dict(window=record, source=source, reference_plan=plan["source_plan"], bench_sha256=sha(remote / "bench"),
                 tokens_sha256=plan["tokens_sha256"], criterion=plan["qualification"]["criterion"],
                 process_order=order[1:], dense_prefill=ledgers[0], frontiers=probes, runs=runs,
                 io_bounds=clocks, ar=ar, outcome=decision(**ar),
                 mtp_brackets={k: rates("mtp-base", k) for k in ("pp", "tg")})
+
+
+def require_path(lines, variant, witnessed):
+    path = "ordinary" if variant == "A" else "prefetch"
+    expected = [f"G01_KEY {path} 1 1"] * 12 if witnessed else []
+    check([s for s in lines if s.startswith("G01_KEY")] == expected, "wrong key dispatch")
 
 
 if __name__ == "__main__":

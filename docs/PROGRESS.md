@@ -1,3 +1,23 @@
+## December 17 — Automatic Q2 AR verification
+
+The [integrated replay](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-selection)
+on `3cd7e3c8f` compared forced ordinary loads with the automatic
+prefetch path in four pairs. AR PP rose from 1,682.33 to 1,697.66
+tokens/s. The paired median improved 0.908% against a 0.404% control
+spread. TG moved from 30.76 to 30.72, paired median −0.045%. The
+median sum of the two measured phases fell 4.50 ms. Pair A took
+2.45 ms longer and the other three pairs improved.
+
+The first link audit counted only direct calls and failed. Both
+attention entries load through function pointers. The revised check
+located both loads and three untimed captures showed twelve returned
+target submissions each. Ordinary AR took the ordinary entry, automatic
+AR and MTP took prefetch. All 43 jobs matched their 128 reference IDs.
+The three captures matched the earlier full vocabulary and typed state
+by mode. Thirty measured turns had a zero process read upper bound.
+Keep the earlier HTTP controls separate. This does not qualify Q4,
+long prompts or deployment.
+
 ## December 17 — Q2 AR C1 key loading
 
 On `d5d67001f` a counterbalanced comparison isolated the same F32 key
