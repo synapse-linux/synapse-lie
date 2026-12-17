@@ -1,5 +1,30 @@
 # Greedy vector proposal confidence on Halo
 
+## Automatic Q4 C8 dispatch
+
+The [automatic test](c8_q4_auto.py) uses the same eight original
+PP2048 slices as the cold timing test. Run AR off, MTP automatic,
+MTP off and AR automatic with the sealed row file and no KV retention.
+Only the controls set `LIE_DIAG_QWEN_Q4_C8_F32_PREFILL=0`. Use the
+private [observer](seed_peers/c8-auto.c) linked with GNU `--wrap` for
+the four functions named by its wrappers. Keep the native benchmark
+and server unchanged. Verify the HIP image against the same-build
+native client. The previous timing build has a different image hash.
+
+Each bracket must contain one full prompt on the selected sequence.
+Record only successful grouped host returns inside the bracket. Require
+12 decisions, admissions and returns per automatic prompt and zero
+in controls. The [archived comparison](c8_q4_auto_result.py) checks
+every output, draft count and batch count against the previous study.
+These observations cannot establish GPU symbol execution or a speedup.
+
+With the same environment and archives as the timing replay below, run
+
+```sh
+python3 -B "$q/test_c8_q4_auto.py"
+python3 -B "$q/c8_q4_auto_result.py" evidence
+```
+
 ## Eight-user Q4 cold-exclusive timing replay
 
 The [frozen reviewer](c8_q4_exclusive.py) uses the multi-user default

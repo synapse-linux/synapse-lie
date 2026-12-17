@@ -1,3 +1,25 @@
+## December 17 — Automatic Q4 C8 route on original weights
+
+The [private host observer](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q4-c8-dispatch)
+on `a80caeb7a` confirmed 12 grouped launches per initial 2K prompt
+in both automatic arms and zero in both forced-off controls. All
+32/32 streams matched the earlier native AR controls. The 135 AR
+and 79 MTP executor calls per cohort also match across the two
+builds. MTP accepted 471 of 539 drafts on both settings. No new
+speed or general quality claim. The earlier HTTP trace covered
+multi-chunk exclusion. This run observed the new selector on the
+shared core with one full chunk per prompt.
+
+Private logs in `evidence/g01-q4-c8-auto-20261217-r1/`. The initial
+preflight assumed an HTTP-only receipt field. The second checked
+the native process groups and KFD plus live ports separately. Two
+polls preceded admission. A local syntax error was corrected before
+freezing. A check for direct calls missed the indirect launcher.
+The relocation and runtime counts confirmed that path. The masked
+links retained the libcrypto version warning. Local hash checks
+record the later fixture-only change separately from the provider
+inputs. Final replay, release and inventory checks passed.
+
 ## December 17 — Select grouped Q4 prefill per cold owner
 
 The [provider contract](reference/ABI.md#q4-c8-dense-prefill-control)

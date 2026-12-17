@@ -26,6 +26,9 @@ AR controls. Aggregate TG remained near 72 and 86 tok/s respectively.
 Those measurements used an explicit switch, the existing Q4 row table
 and 16K capacity. The [automatic selection](docs/reference/ABI.md#q4-c8-dense-prefill-control)
 additionally checks cold ownership and disables itself with KV retention.
+The [automatic route check](docs/PROGRESS.md#december-17--automatic-q4-c8-route-on-original-weights)
+confirmed 12 grouped host calls per prompt in both modes. All 32
+streams matched the earlier AR controls.
 
 In a [single-user prefill experiment](docs/PROGRESS.md#december-17--isolate-key-prefetch-in-ar),
 AR ran the same dense F32 attention kernel as MTP with zero draft tokens.

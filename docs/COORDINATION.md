@@ -1,3 +1,35 @@
+## December 17 — Automatic Q4 cold prefill released
+
+`g01-q4-c8-auto-20261217-r1` ran from 15:23:18 to 15:26:20 UTC.
+The masked preflight, four original-weight cohorts, independent
+review and submission exited 0. Peak CPU 86.375 °C. Both external
+scans found no owned process or KFD client. Model metadata and registry
+checks passed. Strong closure
+`26fdf73ea819c01e5cd98b250664a3d61f11246da5e1d571b40f8e2ebcc93e01`,
+release `96da6a6e319c705bb076d196e2cd315ed33601da05c4ffeedc876648b7ef8cdc`.
+Checked the 40 files in both local copies and retired 37 temporary
+duplicates. Three receipts remain (1,407 bytes). Campaign total
+30,064,786,447 bytes. Only 786 bytes of receipt allowance remain,
+with 377.55 GiB free on the filesystem. Reconcile this allowance
+before another Halo window. No outstanding reservation or grant.
+
+## December 17 — Observe automatic Q4 C8 cold prefill
+
+Halo only, `g01-q4-c8-auto-20261217-r1`, plan SHA256
+`7e70596d2b5bf59ccff8e720f0d02392a0e4d0d9a101f4fb60e2d5f5cf4d7073`.
+Follow the released native timing window below. Same owner waiver,
+registry guard, boot, KFD, model, RAM, sealed table and CPU checks.
+One masked identity and four sequential original Q4 C8 cohorts with
+PP2048, chunk2048, TG128 and 16K capacity. AR off, MTP automatic,
+MTP off and AR automatic. Observe returned host calls without altering
+the route. Require exact output streams and per-mode token counts.
+No timing claim. Bound each cohort to 195 s, total to 1,100 s, CPU
+to 100 °C. Begin at 30,064,785,040 retained bytes. Allow 64 MiB
+transient and 1,600 new receipt bytes. Independent masked review,
+owned retirement, registry release, external verification, two local
+copies before retiring duplicates. No new table, profiler, service,
+remote build, tuning, deployment or future grant.
+
 ## December 17 — Q4 cold-exclusive timing release
 
 `g01-q4-c8-exclusive-20261217-r1` ran from 14:41:25 to 14:53:13 UTC.
