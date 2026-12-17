@@ -1,3 +1,24 @@
+## December 17 — Separate Q4 prompt eligibility from decode timing
+
+The [matched AR continuation](../tools/qualification/row-backing/residency/late/profile/forced/README.md)
+on Halo compares the original Q4 C1 8K profile with its extension
+through the fifth 2,048-token block. In four fresh 10K runs the
+prefill benefit repeated in both orders. Forced decode did not show
+a consistent direction. Mean loss rose 0.00362 nats on this fixed
+128-token stream. Free generation and natural-stop quality remain
+separate gates.
+
+The integrated option belongs to each executor's prefill settings.
+Its C17 selector matches the experimental predicate and independent
+expectations on 54,526,160 cases. The optimized engine and executor
+objects compiled with matching generated headers. The ordinary
+host route, source composition and SSD identity tests pass. The
+route and identity tests also pass with sanitizers. Early checks
+selected format-only source and then used stale headers. The
+corrected check composes all selected headers and both translation
+units together. A pre-existing narrowing warning at max_half_cols
+remains. No integrated GPU qualification or default change is implied.
+
 ## December 17 — Matched Q4 expert inputs in the fifth block
 
 The [10K comparison](../tools/qualification/row-backing/residency/late/profile/experts/README.md)

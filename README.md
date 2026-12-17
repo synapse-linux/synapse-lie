@@ -180,9 +180,17 @@ Both profiles passed two pre-rendered 10K tasks. A subsequent
 [first-layer comparison](tools/qualification/row-backing/residency/late/profile/experts/README.md)
 found smaller errors with the extended profile for all ten routed
 experts on the last prompt token. Relative down error fell from
-1.2497% to 0.0556% against the decoded Q4 weights. This local result
-leaves task quality on differing continuations and matched decode
-cost open.
+1.2497% to 0.0556% against the decoded Q4 weights.
+
+The [fixed continuation check](tools/qualification/row-backing/residency/late/profile/forced/README.md)
+keeps 128 decode IDs identical. Full fresh 10K AR prefill improved
+35.17% and 27.54% in the two orders. Fixed decode changed +2.26%
+and −0.33%. The measured private profile is available for further
+qualification via `LIE_DIAG_QWEN_Q4_PREFILL_20K=1` in the integrated
+gfx1151 build. The engine reads this option at creation for C1 text
+prefill only. The default stays at 8K pending independent task
+quality checks and a GPU replay of the integrated build. The option
+does not select a decode kernel.
 
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.

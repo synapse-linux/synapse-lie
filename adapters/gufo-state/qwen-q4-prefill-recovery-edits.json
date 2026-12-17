@@ -5,12 +5,12 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "old": "    std::uint32_t max_speculative{1};",
-      "new": "    std::uint32_t max_speculative{1};\n    bool lie_c1_q4_prefill_profile{false};"
+      "new": "    std::uint32_t max_speculative{1};\n    bool lie_c1_q4_prefill_profile{false};\n    bool lie_c1_q4_extended_prefill{false};"
     },
     {
       "path": "src/models/qwen38_flash_next/engine.cpp",
       "old": "        exec.lie_steering_values=options.lie_steering_values;",
-      "new": "        exec.lie_c1_q4_prefill_profile = options.decode_concurrency == 1 &&\n            !static_cast<bool>(m->vision_ && *m->vision_) &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q4_AUTO_PREFILL\"));\n        exec.lie_steering_values=options.lie_steering_values;"
+      "new": "        exec.lie_c1_q4_prefill_profile = options.decode_concurrency == 1 &&\n            !static_cast<bool>(m->vision_ && *m->vision_) &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q4_AUTO_PREFILL\"));\n        exec.lie_c1_q4_extended_prefill = exec.lie_c1_q4_prefill_profile &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q4_PREFILL_20K\"));\n        exec.lie_steering_values=options.lie_steering_values;"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
@@ -40,7 +40,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "  const auto& layers = model_->layers();\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res",
-      "new": "  const auto& layers = model_->layers();\n  const bool ordinary_prompt = optimized_prompt &&\n      !session.LieSteeringActive() && MtpTracePosition() == UINT32_MAX &&\n      session.VisionLayout().PrefixLength() == 0 &&\n      Iq2DirectCommitContextAllowed(start_pos, n, session.max_context_);\n  bool automatic_q4_profile = false;\n#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n  if (options_.lie_c1_q4_prefill_profile && ordinary_prompt && !correction_hidden &&\n      first_layer == 0 && end_layer == c.num_layers && !wide_mixer_ &&\n      lie_gufo::activation_observer == nullptr &&\n      lie_qwen_q4_prefill_qualified_chunk(start_pos, n, session.max_context_)) {\n    const auto& first = layers.front();\n    automatic_q4_profile = first.ffn_gate_exps.type == GgmlType::kQ4_K &&\n        first.ffn_up_exps.type == GgmlType::kQ4_K && first.ffn_down_exps.type == GgmlType::kMXFP4;\n  }\n#endif\n  const lie_qwen_iq2_prefill_scope iq2_scope{\n      start_pos, n, session.max_context_, ordinary_prompt, automatic_q4_profile};\n  [[maybe_unused]] const auto& q4_profile = Q4PrefillPlan(automatic_q4_profile);\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res"
+      "new": "  const auto& layers = model_->layers();\n  const bool ordinary_prompt = optimized_prompt &&\n      !session.LieSteeringActive() && MtpTracePosition() == UINT32_MAX &&\n      session.VisionLayout().PrefixLength() == 0 &&\n      Iq2DirectCommitContextAllowed(start_pos, n, session.max_context_);\n  bool automatic_q4_profile = false;\n#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n  if (options_.lie_c1_q4_prefill_profile && ordinary_prompt && !correction_hidden &&\n      first_layer == 0 && end_layer == c.num_layers && !wide_mixer_ &&\n      lie_gufo::activation_observer == nullptr &&\n      lie_qwen_q4_prefill_chunk_selected(start_pos, n, session.max_context_, options_.lie_c1_q4_extended_prefill)) {\n    const auto& first = layers.front();\n    automatic_q4_profile = first.ffn_gate_exps.type == GgmlType::kQ4_K &&\n        first.ffn_up_exps.type == GgmlType::kQ4_K && first.ffn_down_exps.type == GgmlType::kMXFP4;\n  }\n#endif\n  const lie_qwen_iq2_prefill_scope iq2_scope{\n      start_pos, n, session.max_context_, ordinary_prompt, automatic_q4_profile};\n  [[maybe_unused]] const auto& q4_profile = Q4PrefillPlan(automatic_q4_profile);\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

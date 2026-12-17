@@ -119,6 +119,10 @@ lie_qwen_q4_prefill_plan lie_qwen_q4_prefill_plan_resolve(bool recovered_default
 /* C1 text and original Q4/MXFP4 admission is supplied by the backend. */
 bool lie_qwen_q4_prefill_qualified_chunk(uint32_t prefix_tokens,
     uint32_t chunk_tokens, uint32_t context_capacity);
+/* The experimental 20K range applies only to ordinary prompt chunks.
+ * The decode planner and speculative verifier never consume this switch. */
+bool lie_qwen_q4_prefill_chunk_selected(uint32_t prefix_tokens,
+    uint32_t chunk_tokens, uint32_t context_capacity, bool extended);
 /* Ordinary expert-major Q4 prefill is qualified through 128K. The diagnostic
  * can retain the 8K control or exercise the full 256K range. */
 uint32_t lie_qwen_moe_q4_mixed_gate_limit(const char *override);

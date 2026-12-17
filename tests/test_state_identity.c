@@ -40,6 +40,7 @@ static lie_state_identity identity(int a, int b, const char *policy, size_t expe
 static void check_prefill_identity(int a, int b, size_t size) {
     static const char *const keys[] = {
         "LIE_DIAG_QWEN_Q4_AUTO_PREFILL", "LIE_QWEN_Q4_DEFER_RESIDUAL",
+        "LIE_DIAG_QWEN_Q4_PREFILL_20K",
         "LIE_QWEN_Q4_MXFP4_WIDE_DOWN", "LIE_QWEN_Q4_WIDE_MIXED_TILES",
         "LIE_QWEN_Q4_WIDE_PAIR", "LIE_QWEN_GDN_PREFILL_FUSED",
         "LIE_DIAG_QWEN_MIXED_GATE_ORDER", "LIE_DIAG_QWEN_Q4_LATE_RESIDUAL",

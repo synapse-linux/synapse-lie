@@ -71,8 +71,15 @@ string(FIND "${engine}" "exec.lie_c1_q4_prefill_profile = options.decode_concurr
 if(q4_profile_c1 LESS 0)
   message(FATAL_ERROR "Automatic Q4 prefill lost its C1 guard")
 endif()
+string(FIND "${engine}" [=[exec.lie_c1_q4_extended_prefill = exec.lie_c1_q4_prefill_profile &&
+            lie_kernel_variant_enabled(false, std::getenv("LIE_DIAG_QWEN_Q4_PREFILL_20K"));]=] q4_extension)
+if(q4_extension LESS 0 OR code MATCHES "LIE_DIAG_QWEN_Q4_PREFILL_20K")
+  message(FATAL_ERROR "The Q4 extension must be opt-in at engine creation, outside the forward path")
+endif()
 foreach(expression IN ITEMS
-    "lie_qwen_q4_prefill_qualified_chunk(start_pos, n, session.max_context_)"
+    "lie_qwen_q4_prefill_chunk_selected(start_pos, n, session.max_context_, options_.lie_c1_q4_extended_prefill)"
+    "const bool optimized_prompt = prefill_phase && !speculative &&"
+    "options_.lie_c1_q4_prefill_profile && ordinary_prompt && !correction_hidden"
     "const auto& profile = Q4PrefillPlan(iq2_scope && iq2_scope->automatic_q4_profile)"
     "lie_qwen_q4_prefill_plan_resolve(true, &overrides)"
     "q4_profile.fused_gdn && !gdn_window8")

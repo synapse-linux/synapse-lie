@@ -176,6 +176,18 @@ int main() {
       CHECK(!lie_qwen_q4_prefill_qualified_chunk(prefix, 2047, 262273));
     }
     CHECK(!lie_qwen_q4_prefill_qualified_chunk(8192, 2048, 262273));
+    for (uint32_t prefix = 0; prefix <= 262144; prefix += 2048) {
+      CHECK(lie_qwen_q4_prefill_chunk_selected(prefix, 2048, 262273, false) == (prefix < 8192));
+      CHECK(lie_qwen_q4_prefill_chunk_selected(prefix, 2048, 262273, true) == (prefix < 20480));
+      CHECK(!lie_qwen_q4_prefill_chunk_selected(prefix + 1, 2048, 262273, true));
+      CHECK(!lie_qwen_q4_prefill_chunk_selected(prefix, 2047, 262273, true));
+      for (uint32_t n = 1; n <= 8; ++n)
+        CHECK(!lie_qwen_q4_prefill_chunk_selected(prefix, n, 262273, true));
+    }
+    CHECK(lie_qwen_q4_prefill_chunk_selected(0, 2048, 4096, true));
+    CHECK(!lie_qwen_q4_prefill_chunk_selected(2048, 2048, 4096, true));
+    CHECK(!lie_qwen_q4_prefill_chunk_selected(8192, 2048, 262272, true));
+    CHECK(!lie_qwen_q4_prefill_chunk_selected(UINT32_MAX, 2048, 262273, true));
     CHECK(!lie_qwen_q4_prefill_qualified_chunk(0, 2048, 4097));
     CHECK(!lie_qwen_q4_prefill_qualified_chunk(UINT32_MAX, 2048, 262273));
   CHECK(!lie_qwen_moe_q4_wide_down_eligible(&ud_q4, {true,true,false,false,

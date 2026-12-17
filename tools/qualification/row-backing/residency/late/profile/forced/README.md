@@ -93,3 +93,35 @@ cc -O2 -std=c17 -Wall -Wextra -Werror -pedantic -Iinclude -Isrc -I"$d" \
 unchanged HIP image, checks the release, rebuilds both contrasts from
 integer durations and keeps the separate score checks off the timing
 path. The result file contains hashes and aggregates only.
+
+## Integrated prefill selector
+
+For the next qualification use a fresh process with
+`LIE_DIAG_QWEN_Q4_PREFILL_20K=1` and a matched process with the
+option absent. The engine reads the option once per executor.
+Only the literal value `1` requests an extension. Disabling
+`LIE_DIAG_QWEN_Q4_AUTO_PREFILL` still disables the automatic profile.
+Leave individual component overrides unset. The state identity
+includes the new option. Keep the two state stores isolated.
+
+The additional eligible chunks start at aligned positions 8192
+through 18432 and contain 2048 tokens at capacity 262273. The
+existing C1, gfx1151, full-trunk, ordinary text, observer and Q4
+format checks apply to AR and shared MTP prompt work. The option
+does not change speculative verification, decode selection, the
+4096 capacity rule or the independent mixed-gate range. The
+integrated host objects have been compiled with matched headers.
+The [selector control](test_selector.c) compares the private and
+integrated predicates against independent expectations for both
+modes, all starts through 262144, eight capacities and 13 widths.
+This only verifies eligibility. Keep free AR and MTP GPU checks
+on the rebuilt provider open.
+
+```bash
+cc -O2 -std=c17 -Wall -Wextra -Werror -pedantic -Iinclude \
+    -ffunction-sections -fdata-sections "$f/test_selector.c" \
+    src/models/qwen_moe_vector.c -Wl,--gc-sections -o "$d/selector"
+"$d/selector"
+ctest --test-dir build/g01-q2-gdn-normal --output-on-failure --no-tests=error \
+    -R '^(qwen-expert-original-host-route|qwen-expert-selected-source-contract|state-ssd-bound-file-identity)$'
+```

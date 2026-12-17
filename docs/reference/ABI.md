@@ -4336,6 +4336,19 @@ when the geometry, capacity or ordinary prefill checks refuse the
 route. The Q4 diagnostic can request the earlier 8K control or the
 256K test range independently of the ordinary limit.
 
+The separate gfx1151 C1 Q4 automatic prefill profile retains its
+8K cutoff at capacity 262273. At engine creation the diagnostic
+`LIE_DIAG_QWEN_Q4_PREFILL_20K=1` extends eligibility through 20480
+for aligned 2048-token chunks only. It requires the automatic
+profile to be enabled and all original text, trunk and expert
+format checks to pass. It leaves the 4096 capacity rule unchanged.
+Only prefill consumes the executor setting. Saved-state identity
+includes the setting because prefill arithmetic may change the state
+seen by subsequent decode. The public C selector
+`lie_qwen_q4_prefill_qualified_chunk` retains the qualified range.
+`lie_qwen_q4_prefill_chunk_selected` accepts an explicit extension
+flag. Neither selector grants admission to a provider on its own.
+
 The optional gfx1151 C1 Q8 merge uses the same eight F32 partials
 and admits a one-row Q8_0 output projection of shape K6144/M2560.
 The ordinary adapter selects the route through the C17 planner and

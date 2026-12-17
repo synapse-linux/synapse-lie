@@ -204,10 +204,15 @@ lie_qwen_q4_prefill_plan lie_qwen_q4_prefill_plan_resolve(bool recovered_default
 
 bool lie_qwen_q4_prefill_qualified_chunk(uint32_t prefix_tokens, uint32_t chunk_tokens,
     uint32_t context_capacity) {
+    return lie_qwen_q4_prefill_chunk_selected(prefix_tokens, chunk_tokens, context_capacity, false);
+}
+
+bool lie_qwen_q4_prefill_chunk_selected(uint32_t prefix_tokens, uint32_t chunk_tokens,
+    uint32_t context_capacity, bool extended) {
     if (context_capacity == 4096)
         return prefix_tokens == 0 && chunk_tokens == 2048;
     return context_capacity == 262273 && lie_qwen_moe_q4_mixed_gate_prefix(
-        prefix_tokens, chunk_tokens, context_capacity, true, 8192);
+        prefix_tokens, chunk_tokens, context_capacity, true, extended ? 20480 : 8192);
 }
 
 uint32_t lie_qwen_moe_q4_mixed_gate_limit(const char *override) {
