@@ -133,7 +133,7 @@ static void cold_prefill_waits_for_decode_fence(void) {
     execution_fixture_reset(5,EXEC_FIXTURE_OK);
     lie_core_options o=options(8,false);
     lie_core *core=start(&o);
-    assert(lie_core_set_schedule_mode(core,LIE_SCHEDULE_COLD_EXCLUSIVE,NULL)==LIE_OK);
+    /* Use the multi-slot library default without an explicit mode override. */
     assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
     execution_fixture_hold_decode(1,true);
     execution_fixture_hold(2,true);
@@ -257,6 +257,8 @@ static void cancelled_cold_prefill_waits_for_region_retirement(void) {
 
 static void copy_wait_and_peer(void) {
     execution_fixture_reset(5,EXEC_FIXTURE_OK);lie_core_options o=options(8,false);lie_core *c=start(&o);
+    /* This control intentionally advances a second prompt during a copy wait. */
+    assert(lie_core_set_schedule_mode(c,LIE_SCHEDULE_FAIR,NULL)==LIE_OK);
     execution_fixture_hold_copies(true);lie_job *a=submit(c,1,4,1);
     for(unsigned n=0;n<5000 && execution_fixture_snapshot().events_live<2;++n)pause_short();
     assert(execution_fixture_snapshot().events_live>=2 && !fake_calls_snapshot().prefill);
@@ -270,6 +272,7 @@ static void copy_wait_and_peer(void) {
 }
 static void file_wait_and_parent(void) {
     execution_fixture_reset(5,EXEC_FIXTURE_OK);lie_core_options o=options(8,false);lie_core *c=start(&o);
+    assert(lie_core_set_schedule_mode(c,LIE_SCHEDULE_FAIR,NULL)==LIE_OK);
     execution_fixture_hold_reads(true);lie_job *a=submit(c,1,4,1);
     for(unsigned n=0;n<5000 && !execution_fixture_snapshot().reads_waiting;++n)pause_short();
     assert(execution_fixture_snapshot().reads_waiting==1); /* Exactly the one existing I/O worker. */

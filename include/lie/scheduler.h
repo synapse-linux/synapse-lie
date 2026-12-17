@@ -11,6 +11,8 @@
 /* FAIR reconsiders decode after each owner action and rotates preparation/
  * prefill jobs. SWEEP preserves the previous prefill-all-then-decode control.
  * COLD_EXCLUSIVE pauses decode across all chunks of one cold prompt.
+ * A direct core starts in FAIR with one slot and COLD_EXCLUSIVE with two
+ * through eight slots. The server requests COLD_EXCLUSIVE even at C1.
  * The owner never preempts a running operation to switch phases. */
 typedef enum {
     LIE_SCHEDULE_FAIR, LIE_SCHEDULE_SWEEP, LIE_SCHEDULE_COLD_EXCLUSIVE

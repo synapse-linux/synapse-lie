@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "scheduler.h"
+#include "scheduler_policy.h"
 #include <string.h>
 void lie_schedule_info_init(lie_schedule_info *out) {
     if(out)*out=(lie_schedule_info){.abi_version=LIE_SCHEDULER_ABI,.struct_bytes=sizeof(*out)};
@@ -7,9 +8,10 @@ void lie_schedule_info_init(lie_schedule_info *out) {
 void lie_schedule_event_init(lie_schedule_event *out) {
     if(out)*out=(lie_schedule_event){.abi_version=LIE_SCHEDULER_ABI,.struct_bytes=sizeof(*out)};
 }
-void lie_scheduler_init(lie_scheduler *s) {
+void lie_scheduler_init(lie_scheduler *s, unsigned max_active) {
     memset(s,0,sizeof(*s));lie_schedule_info_init(&s->info);
-    s->info.mode=LIE_SCHEDULE_FAIR;s->info.revision=1;s->info.counters_exact=true;
+    s->info.mode=lie_schedule_default(max_active);
+    s->info.revision=1;s->info.counters_exact=true;
 }
 void lie_scheduler_count(lie_scheduler *s,uint64_t *value) {
     if(*value==UINT64_MAX)s->info.counters_exact=false;

@@ -149,6 +149,8 @@ static void cache_restore_then_prepare_suffix(void) {
 static void ready_and_peer(void) {
   preparation_fixture_reset(2, false);
   lie_core *core = start();
+  /* The second cold prompt must be able to overtake the first in this control. */
+  assert(lie_core_set_schedule_mode(core, LIE_SCHEDULE_FAIR, NULL) == LIE_OK);
   assert(preparation_fixture_polls() == 0);
   lie_job *first = submit(core, 1);
   lie_job *second = submit(core, 2);
@@ -173,6 +175,8 @@ static void ready_and_peer(void) {
 static void unrelated_wake_does_not_poll_preparation(void) {
   preparation_fixture_reset(2, false);
   lie_core *core = start();
+  /* Exercise a live FAIR to SWEEP transition while a ticket is pending. */
+  assert(lie_core_set_schedule_mode(core, LIE_SCHEDULE_FAIR, NULL) == LIE_OK);
   lie_job *job = submit(core, 15);
   wait_submission(15);
   for (unsigned attempt = 0; attempt < 3000; ++attempt) {
@@ -281,6 +285,8 @@ static void prefill_and_release_failures_keep_both_causes(void) {
 static void capacity_and_failure(void) {
   preparation_fixture_reset(1, false);
   lie_core *core = start();
+  /* The provider capacity must be the constraint in this test. */
+  assert(lie_core_set_schedule_mode(core, LIE_SCHEDULE_FAIR, NULL) == LIE_OK);
   lie_job *first = submit(core, 4);
   lie_job *second = submit(core, 5);
   wait_submission(4);
@@ -328,6 +334,7 @@ static void cancelled_late_io_error(void) {
 static void late_io_error_drains_remaining_peer(void) {
   preparation_fixture_reset(2, false);
   lie_core *core = start();
+  assert(lie_core_set_schedule_mode(core, LIE_SCHEDULE_FAIR, NULL) == LIE_OK);
   lie_job *failed = submit(core, 12);
   lie_job *peer = submit(core, 13);
   wait_submission(12);
@@ -428,8 +435,7 @@ static void cold_peer_with_lookahead(unsigned capacity) {
   preparation_fixture_reset(capacity, false);
   preparation_fixture_lookahead(true);
   lie_core *core = start_chunk(2);
-  assert(lie_core_set_schedule_mode(core, LIE_SCHEDULE_COLD_EXCLUSIVE, NULL) ==
-         LIE_OK);
+  assert(schedule_snapshot(core).mode == LIE_SCHEDULE_COLD_EXCLUSIVE);
   lie_job *first = submit(core, 13);
   wait_submission(13);
   lie_job *second = submit(core, 14);

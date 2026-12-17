@@ -1171,7 +1171,7 @@ int lie_core_bench_main(int argc,char **argv) {
     if(prompt_type&&!nb_prompt_load(prompt_catalog,prompt_type,&catalog,&catalog_error)){
         fprintf(stderr,"Prompt catalog: %s\n",catalog_error.message);goto usage;}
     /* Chat n and the selected profile can both change the final cohort. */
-    if(!explicit_schedule&&users==1)schedule=LIE_SCHEDULE_FAIR;
+    if(!explicit_schedule)schedule=lie_schedule_default(users);
     json_object *identity=event("identity");text(identity,"schema","synapse-lie.core-bench.v1");
     if(!walk)text(identity,"scheduler_policy",lie_schedule_name(schedule));
     text(identity,"suite",walk?"corpus-walk-core":"core");

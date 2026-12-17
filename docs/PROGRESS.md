@@ -1,3 +1,21 @@
+## December 17 — Serial cold prompts at direct core creation
+
+The C17 core now starts with cold exclusion for two through eight
+configured slots. The native benchmark shares that width rule. Direct
+C1 stays on FAIR and the server keeps its existing cold policy.
+The [scheduler contract](reference/ABI.md#multi-user-benchmark-scheduling)
+explains explicit FAIR and SWEEP controls and the validated KV exception.
+
+The eight-prompt CPU fixture failed on `95a12d83f` with the old default.
+It now checks FIFO ownership across three chunks per prompt without
+calling the policy setter, including a case that grows to eight decode
+rows. In the six-plus-two control, decode began 7 times under FAIR,
+3 under SWEEP and 0 under cold exclusion while a cold prompt was
+incomplete. One batch ran between exclusive owners. Three test targets
+that intentionally overlap peer I/O now request FAIR explicitly.
+All 27 selected targets passed in both Debug and ASan/UBSan. These
+CPU fixtures test scheduling and make no new throughput claim.
+
 ## December 17 — Automatic Q4 C8 route on original weights
 
 The [private host observer](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q4-c8-dispatch)

@@ -29,18 +29,25 @@ static lie_schedule_info view(lie_core *c){
     lie_schedule_info out;lie_schedule_info_init(&out);
     assert(lie_core_schedule_snapshot(c,&out,NULL)==LIE_OK);return out;
 }
-static lie_core *start_with(lie_schedule_mode mode, unsigned width, size_t cache_bytes){
+static lie_core *start_default(unsigned width, size_t cache_bytes){
     fake_calls_reset();lie_core_options o;lie_core_options_init(&o);
     o.model_path=":fixture:";o.context=1024;o.chunk=2;
     o.max_active=width;o.prefix_cache_bytes=cache_bytes;
     o.live_session_cache=false;
     o.cache_policy.enabled=false;
     lie_core *c=lie_core_create(&o);assert(c);
-    assert(lie_core_set_schedule_mode(c,mode,NULL)==LIE_OK);
+    lie_schedule_info initial=view(c);
+    assert(initial.revision==1);
+    assert(initial.mode==(width==1 ? LIE_SCHEDULE_FAIR : LIE_SCHEDULE_COLD_EXCLUSIVE));
     for(unsigned k=0;k<5000;++k){lie_core_info i;lie_core_snapshot(c,&i);
         if(i.state==LIE_READY)return c;
         pause_short();}
     assert(!"ready deadline");return NULL;
+}
+static lie_core *start_with(lie_schedule_mode mode, unsigned width, size_t cache_bytes){
+    lie_core *c=start_default(width,cache_bytes);
+    assert(lie_core_set_schedule_mode(c,mode,NULL)==LIE_OK);
+    return c;
 }
 static lie_core *start(lie_schedule_mode mode){
     return start_with(mode,3,0);
@@ -496,7 +503,7 @@ static void isolated_prefill_scope(void){
  * case still tests immediate retirement. */
 static void cold_fifo_at_capacity(bool keep_decoders){
     isolated_calls=0;
-    lie_core *core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,LIE_SCHEDULER_ROWS,0);
+    lie_core *core=start_default(LIE_SCHEDULER_ROWS,0);
     lie_job *jobs[LIE_SCHEDULER_ROWS];
     assert(lie_core_trace_enable(core,true,NULL)==LIE_OK);
     fake_barrier_arm_phase(FAKE_PREFILL);
@@ -611,6 +618,7 @@ int main(void){
     lie_diagnostics_turn(&d,10,0,true);assert(!d.valid); /* Never underflow a residual. */
     lie_diagnostics_info_init(&d);d.blocked_ns=UINT64_MAX;
     lie_diagnostics_add(&d,&d.blocked_ns,1);assert(!d.valid&&d.blocked_ns==UINT64_MAX);
+    stop(start_default(1,0));
     order(LIE_SCHEDULE_FAIR);order(LIE_SCHEDULE_SWEEP);
     six_plus_two(LIE_SCHEDULE_FAIR);six_plus_two(LIE_SCHEDULE_SWEEP);
     six_plus_two(LIE_SCHEDULE_COLD_EXCLUSIVE);

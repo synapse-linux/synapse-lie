@@ -1693,10 +1693,16 @@ inconsistent receipts and comparisons across policies or between known
 and unknown policies. A policy snapshot identifies configuration. Use
 ordered owner events to prove that no decode started during a cold prompt.
 
-`lie_core_set_schedule_mode` selects `LIE_SCHEDULE_FAIR` (core default),
-historical `LIE_SCHEDULE_SWEEP`, or `LIE_SCHEDULE_COLD_EXCLUSIVE` (server
-default). A change applies at the next owner turn. Switching into or out of
-exclusive mode requires an idle core, including no queued or preparing jobs.
+The direct C17 core starts at revision one with `LIE_SCHEDULE_FAIR`
+for `max_active=1` or `LIE_SCHEDULE_COLD_EXCLUSIVE` for two through
+eight slots. The configured capacity determines this choice even when
+only one user has arrived. The server requests cold exclusion at every
+width by default. Callers relying on the former interleaving behavior
+can explicitly select `LIE_SCHEDULE_FAIR` before submitting work.
+`lie_core_set_schedule_mode` also accepts historical `LIE_SCHEDULE_SWEEP`
+and `LIE_SCHEDULE_COLD_EXCLUSIVE`. A change applies at the next owner
+turn. Switching into or out of exclusive mode requires an idle core,
+including no queued or preparing jobs.
 LOADING/READY accept eligible changes. Stopping and failed instances refuse.
 The revision starts at one, increments for changes and is stable for
 idempotent setters. The setter does not issue numerical calls.

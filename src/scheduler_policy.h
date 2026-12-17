@@ -4,9 +4,12 @@
 #include "lie/scheduler.h"
 #include <string.h>
 
-/* Multi-user clients must opt into the same policy before admitting work.
- * The library's FAIR initialization remains available to existing callers. */
+/* Use configured capacity even if the first request arrives alone. */
 #define LIE_MULTIUSER_SCHEDULE_DEFAULT LIE_SCHEDULE_COLD_EXCLUSIVE
+
+static inline lie_schedule_mode lie_schedule_default(unsigned max_active) {
+    return max_active > 1 ? LIE_MULTIUSER_SCHEDULE_DEFAULT : LIE_SCHEDULE_FAIR;
+}
 
 static inline const char *lie_schedule_name(lie_schedule_mode mode) {
     switch (mode) {

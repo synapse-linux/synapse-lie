@@ -10,11 +10,13 @@ on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
 `LIE_DIAG_QWEN_MTP_BATCH=0` select the isolated reference for diagnosis.
 [Benchmark and regression notes](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md#guarded-default-decode).
 
-The server and multi-user `synapse-lie-bench --suite core` now default to
+The server, multi-slot C17 core and multi-user `synapse-lie-bench --suite core` default to
 [`cold-exclusive`](docs/reference/ABI.md#multi-user-benchmark-scheduling).
 One cold prompt keeps the owner across all its chunks. Decode pauses until
-release and can then batch up to eight eligible sequences. Check the
-`scheduler_policy` fields before comparing historical benchmark results.
+release and can then batch up to eight eligible sequences. A validated
+KV hit keeps its exemption. Direct C1 and single-user benchmarks keep
+`fair`. Check the `scheduler_policy` fields before comparing historical
+benchmark results.
 The [Q4 HTTP trace](docs/PROGRESS.md#december-17--q4-http-cold-intervals)
 shows one uninterrupted cold prompt at a time and decode batches growing
 to eight rows. The earlier direct C8 rates used FAIR.
