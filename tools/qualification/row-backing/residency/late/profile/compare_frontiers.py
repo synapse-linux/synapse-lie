@@ -27,8 +27,8 @@ def scores(run):
                 id_11=choices[11], id_1789=choices[1789], margin=choices[11] - choices[1789])
 
 
-def check_receipts(stage, expected, order, *, bind_details=None):
-    """Verify the common sealed files and execution before applying the storage policy."""
+def audit_receipts(stage, expected, order, *, bind_details=None):
+    """Verify evidence integrity and retirement. Return the actual outcome separately."""
     root = stage / "remote"
     plan = read(root / "plan.json")
     require(plan["label"] == stage.name and digest(root / "plan.json") ==
@@ -38,7 +38,7 @@ def check_receipts(stage, expected, order, *, bind_details=None):
     close, release = root / "strong-closure.json", root / "release.json"
     strong, rel, external = read(close), read(release), read(stage / "post-release.log")
     require(strong["plan_sha256"] == rel["plan_sha256"] == expected and
-            strong["failure"] is None and strong["retirement_passed"] and
+            strong["retirement_passed"] and
             strong["registry_owned"] and strong["model_metadata_unchanged"] and
             rel["strong_closure_sha256"] == digest(close) == external["strong_sha256"] and
             digest(release) == external["release_sha256"] and external["passed"] and
@@ -55,9 +55,9 @@ def check_receipts(stage, expected, order, *, bind_details=None):
     require({p.name for p in root.iterdir()} == files.keys() | {close.name, release.name}
             and all(digest(root / f) == h for f, h in files.items()), "inventory")
     require(all((stage / (n + ".exit")).read_text().strip() == "0"
-                for n in ("submit", "collect", "unpack", "post-release")), "local receipts")
+                for n in ("collect", "unpack", "post-release")), "local receipts")
     require(set(strong["phases"]) == {"preflight-bench", "review", *order} and
-            all(r["actual_exit_code"] == 0 and not r["error"] and r["peak_cpu_mc"] <= 100000
+            all(not r["error"] and r["peak_cpu_mc"] <= 100000
                 for r in strong["phases"].values()), "phase exits")
     target = Path(plan["predecessor_release"]).parent.parent / stage.name
     for step in plan["work"]:
@@ -66,8 +66,17 @@ def check_receipts(stage, expected, order, *, bind_details=None):
         command = read(root / (step["name"] + "-command.json"))
         require(command == dict(argv=step["argv"], env=environment), "command or environment drift")
     require(digest(root / "review.py") == plan["review_sha256"], "deployed reviewer")
-    return dict(plan=expected, release=digest(release), strong=digest(close), hashes=len(files), order=order,
+    info = dict(plan=expected, release=digest(release), strong=digest(close), hashes=len(files), order=order,
                 peak_cpu_mc=max(r["peak_cpu_mc"] for r in strong["phases"].values()))
+    exits = {k: v["actual_exit_code"] for k, v in strong["phases"].items()}
+    return info, strong["failure"], (stage/"submit.exit").read_text().strip(), exits
+
+
+def check_receipts(stage, expected, order, *, bind_details=None):
+    """Only a successful submission with every phase passing qualifies."""
+    info, failure, submit, exits = audit_receipts(stage, expected, order, bind_details=bind_details)
+    require(failure is None and submit == "0" and all(v == 0 for v in exits.values()), "phase exits")
+    return info
 
 
 def check_release(stage, expected, order):

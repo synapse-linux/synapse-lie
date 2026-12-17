@@ -107,6 +107,10 @@ on one input cannot establish general performance or quality.
 The earlier extension changes the third token against the original
 8K cutoff. That finding still applies. The default stays unchanged.
 
+The [incremental AR decision test](choices/README.md) isolates the
+fifth and sixth prefill blocks. At 12K changing either one alone
+changes the next token, even with no speculative decoder.
+
 ## Reproduce the offline checks
 
 Use the unified worktree with the retained private evidence, Python

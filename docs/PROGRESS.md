@@ -1,3 +1,25 @@
+## December 17 — Q4 prefill state and the first choice at 12K
+
+The [crossed prefill controls](../tools/qualification/row-backing/residency/late/profile/integrated/choices/README.md)
+changed only the fifth or sixth 2,048-token block. The 12K prompt
+ends with the same physical IDs in every case. The first generated
+ID is 11 with the original profile, 198 with either block changed
+alone, and 1789 with both changed. The decoder remained AR in all
+six runs. This result separates the inherited prefix effect from
+dispatch in the current block. Preserve the prefill candidate.
+Investigate the increase in next-token loss at four of the five
+sampled boundaries before promotion.
+
+All six commands passed. Original review and submission exited 1.
+The offline verifier recovers the original FP32 values before
+comparison with the log normalizer. Seven decimal conversions
+explain the failure. The original reviewer and error remain
+archived. The synthetic C test passed normally and with ASan and
+UBSan outside ptrace after a LeakSanitizer startup failure under
+ptrace. The link still warns about two libcrypto versions. All
+28 offline tests passed. The earlier score, integrated timing
+and shared MTP receipts replayed byte for byte.
+
 ## December 17 — Isolate shared MTP target prefill on the fifth Q4 chunk
 
 The [provider edit](../adapters/gufo-state/qwen-q4-mtp-late-prefill-edits.json)

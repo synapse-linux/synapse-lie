@@ -1,3 +1,36 @@
+## December 17 — Q4 incremental scores across restored prefixes
+
+Halo only, `g01-q4-choice-12k-20261217-r1`, plan
+`2254ca22460f97768aff3bffaae75d8a9cbd1ef37ef451bc16b275227ba86b49`.
+Follow the released 10K window below, with the same owner waiver,
+exclusive registry, boot, KFD, model, RAM, disk and 100 °C CPU guards.
+One masked build check, four original Q4 C1 AR TG128 walks to 20K,
+two crossed controls to 12K and one independent masked review.
+Limit each model command to 210 seconds and the window to 1500 seconds.
+The host observer measures decisions only. No timing claims, service,
+SSD store, tuning, build on Halo, profiler, other job or future grant.
+Bound temporary storage to 64 MiB with a 300 GiB free reserve and
+1,600 new retained bytes above the reconciled 30,064,769,414 bytes.
+Apply the same verified export and retirement procedure below only to
+duplicates in this stage. Retain all artifacts on any verification error.
+
+Admitted at 11:55:34 UTC and released at 12:04:19. Peak sampled
+CPU temperature was 87 °C. All six model commands exited zero.
+The review and submission exited 1. Preserve that result. The
+[offline replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/README.md)
+resolved the decimal conversion error. Both empty ownership and
+KFD scans passed. Strong receipt
+`5b0f259dd9d9dd3fbda5819033419c3c6b039733e89e11518db6bfdfcbbb6ce7`,
+release `5d14c3d27a6bb4036435d8e8f3c12f3d45a5fc864a2dce4490b31e52cf2eb6d7`.
+All 52 artifacts, including the failed reviewer, remain in two
+verified local copies. The export checked the specific failure
+receipt, actual exits and corrected scores before retiring 49
+verified duplicates. Descriptor checks had the same three service
+exclusions as below. The three retained receipts total 1,435 bytes.
+Final inventory 30,064,770,849 bytes, 223 bytes left under the
+campaign limit and 377.58 GiB free on the volume. Reconcile retained
+storage before another window. No temporary allowance remains.
+
 ## December 17 — Separate Q4 target prefill controls for MTP
 
 Halo only, `g01-q4-mtp-share-10k-20261217-r1`, plan

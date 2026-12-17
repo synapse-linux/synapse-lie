@@ -195,6 +195,14 @@ continuation at the third token. The default stays at 8K pending
 broader quality checks and evidence for the remaining frontiers.
 The option does not select a decode kernel.
 
+In the [12K AR control](tools/qualification/row-backing/residency/late/profile/integrated/choices/README.md),
+changing only the fifth prefill block affected the first choice
+after restoring the 10K snapshot. Changing only the sixth block
+also affected it. Keep the faster prefill available for testing and
+measure decode on identical continuations as well as free generation.
+The original CPU review failed on decimal rounding. The corrected
+offline review retained the failure and verified the recorded scores.
+
 The follow-up [late MTP target control](docs/reference/ABI.md)
 requires both the extended Q4 profile and
 `LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1`. It allows only the shared
