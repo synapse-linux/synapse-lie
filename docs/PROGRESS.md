@@ -1,3 +1,20 @@
+## December 17 — Check the Q4 prefill cutoff on the integrated client
+
+The [10K comparison](../tools/qualification/row-backing/residency/late/profile/integrated/README.md)
+on `d4b7a1403` measured the entire prompt and free TG128 separately.
+AR PP rose from 1039.65 to 1382.43 tok/s and MTP PP from 1075.15
+to 1375.69. AR TG was mixed. MTP TG fell from 33.92 to 33.22 with
+five more decode calls on a different continuation. The two profiles
+agree across AR and MTP within each setting. All eight independently
+graded chat outputs passed. The result supports retaining the prefill
+route while the wider quality and duration checks remain open.
+
+On the fifth block the extended AR observer counted 36 GDN panel,
+47 deferred HC resume and 96 wide down submissions. The MTP observer
+counted 0, 0 and 96. This identifies two additional session checks
+in the late prefill path. No inference about their individual speed
+contribution follows from the combined profile comparison.
+
 ## December 17 — Separate Q4 prompt eligibility from decode timing
 
 The [matched AR continuation](../tools/qualification/row-backing/residency/late/profile/forced/README.md)

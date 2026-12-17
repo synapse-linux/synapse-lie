@@ -188,9 +188,12 @@ keeps 128 decode IDs identical. Full fresh 10K AR prefill improved
 and −0.33%. The measured private profile is available for further
 qualification via `LIE_DIAG_QWEN_Q4_PREFILL_20K=1` in the integrated
 gfx1151 build. The engine reads this option at creation for C1 text
-prefill only. The default stays at 8K pending independent task
-quality checks and a GPU replay of the integrated build. The option
-does not select a decode kernel.
+prefill only. The [integrated 10K comparison](tools/qualification/row-backing/residency/late/profile/integrated/README.md)
+measured AR PP gains of 30–36% and MTP PP gains of about 28%.
+All eight natural-stop task checks passed. Free TG128 changed
+continuation at the third token. The default stays at 8K pending
+broader quality checks and evidence for the remaining frontiers.
+The option does not select a decode kernel.
 
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.

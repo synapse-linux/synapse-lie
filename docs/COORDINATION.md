@@ -1,3 +1,79 @@
+## December 17 — Native Q4 observer and separate throughput client
+
+The preceding compressed observer stopped during ROCm extraction.
+The two masked clients passed, then the first probe hit SIGXFSZ.
+The PID-owned COMGR input and partial output added 946,113 bytes
+outside the flat inventory. The initial export check refused the
+extra directory. Both regular files were copied and independently
+verified, including byte comparison with the executable images.
+After a fresh exact preview and idle checks, retirement covered the
+19 verified duplicates and those two files with their empty folders.
+The four original receipts remain intact at 29,372 bytes. Release
+`fcf766c38ab363cdd475c65485193a7d6649d563c88df4a2ad7b3b0bb93327fa`.
+No throughput or task result.
+
+For `g01-q4-integrated-10k-20261217-r2` only, plan
+`f5036f7cf1bb59af9e4835307218583557c0fde6f299565e467a048700254ed9`,
+use [the native limits](../tools/qualification/row-backing/residency/late/profile/integrated/native_stage.py).
+Preflight each native client masked before its own calls. Run four
+diagnostics, retire their groups, verify the private observer against
+both its original and a durable gzip copy, then replace only that
+executable with the measured client. Keep all 47 native device images
+unchanged. Eight timed walks and eight natural chat checks follow.
+The same registry, KFD, model, memory, temperature, CPU review,
+timeouts and file limits as r1 apply. Keep the 300 GiB free reserve,
+72 MiB temporary stage, zero profiler and zero SSD stores. Charge
+21 KiB for permanent receipts against 30,064,749,077 bytes already
+retained under the 28 GiB cap. Recheck all under the guard.
+
+After strong closure and external release verify two local copies
+of all files including the raw plan and exit details. Only verified
+duplicates of this stage may retire under the guarded preview and
+identity checks. Retain the original admission, strong closure and
+release on Halo. They bind the archived plan and phase details by
+SHA256. Preserve evidence on failed checks. No future allowance.
+
+The native run lasted from 10:57:36 to 11:08:25 UTC. All 23 phases
+including review exited zero. Peak sampled CPU temperature reached
+86.625 °C. Both external scans found no owned processes or KFD clients.
+Strong `8e03d5eb1b4c35f7b0a9b4bc252ddb9ba5110bc089789d8d49b895609bb4f02e`,
+release `2a8330535379510575f850a203caeee1036322cd822a87e255a854e6722d8b01`.
+All 140 artifact hashes and both receipts verified in two local copies.
+The guarded preview covered 61,597,328 bytes. After retirement of
+139 verified duplicates the three receipts occupy 18,920 bytes.
+Both native and failed-observer export scans excluded the known
+systemd, PAM and parent SSH service identities from access to
+restricted process details. The final inventory holds 30,064,767,997
+bytes with 3,075 bytes of retention headroom and 377.55 GiB of
+free volume space. Reconcile retained duplicates before another
+window. The full native plan is archived locally under the stage
+name. Check it against the release hash before use as a predecessor.
+
+## December 17 — Integrated Q4 10K AR and MTP
+
+The read-only registry and two retirement scans still match the
+previous release. The G01 inventory holds 30,064,719,705 bytes.
+For `g01-q4-integrated-10k-20261217-r1` only, apply
+[the integrated limits](../tools/qualification/row-backing/residency/late/profile/integrated/allowance.py).
+The exclusive registry guard must see that same inventory before
+staging. Charge at most 72 MiB temporary working space above the
+300 GiB free reserve and 50 KiB permanent space against the existing
+28 GiB cap. The binaries together occupy 57,606,128 bytes. No
+profiling scratch, model copy, SSD store, remote build or install.
+
+Plan `6e8e29930336b49dd604378f8cfb06184fcbb1b3337d481fc0e0b21ab5ed11f2`
+allows two masked identity checks, four host dispatch probes, eight
+full free TG128 runs, eight natural chat checks and independent review.
+The owner's five-FD waiver applies. Keep live registry, boot, KFD,
+memory, 100 °C CPU, original model and storage guards, a 210-second
+per-command limit and an 1800-second window. Retire only owned groups.
+After strong closure and release verify two local copies including
+every raw file. Retain the admission, plan, strong closure and release
+on Halo. Only this stage's exact verified duplicates may be retired
+under the registry guard after rechecking file identity, ownership,
+KFD and external release. Check both inventories again. A failed
+check leaves evidence in place. No future allowance.
+
 ## December 17 — Matched Q4 continuation after the expert comparison
 
 The read-only inventory at 30,064,694,257 bytes leaves 76,815 bytes
