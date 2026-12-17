@@ -156,21 +156,7 @@ def audit_failure(remote, plan, failure):
     return ns["review_modes"](remote, PLAN)
 
 
-def report(evidence):
-    root, prior, archive = evidence/RUN, evidence/previous.RUN, evidence/(WINDOW+"1")
-    remote = root/"remote"
-    plan, failure, record = closed_inventory(root, PLAN, read(prior/"post-release.json"))
-    check(sha(prior/"plan.json") == plan["qualification"]["predecessor_plan"] == previous.PLAN
-          and sha(archive/"plan.json") == plan["qualification"]["inputs_plan"] == FIRST
-          and sha(archive/"tokens.json") == read(archive/"plan.json")["tokens_sha256"]
-          == plan["tokens_sha256"] and plan["token_count"] == 16384, "changed inputs")
-    control = read(evidence/integrated.RUN/"plan.json")
-    check(sha(evidence/integrated.RUN/"plan.json") == plan["source_plan"] == integrated.PLAN
-          and control["model_assets"] == plan["model_assets"] == read(archive/"plan.json")["model_assets"],
-          "model identity")
-    count = payloads(root, prior, plan)
-    review = audit_failure(remote, plan, failure)
-    turns = audit_turns(remote, review["probes"])
+def ordinary_trials(remote, plan, review, control, run):
     trials = []
     ordinary = [s for s in plan["work"] if s["name"].endswith("-bench") and not s["name"].startswith("preflight")]
     for item in ordinary:
@@ -181,7 +167,7 @@ def report(evidence):
         env = dict(ref["env"])
         if mode == "mtp":
             env["LIE_DIAG_QWEN_GDN_NARROW"] = str(int(arm == "mtpnarrow"))
-        args = [s.replace(integrated.RUN, RUN).replace(ref["name"]+".jsonl", name+".jsonl")
+        args = [s.replace(integrated.RUN, run).replace(ref["name"]+".jsonl", name+".jsonl")
                 if s != "8192" else "2048" for s in ref["argv"]]
         check(item["env"] == env and item["argv"] == args, "unexpected switch")
         path = remote/(name+".jsonl")
@@ -197,6 +183,25 @@ def report(evidence):
                            historical_matching_rows=trial["exact_rows"], sha256=sha(path)))
     check(all(t["historical_matching_rows"] == 8 for t in trials)
           and review["matched_ar_mtp_rows"] == 8, "historical output drift")
+    return trials
+
+
+def report(evidence):
+    root, prior, archive = evidence/RUN, evidence/previous.RUN, evidence/(WINDOW+"1")
+    remote = root/"remote"
+    plan, failure, record = closed_inventory(root, PLAN, read(prior/"post-release.json"))
+    check(sha(prior/"plan.json") == plan["qualification"]["predecessor_plan"] == previous.PLAN
+          and sha(archive/"plan.json") == plan["qualification"]["inputs_plan"] == FIRST
+          and sha(archive/"tokens.json") == read(archive/"plan.json")["tokens_sha256"]
+          == plan["tokens_sha256"] and plan["token_count"] == 16384, "changed inputs")
+    control = read(evidence/integrated.RUN/"plan.json")
+    check(sha(evidence/integrated.RUN/"plan.json") == plan["source_plan"] == integrated.PLAN
+          and control["model_assets"] == plan["model_assets"] == read(archive/"plan.json")["model_assets"],
+          "model identity")
+    count = payloads(root, prior, plan)
+    review = audit_failure(remote, plan, failure)
+    turns = audit_turns(remote, review["probes"])
+    trials = ordinary_trials(remote, plan, review, control, RUN)
     return dict(window=record, build=plan["qualification"]["source"], images=count,
                 remote_review_exit=1, qualified=False, credit_differences=review["credit_differences"],
                 tokens_sha256=plan["tokens_sha256"], turns=turns, paired_calls=review["pairs"],

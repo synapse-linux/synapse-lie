@@ -40,6 +40,29 @@ only to the traced fixed-depth batch. It rejects a grant that crosses the
 one-position boundary, changed singleton budgets and compensating changes
 between users. No selector default follows from this offline audit.
 
+## Fixed C8 credit recheck
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/c8_credit_result.py" evidence
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+~~~
+
+R2 fixes the reviewer before launch. Rebuild its source from the
+hash-pinned R1 parser with `c8_credit_review.py` and compare it with
+the sealed bytes. Verify all hashes, predecessor, cloned executables,
+inputs, options, effective targets and exact output IDs. Preserve
+each unequal raw reservation. Only the fixed one-draft multirow path
+uses the two-position bound. Singleton credits must match exactly.
+The replay refuses adaptive depth. Review every traced prompt and
+its next decode separately from the eleven ordinary timings above.
+
+The speed screen requires four positive paired TG changes, positive
+pooled wall change and less than 0.5% absolute pooled PP change.
+The selector affects decode. A passing screen alone cannot promote it.
+The host test `core-gdn-narrow-cancel` uses the real C core and resource
+ledger with a synthetic provider. It does not certify device retirement.
+
 ## Narrower Q2 verification
 
 Use the composed provider source from the narrow build for the

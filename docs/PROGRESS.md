@@ -1,3 +1,30 @@
+## December 17 — Q2 C8 credit recheck
+
+The [second independent review](../tools/qualification/qwen-mtp-confidence/README.md#fixed-c8-credit-recheck)
+passed with seven raw grant differences and identical effective targets.
+The initial rejection remains below. The executable pair was unchanged.
+All three probes ran eight FIFO cold turns each with no decode starts
+during ownership, followed by eligible decode batches of one to eight.
+The separate 8K traces cover multiple chunks. The scheduler continues
+to serialize suffix prefill on actual partial hits while allowing
+eligible decode outside cold ownership. Full hits skip prefill.
+
+Eleven ordinary runs on Halo Q2 with 2048 tokens per user yielded
+pooled PP/aggregate TG in tokens/s of AR 1387.68/90.39, MTP 1387.08/93.04
+and MTP narrow 1387.95/93.32. The narrower groups improved all four
+decode pairs (+0.303% pooled), with +0.172% pooled wall output and
++0.063% PP. The prefill ranges overlap. All 14,336 IDs matched.
+The switch affects decode alone. Keep it opt-in until ordinary 8K,
+device cancellation and task checks are available.
+
+A host fixture exercises cancellation with a pending paired state.
+Only the two published IDs reached the cancelled consumer. Seven peers
+finished. Two failed drain attempts retained ownership until an explicit
+retry. Eight focused tests passed three times each in ordinary and
+ASan/UBSan builds. This includes asynchronous one, four and eight
+partial restores with three chunks per suffix, and two SSD suites.
+These are host fixtures with synthetic providers.
+
 ## December 17 — Fixed Q2 C8 prompt ownership
 
 On Halo, all 24 observed 2048-token prompts ran one at a time under

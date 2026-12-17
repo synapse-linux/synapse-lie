@@ -75,6 +75,12 @@ In [eight single-user controls](docs/PROGRESS.md#december-17--q2-corrected-tasks
 the same four corrections failed. All 331 generated IDs and all 1,024
 observed sections at the end of prefill matched between C1 and C8 AR.
 
+The [Q2 C8 credit recheck](docs/PROGRESS.md#december-17--q2-c8-credit-recheck)
+used 2048 prompt tokens per user. All 24 traced cold prompts ran
+serially with decode paused. After release the eligible batch grew
+to eight rows. The decode-only selector improved aggregate TG from
+93.04 to 93.32 tokens/s. The prefill ranges overlap. It remains opt-in.
+
 [Q2 narrower MTP groups](docs/PROGRESS.md#december-17--q2-narrower-mtp-groups)
 extended two-position verification to groups of two through seven
 users in a diagnostic run. The extra 11 calls saved about 63 ms per

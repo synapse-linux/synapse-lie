@@ -1,3 +1,15 @@
+## December 17 — Q2 fixed 2048 C8 credit release
+
+R2 released at 23:30:38 UTC. Both masked checks, three probes, eleven
+ordinary runs and independent review exited 0. Peak CPU 92.5 °C.
+Verified 103 sealed hashes and reproduced the review offline.
+Strong `852392d734e00bf0880450ae82d70193b037295daa396f825a82de13f6484c38`.
+Release `36bbcd5b9c734d87a06ebd69a4f573f4fbf138acd0a187dbd59b62294b58f495`.
+Two external scans found no owned processes or KFD clients. The
+released registry matched. Free space was 377.33 GiB with 314,022,246
+bytes of campaign headroom. Removed only the redundant local archive
+after comparing its 105 files. No service changes or future reservation.
+
 ## December 17 — Q2 fixed 2048 C8 credit qualification
 
 Halo G01.B/C window `g01-q2-c8-narrow-2k-20261217-r2`, plan
