@@ -1,3 +1,20 @@
+## December 17 — Scope deferred Q2 prediction to guarded batch builds
+
+The Point build stopped in `engine.cpp` at two references to
+`SelectMtpBatchTarget`. The opt-in diagnostic introduced in `6975adca9`
+compiled its callers even when the provider omitted the batch API.
+The shared draft vocabulary now completes the head eagerly again.
+Only the existing guarded composition includes the deferred-head
+edits. This leaves the generated Halo source manifest byte-identical
+to parent `129d792a4`. Comparing against the earlier `41dc051f6`
+provider instead shows intervening engine changes.
+
+The new Point source assertion failed on the old composition. Both
+source CTests passed after the repair. The initial local CTest lookup
+failed before the toolchain path was restored. Logs are retained in
+`evidence/g01-point-ud-20261217-r{1,2}/`. These checks precede original
+weight qualification on gfx1150.
+
 ## December 17 — Verify the Q4 C1 automatic cutoff after 8K
 
 The [automatic profile replay](../tools/qualification/row-backing/residency/late/profile/README.md)
