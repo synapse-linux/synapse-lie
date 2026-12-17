@@ -146,6 +146,12 @@ Both MTP pairs missed a gate. The first 2K requests used identical
 mapping sizes but had very different waits for input pages. These
 results keep the alternative experimental.
 
+An [offline replay of the same Q4 walks](tools/qualification/row-backing/residency/context/README.md#prompt-pages-and-waits)
+also found a gap after 8K. With observed waits and page surveys
+accounted for separately, the MTP prefill remainder exceeded AR by
+82–87 ms per 2,048-token block at 10K–20K. The cause remains open.
+Published throughput still uses the full prefill timer.
+
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.
 The existing F32 selector raised prefill throughput 8.88% and 8.01%.

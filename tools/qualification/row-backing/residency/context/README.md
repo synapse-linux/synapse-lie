@@ -123,6 +123,37 @@ the allocation hypothesis. The C1 trace cannot qualify live reuse,
 concurrent sessions or quality. The CPU fixtures inject mapping failures
 at both strides and overlap two acquisition scopes on separate threads.
 
+## Prompt pages and waits
+
+From the unified checkout, reproduce the eight-walk page ledger and
+verify the table against the retained receipt.
+
+```bash
+set -o pipefail
+v=../eco-p00-roadmap/docs/development/validation
+z=tools/qualification/row-backing/residency
+python3 -B -m unittest discover -s "$z"
+python3 -B "$z/residence_cost.py" evidence "$v" \
+  --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" | \
+  cmp - "$v/g01-halo-q4-residence-cost-2026-12-17.json"
+```
+
+Use the physical token stream with the original history at each 2,048
+boundary. Discard generated continuations when reconstructing prompt
+rows. Count their observed reads separately when bounding pages that
+earlier work could have targeted. Compare the sorted page signature
+against the actual survey before joining clocks. The survey stores only
+an aggregate count of missing pages. Whole-process counters include
+other threads. Neither signal identifies a resident page individually.
+
+The 10K–20K difference survives subtraction of the survey and exposed
+reader wait. Check the late Q4 panel and residual guards in
+`adapters/gufo-state/qwen-q2-gdn-panel16-edits.json` and
+`adapters/gufo-state/qwen-q4-compact-final-edits.json` against the
+composed executor. Require successful dispatch evidence, matching
+outputs and full PP/TG clocks with unchanged allocation before
+attributing a gain. Keep the 2K–8K controls and AR unchanged.
+
 Run the following offline from the unified checkout.
 
 ```bash

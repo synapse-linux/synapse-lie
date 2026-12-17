@@ -1,3 +1,13 @@
+## December 17 — Q4 page coverage from sealed walks
+
+The [offline page replay](../tools/qualification/row-backing/residency/context/README.md#prompt-pages-and-waits)
+matched all 80 page signatures. The initial missing page counts differ
+in all eight runs. At 10K–20K the prefill remainder shows a consistent
+MTP cost across both allocation arms. Test the late panel and residual
+predicates independently before considering a runtime change. The 30
+residency tests run on CPU. No GPU stage, promotion or task-quality
+claim follows from the replay.
+
 ## December 17 — Halo storage after closed build maintenance
 
 The fifth pass on the Halo run volume increased available space from
