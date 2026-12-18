@@ -1,3 +1,70 @@
+## December 18 — Spark Q2 prefill under a workspace cap
+
+The G01 private server at `357b30ce5` repeated the staggered
+149,067-token cold prompt on original Q2 AR. The private link
+lowered transient workspace to 750,000,000 bytes after reserving
+21,793,280 bytes for the eight-slot decode cohort. No filler
+allocations or machine settings changed. This tests a planner limit.
+System-wide low-memory behavior remains unqualified.
+
+| End position | Rows | Uncapped request in bytes | Bound bytes | Prefill mask |
+|---|---:|---:|---:|---:|
+| 131,072 | 2,048 | 738,993,408 | 738,993,408 | 7 |
+| 133,120 | 2,048 | 778,842,368 | 741,090,560 | 6 |
+| 147,456 | 2,048 | 783,036,672 | 743,187,712 | 6 |
+| 149,067 | 1,611 | 643,923,968 | 643,923,968 | 7 |
+
+The runtime dropped refinement on eight consecutive full chunks
+from 133,120 through 147,456 and restored it for the 1,611-token
+tail. Mask 6 retains the full-warp and register permissions. The
+depth and shape guards still apply. Mask 7 adds refinement. The
+workspace observer checked the final descriptors against both
+uncapped controls. This is host binding evidence. No new kernel
+timings or device trace were taken.
+
+One user retained all 73 chunks. Across ten cold turns there were
+zero overlapping prefills and zero decode starts. The first batch
+after the long release served eight users. All nine completed
+responses matched C1 across 693 selected tokens and both labels.
+The server rejected the ninth request with 429 and recovered from
+a disconnect during chunk two. The sampled client peak was
+57,803 MiB across 113 samples.
+The private cap is absent from ordinary builds.
+
+The first window at `11a94856e` exited 1. Its server and workload
+exited 0, but the review expected one runtime creation. The trace
+showed two equal budgets when processing jobs 1 and 10. After the
+last sequence leaves, `lie_sequence_close` retires the shared runtime.
+The separate follow-up request needs a new one. The second probe
+observed two distinct lifetimes with identical admission limits,
+including a successful close before the follow-up and a second
+close after it. Both windows preserve all selected IDs. The first
+failure remains in the receipt. The external checks verified 33
+artifacts from that window and 33 from the repeat.
+
+The C17 change extracts the existing retry decision for testing.
+CPU fixtures replay the measured byte counts, including exact fit,
+one byte below each boundary, an ineligible window, a decode and
+a later fit. The below-floor refusal is a CPU budget check without
+optional reclaim credits. The cap run checks the successful fallback
+on the device. Seven focused CTests passed normally and with
+ASan/UBSan.
+
+Reproduce under fresh coordination with the same masked template
+as the preceding control. Link the additional private
+`tools/qualification/qwen-mtp-confidence/spark-workspace-cap.c`
+and `tools/qualification/qwen-mtp-confidence/spark-workspace-retire.c`
+into the ON server with `LINKER:--wrap=lie_cuda_qwen4exp_runtime_create`
+and `LINKER:--wrap=lie_cuda_qwen4exp_runtime_close`.
+Run only the guarded arm. Replay the two releases offline.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/spark_deep_cap_review.py" \
+  evidence/g01-spark-deep-cap-20261218-r2 \
+  evidence/g01-spark-deep-http-20261218-r1
+~~~
+
 ## December 18 — Spark Q2 long prompt with seven active decoders
 
 Development Spark, original Antirez Q2 AR, KV8, context 262,144,

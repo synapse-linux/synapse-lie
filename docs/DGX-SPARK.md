@@ -113,8 +113,10 @@ long increments. The [long HTTP check](PROGRESS.md#december-18--spark-q2-long-pr
 now covers 149,067 prompt tokens while seven peers wait. Both builds
 resumed eight-way decode after one serial prompt and matched all
 693 C1 tokens. The maximum measured prefill workspace grew by 38 MiB.
-One task with staggered arrivals qualifies this case only. The preset
-remains experimental pending broader quality and memory pressure checks.
+The [capped workspace check](PROGRESS.md#december-18--spark-q2-prefill-under-a-workspace-cap)
+also kept the same owner across eight fallback chunks and restored
+refinement on the tail. This covers the planner limit. The preset
+remains experimental pending broader quality and system pressure checks.
 Keep Q4 and the single-slot policy separate.
 
 ## Original Antirez Q4 AR integration

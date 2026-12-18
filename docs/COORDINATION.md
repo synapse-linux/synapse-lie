@@ -1,3 +1,31 @@
+## December 18 — Development Spark Q2 capped workspace r2 released
+
+Exit 0 at 06:27:06 UTC. Verified 33 artifacts, two clear scans,
+model metadata, private server and build retirement and original lock
+release. Peak sampled GPU temperature 69 C. No remaining job or reservation.
+Collection `55ec3e1d8c570aa2c63653ebee69f0fe93eb59138a5a30996d469614202f6fb3`.
+Released registry `cab9827dfc7f1470970e987fbd2a0546aa09815b070c57342ff15959232a318d`.
+
+## December 18 — Development Spark Q2 staggered HTTP with a capped workspace r2
+
+`g01-spark-deep-cap-20261218-r2`, frozen plan
+`073fc8687c9ec73285341714e51eca742cafc2b7399a7c3d09e0d4624c9ea492`.
+G01 owner on development Spark only. Preflight at 06:23 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. One masked private build from `357b30ce5` up to 720 s.
+One temporary loopback server up to 365 s with the private Q2
+prefill option ON, 750,000,000-byte transient workspace allowance
+after cohort reservation. No pressure allocations. AR KV8, eight
+slots, context 262144, reserve 6 GiB. Repeat the 149,067-token
+prompt after seven peers and check ninth refusal, cancellation,
+refinement retry, resumption and output parity against the previous
+control. Check two runtime lifetimes with a final-close observer.
+Instrumented SP18 correctness diagnostic only.
+Whole window 1250 s, ACPI 100 C, GPU firmware margin 5 C. Verify
+retirement and release. No changes to the reference service, no
+installation, tuning or future grant.
+
 ## December 18 — Development Spark Q2 capped workspace r1 released
 
 Exit 1 at 06:21:46 UTC. Server and driver exited 0. The private

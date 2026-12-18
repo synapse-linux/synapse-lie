@@ -149,7 +149,7 @@ def schedule(rows, result, width, counters):
     return report, generated
 
 
-def physical(lines, generated, flags, width):
+def physical(lines, generated, flags, width, expected_layouts=None):
     """Match provider arguments, phase descriptors and emitted IDs to the trace."""
     prompts, selected = defaultdict(list), defaultdict(list)
     binds, workspace, free = Counter(), set(), []
@@ -190,7 +190,12 @@ def physical(lines, generated, flags, width):
                 phase = "cohort_sizing"
             elif phase == "pp":
                 require(active and active[0] == "bound" and active[2] == count
-                        and 0 < remaining <= total and mask == flags, "prefill flags or memory")
+                        and 0 < remaining <= total, "prefill memory")
+                if expected_layouts is None:
+                    require(mask == flags, "prefill flags")
+                else:
+                    frontier = len(prompts[active[1]])
+                    require((mask, size) == expected_layouts.get((frontier, count)), "wrong replan")
                 active = ("executing", active[1])
                 workspace.add(size)
                 free.append(remaining)
@@ -208,10 +213,12 @@ def physical(lines, generated, flags, width):
             and all(len(selected[j]) == n for j, n in generated.items()), "output coverage")
     witness = dict(prefill_mask=flags, decode_mask=0, descriptor_counts=dict(binds),
                    min_sampled_free_bytes=min(free), max_prefill_workspace_bytes=max(workspace))
+    if expected_layouts is not None:
+        witness["requested_prefill_mask"] = witness.pop("prefill_mask")
     return prompts, selected, witness
 
 
-def trial(plan, files, case, mode, width):
+def trial(plan, files, case, mode, width, expected_layouts=None):
     read = lambda suffix: json.loads(files[case+suffix])
     stage = f'{plan["root"]}/run/{plan["label"]}'
     model = plan["model_root"]+"/Qwen3.8-Flash-Next-Q2.gguf"
@@ -240,7 +247,7 @@ def trial(plan, files, case, mode, width):
     result = read(".result.json")
     summary = responses(result, width)
     info, generated = schedule(list(events(lines)), result, width, state)
-    prompts, selected, witness = physical(lines, generated, 0 if case == "generic" else 7, width)
+    prompts, selected, witness = physical(lines, generated, 0 if case == "generic" else 7, width, expected_layouts)
     require(witness["descriptor_counts"]["pp"] == info["prefill_calls"], "prefill counts")
     info.update(witness, server_log_sha256=digest(log.encode()),
                 results_sha256=digest(files[case+".result.json"].encode()))
@@ -257,6 +264,25 @@ def trial(plan, files, case, mode, width):
     return info, summary, lookup
 
 
+def client_memory(plan, files, cases):
+    servers = {}
+    memory = defaultdict(list)
+    for name in cases:
+        proc = json.loads(files[name+".server-identity.json"])
+        servers[proc["pid"], proc["start_ticks"], proc["process_group"]] = name
+    for line in files["observations.jsonl"].splitlines():
+        clients = json.loads(line)["clients"]
+        require(len(clients) <= 1, "overlapping servers")
+        for client in clients:
+            key = client["pid"], client["start_ticks"], client["group"]
+            require(client["owned"] and key in servers and not client["reference"], "client identity")
+            memory[servers[key]].append(int(client["memory_mib"]))
+    require(list(memory) == list(cases), "missing server samples or wrong order")
+    for name, values in memory.items():
+        require(0 < max(values) <= plan["memory_budget_mib"], "GPU client budget")
+        cases[name].update(gpu_client_samples=len(values), peak_sampled_client_mib=max(values))
+
+
 def review(root):
     plan, files, info = release(root)
     require(plan["cases"] == [[name, *v] for name, v in CASES.items()] and plan["reserve_gib"] == 6
@@ -271,22 +297,7 @@ def review(root):
     verify_build(plan, files, http=True)
     views = {k: trial(plan, files, k, *v) for k, v in CASES.items()}
     info["cases"] = {name: value[0] for name, value in views.items()}
-    servers = {}
-    memory = defaultdict(list)
-    for name in CASES:
-        proc = json.loads(files[name+".server-identity.json"])
-        servers[proc["pid"], proc["start_ticks"], proc["process_group"]] = name
-    for line in files["observations.jsonl"].splitlines():
-        clients = json.loads(line)["clients"]
-        require(len(clients) <= 1, "overlapping servers")
-        for client in clients:
-            key = client["pid"], client["start_ticks"], client["group"]
-            require(client["owned"] and key in servers and not client["reference"], "client identity")
-            memory[servers[key]].append(int(client["memory_mib"]))
-    require(list(memory) == list(CASES), "missing server samples or wrong order")
-    for name, values in memory.items():
-        require(0 < max(values) <= plan["memory_budget_mib"], "GPU client budget")
-        info["cases"][name].update(gpu_client_samples=len(values), peak_sampled_client_mib=max(values))
+    client_memory(plan, files, info["cases"])
     _, control, ids = views["single"]
     info["reference"] = control
     info["physical_to_selected"] = ids
