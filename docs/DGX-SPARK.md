@@ -11,6 +11,12 @@ one active prompt reached 243,492 computed tokens at 1,623.20 tok/s.
 That observation covers executor prefill only. It cannot qualify eight
 simultaneous long prompts or establish a matched 2K gain.
 Development qualification uses `.158`. Expanded IQ2 remains disabled.
+On the [Q2 diagnostic server](PROGRESS.md#december-18--spark-q2-staggered-http-turns)
+at `8d482e0d8`, exact RAM prefix reuse works across multiple slots.
+Both complete and partial hits matched the greedy C1 responses on
+the staggered fixture. This covers the 16K development check only.
+The deployed service and Q4 checkpoint support are unchanged.
+
 The SP01–SP18 checklist retains its original numbering and SP18 is open.
 [Service and qualification status](development/ROADMAP.md#current-work--resume-here).
 

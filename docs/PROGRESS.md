@@ -1,3 +1,51 @@
+## December 18 — Spark Q2 staggered HTTP turns
+
+On development Spark, `3167676d6` and `8d482e0d8` let each retired
+Q2 KV8 prompt save its accepted CUDA State and its own unsampled
+logits. Previously every checkpoint attempt at width above one was
+unsupported. The reference service keeps its existing cache settings.
+The [slot contract](reference/ABI.md#cuda-q2-prompt-checkpoints-with-multiple-slots)
+keeps C1 separate and excludes Q4.
+
+Original Q2 AR, 16,384 capacity, chunk 2,048, temperature zero, private
+loopback server. A single binary ran C1 without reuse, then eight slots
+with automatic RAM cache, live reuse off and no disk cache. The test
+staggered six streams, a cold request cancelled in its second chunk,
+a partial hit and a replacement. A ninth simultaneous request got
+HTTP 429 `queue_full`. At most one prompt advanced across chunks.
+Ten cold turns included zero new decode dispatches. A complete hit
+reused 2,851 tokens with zero prefill calls. A partial hit reused
+2,787 of 8,215 tokens. Its suffix kept the prefill slot while two
+peer decode batches ran between chunks. The cold replacement waited.
+
+Across 422 events the owner returned all 21 prefill calls and 149
+decode calls. Those include 50 single calls and 99 multi-row batches,
+47 with eight rows. All 11 completed replies matched C1 text and
+selected IDs, 720 tokens in each arm. The cancelled slot retired
+878.72 ms after disconnect in this one observation. The final queue
+was empty with zero failed jobs. Instrumentation excludes speed claims.
+These echo tasks cannot establish general quality, MTP, Q4 or long
+context parity.
+
+Replay the four attempted scopes from this checkout with
+
+~~~sh
+for i in 1 2 3 4; do
+  python3 -B tools/qualification/qwen-mtp-confidence/spark_http_slots.py \
+    "evidence/g01-spark-q2-slot-20261218-r$i"
+done
+~~~
+
+The first three scopes failed before inference at nested CMake setup,
+a BF16 compiler diagnostic and missing host libllhttp respectively.
+The final build used its own isolated runtime libraries. Every scope
+retired and released. The failed first status read preceded the build log.
+The sanitizer run under ptrace failed to start LeakSanitizer. All nine
+tests then passed normally and with sanitizers outside ptrace, plus
+six offline reader tests. The executor fixture also caught a misplaced
+test call and inexact simulated BF16 values during development. Both
+were corrected without relaxing the representation check.
+
 ## December 18 — Standard Spark C8 after the gate correction
 
 G01.B/C, ECO-P0-04/05, SP14/17/18. Four uninstrumented Q2 AR

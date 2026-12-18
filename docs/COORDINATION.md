@@ -1,3 +1,86 @@
+## December 18 — Development Spark staggered Q2 AR r4 released
+
+Exit 0 at 05:12:59 UTC. The external check verified 43 artifacts,
+two clear scans, model metadata, removal of private inputs including
+the private HTTP libraries, and original lock reacquisition and release.
+Peak sampled GPU temperature 62 C. No remaining job or reservation.
+Collection `f3f2dc711325db5f58e7c119801d05d188c035afbfa3db4ee2f135c1de764ae0`.
+Released registry `bec6f23ccb6888e6282296d1c0e82bb739cdb3e496251e879a4684692c09adb8`.
+
+## December 18 — Development Spark staggered Q2 AR slot checks r4
+
+`g01-spark-q2-slot-20261218-r4`, frozen plan
+`2e7dc37d2037189ae170fe8f39c31e1114b9e8fa836c9e57645d5d78dae6600b`.
+G01 owner on development Spark only. Preflight at 05:08 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. One masked private build from `8d482e0d8` up to 720 s.
+Sequential ephemeral loopback servers for original Q2 C1 and staggered
+C8, up to 440 s each, context 16384, PP chunks 2048. Observe physical
+inputs, scheduler events and selected IDs. Verify retirement and release.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. No changes
+to reference service, no installation, tuning or future grant.
+
+## December 18 — Development Spark staggered Q2 AR r3 released
+
+Exit 1. Build passed. The host lacked libllhttp.so. The diagnostic child exited before model load.
+Temporary build retired, two clear scans and original lock verified.
+Released registry `7ae1ebf9f780b44fa767d673f3e43eeb52092e6c63b06f10a35b30f444e69581`. No remaining reservation.
+
+## December 18 — Development Spark staggered Q2 AR slot checks r3
+
+`g01-spark-q2-slot-20261218-r3`, frozen plan
+`9a0c717c1febee867130487d5ab1e3ed2da1d1229442a88244e5dac2e3ad0e21`.
+G01 owner on development Spark only. Preflight at 05:05 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. One masked private build from `8d482e0d8` up to 720 s.
+Sequential ephemeral loopback servers for original Q2 C1 and staggered
+C8, up to 440 s each, context 16384, PP chunks 2048. Observe physical
+inputs, scheduler events and selected IDs. Verify retirement and release.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. No changes
+to reference service, no installation, tuning or future grant.
+
+## December 18 — Development Spark staggered Q2 AR r2 released
+
+Exit 1. Masked compilation rejected the ambiguous BF16 copy with -Werror=maybe-uninitialized. No inference.
+Temporary build retired, two clear scans and original lock verified.
+Released registry `5c662851fe9857212061b96c93c0c6a8cbdff963f061b3ddc9d2d92a1e3d6c2f`. No remaining reservation.
+
+## December 18 — Development Spark staggered Q2 AR slot checks r2
+
+`g01-spark-q2-slot-20261218-r2`, frozen plan
+`388bffd53a4c472ebd1f53b8867ca329351e20f46b7bcdc3db68bcf302dbbe12`.
+G01 owner on development Spark only. Preflight at 05:02 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. One masked private build from `3167676d6` up to 720 s.
+Sequential ephemeral loopback servers for original Q2 C1 and staggered
+C8, up to 440 s each, context 16384, PP chunks 2048. Observe physical
+inputs, scheduler events and selected IDs. Verify retirement and release.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. No changes
+to reference service, no installation, tuning or future grant.
+
+## December 18 — Development Spark staggered Q2 AR r1 released
+
+Exit 1. The observer ran in nested libuv configuration before the server target existed. No inference.
+Temporary build retired, two clear scans and original lock verified.
+Released registry `b67c7c5002d60b9441307a91f17e4444d0cdf92eaa075785aff8426517eff0f8`. No remaining reservation.
+
+## December 18 — Development Spark staggered Q2 AR slot checks r1
+
+`g01-spark-q2-slot-20261218-r1`, frozen plan
+`33e516330b233c9637af532e8945967c14cf19f253339e6dc0dcb4478fe42342`.
+G01 owner on development Spark only. Preflight at 04:57 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. One masked private build from `3167676d6` up to 720 s.
+Sequential ephemeral loopback servers for original Q2 C1 and staggered
+C8, up to 440 s each, context 16384, PP chunks 2048. Observe physical
+inputs, scheduler events and selected IDs. Verify retirement and release.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. No changes
+to reference service, no installation, tuning or future grant.
+
 ## December 18 — Development Spark serial C8 after correction released
 
 Exit 0 at 04:47 UTC, 41 hashes, two clear scans and original

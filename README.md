@@ -18,6 +18,11 @@ pauses decode. After release up to eight eligible sequences can decode
 together. A full KV hit skips prefill. Direct C1 and single-user benchmarks keep
 `fair`. Check the `scheduler_policy` fields before comparing historical
 benchmark results.
+The [Spark Q2 staggered HTTP check](docs/PROGRESS.md#december-18--spark-q2-staggered-http-turns)
+found one prompt at a time, zero decode starts during ten cold turns
+and 47 eight-row decode batches. All 11 completed responses matched
+C1 token for token. This development check used a 16K context limit.
+
 In the [Spark Q2 development check](docs/PROGRESS.md#december-18--standard-spark-c8-after-the-gate-correction),
 eight serial PP2048 prompts precede 128 eight-row decode batches.
 The [shared gate correction](docs/PROGRESS.md#december-18--spark-q2-shared-gate-order)
