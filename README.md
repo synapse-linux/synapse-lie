@@ -53,6 +53,12 @@ after its cancellation. AR and MTP each reached eight-row decode.
 A ninth request received HTTP 429. A restored suffix held the prefill
 turn while other users could decode between its chunks.
 
+On Strix Point, the [dense F32 check](docs/PROGRESS.md#december-18--point-dense-f32-prefill)
+improved PP2048 by 4.09% at C1 and 4.00% at C8 on the original
+Unsloth UD-Q4_K_XL profile. The measured candidate kept the
+December AR token sequence and both boundary hashes. October
+prefill and task quality remain under review.
+
 The [mixed C8 check](docs/PROGRESS.md#december-17--mixed-q2-c8-prompt-traces)
 alternated four cold prompts with four partial RAM hits in each cohort.
 Only one prefill advanced at a time across 112 chunks. No decode

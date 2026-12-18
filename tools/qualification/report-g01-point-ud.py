@@ -731,7 +731,80 @@ def native_carry_review(production, candidate, repeat):
     return result
 
 
+
+DENSE_PLAN = "0ab84b63c2f79e792df6fa03801aef47f49944853d04ba98ccd366c6d6c79b90"
+DENSE_RELEASE = "deb6fe0e4eac733b83cabb03a4040cbc005a5accfe8aaad1fe6ce4abf0b54a91"
+
+
+def dense_images(control, candidate, audit):
+    """Compare every original entry including relocated descriptor fields."""
+    from serving_images import signature, extract
+    with tempfile.TemporaryDirectory() as work:
+        paths = [extract(root / "bench", Path(work) / label)
+                 for label, root in (("ordered", control), ("dense", candidate))]
+        left, right = [list(map(sha, files)) for files in paths]
+        check(len(left) == len(right) == 33 and left == audit["control_images"]
+              and right == audit["images"], "Point image inventory")
+        changed = [i for i in range(len(left)) if left[i] != right[i]]
+        check(len(changed) == 1 and changed == audit["changed"], "unrelated module changed")
+        before, after = [dict(signature(files[changed[0]])) for files in paths]
+        old, new = audit["prior"], audit["added"]
+        check("AttentionScalarHeadTripleE" in old and "AttentionPointDenseFullTilesE" in new
+              and old in before and new not in before and new in after
+              and list(after.pop(new)) == audit["entry"] and list(before[old]) == audit["ref"]
+              and before == after and len(before) == audit["other_entries_matched"],
+              "unexpected Point device changes")
+    return dict(unchanged_objects=len(left)-1, changed_object_index=changed[0],
+                unchanged_entries_in_object=len(before), prior=audit["ref"], added=audit["entry"])
+
+
+def dense_pair(control, candidate, prompt, width):
+    old, ids = measure(control, width, prompt)
+    new, current = measure(candidate, width, prompt)
+    check(len(ids) == 128 and ids == current and all(old[key] == new[key] for key in
+          ("prefill_logits_sha256", "decode_logits_sha256")), "dense boundary drift")
+    calls = (128, 0, 0) if width == 1 else (0, 128, 1024)
+    for result in (old, new):
+        check((result["decode_single_calls"], result["decode_batches"],
+               result["decode_batch_rows"]) == calls, "dense decode width")
+    comparison = {}
+    for key in ("prefill", "decode"):
+        a, b = old[key], new[key]
+        comparison[key] = dict(control=a, change_pct=100*(b["median"]/a["median"]-1),
+                               ranges_overlap=max(min(r["rates"]) for r in (a, b)) <=
+                                              min(max(r["rates"]) for r in (a, b)))
+    return comparison
+
+
+def dense_review(production, observed, control, candidate):
+    ordered = native_carry_review(production, observed, control)
+    result = report(candidate, plan_sha=DENSE_PLAN, release_sha=DENSE_RELEASE)
+    base, trial = [read(root / "remote/manifest.json") for root in (control, candidate)]
+    info = trial["diagnostic"]
+    check(trial["prior_release_sha256"] == ordered["release_sha256"]
+          and all(trial[k] == base[k] for k in ("source_commit", "command", "transport", "image",
+               "model_stat", "model_plan", "build_info", "thermal_ceiling_c")), "dense protocol")
+    audit = read(candidate / "audit.json")
+    check(sha(candidate / "bench") == audit["client"] == result["benchmark_sha256"]
+          and ordered["benchmark_sha256"] == audit["control"] == info["control_sha256"]
+          and sha(observed / "ordered/moe_vector.hip.o") == info["carry_object_sha256"],
+          "dense client provenance")
+    for path, digest in info["inputs"].items():
+        check(Path(path).name == path and sha(candidate/path) == digest, "dense input drift")
+    result["device"] = dense_images(control, candidate, audit)
+    original, recent = [rows(root / "remote/measurements.jsonl") for root in (control, candidate)]
+    prompt = next(s["physical_ids"] for s in original if s["event"] == "input")
+    for width in (1, 8):
+        result["results"][f"C{width}"]["vs_ordered"] = dense_pair(original, recent, prompt, width)
+    result.update(control_release_sha256=ordered["release_sha256"], scope=info["change"],
+                  inputs=info["inputs"], matching_ids_and_boundaries=True)
+    return result
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 6 and sys.argv[1] == "--dense":
+        print(json.dumps(dense_review(*map(Path, sys.argv[2:])), indent=2, sort_keys=True))
+        sys.exit(0)
     if len(sys.argv) == 5 and sys.argv[1] == "--ar-repeat":
         print(json.dumps(native_carry_review(*map(Path, sys.argv[2:])), indent=2, sort_keys=True))
         sys.exit(0)

@@ -7,6 +7,24 @@
 #error "The Point UD first-block binding requires gfx1150"
 #endif
 
+// A zero-start dense Point plan needs no sparse mask, compact key
+// arrays or cross-wave key publication. Keep the three-head F32 order.
+namespace lie::qwen_hip::attention {
+__launch_bounds__(256) __global__ void AttentionPointDenseFullTiles(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT 1
+#define LIE_QWEN_ATTENTION_GROUP_READLANE 1
+#define LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE 1
+#define LIE_QWEN_ATTENTION_GROUP_FULL_TILES 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_FULL_TILES
+#undef LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE
+#undef LIE_QWEN_ATTENTION_GROUP_READLANE
+#undef LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT
+}
+}
+
 extern "C" bool lie_hip_qwen_point_f32(const lie_qwen_attention_plan *plan,
     const float *query, const void *keys, const void *values, float *output,
     const uint32_t *position, void *stream) {
@@ -15,9 +33,9 @@ extern "C" bool lie_hip_qwen_point_f32(const lie_qwen_attention_plan *plan,
       plan->launch.z != 1 || plan->launch.threads != 256)
     return false;
   using namespace lie::qwen_hip::attention;
-  hipLaunchKernelGGL(AttentionScalarHeadTriple, dim3(plan->launch.x, plan->launch.y),
+  hipLaunchKernelGGL(AttentionPointDenseFullTiles, dim3(plan->launch.x, plan->launch.y),
       dim3(plan->launch.threads), 0, static_cast<hipStream_t>(stream),
       query, static_cast<const __half*>(keys), static_cast<const __half*>(values),
-      nullptr, 0, output, position);
+      output, position);
   return true;
 }

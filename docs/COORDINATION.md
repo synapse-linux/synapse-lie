@@ -1,3 +1,28 @@
+## December 18 — Point dense check released
+
+Exit 0. Review and strong closure passed under the original lock.
+Release at 02:51:53 UTC, peak 81 °C. Both external checks reacquired
+the same lock, found KFD clear and the owned processes gone, and
+verified unchanged model metadata. Private runtime retired. No
+service changes, outstanding job, reservation or further grant.
+Strong `4159601d0067de77dcb6ee761c26f5c8b195757d2bca4c112387e20503d602ec`.
+Release `deb6fe0e4eac733b83cabb03a4040cbc005a5accfe8aaad1fe6ce4abf0b54a91`.
+
+## December 18 — Point dense F32 prefill check
+
+G01.D `g01-point-ud-dense-20261218-r1`, plan
+`0ab84b63c2f79e792df6fa03801aef47f49944853d04ba98ccd366c6d6c79b90`.
+Point only after the owner idle handover. The carry R2 release
+below matched the fresh preflight. Router inactive, KFD empty,
+original lock free. Require the original nonblocking lock before
+staging, repeat all admission guards, masked identity, then one
+direct reactive UD PP2048, chunk 2048, TG128, C1 and C8 run
+(one warmup, three timed each). Only the dense first block changes.
+Require both ordered control logits hashes and all IDs. Bound the
+command at 720 seconds with live temperature and ownership checks.
+Review under lease, retire owned files and container, verify
+release externally twice. No other node, service change or grant.
+
 ## December 18 — Point native repeat released
 
 `g01-point-ud-carry-20261218-r2` exited 0 at 02:27:38 UTC. Review,

@@ -623,6 +623,19 @@ foreach(fragment IN ITEMS "lie_qwen_point_f32_plan(" "lie_hip_qwen_point_f32("
     message(FATAL_ERROR "Point F32 scope or fallback missing: ${fragment}")
   endif()
 endforeach()
+# The UD first block is guaranteed dense. Keep the sparse fallback in its
+# original provider path and preserve the three-head F32 reduction order.
+file(READ "${REPOSITORY}/kernels/hip/qwen_flash/attention_point.hip" point_binding)
+foreach(fragment IN ITEMS "hipLaunchKernelGGL(AttentionPointDenseFullTiles,"
+    "plan->sparse" "plan->heads_per_block != 3" "plan->launch.y != 2048"
+    "#define LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT 1"
+    "#define LIE_QWEN_ATTENTION_GROUP_FULL_TILES 1"
+    "#include \"attention_scalar_head_triple_body.inc\"")
+  string(FIND "${point_binding}" "${fragment}" present)
+  if(present LESS 0)
+    message(FATAL_ERROR "Point dense F32 binding missing ${fragment}")
+  endif()
+endforeach()
 set(LIE_QWEN_F32_PREFILL_ATTENTION OFF)
 lie_qwen_point_f32_identity(ON point_wmma_id)
 set(LIE_QWEN_F32_PREFILL_ATTENTION ON)

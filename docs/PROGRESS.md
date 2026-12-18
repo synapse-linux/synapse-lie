@@ -1,3 +1,41 @@
+## December 18 — Point dense F32 prefill
+
+On the original UD-Q4_K_XL Point profile, first-block attention
+now uses the existing ordered full-tile body. The previous kernel
+took a null mask but still published indices for every dense tile.
+This binding derives dense keys directly, handles the causal tail
+separately and reads probabilities from the wave. It keeps three
+Q heads per group, F32 arithmetic, F16 KV storage, the same masks
+on the fallback and the previous decode path. Only zero-start
+PP2048, capacity 4096 and the established Point AR gate qualify.
+The provider already hashes this translation unit into its state
+identity. Halo, MTP and the split/EOS fixtures remain out of scope.
+
+The ordered Q5_K control relink matched the executable byte for
+byte. One of 33 GPU objects gained one entry, preserving the nine
+original entries. Static group memory fell from 16,768 to 11,456
+bytes and vector registers from 128 to 94 per lane, with zero
+private segment bytes in both. These are compiler observations.
+We did not time individual GPU instructions.
+
+The isolated [dense replay](../tools/qualification/POINT-AR.md#dense-first-block)
+measured 449.272 / 10.431 tok/s at C1 and aggregate 443.167 / 32.925
+at C8. The PP gain over the ordered control was 4.09% and 4.00%
+respectively. Every timed PP value exceeded the corresponding
+control range. All 128 IDs and the prompt and decode logits hashes
+matched at both widths including warmups. The October PP gap is
+still 6.38% and 6.52%, with the first different token at index 11.
+Keep task quality and integrated branch qualification open.
+
+The local guard initially looked for a MoE-only compiler definition
+on the attention command. It stopped before compilation. Checking
+the actual gfx1150 target and absence of enabled Halo options passed.
+The product rebuild matched the measured module's ten instruction
+and descriptor signatures. The complete debug-bearing objects
+differ. The synthetic scheduler checks also passed. All six
+sanitizer tests failed under ptrace including two SSD child exits.
+All six passed outside the tracer with leak checking enabled.
+
 ## December 18 — Point Q5_K grouped decode parity
 
 [Point AR replay](../tools/qualification/POINT-AR.md) isolates the

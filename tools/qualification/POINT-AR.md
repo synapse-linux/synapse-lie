@@ -114,3 +114,26 @@ and output IDs, `remote/strong.json` for file digests and the local
 directory also retains the command, metadata and exit code. The old
 C8 token trajectory changes after the split, so attribution of a TG
 change to the isolated kernel would require a fixed-token control.
+
+## Dense first block
+
+Run the offline comparison from this checkout.
+
+~~~sh
+p=evidence/g01-point-ud-20261217
+r=evidence/g01-point-ud-carry-20261218
+d=evidence/g01-point-ud-dense-20261218-r1
+python3 -B tools/qualification/report-g01-point-ud.py --dense "$p-r5" "$r-r1" "$r-r2" "$d"
+~~~
+
+The first three scopes establish the native ordered reference. The
+fourth repeats its protocol with the same model, command, image,
+host code outside the Point binding and grouped Q5_K object.
+Require unchanged measured input IDs, zero cache tokens, one
+warmup and three measured repetitions per width. The reviewer
+checks the 33 module pairs, original device signatures, all 128
+output IDs, both full logits hashes and counters for real batched
+decode. Predeclare separate PP and TG ranges. Overlap precludes a
+speed attribution. Separate windows cannot resolve small TG effects.
+The observed timings belong to a relinked candidate. No task score
+or full integration claim follows from a launch or build ID.
