@@ -1,3 +1,27 @@
+## December 18 — Q2 C8 sparse task replay and Gufo projection fixture
+
+**G01.B/C, ECO-P0-05.** The Q2 prompt comparison on `82d3ee526`
+used the December 17 independent task oracle, thinking off, greedy
+stopping and eight distinct physical 8K prompts per set. Run
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_sparse_tasks.py evidence`
+to check `evidence/g01-q2-c8-sparse-tasks-20261218-r1/results.log`.
+Each of AR, sparse AR, MTP and sparse MTP matched all 596 IDs from
+the two sets, the archived grades and all eight logits per set.
+The 8/8 direct and 4/8 corrected scores include the same wrong values
+on deduplication, filtering, ordering and paths. No timing inference
+or broad model quality guarantee. Input states match within mode.
+All 127 shared sections per prompt also match across modes.
+
+**G01.B, device only.** Linked `q8_output_check.cpp` to the masked
+`bb571b6f7` provider's vector object and C17 planner. Four patterns
+at widths 9 through 16 gave 1,024,000 bit-identical values against
+the split reference for each single-tile variant. Guards and inputs
+were unchanged. At width 16 the median of six balanced HIP event
+intervals divided by 32 was 74.63 µs for split, 43.89 for the old
+tile and 42.24 for Gufo bias. The operand is repeatedly reused.
+See `evidence/g01-c8-gufo-q8-device-20261218-r1/remote/q8-device.stdout`.
+This hot synthetic comparison cannot price a whole model.
+
 ## December 18 — Gufo Q8 target verification port
 
 **G01.B.** Testing a shared dense projection identified in the earlier

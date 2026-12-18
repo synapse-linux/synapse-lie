@@ -1,3 +1,53 @@
+## December 18 — Gufo Q8 target on original Q2
+
+Halo `g01-q2-c8-gufo-mtp-20261218-r1`, plan
+`ae23dedb41a8d36b799b59f5a231d2cd5be1e17d7a0abae73beaacbe13d685a7`.
+The storage check rejected a stale predecessor before submission.
+The repeated read-only check matches the released synthetic window.
+G01.B/C, `bb571b6f7`, two masked checks (15 s each), two untimed
+observers, eight timed invocations (ABBA BAAB). Original Q2,
+depth-two MTP, same eight 8K physical prompts, cold-exclusive
+PP2048, TG128, 16K context, no retention. Sparse in both arms.
+Only B selects the Gufo Q8 target. 249 s per invocation, 1600 s
+overall. Independent review, owned retirement, strong closure,
+registry release and external check. Owner waiver of five FDs,
+exclusive registry, exact predecessor and boot, KFD clear, 90 GiB
+RAM, unchanged model, CPU at most 100 C, 300 GiB free, 28 GiB
+campaign and 48 MiB stage. No build, installation, tuning,
+cleanup or future grant.
+
+## December 18 — g01-c8-gufo-q8-device-20261218-r1 released
+
+Both commands and the reviewer exited 0. 19 hashes verified,
+two clear scans and unchanged model metadata. Strong closure
+`4a9d4065d6731f54ce0f725e70a1d135600221a45736e9bb9ac1c5a8e3486ef4`,
+release `99cf6dd31ca7b3bc354ddccfa421d3cfdc486a85851466b37d07630bc5d53b43`
+at 11:47:31 UTC. No continuing claim.
+
+## December 18 — Synthetic Q8 target tile check
+
+Halo `g01-c8-gufo-q8-device-20261218-r1`, plan
+`9c4ba345653ceede547b5bd0e0fc1711ffa67b0f8494e69ea713eb39961ae5ae`.
+G01.B, `bb571b6f7` fixture with the masked provider vector object.
+One masked identity check (15 s), then one standalone HIP command
+(90 s) for synthetic Q8 K6144/M2560, four patterns at widths 9–16
+and six balanced timing orders at 16. No model loads. Independent
+review, owned PID/group and KFD retirement, strong closure, registry
+release and external verification within a 240 s plan. Owner waiver
+of five FDs, exclusive boot registry, exact predecessor, clear KFD,
+model stat only, 90 GiB available RAM, CPU at most 100 C, 300 GiB
+free, 28 GiB campaign, 48 MiB stage. No remote build, installation,
+tuning, cleanup or future grant.
+
+## December 18 — g01-q2-c8-sparse-tasks-20261218-r1 released
+
+All eight probes, review, collection, external verification and offline
+rescore passed. 64 artifact hashes, two clean scans and unchanged
+metadata. Strong closure
+`aa48cb274653c8e733e55bd0a3e608dc14f71f7a264dc12b0533bb1919714e9f`,
+release `be4f9ce74ac58016730940575f66dd0a610ed19e9bc5a225e070a65f0843f437`
+at 11:46:10 UTC. No continuing claim.
+
 ## December 18 — Q2 C8 sparse task controls
 
 Halo G01.B/C `g01-q2-c8-sparse-tasks-20261218-r1`, plan
