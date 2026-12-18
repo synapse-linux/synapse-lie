@@ -1,3 +1,42 @@
+## December 18 — Development Spark Q2 QSA boundaries r1
+
+`g01-spark-serial-qsa-boundary-20261218-r1`, frozen plan
+`f0755ab54c5dc5d87a8dcd277e2f0736a06a67f5cae350a38ae1ac9ebede0cea`.
+G01 owner on development Spark only. Preflight at 05:30 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. Paired masked private builds from `d333468c6` up to 720 s.
+Four unprofiled original Q2 AR walks OFF/ON/ON/OFF, one prompt at a
+time with eight slots. KV8, reserve 6 GiB, setup 129024 then two
+PP2048 increments ending at 131072 and 133120, chunk2048 TG128.
+Up to 295 s per walk. SP18 context diagnostic only.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. Verify
+retirement and release. No changes to the reference service, no
+installation, tuning or future grant.
+
+## December 18 — Development Spark Q2 QSA activity r1 released
+
+Exit 0 at 05:28:30 UTC. Verified 33 artifacts and two clear scans,
+including private build retirement and original lock reacquisition
+and release. Peak sampled GPU temperature 69 C. No remaining job.
+Collection `907f7e5de9dde62bbf8a8199c85564dec2652a950c75082c41197c6a8a7ba11f`.
+Released registry `c378cbd2c771b9d7c6091d0da36f78fc170cd43289e91e40fb65552a3fd5f996`.
+
+## December 18 — Development Spark Q2 QSA activity r1
+
+`g01-spark-serial-qsa-device-20261218-r1`, frozen plan
+`3a8cec6126f7465b28880874188d1c9568abd08a5ad7713d5ba6cf0cbd30c3fa`.
+G01 owner on development Spark only. Preflight at 05:22 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. Paired masked private builds from `d333468c6` up to 720 s.
+Two original Q2 AR walks, one active of eight slots, PP2048, chunk2048,
+TG128, long extension 131072, reserve 6 GiB. Observe CUDA activity in
+four windows per arm. Diagnostic only, up to 410 s per walk.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. Verify
+retirement and release. No changes to the reference service, no
+installation, tuning or future grant.
+
 ## December 18 — Development Spark staggered Q2 AR r4 released
 
 Exit 0 at 05:12:59 UTC. The external check verified 43 artifacts,

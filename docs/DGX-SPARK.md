@@ -100,12 +100,15 @@ match the same earlier singleton on this prompt. The model check
 retains eight state slots and serial prefill. Other prompts, task
 quality and the shared service remain separate gates.
 
+[Original Q2 device activity](PROGRESS.md#december-18--spark-q2-prefill-and-decode-at-the-qsa-boundary)
+shows the guarded full warp and register paths ending at 131,072,
+and refinement in the following 2,048-token chunk. Both arms use
+ordinary scoring and tiled selection on the next decode. The
+refinement arm retains about 36 MiB more workspace at that boundary.
 Keep the fixed physical PP2048/chunk2048 comparison separate from
-the single-request long increment. Before promotion, verify task
-quality, peak memory, actual device selection in a separate trace,
-staggered arrivals, cancellation and resumption. Keep Q4 and the
-single-slot policy as separate controls.
-[Earlier host checks](PROGRESS.md#december-16--spark-serial-prefill-across-slots).
+long increments. Verify quality, peak memory and staggered arrivals
+at the affected depths before promotion. The 16K HTTP check is below
+the specialized geometry. Keep Q4 and the single-slot policy separate.
 
 ## Original Antirez Q4 AR integration
 

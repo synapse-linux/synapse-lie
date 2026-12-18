@@ -1,3 +1,56 @@
+## December 18 — Spark Q2 prefill and decode at the QSA boundary
+
+Device activity and frontier digests from `d333468c6` on December 18. The development Spark ran two private
+CUDA builds of the original Q2 AR path, with the multislot prefill
+switch OFF then ON. The benchmark admitted one request and eight
+resident states. KV8, context 262,144, chunk 2,048, reserve 6 GiB.
+In each process a 2,048-token prompt and a 131,072-token extension
+each generated 128 tokens. Restoring the first snapshot excluded
+the first generation from the next input. Both processes and the
+earlier unprofiled `01c2806c8` control agree on physical inputs,
+selected IDs and both frontier logits hashes at both points.
+
+| End position | OFF score and selection | ON score and selection | Reserved workspace OFF / ON in bytes |
+|---:|---|---|---:|
+| 65,536 | Generic, small | Full warp, small | 724,572,928 / 724,572,928 |
+| 131,072 | Generic, small | Full warp, register | 738,993,408 / 738,993,408 |
+| 133,120 | Generic, tiled | Compact, rescore, fast and fallback | 741,090,560 / 778,842,368 |
+| 133,121, decode | Generic, tiled | Generic, tiled | 741,090,560 / 778,842,368 |
+
+Each captured prefill chunk contains eight tiles across 12 attention
+layers. CUPTI recorded 96 launches of each listed leaf per chunk,
+including both refinement selection kernels. Launches alone cannot
+identify how many rows needed fallback. The last chunk reserves 37,751,808
+additional bytes on refinement. The reservation persists into the first
+decode, but both plans request 666,112 bytes for that step. Both
+decode traces record 12 ordinary score and 12 tiled selection kernels.
+All 256 decode binds per arm have zero prefill flags. No dropped
+activities were reported. Exclude these instrumented runs from rates.
+
+The first host syntax check used an incomplete CUDA stub. The corrected
+stub and actual masked CUDA build passed. A first offline reader accepted
+a missing IQ2 activity captured by a broad name filter. The stricter
+reader accounts separately for routed IQ2 and both generic QSA selectors.
+It rejected 16 altered receipts. The shared release reader reproduced
+the HTTP receipt byte for byte. The external check verified 33 artifacts,
+two clear scans and release at 05:28:30 UTC. Peak sampled GPU temperature
+was 69 C. Private inputs and the local source archive were retired.
+
+The synchronous CPU control at `8ab1f0dfe` fills eight slots with one
+full RAM hit, one short and one long suffix from the same seed and five
+cold prompts. It pairs every prefill begin and end, holds one prompt
+across chunks, and checks for zero new decode during a cold turn. All
+seven focused tests passed normally and with ASan/UBSan. The mixed
+arrival test passed ten further repetitions. This fixture uses a
+synthetic provider. The earlier staggered HTTP evidence covers real
+requests at a different depth.
+
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/spark_qsa_trace.py" evidence/g01-spark-serial-qsa-device-20261218-r1
+~~~
+
 ## December 18 — Spark Q2 staggered HTTP turns
 
 On development Spark, `3167676d6` and `8d482e0d8` let each retired
