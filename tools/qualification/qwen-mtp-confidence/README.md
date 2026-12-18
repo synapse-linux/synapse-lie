@@ -40,6 +40,36 @@ only to the traced fixed-depth batch. It rejects a grant that crosses the
 one-position boundary, changed singleton budgets and compensating changes
 between users. No selector default follows from this offline audit.
 
+## Four-chunk C8 credit review
+
+Run from the unified checkout after collecting the released 8K inventory.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/c8_multi_result.py" evidence
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+python3 -B "$q/c8_http_turns_result.py" evidence --table
+python3 -B "$q/c8_http_ssd_result.py" evidence --table
+~~~
+
+The C17 core, multiuser bench and HTTP server default to
+`cold-exclusive`. FAIR and SWEEP remain explicit controls. At C8
+each of the eight distinct cold prompts owns prefill from grant
+through return of the fourth 2048-token chunk. Require contiguous
+trace sequence numbers, matching begin/end events and no decode
+start before the matching release. Check the first eligible decode
+batch after each turn, reaching eight rows after the eighth. The
+negative fixture injects a new decode or another user's prefill at
+all five boundaries of each prompt, retaining event numbers.
+
+Keep the three traced runs separate from the eleven ordinary runs.
+Use the same two-position credit rule and predeclared speed screen
+as at 2K. Report both the elapsed time across 1,024 outputs and the
+mean service time per executor call needed to match AR. Compare
+per-cohort means since AR and MTP have different repetition counts.
+The partial cache exemption applies to decode during a serial suffix.
+Verify it separately in the HTTP replays, including cold cancellation.
+
 ## Fixed C8 credit recheck
 
 ~~~sh

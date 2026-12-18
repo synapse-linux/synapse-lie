@@ -1,3 +1,24 @@
+## December 17 — Q2 C8 four-chunk turns
+
+For eight distinct Q2 prompts of 8192 tokens each, all 96 cold chunks
+across three separate traces ran serially. Each prompt held ownership
+through all four chunks. No new decode started inside a cold turn.
+One decode batch ran between successive prompts, reaching eight rows
+after the last release.
+
+Independent review and [local replay](../tools/qualification/qwen-mtp-confidence/README.md#four-chunk-c8-credit-review)
+confirmed the same prompt routes and all 14,336 output IDs. At native
+16K capacity with retention off, the eleven ordinary cohorts yielded
+pooled PP/aggregate TG in tokens/s of AR 1153.28/88.23, MTP 1152.17/86.28, MTP narrow 1151.41/86.55.
+The decode-only variant won all four pairs against MTP (+0.304%
+pooled TG), saving 35.93 ms per cohort. PP moved by -0.066% with
+overlapping ranges. Only the wall criterion failed (-0.005%).
+Keep the decode gain separate. The variant stays opt-in and its
+aggregate TG is 1.911% below AR.
+The [full target breakdown](../tools/qualification/qwen-mtp-confidence/README.md#full-two-position-verification-at-eight-users)
+uses a separate earlier build. Keep its profiled dispatch costs apart
+from these timings. Device cancellation and task quality remain open.
+
 ## December 17 — Q2 C8 credit recheck
 
 The [second independent review](../tools/qualification/qwen-mtp-confidence/README.md#fixed-c8-credit-recheck)

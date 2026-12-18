@@ -75,6 +75,13 @@ In [eight single-user controls](docs/PROGRESS.md#december-17--q2-corrected-tasks
 the same four corrections failed. All 331 generated IDs and all 1,024
 observed sections at the end of prefill matched between C1 and C8 AR.
 
+The [four-chunk Q2 C8 check](docs/PROGRESS.md#december-17--q2-c8-four-chunk-turns)
+found zero new decodes during each serial cold prompt. The default
+server and multiuser bench allow one eligible decode batch between
+cold turns. A partial hit keeps its suffix serial and permits decode.
+At 8K per user, pooled PP/aggregate TG in tokens/s were
+AR 1153.28/88.23, MTP 1152.17/86.28, MTP narrow 1151.41/86.55.
+
 The [Q2 C8 credit recheck](docs/PROGRESS.md#december-17--q2-c8-credit-recheck)
 used 2048 prompt tokens per user. All 24 traced cold prompts ran
 serially with decode paused. After release the eligible batch grew

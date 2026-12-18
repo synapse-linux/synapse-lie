@@ -1,3 +1,15 @@
+## Q2 fixed 8K C8 release
+
+Released at 2026-12-18 00:01:08 UTC. Both masked checks, three probes,
+eleven ordinary runs and the independent review exited 0. CPU peaked
+at 92.625 °C. Verified 103 sealed hashes and reproduced the review.
+Strong `118917ca147d30b4f09e9929483f1cf5b19943337a410fb32a0a707348a69fc5`.
+Release `cab7ea5384bef0804f2a46315c559cc56656824e8921a40d466d3472c21d09c4`.
+Two external checks found no owned processes or KFD clients.
+Free space was 377.33 GiB with 280,047,024 bytes of campaign
+headroom. Removed the local transfer duplicate after 105 comparisons.
+No service changes or future grant.
+
 ## December 17 — Q2 fixed 8K C8 credit qualification
 
 Halo G01.B/C window `g01-q2-c8-narrow-8k-20261217-r1`, plan

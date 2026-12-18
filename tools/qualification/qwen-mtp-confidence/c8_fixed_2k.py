@@ -28,13 +28,13 @@ def order():
             for i, arm in enumerate(ORDER)]
 
 
-def summary(trials):
+def summary(trials, *, prompt_tokens=2048):
     """Match adjacent A/B, B/A, B/A and A/B, preserving both controls."""
     check([t["name"] for t in trials] == order(), "unbalanced cohort order")
     groups, costs = {}, {}
     for arm, n in zip(ARMS, (3, 4, 4), strict=True):
         group = [t for t in trials if t["name"].split("-")[1] == arm]
-        groups[arm] = serial.clocks(group, n, prompt_tokens=2048)
+        groups[arm] = serial.clocks(group, n, prompt_tokens=prompt_tokens)
         costs[arm] = serial.service(arm, group)
     effects = serial.compare(groups["mtp"], groups["mtpnarrow"])
     for row in effects.values():
@@ -58,23 +58,23 @@ def payloads(root, prior, plan):
     return len(baseline)
 
 
-def audit_turns(remote, probes):
+def audit_turns(remote, probes, *, prompt_tokens=2048):
     result, states = {}, {}
     check(set(probes) == {f"q2-{arm}-0-probe" for arm in ARMS}, "missing probe")
     for arm in ARMS:
         name = f"q2-{arm}-0-probe"
         lines = (remote/(name+".stderr")).read_text().splitlines()
         trace = probes[name]
-        grants = serial.intervals(lines, prompt_tokens=2048)
+        grants = serial.intervals(lines, prompt_tokens=prompt_tokens)
         check(trace["gaps"] == [1]*7 and trace["owners"] == len(grants) == 8
               and trace["widths"][:8] == list(range(1, 9)), "interleaved turns")
         states[arm] = serial.typed_sections(lines, 128 if arm == "ar" else 135)
         result[arm] = dict(grants=grants, routes=trace["routes"], calls=len(trace["widths"]),
                            full_width=trace["widths"].count(8), log_sha256=sha(remote/(name+".stderr")))
-    common = [serial.state_delta(a, b, prompt_tokens=2048) for a, b in
+    common = [serial.state_delta(a, b, prompt_tokens=prompt_tokens) for a, b in
               zip(states["ar"], states["mtp"], strict=True)]
     check(common == [127]*8 and states["mtp"] == states["mtpnarrow"], "prompt drift")
-    return dict(arms=result, shared_sections=common, predictor_cursor=2047)
+    return dict(arms=result, shared_sections=common, predictor_cursor=prompt_tokens-1)
 
 
 def compare_calls(left, right):
@@ -156,7 +156,7 @@ def audit_failure(remote, plan, failure):
     return ns["review_modes"](remote, PLAN)
 
 
-def ordinary_trials(remote, plan, review, control, run):
+def ordinary_trials(remote, plan, review, control, run, *, prompt_tokens=2048):
     trials = []
     ordinary = [s for s in plan["work"] if s["name"].endswith("-bench") and not s["name"].startswith("preflight")]
     for item in ordinary:
@@ -168,14 +168,18 @@ def ordinary_trials(remote, plan, review, control, run):
         if mode == "mtp":
             env["LIE_DIAG_QWEN_GDN_NARROW"] = str(int(arm == "mtpnarrow"))
         args = [s.replace(integrated.RUN, run).replace(ref["name"]+".jsonl", name+".jsonl")
-                if s != "8192" else "2048" for s in ref["argv"]]
+                for s in ref["argv"]]
+        for flag in ("--cohort-length", "--cohort-stride"):
+            pos = args.index(flag) + 1
+            check(args[pos] == "8192", "unexpected reference geometry")
+            args[pos] = str(prompt_tokens)
         check(item["env"] == env and item["argv"] == args, "unexpected switch")
         path = remote/(name+".jsonl")
         sample, = [r for r in map(json.loads, path.read_bytes().splitlines()) if r["event"] == "sample"]
-        times = c8_pairs.clocks(sample, prompt_tokens=2048)
+        times = c8_pairs.clocks(sample, prompt_tokens=prompt_tokens)
         trial = review["trials"][name]
         service = trial["decode_service"]
-        check(trial["prefill"] == 16384e9/times["prefill"] and
+        check(trial["prefill"] == 8e9*prompt_tokens/times["prefill"] and
               trial["decode"] == 1024e9/times["decode"], "different denominators")
         trials.append(dict(name=name, ns=times, service_ns=service["duration_ns"],
                            executor_calls=service["calls"], calls_by_user=[v[0] for v in trial["counts"]],
@@ -209,8 +213,8 @@ def report(evidence):
                 matching_rows=review["matched_ar_mtp_rows"], trials=trials, **summary(trials))
 
 
-def table(data):
-    lines = ["| Q2 C8, 2048 per user | Runs | PP median [range] | Aggregate TG median [range] | PP pooled | TG pooled | Wall output pooled |",
+def table(data, *, prompt_tokens=2048):
+    lines = [f"| Q2 C8, {prompt_tokens} per user | Runs | PP median [range] | Aggregate TG median [range] | PP pooled | TG pooled | Wall output pooled |",
              "|---|---:|---:|---:|---:|---:|---:|"]
     def fmt(row):
         return f"{row['median']:.2f} [{min(row['rates']):.2f}–{max(row['rates']):.2f}]"
