@@ -263,6 +263,10 @@
       "major_faults": 11,
       "peak_cpu_mc": 82625,
       "read_bytes": 97268301824,
+      "read_bytes_during_walk": {
+        "maximum": 24133697536,
+        "minimum": 24092311552
+      },
       "resident_backing_after": 0,
       "resident_backing_before": 0,
       "resident_model_after": 25628553216,
@@ -324,6 +328,10 @@
       "major_faults": 50,
       "peak_cpu_mc": 85250,
       "read_bytes": 74463887360,
+      "read_bytes_during_walk": {
+        "maximum": 1265983488,
+        "minimum": 1212145664
+      },
       "resident_backing_after": 1108434944,
       "resident_backing_before": 0,
       "resident_model_after": 15715590144,
@@ -385,6 +393,10 @@
       "major_faults": 35,
       "peak_cpu_mc": 86375,
       "read_bytes": 71588028416,
+      "read_bytes_during_walk": {
+        "maximum": 442368,
+        "minimum": 0
+      },
       "resident_backing_after": 1108434944,
       "resident_backing_before": 1108434944,
       "resident_model_after": 6592442368,
@@ -446,6 +458,10 @@
       "major_faults": 3,
       "peak_cpu_mc": 85750,
       "read_bytes": 93542060032,
+      "read_bytes_during_walk": {
+        "maximum": 21693763584,
+        "minimum": 21691846656
+      },
       "resident_backing_after": 1104347136,
       "resident_backing_before": 1108434944,
       "resident_model_after": 12704145408,
