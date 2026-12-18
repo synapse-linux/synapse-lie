@@ -1,0 +1,101 @@
+{
+  "artifacts": 33,
+  "backend": "GB10 SM121 CUDA",
+  "binary_sha256": "94de538a5c7b1ee5fc15ea556308463461ff3c89d68265360cb6beba35e4e615",
+  "capacity": 262144,
+  "chunk": 2048,
+  "collection_sha256": "1029cfe83560a30128ab492f2273ec0b71eaa106efe1112a7e5ae3aa5de950df",
+  "commit": "01c2806c8ad25d4ce2327e953ce53abb41fed570",
+  "comparison": {
+    "argmax": [
+      7189,
+      7189
+    ],
+    "max_abs": 0.875,
+    "max_abs_index": 17593,
+    "rel_l2": 0.04018255646008049,
+    "top10_overlap": 10,
+    "top2_margins": [
+      6.25,
+      6.5
+    ],
+    "unequal": 235181,
+    "words": 248320
+  },
+  "controls": {
+    "joined": {
+      "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+      "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+      "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+      "tg_logits": "fa517d01f1bdd61317976dd305ab8e4f0bc0e84e4a6ac2023868110ffa8ba11c"
+    },
+    "serial": {
+      "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+      "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+      "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+      "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84"
+    }
+  },
+  "diagnostic": "Post-timer first-peer final F32 logits, no performance claim.",
+  "ended_utc": "2026-12-18T03:52:30.250069+00:00",
+  "exit_code": 0,
+  "failed_stage": {
+    "artifacts": 5,
+    "ended_utc": "2026-12-18T03:46:53.236085+00:00",
+    "exit_code": 1,
+    "peak_sampled_gpu_c": 40.0,
+    "plan_sha256": "7719c261b34c53fac0072c5516791996f03d4d8d1b8f1be36a157fdd1078fcb5",
+    "registry_sha256": "83af80d1617108b021ab2dccfedcc0d09b3c1c13788b73fd14002301f0115d74",
+    "rejected_file_hashes": [
+      "CMakeLists.txt",
+      "src/cuda_qwen4exp_runtime.c"
+    ],
+    "release_scans": 2,
+    "scope": "g01-spark-decode-width-20261218-r1"
+  },
+  "kv_bits": 8,
+  "matches_saved_widths": true,
+  "mode": "AR",
+  "model": "Antirez Qwen3.8 Flash Next Q2",
+  "output_per_user": 128,
+  "peak_sampled_gpu_c": 59.0,
+  "plan_sha256": "60ec68f4e0ba7b029e595bf52238ec0a012d119bc0c5e0817a632d2d6c228cbc",
+  "prompt_per_user": 2048,
+  "registry_sha256": "df88b3dcbb6caf70ab7f074105beddb5d690adeb50b0bacc29c7baf439113b5e",
+  "release_scans": 2,
+  "reserve_gib": 6,
+  "review_sha256": "d022489ac9695ba9ea6e1557b1cc164a29a2923c152553f782ac347c5e1d13ae",
+  "samples": {
+    "joined": {
+      "active": 8,
+      "decode_batches": 128,
+      "decode_rows": 1024,
+      "decode_singles": 0,
+      "observed": {
+        "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+        "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+        "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+        "tg_logits": "fa517d01f1bdd61317976dd305ab8e4f0bc0e84e4a6ac2023868110ffa8ba11c"
+      },
+      "receipt_sha256": "3c9d41864a56f6f801f9e42aa17110136ac8159902f2391804d061149f1f703f"
+    },
+    "serial": {
+      "active": 1,
+      "decode_batches": 0,
+      "decode_rows": 0,
+      "decode_singles": 128,
+      "observed": {
+        "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+        "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+        "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+        "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84"
+      },
+      "receipt_sha256": "d56c44712d8be58cd383b3d24467cc4b9e109012ac61e43e968f99e68812e2c1"
+    }
+  },
+  "scope": "g01-spark-decode-width-20261218-r2",
+  "scope_limit": "Two widths on one prompt. Does not qualify task quality or identify a causal kernel.",
+  "source_archive_sha256": "55de20a58a943f9dedd886a288f3544f154e621e94bf15e222c3f5e8c9fdd5c5",
+  "state_slots": 8,
+  "synthetic": false
+}

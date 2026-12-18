@@ -1,0 +1,599 @@
+{
+  "automatic_reserve_failure": {
+    "artifacts": 23,
+    "binaries_sha256": {
+      "slots-OFF": "67735d784dbbb63a7f4755be57e892f56a9d668eff73f2682fc24c332e0d76c0",
+      "slots-ON": "f081801259e03552ad53ba7773b82ea8915bb9e201e174a30fd1e073abca7cae"
+    },
+    "error": "Qwen4Exp GDN and QSA cohort owners exceed device workspace budget",
+    "exit_code": 1,
+    "plan_sha256": "53af4b24e08438797a1425bbb593d5f6d195c7be6a15e9ce0c7dd853b5a8a312",
+    "registry_sha256": "ffd419fe47e7913f639c814f8b5c1998800d454aa4b3b3412ece2f0773cabd8f",
+    "release_scans": 2,
+    "reserve": "automatic",
+    "samples": 0,
+    "scope": "g01-spark-serial-qsa-model-20261218-r1",
+    "source_archive_sha256": "55de20a58a943f9dedd886a288f3544f154e621e94bf15e222c3f5e8c9fdd5c5"
+  },
+  "model": {
+    "active_sequences": 1,
+    "arms": [
+      {
+        "load_ns": 35816766522,
+        "multislot": "OFF",
+        "name": "off-a",
+        "points": [
+          {
+            "capture_ns": 1008,
+            "frontier": 2048,
+            "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+            "new_tokens": 2048,
+            "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+            "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+            "pp_ns": 1328325010,
+            "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84",
+            "tg_ns": 4608270658
+          },
+          {
+            "capture_ns": 0,
+            "frontier": 133120,
+            "input_sha256": "51538c198c9c106d20e4ddae5bcfe92085543cdf1325516b7aed8a1ca0b8be3d",
+            "new_tokens": 131072,
+            "output_ids_sha256": "0a31efe418b83d9fdc2c8a8b17b81d6bdf90e53982b4d9e6dcaa8f49428f6089",
+            "pp_logits": "ef3ab2cb0580f073af6c21e42fbac60bcf15b983b703afa4e2b132722b77e6b5",
+            "pp_ns": 67633024679,
+            "tg_logits": "ce78584d94799036bc5029425b38ec100b4e5446f4478ea93892bc2f89c322c7",
+            "tg_ns": 4838200588
+          }
+        ],
+        "receipt_sha256": "593a32889f0db44205e43d179c065f1ed7731ed2d8c4c5f8a779a80919c1b5dc",
+        "restore": "replay",
+        "restore_ns": 902159655
+      },
+      {
+        "load_ns": 43721028426,
+        "multislot": "ON",
+        "name": "on-a",
+        "points": [
+          {
+            "capture_ns": 1237,
+            "frontier": 2048,
+            "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+            "new_tokens": 2048,
+            "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+            "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+            "pp_ns": 1236541454,
+            "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84",
+            "tg_ns": 4625928529
+          },
+          {
+            "capture_ns": 0,
+            "frontier": 133120,
+            "input_sha256": "51538c198c9c106d20e4ddae5bcfe92085543cdf1325516b7aed8a1ca0b8be3d",
+            "new_tokens": 131072,
+            "output_ids_sha256": "0a31efe418b83d9fdc2c8a8b17b81d6bdf90e53982b4d9e6dcaa8f49428f6089",
+            "pp_logits": "ef3ab2cb0580f073af6c21e42fbac60bcf15b983b703afa4e2b132722b77e6b5",
+            "pp_ns": 64423238443,
+            "tg_logits": "ce78584d94799036bc5029425b38ec100b4e5446f4478ea93892bc2f89c322c7",
+            "tg_ns": 4875271382
+          }
+        ],
+        "receipt_sha256": "73eeb49196d85f497e0e6e9ed289a3ac4e45a4c9917807bece67b1e8e167f32e",
+        "restore": "replay",
+        "restore_ns": 899568300
+      },
+      {
+        "load_ns": 32851045094,
+        "multislot": "ON",
+        "name": "on-b",
+        "points": [
+          {
+            "capture_ns": 737,
+            "frontier": 2048,
+            "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+            "new_tokens": 2048,
+            "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+            "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+            "pp_ns": 1152030114,
+            "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84",
+            "tg_ns": 4586556412
+          },
+          {
+            "capture_ns": 0,
+            "frontier": 133120,
+            "input_sha256": "51538c198c9c106d20e4ddae5bcfe92085543cdf1325516b7aed8a1ca0b8be3d",
+            "new_tokens": 131072,
+            "output_ids_sha256": "0a31efe418b83d9fdc2c8a8b17b81d6bdf90e53982b4d9e6dcaa8f49428f6089",
+            "pp_logits": "ef3ab2cb0580f073af6c21e42fbac60bcf15b983b703afa4e2b132722b77e6b5",
+            "pp_ns": 64405699083,
+            "tg_logits": "ce78584d94799036bc5029425b38ec100b4e5446f4478ea93892bc2f89c322c7",
+            "tg_ns": 4862846333
+          }
+        ],
+        "receipt_sha256": "7d97941565b376502ea43de062b2d6245095a950238ccd99a4c63912cb1f649d",
+        "restore": "replay",
+        "restore_ns": 881934278
+      },
+      {
+        "load_ns": 30745588046,
+        "multislot": "OFF",
+        "name": "off-b",
+        "points": [
+          {
+            "capture_ns": 1072,
+            "frontier": 2048,
+            "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+            "new_tokens": 2048,
+            "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+            "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+            "pp_ns": 1129868318,
+            "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84",
+            "tg_ns": 4590658222
+          },
+          {
+            "capture_ns": 0,
+            "frontier": 133120,
+            "input_sha256": "51538c198c9c106d20e4ddae5bcfe92085543cdf1325516b7aed8a1ca0b8be3d",
+            "new_tokens": 131072,
+            "output_ids_sha256": "0a31efe418b83d9fdc2c8a8b17b81d6bdf90e53982b4d9e6dcaa8f49428f6089",
+            "pp_logits": "ef3ab2cb0580f073af6c21e42fbac60bcf15b983b703afa4e2b132722b77e6b5",
+            "pp_ns": 67538070431,
+            "tg_logits": "ce78584d94799036bc5029425b38ec100b4e5446f4478ea93892bc2f89c322c7",
+            "tg_ns": 4877624799
+          }
+        ],
+        "receipt_sha256": "561671860452e9a7165dd930f74e17e52c4383f9a2ea275b7ea2e9c40709a110",
+        "restore": "replay",
+        "restore_ns": 884972454
+      }
+    ],
+    "artifacts": 41,
+    "backend": "GB10 SM121 CUDA",
+    "binaries_sha256": {
+      "slots-OFF": "067442d4cee695f0dede12546ec0336391fe877198ce053fe7ac8294dc443005",
+      "slots-ON": "6f319f75a107d01fccfee4279a3d448d9b7c265a179520656e090b854c82cc07"
+    },
+    "build_image": "sha256:d9d8a689c7a260dcaf8e2e7771ab6ba3e829db2d769a1f67180509c9356a1761",
+    "chunk": 2048,
+    "collection_sha256": "a7175757e0bce92d4ccb153cafc979fec81d7ac871e5e6b143bfb70e8cd9e3d9",
+    "commit": "01c2806c8ad25d4ce2327e953ce53abb41fed570",
+    "context": 262144,
+    "corpus_sha256": "6c613b22e4e44e5dfdeb76d81b6bc61b3de3a6714d83542c7fc6b9080761e8ab",
+    "elapsed_s": 602.4574723120313,
+    "ended_utc": "2026-12-18T03:34:09.759506+00:00",
+    "exit_code": 0,
+    "kv_bits": 8,
+    "measurement_contract": "corpus-walk-v2",
+    "min_available_mib": 55680,
+    "mode": "AR",
+    "model": "Antirez Qwen3.8 Flash Next Q2",
+    "output": 128,
+    "peak_sampled_gpu_c": 71.0,
+    "plan_sha256": "28bab411e5fd902b19b0786077e11c8ac123fcef0c6831da511dda873b6fc206",
+    "policy": {
+      "ds4_cublas_prefill": 0,
+      "ds4_gdn_decode": 1,
+      "ds4_gdn_prefill": 0,
+      "expert_decode_grouped": 1,
+      "fp8_prefill_budget_bytes": 0,
+      "gdn_projection_fusion": 3,
+      "hc_q8_bytes": 0,
+      "hc_q8_phase_mask": 0,
+      "hc_writeback_variant": 1,
+      "io_workers": 64,
+      "kv_bits": 8,
+      "owner": "shared-c17-model-admission",
+      "packed_dense_decode": 1,
+      "packed_down_prefill": 1,
+      "packed_expert_decode": 3,
+      "packed_gate_up_prefill": 1,
+      "packed_joint_decode": 1,
+      "packed_joint_decode_bytes": 2059714560,
+      "ple_read_ahead": 1,
+      "prefill_chunk": 2048,
+      "q8_paired_stage": 0,
+      "qsa_projection_fusion": 3,
+      "shared_expert_fusion": 2,
+      "shared_q8_vector_decode": 1
+    },
+    "registry_sha256": "276bd3915d288b5ce97bb2cbfe554cfe4c3548a984f22f39a2a3eec83a7466bb",
+    "release_scans": 2,
+    "reserve_gib": 6,
+    "review_sha256": "87e09616b935fd357c47dbf251198be56af4a83087b71a91a0cd22ef53037506",
+    "scope": "g01-spark-serial-qsa-model-20261218-r2",
+    "scope_limit": "Diagnostic only. No task quality, scheduler trace or device trace on real weights.",
+    "source_archive_sha256": "55de20a58a943f9dedd886a288f3544f154e621e94bf15e222c3f5e8c9fdd5c5",
+    "state_slots": 8,
+    "summary": [
+      {
+        "pp": {
+          "change_pct": 2.372165856495445,
+          "off": 1677.195975009001,
+          "on": 1716.9818452746802,
+          "paired_pct": [
+            7.4226024289841375,
+            -1.9237167267313282
+          ],
+          "rates": [
+            1541.7913421655744,
+            1656.2323837790236,
+            1777.7313067703367,
+            1812.6006078524276
+          ]
+        },
+        "tg": {
+          "change_pct": -0.14569097949213017,
+          "off": 27.82942903224842,
+          "on": 27.78888406450427,
+          "paired_pct": [
+            -0.38171517111218467,
+            0.08943114684620834
+          ],
+          "rates": [
+            27.77614630290667,
+            27.67012053851816,
+            27.90764759049038,
+            27.882711761590166
+          ]
+        }
+      },
+      {
+        "pp": {
+          "change_pct": 4.922879524038026,
+          "off": 1939.3504887050547,
+          "on": 2034.8223768128473,
+          "paired_pct": [
+            4.982342262784467,
+            4.8635002687623885
+          ],
+          "rates": [
+            1937.9881444323123,
+            2034.545346800116,
+            2035.0994068255784,
+            1940.712832977797
+          ]
+        },
+        "tg": {
+          "change_pct": -0.2303985707602263,
+          "off": 26.349198854411647,
+          "on": 26.28849067684431,
+          "paired_pct": [
+            -0.7603842144433104,
+            0.3039056755651748
+          ],
+          "rates": [
+            26.45611682935871,
+            26.254948693233587,
+            26.322032660455037,
+            26.242280879464587
+          ]
+        }
+      }
+    ],
+    "synthetic": false,
+    "timing": "PP and TG exclude load, capture, restore and replay. No concurrency rate.",
+    "warmups": 0
+  },
+  "numeric": {
+    "arms": {
+      "serial-OFF": {
+        "exact_score_cases": 9,
+        "exact_selection_cases": 9,
+        "fast_rows": [],
+        "graphs": 9,
+        "replays": 36
+      },
+      "serial-ON": {
+        "exact_score_cases": 7,
+        "exact_selection_cases": 9,
+        "fast_rows": [
+          256,
+          256
+        ],
+        "graphs": 9,
+        "replays": 36
+      },
+      "single-deep": {
+        "exact_score_cases": 0,
+        "exact_selection_cases": 3,
+        "fast_rows": [
+          256,
+          256,
+          256
+        ],
+        "graphs": 3,
+        "replays": 12
+      },
+      "single-native": {
+        "exact_score_cases": 10,
+        "exact_selection_cases": 10,
+        "fast_rows": [],
+        "graphs": 10,
+        "replays": 40
+      }
+    },
+    "artifacts": 28,
+    "binaries_sha256": {
+      "tile-OFF": "e4984396a4df59187c568de7b2ffaa1d76569871225cc677e9833d93fc1b4871",
+      "tile-ON": "e577c13f209b6e887a3c6521f2fc8be776f5213859054a09bffe986a6cb2db6a"
+    },
+    "build_image": "sha256:d9d8a689c7a260dcaf8e2e7771ab6ba3e829db2d769a1f67180509c9356a1761",
+    "collection_sha256": "37206102231249e7fc1f2cb2046025882564bd6bbf8cd3f643b565610d26dce6",
+    "commit": "62a55bb446e814e7c6dda1ae3808ff747d7eebe9",
+    "elapsed_s": 21.97687756002415,
+    "ended_utc": "2026-12-18T03:11:23.937977+00:00",
+    "exit_code": 0,
+    "min_available_mib": 119487,
+    "peak_sampled_gpu_c": 43.0,
+    "plan_sha256": "657b98f3f5bbbd70ba0dabf14ec9e9c4415cf4837ef46a59a2f82bca0aaac553",
+    "registry_sha256": "f64fb51f3588fca4c31ecdcb08b1c8b533d52ec7c8e6e502445f6019398ca7be",
+    "release_scans": 2,
+    "review_sha256": "ab886fb1545d03f9090407357695b2d275b2fdecf821611bf6fa2a81ceac8dde",
+    "scope": "g01-spark-serial-qsa-20261218-r1",
+    "source_archive_sha256": "644774d86b03dc11523fa31a16f41969b689dea154d750ef89baa74e35169d8e",
+    "tile_probes": {
+      "serial-OFF": [
+        {
+          "context": 32512,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 1
+        },
+        {
+          "capacity": 262144,
+          "context": 32512,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 0
+        },
+        {
+          "context": 32768,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 1
+        },
+        {
+          "capacity": 262144,
+          "context": 32768,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 0
+        },
+        {
+          "context": 65536,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 1
+        },
+        {
+          "capacity": 262144,
+          "context": 65536,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 0
+        },
+        {
+          "context": 65792,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 1
+        },
+        {
+          "capacity": 262144,
+          "context": 65792,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 0
+        },
+        {
+          "context": 98048,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 1
+        },
+        {
+          "capacity": 262144,
+          "context": 98048,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 0
+        },
+        {
+          "context": 98304,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 1
+        },
+        {
+          "capacity": 262144,
+          "context": 98304,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 0
+        },
+        {
+          "context": 131072,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 1
+        },
+        {
+          "capacity": 262144,
+          "context": 131072,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 0
+        },
+        {
+          "context": 131328,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 1
+        },
+        {
+          "capacity": 262144,
+          "context": 131328,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 0
+        },
+        {
+          "context": 261888,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 1
+        },
+        {
+          "capacity": 262144,
+          "context": 261888,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 0
+        },
+        {
+          "decode_mask": 0,
+          "enabled": 0,
+          "event": "serial_policy",
+          "slots": 8,
+          "sms": 48
+        }
+      ],
+      "serial-ON": [
+        {
+          "context": 32512,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 1
+        },
+        {
+          "capacity": 262144,
+          "context": 32512,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 7
+        },
+        {
+          "context": 32768,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 16
+        },
+        {
+          "capacity": 262144,
+          "context": 32768,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 7
+        },
+        {
+          "context": 65536,
+          "event": "serial_graph",
+          "register_select": 0,
+          "score_width": 16
+        },
+        {
+          "capacity": 262144,
+          "context": 65536,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 7
+        },
+        {
+          "context": 65792,
+          "event": "serial_graph",
+          "register_select": 1,
+          "score_width": 16
+        },
+        {
+          "capacity": 262144,
+          "context": 65792,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 7
+        },
+        {
+          "context": 98048,
+          "event": "serial_graph",
+          "register_select": 1,
+          "score_width": 16
+        },
+        {
+          "capacity": 262144,
+          "context": 98048,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 7
+        },
+        {
+          "context": 98304,
+          "event": "serial_graph",
+          "register_select": 1,
+          "score_width": 32
+        },
+        {
+          "capacity": 262144,
+          "context": 98304,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 7
+        },
+        {
+          "context": 131072,
+          "event": "serial_graph",
+          "register_select": 1,
+          "score_width": 32
+        },
+        {
+          "capacity": 262144,
+          "context": 131072,
+          "event": "exact_native_qsa",
+          "replays": 4,
+          "score_bytes": 67108864,
+          "variant": 7
+        },
+        {
+          "capacity": 262144,
+          "context": 131328,
+          "event": "exact_refine",
+          "fast_rows": 256,
+          "graph_nodes": 7,
+          "replays": 4,
+          "rows": 256,
+          "status_and_ids_exact": true
+        },
+        {
+          "capacity": 262144,
+          "context": 261888,
+          "event": "exact_refine",
+          "fast_rows": 256,
+          "graph_nodes": 7,
+          "replays": 4,
+          "rows": 256,
+          "status_and_ids_exact": true
+        },
+        {
+          "decode_mask": 0,
+          "enabled": 1,
+          "event": "serial_policy",
+          "slots": 8,
+          "sms": 48
+        }
+      ]
+    }
+  }
+}

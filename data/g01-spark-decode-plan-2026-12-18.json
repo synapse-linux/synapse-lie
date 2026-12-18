@@ -1,0 +1,165 @@
+{
+  "arms": [
+    {
+      "decode_batch_rows": 1024,
+      "decode_batches": 128,
+      "decode_single_calls": 0,
+      "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+      "load_ns": 32317619970,
+      "multislot": "OFF",
+      "name": "off-a",
+      "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+      "peer_check": 1,
+      "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+      "pp_ns": 6836574215,
+      "receipt_sha256": "ae3941bb43b732b2eff8fceabb3e698f16abeb1d5e85f685aad9d419647f1bc6",
+      "tg_logits": "fa517d01f1bdd61317976dd305ab8e4f0bc0e84e4a6ac2023868110ffa8ba11c",
+      "tg_ns": 12666809501
+    },
+    {
+      "decode_batch_rows": 1024,
+      "decode_batches": 128,
+      "decode_single_calls": 0,
+      "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+      "load_ns": 33076019848,
+      "multislot": "ON",
+      "name": "on-a",
+      "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+      "peer_check": 1,
+      "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+      "pp_ns": 6830572414,
+      "receipt_sha256": "ff3b15aa0dcd3a7c363a8145ad8d6f20c567e4d48bb4ef92cabf3c74fdc0a797",
+      "tg_logits": "fa517d01f1bdd61317976dd305ab8e4f0bc0e84e4a6ac2023868110ffa8ba11c",
+      "tg_ns": 12535255919
+    },
+    {
+      "decode_batch_rows": 1024,
+      "decode_batches": 128,
+      "decode_single_calls": 0,
+      "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+      "load_ns": 33143227357,
+      "multislot": "ON",
+      "name": "on-b",
+      "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+      "peer_check": 1,
+      "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+      "pp_ns": 6738293780,
+      "receipt_sha256": "5ef7c92bb853908a8220fa4e98880606075243ca76b301b6613de2bb83340edd",
+      "tg_logits": "fa517d01f1bdd61317976dd305ab8e4f0bc0e84e4a6ac2023868110ffa8ba11c",
+      "tg_ns": 12481187899
+    },
+    {
+      "decode_batch_rows": 1024,
+      "decode_batches": 128,
+      "decode_single_calls": 0,
+      "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+      "load_ns": 31695645031,
+      "multislot": "OFF",
+      "name": "off-b",
+      "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+      "peer_check": 1,
+      "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+      "pp_ns": 6752285148,
+      "receipt_sha256": "6b80375f4c0bf4f095dcfb70634db58d55b0e90107bd9d0698fede48416167f9",
+      "tg_logits": "fa517d01f1bdd61317976dd305ab8e4f0bc0e84e4a6ac2023868110ffa8ba11c",
+      "tg_ns": 12707691243
+    }
+  ],
+  "artifacts": 41,
+  "backend": "GB10 SM121 CUDA",
+  "binaries_sha256": {
+    "slots-OFF": "d145a4bc2b9e2a016cec87bba40a81789cc725073f56699d0c1683c0f3e1f22d",
+    "slots-ON": "b44827d6b83769ccf1df70162e7b950d674e740e8dc1ba0504da2cc5f94970f4"
+  },
+  "build_image": "sha256:d9d8a689c7a260dcaf8e2e7771ab6ba3e829db2d769a1f67180509c9356a1761",
+  "collection_sha256": "c75c4f0e39d359e48d2c1badc903a25b2bd6b2439dd961abfa0ae1b20fceb9a6",
+  "commit": "9124173228bc8fc809d62fb61a8a3cb6ea2a7be9",
+  "context_capacity": 262144,
+  "corpus_sha256": "6c613b22e4e44e5dfdeb76d81b6bc61b3de3a6714d83542c7fc6b9080761e8ab",
+  "elapsed_s": 357.3800079129869,
+  "ended_utc": "2026-12-18T03:42:48.141231+00:00",
+  "exit_code": 0,
+  "kv_bits": 8,
+  "limitation": "Direct synchronized cohort only. No HTTP, staggered load, task quality or kernel trace.",
+  "min_available_mib": 64134,
+  "mode": "AR",
+  "model": "Antirez Qwen3.8 Flash Next Q2",
+  "output_per_user": 128,
+  "peak_sampled_gpu_c": 60.0,
+  "plan_sha256": "0a43664f0a70cb445f0698705568fea53b70ed6842b6defeb18d1746ae1038c5",
+  "policy": {
+    "ds4_cublas_prefill": 0,
+    "ds4_gdn_decode": 1,
+    "ds4_gdn_prefill": 0,
+    "expert_decode_grouped": 1,
+    "fp8_prefill_budget_bytes": 0,
+    "gdn_projection_fusion": 3,
+    "hc_q8_bytes": 0,
+    "hc_q8_phase_mask": 0,
+    "hc_writeback_variant": 1,
+    "io_workers": 64,
+    "kv_bits": 8,
+    "owner": "shared-c17-model-admission",
+    "packed_dense_decode": 1,
+    "packed_down_prefill": 1,
+    "packed_expert_decode": 3,
+    "packed_gate_up_prefill": 1,
+    "packed_joint_decode": 1,
+    "packed_joint_decode_bytes": 2059714560,
+    "ple_read_ahead": 1,
+    "prefill_chunk": 2048,
+    "q8_paired_stage": 0,
+    "qsa_projection_fusion": 3,
+    "shared_expert_fusion": 2,
+    "shared_q8_vector_decode": 1
+  },
+  "prompt_per_user": 2048,
+  "protocol": "corpus-walk-v2, eight identical cold prefixes. Sequential prefill per slot, reactive batched decode. Aggregate rates.",
+  "registry_sha256": "1c6c213b9bc06be15a684276249b59c9a016819dd36763c8f09d043d2bde48d3",
+  "release_scans": 2,
+  "reserve": "automatic",
+  "review_sha256": "bbfb496a6b979d166d3d90363102411690b7c92274312a91e0c3adda78ec72fe",
+  "same_as_serial": {
+    "input_sha256": true,
+    "output_ids_sha256": true,
+    "pp_logits": true,
+    "tg_logits": false
+  },
+  "scope": "g01-spark-decode-plan-20261218-r1",
+  "serial_collection_sha256": "a7175757e0bce92d4ccb153cafc979fec81d7ac871e5e6b143bfb70e8cd9e3d9",
+  "source_archive_sha256": "894b3e5bdb7c0e5bfe3cd566ecc6a7586cb5476d5dc9ca1dcdebdd74d7b8b930",
+  "summary": {
+    "pp": {
+      "change_pct": 0.14812464479121434,
+      "off": 2411.4798685982373,
+      "on": 2415.05186458781,
+      "paired_pct": [
+        0.08786673555642999,
+        0.20763962594696483
+      ],
+      "rates": [
+        2396.521925272481,
+        2398.6276708551122,
+        2431.4760583205084,
+        2426.4378119239936
+      ]
+    },
+    "tg": {
+      "change_pct": 1.4314967889990537,
+      "off": 80.71115710937576,
+      "on": 81.86653473176045,
+      "paired_pct": [
+        1.0494686574416212,
+        1.8147579047195217
+      ],
+      "rates": [
+        80.84119366594712,
+        81.68959665577292,
+        82.043472807748,
+        80.58112055280442
+      ]
+    }
+  },
+  "synthetic": false,
+  "users": 8
+}
