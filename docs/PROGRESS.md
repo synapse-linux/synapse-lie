@@ -1,3 +1,34 @@
+## December 18 — Precision of the first routed expert output
+
+**G01.B / ECO-P0-01, 02, 05.** Seven original C1 AR probes in
+`g01-qwen-chunk-experts-20261218-r1` reproduce all four controls on
+the same 47 HIP bundles from `e53de50f4`. In layer 0 the router,
+assignment, weights, shared output and injected input agree between
+one PP2048 chunk and four chunks of 512, in both models. Measurements
+below refer to 32 contiguous 64-token spans and one TG128 stream.
+
+| Change at 2048 vs unmodified 512 | Unequal residual spans | Unequal output IDs | First different ID (1-based) |
+|---|---:|---:|---:|
+| Q2 default | 32 | 50 | 72 |
+| Q2 eager retirement only | 32 | 50 | 72 |
+| Q2 eager plus F32 down at layer 0 | 0 | 0 | none |
+| Q4 default | 32 | 60 | 69 |
+| Q4 generic expert route at layer 0 | 31 | 99 | 30 |
+
+The Q2 compact IQ2 epilogue keeps F16 at 2048. All 52,428,800
+down values agree after rounding the 512 F32 reference to half.
+Eager retirement reproduced the compact control logits and state.
+F32 restored agreement at the first residual and generated IDs,
+but final logits and saved state still differ across chunk sizes.
+Q4 has a different gate and down path. Changing its route made
+output agreement worse. Reject that change. These traces synchronize
+the device and establish neither throughput nor task accuracy.
+
+Replay with `bash evidence/g01-qwen-chunk-experts-20261218-r1/recheck.sh`.
+All 55 offline tests passed. The first cast check read the empty stdout
+stream. The corrected stderr check matched 512 words including ties
+and subnormals and rejected corruption. Keep the failed receipt.
+
 ## December 18 — First Qwen layer where prompt chunk sizes differ
 
 **G01.B / ECO-P0-01, 02, 05.** An untimed private host observer on

@@ -1,3 +1,25 @@
+## December 18 — Qwen layer 0 experts released
+
+`g01-qwen-chunk-experts-20261218-r1` passed eight commands,
+review, 56 collected hashes, strong retirement and external checks.
+Strong `73b50195a9e74ad7a1e1041a71f0e93859f711063f0420a5e552fad740c62e5a`,
+release `c6e0eeec9886d3aeae16ea7ca4a9f794afc41d426a886c50880f08a913c888b1`
+at 13:34:31 UTC. No ownership retained.
+
+## December 18 — Qwen layer 0 experts
+
+Halo `g01-qwen-chunk-experts-20261218-r1`, plan
+`691d4b0940fb417a553e64469d03c5b3b766fa0dd58ec5c4eec7e63b92549b8b`.
+One masked identity and seven C1 AR numerical controls, PP2048
+TG128. Reproduce the four Q2 and Q4 AR controls from the previous
+row comparison. At chunk 2048 only, vary layer 0 Q2 retirement,
+Q2 expert output width and Q4 expert selection in a private host
+link. No speed or service change. Previous release `1809583e`.
+Owner waiver of five FDs, exclusive registry, KFD, model, memory,
+storage and thermal checks as before. 72 MiB stage, 120 s per
+request, 1200 s overall, review, owned retirement, release and
+external check. No other work or future grant.
+
 ## December 18 — Qwen C1 row comparison released
 
 `g01-qwen-chunk-rows-20261218-r1` completed all nine commands,
