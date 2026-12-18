@@ -4136,6 +4136,13 @@ if(LIE_CUDA_KERNELS)
       add_executable(test-spark-qsa-deep-refine tests/test_spark_qsa_deep_refine.c)
       target_compile_features(test-spark-qsa-deep-refine PRIVATE c_std_17)
       target_include_directories(test-spark-qsa-deep-refine PRIVATE src)
+      target_compile_definitions(test-spark-qsa-deep-refine PRIVATE
+        LIE_SPARK_QSA_REFINE_PREFILL=1
+        LIE_SPARK_QSA_MULTISLOT_PREFILL=$<BOOL:${LIE_SPARK_QSA_MULTISLOT_PREFILL}>)
+      if(LIE_SPARK_QSA_NATIVE_SCORE AND LIE_SPARK_QSA_NATIVE_SELECT)
+        add_test(NAME spark-qsa-serial-prefill-gpu COMMAND test-spark-qsa-deep-refine --serial-prefill)
+        set_tests_properties(spark-qsa-serial-prefill-gpu PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 120)
+      endif()
       target_link_libraries(test-spark-qsa-deep-refine PRIVATE lie_cuda_qsa lie_cuda_qsa_refine)
       add_test(NAME spark-qsa-deep-refine-gpu COMMAND test-spark-qsa-deep-refine)
       set_tests_properties(spark-qsa-deep-refine-gpu PROPERTIES SKIP_RETURN_CODE 77 TIMEOUT 120)

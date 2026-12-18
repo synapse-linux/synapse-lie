@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 /* Fixed synthetic BF16 operands for the actual guarded QSA launchers. */
 #include "cuda_qsa_refine_arena.h"
-#include "cuda_qsa_prefill_variants.h"
+#include "cuda_qsa_prefill_tile.h"
 #include <cuda_profiler_api.h>
 #include <cuda_runtime_api.h>
 #include <stdint.h>
@@ -165,7 +165,13 @@ static void check_output(const output *result, uint32_t position, uint32_t score
     }
 }
 
-static void verify(cudaStream_t stream, uint32_t context, uint32_t capacity) {
+static void launch_tile(const fixture *f, uint32_t variants) {
+    lie_error error = {0};
+    check_status(lie_cuda_qsa_tile_enqueue(LIE_CUDA_QMM_PREFILL, variants,
+        f->score.capacity, &f->score, &f->select, f->guard, &error), &error);
+}
+
+static void verify(cudaStream_t stream, uint32_t context, uint32_t capacity, uint32_t variants) {
     fixture f = make_fixture(stream, context, capacity, 1);
     output *expected = malloc(sizeof(*expected)), *actual = malloc(sizeof(*actual));
     REQUIRE(expected && actual);
@@ -174,7 +180,8 @@ static void verify(cudaStream_t stream, uint32_t context, uint32_t capacity) {
     const uint32_t position = context - ROWS;
     reset_output(&f, position, 0);
     CUDA(cudaStreamBeginCapture(stream, cudaStreamCaptureModeThreadLocal));
-    launch(&f, 1);
+    if (variants) launch_tile(&f, variants);
+    else launch(&f, 1);
     CUDA(cudaStreamEndCapture(stream, &graph));
     size_t nodes = 0;
     CUDA(cudaGraphGetNodes(graph, NULL, &nodes));
@@ -238,90 +245,156 @@ static void profile(cudaStream_t stream, uint32_t context, int refine) {
 }
 
 #if LIE_SPARK_QSA_NATIVE_SCORE || LIE_SPARK_QSA_NATIVE_SELECT
-static void launch_native(const fixture *f, uint32_t variant) {
-    lie_error error = {0};
-#if LIE_SPARK_QSA_NATIVE_SCORE
-    if(variant==LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE) {
-        check_status(lie_cuda_qsa_fullwarp_rows_enqueue(&f->score, f->score.capacity, f->guard, &error), &error);
-        check_status(lie_cuda_qsa_select_guarded_enqueue(&f->select, f->score.pool_status,
-            f->score.row_status, &error), &error);
-        return;
+/* Inspect the two kernel nodes, ignoring memset nodes and graph order.
+ * Compare to a generic capture on the same buffers. A policy mask alone
+ * cannot demonstrate that the native launcher did not fall back. */
+typedef struct { const void *score, *select; unsigned score_blocks; } pair;
+
+static pair kernel_pair(cudaGraph_t graph) {
+    size_t count = 0;
+    CUDA(cudaGraphGetNodes(graph, NULL, &count));
+    cudaGraphNode_t nodes[8];
+    REQUIRE(count <= sizeof(nodes) / sizeof(*nodes));
+    CUDA(cudaGraphGetNodes(graph, nodes, &count));
+    pair result = {0};
+    for (size_t i = 0; i < count; ++i) {
+        enum cudaGraphNodeType type;
+        CUDA(cudaGraphNodeGetType(nodes[i], &type));
+        if (type == cudaGraphNodeTypeMemset) continue;
+        REQUIRE(type == cudaGraphNodeTypeKernel);
+        struct cudaKernelNodeParams params = {0};
+        CUDA(cudaGraphKernelNodeGetParams(nodes[i], &params));
+        if (params.gridDim.y > 1u) {
+            REQUIRE(!result.score);
+            result.score = params.func;
+            result.score_blocks = params.gridDim.x;
+        } else {
+            REQUIRE(!result.select && params.gridDim.x == ROWS);
+            result.select = params.func;
+        }
     }
-#endif
-#if LIE_SPARK_QSA_NATIVE_SELECT
-    if(variant==LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT) {
-        check_status(lie_cuda_qsa_rows_storage_guarded_enqueue(&f->score, f->score.capacity,
-            f->guard, &error), &error);
-        check_status(lie_cuda_qsa_register_select_enqueue(&f->select, f->score.pool_status,
-            f->score.row_status, &error), &error);
-        return;
-    }
-#endif
-    REQUIRE(variant==0u);
-    launch(f, 0);
+    REQUIRE(result.score && result.select && result.score != result.select);
+    return result;
 }
 
-static void verify_native(cudaStream_t stream, uint32_t context, uint32_t mask) {
-    const uint32_t capacity = context == 131072u ? 131105u : CAPACITY;
+static void verify_native(cudaStream_t stream, uint32_t context, uint32_t capacity,
+                          uint32_t variant, int serial) {
     fixture f = make_fixture(stream, context, capacity, 0);
     const size_t score_bytes = (size_t)f.score.scores.bytes;
     output *expected = malloc(sizeof(*expected)), *actual = malloc(sizeof(*actual));
     void *expected_scores = malloc(score_bytes), *actual_scores = malloc(score_bytes);
     REQUIRE(expected && actual && expected_scores && actual_scores);
     const uint32_t position = context - ROWS;
-    for (uint32_t variant = LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE;
-         variant <= LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT; variant *= 2u) {
-        if (!(mask & variant)) continue;
-        reset_output(&f, position, 0);
-        cudaGraph_t graph;
-        cudaGraphExec_t executable;
+    REQUIRE(!(variant & LIE_CUDA_QWEN4EXP_QSA_REFINE) || context < 131328u);
+    reset_output(&f, position, 0);
+    cudaGraph_t graph;
+    cudaGraphExec_t executable;
+    CUDA(cudaStreamBeginCapture(stream, cudaStreamCaptureModeThreadLocal));
+    launch_tile(&f, variant);
+    CUDA(cudaStreamEndCapture(stream, &graph));
+    if (serial) {
+        cudaGraph_t control;
         CUDA(cudaStreamBeginCapture(stream, cudaStreamCaptureModeThreadLocal));
-        launch_native(&f, variant);
-        CUDA(cudaStreamEndCapture(stream, &graph));
-        CUDA(cudaGraphInstantiate(&executable, graph, 0));
-        const uint32_t positions[] = {position, position, UINT32_MAX, position};
-        const uint32_t guards[] = {0u, 1u, 0u, 0u};
-        const uint32_t row_faults[] = {0u, LIE_QSA_POOL_UPSTREAM, LIE_QSA_POOL_POSITION, 0u};
-        const uint32_t faults[] = {0u, LIE_QSA_UPSTREAM_FAULT,
-            LIE_QSA_UPSTREAM_FAULT | LIE_QSA_POSITION_FAULT, 0u};
-        for (size_t i = 0; i < sizeof(guards) / sizeof(*guards); ++i) {
-            if (i == 3) CUDA(cudaMemset(f.score.pooled.data, 0, (size_t)f.score.pooled.bytes));
-            reset_output(&f, positions[i], guards[i]);
-            launch_native(&f, 0u);
-            read_output(&f, expected);
-            CUDA(cudaMemcpy(expected_scores, f.score.scores.data, score_bytes, cudaMemcpyDeviceToHost));
-            reset_output(&f, positions[i], guards[i]);
-            CUDA(cudaGraphLaunch(executable, stream));
-            read_output(&f, actual);
-            CUDA(cudaMemcpy(actual_scores, f.score.scores.data, score_bytes, cudaMemcpyDeviceToHost));
-            check_output(actual, positions[i], row_faults[i], faults[i]);
-            REQUIRE(memcmp(expected, actual, sizeof(*expected)) == 0);
-            REQUIRE(memcmp(expected_scores, actual_scores, score_bytes) == 0);
-            if (i == 3) fill_bf16(f.score.pooled, 417u * 0x9e3779b9u);
-        }
-        CUDA(cudaGraphExecDestroy(executable));
-        CUDA(cudaGraphDestroy(graph));
-        printf("{\"event\":\"exact_native_qsa\",\"context\":%u,\"capacity\":%u,"
-               "\"variant\":%u,\"replays\":4,\"score_bytes\":%zu}\n",
-               context, capacity, variant, score_bytes);
+        launch(&f, 0);
+        CUDA(cudaStreamEndCapture(stream, &control));
+        const pair ref = kernel_pair(control), test = kernel_pair(graph);
+        const unsigned width = variant && context >= 32768u && context <= 131072u
+            ? (context < 98304u ? 16u : 32u) : 1u;
+        const int use_register = variant && context >= 65792u && context <= 131072u;
+        REQUIRE(ref.score_blocks == ROWS && test.score_blocks == ROWS / width);
+        REQUIRE((test.score != ref.score) == (width != 1u));
+        REQUIRE((test.select != ref.select) == use_register);
+        CUDA(cudaGraphDestroy(control));
+        printf("{\"event\":\"serial_graph\",\"context\":%u,\"score_width\":%u,"
+               "\"register_select\":%d}\n", context, width, use_register);
     }
+    CUDA(cudaGraphInstantiate(&executable, graph, 0));
+    const uint32_t positions[] = {position, position, UINT32_MAX, position};
+    const uint32_t guards[] = {0u, 1u, 0u, 0u};
+    const uint32_t row_faults[] = {0u, LIE_QSA_POOL_UPSTREAM, LIE_QSA_POOL_POSITION, 0u};
+    const uint32_t faults[] = {0u, LIE_QSA_UPSTREAM_FAULT,
+        LIE_QSA_UPSTREAM_FAULT | LIE_QSA_POSITION_FAULT, 0u};
+    for (size_t i = 0; i < sizeof(guards) / sizeof(*guards); ++i) {
+        if (i == 3) CUDA(cudaMemset(f.score.pooled.data, 0, (size_t)f.score.pooled.bytes));
+        reset_output(&f, positions[i], guards[i]);
+        launch(&f, 0);
+        read_output(&f, expected);
+        CUDA(cudaMemcpy(expected_scores, f.score.scores.data, score_bytes, cudaMemcpyDeviceToHost));
+        reset_output(&f, positions[i], guards[i]);
+        CUDA(cudaGraphLaunch(executable, stream));
+        read_output(&f, actual);
+        CUDA(cudaMemcpy(actual_scores, f.score.scores.data, score_bytes, cudaMemcpyDeviceToHost));
+        check_output(actual, positions[i], row_faults[i], faults[i]);
+        REQUIRE(memcmp(expected, actual, sizeof(*expected)) == 0);
+        REQUIRE(memcmp(expected_scores, actual_scores, score_bytes) == 0);
+        if (i == 3) fill_bf16(f.score.pooled, 417u * 0x9e3779b9u);
+    }
+    CUDA(cudaGraphExecDestroy(executable));
+    CUDA(cudaGraphDestroy(graph));
+    printf("{\"event\":\"exact_native_qsa\",\"context\":%u,\"capacity\":%u,"
+           "\"variant\":%u,\"replays\":4,\"score_bytes\":%zu}\n",
+           context, capacity, variant, score_bytes);
     free(expected_scores);
     free(actual_scores);
     free(expected);
     free(actual);
     drop_fixture(&f);
 }
+
+#if LIE_SPARK_QSA_NATIVE_SCORE && LIE_SPARK_QSA_NATIVE_SELECT
+static void verify_serial(cudaStream_t stream) {
+    const uint32_t depths[] = {32512u, 32768u, 65536u, 65792u, 98048u,
+                                98304u, 131072u, 131328u, 261888u};
+    int device;
+    struct cudaDeviceProp prop = {0};
+    CUDA(cudaGetDevice(&device));
+    CUDA(cudaGetDeviceProperties(&prop, device));
+    const uint32_t native = LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE |
+                            LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT;
+    for (size_t i = 0; i < sizeof(depths) / sizeof(*depths); ++i) {
+        const uint32_t context = depths[i], capacity = CAPACITY;
+        uint32_t variants = 0;
+        for (uint32_t slots = 1u; slots <= 8u; ++slots) {
+            const int enabled = slots == 1u || LIE_SPARK_QSA_MULTISLOT_PREFILL;
+            const uint32_t mask = lie_cuda_qsa_native_prefill_variants(prop.major,
+                prop.minor, prop.multiProcessorCount, slots, 8u, ROWS, capacity);
+            const int refine = lie_cuda_qsa_refine_geometry(slots, 8u, ROWS, capacity);
+            REQUIRE(mask == (enabled ? native : 0u) && refine == enabled);
+            REQUIRE(lie_cuda_qsa_window_variants(LIE_CUDA_QMM_DECODE, mask, refine) == 0u);
+            variants = lie_cuda_qsa_window_variants(LIE_CUDA_QMM_PREFILL, mask, refine);
+            REQUIRE(variants == (enabled ? native | LIE_CUDA_QWEN4EXP_QSA_REFINE : 0u));
+        }
+        /* The last iteration binds the eight-slot policy to one 256-row tile.
+         * No eight-session model state is allocated by this fixture. */
+        if (variants && context >= 131328u) verify(stream, context, capacity, variants);
+        else verify_native(stream, context, capacity, variants, 1);
+    }
+    printf("{\"event\":\"serial_policy\",\"slots\":8,\"enabled\":%d,"
+           "\"decode_mask\":0,\"sms\":%d}\n", LIE_SPARK_QSA_MULTISLOT_PREFILL,
+           prop.multiProcessorCount);
+}
+#endif
 #endif
 
 int main(int argc, char **argv) {
-    int native = 0;
+    int native = 0, serial = 0;
+#if LIE_SPARK_QSA_NATIVE_SCORE && LIE_SPARK_QSA_NATIVE_SELECT
+    serial = argc == 2 && !strcmp(argv[1], "--serial-prefill");
+#endif
 #if LIE_SPARK_QSA_NATIVE_SCORE || LIE_SPARK_QSA_NATIVE_SELECT
     native = argc == 2 && !strcmp(argv[1], "--native-prefill");
 #endif
-    if (!native && argc != 1 && (argc != 3 ||
+    if (!native && !serial && argc != 1 && (argc != 3 ||
         (strcmp(argv[1], "control") && strcmp(argv[1], "refine")) ||
         (strcmp(argv[2], "131328") && strcmp(argv[2], "261888")))) {
-        fputs("Usage: test-spark-qsa-deep-refine [control|refine 131328|261888]\n", stderr);
+        fputs("Usage: test-spark-qsa-deep-refine [control|refine 131328|261888"
+#if LIE_SPARK_QSA_NATIVE_SCORE || LIE_SPARK_QSA_NATIVE_SELECT
+              " | --native-prefill"
+#endif
+#if LIE_SPARK_QSA_NATIVE_SCORE && LIE_SPARK_QSA_NATIVE_SELECT
+              " | --serial-prefill"
+#endif
+              "]\n", stderr);
         return 2;
     }
     int devices = 0;
@@ -332,23 +405,32 @@ int main(int argc, char **argv) {
     if (!available) return 77;
     cudaStream_t stream;
     CUDA(cudaStreamCreateWithFlags(&stream, cudaStreamNonBlocking));
+#if LIE_SPARK_QSA_NATIVE_SCORE && LIE_SPARK_QSA_NATIVE_SELECT
+    if (serial) {
+        verify_serial(stream);
+        CUDA(cudaStreamDestroy(stream));
+        return 0;
+    }
+#endif
 #if LIE_SPARK_QSA_NATIVE_SCORE || LIE_SPARK_QSA_NATIVE_SELECT
-    if(native) {
+    if (native) {
         const uint32_t mask = lie_cuda_qsa_native_prefill_variants(12u, 1u, 48u, 1u, 8u, 256u, CAPACITY);
         REQUIRE(mask != 0u);
-        verify_native(stream, 65536u, mask);
-        verify_native(stream, 65792u, mask);
-        verify_native(stream, 98304u, mask);
-        verify_native(stream, 131072u, mask);
-        verify_native(stream, 131328u, mask);
+        const uint32_t depths[] = {65536u, 65792u, 98304u, 131072u, 131328u};
+        for (size_t i = 0; i < sizeof(depths) / sizeof(*depths); ++i) {
+            const uint32_t capacity = depths[i] == 131072u ? 131105u : CAPACITY;
+            for (uint32_t bit = LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE;
+                 bit <= LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT; bit *= 2u)
+                if (mask & bit) verify_native(stream, depths[i], capacity, bit, 0);
+        }
         CUDA(cudaStreamDestroy(stream));
         return 0;
     }
 #endif
     if (argc == 1) {
-        verify(stream, 131328u, CAPACITY);
-        verify(stream, 131328u, 131329u);
-        verify(stream, 261888u, CAPACITY);
+        verify(stream, 131328u, CAPACITY, 0u);
+        verify(stream, 131328u, 131329u, 0u);
+        verify(stream, 261888u, CAPACITY, 0u);
     } else {
         const uint32_t context = !strcmp(argv[2], "131328") ? 131328u : 261888u;
         profile(stream, context, !strcmp(argv[1], "refine"));

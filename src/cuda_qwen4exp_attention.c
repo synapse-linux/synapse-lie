@@ -4,11 +4,8 @@
 #include "cuda_qwen4exp_attention_internal.h"
 #include "cuda_attn_internal.h"
 #include "cuda_attn_multi_internal.h"
-#include "cuda_qsa_prefill_variants.h"
+#include "cuda_qsa_prefill_tile.h"
 #include "lie/gguf.h"
-#if LIE_SPARK_QSA_REFINE_PREFILL
-#include "cuda_qsa_refine_arena.h"
-#endif
 #include <stdint.h>
 #include <stdio.h>
 
@@ -520,29 +517,8 @@ lie_status lie_cuda_qwen4exp_attention_enqueue(
             lie_cuda_qsa_score_args q;
             lie_cuda_qsa_select_args sel;
             tile_qsa_args(a,at,n,&q,&sel);
-#if LIE_SPARK_QSA_REFINE_PREFILL
-            if((a->qsa_prefill_variants&LIE_CUDA_QWEN4EXP_QSA_REFINE)&&
-               lie_cuda_qsa_refine_prefill_regime(a->mode,n,q.context,q.capacity)) {
-                lie_cuda_qsa_refine_args joint;
-                s=lie_cuda_qsa_refine_arena_bind(&q,&sel,sticky,&joint,e);
-                if(s==LIE_OK)s=lie_cuda_qsa_refine_enqueue(&joint,e);
-            } else
-#endif
-            {
-#if LIE_SPARK_QSA_NATIVE_SCORE
-                if(a->qsa_prefill_variants&LIE_CUDA_QWEN4EXP_QSA_FULLWARP_SCORE)
-                    s=lie_cuda_qsa_fullwarp_rows_enqueue(&q,a->prep.capacity,sticky,e);
-                else
-#endif
-                s=lie_cuda_qsa_rows_storage_guarded_enqueue(&q,a->prep.capacity,sticky,e);
-                if(s!=LIE_OK)return s;
-#if LIE_SPARK_QSA_NATIVE_SELECT
-                if(a->qsa_prefill_variants&LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT)
-                    s=lie_cuda_qsa_register_select_enqueue(&sel,q.pool_status,q.row_status,e);
-                else
-#endif
-                s=lie_cuda_qsa_select_guarded_enqueue(&sel,q.pool_status,q.row_status,e);
-            }
+            s=lie_cuda_qsa_tile_enqueue(a->mode,a->qsa_prefill_variants,
+                a->prep.capacity,&q,&sel,sticky,e);
             if(s!=LIE_OK)return s;
             lie_cuda_attention_args attn=a->attention;attn.rows=n;
             attn.context=q.context;attn.position=q.position;
