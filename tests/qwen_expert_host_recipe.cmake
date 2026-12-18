@@ -76,16 +76,12 @@ string(FIND "${engine}" [=[exec.lie_c1_q4_extended_prefill = exec.lie_c1_q4_pref
 if(q4_extension LESS 0 OR code MATCHES "LIE_DIAG_QWEN_Q4_PREFILL_20K")
   message(FATAL_ERROR "The Q4 extension must be opt-in at engine creation, outside the forward path")
 endif()
-string(FIND "${engine}" [=[exec.lie_c1_q4_share_late_prefill = exec.lie_c1_q4_extended_prefill &&
-            lie_kernel_variant_enabled(false, std::getenv("LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL"));]=] q4_share)
-string(REGEX MATCHALL "share_late_q4" q4_consumers "${code}")
-list(LENGTH q4_consumers q4_occurrences)
-if(q4_share LESS q4_extension OR NOT q4_occurrences EQUAL 3 OR code MATCHES "LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL")
-  message(FATAL_ERROR "Late Q4 sharing requires an explicit extended prompt and exactly two consumers")
+if(engine MATCHES "Q4_MTP_LATE_PREFILL" OR code MATCHES "share_late_q4|share_mtp_prompt")
+  message(FATAL_ERROR "Q4 late target prefill selected a decoder-specific route")
 endif()
 foreach(expression IN ITEMS
-    "const bool share_late_q4 = share_mtp_prompt && automatic_q4_profile &&\n      options_.lie_c1_q4_share_late_prefill;"
-    "LazyMtpPrefill() && prefill_phase && !speculative && !correction_hidden"
+    "const bool q4_late_panel = late_panel_position && start_pos < q4_panel_limit &&\n        optimized_prompt &&"
+    "late_residual_enabled && optimized_prompt &&"
     "lie_qwen_q4_prefill_chunk_selected(start_pos, n, session.max_context_, options_.lie_c1_q4_extended_prefill)"
     "const bool optimized_prompt = prefill_phase && !speculative &&"
     "options_.lie_c1_q4_prefill_profile && ordinary_prompt && !correction_hidden"

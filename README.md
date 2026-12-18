@@ -321,13 +321,16 @@ path or `LIE_DIAG_F32_HEAD_PAIR_COMPACT=0` to disable compact block lists.
 Set `LIE_DIAG_F32_HEAD_TRIPLE_COMPACT=1` to try the three-head reader
 on the same compact block list during an eligible sparse chunk.
 
-The gfx1151 provider selects grouped F32 attention on ordinary original
-Antirez Q2 and Q4 C1 MTP target prefill at 262,273 allocated positions.
-The measured 256K prefill gains are 33.16% on Q2 and 30.62% on Q4 with
-identical generated token IDs. The automatic dispatch checks cover the
-measured allocation and fallback at 8K. Use
-`LIE_DIAG_QWEN_MTP_C1_F32_PREFILL=0` for the diagnostic reference or
-`LIE_DIAG_QWEN_MTP_C1_F32_PREFILL=1` for the cache-off diagnostic override.
+On the current guarded gfx1151 build, Antirez Q2 and Q4 use the
+same text prompt dispatch for AR and MTP. Context, model layout,
+chunk eligibility, available workspaces and C8 isolation still matter.
+The predictor starts on decode. Its first draft uses the retained
+target tail. The previous MTP-only attention and late prompt switches
+belong to historical builds. Recheck the new build at each depth.
+
+The earlier grouped F32 experiment at 262,273 allocated positions
+measured 256K MTP prefill gains of 33.16% on Q2 and 30.62% on Q4 with
+identical generated IDs. These figures describe that experiment.
 [256K measurements](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md).
 
 The [release benchmark and separate matched 2K replay](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md#separate-matched-2k-replay)
@@ -421,15 +424,15 @@ both prompt profiles applied the corrected case label and returned
 the exact integer in JSON. Outputs matched in each pair. These C1
 results leave other tasks and multi-user quality open.
 
-The follow-up [late MTP target control](docs/reference/ABI.md)
-requires both the extended Q4 profile and
-`LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1`. It allows only the shared
-lazy target prompt to use the late AR panel and residual paths.
+The historical [late MTP target control](docs/reference/ABI.md)
+required both the extended Q4 profile and
+`LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1`. The current guarded build uses
+the same late panel and residual gates with either decoder.
 In the [10K shared prefill screen](tools/qualification/row-backing/residency/late/profile/integrated/README.md#separate-mtp-prefill-paths-at-10k)
 both operations together improved MTP PP from 1,378.08 to 1,398.83
 tokens/s. AR measured 1,406.56. All 128 generated IDs matched across
 the five settings. The TG change within MTP reversed sign between
-orders. Keep this option scoped to prefill qualification.
+orders. That comparison covered prefill qualification.
 
 The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
 on Halo used eight 2K prompts, MTP and the same binary in both orders.
@@ -438,7 +441,7 @@ Aggregate decode fell 0.26% and 0.59%, exceeding control variation.
 All 8,192 output IDs in that unprofiled comparison matched the AR
 control. The [development selector](docs/reference/ABI.md#q4-c8-dense-prefill-control)
 `LIE_DIAG_QWEN_Q4_C8_F32_PREFILL=1` now admits the initial dense
-prompt independently of decode and of the C1 MTP selector. The
+prompt independently of decode and of the C1 text selector. The
 rates above belong to the earlier private build.
 
 In the [native C8 crossover](tools/qualification/qwen-mtp-confidence/README.md#native-prompt-selector-december-17),

@@ -29,7 +29,14 @@ file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-mtp-guarded-batch-target-edi
 file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-mtp-c1-q4-routed-edits.json" q4_verify_hash)
 file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-mtp-c1-q2-gate-edits.json" q2_gate_hash)
 file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-c1-ssm-project-conv-edits.json" ssm_hash)
-if(NOT guarded_identity STREQUAL "${old_identity}/guarded-batch-${guarded_hash}/mtp-c1-q4-routed-${q4_verify_hash}/mtp-c1-q2-gate-${q2_gate_hash}/ssm-project-conv-c1-${ssm_hash}")
+set(prompt_inputs "")
+foreach(recipe halo-prompt target-prompt-bindings q2-gdn-panel16 q2-mtp-prefill-hc
+               q4-mtp-late-prefill q2-prefill-deferred-residual)
+  file(SHA256 "${REPOSITORY}/adapters/gufo-state/qwen-${recipe}-edits.json" input)
+  string(APPEND prompt_inputs "${input}")
+endforeach()
+string(SHA256 prompt_hash "${prompt_inputs}")
+if(NOT guarded_identity STREQUAL "${old_identity}/guarded-batch-${guarded_hash}/halo-prompt-${prompt_hash}/mtp-c1-q4-routed-${q4_verify_hash}/mtp-c1-q2-gate-${q2_gate_hash}/ssm-project-conv-c1-${ssm_hash}")
   message(FATAL_ERROR "Guarded decode and its selected SSM epilogue need distinct SSD identity")
 endif()
 set(engine src/models/qwen38_flash_next/engine.cpp)
@@ -410,7 +417,7 @@ foreach(binding IN ITEMS
   endif()
 endforeach()
 string(FIND "${paired_executor}"
-  "(options_.lie_c1_f16_stack || mtp_f32_prefill ||\n       lie_qwen_attention_c8_cold_prefill(&f32_request, s.lie_isolated_prefill,\n           options_.lie_c8_q2_f32_dense && antirez_q2, options_.lie_c8_f32_sparse) ||\n       (options_.lie_c8_q4_f32_prefill &&\n        (!options_.lie_c8_q4_f32_automatic || s.lie_isolated_prefill) &&\n        lie_qwen_attention_q4_c8_dense_prefill(&f32_request, antirez_attention && !antirez_q2)))"
+  "(options_.lie_c1_text_prefill ||\n       lie_qwen_attention_c8_cold_prefill(&f32_request, s.lie_isolated_prefill,\n           options_.lie_c8_q2_f32_dense && antirez_q2, options_.lie_c8_f32_sparse) ||\n       (options_.lie_c8_q4_f32_prefill &&\n        (!options_.lie_c8_q4_f32_automatic || s.lie_isolated_prefill) &&\n        lie_qwen_attention_q4_c8_dense_prefill(&f32_request, antirez_attention && !antirez_q2)))"
   c8_q4_prompt)
 string(REGEX MATCHALL "options_\\.lie_c8_q4_f32_prefill" c8_q4_consumers "${paired_executor}")
 list(LENGTH c8_q4_consumers c8_q4_count)
@@ -427,22 +434,26 @@ if(c8_q4_backing LESS 0 OR NOT paired_ngram MATCHES "lie_reused_backing_\\{false
   message(FATAL_ERROR "Automatic C8 Q4 F32 requires reused backing and isolated target prefill")
 endif()
 string(FIND "${paired_engine}"
-  "if (options.decode_concurrency == 1 && m->HasMtp() &&\n            !static_cast<bool>(m->vision_ && *m->vision_))"
-  mtp_f32_owner_gate)
+  "exec.lie_c1_text_prefill = options.decode_concurrency == 1 &&\n            !static_cast<bool>(m->vision_ && *m->vision_);"
+  text_owner_gate)
 string(FIND "${paired_executor}"
   "prefill_phase && ordinary_indexer_prefill && antirez_attention &&\n      lie_gufo::activation_observer == nullptr"
-  mtp_f32_phase_gate)
-string(FIND "${paired_executor}"
-  "MtpF32Prefill::kAutomatic &&\n       lie_qwen_attention_mtp_f32_prefill_default(&f32_request)"
-  mtp_f32_default_gate)
-if(mtp_f32_owner_gate LESS 0 OR mtp_f32_phase_gate LESS 0 OR mtp_f32_default_gate LESS 0 OR
-   NOT paired_executor_header MATCHES "lie_c1_mtp_f32_prefill\\{MtpF32Prefill::kDisabled\\}" OR
-   NOT paired_engine MATCHES "exec.lie_c1_mtp_f32_prefill = MtpF32Prefill::kAutomatic" OR
-   NOT paired_engine MATCHES "lie_kernel_variant_enabled\\(false, mtp_f32\\)" OR
-   NOT paired_engine MATCHES "std::getenv\\(\"LIE_DIAG_QWEN_MTP_C1_F32_PREFILL\"\\)" OR
-   guarded_engine MATCHES "LIE_DIAG_QWEN_MTP_C1_F32_PREFILL" OR
-   selected_executor MATCHES "lie_c1_mtp_f32_prefill")
-  message(FATAL_ERROR "MTP target F32 attention escaped its qualified prefill route")
+  text_phase_gate)
+string(FIND "${paired_executor}" "lie_qwen_attention_model_request f32_request{" pp_begin)
+string(FIND "${paired_executor}" "submitted = launch(&f32_plan, s_.q" pp_first_launch)
+string(FIND "${paired_executor}" "lie_hip_qwen_attention_head_quad_dense_dpp;" pp_end)
+if(text_owner_gate LESS 0 OR text_phase_gate LESS 0 OR pp_begin LESS 0 OR
+   pp_first_launch LESS pp_begin OR pp_end LESS pp_first_launch OR
+   NOT paired_executor_header MATCHES "lie_c1_text_prefill\\{false\\}" OR
+   paired_engine MATCHES "LIE_DIAG_QWEN_MTP_C1_F32_PREFILL" OR
+   paired_executor MATCHES "MtpF32Prefill|mtp_f32_prefill" OR
+   guarded_engine MATCHES "lie_c1_text_prefill" OR selected_executor MATCHES "lie_c1_text_prefill")
+  message(FATAL_ERROR "Halo F32 must use the C1 text owner independently of MTP availability")
+endif()
+math(EXPR pp_length "${pp_end} - ${pp_begin}")
+string(SUBSTRING "${paired_executor}" ${pp_begin} ${pp_length} pp_dispatch)
+if(pp_dispatch MATCHES "mtp_enabled|HasMtp|lie_c1_f16_stack|[Mm][Tt][Pp]_")
+  message(FATAL_ERROR "Prompt attention consulted a decoder option")
 endif()
 foreach(fragment
     "const bool project_conv_requested = mode == ForwardMode::kDecode && !prefill_phase &&"
@@ -512,7 +523,7 @@ if(q4_quad_finalize LESS 0 OR q4_quad_default LESS 0 OR
   message(FATAL_ERROR "The four-head finalization route lost its qualified Q4 binding or override")
 endif()
 string(FIND "${paired_executor}"
-  "if (antirez_q2 && finalize_six) {\n          launch = !mtp_f32_prefill && lie_qwen_attention_q2_wave_keys_default(&f32_request)\n              ? lie_hip_qwen_attention_head_six_finalize_wave_keys\n              : lie_hip_qwen_attention_head_six_finalize;\n        } else {\n          launch = lie_hip_qwen_attention_head_six_compact;"
+  "if (antirez_q2 && finalize_six) {\n          launch = lie_qwen_attention_q2_wave_keys_default(&f32_request)\n              ? lie_hip_qwen_attention_head_six_finalize_wave_keys\n              : lie_hip_qwen_attention_head_six_finalize;\n        } else {\n          launch = lie_hip_qwen_attention_head_six_compact;"
   q2_six_finalize)
 string(FIND "${paired_executor}"
   "antirez_q2 && lie_qwen_attention_grouped_softmax_default(&f32_request, true),"
@@ -567,16 +578,16 @@ if(NOT compact_decode_call_count EQUAL 2 OR
 endif()
 string(FIND "${paired_executor}" "const bool short_allocation = f32_request.context_capacity == 4096u;" dense_short)
 string(FIND "${paired_executor}" "const bool full_allocation = f32_request.context_capacity == 262273u;" dense_full)
-string(FIND "${paired_executor}" "const bool short_dense = short_allocation &&\n          (mtp_f32_prefill || lie_kernel_variant_enabled(true, dense_ar_override));" dense_ar_guard)
-string(FIND "${paired_executor}" "const bool full_dense = full_allocation &&\n          (mtp_f32_prefill || lie_kernel_variant_enabled(false, dense_long_ar_override));" dense_full_diagnostic)
+string(FIND "${paired_executor}" "const bool short_dense = short_allocation &&\n          lie_kernel_variant_enabled(true, dense_ar_override);" dense_ar_guard)
+string(FIND "${paired_executor}" "const bool full_dense = full_allocation &&\n          lie_kernel_variant_enabled(false, dense_long_ar_override);" dense_full_diagnostic)
 string(FIND "${paired_executor}" "lie_kernel_variant_enabled(short_dense || full_dense, dense_override);" dense_default)
 string(FIND "${paired_executor}" "(short_allocation || full_dense)" dense_full_guard)
 string(FIND "${paired_executor}" "const bool full_tiles = short_dense &&" full_tiles_guard)
 string(FIND "${paired_executor}" "lie_kernel_variant_enabled(true, full_tiles_override)" full_tiles_default)
 string(FIND "${paired_executor}" "const bool dense_dpp = full_tiles && lie_kernel_variant_enabled(true, dense_dpp_override);" dense_dpp_default)
-string(FIND "${paired_executor}" "        if (dense_dpp)\n          launch = lie_hip_qwen_attention_head_triple_dense_dpp;\n      }\n      static const char* dense_quad_override = std::getenv(\"LIE_DIAG_F32_DENSE_DPP_QUAD\");\n      static const char* release_quad_override = std::getenv(\"LIE_DIAG_F32_LONG_QUAD\");\n      if (lie_kernel_variant_enabled(true, dense_quad_override) &&\n          lie_qwen_attention_f32_quad_select(&f32_request, dense_finalized && dense_dpp,\n              (antirez_attention && options_.lie_c1_f16_stack) ||\n                  (antirez_q2 && options_.lie_c1_mtp_f32_prefill == MtpF32Prefill::kAutomatic),\n              release_quad_override, &f32_plan)) {\n"
+string(FIND "${paired_executor}" "        if (dense_dpp)\n          launch = lie_hip_qwen_attention_head_triple_dense_dpp;\n      }\n      static const char* dense_quad_override = std::getenv(\"LIE_DIAG_F32_DENSE_DPP_QUAD\");\n      static const char* release_quad_override = std::getenv(\"LIE_DIAG_F32_LONG_QUAD\");\n      if (lie_kernel_variant_enabled(true, dense_quad_override) &&\n          lie_qwen_attention_f32_quad_select(&f32_request, dense_finalized && dense_dpp,\n              antirez_attention && options_.lie_c1_text_prefill,\n              release_quad_override, &f32_plan)) {\n"
   dense_quad_gate)
-string(FIND "${paired_executor}" "release_quad_override, &f32_plan)) {\n        static const char* score_prefetch_override = std::getenv(\"LIE_DIAG_F32_SCORE_PREFETCH\");\n        static const char* softmax_dpp_override = std::getenv(\"LIE_DIAG_F32_SOFTMAX_DPP\");\n        const auto base_variant = lie_qwen_attention_f32_quad_variant(\n            mtp_f32_prefill && options_.lie_c1_mtp_f32_prefill == MtpF32Prefill::kAutomatic,\n            antirez_q2, score_prefetch_override, softmax_dpp_override);\n        static const char* scatter_override = std::getenv(\"LIE_DIAG_F32_SCORE_SCATTER\");\n        const auto scores = lie_qwen_attention_f32_quad_scores(\n            base_variant, mtp_f32_prefill, scatter_override);\n        static const char* ar_key_prefetch = std::getenv(\"LIE_DIAG_F32_AR_KEY_PREFETCH\");\n        const auto variant = lie_qwen_attention_f32_quad_key_select(\n            scores, f32_request.context_capacity,\n            LIE_QWEN_ANTIREZ_AR_KEY_PREFETCH && antirez_attention && options_.lie_c1_f16_stack,\n            ar_key_prefetch);\n        launch = variant == LIE_QWEN_QUAD_SCATTER_AR ? lie_hip_qwen_attention_head_quad_scatter_ar\n               : variant == LIE_QWEN_QUAD_SCATTER_PREFETCH ? lie_hip_qwen_attention_head_quad_scatter_prefetch\n               : variant == LIE_QWEN_QUAD_SOFTMAX_DPP ? lie_hip_qwen_attention_head_quad_softmax_dpp\n               : variant == LIE_QWEN_QUAD_SCORE_PREFETCH ? lie_hip_qwen_attention_head_quad_score_prefetch\n               : lie_hip_qwen_attention_head_quad_dense_dpp;"
+string(FIND "${paired_executor}" "release_quad_override, &f32_plan)) {\n        static const char* score_prefetch_override = std::getenv(\"LIE_DIAG_F32_SCORE_PREFETCH\");\n        static const char* softmax_dpp_override = std::getenv(\"LIE_DIAG_F32_SOFTMAX_DPP\");\n        const bool key_prefetch = short_allocation && antirez_attention &&\n            options_.lie_c1_text_prefill && lie_kernel_variant_enabled(\n                LIE_QWEN_ANTIREZ_AR_KEY_PREFETCH, std::getenv(\"LIE_DIAG_F32_AR_KEY_PREFETCH\"));\n        const auto base_variant = lie_qwen_attention_f32_quad_variant(\n            key_prefetch, antirez_q2, score_prefetch_override, softmax_dpp_override);\n        static const char* scatter_override = std::getenv(\"LIE_DIAG_F32_SCORE_SCATTER\");\n        const auto variant = lie_qwen_attention_f32_quad_scores(\n            base_variant, key_prefetch, scatter_override);\n        launch = variant == LIE_QWEN_QUAD_SCATTER_AR ? lie_hip_qwen_attention_head_quad_scatter_ar\n               : variant == LIE_QWEN_QUAD_SCATTER_PREFETCH ? lie_hip_qwen_attention_head_quad_scatter_prefetch\n               : variant == LIE_QWEN_QUAD_SOFTMAX_DPP ? lie_hip_qwen_attention_head_quad_softmax_dpp\n               : variant == LIE_QWEN_QUAD_SCORE_PREFETCH ? lie_hip_qwen_attention_head_quad_score_prefetch\n               : lie_hip_qwen_attention_head_quad_dense_dpp;"
   score_prefetch_gate)
 if(dense_short LESS 0 OR dense_full LESS 0 OR dense_ar_guard LESS 0 OR dense_full_diagnostic LESS 0 OR
    dense_default LESS 0 OR dense_full_guard LESS 0 OR

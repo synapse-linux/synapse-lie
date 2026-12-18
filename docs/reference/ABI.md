@@ -1,3 +1,27 @@
+## 2026-12-18 — Shared Halo target prompt
+
+The guarded gfx1151 provider selects ordinary text prefill independently
+of predictor availability. The C1 attention option is separate from the
+AR-only F16 decode stack. F32 mask, context, Q2 wave keys, Q4 late GDN,
+Q2 Panel16 and both residual routes use the same conditions with either
+decoder. The 4,096-position short key prefetch remains enabled. The
+Q4 extended profile remains opt-in for both. C8 retains isolated cold
+turns and its existing admission and resource checks.
+
+Prompt execution still has to publish the final target state. Lazy
+sessions keep the bounded hidden tail and record the next predictor
+position. No predictor forward or catch-up is required for those
+chunks. The first decode consumes the frontier. The decode verifier,
+correction, session byte budget and MTP checkpoint payload are distinct.
+The numerical identity includes a hash of the shared prompt recipes.
+The old MTP-only panel, residual and attention switches no longer
+control these routes. Old prefixes must miss. Existing decode options
+continue to distinguish incompatible snapshots.
+
+This contract covers the default F32 Halo provider. Separate full
+predictor replay experiments, the fixed-surface compact-last-row build,
+Point and the CUDA reference engines require their own qualification.
+
 ## 2026-12-18 — Diagnostic Q8 MTP output projection on gfx1151
 
 The HIP C entry `lie_hip_qwen_q8_target_output_biased` uses the same
@@ -4428,8 +4452,8 @@ seen by subsequent decode. The public C selector
 `lie_qwen_q4_prefill_chunk_selected` accepts an explicit extension
 flag. Neither selector grants admission to a provider on its own.
 
-On the guarded gfx1151 build, the independent diagnostic
-`LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1` requires the preceding 20K
+On the earlier guarded gfx1151 build, the independent diagnostic
+`LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1` required the preceding 20K
 extension. At engine creation it opts in only the lazy MTP target
 prompt to the two late AR checks for the GDN panel and deferred HC
 residual. Both require the C1 automatic Q4 profile and shared full

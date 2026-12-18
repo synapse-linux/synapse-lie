@@ -810,46 +810,18 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
         if(m->runtime->drafts){
             const bool grouped_target=lie_kernel_variant_enabled(
                 true,std::getenv("LIE_DIAG_QWEN_MTP_C1_Q4_ROUTED"));
-            // The provider checks the actual call length. A larger allocation
-            // can still serve an aligned 2K tail or a smaller per-request chunk.
+#if LIE_QWEN_HALO_PROMPT
+            // The shared prompt recipe is part of LIE_PROVIDER_NUMERICAL_ID.
+            // Predictor history and verification still belong to this session.
+            const char *target_policy="";
+#else
             const bool full_prompt=LIE_QWEN_Q2_OPTIMIZED && m->runtime->chunk>=2048;
-            // Both settings get a distinct suffix. Old keys did not distinguish
-            // the two policies, so neither can safely import an unmarked entry.
             const bool share_target=lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_MTP_TARGET_PREFILL"));
             const char *target_policy=!full_prompt?"":share_target?"/target-2k-on-v1":"/target-2k-off-v1";
-            const bool q2_prompt=full_prompt && m->runtime->state_quant==2 &&
-                std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0;
-            const bool c1_q2_prompt=q2_prompt && m->runtime->width==1;
-            const bool panel16=c1_q2_prompt &&
-                lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_GDN_PANEL16"));
-            const bool resumed_hc=c1_q2_prompt &&
-                lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC"));
-            const bool short_hc=resumed_hc && share_target &&
-                lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_SHORT_HC"));
-            const bool late_panel=panel16 &&
-                lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_PANEL16"));
-            const bool late_hc=resumed_hc &&
-                lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_HC"));
-            // Match the provider's automatic text profile. An explicit
-            // override keeps its own identity even on a shorter request.
-            const bool extend_default=lie_qwen_q2_mtp_12k_default(
-                m->runtime->width,m->runtime->model->MaxContext(),m->runtime->chunk,m->runtime->vision_admitted);
-            const bool release_first=lie_qwen_q2_mtp_first_enabled(
-                extend_default,short_hc,std::getenv(LIE_QWEN_Q2_FIRST_ENV));
-            const uint32_t panel_limit=share_target && late_panel ? lie_qwen_q2_mtp_limit(extend_default,
-                std::getenv(LIE_QWEN_Q2_PANEL_12K_ENV),std::getenv(LIE_QWEN_Q2_32K_ENV)) : 0;
-            const uint32_t hc_limit=share_target && late_hc ? lie_qwen_q2_mtp_limit(extend_default,
-                std::getenv(LIE_QWEN_Q2_HC_12K_ENV),std::getenv(LIE_QWEN_Q2_32K_ENV)) : 0;
-            const bool c8_q2_prompt=q2_prompt && m->runtime->width==8;
-            const bool c8_default=c8_q2_prompt && share_target && lie_qwen_q2_mtp_c8_default(
-                m->runtime->width,m->runtime->model->MaxContext(),m->runtime->chunk,m->runtime->vision_admitted);
+#endif
             const bool c8_resume=LIE_QWEN_Q2_OPTIMIZED && m->runtime->width==8 &&
                 m->runtime->state_quant==2 && std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
                 lie_kernel_variant_enabled(false,std::getenv("LIE_DIAG_QWEN_Q2_C8_RESUME"));
-            const bool c8_panel=c8_q2_prompt &&
-                lie_kernel_variant_enabled(c8_default,std::getenv("LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16"));
-            const bool c8_hc=c8_q2_prompt &&
-                lie_kernel_variant_enabled(c8_default,std::getenv("LIE_DIAG_QWEN_Q2_MTP_C8_HC"));
             const bool serial_q2_gate=LIE_QWEN_Q2_OPTIMIZED &&
                 std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
                 m->runtime->state_quant==2 && m->runtime->width==1 &&
@@ -860,19 +832,10 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
                 std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
                 m->runtime->state_quant==2 && m->runtime->width==1;
             const char *hc_policy=hc_pair_forced?"/hc-pair-forced-v1":serial_q2_hc?"/q2-serial-hc-v1":"";
-            const int length=std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s%s%s%s%s%s",
+            const int length=std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s%s%s",
                 m->runtime->drafts,target_policy,grouped_target?"":"/q4-routed-control-v1",
-                serial_q2_gate?"/q2-serial-gate-v1":"",
-                c8_panel?"/q2-c8-panel16-v1":
-                panel_limit==32768?"/q2-prompt-panel16-v5":
-                panel_limit?"/q2-prompt-panel16-v4":
-                late_panel?"/q2-prompt-panel16-v3":panel16?"/q2-prompt-panel16-v2":"",
-                c8_hc?"/q2-c8-hc-v1":
-                hc_limit==32768?"/q2-prompt-hc-v4":
-                hc_limit?"/q2-prompt-hc-v3":
-                late_hc?"/q2-prompt-hc-v2":resumed_hc?"/q2-prompt-hc-v1":"",hc_policy,
-                c8_resume?"/q2-c8-resume-v1":"",
-                release_first?"/q2-first-hc-v2":short_hc?"/q2-first-hc-v1":"");
+                serial_q2_gate?"/q2-serial-gate-v1":"",hc_policy,
+                c8_resume?"/q2-c8-resume-v1":"");
             if(length<0||static_cast<size_t>(length)>=sizeof(mtp_policy))
                 return error(e,LIE_INVALID,"SSD MTP policy identity overflow");
         }
