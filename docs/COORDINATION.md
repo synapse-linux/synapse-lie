@@ -1,3 +1,24 @@
+## December 18 — Integrated Halo Q2 C1 release walk
+
+Scope `g01-halo-final-walk-20261218-r1`, plan
+`0d3758b64eea3d8a4322491e38154c9e613d98178cb3b1ce4df3940e318aed36`.
+One masked identity, original Antirez Q2 C1 AR and MTP through 256K
+and the 8K repeats in reverse mode order. Same 262,144 physical IDs,
+262,273 allocation, YaRN2, 2048-token increments and chunks, TG128,
+temporary snapshots and release timers. Compare against both sealed
+Q2 walks from December 12. Host-only bench stdout change on
+`e53de50f4`. All 47 HIP bundles are byte-identical. Verify emitted
+input prefixes and retain a reversible JSONL receipt, raw stream
+SHA256, output IDs, clocks, exact dispatch counters and read/host samples.
+
+Owner-waived five FDs, exclusive boot registry, original model and
+storage identity, KFD clear, 90 GiB RAM available before each GPU phase,
+CPU cap 100 C, 300 GiB free floor, 28 GiB campaign and 80 MiB stage.
+1,650 s per full walk, 200 s per short repeat, 3,850 s overall.
+Predecessor release `3a204fb13fbf`. Review, owned retirement, release
+and external verification. No service changes, profiling, persistent
+KV cache or future grant.
+
 ## December 18 — Q2 SSD return controls released
 
 `g01-q2-split-restart-20261218-r2` finished the masked identity and

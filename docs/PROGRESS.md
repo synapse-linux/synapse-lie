@@ -1,3 +1,28 @@
+## December 18 — Stream bounded Halo release walk receipts
+
+The integrated `e53de50f4` HIP build repeats the published Q2 C1
+AR/MTP geometry through 256K. The host bench now accepts
+`--output -` for JSONL. It still creates path outputs exclusively
+and requires a path for graph export. Inference and checkpoint
+clocks are untouched. All 47 HIP bundles retain identical bytes.
+
+`walk_capture.py` compares each emitted physical prefix to the
+frozen corpus and stores only its byte count in the receipt. The
+review reconstructs the exact JSONL bytes, verifies the raw hash
+and recomputes each input digest. Each 128-frontier receipt fits
+the stage allowance. The historical AR and MTP streams reconstructed
+byte for byte. Both failure paths and the initial incorrect timing
+field in the offline draft are retained under
+`evidence/g01-halo-final-walk-20261218-r1/`.
+
+The synthetic file/stdout comparison preserved the same events and
+prompt/output IDs. The native walk contract and two capture tests
+passed. The core suite ran 42 cases with one skip after a loopback
+socket required the untraced host. The operative plan is
+`0d3758b64eea3d8a4322491e38154c9e613d98178cb3b1ce4df3940e318aed36`.
+Live preflight passed. Throughput and numerical conclusions await
+collection and independent review.
+
 ## December 18 — Q2 C1 SSD restart matrix reconciled
 
 **G01.B / ECO-P0-03, 05.** All **15 distinct cases** verified across
