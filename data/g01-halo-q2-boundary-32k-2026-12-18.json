@@ -1,0 +1,968 @@
+{
+  "binary": "7d6adbcf47995eb11b1c6ded709019bf0a8e2b995206239aad18861a7c871a0b",
+  "checks": {
+    "ar": true,
+    "control": true,
+    "counts": true,
+    "extended": true,
+    "ids": true,
+    "logits": true,
+    "mtp_state": true,
+    "through_12k": true
+  },
+  "executor_control": "2f08e068e5018d86a91b1f1e2b5f3a2ebacfd74d728021d62d130bb1e49f6bc8",
+  "executor_trial": "f03e4632da4a58405f24d96ceec4ea35e92392b33edbb068117245e362975672",
+  "hip_sha256": "086c78b23b967d296f196322a7f23d3ecc2ceb4c83ac65f834cc70b9799d42c9",
+  "inputs": "4463946470f56b1f27bd67ff66ed3fc2e3f1ff744ccd892d2b33e1231caded8b",
+  "matches": {
+    "ar": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "control": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "extended": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ]
+  },
+  "original_source_sha256": "0e81ed109a4b65c643dffb4812062f9b9045dab283c0a021aeca62b420c57787",
+  "parent": "660d6bb0d246228eb1bde023fa0ef30803a59ec22cd32414f9c2a31446d7bcef",
+  "probes": {
+    "ar": {
+      "calls": [
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ]
+      ],
+      "state": [
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+          "sections": 128,
+          "state_sha256": "17bae9793c86aa832c9cd8d03dad839704193a8a833b6dac39d44a138428921c",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+          "sections": 128,
+          "state_sha256": "588b5e913a322b4f918d18d68b2e4c997f3207163f23e99b1573692ea87457d7",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+          "sections": 128,
+          "state_sha256": "18b27f453a191811f5b6983926974f26d54c6cec03308311d4c2e952f0744684",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "dba8a3c4310a08c6113d7f590f7f48b2641412e6a2369b0b79b813af3e9b9b8d",
+          "sections": 128,
+          "state_sha256": "7bbcfceb3472d95e32cc9bb0499c6886650d6619a9ac329b83366d0445664829",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "568d4d3fbf1737ef1a9f5879c0c3227c7d498d0761402a2f113ab443c918cba4",
+          "sections": 128,
+          "state_sha256": "415f246a531fa95651b6c770435cb747a3d03c7f105e58c301750e6994b0ae97",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "ead593ff787774a298fac9adf7cd3241c5e299ffbeec7387e6fd44fbbf03ea23",
+          "sections": 128,
+          "state_sha256": "95987905953e7ee9ba93dcfe56f79fae583cfe262cf54807a13c7d727564933a",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "99d702edb6f9ea2d5b234a4708a801f67fc18043186a04d29025e8ea1b7a1613",
+          "sections": 128,
+          "state_sha256": "434af94ece381d16f128e8318565bb9bffaee467f380ac32a4d2785495d94f69",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "ac151b27fd9ab3cc9c34cc309759b9d1b69c02536d46cfd9b9cac708b730a5ff",
+          "sections": 128,
+          "state_sha256": "623a691515563fed3fc90d19bb16a0b9bc9f1c5d826f1b36bdf25e8c4cee6dfa",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "6e32f9218ed849e9e99094f4b75a160ef504e4e1afbbafe06f1ec1d1ec4e9964",
+          "sections": 128,
+          "state_sha256": "b391af533b62336fa392dd393dda0c5619e0a138d41b969fd8b5d27513fdab28",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "bd1b76ab56c7af2ba23d9607e31b4cf9ef67a8854786696f3e2c74069b864dc5",
+          "sections": 128,
+          "state_sha256": "4578cc5f269bd797bfdf639640e965eb3ed4379dd7fe75b25015494ce7fd5159",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "b06005f58729c7c6dc8b0670458a4b43bd65c365e913217a34f5c8704c3b5ddf",
+          "sections": 128,
+          "state_sha256": "876d68de021b0f44021d5852921fc84f12c8b47c20bb44eb0d0bd5bbd00540ba",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "2260494e48b5bf7d2215d6e6bf0544561c6dcda2c5589769852112d53c25e319",
+          "sections": 128,
+          "state_sha256": "747e946e6741c3ae5a19d63f9a2610dbab8e91c10e41bd6f7cb4e2e5fe6beebd",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "3ce9507e52e0cc087523329942bebe99ac5a39afca7d719fb4d2a5891531bd94",
+          "sections": 128,
+          "state_sha256": "a279345102728240aedcedd8022f2cb84b443b19e0cbab5264b0e32556fe6878",
+          "vocabulary": 248320
+        }
+      ]
+    },
+    "control": {
+      "calls": [
+        [
+          36,
+          46,
+          0,
+          0
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ]
+      ],
+      "state": [
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+          "sections": 135,
+          "state_sha256": "6a70ec719fdb18b3e573c89b3ee55cf19fadd8ade11d5c50b030f1616c0f2043",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+          "sections": 135,
+          "state_sha256": "00e0ee2565faf3d4c04a78383918efdcbe5d3d62cb255585b966af464572f7fc",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+          "sections": 135,
+          "state_sha256": "4cb316bb375bd871750e3a72072aa524c84c11c5335bd4fd9c3037123523fedf",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "dba8a3c4310a08c6113d7f590f7f48b2641412e6a2369b0b79b813af3e9b9b8d",
+          "sections": 135,
+          "state_sha256": "b1fdf9255ee5ab94e0075b2902f6c999e8d6bafe6c48df1297cf72301895fc96",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "568d4d3fbf1737ef1a9f5879c0c3227c7d498d0761402a2f113ab443c918cba4",
+          "sections": 135,
+          "state_sha256": "01fe8f7a6d3dbc9a004699af944ede0c9ca57767f347abb1e39867527da96df0",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "ead593ff787774a298fac9adf7cd3241c5e299ffbeec7387e6fd44fbbf03ea23",
+          "sections": 135,
+          "state_sha256": "4fbfc4d1436961bab852794356e9ebcf0b458f73391e363c0acb714a4fec818a",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "99d702edb6f9ea2d5b234a4708a801f67fc18043186a04d29025e8ea1b7a1613",
+          "sections": 135,
+          "state_sha256": "ae0354dbf005d7a061cd0945eb188cd74f19afc2bd441dd76c55e9eb3dd5b14e",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "ac151b27fd9ab3cc9c34cc309759b9d1b69c02536d46cfd9b9cac708b730a5ff",
+          "sections": 135,
+          "state_sha256": "fbf49e292122f21e5fe7307e0b905cb5da595966eedcfcc3cc1d78ac69543a31",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "6e32f9218ed849e9e99094f4b75a160ef504e4e1afbbafe06f1ec1d1ec4e9964",
+          "sections": 135,
+          "state_sha256": "f4234967e3d659ec5f7420b74ecc6b76e5ad0195979c3ec326bfb562e194cb45",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "bd1b76ab56c7af2ba23d9607e31b4cf9ef67a8854786696f3e2c74069b864dc5",
+          "sections": 135,
+          "state_sha256": "1910124c1a5794bb0cffaae8dcb117fe13942fb53a0c0dfc8f03ae8150a90168",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "b06005f58729c7c6dc8b0670458a4b43bd65c365e913217a34f5c8704c3b5ddf",
+          "sections": 135,
+          "state_sha256": "353ee1ee099bb2d4ed33c20e55e055bba2517d4a44876f056d412849b4a6c8c0",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "2260494e48b5bf7d2215d6e6bf0544561c6dcda2c5589769852112d53c25e319",
+          "sections": 135,
+          "state_sha256": "cf5a12e80206ee8d82fac381a93759467c36846389b7a6b1c3fe404e73181c52",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "3ce9507e52e0cc087523329942bebe99ac5a39afca7d719fb4d2a5891531bd94",
+          "sections": 135,
+          "state_sha256": "5f97fa5fefe85f2ddf1896b21743d7018322f8c19df377845d4b9475e74e15fa",
+          "vocabulary": 248320
+        }
+      ]
+    },
+    "extended": {
+      "calls": [
+        [
+          36,
+          46,
+          0,
+          0
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ]
+      ],
+      "state": [
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+          "sections": 135,
+          "state_sha256": "6a70ec719fdb18b3e573c89b3ee55cf19fadd8ade11d5c50b030f1616c0f2043",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+          "sections": 135,
+          "state_sha256": "00e0ee2565faf3d4c04a78383918efdcbe5d3d62cb255585b966af464572f7fc",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+          "sections": 135,
+          "state_sha256": "4cb316bb375bd871750e3a72072aa524c84c11c5335bd4fd9c3037123523fedf",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "dba8a3c4310a08c6113d7f590f7f48b2641412e6a2369b0b79b813af3e9b9b8d",
+          "sections": 135,
+          "state_sha256": "b1fdf9255ee5ab94e0075b2902f6c999e8d6bafe6c48df1297cf72301895fc96",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "568d4d3fbf1737ef1a9f5879c0c3227c7d498d0761402a2f113ab443c918cba4",
+          "sections": 135,
+          "state_sha256": "01fe8f7a6d3dbc9a004699af944ede0c9ca57767f347abb1e39867527da96df0",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "ead593ff787774a298fac9adf7cd3241c5e299ffbeec7387e6fd44fbbf03ea23",
+          "sections": 135,
+          "state_sha256": "4fbfc4d1436961bab852794356e9ebcf0b458f73391e363c0acb714a4fec818a",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "99d702edb6f9ea2d5b234a4708a801f67fc18043186a04d29025e8ea1b7a1613",
+          "sections": 135,
+          "state_sha256": "ae0354dbf005d7a061cd0945eb188cd74f19afc2bd441dd76c55e9eb3dd5b14e",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "ac151b27fd9ab3cc9c34cc309759b9d1b69c02536d46cfd9b9cac708b730a5ff",
+          "sections": 135,
+          "state_sha256": "fbf49e292122f21e5fe7307e0b905cb5da595966eedcfcc3cc1d78ac69543a31",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "6e32f9218ed849e9e99094f4b75a160ef504e4e1afbbafe06f1ec1d1ec4e9964",
+          "sections": 135,
+          "state_sha256": "f4234967e3d659ec5f7420b74ecc6b76e5ad0195979c3ec326bfb562e194cb45",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "bd1b76ab56c7af2ba23d9607e31b4cf9ef67a8854786696f3e2c74069b864dc5",
+          "sections": 135,
+          "state_sha256": "1910124c1a5794bb0cffaae8dcb117fe13942fb53a0c0dfc8f03ae8150a90168",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "b06005f58729c7c6dc8b0670458a4b43bd65c365e913217a34f5c8704c3b5ddf",
+          "sections": 135,
+          "state_sha256": "353ee1ee099bb2d4ed33c20e55e055bba2517d4a44876f056d412849b4a6c8c0",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "2260494e48b5bf7d2215d6e6bf0544561c6dcda2c5589769852112d53c25e319",
+          "sections": 135,
+          "state_sha256": "cf5a12e80206ee8d82fac381a93759467c36846389b7a6b1c3fe404e73181c52",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "3ce9507e52e0cc087523329942bebe99ac5a39afca7d719fb4d2a5891531bd94",
+          "sections": 135,
+          "state_sha256": "5f97fa5fefe85f2ddf1896b21743d7018322f8c19df377845d4b9475e74e15fa",
+          "vocabulary": 248320
+        }
+      ]
+    }
+  },
+  "relink": true,
+  "schema": "synapse-lie.q2-32k-route.v1",
+  "source": "1a271e3396000b42a94f7e5f9fa0f45125a6b31b",
+  "trial_source_sha256": "4bb723e43ba99e7f206c8914f8b5708106bcf8d5830765802d30382934ad96f6",
+  "verified": true,
+  "window": {
+    "hashes": 32,
+    "plan_sha256": "fe03d02d1620aed520f7a057452f33c207574da7e5567abae4b2e7fef522ee06",
+    "release_sha256": "e7fe51e7fe0a3be3e7f2d448f30dc72628849d33209b96cc83a8a5e4ffd9ffa1",
+    "released": "2026-12-18T09:36:28.723862+00:00",
+    "strong_sha256": "e5989eb6da6c1c4033b3a024e4542546083dd03a77f0a688c9f704558ed93fa0"
+  }
+}
