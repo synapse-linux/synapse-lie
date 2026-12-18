@@ -1,3 +1,29 @@
+## December 18 — Development Spark Q4 HTTP slot qualification r1 released
+
+Exit 0 at 06:44:16 UTC. Two clear scans, 43 artifacts verified,
+private server, container and build retired, original lock released.
+Model unchanged, GPU peak sample 66 C. No remaining job or reservation.
+Collection `bf0c23b007b45f99fdafc48b55dda9caeb235dd55ba6c2895bee3879c97279d1`.
+Released registry `4421e7cb7062dfac4642cd477429fbf207e546f0c18b61cb67b13403dfa14f0e`.
+
+## December 18 — Development Spark Q4 HTTP slot qualification r1
+
+`g01-spark-q4-slot-20261218-r1`, frozen plan
+`2bf4887226730bd214d23a07d6dea10b4897162bcc956aba717f4fa3878c6bd6`.
+G01, development Spark only. The first refresh timed out before stage.
+The next preflight found the expected Q2 cap r2 release, original
+lease free, model unchanged and no GPU clients. Acquire before stage.
+Check boot, registry, model, image, GPU and memory. One masked private
+build at `49ae28d2e` up to 720 s. Two original Q4 AR loopback server
+arms up to 440 s each, C1 without reuse then C8 with RAM auto,
+context 16,384, chunk 2,048, default scheduling, temperature zero.
+Check full and partial restore, cancellation, saturation, prompt
+exclusion, decode resumption, selected token parity and host dispatch.
+Diagnostic only. Original keeper 1,950 s, 110,000 MiB, ACPI 100 C,
+firmware margin above 5 C. Retire private builds, collect and review,
+release, verify twice externally. No other node, installation, service
+replacement, machine tuning or future reservation.
+
 ## December 18 — Development Spark Q2 capped workspace r2 released
 
 Exit 0 at 06:27:06 UTC. Verified 33 artifacts, two clear scans,
