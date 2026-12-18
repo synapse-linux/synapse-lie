@@ -1,0 +1,52 @@
+{
+  "integrated": {
+    "attention": {
+      "calls": 12,
+      "name": "lie::qwen_hip::attention::AttentionPointDenseFullTiles(float const*, __half const*, __half const*, float*, unsigned int const*)",
+      "ns": 892068255
+    },
+    "binary_sha256": "c306919c5dc6d9c0353976be9b032d11b7fcd87b6a75eb01b0b79fca156fc5ec",
+    "device_calls": 4841,
+    "input_sha256": "c047b5d9cd1d06ffb9e5846d5c36680ec80bac7235d21ad0c32e58a774ebe2c3",
+    "output_ids": [
+      760
+    ],
+    "prefill_logits_sha256": "4731f44a559ad1960319b668d5d02650be1d9df99486fa0d27283d825eac02c7",
+    "prefill_ns": 5177828168,
+    "source": "a837bf91b0e980e4dd4a3a4c874a4a8a26c746c3",
+    "sum_device_ns": 5306106372,
+    "trace_sha256": "8b02181f417eb55fe745ce8400baafb707e5cdf53208d26f18ae249e9ac98083",
+    "window": {
+      "files": 10,
+      "plan_sha256": "75a40bdf02b0052ec740eed96119839738e5d5a37915a0466053181bc7e22197",
+      "release_sha256": "63deb1cb659768172b91fedb1c385f80fb5d3215e1f32fdaa2e9268c459c3596",
+      "released": "2026-12-18T14:47:03.098433+00:00",
+      "strong_sha256": "a24fa49c5bbc010f25e614f364c5a52e38728e90a7b1ded98f93c81a02a2f210"
+    }
+  },
+  "october": {
+    "attention": {
+      "calls": 12,
+      "name": "void gufo::models::qwen38_flash_next::rocm::(anonymous namespace)::WmmaCausalAttentionKernel<16u, 16u, false, false>(float const*, float const*, __half const*, __half const*, unsigned int const*, unsigned int, float*, unsigned int, unsigned int, unsigned int)",
+      "ns": 199727421
+    },
+    "binary_sha256": "a59bd3302056cdb86c12181c36b97a4d4984aa8d58a3d6799738abf86fdf26d4",
+    "device_calls": 4913,
+    "input_sha256": "c047b5d9cd1d06ffb9e5846d5c36680ec80bac7235d21ad0c32e58a774ebe2c3",
+    "output_ids": [
+      760
+    ],
+    "prefill_logits_sha256": "365add722ba2a5deddd0249c7ecd3b2c35eec4c38a50cb9d88874b750195541a",
+    "prefill_ns": 4758396905,
+    "source": "1877b03",
+    "sum_device_ns": 4857076567,
+    "trace_sha256": "8cbf0081af2ee89e984bd1700df6ccd2d3177a716d8e397b194080142257cb70",
+    "window": {
+      "files": 10,
+      "plan_sha256": "63908364f49aebed49d5742453650684790b7a95d588d78f532ac3c0bd4ef229",
+      "release_sha256": "d8204728fc1642ffa95bc9e7f56c526a309940086a28e0670a657fd877bb8418",
+      "released": "2026-12-18T14:45:54.962720+00:00",
+      "strong_sha256": "97d6df3a369561c00165606b5c62dbbcb376bb347e5e07a514be1475f8839690"
+    }
+  }
+}
