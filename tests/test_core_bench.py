@@ -25,6 +25,35 @@ RUNNER=runpy.run_path(str(Path(__file__).resolve().parents[1]/'tools/run-bench.p
 
 
 class CoreBench(unittest.TestCase):
+    def test_walk_stdout_retains_input_and_output_ids(self):
+        with tempfile.TemporaryDirectory(prefix='lie-walk-stdout-') as tmp:
+            root = Path(tmp)
+            source = root / 'tokens.json'
+            source.write_text(json.dumps([7] * 256))
+            output = root / 'file.jsonl'
+            args = [BINARY, '--suite', 'corpus-walk-core', '--model', ':fixture:',
+                    '--tokens-file', str(source), '--ctx-start', '128', '--ctx-max', '256',
+                    '--step-incr', '128', '--ctx-alloc', '512', '--prefill-chunk', '128',
+                    '--gen-tokens', '16', '--kv-cache-ram-mb', '0',
+                    '--kv-live-session-cache', 'off', '--output']
+            file_run = subprocess.run([*args, str(output)], capture_output=True, timeout=15)
+            stdout_run = subprocess.run([*args, '-'], capture_output=True, timeout=15)
+            self.assertEqual(file_run.returncode, 0, file_run.stderr)
+            self.assertEqual(stdout_run.returncode, 0, stdout_run.stderr)
+            self.assertEqual(file_run.stdout, b'')
+
+            def witness(raw):
+                events = [json.loads(line) for line in raw.splitlines()]
+                self.assertEqual(events[-1], {'event': 'complete', 'exit_code': 0})
+                return [(r['event'], r.get('physical_ids'), r.get('output_ids')) for r in events]
+
+            self.assertEqual(witness(output.read_bytes()), witness(stdout_run.stdout))
+            graphs = root / 'graphs'
+            rejected = subprocess.run([*args, '-', '--graphs', str(graphs)],
+                                      capture_output=True, timeout=15)
+            self.assertEqual(rejected.returncode, 2, rejected.stderr)
+            self.assertFalse(graphs.exists())
+
     def test_physical_cohort_inputs_and_reports(self):
         with tempfile.TemporaryDirectory(prefix='lie-core-cohort-') as tmp:
             root = Path(tmp)

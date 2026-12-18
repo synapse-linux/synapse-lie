@@ -1,3 +1,22 @@
+## December 18 — Integrated Strix Point C1 and C8 checkpoint
+
+Scope `g01-point-integrated-20261218-r1`, manifest
+`2a193626d28081861eb6cec6fa89e3f332e3e22a931e22a1de476c7be4b563d8`.
+Current source `a837bf91b`, masked `gfx1150` bench and server build.
+Run only the bench in the retained Fedora 43 ROCm 10 image.
+Original four read-only UD-Q4_K_XL shards, AR, PP2048, chunk2048,
+TG128, C1 and aggregate C8, one warmup and three measured samples
+per width. Compare physical IDs, boundaries, continuation, rates
+and memory with the October and December Point controls.
+Preserve any numerical differences for review.
+
+Original Point lock before stage, prior release `deb6fe0e4eac`,
+inactive router and empty KFD, 96 GiB available memory, 48 GiB free,
+100 C thermal checks, 100 MiB stage payload and 720 s model limit.
+Own container and process cleanup, seal, release and external check.
+The owner previously released this idle host for G01. No service
+change or future grant.
+
 ## December 18 — Integrated Halo Q2 C1 release walk
 
 Scope `g01-halo-final-walk-20261218-r1`, plan
