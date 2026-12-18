@@ -1,3 +1,74 @@
+## December 18 — Spark Q2 increments around 128K
+
+Development build `d333468c6`. The two private builds differ in
+`LIE_SPARK_QSA_MULTISLOT_PREFILL`. The slot wrapper is present in
+both builds. Neither records CUPTI activity or descriptor probes.
+
+One unprofiled ABBA comparison uses one active prompt with eight states
+on development Spark. Original Antirez Q2, AR, KV8, context 262,144,
+6 GiB reserve and 128 generated tokens per point. After setting up
+129,024 tokens, each increment adds exactly 2,048 tokens in one chunk.
+PP and TG are medians in tokens/s from two samples per arm. Replay,
+checkpoint and load are outside the timed phases.
+
+| End position | New tokens | OFF PP / TG | ON PP / TG | Paired PP changes |
+|---:|---:|---:|---:|---:|
+| 131,072 | 2,048 | 1,738.18 / 26.02 | 1,879.07 / 25.95 | +8.12%, +8.09% |
+| 133,120 | 2,048 | 1,620.56 / 26.18 | 1,807.02 / 26.16 | +12.07%, +10.95% |
+
+| Position | Arm | PP range | TG range | PP control spread | Both PP changes exceed spread |
+|---:|---|---:|---:|---:|---|
+| 129,024 | OFF | 1,954.59–1,959.87 | 26.09–26.22 | 5.28 | — |
+| 129,024 | ON | 2,009.00–2,036.02 | 25.75–26.14 | — | setup |
+| 131,072 | OFF | 1,734.19–1,742.17 | 25.92–26.12 | 7.98 | — |
+| 131,072 | ON | 1,874.48–1,883.66 | 25.89–26.00 | — | yes |
+| 133,120 | OFF | 1,616.53–1,624.60 | 26.16–26.20 | 8.07 | — |
+| 133,120 | ON | 1,802.47–1,811.57 | 26.15–26.17 | — | yes |
+
+The control spread is the absolute difference between the two OFF
+rates. Each pair compares ON with its adjacent OFF, including the
+reversed second pair. Both PP differences must exceed that spread
+at the same depth to retain the path for further quality checks.
+This is a screening rule. Two pairs cannot establish a confidence
+interval or qualify other contexts. The differences between median
+rates were +8.11% and +11.51% for prefill, −0.29% and −0.08% for
+decode. Both decode differences are smaller than the corresponding
+control spread. Retain the prefill candidate independently of decode.
+
+The prefill option improved both increments in both pairs. All
+selected IDs and prefill and decode logits hashes matched. The
+option remains experimental pending long-prompt quality and
+staggered-user tests. These are incremental rates with one prompt
+in flight. The eight-user throughput and fresh 2K comparisons have
+different denominators.
+
+All four runs verified the restored prefill hash after replay for
+both increments. The two replays took 63.34–65.91 s and
+64.33–67.05 s respectively across the four runs. Report these
+costs separately from PP. All three physical prefix digests match
+the frozen corpus and the final frontier matches the instrumented
+run. The prefill and final decode hashes are boundary checks.
+No per-token equality of all logits or general quality is implied.
+
+Reproduce with the Spark coordination procedure and the
+`dgx-spark-cuda-release` preset. Build `synapse-lie-bench` with
+`CMAKE_PROJECT_synapse_lie_INCLUDE` pointing to
+`tools/qualification/spark-serial-slots.cmake`, with the switch OFF
+and ON. Select the corresponding private binary for OFF, ON, ON,
+OFF. Only one process may execute at a time.
+
+~~~sh
+TENSORFOLD_MEMORY_RESERVE_GIB=6 "$bench" --suite corpus-walk \
+  --model "$model" --prompt-file "$corpus" --output "$out" \
+  --ctx-start 129024 --ctx-max 133120 --step-incr 2048 --ctx-alloc 262144 \
+  --gen-tokens 128 --concurrency 1 --prefill-chunk 2048 --warmups 0 \
+  --repetitions 1 --rope-scaling native --restore auto
+~~~
+
+Verified 41 artifacts, two clear scans and original lease release.
+Peak sampled GPU temperature 76 C. Both private builds and the
+local source archive were retired. No deployment or change to defaults.
+
 ## December 18 — Spark Q2 prefill and decode at the QSA boundary
 
 Device activity and frontier digests from `d333468c6` on December 18. The development Spark ran two private

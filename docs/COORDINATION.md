@@ -1,3 +1,12 @@
+## December 18 — Development Spark Q2 QSA boundaries r1 released
+
+Exit 0 at 05:49:04 UTC. External verification covered 41 artifacts,
+two clear scans, model metadata, removal of private builds and
+original lock reacquisition and release. Peak sampled GPU temperature
+76 C. No remaining job or reservation.
+Collection `6dafbea654243e10adefb9308f4ff1a3622d67f671e690ec2920d3c2c0b64d99`.
+Released registry `fd78e3c287937aeffba8b7c5e8a5a9b3d82286c0141b315c60b852d5864ff6fe`.
+
 ## December 18 — Development Spark Q2 QSA boundaries r1
 
 `g01-spark-serial-qsa-boundary-20261218-r1`, frozen plan

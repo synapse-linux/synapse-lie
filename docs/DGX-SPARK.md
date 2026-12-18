@@ -105,6 +105,9 @@ shows the guarded full warp and register paths ending at 131,072,
 and refinement in the following 2,048-token chunk. Both arms use
 ordinary scoring and tiled selection on the next decode. The
 refinement arm retains about 36 MiB more workspace at that boundary.
+The [unprofiled increments](PROGRESS.md#december-18--spark-q2-increments-around-128k)
+favor the prefill option in both pairs at both boundaries. This
+retains the candidate for qualification without changing the preset.
 Keep the fixed physical PP2048/chunk2048 comparison separate from
 long increments. Verify quality, peak memory and staggered arrivals
 at the affected depths before promotion. The 16K HTTP check is below
