@@ -4,6 +4,12 @@
   "purpose": "Shared model-owned lossless Q8 vocabulary; automatic qualified gfx1151 ordinary-decode selection, native prefill and MTP fallback",
   "edits": [
     {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "    return HcMixBatch(model_->hc_head(), base.res, false, base.mixed, nullptr,\n                      rows, error) &&\n           DenseBatch(model_->output(), base.mixed, batch_logits_, rows, error);",
+      "new": "    if (!HcMixBatch(model_->hc_head(), base.res, false, base.mixed, nullptr,\n                      rows, error))\n      return false;\n    // The last AR row still belongs to ordinary decode. Dense checks the\n    // actual vocabulary binding before selecting a planar mirror.\n    if (rows == 1 && !items.front().speculative && !items.front().session->mtp_enabled_)\n      return Dense(model_->output(), base.mixed, batch_logits_, rows, error, true);\n    return DenseBatch(model_->output(), base.mixed, batch_logits_, rows, error);",
+      "count": 1
+    },
+    {
       "path": "src/models/qwen38_flash_next/kernels/rocm/device_model.hpp",
       "old": "#include \"lie/weight_upload.h\"",
       "new": "#include \"lie/weight_upload.h\"\n#include \"lie/qwen_q8_planar_owner.h\""

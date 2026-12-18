@@ -656,10 +656,27 @@ static lie_status launch_tensorcore(const lie_cuda_q8_0_mm_args *a,
 
 template<bool OUTPUT_F32,bool GUARDED>
 static lie_status launch_wide_prefill(const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,
-    const lie_cuda_q8_0_mm_sizes &sizes,lie_error *e,unsigned tile=0) {
+    const lie_cuda_q8_0_mm_sizes &sizes,lie_error *e,unsigned tile=0,bool allow_warp_reuse=true) {
     const bool aligned=a->input_stride%8u==0u&&(uintptr_t)a->x.data%16u==0u&&
         (uintptr_t)a->weights.data%4u==0u;
     const unsigned split=sizes.partials_bytes?sizes.split_k:1u;
+#if defined(LIE_SPARK_Q8_WARP_REUSE) && LIE_SPARK_Q8_WARP_REUSE
+    const auto fixed_shape = OUTPUT_F32
+        ? a->n==640u && a->k==2560u
+        : (a->n==2560u && (a->k==640u || a->k==6144u)) ||
+          ((a->n==13952u || a->n==16384u) && a->k==2560u);
+    if (allow_warp_reuse && !tile && a->m==2048u && aligned && split==1u && fixed_shape) {
+        // Original Q8 warp geometry at 8a1e6896d. Keep the existing Q8
+        // decoder and K64/K16 order, including guarded publication.
+        const cudaError_t code=lie_spark_prefill::launch<lie_spark_prefill::q8_source,
+            128,128,1,8,3,OUTPUT_F32,GUARDED>(a->x.data,a->weights.data,
+                a->output.data,nullptr,a->m,a->n,a->k,a->input_stride,1u,
+                GUARDED?static_cast<const unsigned*>(guard.data):nullptr,
+                static_cast<cudaStream_t>(a->stream),true);
+        return cuda_result(code,e);
+    }
+#endif
+    (void)allow_warp_reuse;
     cudaError_t code=lie_spark_prefill::dispatch<lie_spark_prefill::q8_source,OUTPUT_F32,GUARDED>(
         tile,a->x.data,a->weights.data,a->output.data,
         split>1u?static_cast<float*>(a->partials.data):nullptr,
@@ -1095,10 +1112,10 @@ extern "C" lie_status lie_test_q8_0_mm_prefill_tile_enqueue(
     lie_status st=guard.data?lie_cuda_q8_0_mm_guard_validate(a,guard,&sizes,e):
         lie_cuda_q8_0_mm_validate(a,&sizes,e);
     if(st!=LIE_OK)return st;
-    if(guard.data)return a->output_f32?launch_wide_prefill<true,true>(a,guard,sizes,e,tile):
-        launch_wide_prefill<false,true>(a,guard,sizes,e,tile);
-    return a->output_f32?launch_wide_prefill<true,false>(a,guard,sizes,e,tile):
-        launch_wide_prefill<false,false>(a,guard,sizes,e,tile);
+    if(guard.data)return a->output_f32?launch_wide_prefill<true,true>(a,guard,sizes,e,tile,false):
+        launch_wide_prefill<false,true>(a,guard,sizes,e,tile,false);
+    return a->output_f32?launch_wide_prefill<true,false>(a,guard,sizes,e,tile,false):
+        launch_wide_prefill<false,false>(a,guard,sizes,e,tile,false);
 }
 extern "C" lie_status lie_test_q8_0_mm_buffered_enqueue(
     const lie_cuda_q8_0_mm_args *a,lie_cuda_span guard,lie_error *e) {

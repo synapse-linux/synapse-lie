@@ -153,6 +153,43 @@ int main() {
     }
   }
   CHECK(!lie_qwen_moe_q4_mixed_gate_prefix(UINT32_MAX, 2048, 262144, true, ordinary));
+    const auto legacy = lie_qwen_q4_prefill_plan_resolve(false, nullptr);
+    CHECK(!legacy.defer_residual && !legacy.wide_down && !legacy.mixed_tiles &&
+          !legacy.wide_pair && !legacy.fused_gdn);
+    const lie_qwen_q4_prefill_overrides empty{};
+    const auto automatic = lie_qwen_q4_prefill_plan_resolve(true, &empty);
+    CHECK(automatic.defer_residual && automatic.wide_down && automatic.mixed_tiles &&
+          automatic.wide_pair && automatic.fused_gdn);
+    const lie_qwen_q4_prefill_overrides explicit_routes{"1", "1", "0", "1", "01"};
+    const auto explicit_plan = lie_qwen_q4_prefill_plan_resolve(true, &explicit_routes);
+    CHECK(explicit_plan.defer_residual && explicit_plan.wide_down && !explicit_plan.mixed_tiles &&
+          explicit_plan.wide_pair && !explicit_plan.fused_gdn);
+    const lie_qwen_q4_prefill_overrides gdn_only{nullptr, nullptr, nullptr, nullptr, "1"};
+    const auto existing_gdn = lie_qwen_q4_prefill_plan_resolve(true, &gdn_only);
+    CHECK(!existing_gdn.defer_residual && !existing_gdn.wide_down && !existing_gdn.mixed_tiles &&
+          !existing_gdn.wide_pair && existing_gdn.fused_gdn);
+    CHECK(lie_qwen_q4_prefill_qualified_chunk(0, 2048, 4096));
+    CHECK(!lie_qwen_q4_prefill_qualified_chunk(2048, 2048, 4096));
+    for (uint32_t prefix = 0; prefix < 8192; prefix += 2048) {
+      CHECK(lie_qwen_q4_prefill_qualified_chunk(prefix, 2048, 262273));
+      CHECK(!lie_qwen_q4_prefill_qualified_chunk(prefix + 1, 2048, 262273));
+      CHECK(!lie_qwen_q4_prefill_qualified_chunk(prefix, 2047, 262273));
+    }
+    CHECK(!lie_qwen_q4_prefill_qualified_chunk(8192, 2048, 262273));
+    for (uint32_t prefix = 0; prefix <= 262144; prefix += 2048) {
+      CHECK(lie_qwen_q4_prefill_chunk_selected(prefix, 2048, 262273, false) == (prefix < 8192));
+      CHECK(lie_qwen_q4_prefill_chunk_selected(prefix, 2048, 262273, true) == (prefix < 20480));
+      CHECK(!lie_qwen_q4_prefill_chunk_selected(prefix + 1, 2048, 262273, true));
+      CHECK(!lie_qwen_q4_prefill_chunk_selected(prefix, 2047, 262273, true));
+      for (uint32_t n = 1; n <= 8; ++n)
+        CHECK(!lie_qwen_q4_prefill_chunk_selected(prefix, n, 262273, true));
+    }
+    CHECK(lie_qwen_q4_prefill_chunk_selected(0, 2048, 4096, true));
+    CHECK(!lie_qwen_q4_prefill_chunk_selected(2048, 2048, 4096, true));
+    CHECK(!lie_qwen_q4_prefill_chunk_selected(8192, 2048, 262272, true));
+    CHECK(!lie_qwen_q4_prefill_chunk_selected(UINT32_MAX, 2048, 262273, true));
+    CHECK(!lie_qwen_q4_prefill_qualified_chunk(0, 2048, 4097));
+    CHECK(!lie_qwen_q4_prefill_qualified_chunk(UINT32_MAX, 2048, 262273));
   CHECK(!lie_qwen_moe_q4_wide_down_eligible(&ud_q4, {true,true,false,false,
         LIE_QWEN_MOE_EPILOGUE_F16}, 128, 10));
   for (const uint32_t rows : {64u, 128u}) {

@@ -33,7 +33,7 @@ int main(void) {
     const lie_qwen_iq2_commit_request r = {
         {LIE_QWEN_ROUTED_IQ2_PAIR, 16, 128, 1536, 640, 2560, false},
         2048, 512, 10, true, true, true};
-    const lie_qwen_iq2_prefill_scope scope = {0, 2048, 262273, true};
+    const lie_qwen_iq2_prefill_scope scope = {0, 2048, 262273, true, false};
     void *p = (void*)(uintptr_t)0x1000, *stream = (void*)(uintptr_t)0x2000;
     const lie_qwen_routed_bindings b = {
         .weights=p, .up=p, .input=p, .tiles=p, .bounds=p,

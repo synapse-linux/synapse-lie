@@ -1,0 +1,31 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Select the existing Panel16 GDN and Q8 output pair for the first native Q2 C1 chunk on gfx1151. Preserve explicit profiles and the final diagnostic override.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    bool lie_c1_q2_ssm_panel{false};",
+      "new": "    bool lie_c1_q2_native_gdn{false};\n    bool lie_c1_q2_ssm_panel{false};",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        exec.lie_c1_q2_ssm_panel = options.decode_concurrency == 1 &&",
+      "new": "        exec.lie_c1_q2_native_gdn = LIE_QWEN_F32_HEAD_PAIR_ENABLED &&\n            options.decode_concurrency == 1 && !static_cast<bool>(m->vision_ && *m->vision_);\n        exec.lie_c1_q2_ssm_panel = options.decode_concurrency == 1 &&",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const bool enable_panel_gdn = lie_kernel_variant_enabled(\n        q4_profile.fused_gdn && !gdn_window8, panel_gdn_override);",
+      "new": "    const bool profile_panel_gdn = q4_profile.fused_gdn && !gdn_window8;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    panel_gdn = enable_panel_gdn && l.linear && n == 2048 && optimized_prompt &&",
+      "new": "    // The existing profile resolver preserves explicit GDN and routed overrides.\n    const bool native_q2_gdn = !gdn_window8 && lie_qwen_ssm_q2_native_chunk(\n        options_.lie_c1_q2_native_gdn, q2_panel, start_pos, n, session.max_context_) &&\n        Q4PrefillPlan(true).fused_gdn;\n    const bool enable_panel_gdn = lie_kernel_variant_enabled(\n        profile_panel_gdn || native_q2_gdn, panel_gdn_override);\n    panel_gdn = enable_panel_gdn && l.linear && n == 2048 && optimized_prompt &&",
+      "count": 1
+    }
+  ]
+}

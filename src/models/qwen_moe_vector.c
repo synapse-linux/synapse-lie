@@ -72,6 +72,12 @@ lie_qwen_experts_route lie_qwen_experts_route_select(
     return LIE_QWEN_EXPERTS_VECTOR;
 }
 
+bool lie_qwen_experts_cohort_down_candidate(const lie_qwen_experts_request *r) {
+    return r && !r->prefill && r->tokens == 16 && r->rows == 160 && r->used == 1 &&
+           r->expert_ff == 640 && r->weight.storage_type == LIE_GGUF_Q2_K &&
+           r->weight.k == 768 && r->weight.m == 2560 && r->weight.experts == 512;
+}
+
 bool lie_qwen_experts_wide_down_candidate(const lie_qwen_experts_request *r) {
     if (!r || r->prefill || r->tokens < 4 || r->tokens > 8 ||
         r->used != 1 || r->rows != r->tokens * 10 || r->expert_ff != 640)
@@ -187,6 +193,34 @@ bool lie_qwen_moe_mxfp4_mixed_prefill_eligible(const lie_qwen_moe_host_request *
     return wide_down_shape(r) && r->tokens == 2048 && mxfp4_wide_formats(r);
 }
 
+lie_qwen_q4_prefill_plan lie_qwen_q4_prefill_plan_resolve(bool recovered_default,
+    const lie_qwen_q4_prefill_overrides *overrides) {
+    if (!overrides || !(overrides->defer_residual || overrides->wide_down ||
+                        overrides->mixed_tiles || overrides->wide_pair || overrides->fused_gdn))
+        return (lie_qwen_q4_prefill_plan){recovered_default, recovered_default,
+            recovered_default, recovered_default, recovered_default};
+    return (lie_qwen_q4_prefill_plan){
+        lie_kernel_variant_enabled(false, overrides->defer_residual),
+        lie_kernel_variant_enabled(false, overrides->wide_down),
+        lie_kernel_variant_enabled(false, overrides->mixed_tiles),
+        lie_kernel_variant_enabled(false, overrides->wide_pair),
+        lie_kernel_variant_enabled(false, overrides->fused_gdn)
+    };
+}
+
+bool lie_qwen_q4_prefill_qualified_chunk(uint32_t prefix_tokens, uint32_t chunk_tokens,
+    uint32_t context_capacity) {
+    return lie_qwen_q4_prefill_chunk_selected(prefix_tokens, chunk_tokens, context_capacity, false);
+}
+
+bool lie_qwen_q4_prefill_chunk_selected(uint32_t prefix_tokens, uint32_t chunk_tokens,
+    uint32_t context_capacity, bool extended) {
+    if (context_capacity == 4096)
+        return prefix_tokens == 0 && chunk_tokens == 2048;
+    return context_capacity == 262273 && lie_qwen_moe_q4_mixed_gate_prefix(
+        prefix_tokens, chunk_tokens, context_capacity, true, extended ? 20480 : 8192);
+}
+
 uint32_t lie_qwen_moe_q4_mixed_gate_limit(const char *override) {
     return lie_kernel_variant_enabled(true, override) ? 262144 : 8192;
 }
@@ -255,7 +289,7 @@ bool lie_qwen_moe_vector_plan_make(const lie_qwen_moe_vector_shape *s,
         return false;
     if (s->fixed_q2_down) {
         if (s->gated || s->storage_type != LIE_GGUF_Q2_K || s->k != 768 || s->m != 2560 ||
-            s->tokens > 80 || s->tokens % 10 != 0 || s->used != 1 || s->input_stride != 32)
+            (s->tokens > 80 && s->tokens != 160) || s->tokens % 10 != 0 || s->used != 1 || s->input_stride != 32)
             return false;
         p.row_group = 4;
         step(&p, LIE_QWEN_MOE_FIXED_Q2_DOWN, 640, 1, (s->tokens + 7) / 8, 32, 8);
@@ -295,6 +329,23 @@ bool lie_qwen_moe_vector_plan_make(const lie_qwen_moe_vector_shape *s,
     *out = p;
     return true;
 }
+bool lie_qwen_moe_q4_gate_one_plan_make(const lie_qwen_moe_vector_shape *s, uint32_t experts,
+                                       lie_qwen_moe_vector_plan *out) {
+    lie_qwen_moe_vector_plan p;
+    if (!s || !out || !s->gated || s->fixed_q2_down || s->storage_type != LIE_GGUF_Q4_K ||
+        s->k != 2560 || s->m != 640 || s->tokens != 16 || s->used != 10 ||
+        s->input_stride != 80 || experts != 512 || !lie_qwen_moe_vector_plan_make(s, &p) ||
+        !p.wave64 || p.count != 3 || p.steps[0].operation != LIE_QWEN_MOE_GROUP_BATCH ||
+        p.steps[1].operation != LIE_QWEN_MOE_BATCH_WAVE64 ||
+        p.steps[2].operation != LIE_QWEN_MOE_BATCH_SINGLE_WAVE64)
+        return false;
+    p.steps[1].operation = LIE_QWEN_MOE_BATCH_ALL_WAVE64;
+    p.steps[2] = (lie_qwen_moe_vector_step){0};
+    p.count = 2;
+    *out = p;
+    return true;
+}
+
 static bool mxfp4_rows4_plan(const lie_qwen_moe_vector_shape *s,
                             lie_qwen_moe_vector_plan *out) {
     if (!out || s->storage_type != LIE_GGUF_MXFP4 || s->gated || s->fixed_q2_down ||

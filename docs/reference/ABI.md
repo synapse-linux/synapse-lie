@@ -1,3 +1,46 @@
+## 2026-12-18 — Shared Halo target prompt
+
+The guarded gfx1151 provider selects ordinary text prefill independently
+of predictor availability. The C1 attention option is separate from the
+AR-only F16 decode stack. F32 mask, context, Q2 wave keys, Q4 late GDN,
+Q2 Panel16 and both residual routes use the same conditions with either
+decoder. The 4,096-position short key prefetch remains enabled. The
+Q4 extended profile remains opt-in for both. C8 retains isolated cold
+turns and its existing admission and resource checks.
+
+Prompt execution still has to publish the final target state. Lazy
+sessions keep the bounded hidden tail and record the next predictor
+position. The normal Qwen provider removes the upstream prompt
+predictor call and its cursor prerequisite during source composition.
+There is no lazy/eager runtime switch. Only the private full-replay
+experiment composes the upstream call with its own KV-only semantics.
+The first decode consumes the frontier. The decode verifier,
+correction, session byte budget and MTP checkpoint payload are distinct.
+The numerical identity includes a hash of the shared prompt recipes.
+The old MTP-only panel, residual and attention switches no longer
+control these routes. Old prefixes must miss. Existing decode options
+continue to distinguish incompatible snapshots.
+
+This contract covers the default F32 Halo provider. Separate full
+predictor replay experiments, the fixed-surface compact-last-row build,
+Point and the CUDA reference engines require their own qualification.
+
+## 2026-12-18 — Diagnostic Q8 MTP output projection on gfx1151
+
+The HIP C entry `lie_hip_qwen_q8_target_output_biased` uses the same
+C17 plan, device pointers, stream and status convention as
+`lie_hip_qwen_q8_target_output`. Both require Q8_0 weights with
+K=6144, M=2560 and 9–16 target rows. The caller owns an already
+quantized input and the output until stream completion. No allocation
+or synchronization is added. An invalid direct request fails.
+
+On the guarded build, `LIE_DIAG_QWEN_BATCH_Q8_OUTPUT=gufo` selects
+the biased single tile in Q2 or Q4 target verification for eligible
+SSM/attention outputs. Value `1` retains the earlier Q2 matrix control.
+Unset, unsupported shape or other mode keeps the ordinary dense path.
+This changes neither the prompt selector nor AR, draft or sampling policy.
+No public server option or default changes.
+
 ## 2026-11-24 — Shared streamed-region execution ABI 2
 
 `lie_core_options.expert_stream` configures the explicitly enabled,
@@ -6,6 +49,12 @@ structure. The ordinary resident executor options are unchanged.
 When streaming is requested, a capable provider accepts the versioned
 `lie_model_load_options` envelope. It publishes its source catalogue
 and resource budgets before initialization of resident operands.
+
+For core-owned streaming the owner reads the first execution snapshot
+before exposing `LIE_READY`. The core publishes the admitted slot and
+byte budgets with the ready state under one gate. A failed initial
+snapshot fails admission. Stopping and failed workers expose no
+available stream.
 
 `lie_region_resources.max_window_keys` gives the provider's maximum
 number of routes per submission. The core copies the entire ordered key
@@ -1051,7 +1100,10 @@ before model close and reports late read failures.
 After the current chunk becomes ready, the core may hint the known next chunk
 before numerical prefill. The same bounded provider pool retains copied data;
 no second numerical owner is created. The core skips a hint across an immediate
-cache/steering boundary or when a peer is waiting to prepare its current chunk.
+cache/steering boundary or when an eligible peer is waiting to prepare its
+current chunk. During exclusive cold prefill, peers that must wait for release
+cannot suppress the owner's next read. Validated reuse and outstanding provider
+work retain their priority. The provider may still decline a hint at capacity.
 An ordinary later submit promotes only an exact frontier/history/token match
 after successful parent consumption and release. Capacity refusal declines
 the optional hint; other callback errors propagate. An accepted read's failure
@@ -1674,12 +1726,45 @@ core/job-info layouts unchanged. Initialize `lie_schedule_info` and
 changing the output. Calls borrow the core, whose lifetime must cover the call.
 The existing core gate serializes configuration, snapshots and trace reads.
 
-`lie_core_set_schedule_mode` selects `LIE_SCHEDULE_FAIR` (default) or the
-historical `LIE_SCHEDULE_SWEEP`. A change applies at the next owner turn and
-does not preempt an in-flight operation. LOADING/READY accept changes; stopping
-and failed instances refuse. Revision starts at one, increments for changes,
-and is stable for idempotent setters; exhaustion refuses. No new thread,
-allocation, numerical call or peer-collection delay enters the setter.
+### Multi-user benchmark scheduling
+
+`synapse-lie-bench --suite core` resolves the final user count after reading
+the profile and Chat choices. With two to eight users the default is
+`cold-exclusive`, as on the HTTP server. Single-user core samples keep
+`fair`. Use `--scheduler fair` or `--scheduler sweep` for diagnostic controls
+and `--scheduler cold-exclusive` to request exclusivity explicitly. The
+single-user corpus walk keeps its existing policy and rejects this override.
+
+The native `corpus-walk` sample in `tools/lie-bench.c` uses a fixed
+sequence order. At C8 each of the eight sequences finishes every chunk
+of its prompt increment before the next sequence starts. Only then can
+the decode loop start. PP divides eight times the increment length by
+the elapsed time of that serial phase. The timer excludes the subsequent
+logits read, checkpoint capture and replay. In the reactive server,
+eligible decode rows can also advance **between** complete cold prompts.
+A validated partial hit keeps one serial prefill turn for the suffix
+and allows eligible decode work when no cold prompt holds exclusion.
+
+The requested `identity.scheduler_policy` and the observed
+`core_ready.scheduler_policy` must match before sampling. The native and
+Python reports accept legacy pairs with both fields absent. They reject
+inconsistent receipts and comparisons across policies or between known
+and unknown policies. A policy snapshot identifies configuration. Use
+ordered owner events to prove that no decode started during a cold prompt.
+
+The direct C17 core starts at revision one with `LIE_SCHEDULE_FAIR`
+for `max_active=1` or `LIE_SCHEDULE_COLD_EXCLUSIVE` for two through
+eight slots. The configured capacity determines this choice even when
+only one user has arrived. The server requests cold exclusion at every
+width by default. Callers relying on the former interleaving behavior
+can explicitly select `LIE_SCHEDULE_FAIR` before submitting work.
+`lie_core_set_schedule_mode` also accepts historical `LIE_SCHEDULE_SWEEP`
+and `LIE_SCHEDULE_COLD_EXCLUSIVE`. A change applies at the next owner
+turn. Switching into or out of exclusive mode requires an idle core,
+including no queued or preparing jobs.
+LOADING/READY accept eligible changes. Stopping and failed instances refuse.
+The revision starts at one, increments for changes and is stable for
+idempotent setters. The setter does not issue numerical calls.
 
 FAIR checks decode, admits the oldest queued request when capacity permits,
 and rotates active preparation/prefill jobs. It permits one progressing owner
@@ -1691,6 +1776,36 @@ bounds prefill to one chunk per turn, not the cost of every owner operation.
 SWEEP retains the previous live-slot scan followed by decode. Both use the
 existing ready-row AR/MTP dispatcher and completed-return executor ABI.
 
+With COLD_EXCLUSIVE the owner waits for any accepted decode ticket to retire,
+then admits the oldest eligible cold prompt. The ownership interval spans
+all chunks, including readiness gaps. No other prompt can prefill
+and decode stays paused until the owner completes or safely retires.
+The owner gives ready decode rows one batch opportunity before the next
+cold prompt. The existing credit and provider limits still permit up to
+eight rows. A validated full KV hit skips prefill. A validated partial
+hit holds the same serial turn for its entire remaining suffix, without
+acquiring cold ownership or pausing decode. Pending preparation and
+region fences keep the turn until completion or safe retirement. A full
+hit can restore and decode while an asynchronous suffix waits. During
+a cold turn even a full hit must wait to decode. The cold grant and
+release trace events continue to count only cold turns. Use the job IDs
+on prefill begin/end events to check serialization across both types.
+
+The eight-slot region fixtures in `tests/test_core_execution.c` hold
+a restored suffix at a provider fence, admit seven cold peers and
+verify that the suffix finishes before the next prompt starts. A second
+fixture retires a full hit while another suffix waits, cancels the
+current suffix and checks that the next one starts only after retirement.
+These are synthetic provider checks.
+
+The CPU control in `tests/test_core_scheduler.c` holds the first
+two-token chunk until a second eight-token prompt arrives and six
+existing decode rows have credit. FAIR starts seven decode batches
+while a prompt is incomplete and SWEEP starts three. COLD_EXCLUSIVE
+starts zero. It resumes the six peers and the first prompt together
+before the second exclusive interval. All three controls reach eight
+rows. These counts apply to this synthetic arrival sequence.
+
 `lie_core_trace_enable` enables the preallocated 128-record ring, disabled by
 default. Enabling/disabling neither clears pending records nor changes model
 state. `lie_core_trace_next` returns one for a copied record, zero for empty,
@@ -1701,6 +1816,12 @@ On numerical failure, reported frontiers remain last confirmed; zero confirmed
 tokens does not prove that no device work occurred. Failed reporting preparation
 before decode creates no numerical-call record. Saturating counters and explicit
 overflow prevent a partial trace from masquerading as complete evidence.
+Exclusive mode records `LIE_TRACE_COLD_PREFILL_ACQUIRED` once immediately
+before the first preparation/dispatch and `LIE_TRACE_COLD_PREFILL_RELEASED`
+after completion or safe retirement. The release status records completion,
+cancellation or failure. `LIE_TRACE_PREFILL_REUSED` records the verified
+number of reused tokens and their frontier, including full hits. All three
+records carry the same stable job ID as the existing dispatch records.
 
 This is a shared C17 policy/observation interface. It does not add asynchronous
 GPU submission, owned model execution or an HTTP management endpoint.
@@ -3184,6 +3305,15 @@ It supplies full bound-file identity and the current live domain; no upstream
 snapshot types enter the common store. The C core now links OpenSSL Crypto for
 SHA-256 even in the HTTP-free composition.
 
+For exactly two readable bindings of the same regular file (for example
+a GGUF with an embedded predictor), the store hashes the full payload
+once under `weights-shared-pair-v1` with role count two. Both descriptors
+must still match the original device, inode, size, mtime and ctime after
+hashing. A previous double-stream identity safely misses. Distinct files
+retain the ordered stream even when their bytes match. No digest is reused
+between admissions. Policy, loaded code and environment remain part of
+the identity. This work precedes readiness and both PP and TG timers.
+
 `lie_state_retain` pins immutable host data across writer execution. A successful
 `lie_store_take` transfers the result payload, keeping its operation slot and
 staging reservation pinned. Call `lie_store_result_release` after upload or
@@ -3896,6 +4026,52 @@ bootstrap, including M1 prefill; capture copies retain the selected descriptor.
 Workspace plan/bind include joint split capacity regardless of initial phase.
 Host evidence does not establish CUDA numerical, model-quality or speed parity.
 
+Qwen4Exp attention ABI5 keeps the existing QSA refinement word and its
+legacy 0/1 meaning. The same word also exposes independent full-warp
+scoring and register selection bits (2 and 4). The C17 runtime admits
+those bits for original Antirez Q2 C1 KV8 on GB10. The scorer uses full
+aligned 256-row tiles at 32,768–131,072 positions and changes width from
+16 to 32 at 98,304. Register selection uses the same tile shape with
+ratio 4 and budget 2,048 at 65,792–131,072 positions. Both preserve the
+generic score arena, status loans and stream barriers. Decode, cohort
+and deep refinement keep their own dispatch. Eligible variants are
+included in persistent checkpoint identity. Qualification builds enable
+the two restored leaves independently.
+
+### Antirez Qwen Spark exact FP32 workspace admission (runtime ABI12)
+
+`lie_cuda_qwen4exp_runtime_options.native_f32_workspace_debit` records the
+workspace capacity temporarily charged to an optional, bit-exact FP32 cache.
+It includes the staging charge on a shared UMA budget. Zero is the original
+weight path. The weight owner validates the debit against the shared admission
+and lends the cache to a single runtime, which can still own multiple request
+slots. Before a mandatory workspace can consume that debit, the runtime checks
+the actual layout, closes its decode captures and retires the cache. Raw F32
+views remain resident. Later windows and replacement runtimes use the original
+views after reclaim. No reclaimed budget is published until the retirement
+succeeds. A resource shortage before optional storage has been acquired also
+preserves the original values and makes the debit available to the runtime.
+Rebuild callers using the previous runtime structure.
+
+### Antirez Q2 Spark joined shared Q8 gate/up (MoE ABI12, runtime ABI13)
+
+`shared_pair_layer` identifies an admitted Q2 layer by its one-based index.
+At M2048 the joined FP32 logits occupy `shared_gate_logits` and
+`shared_up_logits` must be empty. The two planes have the same total byte
+count as the separate path. The candidate uses the existing 32 MiB GDN
+workspace on the same ordered CUDA stream and reuses the down output as
+transient operand storage before the down projection writes it.
+
+`shared_pair_enabled` selects the arithmetic before prefix identity is
+published. `shared_pair_workspace_debit` records the optional resident
+operands charged to workspace admission. A retirement refunds this debit
+after it succeeds. Transient preparation reconstructs the same BF16 values
+and feeds the same FP32 accumulator, so resident and transient execution
+share a cache identity. Separate prefill has a distinct identity. The
+candidate build admits original Q2 C1 with chunk2048 and an admitted GDN
+arena. Decode and partial prefill retain their separate paths. Rebuild
+callers against both current structures.
+
 ### Antirez Q2 request States (runtime ABI7)
 
 `lie_cuda_qwen4exp_runtime_options` adds `state_slots` (zero selects the
@@ -4252,6 +4428,47 @@ when the geometry, capacity or ordinary prefill checks refuse the
 route. The Q4 diagnostic can request the earlier 8K control or the
 256K test range independently of the ordinary limit.
 
+On gfx1151, `LIE_DIAG_QWEN_GDN_NARROW=1` is sampled at executor
+creation only for the eligible Q2 C8 MTP profile with GDN pairing
+enabled. It permits two through seven participating users on the
+same two-position verification path as eight. The existing
+`lie_qwen_gdn_pair_shape` predicate still requires eight users.
+`lie_qwen_gdn_pair_group_shape` checks the numerical dimensions
+and total positions. The provider separately checks two speculative
+tokens per session, ordinary storage orientation, no steering and
+no vision prefix. A mixed group uses ordinary verification for all
+rows after materializing their pending updates. Pending banks belong
+to sessions, so a packed row index cannot identify an update after
+a user leaves. The switch leaves prefill, AR, single-user decode,
+saved-state layout and the cold prompt policy unchanged.
+
+The separate gfx1151 C1 Q4 automatic prefill profile retains its
+8K cutoff at capacity 262273. At engine creation the diagnostic
+`LIE_DIAG_QWEN_Q4_PREFILL_20K=1` extends eligibility through 20480
+for aligned 2048-token chunks only. It requires the automatic
+profile to be enabled and all original text, trunk and expert
+format checks to pass. It leaves the 4096 capacity rule unchanged.
+Only prefill consumes the executor setting. Saved-state identity
+includes the setting because prefill arithmetic may change the state
+seen by subsequent decode. The public C selector
+`lie_qwen_q4_prefill_qualified_chunk` retains the qualified range.
+`lie_qwen_q4_prefill_chunk_selected` accepts an explicit extension
+flag. Neither selector grants admission to a provider on its own.
+
+On the earlier guarded gfx1151 build, the independent diagnostic
+`LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1` required the preceding 20K
+extension. At engine creation it opts in only the lazy MTP target
+prompt to the two late AR checks for the GDN panel and deferred HC
+residual. Both require the C1 automatic Q4 profile and shared full
+prompt. The late checks start at prefix 8192. Their individual
+overrides, expert formats and panel requirements still apply.
+The option never admits predictor replay, correction, speculative
+verification or decode. It participates in saved-state identity
+through the Q4 diagnostic prefix. It is off by default. The
+[10K host dispatch observations](../../tools/qualification/row-backing/residency/late/profile/integrated/README.md#separate-mtp-prefill-paths-at-10k)
+confirm independent GDN and HC selection at the fifth chunk for
+the guarded build. They do not qualify other chunk sizes or depths.
+
 The optional gfx1151 C1 Q8 merge uses the same eight F32 partials
 and admits a one-row Q8_0 output projection of shape K6144/M2560.
 The ordinary adapter selects the route through the C17 planner and
@@ -4311,6 +4528,50 @@ The source default covers the four aligned PP2048 chunks ending
 from 2K through 8K. A diagnostic override can exercise the wider
 context bound independently.
 
+
+### Q4 C8 dense prefill control
+
+On the optimized gfx1151 provider with grouped F32 attention, the
+engine reads `LIE_DIAG_QWEN_Q4_C8_F32_PREFILL` at construction. An
+explicit `1` forces the diagnostic candidate and any other explicit
+value disables it. All settings require eight configured
+decode slots, 16,384 positions, 2,048 scratch rows, text only and
+all 48 routed layers in Q4_K / Q4_K / MXFP4 format. The existing
+SSD identity includes the Q4 diagnostic environment.
+
+With the override absent, require the C17 row reader to have selected
+and reused the existing 102,400,491,520-byte table. This is weight
+storage, separate from prompt KV. The synchronous core marks each
+ordinary call of a cold owner after restore classification. The mark is
+private to that sequence and is cleared on return, including errors.
+Withhold it during replay, checkpoint operations, steering, image
+requests and whenever live, RAM or SSD state retention is enabled.
+Changing the scheduler while idle takes effect on the next prompt.
+FAIR, SWEEP, direct calls without this mark and asynchronous region
+execution retain their previous defaults.
+
+The C17 guard `lie_qwen_attention_q4_c8_dense_prefill` validates
+the initial full dense prompt chunk and the attention geometry.
+Use the existing head-group dispatch only under ordinary prompt
+admission. This includes AR and eligible shared lazy MTP target
+prefill. The Q4 dense control does not select later sparse chunks, partial
+rows, draft or verification work, decode or last-only calls.
+The switch never sets the C1 MTP mode or enables speculation.
+Compare the automatic route separately from forced diagnostic runs.
+The cold owner still spans the entire prompt including later chunks.
+
+### Isolated C8 prefill diagnostics
+
+On the same gfx1151 provider, two independent switches default off.
+`LIE_DIAG_QWEN_Q2_C8_F32_PREFILL=1` selects the dense first chunk
+for original IQ2_XXS / IQ2_XXS / Q2_K routed layers.
+`LIE_DIAG_QWEN_C8_F32_SPARSE=1` selects sparse chunks starting at
+2,048, 4,096 and 6,144 on that layout or the Q4 layout above.
+Both require the synchronous cold mark even when explicitly enabled.
+The provider verifies all 48 layers. The C17 planner also checks
+the 2,048-row geometry, 16K capacity and sparse mask coverage.
+Neither switch changes decode or requests a different scheduler.
+An eligible chunk never extends the mark to the next call.
 
 ### Qualified F32 head-group prefill on gfx1151
 
@@ -5810,3 +6071,48 @@ selection remains in the actual caller. Native MTP, batch and prefill paths
 remain valid observations of their existing route. Host counts are not GPU
 execution proof. R872 local normal/sanitized checks pass; actual normal provider
 link, CTest, GPU route and performance qualification remain pending.
+
+### Spark Q2 shared route gate in multi-row decode
+
+For the Qwen3.8 Antirez IQ2_XXS/IQ2_XXS/Q2_K profile, native decode
+with 2–8 packed rows uses one CUDA block per row for the K2560 N1
+original F32 shared gate. Each block uses the four-warp partition and
+ordered merge of C1. The stream, output loans and subsequent router
+selection are unchanged. The dispatch key is
+`f32_shared_gate_cohort_decode`. A host record describes dispatch
+or capture only. Check the actual MoE phase before choosing the path.
+Q4 can request decode router math even on a prefill turn. Q4, prefill,
+singletons and other source types keep their existing dispatch.
+
+### CUDA Q2 prompt checkpoints with multiple slots
+
+The C17 executor retains a separate accepted State and a copy of the
+unsampled prompt logits for each live sequence. Capture at a retired
+text-prefill frontier borrows that sequence's State synchronously. A
+later peer can already own the shared device logits. No shared head,
+pending decode, generated frontier or sampler state is serialized by
+the cohort path. The identity includes slot format 1 and admitted width.
+The aligned layout carries the width in model_data[2] and omits the
+physical slot number. The single-slot representation is unchanged.
+
+Restore requires an empty destination with matching scope, layout and
+model identity. Check the physical token range and finite, exact BF16
+logits before writing State. Republish the head for the destination
+slot only, then use normal GPU selection and retire the shared head.
+No borrow spans a dispatch, recycle or close. A cache miss or rejected
+restore conveys no reuse. The original Q2 layout has logical width 640
+and physical width 768. Its KV8 identity stays unchanged.
+
+### CUDA Q4 prompt checkpoints with multiple slots
+
+The same prompt-only contract applies to the validated original Q4 layout
+with logical and physical width 640. Its Q4_K gate/up and MXFP4 down
+weights and workspaces never enter the snapshot. Require KV8 and a BF16
+head. Exclude FP8 prefill budgets and experimental down MMA. The model
+file identity, semantic scope and admitted width still apply. The Q4
+cohort policy adds `/q4-pp=GTS` with three binary digits for grouped full
+chunks, grouped tails and the shared Q8 prefill option at full size.
+The suffix `/tail-min=512` records the first grouped tail size, or
+`/tail-min=0` when disabled. This separates incompatible prefix stores.
+This does not enable Q2 attention variants on Q4. C1 is unchanged.
+See the [Spark plan](../DGX-SPARK.md) for the scope of device evidence.

@@ -32,6 +32,11 @@ typedef struct {
 lie_status lie_cuda_qwen4exp_resources_create(const lie_qwen4exp_gguf *,
     const lie_cuda_qwen4exp_resources_options *,lie_cuda_qwen4exp_resources **,
     lie_error *);
+/* Use the complete runtime admission's GDN selection, independent of the
+ * resident budget also used for packed expert storage. */
+lie_status lie_cuda_qwen4exp_resources_create_gdn(const lie_qwen4exp_gguf *,
+    const lie_cuda_qwen4exp_resources_options *,uint32_t gdn_admitted,
+    lie_cuda_qwen4exp_resources **,lie_error *);
 lie_status lie_cuda_qwen4exp_resources_borrow(lie_cuda_qwen4exp_resources *,
     lie_cuda_qwen4exp_resources_view *,lie_error *);
 /* All request runtimes/loans MUST be retired before starting group retirement.

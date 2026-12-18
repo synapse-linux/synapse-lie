@@ -29,6 +29,9 @@ enum { LIE_HCP_ORIGINAL, LIE_HCP_PACKED, LIE_HCP_LOW, LIE_HCP_RES,
        LIE_HCP_SCALES, LIE_HCP_GAMMA, LIE_HCP_MIX, LIE_HCP_HALF,
        LIE_HCP_Q8, LIE_HCP_INJECT_W, LIE_HCP_INJECT, LIE_HCP_COUNT };
 enum { LIE_HCP_DEFERRED, LIE_HCP_VIEW };
+/* The third variant reuses the resident weight panel. It only emits a
+ * packed activation for Grid4 and alpha/beta on the producing stream. */
+enum { LIE_HCP_NATIVE, LIE_HCP_RESIDENT, LIE_HCP_SSM_PANEL };
 typedef struct {
     uint32_t rows, kind;
     bool inject;

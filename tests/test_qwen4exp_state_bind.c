@@ -113,6 +113,23 @@ lie_status lie_cuda_gdn_cycle_begin(lie_cuda_gdn_cycle *p,
     assert(v[1].recurrent.bytes==RECURRENT*sizeof(lie_cuda_span));
     return mock_gdn_begin_status;
 }
+lie_status lie_cuda_gdn_cycle_begin_paired(lie_cuda_gdn_cycle *p,
+    lie_pending_rows_ticket ticket,lie_cuda_span states,lie_cuda_span convolution,
+    lie_cuda_span recurrent,lie_error *e) {
+    assert(convolution.bytes==2u*RECURRENT*sizeof(lie_cuda_span));
+    assert(recurrent.bytes==convolution.bytes);
+    const lie_cuda_gdn_pending_state *input=states.data;
+    const lie_cuda_span *conv_out=convolution.data,*state_out=recurrent.data;
+    for(uint32_t slot=0;slot<2u;++slot) {
+        const lie_cuda_span *conv_in=input[slot].convolution.data;
+        const lie_cuda_span *state_in=input[slot].recurrent.data;
+        for(uint32_t layer=0;layer<RECURRENT;++layer) {
+            assert(conv_out[layer*2u+slot].data!=conv_in[layer].data);
+            assert(state_out[layer*2u+slot].data!=state_in[layer].data);
+        }
+    }
+    return lie_cuda_gdn_cycle_begin(p,ticket,states,e);
+}
 lie_status lie_cuda_gdn_cycle_abort(lie_cuda_gdn_cycle *p,
     lie_pending_rows_ticket ticket,lie_error *e) {
     (void)e;if(p!=&mock_gdn_cycle||ticket.owner!=mock_pending_ticket.owner||
@@ -271,6 +288,21 @@ static void test_gdn_cohort_states(const lie_qwen4exp_gguf *model) {
         tickets,ids,banks,2u,begun,2u,&pending_ticket,NULL)==LIE_BACKEND_FAILED);
     assert(mock_gdn_abort_calls==1u&&pending_ticket.generation==71u&&
         memcmp(before,begun,sizeof(begun))==0);
+
+    lie_cuda_span next_conv[2u*RECURRENT],next_recurrent[2u*RECURRENT];
+    lie_cuda_span conv_span={next_conv,sizeof(next_conv)};
+    lie_cuda_span recurrent_span={next_recurrent,sizeof(next_recurrent)};
+    state.status.rows=state.view.rows=1u;
+    state.status.current=state.view.current=1u;
+    mock_gdn_begin_status=LIE_OK;
+    assert(lie_cuda_qwen4exp_gdn_cohort_begin_paired(
+        (lie_pending_rows *)&mock_pending_core,&mock_gdn_cycle,model,states,
+        tickets,ids,2u,conv_span,recurrent_span,&pending_ticket,NULL)==LIE_OK);
+    assert(mock_pending_inputs[0].rows==1u&&mock_pending_inputs[1].rows==1u);
+    assert(next_conv[0].data==state_layers[0].convolution[0].data&&
+           next_conv[1].data==peer_layers[0].convolution[1].data);
+    assert(next_recurrent[2].data==state_layers[1].recurrent[0].data&&
+           next_recurrent[3].data==peer_layers[1].recurrent[1].data);
 }
 
 static void test_gdn_cohort_layer_bind(const lie_qwen4exp_gguf *model,
@@ -541,9 +573,11 @@ int main(void) {
             joined_tokens[0]==state_tokens[0]&&joined_tokens[1]==peer_tokens[0]);
         lie_qwen_ngram_options ngram;assert(lie_qwen4exp_ngram_options(&model,&ngram,NULL)==LIE_OK);
         uint32_t expected_state[16],expected_peer[16];int32_t tail[2];
-        assert(lie_qwen_ngram_plan(&ngram,state_history,2u,state_tokens,1u,
+        const int32_t state_lags[]={state_history[1],state_history[0]};
+        const int32_t peer_lags[]={peer_history[1],peer_history[0]};
+        assert(lie_qwen_ngram_plan(&ngram,state_lags,2u,state_tokens,1u,
             expected_state,16u,tail,2u));
-        assert(lie_qwen_ngram_plan(&ngram,peer_history,2u,peer_tokens,1u,
+        assert(lie_qwen_ngram_plan(&ngram,peer_lags,2u,peer_tokens,1u,
             expected_peer,16u,tail,2u));
         assert(!memcmp(joined_ple,expected_state,sizeof(expected_state))&&
             !memcmp(joined_ple+16u,expected_peer,sizeof(expected_peer)));
@@ -571,7 +605,7 @@ int main(void) {
             .host_pointers={host_table_pointers,sizeof(host_table_pointers)},
             .host_capacities={cache_capacities,sizeof(cache_capacities)},
             .device_ints=dummy_device_i32,.device_pointers=dummy_device_ptrs,
-            .device_capacities=span(0x75020000u,sizeof(cache_capacities))};
+            .device_capacities=span(0x75020000u,8u*sizeof(uint32_t))};
         mock_qsa_upload_status=LIE_OK;mock_qsa_upload_calls=0;
         assert(lie_cuda_qwen4exp_qsa_cohort_prepare(&model,members,tickets,2u,
             layers,LAYERS,&qsa_resources,NULL)==LIE_OK);
@@ -595,7 +629,15 @@ int main(void) {
         assert(lie_cuda_qwen4exp_qsa_cohort_bind_layers(&model,layers,LAYERS,
             storage_bindings,model_config.full_attention_layers,2u,NULL)==LIE_OK);
         for(uint32_t q=0;q<model_config.full_attention_layers;++q)
-            assert(attention[RECURRENT+q].multi_storage==&storage_bindings[q]);
+            assert(attention[RECURRENT+q].multi_storage==&storage_bindings[q]&&
+                storage_bindings[q].device_capacities.bytes==sizeof(cache_capacities));
+        lie_cuda_span capacities_allocation=qsa_resources.device_capacities;
+        assert(capacities_allocation.bytes==8u*sizeof(uint32_t));
+        qsa_resources.device_capacities.bytes=sizeof(uint32_t);
+        assert(lie_cuda_qwen4exp_qsa_cohort_prepare(&model,members,tickets,2u,
+            layers,LAYERS,&qsa_resources,NULL)==LIE_BUFFER_SMALL);
+        assert(mock_qsa_upload_calls==1u);
+        qsa_resources.device_capacities=capacities_allocation;
         const lie_cuda_attn_multi_storage_binding *attached_before[12];
         for(uint32_t q=0;q<model_config.full_attention_layers;++q)
             attached_before[q]=attention[RECURRENT+q].multi_storage;
@@ -685,6 +727,9 @@ int main(void) {
             attention[layer].attention.prep.index_keys=(lie_cuda_span){0};
             attention[layer].attention.index.keys=(lie_cuda_span){0};
             attention[layer].attention.index.pooled=(lie_cuda_span){0};
+            /* The shared arena was reserved before the cohort picked short cache loans. */
+            attention[layer].attention.index.scores=
+                attention[layer].attention.selection.scores=span(0x76004000u,8192u);
             attention[layer].attention.attention.k=(lie_cuda_span){0};
             attention[layer].attention.attention.v=(lie_cuda_span){0};
             attention[layer].attention.tile_control=(lie_cuda_span){0};
@@ -720,6 +765,8 @@ int main(void) {
             assert(q->prep.index_keys.data==state_layers[layer].index_keys.data&&
                 q->index.keys.data==q->prep.index_keys.data&&
                 q->index.pooled.data==state_layers[layer].pooled.data);
+            assert(!q->index.scores.data&&!q->index.scores.bytes&&
+                !q->selection.scores.data&&!q->selection.scores.bytes);
         }
         lie_cuda_span prior_position=attention[RECURRENT].attention.prep.position;
         tickets[1].generation++;

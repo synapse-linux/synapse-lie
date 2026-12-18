@@ -4,6 +4,7 @@
 share the core's admission and completed-call snapshot. An admitted
 streaming model reports slots, planned and occupied bytes, completed
 loads, file reads, copies, evictions and per-phase region/window counts.
+The first ready observation includes the initial cache counters.
 Unavailable counters are null. Reads of the snapshot do not advance file
 or device work. These counts are distinct from device throughput and
 kernel launch metrics.

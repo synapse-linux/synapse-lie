@@ -28,6 +28,8 @@
 #include "gufo_vision_tokenizer.hpp"
 #endif
 #include "lie/mtp.h"
+#include "lie/kernel_plan.h"
+#include "lie/qwen_hc_moe_next.h"
 #include "lie/sampling_observer.h"
 #include "lie/activation_observer.h"
 #include "gufo_terminal_observer.hpp"
@@ -797,7 +799,7 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
         fds.reserve(file_count);
         for(size_t i=0;i<file_count;++i)
             fds.push_back(lie_model_files_descriptor(m->runtime->state_files,i));
-        char device[1024],policy[2048],mtp_policy[128]={};if(!lie_gufo_device_identity(device,sizeof(device)))return error(e,LIE_INVALID,"SSD device identity unavailable");
+        char device[1024],policy[2048],mtp_policy[192]={};if(!lie_gufo_device_identity(device,sizeof(device)))return error(e,LIE_INVALID,"SSD device identity unavailable");
 #ifdef LIE_DS4_RUNTIME_CACHE
         const char *format="ds4-qwen-payload-v2/full-index/eager-pool";
 #else
@@ -805,7 +807,38 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
 #endif
         // Target then predictor descriptors are hashed in that order. Draft
         // bounds/concurrency affect the adaptive controller, never alias AR.
-        if(m->runtime->drafts)std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1",m->runtime->drafts);
+        if(m->runtime->drafts){
+            const bool grouped_target=lie_kernel_variant_enabled(
+                true,std::getenv("LIE_DIAG_QWEN_MTP_C1_Q4_ROUTED"));
+#if LIE_QWEN_HALO_PROMPT
+            // The shared prompt recipe is part of LIE_PROVIDER_NUMERICAL_ID.
+            // Predictor history and verification still belong to this session.
+            const char *target_policy="";
+#else
+            const bool full_prompt=LIE_QWEN_Q2_OPTIMIZED && m->runtime->chunk>=2048;
+            const bool share_target=lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_MTP_TARGET_PREFILL"));
+            const char *target_policy=!full_prompt?"":share_target?"/target-2k-on-v1":"/target-2k-off-v1";
+#endif
+            const bool c8_resume=LIE_QWEN_Q2_OPTIMIZED && m->runtime->width==8 &&
+                m->runtime->state_quant==2 && std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
+                lie_kernel_variant_enabled(false,std::getenv("LIE_DIAG_QWEN_Q2_C8_RESUME"));
+            const bool serial_q2_gate=LIE_QWEN_Q2_OPTIMIZED &&
+                std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
+                m->runtime->state_quant==2 && m->runtime->width==1 &&
+                !lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_GROUPED_GATE"));
+            const char *hc_pair_selector=std::getenv("LIE_QWEN_MTP_HC_PAIR");
+            const bool hc_pair_forced=lie_kernel_variant_enabled(false,hc_pair_selector);
+            const bool serial_q2_hc=hc_pair_selector && !hc_pair_forced && LIE_QWEN_Q2_OPTIMIZED &&
+                std::strcmp(LIE_HIP_ARCHITECTURE,"gfx1151")==0 &&
+                m->runtime->state_quant==2 && m->runtime->width==1;
+            const char *hc_policy=hc_pair_forced?"/hc-pair-forced-v1":serial_q2_hc?"/q2-serial-hc-v1":"";
+            const int length=std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s%s%s",
+                m->runtime->drafts,target_policy,grouped_target?"":"/q4-routed-control-v1",
+                serial_q2_gate?"/q2-serial-gate-v1":"",hc_policy,
+                c8_resume?"/q2-c8-resume-v1":"");
+            if(length<0||static_cast<size_t>(length)>=sizeof(mtp_policy))
+                return error(e,LIE_INVALID,"SSD MTP policy identity overflow");
+        }
         // Changing numerical kernels must never restore an SSD prefix produced
         // by the format-only executor, even with identical original weights.
 #ifndef LIE_PROVIDER_NUMERICAL_ID
@@ -1533,6 +1566,12 @@ extern "C" lie_status lie_sequence_configure_prefill(lie_sequence *s,uint32_t ch
         return LIE_OK;
     });
 }
+#if defined(LIE_GUFO_STATE_ACCESS) && defined(LIE_GUFO_ISOLATED_PREFILL)
+extern "C" void lie_sequence_isolated_prefill(lie_sequence *s, bool active) noexcept {
+    if (s && s->session) qfn::LieStateAccess::IsolatedPrefill(*s->session, active);
+}
+#endif
+
 extern "C" lie_status lie_sequence_prefill(lie_sequence *s, const int32_t *prefix, size_t n, lie_error *e) {
     if (!s || !prefix || !n) return error(e, LIE_INVALID, "empty/invalid prefill");
     return guarded(s->runtime, e, [&] {

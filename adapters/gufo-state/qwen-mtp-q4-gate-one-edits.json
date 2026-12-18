@@ -1,0 +1,33 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Opt in to one full-width Q4_K verification gate/up pass on gfx1151. Keep the ordinary MMQ C entry and the split default.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "    if (lie_qwen_mmq_moe_gated_vec(mmq_scratch_, static_cast<int>(l.ffn_gate_exps.type),\n                              l.ffn_gate_exps.data, l.ffn_up_exps.data, x,\n                              base.ids, base.gate_e, c.expert_ff, c.hidden_size,\n                              rows, c.num_experts, c.num_experts_used,\n                              stream_)",
+      "new": "    static const bool gate_one = lie_kernel_variant_enabled(\n        false, std::getenv(\"LIE_DIAG_QWEN_Q4_GATE_ONE\"));\n    const bool target_gate = gate_one && route == MtpBatchTarget::kQ4 &&\n        allow_iq2_cohort && rows == 16 && l.ffn_down_exps.type == core::GgmlType::kMXFP4;\n    const auto project_gate = target_gate ? lie_qwen_mmq_moe_q4_gate_target\n                                          : lie_qwen_mmq_moe_gated_vec;\n    if (project_gate(mmq_scratch_, static_cast<int>(l.ffn_gate_exps.type),\n                              l.ffn_gate_exps.data, l.ffn_up_exps.data, x,\n                              base.ids, base.gate_e, c.expert_ff, c.hidden_size,\n                              rows, c.num_experts, c.num_experts_used,\n                              stream_)"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.h",
+      "old": "int lie_qwen_mmq_moe_gated_vec(lie_gpu_scratch *arena_owner, int weight_type, const void* gate, const void* up,\n                          const float* x, const int32_t* ids, float* out, int m,\n                          int k, int tokens, int experts, int experts_used,\n                          hipStream_t stream);",
+      "new": "int lie_qwen_mmq_moe_gated_vec(lie_gpu_scratch *arena_owner, int weight_type, const void* gate, const void* up,\n                          const float* x, const int32_t* ids, float* out, int m,\n                          int k, int tokens, int experts, int experts_used,\n                          hipStream_t stream);\nint lie_qwen_mmq_moe_q4_gate_target(lie_gpu_scratch *arena_owner, int weight_type, const void* gate, const void* up,\n                          const float* x, const int32_t* ids, float* out, int m,\n                          int k, int tokens, int experts, int experts_used,\n                          hipStream_t stream);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "extern \"C\" int lie_qwen_mmq_moe_gated_vec(lie_gpu_scratch *arena_owner, int weight_type, const void* gate,\n                                     const void* up, const float* x,\n                                     const int32_t* ids, float* out, int m,\n                                     int k, int tokens, int experts,\n                                     int experts_used, hipStream_t stream) {\n  return moe_vector_projection(arena_owner, weight_type, gate, x, ids, out, m, k, tokens,\n                               experts, experts_used, stream, up, nullptr,\n                               true);\n}",
+      "new": "extern \"C\" int lie_qwen_mmq_moe_gated_vec(lie_gpu_scratch *arena_owner, int weight_type, const void* gate,\n                                     const void* up, const float* x,\n                                     const int32_t* ids, float* out, int m,\n                                     int k, int tokens, int experts,\n                                     int experts_used, hipStream_t stream) {\n  return moe_vector_projection(arena_owner, weight_type, gate, x, ids, out, m, k, tokens,\n                               experts, experts_used, stream, up, nullptr,\n                               true);\n}\nextern \"C\" int lie_qwen_mmq_moe_q4_gate_target(lie_gpu_scratch *arena_owner, int weight_type, const void* gate,\n                                     const void* up, const float* x,\n                                     const int32_t* ids, float* out, int m,\n                                     int k, int tokens, int experts,\n                                     int experts_used, hipStream_t stream) {\n  return moe_vector_projection(arena_owner, weight_type, gate, x, ids, out, m, k, tokens,\n                               experts, experts_used, stream, up, nullptr,\n                               true, 0, 0, false, true);\n}"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "                                 size_t plane128_bytes = 0, bool mxfp4_decode_rows4 = false) {",
+      "new": "                                 size_t plane128_bytes = 0, bool mxfp4_decode_rows4 = false,\n                                 bool q4_gate_target = false) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/mmq/qfn_mmq.hip.cpp",
+      "old": "    mul_mat_vec_moe_gated(\n        W, W_b, type, reinterpret_cast<const block_q8_1*>(src1_q8_1_ptr), ids,",
+      "new": "    if (q4_gate_target) {\n      const lie_qwen_moe_vector_shape shape{\n          static_cast<uint32_t>(type), static_cast<uint32_t>(K), static_cast<uint32_t>(M),\n          static_cast<uint32_t>(n_tokens), static_cast<uint32_t>(n_expert_used),\n          static_cast<uint32_t>(input_stride), true, false};\n      const bool ok = lie_hip_qwen_moe_q4_gate_target(&shape, n_experts, W, W_b,\n          src1_q8_1_ptr, ids, reinterpret_cast<int32_t*>(src1_q8_1_ptr + nbytes_q8_1),\n          out_f32, stream);\n      return ok && hipGetLastError() == hipSuccess ? 0 : -3;\n    }\n    mul_mat_vec_moe_gated(\n        W, W_b, type, reinterpret_cast<const block_q8_1*>(src1_q8_1_ptr), ids,"
+    }
+  ]
+}

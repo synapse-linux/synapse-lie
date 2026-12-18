@@ -3,6 +3,7 @@
 #ifndef LIE_HIP_QWEN_ATTENTION_SCALAR_HEAD_TRIPLE_HPP
 #define LIE_HIP_QWEN_ATTENTION_SCALAR_HEAD_TRIPLE_HPP
 #include <hip/hip_runtime.h>
+#include "q8_native_math.hpp"
 #include "scalar.hpp"
 #include <cmath>
 
@@ -18,9 +19,11 @@ constexpr std::uint32_t kWave = 32;
 constexpr std::uint32_t kWaves = kDim / kWave;
 constexpr std::uint32_t kLaneValues = kDim / kWave;
 
-__device__ __forceinline__ void LoadValues(const __half* row, std::uint32_t lane,
-                                           float (&values)[kLaneValues]) {
-  const uint4 packet = *reinterpret_cast<const uint4*>(row + lane * kLaneValues);
+__device__ __forceinline__ uint4 ReadValuePacket(const __half* row, std::uint32_t lane) {
+  return *reinterpret_cast<const uint4*>(row + lane * kLaneValues);
+}
+
+__device__ __forceinline__ void DecodeValuePacket(uint4 packet, float (&values)[kLaneValues]) {
   const auto* halves = reinterpret_cast<const __half2*>(&packet);
 #pragma unroll
   for (std::uint32_t j = 0; j < kLaneValues / 2; ++j) {
@@ -28,6 +31,11 @@ __device__ __forceinline__ void LoadValues(const __half* row, std::uint32_t lane
     values[j * 2] = pair.x;
     values[j * 2 + 1] = pair.y;
   }
+}
+
+__device__ __forceinline__ void LoadValues(const __half* row, std::uint32_t lane,
+                                           float (&values)[kLaneValues]) {
+  DecodeValuePacket(ReadValuePacket(row, lane), values);
 }
 
 // Match the scalar lane-xor tree and ordered wave reduction for each head.
@@ -62,16 +70,31 @@ __device__ __forceinline__ void Reduce(float (&values)[kGroup],
   }
 }
 
-template<bool Max, std::uint32_t kGroup>
+template<bool Max, bool Dpp, std::uint32_t kGroup>
 __device__ __forceinline__ void ReduceHeadLane(float (&values)[kGroup],
                                        float (&shared)[kWaves][kGroup],
                                        std::uint32_t lane, std::uint32_t wave) {
 #pragma unroll
   for (std::uint32_t head = 0; head < kGroup; ++head) {
-    for (std::uint32_t offset = kWave / 2; offset; offset >>= 1) {
-      const float other = __shfl_xor(values[head], offset, kWave);
-      if constexpr (Max) values[head] = fmaxf(values[head], other);
-      else values[head] += other;
+    if constexpr (Dpp) {
+      // The same lane-XOR tree, with fixed lane partners and no precision change.
+      using namespace lie::qwen_hip::vector::native_q8;
+      if constexpr (Max) {
+        auto x = values[head];
+        x = fmaxf(x, xor_lane<16>(x));
+        x = fmaxf(x, xor_lane<8>(x));
+        x = fmaxf(x, xor_lane<4>(x));
+        x = fmaxf(x, xor_lane<2>(x));
+        values[head] = fmaxf(x, xor_lane<1>(x));
+      } else {
+        values[head] = warp_reduce_sum<32>(values[head]);
+      }
+    } else {
+      for (std::uint32_t offset = kWave / 2; offset; offset >>= 1) {
+        const float other = __shfl_xor(values[head], offset, kWave);
+        if constexpr (Max) values[head] = fmaxf(values[head], other);
+        else values[head] += other;
+      }
     }
   }
   if (lane == 0) {
@@ -104,6 +127,101 @@ __launch_bounds__(256) __global__ void AttentionScalarHeadTriple(
     const std::uint32_t* start_pos) {
 #include "attention_scalar_head_triple_body.inc"
 }
+
+#if defined(LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151) && LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151
+__launch_bounds__(256) __global__ void AttentionScalarHeadTripleBitmapDpp(
+    const float* q, const __half* k_cache, const __half* v_cache,
+    const std::uint32_t* mask, std::uint32_t mask_words, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM
+}
+
+__launch_bounds__(256) __global__ void AttentionScalarHeadTripleDenseFinalized(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT 1
+#define LIE_QWEN_ATTENTION_GROUP_READLANE 1
+#define LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE
+#undef LIE_QWEN_ATTENTION_GROUP_READLANE
+#undef LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT
+}
+
+#define LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT 1
+#define LIE_QWEN_ATTENTION_GROUP_READLANE 1
+#define LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE 1
+#define LIE_QWEN_ATTENTION_GROUP_FULL_TILES 1
+__launch_bounds__(256) __global__ void AttentionScalarHeadTripleDenseFullTiles(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#include "attention_scalar_head_triple_body.inc"
+}
+
+#define LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM 1
+__launch_bounds__(256) __global__ void AttentionScalarHeadTripleDenseDpp(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#include "attention_scalar_head_triple_body.inc"
+}
+
+__launch_bounds__(256) __global__ void AttentionScalarHeadQuadDenseDpp(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_FOUR 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_FOUR
+}
+
+__launch_bounds__(256) __global__ void AttentionScalarHeadQuadScorePrefetch(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_FOUR 1
+#define LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH
+#undef LIE_QWEN_ATTENTION_GROUP_FOUR
+}
+
+#define LIE_QWEN_ATTENTION_GROUP_SCATTER_SCORE 1
+__launch_bounds__(256) __global__ void AttentionScalarHeadQuadScatterAr(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_FOUR 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_FOUR
+}
+
+__launch_bounds__(256) __global__ void AttentionScalarHeadQuadScatter(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_FOUR 1
+#define LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH
+#undef LIE_QWEN_ATTENTION_GROUP_FOUR
+}
+#undef LIE_QWEN_ATTENTION_GROUP_SCATTER_SCORE
+
+__launch_bounds__(256) __global__ void AttentionScalarHeadQuadSoftmaxDpp(
+    const float* q, const __half* k_cache, const __half* v_cache, float* out,
+    const std::uint32_t* start_pos) {
+#define LIE_QWEN_ATTENTION_GROUP_FOUR 1
+#define LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH 1
+#define LIE_QWEN_ATTENTION_GROUP_DPP_SOFTMAX 1
+#include "attention_scalar_head_triple_body.inc"
+#undef LIE_QWEN_ATTENTION_GROUP_DPP_SOFTMAX
+#undef LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH
+#undef LIE_QWEN_ATTENTION_GROUP_FOUR
+}
+#undef LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM
+#undef LIE_QWEN_ATTENTION_GROUP_FULL_TILES
+#undef LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE
+#undef LIE_QWEN_ATTENTION_GROUP_READLANE
+#undef LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT
+#endif
 
 // Use the same mask order and shared-stream compaction as the two-head reader.
 __launch_bounds__(256) __global__ void AttentionScalarHeadTripleCompact(

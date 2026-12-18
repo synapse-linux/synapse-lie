@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: MIT */
 #include "bench_native.h"
 #include "lie/core.h"
+#include "../../src/scheduler_policy.h"
 #include <inttypes.h>
 #include <limits.h>
 #include <math.h>
@@ -492,14 +493,34 @@ static json_object *core(json_object *rows, nb_error *e) {
   nb_add(out, "samples", samples);
   nb_add(out, "jobs", jobs);
   json_object_object_add(out, "loading", select_rows(rows, "core_ready"));
+  json_object *loading = nb_get(out, "loading"), *declared = NULL;
+  bool has_policy = json_object_object_get_ex(id, "scheduler_policy", &declared);
+  if (has_policy) {
+    lie_schedule_mode policy;
+    CHECK(json_object_is_type(declared, json_type_string) &&
+          lie_schedule_parse(nb_string(id, "scheduler_policy"), &policy) &&
+          (size_t)json_object_get_string_len(declared) == strlen(lie_schedule_name(policy)) &&
+          json_object_array_length(loading) == 1, "Invalid core scheduler policy");
+  }
+  for (size_t i = 0; i < json_object_array_length(loading); ++i) {
+    json_object *loaded = json_object_array_get_idx(loading, i), *observed = NULL;
+    CHECK(has_policy == !!json_object_object_get_ex(loaded, "scheduler_policy", &observed) &&
+          nb_same(id, loaded, "scheduler_policy"), "Core scheduler policy mismatch");
+  }
   int64_t chunk,capacity;
   json_object *probe = NULL;
+  bool cohort=eqs(id,"cohort_kind","physical-token-cohort");
+  CHECK(cohort == eqs(id,"input_kind","physical-token-cohort") &&
+        (cohort || (!nb_get(id,"cohort_stride_tokens") && !nb_get(id,"cohort_prompt_tokens"))),
+        "Mismatched cohort declaration");
   CHECK(!json_object_object_get_ex(id, "prefill_probe", &probe),
         "Functional prefill qualification is not a performance benchmark");
   CHECK(repetition_config(id) && eqs(id, "suite", "core") &&
             eqs(id, "execution", "shared-reactive-core") &&
             nb_count(id, "users", 1, 8, NULL) &&
             (!nb_get(id,"cohort_kind") || eqs(id,"cohort_kind","independent-users") ||
+             (cohort && nb_number(id,"users")>=2 &&
+              nb_count(id,"cohort_stride_tokens",1,1048576,NULL)) ||
              (eqs(id,"cohort_kind","chat-choices") &&
               (eqs(id,"input_kind","chat-messages") ||
                eqs(id,"input_kind","chat-messages-with-image")) &&
@@ -529,7 +550,7 @@ static json_object *core(json_object *rows, nb_error *e) {
          reps =
              (size_t)(nb_number(id, "warmups") + nb_number(id, "repetitions"));
   bool chat_choices=eqs(id,"cohort_kind","chat-choices");
-  CHECK(json_object_array_length(input) == 1 &&
+  CHECK(json_object_array_length(input) == (cohort ? users : 1) &&
             json_object_array_length(samples) == reps &&
             json_object_array_length(jobs) == reps * users,
         "Missing or duplicate core samples");
@@ -567,6 +588,8 @@ static json_object *core(json_object *rows, nb_error *e) {
   CHECK(!*format || !strcmp(format, "none") ||
             !strcmp(format, "lie-aligned-components") ||
             !strcmp(format, "ds4-kvc-payload") ||
+            (!strcmp(format, "qwen4exp-cuda-aligned-v2") &&
+             eqs(id, "provider", "qwen4exp-cuda") && !flag(id, "synthetic")) ||
             !strcmp(format, "synthetic-aligned-components") ||
             !strcmp(format, "synthetic-kvc-payload"),
         "Invalid state format");
@@ -606,8 +629,18 @@ static json_object *core(json_object *rows, nb_error *e) {
             pp + nb_number(id, "output_limit") <=
                 nb_number(id, "context_capacity"),
         "Invalid core physical inputs or capacity");
+  if(cohort){
+    CHECK(nb_count(id,"cohort_prompt_tokens",pp,pp,NULL),"Cohort prompt length mismatch");
+    for(size_t u=0;u<users;u++){
+      json_object *row=json_object_array_get_idx(input,u);
+      CHECK(nb_count(row,"user",u,u,NULL) && nb_count(row,"prompt_tokens",pp,pp,NULL) &&
+            (u==0 || ids(row)), "Invalid ordered cohort input");
+    }
+  }
   json_object *first = json_object_array_get_idx(jobs, 0);
   bool full = true;
+  double service_rates[100];
+  size_t service_count = 0;
   for (size_t rep = 0; rep < reps; rep++) {
     json_object *s = json_object_array_get_idx(samples, rep);
     CHECK(nb_count(s, "rep", (int64_t)rep, (int64_t)rep, NULL) &&
@@ -679,7 +712,7 @@ static json_object *core(json_object *rows, nb_error *e) {
                 (!tg || tg_calls > 0) && total > 0 && pp_ns <= total &&
                 tg_ns <= total - pp_ns,
             "Invalid core phase timing or dispatch count");
-      json_object *reference=chat_choices?json_object_array_get_idx(jobs,u):first;
+      json_object *reference=(chat_choices||cohort)?json_object_array_get_idx(jobs,u):first;
       CHECK(total > 0 && tg <= nb_number(id, "output_limit") &&
                 output_ids(nb_get(r, "output_ids"), tg) &&
                 nb_same(r, reference, "output_ids"),
@@ -748,6 +781,20 @@ static json_object *core(json_object *rows, nb_error *e) {
               nb_number(s, "decode_batch_rows") <=
                   (int64_t)users * nb_number(s, "decode_batches"),
           "Core batch width accounting");
+    json_object *service = nb_get(s, "decode_service");
+    if (service) {
+      int64_t calls = nb_number(service, "calls");
+      int64_t batches = nb_number(s, "decode_batches");
+      CHECK(eqs(service, "scope", "completed_executor_calls") &&
+                nb_count(service, "calls", 1, INT64_MAX, NULL) &&
+                calls >= batches && calls - batches == nb_number(s, "decode_single_calls") &&
+                nb_count(service, "tokens", tokens, tokens, NULL) &&
+                nb_count(service, "duration_ns", 1, nb_number(s, "wall_ns"), NULL) &&
+                rate(service, "tokens_per_second", tokens, nb_number(service, "duration_ns")),
+            "Invalid core aggregate decode service");
+      if (!flag(s, "warmup"))
+        service_rates[service_count++] = json_object_get_double(nb_get(service, "tokens_per_second"));
+    }
   }
   json_object *point = json_object_new_object();
   json_object_array_add(points, point);
@@ -756,6 +803,7 @@ static json_object *core(json_object *rows, nb_error *e) {
   nb_str(point,"cohort_kind",nb_get(id,"cohort_kind")?nb_string(id,"cohort_kind"):"independent-users");
   nb_str(point, "eos_policy", ignore_eos ? "ignore" : "stop");
   nb_num(point,"prefill_capacity",capacity);
+  if (has_policy) nb_add(point, "scheduler_policy", declared);
   fields(point, id,
          "mode mtp_model mtp_draft_tokens_requested vision_model image_sha256 image_bytes image_inputs users context_capacity prefill_chunk input_kind output_limit rope_scaling "
          "repetitions cache_policy cache_budget_mode prefix_cache_bytes cache_retention_policy "
@@ -788,9 +836,16 @@ static json_object *core(json_object *rows, nb_error *e) {
       json_object_new_boolean(flag(id, "checkpoint_compression")));
   fields(point, in, "prompt_tokens physical_ids_sha256");
   nb_add(point, "output_ids", nb_get(first, "output_ids"));
-  if(chat_choices){json_object *outputs=json_object_new_array();
+  if(cohort){
+    fields(point,id,"cohort_prompt_tokens cohort_stride_tokens");
+    json_object *hashes=json_object_new_array();
+    for(size_t u=0;u<users;u++)
+      json_object_array_add(hashes,json_object_get(nb_get(json_object_array_get_idx(input,u),"physical_ids_sha256")));
+    json_object_object_add(point,"cohort_input_sha256",hashes);
+  }
+  if(chat_choices||cohort){json_object *outputs=json_object_new_array();
     for(size_t u=0;u<users;++u)json_object_array_add(outputs,nb_copy(nb_get(json_object_array_get_idx(jobs,u),"output_ids")));
-    json_object_object_add(point,"choice_output_ids",outputs);}
+    json_object_object_add(point,cohort?"cohort_output_ids":"choice_output_ids",outputs);}
   json_object_object_add(point, "full_output_budget",
                          json_object_new_boolean(full));
   json_object *params = json_object_new_object(),
@@ -827,6 +882,8 @@ static json_object *core(json_object *rows, nb_error *e) {
                          nb_distribution(pp_rates, pp_count));
   json_object_object_add(point, "job_decode_tps",
                          nb_distribution(tg_rates, tg_count));
+  json_object_object_add(point, "decode_service_tps",
+                         nb_distribution(service_rates, service_count));
   json_object_put(input);
   json_object_put(samples);
   json_object_put(jobs);
@@ -1144,7 +1201,8 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
       }
     }
     CHECK(q, "Missing comparison point");
-    const char *samecore[] = {"users",           "cohort_kind", "context_capacity",
+    const char *samecore[] = {"users", "scheduler_policy", "cohort_kind", "context_capacity",
+                              "cohort_input_sha256", "cohort_stride_tokens", "cohort_prompt_tokens",
                               "prefill_chunk",   "prefill_capacity", "input_kind",
                               "output_limit",    "physical_ids_sha256",
                               "cache_policy",    "prefix_cache_bytes",
@@ -1165,6 +1223,7 @@ static json_object *comparison(json_object *a, json_object *b, bool cache_build,
     json_object *r = json_object_new_object();
     json_object_array_add(out, r);
     bool equal = nb_same(p, q, http ? "output_hashes" :
+                         iscore&&eqs(p,"cohort_kind","physical-token-cohort") ? "cohort_output_ids" :
                          iscore&&eqs(p,"cohort_kind","chat-choices") ? "choice_output_ids" : "output_ids"),
          full = flag(p, "full_output_budget") && flag(q, "full_output_budget"),
          eligible = equal && full;
@@ -1282,7 +1341,7 @@ static bool export_csv_path(const char *path, json_object *a, json_object *b,
           "cache_policy,live_session_cache,cached_tokens_median,live_cached_tokens_median,cache_capture_median_ms,cache_"
           "restore_median_ms,ssd_cached_tokens_median,ssd_read_median_ms,cache_"
           "retention_policy,checkpoint_compression,cache_retained_bytes_median,"
-          "cache_expanded_bytes_median,checkpoint_codec,state_format\n",
+          "cache_expanded_bytes_median,checkpoint_codec,state_format,decode_service_median_tps\n",
           f);
   else if (loading)
     fputs("label,context_capacity,users,model_load_seconds\n", f);
@@ -1343,6 +1402,7 @@ static bool export_csv_path(const char *path, json_object *a, json_object *b,
         csv_stat(f, r, "cache_retained_bytes", "median", 1);
         csv_stat(f, r, "cache_expanded_bytes", "median", 1);
         csv_fields(f, r, "checkpoint_codec state_format");
+        csv_stat(f, r, "decode_service_tps", "median", 1);
       } else if (loading) {
         csv_fields(f, r, "context_capacity users");
         fprintf(f, ",%.17g", nb_number(r, "model_load_ns") / 1e9);

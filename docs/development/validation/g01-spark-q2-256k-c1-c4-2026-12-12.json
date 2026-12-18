@@ -1,0 +1,91 @@
+{
+  "build": "ca0b4c1a16643475183327d76ab734885ddf88ea",
+  "cache_policy": "off",
+  "cases": {
+    "q2-256k-c1": {
+      "aggregate_decode_service_tg": 25.878549015675674,
+      "aggregate_total_tg": 0.8852152100328359,
+      "decode_batch_rows": 0,
+      "decode_batches": 0,
+      "decode_service": {
+        "calls": 128,
+        "duration_ns": 4946181485,
+        "scope": "completed_executor_calls",
+        "tokens": 128,
+        "tokens_per_second": 25.878549015675674
+      },
+      "decode_single_calls": 128,
+      "exact_c1": true,
+      "exact_ids": 128,
+      "first_differences": [
+        null
+      ],
+      "gpu_peak_c": 68.0,
+      "peak_cuda_mib": 58616,
+      "platform_peak_c": 75.1,
+      "pp": 1876.3580113625894,
+      "prompt": 262015,
+      "raw_sha256": "4eea5d99b0df7e834a98783043a897a4ba22abfc5b958d85b717cfbac6549baf",
+      "same_build_exact_c1": true,
+      "tg": 25.878549015675674,
+      "ttft_ms": [
+        139652.827878
+      ],
+      "wall_ns": 144597605813,
+      "width": 1
+    },
+    "q2-256k-c4": {
+      "aggregate_decode_service_tg": 44.79025307937213,
+      "aggregate_total_tg": 0.7820436850633032,
+      "decode_batch_rows": 510,
+      "decode_batches": 129,
+      "decode_service": {
+        "calls": 131,
+        "duration_ns": 11431058429,
+        "scope": "completed_executor_calls",
+        "tokens": 512,
+        "tokens_per_second": 44.79025307937213
+      },
+      "decode_single_calls": 2,
+      "exact_c1": true,
+      "exact_ids": 512,
+      "first_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gpu_peak_c": 74.0,
+      "peak_cuda_mib": 76569,
+      "platform_peak_c": 82.0,
+      "pp": 1633.006278482198,
+      "prompt": 262015,
+      "raw_sha256": "1f8bd4580d75edbd8545b9d2d735c94c39764d663fbb228103e6ccaf47f7cbff",
+      "same_build_exact_c1": true,
+      "tg": 11.324298602967104,
+      "ttft_ms": [
+        635460.621646,
+        638107.526331,
+        640791.556255,
+        643466.129476
+      ],
+      "wall_ns": 654694884415,
+      "width": 4
+    }
+  },
+  "chunk": 2048,
+  "complete": true,
+  "exact_c1": true,
+  "exit": 0,
+  "mode": "AR",
+  "observations_per_width": 1,
+  "output": 128,
+  "physical_input_sha256": "cb20287bfe7fa9b3d6879d2cb486a7abbdf8f814a020aaa0c624e3d79808b3ac",
+  "plan_sha256": "71ecf0590560bc5e57955b52e0a20ba2ef3ec1f0e4caf63f7bd7671d68a76e89",
+  "reason": null,
+  "registry_sha256": "67d815592291a69c6094aa622c98471e49763a3c680e93eb07aef8c5b029ae75",
+  "rope": "native",
+  "scope": "g01-spark-sp18-q2-256k-c1-c4-20261212-r1",
+  "strong_collection_sha256": "87bf9e63f4105b2eba46bbec50566b7212145729ef0c9da153195e5cd2702108",
+  "verified_files": 22
+}

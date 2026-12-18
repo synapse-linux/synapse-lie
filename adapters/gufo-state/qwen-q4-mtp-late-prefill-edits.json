@@ -1,0 +1,17 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Use the same late Q4 panel and residual gates for all target prompts.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const bool q4_late_panel = late_panel_position && start_pos < q4_panel_limit &&\n        !session.mtp_enabled_ &&",
+      "new": "    const bool q4_late_panel = late_panel_position && start_pos < q4_panel_limit &&\n        optimized_prompt &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const bool late_residual = late_residual_enabled && !session.mtp_enabled_ &&",
+      "new": "    const bool late_residual = late_residual_enabled && optimized_prompt &&"
+    }
+  ]
+}

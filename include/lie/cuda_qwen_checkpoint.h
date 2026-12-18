@@ -18,6 +18,9 @@ lie_status lie_cuda_qwen_checkpoint_extend(lie_state_layout *,
     const lie_qwen_mlx_config *,uint32_t kv_bits,lie_error *);
 lie_status lie_cuda_qwen_checkpoint_read(lie_cuda_qwen_state *,
     const lie_state_layout *,void *,size_t,lie_error *);
+/* Capture a Q2 C1 text-prefill checkpoint with the eligible host transport. */
+lie_status lie_cuda_qwen_checkpoint_read_q2_c1(lie_cuda_qwen_state *,
+    const lie_state_layout *,void *,size_t,lie_error *);
 lie_status lie_cuda_qwen_checkpoint_write(lie_cuda_qwen_state *,
     const lie_state_layout *,const void *,size_t,lie_error *);
 

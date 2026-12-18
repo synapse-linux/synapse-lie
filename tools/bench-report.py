@@ -271,18 +271,36 @@ def read_core_result(path,rows):
     if rows[-1]!={'event':'complete','exit_code':0}:
         raise ValueError('incomplete/failed core benchmark')
     identity=rows[0]
+    ready = [r for r in rows if r['event']=='core_ready']
+    if 'scheduler_policy' in identity or any('scheduler_policy' in r for r in ready):
+        policy = identity.get('scheduler_policy')
+        if (policy not in ('cold-exclusive', 'fair', 'sweep') or len(ready) != 1
+                or ready[0].get('scheduler_policy') != policy):
+            raise ValueError('core scheduler policy mismatch')
     if 'prefill_probe' in identity:
         raise ValueError('functional prefill qualification is not a performance benchmark')
     if identity.get('suite')!='core' or identity.get('execution')!='shared-reactive-core':
         raise ValueError('invalid core benchmark identity')
     state_format=identity.get('state_format','synthetic-aligned-components' if identity.get('synthetic') else 'lie-aligned-components')
-    if state_format not in ('none','lie-aligned-components','ds4-kvc-payload','synthetic-aligned-components','synthetic-kvc-payload'):
+    cuda_state = (state_format == 'qwen4exp-cuda-aligned-v2'
+                  and identity.get('provider') == 'qwen4exp-cuda'
+                  and not identity.get('synthetic'))
+    if not cuda_state and state_format not in ('none','lie-aligned-components','ds4-kvc-payload','synthetic-aligned-components','synthetic-kvc-payload'):
         raise ValueError('invalid core state format')
     if state_format.startswith('synthetic-') and not identity.get('synthetic'):
         raise ValueError('synthetic state format in a model benchmark')
     users=identity['users'];reps=identity['warmups']+identity['repetitions']
     cohort_kind=identity.get('cohort_kind','independent-users')
-    if cohort_kind not in ('independent-users','chat-choices') or (cohort_kind=='chat-choices' and (identity.get('input_kind') not in ('chat-messages','chat-messages-with-image') or users<2)):
+    cohort=cohort_kind=='physical-token-cohort'
+    if cohort != (identity.get('input_kind')=='physical-token-cohort'):
+        raise ValueError('mismatched physical cohort declaration')
+    if cohort:
+        if users<2 or any(type(identity.get(k)) is not int or not 1<=identity[k]<=1048576
+                          for k in ('cohort_prompt_tokens','cohort_stride_tokens')):
+            raise ValueError('invalid physical cohort dimensions')
+    elif 'cohort_prompt_tokens' in identity or 'cohort_stride_tokens' in identity:
+        raise ValueError('unexpected physical cohort dimensions')
+    if cohort_kind not in ('independent-users','chat-choices','physical-token-cohort') or (cohort_kind=='chat-choices' and (identity.get('input_kind') not in ('chat-messages','chat-messages-with-image') or users<2)):
         raise ValueError('invalid core cohort kind')
     image_inputs=identity.get('image_inputs',[])
     if identity.get('input_kind')=='chat-messages-with-image':
@@ -352,16 +370,22 @@ def read_core_result(path,rows):
         raise ValueError('invalid core sample configuration')
     inputs=[r for r in rows if r['event']=='input']
     samples=[r for r in rows if r['event']=='sample'];jobs=[r for r in rows if r['event']=='job']
-    if len(inputs)!=1 or len(samples)!=reps or len(jobs)!=reps*users or [r['rep'] for r in samples]!=list(range(reps)):
+    if len(inputs)!=(users if cohort else 1) or len(samples)!=reps or len(jobs)!=reps*users or [r['rep'] for r in samples]!=list(range(reps)):
         raise ValueError('missing/duplicate core samples')
+    for user,item in enumerate(inputs):
+        if cohort and (type(item.get('user')) is not int or item['user']!=user or
+                       item['prompt_tokens']!=identity['cohort_prompt_tokens']):
+            raise ValueError('invalid ordered cohort input')
+        ids=item['physical_ids']
+        if not ids or len(ids)!=item['prompt_tokens'] or len(ids)+identity['output_limit']>identity['context_capacity']:
+            raise ValueError('core physical input count/capacity')
+        if any(type(i) is not int or i<0 or i>2147483647 for i in ids):
+            raise ValueError('core physical input IDs')
+        packed=b''.join(i.to_bytes(4,'little',signed=True) for i in ids)
+        if hashlib.sha256(packed).hexdigest()!=item['physical_ids_sha256']:
+            raise ValueError('core physical input hash')
     p=inputs[0]
-    if not p['physical_ids'] or len(p['physical_ids'])!=p['prompt_tokens'] or p['prompt_tokens']+identity['output_limit']>identity['context_capacity']:
-        raise ValueError('core physical input count/capacity')
-    if any(type(i) is not int or i<0 or i>2147483647 for i in p['physical_ids']):
-        raise ValueError('core physical input IDs')
-    packed=b''.join(i.to_bytes(4,'little',signed=True) for i in p['physical_ids'])
-    if hashlib.sha256(packed).hexdigest()!=p['physical_ids_sha256']:
-        raise ValueError('core physical input hash')
+    service_rates=[]
     for sample in samples:
         rep=sample['rep'];group=[r for r in jobs if r['rep']==rep]
         if [r['user'] for r in group]!=list(range(users)) or sample['users']!=users or sample['warmup']!=int(rep<identity['warmups']):
@@ -396,7 +420,7 @@ def read_core_result(path,rows):
             first=r['first_token_ns']
             if (r['output_tokens']==0 and first is not None) or (r['output_tokens']>0 and (type(first) is not int or not 0<=first<=r['total_ns'])):
                 raise ValueError('core first-token timing')
-            reference=jobs[r['user']] if cohort_kind=='chat-choices' else jobs[0]
+            reference=jobs[r['user']] if cohort or cohort_kind=='chat-choices' else jobs[0]
             if r['output_ids']!=reference['output_ids']:raise ValueError('core output drift')
         if ram:
             hits=sum(r.get('cached_tokens',0)>0 and
@@ -431,6 +455,20 @@ def read_core_result(path,rows):
             if type(sample[key]) is not int or sample[key]<0:raise ValueError('core dispatch count')
         if not 2*sample['decode_batches']<=sample['decode_batch_rows']<=users*sample['decode_batches']:
             raise ValueError('core batch width accounting')
+        service=sample.get('decode_service')
+        if service is not None:
+            if not isinstance(service, dict) or service.get('scope')!='completed_executor_calls':
+                raise ValueError('core aggregate decode service scope')
+            duration=service.get('duration_ns')
+            calls=service.get('calls')
+            rate=service.get('tokens_per_second')
+            if (type(duration) is not int or not 0<duration<=elapsed or
+                type(calls) is not int or not calls or calls!=sample['decode_batches']+sample['decode_single_calls'] or
+                type(service.get('tokens')) is not int or service['tokens']!=tokens or
+                type(rate) not in (int,float) or not math.isclose(rate,tokens*1e9/duration,rel_tol=1e-12)):
+                raise ValueError('core aggregate decode service accounting')
+            if not sample['warmup']:
+                service_rates.append(rate)
     measured=[r for r in jobs if not r['warmup']]
     point={k:identity[k] for k in ['users','context_capacity','prefill_chunk','input_kind','output_limit','repetitions']}
     point.update(cohort_kind=cohort_kind,loop_policy=loop_policy,reasoning_policy=reasoning_policy,cache_policy=cache_policy,prefix_cache_bytes=cache_budget,cache_budget_mode=cache_mode,
@@ -455,24 +493,37 @@ def read_core_result(path,rows):
         first_token_ns=distribution([r['first_token_ns'] for r in measured if r['first_token_ns'] is not None]),
         total_ns=distribution([r['total_ns'] for r in measured]),
         job_prefill_tps=distribution([r['prefill_tokens']*1e9/r['prefill_ns'] for r in measured if r['prefill_ns']]),
-        output_per_total_wall_tps=distribution([r['output_per_total_wall_tps'] for r in samples if not r['warmup']]))
+        output_per_total_wall_tps=distribution([r['output_per_total_wall_tps'] for r in samples if not r['warmup']]),
+        decode_service_tps=distribution(service_rates))
+    if 'scheduler_policy' in identity:
+        point['scheduler_policy'] = identity['scheduler_policy']
     if cohort_kind=='chat-choices':point['choice_output_ids']=[r['output_ids'] for r in jobs[:users]]
+    if cohort:
+        point.update(cohort_input_sha256=[item['physical_ids_sha256'] for item in inputs],
+                     cohort_output_ids=[r['output_ids'] for r in jobs[:users]],
+                     cohort_prompt_tokens=identity['cohort_prompt_tokens'],
+                     cohort_stride_tokens=identity['cohort_stride_tokens'])
     return {'identity':identity,'source':str(Path(path).resolve()),'source_sha256':hashlib.sha256(Path(path).read_bytes()).hexdigest(),
-        'configurations':[point],'jobs':jobs,'samples':samples,'loading':[r for r in rows if r['event']=='core_ready']}
+        'configurations':[point],'jobs':jobs,'samples':samples,'loading':ready}
 
 
 def compare_core(a,b,compare_cache_build=False):
     if a['identity']['suite']!='core' or b['identity']['suite']!='core' or a['identity']['synthetic']!=b['identity']['synthetic']:
         raise ValueError('core scope/provider-kind mismatch')
     p=a['configurations'][0];q=b['configurations'][0]
+    if p.get('scheduler_policy') != q.get('scheduler_policy'):
+        raise ValueError('core scheduler policy mismatch')
     for k in ['users','cohort_kind','context_capacity','prefill_chunk','input_kind','output_limit','physical_ids_sha256','vision_model','image_inputs','image_sha256','image_bytes','cache_policy','prefix_cache_bytes','live_session_cache','ssd_quota_bytes','ssd_staging_bytes']:
         if p[k]!=q[k]:raise ValueError('core comparison input/settings mismatch')
     if p['loop_policy']!=q['loop_policy']:raise ValueError('core loop policy mismatch')
     if p['reasoning_policy']!=q['reasoning_policy']:raise ValueError('core reasoning policy mismatch')
+    if p['cohort_kind']=='physical-token-cohort' and any(
+            p[k]!=q[k] for k in ('cohort_input_sha256','cohort_prompt_tokens','cohort_stride_tokens')):
+        raise ValueError('core cohort input/settings mismatch')
     differences={k:{'primary':p[k],'reference':q[k]} for k in ('cache_retention_policy','checkpoint_compression','checkpoint_codec','checkpoint_policy','checkpoint_parameters','checkpoint_flags','state_format') if p[k]!=q[k]}
     if differences and not compare_cache_build:raise ValueError('core cache build mismatch; use explicit cache-build comparison')
-    equal=(p['choice_output_ids']==q['choice_output_ids'] if p['cohort_kind']=='chat-choices'
-           else p['output_ids']==q['output_ids'])
+    output_key={'chat-choices':'choice_output_ids','physical-token-cohort':'cohort_output_ids'}.get(p['cohort_kind'],'output_ids')
+    equal=p[output_key]==q[output_key]
     eligible=equal and p['full_output_budget'] and q['full_output_budget']
     denominator=q['output_per_total_wall_tps']['median']
     return [{'tokens_equal':equal,'eligible':eligible,'cache_build_comparison':compare_cache_build,'build_setting_differences':differences,
@@ -485,11 +536,11 @@ def export_core(result,out,label,reference,reference_label,compare_cache_build=F
     (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
     series=[(label,result)]+([(reference_label,reference)] if reference else [])
     with (out/'summary.csv').open('w',newline='') as f:
-        writer=csv.writer(f);writer.writerow(['label','users','prompt_tokens','repetitions','job_prefill_median_tps','output_per_total_wall_median_tps','first_token_median_ms','total_median_ms','cache_policy','live_session_cache','cached_tokens_median','live_cached_tokens_median','cache_capture_median_ms','cache_restore_median_ms','ssd_cached_tokens_median','ssd_read_median_ms','cache_retention_policy','checkpoint_compression','cache_retained_bytes_median','cache_expanded_bytes_median','checkpoint_codec','state_format'])
+        writer=csv.writer(f);writer.writerow(['label','users','prompt_tokens','repetitions','job_prefill_median_tps','output_per_total_wall_median_tps','first_token_median_ms','total_median_ms','cache_policy','live_session_cache','cached_tokens_median','live_cached_tokens_median','cache_capture_median_ms','cache_restore_median_ms','ssd_cached_tokens_median','ssd_read_median_ms','cache_retention_policy','checkpoint_compression','cache_retained_bytes_median','cache_expanded_bytes_median','checkpoint_codec','state_format','decode_service_median_tps'])
         for name,data in series:
             r=data['configurations'][0]
             value=lambda key,scale=1:r[key]['median']*scale if r[key] is not None else None
-            writer.writerow([name,r['users'],r['prompt_tokens'],r['repetitions'],value('job_prefill_tps'),value('output_per_total_wall_tps'),value('first_token_ns',1e-6),value('total_ns',1e-6),r['cache_policy'],r['live_session_cache'],value('cached_tokens'),value('live_cached_tokens'),value('cache_capture_ns',1e-6),value('cache_restore_ns',1e-6),value('ssd_cached_tokens'),value('ssd_read_ns',1e-6),r['cache_retention_policy'],r['checkpoint_compression'],value('cache_retained_bytes'),value('cache_expanded_bytes'),r['checkpoint_codec'],r['state_format']])
+            writer.writerow([name,r['users'],r['prompt_tokens'],r['repetitions'],value('job_prefill_tps'),value('output_per_total_wall_tps'),value('first_token_ns',1e-6),value('total_ns',1e-6),r['cache_policy'],r['live_session_cache'],value('cached_tokens'),value('live_cached_tokens'),value('cache_capture_ns',1e-6),value('cache_restore_ns',1e-6),value('ssd_cached_tokens'),value('ssd_read_ns',1e-6),r['cache_retention_policy'],r['checkpoint_compression'],value('cache_retained_bytes'),value('cache_expanded_bytes'),r['checkpoint_codec'],r['state_format'],value('decode_service_tps')])
     os.environ.setdefault('MPLCONFIGDIR',str(out/'matplotlib-cache'))
     import matplotlib
     matplotlib.use('Agg')

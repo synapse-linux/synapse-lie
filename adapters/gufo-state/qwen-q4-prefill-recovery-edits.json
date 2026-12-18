@@ -1,0 +1,66 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Select the verified original Q4 C1 prefill profile for admitted full chunks, and retain explicit independent routed and GDN controls for qualification.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    std::uint32_t max_speculative{1};",
+      "new": "    std::uint32_t max_speculative{1};\n    bool lie_c1_q4_prefill_profile{false};\n    bool lie_c1_q4_extended_prefill{false};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        exec.lie_steering_values=options.lie_steering_values;",
+      "new": "        exec.lie_c1_q4_prefill_profile = options.decode_concurrency == 1 &&\n            !static_cast<bool>(m->vision_ && *m->vision_) &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q4_AUTO_PREFILL\"));\n        exec.lie_c1_q4_extended_prefill = exec.lie_c1_q4_prefill_profile &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q4_PREFILL_20K\"));\n        exec.lie_steering_values=options.lie_steering_values;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "namespace {\nbool Q4Mxfp4Down(",
+      "new": "namespace {\nconst lie_qwen_q4_prefill_plan& Q4PrefillPlan(bool automatic) {\n  static const lie_qwen_q4_prefill_overrides overrides{\n      std::getenv(\"LIE_QWEN_Q4_DEFER_RESIDUAL\"), std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\"),\n      std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\"), std::getenv(\"LIE_QWEN_Q4_WIDE_PAIR\"),\n      std::getenv(\"LIE_QWEN_GDN_PREFILL_FUSED\")};\n  static const auto legacy = lie_qwen_q4_prefill_plan_resolve(false, &overrides);\n  static const auto recovered = lie_qwen_q4_prefill_plan_resolve(true, &overrides);\n  return automatic ? recovered : legacy;\n}\n\nbool Q4Mxfp4Down("
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  static const bool profile = lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_DEFER_RESIDUAL\")) &&\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\")) &&\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\")) &&\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_PAIR\")) &&\n      lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"));\n  return profile && scope && scope->ordinary_prefill",
+      "new": "  const auto& profile = Q4PrefillPlan(scope && scope->automatic_q4_profile);\n  static const bool ordered_gate = lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"));\n  return profile.defer_residual && profile.wide_down && profile.mixed_tiles &&\n      profile.wide_pair && ordered_gate && scope && scope->ordinary_prefill"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (!enabled || !iq2_scope ||\n        !iq2_scope->ordinary_prefill || iq2_scope->prefix_tokens != 0 ||\n        !lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\")) ||\n        !lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\")) ||\n        !lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_PAIR\")) ||",
+      "new": "    const auto& profile = Q4PrefillPlan(iq2_scope && iq2_scope->automatic_q4_profile);\n    if (!enabled || !iq2_scope ||\n        !iq2_scope->ordinary_prefill || iq2_scope->prefix_tokens != 0 ||\n        !profile.wide_down || !profile.mixed_tiles || !profile.wide_pair ||"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  static const bool wide_mxfp4_selected = [] {\n    const char* flag = std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\");\n    return flag && std::strcmp(flag, \"1\") == 0;\n  }();\n  static const bool mixed_mxfp4_selected = [] {\n    const char* flag = std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\");\n    return flag && std::strcmp(flag, \"1\") == 0;\n  }();\n  mxfp4_candidate = wide_mxfp4_selected;\n  const bool mixed_q4 = mxfp4_candidate && mixed_mxfp4_selected &&",
+      "new": "  const auto& profile = Q4PrefillPlan(iq2_scope && iq2_scope->automatic_q4_profile);\n  mxfp4_candidate = profile.wide_down;\n  const bool mixed_q4 = mxfp4_candidate && profile.mixed_tiles &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  static const bool expert_major_enabled =\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_PAIR\")) &&\n      lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"));",
+      "new": "  static const bool ordered_gate = lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"));\n  const bool expert_major_enabled = profile.wide_pair && ordered_gate;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const auto& layers = model_->layers();\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res",
+      "new": "  const auto& layers = model_->layers();\n  const bool ordinary_prompt = optimized_prompt &&\n      !session.LieSteeringActive() && MtpTracePosition() == UINT32_MAX &&\n      session.VisionLayout().PrefixLength() == 0 &&\n      Iq2DirectCommitContextAllowed(start_pos, n, session.max_context_);\n  bool automatic_q4_profile = false;\n#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n  if (options_.lie_c1_q4_prefill_profile && ordinary_prompt && !correction_hidden &&\n      first_layer == 0 && end_layer == c.num_layers && !wide_mixer_ &&\n      lie_gufo::activation_observer == nullptr &&\n      lie_qwen_q4_prefill_chunk_selected(start_pos, n, session.max_context_, options_.lie_c1_q4_extended_prefill)) {\n    const auto& first = layers.front();\n    automatic_q4_profile = first.ffn_gate_exps.type == GgmlType::kQ4_K &&\n        first.ffn_up_exps.type == GgmlType::kQ4_K && first.ffn_down_exps.type == GgmlType::kMXFP4;\n  }\n#endif\n  const lie_qwen_iq2_prefill_scope iq2_scope{\n      start_pos, n, session.max_context_, ordinary_prompt, automatic_q4_profile};\n  [[maybe_unused]] const auto& q4_profile = Q4PrefillPlan(automatic_q4_profile);\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    const lie_qwen_iq2_prefill_scope iq2_scope{\n        start_pos,n,session.max_context_,\n        optimized_prompt &&\n        !session.LieSteeringActive() && MtpTracePosition()==UINT32_MAX &&\n        session.VisionLayout().PrefixLength()==0 &&\n        Iq2DirectCommitContextAllowed(start_pos,n,session.max_context_)};\n",
+      "new": "\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  static const bool deferred_q4 = lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_DEFER_RESIDUAL\")) &&\n      lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_MXFP4_WIDE_DOWN\")) &&\n      lie_kernel_variant_enabled(false,std::getenv(\"LIE_QWEN_Q4_WIDE_MIXED_TILES\"));",
+      "new": "  const bool deferred_q4 = q4_profile.defer_residual && q4_profile.wide_down && q4_profile.mixed_tiles;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  static const bool compact_final_default =\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_Q4_WIDE_PAIR\")) &&\n      lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"));\n#endif\n  static const bool compact_final_enabled = lie_kernel_variant_enabled(\n      compact_final_default, std::getenv(\"LIE_DIAG_QWEN_Q4_COMPACT_FINAL\"));",
+      "new": "  static const bool ordered_gate = lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MIXED_GATE_ORDER\"));\n  const bool compact_final_default = q4_profile.wide_pair && ordered_gate;\n#endif\n  static const char* compact_override = std::getenv(\"LIE_DIAG_QWEN_Q4_COMPACT_FINAL\");\n  const bool compact_final_enabled = lie_kernel_variant_enabled(compact_final_default, compact_override);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    static const bool enable_panel_gdn = lie_kernel_variant_enabled(\n        lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_GDN_PREFILL_FUSED\")) &&\n        !lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_GDN_WINDOW8\")),\n        std::getenv(\"LIE_DIAG_QWEN_GDN_SSM_PANEL16\"));",
+      "new": "    static const bool gdn_window8 = lie_kernel_variant_enabled(false, std::getenv(\"LIE_QWEN_GDN_WINDOW8\"));\n    static const char* panel_gdn_override = std::getenv(\"LIE_DIAG_QWEN_GDN_SSM_PANEL16\");\n    const bool enable_panel_gdn = lie_kernel_variant_enabled(\n        q4_profile.fused_gdn && !gdn_window8, panel_gdn_override);"
+    }
+  ]
+}

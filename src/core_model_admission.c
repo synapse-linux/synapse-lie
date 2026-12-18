@@ -250,6 +250,12 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
 
   lie_store_info initial_store;
   lie_store_snapshot(w->store, &initial_store);
+  /* Sample the owner outside the gate. Publish its initial budgets and
+   * readiness in the same critical section, before clients may submit. */
+  lie_core_execution_info initial_stream = {0};
+  if (rc == LIE_OK && w->execution)
+    rc = lie_core_execution_snapshot(w->execution, &initial_stream, &error);
+
   pthread_mutex_lock(&w->gate);
   w->info.model = model;
   w->info.mtp = mtp;
@@ -265,8 +271,9 @@ void lie_core_model_admit(lie_core *w, lie_error *error_out) {
                       : rc == LIE_OK ? LIE_READY : LIE_FAILED;
   if (rc != LIE_OK)
     snprintf(w->info.error, sizeof(w->info.error), "%s", error.message);
+  if (rc == LIE_OK && w->execution)
+    lie_core_expert_stream_publish_locked(w, &initial_stream);
   pthread_mutex_unlock(&w->gate);
-  lie_core_expert_stream_publish(w);
   lie_worker_signal_fd(w->notice);
   *error_out = error;
 }

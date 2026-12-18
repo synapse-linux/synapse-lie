@@ -1,0 +1,28 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Use the selected target prompt scope consistently throughout the trunk.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "prefill_phase && !session.mtp_enabled_ && !speculative",
+      "new": "optimized_prompt",
+      "count": 6
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "allow_q8_view=prefill_phase&&!session.mtp_enabled_&&!speculative&&",
+      "new": "allow_q8_view=optimized_prompt&&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "panel_gdn = enable_panel_gdn && l.linear && n == 2048 && prefill_phase &&\n        q4_fixed_prefill_position && !session.mtp_enabled_ && !speculative &&",
+      "new": "panel_gdn = enable_panel_gdn && l.linear && n == 2048 && optimized_prompt &&\n        q4_fixed_prefill_position &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "eligible_packed_ssm = enable_packed_ssm && prefill_phase && q4_fixed_prefill_position &&\n        !session.mtp_enabled_ && !speculative && !session.LieSteeringActive() &&",
+      "new": "eligible_packed_ssm = enable_packed_ssm && optimized_prompt && q4_fixed_prefill_position &&\n        !session.LieSteeringActive() &&"
+    }
+  ]
+}

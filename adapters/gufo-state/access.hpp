@@ -67,6 +67,10 @@ class LieStateAccess {
     if constexpr(requires { s.lie_host_.statistics; }) s.lie_host_.statistics={};
     else s.stats_={};
   }
+  template<class D> static bool FlushRecurrentPair(D& d,std::string& error) {
+    if constexpr(requires { d.LieFlushPair(&error); }) return d.LieFlushPair(&error);
+    else return true;
+  }
   template<class D> static bool TrimRollback(D& d,std::string& error) {
     if constexpr(requires { d.TrimRollback(0,&error); })
       return d.TrimRollback(0,&error);
@@ -97,6 +101,12 @@ public:
 #endif
 #ifdef LIE_GUFO_GREEDY_VOCABULARY
   static bool GreedyVocabulary(const Model& m) noexcept { return m.executor_->LiePreviewActive(); }
+#endif
+#ifdef LIE_GUFO_ISOLATED_PREFILL
+  static void IsolatedPrefill(Session& s, bool active) noexcept {
+    if (s.session_)
+      for (auto& layer : s.session_->attention_) layer.lie_isolated_prefill = active;
+  }
 #endif
 #ifdef LIE_DS4_RUNTIME_CACHE
 #if LIE_C17_ROW_READER
@@ -152,6 +162,10 @@ public:
     lie_error error{};
     const uint32_t hidden=mtp?(source?source->model_data[3]:s.KeptHiddenRows()):0;
     if(hidden>f.tokens||hidden>d.owner_->max_speculative()||(mtp&&f.mtp_tokens<f.tokens-hidden))return false;
+#ifdef LIE_GUFO_VECTOR_KV
+    if(!source&&mtp&&!lie_qwen_mtp_cache_can_export(
+        f.tokens,f.mtp_tokens,hidden,d.mtp_.lie_residual_absent))return false;
+#endif
     const auto rc=mtp&&scoped?lie_kvc_qwen_mtp_vision_state_plan(&g,&f,domain,5,quant,hidden,drafts,&out,&error):
         scoped?lie_kvc_qwen_vision_state_plan(&g,&f,domain,5,quant,&out,&error):
         mtp?lie_kvc_qwen_mtp_state_plan(&g,&f,domain,5,quant,hidden,drafts,&out,&error):
@@ -270,6 +284,7 @@ public:
     // All subsequent transfers complete before their source/destination can be
     // released. No borrowed buffer survives this call, even on cancellation.
     if(!checked(hipStreamSynchronize(stream)))return LIE_BACKEND_FAILED;
+    if(!restore && !FlushRecurrentPair(d,error))return LIE_BACKEND_FAILED;
     if(restore){
 #ifdef LIE_DS4_RUNTIME_CACHE
       if(vision)lie_gufo::RestoreVisionRope(d,s.image_prompt_->rope,stream);
@@ -294,7 +309,14 @@ public:
       switch(part.role){
 #ifdef LIE_DS4_RUNTIME_CACHE
         case LIE_STATE_HEADER:case LIE_STATE_SCALAR:case LIE_KVC_QWEN_POSITIONS:case LIE_STATE_AUXILIARY:continue;
-        case LIE_KVC_QWEN_MTP_RESIDUAL:bound=d.mtp_.h;break;
+        case LIE_KVC_QWEN_MTP_RESIDUAL:
+#ifdef LIE_GUFO_VECTOR_KV
+          if(!restore&&d.mtp_.lie_residual_absent){
+            std::memset(host,0,static_cast<size_t>(part.bytes));
+            continue;
+          }
+#endif
+          bound=d.mtp_.h;break;
         case LIE_KVC_QWEN_MTP_HIDDEN:bound=d.mtp_.target_hidden;break;
         case LIE_STATE_NGRAM:
           if(restore){for(size_t j=0;j<d.ngram_.prev.size();++j){
@@ -364,6 +386,10 @@ public:
       d.spec_base_=layout.token_count;d.spec_tokens_=0;
 #ifdef LIE_DS4_RUNTIME_CACHE
       d.mtp_.position=layout.model_data[1];d.mtp_.blocks=d.mtp_.position/4;
+#ifdef LIE_GUFO_VECTOR_KV
+      d.mtp_.lie_residual_absent=mtp&&d.owner_->LieVectorKvEnabled()&&
+          d.mtp_.position<layout.token_count;
+#endif
       HiddenBase(s)=layout.token_count-layout.model_data[3];
       if(mtp)s.draft_length_=controller;else ResetDraft(s.draft_length_);
 #else

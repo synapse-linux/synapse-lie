@@ -3,6 +3,7 @@
 
 Implementation planning and validation, separate from user benchmarks.
 
+[Canonical roadmap and restart record](ROADMAP.md) ·
 [Backend roadmap](../BACKEND.md) · [Coordination](../COORDINATION.md) ·
 [Progress](../PROGRESS.md) · [Reactive inference](../INFERENCE-REACTIVE.md)
 

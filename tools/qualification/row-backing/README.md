@@ -110,3 +110,12 @@ which admits automatic storage, creates the original reader and retires the
 temporary FD with checked errors. Shared bench/server links and64normal plus
 64sanitized ownership cases pass. Normal first creation/reuse model qualification
 remains separate; the earlier private probe is not linked into normal products.
+
+For the [December Q4 rechecks](../../../docs/PROGRESS.md#december-18--q4-ar-with-existing-lossless-row-backing),
+compile `reuse-only.c` and link it into the diagnostic bench with
+`-Wl,--wrap=lie_backing_open`. The wrapper preserves the storage options
+and clears `allow_create`. Use the same binary for both arms. Clear
+`HOME` and `XDG_CACHE_HOME` for the GGUF control, and supply the cache
+root via `XDG_CACHE_HOME` for the arm with a verified sealed table.
+The independent review requires the logged row source and zero copy
+and scratch on both arms. Normal binaries use the ordinary link.

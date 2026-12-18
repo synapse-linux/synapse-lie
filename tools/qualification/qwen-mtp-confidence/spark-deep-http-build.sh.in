@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: MIT
+set -eu
+test ! -e /dev/nvidia0 && test ! -e /dev/nvidiactl
+pkg-config --exists openssl json-c libcurl libllhttp yaml-0.1 libpng icu-uc
+mkdir -m 700 /stage/masked-libs
+ln -s /usr/local/cuda/targets/sbsa-linux/lib/stubs/libcuda.so /stage/masked-libs/libcuda.so.1
+export LD_LIBRARY_PATH=/stage/masked-libs:/usr/local/cuda/lib64
+cat >/stage/c8.c <<'OBSERVER'
+/* SPDX-License-Identifier: MIT */
+/* Private HTTP qualification link. Keep host dispatch and validated IDs
+ * observable without changing any choice or token. Never use for timings. */
+#include "core_decode_internal.h"
+#include <inttypes.h>
+#include <stdio.h>
+
+/* The diagnostic link is the sole trace reader. Consume each record under
+ * the existing owner gate so slow HTTP sampling cannot overflow the ring. */
+lie_status __real_lie_core_set_schedule_mode(lie_core *, lie_schedule_mode, lie_error *);
+lie_status __wrap_lie_core_set_schedule_mode(lie_core *w, lie_schedule_mode mode, lie_error *e) {
+    lie_status rc = __real_lie_core_set_schedule_mode(w, mode, e);
+    if (rc == LIE_OK && lie_core_trace_enable(w, true, NULL) != LIE_OK)
+        fputs("G01_HTTP trace-error\n", stderr);
+    return rc;
+}
+
+void __real_lie_scheduler_record(lie_scheduler *, const lie_schedule_event *);
+void __wrap_lie_scheduler_record(lie_scheduler *s, const lie_schedule_event *event) {
+    __real_lie_scheduler_record(s, event);
+    lie_schedule_event row;
+    lie_schedule_event_init(&row);
+    if (lie_scheduler_next(s, &row) != 1 || s->info.trace_dropped || !row.clock_valid) {
+        fputs("G01_HTTP trace-error\n", stderr);
+        return;
+    }
+    flockfile(stderr);
+    fprintf(stderr, "G01_HTTP tick %" PRIu64 " %" PRIu64 "\n", row.serial, row.timestamp_ns);
+    fprintf(stderr, "G01_HTTP trace %" PRIu64 " %d %d %u", row.serial, (int)row.kind,
+            (int)row.status, row.rows);
+    for (unsigned i = 0; i < row.rows; ++i)
+        fprintf(stderr, " %" PRIu64 " %u %u %d", row.jobs[i], row.positions[i],
+                row.tokens[i], (int)row.outcomes[i]);
+    fputc('\n', stderr);
+    funlockfile(stderr);
+}
+
+lie_status __real_lie_sequence_prefill(lie_sequence *, const int32_t *, size_t, lie_error *);
+lie_status __wrap_lie_sequence_prefill(lie_sequence *s, const int32_t *prefix, size_t n,
+                                        lie_error *error) {
+    flockfile(stderr);
+    fprintf(stderr, "G01_HTTP begin %zu\n", n);
+    fprintf(stderr, "G01_INPUT %zu", n);
+    for(size_t i=(n-1u)/2048u*2048u;i<n;++i)fprintf(stderr," %d",prefix[i]);
+    fputc('\n',stderr);
+    funlockfile(stderr);
+    lie_status status = __real_lie_sequence_prefill(s, prefix, n, error);
+    fprintf(stderr, "G01_HTTP end %d\n", (int)status);
+    return status;
+}
+
+bool __real_lie_core_publish_decode_batch(lie_core *, lie_inference_row *, const size_t *,
+    size_t, const bool *, const lie_core_decode_output *, lie_status, lie_error *, bool);
+bool __wrap_lie_core_publish_decode_batch(lie_core *w, lie_inference_row *rows,
+    const size_t *indices, size_t n, const bool *forced, const lie_core_decode_output *output,
+    lie_status rc, lie_error *error, bool selected) {
+    if (rc == LIE_OK) {
+        for (size_t i = 0; i < n; ++i) {
+            const lie_inference_row *r = &rows[i];
+            if (!r->selected || r->outcome.status != LIE_OK) continue;
+            for (size_t t = 0; t < r->outcome.result.emitted; ++t)
+                fprintf(stderr, "G01_HTTP id %" PRIu64 " %d\n", w->jobs[indices[i]]->trace_id,
+                        (int)r->burst.tokens[t]);
+        }
+    }
+    return __real_lie_core_publish_decode_batch(w, rows, indices, n, forced, output,
+                                                rc, error, selected);
+}
+OBSERVER
+cat >/stage/qsa.c <<'QSA'
+/* SPDX-License-Identifier: MIT */
+/* Captures the descriptor after any budget fallback. No timing claims. */
+#include "qwen4exp_workspace_bind_internal.h"
+#include <cuda_runtime_api.h>
+#include <inttypes.h>
+#include <stdio.h>
+lie_status __real_lie_qwen4exp_workspace_decoder_bind_staged(
+    const lie_cuda_qwen4exp_decoder_args *, lie_cuda_qwen4exp_hc_readout_args *,
+    lie_cuda_qwen4exp_ple_args *, const lie_cuda_qwen4exp_workspace *,
+    const lie_cuda_qwen4exp_workspace_layout *, lie_qwen4exp_workspace_bind_stage *,
+    uint32_t, lie_error *);
+lie_status __wrap_lie_qwen4exp_workspace_decoder_bind_staged(
+    const lie_cuda_qwen4exp_decoder_args *decoder, lie_cuda_qwen4exp_hc_readout_args *head,
+    lie_cuda_qwen4exp_ple_args *ple, const lie_cuda_qwen4exp_workspace *workspace,
+    const lie_cuda_qwen4exp_workspace_layout *layout, lie_qwen4exp_workspace_bind_stage *stage,
+    uint32_t count, lie_error *error) {
+    lie_status status = __real_lie_qwen4exp_workspace_decoder_bind_staged(
+        decoder, head, ple, workspace, layout, stage, count, error);
+    if (status != LIE_OK) return status;
+    unsigned first = 0, layers = 0;
+    for (unsigned i = 0; i < decoder->layer_count; ++i) {
+        const lie_cuda_qwen4exp_decoder_layer *l = &decoder->layers[i];
+        if (l->kind != LIE_QWEN4EXP_QSA_ATTENTION) continue;
+        const lie_cuda_qwen4exp_attention_args *a = &l->operation.attention->attention;
+        if (layers && first != a->qsa_prefill_variants)
+            fputs("G01_HTTP inconsistent-bind\n", stderr);
+        first = a->qsa_prefill_variants;
+        ++layers;
+    }
+    const int pp = decoder->mode == LIE_CUDA_QMM_PREFILL;
+    size_t available = 0, total = 0;
+    if (pp && cudaMemGetInfo(&available, &total) != cudaSuccess)
+        fputs("G01_HTTP memory-error\n", stderr);
+    fprintf(stderr, "G01_QSA %s %u %u %u %" PRIu64 " %zu %zu\n", pp?"pp":"tg",
+            decoder->rows, layers, first, layout->total_bytes, available, total);
+    return status;
+}
+QSA
+cat >/stage/c8.cmake <<'CMAKE'
+if(NOT CMAKE_CURRENT_SOURCE_DIR STREQUAL CMAKE_SOURCE_DIR)
+  return()
+endif()
+cmake_language(DEFER CALL target_sources synapse-lie-server PRIVATE /stage/c8.c /stage/qsa.c)
+cmake_language(DEFER CALL target_link_libraries synapse-lie-server PRIVATE CUDA::cudart)
+cmake_language(DEFER CALL target_include_directories synapse-lie-server PRIVATE /stage/source/src)
+cmake_language(DEFER CALL target_link_options synapse-lie-server PRIVATE
+    LINKER:--wrap=lie_core_set_schedule_mode LINKER:--wrap=lie_scheduler_record
+    LINKER:--wrap=lie_qwen4exp_workspace_decoder_bind_staged LINKER:--wrap=lie_sequence_prefill LINKER:--wrap=lie_core_publish_decode_batch)
+CMAKE
+for mode in OFF ON; do
+cd /stage/source
+cmake --preset dgx-spark-cuda-release -B /stage/build -DLIE_CORE_ONLY=OFF -DBUILD_TESTING=OFF \
+  -DLIE_BUILD_AGENT=OFF -DLIE_XGRAMMAR=OFF -DLIE_UNICODE_ICU=ON -DLIE_BUILD_ID=@COMMIT@ \
+  -DLIE_QWEN4EXP_GPU_TESTS=OFF -DLIE_SPARK_QSA_MULTISLOT_PREFILL=$mode -DCMAKE_PROJECT_INCLUDE=/stage/c8.cmake
+cmake --build /stage/build --parallel 3 --target synapse-lie-server
+cd /stage/build
+grep -E '^(LIE_|CMAKE_BUILD_TYPE:|CMAKE_CUDA_ARCHITECTURES:|BUILD_TESTING:)' CMakeCache.txt | LC_ALL=C sort > /stage/masked-$mode.txt
+cat CMakeFiles/synapse-lie-server.dir/link.txt > /stage/link-$mode.txt
+./synapse-lie-server --build-info > /stage/identity-$mode.json
+cp synapse-lie-server server-$mode
+cat CMakeFiles/lie_cuda_qwen4exp_runtime.dir/flags.make > /stage/flags-$mode.txt
+cat CMakeFiles/lie_cuda_qwen4exp_executor.dir/flags.make > /stage/executor-$mode.txt
+grep -q 'wrap=lie_qwen4exp_workspace_decoder_bind_staged' /stage/link-$mode.txt
+
+done
+sha256sum server-OFF server-ON > /stage/binary-list.txt
+ldd ./synapse-lie-server > /stage/container-link.txt
+mkdir -m 700 runtime-libs
+awk '$1 ~ /^lib(llhttp|icuuc|icudata|icui18n|json-c|yaml-|png16)/ && $2=="=>" && $3 ~ /^\// {print $1,$3}' /stage/container-link.txt | while read -r lib path; do
+    cp -L "$path" "runtime-libs/$lib"
+done
+test -s runtime-libs/libllhttp.so
+sha256sum runtime-libs/* > /stage/private-lib-hashes.txt

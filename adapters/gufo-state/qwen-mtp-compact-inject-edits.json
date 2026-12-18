@@ -1,0 +1,14 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "upstream": "gufo-org/gufo@4e65a596212dcc9e19c7918fc7c02923432e6202 src/families/qwen/qwen4exp_engine/rocm/batch.cpp",
+  "scope": "Keep the MTP predictor compact-tail injection input disjoint from the normalized HC output. Adapted for the pinned ROCm executor. See third_party/gufo/LICENSE.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "      tail.inject = base.mtp_h;\n      for (std::size_t i = 0; i < items.size(); ++i) {\n        const auto r = final_rows[i];\n        const auto copy = [&](float* dst, const float* src, std::size_t width) {\n",
+      "new": "      // mtp_h aliases xn. CombineBatch writes xn while other blocks read\n      // inject. Gather into inject itself in increasing destination order.\n      // final_rows[i] >= i and later source rows strictly increase.\n      tail.inject = base.inject;\n      for (std::size_t i = 0; i < items.size(); ++i) {\n        const auto r = final_rows[i];\n        const auto copy = [&](float* dst, const float* src, std::size_t width) {\n          if (dst == src && i == r)\n            return true;\n"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Opt-in greedy vector zero/one proposal experiment. Connect the existing LIE C17 cost controller to guarded Qwen batches. Keep explicit diagnostics, predictor maintenance and sampling intact. See third_party/gufo/LICENSE.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  std::optional<std::uint32_t> batch_drafts;\n  if (vector_mtp) batch_drafts = 1;\n  std::uint32_t batch_context = 0;\n  auto& policy = requests.front().session->model_->batch_policy_;\n  if (!vector_mtp && std::ranges::all_of(\n          requests, [](const auto& r) { return r.session->MtpEnabled(); }) &&\n      std::ranges::none_of(requests, [](const auto& request) {\n        return request.sampler->config().uses_random_sampling();\n      })) {\n    std::array<lie_qwen_mtp_batch_row, 8> rows{};\n    for (std::size_t i = 0; i < requests.size(); ++i) {\n      const auto& r = requests[i];\n      const auto cap = std::min<std::size_t>(\n          r.max_tokens, r.session->ContextSize() - r.session->Position());\n      rows[i] = {&r.session->draft_length_,\n                 static_cast<std::uint32_t>(\n                     std::min<std::size_t>(cap, exec.max_speculative())) -\n                     (cap != 0),\n                 r.session->draft_length_.state.probe_depth};\n      batch_context = std::max(batch_context, r.session->Position());\n    }\n    batch_drafts = lie_qwen_mtp_batch_choose(\n        &policy, rows.data(), requests.size(), batch_context,\n        +[](const void* acceptance, std::uint32_t width) noexcept -> float {\n          return lie_qwen_mtp_length_expected(\n              static_cast<const lie_qwen_mtp_length*>(acceptance),width);\n        });\n  }\n  static const bool adaptive_second_draft = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT\"));\n",
+      "new": "  static const bool adaptive_second_draft = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_BATCH_ADAPTIVE_SECOND_DRAFT\"));\n  static const bool cost_aware = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_BATCH_COST_AWARE\"));\n  // Keep the fixed route for explicit diagnostics and clipped final rows.\n  // C17 prices the physical group, including catch-up at width zero.\n  const bool price_vector = cost_aware && vector_mtp && auto_target &&\n      !adaptive_second_draft && exec.max_speculative() >= 2 &&\n      std::ranges::all_of(requests, [](const auto& r) {\n        return !r.sampler->config().uses_random_sampling() && r.max_tokens >= 2 &&\n               r.session->Position() < r.session->ContextSize() &&\n               r.session->ContextSize() - r.session->Position() >= 2;\n      });\n  auto& policy = requests.front().session->model_->batch_policy_;\n  // A partial, cancelled or failed group interrupts consecutive samples.\n  struct Measurement {\n    lie_qwen_mtp_batch* owner;\n    ~Measurement() { if (owner) lie_qwen_mtp_batch_skip_cycle(owner); }\n  } measurement{cost_aware && vector_mtp ? &policy : nullptr};\n  std::optional<std::uint32_t> batch_drafts;\n  if (vector_mtp) batch_drafts = 1;\n  std::uint32_t batch_context = 0;\n  if (price_vector) {\n    policy.policy = LIE_QWEN_MTP_POLICY_CACHED_VECTOR;\n    std::array<lie_qwen_mtp_batch_row, 8> rows{};\n    for (std::size_t i = 0; i < requests.size(); ++i) {\n      const auto& r = requests[i];\n      rows[i] = {&r.session->draft_length_, 1u, 0u};\n      batch_context = std::max(batch_context, r.session->Position());\n    }\n    batch_drafts = lie_qwen_mtp_batch_choose(\n        &policy, rows.data(), requests.size(), batch_context,\n        +[](const void* acceptance, std::uint32_t width) noexcept -> float {\n          return lie_qwen_mtp_length_expected(\n              static_cast<const lie_qwen_mtp_length*>(acceptance),width);\n        });\n  }\n"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (!vector_mtp && batch_drafts && items.size() == requests.size() &&",
+      "new": "  if (price_vector && items.size() == requests.size() &&\n      total_rows == items.size() * (1u + *batch_drafts) &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "                               *batch_drafts, ms);",
+      "new": "                               *batch_drafts, ms);\n    measurement.owner = nullptr;\n    if (trace_batch)\n      std::fprintf(stderr,\n          \"LIE_QWEN_MTP_BATCH_COST sessions=%zu context=%u drafts=%u rows=%u ms=%.6f\\n\",\n          items.size(), batch_context, *batch_drafts, total_rows, ms);"
+    }
+  ]
+}

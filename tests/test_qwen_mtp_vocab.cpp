@@ -116,6 +116,27 @@ int main() {
     assert(lie_qwen_mtp_vocab_catch_up(host.mtp_vocab, rare.data(), rare.size(), &first, nullptr) == LIE_OK);
     assert(!lie_qwen_mtp_vocab_quiet(host.mtp_vocab));
     const auto before_restore = lie_qwen_mtp_vocab_epoch(host.mtp_vocab);
+    // A one-token remainder may be a temporary credit limit. The predictor
+    // parent is still reusable if the next serial grant permits speculation,
+    // but even the same subset must not expose the preceding draft token.
+    lie_qwen_mtp_length c8{};
+    lie_qwen_mtp_length_init(&c8, 7, 8);
+    lie_qwen_mtp_length_set_ds4_cycle(&c8, true);
+    for (bool subset : {false, true}) {
+        lie_qwen_mtp_vocab_pending_head_mark(host.mtp_vocab, subset);
+        assert(lie_qwen_mtp_length_defer_head(&c8, true, true, 1, 2));
+        lie_qwen_mtp_vocab_pending_head_clear(host.mtp_vocab);
+        lie_qwen_mtp_length_set_ds4_pending(&c8, 8319, 42);
+        std::int32_t parent = -1;
+        assert(!lie_qwen_mtp_length_get_ds4_pending(&c8, 8318, &parent));
+        assert(lie_qwen_mtp_length_get_ds4_pending(&c8, 8319, &parent) && parent == 42);
+        assert(!lie_qwen_mtp_vocab_pending_head_matches(host.mtp_vocab, subset));
+        assert(!lie_qwen_mtp_vocab_pending_head_matches(host.mtp_vocab, !subset));
+        assert(!lie_qwen_mtp_length_defer_head(&c8, true, true, 1, 8));
+        lie_qwen_mtp_length_clear_ds4_pending(&c8);
+        assert(!lie_qwen_mtp_length_get_ds4_pending(&c8, 8319, &parent));
+        assert(lie_qwen_mtp_vocab_epoch(host.mtp_vocab) == before_restore);
+    }
     lie_qwen_mtp_vocab_pending_head_mark(host.mtp_vocab, true);
     assert(lie_qwen_mtp_vocab_pending_head_matches(host.mtp_vocab, true));
     lie_qwen_mtp_length policy{}; lie_qwen_mtp_length_init(&policy, 7, 1);

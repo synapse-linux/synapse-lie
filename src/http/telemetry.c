@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "telemetry.h"
+#include "../scheduler_policy.h"
 #include "telemetry_state.h"
 #include "telemetry_detail.h"
 #include "json_text.h"
@@ -288,6 +289,12 @@ char *lie_http_llm_json_view(lie_http_telemetry_view *s) {
         json_object_object_add(j,"cache",prefix_cache_json(&info.cache,&info.ssd,&info.cache_policy));
         scheduler=json_object_new_object();
         json_object_object_add(scheduler,"mode",json_object_new_string("single-owner-reactive-ready-batch"));
+        lie_schedule_info schedule;
+        lie_schedule_info_init(&schedule);
+        if (lie_core_schedule_snapshot(s->worker, &schedule, NULL) == LIE_OK) {
+            const char *policy = lie_schedule_name(schedule.mode);
+            if (policy) json_object_object_add(scheduler,"policy",json_object_new_string(policy));
+        }
         json_object_object_add(scheduler,"queued",json_object_new_int(info.queued));
         json_object_object_add(scheduler,"active",json_object_new_int(info.active));
         json_object_object_add(scheduler,"output_blocked",json_object_new_int(info.output_blocked));

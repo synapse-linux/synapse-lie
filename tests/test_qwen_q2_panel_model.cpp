@@ -146,7 +146,7 @@ public:
   // boundary. Production forwards its original synchronous core metadata.
   bool LieQ2PanelDown(const DeviceLayer& l,bool compact,const __half* scaled,
       const float* inverse,std::uint32_t rows,bool ordinary,std::string* error) const {
-    const lie_qwen_iq2_prefill_scope scope{0,rows,262273,ordinary};
+    const lie_qwen_iq2_prefill_scope scope{0,rows,262273,ordinary,false};
     return LieQ2PanelDown(l,compact,scaled,inverse,rows,&scope,error);
   }
 };
@@ -311,12 +311,12 @@ static void short_model_boundary() {
   // A changed environment/default cannot turn later contexts back into panel.
   short_default=false;setenv("LIE_DIAG_Q2_WEIGHT_PANEL","1",1);
   for(std::uint32_t frontier=2048;frontier<=262144;frontier+=2048) {
-    const lie_qwen_iq2_prefill_scope scope{frontier-2048,2048,262273,true};
+    const lie_qwen_iq2_prefill_scope scope{frontier-2048,2048,262273,true,false};
     assert(e.LieQ2PanelDown(d.layers_[0],true,scaled,inverse,2048,&scope,&error));
   }
   assert(gpu.consumers==4&&gpu.native_half==124&&gpu.packs==48&&gpu.live==96);
   assert(!d.LieCloseQ2Panels(&error)&&gpu.live==96); // No early graph-loan release.
-  const lie_qwen_iq2_prefill_scope restored{6144,2048,262273,true};
+  const lie_qwen_iq2_prefill_scope restored{6144,2048,262273,true,false};
   assert(e.LieQ2PanelDown(d.layers_[0],true,scaled,inverse,2048,&restored,&error));
   assert(gpu.consumers==5&&gpu.packs==48); // Reused view after restoring a short prefix.
   auto wrong=restored;wrong.chunk_tokens=1024;

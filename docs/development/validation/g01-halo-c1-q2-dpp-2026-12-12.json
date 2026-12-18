@@ -1,0 +1,242 @@
+{
+  "binary": "2cf08b209e8f4a92303d372adc2b7e9db1e8c3e2a8f9b80e483f559d0bc9b39d",
+  "control_max_median_pp_loss_pct": 2.0,
+  "gate": {
+    "device_gain_pct": 1.0,
+    "improving_pairs": 3,
+    "max_tg_loss_pct": 2.0,
+    "median_pp_gain_pct": 0.1
+  },
+  "lowest_available_bytes": 49860816896,
+  "matched_attention_functions": 30,
+  "passed": false,
+  "peak_cpu_mc": 86500,
+  "results": {
+    "q2-ar": {
+      "attention_ns": {
+        "control": 138354042,
+        "default": 138609757
+      },
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "device_gain_pct": -0.18482654811053933,
+      "launches": {
+        "control": "AttentionScalarHeadQuadDenseDpp",
+        "default": "AttentionScalarHeadQuadDenseDpp"
+      },
+      "matched_timed_ids": 512,
+      "order": "ABBA",
+      "passed": true,
+      "pp": {
+        "control": [
+          1596.1623394053568,
+          1599.9940725219594
+        ],
+        "default": [
+          1598.0524123253103,
+          1596.2126077346961
+        ],
+        "median_pct": -0.0589644239148035,
+        "paired_pct": [
+          0.11841357694593047,
+          -0.23634242477553746
+        ]
+      },
+      "prefill_dispatches": 1551,
+      "tg": {
+        "control": [
+          30.7064091173255,
+          30.68470780166844
+        ],
+        "default": [
+          30.639297741818982,
+          30.70030240598956
+        ],
+        "median_pct": -0.08386806469344865,
+        "paired_pct": [
+          -0.21855820148195537,
+          0.05082207209505807
+        ]
+      },
+      "timing_pass": true
+    },
+    "q2-mtp": {
+      "attention_ns": {
+        "control": 134476619,
+        "default": 129652741
+      },
+      "counts": [
+        78,
+        57,
+        71
+      ],
+      "device_gain_pct": 3.587149971401349,
+      "launches": {
+        "control": "AttentionScalarHeadQuadScorePrefetch",
+        "default": "AttentionScalarHeadQuadSoftmaxDpp"
+      },
+      "matched_timed_ids": 1024,
+      "order": "ABBABAAB",
+      "passed": false,
+      "pp": {
+        "control": [
+          1587.163099251524,
+          1589.6957486429715,
+          1583.4021343337636,
+          1581.2936360169738
+        ],
+        "default": [
+          1593.9006515077474,
+          1582.3222513056005,
+          1576.810139081368,
+          1587.3755317085056
+        ],
+        "median_pct": -0.015851625589807794,
+        "paired_pct": [
+          0.4245028289405539,
+          -0.4638307263301944,
+          -0.4163184518611973,
+          0.3846152006815817
+        ]
+      },
+      "prefill_dispatches": 1552,
+      "tg": {
+        "control": [
+          37.25881276745711,
+          37.15750122594789,
+          37.11691448426101,
+          37.148308711888035
+        ],
+        "default": [
+          37.20172089603858,
+          37.170950246779505,
+          37.15548720359883,
+          37.173707236564084
+        ],
+        "median_pct": 0.05228262020257057,
+        "paired_pct": [
+          -0.1532305169648196,
+          0.03619463200670303,
+          0.10392221410047142,
+          0.06837060839843812
+        ]
+      },
+      "timing_pass": false
+    },
+    "q4-ar": {
+      "attention_ns": {
+        "control": 138194933,
+        "default": 137302992
+      },
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "device_gain_pct": 0.6454223614696497,
+      "launches": {
+        "control": "AttentionScalarHeadQuadDenseDpp",
+        "default": "AttentionScalarHeadQuadDenseDpp"
+      },
+      "matched_timed_ids": 512,
+      "order": "BAAB",
+      "passed": true,
+      "pp": {
+        "control": [
+          1698.0244213818864,
+          1699.4415828303493
+        ],
+        "default": [
+          1699.6370527981462,
+          1700.7555603254957
+        ],
+        "median_pct": 0.08614461461705636,
+        "paired_pct": [
+          0.09497103786926253,
+          0.07731819136485019
+        ]
+      },
+      "prefill_dispatches": 1395,
+      "tg": {
+        "control": [
+          28.936271570907323,
+          28.86868844465026
+        ],
+        "default": [
+          28.934182834943552,
+          28.918890996190903
+        ],
+        "median_pct": 0.08334063061062325,
+        "paired_pct": [
+          -0.007218400472408515,
+          0.173899661693655
+        ]
+      },
+      "timing_pass": true
+    },
+    "q4-mtp": {
+      "attention_ns": {
+        "control": 131567214,
+        "default": 132051845
+      },
+      "counts": [
+        89,
+        67,
+        61
+      ],
+      "device_gain_pct": -0.3683524073102351,
+      "launches": {
+        "control": "AttentionScalarHeadQuadScorePrefetch",
+        "default": "AttentionScalarHeadQuadScorePrefetch"
+      },
+      "matched_timed_ids": 512,
+      "order": "BAAB",
+      "passed": true,
+      "pp": {
+        "control": [
+          1706.7544279793533,
+          1706.8464089725076
+        ],
+        "default": [
+          1715.256498254897,
+          1711.8294902011796
+        ],
+        "median_pct": 0.39504461648696143,
+        "paired_pct": [
+          0.4981425643998172,
+          0.29194666857410567
+        ]
+      },
+      "prefill_dispatches": 1396,
+      "tg": {
+        "control": [
+          36.90280190984374,
+          37.01276847373182
+        ],
+        "default": [
+          37.01220517803266,
+          36.97117523115422
+        ],
+        "median_pct": 0.09204396068800969,
+        "paired_pct": [
+          0.2964633104451053,
+          -0.11237538906908595
+        ]
+      },
+      "timing_pass": true
+    }
+  },
+  "shared_attention_image": "63d46f8182fd44021215b3255c180c08901e454321d7315a42ebfed701e350c1",
+  "source": "592bcad5d43b4c125b1d278badbbd64c223dd711",
+  "tokens_sha256": "e6d20d94f0ec251a0c2db2988aae96f7cd204fa71533b6de766717be0f758ab5",
+  "window": {
+    "hashes": 197,
+    "plan_sha256": "4d2c7ceb91dcbcc2e468dea725203960d7662ad2e4640f3e3b633681102450b7",
+    "release_sha256": "fa93cd3512c964fd8f5d1dc53f0e66b1b88b4c14a780ea98a0782f4fe8a88d77",
+    "released": "2026-12-12T23:39:05.181337+00:00",
+    "strong_sha256": "96cdf779173c233987538e2e8dde8e74e292d4ef9a4101c7a888bfee834b4be1"
+  }
+}

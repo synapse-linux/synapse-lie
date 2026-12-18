@@ -592,6 +592,53 @@ static void core_output_drift_contract(char *bench,char *tokens) {
   json_object_put(rows);
 
 }
+static void core_cohort_contract(char *bench) {
+  char tokens[2400],output[2400],graphs[2400];
+  save("cohort.json","[65536,1,11,2,22,3,33,4,44,5,55,6,66,7,77,8,99]");
+  path(tokens,"cohort.json");path(output,"cohort.jsonl");path(graphs,"cohort-report");
+  char *args[]={bench,"--suite","core","--model",":physical-cohort:","--tokens-file",tokens,
+    "--users","8","--cohort-length","2","--cohort-stride","2","--tg","8","--prefill-chunk","1",
+    "--warmups","1","--repetitions","2","--ignore-eos","--kv-cache-ram-mb","0",
+    "--kv-live-session-cache","off","--output",output,"--graphs",graphs,NULL};
+  run(args,0);
+  json_object *summary=read_json("cohort-report/summary.json",false);
+  json_object *primary=nb_get(summary,"primary");
+  json_object *point=json_object_array_get_idx(nb_get(primary,"configurations"),0);
+  json_object *answers=nb_get(point,"cohort_output_ids");
+  json_object *ready=json_object_array_get_idx(nb_get(primary,"loading"),0);
+  require(ready && nb_string(point,"scheduler_policy") &&
+          !strcmp(nb_string(point,"scheduler_policy"),"cold-exclusive") &&
+          nb_same(point,ready,"scheduler_policy"), "C8 must load the server's cold-prefill policy");
+  for(size_t i=0;i<json_object_array_length(nb_get(primary,"jobs"));++i)
+    require(nb_number(json_object_array_get_idx(nb_get(primary,"jobs"),i),"prefill_calls")==2,
+            "expected two cold chunks per job");
+  require(json_object_array_length(nb_get(primary,"jobs"))==24 &&
+          json_object_array_length(nb_get(point,"cohort_input_sha256"))==8 &&
+          json_object_array_length(answers)==8, "missing physical cohort row");
+  for(size_t u=0;u<8;u++){
+    json_object *ids=json_object_array_get_idx(answers,u);
+    require(json_object_get_int(json_object_array_get_idx(ids,0))==(int)(11*u),
+            "wrong per-user physical input or output");
+  }
+  json_object_put(summary);
+  json_object *rows=read_json("cohort.jsonl",true);
+  unsigned found=0;
+  for(size_t j=0;j<json_object_array_length(rows);j++){
+    json_object *row=json_object_array_get_idx(rows,j);
+    if(strcmp(nb_string(row,"event"),"input"))continue;
+    require(nb_number(row,"user")==found && nb_number(row,"prompt_tokens")==2,"wrong input order");
+    if(++found==8)nb_num(row,"user",0);
+  }
+  require(found==8,"expected one input per user across repetitions");
+  save_rows("cohort-invalid.jsonl",rows);
+  json_object_put(rows);
+  char broken[2400],badgraphs[2400];
+  path(broken,"cohort-invalid.jsonl");path(badgraphs,"cohort-invalid-report");
+  nb_error error={0};
+  require(nb_report(broken,badgraphs,"bad",NULL,NULL,false,&error)!=0 &&
+          strstr(error.message,"ordered cohort input"),"accepted a duplicate last user");
+}
+
 static void core_sampling_contract(char *bench, char *tokens, char *greedy) {
   char output[2400], graphs[2400];
   path(output, "sampled-core.jsonl");
@@ -1264,6 +1311,7 @@ int main(int argc, char **argv) {
   core_sampling_contract(argv[2], tokens, output);
   core_eos_contract(argv[2], tokens);
   core_output_drift_contract(argv[2], tokens);
+  core_cohort_contract(argv[2]);
   core_progress_contract(argv[2]);
   steering_contract(argv[1],argv[3]);
   path(output, "direct.jsonl");

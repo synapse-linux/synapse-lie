@@ -1,0 +1,43 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Preserve the Q2 deferred F32 HC reduction and loan the F16 panel to both adjacent SSM readers on single-session first prompts.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    std::uint32_t max_speculative{1};",
+      "new": "    std::uint32_t max_speculative{1};\n    bool lie_c1_q2_ssm_panel{false};\n    bool lie_c1_q2_ssm_long_panel{false};",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        exec.lie_steering_values=options.lie_steering_values;",
+      "new": "        exec.lie_c1_q2_ssm_panel = options.decode_concurrency == 1 &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_Q2_SSM_PANEL\"));\n        exec.lie_c1_q2_ssm_long_panel = exec.lie_c1_q2_ssm_panel &&\n            lie_kernel_variant_enabled(LIE_QWEN_F32_HEAD_PAIR_ENABLED, std::getenv(\"LIE_DIAG_QWEN_Q2_SSM_LONG_PANEL\"));\n        exec.lie_steering_values=options.lie_steering_values;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    // LinearAttention. Q2 keeps its existing convolution and input producer.",
+      "new": "    // LinearAttention. The input panel depends on the HC producer, independently of GDN output fusion.",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "        l.linear && q4_next_norm.rows == n;",
+      "new": "        l.linear && (q4_next_norm.rows == n ||\n            lie_qwen_ssm_q2_panel_dispatch(options_.lie_c1_q2_ssm_panel,\n                q2_panel, start_pos, n, session.max_context_, hc_state_.deferred.rows,\n                options_.lie_c1_q2_ssm_long_panel));",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if(!LieHcUpPanelMix(m,nullptr,res,mixed,inject,n_tokens,ordinary_prefill,\n        fused_inject,deferred.scales,deferred.gamma,&lie_panel_handled,error_msg))return false;",
+      "new": "    // Consume the same deferred norm and injected residual as the native mixer.\n    // The packed reference becomes valid only after the actual mirror enqueue.\n    const bool pack_input = request_packed_ssm && reused_deferred && !fused_inject;\n    if(!LieHcUpPanelMix(m,nullptr,res,mixed,inject,n_tokens,ordinary_prefill,\n        fused_inject,deferred.scales,deferred.gamma,&lie_panel_handled,error_msg,pack_input))return false;\n    if (pack_input && lie_panel_handled) *packed_ssm = true;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    lie_qwen_stage_publish(&stage_cache_, LIE_QWEN_STAGE_F16, mixed, n_tokens, c.hidden_size);\n  } else if (epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_RAW_Q8) {",
+      "new": "    if (!packed_ssm || !*packed_ssm)\n      lie_qwen_stage_publish(&stage_cache_, LIE_QWEN_STAGE_F16, mixed, n_tokens, c.hidden_size);\n  } else if (epilogue_route.kind == LIE_QWEN_HC_EPILOGUE_RAW_Q8) {",
+      "count": 1
+    }
+  ]
+}

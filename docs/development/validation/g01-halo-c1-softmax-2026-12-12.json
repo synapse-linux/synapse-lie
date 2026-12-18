@@ -1,0 +1,395 @@
+{
+  "gate": {
+    "device_gain_pct": 1.0,
+    "improving_pairs": 3,
+    "max_tg_loss_pct": 2.0,
+    "median_pp_gain_pct": 0.1
+  },
+  "history": {
+    "q2": {
+      "historical": {
+        "changed_ids": 0,
+        "median_pp": 1755.8536615990172,
+        "pooled_pp": 1755.8533605170298,
+        "pp": [
+          1756.5807488771354,
+          1755.126574320899
+        ],
+        "profile_attention_ns": 42362176
+      },
+      "integrated": {
+        "changed_ids": 117,
+        "median_pp": 1643.1338777681585,
+        "pooled_pp": 1643.1338495602304,
+        "pp": [
+          1643.3491668821937,
+          1642.9185886541236
+        ],
+        "profile_attention_ns": 133428183
+      },
+      "original": {
+        "changed_ids": 0,
+        "median_pp": 1754.7006279675306,
+        "pooled_pp": 1754.6835017307717,
+        "pp": [
+          1760.182545368952,
+          1749.2187105661094
+        ]
+      },
+      "shared": {
+        "changed_ids": 117,
+        "median_pp": 1616.4007265118437,
+        "pooled_pp": 1616.4003387968796,
+        "pp": [
+          1617.1923721078788,
+          1615.6090809158086
+        ]
+      }
+    },
+    "q4": {
+      "historical": {
+        "changed_ids": 0,
+        "median_pp": 1853.3079910186573,
+        "pooled_pp": 1853.3079266052416,
+        "pp": [
+          1852.962479950842,
+          1853.6535020864726
+        ],
+        "profile_attention_ns": 41777667
+      },
+      "integrated": {
+        "changed_ids": 16,
+        "median_pp": 1286.320038504451,
+        "pooled_pp": 1146.2063193448248,
+        "pp": [
+          861.7837213013023,
+          1710.8563557076
+        ],
+        "profile_attention_ns": 132090251
+      },
+      "original": {
+        "changed_ids": 0,
+        "median_pp": 1855.4723294185987,
+        "pooled_pp": 1855.4712203317615,
+        "pp": [
+          1856.9068606790518,
+          1854.0377981581455
+        ]
+      },
+      "shared": {
+        "changed_ids": 16,
+        "median_pp": 1701.56874274566,
+        "pooled_pp": 1701.5684195690985,
+        "pp": [
+          1700.8271855088274,
+          1702.3102999824926
+        ]
+      }
+    }
+  },
+  "models": {
+    "q2": {
+      "attention_ns": {
+        "candidate": 130855835,
+        "control": 134450783
+      },
+      "device_gain_pct": 2.673802204632758,
+      "load_to_ready_ns": {
+        "candidate": [
+          11152116631,
+          12230614008,
+          11717991120,
+          11345899703
+        ],
+        "control": [
+          12256446891,
+          14508948186,
+          14931168890,
+          11258082573
+        ]
+      },
+      "matched_output_ids": 1024,
+      "other_dispatches": 1432,
+      "passed": true,
+      "pp": {
+        "candidate": [
+          1652.0904732853853,
+          1652.3305050340443,
+          1645.9836153679375,
+          1645.3770965291726
+        ],
+        "control": [
+          1393.5643589317547,
+          1644.6947560288188,
+          1648.551564242641,
+          1640.4147876257941
+        ],
+        "median_pct": 0.38338436077977045,
+        "paired_pct": [
+          18.55142984223601,
+          0.464265419296539,
+          -0.15577000625291992,
+          0.3025033022630019
+        ]
+      },
+      "speculation": [
+        [
+          78,
+          57,
+          71
+        ],
+        [
+          78,
+          57,
+          71
+        ],
+        [
+          78,
+          57,
+          71
+        ],
+        [
+          78,
+          57,
+          71
+        ]
+      ],
+      "tg": {
+        "candidate": [
+          37.21174684528019,
+          37.18624919683984,
+          37.2398020915622,
+          37.2339906802885
+        ],
+        "control": [
+          37.11203587623059,
+          37.20637543846798,
+          37.19159981600572,
+          37.282374283547014
+        ],
+        "median_pct": 0.037755873265671314,
+        "paired_pct": [
+          0.26867555685206046,
+          -0.054093529377585714,
+          0.12960527590892834,
+          -0.1297760783434465
+        ]
+      },
+      "timing_pass": true
+    },
+    "q4": {
+      "attention_ns": {
+        "candidate": 129801504,
+        "control": 131973012
+      },
+      "device_gain_pct": 1.6454182314184052,
+      "load_to_ready_ns": {
+        "candidate": [
+          21524781665,
+          22049069499,
+          19114571742,
+          24381192604
+        ],
+        "control": [
+          18711534962,
+          18681849056,
+          18994194146,
+          18792970485
+        ]
+      },
+      "matched_output_ids": 1024,
+      "other_dispatches": 1384,
+      "passed": false,
+      "pp": {
+        "candidate": [
+          473.0462477281232,
+          1709.7344731521969,
+          1712.314348848687,
+          1713.3639393062008
+        ],
+        "control": [
+          1710.2058250330224,
+          1706.0499537774172,
+          1704.33672757818,
+          1708.6391168153864
+        ],
+        "median_pct": 0.24624666327955902,
+        "paired_pct": [
+          -72.33980607457063,
+          0.2159678482228422,
+          0.4680777654685109,
+          0.27652547833627583
+        ]
+      },
+      "speculation": [
+        [
+          89,
+          67,
+          61
+        ],
+        [
+          89,
+          67,
+          61
+        ],
+        [
+          89,
+          67,
+          61
+        ],
+        [
+          89,
+          67,
+          61
+        ]
+      ],
+      "tg": {
+        "candidate": [
+          35.65633521568141,
+          37.0059443663208,
+          37.01283920798187,
+          37.00080067333386
+        ],
+        "control": [
+          37.04904148392868,
+          37.00383011468165,
+          37.016247690531365,
+          37.017437985260926
+        ],
+        "median_pct": -0.02707629859166616,
+        "paired_pct": [
+          -3.75908852824548,
+          0.0057136021665682435,
+          -0.00920807148793168,
+          -0.04494452569540064
+        ]
+      },
+      "timing_pass": false
+    }
+  },
+  "passed": false,
+  "scope": "gfx1151 native 4096 C1 MTP single PP2048, TG128, cache off, TG1 traces separate",
+  "screens": {
+    "softmax": {
+      "candidate_ms": 10.6113855,
+      "control_ms": 10.8772325,
+      "exact_words": 37748736,
+      "improving_pairs": 8,
+      "isa": {
+        "candidate": {
+          "ds_bpermute": 0,
+          "vgprs": 108
+        },
+        "control": {
+          "ds_bpermute": 80,
+          "vgprs": 114
+        }
+      },
+      "paired_latency_pct": -2.3744564542266478,
+      "passed": true
+    },
+    "wave": {
+      "candidate_ms": 11.2411335,
+      "control_ms": 10.5794295,
+      "exact_words": 37748736,
+      "improving_pairs": 0,
+      "isa": {
+        "candidate": {
+          "ds_bpermute": null,
+          "vgprs": 154
+        },
+        "control": {
+          "ds_bpermute": null,
+          "vgprs": 114
+        }
+      },
+      "paired_latency_pct": 6.010054809332166,
+      "passed": false
+    }
+  },
+  "source": "ab45b9fcd827260c655546547714a15a3cad7743",
+  "tokens_sha256": "e6d20d94f0ec251a0c2db2988aae96f7cd204fa71533b6de766717be0f758ab5",
+  "windows": {
+    "model": {
+      "binaries": {
+        "bench": "8cb501e3f4cb75fca1ff8b335c40263bd8819b75e667346a18e530980eea0dc8"
+      },
+      "hashes": 141,
+      "plan_sha256": "86d83ca16064f1a2ffe5deccd12a33250c60fe88da974d903d6df968effdbd12",
+      "release_sha256": "aea69bdb5503b86cbcead0ee4c1a1b564eced285370f2ce1216d9e98065bd6ca",
+      "released": "2026-12-12T22:49:28.988040+00:00",
+      "strong_sha256": "8928933fc0f7f2ef75fcd7d97e0927f8fe7bfd47c59cb987567a943d22c5b46f",
+      "window": "g01-unified-c1-softmax-model2k-20261212-r1"
+    },
+    "original": {
+      "binaries": {
+        "alpha": "b0450556c335fd2fbc7a3066e2f0c294568f96c7954dd2d77b50d236b9b43cf2",
+        "current": "68e5d57f8e07da619f547ee9105d029f4ff226b576198b95db79d8441ce8e528",
+        "historical": "549661e3fbcedf7852c5079d3eafd9322fb171339326447928617120bed1db52"
+      },
+      "hashes": 167,
+      "plan_sha256": "bc3a9a7ac716a19253cbcda7a0d81c23e95cf5514346e081b7da1babb9b6b99a",
+      "release_sha256": "bf98a1272af6e58acb69f7b84465d2f2a362cb81150e5737ab227260ee335d75",
+      "released": "2026-12-05T11:52:12.493671+00:00",
+      "strong_sha256": "5ac5585ae06a02fe0517ec3e349e08cf121d7588161bcddd6101eca63833aecf",
+      "window": "halo-qwen-first2k-historic-recheck-20261205-r1"
+    },
+    "profile": {
+      "binaries": {
+        "historical": "549661e3fbcedf7852c5079d3eafd9322fb171339326447928617120bed1db52",
+        "integrated": "0d683bc85e15ae72ae871556335ef260950a1afbcd8843281996f7fb6e267c28"
+      },
+      "hashes": 50,
+      "plan_sha256": "26e0e57672accd1756c5659467ebf236af24eeefa70d7a8dcb85f9e4b9f5ba63",
+      "release_sha256": "ef939d9909d79f2c26c71d48b7cebfac4c1f1f917ccae332abb54e342c4c9034",
+      "released": "2026-12-12T04:06:54.389301+00:00",
+      "strong_sha256": "e41488da87ec88499eac1aa13fd080caa2387838762f6ff6e8c1143abab8f3d6",
+      "window": "g01-halo-mtp-current-historic-trace2k-20261212-r1"
+    },
+    "repeat": {
+      "binaries": {
+        "historical": "549661e3fbcedf7852c5079d3eafd9322fb171339326447928617120bed1db52",
+        "integrated": "0d683bc85e15ae72ae871556335ef260950a1afbcd8843281996f7fb6e267c28"
+      },
+      "hashes": 66,
+      "plan_sha256": "bb9a7125b6b69f40ca292c95260df4ea7dc3aa8714fcb30996b211edc92a312d",
+      "release_sha256": "fcb9a79f3952ffc80c5fc169c0b8ec962682654e0fcba2f97ad93b9ed03971ea",
+      "released": "2026-12-12T04:02:43.475705+00:00",
+      "strong_sha256": "110106662564a45093a37c1c539e7b9f4032bb96826b0774bbe0dc4d1047680f",
+      "window": "g01-halo-mtp-current-historic-matched2k-20261212-r1"
+    },
+    "shared": {
+      "binaries": {
+        "bench": "09458e08caf890e4dffa959a87e523d03879cdf66b2d58f014cd7a713a678661"
+      },
+      "hashes": 85,
+      "plan_sha256": "2514764106b4f96153df3439bca9dc277b546e537ee0528405169d29d4c0428f",
+      "release_sha256": "81fb8bd3731585798aefb5411a363c0d71952ef6a477697792a1ccf1d678c703",
+      "released": "2026-12-11T06:46:43.439062+00:00",
+      "strong_sha256": "beb0ca16ce33962cb55356fa85b7e8a485307730d9be6c45993b371ada7a77ee",
+      "window": "g01-halo-dense-dpp-head-sharing-ar-model2k-20261211-r1"
+    },
+    "softmax": {
+      "binaries": {
+        "fixture": "22b6c3620b786bb23bd40eefe843c092e59e518f564e5d512e78b39261597c0a"
+      },
+      "hashes": 18,
+      "plan_sha256": "4c753a4ba0f6bf69bc7b7351f1f753404713d6f25f67664e76fd90e5be5bed2e",
+      "release_sha256": "540609f0a3e3e8da4512cc1dc8be045d03ddc2e7b899c62ba94879010371f206",
+      "released": "2026-12-12T22:40:36.042118+00:00",
+      "strong_sha256": "7b71a6afba2565d8ef782f1e73754c6ee785b1c6f8d86a7916147a51e30465d5",
+      "window": "g01-unified-c1-softmax-20261212-r1"
+    },
+    "wave": {
+      "binaries": {
+        "fixture": "c22b0d34f11a72582625fbf364a6a55cce96c28a28524af1451ab0f2ffe986c2"
+      },
+      "hashes": 18,
+      "plan_sha256": "f74d1065bc7216babcccfbd629a51be0202a0bf3386674613648a9d9863ac27d",
+      "release_sha256": "d5476d0b20bbc8c65b2df44356ac1b128f65add9b0294d181bebc6cf54c6a2de",
+      "released": "2026-12-12T22:38:46.978119+00:00",
+      "strong_sha256": "749f5cb2019dcacf1e0f09faef99df394884f28eed7f64f9634e7fa4fce78097",
+      "window": "g01-unified-c1-full-wave-20261212-r1"
+    }
+  }
+}

@@ -132,7 +132,7 @@ lie_core *lie_core_create_prefill(const lie_core_options *o,const lie_prefill_op
        !isfinite(steering->defaults.attention)||fabsf(steering->defaults.attention)>100))return NULL;
     lie_core *w=calloc(1,sizeof(*w)); if (!w) return NULL;
     lie_generation_policy_init(&w->generation_policy);
-    lie_scheduler_init(&w->scheduler);
+    lie_scheduler_init(&w->scheduler,o->max_active);
     lie_throughput_info_init(&w->throughput);
     lie_preparation_info_init(&w->preparation_info);
     lie_diagnostics_info_init(&w->diagnostics);

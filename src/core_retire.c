@@ -188,10 +188,11 @@ void lie_core_finish_job(lie_core *w, size_t index, lie_job_finish finish,
    * wait for retired metadata and must be woken after numerical retirement. */
   lie_worker_signal_fd(lie_flow_fd(j->flow, LIE_FLOW_OUTPUT_READY));
   pthread_mutex_lock(&w->gate);
-  lie_worker_trace_job_locked(w,j,LIE_TRACE_RETIRED,
-      finish==LIE_FINISH_CANCEL?LIE_CANCELLED:
+  lie_status status = finish==LIE_FINISH_CANCEL?LIE_CANCELLED:
       finish==LIE_FINISH_BACKEND?LIE_BACKEND_FAILED:
-      finish==LIE_FINISH_INVALID?LIE_INVALID:LIE_OK,j->position,0,0,true);
+      finish==LIE_FINISH_INVALID?LIE_INVALID:LIE_OK;
+  lie_core_schedule_release_prefill_locked(w, j, status);
+  lie_worker_trace_job_locked(w,j,LIE_TRACE_RETIRED,status,j->position,0,0,true);
   w->jobs[index] = NULL;
   if (w->loops.episodes && w->loops.last_job_id == j->trace_id)
     w->loops.last_job_retired = true;

@@ -81,15 +81,53 @@ __global__ void scalar_mm(const __nv_bfloat16 *__restrict__ x,
     }
 }
 
+#ifdef LIE_SPARK_HC_INJECT_INPUT_REUSE
+// HC injection: transpose warp ownership, not the dot-product traversal.
+// Each warp owns one input row and reuses each BF16 load for all four F16
+// output rows. The legacy scalar route assigns a warp to one output column
+// and reuses each weight for four input rows. Both retain lane,+32 K order,
+// four F32 accumulators and the same shuffle tree. This trades issued input
+// loads for weight loads; cache/throughput benefit needs device measurement.
+__global__ void narrow_four_f16_input_reuse(
+    const __nv_bfloat16 *__restrict__ x,
+    const __half *__restrict__ weights, float *__restrict__ output,
+    uint32_t m, uint32_t stride) {
+    const unsigned lane=threadIdx.x&31u, row=blockIdx.x*4u+(threadIdx.x>>5u);
+    if(row>=m)return; // Uniform across a full warp.
+    float sum[4]={0.f,0.f,0.f,0.f};
+    for(unsigned col=lane;col<10240u;col+=32u) {
+        const float v=__bfloat162float(x[(uint64_t)row*stride+col]);
+#pragma unroll
+        for(unsigned n=0;n<4u;++n)
+            sum[n]=fmaf(v,__half2float(weights[n*10240u+col]),sum[n]);
+    }
+#pragma unroll
+    for(unsigned n=0;n<4u;++n)
+        for(int offset=16;offset;offset>>=1)
+            sum[n]+=__shfl_down_sync(0xffffffffu,sum[n],offset);
+    if(lane==0u) {
+#pragma unroll
+        for(unsigned n=0;n<4u;++n)output[(size_t)row*4u+n]=sum[n];
+    }
+}
+#endif
+
 // The one-output decode projection otherwise leaves three of four warps idle.
 // Keep the original F16/F32 bytes and source-FMA dot product, partitioning K
 // across four warps before the final ordered four-part reduction. This path
 // does not change the wide Tensor Core or prefill policies.
-template<class Weight, bool OUTPUT_F32>
+template<class Weight, bool OUTPUT_F32, bool PER_ROW=false>
 __global__ void narrow_one_mm(const __nv_bfloat16 *__restrict__ x,
                               const Weight *__restrict__ weights,
                               void *__restrict__ output,
                               uint32_t m,uint32_t k,uint32_t stride) {
+    // A block per shared gate keeps the singleton K partition and merge
+    // order even when the owner submits several rows in one graph node.
+    if constexpr(PER_ROW) {
+        static_assert(OUTPUT_F32);
+        x+=(uint64_t)blockIdx.x*stride;
+        output=static_cast<float *>(output)+blockIdx.x;
+    }
     const unsigned lane=threadIdx.x&31u,warp=threadIdx.x>>5u;
     float accum[4]={0.f,0.f,0.f,0.f};
     for(uint32_t col=threadIdx.x;col<k;col+=128u) {
@@ -123,18 +161,21 @@ __global__ void narrow_one_mm(const __nv_bfloat16 *__restrict__ x,
 /* Adapt DS4's per-output CTA scheduling for the N4/K10240 F16 decode
  * projection. Each lane retains the original scalar K traversal and warp
  * reduction, preserving the model's F32 output bits. Prefill is separate. */
+template<bool COHORT>
 __global__ void narrow_four_f16_rowcta(const __nv_bfloat16 *__restrict__ x,
-    const __half *__restrict__ weights,float *__restrict__ output) {
-    const unsigned row=blockIdx.x,lane=threadIdx.x;
-    const __half *weight=weights+(uint64_t)row*10240u;
+    const __half *__restrict__ weights,float *__restrict__ output,uint32_t stride) {
+    const unsigned column=blockIdx.x,lane=threadIdx.x;
+    const unsigned row=COHORT?blockIdx.y:0u;
+    const __half *weight=weights+(uint64_t)column*10240u;
+    const __nv_bfloat16 *input=x+(uint64_t)row*stride;
     float value=0.f;
     for(unsigned k=lane;k<10240u;k+=32u)
-        value=__fmaf_rn(__bfloat162float(x[k]),
+        value=__fmaf_rn(__bfloat162float(input[k]),
                         __half2float(weight[k]),value);
 #pragma unroll
     for(unsigned delta=16u;delta;delta>>=1u)
         value+=__shfl_down_sync(0xffffffffu,value,delta);
-    if(!lane)output[row]=value;
+    if(!lane)output[row*4u+column]=value;
 }
 
 __device__ __forceinline__ void async_copy_16(
@@ -580,17 +621,52 @@ extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
     return enqueue_impl(a,e,true);
 }
+#ifdef LIE_SPARK_HC_INJECT_INPUT_REUSE
+extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_n4_input_reuse_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    lie_cuda_qwen4exp_scalar_mm_sizes sizes;
+    if(!a||a->n!=4u||a->k!=10240u||a->weight_type!=LIE_GGUF_F16||
+       !a->output_f32)return LIE_INVALID;
+    lie_status st=lie_cuda_qwen4exp_scalar_mm_validate(a,&sizes,e);
+    if(st!=LIE_OK)return st;
+    narrow_four_f16_input_reuse<<<(a->m-1u)/4u+1u,128,0,
+        static_cast<cudaStream_t>(a->stream)>>>(
+            static_cast<const __nv_bfloat16 *>(a->x.data),
+            static_cast<const __half *>(a->weights.data),
+            static_cast<float *>(a->output.data),a->m,a->input_stride);
+    return cuda_result(cudaGetLastError(),e);
+}
+#endif
+
+extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_shared_gate_decode_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    if(!a||a->m<2u||a->m>8u||a->n!=1u||a->k!=2560u||
+       a->weight_type!=LIE_GGUF_F32||a->output_f32!=1u)return LIE_INVALID;
+    lie_cuda_qwen4exp_scalar_mm_sizes sizes;
+    lie_status st=lie_cuda_qwen4exp_scalar_mm_validate(a,&sizes,e);
+    if(st!=LIE_OK)return st;
+    narrow_one_mm<float,true,true><<<a->m,128,0,static_cast<cudaStream_t>(a->stream)>>>(
+        static_cast<const __nv_bfloat16 *>(a->x.data),
+        static_cast<const float *>(a->weights.data),a->output.data,
+        1u,a->k,a->input_stride);
+    return cuda_result(cudaGetLastError(),e);
+}
+
 extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
     lie_cuda_qwen4exp_scalar_mm_sizes sizes;
-    if(!a||a->m!=1u||a->n!=4u||a->k!=10240u||
+    if(!a||!a->m||a->m>8u||a->n!=4u||a->k!=10240u||
        a->weight_type!=LIE_GGUF_F16||!a->output_f32)return LIE_INVALID;
     lie_status st=lie_cuda_qwen4exp_scalar_mm_validate(a,&sizes,e);
     if(st!=LIE_OK)return st;
-    narrow_four_f16_rowcta<<<4,32,0,static_cast<cudaStream_t>(a->stream)>>>(
-        static_cast<const __nv_bfloat16 *>(a->x.data),
-        static_cast<const __half *>(a->weights.data),
-        static_cast<float *>(a->output.data));
+    auto stream=static_cast<cudaStream_t>(a->stream);
+    auto input=static_cast<const __nv_bfloat16 *>(a->x.data);
+    auto weights=static_cast<const __half *>(a->weights.data);
+    auto output=static_cast<float *>(a->output.data);
+    if(a->m==1u)
+        narrow_four_f16_rowcta<false><<<4,32,0,stream>>>(input,weights,output,a->input_stride);
+    else
+        narrow_four_f16_rowcta<true><<<dim3(4,a->m),32,0,stream>>>(input,weights,output,a->input_stride);
     return cuda_result(cudaGetLastError(),e);
 }
 

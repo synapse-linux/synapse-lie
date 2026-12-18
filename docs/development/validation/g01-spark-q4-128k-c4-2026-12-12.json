@@ -1,0 +1,56 @@
+{
+  "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+  "cache_policy": "off",
+  "cases": {
+    "q4-128k-c4": {
+      "aggregate_total_tg": 0.45260770521648935,
+      "decode_batch_rows": 510,
+      "decode_batches": 129,
+      "decode_single_calls": 2,
+      "exact_c1": true,
+      "exact_ids": 512,
+      "first_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gpu_peak_c": 77.0,
+      "min_gpu_firmware_margin_c": 11.0,
+      "peak_cuda_mib": 92061,
+      "platform_peak_c": 85.7,
+      "pp": 468.77846636551857,
+      "prompt": 131072,
+      "raw_sha256": "4c064b45b29f12a79c28cf2c8c19f0a772a5648182a6e16e6d31af142bf84fcd",
+      "tg": 10.570813986214151,
+      "ttft_ms": [
+        1105371.050716,
+        1110030.01169,
+        1114676.084683,
+        1119296.787216
+      ],
+      "wall_ns": 1131222456222,
+      "width": 4
+    }
+  },
+  "chunk": 2048,
+  "complete": true,
+  "exact_c1": true,
+  "exit": 0,
+  "mode": "AR",
+  "output": 128,
+  "physical_input_sha256": "e82766580fd06f8535d300a96835d9b96ab4d4ec3ed7643377c3cc5176f6a079",
+  "plan_sha256": "8797ee095a62ab281fc530f05e6d3b7bd13f3355cf2a678bffc56a63d0bbc356",
+  "reason": null,
+  "registry_sha256": "69e197204db6761f68055c6aa8259b736f57b423146cedce364776867b565e6f",
+  "rope": "native",
+  "same_build_exact_c1": true,
+  "scope": "g01-spark-sp18-q4-128k-c4-20261212-r2",
+  "strong_collection_sha256": "d061778aa2add7e45bd89e82fe780e0189e52c9737750eef1d8baf9f0dbe06b8",
+  "thermal": {
+    "acpi_limit_c": 100,
+    "gpu_margin_c": 5,
+    "profile": "service-acpi-100-gpu-firmware-margin"
+  },
+  "verified_files": 15
+}

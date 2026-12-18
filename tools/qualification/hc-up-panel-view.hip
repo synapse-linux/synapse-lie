@@ -54,7 +54,7 @@ extern "C" bool lie_qualify_hcp_launch_view(
 }
 extern "C" const void *lie_qualify_hcp_deferred_function(unsigned);
 extern "C" const void *lie_qualify_hcp_function(unsigned kind,unsigned variant) {
-    if (kind>LIE_HCP_VIEW || variant>1) return nullptr;
+    if (kind>LIE_HCP_VIEW || (kind==LIE_HCP_VIEW && variant>LIE_HCP_RESIDENT)) return nullptr;
     return kind==LIE_HCP_DEFERRED?lie_qualify_hcp_deferred_function(variant):
         lie_qualify_hcp_view_function(variant);
 }

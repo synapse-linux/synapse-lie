@@ -28,9 +28,10 @@ lie_status lie_sequences_sampling_observed(lie_sequence *const *rows,size_t n,
     (void)rows;(void)n;(void)observer;(void)operation;(void)context;(void)info;(void)e;
     return LIE_UNSUPPORTED;
 }
-struct lie_model { unsigned context,runs,width,chunk; uint64_t domain; uint32_t drafts; int mode; bool mtp; unsigned vision, close_fault; };
+struct lie_model { unsigned context,runs,width,chunk; uint64_t domain; uint32_t drafts; int mode; bool mtp; unsigned vision, close_fault, prompt_owner, prompts_done; };
 struct lie_sequence { lie_model *m; unsigned position,step,prefill_chunk,serial; int64_t configured_seed; int32_t *prompt; unsigned char scope[32]; atomic_bool cancelled; lie_eos_policy eos_policy; bool capture_mutated,forced; int32_t forced_token; };
 static atomic_uint_fast64_t domain_counter=1;
+enum { PHYSICAL_COHORT = 20, SERIAL_WALK };
 #ifdef LIE_BENCH_REFERENCE
 /* Reference CLI tests exercise C1 only; this fixture performs no inference. */
 void lie_bench_reference_width(unsigned width) { (void)width; }
@@ -80,6 +81,10 @@ lie_status lie_backend_open(const char *p,const lie_model_options *o,lie_model *
     if(!strcmp(p,":load-failure:")){snprintf(e->message,sizeof(e->message),"synthetic model allocation failure");return LIE_BACKEND_FAILED;}
     (void)e; *m=calloc(1,sizeof(**m)); if (!*m) return LIE_BACKEND_FAILED;
     (*m)->context=o->context_tokens;(*m)->width=1;(*m)->chunk=o->prefill_chunk_tokens;(*m)->domain=atomic_fetch_add(&domain_counter,1);
+    /* Accept the archived 18-bit prompt IDs in a separate accounting fixture.
+     * The ordinary 256-token fixture must still reject out-of-range IDs. */
+    if(!strcmp(p,":serial-walk:")){(*m)->mode=SERIAL_WALK;return LIE_OK;}
+    if(!strcmp(p,":physical-cohort:")){(*m)->mode=PHYSICAL_COHORT;return LIE_OK;}
     if (!strcmp(p, ":model-close-failure:") || !strcmp(p, ":model-retained-close-failure:")) {
         (*m)->close_fault=!strcmp(p,":model-close-failure:")?1u:2u;
         return LIE_OK;
@@ -99,7 +104,9 @@ lie_status lie_model_close(lie_model **m,lie_error *e) {
     return LIE_OK;
 }
 lie_status lie_model_get_info(lie_model *m,lie_model_info *i,lie_error *e) {
-    (void)e; *i=(lie_model_info){.abi_version=LIE_EXECUTOR_ABI,.context_tokens=m->context,.vocab_tokens=256,.prefill_capacity=m->chunk,.native_batch_capacity=m->width,.speculative_supported=m->mtp}; return LIE_OK;
+    (void)e; *i=(lie_model_info){.abi_version=LIE_EXECUTOR_ABI,.context_tokens=m->context,
+        .vocab_tokens=m->mode==PHYSICAL_COHORT?262144:256,
+        .prefill_capacity=m->chunk,.native_batch_capacity=m->width,.speculative_supported=m->mtp}; return LIE_OK;
 }
 lie_status lie_model_attention_dispatch_snapshot(lie_model *m,
     lie_attention_dispatch_info *out,lie_error *e) {
@@ -142,6 +149,19 @@ lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *p,size_t n,lie_er
     (void)e; (void)p;
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
     if (n<=s->position || n-s->position>s->m->chunk || n>s->m->context) return LIE_INVALID;
+    /* One cold frontier, three full chunks per peer. Observe calls at
+     * the provider boundary so a round-robin walk fails even with equal IDs. */
+    if(s->m->mode==SERIAL_WALK){
+        lie_model *m=s->m;
+        if(!m->prompt_owner)m->prompt_owner=s->serial;
+        if(m->prompt_owner!=s->serial || n-s->position!=m->chunk ||
+           n>3u*m->chunk || m->prompts_done>=m->width)
+            return LIE_INVALID;
+        if(n==3u*m->chunk){
+            m->prompt_owner=0;
+            ++m->prompts_done;
+        }
+    }
     if(s->m->mode>=8&&s->m->mode<=10){
         struct timespec delay={s->m->mode==10?1:0,s->m->mode==10?0:s->position?50000000:300000000};
         while(nanosleep(&delay,&delay)&&errno==EINTR){}
@@ -150,6 +170,9 @@ lie_status lie_sequence_prefill(lie_sequence *s,const int32_t *p,size_t n,lie_er
     memcpy(s->prompt,p,n*sizeof(*p));s->position=(unsigned)n; return LIE_OK;
 }
 lie_status lie_sequence_decode(lie_sequence *s,lie_decode_result *d,lie_error *e) {
+    if(s->m->mode==SERIAL_WALK &&
+       (s->m->prompt_owner || s->m->prompts_done!=s->m->width))
+        return LIE_INVALID;
     if (atomic_load(&s->cancelled)) return LIE_CANCELLED;
     if(s->forced){s->forced=false;*d=(lie_decode_result){.token=s->forced_token,.emitted=1,.position=++s->position};s->prompt[s->position-1]=d->token;++s->step;return LIE_OK;}
     if (s->m->mode==4) { snprintf(e->message,sizeof(e->message),"synthetic mutating failure; no retry"); return LIE_BACKEND_FAILED; }
@@ -162,6 +185,7 @@ lie_status lie_sequence_decode(lie_sequence *s,lie_decode_result *d,lie_error *e
         *d=(lie_decode_result){.token=-1,.stop=1,.position=s->position};return LIE_OK;}
     int32_t token=s->m->mode==18&&s->configured_seed>=0?
         (int32_t)(((uint64_t)s->step+(uint64_t)s->configured_seed)%256):(int32_t)(s->step%256);
+    if(s->m->mode==PHYSICAL_COHORT)token=(token+s->prompt[0])%256;
     *d=(lie_decode_result){.token=s->m->mode==1&&s->step==7?255:token,.emitted=1,.position=++s->position}; ++s->step;
     if(s->m->mode==15 && s->serial==2 && s->step==8)d->token=71;
     s->prompt[s->position-1]=d->token;
@@ -287,7 +311,8 @@ lie_status lie_model_chat_anchor(lie_model *m,const int32_t *t,size_t n,size_t *
 
 lie_status lie_backend_open_mtp(const char *p,const lie_model_options *o,uint32_t width,const char *predictor,uint32_t drafts,lie_model **m,lie_error *e){
     if(!predictor)return LIE_INVALID;
-    uint32_t cap=!strcmp(predictor,":wide-fixture:")?12:
+    uint32_t cap=!strcmp(p,":physical-cohort:")&&!strcmp(predictor,p)?1:
+        !strcmp(predictor,":wide-fixture:")?12:
         !strcmp(predictor,":fixture:")||
         ((!strcmp(p,":eos:")||!strcmp(p,":progress-fixture:"))&&
          !strcmp(predictor,p))?7:0;

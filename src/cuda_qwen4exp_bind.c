@@ -12,7 +12,9 @@ typedef enum {
     BIND_BF16,
     BIND_F32,
     BIND_IQ2,
-    BIND_Q2K
+    BIND_Q2K,
+    BIND_Q4K,
+    BIND_MXFP4
 } bind_encoding;
 
 typedef struct {
@@ -128,13 +130,23 @@ static lie_status stage_source(const lie_cuda_qwen4exp_weights *weights,
                 return fail(e,LIE_UNSUPPORTED,
                             "Qwen4Exp routed down weights must retain Q2_K encoding");
             break;
+        case BIND_Q4K:
+            if (view.type != LIE_GGUF_Q4_K)
+                return fail_tensor(e, LIE_UNSUPPORTED, info,
+                                   "routed gate/up must retain original Q4_K encoding");
+            break;
+        case BIND_MXFP4:
+            if (view.type != LIE_GGUF_MXFP4)
+                return fail_tensor(e, LIE_UNSUPPORTED, info,
+                                   "routed down must retain original MXFP4 encoding");
+            break;
     }
     *out=view;
     return LIE_OK;
 }
 
 static lie_status collect_layer_sources(const lie_qwen4exp_layer *profile,
-    const lie_cuda_qwen4exp_decoder_layer *layer, bind_source *sources,
+    const lie_cuda_qwen4exp_decoder_layer *layer, uint32_t q4, bind_source *sources,
     uint32_t *count, lie_error *e) {
     if (!profile || !layer || layer->abi_version!=LIE_CUDA_QWEN4EXP_DECODER_ABI ||
         layer->struct_bytes!=sizeof(*layer) || layer->kind!=profile->kind)
@@ -161,9 +173,11 @@ static lie_status collect_layer_sources(const lie_qwen4exp_layer *profile,
         &profile->router,&profile->gate_experts,&profile->up_experts,&profile->down_experts,
         &profile->shared_router,&profile->shared_gate,&profile->shared_up,&profile->shared_down
     };
-    const bind_encoding moe_encoding[]={
-        BIND_NATIVE,BIND_IQ2,BIND_IQ2,BIND_Q2K,
-        BIND_NATIVE,BIND_NATIVE,BIND_NATIVE,BIND_NATIVE
+    const bind_encoding gate_up = q4 ? BIND_Q4K : BIND_IQ2;
+    const bind_encoding moe_encoding[] = {
+        q4 ? BIND_F32 : BIND_NATIVE, gate_up, gate_up, q4 ? BIND_MXFP4 : BIND_Q2K,
+        q4 ? BIND_F32 : BIND_NATIVE, q4 ? BIND_Q8 : BIND_NATIVE,
+        q4 ? BIND_Q8 : BIND_NATIVE, q4 ? BIND_Q8 : BIND_NATIVE
     };
     for (uint32_t i=0;i<8;++i) {
         lie_status s=add_source(sources,count,moe[i],moe_encoding[i],e);
@@ -246,6 +260,7 @@ lie_status lie_cuda_qwen4exp_decoder_bind_weights(
         config->ple_layer>=LIE_QWEN4EXP_Q2_LAYERS)
         return fail(e,LIE_INVALID,"Qwen4Exp weight binding requires the validated 48-layer profile");
 
+    const uint32_t q4 = config->down_physical_width == config->expert_width;
     bind_layer_stage staged[LIE_QWEN4EXP_Q2_LAYERS];
     lie_cuda_qwen4exp_tensor_view ple_views[3],ple_norm_views[3];
     memset(staged,0,sizeof(staged));
@@ -253,7 +268,7 @@ lie_status lie_cuda_qwen4exp_decoder_bind_weights(
         const lie_qwen4exp_layer *profile=lie_qwen4exp_gguf_layer(model,i);
         bind_source sources[LIE_QWEN4EXP_BIND_MAX_VIEWS];
         uint32_t count=0;
-        lie_status s=collect_layer_sources(profile,&layers[i],sources,&count,e);
+        lie_status s=collect_layer_sources(profile,&layers[i],q4,sources,&count,e);
         if (s!=LIE_OK) return s;
         staged[i].count=count;
         for (uint32_t j=0;j<count;++j) {

@@ -1,0 +1,177 @@
+{
+  "capture": {
+    "plan_sha256": "b4e088c6df6da1eb43fbb8c0a73086fe9baad87e78f9561c02735ad950c378f8",
+    "release_sha256": "de35edacdef166c9177675c3269839336737217a0d69fc9afec654c1399ae6a5",
+    "scope": "g01-unified-halo-c8-mtp-routes-20261212-r1",
+    "strong_sha256": "5324931b6d799ec910d000ee6e4c8fdc67c94b23e36c6553d71bf88707c3b44d",
+    "verified_files": 20
+  },
+  "gate_groups_by_size": {
+    "1": 139245,
+    "2": 59969,
+    "3": 22920,
+    "4": 12503,
+    "5": 7565,
+    "6": 5485,
+    "7": 4330,
+    "8": 13085
+  },
+  "pairs": 1939,
+  "route_sha256": "67a0ac8fec4987c8891d437fd7ca66e23b69ff43f5f87b74b8eb7da22dc50cd0",
+  "sample_slots": 7680,
+  "synthetic": true,
+  "target_witness": {
+    "input_sha256": "0cb902c7178f13639479c1a1e1e070eee5cab3825badd83290044ca93e99d6d3",
+    "plan_sha256": "44bdc43b39b9afa52342d6d98af4af711ae9d7bb8ea9fdf950bd784d5dc4d2b5",
+    "release_sha256": "5cd1628f1493240e192b0c5581c7f6169e28cf39ffc9a45b4deb735e060ccbba",
+    "scope": "g01-unified-halo-c8-mtp-witness-20261212-r1",
+    "shared": {
+      "ar": {
+        "all_accepted": 0,
+        "all_drafts": 0,
+        "all_rejected": 0,
+        "calls": 133,
+        "extra_positions": 0,
+        "full_eight_position_slices": 121,
+        "singleton_calls": 2,
+        "target_positions": 1022,
+        "users_advanced": 1022
+      },
+      "mtp": {
+        "all_accepted": 330,
+        "all_drafts": 686,
+        "all_rejected": 356,
+        "calls": 92,
+        "extra_positions": 682,
+        "full_eight_position_slices": 163,
+        "singleton_calls": 7,
+        "target_positions": 1369,
+        "users_advanced": 687
+      }
+    },
+    "strong_sha256": "67f66ba80153bac70a6415f5f564aa9d0ac3095ed96667d22139cd122483155b",
+    "verified_files": 32
+  },
+  "timing": "Sum of 48 layer medians in us, six alternating pairs",
+  "trials": {
+    "layout-20261212-r1": {
+      "arms": {
+        "generic_to_fixed_1_waves_per_slot": {
+          "base_sum_us": 20812.5203345,
+          "cases": 66,
+          "change_pct": -2.5431923284302993,
+          "improved": 48,
+          "observed_layer_samples": 48,
+          "order_pct": [
+            -2.3388356262936782,
+            -2.703078136009085
+          ],
+          "test_sum_us": 20283.217914
+        },
+        "generic_to_fixed_2_waves_per_slot": {
+          "base_sum_us": 20865.2443335,
+          "cases": 66,
+          "change_pct": -1.5696317414993,
+          "improved": 48,
+          "observed_layer_samples": 48,
+          "order_pct": [
+            -1.5262541507478522,
+            -1.5773028576828607
+          ],
+          "test_sum_us": 20537.7368355
+        },
+        "generic_to_fixed_4_waves_per_slot": {
+          "base_sum_us": 20920.196249,
+          "cases": 66,
+          "change_pct": -1.0347138474398831,
+          "improved": 43,
+          "observed_layer_samples": 48,
+          "order_pct": [
+            -0.9201928172524299,
+            -1.138197014550646
+          ],
+          "test_sum_us": 20703.7320815
+        },
+        "generic_to_fixed_8_waves_per_slot": {
+          "base_sum_us": 20969.9347495,
+          "cases": 66,
+          "change_pct": 0.4157893219104203,
+          "improved": 16,
+          "observed_layer_samples": 48,
+          "order_pct": [
+            0.4644541137836855,
+            0.40597121311134465
+          ],
+          "test_sum_us": 21057.125499
+        }
+      },
+      "fixture_sha256": "106c496da4ce165740ed23b3c8d8083e8ef1886cea23e3cdff37aaf47bac871f",
+      "plan_sha256": "cc6ef142cee0d2b5f00061802bfb1832b751d65f2b0fddff8bb1f421fc1ece87",
+      "probe_sha256": "d14c1986e3d1306ccf865c95f33abba6c0d48d00e6540c3b661d11b16c0e390d",
+      "release_sha256": "961c065dbd2ff98533cfc5c7158235bfa49be23da36682b134c8b5dcd18d48a7",
+      "scope": "g01-unified-q2-down-layout-20261212-r1",
+      "strong_sha256": "609a4853759cf7a3f40899f47354bf618d5a33eda85ba096b535686ffeb9410d",
+      "timed": true,
+      "verified_files": 24
+    },
+    "pairs-20261212-r1": {
+      "failure": "mismatch width=1 pattern=0 index=2877 control=c02d8b64 candidate=c02d8b66",
+      "fixture_sha256": "2b30c54a8a9ee7e148b001621c0998fcd23ea53b9dfede4811388a8d5e9bf67e",
+      "plan_sha256": "5e22f1ca95c0a216a9e2f4d3749188ce3e37a3abb2ec2d16874fa72036a488f5",
+      "probe_sha256": "7ed133ec61ce10831edf86e7b7f87e64130478a68c74769decba052f3d81523c",
+      "release_sha256": "e6081857846aa572407781c20337c4d777333c904ed3dbf5c13fac9c926d93c1",
+      "scope": "g01-unified-q2-down-pairs-20261212-r1",
+      "strong_sha256": "c96319e05cf2c2288a713f350e54e2f6465d28d0efcfd29ec2e79010b1745fe7",
+      "timed": false,
+      "verified_files": 13
+    },
+    "pairs-20261212-r2": {
+      "arms": {
+        "fixed_to_paired": {
+          "base_sum_us": 20252.556333,
+          "cases": 66,
+          "change_pct": 16.232277192303602,
+          "improved": 0,
+          "observed_layer_samples": 48,
+          "order_pct": [
+            16.53238365945411,
+            15.751003398599783
+          ],
+          "test_sum_us": 23540.0074155
+        },
+        "generic_to_fixed": {
+          "base_sum_us": 20865.860916999998,
+          "cases": 66,
+          "change_pct": -2.514531198051484,
+          "improved": 48,
+          "observed_layer_samples": 48,
+          "order_pct": [
+            -2.3551464106462805,
+            -2.6255099629260092
+          ],
+          "test_sum_us": 20341.1823345
+        },
+        "generic_to_paired": {
+          "base_sum_us": 20761.0423345,
+          "cases": 66,
+          "change_pct": 13.156848642232589,
+          "improved": 0,
+          "observed_layer_samples": 48,
+          "order_pct": [
+            12.980576213540829,
+            12.988305138221023
+          ],
+          "test_sum_us": 23492.541251
+        }
+      },
+      "fixture_sha256": "b9cfb66ec0b5d551822ffc2c3735c4e7e0ff16b5f076483b1383adbaf2197eca",
+      "plan_sha256": "73d3c98201c20be9f779509b65a3ba9ea4609f9218e32f36e439554904d42ae8",
+      "probe_sha256": "8919e0a7f0bdc1a9ccb0c6e96c7c0be837746592ca7bf512ef718852a6be0a8d",
+      "release_sha256": "3cd1b6732194540a08f3da6050e43184eefe995a779d003ecdc29dd4d78ea148",
+      "scope": "g01-unified-q2-down-pairs-20261212-r2",
+      "strong_sha256": "3be193d0cac3b7cb75299f6e9903f847855a6d4feb2e130da65b29e96350043c",
+      "timed": true,
+      "verified_files": 24
+    }
+  }
+}

@@ -8,7 +8,7 @@ typedef struct {
     unsigned cursor, trace_head;
     lie_schedule_event events[LIE_SCHEDULER_TRACE_CAPACITY];
 } lie_scheduler;
-void lie_scheduler_init(lie_scheduler *);
+void lie_scheduler_init(lie_scheduler *, unsigned max_active);
 void lie_scheduler_count(lie_scheduler *, uint64_t *);
 unsigned lie_scheduler_pick(uint32_t mask, unsigned cursor);
 void lie_scheduler_record(lie_scheduler *, const lie_schedule_event *);

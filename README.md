@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
-[0.1.0-alpha release notes](docs/releases/0.1.0-alpha.md) · [Quickstart](docs/guides/USAGE.md) · [Model support](docs/guides/MODELS.md)
+[0.1.1-alpha release notes](docs/releases/0.1.1-alpha.md) · [0.1.0-alpha release notes](docs/releases/0.1.0-alpha.md) · [Quickstart](docs/guides/USAGE.md) · [Model support](docs/guides/MODELS.md)
 
 On Strix Halo gfx1151, the optimized Qwen Flash Next provider selects
 guarded multi-session AR and greedy MTP decode for the admitted original
@@ -10,10 +10,307 @@ on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
 `LIE_DIAG_QWEN_MTP_BATCH=0` select the isolated reference for diagnosis.
 [Benchmark and regression notes](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md#guarded-default-decode).
 
-The optimized gfx1151 F32 provider reuses K/V loads across three query
-heads through 8,192 physical tokens and across two through 262,144.
-This applies to full 2,048-token AR C1 prefill chunks on original
-Antirez Q2 and Q4.
+[Development measurements](docs/PROGRESS.md#december-18--gufo-q8-mtp-target-on-q2-c8)
+cover a separate opt-in Q8 verification projection on Halo Q2.
+Both comparison arms use identical sparse prefill. The projection
+does not select a prompt path or change the shipped defaults.
+
+The server, multi-slot C17 core and multi-user `synapse-lie-bench --suite core` default to
+[`cold-exclusive`](docs/reference/ABI.md#multi-user-benchmark-scheduling).
+One prompt at a time owns prefill across chunks and asynchronous waits,
+including the remaining suffix of a partial KV hit. Only a cold prompt
+pauses decode. After release up to eight eligible sequences can decode
+together. A full KV hit skips prefill. Direct C1 and single-user benchmarks keep
+`fair`. Check the `scheduler_policy` fields before comparing historical
+benchmark results.
+On Halo, the [C8 attention diagnostics](docs/reference/ABI.md#isolated-c8-prefill-diagnostics)
+separate the first prompt chunk from later chunks. In the
+[Q2 AR screen](docs/PROGRESS.md#december-18--q2-c8-sparse-prefill-on-halo),
+the sparse option cut mean cohort time from 68.22 to 61.29 seconds.
+Median aggregate decode fell 2.27%. In the separate
+[MTP screen](docs/PROGRESS.md#december-18--q2-c8-sparse-mtp-on-halo),
+median PP increased 15.25% and median TG changed by +0.05%.
+Both new switches default off.
+The [Spark Q2 staggered HTTP check](docs/PROGRESS.md#december-18--spark-q2-staggered-http-turns)
+found one prompt at a time, zero decode starts during ten cold turns
+and 47 eight-row decode batches. All 11 completed responses matched
+C1 token for token. This development check used a 16K context limit.
+A [longer Spark Q2 check](docs/PROGRESS.md#december-18--spark-q2-long-prompt-with-seven-active-decoders)
+kept all seven peer decoders paused for 73 chunks of one 149,067-token
+cold prompt. The first subsequent batch served all eight users.
+Both builds matched C1 across 693 generated tokens.
+
+In the [Spark Q2 development check](docs/PROGRESS.md#december-18--standard-spark-c8-after-the-gate-correction),
+eight serial PP2048 prompts precede 128 eight-row decode batches.
+The [shared gate correction](docs/PROGRESS.md#december-18--spark-q2-shared-gate-order)
+matches the one-active-user logits on this prompt. Four AR walks
+measure median aggregate PP / TG of 2,426.05 / 81.36 tokens/s. This direct
+benchmark uses identical inputs and excludes client queueing.
+
+The [eight-user 8K trace](docs/PROGRESS.md#december-18--q2-c8-serial-prefill-and-decode-paths)
+records four consecutive chunks per cold prompt and zero decode starts
+inside those turns. A decode batch can run between complete prompts.
+The same rule held in the [Q2 MTP verifier comparison](docs/PROGRESS.md#december-18--q2-down-selection-at-c8)
+with either one or two down launches per full verification layer.
+In [separate ordinary runs](docs/PROGRESS.md#december-18--q2-c8-verifier-clocks)
+AR reached 88.41 aggregate decode tokens/s and both MTP variants
+rounded to 87.26. At this prompt length the median first AR token
+event arrived after 6.98 seconds for the first slot and 57.71 for
+the last. These timings include queueing inside the benchmark.
+
+The [fixed Q2 C8 comparison](docs/PROGRESS.md#december-17--fixed-q2-c8-prompt-ownership)
+checks 24 one-chunk prompts alongside the four-chunk controls. Raw
+decode grants differed between MTP probes and the frozen review failed.
+The offline analysis keeps the optional path experimental.
+
+The [Q4 HTTP trace](docs/PROGRESS.md#december-17--q4-http-cold-intervals)
+shows one uninterrupted cold prompt at a time and decode batches growing
+to eight rows. The earlier direct C8 rates used FAIR.
+
+The [Q2 C8 RAM check](docs/PROGRESS.md#december-17--q2-partial-ram-results)
+matched all 48 cold states and output streams after restoring 6,144 tokens
+per user and computing only the remaining 2,048.
+
+The [eight-user HTTP restart](docs/PROGRESS.md#december-17--q2-c8-http-ssd-restart)
+verified the same serial prefill rule after a real SSD restore. One
+prompt owns all of its chunks. Cold turns pause decode. A validated
+partial hit lets peer decodes run between chunks of its own suffix.
+
+The [staggered HTTP check](docs/PROGRESS.md#december-17--staggered-q2-http-turns)
+verified that six ongoing streams paused for a cold prompt and resumed
+after its cancellation. AR and MTP each reached eight-row decode.
+A ninth request received HTTP 429. A restored suffix held the prefill
+turn while other users could decode between its chunks.
+
+On Strix Point, the [dense F32 check](docs/PROGRESS.md#december-18--point-dense-f32-prefill)
+improved PP2048 by 4.09% at C1 and 4.00% at C8 on the original
+Unsloth UD-Q4_K_XL profile. The measured candidate kept the
+December AR token sequence and both boundary hashes. October
+prefill and task quality remain under review.
+
+The [mixed C8 check](docs/PROGRESS.md#december-17--mixed-q2-c8-prompt-traces)
+alternated four cold prompts with four partial RAM hits in each cohort.
+Only one prefill advanced at a time across 112 chunks. No decode
+started inside a cold turn. Twelve batches advanced between chunks
+of validated RAM suffixes. All 32 outputs and states matched cold
+controls, including four failed correction tasks per mode.
+
+The [source default](docs/PROGRESS.md#december-17--automatic-c8-q2-prompt-selection)
+now enables Panel16 and deferred HC for the first four aligned 2K
+shared-target Q2 MTP text chunks on gfx1151 with eight slots, 16K context
+and 2K chunk capacity. AR already admitted both routes. The measurements
+below used explicit selectors on the preceding build.
+
+The [verification comparison](docs/PROGRESS.md#december-17--q2-c8-verifier-comparison-with-serial-prefill)
+held those prompt kernels fixed. MTP improved from 78.75 to 86.71
+aggregate decode tokens/s with deferred GDN and packed HC up, versus
+88.45 in AR. The source selects these verifier paths independently
+on the same eligible Q2 allocation.
+
+The [rebuilt C8 comparison](docs/PROGRESS.md#december-17--rebuilt-q2-c8-controls)
+measured 1,154.24 PP and 88.31 aggregate TG in automatic AR, and
+1,151.58 PP and 86.87 aggregate TG in automatic MTP. Four separate
+traces showed 32 consecutive cold turns, with decode paused for
+all four chunks of each prompt. Eight rows decoded after the last turn.
+
+The [eight-user Q2 task check](docs/PROGRESS.md#december-17--q2-serial-task-quality)
+found no decode starts during 64 complete cold prefills. Eight rows
+resumed after the final prompt of each cohort. AR and all three MTP
+settings passed 8/8 direct and 4/8 corrected tasks with identical outputs.
+In [eight single-user controls](docs/PROGRESS.md#december-17--q2-corrected-tasks-at-one-and-eight-slots),
+the same four corrections failed. All 331 generated IDs and all 1,024
+observed sections at the end of prefill matched between C1 and C8 AR.
+
+The [four-chunk Q2 C8 check](docs/PROGRESS.md#december-17--q2-c8-four-chunk-turns)
+found zero new decodes during each serial cold prompt. The default
+server and multiuser bench allow one eligible decode batch between
+cold turns. A partial hit keeps its suffix serial and permits decode.
+At 8K per user, pooled PP/aggregate TG in tokens/s were
+AR 1153.28/88.23, MTP 1152.17/86.28, MTP narrow 1151.41/86.55.
+
+The [Q2 C8 credit recheck](docs/PROGRESS.md#december-17--q2-c8-credit-recheck)
+used 2048 prompt tokens per user. All 24 traced cold prompts ran
+serially with decode paused. After release the eligible batch grew
+to eight rows. The decode-only selector improved aggregate TG from
+93.04 to 93.32 tokens/s. The prefill ranges overlap. It remains opt-in.
+
+[Q2 narrower MTP groups](docs/PROGRESS.md#december-17--q2-narrower-mtp-groups)
+extended two-position verification to groups of two through seven
+users in a diagnostic run. The extra 11 calls saved about 63 ms per
+cohort. Mixed groups cost more. The option remains experimental.
+
+[Q2 decode by batch width](docs/PROGRESS.md#december-17--q2-decode-by-batch-width)
+shows why the full group and the end of a run need separate checks.
+With serial prefill, the diagnostic MTP probes delivered 94.50 tokens/s
+at eight rows and 64.40 after the first completion. AR delivered 91.69
+and 69.14 respectively. The original reviewer rejected the added clock
+record. Offline replay verified the clocks. Use the ordinary balanced
+comparison for end-to-end conclusions.
+
+The [matched Q2 AR and MTP run](docs/PROGRESS.md#december-17--matched-q2-ar-and-mtp)
+on the shared core confirmed 24 exclusive intervals across three probes.
+For eight cold 8K prompts, Panel16 and deferred HC raised MTP prefill
+from 1,132.80 to 1,152.65 tokens/s (+1.75%) against 1,152.10 in AR.
+Aggregate decode reached 88.29 tokens/s in AR, 78.58 in ordinary MTP
+and 78.74 with both prompt switches. Verification stayed unchanged.
+
+The [Q2 C8 MTP traces](docs/PROGRESS.md#december-17--eight-serial-q2-prompts)
+cover eight distinct 8K prompts in each of two runs. All 16 cold
+intervals completed four chunks without another prompt or a decode
+starting. Each release let every eligible sequence decode together,
+from one row after the first prompt to eight after the last.
+
+In the [Q4 C8 cold-exclusive measurement](docs/PROGRESS.md#december-17--q4-c8-cold-exclusive-timings)
+with eight distinct 2K prompts, grouped prefill improved pooled PP by
+10.68% in AR and 10.64% in MTP. The same 128 output streams matched the
+AR controls. Aggregate TG remained near 72 and 86 tok/s respectively.
+Those measurements used an explicit switch, the existing Q4 row table
+and 16K capacity. The [automatic selection](docs/reference/ABI.md#q4-c8-dense-prefill-control)
+additionally checks cold ownership and disables itself with KV retention.
+The [automatic route check](docs/PROGRESS.md#december-17--automatic-q4-c8-route-on-original-weights)
+confirmed 12 grouped host calls per prompt in both modes. All 32
+streams matched the earlier AR controls.
+
+In a [single-user prefill experiment](docs/PROGRESS.md#december-17--isolate-key-prefetch-in-ar),
+AR ran the same dense F32 attention kernel as MTP with zero draft tokens.
+Q2 improved in four paired trials. Q4 varied too much to pass the same
+check. In the [separate warmed core comparison](tools/qualification/qwen-mtp-confidence/README.md#warm-process-control),
+both improved in both orders. The [integrated build](tools/qualification/qwen-mtp-confidence/README.md#native-short-c1-replay)
+showed a smaller Q2 gain (+0.45%) and a Q4 loss (−0.25%) in one order.
+The development switch stays opt-in. The dense predictor recorded zero
+prefill calls across both layouts.
+
+On [eight simultaneous 8K prompts](docs/PROGRESS.md#physical-c8-comparison-on-december-16), development
+build `cb6048206` with FAIR reached aggregate decode rates of
+89.14 AR / 79.02 MTP on Q2 and 72.84 / 70.67 on Q4 in tokens/s.
+MTP saved dispatches but increased time per dispatch.
+The [reverse-order comparison](docs/PROGRESS.md#halo-c8-start-order-on-december-16)
+did not reproduce the initial Q4 AR prefill loss. On Q2, MTP prefill
+was 1.83% and 1.99% below AR in the two windows. The repeat measured
+89.33 AR / 79.48 MTP on Q2 and 72.99 / 71.34 on Q4 in aggregate decode.
+The mode order remained fixed.
+
+The [fixed-build Q2 comparison](docs/PROGRESS.md#q2-c8-mode-order-on-december-16)
+alternated the starting mode. MTP trailed AR in all four pairs. Aggregate
+prefill was 1,160.56 AR / 1,138.77 MTP and decode was 89.42 / 79.28
+tokens/s. All 64 sequences matched their archived controls.
+The [paired GPU traces](docs/PROGRESS.md#q2-c8-prefill-dispatch-on-december-16)
+confirm different recurrent and residual kernels in all 32 prefill chunks.
+A [separate MTP experiment](docs/PROGRESS.md#q2-c8-prefill-selectors-on-december-16)
+enabled both prefill paths together. Prefill rose 1.39% and decode changed
+by −0.11% against the same executable with both options off. The control
+varied by 2.00% in prefill. Both options remain experimental.
+The [device traces](docs/PROGRESS.md#mtp-selector-traces-on-december-16)
+confirm the intended changes in all 32 chunks. The two MTP runs had
+identical decode launch signatures and the same 12,816 restore calls.
+
+On the [six-stream HTTP test](docs/PROGRESS.md#december-16--staggered-halo-http-replay),
+two late prompts received first content 24–29% sooner with
+`cold-exclusive` than with FAIR. Peer p99 content gaps rose to 2.31–2.36 s
+on Q2 and 4.98–5.30 s on Q4. With the exclusive policy, aggregate decode
+reached 95.33 AR / 122.32 MTP on Q2 and 82.14 / 99.51 on Q4 in tokens/s.
+Q2 MTP was 1.22% below the December 10 median. Attribution remains open.
+The [same-window Q2 MTP recheck](docs/PROGRESS.md#december-16--q2-mtp-staggered-pairs)
+found overlapping decode ranges in one of two pairs per policy.
+Cold-exclusive HTTP output still fell 1.00% and 0.38%, with longer
+p99 content gaps for existing clients.
+
+[Integrated state evidence](docs/PROGRESS.md#december-18--q2-c1-independent-prefill-paths-through-32k)
+Halo Q2 C1 diagnostic through 32K. All 10,240 output IDs matched
+their own AR or MTP reference. The four MTP settings agreed across
+135 state sections at each of 16 boundaries. State capture excludes
+these runs from throughput comparisons.
+
+[First-block evidence](docs/PROGRESS.md#december-18--q2-c1-first-block-with-the-release-allocation)
+Halo Q2 C1 MTP, cold 2K at 262,273 positions. The private
+deferred HC trial changed prefill from 1674.24
+to 1696.03 tokens/s (+1.301%).
+PP cleared the screen. TG within bounds. The 4K row is a restored increment.
+
+[Q2 timing data](docs/PROGRESS.md#december-18--q2-c1-timing-from-14k-through-32k)
+Halo Q2 C1 MTP, four pairs from 14K through 32K. The private
+extension measured PP 1245.46 to 1270.74 (+2.030%) and
+TG 35.389 to 35.371 (-0.050%) in tokens/s.
+PP cleared the screen. TG within bounds. All 16,384 generated IDs matched the historical MTP run.
+
+A [private Q2 C1 probe](docs/PROGRESS.md#december-18--q2-c1-prefill-routes-through-32k)
+found different AR and MTP prefill calls on all ten increments
+ending at 14K through 32K. Extending the MTP selection to match AR
+preserved the MTP state and logits at all 13 checked boundaries.
+The experiment leaves defaults unchanged and supplies no timing.
+
+[Automatic Q2 timing](docs/PROGRESS.md#december-18--q2-c1-automatic-prefill-timing-through-12k)
+Halo Q2 C1 build 1a271e339 compared automatic MTP against a control
+with both continuations disabled in four PP2048 / TG128 pairs between two AR walks.
+At 10K median prefill changed by +2.592% (4/4 wins), below the 3.116%
+control range. At 12K median prefill changed by +1.051% (2/4 wins). The prefill
+gain remains unconfirmed. Decode stayed within bounds at both depths
+(+0.030% and +0.075%).
+
+With 262,273 positions, [Halo Q2 C1 build `1a271e339`](docs/PROGRESS.md#december-18--q2-c1-automatic-prefill-through-12k)
+continues the AR prefill routes for full 2,048-token MTP text blocks
+ending at 10K and 12K. The automatic selection matched all five
+instrumented controls. [Earlier measurements with explicit switches](docs/PROGRESS.md#december-18--integrated-q2-c1-prefill-and-ssd-recovery)
+on `758edba95` showed +1.84% and +1.91% median prefill at those
+two increments. Decode changed by −0.04% and −0.10%.
+
+On development build `41dc051f6`, original Antirez Q2 also selects
+an ordered F32 score reduction for three sparse C1 prefill blocks
+on gfx1151. At 262,273 allocated positions, [paired measurements](docs/PROGRESS.md#december-16--automatic-sparse-attention-on-q2)
+show 3.12–3.37% higher median paired PP at 4K, 6K and 8K in AR and
+greedy MTP. The first 2K block and decode keep their earlier paths.
+[HTTP quality across the three blocks](docs/PROGRESS.md#december-16--q2-http-quality-beyond-8k)
+matched the control on all six paired requests.
+
+On the December 16 development build, original Antirez Q2 C1 selects
+four-head F32 attention and packed SSM input for the first dense
+2,048-token block at 262,273 allocated positions. With the release flags
+the [matched Halo comparison](docs/PROGRESS.md#december-16--automatic-q2-first-block-selection)
+measured 1,688.04 PP / 30.20 TG in AR and 1,673.79 PP / 37.57 TG
+in greedy MTP, in tokens/s. This check covers increments through 8K.
+In [separate HTTP checks](docs/PROGRESS.md#december-16--q2-http-quality-on-the-automatic-build),
+all 18 responses matched their earlier controls across three small tasks,
+two decode modes and three prefill settings.
+
+For original Antirez Q4 C1 AR, the optimized Halo development build
+selects four-head F32 attention on the first dense 2,048-token
+chunk at 262,273 positions. The [matched check](docs/PROGRESS.md#december-16--automatic-first-block-selection-on-q4-ar)
+measured 1,587.62 → 1,710.67 PP and 28.58 → 28.55 TG in tok/s.
+This comparison covers the first block only. Use
+`LIE_DIAG_F32_LONG_QUAD=0` for the diagnostic opt-out.
+
+The [Q4 walk through 8K](docs/PROGRESS.md#december-16--q4-stability-through-8k)
+repeated the first-block AR gain (1,588.36 → 1,707.77 PP in tok/s).
+AR at 4K and 6K and all four MTP depths missed timing limits.
+All 8,192 generated IDs matched. Longer-context stability remains open.
+
+The [Q4 storage experiment](docs/PROGRESS.md#december-16--q4-index-storage-at-release-capacity)
+saved 1.50 GiB per AR session and 1.62 GiB with MTP in the admission
+estimate. Just one of eight timing checks passed. The original layout
+remains the default.
+
+The [Q2 sparse attention test](docs/PROGRESS.md#december-16--sparse-q2-attention-at-release-capacity)
+improved incremental PP by 3.11–3.47% at 4K, 6K and 8K on Halo
+in C1 AR and MTP. It used the explicit switch at 262,273 allocated
+positions. At 2K the dense path stays unchanged.
+
+The [Q4 sparse attention test](docs/PROGRESS.md#december-16--sparse-q4-attention-at-release-capacity)
+saved 49–54 ms in GPU attention per sparse increment. Three of
+eight full-path timing checks passed. The automatic selection
+at 262,273 positions stays unchanged.
+
+At native capacity 4,096 the optimized Halo Q2 C1 path now selects
+Panel16 GDN and the following Q8 projection for the first 2,048-token
+text chunk. [The controlled test](docs/PROGRESS.md#december-16--native-q2-gdn-selection)
+on the preceding build isolated this change with one override. The
+new default measured 1,688.12 PP / 30.67 TG in AR and 1,683.39 PP /
+37.20 TG in greedy MTP. The larger allocation above already used that
+pair through the release flags.
+
+Outside first-block specializations, the optimized gfx1151 F32 path for
+full 2,048-token AR C1 prefill chunks on original Antirez Q2 and Q4
+reuses K/V loads across three query heads through 8,192 physical tokens
+and across two through 262,144.
 For full sparse chunks starting at 32K or later it shares one compact
 block list between the head pairs, using the existing indexer scratch.
 Beyond 64K the paired route requires that scratch span. If the span
@@ -24,14 +321,595 @@ path or `LIE_DIAG_F32_HEAD_PAIR_COMPACT=0` to disable compact block lists.
 Set `LIE_DIAG_F32_HEAD_TRIPLE_COMPACT=1` to try the three-head reader
 on the same compact block list during an eligible sparse chunk.
 
-The gfx1151 provider selects grouped F32 attention on ordinary original
-Antirez Q2 and Q4 C1 MTP target prefill at 262,273 allocated positions.
-The measured 256K prefill gains are 33.16% on Q2 and 30.62% on Q4 with
-identical generated token IDs. The automatic dispatch checks cover the
-measured allocation and fallback at 8K. Use
-`LIE_DIAG_QWEN_MTP_C1_F32_PREFILL=0` for the diagnostic reference or
-`LIE_DIAG_QWEN_MTP_C1_F32_PREFILL=1` for the cache-off diagnostic override.
+On the current guarded gfx1151 build, Antirez Q2 and Q4 use the
+same text prompt dispatch for AR and MTP. Context, model layout,
+chunk eligibility, available workspaces and C8 isolation still matter.
+The predictor starts on decode. Its first draft uses the retained
+target tail. The previous MTP-only attention and late prompt switches
+belong to historical builds. A [C1 phase check](docs/PROGRESS.md#december-18--shared-halo-prompt-dispatch-at-c1)
+on `9bc218034` observed zero predictor calls in PP2048, followed by
+active drafting only in MTP decode. Q2 and Q4 each matched 127
+common state sections and all logits across decoders. Q4 prefill
+still varied by run. [Reader diagnostics](docs/PROGRESS.md#december-18--q4-prompt-read-boundaries)
+located waits for n-gram rows on the original file. Record the
+weight source independently of the KV cache settings.
+
+[Build e53de50f4](docs/PROGRESS.md#december-18--qwen-predictor-starts-in-decode)
+also excludes the unused predictor call from the standard target
+source. Q2 and Q4 each matched across AR and MTP at both 2048 and
+512 tokens per chunk. Changing chunk size changed the output in
+both modes. Longer contexts, C8 and task quality need separate checks.
+
+The earlier grouped F32 experiment at 262,273 allocated positions
+measured 256K MTP prefill gains of 33.16% on Q2 and 30.62% on Q4 with
+identical generated IDs. These figures describe that experiment.
 [256K measurements](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md).
+
+The [release benchmark and separate matched 2K replay](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md#separate-matched-2k-replay)
+show different allocated contexts and RoPE modes. The paired short replay
+confirms slower MTP prefill in the published alpha on both original models.
+Its AR samples vary by run order.
+
+## G01 development checkpoints
+
+The [original Q2 AR repeat through 64K](docs/PROGRESS.md#december-18--original-halo-q2-ar-in-both-orders-through-64k)
+measures 1362.73 and 1362.08 tok/s in the 34K–64K band of the reverse
+pair. The [Q4 repeat through 32K](docs/PROGRESS.md#december-18--original-halo-q4-ar-in-both-orders-through-32k)
+shows the 8K→10K prefill step on both builds.
+
+The [Q4 lossless row backing replay](docs/PROGRESS.md#december-18--q4-ar-with-existing-lossless-row-backing)
+uses one build and corpus with original GGUF and existing sealed rows.
+At 10K–16K the two pairs reach 795.59 → 1184.89 and
+804.63 → 1293.07 PP tok/s. All generated IDs match. This qualifies the
+backing for the measured 16K C1 AR walk. The [follow-up through 32K](docs/PROGRESS.md#december-18--q4-ar-with-existing-lossless-row-backing-through-32k)
+measures 669.21 → 1130.66 and 707.11 → 1157.09 PP tok/s in the
+18K–32K band, with all 8,192 generated IDs matching. The 256K
+validation with the same backing stays open.
+
+The [original Q4 AR check](docs/PROGRESS.md#december-18--original-halo-q4-ar-with-the-two-binaries-in-both-orders)
+runs both retained binaries through 8K in both orders at the
+release allocation. Median pooled prefill is 1,185.45 and
+1,203.27 tok/s. All 32 generated streams match. A separate
+[page and reader diagnostic](docs/PROGRESS.md#december-18--original-q4-first-block-page-and-reader-attribution)
+measures 259–380 ms of exposed PLE wait on the first block in
+four current-build starts. The 256K walk results retain their
+own measurements and scope.
+
+On Strix Halo a [small HIP memory test](tools/qualification/row-backing/residency/README.md#fixed-address-context-growth)
+replayed one graph across two mappings and checked a copy across the
+page boundary. A [private Q4 C1 comparison](tools/qualification/row-backing/residency/context/README.md)
+then mapped a smaller initial range for selected arrays. Through 8K,
+both AR and MTP spent less time waiting for the reader in both pairs.
+AR restore and MTP load missed the acceptance criteria. A subsequent
+[20K diagnostic](tools/qualification/row-backing/residency/context/README.md#ten-frontier-diagnostic)
+matched all 10,240 archived token IDs across the first mapping extension.
+Restore regressed in both modes and MTP load remained slower. The
+production path still allocates the full session at creation.
+
+The [session lifetime check](tools/qualification/row-backing/residency/context/README.md#session-lifetime-and-initial-mapping)
+measured acquisition and close as well as restore. Sizing the initial
+mapping saved 6.83 and 13.74 ms combined over three late AR restores.
+Both MTP pairs missed a gate. The first 2K requests used identical
+mapping sizes but had very different waits for input pages. These
+results keep the alternative experimental.
+
+An [offline replay of the same Q4 walks](tools/qualification/row-backing/residency/context/README.md#prompt-pages-and-waits)
+also found a gap after 8K. With observed waits and page surveys
+accounted for separately, the MTP prefill remainder exceeded AR by
+82–87 ms per 2,048-token block at 10K–20K. A subsequent
+[Q4 dispatch comparison](tools/qualification/row-backing/residency/late/README.md)
+enabled the packed GDN panel and deferred residual for the shared MTP
+prompt under explicit overrides. It recovered 85 and 82 ms of that
+remainder in the two orders. Published rates still use the full timers.
+Decode took 32 ms longer over six blocks in the reverse order, so the
+experimental predicates remain out of production.
+
+The [automatic Q4 profile check](tools/qualification/row-backing/residency/late/profile/README.md)
+removed the five explicit overrides. After 8K the default C1 path
+stopped issuing wide down calls. Extending it through 20K in a private
+benchmark reduced prefill time in both AR and MTP. The continuations
+changed in all four pairs and three failed the decode timing requirement.
+The production cutoff stays in place. This profile requires one configured
+slot, so the result does not cover an eight-slot server.
+
+The [10K score comparison](tools/qualification/row-backing/residency/late/profile/README.md#fifth-block-decisions-at-10k)
+reproduced the change at the third generated token in fresh AR.
+Both profiles passed two pre-rendered 10K tasks. A subsequent
+[first-layer comparison](tools/qualification/row-backing/residency/late/profile/experts/README.md)
+found smaller errors with the extended profile for all ten routed
+experts on the last prompt token. Relative down error fell from
+1.2497% to 0.0556% against the decoded Q4 weights.
+
+The [fixed continuation check](tools/qualification/row-backing/residency/late/profile/forced/README.md)
+keeps 128 decode IDs identical. Full fresh 10K AR prefill improved
+35.17% and 27.54% in the two orders. Fixed decode changed +2.26%
+and −0.33%. The measured private profile is available for further
+qualification via `LIE_DIAG_QWEN_Q4_PREFILL_20K=1` in the integrated
+gfx1151 build. The engine reads this option at creation for C1 text
+prefill only. The [integrated 10K comparison](tools/qualification/row-backing/residency/late/profile/integrated/README.md)
+measured AR PP gains of 30–36% and MTP PP gains of about 28%.
+All eight natural-stop task checks passed. Free TG128 changed
+continuation at the third token. The default stays at 8K pending
+broader quality checks and evidence for the remaining frontiers.
+The option does not select a decode kernel.
+
+In the [12K AR control](tools/qualification/row-backing/residency/late/profile/integrated/choices/README.md),
+changing only the fifth prefill block affected the first choice
+after restoring the 10K snapshot. Changing only the sixth block
+also affected it. Keep the faster prefill available for testing and
+measure decode on identical continuations as well as free generation.
+The original CPU review failed on decimal rounding. The corrected
+offline review retained the failure and verified the recorded scores.
+
+The [14K component comparison](tools/qualification/row-backing/residency/late/profile/integrated/choices/components/README.md)
+reproduced the change from ID 11 to 248068 with six identical
+preceding draws. The wide expert path was sufficient. Adding the
+GDN panel and deferred HC left all 640 later corpus score vectors
+unchanged relative to wide alone. Against the 8K cutoff, the wide
+path changed 15 top choices. Broader task quality remains open.
+
+The [projection crossover](tools/qualification/row-backing/residency/late/profile/integrated/choices/components/projection/README.md)
+kept ID 11 with either gate/up or down changed in isolation. Only
+the combination selected 248068 on this history. The combined
+projection was closest to the F64 reference on the sampled row.
+Keep the 8K cutoff pending independent task checks.
+
+In two [14K natural-stop chat tasks](tools/qualification/row-backing/residency/late/profile/integrated/choices/components/projection/natural/README.md),
+both prompt profiles applied the corrected case label and returned
+the exact integer in JSON. Outputs matched in each pair. These C1
+results leave other tasks and multi-user quality open.
+
+The historical [late MTP target control](docs/reference/ABI.md)
+required both the extended Q4 profile and
+`LIE_DIAG_QWEN_Q4_MTP_LATE_PREFILL=1`. The current guarded build uses
+the same late panel and residual gates with either decoder.
+In the [10K shared prefill screen](tools/qualification/row-backing/residency/late/profile/integrated/README.md#separate-mtp-prefill-paths-at-10k)
+both operations together improved MTP PP from 1,378.08 to 1,398.83
+tokens/s. AR measured 1,406.56. All 128 generated IDs matched across
+the five settings. The TG change within MTP reversed sign between
+orders. That comparison covered prefill qualification.
+
+The [Q4 C8 attention experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-unprofiled-attention-comparison)
+on Halo used eight 2K prompts, MTP and the same binary in both orders.
+The existing F32 selector raised prefill throughput 8.88% and 8.01%.
+Aggregate decode fell 0.26% and 0.59%, exceeding control variation.
+All 8,192 output IDs in that unprofiled comparison matched the AR
+control. The [development selector](docs/reference/ABI.md#q4-c8-dense-prefill-control)
+`LIE_DIAG_QWEN_Q4_C8_F32_PREFILL=1` now admits the initial dense
+prompt independently of decode and of the C1 text selector. The
+rates above belong to the earlier private build.
+
+In the [native C8 crossover](tools/qualification/qwen-mtp-confidence/README.md#native-prompt-selector-december-17),
+the median job prefill fell from 1,405 to 1,291 ms in AR and
+1,404 to 1,291 ms in MTP. Across 16 cohorts all 128 output
+streams matched their respective AR controls. Slower jobs
+reversed the pooled prefill effect when the order changed.
+The selector remains opt-in pending a reproducible phase gain.
+In a [separate diagnostic](tools/qualification/qwen-mtp-confidence/README.md#per-prompt-crossover-inside-one-process),
+the grouped path finished prefill sooner on 13 of 16 matched pairs.
+Higher row-reader waits outweighed the advantage on the other three.
+All 32 streams matched the original outputs.
+In a [second instrumented check](tools/qualification/row-backing/residency/README.md#c8-worker-reads),
+worker I/O matched process read bytes on 32/32 calls. The largest
+wait reached 860 ms. All 16 pairs improved outside the wait and
+10/16 improved with the full cost included.
+
+With the [existing lossless row table](tools/qualification/qwen-mtp-confidence/README.md#native-c8-prefill-with-a-sealed-row-table)
+available on both arms, all 64 streams matched. The first comparison
+measured 1,593.62 AR and 1,593.42 MTP prefill tok/s on the grouped path.
+MTP prefill cleared its timing screen. AR improved twice but the two
+controls varied by 36.35%. In reverse order AR prefill improved from
+1,461.94 to 1,590.82 tok/s with aggregate decode at 72.13 in both
+arms. MTP improved by 2.21% overall but one pair lost 0.49%.
+Across both orders, 32/32 AR and 26/32 MTP jobs had lower prefill
+times. All 128 streams matched. These are C8 development results
+with the existing decoder in both arms. Task quality on the C8
+server remains open.
+
+The [Halo Q2 C8 input comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-input-crossover)
+uses one binary with two sets of eight physical 8K prompts. MTP reaches
+100.42 tok/s on the December 4 inputs and 79.16 on December 11 inputs.
+Four streams in the first set repeat just two token IDs each.
+[Per-run acceptance and phase times](docs/development/validation/g01-halo-c8-inputs-2026-12-12.json).
+
+The [Q2 C8 verifier diagnostics](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-target-hc-projection)
+isolate recurrent buffer exchange, packed HC up and the
+[Q8 output tile](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-target-q8-output)
+on the December 11 inputs. Each comparison retains an AR control and
+four uninstrumented MTP runs. With the Q8 tile, mean aggregate MTP
+decode changes from 79.23 to 79.19 tok/s against 89.79 in AR.
+The two pairs move in opposite directions.
+All three switches default to off.
+
+The [Q2 down comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-down-specialization)
+checks why fewer MTP calls can take longer. On these inputs, shared
+target calls fall from 133 to 92 while the positions they process
+rise from 1,022 to 1,369. Seven single calls and 330 accepted drafts
+bring the 687 batched user advances to 1,024 output tokens.
+
+The [short IQ2 group comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-short-iq2-groups)
+saves 4.27% on the isolated gate/up operator. On original Q2 at C8,
+aggregate decode is 89.99 tok/s in AR. Mean MTP decode moves from
+79.35 to 78.81 tok/s, with opposite changes in the two pairs. All six
+runs match the archived output IDs. Production dispatch stays unchanged.
+
+The [follow-up control](docs/development/validation/g01-halo-c8-order-2026-12-12.json)
+repeated four MTP runs with the same binary and settings.
+[Review failed](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-run-order)
+because one stream changed its draft counts despite identical output.
+These readings are excluded from performance claims.
+
+In the [Halo Q4 adaptive MTP comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-zero-draft-timing),
+grouping expert work when no draft is proposed changes mixed C8 aggregate
+decode from 69.03 to 69.88 tok/s. Both configurations preserve all greedy
+output IDs. The candidate misses the predeclared follow-up gate. The switch defaults off.
+
+The [Halo Q2 draft filter comparison](docs/development/validation/g01-halo-c8-filter-cost-2026-12-12.json)
+uses a single development build at C8. Pooled aggregate TG in tok/s for AR,
+fixed MTP, adaptive MTP and filtered MTP is 89.03 / 78.67 / 84.32 / 84.98
+on mixed inputs and 87.76 / 101.06 / 98.95 / 98.47 on repetitive inputs.
+The latter include four streams with only two distinct output IDs each.
+AR leads on mixed input. Fixed MTP leads on repetitive input.
+The 0.60F confidence filter remains experimental.
+See [timing and criteria](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-filter-timing).
+
+The [Halo Q2 predictor KV comparison](docs/development/validation/g01-halo-c8-kv-cost-2026-12-12.json)
+uses a single development build at C8. Pooled aggregate TG in tok/s for AR,
+fixed MTP, adaptive MTP and adaptive KV-only is 88.87 / 78.13 / 84.62 / 84.73
+on mixed inputs and 87.32 / 100.29 / 98.18 / 98.34 on repetitive inputs.
+The latter include four streams with only two distinct output IDs each.
+The KV-only option remains experimental. [Timing and criteria](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-predictor-maintenance-cost).
+
+The [adaptive C8 experiment](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-adaptive-mtp-verification)
+reports pooled aggregate TG for AR, fixed MTP and adaptive MTP on original
+Q2. The rates are 88.84 / 78.16 / 83.21 tok/s on the mixed inputs and
+87.04 / 100.01 / 98.50 on the more repetitive set. Adaptive MTP stays
+off by default after the [two-order comparison](docs/development/validation/g01-halo-c8-vector-cost-2026-12-12.json).
+The separate [Q2 and Q4 traces](docs/development/validation/g01-halo-c8-vector-trace-2026-12-12.json)
+check draft acceptance and state advancement.
+
+The [full Halo C8 rebuild](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-clean-build-after-the-predictor-repair)
+uses eight 8K prompts, chunk 2,048 and greedy TG128 per user.
+After the compact predictor repair, aggregate decode on these inputs
+is 72.12 AR and 70.56 MTP for Q4, 87.26 AR and 78.26 MTP for Q2, in tok/s.
+All 8,192 output IDs match their references. The [paired measurements](docs/development/validation/g01-halo-c8-clean-2026-12-12.json)
+compare modes on one build. They do not measure a speedup from the repair.
+
+The December 12 [unified Halo C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#unified-halo-c1-release-walk-through-256k)
+matches all 512 output streams of the December 5 release on the same
+physical inputs. Relative to the release, median frontier Q2 AR PP rises
+10.10%. MTP TG rises 7.14% Q2 and 10.73% Q4. The Q4 AR first frontier
+varies substantially across runs. [Matched frontiers](docs/development/validation/g01-halo-unified-walk256k-2026-12-12.json).
+
+The December 11 Halo [C1 corpus walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#current-halo-c1-release-walk-through-256k) places the December 5 release, the December 10 integrated build and `67bce4242` on the same physical Q2/Q4 input and timer. All 512 output streams match. Against December 10, median frontier MTP TG rises 2.67% for Q2 and 9.90% for Q4. Median Q4 AR PP falls 6.15%. These are single-walk depth comparisons. [Measured frontiers](docs/development/validation/g01-halo-c1-current-walk256k-2026-12-11.json).
+
+The Spark Q4 development build `162ab9784` groups partial prefill chunks
+from 1,024 to 2,047 rows. Same-binary C1 AR at 7,676 physical tokens
+improves whole-prompt PP by 48.65% and 49.23% in two pairs with chunk2048,
+TG128 and cache off. All measured IDs and logit hashes match the qualified
+opt-in, including the 1,024-token cutoff. [Paired data](docs/development/validation/g01-spark-q4-grouped-tail-default-2026-12-12.json).
+
+Each comparison uses 2,048 physical prompt tokens, chunk2048, capacity4096,
+C1 and cache off. Halo reports harmonic means and Spark reports medians in
+tokens/s. The native-reference and packed shared-down comparisons use ABBA
+followed by BAAB, with four samples per arm. The IQ2-only Spark diagnostic retains the
+earlier FP8 policy. The Q2_K down and later Q8 comparisons use original weight
+precision in both arms. The Spark GDN and packed Q8 QSA comparisons use
+opt-in qualification builds. The [December 5 release walk](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-12-05/README.md)
+uses a separate context and checkpoint protocol.
+
+| Case | Output tokens | Control PP / TG | Candidate PP / TG |
+| --- | ---: | ---: | ---: |
+| Halo Antirez Q2 MTP | 128 | 1,403.76 / 35.297 | 1,518.72 / 35.291 |
+| Halo Antirez Q4 MTP | 128 | 1,469.39 / 33.670 | 1,599.55 / 33.683 |
+| Halo Antirez Q2 MTP · dense F32 finalization | 128 | 1,523.62 / 34.543 | 1,592.17 / 35.253 |
+| Halo Antirez Q4 MTP · dense F32 finalization | 128 | 1,598.00 / 33.125 | 1,668.30 / 33.681 |
+| Halo Antirez Q2 MTP · verified short default | 128 | 1,518.05 / 34.587 | 1,586.27 / 35.374 |
+| Halo Antirez Q4 MTP · verified short default | 128 | 1,598.77 / 32.647 | 1,665.60 / 33.565 |
+| Spark Antirez Q2 AR · IQ2 kernel only | 32 | 1,118.44 / 29.205 | 1,916.44 / 29.177 |
+| Spark Antirez Q2 AR · restore original weight precision | 32 | 1,917.22 / 28.998 | 1,794.73 / 28.876 |
+| Spark Antirez Q2 AR · original Q2_K down kernel | 32 | 1,798.45 / 28.971 | 1,923.87 / 28.928 |
+| Spark Antirez Q2 AR · original Q8 warp geometry | 32 | 1,924.19 / 28.941 | 1,952.71 / 28.817 |
+| Spark Antirez Q2 AR · GDN Q8 without code preparation | 32 | 1,952.29 / 28.853 | 1,751.12 / 28.826 |
+| Spark Antirez Q2 AR · GDN Q8 with startup code preparation | 32 | 1,951.54 / 28.786 | 2,056.09 / 28.850 |
+| Spark Antirez Q2 AR · corrected PLE token history order | 32 | 2,073.99 / 28.765 | 2,054.66 / 28.883 |
+| Spark Antirez Q2 AR · original F16 complete-tile HC | 32 | 2,066.74 / 28.795 | 2,167.46 / 28.750 |
+| Spark Antirez Q2 AR · original Q8 GDN output projection | 32 | 2,164.78 / 28.777 | 2,206.90 / 28.733 |
+| Spark Antirez Q2 AR · original F16 exact-subset HC-down | 32 | 2,210.55 / 28.729 | 2,243.43 / 28.752 |
+| Spark Antirez Q2 AR · packed Q8 QSA candidate | 32 | 2,265.76 / 28.766 | 2,272.71 / 28.604 |
+| Spark Antirez Q2 AR · direct typed GDN prefill | 32 | 2,259.70 / 28.611 | 2,291.20 / 28.679 |
+| Spark Antirez Q2 AR · guarded Q8 QSA output candidate | 32 | 2,297.72 / 28.739 | 2,304.43 / 28.521 |
+| Spark Antirez Q2 AR · original F16 HC injection | 32 | 2,334.54 / 28.476 | 2,352.78 / 28.457 |
+| Spark Antirez Q2 AR · parallel HC write and normalization | 32 | 2,356.55 / 28.470 | 2,375.68 / 28.495 |
+| Spark Antirez Q2 AR · exact F32 decode with workspace reclaim | 32 | 2,353.46 / 28.390 | 2,369.44 / 29.041 |
+| Spark Antirez Q2 AR · native versus integrated without exact F32 | 32 | 2,398.05 / 29.144 | 2,372.27 / 28.482 |
+| Spark Antirez Q2 AR · native versus guarded release preset | 32 | 2,386.49 / 29.213 | 2,374.31 / 28.940 |
+| Spark Antirez Q2 AR · packed shared down with joined gate/up | 32 | 2,400.26 / 29.018 | 2,404.29 / 28.963 |
+| Spark Antirez Q2 AR · native versus combined Q8 candidate | 32 | 2,410.07 / 29.153 | 2,409.57 / 28.968 |
+| Spark Antirez Q4 AR · exact grouped prefill candidate | 32 | 141.77 / 25.867 | 316.82 / 26.230 |
+| Spark Antirez Q4 AR · shared Q8 matrix prefill | 32 | 316.33 / 26.099 | 319.06 / 26.131 |
+| Spark Antirez Q4 AR · two outputs per warp in grouped MXFP4 down | 32 | 318.93 / 25.968 | 403.74 / 26.047 |
+| Spark Antirez Q4 AR · aligned grouped Q4_K gate/up default | 32 | 444.39 / 25.627 | 493.25 / 25.650 |
+| Spark Antirez Q4 AR · restored single-row decode | 32 | 492.12 / 25.623 | 492.60 / 25.932 |
+
+The combined Q8 candidate matches all 256 output IDs in the 2K comparison.
+Median prefill is within 0.02% of the native build and median decode is
+0.63% lower. A separate four-case quality check matches all 1,513 output
+IDs and finish reasons, including two responses that reach the token cap
+and an incomplete memo rewrite.
+[Matched Spark Q8 comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-q8-versus-native-at-fixed-2k).
+
+The original Q4 grouping comparison uses one resident warmup before each
+of four same-binary trials. The 2K prefill and decode logit hashes and
+all generated IDs match the archived Q4 control. Separate device traces
+verify that the local Spark release preset selects both grouped operators
+at 2,048 prefill rows.
+[Matched Spark Q4 comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#grouped-q4-original-weight-comparison-at-2k).
+
+The normal Spark Q4 development build restores the measured single-row
+decode kernels. Both fixed-2K pairs gain 1.04–1.12% TG with exact output
+IDs and logit hashes. Prefill changes by −0.004% and +0.307%.
+[Matched decode comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-matched-normal-q4-c1-decode-at-fixed-2k).
+
+The shared Q8 comparison measures original Q4 AR using the grouped path
+in both settings. The prefill gain is 0.86–0.99% across the two pairs.
+Generated IDs and three separate quality-task outputs match. The
+changed floating-point order produces different logit hashes. A separate
+device check verifies automatic dispatch in the guarded grouped
+2,048-row path.
+[Shared Q8 timing and qualification](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-common-q8-paths-and-routed-q4-attribution).
+
+The grouped MXFP4 down comparison reuses each activation vector across
+two output rows per warp. Both original-Q4 AR pairs gain 26.38–26.66%
+PP with the same generated IDs and logit hashes. The local timing and
+trace replay passes after the remote collector's finalizer error.
+Both arms pass three cold serving tasks. The rebuilt development
+preset selects the variant for grouped 2,048-row prefill with
+the standard route tile.
+[Original Q4 results and release receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-mxfp4-down-at-fixed-2k).
+
+The rebuilt aligned gate/up default uses the same original Q4 weights
+and reduction as the opt-out. The two fixed-2K pairs gain 10.78–10.99%
+prefill, with matching logits, output IDs and decode dispatch.
+[Matched stage and timing evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4_k-aligned-gateup-transport).
+
+The same Spark builds run one matched original Q2 walk each through
+262,015 physical tokens. At that frontier the observed native and
+candidate prefill rates are 1,761.52 and 1,411.63 tok/s. All 768
+generated IDs match.
+[Matched Spark Q8 walk through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-q8-versus-native-through-256k).
+
+The same-source deep QSA comparison measures 1,409.14 → 1,757.29 tok/s
+PP at 262,015 positions with refinement OFF and ON. Both ABBA pairs
+preserve output IDs and prefill logits. The original-model dispatch capture
+and release-preset confirmation use separate scopes documented below.
+[Measured Spark refinement](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-deep-qsa-refinement-through-256k).
+
+The PLE correction restores all 32 historical native output IDs for this
+Spark prompt.
+The combined Spark release-preset candidate completes three C1 samples
+at 2,048 physical prompt tokens and 32 output tokens. Median PP/TG are
+2,311.56/28.94 tok/s. A separate capture localizes the initial C2 divergence
+to the recurrent state of decoder layer 0. The corrected build records
+2,303.93/28.99 tok/s at C1 and preserves all 45 output streams at C1–C8.
+Its matched C1 walk reaches 1,367.81/25.85 tok/s at 262,015 physical tokens
+and preserves all 768 output IDs across six frontiers. The long walk has
+one sample per frontier. Broader Spark acceptance remains open.
+The [Point UD replay](docs/benchmarks/models/qwen3.8-flash-next/strix-point/README.md#december-17-development-replay)
+shows a 15% prefill loss and diverging tokens with nearly unchanged decode rates.
+The later Spark release-preset comparison at 262,015 physical tokens
+measures 1,393.65 → 1,738.34 tok/s prefill with exact output IDs and prefill
+logits on the tested original Q2 C1 AR walks.
+The separate 64K-to-128K append comparison measures
+1,813.72 → 1,933.28 tok/s prefill with the restored scorer and selector.
+The complete preset against the retained native binary measures 1,766.03 →
+1,738.12 tok/s prefill at 262,015 tokens, with exact output IDs and prefill
+logits. Median whole-walk time is 292.77 → 305.63 s. Snapshot capture
+accounts for 10.90 s of the additional time.
+With automatic checkpoint capture, a new native comparison measures
+292.06 → 295.77 s for the whole walk and 0.20 → 0.21 s for capture.
+All output IDs and prefill-logit hashes match at six physical frontiers.
+[Automatic capture data](docs/development/validation/g01-spark-auto-checkpoint-walk256k-2026-12-11.json).
+[Deep QSA preset data](docs/development/validation/g01-spark-deep-qsa-refine-walk256k-2026-12-11.json).
+[Combined Spark evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
+[Spark cohort and long-walk data](docs/development/validation/g01-spark-qualification-2026-12-10.json).
+The current Spark Q2 and Q4 development build completes fixed PP2048, chunk2048
+and TG32 at C1, C2, C4 and C8. The C1 per-user PP/TG medians are
+2,399.03 / 28.90 on Q2 and 399.89 / 25.29 on Q4. At C8 whole-sample output
+rates including prompt processing are 24.70 tok/s on Q2 and 5.71 tok/s on Q4.
+All 60 output streams match the archived reference for their model.
+[Spark fixed-2K cohort data](docs/development/validation/g01-spark-fixed2048-cohorts-2026-12-11.json).
+A separate fixed-2K run on `ca0b4c1a1` measures C8 aggregate decode service
+at **67.99 tok/s** on Q2 and **61.48 tok/s** on Q4. The corresponding
+end-to-end rates, including prompt processing, are 24.56 and 6.84 tok/s.
+All 36 output streams match their archived references.
+[Spark decode-service receipts](docs/development/validation/g01-spark-fixed2048-decode-service-2026-12-12.json).
+On original Q4 C1 AR, the Spark context walk reaches 65,536 tokens
+at 390.55 / 24.16 tok/s on its final increment. A separate cold
+131,072-token request reaches 387.61 / 24.24 tok/s. A platform thermal stop
+ended the unpaced walk before its incremental 128K point. A separate cold
+256K request also hit that limit.
+[Spark Q4 context data](docs/development/validation/g01-spark-q4-context-2026-12-11.json).
+A paced shared-core run reaches 262,015 tokens with zero prefix replay and
+373.36 / 23.77 tok/s on its final suffix. Whole invocation is
+1090.27 s including 360.01 s of pauses. The 64K and 128K output
+streams match their retained Q4 references.
+[Paced Spark Q4 data](docs/development/validation/g01-spark-q4-paced-2026-12-11.json).
+The normal Spark Q4 build `c469cfd5f` repeats the four paced frontiers.
+At 262,015 tokens, incremental PP/TG are **393.71 / 23.53 tok/s**.
+Against the aligned build, TG improves 1.00–1.41% across the four
+frontiers while PP stays within 0.081%. All 512 output IDs match the
+two earlier builds. Each build contributes one sample per frontier.
+[Matched paced comparison](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-restored-single-row-decode-through-256k).
+Long-context Spark cohorts reach C8 on both original checkpoints.
+The historical Q4 C4 and C8 failures led to a correction in the GDN
+decode projection. The corrected development replays match all 3,584
+generated IDs against both same-build and archived C1 controls across
+Q2 and Q4 C2/C4/C8. The integrated and diagnostic builds are identified
+per row. SP18 is still open.
+[Historical cohort data](docs/development/validation/g01-spark-long-cohorts-2026-12-11.json)
+and [cohort replays](docs/development/validation/g01-spark-gdn-cohort-parity-2026-12-11.json).
+
+The deeper original Q2 replay reaches C4 at **131,072** and C2 at **262,015**
+physical tokens per user, with per-user PP/TG of **1,966.69 / 11.95** and
+**1,632.77 / 15.30**, respectively. All 768 output IDs match the two retained
+C1 runs. Each rate comes from one cold cohort.
+See the [deep Q2 replay](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q2-deep-c4-and-c2-cohorts).
+
+On `ca0b4c1a1`, original Spark Q2 at **131,072 physical tokens per user**
+measures **2,046.46 / 26.72 PP/TG** at C1 and **1,958.22 / 7.67 PP/TG**
+per user at C8. The C8 aggregate decode service is **59.33 tok/s** and
+end-to-end output is **1.85 tok/s**, including all eight prompts.
+All 1,024 C8 output IDs match the same-build C1. Each width contributes
+one cold observation.
+[Matched Spark Q2 128K data](docs/development/validation/g01-spark-q2-128k-c1-c8-2026-12-12.json).
+
+The unified Spark build `715e22041` adds matched C1, C2 and C4
+observations at the same **131,072 physical tokens per user**. Per-user
+PP/TG are **2,039.99 / 26.68** at C1, **1,958.03 / 16.40** at C2 and
+**1,958.98 / 12.25** at C4. C4 reaches **48.12 tok/s** in aggregate
+decode service and **1.84 tok/s** end to end across four cold prompts.
+All 896 IDs match the retained C1 reference.
+[Unified Spark Q2 128K data](docs/development/validation/g01-spark-q2-128k-unified-c1-c2-c4-2026-12-12.json).
+
+On `ca0b4c1a1`, **262,015 physical tokens per user** give
+**1,876.36 / 25.88 PP/TG** at C1 and **1,633.01 / 11.32 PP/TG** per
+user at C4. C4 reaches four decode rows, with **44.79 tok/s** combined
+decode service and **0.78 tok/s** end-to-end across the four cold prompts.
+All 512 C4 output IDs match the same-build C1. Each width contributes
+one cold observation.
+[Matched Spark Q2 256K data](docs/development/validation/g01-spark-q2-256k-c1-c4-2026-12-12.json).
+
+The normal Spark build `c469cfd5f` runs original Q4 at **16,384 tokens
+with C4** and **65,536 tokens with C2**. Per-user PP/TG are **486.26 / 11.03**
+and **478.30 / 13.85 tok/s**, respectively. Both cold cohorts reach the
+requested decode width and all 768 IDs match their retained C1 sequences.
+[Normal Q4 cohort replay](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-normal-original-q4-16k-c4-and-64k-c2).
+
+At **16,384 tokens per user** the same normal Spark Q4 build reaches
+**486.90 / 25.15 tok/s** PP/TG at C1 and **487.28 / 7.82 tok/s** per
+user at C8. The eight sessions match all 1,024 output IDs against the
+same-build C1 control. The aggregate end-to-end rate is 3.58 tok/s at
+C8, with prefill included. Each width contributes one cold observation.
+[Matched Q4 C1 and C8](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-matched-c1-and-c8-at-16k).
+
+At **131,072 physical tokens per user**, the same Spark Q4 build reaches
+C2 AR with **470.18 / 14.28 tok/s** median per-user PP/TG and all 256
+output IDs matching its paced C1 reference. The one cold cohort measures
+0.45 tok/s end to end including both prompts.
+[Spark Q4 128K C2](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-c2-at-128k).
+
+At **262,015 physical tokens per user**, the same Spark Q4 build reaches
+C2 AR with **440.76 / 13.83 tok/s** median per-user PP/TG and all 256
+output IDs matching its paced C1 reference. The one cold cohort measures
+0.21 tok/s end to end including both prompts.
+[Spark Q4 256K C2](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-c2-at-256k).
+
+The original Q4 **128K C4** repeat reaches **468.78 / 10.57 tok/s**
+median per-user PP/TG at 131,072 physical tokens per user. All 512
+output IDs match the same-build paced C1. End-to-end throughput is
+0.45 tok/s including all four cold prompts. The peak platform reading
+is 85.7 °C with the 100 °C ACPI guard and 11.0 °C of minimum GPU margin.
+[Matched Spark Q4 128K C4 data](docs/development/validation/g01-spark-q4-128k-c4-2026-12-12.json).
+
+The original Q4 continuous **256K C1** check reaches **440.57 / 23.51 tok/s**
+PP/TG on the same 262,015 physical tokens as the paced reference. All
+128 output IDs match. Request TTFT is 594.74 s, with all prompt work
+included. [Matched Spark Q4 256K C1 data](docs/development/validation/g01-spark-q4-256k-c1-2026-12-12.json).
+
+[Matched Halo replay through 256K](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k)
+records all four Q2/Q4 AR/MTP modes on the integrated candidate and exact
+agreement with all 512 published output sequences. The warmed Q4 MTP
+repeat against the prior development build measures 1,660.25 versus
+1,656.52 tok/s PP at 2K. The single cold-start samples remain in the data.
+On Halo with original Q2 and YaRN2, the local development build
+reaches 1,319.62 / 35.566 tok/s at 6K and 1,326.52 / 33.766 tok/s at 8K
+with automatic MTP. PP times each new 2,048-token block and
+excludes snapshot restore. The same-binary opt-out comparison
+keeps output IDs and speculative counters exact.
+[Matched Halo Q2 continuation data](docs/development/validation/g01-halo-q2-mtp-continuation-2026-12-11.json).
+
+The same-binary short MTP replay with DPP score reduction measures 1,590.69 → 1,606.74 tok/s PP on Q2 and 1,671.44 → 1,693.11 tok/s PP on Q4.
+The subsequent four-head opt-in comparison reaches 1,617.91/35.35 tok/s
+on Q2 and 1,700.49/33.70 tok/s on Q4 at fixed 2K. All timed output IDs
+and speculative counts match. [Matched four-head evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#four-head-dense-f32-attention-at-fixed-2k).
+The separate Q4 AR resident-model repeat measures 1,579.97 → 1,584.23
+tok/s PP at 2K from archived alpha to the integrated build. Six steady
+samples per arm use the prepared-phase timer with prefix reuse disabled.
+[Matched resident-model evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-ar-fixed-2k-repeat-with-a-resident-model).
+On Halo original Q2 and Q4 C1 adaptive MTP, the grouped device verifier
+raises decode in both paired comparisons. Each model uses its own
+development binary, 8,192 physical input tokens, chunk2048 and TG96.
+PP times the entire prompt. Output IDs and speculative counters match.
+[Samples and verifier receipts](docs/development/validation/g01-halo-mtp-c1-8k-verifier-2026-12-11.json).
+
+| Original model | Control PP / TG | Automatic PP / TG | Paired TG changes |
+| --- | ---: | ---: | ---: |
+| Q2 | 1,379.66 / 34.496 | 1,377.33 / 35.240 | +2.04% / +2.18% |
+| Q4 | 1,231.36 / 31.363 | 1,227.00 / 34.014 | +8.44% / +8.48% |
+
+At physical 8K C8, the December 11 Halo Q2/Q4 replay preserves all 32 output streams per model. Aggregate decode is 89.27 AR / 80.20 MTP tok/s for Q2 and 72.86 AR / 71.13 MTP tok/s for Q4. The same-binary Spark Q4 transport comparison improves per-user PP from 439.94 to 488.25 and measures per-user TG of 7.998 and 8.018. See the [C8 measurements and receipt identities](docs/development/validation/g01-current-c8-qualification-2026-12-11.json) for the distinct timer scopes.
+
+The separate Spark Q4 C8 control after restoring the C1 decode kernel
+measures **488.783 → 488.776 PP** and **8.010 → 8.022 TG** per user. All
+4,096 output IDs match. The two decode timing pairs change in opposite directions.
+
+In the same-window Halo Q4 C8 repeat at 8K per user, aggregate AR TG
+measures 73.02 → 72.99 tok/s and MTP PP measures 1,190.67 → 1,190.31 tok/s.
+All 64 archived output streams are exact.
+[Matched Q4 C8 data](docs/development/validation/g01-halo-q4-c8-matched-2026-12-11.json).
+Two later C1 AR comparisons use PP2048 and equal inputs in each pair.
+At the 8K Halo frontier, incremental PP rises 1,336.19 → 1,376.65 tok/s
+on Q2 and 1,357.02 → 1,399.94 tok/s on Q4 with TG128. On Spark Q4, the fixed
+2K comparison with TG32 measures 403.87 → 460.02 tok/s PP. Output IDs match
+within each comparison. [Matched prefill data](docs/development/validation/g01-paired-prefill-2026-12-11.json).
+[Results and receipts](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md)
+· [checkpoint data](docs/development/validation/g01-fixed2048-checkpoints-2026-12-10.json).
+
+### Q2 and Q4 AR first-block key prefetch
+
+The optimized gfx1151 provider prefetches the next key for original
+Antirez Q2 and Q4 AR C1 on the initial dense 2,048-token block at 4,096
+positions. The [matched comparison](tools/qualification/qwen-mtp-confidence/README.md#q2-ar-control-and-http-confirmation)
+on `d5d67001f` selected this path explicitly. Control and candidate
+measured 1,679.33 / 30.74 and 1,695.66 / 30.73 PP / TG in tokens/s.
+All four Q2 PP pairs improved. The selector leaves MTP, other
+capacities and decode unchanged. The diagnostic
+`LIE_DIAG_F32_AR_KEY_PREFETCH=0` restores ordinary AR key loading.
+
+On `3cd7e3c8f` the [automatic comparison](tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-selection)
+measured 1,682.33 / 30.76 with ordinary loads and 1,697.66 / 30.72
+with the default. All four AR prefill pairs improved. The paired
+median decode change was −0.045%. MTP controls measured 1,704.68 / 37.37
+and 1,696.42 / 37.40. These figures apply to the short C1 workload.
+
+On the same build, [Q4 with an explicit override](tools/qualification/qwen-mtp-confidence/README.md#q4-ar-control-and-http-confirmation)
+measured 1,716.80 / 28.99 with ordinary loads and 1,730.60 / 28.99
+with prefetch. The change to automatic selection covers only the
+Q4_K gate and up projections with MXFP4 down on this path. Multi-user
+serving keeps exclusive ownership across every chunk of a cold prompt.
+
+The [automatic Q4 comparison](tools/qualification/qwen-mtp-confidence/README.md#automatic-q4-selection)
+on `c3e7edde6` measured 1,718.95 / 28.99 with ordinary loads and
+1,733.65 / 29.00 with automatic AR selection. All four PP pairs
+improved. TG remained within control variation. The two MTP controls
+measured 1,738.32 / 37.21 and 1,734.19 / 37.20. No long-context
+or C8 speedup follows from this C1 measurement.
+
+### Halo shared short prefill
+
+Same-binary medians in tokens/s at PP2048, chunk2048, TG128, C1, native
+4,096-position allocation and cache off. The paired AR control and shared
+prefill comparisons match full logits and generated IDs.
+
+| Original model | AR control PP / TG | AR shared prefill PP / TG | MTP shared prefill PP / TG |
+| --- | ---: | ---: | ---: |
+| Q2 | 1,561.05 / 30.59 | 1,662.69 / 30.70 | 1,616.40 / 35.28 |
+| Q4 | 1,598.82 / 28.92 | 1,699.26 / 28.94 | 1,701.57 / 33.71 |
+
+[Matched AR and MTP evidence](docs/development/validation/G01-RETAINED-BASELINES-2026-12-10.md#why-short-ar-prefill-trails-mtp).
+
+## Qualified Halo execution paths
 
 For AR C1 on the original Antirez Q2 and Q4 models, this provider
 also selects lossless packed HC-down and HC-up readers when their mirrors
@@ -3945,26 +4823,30 @@ For fixed-continuation quality diagnostics, `synapse-lie-bench --suite score
 raw-token NLL and conditional perplexity, separately from throughput. See the
 SP16 scoring note in [DGX Spark](docs/DGX-SPARK.md).
 
-The Spark Qwen worktree provides the shared C17/CUDA executor. Its admitted
-service is running at `http://192.168.5.156:8000/v1` with model
-`qwen3.8-flash-next-lie`. Local Pi defaults to this provider and model, so
-start it with `pi`.
-The newer SP17 CUDA defaults passed one functional public `synapse-lie-bench`
-run through the same C17 core on `.158`; the shared production policy is still
-open and has not been deployed to `.156`. Long-context and multi-session
-qualification is SP18; the current integration is still under qualification.
-Chat, SSE, reasoning and a Pi read-tool round trip are functionally verified.
-This deployment permits one active sequence, a262144-token configured context
-and4096 output tokens; long-context serving is not qualified by these smoke
-checks. Prefix snapshots, constrained grammar and active sampling penalties
-are not supported by this CUDA binding. See [progress](docs/PROGRESS.md).
+The December 16 Spark service runs the shared C17/CUDA executor at
+`http://192.168.5.156:8000/v1` with model `qwen3.8-flash-next-lie`.
+The original Q2 profile admits up to eight sequences, with a configured
+262,144-token context and a 32,768-token output limit. Use greedy sampling
+(omit temperature or set it to zero). This profile disables cross-request
+KV retention. Each active generation still has its own KV state.
+[Serving checks and limits](docs/PROGRESS.md#december-16--spark-q2-serving-at-eight-slots).
+At 12:42 UTC on December 16, 19 completed requests averaged 1,628.23
+computed prompt tokens/s over executor prefill time. The eight-slot build
+uses generic QSA even with a single active prompt. The earlier deep QSA
+results above apply to the single-slot configuration.
+[Serial prefill qualification](docs/DGX-SPARK.md#serial-prefill-with-multiple-state-slots).
 
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive
 scheduling, concurrent requests, cancellation, metrics and prompt caching.
-The core now reconsiders ready decode between prefill chunks; the
-[scheduler contract](docs/reference/ABI.md#scheduling-and-trace-abi-1) also exposes
-the previous sweep policy and bounded diagnostic traces to direct clients.
+At eight users the default policy assigns one prompt at a time, including
+the suffix of a partial cache hit. The owner keeps its turn across
+asynchronous waits. Up to eight eligible sequences can decode together.
+With the default cold-exclusive scheduler, a cold prompt runs through all
+its chunks after the current decode batch drains. Ready generations resume
+between cold prompts. A validated partial hit takes its own prefill turn
+without pausing decode. The [scheduler contract](docs/reference/ABI.md#scheduling-and-trace-abi-1)
+also describes FAIR, SWEEP and the diagnostic traces.
 The current numerical backend is an embedded Gufo adapter using C++ and HIP,
 with owned [C17 sampling, grammar and schema components](docs/development/C17-SAMPLING.md),
 a [native C17 Qwen text renderer](docs/guides/USAGE.md#chat-template), and
@@ -4103,11 +4985,18 @@ with grouped down in both arms. Projection checks match bit for bit
 and all generated IDs match. `LIE_DIAG_QWEN_Q4_NARROW_GROUPED_GATE=0`
 selects scalar gate/up. `LIE_DIAG_QWEN_Q4_NARROW_VECTOR_DOWN=0`
 restores scalar routed submission for that geometry.
-The selected gfx1151 Q4 profile retains packed SSM, GDN Panel16 and
-deferred HC for full 2,048-token continuations through the 8K frontier.
-On the gfx1151 tagged-WMMA provider, GDN/SSM Panel16 and deferred
-HC stay selected on ordinary full AR chunks through 256K. In the
-original Q4 cold 256K comparison, Panel16 raises prefill from
+At capacity 262,273 the gfx1151 Q4 C1 planner automatically selects
+the wide profile for aligned 2,048-token chunks ending at or before
+8K. At capacity 4,096 only the initial full chunk qualifies.
+The [automatic selector](src/models/qwen_moe_vector.c) entered in
+`912c8b9ec`. The two late MTP exclusions for Panel16 and deferred HC
+were already present in `44d251d5d`.
+
+With the Q4 profile explicitly selected on the gfx1151 tagged-WMMA
+provider, GDN/SSM Panel16 and deferred HC remain eligible on ordinary
+full AR chunks through 256K. These individual kernel limits do not
+extend the [automatic profile](tools/qualification/row-backing/residency/late/profile/README.md).
+In the original Q4 cold 256K comparison, Panel16 raises prefill from
 1396.89 to 1409.43 tok/s with deferred residual active in both arms.
 The F32 attention provider retains the Panel16 limit at 32K.
 Use `LIE_DIAG_QWEN_LATE_GDN_PANEL16=0` or
@@ -4379,8 +5268,10 @@ are pending; its presence is not a new throughput result.
 On DGX Spark, `make spark` builds `synapse-lie-server`, the public
 `synapse-lie-bench`, its report tool and the separate
 `synapse-lie-kernel-bench` diagnostic for SM 12.1 into `build/spark/`. The public
-benchmark and HTTP server link the same CUDA executor through the C17 core;
-the current `.156` service uses an earlier qualified binary. The model's FFN
+benchmark and HTTP server link the same CUDA executor through the C17 core.
+The historical `.156` deployment used an earlier qualified binary. See the
+[current qualification notes](docs/DGX-SPARK.md) for availability and scope.
+The model's FFN
 subgraph includes typed HC readout, routed/shared MoE and grouped HC write-back;
 the source now adapts Spark's 16x64 Tensor Core tiles to original IQ2_XXS
 gate/up and Q2_K down weights, with fused gate/up and grouped prefill routing.

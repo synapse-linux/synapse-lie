@@ -163,6 +163,17 @@ add_subdirectory("${GUFO_SOURCE}/src/models/qwen38_flash_next" src/models/qwen38
 target_include_directories(gufo_qwen38_flash_next_mmq PRIVATE "${LIE_ROOT}/include" "${LIE_ROOT}/kernels/hip")
 target_include_directories(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/adapters")
 target_include_directories(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/kernels/hip")
+file(STRINGS "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.hpp"
+  vector_filter_binding REGEX "^#define LIE_GUFO_VECTOR_FILTER 1$")
+if(vector_filter_binding)
+  if(NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
+    message(FATAL_ERROR "Vector draft confidence needs the guarded wave32 Halo provider")
+  endif()
+  set(score_kernel "${LIE_ROOT}/kernels/hip/qwen_flash/mtp_confidence/confidence.hip")
+  target_sources(gufo_qwen38_flash_next PRIVATE "${score_kernel}")
+  set_source_files_properties("${score_kernel}" TARGET_DIRECTORY gufo_qwen38_flash_next
+    PROPERTIES LANGUAGE HIP COMPILE_OPTIONS "-fno-finite-math-only")
+endif()
 # Host table I/O is selected by the shared C17 policy for this verified target.
 # Keep this definition on the owning TU, rather than an unused adapter target.
 set_source_files_properties("${GUFO_SOURCE}/src/models/qwen38_flash_next/ngram.cpp"
@@ -260,6 +271,7 @@ set_source_files_properties("${LIE_ROOT}/kernels/hip/qwen_flash/hc.hip"
 set_property(SOURCE
   "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_ANTIREZ_AR_KEY_PREFETCH=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>"
   "LIE_HC_NEXT_INJECT_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 set_property(SOURCE
   "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
@@ -270,6 +282,10 @@ set_property(SOURCE
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/moe_vector.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_MXFP4_ROWS4_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
+set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/moe_vector.hip"
+                    "${LIE_ROOT}/kernels/hip/qwen_flash/moe_batch_wave64.hip"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_Q4_GATE_ONE_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/iq2_cohort_gate.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_IQ2_COHORT_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
@@ -278,11 +294,26 @@ set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/indexer.hip"
   "LIE_QWEN_INDEXER_PARTITION_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/recurrent.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
+  "LIE_QWEN_GDN_PAIR_GFX1151=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>"
   "LIE_QWEN_GDN_PREFILL_FUSED_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>"
   "LIE_QWEN_GDN_LOCAL_QK_C1_GFX1151=$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>")
+file(STRINGS "${GUFO_SOURCE}/src/models/qwen38_flash_next/kernels/rocm/executor.cpp"
+  point_f32_binding REGEX "^#include \"lie/qwen_point_attention.h\"$")
+if(point_f32_binding)
+  if(NOT LIE_HIP_ARCHITECTURE STREQUAL "gfx1150" OR NOT LIE_QWEN_F32_PREFILL_ATTENTION OR
+     NOT LIE_QWEN_Q2_OPTIMIZED OR LIE_QWEN_F32_HEAD_PAIR_ENABLED)
+    message(FATAL_ERROR "Point F32 prefill requires the optimized gfx1150 provider")
+  endif()
+  target_sources(gufo_qwen38_flash_next PRIVATE "${LIE_ROOT}/kernels/hip/qwen_flash/attention_point.hip")
+endif()
 set_property(SOURCE "${LIE_ROOT}/kernels/hip/qwen_flash/attention.hip"
   TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
-  "LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>"
+  "LIE_QWEN_ATTENTION_ORDERED_DENSE_GFX1151=$<AND:$<BOOL:${LIE_QWEN_Q2_OPTIMIZED}>,$<STREQUAL:${LIE_HIP_ARCHITECTURE},gfx1151>>")
+# The C1 engine selects the first SSM panel using the same build capability.
+set_property(SOURCE
+  "${LIE_ROOT}/kernels/hip/qwen_flash/attention.hip"
+  "${GUFO_SOURCE}/src/models/qwen38_flash_next/engine.cpp"
+  TARGET_DIRECTORY gufo_qwen38_flash_next APPEND PROPERTY COMPILE_DEFINITIONS
   "LIE_QWEN_F32_HEAD_PAIR_ENABLED=$<BOOL:${LIE_QWEN_F32_HEAD_PAIR_ENABLED}>")
 if(LIE_QWEN_Q2_OPTIMIZED AND LIE_HIP_ARCHITECTURE STREQUAL "gfx1151")
   set(packed_v "${LIE_ROOT}/kernels/hip/qwen_flash/attention_packed_v.hip")

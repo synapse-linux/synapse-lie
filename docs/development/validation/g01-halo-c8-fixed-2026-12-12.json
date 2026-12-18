@@ -1,0 +1,92 @@
+{
+  "base_build": "6226944e0f47642efabf846d87a29c8742585064",
+  "bench_sha256": "6dee0fe2d5be8f7319c15d674fe93e35f5531f9d9f160f7e9f4c7c8981292ab7",
+  "both_pairs_lower_decode_ns": false,
+  "chunk": 2048,
+  "frontend_sha256": "79d2465ca0d1476f423b5290daa2fdef6cc0580760b8cb901117d9e179fa5c94",
+  "hip_image_sha256": "0994bfa049496c5755e0ee567d27804657af76e975e2a26d08e6601ec7bb9c20",
+  "input_sha256": "0cb902c7178f13639479c1a1e1e070eee5cab3825badd83290044ca93e99d6d3",
+  "layout_plan": "cc6ef142cee0d2b5f00061802bfb1832b751d65f2b0fddff8bb1f421fc1ece87",
+  "parent_image": "3003eebfae2e7c111b59979abe050a7c856835910e7406bea3c5dbabe5b70b5b",
+  "parent_sha256": "ef25561c727266ecd48336d6c56a7be8f9468365a4d4a94611e294575536610f",
+  "plan_sha256": "1d319893a0b8895369430f38d44cba7bbeb2460daa26de328719c8edd6929c2c",
+  "probe_object": "d9746c9a905d2c624b0805864b61978b099cdd498e58c326b295fd1205d86b0a",
+  "prompt_tokens_per_user": 8192,
+  "recipe_sha256": "d14c1986e3d1306ccf865c95f33abba6c0d48d00e6540c3b661d11b16c0e390d",
+  "release_sha256": "bf0d3ae6204f36de3319da5120fde7353aff54ac431717583fab95a2e01e44f4",
+  "relink_diff_sha256": null,
+  "results": {
+    "control": {
+      "accepted": 0,
+      "calls": 135,
+      "decode_ns": 11385431728,
+      "exact_output_ids": 1024,
+      "log_sha256": "4569eaff6a422daa5701560e616c025ead700169cc8de770cec80a7aa111bf25",
+      "mode": "ar",
+      "offered": 0,
+      "pp": 1172.08388,
+      "prefill_ns": 55914087087,
+      "tg": 89.9395
+    },
+    "off1": {
+      "accepted": 330,
+      "calls": 99,
+      "decode_ns": 12736199279,
+      "exact_output_ids": 1024,
+      "log_sha256": "789a53c07b2fb6a5d3f1e4e6f655de69077aa75beb173a420cfdb8d13803f685",
+      "mode": "mtp",
+      "offered": 686,
+      "pp": 1149.77731,
+      "prefill_ns": 56998863749,
+      "tg": 80.40075
+    },
+    "off2": {
+      "accepted": 330,
+      "calls": 99,
+      "decode_ns": 13096611523,
+      "exact_output_ids": 1024,
+      "log_sha256": "324ef4243c8d38fbd0764b26d35b010f2e253a0f3793a0c65a6c3f99903b3594",
+      "mode": "mtp",
+      "offered": 686,
+      "pp": 1134.17334,
+      "prefill_ns": 57783054581,
+      "tg": 78.18816
+    },
+    "on1": {
+      "accepted": 330,
+      "calls": 99,
+      "decode_ns": 13037822270,
+      "exact_output_ids": 1024,
+      "log_sha256": "b7aac79b1239207c984699973eb94d54db1ffd44386bc68d3f7eaf45c39cfa1d",
+      "mode": "mtp",
+      "offered": 686,
+      "pp": 1136.98231,
+      "prefill_ns": 57640298683,
+      "tg": 78.54072
+    },
+    "on2": {
+      "accepted": 330,
+      "calls": 99,
+      "decode_ns": 13036505732,
+      "exact_output_ids": 1024,
+      "log_sha256": "1c7ca2c6da3b28e3f9472e0bf9e0a96660c8111adaafea8fcf11c1ace21bd4c2",
+      "mode": "mtp",
+      "offered": 686,
+      "pp": 1133.56806,
+      "prefill_ns": 57813908185,
+      "tg": 78.54866
+    }
+  },
+  "scope": "g01-unified-q2-down-fixed-c8-20261212-r1",
+  "selector": "LIE_DIAG_QWEN_BATCH_FIXED_DOWN",
+  "strong_sha256": "2faeda6bd8873937b9b03def62a7975fabd8c4a1d88a40b5b6cc0c3676b2a762",
+  "tg_per_user": 128,
+  "timer": "Shared core diagnostics, total tokens divided by aggregate phase time",
+  "users": 8,
+  "verified_files": 55,
+  "witness_markers": {
+    "G01_FIXED_DOWN slots=80 k=768 m=2560 stride=32 success=1": 7824
+  },
+  "witness_timing_excluded": true,
+  "wrapper_sha256": "0482e40a3e3e62b58e9236deb2117c81a0aadcaf6db3b2d6d62f4258aa1d06ea"
+}

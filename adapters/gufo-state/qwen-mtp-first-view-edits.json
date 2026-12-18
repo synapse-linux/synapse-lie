@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Halo guarded Q2 grouped greedy target only. Borrow the complete first GDN and convolution row on rejection. Restore graph addresses before single forward and row release. No change to numerical kernels or stored layout.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  struct LinearState {\n    float* conv_state{nullptr};    ///< [kernel-1][channels]\n    float* state{nullptr};         ///< [v_heads][d][d]\n    RollbackRows conv_snapshots;   ///< [max_spec-1][kernel-1][channels]\n    RollbackRows state_snapshots;  ///< [max_spec-1][v_heads][d][d]\n  };",
+      "new": "  using LinearState = lie_qwen_linear_state;\n  bool lie_gdn_rotated_{false};\n  bool lie_pair_target_{false};\n  [[nodiscard]] bool LieRestoreViews(std::string* error);",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "bool Session::TrimRollback(std::uint32_t depth,std::string *error) {",
+      "new": "#include \"hip/qwen-rollback-views.inc\"\n\nbool Session::TrimRollback(std::uint32_t depth,std::string *error) {\n  if (!depth && lie_gdn_rotated_ && !LieRestoreViews(error)) return false;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (speculative && !EnsureRollback(session, n - 1, error_msg))",
+      "new": "  // Single-session graphs capture the original device addresses.\n  if (session.lie_gdn_rotated_ && !session.LieRestoreViews(error_msg)) return false;\n  session.lie_pair_target_ = false;\n  if (speculative && !EnsureRollback(session, n - 1, error_msg))",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "    session.spec_tokens_ = item.speculative ? item.tokens.size() : 0;",
+      "new": "    session.spec_tokens_ = item.speculative ? item.tokens.size() : 0;\n    session.lie_pair_target_ = batch_gdn && session.spec_tokens_ == 2 &&\n        MtpBatchTargetScope::Current() == MtpBatchTarget::kQ2;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const bool exact_serial = session.exact_serial_spec_;",
+      "new": "  const bool exact_serial = session.exact_serial_spec_;\n  const bool exchange = session.lie_pair_target_ && !exact_serial &&\n      keep == 1 && n == 2 && LieBatchFirstView();\n  session.lie_pair_target_ = false;",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    for (auto& l : session.linear_) {\n      if (l.state == nullptr) {",
+      "new": "    if (!exchange) for (auto& l : session.linear_) {\n      if (l.state == nullptr) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!Check(hipStreamSynchronize(stream_), \"rollback\", error_msg)) {\n    return false;\n  }",
+      "new": "  if (!Check(hipStreamSynchronize(stream_), \"rollback\", error_msg)) {\n    return false;\n  }\n  if (exchange && !lie_qwen_gdn_take_first(session.linear_.data(),\n          session.linear_.size(), &session.lie_gdn_rotated_)) {\n    AssignError(error_msg, \"incomplete recurrent rollback views\");\n    return false;\n  }",
+      "count": 1
+    }
+  ]
+}

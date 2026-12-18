@@ -126,6 +126,7 @@ __global__ void lie_quantized_dot_compile(float *out, const void *w, const lie::
   v += dot::vec_dot_q3_K_q8_1(w,x,block,slot);
   v += dot::vec_dot_q4_K_q8_1(w,x,block,slot);
   v += dot::vec_dot_q5_K_q8_1(w,x,block,slot);
+  v = dot::q5_K_q8_1_accumulate<true>(w,x,block,slot,v);
   v += dot::vec_dot_q6_K_q8_1(w,x,block,slot);
   v += dot::iq2_ordered::vec_dot_iq2_xxs_q8_1(w,x,block,slot);
   v += dot::vec_dot_iq2_xs_q8_1(w,x,block,slot);

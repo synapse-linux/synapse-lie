@@ -548,6 +548,21 @@ void lie_qwen_pending_set_draft(lie_qwen_pending_decode_state *state,
     int32_t draft) {
     if (state) state->draft = draft;
 }
+bool lie_qwen_pending_filter_greedy(lie_qwen_pending_decode_state *state,
+    size_t chain_count, uint32_t score_bits) {
+    /* Gufo 4e65a5962 kMtpBatchDropProbability. Positive finite floats
+     * sort by their bit pattern. Reject missing scores and invalid heads. */
+    if (!state || !state->speculative || state->sampled ||
+        state->gpu_greedy || state->gpu_verification || state->width != 2 ||
+        chain_count != 1 || state->draft < 0 ||
+        !score_bits || score_bits > UINT32_C(0x3f800000)) return false;
+    if (score_bits < UINT32_C(0x3f19999a)) {
+        /* Predictor catch-up already wrote the anchor. Retain its base
+         * and take the ordinary target path, without a second head round. */
+        *state = (lie_qwen_pending_decode_state){.base = state->base, .width = 1};
+    }
+    return true;
+}
 bool lie_qwen_pending_more(const lie_qwen_pending_decode_state *state,
     size_t chain_count) {
     return state && state->speculative && chain_count < state->width;

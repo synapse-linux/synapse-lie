@@ -6,6 +6,7 @@
 #include <stdint.h>
 static int step,fail_start,fail_close,worker_done,live_memory,live_reader,live_weights,live_table,live_io;
 static int id_memory,id_reader,id_weights,id_table,id_io,id_model,id_raw;
+static uint32_t gdn_choice;
 static lie_status next(void) {return ++step==fail_start?LIE_BACKEND_FAILED:LIE_OK;}
 lie_status lie_cuda_memory_create_queued(const lie_cuda_memory_options *o,uint32_t n,lie_cuda_memory **v,lie_error *e) {
     (void)e;assert(o&&n==128u);*v=(void *)&id_memory;live_memory=1;return next();
@@ -14,8 +15,8 @@ lie_status lie_cuda_direct_reader_create(lie_cuda_memory *m,uint64_t b,lie_cuda_
     (void)e;assert(m&&(b==4096u));*v=(void *)&id_reader;live_reader=1;return next();
 }
 lie_direct_reader *lie_cuda_direct_reader_reader(lie_cuda_direct_reader *r) {assert(r);return (void *)&id_raw;}
-lie_status lie_cuda_qwen4exp_weights_create(const lie_qwen4exp_gguf *m,lie_direct_reader *r,lie_cuda_memory *a,const lie_cuda_qwen4exp_weights_options *o,lie_cuda_qwen4exp_weights **w,lie_error *e) {
-    (void)e;assert(m&&r&&a&&o);*w=(void *)&id_weights;live_weights=1;return next();
+lie_status lie_cuda_qwen4exp_weights_create_gdn(const lie_qwen4exp_gguf *m,lie_direct_reader *r,lie_cuda_memory *a,const lie_cuda_qwen4exp_weights_options *o,uint32_t gdn_admitted,lie_cuda_qwen4exp_weights **w,lie_error *e) {
+    (void)e;assert(m&&r&&a&&o);gdn_choice=gdn_admitted;*w=(void *)&id_weights;live_weights=1;return next();
 }
 lie_status lie_cuda_qwen4exp_weights_load(lie_cuda_qwen4exp_weights *w,lie_error *e) {(void)e;assert(w);return next();}
 lie_status lie_cuda_direct_reader_synchronize(lie_cuda_direct_reader *r,lie_error *e) {(void)e;assert(r);return next();}
@@ -76,6 +77,7 @@ int main(void) {
         step=fail_start=0;worker_done=0;lie_cuda_qwen4exp_resources *r=NULL;
         assert(lie_cuda_qwen4exp_resources_create((void *)&id_model,&o,&r,&e)==LIE_OK);
         assert(lie_cuda_qwen4exp_resources_borrow(r,&v,&e)==LIE_OK);
+        assert(gdn_choice==1u);
         assert(v.memory&&v.weights&&v.table&&v.io);
         pthread_t t;assert(!pthread_create(&t,NULL,foreign,r));assert(!pthread_join(t,NULL));
         assert(lie_cuda_qwen4exp_resources_retire_step(&r,&e)==LIE_OK&&r);
@@ -88,5 +90,12 @@ int main(void) {
         assert(lie_cuda_qwen4exp_resources_retire_step(&r,&e)==LIE_OK&&!r);
         assert(lie_cuda_qwen4exp_resources_retire_step(&r,&e)==LIE_OK);
     }
+    step=0;
+    lie_cuda_qwen4exp_resources *r=NULL;
+    assert(lie_cuda_qwen4exp_resources_create_gdn((void *)&id_model,&o,2u,&r,&e)==LIE_INVALID);
+    assert(!r&&step==0);
+    assert(lie_cuda_qwen4exp_resources_create_gdn((void *)&id_model,&o,0u,&r,&e)==LIE_OK);
+    assert(gdn_choice==0u);
+    assert(lie_cuda_qwen4exp_resources_retire_step(&r,&e)==LIE_OK&&!r);
     return 0;
 }

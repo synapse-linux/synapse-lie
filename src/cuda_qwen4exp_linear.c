@@ -7,6 +7,20 @@
 #include "lie/cuda_modelopt_prefill8w.h"
 #include "lie/cuda_ds4_dense_prefill.h"
 #include "lie/gguf.h"
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+#include "cuda_native_f32_decode.h"
+#include "cuda_native_f32_exact_internal.h"
+#endif
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+#include "cuda_q8_gdn_prefill.h"
+#endif
+#if LIE_SPARK_Q8_QSA_PREFILL || LIE_SPARK_Q8_QSA_OUTPUT_PREFILL
+#include "cuda_spark_q8_qsa_prefill.h"
+#endif
+#ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
+#include "cuda_hc_f16_subset_internal.h"
+#include "cuda_hc_f16_subset_prefill_internal.h"
+#endif
 #include <stdio.h>
 
 static lie_status fail(lie_error *e,lie_status status,const char *message) {
@@ -178,16 +192,33 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
                 weight->packed_q8_scales:(lie_cuda_span){0}
         };
         lie_cuda_q8_0_mm_sizes sizes;
-        lie_status s;
+        lie_status s=guard?lie_cuda_q8_0_mm_guard_validate(&args,*guard,&sizes,e):
+            lie_cuda_q8_0_mm_validate(&args,&sizes,e);
+        if(s!=LIE_OK||!enqueue)return s;
+#if LIE_SPARK_Q8_QSA_PREFILL || LIE_SPARK_Q8_QSA_OUTPUT_PREFILL
+        const bool qsa_enabled=guard?LIE_SPARK_Q8_QSA_OUTPUT_PREFILL:LIE_SPARK_Q8_QSA_PREFILL;
+        const lie_cuda_span codes=weight->packed_q8_codes,scales=weight->packed_q8_scales;
+        const lie_cuda_span fault=guard?*guard:(lie_cuda_span){0};
+        if(qsa_enabled&&lie_spark_q8_qsa_prefill_selected(&args,codes,scales,fault,lie_cuda_q8_0_pack_layout())) {
+            s=lie_spark_q8_qsa_prefill_enqueue(&args,codes,scales,fault,e);
+            if(s!=LIE_UNSUPPORTED)return recorded(weight,m,n,k,mode,
+                LIE_Q4_PATH_Q8_QSA_PREFILL,LIE_Q4_FP8_DISABLED,128u,1u,output_f32,s);
+        }
+#endif
         if(guard) {
-            s=lie_cuda_q8_0_mm_guard_validate(&args,*guard,&sizes,e);
-            if(s!=LIE_OK||!enqueue)return s;
             s=use_q8_k64?
                 lie_cuda_q8_0_mm_k64_decode_guarded_enqueue(&args,*guard,e):
                 lie_cuda_q8_0_mm_guarded_enqueue(&args,*guard,e);
         } else {
-            s=lie_cuda_q8_0_mm_validate(&args,&sizes,e);
-            if(s!=LIE_OK||!enqueue)return s;
+#ifdef LIE_SPARK_Q8_GDN_PREFILL
+            if(mode==LIE_CUDA_QMM_PREFILL&&m==LIE_Q8_GDN_PREFILL_M&&
+               lie_cuda_q8_gdn_prefill_shape(n,k)&&input_stride==k&&!output_f32&&
+               !((uintptr_t)x.data%16u)&&!((uintptr_t)output.data%16u)) {
+                s=lie_cuda_qwen4exp_weights_gdn_prefill(weight->owner,&args,e);
+                if(s!=LIE_UNSUPPORTED)return recorded(weight,m,n,k,mode,
+                    LIE_Q4_PATH_Q8_GDN_PREFILL,LIE_Q4_FP8_DISABLED,0u,1u,output_f32,s);
+            }
+#endif
             s=use_q8_k64?lie_cuda_q8_0_mm_k64_decode_enqueue(&args,e):
                 lie_cuda_q8_0_mm_enqueue(&args,e);
         }
@@ -245,12 +276,57 @@ static lie_status dense_dispatch_policy(const lie_cuda_qwen4exp_tensor_view *wei
         lie_cuda_qwen4exp_scalar_mm_sizes sizes;
         lie_status s=lie_cuda_qwen4exp_scalar_mm_validate(&args,&sizes,e);
         if(s!=LIE_OK||!enqueue)return s;
+#if LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC
+        /* Router logits and joined GDN rates have distinct output contracts.
+         * Only the two measured single-row decode cases use the exact view. */
+        if(mode==LIE_CUDA_QMM_DECODE&&lie_native_f32_decode_shape(&args)&&
+           ((n==512u&&output_f32==1u)||(n==96u&&output_f32==0u))&&
+           weight->owner&&weight->source) {
+            lie_cuda_span compact={0};
+            s=lie_cuda_qwen4exp_weights_native_f32_exact(weight,&compact,e);
+            if(s!=LIE_OK)return s;
+            if(compact.data) {
+                s=lie_cuda_native_f32_exact_enqueue(&args,compact,e);
+                return recorded(weight,m,n,k,mode,LIE_Q4_PATH_NATIVE_F32_EXACT_BF16_DECODE,
+                    LIE_Q4_FP8_NON_Q8,1u,1u,output_f32,s);
+            }
+        }
+#endif
+#ifdef LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC
+        if(mode==LIE_CUDA_QMM_PREFILL&&lie_hc_f16_subset_prefill_shape(&args,&sizes)&&
+           weight->owner&&weight->source) {
+            uint32_t certified=0;
+            s=lie_cuda_qwen4exp_weights_hc_f16_subset(weight,&certified,e);
+            if(s!=LIE_OK)return s;
+            if(certified) {
+                s=lie_cuda_hc_f16_subset_prefill_enqueue(&args,e);
+                return recorded(weight,m,n,k,mode,LIE_Q4_PATH_HC_F16_SUBSET_PREFILL,
+                    LIE_Q4_FP8_NON_Q8,128u,2u,output_f32,s);
+            }
+        }
+#endif
+#ifdef LIE_SPARK_HC_INJECT_INPUT_REUSE
+        if(mode==LIE_CUDA_QMM_PREFILL&&m==2048u&&n==4u&&k==10240u&&
+           weight->type==LIE_GGUF_F16&&output_f32==1u) {
+            s=lie_cuda_qwen4exp_scalar_mm_n4_input_reuse_enqueue(&args,e);
+            return recorded(weight,m,n,k,mode,LIE_Q4_PATH_F16_HC_INPUT_REUSE_PREFILL,
+                LIE_Q4_FP8_NON_Q8,4u,1u,output_f32,s);
+        }
+#endif
 #ifdef LIE_DS4_NATIVE_TF32_CANDIDATE
         if(mode==LIE_CUDA_QMM_PREFILL) {
             s=lie_cuda_qwen4exp_scalar_mm_ds4_prefill_enqueue(&args,e);
             return recorded(weight,m,n,k,mode,weight->type==LIE_GGUF_F16?
                 LIE_Q4_PATH_F16_DS4_TC:LIE_Q4_PATH_F32_DS4_TC,
                 LIE_Q4_FP8_NON_Q8,16u,1u,output_f32,s);
+        }
+#endif
+#ifdef LIE_SPARK_HC_N4_COHORT_DECODE
+        if(mode==LIE_CUDA_QMM_DECODE&&m>=2u&&m<=8u&&n==4u&&k==10240u&&
+           weight->type==LIE_GGUF_F16&&output_f32==1u) {
+            s=lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(&args,e);
+            return recorded(weight,m,n,k,mode,LIE_Q4_PATH_F16_HC_COHORT_DECODE,
+                LIE_Q4_FP8_NON_Q8,1u,1u,output_f32,s);
         }
 #endif
         const int ds4_native=mode==LIE_CUDA_QMM_DECODE&&m<=8u&&n>4u;

@@ -2,6 +2,7 @@
 /* Bind active shared Qwen state/cache loans into the TensorFold layer graph. */
 #include "lie/cuda_qwen4exp_state.h"
 #include "lie/cuda_qwen4exp_ple_rows.h"
+#include "cuda_attn_multi_internal.h"
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -123,13 +124,15 @@ static int span_overlap(lie_cuda_span a,lie_cuda_span b) {
         (x<y?y-x<a.bytes:x-y<b.bytes);
 }
 
-lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
+static lie_status gdn_bind_states(
     const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *const *states,
     const lie_cuda_qwen_state_ticket *tickets,const uint64_t *stream_ids,
     const uint32_t *selected_banks,uint32_t count,
     lie_cuda_qwen4exp_gdn_cohort_state *out,
-    uint32_t out_capacity,lie_error *e) {
-    if(!model||!states||!tickets||!stream_ids||!selected_banks||!out||
+    uint32_t out_capacity,lie_cuda_span destination_convolution,lie_cuda_span destination_recurrent,
+    lie_error *e) {
+    const unsigned paired=selected_banks==NULL;
+    if(!model||!states||!tickets||!stream_ids||!out||
        count<2u||count>LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS||out_capacity<count||
        (uintptr_t)states%_Alignof(lie_cuda_qwen_state *)||
        (uintptr_t)tickets%_Alignof(lie_cuda_qwen_state_ticket)||
@@ -142,12 +145,12 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
     const uint64_t bank_selector_count=(uint64_t)count*LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS;
     if(bank_selector_count>SIZE_MAX/sizeof(*selected_banks))
         return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp shared GDN bank selector extent overflows");
-    const uint64_t bank_bytes=bank_selector_count*sizeof(*selected_banks);
+    const uint64_t bank_bytes=paired?0:bank_selector_count*sizeof(*selected_banks);
     const uint64_t out_bytes=(uint64_t)count*sizeof(*out);
     if(!valid_host(states,state_bytes,_Alignof(lie_cuda_qwen_state *))||
        !valid_host(tickets,ticket_bytes,_Alignof(lie_cuda_qwen_state_ticket))||
        !valid_host(stream_ids,id_bytes,_Alignof(uint64_t))||
-       !valid_host(selected_banks,bank_bytes,_Alignof(uint32_t))||
+       (!paired&&!valid_host(selected_banks,bank_bytes,_Alignof(uint32_t)))||
        !valid_host(out,out_bytes,_Alignof(lie_cuda_qwen4exp_gdn_cohort_state)))
         return fail(e,LIE_INVALID,"Qwen4Exp shared GDN cohort metadata extent overflows");
     const lie_cuda_span input_spans[]={
@@ -180,6 +183,22 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
     if(recurrent_count!=profile->recurrent_layers)
         return fail(e,LIE_INVALID,"Qwen4Exp shared GDN count differs from model metadata");
 
+    lie_cuda_span *final_convolution=destination_convolution.data;
+    lie_cuda_span *final_recurrent=destination_recurrent.data;
+    if(paired) {
+        const uint64_t bytes=(uint64_t)count*recurrent_count*sizeof(lie_cuda_span);
+        const lie_cuda_span scratch[]={destination_convolution,destination_recurrent};
+        for(unsigned i=0;i<2;++i) {
+            if(scratch[i].bytes!=bytes||!valid_host(scratch[i].data,bytes,_Alignof(lie_cuda_span))||
+               span_overlap(scratch[i],(lie_cuda_span){out,out_bytes}))
+                return fail(e,LIE_INVALID,"Invalid paired Qwen4Exp GDN destination metadata");
+            for(unsigned j=0;j<3;++j)if(span_overlap(scratch[i],input_spans[j]))
+                return fail(e,LIE_INVALID,"Qwen4Exp GDN destination metadata aliases an input");
+        }
+        if(span_overlap(scratch[0],scratch[1]))
+            return fail(e,LIE_INVALID,"Paired Qwen4Exp GDN destination metadata overlaps");
+    }
+
     for(uint32_t slot=0;slot<count;++slot) {
         if(!states[slot]||tickets[slot].owner!=states[slot]||!tickets[slot].generation||
            !stream_ids[slot])
@@ -197,7 +216,7 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
         if(s!=LIE_OK)return s;
         if(!actual||!options||!same_state_config(actual,&expected)||
            status.phase!=LIE_QWEN_STATE_ACTIVE||status.generation!=tickets[slot].generation||
-           !status.rows||status.current>1u||status.rows>options->max_rows||
+           !status.rows||(paired&&status.rows!=1u)||status.current>1u||status.rows>options->max_rows||
            !view.stream||!view.layers||view.rows!=status.rows||
            view.current!=status.current)
             return fail(e,LIE_INVALID,"Qwen4Exp shared GDN State is stale or has incompatible geometry");
@@ -209,7 +228,8 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
         for(uint32_t layer=0;layer<LIE_QWEN4EXP_Q2_LAYERS;++layer) {
             const lie_qwen4exp_layer *fact=lie_qwen4exp_gguf_layer(model,layer);
             if(fact->kind!=LIE_QWEN4EXP_RECURRENT)continue;
-            const uint32_t bank=selected_banks[(uint64_t)slot*LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS+ordinal];
+            const uint32_t bank=paired?status.current:
+                selected_banks[(uint64_t)slot*LIE_CUDA_QWEN4EXP_GDN_COHORT_MAX_LAYERS+ordinal];
             if(bank>1u)
                 return fail(e,LIE_INVALID,"Qwen4Exp GDN cohort selected bank is outside its two-bank state");
             const lie_cuda_qwen_layer_state *state_layer=&view.layers[layer];
@@ -221,6 +241,10 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
                 return fail(e,LIE_INVALID,"Qwen4Exp shared GDN selected state banks are invalid");
             staged[slot].recurrent[ordinal]=recurrent;
             staged[slot].convolution[ordinal]=convolution;
+            if(paired) {
+                final_recurrent[(uint64_t)ordinal*count+slot]=state_layer->recurrent[1u-bank];
+                final_convolution[(uint64_t)ordinal*count+slot]=state_layer->convolution[1u-bank];
+            }
             ++ordinal;
         }
         if(ordinal!=recurrent_count)
@@ -252,25 +276,39 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
     return LIE_OK;
 }
 
-lie_status lie_cuda_qwen4exp_gdn_cohort_begin(
+lie_status lie_cuda_qwen4exp_gdn_cohort_bind_states(
+    const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *const *states,
+    const lie_cuda_qwen_state_ticket *tickets,const uint64_t *stream_ids,
+    const uint32_t *selected_banks,uint32_t count,lie_cuda_qwen4exp_gdn_cohort_state *out,
+    uint32_t out_capacity,lie_error *e) {
+    if(!selected_banks)return fail(e,LIE_INVALID,"Missing Qwen4Exp GDN bank selectors");
+    return gdn_bind_states(model,states,tickets,stream_ids,selected_banks,count,out,out_capacity,
+                           (lie_cuda_span){0},(lie_cuda_span){0},e);
+}
+
+static lie_status gdn_cohort_begin(
     lie_pending_rows *core,lie_cuda_gdn_cycle *cycle,
     const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *const *states,
     const lie_cuda_qwen_state_ticket *state_tickets,const uint64_t *stream_ids,
     const uint32_t *selected_banks,uint32_t count,
     lie_cuda_qwen4exp_gdn_cohort_state *out,uint32_t out_capacity,
+    lie_cuda_span destination_convolution,lie_cuda_span destination_recurrent,
     lie_pending_rows_ticket *ticket,lie_error *e) {
+    const unsigned paired=selected_banks==NULL;
     if(!core||!cycle||!model||!states||!state_tickets||!stream_ids||
-       !selected_banks||!out||!ticket||count<2u||
-       count>LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS||out_capacity<count||
+       (!paired&&(!out||out_capacity<count))||!ticket||count<2u||
+       count>LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS||
        !valid_host(ticket,sizeof(*ticket),_Alignof(lie_pending_rows_ticket))||
-       span_overlap((lie_cuda_span){ticket,sizeof(*ticket)},
-           (lie_cuda_span){out,(uint64_t)count*sizeof(*out)}))
+       (!paired&&span_overlap((lie_cuda_span){ticket,sizeof(*ticket)},
+           (lie_cuda_span){out,(uint64_t)count*sizeof(*out)}))||
+       span_overlap((lie_cuda_span){ticket,sizeof(*ticket)},destination_convolution)||
+       span_overlap((lie_cuda_span){ticket,sizeof(*ticket)},destination_recurrent))
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp shared GDN cohort begin arguments");
     lie_cuda_qwen4exp_gdn_cohort_state staged[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
     lie_cuda_gdn_pending_state pending_states[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS];
-    lie_status s=lie_cuda_qwen4exp_gdn_cohort_bind_states(model,states,
+    lie_status s=gdn_bind_states(model,states,
         state_tickets,stream_ids,selected_banks,count,staged,
-        LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS,e);
+        LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS,destination_convolution,destination_recurrent,e);
     if(s!=LIE_OK)return s;
     lie_pending_rows_options options;
     s=lie_pending_rows_configuration(core,&options,e);if(s!=LIE_OK)return s;
@@ -293,20 +331,42 @@ lie_status lie_cuda_qwen4exp_gdn_cohort_begin(
     lie_pending_rows_ticket pending={0};
     s=lie_pending_rows_begin(core,inputs,count,&pending,e);if(s!=LIE_OK)return s;
     *ticket=pending;
-    s=lie_cuda_gdn_cycle_begin(cycle,pending,(lie_cuda_span){
-        pending_states,(uint64_t)count*sizeof(pending_states[0])},e);
+    const lie_cuda_span inputs_span={pending_states,(uint64_t)count*sizeof(pending_states[0])};
+    s=paired?lie_cuda_gdn_cycle_begin_paired(cycle,pending,inputs_span,destination_convolution,destination_recurrent,e):
+        lie_cuda_gdn_cycle_begin(cycle,pending,inputs_span,e);
     if(s!=LIE_OK) {
         lie_error original={0},cleanup={0};if(e)original=*e;
         lie_status aborted=lie_cuda_gdn_cycle_abort(cycle,pending,&cleanup);
         if(e)*e=aborted==LIE_OK?original:cleanup;
         return aborted==LIE_OK?s:aborted;
     }
+    if(paired)return LIE_OK;
     memcpy(out,staged,(size_t)count*sizeof(*out));
     for(uint32_t slot=0;slot<count;++slot) {
         out[slot].pending.convolution.data=out[slot].convolution;
         out[slot].pending.recurrent.data=out[slot].recurrent;
     }
     return LIE_OK;
+}
+
+lie_status lie_cuda_qwen4exp_gdn_cohort_begin(
+    lie_pending_rows *core,lie_cuda_gdn_cycle *cycle,
+    const lie_qwen4exp_gguf *model,lie_cuda_qwen_state *const *states,
+    const lie_cuda_qwen_state_ticket *state_tickets,const uint64_t *stream_ids,
+    const uint32_t *selected_banks,uint32_t count,lie_cuda_qwen4exp_gdn_cohort_state *out,
+    uint32_t out_capacity,lie_pending_rows_ticket *ticket,lie_error *e) {
+    if(!selected_banks)return fail(e,LIE_INVALID,"Missing Qwen4Exp GDN bank selectors");
+    return gdn_cohort_begin(core,cycle,model,states,state_tickets,stream_ids,selected_banks,count,
+        out,out_capacity,(lie_cuda_span){0},(lie_cuda_span){0},ticket,e);
+}
+
+lie_status lie_cuda_qwen4exp_gdn_cohort_begin_paired(
+    lie_pending_rows *core,lie_cuda_gdn_cycle *cycle,const lie_qwen4exp_gguf *model,
+    lie_cuda_qwen_state *const *states,const lie_cuda_qwen_state_ticket *state_tickets,
+    const uint64_t *stream_ids,uint32_t count,lie_cuda_span destination_convolution,
+    lie_cuda_span destination_recurrent,lie_pending_rows_ticket *ticket,lie_error *e) {
+    return gdn_cohort_begin(core,cycle,model,states,state_tickets,stream_ids,NULL,count,NULL,0,
+                           destination_convolution,destination_recurrent,ticket,e);
 }
 
 lie_status lie_cuda_qwen4exp_gdn_cohort_bind_layers(
@@ -1248,6 +1308,10 @@ lie_status lie_cuda_qwen4exp_qsa_cohort_bind_states(
                 op->attention.selection.capacity=op->attention.attention.capacity=max_capacity;
             op->attention.prep.context=op->attention.index.context=
                 op->attention.selection.context=op->attention.attention.context=max_capacity;
+            /* The shared arena also serves sparse windows. The short
+             * collective borrows only the dense attention workspace. */
+            if(!lie_cuda_attn_multi_uses_score_storage(max_capacity))
+                op->attention.index.scores=op->attention.selection.scores=(lie_cuda_span){0};
             /* Canonical primitive descriptors name stream zero's actual
              * cache loans; per-stream kernels obtain peers from the tables. */
             const lie_cuda_qwen_layer_state *first=&views[0].layers[index];

@@ -41,9 +41,10 @@ The C17 core owns stop matching, output validation, choice admission, records,
 history, credits and cancellation. Constrained token selection uses the verified
 Gufo sampler through neutral C controls; its C++ types remain inside the adapter.
 This is transitional delegation, not an autonomous C grammar executor. Token
-probability normalization is owned C code. Executor ABI 4 includes reasoning/history and explicit
-context profiles; request ABI 9, generation ABI 3 and event ABI 3 describe the
-controls and incremental reasoning/function events. DS4 payload framing is unchanged.
+probability normalization runs in the C core. The public headers define
+[executor ABI 7 and generation ABI 4](../../include/lie/executor.h),
+[request ABI 15](../../include/lie/core.h) and [event ABI 3](../../include/lie/events.h).
+DS4 payload framing is unchanged.
 
 Stop sequences are removed before publication, including matches split across
 tokens. There are at most four sequences, each bounded to 256 UTF-8 bytes.

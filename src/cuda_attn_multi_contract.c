@@ -73,7 +73,8 @@ static void canonical(const lie_cuda_attn_multi_args *a,const lie_row_tables_inf
         for(unsigned i=0;i<6;++i)used[fields[i]]=actual[i];
         uint64_t nch=((p->capacity<2051?p->capacity:2051)+511)/512;
         used[23]=(uint64_t)p->rows*nch*6144*4;used[24]=used[25]=(uint64_t)p->rows*nch*24*4;
-        if(p->capacity<=2048)used[16]=0; /* Original AttnScratch.scores is None. */
+        if(!lie_cuda_attn_multi_uses_score_storage(p->capacity))
+            used[16]=0; /* Original AttnScratch.scores is None. */
     }
 }
 static lie_status inspect(const lie_cuda_attn_multi_args *a,lie_cuda_span guard,const lie_cuda_attn_multi_storage *storage,lie_error *e) {

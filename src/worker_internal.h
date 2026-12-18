@@ -94,6 +94,7 @@ struct lie_job {
   lie_cache_reason capture_pending;
   lie_cache_metadata restored_metadata;
   bool cache_checked, capture_checked;
+  bool schedule_reuse_recorded;
   bool ssd_checked;
   uint64_t ssd_ticket;
   uint32_t position;   /* Last validated completed frontier; worker only. */
@@ -165,6 +166,11 @@ struct lie_core {
   lie_store *store;
   char *ssd_path;
   lie_job *dispatch; /* Pinned worker job, protected by owner gate. */
+  struct {
+    lie_job *owner; /* Borrowed until the last chunk or safe retirement. */
+    bool cold;      /* Only a cold owner pauses eligible decode rows. */
+  } prompt;
+  bool cold_decode_due; /* One decode opportunity between cold prompts. */
   lie_scheduler scheduler; /* State/trace protected by the core gate. */
   lie_throughput_info throughput; /* Same completed-call clocks; core gate. */
   lie_diagnostics_info diagnostics; /* Optional, core gate; no extra owner. */
@@ -187,6 +193,7 @@ typedef struct {
   bool has_error;
   uint32_t vocab_tokens, native_batch_capacity, speculative_supported;
   uint32_t mtp_max_output_tokens;
+  lie_schedule_mode schedule_mode;
   uint32_t vision_format_mask, vision_max_pixels, vision_max_encoded_bytes;
 } lie_core_owner_view;
 static inline lie_core_owner_view lie_core_owner_snapshot(lie_core *w) {
@@ -199,6 +206,7 @@ static inline lie_core_owner_view lie_core_owner_snapshot(lie_core *w) {
       .native_batch_capacity = w->info.model.native_batch_capacity,
       .speculative_supported = w->info.model.speculative_supported,
       .mtp_max_output_tokens = w->info.mtp.max_output_tokens,
+      .schedule_mode = w->scheduler.info.mode,
       .vision_format_mask = w->info.vision.format_mask,
       .vision_max_pixels = w->info.vision.max_pixels,
       .vision_max_encoded_bytes = w->info.vision.max_encoded_bytes,
@@ -293,6 +301,9 @@ lie_owner_transition lie_core_owner_restore_cache(
 void lie_core_schedule_owner_turn(lie_core *w, lie_schedule_mode mode,
                                   lie_host_cpu_probe *host, bool *progress,
                                   size_t *present);
+bool lie_core_schedule_prefill(lie_core *w, lie_job *j);
+/* Caller holds the core gate and has retired numerical/preparation loans. */
+void lie_core_schedule_release_prefill_locked(lie_core *w, lie_job *j, lie_status status);
 bool lie_core_prefill_step(lie_core *w, lie_job *j, size_t index,
                            lie_error *error);
 bool lie_core_prefill_execute(lie_core *w, lie_job *j, size_t index,

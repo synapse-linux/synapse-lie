@@ -1,8 +1,15 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_resources.h"
+#include "cuda_qwen4exp_weights_internal.h"
 #include <pthread.h>
 #include <stdio.h>
 #include <stdlib.h>
+#if LIE_SPARK_IQ2_FIXED2048_PREFILL
+#include "cuda_spark_iq2_header_cache.h"
+#endif
+#if LIE_SPARK_Q2_FIXED2048_PREFILL
+#include "cuda_spark_q2_native_params.h"
+#endif
 struct lie_cuda_qwen4exp_resources {
     pthread_t owner;
     lie_cuda_qwen4exp_resources_view view;
@@ -22,16 +29,29 @@ static lie_status owner(lie_cuda_qwen4exp_resources *r,lie_error *e) {
 lie_status lie_cuda_qwen4exp_resources_create(const lie_qwen4exp_gguf *model,
     const lie_cuda_qwen4exp_resources_options *o,lie_cuda_qwen4exp_resources **out,
     lie_error *e) {
+    return lie_cuda_qwen4exp_resources_create_gdn(model,o,1u,out,e);
+}
+lie_status lie_cuda_qwen4exp_resources_create_gdn(const lie_qwen4exp_gguf *model,
+    const lie_cuda_qwen4exp_resources_options *o,uint32_t gdn_admitted,
+    lie_cuda_qwen4exp_resources **out,lie_error *e) {
     if(!model||!o||!out||*out||o->abi_version!=LIE_CUDA_QWEN4EXP_RESOURCES_ABI||
-       o->struct_bytes!=sizeof(*o)||!o->reader_budget_bytes||!o->memory_events)
+       o->struct_bytes!=sizeof(*o)||!o->reader_budget_bytes||!o->memory_events||
+       gdn_admitted>1u)
         return fail(e,LIE_INVALID,"Invalid Qwen4Exp resource admission");
     lie_cuda_qwen4exp_resources *r=calloc(1,sizeof(*r));
     if(!r)return fail(e,LIE_RESOURCE_LIMIT,"Cannot allocate Qwen4Exp resource owner");
     r->owner=pthread_self();*out=r;
     lie_status s=lie_cuda_memory_create_queued(&o->memory,o->memory_events,&r->view.memory,e);
+#if LIE_SPARK_IQ2_FIXED2048_PREFILL
+    if (s == LIE_OK) s = lie_cuda_iq2_prefill_prepare(e);
+#endif
+#if LIE_SPARK_Q2_FIXED2048_PREFILL
+    if (s == LIE_OK) s = lie_cuda_q2_native_params_prepare(e);
+#endif
     if(s==LIE_OK)s=lie_cuda_direct_reader_create(r->view.memory,o->reader_budget_bytes,&r->reader,e);
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_create(model,
-        lie_cuda_direct_reader_reader(r->reader),r->view.memory,&o->weights,&r->view.weights,e);
+    if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_create_gdn(model,
+        lie_cuda_direct_reader_reader(r->reader),r->view.memory,&o->weights,
+        gdn_admitted,&r->view.weights,e);
     if(s==LIE_OK)s=lie_cuda_qwen4exp_weights_load(r->view.weights,e);
     if(s==LIE_OK)s=lie_cuda_direct_reader_synchronize(r->reader,e);
     if(s==LIE_OK)s=lie_qwen4exp_ple_table_create(model,&o->ple,&r->view.table,e);

@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: MIT */
-/* Physical-token Antirez Qwen4Exp Q2 benchmark over the shared C17 runtime. */
+/* Physical-token Antirez Qwen4Exp Q2/Q4 benchmark over the shared C17 runtime. */
 #define _GNU_SOURCE
 #include "lie/cuda_q8_0_mm.h"
 #include "lie/cuda_direct_reader.h"
@@ -72,7 +72,7 @@ static void usage(FILE *out) {
           "  --ple-read-ahead on|off  Next-chunk SSD futures (default on; one extra dispatch worker)\n"
           "  --memory-budget-mib N   Upper bound for this run (default: observed free GPU memory)\n"
           "  --host-budget-mib N     Host metadata/staging bound (default: observed available host memory)\n"
-          "  --fp8-prefill-budget-mib N  TensorFold W8A8 Q8 prefill sidecar ceiling (default 4096)\n"
+          "  --fp8-prefill-budget-mib 0  Legacy option. Lossy weight requantization is prohibited\n"
           "  --warmups N --repetitions N  Resident-weight trials (default 1 and 3)\n"
           "  --timeout N             Per-trial deadline in seconds (default 3600)\n"
           "  --plan-only             Print validated memory plan without loading weights\n"
@@ -235,7 +235,7 @@ static uint64_t now_ns(void) {
     return (uint64_t)t.tv_sec*UINT64_C(1000000000)+(uint64_t)t.tv_nsec;
 }
 static void diagnostic(const char *what,lie_status s,const lie_error *e) {
-    fprintf(stderr,"Antirez Q2 benchmark %s failed (%u): %s\n",what,(unsigned)s,
+    fprintf(stderr,"Antirez Qwen benchmark %s failed (%u): %s\n",what,(unsigned)s,
         e&&e->message[0]?e->message:"no diagnostic");
 }
 static int drive(lie_cuda_qwen4exp_runtime *runtime,uint64_t deadline,lie_error *e) {
@@ -564,7 +564,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
     lie_cuda_qwen4exp_resources *resources=NULL;
     lie_cuda_qwen4exp_weights *weights=NULL;lie_qwen4exp_ple_table *table=NULL;lie_io *io=NULL;
     int result=3;int32_t *prompt=NULL;uint32_t prompt_count=0;
-    lie_status s=lie_gguf_open(o.model,&file,&e);if(s==LIE_OK)s=lie_qwen4exp_gguf_q2_open(file,&model,&e);
+    lie_status s=lie_gguf_open(o.model,&file,&e);if(s==LIE_OK)s=lie_qwen4exp_gguf_open(file,&model,&e);
     if(s!=LIE_OK){diagnostic("model metadata",s,&e);result=2;goto done;}
     lie_gguf_stats gguf_stats={0};s=lie_gguf_file_stats(file,&gguf_stats,&e);
     if(s!=LIE_OK){diagnostic("GGUF accounting",s,&e);result=2;goto done;}
@@ -594,10 +594,11 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         device_accounted=admitted.device_accounted,host_accounted=admitted.host_accounted,
         combined_accounted=admitted.combined_accounted,total_budget=admitted.total_budget,
         total_host_budget=admitted.total_host_budget,workspace_headroom=o.plan.workspace_budget;
+    const uint32_t q4 = cfg->down_physical_width == cfg->expert_width;
     const char *phase_names[]={"separate","prefill","decode","both"};
     fprintf(out,
         "{\"event\":\"plan\",\"schema\":\"synapse-lie.antirez-q2-bench.v1\","
-        "\"engine\":\"lie-owned-c17-cuda\",\"sampling\":\"bf16-gpu-sampling\","
+        "\"engine\":\"lie-owned-c17-cuda\",\"model_profile\":\"%s\",\"sampling\":\"bf16-gpu-sampling\","
         "\"sampling_profile\":{\"temperature\":%.9g,\"top_k\":%u,"
         "\"top_p\":%.9g,\"min_p\":%.9g,\"seed\":%"PRIu64"},"
         "\"sampler_budgets\":{\"device_bytes\":%"PRIu64","
@@ -605,6 +606,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         "\"sessions\":%u,\"context\":%u,\"prompt_tokens\":%u,"
         "\"output_limit\":%u,\"chunk\":%u,\"kv_bits\":%u,"
         "\"weight_bytes\":%"PRIu64",\"fp8_prefill_budget_bytes\":%"PRIu64","
+        "\"gdn_prefill_charge_bytes\":%"PRIu64",\"native_f32_charge_bytes\":%"PRIu64","
         "\"packed_gate_up_prefill\":%s,\"packed_gate_up_bytes\":%"PRIu64","
         "\"packed_down_prefill\":%s,\"packed_down_bytes\":%"PRIu64","
         "\"packed_expert_decode\":\"%s\","
@@ -623,16 +625,18 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         "\"gdn_projection\":\"%s\",\"qsa_projection\":\"%s\","
         "\"ple_read_ahead\":%s,\"ple_future_host_bytes\":%"PRIu64","
         "\"host_submission_threads\":1,\"mtp\":false,\"plan_only\":%s}\n",
+        q4 ? "antirez-q4" : "antirez-q2",
         o.temperature,o.top_k,o.top_p,o.min_p,o.seed,o.plan.sampler_device_budget,
         o.plan.sampler_pinned_budget,o.plan.sampler_metadata_budget,o.plan.sessions,o.plan.context,
         prompt_count,o.plan.outputs,o.plan.chunk,o.plan.kv_bits,wz.resident_bytes,
-        wz.fp8_prefill_budget_bytes,o.plan.packed_gate_up_prefill?"true":"false",
+        wz.fp8_prefill_budget_bytes,admitted.gdn_prefill_charge_bytes,admitted.native_f32_charge_bytes,
+        o.plan.packed_gate_up_prefill?"true":"false",
         packed_gate_up_bytes,o.plan.packed_down_prefill?"true":"false",
         packed_down_bytes,(const char *[]) {"off","gate-up","down","both"}[o.plan.packed_expert_decode],
         o.plan.packed_dense_decode?"true":"false",wz.packed_dense_decode_bytes,
         wo.packed_joint_decode,wz.packed_joint_decode_bytes,
         wo.packed_resident,wz.packed_resident_bytes,
-        wo.packed_gate_up_kind?wo.packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR,
+        q4 ? 0u : (wo.packed_gate_up_kind?wo.packed_gate_up_kind:LIE_EXPERT_PACK_IQ2_PAIR),
         wz.packed_resident_storage_bytes,sz.device_bytes,
         sz.device_bytes*o.plan.sessions,gz.storage.device_bytes,device_accounted,
         workspace_headroom,host_accounted,
@@ -649,8 +653,7 @@ int lie_antirez_q2_bench_main(int argc,char **argv) {
         fputs("Known model allocations leave no CUDA workspace headroom\n",stderr);
         result=2;goto done;
     }
-    const lie_cuda_qwen4exp_resources_options ro=admitted.resources;
-    s=lie_cuda_qwen4exp_resources_create(model,&ro,&resources,&e);
+    s=lie_cuda_qwen4exp_resources_create_admitted(model,&admitted,&resources,&e);
     lie_cuda_qwen4exp_resources_view view={0};
     if(s==LIE_OK)s=lie_cuda_qwen4exp_resources_borrow(resources,&view,&e);
     if(s!=LIE_OK){diagnostic("resident model startup",s,&e);goto done;}

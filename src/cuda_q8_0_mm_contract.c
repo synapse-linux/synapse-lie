@@ -41,8 +41,12 @@ uint32_t lie_cuda_q8_0_mm_ds4_decode_selected(const lie_cuda_q8_0_mm_args *a) {
      * must not fall back to the serial-K scalar kernel. Prefill stays separate. */
     if(a&&a->n==4u&&a->k==10240u)
         return lie_cuda_q8_0_mm_ds4_decode_warps(a);
-    if(!a||a->m!=1u||!((a->n==2560u&&a->k==6144u)||
-        (a->n==320u&&a->k==10240u)))return 0u;
+    /* Keep the same reduction for singleton and cohort GDN output. The
+     * batched DS4 leaf uses a separate accumulator for each active row. */
+    if(a&&a->n==2560u&&a->k==6144u&&
+       (a->m==1u||(!a->output_f32&&a->input_stride==a->k)))
+        return lie_cuda_q8_0_mm_ds4_decode_warps(a);
+    if(!a||a->m!=1u||a->n!=320u||a->k!=10240u)return 0u;
     return lie_cuda_q8_0_mm_ds4_decode_warps(a);
 }
 lie_cuda_q8_pack_layout lie_cuda_q8_0_pack_layout(void) {

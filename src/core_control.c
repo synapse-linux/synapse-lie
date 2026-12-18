@@ -147,11 +147,16 @@ void lie_prefill_info_init(lie_prefill_info *o){
     if(o)*o=(lie_prefill_info){.abi_version=LIE_PREFILL_ABI,.struct_bytes=sizeof(*o)};
 }
 lie_status lie_core_set_schedule_mode(lie_core *w,lie_schedule_mode mode,lie_error *e){
-    if(!w||(mode!=LIE_SCHEDULE_FAIR&&mode!=LIE_SCHEDULE_SWEEP))return LIE_INVALID;
+    if(!w||(mode!=LIE_SCHEDULE_FAIR&&mode!=LIE_SCHEDULE_SWEEP&&
+           mode!=LIE_SCHEDULE_COLD_EXCLUSIVE))return LIE_INVALID;
     pthread_mutex_lock(&w->gate);
     lie_status rc=atomic_load(&w->stop)?LIE_CANCELLED:w->info.state==LIE_FAILED?LIE_BACKEND_FAILED:LIE_OK;
     if(rc==LIE_OK&&mode!=w->scheduler.info.mode){
-        if(w->scheduler.info.revision==UINT64_MAX)rc=LIE_RESOURCE_LIMIT;
+        bool changes_exclusivity = mode == LIE_SCHEDULE_COLD_EXCLUSIVE ||
+                                   w->scheduler.info.mode == LIE_SCHEDULE_COLD_EXCLUSIVE;
+        if(w->scheduler.info.revision==UINT64_MAX ||
+           (changes_exclusivity && (w->info.active || w->info.queued || w->preparing)))
+            rc=LIE_RESOURCE_LIMIT;
         else {w->scheduler.info.mode=mode;++w->scheduler.info.revision;}
     }
     pthread_mutex_unlock(&w->gate);

@@ -1,0 +1,15 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "LIE diagnostic for original Q2 greedy C8 returning to a single row. Leave the predictor and target numerics unchanged.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  lie_qwen_mtp_length_set_ds4_cycle(&draft_length_,ds4_cycle);\n  lie_qwen_mtp_length_set_ds4_depth(&draft_length_,Ds4MtpDepth());",
+      "new": "  const auto depth = Ds4MtpDepth();\n  if (ds4_cycle && !draft_length_.ds4_cycle_enabled &&\n      draft_length_.concurrency == 8 && depth == 0 && request.max_tokens > 1 &&\n      lie_qwen_mtp_length_batch_seeded(&draft_length_) &&\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_C8_RESUME\")) &&\n      request.sampler->config().can_use_verification_argmax() &&\n      !request.sampler->config().uses_random_sampling() &&\n      !lie_host_.prompt_lookup && !session_->LieSteeringActive() &&\n      session_->VisionLayout().PrefixLength() == 0 &&\n      model_->executor_->SelectMtpBatchTarget() == rocm::MtpBatchTarget::kQ2) {\n    lie_qwen_mtp_length_enter_from_batch(&draft_length_, lie_host_.hidden_base,\n        tokens_.size(), model_->executor_->MtpPosition(*session_));\n  } else {\n    lie_qwen_mtp_length_set_ds4_cycle(&draft_length_,ds4_cycle);\n  }\n  lie_qwen_mtp_length_set_ds4_depth(&draft_length_,depth);",
+      "count": 1
+    }
+  ]
+}

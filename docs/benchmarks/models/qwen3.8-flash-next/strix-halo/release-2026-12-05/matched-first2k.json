@@ -1,0 +1,136 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.halo-matched-first-frontier.v1",
+  "measured_date": "2026-12-05",
+  "scope": {
+    "backend": "ROCm gfx1151",
+    "model": "Original Antirez Qwen3.8 Flash Next Q2 and Q4",
+    "context_allocation": 4096,
+    "rope": "native",
+    "physical_input_tokens": 2048,
+    "physical_input_sha256": "e6d20d94f0ec251a0c2db2988aae96f7cd204fa71533b6de766717be0f758ab5",
+    "chunk": 2048,
+    "decode_tokens": 128,
+    "concurrency": 1,
+    "serving_kv": "off",
+    "samples_per_cell": 2,
+    "order": "historical-alpha-current then current-alpha-historical",
+    "aggregation": "harmonic mean"
+  },
+  "evidence": {
+    "plan_sha256": "bc3a9a7ac716a19253cbcda7a0d81c23e95cf5514346e081b7da1babb9b6b99a",
+    "summary_sha256": "b6fa308124273d53642bed9b1a77be19f104cc16f1f5e160c4c3bdad751bb85a",
+    "release_sha256": "bf98a1272af6e58acb69f7b84465d2f2a362cb81150e5737ab227260ee335d75"
+  },
+  "builds": {
+    "alpha": "b0450556c335fd2fbc7a3066e2f0c294568f96c7954dd2d77b50d236b9b43cf2",
+    "current": "68e5d57f8e07da619f547ee9105d029f4ff226b576198b95db79d8441ce8e528",
+    "historical": "549661e3fbcedf7852c5079d3eafd9322fb171339326447928617120bed1db52"
+  },
+  "runs": {
+    "q2-ar": {
+      "historical": {
+        "prefill_tps": 1612.9390957142962,
+        "decode_tps": 27.918775461159136,
+        "prefill_samples_tps": [
+          1492.9653136511051,
+          1753.8798073635705
+        ]
+      },
+      "alpha": {
+        "prefill_tps": 1557.5454181032958,
+        "decode_tps": 30.704473547271636,
+        "prefill_samples_tps": [
+          1557.2298962029097,
+          1557.8610678900595
+        ]
+      },
+      "current": {
+        "prefill_tps": 1553.6688867562061,
+        "decode_tps": 30.661594810580844,
+        "prefill_samples_tps": [
+          1552.6174334382463,
+          1554.7217651557853
+        ]
+      }
+    },
+    "q2-mtp": {
+      "historical": {
+        "prefill_tps": 1754.6835017307717,
+        "decode_tps": 35.301610975309906,
+        "prefill_samples_tps": [
+          1760.182545368952,
+          1749.2187105661094
+        ]
+      },
+      "alpha": {
+        "prefill_tps": 1399.1398016083297,
+        "decode_tps": 35.2922459853978,
+        "prefill_samples_tps": [
+          1399.5674138038396,
+          1398.7124506311618
+        ]
+      },
+      "current": {
+        "prefill_tps": 1397.3201737940437,
+        "decode_tps": 35.31009751566321,
+        "prefill_samples_tps": [
+          1397.990505238943,
+          1396.6504848841098
+        ]
+      }
+    },
+    "q4-ar": {
+      "historical": {
+        "prefill_tps": 1290.9846861196563,
+        "decode_tps": 26.32027418000695,
+        "prefill_samples_tps": [
+          982.3447617624919,
+          1882.4149293769208
+        ]
+      },
+      "alpha": {
+        "prefill_tps": 1598.8583308369875,
+        "decode_tps": 28.907749409974063,
+        "prefill_samples_tps": [
+          1598.7908644465479,
+          1598.925802921613
+        ]
+      },
+      "current": {
+        "prefill_tps": 1599.2721456331794,
+        "decode_tps": 28.979038689861916,
+        "prefill_samples_tps": [
+          1597.786826825094,
+          1600.7602285456028
+        ]
+      }
+    },
+    "q4-mtp": {
+      "historical": {
+        "prefill_tps": 1855.4712203317615,
+        "decode_tps": 32.31132287550476,
+        "prefill_samples_tps": [
+          1856.9068606790518,
+          1854.0377981581455
+        ]
+      },
+      "alpha": {
+        "prefill_tps": 1467.8291530491977,
+        "decode_tps": 33.68929646198579,
+        "prefill_samples_tps": [
+          1466.4084814907053,
+          1469.2525799994596
+        ]
+      },
+      "current": {
+        "prefill_tps": 1469.0489638825634,
+        "decode_tps": 33.68845176054633,
+        "prefill_samples_tps": [
+          1470.5755648005213,
+          1467.5255291991466
+        ]
+      }
+    }
+  }
+}

@@ -11,6 +11,11 @@ extern "C" {
 bool lie_hip_qwen_moe_vector(const lie_qwen_moe_vector_shape *, const void *weights, const void *up,
                              const void *input, const int32_t *ids, int32_t *groups, float *out,
                              void *stream);
+/* Only for an opted-in Q4 verification batch. Other geometries retain
+ * ordinary dispatch. Same ownership and scratch initialization as above. */
+bool lie_hip_qwen_moe_q4_gate_target(const lie_qwen_moe_vector_shape *, uint32_t experts,
+                                     const void *gate, const void *up, const void *input,
+                                     const int32_t *ids, int32_t *groups, float *out, void *stream);
 /* Ordinary Q4 C1 fused gate/up into ten padded Q8_1 rows. Borrowed
  * input, output and expert IDs remain valid through stream completion. */
 int lie_hip_qwen_moe_q4_gate_pack(const void *gate, const void *up,

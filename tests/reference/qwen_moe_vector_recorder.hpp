@@ -27,7 +27,8 @@ template<QuantType T,int Tokens,bool Single=false,bool Ordered=false>
 inline constexpr Tag mul_mat_vec_moe_grouped{"mul_mat_vec_moe_grouped",uint32_t(T),2,Tokens,true,Single};
 template<int Tokens>inline constexpr Tag mul_mat_vec_iq2_fragment_grouped{"mul_mat_vec_iq2_fragment_grouped",16,2,Tokens,true,false};
 template<QuantType T,int Rows,bool Gated=false>inline constexpr Tag Q2DownRowsKernel{"Q2DownRowsKernel",uint32_t(T),Rows,0,Gated,false};
-template<bool Single>inline constexpr Tag mul_mat_vec_moe_batch{"mul_mat_vec_moe_batch",12,2,8,true,Single};
+template<bool Single, bool All=false>inline constexpr Tag mul_mat_vec_moe_batch{
+    All ? "mul_mat_vec_moe_batch_all" : "mul_mat_vec_moe_batch",12,2,8,true,Single};
 inline constexpr Tag group_moe_slots{"group_moe_slots",0,0,0,false,false},group_moe_batch{"group_moe_batch",0,0,0,false,false};
 struct Launch{Tag tag;dim3 grid,block;std::vector<uintptr_t> args;};
 inline std::vector<Launch> launches;

@@ -1,0 +1,601 @@
+{
+  "deep_q2": {
+    "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+    "c1_witness_sha256": [
+      "cefcb473886ddf0d2ae12cea6653ce0f78ceb8799f814ec413647ffc7d28087c",
+      "300c68db1f2925a9b082f563136ea4a9d1802529aa47c8af3d907f9379f08722"
+    ],
+    "cases": {
+      "q2-128k-c4": {
+        "aggregate_total_tg": 1.8414107005291889,
+        "exact_c1": true,
+        "exact_ids": 512,
+        "first_differences": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpu_peak_c": 74.0,
+        "peak_cuda_mib": 67679,
+        "platform_peak_c": 81.9,
+        "pp": 1966.686068531678,
+        "prompt": 131072,
+        "tg": 11.945624752946994,
+        "ttft_ms": [
+          263602.324449,
+          264919.153954,
+          266207.187989,
+          267493.098242
+        ],
+        "width": 4
+      },
+      "q2-256k-c2": {
+        "aggregate_total_tg": 0.7772830795567282,
+        "exact_c1": true,
+        "exact_ids": 256,
+        "first_differences": [
+          null,
+          null
+        ],
+        "gpu_peak_c": 73.0,
+        "peak_cuda_mib": 68193,
+        "platform_peak_c": 80.0,
+        "pp": 1632.774683835473,
+        "prompt": 262015,
+        "tg": 15.295680769193421,
+        "ttft_ms": [
+          318361.152536,
+          320996.072978
+        ],
+        "width": 2
+      }
+    },
+    "complete": true,
+    "exact_c1": true,
+    "exit": 0,
+    "initial_platform_max_c": 44.5,
+    "input_sha256": {
+      "q2-128k-c4": "e82766580fd06f8535d300a96835d9b96ab4d4ec3ed7643377c3cc5176f6a079",
+      "q2-256k-c2": "cb20287bfe7fa9b3d6879d2cb486a7abbdf8f814a020aaa0c624e3d79808b3ac"
+    },
+    "min_cooling_s": 120,
+    "plan_sha256": "c7155f8fe5d090a342214e1614a8a1cc5f4098c9d3c6ca8cec06e5d00e0e5229",
+    "reason": null,
+    "registry_sha256": "a1e799b95c8adb08d0e84effb186a1f96ba5e7e0dd5016cf2b9da4fdb9c23765",
+    "retained_c1_build": "1c6e4702c43b78f5e6667ab35b7e5252b3b00bd8",
+    "strong_sha256": "c0e617ee556e3e2a0626d06e120e41739dee973da7096f4ea749155748b2c98a",
+    "verified_files": 22
+  },
+  "final_q4": {
+    "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+    "c1_witnesses": {
+      "q4-16k-c4": {
+        "build": "e059f4d7ee2d11a298c72cbd4914a3e7f27c6ee4",
+        "input_sha256": "9c5010f0319f7aa269207cc6c65828c267a332b2e4e92fed2afe839a17026d1c",
+        "scope": "g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1",
+        "sha256": "5a86aa76f869e887d45a9351d84a350a7ea44c2e9dbfd267ee5100b8314b2621"
+      },
+      "q4-64k-c2": {
+        "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+        "input_sha256": "95f8b80ea737e0c94d590e4622d98238b68445280557fe69f48b0efa3cad074c",
+        "scope": "g01-spark-q4-c1-source-paced256k-20261211-r1",
+        "sha256": "5b68894d66418fcfa683e7b6de469d578cbf7a82207b03fd3058c51faf8bf281"
+      }
+    },
+    "cases": {
+      "q4-16k-c4": {
+        "aggregate_total_tg": 3.4837533483965943,
+        "exact_c1": true,
+        "exact_ids": 512,
+        "first_differences": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpu_peak_c": 68.0,
+        "peak_cuda_mib": 84275,
+        "platform_peak_c": 77.1,
+        "pp": 486.26202941934673,
+        "prompt": 16384,
+        "tg": 11.030469683751704,
+        "ttft_ms": [
+          122467.914966,
+          126766.476697,
+          131128.814263,
+          135462.860978
+        ],
+        "width": 4
+      },
+      "q4-64k-c2": {
+        "aggregate_total_tg": 0.9035572542936532,
+        "exact_c1": true,
+        "exact_ids": 256,
+        "first_differences": [
+          null,
+          null
+        ],
+        "gpu_peak_c": 73.0,
+        "peak_cuda_mib": 84911,
+        "platform_peak_c": 82.1,
+        "pp": 478.2974858830704,
+        "prompt": 65536,
+        "tg": 13.850332122076392,
+        "ttft_ms": [
+          269706.114655,
+          274152.880867
+        ],
+        "width": 2
+      }
+    },
+    "complete": true,
+    "exact_c1": true,
+    "exit": 0,
+    "plan_sha256": "a413b98e3734390d3be1dd23dbd1e8a1dff443c043a5674cf3c9de8a65d08751",
+    "reason": null,
+    "registry_sha256": "77d6eb51facc8349a30fd1407721882c0a3f0951ec218057d38ec3a83e78a958",
+    "scope": "g01-spark-sp18-q4-final-cohorts-20261212-r1",
+    "strong_collection_sha256": "ea7b910d04b333aa131012607ad5436dd33ea0dbd00860826afecc40932154c6",
+    "verified_files": 22
+  },
+  "phase": "development",
+  "platform": "DGX Spark",
+  "protocol": {
+    "cache": "off",
+    "chunk": 2048,
+    "mode": "ar",
+    "output_per_user": 128,
+    "rope_scaling": "native",
+    "samples_per_case": 1,
+    "suite": "core"
+  },
+  "q4_128k_c2": {
+    "archived_c1": {
+      "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+      "protocol": "paced-incremental-corpus-walk",
+      "scope": "g01-spark-q4-c1-source-paced256k-20261211-r1",
+      "sha256": "5b68894d66418fcfa683e7b6de469d578cbf7a82207b03fd3058c51faf8bf281"
+    },
+    "bench_sha256": "79fa1bdc498fb1be487ca0d989545b9f9792a9554e5f2b76cd8a0c2daaf94fa0",
+    "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+    "cases": {
+      "q4-128k-c2": {
+        "aggregate_total_tg": 0.4518602582558995,
+        "exact_c1": true,
+        "exact_ids": 256,
+        "first_differences": [
+          null,
+          null
+        ],
+        "gpu_peak_c": 75.0,
+        "peak_cuda_mib": 88082,
+        "platform_peak_c": 83.9,
+        "pp": 470.17670201795994,
+        "prompt": 131072,
+        "tg": 14.27617527229837,
+        "ttft_ms": [
+          553055.22072,
+          557633.817057
+        ],
+        "width": 2
+      }
+    },
+    "complete": true,
+    "decode_batch_rows": 254,
+    "decode_batches": 127,
+    "decode_single_calls": 2,
+    "exact_c1": true,
+    "exit": 0,
+    "physical_input_sha256": "e82766580fd06f8535d300a96835d9b96ab4d4ec3ed7643377c3cc5176f6a079",
+    "plan_sha256": "f9ae0c2a19d00f4262d099b01457a3d069403bff42dfe4089c91e8812e6b66be",
+    "raw_sha256": "b2091d116e394dfa25fd4c3b1efac31d158884ba6efd0ce613a29f9bc400a870",
+    "reason": null,
+    "registry_sha256": "578a2c9d96562aefa2088711ead374ac942069826f3c52ce5f9100ea5934a1c4",
+    "same_build_exact_c1": true,
+    "strong_sha256": "f92b0b767cb1c5a35699e04a2b4f89ed313fd457c6d25a6118bc805ed7a4f821",
+    "verified_files": 15
+  },
+  "q4_256k_c2": {
+    "archived_c1": {
+      "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+      "protocol": "paced-incremental-corpus-walk",
+      "scope": "g01-spark-q4-c1-source-paced256k-20261211-r1",
+      "sha256": "5b68894d66418fcfa683e7b6de469d578cbf7a82207b03fd3058c51faf8bf281"
+    },
+    "bench_sha256": "79fa1bdc498fb1be487ca0d989545b9f9792a9554e5f2b76cd8a0c2daaf94fa0",
+    "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+    "cases": {
+      "q4-256k-c2": {
+        "aggregate_total_tg": 0.21364716576079928,
+        "exact_c1": true,
+        "exact_ids": 256,
+        "first_differences": [
+          null,
+          null
+        ],
+        "gpu_peak_c": 76.0,
+        "peak_cuda_mib": 92563,
+        "platform_peak_c": 84.9,
+        "pp": 440.7599440331808,
+        "prompt": 262015,
+        "tg": 13.826225413674385,
+        "ttft_ms": [
+          1173922.150942,
+          1188999.165056
+        ],
+        "width": 2
+      }
+    },
+    "complete": true,
+    "decode_batch_rows": 254,
+    "decode_batches": 127,
+    "decode_single_calls": 2,
+    "exact_c1": true,
+    "exit": 0,
+    "physical_input_sha256": "cb20287bfe7fa9b3d6879d2cb486a7abbdf8f814a020aaa0c624e3d79808b3ac",
+    "plan_sha256": "b47e7df230897532c1f5fabb0e47ef95c9d978df4946c82eed899dc0e14443e6",
+    "raw_sha256": "51fc57e2ee55ae40b50aa6e870bf4f450ce7e2cec8b014bbbcaed6f6207bcaf0",
+    "reason": null,
+    "registry_sha256": "038398bcca6dc020672f3b0ce6535d1551e58b04858e2f7896b5e79400d20cc4",
+    "same_build_exact_c1": true,
+    "strong_sha256": "520ba0c72994e179858c1924139f5a937fd5ec302521e602725e54cc5a8de058",
+    "verified_files": 15
+  },
+  "q4_matched_16k": {
+    "archived_c1": {
+      "build": "e059f4d7ee2d11a298c72cbd4914a3e7f27c6ee4",
+      "scope": "g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1",
+      "sha256": "5a86aa76f869e887d45a9351d84a350a7ea44c2e9dbfd267ee5100b8314b2621"
+    },
+    "bench_sha256": "79fa1bdc498fb1be487ca0d989545b9f9792a9554e5f2b76cd8a0c2daaf94fa0",
+    "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+    "cases": {
+      "q4-16k-c1": {
+        "aggregate_total_tg": 3.303335792103715,
+        "exact_c1": true,
+        "exact_ids": 128,
+        "first_differences": [
+          null
+        ],
+        "gpu_peak_c": 64.0,
+        "peak_cuda_mib": 77342,
+        "platform_peak_c": 72.1,
+        "pp": 486.9033855893735,
+        "prompt": 16384,
+        "tg": 25.15359922546723,
+        "ttft_ms": [
+          33663.097451
+        ],
+        "width": 1
+      },
+      "q4-16k-c8": {
+        "aggregate_total_tg": 3.5782291666219987,
+        "exact_c1": true,
+        "exact_ids": 1024,
+        "first_differences": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "gpu_peak_c": 73.0,
+        "peak_cuda_mib": 86429,
+        "platform_peak_c": 81.4,
+        "pp": 487.278986481481,
+        "prompt": 16384,
+        "tg": 7.822002730869288,
+        "ttft_ms": [
+          239741.157548,
+          244023.275467,
+          248321.864489,
+          252635.218502,
+          256965.467919,
+          261309.388523,
+          265667.695658,
+          270029.080561
+        ],
+        "width": 8
+      }
+    },
+    "complete": true,
+    "exact_c1": true,
+    "exit": 0,
+    "physical_input_sha256": "9c5010f0319f7aa269207cc6c65828c267a332b2e4e92fed2afe839a17026d1c",
+    "plan_sha256": "c8093e5bc6f10deceb9e90cda1d439736715de8d05838150cd26c89c3c4b0f80",
+    "raw_sha256": {
+      "q4-16k-c1": "613c5d829ac680499ad8c0498a530d1122e86a09e7f0e217ba64c0a6b03c6c1c",
+      "q4-16k-c8": "239922de01d09fc0808b5182f3810e3e679af0b68373deac06a98760abc41a72"
+    },
+    "reason": null,
+    "registry_sha256": "db4f861ffe076183f7853f20d7242d0dbe287384cf2781b1fcba3190767badd7",
+    "same_build_exact_c1": true,
+    "strong_sha256": "83bea7620b8625420c439b97590552282778e2525c1ceeb3547cc696feb64295",
+    "verified_files": 22
+  },
+  "receipts": {
+    "g01-spark-sp18-gdn-ds4-c2-20261211-r1": {
+      "binary_sha256": "b93395b283953ccde296cadbaf218f387b2d11ceb6a51d5006ad4012689ce316",
+      "build": "e059f4d7ee2d11a298c72cbd4914a3e7f27c6ee4",
+      "plan_sha256": "4aa0099aed4038efc529ae14fb8dc7df6549214cb2e017e3bc643392ed20e1c3",
+      "release_registry_sha256": "c8f50aaf4469ce2360cb5b6d83f249f27cf08a01ac61441c314f5038b1583f17",
+      "verified_files": 37
+    },
+    "g01-spark-sp18-gdn-ds4-cohorts-20261211-r1": {
+      "binary_sha256": "f37b338f01149b8c84eb8b6a3b91dfc8799498ec9330719badfa847ef780acb4",
+      "build": "0032f15e95f6c2c53b16628152cec383f3de1422-sp18-q4-layer10-gdn-ds4",
+      "plan_sha256": "39d3dac67ae23ff17bb1b2e0871de38d7ca057ad8c423d7755eeb27726d8bcfc",
+      "release_registry_sha256": "5306ff02273eec14d12221edb1980664288f5c063bed041dca1ee989237b20da",
+      "verified_files": 36
+    },
+    "g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1": {
+      "binary_sha256": "b93395b283953ccde296cadbaf218f387b2d11ceb6a51d5006ad4012689ce316",
+      "build": "e059f4d7ee2d11a298c72cbd4914a3e7f27c6ee4",
+      "plan_sha256": "1bbe5af0b6814c17efe5758f651961e8e13fc61abbfff94f7c24c84d81a5ec98",
+      "release_registry_sha256": "1bad419ff38fe36f2ec7aa69fb44424fc8dce19f5baeed354d8233dfe2f0e4bd",
+      "verified_files": 37
+    }
+  },
+  "rows": [
+    {
+      "aggregate_end_to_end_tg": 1.8038400775207961,
+      "archived_c1_differences": [
+        null,
+        null
+      ],
+      "context_capacity": 131201,
+      "first_token_ms": [
+        132517.863122,
+        133782.225738
+      ],
+      "input_sha256": "e82766580fd06f8535d300a96835d9b96ab4d4ec3ed7643377c3cc5176f6a079",
+      "median_pp": 1960.8199422453968,
+      "median_tg": 15.625982355693164,
+      "min_host_available_mib": 55430,
+      "name": "q2-c2",
+      "output_ids": 256,
+      "peak_compute_mib": 63612,
+      "peak_platform_c": 80.9,
+      "physical_prompt": 131072,
+      "prior_cohort_differences": [
+        null,
+        null
+      ],
+      "raw_trace_sha256": "4e73d5d464f254b71430465d4100f5461ca895402b00ad28bc146e541d3a8f10",
+      "reached_width": 2,
+      "same_build_c1_differences": [
+        null,
+        null
+      ],
+      "scope": "g01-spark-sp18-gdn-ds4-c2-20261211-r1"
+    },
+    {
+      "aggregate_end_to_end_tg": 3.800045586336944,
+      "archived_c1_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "context_capacity": 65665,
+      "first_token_ms": [
+        120108.121412,
+        121237.211596,
+        122382.277127,
+        123542.287214
+      ],
+      "input_sha256": "95f8b80ea737e0c94d590e4622d98238b68445280557fe69f48b0efa3cad074c",
+      "median_pp": 2133.3692239648217,
+      "median_tg": 11.276098484057023,
+      "min_host_available_mib": 55754,
+      "name": "q2-c4",
+      "output_ids": 512,
+      "peak_compute_mib": 63306,
+      "peak_platform_c": 79.0,
+      "physical_prompt": 65536,
+      "prior_cohort_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "raw_trace_sha256": "40e28e4c0fc40c203ad35f3db74f9b060c219e32094903a8fab62d09915beeb0",
+      "reached_width": 4,
+      "same_build_c1_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "scope": "g01-spark-sp18-gdn-ds4-cohorts-20261211-r1"
+    },
+    {
+      "aggregate_end_to_end_tg": 7.696992778033415,
+      "archived_c1_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "context_capacity": 32897,
+      "first_token_ms": [
+        110443.466288,
+        111457.453925,
+        112498.185396,
+        113558.098937,
+        114617.340767,
+        115680.053263,
+        116755.259308,
+        117835.824896
+      ],
+      "input_sha256": "e65f0bf98a42f487c68860365bc9c814bbfdae43a03d3f20c4183ca6ed337c24",
+      "median_pp": 2244.70008030848,
+      "median_tg": 8.282574547471725,
+      "min_host_available_mib": 54031,
+      "name": "q2-c8",
+      "output_ids": 1024,
+      "peak_compute_mib": 64441,
+      "peak_platform_c": 79.2,
+      "physical_prompt": 32768,
+      "prior_cohort_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "raw_trace_sha256": "e77947370a8bdf037bd88cc98b1651a7d9b813bf9b912b88cafcd30f9be15640",
+      "reached_width": 8,
+      "same_build_c1_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "scope": "g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1"
+    },
+    {
+      "aggregate_end_to_end_tg": 1.659747053843861,
+      "archived_c1_differences": [
+        null,
+        null
+      ],
+      "context_capacity": 32897,
+      "first_token_ms": [
+        141096.475803,
+        145735.350896
+      ],
+      "input_sha256": "e65f0bf98a42f487c68860365bc9c814bbfdae43a03d3f20c4183ca6ed337c24",
+      "median_pp": 449.9278762605785,
+      "median_tg": 14.98299795020841,
+      "min_host_available_mib": 34866,
+      "name": "q4-c2",
+      "output_ids": 256,
+      "peak_compute_mib": 83719,
+      "peak_platform_c": 84.2,
+      "physical_prompt": 32768,
+      "prior_cohort_differences": [
+        null,
+        null
+      ],
+      "raw_trace_sha256": "5e16e32014a45c280ad067a51ea3d15aaec856cfe46f7692a2f12ff69b43b98c",
+      "reached_width": 2,
+      "same_build_c1_differences": [
+        null,
+        null
+      ],
+      "scope": "g01-spark-sp18-gdn-ds4-c2-20261211-r1"
+    },
+    {
+      "aggregate_end_to_end_tg": 3.293822849886512,
+      "archived_c1_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "context_capacity": 16513,
+      "first_token_ms": [
+        130808.144961,
+        135385.881404,
+        139979.345707,
+        144610.738797
+      ],
+      "input_sha256": "9c5010f0319f7aa269207cc6c65828c267a332b2e4e92fed2afe839a17026d1c",
+      "median_pp": 454.5526486991954,
+      "median_tg": 11.724591676052928,
+      "min_host_available_mib": 34192,
+      "name": "q4-c4",
+      "output_ids": 512,
+      "peak_compute_mib": 84275,
+      "peak_platform_c": 83.6,
+      "physical_prompt": 16384,
+      "prior_cohort_differences": [
+        81,
+        117,
+        117,
+        117
+      ],
+      "raw_trace_sha256": "f7fb7e5e31712dfd5594ebf808dcfbe1643e83b7a5fd9ebc00d6f70e8459ddfb",
+      "reached_width": 4,
+      "same_build_c1_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "scope": "g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1"
+    },
+    {
+      "aggregate_end_to_end_tg": 6.230986382518825,
+      "archived_c1_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "context_capacity": 8321,
+      "first_token_ms": [
+        114666.943626,
+        119224.156603,
+        124091.983015,
+        128973.373891,
+        133840.820676,
+        138741.374612,
+        143932.989012,
+        148714.380901
+      ],
+      "input_sha256": "ca69c07c9e3a9d31843c92ed36077c78bc3c758fec884ebd06b5c6b3f794f5f2",
+      "median_pp": 444.5260581479681,
+      "median_tg": 8.100882482003822,
+      "min_host_available_mib": 33953,
+      "name": "q4-c8",
+      "output_ids": 1024,
+      "peak_compute_mib": 85071,
+      "peak_platform_c": 81.8,
+      "physical_prompt": 8192,
+      "prior_cohort_differences": [
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99,
+        99
+      ],
+      "raw_trace_sha256": "37f3a8431f68eb30116b2922bf7e4842697f209c84b705ca9e913d7ee9fcd918",
+      "reached_width": 8,
+      "same_build_c1_differences": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "scope": "g01-spark-sp18-gdn-ds4-cohorts-20261211-r1"
+    }
+  ]
+}

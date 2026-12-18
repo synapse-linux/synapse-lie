@@ -59,7 +59,11 @@ int main(void) {
         for (unsigned kind=0;kind<2;++kind)
             for (unsigned inj=0;inj<(kind==LIE_HCP_DEFERRED?2u:1u);++inj) {
                 lie_hcp_binding b=make(rows[ri],kind,inj!=0);
-                for (unsigned v=0;v<2;++v) {
+                for (unsigned v=0;v<=LIE_HCP_SSM_PANEL;++v) {
+                    if (v==LIE_HCP_SSM_PANEL && (kind!=LIE_HCP_DEFERRED || inj || b.rows!=2048)) {
+                        reject(&b,v);
+                        continue;
+                    }
                     unsigned before=count();
                     assert(lie_qualify_hcp_submit(&b,v,(void *)0x1230));
                     assert(count()==before+1 && seen==&b && arm==v && seen_stream==(void *)0x1230);
@@ -83,7 +87,7 @@ int main(void) {
                     bad.rows=UINT32_MAX;reject(&bad,v);bad.rows=0;reject(&bad,v);
                     if (kind==LIE_HCP_VIEW) {bad=b;bad.inject=true;reject(&bad,v);}
                 }
-                reject(&b,2);reject(&b,UINT32_MAX);
+                reject(&b,LIE_HCP_SSM_PANEL+1);reject(&b,UINT32_MAX);
                 hook_ok=false;
                 unsigned before=count();assert(!lie_qualify_hcp_submit(&b,1,NULL));
                 assert(count()==before+1);hook_ok=true;

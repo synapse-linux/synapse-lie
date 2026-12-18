@@ -32,7 +32,8 @@ class RunnerTests(unittest.TestCase):
             signal.signal(s, handler)
         self.temp.cleanup()
 
-    def execute(self, code='pass', observations=None, host=True, lease_fd=None, thermal_profile='conservative'):
+    def execute(self, code='pass', observations=None, host=True, lease_fd=None, thermal_profile='conservative',
+                acpi_thermal_factory=None):
         argv = ['spark-run', '--root', str(self.root), '--output', str(self.output),
                 '--memory-budget-mib', '1', '--thermal-profile', thermal_profile,
                 '--timeout', '10', '--', sys.executable, '-c', code]
@@ -44,7 +45,7 @@ class RunnerTests(unittest.TestCase):
                 patch.object(runner, 'reference_processes', return_value={}), \
                 patch.object(runner, 'observe', side_effect=observations, return_value=normal), \
                 contextlib.redirect_stdout(io.StringIO()):
-            result = runner.main(lease_fd=lease_fd)
+            result = runner.main(lease_fd=lease_fd, acpi_thermal_factory=acpi_thermal_factory)
         receipt = json.loads((self.output / 'result.json').read_text())
         self.assertEqual(result, receipt['exit_code'])
         return receipt
@@ -63,8 +64,22 @@ class RunnerTests(unittest.TestCase):
         profile = 'fan-controller-firmware-margin-v1'
         with patch.object(runner, 'install_thermal_profile') as install:
             r = self.execute(thermal_profile=profile)
-        install.assert_called_once_with(profile)
+        install.assert_called_once_with(profile, None)
         self.assertEqual(r['thermal_profile'], profile)
+
+    def test_selected_acpi_profile_loads_frozen_factory(self):
+        monitor = object()
+        calls = []
+
+        def make_thermal(query, gpu, limit):
+            calls.append((query, gpu, limit))
+            return monitor
+
+        with patch.object(runner, 'THERMAL_MONITOR', None):
+            r = self.execute(thermal_profile=runner.ACPI_100_PROFILE, acpi_thermal_factory=make_thermal)
+            self.assertIs(runner.THERMAL_MONITOR, monitor)
+        self.assertEqual(calls, [(runner.query, runner.GPU, 100)])
+        self.assertEqual(r['thermal_profile'], runner.ACPI_100_PROFILE)
 
     def test_full_speed_thermal_sample_controls_poll_interval(self):
         normal = {'violations': [], 'available_bytes': 32 * 1024**2, 'telemetry_interval_s': .5}

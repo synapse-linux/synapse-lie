@@ -1,0 +1,93 @@
+{
+  "bench_sha256": "e6640f8d963f9bef41b98e7dea9a210441714818f1be0e8c4915cd01dc8aa96a",
+  "build_id": "77b40bd854b4d06f537202d7c15c8c7d3b6f5641",
+  "diagnostic_only": true,
+  "filtering": true,
+  "fixture": {
+    "fixed_logits": 18,
+    "max_abs_error": 1.92082598e-08,
+    "refused": 3
+  },
+  "fixture_sha256": "bf0a6e4fc66991fbb9bbb9f4d95675286748fb32ba453e8ac24240463b13edd2",
+  "plan_sha256": "3c680bfd86a870bc5d23db6d2ff3ecb1cb32eefa11d27c1e9f1b276ebd14e1c6",
+  "release_sha256": "005353a50b7132500c95378ac9801ccdab20ab5000e3fd6e78a3da799da358de",
+  "scope": "g01-unified-filter-trace-c8-20261212-r1",
+  "strong_sha256": "6303b6ce9e40b098225479abe7e6c98e91902b44f90e19530a9e3839f1e82758",
+  "trials": {
+    "q2": {
+      "accepted": 279,
+      "advances": 745,
+      "calls": 108,
+      "exact_output_ids": 1024,
+      "offered": 399,
+      "peak_cpu_mc": 93250,
+      "replayed_corrections": 0,
+      "seed_sizes": [],
+      "target_positions": 1144,
+      "trace_sha256": "0f5b8b08b3d6dfe3191a56b0cba289c841c944a6319fa7b1a15742ac0bb01ad8",
+      "vector": {
+        "counts": {
+          "dropped": 339,
+          "dropped_hit": 82,
+          "dropped_miss": 257,
+          "kept": 393,
+          "kept_hit": 276,
+          "kept_miss": 117
+        },
+        "full_widths": {
+          "10": 6,
+          "11": 15,
+          "12": 30,
+          "13": 17,
+          "14": 11,
+          "15": 2,
+          "16": 2
+        },
+        "mixed_groups": 96,
+        "unscored_offers": 6
+      }
+    },
+    "q4": {
+      "accepted": 293,
+      "advances": 731,
+      "calls": 103,
+      "exact_output_ids": 1024,
+      "offered": 404,
+      "peak_cpu_mc": 91375,
+      "replayed_corrections": 0,
+      "seed_sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "target_positions": 1135,
+      "trace_sha256": "1ed1a13f1d596754f72e5322e2d87f02b5e8e3809fe74fe3a8b80e11dea15cbd",
+      "vector": {
+        "counts": {
+          "dropped": 312,
+          "dropped_hit": 76,
+          "dropped_miss": 236,
+          "kept": 374,
+          "kept_hit": 281,
+          "kept_miss": 93
+        },
+        "full_widths": {
+          "10": 5,
+          "11": 7,
+          "12": 26,
+          "13": 19,
+          "14": 11,
+          "15": 3,
+          "9": 1
+        },
+        "mixed_groups": 91,
+        "unscored_offers": 30
+      }
+    }
+  },
+  "verified_files": 32
+}

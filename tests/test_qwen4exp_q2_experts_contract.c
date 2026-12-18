@@ -2,7 +2,51 @@
 /* Host-only launch geometry checks for the Qwen4Exp tiled Q2 operators. */
 #include "lie/cuda_qwen4exp_q2_experts.h"
 #include "cuda_spark_prefill_policy.h"
+#include "cuda_spark_iq2_header_cache.h"
+#include "cuda_spark_q2_native_params.h"
 #include <assert.h>
+
+/* Use disjoint opaque device addresses, without reading any operand. */
+static lie_cuda_span loan(unsigned index,uint64_t bytes) {
+    return (lie_cuda_span){(void *)((uintptr_t)index<<28),bytes};
+}
+
+static void check_packed_lengths(lie_cuda_qwen4exp_gate_up_args gate,
+                                 lie_cuda_qwen4exp_expert_args down) {
+    const unsigned lengths[]={532u,1220u,1884u,2047u,2048u,2049u};
+    for(unsigned i=0;i<sizeof(lengths)/sizeof(*lengths);++i) {
+        const unsigned n=lengths[i];
+        lie_cuda_expert_plan p=gate.route_plan;
+        p.rows=n;
+        p.picks=loan(1,n*11u*4u);
+        lie_cuda_expert_plan_sizes z;
+        assert(lie_cuda_expert_plan_layout(&p,&z,NULL)==LIE_OK);
+        assert(z.tile==64u&&z.pairs==n*11u);
+        p.members=loan(2,z.members_bytes);
+        p.items=loan(3,z.items_bytes);
+        p.counts=loan(4,z.counts_bytes);
+        p.rank=loan(5,z.rank_bytes);
+        p.hist=loan(6,z.hist_bytes);
+        gate.rows=down.rows=n;
+        gate.expert_ids=down.expert_ids=p.picks;
+        gate.route_plan=down.route_plan=p;
+        down.stream=p.stream;
+        gate.x=loan(7,n*2560u*2u);
+        gate.output=down.x=loan(8,n*11u*640u*2u);
+        down.output=loan(9,n*11u*2560u*2u);
+        gate.status=down.status=loan(10,4u);
+        gate.packed_gate_up=loan(11,2u*512u*640u*10u*66u);
+        down.packed_weights=loan(13,512u*2560u*3u*84u);
+        lie_cuda_qwen4exp_gate_up_sizes gs;
+        lie_cuda_qwen4exp_expert_sizes ds;
+        assert(lie_cuda_qwen4exp_gate_up_validate(&gate,&gs,NULL)==LIE_OK);
+        assert(lie_cuda_qwen4exp_expert_validate(&down,&ds,NULL)==LIE_OK);
+        assert(gs.grid_output==5u&&ds.grid_output==20u);
+        assert(gs.grid_groups==z.max_items&&ds.grid_groups==z.max_items);
+        assert(lie_spark_iq2_header_cache_eligible(&gate)==(n==2048u));
+        assert(lie_spark_q2_native_params_model_eligible(&down)==(n==2048u));
+    }
+}
 
 int main(void) {
     lie_spark_expert_prefill_shape shape=lie_spark_expert_prefill_launch(64u,640u,1u,1u,1u);
@@ -72,6 +116,7 @@ int main(void) {
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);
     assert(gate_up_sizes.route_plan.tile==64u&&gate_up_sizes.grid_groups==22u);
     assert(gate_up_sizes.grid_output==5u);
+    check_packed_lengths(gate_up,down);
     gate_up.packed_gate_up=(lie_cuda_span){(void *)(uintptr_t)0x90000000u,
         UINT64_C(2)*512u*640u*10u*66u};
     assert(lie_cuda_qwen4exp_gate_up_plan(&gate_up,&gate_up_sizes,&error)==LIE_OK);

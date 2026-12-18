@@ -97,7 +97,43 @@ static void roundtrip(const char *root,unsigned index,const lie_state_layout *l,
     assert(snprintf(path,sizeof(path),"%s/.lie-prefix.lock",directory)<(int)sizeof(path)&&!unlink(path));
     assert(!rmdir(directory));
 }
+/* KVC keeps every raw key. Neither a trailing partial pool nor a lagging
+ * predictor is allowed to expose power-of-two address padding on the wire. */
+static void check_raw_index_frontiers(void) {
+    const lie_kvc_qwen_geometry g = {48,1,4,2,256,128,48,128,3,10240,6,10240,248320};
+    const uint32_t capacities[] = {4095,4096,4097,262143,262144,262145,262273};
+    for (size_t i = 0; i < sizeof(capacities)/sizeof(*capacities); ++i) {
+        const uint32_t n = capacities[i];
+        const uint32_t drafts[] = {0,n-3,n};
+        for (size_t j = 0; j < sizeof(drafts)/sizeof(*drafts); ++j) {
+            lie_kvc_qwen_frontier f = {.context_tokens=n,.prefill_tokens=2048,
+                .graph_capacity=n,.tokens=n,.mtp_tokens=drafts[j]};
+            lie_kvc_qwen_layout plan;
+            assert(lie_kvc_qwen_plan(&g,&f,&plan,NULL) == LIE_OK);
+            unsigned raw = 0, pooled = 0;
+            for (unsigned k = 0; k < plan.section_count; ++k) {
+                const lie_state_section *s = &plan.sections[k];
+                const uint64_t rows = s->layer == g.trunk_layers ? f.mtp_tokens : f.tokens;
+                if (s->role == LIE_STATE_INDEX) {
+                    ++raw;
+                    assert(s->dtype == LIE_STATE_F32 && s->shape[0] == rows);
+                    assert(s->bytes == rows * g.index_dim * sizeof(float));
+                } else if (s->role == LIE_STATE_BLOCK_KEYS) {
+                    ++pooled;
+                    assert(s->dtype == LIE_STATE_F16 && s->shape[0] == rows/4);
+                }
+            }
+            assert(raw == 12u + (f.mtp_tokens != 0) && pooled == raw);
+            ++f.tokens;
+            assert(lie_kvc_qwen_plan(&g,&f,&plan,NULL) == LIE_INVALID);
+            f.tokens = n;
+            f.mtp_tokens = n+1;
+            assert(lie_kvc_qwen_plan(&g,&f,&plan,NULL) == LIE_INVALID);
+        }
+    }
+}
 int main(void){
+    check_raw_index_frontiers();
     char root[]="/tmp/lie-state-aux-XXXXXX";assert(mkdtemp(root));lie_error e={0};unsigned index=0;
     lie_kvc_limits limits=lie_kvc_default_limits(1u<<20);
     const lie_kvc_qwen_geometry g={4,1,2,1,4,3,2,3,2,5,2,6,32};

@@ -38,6 +38,24 @@ bool lie_qwen_mtp_cache_plan_make(const lie_qwen_mtp_cache_request *r,
     return true;
 }
 
+bool lie_qwen_mtp_batch_kv_view(uint32_t sessions, bool stacked_q8,
+                              uint32_t cols, uint32_t rows,
+                              uint32_t q_dim, uint32_t kv_dim,
+                              lie_qwen_mtp_kv_view *out) {
+    if (!out || !stacked_q8 || sessions < 2 || sessions > 8 ||
+        cols != 2560 || q_dim != 6144 || kv_dim != 512 ||
+        rows != 2 * (q_dim + kv_dim))
+        return false;
+    *out = (lie_qwen_mtp_kv_view){2 * q_dim * (cols / 32) * 34, 2 * kv_dim};
+    return true;
+}
+
+bool lie_qwen_mtp_cache_can_export(uint32_t target, uint32_t predictor,
+                                   uint32_t kept, bool cache_only) {
+    if (!cache_only) return true;
+    return kept <= target && predictor < target && target - predictor <= kept;
+}
+
 bool lie_qwen_mtp_residual_after_rewind(bool valid, uint32_t old_position,
                                       uint32_t new_position) {
     return valid && new_position != 0 && old_position == new_position;

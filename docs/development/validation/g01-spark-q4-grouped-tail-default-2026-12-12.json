@@ -1,0 +1,99 @@
+{
+  "binary_sha256": "0d5963020a03459001e4184fc631402ad7472d4c86dcaa84fb037d7e86c6dfd1",
+  "cases": {
+    "1024": {
+      "allocated_positions": 4096,
+      "exact_measured_ids": 1024,
+      "old_commit": "ad0d7211528a0f89399ec9fd51e8c4f8e0bcabfc",
+      "paired_changes_pct": {
+        "a": {
+          "pp": 238.80110748851027,
+          "tg": -0.5598890573451865
+        },
+        "b": {
+          "pp": 242.93445816710397,
+          "tg": -0.03848272674141784
+        }
+      },
+      "paired_rates": {
+        "control-a": {
+          "pp": 136.3878450216248,
+          "tg": 25.427048297987373
+        },
+        "control-b": {
+          "pp": 134.72871944309566,
+          "tg": 25.35383747920006
+        },
+        "tail-a": {
+          "pp": 462.08352941297784,
+          "tg": 25.284685036961065
+        },
+        "tail-b": {
+          "pp": 462.0312040176577,
+          "tg": 25.344080631204477
+        }
+      },
+      "physical_input_sha256": "4c9405a23fb43dc6f3d93a566bb1e74a7fab2131bb1bcb6598ab3b7b064b0c93",
+      "previous_plan_sha256": "d7d27a67e5acff262f37074010840f43e64042b97bbe7108358eb2e6b8e23d5e"
+    },
+    "7676": {
+      "allocated_positions": 8192,
+      "exact_measured_ids": 1024,
+      "old_commit": "ad0d7211528a0f89399ec9fd51e8c4f8e0bcabfc",
+      "paired_changes_pct": {
+        "a": {
+          "pp": 48.64969190360571,
+          "tg": 0.32243841485450897
+        },
+        "b": {
+          "pp": 49.228013929906254,
+          "tg": -1.4362275782174416
+        }
+      },
+      "paired_rates": {
+        "control-a": {
+          "pp": 321.2297593681422,
+          "tg": 25.38240259605
+        },
+        "control-b": {
+          "pp": 321.5400969988702,
+          "tg": 25.542487314515775
+        },
+        "tail-a": {
+          "pp": 477.5070476034374,
+          "tg": 25.46424521263269
+        },
+        "tail-b": {
+          "pp": 479.82790073970807,
+          "tg": 25.175639067542008
+        }
+      },
+      "physical_input_sha256": "11e017d86fa7f5f146d0aa1cded5a5353da988bd4369ce4c71a028e21e603d10",
+      "previous_plan_sha256": "6ef9f53b55d0a79b06a0f475a735cb90d99f4c051ee7ad54b018ad683e025b48"
+    }
+  },
+  "commit": "162ab9784a6685801d9c2ee9defc46ab0bab07aa",
+  "cross_build_review_sha256": "f1b28e8bfe99180621f7f0de01983fc900572835f11847ab38654015b913d7e2",
+  "passed": true,
+  "plan_sha256": "f5f0f1e1db1a12cd482f90f83a380e84cd1118ce01098e4128d30411d482aa6a",
+  "protocol": {
+    "cache": "off",
+    "chunk": 2048,
+    "measured_per_arm": 2,
+    "mode": "AR",
+    "model": "Original Antirez Q4",
+    "order": [
+      "explicit-off",
+      "default",
+      "default",
+      "explicit-off"
+    ],
+    "output": 128,
+    "timer": "Whole prompt PP and native decode TG",
+    "users": 1,
+    "warmups_per_arm": 1
+  },
+  "registry_sha256": "d3f6c1520f9f271108eebc4fab81535f51ed3436e3a7c9606a69455bf65251d6",
+  "server_sha256": "5f24183b53d377627922af4a0ec0c663903c70a70559f6d7c82e6f179d1d4dee",
+  "verified_hashes": 53
+}
