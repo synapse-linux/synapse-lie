@@ -1,3 +1,26 @@
+## December 18 — Qwen C1 row comparison released
+
+`g01-qwen-chunk-rows-20261218-r1` completed all nine commands,
+review, 62 verified hashes and external checks with two empty scans.
+Strong `bac7929e2df6d5f4a742f68bf9917abef83c858c3ac215f5d9e9292974943d0e`,
+release `1809583ea8c8b6c45c9bea4655d6a88ad32082b7ad62e020933afebc73a750b5`
+at 13:26:26 UTC. No resources held or future grant.
+
+## December 18 — Qwen C1 row comparison
+
+Halo `g01-qwen-chunk-rows-20261218-r1`, plan
+`6bd4e24769737afa2c756543e6aa57a97b4bdf2df472b81d73f00b643ec7e27b`.
+Recheck the eight Q2 and Q4 AR and MTP inputs of the prior decode
+boundary test using a private host link. One masked identity and
+eight C1 PP2048 TG128 captures with 2048 and 512 chunks. Untimed.
+Observe projections, recurrence, routing and residual state at layers
+0–1. Previous release `6405ca3d`. Owner waiver of five FDs, exclusive
+registry before staging, unchanged model, idle KFD, CPU at most 100 C,
+90 GiB available memory, 300 GiB free, 72 MiB total stage limit.
+120 s per request and 1200 s overall. Review and strong closure
+before release, independent external verification. No service changes,
+new model cache, remote compilation or future grant.
+
 ## December 18 — g01-qwen-decode-seam-device-20261218-r1 released
 
 Nine commands, independent review, 62 hashes and external checks

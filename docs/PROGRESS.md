@@ -1,3 +1,40 @@
+## December 18 — First Qwen layer where prompt chunk sizes differ
+
+**G01.B / ECO-P0-01, 02, 05.** An untimed private host observer on
+the Halo `e53de50f4` build preserves all 47 device bundles. Each of
+the eight Q2/Q4 C1 AR/MTP jobs reproduced its archived target route
+ledger, typed checkpoint, logits, draft count and TG128 output. All
+observed spans agreed between AR and MTP for a fixed chunk size.
+The probe synchronizes between operations. It cannot measure speed.
+
+With one PP2048 chunk versus four 512-token chunks, layer 0 input,
+Z and alpha/beta projections, convolution output, logical GDN half
+rows, SSM output projection, expert IDs and router weights agreed
+for all 32 spans of 64 tokens in both models. The post-FFN residual
+changed in every span, as did the layer 1 input. The largest absolute
+differences in the two sampled residual rows were
+
+| Model | Position 0 | Position 2047 |
+|---|---:|---:|
+| Q2 | 1.4041e-5 | 8.9295e-6 |
+| Q4 | 7.7016e-4 | 2.8939e-4 |
+
+The Q2 block scratch called `ffn` by the probe still holds the
+attention projection in all 32 spans. Both expert epilogues hand
+their operands to the residual consumer. Exclude that scratch as an
+FFN measurement. Q4 scratch differs and also requires a producer
+check. Compare the actual routed and shared operands before judging
+the combine. A span mismatch does not quantify every row or imply
+task-quality loss.
+
+Replay from this checkout with
+`bash evidence/g01-qwen-chunk-rows-20261218-r1/recheck.sh`.
+Private composition and stage records are in the same directory.
+The host layout fixture verifies the Panel16 inverse and pitched
+Z copies, including a one-bit fault. LeakSanitizer rejected ptrace
+on the first run. ASan/UBSan with leak detection passed untraced.
+The existing host narrowing and libcrypto linker warnings remain.
+
 ## December 18 — Qwen predictor starts in decode
 
 **G01.B / ECO-P0-02, 03, 05.** Build `e53de50f4` removes the
