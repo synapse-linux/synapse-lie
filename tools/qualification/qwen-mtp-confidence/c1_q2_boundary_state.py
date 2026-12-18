@@ -34,23 +34,29 @@ def report(evidence):
     check(proof["objects"] == original["objects"] and proof["original"] == original["original"] and
           sha256(device_payload(remote/"probe", proof)).hexdigest() == bench.HIP and
           sha(remote/"probe") == proof["sha256"], "different benchmark or device objects")
+    return inspect_walks(evidence, remote, plan, review, record, proof, bench.HIP,
+                         boundary.PROBES, bench.switches)
+
+
+def inspect_walks(evidence, remote, plan, review, record, proof, hip, names, verify_switches):
+    """Use the same factorial roles before and after the default change."""
     tokens = read(remote/"tokens.json")
     history = boundary.historical(evidence/ARCHIVE/"sealed.tar.gz", tokens, plan)
     probes, parity = {}, {}
     trials = review["trials"]
     check(len(trials) == 5, "incomplete probe review")
     for index, (step, arm) in enumerate(zip(plan["work"][1:], boundary.PROBES, strict=True), 1):
-        name = f"probe-{index:02d}-{arm}"
+        name = f"probe-{index:02d}-{names[index-1]}"
         check(step["name"] == name and step["argv"][0] == plan["assets"]["probe"]["path"]
               and step["argv"][4] == plan["model_assets"]["qwen_q2"]["path"], "unexpected probe")
         env = read(remote/(name+"-command.json"))["env"]
         check(env == dict(PATH="/usr/bin:/bin", LANG="C", LC_ALL="C", LD_LIBRARY_PATH="/opt/rocm/lib",
                           **step["env"]), "changed probe environment")
-        bench.switches(env, arm)
+        verify_switches(env, names[index-1])
         mode = "ar" if arm == "ar" else "mtp"
         trial = trials[name]
         _, parity[arm] = boundary.walk(remote/(name+".jsonl"), mode, tokens, history[mode],
-                                       trial, revision=bench.BASE)
+                                       trial, revision=plan["source"])
         probe = probes[arm] = boundary.submissions((remote/(name+".stderr")).read_text().splitlines(), arm)
         check(trial["chunks"] == [[n, 0, *c] for n, c in zip(boundary.FRONTIERS, probe["calls"], strict=True)]
               and trial["logits"] == [r["logits"] for r in probe["state"]]
@@ -61,8 +67,8 @@ def report(evidence):
                   routes=all(all(w["expected_calls"].values()) for w in witnesses),
                   mtp_state=all(all(w["same_mtp_state"].values()) for w in witnesses),
                   logits=all(all(w["same_logits"].values()) for w in witnesses))
-    return dict(schema=plan["schema"], source=bench.BASE, window=record, inputs=boundary.id_hash(tokens),
-                binary=proof["sha256"], bench_plan=bench.PLAN, http_plan=http.PLAN, hip_sha256=bench.HIP,
+    return dict(schema=plan["schema"], source=plan["source"], window=record, inputs=boundary.id_hash(tokens),
+                binary=proof["sha256"], bench_plan=bench.PLAN, http_plan=http.PLAN, hip_sha256=hip,
                 probes=probes, witnesses=witnesses, checks=checks, matches=parity, verified=all(checks.values()))
 
 

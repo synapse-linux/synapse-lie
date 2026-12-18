@@ -202,6 +202,13 @@ found overlapping decode ranges in one of two pairs per policy.
 Cold-exclusive HTTP output still fell 1.00% and 0.38%, with longer
 p99 content gaps for existing clients.
 
+With 262,273 positions, [Halo Q2 C1 build `1a271e339`](docs/PROGRESS.md#december-18--q2-c1-automatic-prefill-through-12k)
+continues the AR prefill routes for full 2,048-token MTP text blocks
+ending at 10K and 12K. The automatic selection matched all five
+instrumented controls. [Earlier measurements with explicit switches](docs/PROGRESS.md#december-18--integrated-q2-c1-prefill-and-ssd-recovery)
+on `758edba95` showed +1.84% and +1.91% median prefill at those
+two increments. Decode changed by −0.04% and −0.10%.
+
 On development build `41dc051f6`, original Antirez Q2 also selects
 an ordered F32 score reduction for three sparse C1 prefill blocks
 on gfx1151. At 262,273 allocated positions, [paired measurements](docs/PROGRESS.md#december-16--automatic-sparse-attention-on-q2)

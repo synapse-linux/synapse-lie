@@ -1,3 +1,45 @@
+## December 18 — Q2 C1 automatic prefill through 12K
+
+Halo Q2 C1 build 1a271e339 now selects Panel16 and deferred
+HC for full text prompt blocks ending at 10K and 12K with MTP.
+All five observed paths matched their controls. The speed figures
+come from the earlier opt-in build.
+
+G01.B / ECO-P0-02 and ECO-P0-05. Rebuilt from the pinned provider.
+The full allocation is 262,273 positions with prefill capacity
+2,048. Use one AR walk and four MTP walks. Disable both switches
+for the retained 8K control, disable only HC, disable only Panel16,
+then leave both unset for the new default. The profile names in
+the evidence map these cases to the earlier probe roles. The old
+`auto` role is the current control and `both` is the current
+default. Each probe used the first 12,288 physical IDs from the
+December 12 comparison with TG128.
+
+The two builds have different device image digests. The first
+equality check exited 1.
+All 47 corresponding executable `.text` sections match. Differences
+include debug and symbol tables. Within the rebuild all 47 complete
+images match between the server, bench and probe. The initial local
+plan validation also failed because it retained the previous probe
+identity. Regenerating all field checks against the new plan passed
+before any remote submission.
+
+Both builds made the same observed host calls over all six
+increments in each corresponding arm. At 10K and 12K the default
+requested 36 Panel16 operations and 46 paired HC operations per
+block. The earlier opt-in and automatic builds agree on typed
+checkpoint hashes and all 248,320 logits at 8K, 10K and 12K.
+All 3,840 committed IDs, draft, acceptance and decode counts
+match the historical modes. This is a dispatch and state check.
+It supplies no new speed estimate, HTTP score or evidence for
+later blocks. The 15 HTTP results use the opt-in server.
+No changes to AR, C8 scheduling, weight precision or decode
+selection. The existing generic Qwen `kMXFP4` switch warning
+also appeared in the prior build. Its impact on Q4 remains unproven.
+
+Run `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_boundary_default.py evidence`
+in the qualification checkout with the private receipts.
+
 ## December 18 — Select Q2 C1 prompt continuation at model construction
 
 G01.B / ECO-P0-02 and ECO-P0-05. The two prefill continuation
@@ -15,7 +57,7 @@ exited 8 when LeakSanitizer rejected ptrace. The untraced repeat
 passed 11/11 with ASan, UBSan and leak checks enabled. The SSD
 identity fixture passed 5,120 AR and 5,120 MTP cases in each build.
 The composed engine, executor and adapter compiled with GPUs masked.
-Check device selection separately on the rebuilt binary.
+The rebuilt binary passed the [five selection checks](#december-18--q2-c1-automatic-prefill-through-12k).
 
 ## December 18 — Q2 C1 quality and prompt state through 12K
 

@@ -1,3 +1,31 @@
+## December 18 — g01-q2-boundary-default-20261218-r1 released
+
+The masked check, five original Q2 processes and review exited 0.
+Checked 44 hashes. Peak sampled CPU 86.38 C.
+Two clear scans after release at 2026-12-18T09:12:28.129327+00:00.
+Strong closure
+`7c8b1e1021db9c1c69d5774e7a12c38d9dbc37483ecda209ee5482eb85dbe1ba`.
+Release
+`d4576417e60934c1cda318c8b3a4b2a106323d5de6e1cc0b7a181237dc1c4e01`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 automatic prefill
+
+G01.B, Halo only. Scope `g01-q2-boundary-default-20261218-r1`,
+plan `8bf323893e5691fdb81308c3dbef975bcc25d5a38db6e7569c40d255dec56434`.
+Original Q2 at `1a271e339`, chunk 2048, YaRN2 and capacity 262273.
+One masked check and five instrumented physical C1 walks to
+12K with TG128. AR, MTP with both continuations disabled, each
+singly disabled, then automatic. Compare each prompt route, 8K, 10K and 12K typed snapshots,
+logits and committed outputs. Diagnostic only. No timing claims,
+network service or persistent store. Limit 180 s per walk.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 24 MiB stage. Limit
+720 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
 ## December 18 — g01-q2-boundary-state-20261218-r1 released
 
 The masked check, five original Q2 processes and review exited 0.
