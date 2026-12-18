@@ -1,3 +1,68 @@
+## December 18 — Spark Q4 short task quality
+
+The development Spark ran original Qwen3.8 Flash Next Q4.
+The eight requests use the same facts, corrections, expectations
+and tool schema as the December 12 quality set. That archive,
+plan `65b2b54797e29ccf64400df580a5b1b59e78486c1d39d32fd475fa3e8309e7bd`,
+had tails of 1,345, 1,357 and 1,685 tokens. None tested the new
+range. The new fixture varies the number of unrelated survey lines
+per block from 42 to 33/34/35 for recall and arithmetic and 29/30
+for tool arguments. The reader checks exact typed fields, order,
+the single required call and finish status. No tool ran. The eight
+inputs cover three task types.
+
+One instrumented `bb12eabb1` binary ran three fresh loopback
+servers in sequence. All used greedy AR, thinking off, native
+KV8, no live or retained cache, 16K capacity, 2,048-token chunks,
+up to 128 output tokens and default scheduling. The direct C1
+control disabled only the grouped tail with
+`LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL=0`. The two default arms
+used C1 and eight concurrent HTTP requests. All three kept full
+chunks grouped. The offline review matches by physical input IDs
+because C8 can admit the clients in a different order.
+
+| Task and lines per block | Input | Last chunk | Selected IDs (direct / C1 / C8) | Correct replies |
+|---|---:|---:|---:|---:|
+| late-correction 33 | 2,687 | 639 | 37 / 37 / 37 | 3/3 |
+| late-correction 34 | 2,766 | 718 | 37 / 37 / 37 | 3/3 |
+| late-correction 35 | 2,843 | 795 | 37 / 37 / 37 | 3/3 |
+| ordered-total 33 | 2,699 | 651 | 55 / 55 / 55 | 3/3 |
+| ordered-total 34 | 2,778 | 730 | 50 / 50 / 50 | 3/3 |
+| ordered-total 35 | 2,855 | 807 | 50 / 50 / 50 | 3/3 |
+| tool-result 29 | 2,709 | 661 | 32 / 32 / 32 | 3/3 |
+| tool-result 30 | 2,788 | 740 | 32 / 32 / 32 | 3/3 |
+
+All 330 selected IDs per arm matched by physical prompt along with
+finish status. Each prompt had two prefill calls on the same turn.
+The C8 trace shows a batch of eligible decoders after each release.
+The first such batches had widths 1 through 8 in order. All 29
+full-width batches followed the last release. No other prompt or
+decode advanced within a cold turn. This also distinguishes a turn
+from a blanket pause over the entire queue.
+
+Host observations verify 48 routed calls at each tail shape. The
+median owner interval for the last chunk across these eight different
+inputs was 5,262 ms at direct C1, 1,679 ms at grouped C1 and 1,700 ms
+at grouped C8. The C1 decrease ranged from 67.96% to 68.39% by input.
+There is one observation per input and mode. The full first chunk,
+queue time and decode are outside those intervals. Keep this check
+separate from repeated end-to-end throughput, release task coverage,
+MTP, other models and long-context qualification.
+
+The first driver exited 1 after readiness because it called a
+removed function. No task ran. The corrected driver passed 24 mock
+exchanges before the second admission. Both runs retired their
+private builds and passed two external scans. The reader verifies
+the predecessor including that failure, the configuration, physical
+tokens, typed grading, host dispatch and scheduler records.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+d=evidence/g01-spark-q4-short-tasks-20261218
+python3 -B "$q/spark_short_review.py" "$d-r2" "$d-r1" evidence/g01-spark-q4-slot-short-20261218-r1
+python3 -B -m unittest discover -s "$q" -p 'test_spark_*.py'
+~~~
+
 ## December 18 — Spark Q4 serial prefill and cache reuse
 
 The two private servers on the development Spark used the same

@@ -1,3 +1,54 @@
+## December 18 — Development Spark Q4 short task quality r2 released
+
+Exit 0 at 07:13:06 UTC. Eight requests per arm, 24 correct replies,
+physical IDs matched. All 54 artifacts verified, peak GPU sample
+68 C. Private build, servers and container retired. Two scans
+clear, original lock released. No reservation or deployment.
+Collection `30fb11a3b3045ccc1273d351e793a119e2d43ff86a9be8578d44aa893fa90206`.
+Registry `c74876bb4af6cad391b3b7b6e1f89545cb89e8e14016ea1c8e15d17b282c692d`.
+
+## December 18 — Development Spark Q4 short task quality r2
+
+`g01-spark-q4-short-tasks-20261218-r2` plan
+`9a54b44aa7750eab55fdc556803d5b5b0dd0ea2e85259c722e4a44aac9cc7279`.
+G01, development Spark only. Registry matches the failed and released
+short task r1. The corrected driver passed 24 mock exchanges. Preflight clear. Original lease before stage
+through checks and private retirement. Check boot, registry, model,
+image and device. One masked build from `bb12eabb1`, up to 720 s.
+Three private HTTP servers in sequence, up to 360 s each. Direct
+routed tails C1, default C1, default C8. Eight graded tasks per arm
+on original Q4 AR, context 16,384, chunk 2,048, output at most 128,
+greedy, live off, RAM zero, no SSD. No tools executed. Verify physical
+IDs, output and scheduling. No throughput comparison. Keeper 1,950 s,
+110,000 MiB, ACPI 100 C, GPU firmware margin above 5 C. Collect,
+review, retire, release and verify twice. No deployment, installation,
+tuning or future reservation.
+
+## December 18 — Development Spark Q4 short task quality r1 released
+
+Exit 1 at 07:05:40 UTC. The driver referenced a removed function
+after readiness. Zero HTTP task requests. Do not score this arm.
+Private build, server and container retired, 29 files verified,
+two scans clear and original lease free. No reservation remains.
+Registry `3b79fd3d709bf62d2ac02b8eb1522749cbcda6f57f43bed767a8ee133e02faa6`.
+
+## December 18 — Development Spark Q4 short task quality r1
+
+`g01-spark-q4-short-tasks-20261218-r1` plan
+`b957a7b9becc1df380bb54468fb497ba4bee5749a3f3c1183c98c984d9c389ba`.
+G01, development Spark only. Registry matches the released short
+prefill diagnostic. Preflight clear. Original lease before stage
+through checks and private retirement. Check boot, registry, model,
+image and device. One masked build from `bb12eabb1`, up to 720 s.
+Three private HTTP servers in sequence, up to 360 s each. Direct
+routed tails C1, default C1, default C8. Eight graded tasks per arm
+on original Q4 AR, context 16,384, chunk 2,048, output at most 128,
+greedy, live off, RAM zero, no SSD. No tools executed. Verify physical
+IDs, output and scheduling. No throughput comparison. Keeper 1,950 s,
+110,000 MiB, ACPI 100 C, GPU firmware margin above 5 C. Collect,
+review, retire, release and verify twice. No deployment, installation,
+tuning or future reservation.
+
 ## December 18 — Development Spark Q4 short prefill r1 released
 
 Exit 0 at 06:55:01 UTC. All 47 artifacts verified. Two external

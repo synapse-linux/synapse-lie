@@ -20,6 +20,9 @@ also restored full and partial prefixes across slots. It covered
 greedy AR at 16K capacity. The Q4 short prefill change applies
 to routed experts only. No deployed service changed in these trials.
 
+See the [Q4 short task evidence](PROGRESS.md#december-18--spark-q4-short-task-quality)
+for the separate check on corrections, arithmetic and tool arguments.
+
 The SP01–SP18 checklist retains its original numbering and SP18 is open.
 [Service and qualification status](development/ROADMAP.md#current-work--resume-here).
 
