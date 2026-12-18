@@ -1,0 +1,238 @@
+{
+  "bench_sha256": "a59bd3302056cdb86c12181c36b97a4d4984aa8d58a3d6799738abf86fdf26d4",
+  "build": "1877b03",
+  "cases": {
+    "C1": {
+      "timing": {
+        "decode": {
+          "integrated": {
+            "median": 10.435878145063796,
+            "ns_including_warmup": [
+              12288382974,
+              12262318090,
+              12267420318,
+              12265378938
+            ],
+            "rates": [
+              10.438483087825363,
+              10.434141545813462,
+              10.435878145063796
+            ]
+          },
+          "integrated_from_replay_pct": 0.29793692624353607,
+          "published": {
+            "median": 10.439863314846555,
+            "ns_including_warmup": [
+              12282978953,
+              12260832112,
+              12256597922,
+              12260696921
+            ],
+            "rates": [
+              10.439748202303743,
+              10.443354739592639,
+              10.439863314846555
+            ]
+          },
+          "replay": {
+            "median": 10.404878170862144,
+            "ns_including_warmup": [
+              12307498966,
+              12297353192,
+              12308857990,
+              12301922031
+            ],
+            "rates": [
+              10.408743898099141,
+              10.399015091732323,
+              10.404878170862144
+            ]
+          },
+          "replay_from_published_pct": -0.33511113057063113
+        },
+        "prefill": {
+          "integrated": {
+            "median": 450.90927535276137,
+            "ns_including_warmup": [
+              4522493378,
+              4531595350,
+              4541933626,
+              4563560826
+            ],
+            "rates": [
+              451.93796926285575,
+              450.90927535276137,
+              448.77236835146766
+            ]
+          },
+          "integrated_from_replay_pct": -5.899832583771014,
+          "published": {
+            "median": 479.88066500079873,
+            "ns_including_warmup": [
+              4263103375,
+              4262637272,
+              4267727686,
+              4278257549
+            ],
+            "rates": [
+              480.4537354028935,
+              479.88066500079873,
+              478.69955853375393
+            ]
+          },
+          "replay": {
+            "median": 479.1800989665352,
+            "ns_including_warmup": [
+              4269545702,
+              4264013771,
+              4273967146,
+              4279371438
+            ],
+            "rates": [
+              480.29863644640653,
+              479.1800989665352,
+              478.574956549495
+            ]
+          },
+          "replay_from_published_pct": -0.145987551772353
+        }
+      },
+      "witnesses": {
+        "integrated": {
+          "decode_logits_equal": false,
+          "first_difference": {
+            "index": 11,
+            "left": 4364,
+            "right": 30825
+          },
+          "prefill_logits_equal": false
+        },
+        "published": {
+          "decode_logits_equal": true,
+          "first_difference": null,
+          "prefill_logits_equal": true
+        }
+      }
+    },
+    "C8": {
+      "timing": {
+        "decode": {
+          "integrated": {
+            "median": 32.80326991836053,
+            "ns_including_warmup": [
+              31177821939,
+              31216400150,
+              31211538852,
+              31227531297
+            ],
+            "rates": [
+              32.80326991836053,
+              32.80837913361594,
+              32.79157709461249
+            ]
+          },
+          "integrated_from_replay_pct": -0.38228571656747645,
+          "published": {
+            "median": 32.83695977383274,
+            "ns_including_warmup": [
+              31155628500,
+              31149851766,
+              31184372946,
+              31189912956
+            ],
+            "rates": [
+              32.873350656444984,
+              32.83695977383274,
+              32.83112721233206
+            ]
+          },
+          "replay": {
+            "median": 32.92915336827404,
+            "ns_including_warmup": [
+              31060266245,
+              31091260361,
+              31097064311,
+              31111352937
+            ],
+            "rates": [
+              32.93530040629928,
+              32.92915336827404,
+              32.91402987435435
+            ]
+          },
+          "replay_from_published_pct": 0.28076166330954777
+        },
+        "prefill": {
+          "integrated": {
+            "median": 442.99134479763063,
+            "ns_including_warmup": [
+              36666852279,
+              36939677353,
+              36984921246,
+              36992459382
+            ],
+            "rates": [
+              443.53392270951707,
+              442.99134479763063,
+              442.90107426521143
+            ]
+          },
+          "integrated_from_replay_pct": -6.886999904793578,
+          "published": {
+            "median": 474.09162243281196,
+            "ns_including_warmup": [
+              34499397126,
+              34595077827,
+              34545728141,
+              34558720772
+            ],
+            "rates": [
+              473.5933846407762,
+              474.26992805385197,
+              474.09162243281196
+            ]
+          },
+          "replay": {
+            "median": 475.75670888563326,
+            "ns_including_warmup": [
+              34272725447,
+              34406409244,
+              34437769755,
+              34454683825
+            ],
+            "rates": [
+              476.19034825196536,
+              475.75670888563326,
+              475.5231562482637
+            ]
+          },
+          "replay_from_published_pct": 0.3512161729998242
+        }
+      },
+      "witnesses": {
+        "integrated": {
+          "decode_logits_equal": false,
+          "first_difference": {
+            "index": 11,
+            "left": 4364,
+            "right": 30825
+          },
+          "prefill_logits_equal": false
+        },
+        "published": {
+          "decode_logits_equal": true,
+          "first_difference": null,
+          "prefill_logits_equal": true
+        }
+      }
+    }
+  },
+  "current_release_sha256": "db2b6a4df101ecaab83389719aaa2992803d066d2fdade2d8cd7b721ed7a04ae",
+  "kfd_count": 315,
+  "old_image": "sha256:89c6f9da64694da226948bca7b50d5e4e38caab9e138cb5cbe8678b7778cbe7e",
+  "peak_device_gtt_bytes": 87975489536,
+  "peak_sensor_c": 81.0,
+  "plan_sha256": "410b8d1d6cbd3cd86dfa762be0b17656703b270744ad51caf039903cfd823267",
+  "release_sha256": "3f46e1b373076cea417e5bda1c6e6b42eec4914e56dbb23800232c9cf040eaa1",
+  "strong_sha256": "20a448e9e7e0a73d20030763df881b40c1f15b184f4af402356308d7b7d2dd52"
+}
