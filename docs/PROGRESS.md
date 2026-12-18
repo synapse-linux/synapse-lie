@@ -1,3 +1,65 @@
+## December 18 — C8 admission and masked Q2 integration
+
+**G01.C.** At eight slots the server and core benchmark default to
+`cold-exclusive`. One prompt owns prefill, including every chunk of a
+partially restored suffix. During cold ownership there is no new decode.
+A real partial hit permits peer decode. Full hits bypass prefill. The
+reactive owner can resume decode between two cold turns. The fixed
+corpus walk completes all eight prompt increments before decode.
+
+The reference Spark service reported readiness UP with eight slots
+and the exclusive policy at 10:10 UTC. No inference or service change
+was requested by this check. Replaying the December 16 HTTP records
+independently reproduced the admission receipt. Six established
+decoders received two cold arrivals of 4,870 and 5,560 tokens. Each
+arrival kept its three chunks together. The decode counters stayed
+at 14 and 15 during the respective turns. Batches resumed with seven
+and eight rows. All eight requests returned 200. Overflow returned
+429. The sampled counters do not measure throughput.
+
+**CPU controls.** In `evidence/g01-stream-ready-20261218-r1` the
+11 focused CTests, two streaming client tests, HTTP AR and MTP
+generation tests and the native benchmark test passed in both
+normal and sanitized builds (16/16 each). The separate physical
+C8 cohort test passed in both. It rejects a report comparison
+between the default and either interleaving control. Those programs
+use synthetic executors.
+
+**Integrated HIP build.** Source `4c5c78840`, local branch
+`feature/g01-unified-qualification`. The masked provider, bench
+and server builds passed. The composed executor and engine match
+the CPU checks. Both clients contain the first-block and 32K
+selectors and distinct SSD markers. All 47 device image hashes agree
+across the two clients and the matching instrumented probe.
+
+The legacy link check returned 1 after the probe linked. Its comparison
+with an older build requires complete object equality. Keep that
+failure. Relative to the measured `1a271e339` probe, **zero** complete
+device images are byte-identical across builds. The separate ELF
+check found all 47 code sections unchanged. Differences include
+debug information, symbols, string tables, dynamic metadata, hashes
+and padding. Preserve the linker warning about the libcrypto versions
+used by libcurl. This is a compilation and payload check only. Verify
+calls, quality, persistence and phase timings on the integrated binary
+before moving either option into the default path.
+
+| Component | SHA-256 |
+| --- | --- |
+| Bench | `5449c3f7cb1b91e01d62cd0e95fb12cf49a649213de32e4e8baf56a49cf05884` |
+| Server | `13b6e8b42f14ed6c600c5e0b69185797739766507795aaaf936377872a9a9d54` |
+| Instrumented probe | `d614c93753bd1a47e6027e18cbad0f87b4797bf42066f4bc05458c7433698ab4` |
+| Reconstructed HIP payload | `dd90a28b8680464667b7c9ac9a5410cf156891fe0ec7abb11bdcedacf929c0f6` |
+
+Local evidence `evidence/g01-q2-prompt-split-20261218-r1`.
+The first reader preflight collided with a module name. A separate
+log check expected different CTest summary wording. The corrected
+readers and the full offline replay passed. Recheck without launching
+inference from the qualification worktree.
+
+~~~sh
+bash evidence/g01-q2-prompt-split-20261218-r1/recheck.sh
+~~~
+
 ## December 18 — Atomic expert-stream readiness and serial C8
 
 G01.C. A ready worker could expose an unavailable stream between
