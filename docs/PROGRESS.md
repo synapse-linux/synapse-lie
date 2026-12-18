@@ -1,3 +1,15 @@
+## December 18 — Q2 C8 verifier clocks
+
+[Ordinary Halo replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-verifier-phase-clocks)
+on `dd2656a98`, eight simultaneous 8192-token prompts, cold-exclusive,
+native 16K capacity, prefix retention off, TG128 per user. Pooled
+PP/aggregate TG in tokens/s were AR 1158.94/88.41 · Narrow MTP 1156.96/87.26 · Narrow MTP + joined down 1158.54/87.26.
+Against narrow MTP, joined down changed pooled PP by +0.136%, aggregate TG by +0.007% and wall output by +0.108%. It won 2 of four decode pairs.
+Aggregate TG with joined down was -1.295% relative to AR. All 11,264 output IDs matched.
+With joined down, median time to the first token event was 6.98 s for slot 1 and 57.72 s for slot 8. This includes queue time. The combined screen failed.
+Keep the verifier option isolated from prefill. Promotion requires
+device cancellation and task quality evidence.
+
 ## December 18 — Q2 down selection at C8
 
 The [eight-user verifier comparison](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-verifier-down-audit)

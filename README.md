@@ -23,6 +23,11 @@ records four consecutive chunks per cold prompt and zero decode starts
 inside those turns. A decode batch can run between complete prompts.
 The same rule held in the [Q2 MTP verifier comparison](docs/PROGRESS.md#december-18--q2-down-selection-at-c8)
 with either one or two down launches per full verification layer.
+In [separate ordinary runs](docs/PROGRESS.md#december-18--q2-c8-verifier-clocks)
+AR reached 88.41 aggregate decode tokens/s and both MTP variants
+rounded to 87.26. At this prompt length the median first AR token
+event arrived after 6.98 seconds for the first slot and 57.71 for
+the last. These timings include queueing inside the benchmark.
 
 The [fixed Q2 C8 comparison](docs/PROGRESS.md#december-17--fixed-q2-c8-prompt-ownership)
 checks 24 one-chunk prompts alongside the four-chunk controls. Raw

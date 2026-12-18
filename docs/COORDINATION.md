@@ -1,3 +1,16 @@
+## December 18 — Q2 C8 verifier clocks released
+
+The masked identity, 11 ordinary cohorts and independent review below
+exited 0. Peak CPU 92.25 °C. All 80 hashes passed. Both external scans
+found no owned processes or KFD clients. Strong closure
+`c932cbe7a6b13c872f0b86ef178e44697202867c438054b8ebe30875cd10dc63`.
+Release `0cdd5e16ed770b200424550a1c4799f0dcfe54e8d1c87ea6c2b9d0c217e914ca`
+at 00:58:30 UTC. Verified 377.29 GiB free with 227,014,223 bytes
+remaining in the campaign budget. Removed the local duplicate
+transport only after checking 82 regular files. No further work,
+lease, waiter or reservation on Halo. Only read-only Actuator GETs
+on the reference Spark, with no inference or service change.
+
 ## December 18 — Q2 C8 verifier phase clocks
 
 G01.B/C Halo `g01-q2-c8-wide-clock-20261218-r1`, plan

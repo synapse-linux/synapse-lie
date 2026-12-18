@@ -1,5 +1,35 @@
 # Greedy vector proposal confidence on Halo
 
+## Q2 C8 verifier phase clocks
+
+Run the following offline from the unified checkout once the two
+December 18 scopes have been collected and independently released.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+python3 -B "$q/c8_down16_clocks.py" evidence
+~~~
+
+First replay the separate verifier audit. Verify identical device
+payloads in the ordinary and observed links of this build. Require
+`cold-exclusive` in both identity and readiness. Check the same
+historical corpus, per-user outputs, cache settings, commands and
+proposal counts. Time only unwrapped cohorts in R ABBA R BAAB R
+order. R uses AR, A uses narrow MTP and B sets the additional
+`LIE_DIAG_QWEN_Q2_VERIFY_DOWN16` switch. Each cohort makes 32
+prefill calls and emits eight sets of 128 tokens. Include startup
+queueing in the per-user first event interval measured from cohort
+admission. Sum executor phase clocks once per cohort. Sampling
+per-user decode times and adding them would double count shared work.
+
+Report paired PP, TG and wall deltas separately. Retain the earlier
+combined speed screen for comparability. It needs all four positive
+TG pairs, less than 0.5% absolute pooled PP change and a positive
+wall change. A phase result remains visible whatever the combined
+outcome. Neither this screen nor the two diagnostic traces qualify
+other context lengths or model families.
+
 ## Q2 C8 verifier down audit
 
 From the unified checkout, use the retained diagnostic scopes offline.
