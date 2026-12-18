@@ -1,3 +1,51 @@
+## December 18 — Q2 C1 first block with the release allocation
+
+Halo Q2 C1 MTP, cold 2K at 262,273 positions. The private
+deferred HC trial changed prefill from 1674.24
+to 1696.03 tokens/s (+1.301%).
+PP cleared the screen. TG within bounds. The 4K row is a restored increment.
+
+**G01.B / ECO-P0-01, 02, 05.** The previous automatic first-block
+HC policy admitted the native 4,096-position allocation. The release
+walk allocates 262,273 positions, even at 2K. The host selector therefore
+kept ordinary HC on MTP at 2K while AR already used deferred HC.
+This trial changes only that MTP decision. The separate 14K–32K
+trial is absent. All 47 device images match the earlier probe.
+
+Original Antirez Q2, one user, YaRN2, two physical PP2048 steps,
+TG128 per step, no retained KV, no warmup. The second step restores
+a snapshot without replay. Exclude capture and restore from both
+timers. The two AR runs bracket four MTP pairs AB BA BA AB with
+control A and trial B. All rates in tokens/s. MTP rates are medians
+of four readings. Keep AR anchors separate.
+
+| Frontier | First AR PP / TG | Last AR PP / TG | MTP control PP / TG | MTP trial PP / TG | PP change | Control range | TG change |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1685.89 / 30.199 | 1677.10 / 30.191 | 1674.24 / 37.510 | 1696.03 / 37.533 | +1.301% | 0.288% | +0.063% |
+| 4,096 | 1374.89 / 30.188 | 1369.56 / 30.085 | 1371.38 / 35.771 | 1370.69 / 35.786 | -0.051% | 0.330% | +0.041% |
+
+The registered 2K screen requires at least three wins, positive
+median PP change in each order and a gain above control range /
+median and the absolute PP change at the unchanged second step.
+The first block won 4/4 pairs (+1.199%, +1.399%, +1.147%, +1.559%).
+By order the medians are +1.379% AB and +1.273% BA.
+The 4K PP shift was -0.051%.
+At each depth the TG guard requires at least −1% median paired
+change and no pair below −2%. The 2K TG changes were +0.056%, -0.115%, -0.137%, +0.130%.
+The 4K TG changes were +0.127%, -0.114%, +0.005%, -0.013%.
+
+The three separate probes requested 36 Panel16 operations per
+block. At 2K AR and the MTP trial used 46 deferred HC pairs while
+the MTP control used 46 ordinary calls. At 4K all used 46 pairs.
+The two MTP states match across all 135 typed sections at both
+boundaries. All three logits hashes agree at each boundary.
+Across ten timed and three diagnostic walks, all 3,328 IDs and
+the draft, acceptance and decode counts match the historical
+mode. No extrapolation to HTTP quality, SSD compatibility, other
+models or concurrent jobs. No change to defaults.
+
+Replay with `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_first_release.py evidence --table`.
+
 ## December 18 — Q2 MTP continuation selection in the executor
 
 G01.B. The provider can opt into the 14K–32K route measured below

@@ -3858,3 +3858,19 @@ For a CPU check of the actual adapter key construction, run
 `python3 -B tools/qualification/qwen-mtp-confidence/q2_mtp_identity.py`
 and repeat with `--sanitize`. Compare the [key versions](../../../docs/reference/STATE.md)
 before reusing SSD entries. Verify GPU dispatch separately.
+
+### Cold Q2 C1 at release capacity
+
+The first 2,048 tokens in the release walk use 262,273 positions.
+Keep the native 4,096-position comparison separate. The second
+2K step controls for unrelated changes. Two AR clocks bracket
+four MTP pairs. Wrapped probes are for call counts, state and
+logits only. Retain the timing and output checks independently.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c1_q2_first_release.py" evidence --table
+python3 -B "$q/c1_q2_first_release.py" evidence | cmp - "$v/g01-halo-q2-boundary-first-2026-12-18.json"
+PYTHONPATH="$q:tools/qualification" python3 -B -m unittest test_c1_q2_first_release
+~~~

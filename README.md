@@ -202,6 +202,12 @@ found overlapping decode ranges in one of two pairs per policy.
 Cold-exclusive HTTP output still fell 1.00% and 0.38%, with longer
 p99 content gaps for existing clients.
 
+[First-block evidence](docs/PROGRESS.md#december-18--q2-c1-first-block-with-the-release-allocation)
+Halo Q2 C1 MTP, cold 2K at 262,273 positions. The private
+deferred HC trial changed prefill from 1674.24
+to 1696.03 tokens/s (+1.301%).
+PP cleared the screen. TG within bounds. The 4K row is a restored increment.
+
 [Q2 timing data](docs/PROGRESS.md#december-18--q2-c1-timing-from-14k-through-32k)
 Halo Q2 C1 MTP, four pairs from 14K through 32K. The private
 extension measured PP 1245.46 to 1270.74 (+2.030%) and

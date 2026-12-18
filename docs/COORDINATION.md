@@ -1,3 +1,32 @@
+## December 18 — g01-q2-first-release-20261218-r1 released
+
+Two masked checks, thirteen original Q2 processes and review exited 0.
+Checked 97 hashes. Peak sampled CPU 85.75 C.
+Two clear scans after release at 2026-12-18T10:01:57.605162+00:00.
+Strong closure
+`7ad02efdc553d6eb5c0c1e2cd5fe2e29cd1b2c79c2938e90069dbacb3ad11374`.
+Release
+`b289a35cf5186fb3a241eaebafd50ecf699aee4ca53eb31d9b2ad68e3fe614db`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 first block with the release allocation
+
+G01.B, Halo only. Scope `g01-q2-first-release-20261218-r1`,
+plan `d4f00fa7ae145fc45166c5fb3a95f3200f7216e6dc716670747cebcc80f62f6e`.
+Original Q2 at `1a271e339`, chunk 2048, YaRN2 and capacity 262273.
+Two masked checks, then ten uninstrumented original Q2 walks
+to 4K with TG128. AR brackets and four paired MTP trials AB BA BA AB.
+Only the cold MTP block may change HC at capacity 262273.
+Separate AR, control and trial probes verify both boundaries and
+all historical token streams. No services, SSD or change to defaults.
+Limit 75 s per walk.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 36 MiB stage. Limit
+1150 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
 ## December 18 — g01-q2-32k-time-20261218-r1 released
 
 The masked check, eight original Q2 walks and review exited 0.
