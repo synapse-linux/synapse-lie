@@ -738,6 +738,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </table>
   </div>
   <p>Median tokens/s over two runs per arm, KV8, chunk2048 and TG128. Timers exclude replay and load. Both long increments improve, while the cold pairs disagree. Output IDs and frontier hashes match. The option remains experimental. <a href="data/g01-spark-serial-qsa-2026-12-18.json">Original timings, graph checks and failed admission</a>.</p>
+  <p id="g01-spark-qsa-device">At <code>d333468c6</code> a separate CUPTI trace recorded 96 register selections at 131,072 and 96 compact launches at 133,120. Both arms used ordinary scoring on the next decode. All 256 decode binds per arm had zero prefill flags. Selected IDs and both logits hashes matched at each sampled frontier. The trace supplies no rates. <a href="data/g01-spark-qsa-device-2026-12-18.json">Kernel counts and workspace sizes</a>.</p>
 </section>
 <section class="manual-section" aria-labelledby="g01-spark-qsa-long">
   <h2 id="g01-spark-qsa-long">Spark deep QSA refinement through 256K</h2>
