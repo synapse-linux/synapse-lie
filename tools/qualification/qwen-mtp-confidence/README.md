@@ -3696,3 +3696,22 @@ python3 -B "$q/gdn_template.py" evidence/g01-unified-gdn-quality-20261213-r3 \
   evidence/g01-unified-template-20261213-r1/header-q2.bin \
   ../g01-spark-serving/evidence/g01-spark-q4-core-snapshot64k-20261211-r1/header-prefix.bin
 ~~~
+
+## December 18 serial C8 audit
+
+Run from the unified qualification worktree alongside the roadmap
+checkout. The offline reader pins the original release, separate
+December 12 and 16 walks, December 17 native controls and physical
+C8 trials. It verifies the timed streams, prompt ordering in
+dedicated probes and independent release records. No GPU is needed.
+The Q4 C8 source is `e689239b5` to match the measured Q2 executable.
+Keep the explicit FAIR control separate from the cold-exclusive
+cohorts. Only the latter should show eight whole prompt turns.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/halo_release_audit.py" evidence --table
+python3 -B "$q/halo_release_audit.py" evidence --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" | cmp - "$v/g01-halo-release-audit-2026-12-18.json"
+PYTHONPATH="$q:tools/qualification" python3 -B -m unittest test_halo_release_audit test_c8_serial test_c8_serial_compare test_c8_serial_decode
+~~~

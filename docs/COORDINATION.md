@@ -1,3 +1,29 @@
+## December 18 — Halo Q4 C8 release-shaped serial turns released
+
+All eight commands and independent review exited 0. All 55
+artifact hashes verified. Peak CPU sample 92 C.
+Two clear scans after registry release at 2026-12-18T07:38:59.485059+00:00.
+Strong closure
+`cad7716fc87aaadf7d14207f55bc85bb2a9bf412bd47778b9acee2c004914ddf`.
+Release
+`a2bacb1f5e8922ad212cc5dfb8e89b7e7c682f0c9e472676c89f507448ca12ef`.
+No remaining reservation, service changes or future grant.
+
+## December 18 — Halo Q4 C8 release-shaped serial turns
+
+G01.B/C, `g01-q4-c8-serial8k-20261218-r1`, plan
+`9f95c8c2baa72fceef71b81ab14566f1bc16bfafc4d0f6b79c448115136b19ef`.
+Same owner waiver, exclusive boot registry before stage through review
+and strong closure. Verify released Q2 transition, both original model
+identities, lossless backing, KFD, RAM, CPU at most 100 C, 300 GiB free,
+28 GiB campaign and 48 MiB stage. Two masked identities on the same
+build as the integrated Q2 cohort. Four Q4 timed cohorts AR/MTP/MTP/AR,
+then one order probe per mode. Eight distinct original 8192-ID inputs,
+chunk 2048, TG128, native 16K, no retention. Require all output IDs,
+four serial chunks per user and resumed decode. 249 s per cohort,
+1620 s total. Release, collect and check twice. No remote build,
+profiling, service change or future grant.
+
 ## December 18 — Development Spark Q4 short task quality r2 released
 
 Exit 0 at 07:13:06 UTC. Eight requests per arm, 24 correct replies,

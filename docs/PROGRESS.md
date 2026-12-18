@@ -1,3 +1,135 @@
+## December 18 — Halo serial C8 with original release inputs
+
+Halo C8 at 8K per user, build `e689239b5`. The cold-exclusive
+scheduler ran one prompt at a time, four chunks of 2,048 tokens
+each, with no decode during any cold prompt. The batch resumed
+at widths one through eight. Pooled PP / aggregate TG in tokens/s
+were Q2 AR 1154.24 / 88.31, Q2 MTP 1151.58 / 86.87,
+Q4 AR 1205.26 / 72.82 and Q4 MTP 1209.93 / 70.73. These are direct
+core cohorts. Per-user latency and C1 walks use separate clocks.
+
+G01.B/C/D, ECO-P0-01/02/03/05/06 and ECO-SCHED-02-P0.
+The December 17 Q2 and December 18 Q4 tests used the same two
+executables for both models, one timed client and a separate probe.
+Every timed input and output stream matched the December 5 C8
+hashes by user index. All eight inputs are distinct, native capacity
+16,384 each, greedy TG128, thinking on, no early stop, no retained KV.
+Q4 reused its lossless row backing. Both models kept the same explicit
+LIE environment, including the mixed gate, GDN and Q4 wide projection
+settings. The audit lists these flags and the model header hashes.
+This comparison does not certify an unconfigured process.
+
+The owner starts a new cold prompt
+only after any previously submitted batch finishes. The trace check
+requires grant, four consecutive begin/end pairs for that owner and
+release. In these simultaneous arrivals the scheduler ran exactly
+one decode batch between completed prompts. A real partial restore
+serializes its suffix against other prompts while keeping the KV
+exemption from a cold pause. A full hit has no prefill.
+
+### C1 through 256K, December 5 to December 12
+
+| Model | Release PP / TG | Unified PP / TG | Δ PP s | Δ TG s | Slower PP after 8K |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2-AR | 1135.30 / 28.63 | 1291.27 / 28.71 | -27.891 | -1.687 | 0/124 |
+| Q2-MTP | 1257.34 / 40.29 | 1243.10 / 42.95 | +2.388 | -25.142 | 124/124 |
+| Q4-AR | 795.57 / 27.06 | 807.29 / 27.06 | -4.783 | -0.059 | 32/124 |
+| Q4-MTP | 729.76 / 36.37 | 788.92 / 40.13 | -26.941 | -42.225 | 11/124 |
+
+### C1 at 2K with two allocations
+
+| Model | YaRN2 PP / TG | Native PP / TG | Native PP first process turn |
+| --- | ---: | ---: | ---: |
+| Q2 AR | 1681.89 / 30.24 | 1697.66 / 30.72 | 1696.94 |
+| Q2 MTP | 1676.84 / 37.63 | 1700.55 / 37.38 | 1697.19 |
+| Q4 AR | 1707.77 / 28.55 | 1733.65 / 29.00 | 1730.14 |
+| Q4 MTP | 1058.37 / 32.75 | 1736.26 / 37.21 | 1732.27 |
+
+### C8 at 8K per user, aggregate tokens/s
+
+| Model | Dec 5 PP / TG | Dec 16 FAIR PP / TG | Serial PP / TG | Serial PP range | Serial TG range |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 AR | 1083.65 / 88.38 | 1162.45 / 89.14 | 1154.24 / 88.31 | 1151.13–1160.12 | 88.00–88.57 |
+| Q2 MTP | 1153.84 / 79.99 | 1141.16 / 79.02 | 1151.58 / 86.87 | 1151.20–1152.12 | 86.67–87.06 |
+| Q4 AR | 1167.19 / 72.62 | 1132.22 / 72.84 | 1205.26 / 72.82 | 1201.03–1209.52 | 72.62–73.02 |
+| Q4 MTP | 1194.54 / 71.17 | 1184.75 / 70.67 | 1209.93 / 70.73 | 1208.44–1211.43 | 70.40–71.07 |
+
+| Serial C8 | Calls per cohort AR / MTP | AR ms/call | MTP ms/call | MTP break-even ms | TG change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 135 / 99 | 85.890 | 119.071 | 117.122 | -1.637% |
+| Q4 | 135 / 94 | 104.162 | 154.017 | 149.594 | -2.872% |
+
+### Serial control and remaining cost
+
+In both Q4 timed MTP trials the verifier accepted 344 of 667 drafts.
+All 48 Q4 streams from the four timed cohorts and the two probes
+reproduced the release IDs, including lengths and per-user order.
+The two prompt probes agreed on the logits for each user. AR had
+121 eight-row batches and MTP had 70. Both probes recorded zero
+decode starts inside all eight cold turns. Each showed seven
+inter-prompt batches, then an eight-row batch. Q2 repeated that
+ordering in the two automatic probes. No C8 MTP throughput gain
+over AR is established on either model. Even with fewer calls,
+the mean phase cost per call exceeded break-even by 1.95 ms
+on Q2 and 4.42 ms on Q4. The Q4 prefill ranges overlap.
+
+The offline negative control changed each of the 128 traced chunk
+starts into a decode or a different user's prefill. The reader
+rejected all 256 altered traces. Flipping the first output token
+in turn for each timed user also failed all 96 checks. Normal and
+sanitized CPU contract runs passed six cases each. LeakSanitizer
+required a rerun outside ptrace. These checks cover ordering,
+accounting and exact outputs on this corpus. They do not predict
+application quality or the effect of longer prompts.
+
+### Reading the evidence
+
+* C8 uses 65,536 physical prompt and 1,024 committed output IDs
+  per cohort. Pool equal work by phase elapsed time. The December 5
+  published client aggregated two cohorts per mode. December 16
+  uses the reconstructed client at `cb6048206` under FAIR.
+  Keep its first-start cost. The serial comparison uses four Q2
+  and two Q4 cohorts per mode on separate days. Only the automatic
+  arms of Q2 enter the serial table. Q4 ran AR/MTP/MTP/AR without
+  warmup followed by two independent probes. The spread covers
+  those repetitions only. These are descriptive differences across
+  revisions and control policies. No causal scheduler gain follows.
+* A decode call can serve multiple rows. Divide the entire aggregate
+  decode clock by the number of executor calls, including single
+  rows. Break-even divides AR phase time by MTP call count for the
+  same committed length. It describes the cost budget at the observed
+  acceptance and widths. It is not a device kernel measurement.
+* The complete C1 walk uses 128 increments of PP2048 and TG128 per
+  arm. The public release and `795e47d80` agree on all 65,536 IDs.
+  Reconstruct each phase from equal-sized increments, excluding
+  capture, restore and prefix replay. Δ seconds is unified minus
+  release. One sample per depth gives no estimate of repeated-run
+  noise. The older November comparison matched outputs at only
+  53/128 Q2 and 44/128 Q4 frontiers per mode. The per-band audit
+  isolates a Q2 MTP PP loss at every increment after 8K. Q2 AR
+  improved at every increment. Check the first 10K boundary on
+  a current build before extending any short-context selector.
+* The 2K rows verify the identical first 2,048 IDs. The December 16
+  YaRN2 walk used 262,273 positions, four pairs per mode and distinct
+  builds for Q2 (`41dc051f6`) and Q4 (`a34d51395`). Q4 failed that
+  timing gate. The December 17 native controls used 4,096 positions
+  and the medians of three jobs per process after a warmup. The last
+  column shows that excluded warmup separately. Native Q2 uses
+  `3cd7e3c8f`, Q4 `c3e7edde6`, four automatic AR starts and two MTP
+  brackets per model. The nine earlier HTTP responses per model
+  checked three distinct tasks on predecessor builds. The exact-ID
+  controls do not establish full task quality on the later images.
+
+Run from the unified qualification worktree with the retained evidence
+and the roadmap worktree present. The command performs no GPU work.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/halo_release_audit.py" evidence --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" | cmp - "$v/g01-halo-release-audit-2026-12-18.json"
+PYTHONPATH="$q:tools/qualification" python3 -B -m unittest test_halo_release_audit test_c8_serial test_c8_serial_compare test_c8_serial_decode
+~~~
+
 ## December 18 — Spark Q4 short task quality
 
 The development Spark ran original Qwen3.8 Flash Next Q4.
