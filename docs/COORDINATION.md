@@ -1,3 +1,72 @@
+## December 18 — Point layer diagnostic released
+
+R4 closed at 02:00:21 UTC. The workload and review passed, two
+external checks found the original lock available and the owned
+process gone. Peak 75 °C. Release
+`8068caf171ed4b219c21d9a1fd9c28fc054aa62e45a9f0be28af1a4420ca10fa`.
+No service change or reservation. No timing inference.
+
+## December 18 — Point state released, layer diagnosis
+
+R3 passed the workload, review and external checks at 01:54 UTC.
+Release `9f13b6306240857d64d0929af493401f7ceadbf3e30b03d210ee2b92a357a53a`.
+All 128 typed sections match through position 2079. The layer 3
+attention inputs already differ at 2080.
+
+G01.D `g01-point-ud-parity-20261218-r4`, frozen
+`dcc7d0d4c079dc5678ee95056d3cbe0f6fc82f8c5737053c7e42dd3c9ab0747d`. Same Point handover,
+lock, limits and release protocol. One masked identity and one
+360-second C1/C8 diagnostic on original UD. Enable eager C1 only at
+step 31. Inspect the first four layers on the first row and match
+the original score observations and outputs. No time comparison,
+remote build, installation, service change or future grant.
+
+## December 18 — Point AR scores released, typed state check
+
+R2 all commands and review exited 0, two external checks passed.
+Released at 01:48:51 UTC, receipt
+`23eb62477fd42cbfd883a5e26d4918940aed2d18b630c976bbbdecd4632e7f59`.
+The first score difference at 2080 precedes the first changed token.
+
+G01.D `g01-point-ud-parity-20261218-r3`, plan
+`915f21af851f93a97d24d66d44bd4463c0b0f486685ffbbb0e445ad845cbaff3`. Same Point campaign handover,
+original lock, prior release, resource, thermal and shutdown controls.
+One masked identity and one diagnostic C1/C8 command limited to
+360 seconds. Read typed sections of row zero after 2048, 2049, 2079,
+2080 tokens to isolate the first disagreement. Require all previous
+AR observations unchanged. No clocks, services, build or future grant.
+
+## December 18 — Point UD split exit and AR retry
+
+The r1 direct command completed both widths with exit 0. The
+supervisor exited 1. Its final kernel client list contained only
+the last owned container PID, but the FD scan no longer saw the
+process. Docker recorded exit 10 ms after the sample began.
+The strong record remains failed. Both external scans passed,
+release `ea6f7383748d850ea4884cdea16d7138a2588c14b556e51fe2e87f9b01770135`.
+
+Same Point handover and limits for `g01-point-ud-parity-20261218-r2`,
+plan `068932ae9b2d0625e1af6ae3588ecdb2490d8cc3289310ed5bdb479a91ca7142`.
+Identical diagnostic executable and original workload. Require r1
+release and fresh admission. Only a sole retiring PID previously
+confirmed by start time and container, successful exit, absent PID
+on both sides of a second clean scan can reconcile a split snapshot.
+A foreign, reused or unresolved client still fails. No services changed.
+
+## December 18 — Point UD first differing AR scores
+
+G01.D `g01-point-ud-parity-20261218-r1` under the Point handover,
+frozen `f95ca9bcc29764628cf33ba26e814aa982ddc4234af92bddbaeea3b78d3164d8`.
+Require the previous r6 release, the original Point campaign lock,
+inactive router, unchanged UD shards, idle KFD, available memory,
+disk and live client and thermal checks. Masked identity, one
+diagnostic command, C1 then C8 AR with PP2048, chunk 2048 and TG128.
+Read host logits through output index 52. Same device code as the
+December 17 native comparison. Exclude all timings. CPU limit 100 °C,
+360 s command bound. Review, retire owned container and staged
+executables, release and check externally twice. No service changes,
+remote builds or future reservation.
+
 ## December 18 — Q2 C8 transition released
 
 All four commands and CPU review exited 0. Final peak across commands

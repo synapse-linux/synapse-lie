@@ -274,8 +274,8 @@ def count_groups(lines):
     return {"C1": 12, "C8": 96}
 
 
-def dispatch_check(production, witness):
-    plan, release = released_plan(witness, COUNT_PLAN, COUNT_RELEASE)
+def diagnostic(production, witness, plan_sha, release_sha, wrapper):
+    plan, release = released_plan(witness, plan_sha, release_sha)
     remote = witness / "remote"
     events, _, active = verified_events(remote, plan)
     native = read(production / "remote/manifest.json")
@@ -290,7 +290,7 @@ def dispatch_check(production, witness):
     check(sha(witness / "bench") == plan["artifacts"]["runtime/bin/synapse-lie-bench"]
           and sha(production / "bench") == info["control_sha256"]
           and sha(witness / "count.c") == info["source_sha256"] ==
-          sha(Path(__file__).with_name("point-f32-count.c"))
+          sha(Path(__file__).with_name(wrapper))
           and sha(witness / "link.py") == info["link_sha256"], "count link inputs")
     with tempfile.TemporaryDirectory() as work:
         payload = Path(work) / "device.bin"
@@ -301,7 +301,6 @@ def dispatch_check(production, witness):
             check(payload.stat().st_size > 0, "missing device payload")
             hashes.add(sha(payload))
         check(len(hashes) == 1, "count link changed HIP image")
-    groups = count_groups((remote / "stderr.log").read_text().splitlines())
     samples = [v for v in events if v["event"] == "sample"]
     check([s["users"] for s in samples] == [1, 8], "unexpected count widths")
     original = rows(production / "remote/measurements.jsonl")
@@ -317,13 +316,242 @@ def dispatch_check(production, witness):
               "finite_frontiers", "identical_input_peers_verified", "prefill_logits_sha256",
               "decode_logits_sha256", "decode_batches", "decode_single_calls", "decode_batch_rows")),
               f"C{width} count run drift")
-    return dict(plan_sha256=COUNT_PLAN, release_sha256=COUNT_RELEASE, strong_sha256=release["strong"],
-                successful_host_submissions=groups, kfd_samples=active, timing_included=False,
+    return dict(plan_sha256=plan_sha, release_sha256=release_sha, strong_sha256=release["strong"],
+                kfd_samples=active, timing_included=False,
                 client_sha256=sha(witness / "bench"), hip_fatbin_sha256=hashes.pop(),
                 measurements_sha256=sha(remote / "measurements.jsonl"), **info)
 
 
+def dispatch_check(production, witness):
+    summary = diagnostic(production, witness, COUNT_PLAN, COUNT_RELEASE, "point-f32-count.c")
+    lines = (witness / "remote/stderr.log").read_text().splitlines()
+    summary["successful_host_submissions"] = count_groups(lines)
+    return summary
+
+
+def compare_frontiers(lines, samples):
+    """Match the two histories through the first different choice, inclusive."""
+    import math
+    import re
+    from struct import pack, unpack
+
+    def f32(value):
+        return unpack("=f", pack("=f", float(value)))[0]
+
+    records = [s for s in lines if s.startswith(("POINT_", "point="))]
+    check(len(records) == 110 and [s["users"] for s in samples] == [1, 8], "frontier count")
+    ids = [sample["output_ids"] for sample in samples]
+    check(all(len(seq) == 128 for seq in ids) and ids[0][:52] == ids[1][:52]
+          and ids[0][52] != ids[1][52], "different token boundary")
+    vocab = None
+    pairs = []
+    for arm, sample in enumerate(samples):
+        width = sample["users"]
+        for i in range(53):
+            fields = records[arm * 55 + i].split()
+            check(len(fields) == 13 and fields[:3] == ["POINT_AR", str(width), str(i)], "record order")
+            n, digest = int(fields[3]), fields[4]
+            if vocab is None:
+                vocab = n
+            check(n == vocab and 1 < n <= 524288 and re.fullmatch(r"[a-f0-9]{64}", digest),
+                  "frontier identity")
+            token, top, runner = map(int, (fields[5], fields[6], fields[8]))
+            a, b = map(f32, (fields[7], fields[9]))
+            changed, peak, rms = int(fields[10]), float(fields[11]), float(fields[12])
+            check(token == sample["output_ids"][i] == top and 0 <= top < n and
+                  0 <= runner < n and runner != top and a >= b and
+                  all(map(math.isfinite, (a, b, peak, rms))), "frontier ranking")
+            check(0 <= changed <= n and 0 <= rms <= peak and
+                  ((changed == 0 and rms == peak == 0) or
+                   (changed > 0 and 0 < peak <= rms * math.sqrt(n) * (1 + 1e-10)
+                    and rms <= peak * math.sqrt(changed / n) * (1 + 1e-10))), "score delta")
+            check(i or digest == sample["prefill_logits_sha256"], "prefill hash")
+            side = dict(sha256=digest, top_id=top, top_logit=a, second_id=runner,
+                        second_logit=b, margin=a-b)
+            if arm == 0:
+                check(changed == 0, "C1 self comparison")
+                pairs.append(dict(index=i, C1=side))
+            else:
+                first = pairs[i]["C1"]
+                check((bool(changed) == (digest != first["sha256"])) and
+                      (i or not changed), "delta or starting state mismatch")
+                if digest == first["sha256"]:
+                    check(first == side, "equal hashes but different top two")
+                for k in ("top_logit", "second_logit"):
+                    check(abs(first[k] - side[k]) <= peak * (1 + 1e-10), "impossible rank change")
+                pairs[i].update(C8=side, changed=changed, peak_abs=peak, rms=rms)
+        check(records[arm*55+53] == f"POINT_DONE {width} 128 {arm*128} {arm*128}" and
+              records[arm*55+54] == f"point={arm} depth=0 users={width} warmup=0 output=128 completed",
+              "dispatch or completion")
+    first = next((p["index"] for p in pairs if p["changed"]), None)
+    check(first is not None, "no numerical divergence")
+    return dict(first_logit_change=first, first_id_change=52, vocab=vocab,
+                single_calls=128, completed_eight_row_calls=128, frontiers=pairs)
+
+
+def frontier_report(production, witness, plan_sha, release_sha, prior_release):
+    result = diagnostic(production, witness, plan_sha, release_sha, "point-ar-frontiers.c")
+    meta = read(witness / "remote/manifest.json")
+    check(meta["prior_release_sha256"] == prior_release and
+          result["retirement_sha256"] == sha(Path(__file__).with_name("point_retirement.py")) and
+          result["lifecycle_sha256"] == sha(witness / "lifecycle.py"), "Point supervisor")
+    samples = [v for v in rows(witness / "remote/measurements.jsonl") if v["event"] == "sample"]
+    lines = (witness / "remote/stderr.log").read_text().splitlines()
+    result.update(compare_frontiers(lines, samples))
+    result["control_release_sha256"] = INTEGRATED_RELEASE
+    result["source_commit"] = meta["source_commit"]
+    result["stderr_sha256"] = sha(witness / "remote/stderr.log")
+    return result
+
+
+def ar_review(production, witness):
+    released_plan(production, INTEGRATED_PLAN, INTEGRATED_RELEASE)
+    return frontier_report(production, witness,
+        "068932ae9b2d0625e1af6ae3588ecdb2490d8cc3289310ed5bdb479a91ca7142",
+        "23eb62477fd42cbfd883a5e26d4918940aed2d18b630c976bbbdecd4632e7f59",
+        "ea6f7383748d850ea4884cdea16d7138a2588c14b556e51fe2e87f9b01770135")
+
+
+def compare_states(lines, prompt, scores):
+    """Compare only semantically identical components of the first row."""
+    import math
+    import re
+    import struct
+
+    roles = {1: "tokens", 2: "logits", 3: "K", 4: "V", 5: "conv", 6: "recurrent",
+             7: "PLE", 8: "ngram", 9: "index", 10: "block_keys", 11: "header",
+             12: "scalar", 65537: "positions"}
+    fixed = {(1, 0), (2, 0), (7, 0), (8, 0), (11, 0), (12, 0), (12, 1), (65537, 0)}
+    trunk = {(role, layer) for layer in range(48)
+             for role in ((5, 6) if (layer + 1) % 4 else (3, 4, 9, 10))}
+    blocks = [line.split() for line in lines if line.startswith("UD_")]
+    points = [2048, 2049, 2079, 2080]
+    check(len(blocks) == 2 * len(points) * (1 + len(fixed | trunk)), "section inventory")
+    records, offset = {}, 0
+    for width in ("C1", "C8"):
+        for pos in points:
+            key = [width[1:], str(pos)]
+            meta = blocks[offset]
+            offset += 1
+            check(len(meta) == 5 and meta[:3] == ["UD_STATE", *key] and
+                  int(meta[3]) == len(fixed | trunk), "layout descriptor")
+            data, amount = {}, 0
+            for index in range(int(meta[3])):
+                fields = blocks[offset]
+                offset += 1
+                check(len(fields) == 14 and fields[:4] == ["UD_BLOCK", *key, str(index)]
+                      and re.fullmatch(r"[a-f0-9]{64}", fields[-1]), "section order or hash")
+                role, layer, dtype, rank, *shape, size = map(int, fields[4:-1])
+                check(0 < rank <= 4 and 0 < dtype <= 4 and min(shape[:rank]) > 0
+                      and not any(shape[rank:]) and math.prod(shape[:rank]) * (1, 4, 2, 4)[dtype-1] == size
+                      and (role, layer) not in data, "invalid section dimensions")
+                data[role, layer] = (dtype, shape[:rank], fields[-1])
+                amount += size
+            check(amount == int(meta[4]) and set(data) == fixed | trunk, "typed payload")
+            prefix = scores["frontiers"][:pos-2048]
+            tokens = prompt + [record[width]["top_id"] for record in prefix]
+            expected = sha256(struct.pack(f"<{pos}i", *tokens)).hexdigest()
+            check(data[1, 0] == (2, [pos], expected) and data[2, 0] ==
+                  (4, [scores["vocab"]], scores["frontiers"][pos-2048][width]["sha256"]),
+                  "state is not the measured frontier")
+            records[width, pos] = data
+    result = []
+    for pos in points:
+        a, b = records["C1", pos], records["C8", pos]
+        check(all(a[key][:2] == b[key][:2] for key in a), "state shapes differ")
+        changes = sorted((key for key in a if a[key] != b[key]), key=lambda k: (k[1], k[0]))
+        result.append(dict(position=pos, sections=len(a), changed=len(changes),
+                           differences=[dict(role=roles[k], layer=i) for k, i in changes]))
+    return result
+
+
+def matched_observation(production, witness, baseline, plan, release, parent, kind):
+    result = frontier_report(production, witness, plan, release, parent)
+    remote = witness / "remote"
+    lines = (remote / "stderr.log").read_text().splitlines()
+    markers = "".join(line + "\n" for line in lines if line.startswith("POINT_"))
+    check(result["logits_sha256"] == sha256(markers.encode()).hexdigest() and
+          result["frontiers"] == baseline["frontiers"] and
+          result["hip_fatbin_sha256"] == baseline["hip_fatbin_sha256"] and
+          result[kind+"_sha256"] == sha(witness / (kind+".c")) ==
+          sha(Path(__file__).with_name("point-ar-" + kind + ".c")), "probe changed ordinary observations")
+    result.pop("frontiers")
+    return result, lines
+
+
+def state_review(production, witness, capture):
+    result = ar_review(production, witness)
+    state, lines = matched_observation(production, capture, result,
+        "915f21af851f93a97d24d66d44bd4463c0b0f486685ffbbb0e445ad845cbaff3",
+        "9f13b6306240857d64d0929af493401f7ceadbf3e30b03d210ee2b92a357a53a",
+        result["release_sha256"], "state")
+    events = rows(production / "remote/measurements.jsonl")
+    prompts = [e["physical_ids"] for e in events if e["event"] == "input"]
+    check(len(prompts) == 2 and prompts[0] == prompts[1] and len(prompts[0]) == 2048,
+          "Point inputs differ across widths")
+    state["positions"] = compare_states(lines, prompts[0], result)
+    result["state"] = state
+    return result
+
+
+def compare_stages(lines):
+    """Check all step-31 row-zero observations in execution order."""
+    import re
+    # Each layer has two residual sub-blocks. Only the second routes experts.
+    prefix = [("norm", 40960), ("mix", 10240)]
+    routed = [("router", 2052), ("ids", 40), ("weights", 40),
+              ("experts", 102400), ("shared", 10240)]
+    combine = [("res", 40960), ("block", 10240), ("combined", 40960)]
+    layout = []
+    for sub in range(8):
+        layout.extend((sub, *s) for s in prefix)
+        if sub % 2:
+            layout.extend((sub // 2, *s) for s in routed)
+        layout.extend((sub, *s) for s in combine)
+    records = [s.split() for s in lines if s.startswith("UD_")]
+    stride = len(layout) + 1
+    check(len(records) == stride * 2, "stage count")
+    pairs = []
+    for arm, width in enumerate(("1", "8")):
+        for i, (index, label, size) in enumerate(layout):
+            fields = records[arm*stride+i]
+            check(len(fields) == 6 and
+                  fields[:5] == ["UD_STAGE", width, str(index), label, str(size)] and
+                  re.fullmatch("[a-f0-9]{64}", fields[5]), "stage binding or order")
+            if not arm:
+                pairs.append(dict(index=index, part=label, bytes=size, C1=fields[5]))
+            else:
+                pairs[i]["C8"] = fields[5]
+        end = records[(arm+1)*stride-1]
+        check(len(end) == 7 and end[:6] == ["UD_BOUND", width, "96", "97", "48", "48"]
+              and (int(end[6]) > 0 if not arm else end[6] == "0"), "eager probe scope")
+    changed = [p for p in pairs if p["C1"] != p["C8"]]
+    check(changed, "no differing stage")
+    return dict(step=31, row=0, compared=len(pairs), different=len(changed),
+                first_change=[changed[0]["index"], changed[0]["part"]], observations=pairs)
+
+
+def stage_review(production, witness, capture, stages):
+    result = state_review(production, witness, capture)
+    stage, lines = matched_observation(production, stages, result,
+        "dcc7d0d4c079dc5678ee95056d3cbe0f6fc82f8c5737053c7e42dd3c9ab0747d",
+        "8068caf171ed4b219c21d9a1fd9c28fc054aa62e45a9f0be28af1a4420ca10fa",
+        result["state"]["release_sha256"], "stages")
+    stage.update(compare_stages(lines))
+    result["stages"] = stage
+    return result
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 6 and sys.argv[1] == "--ar-stages":
+        print(json.dumps(stage_review(*map(Path, sys.argv[2:])), indent=2, sort_keys=True))
+        sys.exit(0)
+    if len(sys.argv) == 5 and sys.argv[1] == "--ar-state":
+        print(json.dumps(state_review(*map(Path, sys.argv[2:])), indent=2, sort_keys=True))
+        sys.exit(0)
+    if len(sys.argv) == 4 and sys.argv[1] == "--ar-frontiers":
+        print(json.dumps(ar_review(*map(Path, sys.argv[2:])), indent=2, sort_keys=True))
+        sys.exit(0)
     if len(sys.argv) not in (2, 3, 4, 5):
         sys.exit("Usage: report-g01-point-ud.py CONTROL [ATTENTION_DIAGNOSTIC [NATIVE [COUNT]]]")
     scopes = list(map(Path, sys.argv[1:]))

@@ -1,3 +1,13 @@
+## December 18 — Point original UD first decode difference
+
+[Offline replay](../tools/qualification/POINT-AR.md) at the integrated
+F32 build finds the first different row-zero observation in layer 2
+routed expert outputs. Input, router, IDs, weights and shared result
+agree. After 32 identical choices the next score vector changes.
+The first different greedy choice is index 52. This remains an open
+cross-width correctness issue. Keep the separate October and prefill
+comparisons open. No policy, inference or service change.
+
 ## December 18 — Actual Q2 C8 predictor handoff
 
 [Reproduce the 8K diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#c8-predictor-transition-at-8k).
