@@ -634,6 +634,22 @@ static void bind_phase_policy(lie_cuda_qwen4exp_runtime *r,uint32_t mode,
     }
 }
 
+#if LIE_SPARK_QSA_REFINE_PREFILL
+/* Drop only this window's refinement tail before borrowing any scratch.
+ * The next slot starts from the original policy. A short last tile never
+ * hides the full tiles preceding it. */
+static inline int retry_without_refinement(lie_cuda_qwen4exp_runtime *r,
+    uint32_t mode,uint32_t rows,uint32_t position,uint32_t capacity,uint64_t bytes) {
+    if(r->qsa_refine_prefill&&bytes>r->options.workspace_device_budget_bytes&&
+       lie_cuda_qsa_refine_prefill_regime(mode,rows>=256u?256u:rows,
+           position+rows-rows%256u,capacity)) {
+        bind_phase_policy(r,mode,0u);
+        return 1;
+    }
+    return 0;
+}
+#endif
+
 lie_status lie_cuda_qwen4exp_runtime_create(
     const lie_qwen4exp_gguf *model,lie_cuda_qwen4exp_weights *weights,
     lie_qwen4exp_ple_table *table,lie_io *io,lie_cuda_memory *memory,
@@ -1061,10 +1077,7 @@ static lie_status begin(lie_cuda_qwen4exp_runtime *r,uint32_t slot,
     s=lie_cuda_qwen4exp_workspace_decoder_plan(&r->compute.decoder,&layout,e);
     if(s!=LIE_OK)return cancel_and_seal(r,s,e);
 #if LIE_SPARK_QSA_REFINE_PREFILL
-    if(r->qsa_refine_prefill&&layout.total_bytes>r->options.workspace_device_budget_bytes&&
-       lie_cuda_qsa_refine_prefill_regime(mode,rows>=256u?256u:rows,
-           state.position+rows-rows%256u,cache_capacity)) {
-        bind_phase_policy(r,mode,0u);
+    if(retry_without_refinement(r,mode,rows,state.position,cache_capacity,layout.total_bytes)) {
         s=lie_cuda_qwen4exp_workspace_decoder_plan(&r->compute.decoder,&layout,e);
         if(s!=LIE_OK)return cancel_and_seal(r,s,e);
     }
