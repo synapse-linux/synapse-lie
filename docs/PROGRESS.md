@@ -1,3 +1,126 @@
+## December 18 — Shared Halo prompt dispatch at C1
+
+**G01.B / ECO-P0-01, 02, 05.** The default F32 gfx1151 build
+`9bc218034` takes the decoder choice out of the text prompt selectors.
+Earlier decisions in the Gufo overlay tied attention and some GDN,
+SSM and residual routes to predictor availability. That could select
+different target operations even though the lazy predictor had no
+prompt work. This change keeps both the earlier AR fast paths and the
+MTP verifier. It also changes the SSD recipe identity to reject
+incompatible snapshots. No new quantization or sampling rule.
+
+**Controlled input.** Original Antirez Q2 and Q4, native RoPE, 4,096
+positions, same 2,048 physical IDs, fresh core jobs. Private observer
+linked into the benchmark only. All 47 HIP bundles matched the ordinary
+binary after accounting for link order. Capture and clock samples are
+separate. No inference service participated. The selected flags were
+
+~~~sh
+synapse-lie-bench --suite core --model "$model" --tokens-file tokens.json \
+  --ctx-alloc 4096 --prefill-chunk 2048 --gen-tokens 128 --users 1 \
+  --warmups 1 --repetitions 1 --ignore-eos --kv-live-session-cache off \
+  --kv-cache-ram-mb 0 --output "$output"
+~~~
+
+Append `--mtp` for B. A is AR. The four probes used zero warmups.
+The Q4 follow-up used three repetitions. The input file SHA256 is
+`e6d20d94f0ec251a0c2db2988aae96f7cd204fa71533b6de766717be0f758ab5`.
+These are direct PP and TG rates. The allocation and RoPE mode differ
+from the 256K incremental release walk.
+
+**Phase checks.** All four prompt captures showed twelve attention
+key prefetch submissions and 36 successful GDN Panel16 calls.
+Q2 produced and resumed 46 HC residuals in either mode. Neither Q4
+probe used those Q2 calls. The dense ledger reported the same 20
+target entries and 174 submissions per prompt for each model.
+All four predictor entries in each MTP prompt ledger had zero
+submissions and zero route masks. The separate `MtpHidden` wrapper
+observed zero calls in prefill and in AR. It observed 11 Q2 and 16
+Q4 calls after the prompt in the MTP probes. Host counts include
+graph capture effects. They do not measure tokens or GPU durations.
+
+At the prompt boundary each model agreed across decoders on all
+248,320 logits and 127 common typed sections. The predictor cursor
+was 0 vs 2,047. The seven additional MTP sections include four
+zero-history buffers. Lazy MTP still keeps the final hidden rows
+for the first draft. All sections matched their own earlier mode
+(128 AR and 135 MTP). Q2 accepted 57/78 drafts and Q4 accepted
+67/89. Decode took 71 and 61 calls respectively vs 128 in AR.
+These counts and all 128 generated IDs matched each model's archived
+controls. One fixed prompt cannot establish general task quality.
+
+**Results in tokens/s.** The first order used one measured job
+after one warmup in each of four processes per model. The Q4 repeat
+reversed the order and kept the same binary and inputs. It used the
+median of three measurements per process, then the median across
+the two processes in each mode. Ranges include every measured job.
+
+| Model and order | Decoder | Jobs | Median PP | PP range | Median TG | TG range |
+|---|---|---:|---:|---:|---:|---:|
+| Q2 ABBA | AR | 2 | 1699.17 | 1695.51–1702.83 | 30.66 | 30.64–30.68 |
+| Q2 ABBA | MTP | 2 | 1703.58 | 1702.66–1704.51 | 37.35 | 37.34–37.36 |
+| Q4 BAAB | AR | 2 | 1740.24 | 1739.94–1740.55 | 28.96 | 28.96–28.96 |
+| Q4 BAAB | MTP | 2 | 1658.87 | 1610.00–1707.74 | 37.06 | 37.04–37.07 |
+| Q4 ABBA | AR | 6 | 1736.48 | 1685.02–1739.38 | 28.97 | 28.93–29.00 |
+| Q4 ABBA | MTP | 6 | 1704.62 | 1560.27–1740.58 | 36.44 | 34.17–37.18 |
+
+**Interpretation.** Q2 PP +0.26%, TG +21.82%. Q4 PP −4.68%,
+TG +27.94% in BAAB and PP −1.83%, TG +25.80% in ABBA. The Q4 repeat
+gave 1712.19 vs 1707.80 PP on the first measured job and 1736.54 vs
+1702.73 on later jobs. Order and repetition count both changed.
+Keep both results. No threshold or sample exclusion based on speed.
+
+**Open Q4 variation.** The five lowest Q4 PP samples out of 16 had
+the five highest upper bounds on process reads before first token
+(49.79–327.67 MiB, four MTP, one AR). The others were at most
+37.06 MiB. All lower bounds were zero, including the 1560.27 and
+1610.00 samples. Read accounting can straddle submission, the first
+token and early decode. All measured Q2 upper bounds were zero.
+GPU clock samples in the slowest Q4 job had a median of 2653 MHz,
+but a job at 2704 MHz achieved 1740.58 PP. Neither metric isolates
+causation. The measured loads used no encoded row backing.
+The decoder still changes allocations and work between prompts.
+Measure process read counters at the actual prefill edges and
+separate cold row fetch, retained pages, power and clock effects
+before attributing any remaining cost. No change to device settings.
+
+**Checks and custody.** 36 matching streams including warmups and
+diagnostics (20 reported timings, 12 warmups, four probes). Build
+and test logs in `evidence/g01-qwen-prompt-only-20261218-r1/`.
+Normal and ASan/UBSan focused tests passed 4/4 each. The SSD checks
+covered 5,120 AR and 5,120 MTP suffixes per variant. Source test
+403 initially rejected the prior identity expectation. Correcting
+the expected recipe fingerprint cleared it. The other four source
+tests passed. The observer link setup had missing Python imports,
+then a different bundle order and two GOT references. The final
+check compared each complete bundle and all nine call sites or
+references. The initial four-job telemetry reader rejected a
+two-job sample. The replay now checks each order's exact job count.
+
+- `g01-qwen-prompt-only-device-20261218-r1` (plan
+  `4447df92fe7c06d03e1aca308037ede548305c461f52d137d464734033c13b35`).
+  86 hashes. CPU peak 83.25 °C.
+- `g01-q4-prompt-only-order-20261218-r1` (plan
+  `347a5ce104d0b7417e4211c29b3078f6b7351085ab0c64fde0da9f07bf056cb1`).
+  38 hashes. CPU peak 85.75 °C.
+
+In both windows, workload, independent review and external release checks
+returned zero. The two private directories under `evidence/`
+contain commands, raw JSONL, reviews, inventories and post-release
+scans. Replay from the unified checkout with
+
+~~~sh
+bash evidence/g01-q4-prompt-only-order-20261218-r1/recheck.sh
+python3 -B tools/qualification/qwen-mtp-confidence/c1_prompt_order.py evidence
+~~~
+
+The Antirez CUDA provider uses `LIE_CUDA_QMM_PREFILL` in
+`src/cuda_qwen4exp_executor.c`. Its optional MTP API still returns
+unavailable in `src/cuda_qwen4exp_executor_optional.c`. The separate
+serial draft warmup and collective absorb implementations serve
+different contracts. No CUDA, Point, concurrent, long-context or
+production-service qualification follows from this C1 comparison.
+
 ## December 18 — Gufo Q8 MTP target on Q2 C8
 
 **G01.B / ECO-P0-02, 05.** `bb571b6f7` on gfx1151. Original

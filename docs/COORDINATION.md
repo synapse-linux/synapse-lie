@@ -1,3 +1,45 @@
+## December 18 — g01-q4-prompt-only-order-20261218-r1 released
+
+All five commands, independent review, 38 hashes and external
+verification passed. Two clean scans and unchanged model metadata.
+Strong `9beaa33be2d37f99c5e60786e32dafea320e69f3458310cd52df6733d1a787f7`,
+release `c567e2acb63703f47e1bde2f5bc5f02157b9d71ae3d861b9418dbce28fffdb0d`
+at 12:38:57 UTC. No continuing claim.
+
+## December 18 — Q4 order and residency control
+
+Halo `g01-q4-prompt-only-order-20261218-r1`, plan
+`347a5ce104d0b7417e4211c29b3078f6b7351085ab0c64fde0da9f07bf056cb1`.
+Same bench and Q4 input as the preceding BAAB. One masked check
+and four ABBA C1 invocations (A AR, B MTP). One warmup then three
+fresh jobs per process to distinguish first and later positions.
+120 s each, 600 s overall. Same registry, ownership, model, memory,
+temperature and storage checks as the previous scope. Independent
+review, owned closure, release and external check. No other work.
+
+## December 18 — g01-qwen-prompt-only-device-20261218-r1 released
+
+All 13 commands and review exited zero. All 86 hashes and external
+checks passed. Two clean scans, unchanged model metadata. Strong
+`8b0f32f940e001aedd01aef1ffc2223f5d9e2cf32690df5900cdaaf07f091011`,
+release `aed6603d873a10491d9277432d2d03213efe75cb8caafe1f938a3536e5ab4fd8`
+at 12:33:41 UTC. No continuing claim.
+
+## December 18 — Qwen prompt dispatch independent of decode
+
+Halo `g01-qwen-prompt-only-device-20261218-r1`, plan
+`4447df92fe7c06d03e1aca308037ede548305c461f52d137d464734033c13b35`.
+G01.B `9bc218034`, predecessor Gufo Q8 MTP release `4e4e1aba`.
+One masked check (15 s), four untimed route and frontier probes,
+eight timing invocations with one warmup each. Original Q2 ABBA
+and Q4 BAAB (A AR, B MTP), C1 PP2048 TG128, 4096 slots, cache off.
+120 s each, 1200 s overall. Review, owned retirement, strong
+closure, registry release and external check. Owner waiver of five
+FDs, exclusive registry, exact predecessor and boot, KFD clear,
+90 GiB RAM, unchanged assets, CPU at most 100 C, 300 GiB free,
+28 GiB campaign and 72 MiB stage. No build, service, installation,
+tuning, cleanup or future grant.
+
 ## December 18 — g01-q2-c8-gufo-mtp-20261218-r1 released
 
 All twelve commands, independent review, collection, offline checks

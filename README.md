@@ -326,7 +326,11 @@ same text prompt dispatch for AR and MTP. Context, model layout,
 chunk eligibility, available workspaces and C8 isolation still matter.
 The predictor starts on decode. Its first draft uses the retained
 target tail. The previous MTP-only attention and late prompt switches
-belong to historical builds. Recheck the new build at each depth.
+belong to historical builds. A [C1 phase check](docs/PROGRESS.md#december-18--shared-halo-prompt-dispatch-at-c1)
+on `9bc218034` observed zero predictor calls in PP2048, followed by
+active drafting only in MTP decode. Q2 and Q4 each matched 127
+common state sections and all logits across decoders. Q4 prefill
+still varied by run. Longer contexts and C8 need separate checks.
 
 The earlier grouped F32 experiment at 262,273 allocated positions
 measured 256K MTP prefill gains of 33.16% on Q2 and 30.62% on Q4 with

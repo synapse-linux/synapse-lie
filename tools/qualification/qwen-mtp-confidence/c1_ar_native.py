@@ -41,9 +41,9 @@ def verify_dispatch(dispatch):
           "unexpected attention family or work")
 
 
-def measure(events, mode, tokens, expected, counts, *, capture=False):
+def validated_jobs(events, mode, tokens, expected, counts, *, warmups, repetitions):
+    """Check cold C1 jobs independently of the aggregation for each experiment."""
     identity = events[0]
-    warmups, repetitions = (0, 1) if capture else (1, 3)
     required = dict(event="identity", suite="core", mode=mode, context_capacity=4096,
                     prefill_chunk=2048, output_limit=128, users=1, warmups=warmups, repetitions=repetitions,
                     cache_policy="off", prefix_cache_bytes=0, live_session_cache=False,
@@ -68,13 +68,20 @@ def measure(events, mode, tokens, expected, counts, *, capture=False):
               == job["checkpoint_replayed_tokens"] == 0, "state reuse")
         check([job[k] for k in ("mtp_drafted_tokens", "mtp_accepted_tokens", "decode_calls")]
               == counts, "decode work changed")
+    return jobs
+
+
+def measure(events, mode, tokens, expected, counts, *, capture=False):
+    warmups, repetitions = (0, 1) if capture else (1, 3)
+    jobs = validated_jobs(events, mode, tokens, expected, counts,
+                          warmups=warmups, repetitions=repetitions)
     if capture:
         return None  # The diagnostic reads the entire state inside the prefill timer.
     rates = summarize([[r["prefill_ns"], r["decode_ns"]] for r in jobs])
     return dict(rates, counts=counts, scope=jobs[0]["prefill_scope"])
 
 
-def common_dense(plan, mtp):
+def common_dense(plan, mtp, *, jobs=4):
     """Only compare host entries actually covered by the qwen-dense ledger."""
     check(plan["supported"] and plan["host_dispatch_observed"]
           and plan["provider"] == "qwen-dense" and plan["abi"] == 2, "wrong ledger")
@@ -87,11 +94,11 @@ def common_dense(plan, mtp):
     core = [e for e in entries if e not in draft]
     check(len(core) == len({e["name"] for e in core}) == 20
           and all(e["fallback_reason"] == 0 for e in core)
-          and sum(e["dispatch_count"] for e in core) == 696, "dense prefill coverage")
+          and jobs > 0 and sum(e["dispatch_count"] for e in core) == 174 * jobs, "dense prefill coverage")
     return sorted(core, key=lambda e: e["name"])
 
 
-def between(polls, before_size, published_size, job):
+def between(polls, before_size, published_size, job, *, bound_first=False):
     """Use only whole poll brackets inside submission to first emitted token.
 
     The previous sample (or readiness) must precede submission. The job
@@ -112,22 +119,31 @@ def between(polls, before_size, published_size, job):
     lower = inside[-1][2] - inside[0][2] if inside else 0
     upper = polls[min(right+1, len(polls)-1)][2] - polls[left][2]
     check(0 <= lower <= upper, "inconsistent byte bounds")
-    return dict(pre_token_freq_hz=[p[5] for p in inside], pre_token_read_floor=lower,
+    bounds = {}
+    if bound_first:
+        # The first poll wholly after the latest possible first token
+        # encloses all earlier reads, even if it includes some decode.
+        end = next((p for p in polls if p[6] >= latest + job["first_token_ns"]), None)
+        ceiling = min(upper, end[2] - polls[left][2]) if end else upper
+        check(lower <= ceiling, "inconsistent pre-token byte bounds")
+        bounds["pre_token_read_ceiling"] = ceiling
+    return dict(**bounds, pre_token_freq_hz=[p[5] for p in inside], pre_token_read_floor=lower,
                 turn_read_ceiling=upper, start_uncertainty_ns=latest-earliest)
 
 
-def telemetry(remote, name):
+def telemetry(remote, name, *, jobs=4, bound_first=False):
     lines = (remote / (name + ".jsonl")).read_bytes().splitlines(keepends=True)
     records = list(map(json.loads, lines))
     check([r["event"] for r in records] == ["identity", "core_ready", "input"] +
-          ["job", "sample"] * 4 + ["kernel_dispatch", "complete"], "unexpected event order")
+          ["job", "sample"] * jobs + ["kernel_dispatch", "complete"], "unexpected event order")
     status = read(remote / (name + "-exit.json"))
     polls = status["io_samples"] + [status["final_io"]]
     check(all(p and len(p) == 8 and p[6] <= p[7] for p in polls)
           and all(a[7] <= b[6] and a[1] <= b[1] and a[2] <= b[2] for a, b in zip(polls, polls[1:]))
           and polls[-1][1] == sum(map(len, lines)), "incomplete poll history")
     return [between(polls, sum(map(len, lines[:2 if i == 3 else i])),
-                    sum(map(len, lines[:i+1])), records[i]) for i in range(3, 10, 2)]
+                    sum(map(len, lines[:i+1])), records[i], bound_first=bound_first)
+            for i in range(3, 3 + jobs * 2, 2)]
 
 
 def report(scope):
