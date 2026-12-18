@@ -62,7 +62,7 @@ lie_status lie_cuda_qwen4exp_q4_experts_enqueue_grouped(const lie_cuda_qwen4exp_
     if (paired_rows) {
         const bool standard_routes = plan->route_tile == LIE_CUDA_EXPERT_Q4_ROUTE_TILE;
         if (a->rows == 2048u && standard_routes &&
-            lie_kernel_variant_enabled(false, getenv("LIE_DIAG_SPARK_Q4_DOWN_MMA")))
+            lie_qwen4exp_q4_down_mma())
             down = LIE_CUDA_Q4_DOWN_MMA;
         else if (lie_kernel_variant_enabled(standard_routes, getenv("LIE_DIAG_SPARK_Q4_GROUPED_DOWN_TWO_OUTPUTS")))
             down = LIE_CUDA_Q4_DOWN_PAIRED;

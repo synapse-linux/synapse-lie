@@ -6037,6 +6037,19 @@ Restore requires an empty destination with matching scope, layout and
 model identity. Check the physical token range and finite, exact BF16
 logits before writing State. Republish the head for the destination
 slot only, then use normal GPU selection and retire the shared head.
-No borrow spans a dispatch, recycle or close. The multi-slot path is
-restricted to the original Q2 layout with KV8. Q4 requires separate
-qualification. A cache miss or rejected restore conveys no reuse.
+No borrow spans a dispatch, recycle or close. A cache miss or rejected
+restore conveys no reuse. The original Q2 layout has logical width 640
+and physical width 768. Its KV8 identity stays unchanged.
+
+### CUDA Q4 prompt checkpoints with multiple slots
+
+The same prompt-only contract applies to the validated original Q4 layout
+with logical and physical width 640. Its Q4_K gate/up and MXFP4 down
+weights and workspaces never enter the snapshot. Require KV8 and a BF16
+head. Exclude FP8 prefill budgets and experimental down MMA. The model
+file identity, semantic scope and admitted width still apply. The Q4
+cohort policy adds `/q4-pp=GTS` with three binary digits for grouped full
+chunks, grouped tails and the shared Q8 prefill option at full size.
+Changing one of these decisions separates incompatible prefix stores.
+This does not enable Q2 attention variants on Q4. C1 is unchanged.
+See the [Spark plan](../DGX-SPARK.md) for the scope of device evidence.

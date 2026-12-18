@@ -74,7 +74,11 @@ static void check_multislot_identity(lie_model *m) {
     const lie_cuda_qwen4exp_admission saved=m->plan;
     const lie_qwen4exp_config original=config;
     const unsigned original_width=m->width;
-    config.down_physical_width=768;config.expert_width=640;
+    config.down_physical_width=768;config.expert_width=config.down_logical_width=640;
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_DOWN_MMA")==0);
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL")==0);
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL")==0);
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_SHARED_Q8_PREFILL")==0);
     m->plan.resolved.context=262144;m->plan.resolved.chunk=2048;
     m->plan.runtime.qsa_tile_rows=256;m->plan.resolved.kv_bits=8;
     for(unsigned slots=1;slots<=8;slots++) {
@@ -92,9 +96,25 @@ static void check_multislot_identity(lie_model *m) {
     assert(strstr(identity_policy,"/qsa-fullwarp=1/qsa-multislot=1"));
     assert(!strstr(identity_policy,"/qsa-refine-deep="));
     m->plan.resolved.context=262144;
-    config.down_physical_width=config.expert_width; /* Q4 */
+    config.down_logical_width=config.down_physical_width=config.expert_width; /* Q4 */
     assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
-    assert(!strstr(identity_policy,"/qsa-")&&!strstr(identity_policy,"/slot-checkpoint="));
+    assert(!strstr(identity_policy,"/qsa-"));
+    assert(strstr(identity_policy,"/slot-checkpoint=1/width=8/q4-pp=111"));
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL","0",1)==0);
+    assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
+    assert(strstr(identity_policy,"/q4-pp=101"));
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL")==0);
+    assert(setenv("LIE_DIAG_SPARK_Q4_SHARED_Q8_PREFILL","0",1)==0);
+    assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
+    assert(strstr(identity_policy,"/q4-pp=110"));
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_SHARED_Q8_PREFILL")==0);
+    assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL","0",1)==0);
+    assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
+    assert(strstr(identity_policy,"/q4-pp=000"));
+    assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL")==0);
+    m->width=m->plan.resolved.sessions=1;
+    assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
+    assert(!strstr(identity_policy,"/slot-checkpoint=")&&!strstr(identity_policy,"/q4-pp="));
     config=original;m->plan=saved;m->width=original_width;
 }
 #endif
@@ -232,14 +252,32 @@ const lie_qwen4exp_layer *lie_qwen4exp_gguf_layer(const lie_qwen4exp_gguf *m,uin
     (void)m;(void)layer;abort();
 }
 
-static void check_checkpoint(lie_model *m,lie_sequence **peers) {
+static void check_checkpoint(lie_model *m,lie_sequence **peers,unsigned physical_width) {
     lie_sequence *dst=NULL;lie_state_layout l={0};lie_error e={0};
     const lie_qwen4exp_config original=config;
     assert(lie_sequence_create(m,&dst,&e)==LIE_OK&&dst->slot==3);
     m->state_domain=27;m->plan.resolved.kv_bits=8;
-    config.expert_width=config.down_physical_width=640;
+    writes=0;
+    config.expert_width=config.down_logical_width=640;
+    config.down_physical_width=641;
     assert(lie_sequence_state_describe(peers[1],NULL,&l,&e)==LIE_UNSUPPORTED);
-    config.down_physical_width=768;
+    config.down_physical_width=physical_width;
+    m->plan.resolved.kv_bits=16;
+    assert(lie_sequence_state_describe(peers[1],NULL,&l,&e)==LIE_UNSUPPORTED);
+    m->plan.resolved.kv_bits=8;m->plan.runtime.output_f32=1;
+    assert(lie_sequence_state_describe(peers[1],NULL,&l,&e)==LIE_UNSUPPORTED);
+    m->plan.runtime.output_f32=0;
+    if(physical_width==640) {
+        m->plan.resolved.fp8_prefill_budget=1;
+        assert(lie_sequence_state_describe(peers[1],NULL,&l,&e)==LIE_UNSUPPORTED);
+        m->plan.resolved.fp8_prefill_budget=0;
+        config.down_logical_width=639;
+        assert(lie_sequence_state_describe(peers[1],NULL,&l,&e)==LIE_UNSUPPORTED);
+        config.down_logical_width=640;
+        assert(setenv("LIE_DIAG_SPARK_Q4_DOWN_MMA","1",1)==0);
+        assert(lie_sequence_state_describe(peers[1],NULL,&l,&e)==LIE_UNSUPPORTED);
+        assert(unsetenv("LIE_DIAG_SPARK_Q4_DOWN_MMA")==0);
+    }
     assert(active_slot==2&&lie_sequence_state_describe(peers[1],NULL,&l,&e)==LIE_OK);
     uint64_t n=0;assert(l.model_data[2]==4&&lie_state_validate(&l,&n));
     char *payload=calloc(1,n);assert(payload);
@@ -337,7 +375,9 @@ int main(void) {
     }
     assert(seq[0]->runtime==seq[1]->runtime&&seq[1]->runtime==seq[2]->runtime);
 #if LIE_SPARK_QSA_MULTISLOT_PREFILL
-    check_checkpoint(&m,seq);
+    check_checkpoint(&m,seq,768); /* Q2 */
+    active_slot=2; /* Reset the simulated device head to the unrelated peer. */
+    check_checkpoint(&m,seq,640); /* Q4 */
 #endif
     profile_check(&m,1);
     lie_sequence *order[]={seq[2],seq[0],seq[1]};lie_decode_outcome results[3];

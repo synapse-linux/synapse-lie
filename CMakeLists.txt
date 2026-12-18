@@ -1906,6 +1906,7 @@ if(BUILD_TESTING)
   endforeach()
   target_sources(test-qwen4exp-executor-multislot PRIVATE src/state_layout.c)
   target_compile_definitions(test-qwen4exp-executor-multislot PRIVATE
+    LIE_SPARK_Q4_GROUPED_PREFILL=1
     LIE_SPARK_QSA_MULTISLOT_PREFILL=1 LIE_SPARK_QSA_REFINE_PREFILL=1
     LIE_SPARK_QSA_NATIVE_SCORE=1 LIE_SPARK_QSA_NATIVE_SELECT=1)
   add_test(NAME qwen4exp-executor-lifecycle-cpu COMMAND test-qwen4exp-executor)
@@ -4092,6 +4093,8 @@ if(LIE_CUDA_KERNELS)
   add_library(lie_cuda_qwen4exp_executor STATIC src/cuda_qwen4exp_executor.c
     src/cuda_qwen4exp_executor_optional.c)
   target_compile_features(lie_cuda_qwen4exp_executor PUBLIC c_std_17)
+  target_compile_definitions(lie_cuda_qwen4exp_executor PRIVATE
+    LIE_SPARK_Q4_GROUPED_PREFILL=$<BOOL:${LIE_SPARK_Q4_GROUPED_PREFILL}>)
   target_include_directories(lie_cuda_qwen4exp_executor PUBLIC include)
   target_link_libraries(lie_cuda_qwen4exp_executor PUBLIC lie_cuda_qwen4exp_admission
     lie_cuda_qwen_checkpoint lie_store lie_qwen_gguf_tokenizer lie_qwen_chat lie_sampling lie_dispatch Threads::Threads)

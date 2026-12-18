@@ -7,6 +7,7 @@
 #include "lie/qwen_chat.h"
 #include "lie/cuda_qwen_checkpoint.h"
 #include "cuda_qwen4exp_slot_checkpoint.h"
+#include "cuda_qwen4exp_q4_policy.h"
 #include "lie/state.h"
 #include "lie/store.h"
 #include "lie/cuda_qwen4exp_linear.h"
@@ -660,8 +661,13 @@ const char *lie_backend_state_format(void) { return "qwen4exp-cuda-aligned-v2"; 
 
 static int slot_checkpoint_supported(const lie_model *m) {
     const lie_qwen4exp_config *cfg=lie_qwen4exp_gguf_config(m->model);
-    return cfg->down_physical_width!=cfg->expert_width&&m->plan.resolved.kv_bits==8u&&
-           !m->plan.runtime.output_f32;
+    if(m->plan.resolved.kv_bits!=8u||m->plan.runtime.output_f32)return 0;
+    /* The GGUF loader validates both layouts. The routed down padding
+     * differs, but neither routed weights nor scratch enter State. */
+    if(cfg->expert_width!=640u||cfg->down_logical_width!=cfg->expert_width)return 0;
+    if(cfg->down_physical_width==768u)return 1;
+    return cfg->down_physical_width==cfg->expert_width&&
+           !m->plan.resolved.fp8_prefill_budget&&!lie_qwen4exp_q4_down_mma();
 }
 
 lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
@@ -736,6 +742,17 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
         size_t left=sizeof(policy)-(size_t)n;
         int added=snprintf(policy+n,left,"/slot-checkpoint=1/width=%u",m->width);
         if(added<0||(size_t)added>=left)return LIE_RESOURCE_LIMIT;
+        const lie_qwen4exp_config *slot_cfg=lie_qwen4exp_gguf_config(m->model);
+        if(slot_cfg->down_physical_width==slot_cfg->expert_width) {
+            /* Full groups, grouped tails and the shared Q8 math selector.
+             * Keep both the singleton and Q2 cohort identities unchanged. */
+            n+=added;left-=(size_t)added;
+            const int grouped=lie_qwen4exp_q4_grouped_prefill();
+            added=snprintf(policy+n,left,"/q4-pp=%d%d%d",grouped,
+                grouped&&lie_qwen4exp_moe_q4_grouped_rows(1024u),
+                lie_qwen4exp_q4_shared_q8_prefill(grouped));
+            if(added<0||(size_t)added>=left)return LIE_RESOURCE_LIMIT;
+        }
     }
     int fd=lie_gguf_file_fd(m->file);
     if(fd<0)return LIE_INVALID;
@@ -783,7 +800,7 @@ lie_status lie_sequence_state_describe(lie_sequence *q,
     const lie_model *m=q->model;
     if(m->width>1u) {
         if(!slot_checkpoint_supported(m)||!q->cached_logits)
-            return fail(e,LIE_UNSUPPORTED,"CUDA cohort checkpoints require Q2 KV8 and BF16 logits");
+            return fail(e,LIE_UNSUPPORTED,"CUDA cohort checkpoints require a supported Q2 or Q4 profile, KV8 and BF16 logits");
         if(q->slot>=m->width||m->sequences[q->slot]!=q)return LIE_INVALID;
     }
     uint32_t count=0;
