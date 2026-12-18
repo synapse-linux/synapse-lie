@@ -1,3 +1,43 @@
+## December 18 — Q4 AR with existing lossless row backing
+
+G01.B / ECO-P0-01, 02, 05. Four C1 AR processes on the original
+Halo Antirez Q4 run PP2048, chunk2048 and TG128 through 16K at the
+262,273-position allocation. Both arms use the same `e53de50f4`
+device code, physical corpus and continuation snapshots with zero
+replay. Live and persisted KV reuse stay off. The host relink only
+disallows creating a new row backing. The sealed arm reuses the
+existing 102,400,491,520-byte lossless table with zero copy or
+scratch. The controls read the original GGUF. The independent
+review checks the actual row source and all 4,096 generated IDs.
+
+| Physical frontiers | GGUF → sealed, order AB PP | GGUF → sealed, order BA PP | Prefill gain by pair |
+| --- | ---: | ---: | ---: |
+| 2K–8K | 730.48 → 1254.54 | 733.67 → 1415.28 | +71.74%, +92.90% |
+| 10K–16K | 795.59 → 1184.89 | 804.63 → 1293.07 | +48.93%, +60.70% |
+
+Rates pool incremental prefill tokens and time within each band.
+TG at 10K–16K is 27.815 → 28.287 and 27.993 → 28.350 tok/s.
+At 10K each original run measures below 800 PP and the two
+sealed runs measure 1194.00 and 1304.53 PP. The original arms
+read 93.54–97.27 GB and the sealed arms read 71.59–74.46 GB.
+These are whole-process physical read counters. Initial residency
+differs between arms and between orders. The result covers the
+combined storage effects for this workload.
+
+Use the existing backing as the qualified candidate in the next
+matched Q4 walk. Keep the alternate original source visible, record
+initial residency, and require the selected source to be verified
+live. The 16K result leaves longer context and MTP to separate
+comparisons. The test preserves the weights and runtime defaults.
+
+All four commands and reviews exit 0. Peak CPU 86.375 °C. All 38
+hashes verify and both external retirement and KFD scans are empty.
+Strong `a5dceca3a94b150d463336badadca587d3973ca4938559cf74c91d9c76922bec`,
+release `abf9453bf3b45ad5a3549913d9272cee8133655240f5739fb15711a899df616c`
+at 16:23:52 UTC. Local evidence
+`evidence/g01-q4-sealed-backing16k-20261218-r1/`.
+Replay `python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_ar_order32k.py evidence --sealed-backing`.
+
 ## December 18 — Q4 AR prefill and exposed reader wait across 8K
 
 The enlarged original-Q4 observer covers eight physical PP2048

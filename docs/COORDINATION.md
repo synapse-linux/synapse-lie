@@ -1,3 +1,27 @@
+## December 18 — Q4 sealed backing comparison released
+
+All four workloads and both reviews exit 0. The independent replay
+verifies 38 stage hashes and the selected row source in every arm.
+Both external owned-process and KFD scans are empty. The supervisor
+verified unchanged model and backing metadata before release. Strong
+`a5dceca3a94b150d463336badadca587d3973ca4938559cf74c91d9c76922bec`,
+release `abf9453bf3b45ad5a3549913d9272cee8133655240f5739fb15711a899df616c`
+at 16:23:52 UTC and registry
+`79b6ffa03b7d20068cb95c1d59a87aac866f486400ef03831766491014f376ad`.
+
+## December 18 — Q4 sealed backing comparison admitted
+
+Plan `de9cee870daaeec4ff4272136bb2d059968c98042d263272b8cc53f1f7f14101`
+follows release `ccd48f442a2d2501a42352e1893a045ddd0814efef7338bb362c122c61a904a1`.
+Supervisor `3004465`/`239939122` admitted the scope on Halo. The masked
+identity check exited 0. `.157` runs original/sealed/sealed/original
+in separate processes with PP2048, chunk2048 and TG128 through 16K.
+Both arms use the same executable and original Q4 GGUF. The sealed arm
+can only reuse the existing lossless row table. The budget permits a
+76 MiB evidence stage and no new backing or model copies. The boot
+registry, owner five-FD waiver, metadata checks, retirement and external
+verification remain scoped to this comparison.
+
 ## December 18 — Q4 16K observer retry released
 
 The masked check, eight-frontier Q4 observation and both reviews

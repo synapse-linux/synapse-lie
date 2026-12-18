@@ -357,6 +357,12 @@ measures 1362.73 and 1362.08 tok/s in the 34K–64K band of the reverse
 pair. The [Q4 repeat through 32K](docs/PROGRESS.md#december-18--original-halo-q4-ar-in-both-orders-through-32k)
 shows the 8K→10K prefill step on both builds.
 
+The [Q4 lossless row backing replay](docs/PROGRESS.md#december-18--q4-ar-with-existing-lossless-row-backing)
+uses one build and corpus with original GGUF and existing sealed rows.
+At 10K–16K the two pairs reach 795.59 → 1184.89 and
+804.63 → 1293.07 PP tok/s. All generated IDs match. This qualifies the
+backing for the measured 16K C1 AR walk. The 256K validation stays open.
+
 The [original Q4 AR check](docs/PROGRESS.md#december-18--original-halo-q4-ar-with-the-two-binaries-in-both-orders)
 runs both retained binaries through 8K in both orders at the
 release allocation. Median pooled prefill is 1,185.45 and

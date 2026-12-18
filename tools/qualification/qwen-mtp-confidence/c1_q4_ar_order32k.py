@@ -18,6 +18,8 @@ NAME = "g01-q4-original-ar-order32k-20261218-r1"
 PLAN = "91c78c18b2429e6011095328a40ac8ee251eeb7963a3d7b12a3530791acd6602"
 FRONTIERS = tuple(range(2048, 32769, 2048))
 BANDS = ((2048, 8192), (10240, 16384), (18432, 32768))
+BACKING_SCOPE = "g01-q4-sealed-backing16k-20261218-r1"
+BACKING_PLAN = "de9cee870daaeec4ff4272136bb2d059968c98042d263272b8cc53f1f7f14101"
 
 
 def report(evidence):
@@ -92,10 +94,58 @@ def prefill_pages(evidence):
         corpus_sha256=plan["tokens_sha256"], diagnostic=True, rows=rows, boundary_delta_ns=delta)
 
 
+def sealed_backing(evidence):
+    """Verify the same-binary comparison of original and sealed PLE rows."""
+    predecessor = prefill_pages(evidence)
+    scope = evidence / BACKING_SCOPE
+    plan, review, record = release(scope, BACKING_PLAN, predecessor["window"])
+    check(sha(scope / "review.py") == plan["review_sha256"], "local reviewer changed")
+    replay = runpy.run_path(str(scope / "review.py"))["review"](scope / "remote", BACKING_PLAN)
+    proof = read(scope / "proof.json")
+    check(replay == review and proof["wrappers"] == ["lie_backing_open"]
+          and sha(scope / "proof.json") == plan["build_proof_sha256"]
+          and sha(scope / "bench") == proof["observed"] == plan["assets"]["bench"]["sha256"]
+          and sha(scope / "reuse-only.c") == proof["source"]
+          and proof["image"] == predecessor["hip_image"]
+          and proof["production"] == page_report(evidence)["original_binary"]
+          and plan["native_control_sha256"] == predecessor["comparison_window"]["plan_sha256"]
+          and plan["tokens_sha256"] == predecessor["corpus_sha256"], "unexpected replay or build")
+    names = [entry["name"] for entry in plan["work"][1:]]
+    case = {step["name"]: step for step in plan["work"][1:]}
+    check(len(names) == 4 and set(names) == set(review["cases"]), "trial set mismatch")
+    for pair in review["pairs"]:
+        a = case[pair["original"]]
+        b = case[pair["backing"]]
+        # The final argument is the private receipt name for each run.
+        check(a["argv"][:-1] == b["argv"][:-1] and a["argv"][-2] == "--output"
+              and b["env"] == dict(a["env"], XDG_CACHE_HOME="/home/paperboy/.cache")
+              and a["timeout_s"] == b["timeout_s"], "more than storage differed")
+    trials = [review["cases"][name] for name in names]
+    frontiers = FRONTIERS[:8]
+    metrics = compare(trials, "abba", frontiers)
+    for trial, raw in zip(metrics["trials"], trials, strict=True):
+        trial["resident_backing_before"] = raw["resident_before"]["backing"]
+        trial["resident_backing_after"] = raw["resident_after"]["backing"]
+    post = read(scope / "post-release.json")
+    return dict(window=record, comparison_window=predecessor["window"], registry_sha256=post["registry_sha256"],
+                base=plan["source"], binary=proof["observed"], hip_image=proof["image"], mode="ar",
+                corpus_sha256=plan["tokens_sha256"], input_frontiers=frontiers, output_tokens=128,
+                context_capacity=262273, outputs_matching=sum(len(s["rows"]) for s in trials),
+                gates=plan["gates"], passed_screen=review["passed_screen"], measured_pairs=review["pairs"],
+                bands=depth_bands(trials, BANDS[:2]), **metrics)
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("evidence", type=Path)
-    cli.add_argument("--pages", action="store_true", help="replay the separate observer scope")
+    option = cli.add_mutually_exclusive_group()
+    option.add_argument("--pages", action="store_true", help="replay the separate observer scope")
+    option.add_argument("--sealed-backing", action="store_true", help="replay the Q4 storage comparison")
     args = cli.parse_args()
-    result = prefill_pages(args.evidence) if args.pages else report(args.evidence)
+    if args.sealed_backing:
+        result = sealed_backing(args.evidence)
+    elif args.pages:
+        result = prefill_pages(args.evidence)
+    else:
+        result = report(args.evidence)
     print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))
