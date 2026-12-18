@@ -1,0 +1,621 @@
+{
+  "bench_plan": "df5f89f62fcca4e6228c384f97ce71d33c247c3355c87e103f43924cce78b891",
+  "binary": "4d0806e0e2bd4c0c61d4244a6fea1b6e497dfb490e5b60a51c4483d631026125",
+  "checks": {
+    "counts": true,
+    "ids": true,
+    "logits": true,
+    "mtp_state": true,
+    "prior_routes_and_state": true,
+    "routes": true
+  },
+  "hip_sha256": "086c78b23b967d296f196322a7f23d3ecc2ceb4c83ac65f834cc70b9799d42c9",
+  "http_plan": "8fb4e08a09df85d3e447a1b70fc20f0c9e05fea30fcce3dfb1f990692f264614",
+  "inputs": "9516837e56b0e4d04928494869b95abcc4041cb1f2613fdc3b47ed287e0b6e17",
+  "matches": {
+    "ar": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "auto": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "both": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "hc": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ],
+    "panel": [
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ],
+      [
+        true,
+        true
+      ]
+    ]
+  },
+  "probes": {
+    "ar": {
+      "calls": [
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ]
+      ],
+      "state": [
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+          "sections": 128,
+          "state_sha256": "17bae9793c86aa832c9cd8d03dad839704193a8a833b6dac39d44a138428921c",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+          "sections": 128,
+          "state_sha256": "588b5e913a322b4f918d18d68b2e4c997f3207163f23e99b1573692ea87457d7",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+          "sections": 128,
+          "state_sha256": "18b27f453a191811f5b6983926974f26d54c6cec03308311d4c2e952f0744684",
+          "vocabulary": 248320
+        }
+      ]
+    },
+    "auto": {
+      "calls": [
+        [
+          36,
+          46,
+          0,
+          0
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ],
+        [
+          0,
+          46,
+          0,
+          0
+        ]
+      ],
+      "state": [
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+          "sections": 135,
+          "state_sha256": "6a70ec719fdb18b3e573c89b3ee55cf19fadd8ade11d5c50b030f1616c0f2043",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+          "sections": 135,
+          "state_sha256": "00e0ee2565faf3d4c04a78383918efdcbe5d3d62cb255585b966af464572f7fc",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+          "sections": 135,
+          "state_sha256": "4cb316bb375bd871750e3a72072aa524c84c11c5335bd4fd9c3037123523fedf",
+          "vocabulary": 248320
+        }
+      ]
+    },
+    "both": {
+      "calls": [
+        [
+          36,
+          46,
+          0,
+          0
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ]
+      ],
+      "state": [
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+          "sections": 135,
+          "state_sha256": "6a70ec719fdb18b3e573c89b3ee55cf19fadd8ade11d5c50b030f1616c0f2043",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+          "sections": 135,
+          "state_sha256": "00e0ee2565faf3d4c04a78383918efdcbe5d3d62cb255585b966af464572f7fc",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+          "sections": 135,
+          "state_sha256": "4cb316bb375bd871750e3a72072aa524c84c11c5335bd4fd9c3037123523fedf",
+          "vocabulary": 248320
+        }
+      ]
+    },
+    "hc": {
+      "calls": [
+        [
+          36,
+          46,
+          0,
+          0
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          0,
+          0,
+          46,
+          46
+        ],
+        [
+          0,
+          0,
+          46,
+          46
+        ]
+      ],
+      "state": [
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+          "sections": 135,
+          "state_sha256": "6a70ec719fdb18b3e573c89b3ee55cf19fadd8ade11d5c50b030f1616c0f2043",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+          "sections": 135,
+          "state_sha256": "00e0ee2565faf3d4c04a78383918efdcbe5d3d62cb255585b966af464572f7fc",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+          "sections": 135,
+          "state_sha256": "4cb316bb375bd871750e3a72072aa524c84c11c5335bd4fd9c3037123523fedf",
+          "vocabulary": 248320
+        }
+      ]
+    },
+    "panel": {
+      "calls": [
+        [
+          36,
+          46,
+          0,
+          0
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          0,
+          46,
+          46
+        ],
+        [
+          36,
+          46,
+          0,
+          0
+        ],
+        [
+          36,
+          46,
+          0,
+          0
+        ]
+      ],
+      "state": [
+        {
+          "calls": [
+            0,
+            46,
+            46
+          ],
+          "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+          "sections": 135,
+          "state_sha256": "6a70ec719fdb18b3e573c89b3ee55cf19fadd8ade11d5c50b030f1616c0f2043",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+          "sections": 135,
+          "state_sha256": "00e0ee2565faf3d4c04a78383918efdcbe5d3d62cb255585b966af464572f7fc",
+          "vocabulary": 248320
+        },
+        {
+          "calls": [
+            46,
+            0,
+            0
+          ],
+          "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+          "sections": 135,
+          "state_sha256": "4cb316bb375bd871750e3a72072aa524c84c11c5335bd4fd9c3037123523fedf",
+          "vocabulary": 248320
+        }
+      ]
+    }
+  },
+  "roles": {
+    "ar": "ar",
+    "control": "auto",
+    "default": "both",
+    "hc": "hc",
+    "panel": "panel"
+  },
+  "same_controls": {
+    "ar": true,
+    "control": true,
+    "default": true,
+    "hc": true,
+    "panel": true
+  },
+  "same_device_images": false,
+  "schema": "synapse-lie.q2-boundary-default.v1",
+  "source": "1a271e3396000b42a94f7e5f9fa0f45125a6b31b",
+  "state_plan": "ba29d677947027a32a400d978f52184acba8fc2c8d5900f9831a68005d3201bf",
+  "verified": true,
+  "window": {
+    "hashes": 44,
+    "plan_sha256": "8bf323893e5691fdb81308c3dbef975bcc25d5a38db6e7569c40d255dec56434",
+    "release_sha256": "d4576417e60934c1cda318c8b3a4b2a106323d5de6e1cc0b7a181237dc1c4e01",
+    "released": "2026-12-18T09:12:28.129327+00:00",
+    "strong_sha256": "7c8b1e1021db9c1c69d5774e7a12c38d9dbc37483ecda209ee5482eb85dbe1ba"
+  },
+  "witnesses": [
+    {
+      "expected_calls": {
+        "ar": true,
+        "auto": true,
+        "both": true,
+        "hc": true,
+        "panel": true
+      },
+      "frontier": 8192,
+      "same_logits": {
+        "ar": true,
+        "auto": true,
+        "both": true,
+        "hc": true,
+        "panel": true
+      },
+      "same_mtp_state": {
+        "auto": true,
+        "both": true,
+        "hc": true,
+        "panel": true
+      }
+    },
+    {
+      "expected_calls": {
+        "ar": true,
+        "auto": true,
+        "both": true,
+        "hc": true,
+        "panel": true
+      },
+      "frontier": 10240,
+      "same_logits": {
+        "ar": true,
+        "auto": true,
+        "both": true,
+        "hc": true,
+        "panel": true
+      },
+      "same_mtp_state": {
+        "auto": true,
+        "both": true,
+        "hc": true,
+        "panel": true
+      }
+    },
+    {
+      "expected_calls": {
+        "ar": true,
+        "auto": true,
+        "both": true,
+        "hc": true,
+        "panel": true
+      },
+      "frontier": 12288,
+      "same_logits": {
+        "ar": true,
+        "auto": true,
+        "both": true,
+        "hc": true,
+        "panel": true
+      },
+      "same_mtp_state": {
+        "auto": true,
+        "both": true,
+        "hc": true,
+        "panel": true
+      }
+    }
+  ]
+}
