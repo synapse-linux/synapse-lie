@@ -1,3 +1,32 @@
+## December 18 — Q2 C8 transition released
+
+All four commands and CPU review exited 0. Final peak across commands
+92.75 °C. All 32 hashes passed. Two external scans found no owned
+processes or KFD clients. Strong closure
+`3406e1b5b76169152798cec86bafe22ef7771898cd6e43f37422bc5f114e2e91`.
+Released at 01:27:57 UTC, receipt
+`a78202934c06b3eae9dde5d06338a063c0fdeb910cfe70d5b94bbd15fb0e6181`.
+377.28 GiB free, 210,939,913 bytes left in the campaign budget.
+Removed only a redundant local archive after comparing all 34 members.
+No further Halo work, reservation, waiter or deployment.
+
+## December 18 — Q2 C8 transition at 8K
+
+G01.B/C Halo `g01-q2-c8-transition8k-20261218-r1`, frozen plan
+`ff5fd7cb17f8e6d905b465ddd3b8a107f9dd8b5481162726e9bc9aef56891b23`.
+Only after the released verifier clocks below. Use the same boot,
+exclusive registry guard under the owner waiver, KFD, model, RAM,
+thermal and storage checks before stage. One locally linked observer
+with identical 47 device images. Masked identity and three original
+Q2 MTP cohorts in order, forced depth two, automatic, then automatic
+with the batch seed option. Eight distinct 8192-token prompts, serial
+2048 chunks, native 16K capacity, greedy TG128, no prefix retention.
+Require exact output IDs, prompt states and validated predictor rewind.
+Diagnostic only. CPU 100 °C, 249 s per cohort, 960 s total, 32 MiB
+retained, 300 GiB free, no profiler scratch. Review and strong closure
+under the registry guard, release and external verification.
+No remote build, service change or future grant.
+
 ## December 18 — Q2 C8 verifier clocks released
 
 The masked identity, 11 ordinary cohorts and independent review below

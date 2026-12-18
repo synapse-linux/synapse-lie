@@ -1,5 +1,34 @@
 # Greedy vector proposal confidence on Halo
 
+## C8 predictor transition at 8K
+
+`c8_resume8k.py` isolates the diagnostic fixed depth from the
+automatic controller. The previous narrow and wide 8K comparison
+fixed `LIE_QWEN_MTP_DS4_DEPTH=2`. The integrated batch-to-solo
+transition requires automatic depth, so switching only
+`LIE_DIAG_QWEN_Q2_C8_RESUME` under that setting cannot select it.
+Run fixed depth, unset depth with the seed disabled, then unset
+depth with the seed enabled. Preserve the eight physical prompts,
+sequence order, native capacity, greedy policy and prefix misses.
+
+The wrapper in `seed_peers/observe-transition.c` records the previous
+hidden base, token count, predictor position, batch seed, new solo
+seed and pending flag. Require a single marker inside the first
+solo call for user 5 when enabled. Match previous target progress,
+committed IDs, typed prompt state and logits, with proposals
+counted independently from acceptances. The extra proposal at 8K
+did not change committed progress. No throughput inference follows.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+python3 -B "$q/c8_resume8k_result.py" evidence
+~~~
+
+This offline check requires the three handoff probes, the prior
+wide verifier and ordinary clock inventories, and the 2K cold
+handoff controls including their retained failure.
+
 ## C8 prompt ownership and final decode batches
 
 From the unified checkout, replay the sealed December 17 and 18

@@ -1,3 +1,15 @@
+## December 18 — Actual Q2 C8 predictor handoff
+
+[Reproduce the 8K diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#c8-predictor-transition-at-8k).
+All 3,072 output IDs and the eight prompt frontiers per run matched.
+Each of 24 cold prompts ran for four chunks without a decode start.
+Only the automatic-depth opt-in reused the predictor at call 94.
+Proposals rose from 686 to 687 with 330 accepted and 99 calls in all
+three runs. The last user still needed six calls. Keep the experiment
+opt-in. There is no measured speed benefit. Four controller and
+scheduler tests passed in both Debug and ASan/UBSan, along with
+222 C8 tests. Halo is released.
+
 ## December 18 — Serial prefill and C8 completion
 
 [Replay and definitions](../tools/qualification/qwen-mtp-confidence/README.md#c8-prompt-ownership-and-final-decode-batches).
