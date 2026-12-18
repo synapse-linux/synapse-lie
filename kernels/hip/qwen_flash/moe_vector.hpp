@@ -378,13 +378,18 @@ static __device__ __forceinline__
         if (slots[t] == 0)
           continue;
 #pragma unroll
-        for (int r = 0; r < 2; ++r)
-          sum[t][r] += dot(
-              weights,
-              input + (single_request ? token : t) * input_stride +
-                  kb * (qk / QK8_1),
-              (expert * rows + min(row0 + r, rows - 1)) * blocks_per_row + kb,
-              kqs);
+        for (int r = 0; r < 2; ++r) {
+          const auto* x = input + (single_request ? token : t) * input_stride +
+                          kb * (qk / QK8_1);
+          const int block = (expert * rows + min(row0 + r, rows - 1)) * blocks_per_row + kb;
+#if defined(__gfx1150__)
+          if constexpr (type == GGML_TYPE_Q5_K)
+            sum[t][r] = lie::hip_dot::q5_K_q8_1_accumulate<true>(
+                weights, x, block, kqs, sum[t][r]);
+          else
+#endif
+            sum[t][r] += dot(weights, x, block, kqs);
+        }
       }
     }
   }

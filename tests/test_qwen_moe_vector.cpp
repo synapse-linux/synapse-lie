@@ -27,6 +27,31 @@ static void require(bool ok, const char *what) {
         throw std::runtime_error(what);
 }
 static unsigned cases = 0;
+// Original UD layer 2 uses Q5_K gate/up and Q8_0 down. The Point carry
+// correction belongs only to the grouped vector kernel. This host test
+// guards dispatch. The separate device replay checks numerical parity.
+static void point_ud_gate_contract() {
+    const lie_qwen_expert_binding gate{LIE_GGUF_Q5_K, 2560, 640, 512};
+    for (uint32_t n = 1; n <= 8; ++n) {
+        lie_qwen_gated_experts_request request{gate, gate, n, 10, false};
+        require(lie_qwen_gated_experts_route_select(&request) ==
+                    LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR, "Missing UD vector route");
+        const lie_qwen_moe_vector_shape shape{gate.storage_type, gate.k, gate.m, n, 10, 80, true, false};
+        lie_qwen_moe_vector_plan plan{};
+        require(lie_qwen_moe_vector_plan_make(&shape, &plan), "Missing UD gate plan");
+        if (n == 1)
+            require(plan.count == 1 && plan.steps[0].operation == LIE_QWEN_MOE_VECTOR,
+                    "C1 entered grouped UD gate");
+        else
+            require(plan.count == 2 && plan.steps[0].operation == LIE_QWEN_MOE_GROUP_SLOTS &&
+                        plan.steps[1].operation == LIE_QWEN_MOE_GROUPED,
+                    "UD cohort lost grouped execution");
+        request.prefill = true;
+        require(lie_qwen_gated_experts_route_select(&request) !=
+                    LIE_QWEN_GATED_EXPERTS_DIRECT_VECTOR, "Prefill entered UD gated vector");
+    }
+}
+
 static void expert_input_loan_contract() {
     for (const uint32_t type : {LIE_GGUF_IQ2_XXS, LIE_GGUF_Q4_K}) {
         const lie_qwen_expert_binding gate{type, 2560, 640, 512};
@@ -514,6 +539,7 @@ int main() {
     try {
         plan_comparison_contract();
         q4_gate_one_contract();
+        point_ud_gate_contract();
         expert_input_loan_contract();
         routed_gate_pack_contract();
         mxfp4_rows4_contract();
