@@ -1,3 +1,58 @@
+## December 18 — g01-q2-c8-prompt-20261218-r1 released
+
+Both masked checks, both probes, four timed cohorts, independent
+review and external verification exited 0. Peak CPU 93.125 C in
+timed runs. Verified 55 hashes, two clear scans and model metadata.
+Strong `e5c1629fa5cc2fe2b784d5d92012ad638e8b0ec44c7c3042e7e1e2d6703429bc`,
+release `db82a0d0e1e462b0f5e7dcaed907fd479da715de59f7480c65d0fc5b209e7d61`
+at 11:07:29 UTC. Campaign usage rose 29,826,574 bytes. Remaining
+allowance 1,412,522,358 bytes. No live claim or future grant.
+
+## December 18 — Q2 C8 sparse prefill comparison
+
+Halo G01.B, `g01-q2-c8-prompt-20261218-r1` on `82d3ee526`.
+Frozen plan `3a318c095f515deacab255f1b3780516eff0c6d010a071a83a6b0deb19c843ed`.
+Two masked checks, two dispatch and state probes, then four ordinary
+AR cohorts ABBA. Original Q2, eight disjoint 8K prompts, PP2048,
+16K capacity, TG128, native RoPE, cache off. Only B sets
+`LIE_DIAG_QWEN_C8_F32_SPARSE=1`. Limit 249 s per cohort and
+1,150 s overall. Owner waiver of five FDs, exclusive boot registry
+before stage through review and strong closure. Require exact tail,
+empty KFD, model identity, 90 GiB RAM, 100 C CPU guard, 300 GiB free,
+28 GiB campaign and 48 MiB stage. External release and collection
+checks. No remote build, install, tuning, cleanup or future grant.
+
+## December 18 — SSD restart window released incomplete
+
+The 1,300 s budget expired in `ssd-late-full` (exit -9). Submission
+exit 1, no independent full review. Local replay of 11 completed
+commands passed. Three final controls never started. Strong
+`e5ce2ee24d1f3ae3ed03397fe124de58a08c361f28ca59ea9c536411ce2651be`,
+release `cb0b733e7a5cb69dda59700635abe25b25d353150279705476bd79925764d30c`.
+Collection and two external scans passed. After two verified copies of
+the results, retired exactly two private SSD snapshots (1,007,817,153
+bytes) under matching file and registry locks. No claim remains.
+
+## December 18 — Q2 C1 SSD restore across first and late policy changes
+
+Halo G01.B only, `g01-q2-split-restart-20261218-r1`.
+Plan `c44f9e5af14dbf3cd889bf301b0a6e5acaba8e9560fc4b9c1c2be3fb74e3785d`.
+One masked build check, then fifteen separate original Q2 MTP
+processes, source `4c5c78840`. Default, first, both, late, default.
+Each group uses 8K seed, 14K partial and 14K full restore with
+PP2048, TG128, 262273 positions and YaRN2. Private SSD store
+capped at 1,200 MiB. No retention in RAM. Require identical
+output IDs and counts against the mode history. Diagnostic only.
+
+Use the owner waiver of five FDs and hold the exclusive boot
+registry before stage through independent review and strong
+closure. Check exact predecessor, KFD, RAM and model metadata.
+CPU limit 100 C, 300 GiB free floor, 28 GiB campaign and 48 MiB
+stage. Limit 235 s per model command and 1,300 s overall.
+External collection and release checks. Retire only the exact
+owned scratch files after release, hash checks and exclusion.
+No other cleanup, deployment, remote build, tuning or future grant.
+
 ## December 18 — g01-q2-prompt-split-state-20261218-r1 released
 
 The masked check, five original Q2 processes and review exited 0.

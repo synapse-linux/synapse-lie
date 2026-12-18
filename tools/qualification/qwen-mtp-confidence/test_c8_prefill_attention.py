@@ -3,6 +3,7 @@
 import unittest
 
 from c8_prefill_attention import analyze
+from c8_sparse_attention import ARMS, rates, validate_marks
 
 
 def fixture():
@@ -46,6 +47,27 @@ class LedgerTest(unittest.TestCase):
                      "RoutedQ2HalfStorageKernel"):
             with self.subTest(name=name), self.assertRaises(ValueError):
                 analyze([(i, "Other" if n == name else n, g, t) for i, n, g, t in rows])
+
+
+class SparseTest(unittest.TestCase):
+    def test_per_chunk_placement(self):
+        chunks = [f"G01_CHUNK {size} 0 36 0 46 46" for size in (2048, 4096, 6144, 8192)]
+        marker = "G01_ATTN head_triple_bitmap_dpp 3 1"
+        calls = [chunks[0]] + sum(([marker]*12 + [line] for line in chunks[1:]), [])
+        self.assertEqual(validate_marks(chunks*8, False), 0)
+        self.assertEqual(validate_marks(calls*8, True), 288)
+        for malformed in (calls[1:2]+calls[:1]+calls[2:], calls[:-1], calls[:1]+calls[2:]):
+            with self.assertRaises(ValueError):
+                validate_marks(malformed + calls*7, True)
+
+    def test_paired_denominators(self):
+        rows = [dict(arm=arm, ns={"decode": ns*10**9})
+                for arm, ns in zip(ARMS, (8, 4, 5, 10))]
+        result = rates(rows, "decode")
+        self.assertEqual(result["paired_pct"], [100, 100])
+        self.assertEqual(result["saved_seconds"], 4.5)
+        with self.assertRaises(ValueError):
+            rates(rows[:3], "decode")
 
 
 if __name__ == "__main__":

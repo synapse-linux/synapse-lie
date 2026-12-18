@@ -1,3 +1,22 @@
+## December 18 — Q2 C8 sparse prefill on Halo
+
+**G01.B/C, development build `82d3ee526`.** Original AR, eight
+distinct 8K prompts, PP2048, TG128, 16K capacity, cache off.
+Enabling only `LIE_DIAG_QWEN_C8_F32_SPARSE=1` for the three later
+chunks increased median prefill from 1162.97 to 1332.52 tokens/s
+(+14.58%). The two pairs improved 14.17% and 14.99%.
+Mean cohort wall time fell from 68.38 to 61.41 s. Median aggregate
+decode fell from 88.12 to 86.66 tokens/s. Pair changes of −3.44%
+and +0.19% disagree. Repeat in reverse order before promotion.
+
+The two separate probes recorded serial cold turns and seven decode
+resumptions each. The candidate made 288 grouped bitmap submissions.
+The first chunk was unchanged. All 1,024 typed state sections, eight
+logit vectors and 48 streams agreed across the applicable comparisons.
+No MTP, retention or general quality claim. Replay with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_sparse_attention.py evidence`.
+Scope `evidence/g01-q2-c8-prompt-20261218-r1/`.
+
 ## December 18 — Isolate Q2 C8 attention cost
 
 **G01.B / ECO-P0-02, 05.** In the historical 8K Q2 MTP trace

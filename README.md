@@ -19,7 +19,10 @@ together. A full KV hit skips prefill. Direct C1 and single-user benchmarks keep
 `fair`. Check the `scheduler_policy` fields before comparing historical
 benchmark results.
 On Halo, the [C8 attention diagnostics](docs/reference/ABI.md#isolated-c8-prefill-diagnostics)
-separate the first prompt chunk from later chunks. Both new switches default off.
+separate the first prompt chunk from later chunks. In the
+[Q2 AR screen](docs/PROGRESS.md#december-18--q2-c8-sparse-prefill-on-halo),
+the sparse option cut mean cohort time from 68.38 to 61.41 seconds.
+The decode comparisons disagreed. Both new switches default off.
 The [Spark Q2 staggered HTTP check](docs/PROGRESS.md#december-18--spark-q2-staggered-http-turns)
 found one prompt at a time, zero decode starts during ten cold turns
 and 47 eight-row decode batches. All 11 completed responses matched
