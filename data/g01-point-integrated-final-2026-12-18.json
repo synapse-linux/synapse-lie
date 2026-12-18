@@ -1,0 +1,337 @@
+{
+  "benchmark_sha256": "c306919c5dc6d9c0353976be9b032d11b7fcd87b6a75eb01b0b79fca156fc5ec",
+  "image": "sha256:89c6f9da64694da226948bca7b50d5e4e38caab9e138cb5cbe8678b7778cbe7e",
+  "input_sha256": "c047b5d9cd1d06ffb9e5846d5c36680ec80bac7235d21ad0c32e58a774ebe2c3",
+  "model_revision": "38bb39ee97821de2c9009abb7e93950eec396e66",
+  "plan_sha256": "2a193626d28081861eb6cec6fa89e3f332e3e22a931e22a1de476c7be4b563d8",
+  "release_sha256": "db2b6a4df101ecaab83389719aaa2992803d066d2fdade2d8cd7b721ed7a04ae",
+  "results": {
+    "C1": {
+      "december": {
+        "first_difference": null,
+        "matching_logits": {
+          "decode_logits_sha256": true,
+          "prefill_logits_sha256": true
+        },
+        "rates": {
+          "decode": {
+            "change_pct": 0.044412080764355544,
+            "december": {
+              "median": 10.431245411926723,
+              "ns_including_warmup": [
+                12272505581,
+                12271100853,
+                12270826248,
+                12269404649
+              ],
+              "rates": [
+                10.431011979557397,
+                10.431245411926723,
+                10.43245403194298
+              ]
+            },
+            "integrated": {
+              "median": 10.435878145063796,
+              "ns_including_warmup": [
+                12288382974,
+                12262318090,
+                12267420318,
+                12265378938
+              ],
+              "rates": [
+                10.438483087825363,
+                10.434141545813462,
+                10.435878145063796
+              ]
+            },
+            "ranges_overlap": false
+          },
+          "prefill": {
+            "change_pct": 0.36435985997826936,
+            "december": {
+              "median": 449.2723074025881,
+              "ns_including_warmup": [
+                4530968153,
+                4544939627,
+                4558482609,
+                4561835213
+              ],
+              "rates": [
+                450.61104614756636,
+                449.2723074025881,
+                448.94212622230464
+              ]
+            },
+            "integrated": {
+              "median": 450.90927535276137,
+              "ns_including_warmup": [
+                4522493378,
+                4531595350,
+                4541933626,
+                4563560826
+              ],
+              "rates": [
+                451.93796926285575,
+                450.90927535276137,
+                448.77236835146766
+              ]
+            },
+            "ranges_overlap": true
+          }
+        }
+      },
+      "delta_pct": {
+        "decode": -0.038172624129007016,
+        "prefill": -6.037207114395649
+      },
+      "first_difference": {
+        "index": 11,
+        "left": 30825,
+        "right": 4364
+      }
+    },
+    "C8": {
+      "december": {
+        "first_difference": null,
+        "matching_logits": {
+          "decode_logits_sha256": true,
+          "prefill_logits_sha256": true
+        },
+        "rates": {
+          "decode": {
+            "change_pct": -0.37026418947924133,
+            "december": {
+              "median": 32.92518006947937,
+              "ns_including_warmup": [
+                31078607819,
+                31078201469,
+                31100816999,
+                31101948005
+              ],
+              "rates": [
+                32.94913964121841,
+                32.92518006947937,
+                32.92398276260317
+              ]
+            },
+            "integrated": {
+              "median": 32.80326991836053,
+              "ns_including_warmup": [
+                31177821939,
+                31216400150,
+                31211538852,
+                31227531297
+              ],
+              "rates": [
+                32.80326991836053,
+                32.80837913361594,
+                32.79157709461249
+              ]
+            },
+            "ranges_overlap": false
+          },
+          "prefill": {
+            "change_pct": -0.03958752244628272,
+            "december": {
+              "median": 443.16678354754197,
+              "ns_including_warmup": [
+                36681969678,
+                36937542952,
+                36972650418,
+                36970279832
+              ],
+              "rates": [
+                443.5595518979391,
+                443.1383688961479,
+                443.16678354754197
+              ]
+            },
+            "integrated": {
+              "median": 442.99134479763063,
+              "ns_including_warmup": [
+                36666852279,
+                36939677353,
+                36984921246,
+                36992459382
+              ],
+              "rates": [
+                443.53392270951707,
+                442.99134479763063,
+                442.90107426521143
+              ]
+            },
+            "ranges_overlap": true
+          }
+        }
+      },
+      "delta_pct": {
+        "decode": -0.10259736499436123,
+        "prefill": -6.559971989293867
+      },
+      "first_difference": {
+        "index": 11,
+        "left": 30825,
+        "right": 4364
+      }
+    },
+    "current": {
+      "C1": {
+        "decode": {
+          "median": 10.435878145063796,
+          "ns_including_warmup": [
+            12288382974,
+            12262318090,
+            12267420318,
+            12265378938
+          ],
+          "rates": [
+            10.438483087825363,
+            10.434141545813462,
+            10.435878145063796
+          ]
+        },
+        "decode_batch_rows": 0,
+        "decode_batches": 0,
+        "decode_logits_sha256": "2269a23bf3413bc2c272596f7fdee9233619d0d5d3edf32f7f575cc9dacb3a74",
+        "decode_single_calls": 128,
+        "prefill": {
+          "median": 450.90927535276137,
+          "ns_including_warmup": [
+            4522493378,
+            4531595350,
+            4541933626,
+            4563560826
+          ],
+          "rates": [
+            451.93796926285575,
+            450.90927535276137,
+            448.77236835146766
+          ]
+        },
+        "prefill_logits_sha256": "4731f44a559ad1960319b668d5d02650be1d9df99486fa0d27283d825eac02c7"
+      },
+      "C8": {
+        "decode": {
+          "median": 32.80326991836053,
+          "ns_including_warmup": [
+            31177821939,
+            31216400150,
+            31211538852,
+            31227531297
+          ],
+          "rates": [
+            32.80326991836053,
+            32.80837913361594,
+            32.79157709461249
+          ]
+        },
+        "decode_batch_rows": 1024,
+        "decode_batches": 128,
+        "decode_logits_sha256": "2269a23bf3413bc2c272596f7fdee9233619d0d5d3edf32f7f575cc9dacb3a74",
+        "decode_single_calls": 0,
+        "prefill": {
+          "median": 442.99134479763063,
+          "ns_including_warmup": [
+            36666852279,
+            36939677353,
+            36984921246,
+            36992459382
+          ],
+          "rates": [
+            443.53392270951707,
+            442.99134479763063,
+            442.90107426521143
+          ]
+        },
+        "prefill_logits_sha256": "4731f44a559ad1960319b668d5d02650be1d9df99486fa0d27283d825eac02c7"
+      },
+      "first_C1_C8_difference": null,
+      "kfd_samples": 325,
+      "measurements_sha256": "ad6d9411d6db4814776757846c8c7f2b66e866b7d94db250e72953877698d490",
+      "peak_device_gtt_bytes": 87971786752,
+      "peak_sensor_c": 81.0,
+      "source": "a837bf91b0e980e4dd4a3a4c874a4a8a26c746c3",
+      "transport": "docker"
+    },
+    "historical": {
+      "C1": {
+        "decode": {
+          "median": 10.439863314846555,
+          "ns_including_warmup": [
+            12282978953,
+            12260832112,
+            12256597922,
+            12260696921
+          ],
+          "rates": [
+            10.439748202303743,
+            10.443354739592639,
+            10.439863314846555
+          ]
+        },
+        "decode_batch_rows": 0,
+        "decode_batches": 0,
+        "decode_logits_sha256": "07503a45b781db8fc2dc5e57c898cee01c95eb139f87f5629ac8cfdacc243462",
+        "decode_single_calls": 128,
+        "prefill": {
+          "median": 479.88066500079873,
+          "ns_including_warmup": [
+            4263103375,
+            4262637272,
+            4267727686,
+            4278257549
+          ],
+          "rates": [
+            480.4537354028935,
+            479.88066500079873,
+            478.69955853375393
+          ]
+        },
+        "prefill_logits_sha256": "365add722ba2a5deddd0249c7ecd3b2c35eec4c38a50cb9d88874b750195541a"
+      },
+      "C8": {
+        "decode": {
+          "median": 32.83695977383274,
+          "ns_including_warmup": [
+            31155628500,
+            31149851766,
+            31184372946,
+            31189912956
+          ],
+          "rates": [
+            32.873350656444984,
+            32.83695977383274,
+            32.83112721233206
+          ]
+        },
+        "decode_batch_rows": 1024,
+        "decode_batches": 128,
+        "decode_logits_sha256": "07503a45b781db8fc2dc5e57c898cee01c95eb139f87f5629ac8cfdacc243462",
+        "decode_single_calls": 0,
+        "prefill": {
+          "median": 474.09162243281196,
+          "ns_including_warmup": [
+            34499397126,
+            34595077827,
+            34545728141,
+            34558720772
+          ],
+          "rates": [
+            473.5933846407762,
+            474.26992805385197,
+            474.09162243281196
+          ]
+        },
+        "prefill_logits_sha256": "365add722ba2a5deddd0249c7ecd3b2c35eec4c38a50cb9d88874b750195541a"
+      },
+      "first_C1_C8_difference": null,
+      "kfd_samples": 814,
+      "measurements_sha256": "390f89b748432c289da5d91696979c59f26b027315fe9803d87985fc8a7ab2f2",
+      "peak_device_gtt_bytes": 87975489536,
+      "peak_sensor_c": 86.0,
+      "source": "1877b03",
+      "transport": "distrobox"
+    }
+  },
+  "strong_sha256": "a366f850664aa61f9701b2966a0d2c14e74a010f05ff0ab86a7f9155f865e82e"
+}
