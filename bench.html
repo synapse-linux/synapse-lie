@@ -441,6 +441,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     AR and MTP matched at each chunk size. Changing the chunk size changed both outputs.
     First loads still incurred I/O. These are development diagnostics.</p>
   <p id="g01-halo-q2-integrated-walk"><a href="data/g01-halo-q2-integrated-walk-2026-12-18.json">Integrated Q2 C1 walk through 256K</a>. At 2K AR measured 1684.12 / 30.17 and MTP 1567.25 / 37.62 PP / TG in tokens/s. At 256K AR measured 1069.88 / 29.80 and MTP 1202.35 / 45.31. All 264 streams and speculation counts match the December 12 controls. AR pooled prefill over the full curve measured 1162.81 tokens/s against 1135.30 published and 1291.27 on the December 12 unified arm. The full curves are single observations. The data also include separate 8K repeats.</p>
+  <p id="g01-halo-q4-integrated-walk"><a href="data/g01-halo-q4-integrated-walk-2026-12-18.json">Integrated Q4 C1 walk through 256K</a>. The original GGUF uses the same corpus and geometry. At 2K AR measures 731.13 / 27.05 and MTP 887.89 / 33.42 PP / TG in tokens/s. At 256K AR measures 684.09 / 27.75 and MTP 728.73 / 42.24. AR pooled PP is 733.52. A separate 8K AR run starts at 1560.55 / 28.55, illustrating startup variation. All 264 streams and counts match the December 12 controls.</p>
   <p>These are fresh requests with native RoPE and cache reuse disabled. A is AR and B is MTP.
     The initial comparisons kept one timed job per process after a warmup. The Q4 repeat kept three
     and used the median from each process. Its MTP prefill ranged from 1560.27 to 1740.58 tokens/s.
@@ -1036,6 +1037,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     </tbody>
   </table></div>
   <p>All 36 output streams match the archived references. <a href="data/g01-spark-fixed2048-decode-service-2026-12-12.json">Decode calls, raw denominators and receipt identities</a>.</p>
+  <p id="g01-spark-fixed2k-integrated">The <a href="data/g01-spark-fixed2k-integrated-2026-12-18.json">integrated build repeat</a> uses physical PP2048, AR TG32 and two samples per width. C1 PP / TG is 2383.48 / 27.06 on Q2 and 480.12 / 25.22 on Q4 in tokens/s. C8 aggregate decode-service rates reach 72.77 tok/s Q2 and 66.12 tok/s Q4. End-to-end C8 rates including prefill are 25.37 and 6.90 tok/s. All 36 output streams match December 12.</p>
 </section>
 
 <section class="manual-section" aria-labelledby="g01-paired-prefill">
