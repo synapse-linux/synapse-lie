@@ -1,3 +1,30 @@
+## December 18 — g01-q2-prompt-split-state-20261218-r1 released
+
+The masked check, five original Q2 processes and review exited 0.
+Checked 44 hashes. Peak sampled CPU 86.00 C.
+Two clear scans after release at 2026-12-18T10:31:41.989191+00:00.
+Strong closure
+`c9d7d76d2924d4fe58eea08d38ffecb6e617d02bec28c40b1413a191debdba71`.
+Release
+`2f52f130f6b9226d7370f326a45a9d99447dbf36d2c7fee1bb4ddfe1696fd9f7`.
+No active claim or future grant.
+
+## December 18 — Integrated Q2 C1 prefill checks
+
+G01.B, Halo only, `g01-q2-prompt-split-state-20261218-r1`,
+plan `eda2336e3e75662c71fdd7b5a44915135341bcf92d90a6e7dc698f8cb1c4a584`.
+One GPU-masked build check and five instrumented original Q2 walks
+at `4c5c78840`. AR with both MTP overrides, MTP default and first,
+late and combined. Physical 2048–32768 in 2048 steps, capacity
+262273, YaRN2, TG128, snapshot restore, no persistent cache.
+Compare host submissions, typed state, logits and IDs. No speed claim.
+No deployment, service, tuning, cleanup, remote build or future grant.
+Owner waiver of five FDs. Hold the exclusive boot registry before
+stage through review and strong closure. Verify exact predecessor,
+KFD, asset metadata, free memory, CPU limit 100 C, 300 GiB free floor,
+28 GiB campaign and 40 MiB stage. Limit 310 s per walk and 1750 s
+overall. External release and collection checks follow.
+
 ## December 18 — g01-q2-first-release-20261218-r1 released
 
 Two masked checks, thirteen original Q2 processes and review exited 0.

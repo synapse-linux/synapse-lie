@@ -3879,3 +3879,20 @@ In an integrated build, `LIE_DIAG_QWEN_Q2_MTP_FIRST_HC=1` selects
 the release first-block trial with its own SSD marker. Record the
 effective switches at model construction. Keep the 32K extension
 off when measuring the isolated first block.
+
+## Integrated first and late MTP prefill paths
+
+From the qualification worktree, replay the original Q2 C1 run with
+the 262,273-position allocation and 16 increments through 32K.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_split_state.py evidence
+PYTHONPATH=tools/qualification/qwen-mtp-confidence:tools/qualification python3 -B -m unittest test_c1_q2_split_state
+```
+
+Check `verified` and the individual verdicts in `checks`. The AR control
+sets both MTP switches. The four MTP arms cover the default, each
+switch alone and their combination. Compare output IDs and counts to
+each mode's history. Compare state hashes within MTP and logits across
+all five arms at each boundary. Count host submissions separately from
+GPU execution. The wrapped runs capture state and do not measure speed.

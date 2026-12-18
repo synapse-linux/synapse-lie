@@ -202,6 +202,12 @@ found overlapping decode ranges in one of two pairs per policy.
 Cold-exclusive HTTP output still fell 1.00% and 0.38%, with longer
 p99 content gaps for existing clients.
 
+[Integrated state evidence](docs/PROGRESS.md#december-18--q2-c1-independent-prefill-paths-through-32k)
+Halo Q2 C1 diagnostic through 32K. All 10,240 output IDs matched
+their own AR or MTP reference. The four MTP settings agreed across
+135 state sections at each of 16 boundaries. State capture excludes
+these runs from throughput comparisons.
+
 [First-block evidence](docs/PROGRESS.md#december-18--q2-c1-first-block-with-the-release-allocation)
 Halo Q2 C1 MTP, cold 2K at 262,273 positions. The private
 deferred HC trial changed prefill from 1674.24

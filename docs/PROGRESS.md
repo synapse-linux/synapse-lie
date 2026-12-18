@@ -1,3 +1,46 @@
+## December 18 — Q2 C1 independent prefill paths through 32K
+
+Halo Q2 C1 diagnostic through 32K. All 10,240 output IDs matched
+their own AR or MTP reference. The four MTP settings agreed across
+135 state sections at each of 16 boundaries. State capture excludes
+these runs from throughput comparisons.
+
+**G01.B / ECO-P0-01, 02, 05.** The integrated build `4c5c78840`
+exposes separate MTP prefill choices for the first block and the
+ten increments beyond 12K. Neither switch changes the decode
+policy. The AR control sets both flags to check isolation. Each
+row below describes host submissions per physical 2,048-token
+block. A deferred pair consists of one producer and one resume.
+
+| Walk | First 2K | 4K–12K | 14K–32K |
+|---|---|---|---|
+| AR with both MTP switches | Deferred | Deferred | Deferred |
+| MTP default | Mixed | Deferred | Ordinary |
+| MTP first only | Deferred | Deferred | Ordinary |
+| MTP late only | Mixed | Deferred | Deferred |
+| MTP both | Deferred | Deferred | Deferred |
+
+Deferred uses 36 Panel16 calls and 46 deferred HC pairs. Mixed
+uses 36 Panel16 calls and 46 ordinary HC calls. Ordinary uses
+46 ordinary HC calls without Panel16. Each column includes both
+endpoints. The two switches are `LIE_DIAG_QWEN_Q2_MTP_FIRST_HC=1`
+and `LIE_DIAG_QWEN_Q2_MTP_32K=1` with automatic parent policies.
+Both remain opt-in for this allocation.
+
+Original Antirez Q2 on gfx1151. C1, 262,273 positions, YaRN2,
+16 incremental PP2048 steps and TG128 per step with snapshot
+restore. All 80 call groups matched. At each depth all five logits
+hashes agree. The earlier probes cover state at 2K, 4K and 8K–32K.
+At 6K the new comparison is across current arms only. All scopes
+match their historical AR or MTP counts and generated IDs.
+AR has 128 state sections. Compare the 135-section MTP hashes
+only within MTP. This check covers the same prompt and build,
+leaving persisted cache restarts, task quality, longer walks
+and uninstrumented timing open. Keep the two earlier timing
+screens attributed to their own builds.
+
+Replay with `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_split_state.py evidence`.
+
 ## December 18 — C8 admission and masked Q2 integration
 
 **G01.C.** At eight slots the server and core benchmark default to
