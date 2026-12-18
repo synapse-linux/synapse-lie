@@ -37,7 +37,7 @@
           <h1 id="hero-title">Local inference on supported GPUs.</h1>
           <p class="hero-lede">Serve supported GGUF models through the OpenAI-compatible API or measure the same inference core with the native benchmark. The alpha documents tested models, build targets and current limits.</p>
           <div class="hero-actions"><a class="button button-primary" href="#benchmarks">Explore results <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#how-to-read">Understand the numbers <span aria-hidden="true">↓</span></a></div>
-          <p class="hero-footnote"><a href="release-0.1.0-alpha.html">Release notes</a> · <a href="manual.html">Build and serve a model</a> · <a href="models.html">Supported model profiles</a></p>
+          <p class="hero-footnote"><a href="release-0.1.1-alpha.html">0.1.1-alpha release notes</a> · <a href="manual.html">Build and serve a model</a> · <a href="models.html">Supported model profiles</a></p>
         </div>
         <div class="hero-measure" aria-label="Example of measured single-user prefill and decode throughput">
           <div class="measure-top"><span class="measure-pulse" aria-hidden="true"></span><span>ANTIREZ Q2 AR · STRIX HALO</span><span>DEC 5 ALPHA</span></div>
@@ -60,7 +60,7 @@
       <section class="benchmark-section section-shell" id="benchmarks" aria-labelledby="benchmark-title">
         <div class="section-heading benchmark-heading"><div><p class="section-kicker">02 / EXPLORE</p><h2 id="benchmark-title">Compare the curves.<br><span>Keep the context.</span></h2></div><p class="section-intro">One-request measurements share a prompt-length view. Choose the source campaign, GPU and model, then select the curves to compare. Different campaigns retain their own measurement rules.</p></div>
         <p class="benchmark-release-note"><strong>December 5 first frontier at 2K.</strong> In the 256K corpus walk, Q2 AR prefill goes from 1,572.61 to 1,391.54 tok/s versus November 29. The separate matched 2K replay at 4,096 allocated positions confirms slower MTP prefill on Q2 and Q4. AR measurements vary by build order. <a href="qwen-q2-q4-release-20261205.html">Release walk</a> · <a href="qwen-q2-q4-release-20261205.html#matched-first2k">Matched replay and samples</a></p>
-        <p class="benchmark-release-note"><strong>December 18 development run.</strong> <a href="bench.html#g01-q2-c8-down16">Eight-user Q2 prefill and decode</a> compares AR and MTP with four serial chunks per prompt. The table reports aggregate rates and time to the first token separately from the single-request curves below.</p>
+        <p class="benchmark-release-note"><strong>December 18 development results.</strong> In the <a href="bench.html#g01-halo-q4-ar-sealed-backing32k">single-user Halo Q4 AR comparison</a>, reusing the existing lossless row backing raised incremental prefill from 669.21 to 1,130.66 and from 707.11 to 1,157.09 tok/s across the 18K–32K band. The <a href="bench.html#g01-q2-c8-down16">eight-user Q2 comparison</a> reports aggregate rates and time to the first token.</p>
         <div class="explorer-frame">
           <div class="explorer-controls">
             <div class="filter-intro"><div><p class="dataset-overline">BENCHMARK FILTERS</p><h3>Build your comparison.</h3></div><p>Pick a run, then show only the measured series you need.</p></div>

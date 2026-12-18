@@ -22,7 +22,7 @@
 <section class="manual-section" id="runtime-contract"><h2>API listener and request lifecycle</h2>
 <p>Send inference requests to the model listener under <code>/v1</code>. Use the separate <a href="actuator.html">management listener</a> for readiness and metrics. The server's C17 owner controls request admission, output demand and cancellation. The client executes function calls and returns correlated results through the model API.</p>
 <p>The supported fields depend on the provider and request mode. Unexpected fields are rejected with HTTP 400. A stored <code>previous_response_id</code> reconstructs API history. Prompt-state reuse follows the configured live, RAM and disk cache policies.</p>
-<p><a href="server.html">Listener and cache configuration</a> · <a href="release-0.1.0-alpha.html">Alpha scope</a></p></section>
+<p><a href="server.html">Listener and cache configuration</a> · <a href="release-0.1.1-alpha.html">Alpha scope</a></p></section>
       <section class="manual-intro" id="start"><p class="manual-kicker">Where to send requests</p><h2>Point your client at the model listener.</h2><p>The example server in the <a href="manual.html#server">usage guide</a> listens at <code>http://127.0.0.1:8000</code>. OpenAI clients use <code>http://127.0.0.1:8000/v1</code> as their base URL. Set <code>--model-id</code> when starting the server, then use that ID in requests. One server process currently loads one model.</p><div class="code-block"><div class="code-top"><span>Discover, then generate</span><button class="copy-button" type="button" aria-label="Copy OpenAI API example">Copy</button></div><pre><code>curl --fail http://127.0.0.1:8000/v1/models
 curl --fail http://127.0.0.1:8000/v1/chat/completions \
   -H 'Content-Type: application/json' \

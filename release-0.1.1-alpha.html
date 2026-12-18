@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MIT -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Synapse LIE 0.1.1-alpha source release, scheduling and benchmark scope.">
+  <title>0.1.1-alpha — Synapse LIE</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/manual.css">
+  <script src="assets/docs.js" defer></script>
+</head>
+<body class="docs-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html">synapse<span class="brand-dot">.</span>lie</a>
+    <nav aria-label="Main navigation">
+      <a href="docs.html">Documentation</a>
+      <a href="models.html">Models</a>
+      <a href="bench.html">Benchmarks</a>
+    </nav>
+  </header>
+  <main class="docs-main" id="main">
+    <section class="manual-section" aria-labelledby="release-title">
+      <p class="manual-kicker">Engine release</p>
+      <h1 id="release-title">Synapse LIE 0.1.1-alpha</h1>
+      <p>The server and benchmark share the C17 inference owner. The cold-exclusive policy drains an in-flight decode batch, then reserves the prefill turn for one cold prompt across all its chunks. Up to eight eligible sequences can resume decoding after release. A verified full prefix hit skips prefill.</p>
+      <p><a href="server.html">Server settings</a> · <a href="openai-api.html">API reference</a> · <a href="models.html">Supported models</a></p>
+    </section>
+    <section class="manual-section" aria-labelledby="qualification-title">
+      <h2 id="qualification-title">Benchmark scope</h2>
+      <p>On Strix Halo, the matched Q4 AR comparison uses one executable and the same original Antirez model. Reusing the existing lossless row backing raises incremental prefill from 669.21 to 1,130.66 and from 707.11 to 1,157.09 tok/s across the 18K–32K band. All 8,192 generated IDs match. The longer Q4 comparison, Spark closure and Point performance parity are open at this tag.</p>
+      <p><a href="bench.html#g01-halo-q4-ar-sealed-backing32k">Development comparison and receipts</a> · <a href="qwen-q2-q4-release-20261205.html">December 5 benchmark archive</a></p>
+    </section>
+    <section class="manual-section" aria-labelledby="source-title">
+      <h2 id="source-title">Source and build</h2>
+      <p><a href="https://github.com/synapse-linux/synapse-lie/tree/0.1.1-alpha">Tagged source</a> · <a href="https://github.com/synapse-linux/synapse-lie/blob/0.1.1-alpha/docs/releases/0.1.1-alpha.md">Release notes in the repository</a> · <a href="manual.html">Build and serve a model</a> · <a href="release-0.1.0-alpha.html">Previous alpha</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div><span class="footer-brand">synapse<span>.</span>lie</span><p>Engine release documentation</p></div>
+    <div class="footer-links"><a href="docs.html">Documentation</a><a href="bench.html">Benchmark guide</a></div>
+    <p class="footer-legal">First-party site code MIT.</p>
+  </footer>
+</body>
+</html>
