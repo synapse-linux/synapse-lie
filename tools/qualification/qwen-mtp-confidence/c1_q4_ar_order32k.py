@@ -24,6 +24,8 @@ BACKING_RUNS = {
          "de9cee870daaeec4ff4272136bb2d059968c98042d263272b8cc53f1f7f14101"),
     32: ("g01-q4-sealed-backing32k-20261218-r1",
          "75c0181ccee294c739168f5245686c956ec6db2c7389d65931434e71844b46a8"),
+    256: ("g01-q4-sealed-backing-ar256k-20261218-r2",
+          "16b08c87f0de238bd9d7eb1857f4ccfd47e713ded4d21845f6775556e4329c82"),
 }
 
 
@@ -99,16 +101,18 @@ def prefill_pages(evidence):
         corpus_sha256=plan["tokens_sha256"], diagnostic=True, rows=rows, boundary_delta_ns=delta)
 
 
-def read_bounds(remote, name, last_frontier):
-    """Bracket process read_bytes from emitted core readiness to the final point."""
+def read_bounds(remote, name, last_frontier, suffix=".jsonl"):
+    """Bracket process read_bytes at offsets in the file polled by the runner."""
     status = read(remote / (name + "-exit.json"))
     samples = [*status["io_samples"], status["final_io"]]
     positions = [sample[1] for sample in samples]
     counters = [sample[2] for sample in samples]
     check(positions == sorted(positions) and counters == sorted(counters), "non-monotonic I/O samples")
     ready_offset = end_offset = 0
-    with (remote / (name + ".jsonl")).open("rb") as stream:
+    with (remote / (name + suffix)).open("rb") as stream:
         for line in stream:
+            if not line.startswith((b'{"event":"core_ready",', b'{"event":"walk_point",')):
+                continue
             row = json.loads(line)
             if row["event"] == "core_ready":
                 check(ready_offset == 0, "multiple ready events")
@@ -128,9 +132,10 @@ def sealed_backing(evidence, depth=16):
     """Verify the same-binary comparison of original and sealed PLE rows."""
     observer = prefill_pages(evidence)
     predecessor = observer["window"]
-    if depth == 32:
-        name, digest = BACKING_RUNS[16]
-        _, _, predecessor = release(evidence / name, digest, predecessor)
+    for prior_depth in (16, 32):
+        if prior_depth < depth:
+            name, digest = BACKING_RUNS[prior_depth]
+            _, _, predecessor = release(evidence / name, digest, predecessor)
     name, digest = BACKING_RUNS[depth]
     scope = evidence / name
     plan, review, record = release(scope, digest, predecessor)
@@ -157,19 +162,34 @@ def sealed_backing(evidence, depth=16):
               and b["env"] == dict(a["env"], XDG_CACHE_HOME="/home/paperboy/.cache")
               and a["timeout_s"] == b["timeout_s"], "more than storage differed")
     trials = [review["cases"][name] for name in names]
-    frontiers = FRONTIERS[:depth // 2]
+    frontiers = tuple(range(2048, depth * 1024 + 1, 2048))
+    bands = BANDS[:2] if depth == 16 else BANDS
+    output = ".jsonl"
+    if depth == 256:
+        oracle_name, oracle_digest = CAMPAIGNS["q4"]
+        oracle, _, _ = release(evidence / oracle_name, oracle_digest)
+        check(plan["oracle_plan_sha256"] == oracle_digest
+              and plan["expected"] == oracle["expected"]["q4-ar"]
+              and plan["tokens_sha256"] == oracle["tokens_sha256"]
+              and all(step["argv"][-1] == "-" for step in case.values()), "wrong 256K oracle or output")
+        bands = plan["gates"]["guard_bands"]
+        output = ".stdout"
     metrics = compare(trials, "abba", frontiers)
     for name, trial, raw in zip(names, metrics["trials"], trials, strict=True):
         trial["resident_backing_before"] = raw["resident_before"]["backing"]
         trial["resident_backing_after"] = raw["resident_after"]["backing"]
-        trial["read_bytes_during_walk"] = read_bounds(scope / "remote", name, frontiers[-1])
+        trial["read_bytes_during_walk"] = read_bounds(scope / "remote", name, frontiers[-1], output)
+        if depth == 256:
+            trial["raw_bytes"] = raw["raw_bytes"]
+            trial["snapshot_capture_ns"] = sum(row["capture_ns"] for row in raw["rows"])
+            trial["snapshot_restore_ns"] = sum(row["restore_ns"] for row in raw["rows"])
     post = read(scope / "post-release.json")
     return dict(window=record, comparison_window=predecessor, registry_sha256=post["registry_sha256"],
                 base=plan["source"], binary=proof["observed"], hip_image=proof["image"], mode="ar",
                 corpus_sha256=plan["tokens_sha256"], input_frontiers=frontiers, output_tokens=128,
                 context_capacity=262273, outputs_matching=sum(len(s["rows"]) for s in trials),
                 gates=plan["gates"], passed_screen=review["passed_screen"], measured_pairs=review["pairs"],
-                bands=depth_bands(trials, BANDS[:2] if depth == 16 else BANDS), **metrics)
+                bands=depth_bands(trials, bands), **metrics)
 
 
 if __name__ == "__main__":
@@ -177,8 +197,8 @@ if __name__ == "__main__":
     cli.add_argument("evidence", type=Path)
     option = cli.add_mutually_exclusive_group()
     option.add_argument("--pages", action="store_true", help="replay the separate observer scope")
-    option.add_argument("--sealed-backing", nargs="?", type=int, const=16, choices=(16, 32),
-                        help="replay the Q4 storage comparison through 16K or 32K")
+    option.add_argument("--sealed-backing", nargs="?", type=int, const=16, choices=(16, 32, 256),
+                        help="replay the Q4 storage comparison through 16K, 32K or 256K")
     args = cli.parse_args()
     if args.sealed_backing:
         result = sealed_backing(args.evidence, args.sealed_backing)

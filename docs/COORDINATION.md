@@ -1,3 +1,23 @@
+## December 18 — Q4 AR sealed backing at 256K admitted
+
+R1 plan `ec1b7dc9ef8434149c12825000af29f77385d204f514302c7350c073081c92c9`
+requested a 168 MiB stage for regular output files. The supervisor
+rejected it at the 80 MiB pre-stage guard. The registry stayed at
+release `09aae71856d2` and there was no stage or GPU request.
+
+R2 plan `16b08c87f0de238bd9d7eb1857f4ccfd47e713ded4d21845f6775556e4329c82`
+retains the 80 MiB limit with the already-qualified stdout corpus
+walk transport. Each arm uses the same previously qualified HIP
+image, existing backing reuse-only host link and output transport.
+The 128-frontier offline receipt check recovered the exact digest
+from 526,446 retained bytes and rejected a resealed changed token.
+Supervisor `3006540`/`240101151` is live on Halo after the masked
+identity check exited 0. Four serial original/sealed/sealed/original
+C1 AR walks, PP2048, chunk2048 and TG128, hold the exclusive boot
+registry scope through review and release. The whole-window limit
+is 6,100 seconds at 100 °C. Both weight files and the existing backing
+are checked before stage and at release.
+
 ## December 18 — Q4 sealed backing follow-up through 32K released
 
 Four workloads and the independent review pass, followed by exact
