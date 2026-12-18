@@ -1,0 +1,72 @@
+{
+  "arms": [
+    {
+      "accepted": 330,
+      "calls": 77,
+      "chunks": 32,
+      "cold_turns": 8,
+      "decode_rows": 694,
+      "decode_starts_inside": 0,
+      "joined": false,
+      "launches": {
+        "Iq2CrossSliceGate": 3696,
+        "MoeEpilogueKernel": 7392,
+        "Q2DownRowsKernel": 7392,
+        "quantize_q8_1": 11088
+      },
+      "next_decode_widths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "output_ids": 1024,
+      "proposed": 686
+    },
+    {
+      "accepted": 330,
+      "calls": 77,
+      "chunks": 32,
+      "cold_turns": 8,
+      "decode_rows": 694,
+      "decode_starts_inside": 0,
+      "joined": true,
+      "launches": {
+        "Iq2CrossSliceGate": 3696,
+        "MoeEpilogueKernel": 7392,
+        "Q2DownRowsKernel": 3744,
+        "quantize_q8_1": 7440
+      },
+      "next_decode_widths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "output_ids": 1024,
+      "proposed": 686
+    }
+  ],
+  "build": "dd2656a98c1327961d0b2b21506d53733e6073ea",
+  "diagnostic_only": true,
+  "identical_bundles": false,
+  "identical_frontiers": true,
+  "matching_loadable_sections_in_images": 47,
+  "reference_plan": "654b0760136da93ded272b4672ce708869871e1c73b314a6ba9c8af6787ef8fe",
+  "release": {
+    "hashes": 26,
+    "plan_sha256": "b90f25f2cbd2fa132cd157a2fcb0d93c4f30e895df92a8b2bc402adf6c6adc3f",
+    "release_sha256": "10a6febe4d27da61e2dc8c8f9019e41a5938baf8b9768f44badc31a94bc4e34d",
+    "released": "2026-12-18T00:41:19.002432+00:00",
+    "strong_sha256": "69642eb109efbeee0d9c104f19525611a08b53d68b844acc470210487e0fc48a"
+  },
+  "scope": "g01-q2-c8-wide-down-20261218-r1"
+}
