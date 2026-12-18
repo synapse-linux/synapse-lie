@@ -13,8 +13,8 @@ typedef struct {
 } lie_qwen_moe_batch_group;
 typedef struct {
     uint32_t storage_type, k, m, tokens, used, input_stride;
-    /* fixed_q2_down keeps the original Rows4 arithmetic for1..8 complete
-     * ten-slot target rows. tokens is the flattened slot count(10..80). */
+    /* Rows4 handles 1..8 complete ten-slot rows and the diagnostic
+     * 16-position verification cohort. tokens counts flattened slots. */
     bool gated, fixed_q2_down;
 } lie_qwen_moe_vector_shape;
 /* Exact selected host routes for the existing expert launchers. A route does
@@ -41,6 +41,8 @@ bool lie_qwen_experts_mxfp4_mmq_candidate(const lie_qwen_experts_request *);
  * reject prefill, other shapes/types and incomplete slot groups. This pure
  * predicate never changes the ordinary selector or allocates workspace. */
 bool lie_qwen_experts_wide_down_candidate(const lie_qwen_experts_request *);
+/* After the wide IQ2 gate only. Keep the two epilogues and the Q2_K dots. */
+bool lie_qwen_experts_cohort_down_candidate(const lie_qwen_experts_request *);
 /* Diagnostic exact-verifier router reuse. This predicate admits only the
  * original stacked F16 router shape qualified against singleton arithmetic.
  * The caller must already own an exact target row group and its scratch view;

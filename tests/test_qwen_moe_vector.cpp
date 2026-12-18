@@ -570,7 +570,7 @@ int main() {
         // Changing only the flattened slot count retains the exact Rows4
         // specialization, output/expert strides, and the original ten-slot
         // tail guard. Inspect the actual owned enqueue dispatcher as well.
-        for (uint32_t targets = 2; targets <= 8; ++targets) {
+        for (uint32_t targets : {2u, 3u, 4u, 5u, 6u, 7u, 8u, 16u}) {
             auto batch = fixed;
             batch.tokens = targets * 10;
             require(lie_qwen_moe_vector_plan_make(&batch, &fp) && fp.count == 1 &&
@@ -592,7 +592,7 @@ int main() {
                     "batched exact Q2 kernel arguments differ");
             ++cases;
         }
-        for (uint32_t slots : {0u, 1u, 9u, 11u, 79u, 81u, 90u, UINT32_MAX}) {
+        for (uint32_t slots : {0u, 1u, 9u, 11u, 79u, 81u, 90u, 150u, 159u, 161u, 170u, UINT32_MAX}) {
             auto invalid = fixed;
             invalid.tokens = slots;
             lie_qwen_moe_vector_plan unchanged;

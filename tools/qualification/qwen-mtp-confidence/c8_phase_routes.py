@@ -14,16 +14,18 @@ ROOT = Path(__file__).resolve().parents[3]
 SWITCHES = (*FLAGS, "LIE_DIAG_QWEN_GDN_PAIR", "LIE_DIAG_QWEN_BATCH_HC_UP")
 
 
-def source(provider, automatic=False, paired=False, narrow=False):
+def source(provider, automatic=False, paired=False, narrow=False, down16=False):
     """Extract the actual branch predicates. Keep HIP and device pointers out of this check."""
     prefill = fixture(provider, False, serial=True, automatic=automatic, paired=paired,
-                      narrow=narrow).split("int main(")[0]
+                      narrow=narrow, down16=down16).split("int main(")[0]
     kernel = provider/"src/models/qwen38_flash_next/kernels/rocm"
     batch = kernel/"batch.cpp"
     expected = ("1a2c1f49bf165a31fded59842073ac972c9a71b65d026c47ec31e4946e407d46" if paired else
                 "4bb007f4af2edcdae9d7c1c3bcefd6f6fd2e5c86988d5e31e54b4d2e95bf39e4")
     if narrow:
         expected = "90f155cdb525835b3c775bdfb1623131ab4a5a63039dcf5c1dfb9b6e7ca3f70e"
+    if down16:
+        expected = "1ddeba8e7dc1cd541514ee74581508ce19abe1e3d2507d5fc5b98d9c635a96d8"
     check(sha(batch) == expected, "changed verifier source")
     code = batch.read_text()
     shape = piece((ROOT/"src/models/qwen_recurrent.c").read_text(),
@@ -85,7 +87,9 @@ int main(int argc, char **argv) {
     const unsigned mask = std::atoi(argv[1]);
     for (auto v : {select_options(7,16384), select_options(8,262273),
                    select_options(8,16384,1024), select_options(8,16384,2048,true)})
-        assert(!v.lie_q2_verify_gdn_narrow);
+        assert(!v.lie_q2_verify_gdn_narrow && !v.lie_q2_verify_down16);
+    assert(select_options(8,16384).lie_q2_verify_down16 ==
+           (bool(mask & 32) && bool(mask & 64)));
     if (!std::getenv("LIE_DIAG_QWEN_GDN_PAIR")) {
         for (auto v : {select_options(7,16384), select_options(8,262273),
                        select_options(8,16384,1024), select_options(8,16384,2048,true)})
@@ -131,16 +135,20 @@ if __name__ == "__main__":
     parser.add_argument("--automatic", action="store_true", help="Check the C8 prefill default source")
     parser.add_argument("--paired", action="store_true", help="Check per-executor C8 verifier defaults too")
     parser.add_argument("--narrow", action="store_true", help="Also exercise complete pairs at widths 2–7")
+    parser.add_argument("--down16", action="store_true", help="Check isolated Q2 verifier down and Rows4 fallback")
     args = parser.parse_args()
+    args.narrow |= args.down16
     with tempfile.TemporaryDirectory() as temp:
         output = Path(temp)/"routes"
         flags = ["-fsanitize=address,undefined", "-fno-omit-frame-pointer"] if args.sanitize else []
         paired = args.paired or args.narrow
         subprocess.run(["c++", "-std=c++20", "-I", str(ROOT/"include"), *flags,
                         "-x", "c++", "-", "-o", str(output)],
-                       input=source(args.provider, args.automatic or paired, paired, args.narrow), text=True, check=True)
+                       input=source(args.provider, args.automatic or paired, paired, args.narrow, args.down16), text=True, check=True)
         # Some switches are read once per process. Exercise unset defaults separately.
         switches = (*SWITCHES, "LIE_DIAG_QWEN_GDN_NARROW") if args.narrow else SWITCHES
+        if args.down16:
+            switches += ("LIE_DIAG_QWEN_Q2_VERIFY_DOWN16", "LIE_DIAG_QWEN_BATCH_Q2_DOWN_ROWS")
         cases = 1 << len(switches)
         for mask in [None, *range(cases)]:
             env = dict(ASAN_OPTIONS="detect_leaks=1:halt_on_error=1", UBSAN_OPTIONS="halt_on_error=1")

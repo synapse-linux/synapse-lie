@@ -72,6 +72,12 @@ lie_qwen_experts_route lie_qwen_experts_route_select(
     return LIE_QWEN_EXPERTS_VECTOR;
 }
 
+bool lie_qwen_experts_cohort_down_candidate(const lie_qwen_experts_request *r) {
+    return r && !r->prefill && r->tokens == 16 && r->rows == 160 && r->used == 1 &&
+           r->expert_ff == 640 && r->weight.storage_type == LIE_GGUF_Q2_K &&
+           r->weight.k == 768 && r->weight.m == 2560 && r->weight.experts == 512;
+}
+
 bool lie_qwen_experts_wide_down_candidate(const lie_qwen_experts_request *r) {
     if (!r || r->prefill || r->tokens < 4 || r->tokens > 8 ||
         r->used != 1 || r->rows != r->tokens * 10 || r->expert_ff != 640)
@@ -283,7 +289,7 @@ bool lie_qwen_moe_vector_plan_make(const lie_qwen_moe_vector_shape *s,
         return false;
     if (s->fixed_q2_down) {
         if (s->gated || s->storage_type != LIE_GGUF_Q2_K || s->k != 768 || s->m != 2560 ||
-            s->tokens > 80 || s->tokens % 10 != 0 || s->used != 1 || s->input_stride != 32)
+            (s->tokens > 80 && s->tokens != 160) || s->tokens % 10 != 0 || s->used != 1 || s->input_stride != 32)
             return false;
         p.row_group = 4;
         step(&p, LIE_QWEN_MOE_FIXED_Q2_DOWN, 640, 1, (s->tokens + 7) / 8, 32, 8);

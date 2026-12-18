@@ -5,8 +5,13 @@
 #include <stdint.h>
 int main(void) {
     assert(!lie_qwen_experts_wide_down_candidate(NULL));
+    assert(!lie_qwen_experts_cohort_down_candidate(NULL));
+    lie_qwen_moe_scratch_plan plan;
+    assert(lie_qwen_moe_scratch_plan_make(LIE_GGUF_Q2_K,768,640,160,512,1,false,&plan));
+    assert(plan.padded_k==1024 && plan.q8_bytes==160*32*36 && !plan.group_bytes);
+    assert(plan.total_bytes==plan.q8_bytes);
     for (uint32_t type=0;type<64;++type)
-      for (uint32_t tokens=0;tokens<=16;++tokens)
+      for (uint32_t tokens=0;tokens<=17;++tokens)
         for (uint32_t used=0;used<=2;++used)
           for (uint32_t k=767;k<=769;++k)
             for (uint32_t m=2559;m<=2561;++m)
@@ -20,6 +25,9 @@ int main(void) {
                             used==1 && k==768 && m==2560 && experts==512 && ff==640 &&
                             !prefill && delta==0;
                         assert(lie_qwen_experts_wide_down_candidate(&r)==want);
+                        const bool cohort=type==LIE_GGUF_Q2_K && tokens==16 && used==1 &&
+                            k==768 && m==2560 && experts==512 && ff==640 && !prefill && delta==0;
+                        assert(lie_qwen_experts_cohort_down_candidate(&r)==cohort);
                         if(want)assert(lie_qwen_experts_route_select(&r)==LIE_QWEN_EXPERTS_VECTOR);
                     }
     lie_qwen_experts_request r={{LIE_GGUF_Q2_K,768,2560,512},10,1,1,640,false};

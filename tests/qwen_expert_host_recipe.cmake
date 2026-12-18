@@ -171,6 +171,16 @@ if(cohort_default LESS 0 OR cohort_guard LESS 0 OR NOT cohort_default LESS cohor
    NOT cohort_down LESS cohort_fallback)
   message(FATAL_ERROR "Wide IQ2 lost prepare, gate, down or fallback ordering")
 endif()
+string(FIND "${batch_code}" "const bool joined = options_.lie_q2_verify_down16 &&" down16)
+string(FIND "${batch_code}" "lie_qwen_experts_cohort_down_candidate(&down)" down16_shape)
+string(FIND "${batch_code}" "if (joined && Q2DecodeDownBatchRows4(" down16_call)
+string(FIND "${batch_code}" "joined ? RoutedExpertStop::kDownReady : RoutedExpertStop::kGateReady" down16_resume)
+string(FIND "${code}" "else if (expert_stop != RoutedExpertStop::kDownReady)" down16_skip)
+if(down16_skip LESS 0 OR NOT cohort_gate LESS down16 OR NOT down16 LESS down16_shape OR
+   NOT down16_shape LESS down16_call OR NOT down16_call LESS cohort_down OR
+   NOT cohort_down LESS down16_resume OR NOT down16_resume LESS cohort_fallback)
+  message(FATAL_ERROR "Full Q2 verification must run down once after gate and resume the slice epilogues")
+endif()
 set(LIE_QWEN_Q2_OPTIMIZED OFF)
 lie_variant_files(ON ON format_only format_changed)
 string(JSON code GET "${format_changed}" "${executor}")
