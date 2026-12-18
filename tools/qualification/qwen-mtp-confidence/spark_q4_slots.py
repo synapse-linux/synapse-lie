@@ -11,14 +11,15 @@ from spark_http_slots import compare
 from spark_release import digest, release, require
 
 
-def selectors(line):
+def selectors(line, tail_min=1024):
+    require(tail_min in (512, 1024), "unknown Q4 prefill threshold")
     parts = line.split()
     require(len(parts) == 10 and parts[0] == "G01_Q4", "missing Q4 binding")
     phase, rows = map(int, parts[1:3])
     path = parts[3]
     gate, down, count, *shared = map(int, parts[4:])
     require(phase in (0, 1) and 1 <= rows <= (2048 if phase else 8), "phase geometry")
-    grouped = phase and rows >= 1024
+    grouped = phase and rows >= tail_min
     singleton = not phase and rows == 1
     if grouped:
         expected = ("grouped", 2, 1, 2)  # paired word loads, paired scalar down
@@ -31,7 +32,7 @@ def selectors(line):
     return phase, rows, path
 
 
-def dispatch(lines):
+def dispatch(lines, tail_min=1024):
     """Count complete prefill layers. Host decode capture can be less frequent than replay."""
     prompt = decode = None
     successful = Counter()
@@ -60,7 +61,7 @@ def dispatch(lines):
                 require(width == decode and not status, "unpaired decode")
                 decode = None
         elif line.startswith("G01_Q4 "):
-            phase, rows, _ = selectors(line)
+            phase, rows, _ = selectors(line, tail_min)
             observed += 1
             if phase:
                 require(prompt and rows == prompt[2], "wrong prefill owner or rows")
@@ -117,8 +118,11 @@ def service_receipt(files):
                 max_peer_content_gap_ms=max(gaps), words=echo)
 
 
-def review(root):
-    plan, files, info = release(root)
+def review(root, tail_min=1024):
+    return review_record(*release(root), tail_min)
+
+
+def review_record(plan, files, info, tail_min):
     require(info['exit'] == 0 and plan['cases'] == ['c1', 'c8'] and set(plan['models']) == {'q4'}
             and not json.loads(files['masked-build-exit.json'])['exit'], "not a completed Q4 trial")
     identity = json.loads(files['identity.json'])
@@ -145,7 +149,7 @@ def review(root):
                     ('--context', '16384'), ('--max-active', str(width)), ('--temperature', '0'),
                     ('--prefill-chunk', '2048'), ('--thinking', 'off'), ('--kv-live-session-cache', 'off')
                 )), "server configuration")
-        seen = dispatch(files[case+'.server.log'].splitlines())
+        seen = dispatch(files[case+'.server.log'].splitlines(), tail_min)
         chunks = seen['completed_prefill_chunks']
         require(seen['host_calls'] == frozen['host_moe_records'][case]
                 and len(seen['cancelled_chunk_host_calls']) == int(width == 8)

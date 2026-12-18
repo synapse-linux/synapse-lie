@@ -1,3 +1,29 @@
+## December 18 — Development Spark Q4 short prefill r1 released
+
+Exit 0 at 06:55:01 UTC. All 47 artifacts verified. Two external
+scans clear, original lock released. The private server, container
+and build retired. No reservation remains. Original model unchanged.
+GPU peak sample 66 C. Numeric, C1 and C8 reviews passed.
+Collection `4951b9b6626ae2e013ee98bb1494f81193b5240d59267c975c032173a4c95ad7`.
+Released registry `96cd04e90e4b82e524f2f778ea36c3077114941645cde7a11406411fdd04f285`.
+
+## December 18 — Development Spark Q4 short prefill r1
+
+`g01-spark-q4-slot-short-20261218-r1`, frozen plan
+`1abec711f5ee7db83d823a4433b120096d887774636227dd7a542904960e8f56`.
+G01, development Spark only. Registry matches released Q4 slot r1.
+Preflight clear. Original lease before stage through retirement,
+boot, registry, model, image and device checks. Masked private
+build at `bb12eabb1` up to 720 s. Check direct and grouped BF16
+words, bad pick and upstream failure on four fixed shapes within
+120 s before the original model. Same Q4 AR HTTP C1 and staggered
+C8, context 16,384, chunk 2,048, 440 s per arm. Match requests
+and generated tokens against the previous window. Host traces and
+fixed operand observations only. Keeper 1,950 s, 110,000 MiB, ACPI
+100 C, GPU firmware margin above 5 C. Collect, review and retire,
+then verify release twice. No deployment, installation, tuning or
+future reservation.
+
 ## December 18 — Development Spark Q4 HTTP slot qualification r1 released
 
 Exit 0 at 06:44:16 UTC. Two clear scans, 43 artifacts verified,

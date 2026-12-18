@@ -1,3 +1,86 @@
+## December 18 — Spark Q4 serial prefill and cache reuse
+
+The two private servers on the development Spark used the same
+original Qwen3.8 Flash Next Q4 model, greedy AR, KV8, context
+16,384, chunk 2,048 and default scheduling. Each ran C1 with
+retention off and then staggered HTTP at eight slots with automatic
+RAM retention, live retention off and no SSD. The Q2 multislot
+attention experiment remained off. No inference service was replaced.
+
+The previous Q2-only checkpoint gate excluded Q4. Commit `51ab791c3`
+admits the original 640/640 Q4 expert layout after retirement and
+keys compatibility on its prefill policy. This does not admit FP8,
+the experimental down MMA or BF16 logits. The first CPU regression
+failed before that change. Three boundary checks failed at the old
+tail threshold. All eight focused tests passed after each change,
+both normally and under ASan/UBSan.
+
+The first instrumented binary `49ae28d2e` grouped routed gate/up and
+down starting at 1,024 rows. A 2,048-row prefill could then finish
+before a shorter direct chunk. The second binary `bb12eabb1` starts
+grouping at 512 rows on the grouped Q4 path. It records the tail
+threshold in checkpoint compatibility. Both binaries keep the same
+shared Q8 prefill mode at 2,048 rows and the same smaller-row Q8
+selection. A shared projection using a decode-shaped leaf during
+prefill does not advance another user's decode. The host trace
+checks dispatch choices, including graph capture. It cannot count
+device replays.
+
+| Owner interval | Direct or previous (ms) | Grouped or current (ms) |
+|---|---:|---:|
+| C1 803 rows at 2,048, first request | 5,845.55 | 1,837.63 |
+| C1 803 rows at 2,048, second request | 5,846.85 | 1,837.62 |
+| Eight slots, 739 rows at 2,048 | 5,413.38 | 1,681.57 |
+| Eight slots, 1,268 rows, already grouped | 2,807.10 | 2,811.40 |
+| C1 median of nine completed 2,048-row calls | 4,225.24 | 4,221.55 |
+| Eight slots, replacement turn including saves | 16,882.28 | 17,305.20 |
+| Replacement provider calls only | 13,386.62 | 13,394.89 |
+| Replacement prefix saves only | 3,495.55 | 3,910.21 |
+
+Each trial serialized all 21 prefill calls including the interrupted
+one. The tenth admission reused 2,787 of 8,215 tokens and retained
+its turn over four suffix calls. Two peer batches advanced between
+suffix chunks. The complete hit reused 2,851 tokens without prefill.
+Ten cold turns excluded decode in each trial. The ninth simultaneous
+request received HTTP 429. Cancellation during chunk two retired in
+4.229 and 4.206 s respectively. Both runs resumed eight rows on the
+first batch after the 6,235-token replacement, with 47 eight-row
+batches per run. Its chunks were 2,048 three times, 27 and 64.
+None crossed the new threshold. The two saves account for 415 ms
+of the 423 ms longer pause. These observations cannot establish a
+change in cache performance. The largest peer content gaps were
+16.986 and 17.414 s.
+
+Both binaries produced the same 720 selected IDs and response text
+over eleven completed requests at each width. The outputs repeat
+“echo”. This checks state continuity on one fixture. Broader task
+quality and the SP16–SP18 gates remain open.
+
+Before original weights, the second build passed a separate
+fixed-operand comparison of 108,310,400 BF16 words across valid
+routed activations and outputs. The invalid expert and upstream fault
+guards suppressed work on all four shapes. The two CUDA event pairs
+in opposite order are milliseconds for the fixture only.
+
+| Rows | Direct A | Grouped B | Grouped B | Direct A |
+|---:|---:|---:|---:|---:|
+| 512 | 89.98 | 24.53 | 23.67 | 85.03 |
+| 739 | 123.93 | 30.35 | 30.31 | 123.57 |
+| 803 | 135.21 | 33.22 | 31.91 | 134.14 |
+| 1,023 | 172.62 | 40.30 | 39.70 | 170.75 |
+
+Replay from the qualification worktree with the retained private
+records. The reader checks the preceding control digest, matching
+physical input and output, server configuration, cache and executor
+events, dispatch, both releases and the independent numeric gate.
+The original-model trials each ran once. Keep these records separate
+from uninstrumented PP2048, chunk2048, equal-output gain comparisons.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/spark_q4_short.py" evidence/g01-spark-q4-slot-short-20261218-r1 evidence/g01-spark-q4-slot-20261218-r1
+~~~
+
 ## December 18 — Spark Q2 prefill under a workspace cap
 
 The G01 private server at `357b30ce5` repeated the staggered
