@@ -1,0 +1,138 @@
+{
+  "arms": {
+    "auto": {
+      "calls": 99,
+      "chunks": 32,
+      "cold_prompts": 8,
+      "next_widths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "solo_tokens": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "total_accepted": 330,
+      "total_drafted": 686,
+      "trace_sha256": "b3d03945a4989ae60a1cb92ce60b83f3736ef9bf44d997f9e83cdb8151ba8b50",
+      "transition": [],
+      "user5_solo_accepted": 2,
+      "user5_solo_drafted": 4
+    },
+    "fixed": {
+      "calls": 99,
+      "chunks": 32,
+      "cold_prompts": 8,
+      "next_widths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "solo_tokens": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "total_accepted": 330,
+      "total_drafted": 686,
+      "trace_sha256": "8379d257a5a2684e360603bcdbcee6452d32b8214efe86d99000ebc2adc13936",
+      "transition": [],
+      "user5_solo_accepted": 2,
+      "user5_solo_drafted": 4
+    },
+    "seed": {
+      "calls": 99,
+      "chunks": 32,
+      "cold_prompts": 8,
+      "next_widths": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "solo_tokens": [
+        1,
+        1,
+        2,
+        2,
+        1,
+        1
+      ],
+      "total_accepted": 330,
+      "total_drafted": 687,
+      "trace_sha256": "6722d4c00243b6e79d99079d646d942f4b02ae1afa60e9420e49aff152928f75",
+      "transition": [
+        [
+          94,
+          [
+            8310,
+            8312,
+            8310,
+            1,
+            1,
+            0
+          ]
+        ]
+      ],
+      "user5_solo_accepted": 2,
+      "user5_solo_drafted": 5
+    }
+  },
+  "build": "dd2656a98c1327961d0b2b21506d53733e6073ea",
+  "inputs": "9488e607efd1ff261f446f984f94af8c71383b2e8a911cf6ca3055e3e27fe796",
+  "matching_output_ids": 3072,
+  "prompts_matching": 8,
+  "release": {
+    "hashes": 32,
+    "plan_sha256": "ff5fd7cb17f8e6d905b465ddd3b8a107f9dd8b5481162726e9bc9aef56891b23",
+    "release_sha256": "a78202934c06b3eae9dde5d06338a063c0fdeb910cfe70d5b94bbd15fb0e6181",
+    "released": "2026-12-18T01:27:57.297222+00:00",
+    "strong_sha256": "3406e1b5b76169152798cec86bafe22ef7771898cd6e43f37422bc5f114e2e91"
+  },
+  "scope": "g01-q2-c8-transition8k-20261218-r1",
+  "short_controls": [
+    {
+      "accepted": 1,
+      "drafted": 1,
+      "group": 91,
+      "offset": 116,
+      "plan": "c810a6a2325e8fa82c418d7932c077c3517325b272acaf15c6647c0b1aab079b",
+      "previous_accepted": 1,
+      "previous_base": 2162,
+      "user": 3
+    },
+    {
+      "accepted": 0,
+      "drafted": 1,
+      "group": 92,
+      "offset": 121,
+      "plan": "bbbd9011bbda7a0fd53a3215e1b88db8cb5d6374aca18bf943e994bd061f5f05",
+      "previous_accepted": 0,
+      "previous_base": 2168,
+      "user": 1
+    }
+  ],
+  "timing_claim": false
+}
