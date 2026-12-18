@@ -1,3 +1,49 @@
+## December 18 — Q2 C8 verifier phase clocks
+
+G01.B/C Halo `g01-q2-c8-wide-clock-20261218-r1`, plan
+`e85131ae6c49235cc21f3c5f1c070317571995d1c118f33d55f45bb44068d285`.
+The exact released predecessor is the two-probe comparison below.
+Verify the same boot, registry guard under the owner waiver, KFD,
+model, RAM, thermal and storage gates before stage. One locally built
+unwrapped bench with the same 47 images as the probe. Masked identity
+then 11 sequential original Q2 cohorts R ABBA R BAAB R. R is AR,
+A is narrow MTP, B adds only the 16-position down. Same eight 8192
+token prompts, serial 2048 chunks, native 16K and greedy TG128, cache
+off. Require matching outputs and proposal counts. Separate PP, TG
+and wall gains. The prior combined screen requires four TG wins,
+absolute pooled PP change below 0.5% and positive wall change.
+No automatic promotion. CPU 100 °C, 249 s per command, 1850 s total,
+40 MiB retained, no profiler scratch, 300 GiB free. Review and
+strong retirement inside the guard, release and external check.
+No remote build, service change or future grant.
+
+## December 18 — Joined down diagnostic released
+
+Both cohorts below passed at 87.36 and 87.38 seconds including
+instrumentation. CPU peak 91.25 °C. All 26 artifact hashes verified.
+Strong `69642eb109efbeee0d9c104f19525611a08b53d68b844acc470210487e0fc48a`.
+Release `10a6febe4d27da61e2dc8c8f9019e41a5938baf8b9768f44badc31a94bc4e34d`
+at 00:41:19 UTC. Both external scans were empty. 377.30 GiB free,
+246,517,493 bytes of campaign headroom. Removed only the verified
+duplicate local archive. No GPU work or reservation carried forward.
+
+## December 18 — Q2 C8 verifier down comparison
+
+G01.B/C Halo diagnostic `g01-q2-c8-wide-down-20261218-r1`, plan
+`b90f25f2cbd2fa132cd157a2fcb0d93c4f30e895df92a8b2bc402adf6c6adc3f`.
+The owner waiver and live boot, registry, exact released target-paths
+predecessor, KFD, model, RAM, thermal and storage checks apply before
+stage. One masked identity and two sequential Q2 MTP cohorts on the same
+local build at `dd2656a98`. Change only the joined 16-position down
+switch from off to on. Keep 8 distinct 8192-token prompts, 4 exclusive
+2048 chunks per turn, native 16K, greedy TG128, no prefix reuse. Require
+serial turns, matching output, state, logits and launch geometry for
+each arm including the unjoined tail. No throughput inference.
+CPU 100 °C, 249 s per model command, 720 s total, 32 MiB retained,
+300 GiB free, no profiler scratch. Review, owned retirement and strong
+closure under the registry guard, release and external check.
+No remote build, deployment, other work or future grant.
+
 ## December 18 — Q2 launch diagnostic released
 
 The masked check, single cohort and independent review below exited 0.

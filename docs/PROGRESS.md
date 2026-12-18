@@ -1,3 +1,14 @@
+## December 18 — Q2 down selection at C8
+
+The [eight-user verifier comparison](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-verifier-down-audit)
+at `dd2656a98` saw 8 serial cold turns and 32 prompt chunks in each
+arm. Decode resumed between turns and never started inside one.
+All 1,024 IDs, prompt states and logits matched. Across the 77 calls
+with eight users, joining the routed down for 76 full targets reduced
+Q2 down submissions from 7,392 to 3,744. Both epilogues remained.
+The last 15-position target kept the original split. This opt-in
+changes MTP decode only. Host counts do not measure throughput.
+
 ## December 18 — Q2 C8 serial prefill and decode paths
 
 [Reproduce the diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#c8-host-submissions).

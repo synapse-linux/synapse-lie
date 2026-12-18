@@ -1,5 +1,27 @@
 # Greedy vector proposal confidence on Halo
 
+## Q2 C8 verifier down audit
+
+From the unified checkout, use the retained diagnostic scopes offline.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+python3 -B "$q/c8_down16_result.py" evidence
+~~~
+
+Compare the narrow GDN control with the same MTP configuration plus
+`LIE_DIAG_QWEN_Q2_VERIFY_DOWN16=1`. The latter combines two 80-slot
+routed down launches into one only for 16 verifier positions. It leaves
+the two epilogues separate. Inspect the 15-position tail independently.
+Require eight exclusive FIFO turns, four chunks each, zero decode
+starts within any turn and 1 through 8 eligible rows after each release.
+Check output IDs, state and logits against the prior control. Resolve
+host addresses separately in each build. Compare loadable sections,
+resource metadata and dynamic bindings across all 47 device objects.
+The full bundles differ across builds. The two arms within this probe
+share one binary. Timing requires a separate unwrapped run.
+
 ## C8 host submissions
 
 Replay the Q2 C8 diagnostic from the unified checkout without a GPU.

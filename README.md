@@ -21,6 +21,8 @@ benchmark results.
 The [eight-user 8K trace](docs/PROGRESS.md#december-18--q2-c8-serial-prefill-and-decode-paths)
 records four consecutive chunks per cold prompt and zero decode starts
 inside those turns. A decode batch can run between complete prompts.
+The same rule held in the [Q2 MTP verifier comparison](docs/PROGRESS.md#december-18--q2-down-selection-at-c8)
+with either one or two down launches per full verification layer.
 
 The [fixed Q2 C8 comparison](docs/PROGRESS.md#december-17--fixed-q2-c8-prompt-ownership)
 checks 24 one-chunk prompts alongside the four-chunk controls. Raw
