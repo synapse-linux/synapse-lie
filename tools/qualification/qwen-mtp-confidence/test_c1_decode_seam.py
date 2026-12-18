@@ -38,3 +38,22 @@ class BoundaryTests(unittest.TestCase):
         self.assertIsNone(compare_lengths(whole, whole)["first_difference"])
         with self.assertRaises(ValueError):
             compare_lengths(whole, ([1] * 127, split[1]))
+
+    def test_archived_predecode_drift(self):
+        from c1_decode_seam import check_chunk_state
+        before = {(role, layer): ((1,), "a") for role in (5, 6)
+                  for layer in range(48) if (layer + 1) % 4}
+        before.update({(role, 0): ((1,), "a") for role in (1, 2, 8)})
+        after = {key: ((1,), "b") if key[1] or key == (2, 0) else v
+                 for key, v in before.items()}
+        check_chunk_state(before, after)
+        for key in ((1, 0), (8, 0), (2, 0), (5, 0), (6, 1)):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                digest = "a" if after[key][1] == "b" else "b"
+                check_chunk_state(before, {**after, key: ((1,), digest)})
+        with self.assertRaises(ValueError):
+            check_chunk_state(before, {**after, (5, 1): ((2,), "b")})
+        for parts in (before, after):
+            del parts[6, 46]
+        with self.assertRaises(ValueError):
+            check_chunk_state(before, after)

@@ -51,6 +51,17 @@ first differing activation and quality comparison. This test
 establishes decoder parity on one input per shape. It provides
 no rate, C8 or task-quality qualification.
 
+The saved AR state already differs **before decode** across chunk
+sizes on both models. Descriptors, physical tokens, n-gram history
+and the layer 0 convolution and recurrent digests match. Layer 1 is
+the first linear layer with different saved digests. Both roles
+differ on 35 of 36 linear layers, and the final prompt logits differ.
+MTP agrees with AR for each shape. These hashes cover completed
+state. They cannot locate the first changed activation, quantify the
+numerical error or establish a quality loss. Start with the layer 0
+output and residual path through the layer 1 input projection.
+The offline check pins this observation only to the archived run.
+
 Reproduce the two reader windows and the eight new captures with
 `bash evidence/g01-qwen-decode-seam-device-20261218-r1/recheck.sh`.
 [Offline audit](../tools/qualification/qwen-mtp-confidence/c1_decode_seam.py)

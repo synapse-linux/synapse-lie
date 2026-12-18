@@ -42,6 +42,22 @@ def snapshot(lines, mode, model, expected, chunk):
     return initial.state_parts(lines, value["logits"])
 
 
+def check_chunk_state(whole, split):
+    """Check only the observed 3b68b0c1 captures. Drift is not a future requirement."""
+    # include/lie/state.h and src/models/kvc_qwen.c identify (role, layer).
+    # Compare AR so that even a draft-specific checkpoint field cannot explain
+    # a mismatch. state_delta already pairs each AR snapshot with its MTP peer.
+    check(whole.keys() == split.keys() and all(whole[k][0] == split[k][0] for k in whole),
+          "changed checkpoint layout")
+    same = {k for k in whole if whole[k][1] == split[k][1]}
+    check({(1, 0), (8, 0)} <= same, "changed prompt or n-gram history")
+    for role in (5, 6):  # convolution and recurrent state, 36 linear layers
+        layers = {i for kind, i in whole if kind == role}
+        check(layers == {i for i in range(48) if (i + 1) % 4}, "missing linear state")
+        check({i for kind, i in same if kind == role} == {0}, "changed linear drift boundary")
+    check((2, 0) in whole and (2, 0) not in same, "missing prompt logit drift")
+
+
 def compare_lengths(whole, split):
     """Chunk-sensitive output is distinct from a decoder discrepancy."""
     ids, target = whole
@@ -77,6 +93,7 @@ def report(evidence):
     result = dict(window=record, build=BUILD, pairs={}, chunk_comparison={})
     for model in ("q2", "q4"):
         lengths = []
+        ar_states = []
         for chunk in (2048, 512):
             seen, data, routes, streams = {}, {}, [], []
             for mode in ("ar", "mtp"):
@@ -117,6 +134,8 @@ def report(evidence):
             data["target_submissions"] = sum(e["dispatch_count"] for e in routes[0])
             result["pairs"][f"{model}-{chunk}"] = data
             lengths.append((streams[0], routes[0]))
+            ar_states.append(seen["ar"])
+        check_chunk_state(*ar_states)
         result["chunk_comparison"][model] = compare_lengths(*lengths)
     return result
 
