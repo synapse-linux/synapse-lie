@@ -644,6 +644,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </tbody></table></div>
   <p>Sharing KV reads across three query heads preserves the December scalar output IDs and logit hashes at each width. Prefill remains about 10% below October. Outputs still differ from October and between C1 and C8. The October reference used Distrobox. Both December runs used Docker in separate windows.</p>
   <p><a href="data/g01-point-ud-2026-12-17.json">Scalar runs and October baseline</a> · <a href="data/g01-point-ud-integrated-2026-12-17.json">Integrated F32 measurements</a></p>
+  <p id="g01-point-ud-parity"><strong>December 18 follow-up.</strong> The <a href="data/g01-point-ud-parity-2026-12-18.json">Point AR trace</a> identified a difference in the Q5_K calculation for grouped decode. After matching C1 accumulation order, all 128 score vectors and token choices agreed across widths. The <a href="data/g01-point-ud-carry-2026-12-18.json">separate native repeat</a> measured C1 431.615 / 10.402 and C8 426.119 / 32.875 median PP / TG in tokens/s, with aggregate C8 rates. The October prefill gap remains about 10%. The first different token from October is still at index 11.</p>
 </section>
 <section class="manual-section" aria-labelledby="g01-halo-q4-c8">
   <h2 id="g01-halo-q4-c8">Matched Halo Q4 C8 repeat</h2>
