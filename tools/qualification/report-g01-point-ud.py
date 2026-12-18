@@ -542,7 +542,205 @@ def stage_review(production, witness, capture, stages):
     return result
 
 
+def compare_vector(lines, stage):
+    """Match both projections to the observed layer-two expert output."""
+    import math
+    import re
+    labels = {"gate_q8": 2880, "gate": 25600, "down_q8": 11520, "down": 102400}
+    core, parts, records = [], [], []
+    for line in lines:
+        fields = line.split()
+        if line.startswith("PROJECTION "):
+            records.append(fields)
+        elif line.startswith("UD_STAGE ") and len(fields) == 6 and fields[3] in labels:
+            parts.append(fields)
+        else:
+            core.append(line)
+    check(compare_stages(core)["observations"] == stage["observations"] and
+          len(parts) == 8 and len(records) == 4, "vector probe changed stage outputs")
+    result = {}
+    experts, = [v for v in stage["observations"] if v["part"] == "experts" and v["index"] == 2]
+    for i, width in enumerate((1, 8)):
+        key = f"C{width}"
+        for j, (label, size) in enumerate(labels.items()):
+            fields = parts[4*i+j]
+            check(fields[:5] == ["UD_STAGE", str(width), "2", label, str(size)] and
+                  re.fullmatch("[a-f0-9]{64}", fields[5]), "packed row layout")
+            result.setdefault(label, {})[key] = fields[5]
+        check(result["down"][key] == experts[key], "down output mismatch")
+        for j, (name, shape, blocks, count) in enumerate((
+                ("gate", [13, 2560, 640, width, 10, 80], 80, 6400),
+                ("down", [8, 640, 2560, width*10, 1, 32], 200, 25600))):
+            fields = records[2*i+j]
+            check(len(fields) == 12 and fields[:3] == ["PROJECTION", str(width), name]
+                  and list(map(int, fields[3:9])) == shape, "projection shape")
+            packed, changed = map(int, fields[9:11])
+            peak = float(fields[11])
+            check(0 <= packed <= blocks and 0 <= changed <= count and math.isfinite(peak)
+                  and peak >= 0 and bool(changed) == bool(peak)
+                  and (i or not (packed or changed)), "projection deltas")
+            if i:
+                check(bool(changed) == (result[name]["C1"] != result[name]["C8"])
+                      and bool(packed) == (result[name+"_q8"]["C1"] != result[name+"_q8"]["C8"]),
+                      "hashes and deltas disagree")
+                result[name].update(gguf_type=shape[0], k=shape[1], m=shape[2], changed=changed,
+                                    elements=count, peak_abs=peak, active_blocks=blocks,
+                                    changed_blocks=packed)
+    return result
+
+
+def vector_review(production, witness, capture, stages, vectors):
+    result = stage_review(production, witness, capture, stages)
+    vector, lines = matched_observation(production, vectors, result,
+        "902eada166724ac7c0f3621d985d3d666e685bcd34aad3ebac8d9f23d442a549",
+        "2ea0913a66d7bc241d107ae293555b868228c10df7810fb1d65b1b4092d27f5f",
+        result["stages"]["release_sha256"], "vector")
+    check(vector["stages_sha256"] == result["stages"]["stages_sha256"] ==
+          sha(vectors / "point-ar-stages.c"), "wrong stage observer")
+    vector["projections"] = compare_vector(lines, result["stages"])
+    result["vector"] = vector
+    return result
+
+
+def carry_scores(lines, samples):
+    """Score one full history pair and locate any remaining change."""
+    import math
+    import re
+    check([s["users"] for s in samples] == [1, 8], "width order")
+    rows = [s.split() for s in lines if s.startswith("POINT_")]
+    check(len(rows) == 258, "score count")
+    pairs = []
+    for arm, sample in enumerate(samples):
+        width = sample["users"]
+        for i in range(128):
+            row = rows[129*arm+i]
+            check(len(row) == 13 and row[:4] == ["POINT_AR", str(width), str(i), "248320"]
+                  and re.fullmatch("[a-f0-9]{64}", row[4]) and
+                  row[5] == row[6] == str(sample["output_ids"][i])
+                  and 0 <= int(row[6]) < 248320 and 0 <= int(row[8]) < 248320 and row[8] != row[6]
+                  and all(math.isfinite(float(row[k])) for k in (7, 9, 11, 12))
+                  and float(row[7]) >= float(row[9]) and
+                  (i or row[4] == sample["prefill_logits_sha256"]), "score binding")
+            changed, peak, rms = int(row[10]), float(row[11]), float(row[12])
+            check(0 <= changed <= 248320 and 0 <= rms <= peak and
+                  bool(changed) == bool(peak) == bool(rms), "score delta")
+            if not arm:
+                check(not changed, "C1 self difference")
+                pairs.append(dict(index=i, C1=row[4], token1=int(row[5])))
+            else:
+                check(bool(changed) == (row[4] != pairs[i]["C1"]) and
+                      (changed or row[4:10] == rows[i][4:10]), "cross-width score mismatch")
+                pairs[i].update(C8=row[4], token8=int(row[5]), changed=changed)
+        check(rows[129*arm+128] == ["POINT_DONE", str(width), "128", str(128*arm), str(128*arm)],
+              "forward count")
+    return dict(first_logit_difference=next((x["index"] for x in pairs if x["changed"]), None),
+                first_id_difference=next((x["index"] for x in pairs if x["token1"] != x["token8"]), None),
+                exact_score_pairs=sum(x["changed"] == 0 for x in pairs),
+                matched_token_pairs=sum(x["token1"] == x["token8"] for x in pairs),
+                scores_sha256=sha256(json.dumps(pairs, sort_keys=True).encode()).hexdigest())
+
+
+def carry_review(production, candidate):
+    sys.path.insert(0, str(Path(__file__).with_name("qwen-mtp-confidence")))
+    from point_vector_images import compare
+    released_plan(production, INTEGRATED_PLAN, INTEGRATED_RELEASE)
+    plan, release = released_plan(candidate, "70aabba90d9ee4c10441edf467a268c9de6028d62b39d31b1e0ada1e35f5ff85",
+                                  "1f3fb2ca2da452efc101b33ceb558a147a75f327c63ff16e30960c71861a568b")
+    native = read(production / "remote/manifest.json")
+    remote = candidate / "remote"
+    events, _, active = verified_events(remote, plan)
+    expected = native["command"].copy()
+    expected[expected.index("--warmups")+1] = "0"
+    expected[expected.index("--repetitions")+1] = "1"
+    check(plan["command"] == expected and
+          plan["prior_release_sha256"] == "2ea0913a66d7bc241d107ae293555b868228c10df7810fb1d65b1b4092d27f5f"
+          and all(plan[k] == native[k] for k in ("source_commit", "transport", "image",
+               "model_stat", "model_plan", "build_info", "thermal_ceiling_c")), "candidate provenance")
+    diag = plan["diagnostic"]
+    check(sha(candidate / "bench") == plan["artifacts"]["runtime/bin/synapse-lie-bench"]
+          and sha(production / "bench") == diag["control_sha256"]
+          and sha(candidate / "count.c") == diag["source_sha256"]
+          and sha(candidate / "ordered.diff") == diag["diff_sha256"]
+          and sha(candidate / "ordered/moe_vector.hip.o") == diag["object_sha256"]
+          and sha(candidate / "link.py") == diag["link_sha256"]
+          and sha(candidate / "ordered/audit.json") == diag["audit_sha256"], "link provenance")
+    audit = compare(production / "bench", candidate / "bench")
+    check(read(candidate / "ordered/audit.json") == json.loads(json.dumps(audit)), "GPU audit")
+    samples = [v for v in events if v["event"] == "sample"]
+    base = rows(production / "remote/measurements.jsonl")
+    controls = [s for s in base if s["event"] == "sample" and s["users"] == 1]
+    check(controls and len(samples) == 2, "sample count")
+    for s in samples:
+        width = s["users"]
+        prompt, = [v for v in events if v["event"] == "input" and v["users"] == width]
+        check(prompt["physical_ids"] == next(v["physical_ids"] for v in base if v["event"] == "input")
+              and prompt["context_capacity"] == 4096 and not s["warmup"]
+              and s["output_tokens"] == 128 * width and len(s["output_ids"]) == 128
+              and s["finite_frontiers"] and s["identical_input_peers_verified"]
+              and s["prefill_logits_sha256"] == controls[0]["prefill_logits_sha256"], "input or PP drift")
+    check(all(samples[0][k] == c[k] for c in controls for k in ("output_ids", "decode_logits_sha256")),
+          "C1 changed")
+    result = carry_scores((remote / "stderr.log").read_text().splitlines(), samples)
+    saved = read(remote / "result.json")
+    check(all(result[k] == saved[k] for k in ("first_logit_difference", "first_id_difference")),
+          "different local and remote verdicts")
+    return dict(**result, control_release_sha256=INTEGRATED_RELEASE,
+                control_build=plan["source_commit"], plan_sha256=sha(remote / "manifest.json"),
+                release_sha256=sha(remote / "release.json"), strong_sha256=release["strong"],
+                measurements_sha256=sha(remote / "measurements.jsonl"), stderr_sha256=sha(remote / "stderr.log"),
+                client_sha256=sha(candidate / "bench"), dispatch=audit, kfd_samples=active, timing_included=False,
+                final_logits_equal=samples[0]["decode_logits_sha256"] == samples[1]["decode_logits_sha256"],
+                prefill_logits_sha256=samples[0]["prefill_logits_sha256"], **diag)
+
+
+def native_carry_review(production, candidate, repeat):
+    witness = carry_review(production, candidate)
+    from point_vector_images import compare
+    result = report(repeat,
+                    plan_sha="42155a7157a47cf7afabef04dc04d8ff3d911d59c9d570d326beff8995f44c9e",
+                    release_sha="8aa34ec0407228a9d3b45faf1f57854b21e9facc09d739605eafba524f5143ad")
+    root = repeat / "remote"
+    plan = read(root / "manifest.json")
+    native = read(production / "remote/manifest.json")
+    check(plan["prior_release_sha256"] == witness["release_sha256"]
+          and all(plan[k] == native[k] for k in ("source_commit", "command", "transport", "image",
+               "model_stat", "model_plan", "build_info", "thermal_ceiling_c")), "native repeat protocol")
+    check(sha(repeat / "bench") == result["benchmark_sha256"] == sha(candidate / "ordered/bench")
+          and compare(production / "bench", repeat / "bench") == witness["dispatch"]
+          and sha(repeat / "ordered.diff") == witness["diff_sha256"]
+          and all(witness[k] == plan["diagnostic"][k] for k in
+                  ("object_sha256", "audit_sha256", "link_sha256", "control_sha256", "diff_sha256")),
+          "native link or dispatch mismatch")
+    control = rows(production / "remote/measurements.jsonl")
+    prompt = next(s["physical_ids"] for s in control if s["event"] == "input")
+    c1, ids = measure(control, 1, prompt)
+    check(witness["exact_score_pairs"] == witness["matched_token_pairs"] == 128
+          and witness["final_logits_equal"], "diagnostic has residual differences")
+    for width in (1, 8):
+        current, tokens = measure(rows(root / "measurements.jsonl"), width, prompt)
+        old, _ = measure(control, width, prompt)
+        check(tokens == ids and all(current[k] == c1[k] for k in
+              ("prefill_logits_sha256", "decode_logits_sha256")), "paired results differ")
+        check((current["decode_single_calls"], current["decode_batches"], current["decode_batch_rows"]) ==
+              ((128, 0, 0) if width == 1 else (0, 128, 1024)), "changed decode width")
+        result["results"][f"C{width}"]["vs_december_pct"] = {
+            k: 100 * (current[k]["median"] / old[k]["median"] - 1) for k in ("prefill", "decode")}
+    result["diagnostic"] = witness
+    result["scope"] = plan["diagnostic"]["change"]
+    result["all_samples_match_control_C1"] = True
+    return result
+
+
 if __name__ == "__main__":
+    if len(sys.argv) == 5 and sys.argv[1] == "--ar-repeat":
+        print(json.dumps(native_carry_review(*map(Path, sys.argv[2:])), indent=2, sort_keys=True))
+        sys.exit(0)
+    if len(sys.argv) == 4 and sys.argv[1] == "--ar-carry":
+        print(json.dumps(carry_review(*map(Path, sys.argv[2:])), indent=2, sort_keys=True))
+        sys.exit(0)
+    if len(sys.argv) == 7 and sys.argv[1] == "--ar-vector":
+        print(json.dumps(vector_review(*map(Path, sys.argv[2:])), indent=2, sort_keys=True))
+        sys.exit(0)
     if len(sys.argv) == 6 and sys.argv[1] == "--ar-stages":
         print(json.dumps(stage_review(*map(Path, sys.argv[2:])), indent=2, sort_keys=True))
         sys.exit(0)

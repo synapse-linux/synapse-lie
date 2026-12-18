@@ -1,3 +1,34 @@
+## December 18 — Point Q5_K grouped decode parity
+
+[Point AR replay](../tools/qualification/POINT-AR.md) isolates the
+layer 2 gated Q5_K carry on the original UD shards. The same 80
+packed blocks entered both projections. Changing the carry order
+only in grouped Point Q5_K restored all 128 logits vectors and IDs
+and the final logits hash between C1 and eight real decode rows.
+Earlier observations below describe the control. This closes the
+specific diagnostic split. October drift, task quality and the
+prefill deficit remain separate. The separate native repeat passed.
+No change to the exclusive cold prefill policy or the Spark service.
+
+The native repeat (one warmup and three timed reps per width,
+PP2048, TG128, AR, chunk2048, capacity 4096) measured C1
+431.615 / 10.402 and aggregate C8 426.119 / 32.875 tok/s.
+All eight samples agree with December C1 on IDs and both boundary
+hashes. The isolated arithmetic in `44fe9c863` is measured on the
+`9e624ce1b` control link plus the recorded patch. The compatible
+seven-argument helper call was restored after the compile fixture
+failed. Device entry code and constants matched on recompile for
+Point and the unchanged Halo control. The October PP gap is still
+10.06% at C1 and 10.12% at C8. The first different October ID
+remains index 11. No speed attribution or task-quality claim.
+
+Four CTests passed normally and with ASan/UBSan outside the sandbox
+that blocked LeakSanitizer. Twenty Point replay tests and 222 C8
+offline tests passed. The server still serializes complete prompt
+turns in multi-user mode, including restored suffixes. On the
+previous Halo 8K trace the 24 cold turns held all 96 chunks without
+a new decode start. The Point direct client measures a separate path.
+
 ## December 18 — Point original UD first decode difference
 
 [Offline replay](../tools/qualification/POINT-AR.md) at the integrated

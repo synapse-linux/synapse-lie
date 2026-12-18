@@ -48,3 +48,69 @@ owner disappearing between two views of the devices, with successful
 container exit and a fresh clear observation. Preserve both external
 checks. The first R4 link also failed the ordered HIP image check and
 was never admitted.
+
+## Layer two packed vectors
+
+Append `"$d-r5"` to the replay arguments and use `--ar-vector`.
+R5 compiles `point-ar-vector.c` with the unchanged stage probe and
+wraps the MMQ adapter's call to `lie_hip_qwen_moe_vector`. The Q2
+adapter still references the real function in the temporary link so
+the device section remains byte-identical. Unordered local trial
+links were discarded. Only the matching link ran.
+
+The gate/up projection takes Q5_K weights (GGUF type 13). Its
+80 Q8_1 input blocks match. Inspect the active Q8_1 blocks after
+SiLU and packing separately from padding. One of the 200 active
+blocks for the Q8_0 down projection differs. Compare C1 and grouped
+C8 Q5_K machine instructions in the same Point device object with
+`llvm-objdump -d --disassemble-symbols=<symbol>`. The original C1
+carry applies the scaled dot then subtracts the scaled minimum.
+The original C8 carry subtracts the minimum first. This diagnosis
+is specific to the compiled device code on gfx1150.
+
+## Ordered Q5_K on Point
+
+The first carry run extends the score probe to index 127. Use the
+unmodified C1 as the reference for each row in the grouped batch.
+The pack helper keeps its original seven-argument invocation. The
+compile fixture exercises both that invocation and the explicit carry.
+Replaying checks every paired vector, full ID stream, final logits and
+completed batch count. The diagnostic has no valid throughput.
+
+~~~sh
+p=evidence/g01-point-ud-20261217
+d=evidence/g01-point-ud-carry-20261218
+python3 -B tools/qualification/report-g01-point-ud.py --ar-carry "$p-r5" "$d-r1"
+~~~
+
+The executable reports the original base build ID. Bind it to the
+separate patch, object, client and plan hashes. The local link script
+reconstructs the exact original from its archived object before the
+replacement. Use new output paths for rebuilds. The retained evidence
+contains linked copies. The device comparison checks all 33 modules.
+Within module 23 compare code and descriptors by name. Seven grouped
+Q5_K entries change for widths 2–8. IQ2 table references moved in
+nine entries. Check all 37 address changes against the corresponding
+PC-relative loads. C1, down, prefill and other modules stay unchanged.
+The GPU checks cover C1 and C8 only. The intermediate widths have
+host dispatch coverage.
+
+## Native repeat
+
+With the same paths, run the following check. It rebuilds the summary
+from archived JSONL and compares the observer and native GPU images.
+It does not launch a benchmark.
+
+~~~sh
+python3 -B tools/qualification/report-g01-point-ud.py --ar-repeat "$p-r5" "$d-r1" "$d-r2"
+~~~
+
+The native client runs the December protocol with one warmup, three
+timed samples per width, the same PP2048, chunk2048 and TG128 and no
+wrapper. Require exact C1 IDs and prefill and decode logit hashes in
+every sample. Inspect `remote/measurements.jsonl` for raw nanoseconds
+and output IDs, `remote/strong.json` for file digests and the local
+`post-check.log` for both independent retirement checks. Each
+directory also retains the command, metadata and exit code. The old
+C8 token trajectory changes after the split, so attribution of a TG
+change to the isolated kernel would require a fixed-token control.

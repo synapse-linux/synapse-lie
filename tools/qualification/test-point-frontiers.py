@@ -75,6 +75,27 @@ class PointStages(unittest.TestCase):
     def test_detect(self):
         self.assertEqual(review["compare_stages"](self.lines)["first_change"], [2, "experts"])
 
+    def test_projection_binding(self):
+        stage = review["compare_stages"](self.lines)
+        probe = self.lines.copy()
+        for u, gate, down in [(1, "a", "a"), (8, "b", "b")]:
+            for label, digest, size in (("gate_q8", "a", 2880), ("gate", gate, 25600),
+                                        ("down_q8", down, 11520), ("down", down, 102400)):
+                probe.append(f"UD_STAGE {u} 2 {label} {size} {digest*64}")
+            probe.extend([f"PROJECTION {u} gate 13 2560 640 {u} 10 80 0 {int(u==8)} {int(u==8)}",
+                          f"PROJECTION {u} down 8 640 2560 {u*10} 1 32 " + ("1 2560 1" if u == 8 else "0 0 0")])
+        compare_vector = review["compare_vector"]
+        self.assertEqual(compare_vector(probe, stage)["down"]["changed_blocks"], 1)
+        for row, col, value in ((-1, 9, "0"), (-1, 11, "inf"), (-2, 3, "12"),
+                                (-1, 9, "201"), (-3, 5, "c"*64), (-6, 4, "90")):
+            with self.subTest(row=row, col=col, value=value):
+                copy = probe.copy()
+                fields = copy[row].split()
+                fields[col] = value
+                copy[row] = " ".join(fields)
+                with self.assertRaises(ValueError):
+                    compare_vector(copy, stage)
+
     def test_bad_binding(self):
         for row, col, value in ((60, -1, "0"), (121, -1, "1"), (45, 1, "8"),
                                 (45, 2, "0"), (8, 3, "weights"), (121, 3, "96"),
@@ -86,6 +107,36 @@ class PointStages(unittest.TestCase):
                 copy[row] = " ".join(fields)
                 with self.assertRaises(ValueError):
                     review["compare_stages"](copy)
+
+
+class PointCarry(unittest.TestCase):
+    def setUp(self):
+        self.lines, self.samples = [], []
+        for width in (1, 8):
+            self.samples.append(dict(users=width, output_ids=[2]*128, prefill_logits_sha256="a"*64))
+            for i in range(128):
+                self.lines.append(f"POINT_AR {width} {i} 248320 {'a'*64} 2 2 2 3 1 0 0 0")
+            self.lines.append(f"POINT_DONE {width} 128 {128 if width == 8 else 0} {128 if width == 8 else 0}")
+
+    def test_full_history_and_late_error(self):
+        score = review["carry_scores"]
+        self.assertEqual(score(self.lines, self.samples)["exact_score_pairs"], 128)
+        self.lines[-2] = "POINT_AR 8 127 248320 " + "b"*64 + " 2 2 2 3 1 1 1 0.002"
+        actual = score(self.lines, self.samples)
+        self.assertEqual(actual["first_logit_difference"], 127)
+        self.assertIsNone(actual["first_id_difference"])
+
+    def test_incomplete_or_unbound(self):
+        for row, col, value in ((-1, 3, "127"), (128, 3, "128"), (127, 2, "126"),
+                                (129, 4, "b"*64), (201, 5, "1"), (229, 7, "nan"),
+                                (-2, 4, "b"*64), (239, 7, "3"), (10, 11, "-1")):
+            with self.subTest(row=row, col=col, value=value):
+                copy = self.lines.copy()
+                fields = copy[row].split()
+                fields[col] = value
+                copy[row] = " ".join(fields)
+                with self.assertRaises(ValueError):
+                    review["carry_scores"](copy, self.samples)
 
 
 if __name__ == "__main__":

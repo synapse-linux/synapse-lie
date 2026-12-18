@@ -1,3 +1,60 @@
+## December 18 — Point native repeat released
+
+`g01-point-ud-carry-20261218-r2` exited 0 at 02:27:38 UTC. Review,
+strong closure and both external checks passed. The original lock
+was reacquired and released, KFD and owned processes were clear,
+model metadata was unchanged and runtime staging retired. Peak
+81 °C. No service change, waiter, reservation or future grant.
+Strong `d720a81777821bddc48b0c67ee8da1e805678ee775638e456f6c7c799c034ad6`.
+Release `8aa34ec0407228a9d3b45faf1f57854b21e9facc09d739605eafba524f5143ad`.
+
+## December 18 — Point native repeat after numerical parity
+
+Carry R1 released at 02:19:10 UTC. Review and two external checks
+passed, peak 73 °C. All 128 score and choice pairs agreed and final
+hashes matched. Release
+`1f3fb2ca2da452efc101b33ceb558a147a75f327c63ff16e30960c71861a568b`.
+
+G01.D `g01-point-ud-carry-20261218-r2`, plan
+`42155a7157a47cf7afabef04dc04d8ff3d911d59c9d570d326beff8995f44c9e`.
+Point only, same handover, live checks, R1 predecessor and original lock
+before staging. Masked identity, one original UD C1/C8 PP2048/TG128
+command with one warmup and three timed samples each. Native link of
+the R1 device code, no observer. Require the previous C1 choices,
+prefill and final logit hashes in all eight samples. The previous
+C8 token trajectory differed. Keep rate changes descriptive.
+720-second command timeout, CPU ceiling 100 °C. Review, release and
+two checks. No remote build, service change or future grant.
+
+## December 18 — Point Q5_K accumulation check
+
+R5 released at 02:10:59 UTC. Workload, review and both external
+checks passed at peak 71.125 °C. Release
+`2ea0913a66d7bc241d107ae293555b868228c10df7810fb1d65b1b4092d27f5f`.
+
+G01.D `g01-point-ud-carry-20261218-r1`, plan
+`70aabba90d9ee4c10441edf467a268c9de6028d62b39d31b1e0ada1e35f5ff85`.
+Same Point handover and R5 predecessor. Original lock and live
+idle, model, memory and temperature checks before staging. Masked
+identity then a single 360-second PP2048/TG128 original UD AR C1/C8
+test of grouped Q5_K accumulation. Require identical prefill and C1,
+record all 128 score and token pairs including residual differences.
+CPU ceiling 100 °C. Review, release and two external checks. No
+remote build, installation, service change or future grant.
+
+## December 18 — Point layer two vector observation
+
+G01.D `g01-point-ud-parity-20261218-r5`, frozen
+`902eada166724ac7c0f3621d985d3d666e685bcd34aad3ebac8d9f23d442a549`.
+The unsubmitted draft ddffa570 referenced the old label and is withdrawn.
+Point only, same handover, original campaign lock before staging,
+R4 receipt and idle checks. One masked identity and one original
+UD C1/C8 diagnostic, up to 360 seconds, CPU ceiling 100 °C.
+Check the packed input and output of each projection at the previously
+isolated step. Require unchanged device payload, scores and output
+per width. No time comparison, remote build, installation, service
+change or future grant. Review, release and two external checks.
+
 ## December 18 — Point layer diagnostic released
 
 R4 closed at 02:00:21 UTC. The workload and review passed, two
