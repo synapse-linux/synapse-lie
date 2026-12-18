@@ -1,0 +1,185 @@
+{
+  "boundary_delta_ns": {
+    "pp_ns": 1604865349,
+    "pp_outside_wait_ns": 41668319,
+    "wait_ns": 1563197030
+  },
+  "comparison_window": {
+    "hashes": 41,
+    "plan_sha256": "91c78c18b2429e6011095328a40ac8ee251eeb7963a3d7b12a3530791acd6602",
+    "release_sha256": "d1dbbdfc7bcecb9fa14f6260cbd5bf83cc90c4aad69dff8b77ea2b7017b933b1",
+    "released": "2026-12-18T16:01:35.140028+00:00",
+    "strong_sha256": "6eaf32ef2e12afd0945ca405c0c955aa627401b506db8ca2728b751c1b2dd347"
+  },
+  "corpus_sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+  "diagnostic": true,
+  "early_observer": {
+    "hashes": 38,
+    "plan_sha256": "c12267404bde93962897f22300a16ba4fb0b65d5a6238b104cb0285214073281",
+    "release_sha256": "5c485fe775cb0548c5b66fe7f1482c59d046beac1c952e36067f99556c2a5b7a",
+    "released": "2026-12-18T15:35:59.627202+00:00",
+    "strong_sha256": "acbdd8387fa8734b1d75601f8c410713a83dc7c6219910da608d9e43748132f9"
+  },
+  "failed_observer": {
+    "hashes": 14,
+    "plan_sha256": "14793af4c4553b3524bdf7fd6d56d73b87533d6c764feecc53d4bcee27f0f6f6",
+    "release_sha256": "e140c929192d63c56997f7f2d460cdce43cc9d0e07e3e143fbc09adcb0e09c56",
+    "released": "2026-12-18T16:06:00.611641+00:00",
+    "strong_sha256": "7d23ff732ad64a0ab064ddac09048d8a80f316836de20f1fb2456ddf9a8d5eb5"
+  },
+  "hip_image": "ed3774b760722755eeea86db884a74df9f763a89bceb0a06887b7db4993f26ff",
+  "observer_binary": "d1c60cfd22d88dcaffbef33d85c486f6096259592198e2817f91562b3b990ca6",
+  "rows": [
+    {
+      "blocks": 4827224,
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "frontier": 2048,
+      "missing": 20545,
+      "pages": 34002,
+      "pp": 916.9327501337787,
+      "pp_ns": 2233533484,
+      "pp_outside_wait_ns": 1248095635,
+      "signature": 2870658955272270130,
+      "survey_ns": 52380879,
+      "tg": 23.08074769829723,
+      "wait_ns": 985437849
+    },
+    {
+      "blocks": 783152,
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "frontier": 4096,
+      "missing": 3549,
+      "pages": 34062,
+      "pp": 1138.8350956900044,
+      "pp_ns": 1798328843,
+      "pp_outside_wait_ns": 1523242928,
+      "signature": 16361465201971181263,
+      "survey_ns": 23335044,
+      "tg": 23.960975650007615,
+      "wait_ns": 275085915
+    },
+    {
+      "blocks": 797312,
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "frontier": 6144,
+      "missing": 3631,
+      "pages": 33860,
+      "pp": 1090.2711042148624,
+      "pp_ns": 1878431880,
+      "pp_outside_wait_ns": 1528819103,
+      "signature": 13986414668410928331,
+      "survey_ns": 22172822,
+      "tg": 24.541531252081374,
+      "wait_ns": 349612777
+    },
+    {
+      "blocks": 816624,
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "frontier": 8192,
+      "missing": 3740,
+      "pages": 33973,
+      "pp": 1129.0737818655894,
+      "pp_ns": 1813876146,
+      "pp_outside_wait_ns": 1521870652,
+      "signature": 9303632479203490013,
+      "survey_ns": 22228641,
+      "tg": 24.492260284923834,
+      "wait_ns": 292005494
+    },
+    {
+      "blocks": 4814168,
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "frontier": 10240,
+      "missing": 23637,
+      "pages": 34020,
+      "pp": 599.0508504358269,
+      "pp_ns": 3418741495,
+      "pp_outside_wait_ns": 1563538971,
+      "signature": 14165302503182871253,
+      "survey_ns": 20076983,
+      "tg": 28.180472479195505,
+      "wait_ns": 1855202524
+    },
+    {
+      "blocks": 2948232,
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "frontier": 12288,
+      "missing": 14291,
+      "pages": 33914,
+      "pp": 893.3048584849168,
+      "pp_ns": 2292610390,
+      "pp_outside_wait_ns": 1573895720,
+      "signature": 14050179836613139045,
+      "survey_ns": 19143496,
+      "tg": 28.134292479309476,
+      "wait_ns": 718714670
+    },
+    {
+      "blocks": 318072,
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "frontier": 14336,
+      "missing": 1448,
+      "pages": 34051,
+      "pp": 1196.7147044660974,
+      "pp_ns": 1711351914,
+      "pp_outside_wait_ns": 1601973908,
+      "signature": 13501205306119604260,
+      "survey_ns": 23675585,
+      "tg": 28.148725252726848,
+      "wait_ns": 109378006
+    },
+    {
+      "blocks": 304560,
+      "counts": [
+        0,
+        0,
+        128
+      ],
+      "frontier": 16384,
+      "missing": 1395,
+      "pages": 33811,
+      "pp": 1217.6997414052873,
+      "pp_ns": 1681859600,
+      "pp_outside_wait_ns": 1613197736,
+      "signature": 2030986822344366341,
+      "survey_ns": 22659730,
+      "tg": 27.744694860326902,
+      "wait_ns": 68661864
+    }
+  ],
+  "window": {
+    "hashes": 20,
+    "plan_sha256": "3ff6d9f57c36a9a6c770309f4343a1b9e269c8372759e733a9ed7227b7152d3c",
+    "release_sha256": "ccd48f442a2d2501a42352e1893a045ddd0814efef7338bb362c122c61a904a1",
+    "released": "2026-12-18T16:10:14.114108+00:00",
+    "strong_sha256": "e823eb432e6f8e7bc4f362e1da336533fd9cfa53df95f33ee03548a0b076f13e"
+  }
+}

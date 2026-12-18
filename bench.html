@@ -450,6 +450,12 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     compares both retained AR binaries through 8K with the 256K allocation.
     Median pooled prefill is 1185.45 and 1203.27 tokens/s. All 32 output streams match.
     This comparison covers the four frontiers from 2K through 8K.</p>
+  <p id="g01-halo-q4-ar-order32k">The <a href="data/g01-halo-q4-ar-order32k-2026-12-18.json">Q4 AR repeat through 32K</a>
+    finds the same step after 8K in both builds. At 10K median prefill is 716.16 and 750.68 tokens/s.
+    The reverse pair over 18K–32K measures 709.23 and 710.43. All 64 output streams agree.</p>
+  <p id="g01-halo-q4-ar-pages16k">The <a href="data/g01-halo-q4-ar-pages16k-2026-12-18.json">Q4 observer through 16K</a>
+    measures 1604.865 ms of additional prefill at 10K relative to 8K. Exposed waiting for original PLE rows accounts
+    for 1563.197 ms of that difference. These are separate diagnostic clocks from one instrumented walk.</p>
   <p>The <a href="data/g01-halo-q4-ar-pages-2026-12-18.json">separate Q4 reader diagnostic</a>
     measured 259–380 ms of exposed wait for the first block in four current-build starts.
     Outside the wait, first-block prefill took 1213–1234 ms.
