@@ -236,13 +236,13 @@ def report(evidence):
                 matches=parity, checks=checks, diagnostic_pass=all(checks.values()))
 
 
-def table(data):
+def table(data, roles=("auto", "both")):
     out = ["| Frontier | First AR PP / TG | Last AR PP / TG | MTP control PP / TG | MTP trial PP / TG | PP change | Control range | TG change |",
            "| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for row in data["timings"]:
         pp, tg = row["pp"], row["tg"]
         anchors = " | ".join(f"{pp['ar'][i]:.2f} / {tg['ar'][i]:.3f}" for i in range(2))
-        values = " | ".join(f"{median(pp[k]):.2f} / {median(tg[k]):.3f}" for k in ("auto", "both"))
+        values = " | ".join(f"{median(pp[k]):.2f} / {median(tg[k]):.3f}" for k in roles)
         out.append(f"| {row['frontier']:,} | {anchors} | {values} | {pp['median_delta_pct']:+.3f}% | "
                    f"{pp['control_range_pct']:.3f}% | {tg['median_delta_pct']:+.3f}% |")
     return "\n".join(out)

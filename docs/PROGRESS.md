@@ -1,3 +1,93 @@
+## December 18 — Q2 C1 automatic prefill timing through 12K
+
+Halo Q2 C1 build 1a271e339 compared automatic MTP against a control
+with both continuations disabled in four PP2048 / TG128 pairs between two AR walks.
+At 10K median prefill changed by +2.592% (4/4 wins), below the 3.116%
+control range. At 12K median prefill changed by +1.051% (2/4 wins). The prefill
+gain remains unconfirmed. Decode stayed within bounds at both depths
+(+0.030% and +0.075%).
+
+**G01.B / ECO-P0-01, 02, 05.** The same uninstrumented benchmark
+ran every arm. Original Antirez Q2, one user, 262,273 positions,
+YaRN2, the first 12,288 physical IDs from December 12. No warmup
+or persistent cache. Restore each previous prompt snapshot with
+zero replay. Each clock excludes capture and restore. Rates are
+incremental tokens/s. The benchmark and preceding dispatch probe
+share all 47 device images. Their executable hashes differ.
+
+MTP control disables Panel16 and deferred HC continuation at
+10K and 12K. The automatic trial leaves both unset. Keep the two
+AR runs separate. Use the ratio of MTP arm medians and the control
+range divided by its median. Keep all samples including slow ones.
+Only the final two rows exercise the change.
+
+| Frontier | First AR PP / TG | Last AR PP / TG | MTP control PP / TG | MTP trial PP / TG | PP change | Control range | TG change |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1639.33 / 29.888 | 1674.57 / 30.107 | 1671.25 / 37.476 | 1658.59 / 37.504 | -0.757% | 1.066% | +0.073% |
+| 4,096 | 1355.02 / 30.214 | 1365.28 / 30.164 | 1366.15 / 35.758 | 1362.70 / 35.761 | -0.253% | 4.663% | +0.009% |
+| 6,144 | 1348.49 / 30.304 | 1359.27 / 30.235 | 1356.21 / 37.549 | 1360.62 / 37.578 | +0.325% | 1.822% | +0.077% |
+| 8,192 | 1372.74 / 30.388 | 1364.50 / 30.345 | 1366.69 / 35.424 | 1366.35 / 35.470 | -0.025% | 0.242% | +0.128% |
+| 10,240 | 1268.63 / 30.140 | 1316.93 / 30.084 | 1283.65 / 33.252 | 1316.93 / 33.262 | +2.592% | 3.116% | +0.030% |
+| 12,288 | 1318.90 / 30.112 | 1308.18 / 30.070 | 1284.98 / 34.110 | 1298.48 / 34.136 | +1.051% | 0.585% | +0.075% |
+
+| Frontier | PP pair 1 AB | PP pair 2 BA | PP pair 3 BA | PP pair 4 AB | Worst TG pair |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10,240 | +3.194% | +2.019% | +0.106% | +5.210% | -1.652% |
+| 12,288 | +2.487% | +1.769% | -0.115% | -3.795% | -0.057% |
+
+A is control and B is automatic. Each changed row requires at
+least three PP wins, a positive median in both orders and a gain
+above control spread. The TG guard requires a median paired change
+of at least −1% and no pair below −2%. The guard tests for harm.
+It cannot establish a decode gain. All 7,680 generated IDs and
+the draft, acceptance and decode counts match the historical mode.
+These checks cover this input. The earlier HTTP tasks used a
+different build. No new C8 or application quality claim.
+
+**Variation.** The 10K trial wins all four pairs but the PP gain
+falls below the control range. At 12K only two pairs improve.
+Keep the earlier opt-in result separate. The median sampled GPU
+frequency before the first token in the slower 12K automatic run
+was 2,651.5 MHz. That process read at least 7,780 KiB inside
+the pre-token interval, with an upper bound of 8,064 KiB for
+the whole turn. The two 10K AR controls sampled 2,683 and
+2,743 MHz. Their pre-token read lower bounds were 12,684 and
+0 KiB, and whole-turn upper bounds were 57,104 and 28 KiB.
+
+In the first four increments the eight MTP runs share the same
+route. Within each depth, Pearson correlations between PP and
+median GPU frequency in the pre-token interval were
+0.329, 0.928, 0.920, 0.836 at 2K, 4K, 6K and 8K.
+This is a post hoc diagnostic with only eight observations per
+depth. Samples may also cover preparation and restore. These
+observations cannot establish lost time due to I/O, throttling
+or any kernel. No frequency adjustment, exclusion or change to
+the timing criteria.
+
+**Historical scope.** Replaying the December 12 256K archive
+separately locates the remaining comparison. Each row sums
+2,048 / PP over equal work. Positive seconds indicate slower
+prefill for Q2 MTP on `795e47d80`. The two references are
+the December 5 published values and the retained `ab45b9fcd`
+rerun. The count compares each increment with the publication.
+
+| End frontiers | Slower | Δ published, s | Δ rerun, s |
+| --- | ---: | ---: | ---: |
+| 10–12K | 2/2 | +0.0259 | +0.0111 |
+| 14–32K | 10/10 | +0.1220 | +0.0655 |
+| 34–64K | 16/16 | +0.1828 | +0.1419 |
+| 66–128K | 32/32 | +0.7240 | +0.2431 |
+| 130–256K | 64/64 | +1.4553 | +0.5103 |
+
+Above 12K the older unified build spent 2.4842 s more than the
+publication. The last 96 increments account for 2.1794 s of this
+difference. Only one sample per binary and depth is available.
+The current MTP continuation predicate ends at 12K. Runtime
+selection and causal impact after 12K require a separate comparison.
+
+Replay from the qualification worktree with retained evidence
+using `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_auto_time.py evidence --table`.
+
 ## December 18 — Q2 C1 automatic prefill through 12K
 
 Halo Q2 C1 build 1a271e339 now selects Panel16 and deferred

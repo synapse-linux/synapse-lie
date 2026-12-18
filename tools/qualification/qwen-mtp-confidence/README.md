@@ -37,6 +37,20 @@ state and output to its previous role. A changed image digest
 requires separate attribution even if the comparison passes.
 Keep timing results attached to the measured build.
 
+Run the uninstrumented comparison separately.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_auto_time.py evidence --table
+```
+
+Check the benchmark against the preceding probe by build ID,
+physical input and HIP image digest. Bracket four MTP pairs with
+two AR walks. In each pair A disables both continuations and B
+is automatic. Keep each frontier and both clocks separate. The
+historical bands in the JSON report sum seconds on the older
+256K walk to locate follow-up work. They cannot extend the rebuilt
+benchmark beyond its six measured increments.
+
 ## C8 predictor transition at 8K
 
 `c8_resume8k.py` isolates the diagnostic fixed depth from the

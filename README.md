@@ -202,6 +202,14 @@ found overlapping decode ranges in one of two pairs per policy.
 Cold-exclusive HTTP output still fell 1.00% and 0.38%, with longer
 p99 content gaps for existing clients.
 
+[Automatic Q2 timing](docs/PROGRESS.md#december-18--q2-c1-automatic-prefill-timing-through-12k)
+Halo Q2 C1 build 1a271e339 compared automatic MTP against a control
+with both continuations disabled in four PP2048 / TG128 pairs between two AR walks.
+At 10K median prefill changed by +2.592% (4/4 wins), below the 3.116%
+control range. At 12K median prefill changed by +1.051% (2/4 wins). The prefill
+gain remains unconfirmed. Decode stayed within bounds at both depths
+(+0.030% and +0.075%).
+
 With 262,273 positions, [Halo Q2 C1 build `1a271e339`](docs/PROGRESS.md#december-18--q2-c1-automatic-prefill-through-12k)
 continues the AR prefill routes for full 2,048-token MTP text blocks
 ending at 10K and 12K. The automatic selection matched all five
