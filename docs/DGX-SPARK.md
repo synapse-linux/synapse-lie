@@ -84,8 +84,15 @@ predates the storage change. The [per-step witness](PROGRESS.md#december-18--loc
 first sees different logits at position 2141. At that step the first
 observed discrepancy is a shared-expert weight in layer 1. The first
 127 numerical decode forwards use eight rows in the joined run.
-The last, untimed frontier uses one row per peer. Keep the cross-width
-quality gate open.
+The last, untimed frontier uses one row per peer.
+
+The [shared gate correction](PROGRESS.md#december-18--spark-q2-shared-gate-order)
+at `874914760` keeps the original F32 weights and singleton reduction
+order. It performs the 2–8 Q2 gate reductions in parallel during
+decode only. All 128 observed per-step hashes and the final vector
+match the same earlier singleton on this prompt. The model check
+retains eight state slots and serial prefill. Other prompts, task
+quality and the shared service remain separate gates.
 
 Keep the fixed physical PP2048/chunk2048 comparison separate from
 the single-request long increment. Before promotion, verify task

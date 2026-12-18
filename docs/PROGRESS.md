@@ -1,3 +1,71 @@
+## December 18 — Standard Spark C8 after the gate correction
+
+G01.B/C, ECO-P0-04/05, SP14/17/18. Four uninstrumented Q2 AR
+`corpus-walk` runs at `874914760` on development GB10. Each
+process completes eight identical cold prompts serially, each
+PP2048, chunk2048, KV8, capacity 262144, automatic reserve. After
+the final prompt, 128 eight-row batches return 1,024 tokens and
+the single-call counter stays zero. All four walks match the
+archived one-active-user IDs, prefill and decode logits hashes.
+This includes the previously different decode boundary.
+
+Median aggregate PP / TG is 2,426.05 / 81.36 tok/s across the four walks.
+PP ranges from 2,420.72 to 2,439.93 over the serial prefill
+interval. TG ranges from 80.55 to 82.78 over the group
+decode interval. The prefill-only experiment is ineligible at this
+depth. This checks repeatability and numerical recovery on one prompt.
+The earlier control ran in another window. Keep speed attribution,
+diverse prompts, staggered HTTP latency, quality and SP18 open.
+
+Eight altered samples were rejected. The first local log check
+used an alternate CTest summary spelling. The replay matched the
+recorded pass counts for both normal and sanitizer builds.
+Review, 41 collected files and both release scans verified.
+
+~~~sh
+d=evidence/g01-spark-serial-c8-gate-20261218-r1
+python3 -B "$d/recheck.py"
+python3 -B "$d/precheck.py"
+python3 -B "$d/export.py" | cmp - "$d/export.log"
+python3 -B "$d/negative.py"
+~~~
+
+## December 18 — Spark Q2 shared gate order
+
+G01.B/C, ECO-P0-04/05, SP14/17/18. At position 2141, layer 1 of
+the earlier Q2 prompt, the K2560 N1 shared router used F32 weights.
+Its C1 four-warp result was -1.2929686307907104. The joined one-warp
+dot produced -1.29296875, one F32 step away. That changed the
+rounded shared weight from 0.2158203125 to 0.21484375. Substituting
+the singleton order only at this one gate restored all 128 vectors.
+The private substitution probe ran on `01c2806c8`.
+
+Commit `874914760` keeps the C1 merge order with one parallel CUDA
+block per row in a single launch. Check the original MoE phase to
+exclude Q4 prefill even when its router requests decode math. No
+prefill, singleton or Q4 dispatch changes. The device fixture matched
+70 FP32 outputs over widths 2–8 and two strides, with guard checks
+and seven rejections. Three CPU controls passed both normally and
+under ASan/UBSan.
+
+Against the archived singleton, all 542 observed internal results
+and 128 peer-zero logit hashes match at both widths. The final
+248,320 values are identical. Same original model and protocol as
+the first difference below. The private intervention has two extra
+fields, and the newer runtime contains the slot allocation change.
+The offline replay accounts for both after preserving two failed
+assumptions about file equality. Six negative controls passed.
+The two diagnostic releases verified 52 and 55 hashes respectively.
+No timing or general task-quality claims from the probes.
+
+~~~sh
+python3 -B evidence/g01-spark-first-decode-20261218-r5/verify-intervention.py
+d=evidence/g01-spark-shared-gate-20261218-r1
+python3 -B "$d/check-overlay.py"
+python3 -B "$d/export.py" | cmp - "$d/export-reconciled.log"
+python3 -B "$d/negative.py"
+~~~
+
 ## December 18 — Locate the Spark Q2 width difference
 
 G01.B/C, ECO-P0-04/05, SP14/17/18. Replayed the [earlier width check](#numerical-check-across-widths)

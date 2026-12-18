@@ -1,3 +1,76 @@
+## December 18 — Development Spark serial C8 after correction released
+
+Exit 0 at 04:47 UTC, 41 hashes, two clear scans and original
+lock independently checked. No remaining owned client, lease or
+reservation. Model metadata unchanged, private build inputs retired,
+sampled GPU peak 59 C. No service changes.
+Collection `f2dc22dc37d42b506490a4e7271dd9ba186131b850007b312c8abb8271fc0e65`.
+Released registry `982617227aa174c500a3bbfdfb8a66e5deab04ee842ec89519bd78172779c0fd`.
+
+## December 18 — Development Spark serial C8 after the gate correction
+
+`g01-spark-serial-c8-gate-20261218-r1`, frozen plan
+`2e103b2ed2ab4dbabcc4bad75c34fe52795894b76c44b2c3ad34dd16d4dd66e2`.
+G01 owner on development Spark only. Preflight at 04:40 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. Masked private builds from `874914760` up to 720 s, four
+unwrapped Q2 AR C8 PP2048 TG128 walks with automatic reserve, up
+to 270 s each. Same ABBA order as the earlier C8 control with the
+multislot QSA prefill switch OFF/ON/ON/OFF. Require serial prefill
+timers before decode and equality with the saved singleton control.
+Whole window 1950 s, ACPI 100 C, firmware GPU margin 5 C, live
+ownership checks. Retire only private build inputs, collect, review,
+release and independently check. No service changes or future grant.
+
+## December 18 — Development Spark Q2 shared gate r1 released
+
+Exit 0 at 04:39 UTC. Fixed-operand GPU check and two original
+model runs passed. Verified 55 hashes, both external release scans,
+original lock, unchanged model metadata and private build retirement.
+No remaining owned jobs, lease or reservation. Sampled GPU peak 60 C.
+Collection `8472d8217d44f594c2ecdde9c7b4dd7cf3c5a8d9556abc8bdc6050cf970c3b2b`.
+Released registry `43237244939d01fb1478fd10ac98fa110b8aecaf41f6ad5c105a99ef8b6961d5`.
+
+## December 18 — Development Spark Q2 shared gate r1
+
+`g01-spark-shared-gate-20261218-r1`, frozen plan
+`efa4941ed93605736e49d5c323bc1291c5bcd60a82fd7907efdc20beb1bf8002`.
+G01 owner on development Spark only. 04:35 UTC preflight confirmed
+the r5 release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. Masked private build at `874914760` up to 720 s, fixed GPU
+singleton oracle up to 60 s and two Q2 AR original-weight PP2048
+TG128 walks, one then eight active users, up to 270 s each. Same
+seven readout probes as r4, no singleton replacement. No speed claim.
+Whole window 1950 s, ACPI 100 C, firmware GPU margin 5 C, live
+ownership checks. Retire only private build inputs, collect, review,
+release and independently check. No service changes or future grant.
+
+## December 18 — Development Spark one-gate intervention r5 released
+
+Exit 0 at 04:28 UTC. The intervention restored the C1 results at
+all 128 positions. Checked 52 artifacts, two independent release scans,
+original lock, unchanged model metadata and retirement of private
+build inputs. No remaining owned client, lease or reservation.
+Collection `768a7fbb9a6b3dfa9f2394aa9f7f9a057ff9462d7bdfc6cc09e1b57b82c38c8f`.
+Released registry `f8f0d320c2fa9d7e2cfa1713348f3d436f57212526fe14b832dba87f3b9be7c4`.
+
+## December 18 — Development Spark one-gate intervention r5
+
+`g01-spark-first-decode-20261218-r5`, plan
+`f5cdb09354d9ee2997e33d791f7d5802d5bfc48eafe228b399d7866039148f87`.
+04:24 UTC preflight confirmed the r4 release, clean GPU and original
+lock. G01 owner. Two original Q2 AR walks under the same inputs,
+source, lease checks and resource limits as r4. A private eighth
+overlay observes the raw shared logit and repeats the existing
+singleton projection for each row on the exact same operands only
+at layer 1 of position 2141. Consume the singleton result there.
+Compare outputs to C1 and the prior joined run. No timing use.
+Original lock before stage through masked build, workload, collection
+and review, retire only this private archive, source and build, release
+and independently verify. No service changes or future grant.
+
 ## December 18 — Development Spark first-decode witness r4 released
 
 Exit 0 at 04:19 UTC. All 52 collected hashes, independent replay and

@@ -18,6 +18,13 @@ pauses decode. After release up to eight eligible sequences can decode
 together. A full KV hit skips prefill. Direct C1 and single-user benchmarks keep
 `fair`. Check the `scheduler_policy` fields before comparing historical
 benchmark results.
+In the [Spark Q2 development check](docs/PROGRESS.md#december-18--standard-spark-c8-after-the-gate-correction),
+eight serial PP2048 prompts precede 128 eight-row decode batches.
+The [shared gate correction](docs/PROGRESS.md#december-18--spark-q2-shared-gate-order)
+matches the one-active-user logits on this prompt. Four AR walks
+measure median aggregate PP / TG of 2,426.05 / 81.36 tokens/s. This direct
+benchmark uses identical inputs and excludes client queueing.
+
 The [eight-user 8K trace](docs/PROGRESS.md#december-18--q2-c8-serial-prefill-and-decode-paths)
 records four consecutive chunks per cold prompt and zero decode starts
 inside those turns. A decode batch can run between complete prompts.
