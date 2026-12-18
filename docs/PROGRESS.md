@@ -1,3 +1,39 @@
+## December 18 — Q4 AR with existing lossless row backing through 32K
+
+G01.B / ECO-P0-01, 02, 05. The same binary, original Q4 GGUF and
+backing used in the 16K comparison repeat the unprofiled C1 ABBA
+through 32K. All sixteen frontiers use physical PP2048, chunk2048
+and TG128 at 262,273 allocated positions. Prefix restore replays
+zero tokens. The sealed arm reuses the already existing lossless
+table. Every generated stream matches its archived result.
+
+| Physical frontiers | GGUF → sealed, order AB PP | GGUF → sealed, order BA PP | Prefill gain by pair |
+| --- | ---: | ---: | ---: |
+| 2K–8K | 1024.46 → 1420.39 | 745.29 → 1293.56 | +38.65%, +73.56% |
+| 10K–16K | 1268.41 → 1293.98 | 744.82 → 1215.14 | +2.02%, +63.14% |
+| 18K–32K | 669.21 → 1130.66 | 707.11 → 1157.09 | +68.95%, +63.64% |
+
+Throughout 18K–32K the pooled decode rates rise from 26.884 to
+28.120 and 26.692 to 28.183 tok/s. At the final 32K frontier the
+original rates are 697.24 and 726.70 PP, and the sealed rates are
+1122.05 and 1119.19 PP. At 2K the sealed runs measure 1706.56 and
+1519.50 PP. Keep both samples and the variation between orders.
+From core readiness through the last completed frontier, original
+arms attribute 28.00–48.14 GB of reads to the process. The sealed
+read bounds are 1.11–1.81 GB. The timing gate passes in both orders.
+Carry this existing sealed row source into longer Q4 qualification.
+Measure the 256K case and MTP separately, with the same physical
+input and model identity in both arms.
+
+All four commands and reviews exit 0. Sixty-four streams or 8,192
+IDs match. Peak CPU 88.500 °C. All 38 hashes and two empty external
+retirement scans verify. Strong
+`553a2b987ee0f4001dd6cb5323693a21ffa11b250c9a356427bb8c8c3423191c`,
+release `09aae71856d251a38664c370aa1db3a7e3a7252e0836d47d48b71bf18c0a1c82`
+at 16:36:07 UTC. Local evidence
+`evidence/g01-q4-sealed-backing32k-20261218-r1/`.
+Replay `python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_ar_order32k.py evidence --sealed-backing 32`.
+
 ## December 18 — Q4 AR with existing lossless row backing
 
 G01.B / ECO-P0-01, 02, 05. Four C1 AR processes on the original
@@ -28,11 +64,9 @@ all process threads and work between benchmark points. Initial
 residency differs between arms and orders. The result covers the
 combined storage effects for this workload.
 
-Use the existing backing as the qualified candidate in the next
-matched Q4 walk. Keep the alternate original source visible, record
-initial residency, and require the selected source to be verified
-live. The 16K result leaves longer context and MTP to separate
-comparisons. The test preserves the weights and runtime defaults.
+The 32K follow-up above tests the same row backing against the
+original source at deeper frontiers. The 16K test preserves the
+weights and runtime defaults.
 
 All four commands and reviews exit 0. Peak CPU 86.375 °C. All 38
 hashes verify and both external retirement and KFD scans are empty.
@@ -334,6 +368,23 @@ unprofiled PP gaps below remain the performance reference.
 Task quality and the first differing operator output remain open.
 Reproduce with
 `python3 -B tools/qualification/point_prefill_route.py evidence --prefill-spans`.
+
+For a Point-only F32 candidate, the reached first-block geometry has
+24 query heads, two KV heads of dimension 256, and 2,048 causal rows.
+Each of the eight three-head workgroups per row loads K for that row's
+valid prefix. Counting `2048 × 2049 / 2` valid query/key pairs and
+512 bytes per K packet gives 8.594 GB of logical K loads per launch.
+Grouping four query heads within each KV head would issue 6.446 GB
+of logical K loads at the same shape. V loads depend on nonzero
+attention probabilities.
+On-chip reuse and device traffic need a measured comparison.
+All twelve current launches report 96 VGPRs, 11,776 bytes of LDS
+and zero scratch in the dispatch trace.
+Compile the Point-only four-head body with the exact per-head F32
+operation order, check VGPR and spill changes, then capture the
+post-gate quantizer input against the current three-head arm. The
+separate gate takes 27.871 ms across all twelve layers, so its fused
+version has a smaller isolated time budget than the attention body.
 
 Keep the current F32 rule established by `b7344f790` and the
 passing Point dense specialization. The earlier opt-in WMMA

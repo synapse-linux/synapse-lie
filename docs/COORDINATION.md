@@ -1,3 +1,13 @@
+## December 18 — Q4 sealed backing follow-up through 32K released
+
+Four workloads and the independent review pass, followed by exact
+local replay, 38 sealed hash checks, unchanged model and backing
+metadata, and two empty external owned-process and KFD scans.
+Strong `553a2b987ee0f4001dd6cb5323693a21ffa11b250c9a356427bb8c8c3423191c`,
+release `09aae71856d251a38664c370aa1db3a7e3a7252e0836d47d48b71bf18c0a1c82`
+at 16:36:07 UTC and registry
+`28eeebd71466e85ecb53909df424a64b20e8a189214228d223e5656d0803be60`.
+
 ## December 18 — Q4 sealed backing follow-up through 32K admitted
 
 Plan `75c0181ccee294c739168f5245686c956ec6db2c7389d65931434e71844b46a8`

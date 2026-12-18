@@ -361,7 +361,10 @@ The [Q4 lossless row backing replay](docs/PROGRESS.md#december-18--q4-ar-with-ex
 uses one build and corpus with original GGUF and existing sealed rows.
 At 10K–16K the two pairs reach 795.59 → 1184.89 and
 804.63 → 1293.07 PP tok/s. All generated IDs match. This qualifies the
-backing for the measured 16K C1 AR walk. The 256K validation stays open.
+backing for the measured 16K C1 AR walk. The [follow-up through 32K](docs/PROGRESS.md#december-18--q4-ar-with-existing-lossless-row-backing-through-32k)
+measures 669.21 → 1130.66 and 707.11 → 1157.09 PP tok/s in the
+18K–32K band, with all 8,192 generated IDs matching. The 256K
+validation with the same backing stays open.
 
 The [original Q4 AR check](docs/PROGRESS.md#december-18--original-halo-q4-ar-with-the-two-binaries-in-both-orders)
 runs both retained binaries through 8K in both orders at the
