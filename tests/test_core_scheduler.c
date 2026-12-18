@@ -563,9 +563,12 @@ static void cold_fifo_at_capacity(bool keep_decoders){
 }
 
 /* Fill all slots while the first miss holds the provider. The same cache
- * is enabled for every request. Only the two actual restores are exempt. */
+ * is enabled for every request. Two suffixes share the restored seed but
+ * cannot interleave with each other or with any of the cold prompts. */
 static void mixed_ram_at_capacity(void){
-    enum { FULL=1, PARTIAL=2, USERS=LIE_SCHEDULER_ROWS };
+    enum { FULL=1, SHORT_HIT=2, LONG_HIT=3, USERS=LIE_SCHEDULER_ROWS };
+    const unsigned cached[USERS]={[FULL]=6, [SHORT_HIT]=6, [LONG_HIT]=6};
+    const unsigned fresh[USERS]={8, 0, 2, 6, 8, 8, 8, 8};
     lie_core *core=start_default(USERS,1u<<20);
     lie_job *seed=submit(core,6,1);
     retired(seed);
@@ -574,11 +577,12 @@ static void mixed_ram_at_capacity(void){
     lie_job *jobs[USERS]={0};
     fake_barrier_arm_phase(FAKE_PREFILL);
     for(unsigned i=0;i<USERS;++i){
-        int32_t tokens[]={1,1,1,1,1,1,2,2};
-        if(i!=FULL && i!=PARTIAL)tokens[1]=2+(int32_t)i;
+        int32_t tokens[]={1,1,1,1,1,1,2,2,2,2,2,2};
+        if(!cached[i])tokens[1]=2+(int32_t)i;
+        if(i==LONG_HIT)tokens[6]=3;
         lie_core_request r;lie_core_request_init(&r);
         r.kind=LIE_INPUT_TOKENS;r.tokens=tokens;
-        r.token_count=i==FULL ? 6 : 8;r.max_tokens=1;
+        r.token_count=cached[i]+fresh[i];r.max_tokens=1;
         assert(lie_core_submit(core,&r,&jobs[i])==LIE_OK);
         if(!i)fake_barrier_wait();
     }
@@ -586,50 +590,60 @@ static void mixed_ram_at_capacity(void){
     for(unsigned i=0;i<USERS;++i){
         retired(jobs[i]);
         lie_job_info info;lie_job_snapshot(jobs[i],&info);
-        assert(info.cached_tokens==((i==FULL || i==PARTIAL) ? 6u : 0u));
+        assert(info.cached_tokens==cached[i]);
         assert(!info.ssd_cached_tokens && !info.live_cached_tokens);
-        assert(info.prefill_tokens==(i==FULL ? 0u : i==PARTIAL ? 2u : 8u));
+        assert(info.prefill_tokens==fresh[i]);
         assert(info.output_tokens==1);
     }
-    uint64_t ids[USERS]={0},owner=0;
+    uint64_t ids[USERS]={0},cold=0,turn=0;
+    bool pending=false;
     unsigned admitted=0,grants[USERS]={0},hits[USERS]={0},chunks[USERS]={0};
     lie_schedule_event e;lie_schedule_event_init(&e);
     while(lie_core_trace_next(core,&e)==1){
         if(e.kind==LIE_TRACE_ADMITTED){
-            assert(admitted<USERS);
+            assert(admitted<USERS && e.jobs[0]);
             ids[admitted++]=e.jobs[0];
             continue;
         }
         if(e.kind==LIE_TRACE_DECODE_BEGIN){
-            assert(!owner);
+            assert(!cold && !pending);
             continue;
         }
         if(e.kind!=LIE_TRACE_COLD_PREFILL_ACQUIRED && e.kind!=LIE_TRACE_COLD_PREFILL_RELEASED &&
-           e.kind!=LIE_TRACE_PREFILL_REUSED && e.kind!=LIE_TRACE_PREFILL_BEGIN)continue;
+           e.kind!=LIE_TRACE_PREFILL_REUSED && e.kind!=LIE_TRACE_PREFILL_BEGIN &&
+           e.kind!=LIE_TRACE_PREFILL_END)continue;
         unsigned i=0;
         while(i<admitted && ids[i]!=e.jobs[0])++i;
         assert(e.rows==1 && i<admitted);
         if(e.kind==LIE_TRACE_PREFILL_REUSED){
-            assert((i==FULL || i==PARTIAL) && e.tokens[0]==6 && e.positions[0]==6);
+            assert(cached[i] && e.tokens[0]==cached[i] && e.positions[0]==cached[i]);
             ++hits[i];
         }else if(e.kind==LIE_TRACE_COLD_PREFILL_ACQUIRED){
-            assert(!owner && i!=FULL && i!=PARTIAL);
-            owner=ids[i];
+            assert(!cold && !turn && !cached[i]);
+            cold=ids[i];
             ++grants[i];
         }else if(e.kind==LIE_TRACE_COLD_PREFILL_RELEASED){
-            assert(owner==ids[i] && chunks[i]==4 && e.positions[0]==8);
-            owner=0;
+            assert(cold==ids[i] && !turn && chunks[i]*2==fresh[i] && e.positions[0]==fresh[i]);
+            cold=0;
+        }else if(e.kind==LIE_TRACE_PREFILL_BEGIN){
+            assert(!pending && (!turn || turn==ids[i]));
+            assert(e.tokens[0]==2 && e.positions[0]==cached[i]+2*chunks[i]);
+            assert(cached[i] ? hits[i]==1 && !cold : cold==ids[i]);
+            turn=ids[i];
+            pending=true;
         }else{
-            assert(e.tokens[0]==2 && e.positions[0]==6*hits[i]+2*chunks[i]);
-            assert(i==PARTIAL ? hits[i]==1 : owner==ids[i]);
+            assert(pending && turn==ids[i] && e.status==LIE_OK && e.tokens[0]==2);
+            pending=false;
             ++chunks[i];
+            assert(e.positions[0]==cached[i]+2*chunks[i] && chunks[i]*2<=fresh[i]);
+            if(chunks[i]*2==fresh[i])turn=0;
         }
     }
-    assert(admitted==USERS && !owner && !view(core).trace_dropped);
+    assert(admitted==USERS && !cold && !turn && !pending && !view(core).trace_dropped);
     for(unsigned i=0;i<USERS;++i){
-        assert(grants[i]==(i!=FULL && i!=PARTIAL));
-        assert(hits[i]==(i==FULL || i==PARTIAL));
-        assert(chunks[i]==(i==FULL ? 0u : i==PARTIAL ? 1u : 4u));
+        assert(grants[i]==(cached[i]==0));
+        assert(hits[i]==(cached[i]!=0));
+        assert(chunks[i]*2==fresh[i]);
         lie_job_release(jobs[i]);
     }
     stop(core);
