@@ -739,6 +739,18 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </div>
   <p>Median tokens/s over two runs per arm, KV8, chunk2048 and TG128. Timers exclude replay and load. Both long increments improve, while the cold pairs disagree. Output IDs and frontier hashes match. The option remains experimental. <a href="data/g01-spark-serial-qsa-2026-12-18.json">Original timings, graph checks and failed admission</a>.</p>
   <p id="g01-spark-qsa-device">At <code>d333468c6</code> a separate CUPTI trace recorded 96 register selections at 131,072 and 96 compact launches at 133,120. Both arms used ordinary scoring on the next decode. All 256 decode binds per arm had zero prefill flags. Selected IDs and both logits hashes matched at each sampled frontier. The trace supplies no rates. <a href="data/g01-spark-qsa-device-2026-12-18.json">Kernel counts and workspace sizes</a>.</p>
+  <h3 id="g01-spark-increments">Two prefill increments around 128K</h3>
+  <p>One unprofiled ABBA comparison uses one active prompt with eight states on development Spark. Original Antirez Q2, AR, KV8, context 262,144, 6 GiB reserve and 128 generated tokens per point. After setting up 129,024 tokens, each increment adds exactly 2,048 tokens in one chunk. PP and TG are medians in tokens/s from two samples per arm. Each replay took 63.34–67.05 seconds. Replay, checkpoint and load are outside the timed phases.</p>
+  <div class="suite-map-table">
+  <table id="g01-spark-qsa-boundaries">
+    <thead><tr><th scope="col">End position</th><th scope="col">New tokens</th><th scope="col">OFF PP / TG</th><th scope="col">ON PP / TG</th><th scope="col">Paired PP changes</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">131,072</th><td data-label="New tokens">2,048</td><td data-label="OFF PP / TG">1,738.18 / 26.02</td><td data-label="ON PP / TG">1,879.07 / 25.95</td><td data-label="Paired PP changes">+8.12%, +8.09%</td></tr>
+      <tr><th scope="row">133,120</th><td data-label="New tokens">2,048</td><td data-label="OFF PP / TG">1,620.56 / 26.18</td><td data-label="ON PP / TG">1,807.02 / 26.16</td><td data-label="Paired PP changes">+12.07%, +10.95%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The prefill option improved both increments in both pairs. All selected IDs and prefill and decode logits hashes matched. The option remains experimental pending long-prompt quality and staggered-user tests. These are incremental rates with one prompt in flight. The eight-user throughput and fresh 2K comparisons have different denominators. <a href="data/g01-spark-qsa-boundaries-2026-12-18.json">Unprofiled clocks and frontier hashes</a>.</p>
 </section>
 <section class="manual-section" aria-labelledby="g01-spark-qsa-long">
   <h2 id="g01-spark-qsa-long">Spark deep QSA refinement through 256K</h2>

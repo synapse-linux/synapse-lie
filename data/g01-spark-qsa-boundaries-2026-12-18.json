@@ -1,0 +1,351 @@
+{
+  "active_requests": 1,
+  "arms": [
+    {
+      "log_sha256": "670dee76138a10a29e3016b972549b2dd0e8fd41994c75098ba9400a9605cf31",
+      "name": "off-a",
+      "option": "OFF",
+      "times": [
+        {
+          "capture_ns": 13791,
+          "new_tokens": 129024,
+          "pp_ns": 65832815920,
+          "tg_ns": 4881097210
+        },
+        {
+          "capture_ns": 15679,
+          "new_tokens": 2048,
+          "pp_ns": 1175547583,
+          "restore_ns": 65841738410,
+          "retained_bytes": 0,
+          "tg_ns": 4900494184
+        },
+        {
+          "new_tokens": 2048,
+          "pp_ns": 1266913759,
+          "restore_ns": 67053330699,
+          "retained_bytes": 0,
+          "tg_ns": 4884819487
+        }
+      ],
+      "walk_sha256": "da1c11b353ef9a622376ebc5a4c8047282bc8f1a4b5f6d249ac802f4bd83d3fb"
+    },
+    {
+      "log_sha256": "670dee76138a10a29e3016b972549b2dd0e8fd41994c75098ba9400a9605cf31",
+      "name": "on-a",
+      "option": "ON",
+      "times": [
+        {
+          "capture_ns": 14591,
+          "new_tokens": 129024,
+          "pp_ns": 64222950574,
+          "tg_ns": 4971337611
+        },
+        {
+          "capture_ns": 14800,
+          "new_tokens": 2048,
+          "pp_ns": 1087245103,
+          "restore_ns": 63344951745,
+          "retained_bytes": 0,
+          "tg_ns": 4923486658
+        },
+        {
+          "new_tokens": 2048,
+          "pp_ns": 1130512708,
+          "restore_ns": 64393179845,
+          "retained_bytes": 0,
+          "tg_ns": 4891180725
+        }
+      ],
+      "walk_sha256": "d814c450df542c389032920cde23bc8ceff59ec1f9bb80c0ecf0bf4e520ec93d"
+    },
+    {
+      "log_sha256": "670dee76138a10a29e3016b972549b2dd0e8fd41994c75098ba9400a9605cf31",
+      "name": "on-b",
+      "option": "ON",
+      "times": [
+        {
+          "capture_ns": 15648,
+          "new_tokens": 129024,
+          "pp_ns": 63370727115,
+          "tg_ns": 4896823362
+        },
+        {
+          "capture_ns": 15072,
+          "new_tokens": 2048,
+          "pp_ns": 1092568630,
+          "restore_ns": 63359108369,
+          "retained_bytes": 0,
+          "tg_ns": 4943500766
+        },
+        {
+          "new_tokens": 2048,
+          "pp_ns": 1136218793,
+          "restore_ns": 64330413801,
+          "retained_bytes": 0,
+          "tg_ns": 4894228188
+        }
+      ],
+      "walk_sha256": "b6377281320c70254f0df52a6a08d15550e3a77ac882b335bbea0b763d9c5b6d"
+    },
+    {
+      "log_sha256": "670dee76138a10a29e3016b972549b2dd0e8fd41994c75098ba9400a9605cf31",
+      "name": "off-b",
+      "option": "OFF",
+      "times": [
+        {
+          "capture_ns": 14720,
+          "new_tokens": 129024,
+          "pp_ns": 66010683515,
+          "tg_ns": 4906406570
+        },
+        {
+          "capture_ns": 14864,
+          "new_tokens": 2048,
+          "pp_ns": 1180953726,
+          "restore_ns": 65913801114,
+          "retained_bytes": 0,
+          "tg_ns": 4938393801
+        },
+        {
+          "new_tokens": 2048,
+          "pp_ns": 1260620826,
+          "restore_ns": 66971876509,
+          "retained_bytes": 0,
+          "tg_ns": 4892969789
+        }
+      ],
+      "walk_sha256": "dee7a3676cce3f09175c00669c007e77e6e01cf6a3a8d1cc2e6cdf901d8d9326"
+    }
+  ],
+  "artifacts": 41,
+  "binaries_sha256": {
+    "slots-OFF": "e78787132870f7ce2b1cf5f18ae1daee3c5d810531450f834020e95d9d9953d6",
+    "slots-ON": "4bdd7f50de8a14749488c1a79d791e2c6eb532fa3acac1da72aae70d82bdc226"
+  },
+  "chunk": 2048,
+  "collection_sha256": "6dafbea654243e10adefb9308f4ff1a3622d67f671e690ec2920d3c2c0b64d99",
+  "commit": "d333468c6b46fe79dcd969015da36910b11dcaf1",
+  "context": 262144,
+  "corpus_sha256": "6c613b22e4e44e5dfdeb76d81b6bc61b3de3a6714d83542c7fc6b9080761e8ab",
+  "elapsed_s": 1097.169787858962,
+  "eligibility": "Verify 3 identical physical prefixes, selected IDs, finite logits hashes, active policy and equivalent snapshot/replay per frontier. Report each increment separately with ranges. Retain a phase for quality testing if both paired increments at that depth favor ON beyond OFF spread. Inconclusive otherwise. No fixed2K or aggregate speed claim.",
+  "ended_utc": "2026-12-18T05:49:04.809176+00:00",
+  "exit": 0,
+  "measurement_contract": "corpus-walk-v2",
+  "mode": "AR",
+  "model": "Antirez Qwen3.8 Flash Next Q2",
+  "output": 128,
+  "peak_sampled_gpu_c": 76.0,
+  "plan_sha256": "f0755ab54c5dc5d87a8dcd277e2f0736a06a67f5cae350a38ae1ac9ebede0cea",
+  "policy": {
+    "ds4_cublas_prefill": 0,
+    "ds4_gdn_decode": 1,
+    "ds4_gdn_prefill": 0,
+    "expert_decode_grouped": 1,
+    "fp8_prefill_budget_bytes": 0,
+    "gdn_projection_fusion": 3,
+    "hc_q8_bytes": 0,
+    "hc_q8_phase_mask": 0,
+    "hc_writeback_variant": 1,
+    "io_workers": 64,
+    "kv_bits": 8,
+    "owner": "shared-c17-model-admission",
+    "packed_dense_decode": 1,
+    "packed_down_prefill": 1,
+    "packed_expert_decode": 3,
+    "packed_gate_up_prefill": 1,
+    "packed_joint_decode": 1,
+    "packed_joint_decode_bytes": 2059714560,
+    "ple_read_ahead": 1,
+    "prefill_chunk": 2048,
+    "q8_paired_stage": 0,
+    "qsa_projection_fusion": 3,
+    "shared_expert_fusion": 2,
+    "shared_q8_vector_decode": 1
+  },
+  "predecessor_plan": "3a8cec6126f7465b28880874188d1c9568abd08a5ad7713d5ba6cf0cbd30c3fa",
+  "registry_sha256": "fd78e3c287937aeffba8b7c5e8a5a9b3d82286c0141b315c60b852d5864ff6fe",
+  "release_scans": 2,
+  "reserve_gib": 6,
+  "restore": [
+    "replay",
+    "replay"
+  ],
+  "scope": "g01-spark-serial-qsa-boundary-20261218-r1",
+  "source_sha256": "648958bf89e20f86a14a2375e3c828d60106a4e59ae54ead68c4049f4b10412a",
+  "state_slots": 8,
+  "summary": [
+    {
+      "frontier": 129024,
+      "new_tokens": 129024,
+      "pp": {
+        "both_above_off_spread": true,
+        "median_off": 1957.2331647694384,
+        "median_on": 2022.510183455323,
+        "off": [
+          1959.8736313632685,
+          1954.5926981756083
+        ],
+        "off_spread": 5.280933187660139,
+        "on": [
+          2009.0014371316356,
+          2036.0189297790103
+        ],
+        "paired_delta": [
+          49.127805768367125,
+          81.4262316034019
+        ],
+        "paired_percent": [
+          2.5066823177877198,
+          4.165892550371446
+        ]
+      },
+      "role": "setup",
+      "tg": {
+        "both_above_off_spread": false,
+        "median_off": 26.15597578166851,
+        "median_on": 25.943496254950738,
+        "off": [
+          26.22361212920814,
+          26.088339434128876
+        ],
+        "off_spread": 0.1352726950792622,
+        "on": [
+          25.747597531251234,
+          26.13939497865024
+        ],
+        "paired_delta": [
+          -0.4760145979569046,
+          0.05105554452136474
+        ],
+        "paired_percent": [
+          -1.8152136921927489,
+          0.1957025461519933
+        ]
+      }
+    },
+    {
+      "frontier": 131072,
+      "new_tokens": 2048,
+      "pp": {
+        "both_above_off_spread": true,
+        "median_off": 1738.1791989808978,
+        "median_on": 1879.070843506971,
+        "off": [
+          1742.1668247349883,
+          1734.1915732268073
+        ],
+        "off_spread": 7.975251508180918,
+        "on": [
+          1883.6598981674144,
+          1874.4817888465277
+        ],
+        "paired_delta": [
+          141.49307343242617,
+          140.29021561972036
+        ],
+        "paired_percent": [
+          8.121671898668462,
+          8.089660784055281
+        ]
+      },
+      "role": "increment",
+      "tg": {
+        "both_above_off_spread": false,
+        "median_off": 26.019586664090284,
+        "median_on": 25.945209239887113,
+        "off": [
+          26.119814694998933,
+          25.91935863318163
+        ],
+        "off_spread": 0.20045606181730236,
+        "on": [
+          25.997836267519343,
+          25.892582212254887
+        ],
+        "paired_delta": [
+          -0.12197842747958987,
+          -0.026776420926744038
+        ],
+        "paired_percent": [
+          -0.4669957612790593,
+          -0.10330664931062455
+        ]
+      }
+    },
+    {
+      "frontier": 133120,
+      "new_tokens": 2048,
+      "pp": {
+        "both_above_off_spread": true,
+        "median_off": 1620.5615602676817,
+        "median_on": 1807.0185878951986,
+        "off": [
+          1616.5267647077467,
+          1624.5963558276167
+        ],
+        "off_spread": 8.069591119869983,
+        "on": [
+          1811.5674291031498,
+          1802.4697466872474
+        ],
+        "paired_delta": [
+          195.04066439540316,
+          177.87339085963072
+        ],
+        "paired_percent": [
+          12.065415101906137,
+          10.948774458441822
+        ]
+      },
+      "role": "increment",
+      "tg": {
+        "both_above_off_spread": false,
+        "median_off": 26.181805584606437,
+        "median_on": 26.161402870848335,
+        "off": [
+          26.203629497599078,
+          26.159981671613792
+        ],
+        "off_spread": 0.04364782598528549,
+        "on": [
+          26.169550298103122,
+          26.15325544359355
+        ],
+        "paired_delta": [
+          -0.03407919949595595,
+          -0.006726228020241365
+        ],
+        "paired_percent": [
+          -0.13005526390562985,
+          -0.025711898825754906
+        ]
+      }
+    }
+  ],
+  "timing": "Unprofiled. PP excludes checkpoint, restore, replay and model loading. Each decode starts after its prefill and any checkpoint. The first point is setup. No fixed2K, C8 or task quality claim.",
+  "witness": [
+    {
+      "frontier": 129024,
+      "input_sha256": "13233fea53e6f3f10ada032675eb827a28ad12ad30a72dd22a65fda03aaa8ac0",
+      "output_ids_sha256": "ad6c8eb08b175e579b0249d4806e297332139b6ac3e368d9b55be34105fbc476",
+      "pp_logits": "5477f0e876aafd74ec4ed885ae7b10c959785c1be455fa15bfa082d9f401e6f3",
+      "tg_logits": "af0024d2e06ba9e3ad0a9dd92dfa5a2751490b42e2ef90eebbc0079aa8354b9c"
+    },
+    {
+      "frontier": 131072,
+      "input_sha256": "e82766580fd06f8535d300a96835d9b96ab4d4ec3ed7643377c3cc5176f6a079",
+      "output_ids_sha256": "cab63850a9ba230f9341fe8ed520b0684293cc54f39e0b0958ebfb92923e4709",
+      "pp_logits": "84a1f838472760748c5e8e9168e91d07f2d991c9259addb3b3f9ac43041a9594",
+      "tg_logits": "5d630bacf1ad5e84085fd2106ba3e32c14958824e5a22553ba7ff8f429e838ee"
+    },
+    {
+      "frontier": 133120,
+      "input_sha256": "51538c198c9c106d20e4ddae5bcfe92085543cdf1325516b7aed8a1ca0b8be3d",
+      "output_ids_sha256": "0a31efe418b83d9fdc2c8a8b17b81d6bdf90e53982b4d9e6dcaa8f49428f6089",
+      "pp_logits": "ef3ab2cb0580f073af6c21e42fbac60bcf15b983b703afa4e2b132722b77e6b5",
+      "tg_logits": "ce78584d94799036bc5029425b38ec100b4e5446f4478ea93892bc2f89c322c7"
+    }
+  ]
+}
