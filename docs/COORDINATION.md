@@ -1,3 +1,43 @@
+## December 18 — Spark integrated fixed-2K repeat closed
+
+The masked build, both C1 commands and both C8 commands exit 0.
+The frozen and offline reviews agree. Thirty-four files verify.
+Strong collection
+`ee63411b4d3d3a98c0289340277048a64f3901e9e4244f766ea4ceb467d115ae`.
+The original lock and two empty CUDA and owned-process scans
+are confirmed at release. Registry
+`b87a9967a9564a53a6ec99f0a091e78a92b53517bad5517eb1cddba1d193f9de`
+at 15:14:17 UTC. The owned container and private build retired.
+
+## December 18 — Spark integrated fixed-2K repeat admitted
+
+Scope `g01-spark-fixed2k-integrated-20261218-r1` on development
+Spark, plan `61ff898ddd52ce433e64cde5d481d6d2c52745e47a735e9e639933ff60ab64c4`.
+Admission takes the original lock, checks the released registry
+`c74876bb4af6cad391b3b7b6e1f89545cb89e8e14016ea1c8e15d17b282c692d`,
+finds zero CUDA clients and verifies both original model identities.
+One masked private build of `e53de50f4`. Two PP2048, chunk2048,
+AR TG32 samples per original Q2/Q4 C1/C8 cell, with cache off.
+R1 built and linked the benchmark and printed its masked identity.
+Its inherited server-specific check for libllhttp stopped the
+workload before inference. All 14 files and both independent
+release scans passed. Registry
+`30da30d8c8091b024182c6bd579a113220f11d3d836895e67e4f02b711fc5492`.
+R2 replaces that check with validation of the executable's
+resolved dependencies, binds the r1 release and reuses the
+same source, commands, memory and model protocol. Plan
+`cadf326a9a40bafcd669c10c9f28476d495d17d5114b80c1f9970ea0bcccd0c1`.
+R2 passes the masked build and fails before inference on an
+import omitted from the adapted Python runner. Fifteen files
+and both release scans verify. Registry
+`b6a8f46c6a1c927aedcfd71ac3bc027a982f24e0806b1b6bbd43e23457398654`.
+R3 restores the import and passes a full local rehearsal of
+the command loop and review using archived events. Plan
+`f0823690f5a0edeee1a3283d6e502c46a08099262bc9412a0377200e40d9c4fa`.
+R3 reacquires the original lock, sees zero CUDA clients and
+verifies both original weights before stage. It ends with
+collection and external lock and retirement checks.
+
 ## December 18 — Point original and integrated attention traces released
 
 Two serial C1 PP2048/TG1 diagnostics on the same original Point
@@ -12,6 +52,17 @@ at 14:47:03 UTC. Ten files and two external retirement scans
 verified each time. Model metadata and the original lock inode
 match, KFD and owned containers are empty. Future runs require
 fresh admission.
+
+## December 18 — Integrated Halo Q4 release walk closed
+
+Four workloads and the masked identity check exit 0. Frozen
+and offline reviews agree, 38 files verify and the two
+independent scans find empty owned groups and KFD.
+Strong `979d64d0d0b83f364f631a0c18e99758d24d72373ebe2cd4e7489a203961121e`,
+release `9b00c876fc92eed9384322f54c87d4677254b1811ec8c500c0da44a796fee002`
+at 15:11:50 UTC. Following registry
+`6d506ebf22b161c7eebb3c2e99dfc91dc8e4d9b034f3dcb3226ae82b81266e08`.
+One additional run requires fresh admission.
 
 ## December 18 — Integrated Halo Q4 release walk admitted
 

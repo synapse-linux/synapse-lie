@@ -79,6 +79,17 @@ def report(evidence, validation, model="q2"):
     result = {}
     check(set(review["cases"]) == {f"walk-{model}-{mode}-{n}" for mode in ("ar","mtp") for n in (8192,262144)},
           "missing trials")
+    storage = {}
+    if model == "q4":
+        receipt = b"LIE_QWEN_ROW_STORAGE status=2 selected=0 reused=0 bytes=0 "
+        current = [root / "remote" / (name + ".stderr") for name in review["cases"]]
+        prior_names = [f"q4-{mode}-{arm}-a.stderr" for mode in ("ar", "mtp") for arm in ("new", "ref")]
+        check(all(sum(line.startswith(receipt) for line in path.read_bytes().splitlines()) == 1
+                  for path in current)
+              and all(sum(line.startswith(receipt) for line in archived[name].splitlines()) == 1
+                      for name in prior_names), "inconsistent Q4 row-storage path")
+        storage = dict(row_storage=dict(mode="original-gguf", backing_used=False,
+                                       current_files=len(current), retained_files=len(prior_names)))
     for mode in ("ar","mtp"):
         cell = f"{model}-{mode}"
         full = review["cases"][f"walk-{cell}-262144"]
@@ -98,11 +109,15 @@ def report(evidence, validation, model="q2"):
         for r, h in zip(full["rows"], compare_ids, strict=True):
             check(r["identical_output"] == (r["ids"] == h), "wrong output comparison")
         result[cell] = compare(full["rows"], short["rows"], historical["cases"][cell]["rows"])
+        if model == "q4":
+            result[cell]["short_repeat"]["points"] = [
+                dict(frontier=row["frontier"], **rates([row])) for row in short["rows"]
+            ]
     cross = [a["frontier"] for a,b in zip(review["cases"][f"walk-{model}-ar-262144"]["rows"],
                       review["cases"][f"walk-{model}-mtp-262144"]["rows"],strict=True) if a["ids"] != b["ids"]]
     return dict(build=BUILD, window=record, corpus_sha256=plan["tokens_sha256"],
                 historic_plan_sha256=old["plan_sha256"], cases=result, different_ar_mtp=cross,
-                trial_witnesses={k:v["raw_sha256"] for k,v in review["cases"].items()})
+                trial_witnesses={k:v["raw_sha256"] for k,v in review["cases"].items()}, **storage)
 
 
 if __name__ == "__main__":

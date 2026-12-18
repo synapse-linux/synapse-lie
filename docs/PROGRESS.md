@@ -1,3 +1,77 @@
+## December 18 — Integrated Spark fixed-2K repeat
+
+On development Spark `e53de50f4`, the original Q2 and Q4
+share the December 12 physical 2,048-token input, chunk2048,
+AR TG32, 4,096-position allocation, no serving cache and two
+samples per width. The standard masked build and all four
+unprofiled C1/C8 commands pass. All 36 output streams match
+the retained witness.
+
+| Model | C1 PP / TG | C8 aggregate decode-service TG | C8 end-to-end TG |
+| --- | ---: | ---: | ---: |
+| Q2 | 2383.48 / 27.06 | 72.77 | 25.37 |
+| Q4 | 480.12 / 25.22 | 66.12 | 6.90 |
+
+Rates in tokens/s. C8 decode service counts only completed
+executor calls. The measured changes from December 12 are
++7.03% Q2 and +7.54% Q4. The wall rates include prefill.
+Keep this fixed-input comparison separate from concurrent
+long-context, MTP and task quality. The SP12/16–18 gates remain
+open, including the porting gap in original Q4 PP.
+
+R1 and r2 failed before any inference after an inherited
+server library check and an omitted runner import. Both
+released. R3 passed a replay of the archived events before
+admission. Four host prefill, mixed scheduler and region
+checks passed normally and with ASan/UBSan outside the tracer.
+The first sanitizer attempt exited 8 because LeakSanitizer
+cannot work under ptrace. Actual GPU and host evidence remain
+separate. R3 collection and independent review pass, 34 hashes,
+GPU peak 67 C and two empty retirement scans. Logs in
+`evidence/g01-spark-fixed2k-integrated-20261218-r3/`.
+
+## December 18 — Integrated Halo Q4 release walk through 256K
+
+The `e53de50f4` device build and `a837bf91b` stdout transport
+run the original Antirez Q4 at physical PP2048, chunk2048 and
+TG128. Both modes use YaRN2, 262,273 allocated positions, no
+serving retention and snapshot restore without replay. Logged
+row storage stays on the original GGUF in all four runs and
+in the December 12 arms. PP and TG exclude snapshot I/O.
+
+| Mode | Full-walk 2K PP / TG | 256K PP / TG | Whole-walk PP / TG | Independent 2K PP / TG |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 731.13 / 27.05 | 684.09 / 27.75 | 733.52 / 26.43 | 1560.55 / 28.55 |
+| MTP | 887.89 / 33.42 | 728.73 / 42.24 | 754.16 / 40.20 | 843.47 / 33.26 |
+
+Rates in tokens/s. The independent 2K points come from the
+separate runs through 8K, with identical allocation and input.
+Across the first four increments the first and repeated sets
+pool to 685.31 and 1334.32 PP in AR, and 813.49 and 795.16 PP
+in MTP. Preserve this order effect in the results. At 2K the
+same AR build reproduces the range between slow and fast
+December 12 observations. Its full-walk PP is lower than both
+December 12 arms, and the sample does not isolate a code cause.
+The AR HC tile12 mirrors are ready for both starts and selected
+only for ordinary single-row decode. Their model admission
+does not identify the prefill difference. Run matched
+counterbalanced builds and check row residency and blocked
+reader time before changing the dispatch.
+
+All 264 output streams and counts match the December 12
+witnesses. All 128 long-walk AR/MTP pairs have identical
+output IDs. The 256K decode points show a 52.22% MTP gain for
+this input. The PP separation needs matched repetition in
+both orders. No quality claim beyond this corpus follows.
+
+All four workloads and masked identity exit 0. Strong closure
+`979d64d0d0b83f364f631a0c18e99758d24d72373ebe2cd4e7489a203961121e`,
+release `9b00c876fc92eed9384322f54c87d4677254b1811ec8c500c0da44a796fee002`.
+Independent review matches byte for byte, all 38 hashes pass
+and both external retirement scans are empty. Peak sampled
+CPU temperature 91.125 C. Replay with
+`python3 -B tools/qualification/qwen-mtp-confidence/c1_integrated_walk.py evidence docs/development/validation --model q4`.
+
 ## December 18 — Point prefill attention traced on the original binaries
 
 The October and integrated executables each ran one profiled
@@ -124,6 +198,23 @@ through 64K at the same 262,273 allocation with the exact
 December 12 and integrated binaries and reversed orders,
 then profile the reached routes if the gap repeats. An 8K
 repeat would omit the strongest separation.
+
+The first clear step is at the 16K endpoint, where PP falls
+from 1,298.9 to 1,193.6 against unified. The prepared prefill
+interval adds 139.016 ms. The difference between core and
+prepared PP clocks stays near 0.008 ms in both builds. At 44K
+the prepared interval adds 514.966 ms and the two restore
+times differ by 0.185 ms. Restore is timed separately.
+Both builds retain the
+same instruction bytes for all 106 common entry symbols in the
+audited attention, GDN, SSM, HC and routed MoE families. Entries
+are matched by name and code range, with both binary hashes
+verified. The new image adds distinct attention and HC variants
+and replaces GDN symbols. Entry identity does not show which
+variant ran or account for host waits. Inspect achieved dispatch
+and prefill phase time at 14K, 16K and the first compact 34K
+endpoint before attributing the difference. Replay the static
+scan with `python3 -B evidence/g01-halo-final-walk-20261218-r1/long-ar-code-audit.py`.
 
 Independent review, 38 hashes and external retirement passed.
 The first local summary compared the JSON-array digest in the
