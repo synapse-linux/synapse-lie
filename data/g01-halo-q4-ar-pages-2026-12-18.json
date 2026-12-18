@@ -1,0 +1,310 @@
+{
+  "comparison_window": {
+    "hashes": 65,
+    "plan_sha256": "f8480b223e0f9c3aa084f168e2600c88ca93c2687f1f218411385d91721dbcac",
+    "release_sha256": "43f83f36f6e6e2e720b8a595ca8ae88da2ef59d656fcacd8368bc78ddb2dca9c",
+    "released": "2026-12-18T15:30:27.784077+00:00",
+    "strong_sha256": "7bfc31f70112851259fe55b955f9f6d12d053e93927902a12bff0959c6362b94"
+  },
+  "corpus_sha256": "c52664c9f6e72e4bff23af9512eef0271ee9762bc0081b95cfe1f6cd0465d19e",
+  "diagnostic": true,
+  "first_wait_share": [
+    0.2355068915175133,
+    0.23384103438606765,
+    0.17560982137518488,
+    0.21652235978656673
+  ],
+  "hip_image": "ed3774b760722755eeea86db884a74df9f763a89bceb0a06887b7db4993f26ff",
+  "observer_binary": "ab810b34ff86d5b6d7ebf36c85ba973a0690b0d91165b7ca784f6cfa806ff304",
+  "original_binary": "0860d78a46706748c9869e2be199a26eacd0a41a74edf57fab88bb20352d1a27",
+  "output_streams": 16,
+  "runs": {
+    "observe-q4-ar-1": [
+      {
+        "blocks": 1189552,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 5922,
+        "pages": 34002,
+        "pp": 1269.1463791479994,
+        "pp_ns": 1613683050,
+        "pp_outside_wait_ns": 1233649571,
+        "signature": 2870658955272270130,
+        "survey_ns": 25228884,
+        "tg": 28.42833839459662,
+        "wait_ns": 380033479
+      },
+      {
+        "blocks": 416,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 2,
+        "pages": 34062,
+        "pp": 1331.4829378607744,
+        "pp_ns": 1538134618,
+        "pp_outside_wait_ns": 1538134618,
+        "signature": 16361465201971181263,
+        "survey_ns": 23123326,
+        "tg": 28.374082778596538,
+        "wait_ns": 0
+      },
+      {
+        "blocks": 0,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 0,
+        "pages": 33860,
+        "pp": 1324.5060326700032,
+        "pp_ns": 1546236823,
+        "pp_outside_wait_ns": 1546236823,
+        "signature": 13986414668410928331,
+        "survey_ns": 22572789,
+        "tg": 28.412363873920217,
+        "wait_ns": 0
+      },
+      {
+        "blocks": 0,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 0,
+        "pages": 33973,
+        "pp": 1331.0028651656403,
+        "pp_ns": 1538689400,
+        "pp_outside_wait_ns": 1538689400,
+        "signature": 9303632479203490013,
+        "survey_ns": 23498607,
+        "tg": 28.42415028963373,
+        "wait_ns": 0
+      }
+    ],
+    "observe-q4-ar-2": [
+      {
+        "blocks": 1129264,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 5600,
+        "pages": 34002,
+        "pp": 1292.3492198606782,
+        "pp_ns": 1584710981,
+        "pp_outside_wait_ns": 1214140526,
+        "signature": 2870658955272270130,
+        "survey_ns": 25146346,
+        "tg": 28.521128473698393,
+        "wait_ns": 370570455
+      },
+      {
+        "blocks": 208,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 1,
+        "pages": 34062,
+        "pp": 1328.3371494444646,
+        "pp_ns": 1541777252,
+        "pp_outside_wait_ns": 1541777252,
+        "signature": 16361465201971181263,
+        "survey_ns": 23479607,
+        "tg": 28.44750862042298,
+        "wait_ns": 0
+      },
+      {
+        "blocks": 0,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 0,
+        "pages": 33860,
+        "pp": 1324.3580210705775,
+        "pp_ns": 1546409632,
+        "pp_outside_wait_ns": 1546409632,
+        "signature": 13986414668410928331,
+        "survey_ns": 22982409,
+        "tg": 28.49896952156909,
+        "wait_ns": 0
+      },
+      {
+        "blocks": 0,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 0,
+        "pages": 33973,
+        "pp": 1328.4725500055442,
+        "pp_ns": 1541620111,
+        "pp_outside_wait_ns": 1541620111,
+        "signature": 9303632479203490013,
+        "survey_ns": 22953229,
+        "tg": 28.508168696916325,
+        "wait_ns": 0
+      }
+    ],
+    "observe-q4-ar-3": [
+      {
+        "blocks": 1067248,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 5277,
+        "pages": 34002,
+        "pp": 1389.2714359942624,
+        "pp_ns": 1474153968,
+        "pp_outside_wait_ns": 1215278053,
+        "signature": 2870658955272270130,
+        "survey_ns": 25500528,
+        "tg": 28.535997385325032,
+        "wait_ns": 258875915
+      },
+      {
+        "blocks": 624,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 3,
+        "pages": 34062,
+        "pp": 1326.9795616741847,
+        "pp_ns": 1543354592,
+        "pp_outside_wait_ns": 1543354592,
+        "signature": 16361465201971181263,
+        "survey_ns": 23092706,
+        "tg": 28.43973157012715,
+        "wait_ns": 0
+      },
+      {
+        "blocks": 0,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 0,
+        "pages": 33860,
+        "pp": 1321.3530527512173,
+        "pp_ns": 1549926415,
+        "pp_outside_wait_ns": 1549926415,
+        "signature": 13986414668410928331,
+        "survey_ns": 23470618,
+        "tg": 28.544772367076828,
+        "wait_ns": 0
+      },
+      {
+        "blocks": 0,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 0,
+        "pages": 33973,
+        "pp": 1328.2082033184176,
+        "pp_ns": 1541926932,
+        "pp_outside_wait_ns": 1541926932,
+        "signature": 9303632479203490013,
+        "survey_ns": 23219194,
+        "tg": 28.528077998200832,
+        "wait_ns": 0
+      }
+    ],
+    "observe-q4-ar-4": [
+      {
+        "blocks": 1027104,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 5079,
+        "pages": 34002,
+        "pp": 1322.8095061449665,
+        "pp_ns": 1548219899,
+        "pp_outside_wait_ns": 1212995673,
+        "signature": 2870658955272270130,
+        "survey_ns": 25626265,
+        "tg": 28.46433701203245,
+        "wait_ns": 335224226
+      },
+      {
+        "blocks": 416,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 2,
+        "pages": 34062,
+        "pp": 1282.1484376389292,
+        "pp_ns": 1597318953,
+        "pp_outside_wait_ns": 1537344066,
+        "signature": 16361465201971181263,
+        "survey_ns": 22927181,
+        "tg": 28.417773353742238,
+        "wait_ns": 59974887
+      },
+      {
+        "blocks": 0,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 0,
+        "pages": 33860,
+        "pp": 1323.2952112982516,
+        "pp_ns": 1547651637,
+        "pp_outside_wait_ns": 1547651637,
+        "signature": 13986414668410928331,
+        "survey_ns": 22653768,
+        "tg": 28.47402044744857,
+        "wait_ns": 0
+      },
+      {
+        "blocks": 0,
+        "counts": [
+          0,
+          0,
+          128
+        ],
+        "missing": 0,
+        "pages": 33973,
+        "pp": 1332.6964718744773,
+        "pp_ns": 1536734015,
+        "pp_outside_wait_ns": 1536734015,
+        "signature": 9303632479203490013,
+        "survey_ns": 23154945,
+        "tg": 28.443529175921054,
+        "wait_ns": 0
+      }
+    ]
+  },
+  "window": {
+    "hashes": 38,
+    "plan_sha256": "c12267404bde93962897f22300a16ba4fb0b65d5a6238b104cb0285214073281",
+    "release_sha256": "5c485fe775cb0548c5b66fe7f1482c59d046beac1c952e36067f99556c2a5b7a",
+    "released": "2026-12-18T15:35:59.627202+00:00",
+    "strong_sha256": "acbdd8387fa8734b1d75601f8c410713a83dc7c6219910da608d9e43748132f9"
+  }
+}
