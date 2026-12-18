@@ -1,3 +1,23 @@
+## December 18 — Repeat the original Point executable
+
+Scope `g01-point-october-replay-20261218-r1`, manifest
+`410b8d1d6cbd3cd86dfa762be0b17656703b270744ad51caf039903cfd823267`.
+Use the original October bench, independently retrieved from its
+retained bundle and matched to release SHA256
+`a59bd3302056cdb86c12181c36b97a4d4984aa8d58a3d6799738abf86fdf26d4`.
+Keep the December Docker executor and original October image, model,
+physical prompts, greedy AR and PP2048/TG128 C1/C8 commands.
+The historical binary uses its own default chunk. Require the
+reported value to match 2048. One warmup and three measured
+samples per width. The local host lacks the historical ICU ABI.
+Use the isolated image for the GPU-masked ABI check.
+
+Predecessor `db2b6a4df101`. Point original lock before stage,
+inactive router, empty KFD, 96 GiB available memory, 48 GiB free,
+100 C thermal checks and 720 s model limit. Seal only this run,
+retire its owned container and temporary binary, release and
+verify externally. Retain the source historical bundle.
+
 ## December 18 — Integrated Strix Point checkpoint released
 
 Manifest `2a193626d28081861eb6cec6fa89e3f332e3e22a931e22a1de476c7be4b563d8`.
