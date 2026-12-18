@@ -10,6 +10,8 @@ review and a corrected offline review. Preserve both outcomes.
 ```sh
 python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_boundary.py evidence --table
 python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_integrated.py evidence --table
+python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_boundary_http.py evidence
+python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_boundary_state.py evidence
 ```
 
 Compare MTP with its own adjacent controls for PP and TG separately.
@@ -18,6 +20,13 @@ are incremental costs. SSD tests use new processes for each cold
 seed, partial hit and full hit. Count actual prefill calls and
 validate committed IDs, proposer counts and the final dispatch
 event. Exclude SSD startup and instrumented probes from both clocks.
+
+Both additional checks require the release of the preceding window.
+HTTP compares three tasks across five profiles with no cached tokens.
+The instrumented walks count host submissions and hash typed sections
+and logits. Compare AR and MTP logits at corresponding positions.
+Only MTP has the seven additional predictor sections. Neither check
+can establish general model quality or throughput.
 
 ## C8 predictor transition at 8K
 

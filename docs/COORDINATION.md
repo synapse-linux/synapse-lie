@@ -1,3 +1,60 @@
+## December 18 — g01-q2-boundary-state-20261218-r1 released
+
+The masked check, five original Q2 processes and review exited 0.
+Checked 44 hashes. Peak sampled CPU 86.25 C.
+Two clear scans after release at 2026-12-18T08:54:54.732368+00:00.
+Strong closure
+`90f305ca18dbf1f6624d825afd08486bc2746c800c24cbcd41ba70ab04167707`.
+Release
+`1035f752100913d9e4d5a066b777c8b117fe4ba2c3a35fb40d9451fd850ccc59`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 integrated state
+
+G01.B, Halo only. Scope `g01-q2-boundary-state-20261218-r1`,
+plan `ba29d677947027a32a400d978f52184acba8fc2c8d5900f9831a68005d3201bf`.
+Original Q2 at `758edba95`, chunk 2048, YaRN2 and capacity 262273.
+One masked check and five instrumented physical C1 walks to
+12K with TG128. AR and MTP unset, MTP Panel16 only, HC only and
+both. Compare each prompt route, 8K, 10K and 12K typed snapshots,
+logits and committed outputs. Diagnostic only. No timing claims,
+network service or persistent store. Limit 180 s per walk.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 24 MiB stage. Limit
+720 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
+## December 18 — g01-q2-boundary-http-20261218-r1 released
+
+The masked check, five original Q2 processes and review exited 0.
+Checked 69 hashes. Peak sampled CPU 86.50 C.
+Two clear scans after release at 2026-12-18T08:50:03.135630+00:00.
+Strong closure
+`2d90258b3e3978608592f3b0e7061764bd88a3f61d8f1e643314f5cee77537c6`.
+Release
+`646f8ca23fda3322ad2006af98a391baa71081cb3f7f4e6e60c3a2c859c34885`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 long HTTP answers
+
+G01.B, Halo only. Scope `g01-q2-boundary-http-20261218-r1`,
+plan `8fb4e08a09df85d3e447a1b70fc20f0c9e05fea30fcce3dfb1f990692f264614`.
+Original Q2 at `758edba95`, chunk 2048, YaRN2 and capacity 262273.
+One masked check then five sequential owned loopback servers
+on ports 55842 and 42261. AR and MTP unset, MTP Panel16 only, HC
+only and both. Three cold tasks per server with 570 filler lines
+and one nonempty tail after six full blocks. Compare exact recall,
+structured math and a typed tool request. Never execute a proposed
+tool. No persistent KV or service. Limit 300 s per server.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 24 MiB stage. Limit
+1800 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
 ## December 18 — Q2 C1 integrated window released
 
 Masked preflight and 22 original-model processes exited 0.

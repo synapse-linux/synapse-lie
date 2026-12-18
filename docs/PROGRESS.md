@@ -1,3 +1,47 @@
+## December 18 — Q2 C1 quality and prompt state through 12K
+
+The integrated Q2 C1 server passed 15/15 HTTP cases across AR
+and four MTP configurations. The separate probe matched logits
+at 8K, 10K and 12K and all 135 MTP state sections. These controls
+cover three prompts and a physical walk. They provide no timing
+or general quality estimate.
+
+G01.B / ECO-P0-05. Halo, original Antirez Q2, `758edba95`.
+Use the same 47 HIP images as the integrated timing comparison.
+The HTTP cases extend the retained task controls with 570 log lines.
+Each cold request makes six 2,048-token prefill calls and a final
+partial call. No retained prefix. Use greedy generation, thinking
+off, YaRN2, 262,273 positions, 96 output tokens maximum and one
+slot. Check the original label, an integer in a single-key JSON
+object and the typed inventory tool argument. No tool ran.
+All normalized visible results matched. The four MTP configurations
+also matched each other's token and dispatch counts.
+
+| Task | Prompt tokens | MTP output | Proposed | Accepted | Decode calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `exact_recall` | 13,611 | 6 | 4 | 1 | 5 |
+| `structured_math` | 13,622 | 8 | 4 | 3 | 6 |
+| `typed_tool` | 13,929 | 16 | 9 | 6 | 10 |
+
+**Instrumented physical walk.** Compare AR and MTP with both
+selectors unset, then MTP with Panel16 only, deferred HC only and
+both. In five diagnostic walks all 3,840 committed IDs and draft,
+acceptance and decode counts matched their historical modes.
+At 8K the five paths submitted 36 Panel16 calls and 46 paired HC
+operations each. At 10K and 12K AR and combined MTP continued both
+paths. Unmodified MTP submitted zero Panel16 and 46 regular HC
+calls per increment. The individual controls selected only their
+respective continuation. These are host observations. Compare
+checkpoint hashes within MTP and logit hashes across all five
+configurations at each frontier. AR carries 128 sections. The MTP
+predictor adds seven. Exclude these probes from PP and TG rates.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/c1_q2_boundary_http.py" evidence
+python3 -B "$q/c1_q2_boundary_state.py" evidence
+~~~
+
 ## December 18 — Integrated Q2 C1 prefill and SSD recovery
 
 On Halo Q2 C1 the integrated Panel16 and HC diagnostic raised
