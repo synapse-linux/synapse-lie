@@ -5,6 +5,7 @@
 #include "lie/cuda_reduce.h"
 #include "lie/qwen4exp_memory_admission.h"
 #include "cuda_qwen4exp_weights_internal.h"
+#include "cuda_qwen4exp_decode_plan.h"
 #if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
 #include "cuda_q8_shared_pair.h"
 #endif
@@ -203,7 +204,16 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
         s=lie_qwen4exp_ple_pipeline_plan_table_sizes(&pz,&pp,&pipeline_sizes,e);
         if(s!=LIE_OK)return s;
     }
-    const uint64_t host_parts[]={wz.metadata_bytes,wz.cscale_bytes,wz.max_tensor_bytes,
+    /* Price mandatory decode loans before optional weight preparation.
+     * The runtime creates exactly this same plan after the model loads. */
+    lie_qwen4exp_decode_plan cohort;
+    s=lie_qwen4exp_plan_decode_cohort(o.sessions,cfg->recurrent_layers,
+        cfg->full_attention_layers,host_budget,&cohort,e);
+    if(s!=LIE_OK)return s;
+    const uint64_t host_parts[]={cohort.gdn.metadata_bytes,cohort.gdn.pinned_bytes,
+        cohort.qsa_host_bytes,o.sessions>1u?runtime_ids:0u,
+        o.sessions>1u&&o.ple_read_ahead?pz.scratch_bytes:0u,
+        wz.metadata_bytes,wz.cscale_bytes,wz.max_tensor_bytes,
         dr.pinned_bytes,pz.metadata_bytes,o.ple_read_ahead?0u:pz.scratch_bytes,runtime_ids,
         pipeline_sizes.own_host_bytes,pipeline_sizes.worker_stack_bytes,
         o.ple_read_ahead?(uint64_t)pz.output_bytes*(LIE_QWEN4EXP_PLE_PIPELINE_SLOTS-1u):0u,
@@ -212,7 +222,7 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
         (uint64_t)prompt_count*sizeof(int32_t),sizeof(int64_t),
         (uint64_t)o.outputs*o.sessions*sizeof(int32_t),UINT64_C(2)*MIB,
         sampler_pinned,sampler_metadata,o.client_host_bytes};
-    int accounted=1;
+    int accounted=account_bytes(&device_accounted,cohort.device_bytes);
     for(uint32_t slot=0;slot<o.sessions;++slot) {
         accounted=accounted&&account_bytes(&device_accounted,sz.device_bytes);
         accounted=accounted&&account_bytes(&host_accounted,sz.pinned_bytes)&&
@@ -295,14 +305,19 @@ lie_status lie_cuda_qwen4exp_admit(const lie_qwen4exp_gguf *model,
     uint64_t runtime_device_accounted=device_accounted-sampler_device;
     uint64_t workspace_headroom=observation.integrated?
         total_budget-combined_accounted:budget-runtime_device_accounted;
+    if(o.sessions>1u&&!workspace_headroom)
+        return fail(e,LIE_RESOURCE_LIMIT,"Qwen4Exp decode cohort leaves no workspace");
     o.workspace_budget=workspace_headroom;
+    /* runtime_create debits the shared loans once from its inclusive
+     * workspace limit. The public free headroom above excludes them. */
+    const uint64_t runtime_workspace=workspace_headroom+cohort.device_bytes;
     lie_cuda_qwen4exp_runtime_options ro={
         .abi_version=LIE_CUDA_QWEN4EXP_RUNTIME_ABI,.struct_bytes=sizeof(ro),
         .context_capacity=o.context,.max_rows=o.chunk,.kv_bits=o.kv_bits,
         .qsa_tile_rows=o.chunk<256u?o.chunk:256u,
         .state_device_budget_bytes=o.memory_budget,.state_pinned_budget_bytes=o.host_budget,
         .graph_device_budget_bytes=o.memory_budget,.graph_pinned_budget_bytes=o.host_budget,
-        .workspace_device_budget_bytes=o.workspace_budget,.host_scratch_budget_bytes=o.host_budget,
+        .workspace_device_budget_bytes=runtime_workspace,.host_scratch_budget_bytes=o.host_budget,
         .metadata_budget_bytes=o.host_budget,.gdn_launch=launch,
         .state_slots=o.sessions,
         .expert_decode_grouped=o.expert_decode_grouped,.shared_expert_fusion=o.shared_expert_fusion,
