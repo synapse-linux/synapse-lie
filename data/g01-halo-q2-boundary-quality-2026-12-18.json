@@ -1,0 +1,931 @@
+{
+  "http": {
+    "bench_plan": "df5f89f62fcca4e6228c384f97ce71d33c247c3355c87e103f43924cce78b891",
+    "binary": "b208cfd59456bec080b246c8d0fb60909667d954a53bd290e672093210c6e00a",
+    "cases": {
+      "ar-auto": {
+        "exact_recall": {
+          "accepted": 0,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 7,
+          "completion": 6,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 0,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 9,
+          "completion": 8,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 0,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 17,
+          "completion": 16,
+          "drafted": 0,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "mtp-auto": {
+        "exact_recall": {
+          "accepted": 1,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 5,
+          "completion": 6,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 3,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 6,
+          "completion": 8,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 6,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 10,
+          "completion": 16,
+          "drafted": 9,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "mtp-both": {
+        "exact_recall": {
+          "accepted": 1,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 5,
+          "completion": 6,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 3,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 6,
+          "completion": 8,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 6,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 10,
+          "completion": 16,
+          "drafted": 9,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "mtp-hc": {
+        "exact_recall": {
+          "accepted": 1,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 5,
+          "completion": 6,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 3,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 6,
+          "completion": 8,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 6,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 10,
+          "completion": 16,
+          "drafted": 9,
+          "ok": true,
+          "status": 200
+        }
+      },
+      "mtp-panel": {
+        "exact_recall": {
+          "accepted": 1,
+          "answer": {
+            "calls": [],
+            "content": "VIOLET-42",
+            "finish": "stop"
+          },
+          "calls": 5,
+          "completion": 6,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "structured_math": {
+          "accepted": 3,
+          "answer": {
+            "calls": [],
+            "content": "{\"remaining\": 362}",
+            "finish": "stop"
+          },
+          "calls": 6,
+          "completion": 8,
+          "drafted": 4,
+          "ok": true,
+          "status": 200
+        },
+        "typed_tool": {
+          "accepted": 6,
+          "answer": {
+            "calls": [
+              {
+                "function": {
+                  "arguments": "{\"id\":731}",
+                  "name": "inventory_read"
+                },
+                "kind": "function"
+              }
+            ],
+            "content": null,
+            "finish": "tool_calls"
+          },
+          "calls": 10,
+          "completion": 16,
+          "drafted": 9,
+          "ok": true,
+          "status": 200
+        }
+      }
+    },
+    "comparisons": {
+      "ar-auto": {
+        "identical_counts": [],
+        "identical_visible": [
+          "exact_recall",
+          "structured_math",
+          "typed_tool"
+        ],
+        "regressions": []
+      },
+      "mtp-both": {
+        "identical_counts": [
+          "exact_recall",
+          "structured_math",
+          "typed_tool"
+        ],
+        "identical_visible": [
+          "exact_recall",
+          "structured_math",
+          "typed_tool"
+        ],
+        "regressions": []
+      },
+      "mtp-hc": {
+        "identical_counts": [
+          "exact_recall",
+          "structured_math",
+          "typed_tool"
+        ],
+        "identical_visible": [
+          "exact_recall",
+          "structured_math",
+          "typed_tool"
+        ],
+        "regressions": []
+      },
+      "mtp-panel": {
+        "identical_counts": [
+          "exact_recall",
+          "structured_math",
+          "typed_tool"
+        ],
+        "identical_visible": [
+          "exact_recall",
+          "structured_math",
+          "typed_tool"
+        ],
+        "regressions": []
+      }
+    },
+    "hip_sha256": "7f47822b16b33e3435c290b99cddffd9e06d54961a9c889e2c41c6ba347238cc",
+    "inputs": {
+      "exact_recall": "ab96e099c5b663eab380f54fb3961f4e69e806e4cfe5c160a7523adfc0bec36e",
+      "structured_math": "4703e67ee4fc6318a3bf5ea4dfe475553d11f3538c8d96c3b92e7955c3e759ea",
+      "typed_tool": "6585902fdd346565d1610ba9bedb8388469e51b4b3ece58efcd78946ba6629e0"
+    },
+    "mtp_count_parity": true,
+    "passed": 15,
+    "prompts": {
+      "exact_recall": 13611,
+      "structured_math": 13622,
+      "typed_tool": 13929
+    },
+    "qualified": true,
+    "source": "758edba95e1c21e6feb37e36c0f6cc2291265980",
+    "total": 15,
+    "visible_parity": true,
+    "window": {
+      "hashes": 69,
+      "plan_sha256": "8fb4e08a09df85d3e447a1b70fc20f0c9e05fea30fcce3dfb1f990692f264614",
+      "release_sha256": "646f8ca23fda3322ad2006af98a391baa71081cb3f7f4e6e60c3a2c859c34885",
+      "released": "2026-12-18T08:50:03.135630+00:00",
+      "strong_sha256": "2d90258b3e3978608592f3b0e7061764bd88a3f61d8f1e643314f5cee77537c6"
+    }
+  },
+  "state": {
+    "bench_plan": "df5f89f62fcca4e6228c384f97ce71d33c247c3355c87e103f43924cce78b891",
+    "binary": "1b0e429a255b1aef9a3880c854452056b125cfdccd0e64a5ca6c7511d05f9d35",
+    "checks": {
+      "counts": true,
+      "ids": true,
+      "logits": true,
+      "mtp_state": true,
+      "routes": true
+    },
+    "hip_sha256": "7f47822b16b33e3435c290b99cddffd9e06d54961a9c889e2c41c6ba347238cc",
+    "http_plan": "8fb4e08a09df85d3e447a1b70fc20f0c9e05fea30fcce3dfb1f990692f264614",
+    "inputs": "9516837e56b0e4d04928494869b95abcc4041cb1f2613fdc3b47ed287e0b6e17",
+    "matches": {
+      "ar": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "auto": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "both": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "hc": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "panel": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          true
+        ]
+      ]
+    },
+    "probes": {
+      "ar": {
+        "calls": [
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ]
+        ],
+        "state": [
+          {
+            "calls": [
+              0,
+              46,
+              46
+            ],
+            "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+            "sections": 128,
+            "state_sha256": "17bae9793c86aa832c9cd8d03dad839704193a8a833b6dac39d44a138428921c",
+            "vocabulary": 248320
+          },
+          {
+            "calls": [
+              0,
+              46,
+              46
+            ],
+            "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+            "sections": 128,
+            "state_sha256": "588b5e913a322b4f918d18d68b2e4c997f3207163f23e99b1573692ea87457d7",
+            "vocabulary": 248320
+          },
+          {
+            "calls": [
+              0,
+              46,
+              46
+            ],
+            "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+            "sections": 128,
+            "state_sha256": "18b27f453a191811f5b6983926974f26d54c6cec03308311d4c2e952f0744684",
+            "vocabulary": 248320
+          }
+        ]
+      },
+      "auto": {
+        "calls": [
+          [
+            36,
+            46,
+            0,
+            0
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            0,
+            46,
+            0,
+            0
+          ],
+          [
+            0,
+            46,
+            0,
+            0
+          ]
+        ],
+        "state": [
+          {
+            "calls": [
+              0,
+              46,
+              46
+            ],
+            "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+            "sections": 135,
+            "state_sha256": "6a70ec719fdb18b3e573c89b3ee55cf19fadd8ade11d5c50b030f1616c0f2043",
+            "vocabulary": 248320
+          },
+          {
+            "calls": [
+              46,
+              0,
+              0
+            ],
+            "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+            "sections": 135,
+            "state_sha256": "00e0ee2565faf3d4c04a78383918efdcbe5d3d62cb255585b966af464572f7fc",
+            "vocabulary": 248320
+          },
+          {
+            "calls": [
+              46,
+              0,
+              0
+            ],
+            "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+            "sections": 135,
+            "state_sha256": "4cb316bb375bd871750e3a72072aa524c84c11c5335bd4fd9c3037123523fedf",
+            "vocabulary": 248320
+          }
+        ]
+      },
+      "both": {
+        "calls": [
+          [
+            36,
+            46,
+            0,
+            0
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ]
+        ],
+        "state": [
+          {
+            "calls": [
+              0,
+              46,
+              46
+            ],
+            "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+            "sections": 135,
+            "state_sha256": "6a70ec719fdb18b3e573c89b3ee55cf19fadd8ade11d5c50b030f1616c0f2043",
+            "vocabulary": 248320
+          },
+          {
+            "calls": [
+              0,
+              46,
+              46
+            ],
+            "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+            "sections": 135,
+            "state_sha256": "00e0ee2565faf3d4c04a78383918efdcbe5d3d62cb255585b966af464572f7fc",
+            "vocabulary": 248320
+          },
+          {
+            "calls": [
+              0,
+              46,
+              46
+            ],
+            "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+            "sections": 135,
+            "state_sha256": "4cb316bb375bd871750e3a72072aa524c84c11c5335bd4fd9c3037123523fedf",
+            "vocabulary": 248320
+          }
+        ]
+      },
+      "hc": {
+        "calls": [
+          [
+            36,
+            46,
+            0,
+            0
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            0,
+            0,
+            46,
+            46
+          ],
+          [
+            0,
+            0,
+            46,
+            46
+          ]
+        ],
+        "state": [
+          {
+            "calls": [
+              0,
+              46,
+              46
+            ],
+            "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+            "sections": 135,
+            "state_sha256": "6a70ec719fdb18b3e573c89b3ee55cf19fadd8ade11d5c50b030f1616c0f2043",
+            "vocabulary": 248320
+          },
+          {
+            "calls": [
+              0,
+              46,
+              46
+            ],
+            "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+            "sections": 135,
+            "state_sha256": "00e0ee2565faf3d4c04a78383918efdcbe5d3d62cb255585b966af464572f7fc",
+            "vocabulary": 248320
+          },
+          {
+            "calls": [
+              0,
+              46,
+              46
+            ],
+            "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+            "sections": 135,
+            "state_sha256": "4cb316bb375bd871750e3a72072aa524c84c11c5335bd4fd9c3037123523fedf",
+            "vocabulary": 248320
+          }
+        ]
+      },
+      "panel": {
+        "calls": [
+          [
+            36,
+            46,
+            0,
+            0
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            0,
+            46,
+            46
+          ],
+          [
+            36,
+            46,
+            0,
+            0
+          ],
+          [
+            36,
+            46,
+            0,
+            0
+          ]
+        ],
+        "state": [
+          {
+            "calls": [
+              0,
+              46,
+              46
+            ],
+            "logits": "f56194c6152059f82081fb5837cf804c3d204323a235a39b924c2c964281375f",
+            "sections": 135,
+            "state_sha256": "6a70ec719fdb18b3e573c89b3ee55cf19fadd8ade11d5c50b030f1616c0f2043",
+            "vocabulary": 248320
+          },
+          {
+            "calls": [
+              46,
+              0,
+              0
+            ],
+            "logits": "dfb655fc775de0b84dcaacf3d44cc870b555603f8a303070545f1899477e5725",
+            "sections": 135,
+            "state_sha256": "00e0ee2565faf3d4c04a78383918efdcbe5d3d62cb255585b966af464572f7fc",
+            "vocabulary": 248320
+          },
+          {
+            "calls": [
+              46,
+              0,
+              0
+            ],
+            "logits": "ca147bfc1fd42f7fecf779a75ffc6205d010383956973e042aa335d1cb4e802e",
+            "sections": 135,
+            "state_sha256": "4cb316bb375bd871750e3a72072aa524c84c11c5335bd4fd9c3037123523fedf",
+            "vocabulary": 248320
+          }
+        ]
+      }
+    },
+    "schema": "synapse-lie.q2-boundary-state.v1",
+    "source": "758edba95e1c21e6feb37e36c0f6cc2291265980",
+    "verified": true,
+    "window": {
+      "hashes": 44,
+      "plan_sha256": "ba29d677947027a32a400d978f52184acba8fc2c8d5900f9831a68005d3201bf",
+      "release_sha256": "1035f752100913d9e4d5a066b777c8b117fe4ba2c3a35fb40d9451fd850ccc59",
+      "released": "2026-12-18T08:54:54.732368+00:00",
+      "strong_sha256": "90f305ca18dbf1f6624d825afd08486bc2746c800c24cbcd41ba70ab04167707"
+    },
+    "witnesses": [
+      {
+        "expected_calls": {
+          "ar": true,
+          "auto": true,
+          "both": true,
+          "hc": true,
+          "panel": true
+        },
+        "frontier": 8192,
+        "same_logits": {
+          "ar": true,
+          "auto": true,
+          "both": true,
+          "hc": true,
+          "panel": true
+        },
+        "same_mtp_state": {
+          "auto": true,
+          "both": true,
+          "hc": true,
+          "panel": true
+        }
+      },
+      {
+        "expected_calls": {
+          "ar": true,
+          "auto": true,
+          "both": true,
+          "hc": true,
+          "panel": true
+        },
+        "frontier": 10240,
+        "same_logits": {
+          "ar": true,
+          "auto": true,
+          "both": true,
+          "hc": true,
+          "panel": true
+        },
+        "same_mtp_state": {
+          "auto": true,
+          "both": true,
+          "hc": true,
+          "panel": true
+        }
+      },
+      {
+        "expected_calls": {
+          "ar": true,
+          "auto": true,
+          "both": true,
+          "hc": true,
+          "panel": true
+        },
+        "frontier": 12288,
+        "same_logits": {
+          "ar": true,
+          "auto": true,
+          "both": true,
+          "hc": true,
+          "panel": true
+        },
+        "same_mtp_state": {
+          "auto": true,
+          "both": true,
+          "hc": true,
+          "panel": true
+        }
+      }
+    ]
+  }
+}
