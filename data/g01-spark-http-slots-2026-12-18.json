@@ -1,0 +1,273 @@
+{
+  "attempts": [
+    {
+      "artifacts": 11,
+      "build_exit": 1,
+      "commit": "3167676d67759162ad5bae4e605cac063a4469f0",
+      "elapsed_s": 20.974793729023077,
+      "ended_utc": "2026-12-18T05:01:33.274174+00:00",
+      "exit": 1,
+      "outcome": "Nested libuv configuration rejected private observer",
+      "peak_sampled_gpu_c": 40.0,
+      "plan_sha256": "33e516330b233c9637af532e8945967c14cf19f253339e6dc0dcb4478fe42342",
+      "registry_sha256": "b67c7c5002d60b9441307a91f17e4444d0cdf92eaa075785aff8426517eff0f8",
+      "release_scans": 2,
+      "scope": "g01-spark-q2-slot-20261218-r1",
+      "source_sha256": "5f9d0793b6f9d51ca93732e2001966f78c9676bb37df9b38c57a101f791957fd"
+    },
+    {
+      "artifacts": 11,
+      "build_exit": 2,
+      "commit": "3167676d67759162ad5bae4e605cac063a4469f0",
+      "elapsed_s": 112.46013757807668,
+      "ended_utc": "2026-12-18T05:04:20.725110+00:00",
+      "exit": 1,
+      "outcome": "Compiler rejected BF16 copy ambiguity",
+      "peak_sampled_gpu_c": 42.0,
+      "plan_sha256": "388bffd53a4c472ebd1f53b8867ca329351e20f46b7bcdc3db68bcf302dbbe12",
+      "registry_sha256": "5c662851fe9857212061b96c93c0c6a8cbdff963f061b3ddc9d2d92a1e3d6c2f",
+      "release_scans": 2,
+      "scope": "g01-spark-q2-slot-20261218-r2",
+      "source_sha256": "5f9d0793b6f9d51ca93732e2001966f78c9676bb37df9b38c57a101f791957fd"
+    },
+    {
+      "artifacts": 25,
+      "build_exit": 0,
+      "commit": "8d482e0d89772aaabf100c357fe7d56523d1cf21",
+      "elapsed_s": 110.3313524320256,
+      "ended_utc": "2026-12-18T05:07:35.225571+00:00",
+      "exit": 1,
+      "outcome": "Missing host libllhttp.so before inference",
+      "peak_sampled_gpu_c": 41.0,
+      "plan_sha256": "9a0c717c1febee867130487d5ab1e3ed2da1d1229442a88244e5dac2e3ad0e21",
+      "registry_sha256": "7ae1ebf9f780b44fa767d673f3e43eeb52092e6c63b06f10a35b30f444e69581",
+      "release_scans": 2,
+      "scope": "g01-spark-q2-slot-20261218-r3",
+      "source_sha256": "d19827197f97a94c9f190a5438505ff9d3f8e26717224b58ac9bdbe08a6dd120"
+    },
+    {
+      "artifacts": 43,
+      "build_exit": 0,
+      "collection_sha256": "f3f2dc711325db5f58e7c119801d05d188c035afbfa3db4ee2f135c1de764ae0",
+      "commit": "8d482e0d89772aaabf100c357fe7d56523d1cf21",
+      "diagnostic": {
+        "batches_between_suffix_chunks": 2,
+        "batches_by_width": {
+          "1": 50,
+          "2": 2,
+          "3": 2,
+          "4": 2,
+          "5": 2,
+          "6": 42,
+          "7": 2,
+          "8": 47
+        },
+        "batches_of_eight": 47,
+        "c1": {
+          "0163a7c5261b53ce552db796a30c348ddcf7b29932c6ac08de7b8aeb2188d099": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "1c5101df2740d7fa9784635d1ed3fae8c9af97805b6b2a8ea78b6c63271beb55": [
+            "148197f39fe29359d9ddf1f26a3cf8b7beb44383253640969834eca5a0a62f9e"
+          ],
+          "2708c54bb1dcc34bed8811419a4ca4b63bbe3af30d3cd768d99b2fa381c1ae05": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "4472432426e44a5f83b43d559833bb4b3722a314c3220eb3ac803de3c8b4a8a6": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "70bf8f85ca6de56f8282ba64542f6cd296dead6aeb3bc70be4ee3598bfdce257": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "75668e42117da84e8b6092ba5778435cba1ffe5369c18be52977385bd404ad23": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "930aafcc47b710c118de1499b4f02caf6272eb63ce991c5a71a1f057bf7eb32c": [
+            "6fbdcb27c8aaab55f0ecc892afb41e7ede70d401371831ef96d5b8beca5b72e7"
+          ],
+          "d0cf13a9596646177a3a12f0751f9c21253b0f2f1f83d7f95eadaedb67ab8ea9": [
+            "148197f39fe29359d9ddf1f26a3cf8b7beb44383253640969834eca5a0a62f9e"
+          ],
+          "e274f70a2a927aeb8b308c89d24453a93a9c271f05aa616f41532944bbbdcc14": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "e973bb40c9e4e55ce53335f21066e6cdb5dced93c29327435a48ca03a50dacd2": [
+            "6fbdcb27c8aaab55f0ecc892afb41e7ede70d401371831ef96d5b8beca5b72e7",
+            "6fbdcb27c8aaab55f0ecc892afb41e7ede70d401371831ef96d5b8beca5b72e7"
+          ]
+        },
+        "c8": {
+          "0163a7c5261b53ce552db796a30c348ddcf7b29932c6ac08de7b8aeb2188d099": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "1c5101df2740d7fa9784635d1ed3fae8c9af97805b6b2a8ea78b6c63271beb55": [
+            "148197f39fe29359d9ddf1f26a3cf8b7beb44383253640969834eca5a0a62f9e"
+          ],
+          "2708c54bb1dcc34bed8811419a4ca4b63bbe3af30d3cd768d99b2fa381c1ae05": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "4472432426e44a5f83b43d559833bb4b3722a314c3220eb3ac803de3c8b4a8a6": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "70bf8f85ca6de56f8282ba64542f6cd296dead6aeb3bc70be4ee3598bfdce257": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "75668e42117da84e8b6092ba5778435cba1ffe5369c18be52977385bd404ad23": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "930aafcc47b710c118de1499b4f02caf6272eb63ce991c5a71a1f057bf7eb32c": [
+            "6fbdcb27c8aaab55f0ecc892afb41e7ede70d401371831ef96d5b8beca5b72e7"
+          ],
+          "d0cf13a9596646177a3a12f0751f9c21253b0f2f1f83d7f95eadaedb67ab8ea9": [
+            "148197f39fe29359d9ddf1f26a3cf8b7beb44383253640969834eca5a0a62f9e"
+          ],
+          "e274f70a2a927aeb8b308c89d24453a93a9c271f05aa616f41532944bbbdcc14": [
+            "2913e9bc76faf450c09a5c4dd40d2264ccb5eba68dc18933a88e1a215db6c86a"
+          ],
+          "e973bb40c9e4e55ce53335f21066e6cdb5dced93c29327435a48ca03a50dacd2": [
+            "6fbdcb27c8aaab55f0ecc892afb41e7ede70d401371831ef96d5b8beca5b72e7",
+            "6fbdcb27c8aaab55f0ecc892afb41e7ede70d401371831ef96d5b8beca5b72e7"
+          ]
+        },
+        "cancel_to_retire_ms": 878.716152,
+        "cancelled_job": 9,
+        "cold_owners": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12
+        ],
+        "decode_dispatches": 149,
+        "generated_tokens": 720,
+        "identical_selected_ids": 11,
+        "max_active": 8,
+        "multirow_batches": 99,
+        "new_decode_during_cold": 0,
+        "ninth_status": 429,
+        "prefill_calls": 21,
+        "records": 422,
+        "replies": {
+          "follow": {
+            "accepted": 0,
+            "cached": 0,
+            "calls": 1,
+            "drafted": 0,
+            "generated": 16,
+            "output": "19bdf02b4157be402c831993b0cd13eadb182603617856ed94def0d9e09afd3c",
+            "prompt": 45
+          },
+          "full": {
+            "accepted": 0,
+            "cached": 2851,
+            "calls": 0,
+            "drafted": 0,
+            "generated": 16,
+            "output": "19bdf02b4157be402c831993b0cd13eadb182603617856ed94def0d9e09afd3c",
+            "prompt": 2851
+          },
+          "peer-0": {
+            "accepted": 0,
+            "cached": 0,
+            "calls": 1,
+            "drafted": 0,
+            "generated": 96,
+            "output": "40247de6fd03da666c28ba94b9f7cab3d9cbdd56d07893c185098ff3ff2c85cd",
+            "prompt": 47
+          },
+          "peer-1": {
+            "accepted": 0,
+            "cached": 0,
+            "calls": 1,
+            "drafted": 0,
+            "generated": 96,
+            "output": "40247de6fd03da666c28ba94b9f7cab3d9cbdd56d07893c185098ff3ff2c85cd",
+            "prompt": 47
+          },
+          "peer-2": {
+            "accepted": 0,
+            "cached": 0,
+            "calls": 1,
+            "drafted": 0,
+            "generated": 96,
+            "output": "40247de6fd03da666c28ba94b9f7cab3d9cbdd56d07893c185098ff3ff2c85cd",
+            "prompt": 47
+          },
+          "peer-3": {
+            "accepted": 0,
+            "cached": 0,
+            "calls": 1,
+            "drafted": 0,
+            "generated": 96,
+            "output": "40247de6fd03da666c28ba94b9f7cab3d9cbdd56d07893c185098ff3ff2c85cd",
+            "prompt": 47
+          },
+          "peer-4": {
+            "accepted": 0,
+            "cached": 0,
+            "calls": 1,
+            "drafted": 0,
+            "generated": 96,
+            "output": "40247de6fd03da666c28ba94b9f7cab3d9cbdd56d07893c185098ff3ff2c85cd",
+            "prompt": 47
+          },
+          "peer-5": {
+            "accepted": 0,
+            "cached": 0,
+            "calls": 1,
+            "drafted": 0,
+            "generated": 96,
+            "output": "40247de6fd03da666c28ba94b9f7cab3d9cbdd56d07893c185098ff3ff2c85cd",
+            "prompt": 47
+          },
+          "replacement": {
+            "accepted": 0,
+            "cached": 0,
+            "calls": 5,
+            "drafted": 0,
+            "generated": 48,
+            "output": "7d3f2750744a0cef02885616ff6092eb1d36d7078d4d9df3d5b68e4c16ea33ae",
+            "prompt": 6235
+          },
+          "seed": {
+            "accepted": 0,
+            "cached": 0,
+            "calls": 3,
+            "drafted": 0,
+            "generated": 16,
+            "output": "19bdf02b4157be402c831993b0cd13eadb182603617856ed94def0d9e09afd3c",
+            "prompt": 2851
+          },
+          "suffix": {
+            "accepted": 0,
+            "cached": 2787,
+            "calls": 4,
+            "drafted": 0,
+            "generated": 48,
+            "output": "7d3f2750744a0cef02885616ff6092eb1d36d7078d4d9df3d5b68e4c16ea33ae",
+            "prompt": 8215
+          }
+        },
+        "resumed_decode_serial": 153
+      },
+      "elapsed_s": 247.58097680099308,
+      "ended_utc": "2026-12-18T05:12:59.737026+00:00",
+      "exit": 0,
+      "outcome": "Passed with isolated runtime libraries",
+      "peak_sampled_gpu_c": 62.0,
+      "plan_sha256": "2e7dc37d2037189ae170fe8f39c31e1114b9e8fa836c9e57645d5d78dae6600b",
+      "registry_sha256": "bec6f23ccb6888e6282296d1c0e82bb739cdb3e496251e879a4684692c09adb8",
+      "release_scans": 2,
+      "scope": "g01-spark-q2-slot-20261218-r4",
+      "server_sha256": "e4df56e0d80c2bd837d6ff9d3c15c0f850ec533b300292e837a71e70b4d50e28",
+      "source_sha256": "d19827197f97a94c9f190a5438505ff9d3f8e26717224b58ac9bdbe08a6dd120"
+    }
+  ],
+  "qualification": "G01.C",
+  "workload": "Original Q2 AR on development Spark, HTTP C1 cold then staggered C8, model context 16384, PP chunks 2048. Diagnostic trace, excluded from speed comparisons."
+}

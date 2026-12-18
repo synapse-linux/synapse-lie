@@ -705,6 +705,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </table>
   </div>
   <p>Median aggregate PP / TG across the four runs is 2,426.05 / 81.36 tokens/s. The deep QSA prefill option is ineligible at 2K. Mean prefill time divides the complete serial interval by eight. The decode interval covers the entire group. <a href="data/g01-spark-serial-c8-gate-2026-12-18.json">Standard C8 timings and output checks</a>.</p>
+  <p id="g01-spark-http-slots">A separate <a href="data/g01-spark-http-slots-2026-12-18.json">staggered HTTP check</a> at <code>8d482e0d8</code> verified one prefill at a time and zero decode starts during ten cold turns. All 11 completed responses matched C1 across 720 generated tokens. The trace includes 47 eight-row batches. A full RAM hit skipped prefill. A partial hit kept its turn while peer decode ran between suffix chunks. This 16K diagnostic is excluded from throughput.</p>
   <p>A <a href="data/g01-spark-shared-gate-2026-12-18.json">single-gate substitution</a> isolated a rounding difference. The <a href="data/g01-spark-parallel-gate-2026-12-18.json">parallel decode correction</a> keeps each row’s reduction order. All 128 observed score vectors match on this prompt. Instrumented runs are excluded from the timing table. Task quality remains open.</p>
 </section>
 <section class="manual-section" aria-labelledby="g01-spark-c8-serial">
