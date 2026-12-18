@@ -184,7 +184,8 @@ static void cold_prefill_waits_for_decode_fence(void) {
 
 /* A restored prefix avoids the cold decode pause. Its remaining chunks still
  * form one prompt, even if an asynchronous region waits for a device fence. */
-static void eight_slots_serialize_reused_suffix(unsigned restored_mask,unsigned first_output) {
+static void eight_slots_serialize_reused_suffix(unsigned restored_mask,unsigned first_output,
+                                               unsigned peer_output) {
     enum { USERS=LIE_SCHEDULER_ROWS };
     execution_fixture_reset(5,EXEC_FIXTURE_OK);
     lie_core_options o=options(8,false);
@@ -205,21 +206,32 @@ static void eight_slots_serialize_reused_suffix(unsigned restored_mask,unsigned 
         pause_short();
     assert(execution_fixture_snapshot().waiting[1]);
     for(unsigned i=1;i<USERS;++i)
-        jobs[i]=submit(core,(int32_t)i+1,restored_mask & (1u<<i) ? 16 : 12,1);
-    execution_fixture_hold(1,false);
-    for(unsigned i=0;i<USERS;++i){
-        lie_job_info j=retired(jobs[i],LIE_FINISH_LENGTH);
-        assert(j.cached_tokens==(restored_mask & (1u<<i) ? 4u : 0u));
-        assert(j.prefill_tokens==12 && j.output_tokens==(i ? 1u : first_output));
-        lie_job_release(jobs[i]);
-    }
+        jobs[i]=submit(core,(int32_t)i+1,restored_mask & (1u<<i) ? 16 : 12,peer_output);
     uint64_t ids[USERS]={0},active=0,cold=0,serial=0;
     bool chunk_pending=false;
     unsigned decoding=0;
     unsigned decoded[USERS]={0};
     unsigned admitted=0,grants=0,chunks=0,reused=0,completed=0;
     lie_schedule_event e;lie_schedule_event_init(&e);
-    while(lie_core_trace_next(core,&e)==1){
+    /* Take the admission records out of the ring before releasing the
+     * fence. Eight restores, captures and single-row decode batches can
+     * otherwise exceed the ring even when all calls finish correctly. */
+    bool released=false;
+    for(;;){
+        int next=lie_core_trace_next(core,&e);
+        assert(next>=0);
+        if(!next){
+            if(released)break;
+            released=true;
+            execution_fixture_hold(1,false);
+            for(unsigned i=0;i<USERS;++i){
+                lie_job_info j=retired(jobs[i],LIE_FINISH_LENGTH);
+                assert(j.cached_tokens==(restored_mask & (1u<<i) ? 4u : 0u));
+                assert(j.prefill_tokens==12 && j.output_tokens==(i ? peer_output : first_output));
+                lie_job_release(jobs[i]);
+            }
+            continue;
+        }
         ++serial;
         assert(e.serial==serial && e.status==LIE_OK);
         if(e.kind==LIE_TRACE_ADMITTED){
@@ -278,8 +290,9 @@ static void eight_slots_serialize_reused_suffix(unsigned restored_mask,unsigned 
     }
     lie_schedule_info schedule;lie_schedule_info_init(&schedule);
     assert(lie_core_schedule_snapshot(core,&schedule,NULL)==LIE_OK && !schedule.trace_dropped);
+    assert(schedule.trace_records==serial && !schedule.trace_pending);
     assert(!chunk_pending && !decoding);
-    for(unsigned i=0;i<USERS;++i)assert(decoded[i]==(i ? 1u : first_output));
+    for(unsigned i=0;i<USERS;++i)assert(decoded[i]==(i ? peer_output : first_output));
     assert(!active && !cold && admitted==USERS && completed==(1u<<USERS)-1);
     assert(reused==restored_mask && grants==(completed & ~reused));
     stop(core);
@@ -452,14 +465,19 @@ int main(void) {
     for(unsigned i=0;i<sizeof(parts)/sizeof(*parts);++i)parts_and_windows(parts[i]);
     resident_and_seed();provider_window_limit();peer_and_cancel(LIE_SCHEDULE_FAIR);peer_and_cancel(LIE_SCHEDULE_SWEEP);
     decode_cancel();cold_prefill_waits_for_decode_fence();
-    eight_slots_serialize_reused_suffix(0x01,1);
-    eight_slots_serialize_reused_suffix(0x55,1);
-    eight_slots_serialize_reused_suffix(0xff,1);
+    eight_slots_serialize_reused_suffix(0x01,1,1);
+    eight_slots_serialize_reused_suffix(0x55,1,1);
+    eight_slots_serialize_reused_suffix(0xff,1,1);
     /* Hold the first cold dispatch while seven more users arrive. Keep
      * that row generating during later admissions. Twelve output tokens
      * bound the region provider to 24 decode events in the 128-event ring. */
-    eight_slots_serialize_reused_suffix(0x00,5);
-    eight_slots_serialize_reused_suffix(0xaa,5);
+    eight_slots_serialize_reused_suffix(0x00,5,1);
+    eight_slots_serialize_reused_suffix(0xaa,5,1);
+    /* Every row keeps generating after its first token. Test three chunks
+     * per prompt with cold, mixed and entirely restored prefixes. */
+    eight_slots_serialize_reused_suffix(0x00,2,2);
+    eight_slots_serialize_reused_suffix(0x55,2,2);
+    eight_slots_serialize_reused_suffix(0xff,2,2);
     reused_turn_allows_full_hit_and_drains_on_cancel();
     cancelled_cold_prefill_waits_for_region_retirement();copy_wait_and_peer();
     file_wait_and_parent();separate_core_clients();failures();

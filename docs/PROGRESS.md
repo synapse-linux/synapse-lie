@@ -1,3 +1,27 @@
+## December 18 — All eight users continue after serial prefill
+
+G01.C, ECO-SCHED-02-P0. The asynchronous C17 provider fixture in
+`tests/test_core_execution.c` now requires two generated tokens for
+every user with zero, four or eight restored prefixes. Each user has
+three remaining chunks. The owner must remain the same through all
+three, across device waits, including suffixes after a partial hit.
+No new decode may begin during a cold turn. Eligible decodes may
+advance between complete cold turns and during a reused suffix.
+All 16 outputs per case must be accounted for. The explicit FAIR
+and SWEEP comparison modes retain their historical behavior.
+
+The first run lost events in the fixture (CTest exit 8). Reading
+admissions before releasing the held fence and reading the rest
+after retirement preserves the complete trace without resizing the
+128-event production buffer. Assert consecutive serial numbers, no
+drops and no pending events. The focused case passed five consecutive
+runs normally and five with ASan/UBSan and leak detection. The wider
+suite passed 11/11 in each build. CPU scheduling evidence only.
+Logs under `evidence/g01-q2-boundary-integrated-20261218-r1/`, including
+`c8-normal`, `c8-multi{,-san}` and `c8-fixed{,-san}`. Reproduce with
+`ctest --test-dir BUILD -R '^expert-stream-core-region-lifetimes$' --repeat until-fail:5 --output-on-failure`
+in both configured fixture builds.
+
 ## December 18 — Q2 C1 prompt continuation at 10K and 12K
 
 On Halo Q2 C1, a private relink of `e689239b5` kept Panel16 and
