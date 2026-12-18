@@ -1,3 +1,47 @@
+## December 18 — Q2 C1 integrated window released
+
+Masked preflight and 22 original-model processes exited 0.
+Frozen review exited 1 on an omitted dispatch event. Preserved
+the error. Offline device review and independent replay passed
+with all 159 hashes verified. Peak CPU sample 86.25 C.
+Two clear scans after release at 2026-12-18T08:44:37.717214+00:00.
+Strong closure
+`c633ca5cbcfb1fef62cc43cb01a01af02de09cf43973dae48666fdb3bf3bb827`.
+Release
+`2ee1fb0bc60ea1ea82a3a3174f65970909f9dca6072ebdcc50ccec490cf40eea`.
+After release, verified both retained copies, private inventory
+and registry exclusion. Retired 1,007,816,920
+bytes of private SSD scratch. Recount left
+1,608,724,861 bytes in the campaign budget.
+No service change, active claim or future grant.
+
+## December 18 — Integrated Q2 C1 continuation and SSD isolation
+
+G01.B, Halo only. Before staging, compared raw and archived local
+copies of 28 earlier released stages. Excluded six differing remote
+inventories after the first preview stopped. With registry exclusion,
+no KFD clients and matching release, file usage, identity and hash
+checks, retired only 26 redundant executables from the remaining 22
+stages. Two recounts agree on 1,476,901,776 logical bytes removed,
+1,627,604,209 bytes of campaign headroom and 377.54 GiB free.
+Registry unchanged. No model or receipt removed.
+
+Scope `g01-q2-boundary-integrated-20261218-r1` at
+`758edba95e1c21e6feb37e36c0f6cc2291265980`, plan
+`df5f89f62fcca4e6228c384f97ce71d33c247c3355c87e103f43924cce78b891`.
+Owner waiver of five FDs, exclusive boot registry through review
+and strong closure. Require exact predecessor, KFD clear, model
+metadata, at least 90 GiB available memory before each job, CPU
+below 100 C, 300 GiB free reserve, 28 GiB campaign, 48 MiB stage
+plus one fresh private 1200 MiB SSD quota. One masked identity,
+ten timed original Q2 C1 walks to 12K bracketed by AR, then twelve
+new core processes for unset, Panel16, both and HC in turn.
+PP2048 chunks, TG128, YaRN2 capacity 262273. Each SSD group seeds
+10K, extends to 12K, repeats 12K. No network service. Limits 180 s
+per walk, 235 s per SSD process, 1990 s overall. Collect and verify
+after release. Retire only that private scratch after hash, usage
+and registry checks. No build on the device, deployment or future grant.
+
 ## December 18 — Q2 C1 boundary released
 
 Two masked preflights, ten timed walks, five diagnostic probes and

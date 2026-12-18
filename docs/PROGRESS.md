@@ -1,3 +1,76 @@
+## December 18 — Integrated Q2 C1 prefill and SSD recovery
+
+On Halo Q2 C1 the integrated Panel16 and HC diagnostic raised
+median MTP prefill by +1.844% at 10K and +1.909% at 12K in a PP2048 /
+TG128 walk. Decode changed by -0.043% and -0.101%. The AR controls
+already used the prompt paths. All four SSD policies restored both
+partial and complete prefixes. The frozen review failed on an incomplete
+event list. Offline replay verified the device logs.
+
+G01.B / ECO-P0-02 and ECO-P0-05. Integrated build `758edba95`,
+original Antirez Q2 on gfx1151. Same physical corpus, YaRN2 with
+262,273 positions, C1. Each row clocks one incremental block of 2,048
+prompt tokens and 128 generated tokens in tokens/s. Restore the previous
+snapshot without replay. Both clocks exclude checkpoint work. Bracket
+eight MTP walks with two individual AR walks. Use four adjacent pairs
+in AB BA BA AB order. A leaves both switches unset. B enables both
+for full target chunks ending at 10K and 12K. No persistent cache in
+these walks. Measure SSD recovery separately.
+
+| Frontier | First AR PP / TG | Last AR PP / TG | MTP control PP / TG | MTP trial PP / TG | PP change | Control range | TG change |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1681.98 / 30.157 | 1674.83 / 30.195 | 1674.73 / 37.564 | 1674.00 / 37.546 | -0.044% | 0.531% | -0.047% |
+| 4,096 | 1381.21 / 30.150 | 1367.84 / 30.087 | 1368.58 / 35.806 | 1369.28 / 35.785 | +0.051% | 0.781% | -0.059% |
+| 6,144 | 1370.48 / 30.239 | 1360.18 / 30.227 | 1360.02 / 37.637 | 1360.08 / 37.596 | +0.004% | 0.488% | -0.107% |
+| 8,192 | 1375.43 / 30.316 | 1366.45 / 30.338 | 1368.65 / 35.477 | 1365.92 / 35.443 | -0.199% | 0.452% | -0.096% |
+| 10,240 | 1323.85 / 30.012 | 1317.08 / 30.068 | 1292.19 / 33.277 | 1316.03 / 33.262 | +1.844% | 0.428% | -0.043% |
+| 12,288 | 1320.96 / 30.056 | 1310.74 / 29.996 | 1286.45 / 34.135 | 1311.01 / 34.100 | +1.909% | 0.417% | -0.101% |
+
+The two changed increments won all eight PP pairs, including each
+start order. Each gain exceeded the MTP control range divided by its
+median. The worst paired decode change was -0.175%. These figures
+qualify the comparison through 12K only. Dispatch observations belong
+to the earlier private relink. The integrated HIP payload differs.
+All 47 objects match between this benchmark and the prepared server.
+The AR samples have pre-token read lower bounds and whole-turn upper
+bounds in bytes of 0, 17,494,016 for the first walk and
+0, 37,064,704 for the last, summed over six increments.
+Do not convert those bounds into time saved.
+
+**Separate SSD restarts.** Every policy uses three fresh processes
+in one shared test directory. Seed 10K, extend to 12K, repeat 12K.
+The first row starts with an empty store. Each subsequent policy
+changes one switch with the previous checkpoints still present.
+The three numbers in each cell follow that process order. The
+`auto` row has both overrides unset.
+
+| Policy | SSD tokens | Recomputed tokens | Prefill calls | Evictions |
+| --- | ---: | ---: | ---: | ---: |
+| auto | 0 / 10240 / 12288 | 10240 / 2048 / 0 | 5 / 1 / 0 | 0 / 0 / 0 |
+| panel | 0 / 10240 / 12288 | 10240 / 2048 / 0 | 5 / 1 / 0 | 1 / 0 / 0 |
+| both | 0 / 10240 / 12288 | 10240 / 2048 / 0 | 5 / 1 / 0 | 1 / 0 / 0 |
+| hc | 0 / 10240 / 12288 | 10240 / 2048 / 0 | 5 / 1 / 0 | 1 / 0 / 0 |
+
+Each new policy missed on its first load. No replay or live cache
+accounted for a restored token. Startup took 82.88–102.51 s
+per SSD process. The state identity includes a digest of the weights.
+Process reads include more than this digest. A full hit avoids prefill
+after loading. Peak sampled CPU temperature was 86.25 C.
+
+All 60 walk and 12 SSD sequences matched the December 12 IDs
+and draft, acceptance and decode counts at their corresponding
+frontiers, 9,216 generated IDs in total. The original reviewer
+expected the seven events of a CPU fixture. It omitted the device
+`kernel_dispatch` event and exited 1. Preserve that failure. A
+corrected offline review of the unchanged records exited 0.
+The separate reader verifies all eight events and reconciles host
+submissions, output tokens, SSD counters and release receipts. Host
+dispatch counts do not measure device kernel duration. Keep the
+options diagnostic pending task quality and integrated state checks.
+
+Run `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_integrated.py evidence --table`
+in the qualification checkout with its private receipts.
+
 ## December 18 — All eight users continue after serial prefill
 
 G01.C, ECO-SCHED-02-P0. The asynchronous C17 provider fixture in

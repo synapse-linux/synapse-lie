@@ -111,10 +111,10 @@ def historical(archive, tokens, plan):
     return result
 
 
-def walk(path, mode, tokens, history, reviewed):
+def walk(path, mode, tokens, history, reviewed, *, revision=BASE):
     rows = list(map(json.loads, path.read_bytes().splitlines()))
     identity, = [r for r in rows if r["event"] == "identity"]
-    expected = dict(build_id=BASE, suite="corpus-walk-core", measurement_contract="core-corpus-walk-v2",
+    expected = dict(build_id=revision, suite="corpus-walk-core", measurement_contract="core-corpus-walk-v2",
                     mode=mode, ctx_start=2048, ctx_max=12288, step_incr=2048, prefill_chunk=2048,
                     frontier_count=6, context_capacity=262273, rope_scaling="yarn2", users=1,
                     output_limit=128, input_kind="physical-tokens", live_session_cache=False,
@@ -171,6 +171,19 @@ def resources(remote, name):
                 seconds=status["seconds"])
 
 
+def paired_timings(samples):
+    check(len(samples) == len(CONTROL) and all(len(s) == len(FRONTIERS) for s in samples),
+          "missing walk or frontier")
+    timings = []
+    for i, size in enumerate(FRONTIERS):
+        row = dict(frontier=size)
+        for key in ("pp", "tg"):
+            values = [s[i][key] for s in samples]
+            row[key] = dict(ar=[values[0], values[-1]], **compare(values[1:-1], key))
+        timings.append(row)
+    return timings
+
+
 def report(evidence):
     scope = evidence / RUN
     remote = scope / "remote"
@@ -208,13 +221,7 @@ def report(evidence):
                   "probe review mismatch")
     check(len(samples) == 10 and len(parity) == len(trials) == 15, "missing trial")
     witnesses = compare_probes(probes)
-    timings = []
-    for i, size in enumerate(FRONTIERS):
-        row = dict(frontier=size)
-        for key in ("pp", "tg"):
-            values = [s[i][key] for s in samples]
-            row[key] = dict(ar=[values[0], values[-1]], **compare(values[1:-1], key))
-        timings.append(row)
+    timings = paired_timings(samples)
     checks = dict(archived_outputs=all(ok[0] for rows in parity.values() for ok in rows),
                   archived_counts=all(ok[1] for rows in parity.values() for ok in rows),
                   routes=all(all(w["expected_calls"].values()) for w in witnesses),

@@ -1,5 +1,24 @@
 # Greedy vector proposal confidence on Halo
 
+## C1 Q2 prompt continuation after 8K
+
+Run the following checks from the qualification checkout with its
+retained evidence. The first uses a private host relink. The second
+replays the integrated build and requires the original failed GPU
+review and a corrected offline review. Preserve both outcomes.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_boundary.py evidence --table
+python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_integrated.py evidence --table
+```
+
+Compare MTP with its own adjacent controls for PP and TG separately.
+Keep the AR observations on either side of the four pairs. These
+are incremental costs. SSD tests use new processes for each cold
+seed, partial hit and full hit. Count actual prefill calls and
+validate committed IDs, proposer counts and the final dispatch
+event. Exclude SSD startup and instrumented probes from both clocks.
+
 ## C8 predictor transition at 8K
 
 `c8_resume8k.py` isolates the diagnostic fixed depth from the
