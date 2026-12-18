@@ -1,3 +1,60 @@
+## December 18 — Original Q2 AR 64K counterbalance admitted
+
+Scope `g01-q2-original-ar-order64k-20261218-r1`, plan
+`9eee9848e6841cda7dfbfcdd5c0810f60f86af93d05c27e6fa8321ed83de88d4`
+and predecessor `5c485fe775cb`. Supervisor 3001390/start 239688695.
+The retained binaries and the original model and backing identities
+were verified read-only. Exclusive admission, owner five-FD waiver,
+100 C thermal ceiling, 42 MiB stage allocation and 1320 seconds.
+PP2048, chunk2048, TG128, 32 frontiers, 262,273 allocated positions
+and a private regular output file with cache off in all four ABBA
+arms. The archived replay exercises all 128 checks before launch.
+Both masked checks and the first reference arm exit 0. Remaining
+arms are followed by frozen review and independent retirement.
+
+## December 18 — Original Q4 reader diagnostic released
+
+Scope `g01-q4-original-ar-ple-20261218-r1`, plan
+`c12267404bde93962897f22300a16ba4fb0b65d5a6238b104cb0285214073281`.
+Serial scope after release `43f83f36f6e6`, using the owner five-FD
+waiver and exclusive registry, KFD and model checks. Supervisor
+3000885/start 239664419. The masked check, four original Q4
+AR walks through 8K and frozen review exit 0. The host observer
+keeps the production HIP image. One staged executable, no
+model copy, and a 76 MiB maximum. Thirty-eight files verify.
+Strong `acbdd8387fa8734b1d75601f8c410713a83dc7c6219910da608d9e43748132f9`,
+release `5c485fe775cb0548c5b66fe7f1482c59d046beac1c952e36067f99556c2a5b7a`
+at 15:35:59 UTC. The external checker found unchanged model metadata,
+two empty owned and KFD scans and registry
+`c301115b74e1f24924d541e7dea336f7808ecf30b951bfedfedf1c4ce755f028`.
+
+## December 18 — Original Q4 AR counterbalance released
+
+Both masked checks and all eight Q4 workloads exit 0. The independent
+replay agrees with the frozen review. Sixty-five artifacts verify,
+with unchanged model metadata and two empty owned-process and KFD
+scans. Strong
+`7bfc31f70112851259fe55b955f9f6d12d053e93927902a12bff0959c6362b94`,
+release
+`43f83f36f6e6e2e720b8a595ca8ae88da2ef59d656fcacd8368bc78ddb2dca9c`
+at 15:30:27 UTC and registry
+`3f1f22d01ed85f48b955c7373e00ac252a6dfc2bd87bebdda043435e44a50719`.
+The two original executable assets remain unchanged.
+
+## December 18 — Original Q4 AR counterbalance admitted
+
+Scope `g01-q4-original-ar-order-20261218-r1`, plan
+`f8480b223e0f9c3aa084f168e2600c88ca93c2687f1f218411385d91721dbcac`.
+Previous Halo release `9b00c876fc92`. Exclusive registry guard before
+stage, owner five-FD waiver, both original model identities unchanged.
+Supervisor 2999903/start 239612101. Two masked checks and eight
+original-Q4 physical PP2048/TG128 C1 walks to 8K in ABBA/BAAB order.
+The December 12 and integrated executables are read-only retained
+assets checked by hash and inode. Both use a private regular output
+file. No new builds or model copies on Halo. 100 C CPU ceiling,
+1100 seconds overall, 12 MiB stage. Independent review precedes the
+two-check retirement and external release verification.
+
 ## December 18 — Spark integrated fixed-2K repeat closed
 
 The masked build, both C1 commands and both C8 commands exit 0.

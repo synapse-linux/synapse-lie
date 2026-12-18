@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 from c1_attention import release
-from c8_ram_driver import driver
+from c8_ram_driver import archived_source, driver
 import c8_ram_review as audit
 from c8_serial_compare import typed_sections
 import c8_serial_task_result as cold
@@ -164,9 +164,10 @@ def report(evidence):
         check(plan[field] == base[field], "unexpected "+field)
     check(sha(Path(audit.__file__)) == sha(remote/"review.py")
           and audit.review(remote, PLAN) == review, "review replay")
-    check(driver((Path(__file__).resolve().parents[2]/"core-bench.c").read_bytes()) ==
-          (scope/"driver.c").read_bytes() and sha(scope/"driver.c") == plan["qualification"]["driver_sha256"],
-          "driver mismatch")
+    driver_path = scope / "driver.c"
+    retained_driver = driver_path.read_bytes()
+    check(sha(driver_path) == plan["qualification"]["driver_sha256"]
+          and driver(archived_source(retained_driver)) == retained_driver, "driver mismatch")
     old = evidence/cold.control.control.RUN
     packed = read(scope/"probe-compact.json")
     check(sha(scope/"observer.c") == sha(old/"observer.c") == plan["qualification"]["observer_sha256"]

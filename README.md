@@ -352,6 +352,15 @@ Its AR samples vary by run order.
 
 ## G01 development checkpoints
 
+The [original Q4 AR check](docs/PROGRESS.md#december-18--original-halo-q4-ar-with-the-two-binaries-in-both-orders)
+runs both retained binaries through 8K in both orders at the
+release allocation. Median pooled prefill is 1,185.45 and
+1,203.27 tok/s. All 32 generated streams match. A separate
+[page and reader diagnostic](docs/PROGRESS.md#december-18--original-q4-first-block-page-and-reader-attribution)
+measures 259–380 ms of exposed PLE wait on the first block in
+four current-build starts. The 256K walk results retain their
+own measurements and scope.
+
 On Strix Halo a [small HIP memory test](tools/qualification/row-backing/residency/README.md#fixed-address-context-growth)
 replayed one graph across two mappings and checked a copy across the
 page boundary. A [private Q4 C1 comparison](tools/qualification/row-backing/residency/context/README.md)

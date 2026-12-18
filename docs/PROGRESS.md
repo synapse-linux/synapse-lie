@@ -1,3 +1,75 @@
+## December 18 — Original Q4 first-block page and reader attribution
+
+Four current-build AR diagnostic walks use PP2048, chunk2048,
+TG128, original Q4 GGUF and the production 262,273-position
+allocation. The host observer relink reproduces the uninstrumented
+bench byte for byte before adding the hooks. The complete HIP
+image is identical. Exact pre-submit page signatures and all
+16 output streams match. The table is instrumented evidence.
+
+| First block | Missing of 34,002 pages | Exposed PLE wait (ms) | Remaining prefill (ms) |
+| --- | ---: | ---: | ---: |
+| 1 | 5,922 | 380.03 | 1,233.65 |
+| 2 | 5,600 | 370.57 | 1,214.14 |
+| 3 | 5,277 | 258.88 | 1,215.28 |
+| 4 | 5,079 | 335.22 | 1,213.00 |
+
+The consumer waited for 17.56–23.55% of the first-block time.
+The total first-block spread was 139.53 ms. The remainder after
+the measured wait spans 20.65 ms. At later frontiers, 11 of 12
+samples measured zero exposed waits and one measured 59.97 ms
+at 4K. The page survey itself adds about 23–26 ms per prompt.
+This quantifies the reader contribution in the observed starts.
+It leaves the 256K integrated difference and the historical
+peak unqualified and establishes no storage policy benefit.
+
+Frozen and offline review agree. All workloads and the masked
+identity exit 0. Thirty-eight hashes and two empty retirement
+scans verify. Local evidence
+`evidence/g01-q4-original-ar-ple-20261218-r1/`. The offline
+confidence suite initially failed two C8 driver tests because the
+host stdout transport had changed the exact source digest. Both
+drivers now admit the explicitly reviewed digest and retain the
+historical one. The archived reducers recover their original pinned
+source from the sealed diagnostic loop. Both archived reviews and
+all 707 tests pass.
+Replay with
+`python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_order.py evidence --pages`.
+
+## December 18 — Original Halo Q4 AR with the two binaries in both orders
+
+The exact December 12 unified reference and the current integrated
+build ran eight separate processes on the original Q4 GGUF. Both
+used regular output files, identical PP2048, chunk2048 and TG128,
+the four physical frontiers through 8K, YaRN2 and an allocation
+of 262,273 positions. The served cache was off. The order was
+ABBA, then BAAB, without a change to the host cache policy.
+
+| Executable | 2K PP median (range) | 2K TG median (range) | PP pooled through 8K, median (range) |
+| --- | ---: | ---: | ---: |
+| December 12 unified | 1039.69 (804.59–1105.72) | 28.602 (22.646–28.617) | 1185.45 (1090.48–1222.81) |
+| Integrated | 1070.47 (890.19–1105.32) | 28.523 (28.163–28.565) | 1203.27 (1137.84–1209.93) |
+
+Rates in tokens/s. Integrated minus reference PP through 8K is
++4.34%, +3.12%, −1.53% and +0.43% in successive adjacent
+pairs. The last A/B pair measures 1105.72 and 1104.43 PP at
+2K. The 6K and 8K PP differences in all four pairs lie within
+0.34%. All 32 output streams match. The paired PP gap is much smaller in these short walks. The first 2K points changed
+throughout the sequence on both images. Per-process physical
+reads fell from 76.41 to 74.45 GB from first to last. Whole-file
+residency and I/O counts motivate the separate page and reader
+wait trace. They cannot assign the earlier 256K gap. The
+older 2K peak still needs its own matched receipt.
+
+Both masked checks, eight workloads, the frozen review and
+independent replay exit 0. Sixty-five hashes and two empty
+external retirement scans verify. Peak sampled CPU 86.250 C.
+Strong closure `7bfc31f70112851259fe55b955f9f6d12d053e93927902a12bff0959c6362b94`.
+Release `43f83f36f6e6e2e720b8a595ca8ae88da2ef59d656fcacd8368bc78ddb2dca9c`
+at 15:30:27 UTC. Replay with
+`python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_order.py evidence`.
+Local evidence `evidence/g01-q4-original-ar-order-20261218-r1/`.
+
 ## December 18 — Integrated Spark fixed-2K repeat
 
 On development Spark `e53de50f4`, the original Q2 and Q4

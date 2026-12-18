@@ -11,9 +11,8 @@ from report import check
 from c8_ram_review import digest, require
 
 
-def driver(source):
-    """Reuse the pinned test driver, including its limit and request checks."""
-    text = ram.driver(source)
+def mixed_loop(text):
+    """Select alternating users' shorter seed prompts."""
     for old, new in ((b"seed.token_count=6144", b"seed.token_count=2048"),
                      (b"G01_RAM seed 8 6144 1", b"G01_RAM seed 4 2048 1"),
                      (b"sample_impl(core,&seed,users,false", b"sample_impl(core,&seed,users/2,false"),
@@ -21,6 +20,15 @@ def driver(source):
         check(text.count(old) == 1, "unexpected seed driver")
         text = text.replace(old, new)
     return text
+
+
+def driver(source):
+    """Reuse the pinned test driver, including its limit and request checks."""
+    return mixed_loop(ram.driver(source))
+
+
+def archived_source(generated):
+    return ram.archived_source(generated, mixed_loop(ram.PRIME.encode()))
 
 
 def commands(previous, probe):

@@ -116,8 +116,10 @@ def report(evidence):
     check(pin["objects"] == read(base/"probe-compact.json")["objects"] and len(pin["objects"]) == 47
           and pin["sha256"] == probe["sha256"] and sha(scope/"probe-compact.json") == plan["build_receipt_sha256"]
           and sha(base/"same-code.log") == plan["isa_receipt_sha256"], "changed images")
-    check(mixed.driver((Path(__file__).resolve().parents[2]/"core-bench.c").read_bytes()) ==
-          (scope/"driver.c").read_bytes() and sha(scope/"driver.c") == plan["qualification"]["driver_sha256"]
+    driver_path = scope / "driver.c"
+    retained_driver = driver_path.read_bytes()
+    check(sha(driver_path) == plan["qualification"]["driver_sha256"]
+          and mixed.driver(mixed.archived_source(retained_driver)) == retained_driver
           and sha(scope/"observer.c") == sha(base/"observer.c") == plan["qualification"]["observer_sha256"],
           "changed capture or driver")
     code = mixed.reviewer()

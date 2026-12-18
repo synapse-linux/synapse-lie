@@ -9,7 +9,12 @@ Use separate witnesses to prime RAM at 6144, then submit the full cohort.
 from hashlib import sha256
 from pathlib import Path
 
-SOURCE = "5b89ccb9c7fa5dd9495d6aea0ebb5a983f49b41466480488937013eed36c0934"
+ARCHIVED_SOURCE = "5b89ccb9c7fa5dd9495d6aea0ebb5a983f49b41466480488937013eed36c0934"
+# a837bf91b added stdout output without changing the diagnostic caller.
+SOURCES = frozenset({
+    ARCHIVED_SOURCE,
+    "0f4a7a8d95fc2cf282e07ae83184e4528cb092a2e08108fe70998b8003046869",
+})
 LOOP = """    }else for(unsigned rep=0;rep<warmups+repetitions;++rep)
         if(!sample_impl(core,&request,users,chat_owned&&chat.choices>1,rep,rep<warmups,timeout,
                         progress_ms,plan_path?&plan:NULL,w,NULL,f,error,NULL,report_output_drift,cohort_stride))goto done;"""
@@ -42,9 +47,19 @@ PRIME = r"""    }else{
 
 
 def driver(source):
-    if sha256(source).hexdigest() != SOURCE or source.count(LOOP.encode()) != 1:
+    if sha256(source).hexdigest() not in SOURCES or source.count(LOOP.encode()) != 1:
         raise ValueError("Requalify the core driver before changing its diagnostic loop")
     return source.replace(LOOP.encode(), PRIME.encode())
+
+
+def archived_source(generated, loop=PRIME.encode()):
+    """Recover the exact pinned source from a sealed historical driver."""
+    if generated.count(loop) != 1:
+        raise ValueError("Missing or repeated archived diagnostic loop")
+    source = generated.replace(loop, LOOP.encode(), 1)
+    if sha256(source).hexdigest() != ARCHIVED_SOURCE:
+        raise ValueError("Archived core driver source changed")
+    return source
 
 
 if __name__ == "__main__":

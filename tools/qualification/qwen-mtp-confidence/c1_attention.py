@@ -27,7 +27,7 @@ CANDIDATE = "AttentionScalarHeadQuadSoftmaxDpp"
 SWITCH = "LIE_DIAG_F32_SOFTMAX_DPP"
 
 
-def retired_inventory(root, digest, predecessor=None):
+def retired_inventory(root, digest, predecessor=None, *, retained_assets=None):
     """Verify custody through external release, including a failed window."""
     remote = root / "remote"
     plan = read(remote / "plan.json")
@@ -50,16 +50,23 @@ def retired_inventory(root, digest, predecessor=None):
         check(Path(name).name == name and sha(remote / name) == value, name)
     check(files["tokens.json"] == plan["tokens_sha256"]
           and files["review.py"] == plan["review_sha256"], "changed corpus or reviewer")
-    for item in plan["assets"].values():
-        check(files[Path(item["path"]).name] == item["sha256"], "changed binary")
+    if retained_assets is None:
+        for item in plan["assets"].values():
+            check(files[Path(item["path"]).name] == item["sha256"], "changed binary")
+    else:
+        check(plan["assets"].keys() == retained_assets.keys(), "unexpected retained asset set")
+        for name, local in retained_assets.items():
+            asset = plan["assets"][name]
+            check(local.stat().st_size == asset["stat"]["bytes"] and sha(local) == asset["sha256"],
+                  "retained binary does not match local proof")
     record = dict(plan_sha256=digest, hashes=len(files), strong_sha256=post["strong_sha256"],
                   release_sha256=post["release_sha256"], released=receipt["at"])
     return plan, strong["failure"], record
 
 
-def closed_inventory(root, digest, predecessor=None):
+def closed_inventory(root, digest, predecessor=None, *, retained_assets=None):
     """Require every planned command to succeed before accepting review results."""
-    plan, failure, record = retired_inventory(root, digest, predecessor)
+    plan, failure, record = retired_inventory(root, digest, predecessor, retained_assets=retained_assets)
     remote = root / "remote"
     for step in plan["work"]:
         name = step["name"]
@@ -70,9 +77,9 @@ def closed_inventory(root, digest, predecessor=None):
     return plan, failure, record
 
 
-def release(root, digest, predecessor=None):
+def release(root, digest, predecessor=None, *, retained_assets=None):
     """Only a successful independent review can qualify the run."""
-    plan, failure, record = closed_inventory(root, digest, predecessor)
+    plan, failure, record = closed_inventory(root, digest, predecessor, retained_assets=retained_assets)
     check(failure is None, "invalid retirement")
     remote = root / "remote"
     review = read(remote / "review.stdout")
