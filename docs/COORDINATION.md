@@ -1,3 +1,27 @@
+## December 18 — g01-q2-c8-reverse-20261218-r1 released
+
+Preflight, workload, review, collection and external checks exited 0.
+Verified 38 hashes, two clear scans and model metadata.
+Strong `2af103da2357e08a72f1e118b0fad60317ba2c22f1aef8f0c09ca96fab351c82`,
+release `f80b78642c2efa18996733a343b022a317a3235429f5936921e4676671036185`
+at 11:15:25 UTC. 377.39 GiB free with
+1,396,496,922 bytes in the campaign budget. No active claim.
+
+## December 18 — Q2 C8 sparse reverse order
+
+Halo G01.B `g01-q2-c8-reverse-20261218-r1`, plan
+`6149caab258c7467319d60d2c86db1ce5c8ae38dffd4931f29bee6b5897caa95`.
+Same `82d3ee526` binary and assets as the previous AR screen.
+One masked identity check and the identical four timed commands
+in BAAB order. Only B enables `LIE_DIAG_QWEN_C8_F32_SPARSE=1`.
+TG128, original Q2, eight disjoint 8K prompts, PP2048, 16K
+capacity, no cache. No probes. 249 s per command, 720 s total.
+Owner waiver of five FDs, exclusive boot registry through review
+and strong closure. Require exact release, KFD clear, 90 GiB RAM,
+model unchanged, CPU at most 100 C, 300 GiB free, 28 GiB campaign,
+48 MiB stage. Verify externally. No build, install, tuning, cleanup
+or future grant.
+
 ## December 18 — g01-q2-c8-prompt-20261218-r1 released
 
 Both masked checks, both probes, four timed cohorts, independent

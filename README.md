@@ -21,8 +21,8 @@ benchmark results.
 On Halo, the [C8 attention diagnostics](docs/reference/ABI.md#isolated-c8-prefill-diagnostics)
 separate the first prompt chunk from later chunks. In the
 [Q2 AR screen](docs/PROGRESS.md#december-18--q2-c8-sparse-prefill-on-halo),
-the sparse option cut mean cohort time from 68.38 to 61.41 seconds.
-The decode comparisons disagreed. Both new switches default off.
+the sparse option cut mean cohort time from 68.22 to 61.29 seconds.
+Median aggregate decode fell 2.27%. Both new switches default off.
 The [Spark Q2 staggered HTTP check](docs/PROGRESS.md#december-18--spark-q2-staggered-http-turns)
 found one prompt at a time, zero decode starts during ten cold turns
 and 47 eight-row decode batches. All 11 completed responses matched
@@ -802,7 +802,7 @@ PP times the entire prompt. Output IDs and speculative counters match.
 | Q2 | 1,379.66 / 34.496 | 1,377.33 / 35.240 | +2.04% / +2.18% |
 | Q4 | 1,231.36 / 31.363 | 1,227.00 / 34.014 | +8.44% / +8.48% |
 
-At physical 8K C8, the current Halo Q2/Q4 replay preserves all 32 output streams per model. Aggregate decode is 89.27 AR / 80.20 MTP tok/s for Q2 and 72.86 AR / 71.13 MTP tok/s for Q4. The same-binary Spark Q4 transport comparison improves per-user PP from 439.94 to 488.25 and measures per-user TG of 7.998 and 8.018. See the [C8 measurements and receipt identities](docs/development/validation/g01-current-c8-qualification-2026-12-11.json) for the distinct timer scopes.
+At physical 8K C8, the December 11 Halo Q2/Q4 replay preserves all 32 output streams per model. Aggregate decode is 89.27 AR / 80.20 MTP tok/s for Q2 and 72.86 AR / 71.13 MTP tok/s for Q4. The same-binary Spark Q4 transport comparison improves per-user PP from 439.94 to 488.25 and measures per-user TG of 7.998 and 8.018. See the [C8 measurements and receipt identities](docs/development/validation/g01-current-c8-qualification-2026-12-11.json) for the distinct timer scopes.
 
 The separate Spark Q4 C8 control after restoring the C1 decode kernel
 measures **488.783 → 488.776 PP** and **8.010 → 8.022 TG** per user. All

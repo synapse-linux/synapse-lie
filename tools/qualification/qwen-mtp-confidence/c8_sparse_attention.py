@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 """Replay the Q2 sparse C8 AR screen, separating timing from prompt-state probes."""
+import argparse
 import json
 from pathlib import Path
 from statistics import median
-import sys
 
 from c1_attention import release
 import c8_integrated_result as history
@@ -16,9 +16,12 @@ from report import check, read, sha
 
 PLAN = "3a318c095f515deacab255f1b3780516eff0c6d010a071a83a6b0deb19c843ed"
 RUN = "g01-q2-c8-prompt-20261218-r1"
+REVERSE_PLAN = "6149caab258c7467319d60d2c86db1ce5c8ae38dffd4931f29bee6b5897caa95"
+REVERSE_RUN = "g01-q2-c8-reverse-20261218-r1"
 BUILD = "82d3ee526266494c74acda3b0e181844616d4980"
 FLAG = "LIE_DIAG_QWEN_C8_F32_SPARSE"
 ARMS = ("ar", "arsparse", "arsparse", "ar")
+REVERSE = tuple(ARMS[i] for i in (1, 0, 3, 2))
 
 
 def validate_marks(lines, enabled):
@@ -36,20 +39,24 @@ def validate_marks(lines, enabled):
     return sum(counts)
 
 
-def rates(samples, field):
-    check(tuple(s["arm"] for s in samples) == ARMS, "expected ABBA")
+def rates(samples, field, order=ARMS):
+    check(order in (ARMS, REVERSE, ARMS+REVERSE)
+          and tuple(s["arm"] for s in samples) == order, "unexpected comparison order")
     times = [s["ns"][field] for s in samples]
     check(min(times) > 0, "nonpositive time")
     values = [COUNTS[field]*1e9/t for t in times]
-    a, b, c, d = values
-    control, candidate = median([a, d]), median([b, c])
-    old_ns, new_ns = times[0]+times[3], times[1]+times[2]
+    # Each adjacent pair contains one control and one candidate.
+    ia, ib = ([i for i, label in enumerate(order) if label == arm] for arm in ARMS[:2])
+    control, candidate = (median(values[i] for i in group) for group in (ia, ib))
+    old_ns, new_ns = (sum(times[i] for i in group) for group in (ia, ib))
     pooled_delta = 100*(old_ns/new_ns-1)
-    return dict(abba=values, control=control, candidate=candidate,
+    metric = {ARMS: "abba", REVERSE: "baab", ARMS+REVERSE: "abba_baab"}[order]
+    return dict({metric: values}, control=control, candidate=candidate,
                 pooled_pct=pooled_delta, loss_limit_pct=LIMITS.get(field),
                 loss=pooled_delta < -LIMITS[field] if field in LIMITS else None,
-                delta_pct=100*(candidate/control-1), paired_pct=[100*(b/a-1), 100*(c/d-1)],
-                saved_seconds=(old_ns-new_ns)/2e9)
+                delta_pct=100*(candidate/control-1), paired_pct=[
+                    100*(values[j]/values[i]-1) for i, j in zip(ia, ib, strict=True)],
+                saved_seconds=(old_ns-new_ns)/(len(ia)*1e9))
 
 
 def report(evidence):
@@ -92,5 +99,37 @@ def report(evidence):
                 peak_cpu_mc=max(s["peak_cpu_mc"] for s in samples))
 
 
+def both(evidence):
+    result = report(evidence)
+    base = evidence/RUN/"remote"
+    remote = evidence/REVERSE_RUN/"remote"
+    plan, review, record = release(remote.parent, REVERSE_PLAN, result["window"])
+    original = read(base/"plan.json")
+    check(plan["source_plan"] == PLAN and plan["source"] == BUILD and not plan["rehearsal"]
+          and review["exact"] and len(review["trials"]) == 4, "reverse run mismatch")
+    for field in ("tokens_sha256", "expected", "model_assets", "storage", "boot_id"):
+        check(original[field] == plan[field], "different "+field)
+    selected = [original["work"][i] for i in (0, 5, 4, 7, 6)]
+    for item in selected:
+        item["argv"] = [arg.replace(RUN, REVERSE_RUN) for arg in item["argv"]]
+    check(plan["work"] == selected and sha(remote/"bench") == sha(base/"bench"),
+          "unexpected new timing condition")
+    probes = read(base/"review.stdout")["probes"]
+    reference = rows(base, "q2-ar-1-bench")
+    samples = [trial(remote, reference, review["trials"][step["name"]], probes[arm])
+               for arm, step in zip(REVERSE, selected[1:], strict=True)]
+    first = [dict(arm=arm, ns=times) for arm, times in zip(ARMS, result["times_ns"], strict=True)]
+    result["reverse"] = dict(window=record, schedule=list(REVERSE), times_ns=[s["ns"] for s in samples],
+                             exact_streams=sum(t["exact_rows"] for t in review["trials"].values()),
+                             rates={field: rates(samples, field, REVERSE) for field in COUNTS},
+                             peak_cpu_mc=max(s["peak_cpu_mc"] for s in samples))
+    result["both"] = {field: rates(first+samples, field, ARMS+REVERSE) for field in COUNTS}
+    return result
+
+
 if __name__ == "__main__":
-    print(json.dumps(report(Path(sys.argv[1])), indent=2, sort_keys=True))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("evidence", type=Path)
+    parser.add_argument("--both", action="store_true", help="include the second, BAAB run")
+    args = parser.parse_args()
+    print(json.dumps((both if args.both else report)(args.evidence), indent=2, sort_keys=True))

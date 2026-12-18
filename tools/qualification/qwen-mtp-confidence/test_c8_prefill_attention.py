@@ -3,7 +3,7 @@
 import unittest
 
 from c8_prefill_attention import analyze
-from c8_sparse_attention import ARMS, rates, validate_marks
+from c8_sparse_attention import ARMS, REVERSE, rates, validate_marks
 
 
 def fixture():
@@ -59,6 +59,19 @@ class SparseTest(unittest.TestCase):
         for malformed in (calls[1:2]+calls[:1]+calls[2:], calls[:-1], calls[:1]+calls[2:]):
             with self.assertRaises(ValueError):
                 validate_marks(malformed + calls*7, True)
+
+    def test_reverse_and_combined(self):
+        order = ARMS + REVERSE
+        rows = [dict(arm=arm, ns={"decode": ns*10**9})
+                for arm, ns in zip(order, (8, 4, 5, 10, 4, 8, 10, 5), strict=True)]
+        result = rates(rows, "decode", order)
+        self.assertEqual(result["paired_pct"], [100]*4)
+        self.assertEqual(result["saved_seconds"], 4.5)
+        self.assertFalse(result["loss"])
+        with self.assertRaises(ValueError):
+            rates(rows[:4], "decode", REVERSE)
+        rows[4]["ns"]["decode"] = 20*10**9
+        self.assertTrue(rates(rows[4:], "decode", REVERSE)["loss"])
 
     def test_paired_denominators(self):
         rows = [dict(arm=arm, ns={"decode": ns*10**9})
