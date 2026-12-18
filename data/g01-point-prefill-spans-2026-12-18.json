@@ -46,6 +46,8 @@
       "copy_union_ns": 514724,
       "kernels": 1556,
       "landmark_ns": 5176531290,
+      "post_attention_gate_ns": 27871073,
+      "post_attention_gates": 12,
       "prefill_ns": 5177828168,
       "time_ns": {
         "attention_only": 892068255,
@@ -68,6 +70,8 @@
       "copy_union_ns": 504383,
       "kernels": 1628,
       "landmark_ns": 4757686616,
+      "post_attention_gate_ns": 0,
+      "post_attention_gates": 0,
       "prefill_ns": 4758396905,
       "time_ns": {
         "attention_only": 199727421,
