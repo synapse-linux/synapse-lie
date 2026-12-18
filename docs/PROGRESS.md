@@ -1,3 +1,18 @@
+## December 18 — Serial prefill and C8 completion
+
+[Replay and definitions](../tools/qualification/qwen-mtp-confidence/README.md#c8-prompt-ownership-and-final-decode-batches).
+Five Q2 probes show 40 serial cold prompts, 160 chunks, zero in-turn
+decode starts and widths 1–8 after release. Separate HTTP replays
+cover 40 Q2 and 44 Q4 cold turns. The new asynchronous CPU cases
+exercise a first miss at full capacity and verify every decode row.
+Five repeats passed in Debug and five under ASan/UBSan.
+
+Of 1,024 output IDs, 75 remain after the first MTP user finishes
+versus 28 in AR. The last MTP user needs six solo calls for eight IDs.
+Across 11 ordinary cohorts the median duration spread is 459 ms in AR
+and 1,221 ms with narrow MTP. This locates an imbalance on this input.
+No new GPU timing, production policy change or speedup claim.
+
 ## December 18 — Q2 C8 verifier clocks
 
 [Ordinary Halo replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-verifier-phase-clocks)

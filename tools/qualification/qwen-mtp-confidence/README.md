@@ -1,5 +1,40 @@
 # Greedy vector proposal confidence on Halo
 
+## C8 prompt ownership and final decode batches
+
+From the unified checkout, replay the sealed December 17 and 18
+cohorts with no model or network access.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+python3 -B "$q/c8_drain.py" evidence
+~~~
+
+The reader requires the narrow 8K, wide-down and wide-clock inventories
+and their verification inputs. It audits one whole prompt at a time
+and one decode batch between consecutive grants in these fixed traces.
+It checks each user's cursor, budget, committed output and retirement
+against the shared service clock. The cold turns each have four chunks.
+A serial prompt can release into a multi-row decode.
+
+Trace IDs 1–8 correspond to physical job indices 0–7. Each counts entry
+holds calls, drafted tokens and accepted tokens. The one-draft vector
+witness binds row counts to clipped credit. Debit these drafts from each
+job's proposal ledger to count solo proposals. A solo credit alone does
+not witness a proposal. Service time excludes prefill and queueing.
+Compare common aggregate counts and the distribution of completed IDs
+per user together. Only the complete 1,024 IDs match across all users.
+The ordinary runs have individual submission origins. Their duration
+spreads do not give exact timestamps for the last batch.
+
+For local asynchronous ownership checks run CTest
+`expert-stream-core-region-lifetimes` and `core-scheduler-mixed-arrival`.
+The region fixture holds the first operation through seven more admissions.
+It includes eight cold prompts, alternating cold and partially restored
+prompts in both starting orders, one restore and all restores. Only cold
+turns suppress decode. Full hits skip prefill.
+
 ## Q2 C8 verifier phase clocks
 
 Run the following offline from the unified checkout once the two
