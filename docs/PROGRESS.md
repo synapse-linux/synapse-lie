@@ -1,3 +1,51 @@
+## December 18 — Q2 C1 prefill routes through 32K
+
+On Halo Q2 C1, a private build based on 1a271e339 extended the
+MTP prefill path from 14K through 32K to match the AR calls.
+All 6,144 generated IDs matched their historical mode. Logits
+matched at 13 boundaries. No timing claim. Defaults unchanged.
+
+**G01.B / ECO-P0-02 and ECO-P0-05.** Three sequential walks on
+original Antirez Q2. Each used the same first 32,768 physical IDs
+of the December 12 corpus, 16 increments of 2,048 and TG128 per
+frontier. One user, YaRN2, 262,273 positions, no retained KV.
+Restore the temporary prompt checkpoint with zero replay. Rebuilding
+the original host object reproduced its SHA-256. The private change
+only extends the two existing MTP text predicates for aligned full
+blocks. The probe retains all 47 device images from the timing build.
+These counts come from host calls at prefill boundaries.
+
+| Mode | Blocks ending at 14K through 32K | Panel16 per block | Ordinary HC | Deferred HC produced / resumed |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 10 | 36 | 0 | 46 / 46 |
+| MTP default | 10 | 0 | 46 | 0 / 0 |
+| MTP trial | 10 | 36 | 0 | 46 / 46 |
+
+The first six blocks matched their respective earlier dispatches.
+At 2K the two MTP walks use ordinary HC while AR uses deferred HC.
+From 4K to 12K all three agree. At every measured state boundary
+from 8K to 32K, the two MTP hashes over 135 typed sections agree.
+AR has 128 sections. All three agree on the hash of 248,320 logits
+at each boundary. Generated IDs, proposed, accepted and decode counts
+match each historical mode for all 48 samples. This does not establish
+broader task quality, causal speedup, SSD compatibility or 256K parity.
+Keep the late trial private until separately timed and qualified.
+The previous 10K and 12K timing gains remain unconfirmed.
+
+**G01.C / ECO-SCHED-02-P0.** Separate C8 replay. The retained GPU
+audit reproduces the four serial Q2/Q4 AR/MTP cohorts at 8K per user.
+Each of 32 cold turns holds all four chunks. Zero new decode starts
+inside a turn. In the asynchronous CPU fixture, all eight users finish
+with zero, four or eight restored prefixes. One prompt at a time owns
+the remaining chunks even on a partial hit. Only a cold owner pauses
+decode. Five repeats passed normally and five with ASan/UBSan and leak
+detection. See `normal-c8.log`, `sanitizer-c8.log` and `c8-audit.log`
+in `evidence/g01-q2-32k-route-20261218-r1/`. The C8 GPU audit reuses
+previous receipts. This campaign added only C1 GPU diagnostics.
+
+Run `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_routes32.py evidence`
+in the qualification checkout with the private receipts.
+
 ## December 18 — Q2 C1 automatic prefill timing through 12K
 
 Halo Q2 C1 build 1a271e339 compared automatic MTP against a control

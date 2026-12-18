@@ -1,3 +1,32 @@
+## December 18 — g01-q2-32k-route-20261218-r1 released
+
+The masked check, three original Q2 processes and review exited 0.
+Checked 32 hashes. Peak sampled CPU 86.12 C.
+Two clear scans after release at 2026-12-18T09:36:28.723862+00:00.
+Strong closure
+`e5989eb6da6c1c4033b3a024e4542546083dd03a77f0a688c9f704558ed93fa0`.
+Release
+`e7fe51e7fe0a3be3e7f2d448f30dc72628849d33209b96cc83a8a5e4ffd9ffa1`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 late prompt routes
+
+G01.B, Halo only. Scope `g01-q2-32k-route-20261218-r1`,
+plan `fe03d02d1620aed520f7a057452f33c207574da7e5567abae4b2e7fef522ee06`.
+Original Q2 at `1a271e339`, chunk 2048, YaRN2 and capacity 262273.
+One masked check and three sequential instrumented Q2 C1 walks to
+32K with TG128. Private host relink on the recorded base with all 47
+device images unchanged. AR, MTP control, MTP with Panel16 and deferred
+HC from 14K through 32K. Check calls, 13 state boundaries, logits and
+committed IDs. No speed inference, service, SSD or change to defaults.
+Limit 310 s per walk.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 32 MiB stage. Limit
+1100 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
 ## December 18 — g01-q2-boundary-auto-time-20261218-r1 released
 
 The masked check, ten timed Q2 walks and review exited 0.

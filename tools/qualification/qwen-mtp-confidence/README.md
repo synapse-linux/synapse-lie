@@ -3803,3 +3803,30 @@ python3 -B "$q/halo_release_audit.py" evidence --table
 python3 -B "$q/halo_release_audit.py" evidence --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" | cmp - "$v/g01-halo-release-audit-2026-12-18.json"
 PYTHONPATH="$q:tools/qualification" python3 -B -m unittest test_halo_release_audit test_c8_serial test_c8_serial_compare test_c8_serial_decode
 ~~~
+
+## December 18 Q2 route check from 14K through 32K
+
+Use the private `g01-q2-32k-route-20261218-r1` receipts alongside
+the previous 12K selection and timing evidence. The reader checks
+the released plan, the original and modified host objects, device
+images, mode switches, all sixteen incremental prompt calls per arm,
+committed IDs and counts. Starting at 8K it checks typed checkpoint
+and logits hashes at every step. Compare MTP state only within MTP.
+These probes cannot establish throughput or C8 behavior.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c1_q2_routes32.py" evidence | cmp - "$v/g01-halo-q2-boundary-32k-2026-12-18.json"
+PYTHONPATH="$q:tools/qualification" python3 -B -m unittest test_c1_q2_routes32 test_c1_q2_auto_time test_c1_q2_boundary
+~~~
+
+For C8 use the separate serial audit above. Exercise all eight
+users with cold, mixed and restored prefixes in each configured
+CPU build, including the sanitizer build. The fixture checks that
+one prompt owns all its chunks across asynchronous waits. Only a
+cold prompt excludes decode. A complete hit has no prefill.
+
+~~~sh
+ctest --test-dir "$build" -R '^expert-stream-core-region-lifetimes$' --repeat until-fail:5 --no-tests=error --output-on-failure
+~~~

@@ -202,6 +202,12 @@ found overlapping decode ranges in one of two pairs per policy.
 Cold-exclusive HTTP output still fell 1.00% and 0.38%, with longer
 p99 content gaps for existing clients.
 
+A [private Q2 C1 probe](docs/PROGRESS.md#december-18--q2-c1-prefill-routes-through-32k)
+found different AR and MTP prefill calls on all ten increments
+ending at 14K through 32K. Extending the MTP selection to match AR
+preserved the MTP state and logits at all 13 checked boundaries.
+The experiment leaves defaults unchanged and supplies no timing.
+
 [Automatic Q2 timing](docs/PROGRESS.md#december-18--q2-c1-automatic-prefill-timing-through-12k)
 Halo Q2 C1 build 1a271e339 compared automatic MTP against a control
 with both continuations disabled in four PP2048 / TG128 pairs between two AR walks.

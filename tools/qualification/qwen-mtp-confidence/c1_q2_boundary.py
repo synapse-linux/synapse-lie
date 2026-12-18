@@ -46,14 +46,14 @@ def compare(samples, phase):
                 control_range_pct=spread, ab_pct=ab, ba_pct=ba, passed=passed)
 
 
-def submissions(lines, arm):
+def submissions(lines, arm, *, frontiers=FRONTIERS):
     """Report actual host submissions. A probe cannot supply throughput."""
     check(arm in PROBES, "unexpected arm")
     calls, state = [], []
     positions = [i for i, line in enumerate(lines) if line.startswith("G01_CHUNK ")]
-    check(len(positions) == len(FRONTIERS) and not any(l.startswith("G01_STATE") for l in lines),
+    check(len(positions) == len(frontiers) and not any(l.startswith("G01_STATE") for l in lines),
           "incomplete dispatch trace")
-    for idx, (size, begin) in enumerate(zip(FRONTIERS, positions, strict=True)):
+    for idx, (size, begin) in enumerate(zip(frontiers, positions, strict=True)):
         end = positions[idx+1] if idx+1 < len(positions) else len(lines)
         n, status, panel, regular, produced, resumed = map(int, lines[begin].split()[1:])
         check((size, 0) == (n, status) and produced == resumed and
@@ -90,19 +90,19 @@ def compare_probes(probes):
     return result
 
 
-def historical(archive, tokens, plan):
+def historical(archive, tokens, plan, *, frontiers=FRONTIERS):
     files = read_archive(archive)
     for name, (_, pin) in PINS.items():
         check(sha256(files[name]).hexdigest() == pin, "historical asset drift")
     original = json.loads(files["tokens.json"])
-    check(tokens == original[:12288] and len(tokens) == 12288, "wrong historical prefix")
+    check(tokens == original[:frontiers[-1]] and len(tokens) == frontiers[-1], "wrong historical prefix")
     result = {}
     corpus = json.dumps(original, separators=(",", ":")).encode()
     for mode in ("ar", "mtp"):
         name = "q2-" + mode + "-new-a.jsonl"
         sealed = json.loads(files["strong-closure.json"])["artifact_hashes"][name]
         rows = restore(files[name+".factored"], corpus, sealed)
-        jobs = [r for r in rows if r["event"] == "job"][:6]
+        jobs = [r for r in rows if r["event"] == "job"][:len(frontiers)]
         for j, exp in zip(jobs, plan["expected"][mode], strict=True):
             raw = json.dumps(j["output_ids"], separators=(",", ":")).encode()
             check(exp == dict(ids=sha256(raw).hexdigest(), counts=[j[k] for k in COUNTS]),
@@ -111,12 +111,12 @@ def historical(archive, tokens, plan):
     return result
 
 
-def walk(path, mode, tokens, history, reviewed, *, revision=BASE):
+def walk(path, mode, tokens, history, reviewed, *, revision=BASE, frontiers=FRONTIERS):
     rows = list(map(json.loads, path.read_bytes().splitlines()))
     identity, = [r for r in rows if r["event"] == "identity"]
     expected = dict(build_id=revision, suite="corpus-walk-core", measurement_contract="core-corpus-walk-v2",
-                    mode=mode, ctx_start=2048, ctx_max=12288, step_incr=2048, prefill_chunk=2048,
-                    frontier_count=6, context_capacity=262273, rope_scaling="yarn2", users=1,
+                    mode=mode, ctx_start=2048, ctx_max=frontiers[-1], step_incr=2048, prefill_chunk=2048,
+                    frontier_count=len(frontiers), context_capacity=262273, rope_scaling="yarn2", users=1,
                     output_limit=128, input_kind="physical-tokens", live_session_cache=False,
                     prefix_cache_bytes=0, cache_policy="off", temporary_checkpoint_policy="snapshot-auto",
                     diagnostics_enabled=False, eos_policy="ignore", warmups=0, repetitions=1)
@@ -125,10 +125,10 @@ def walk(path, mode, tokens, history, reviewed, *, revision=BASE):
     inp, jobs, points = ([r for r in rows if r["event"] == k] for k in ("input", "job", "walk_point"))
     exact, elapsed = [], []
     for i, (n, prompt, job, point, ref, obs) in enumerate(
-            zip(FRONTIERS, inp, jobs, points, history, reviewed["obs"], strict=True)):
+            zip(frontiers, inp, jobs, points, history, reviewed["obs"], strict=True)):
         verify_point(point, job, i)
         check(prompt["physical_ids"] == tokens[:n] and job["ssd_cached_tokens"] == job["live_cached_tokens"] == 0
-              and (job["checkpoint_capture_ns"] > 0) == (i < 5)
+              and (job["checkpoint_capture_ns"] > 0) == (i + 1 < len(frontiers))
               and (job["checkpoint_restore_ns"] > 0) == (i > 0), "prefix or snapshot")
         clocks = dict(pp=2048e9/point["prefill_ns"], tg=128e9/point["decode_ns"])
         counts = [job[k] for k in COUNTS]
