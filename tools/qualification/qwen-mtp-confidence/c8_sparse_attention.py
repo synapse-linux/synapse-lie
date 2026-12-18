@@ -39,18 +39,20 @@ def validate_marks(lines, enabled):
     return sum(counts)
 
 
-def rates(samples, field, order=ARMS):
-    check(order in (ARMS, REVERSE, ARMS+REVERSE)
+def rates(samples, field, order=ARMS, *, arms=ARMS):
+    check(len(arms) == 4 and arms == arms[::-1] and arms[0] != arms[1], "expected ABBA")
+    reverse = tuple(arms[i] for i in (1, 0, 3, 2))
+    check(order in (arms, reverse, arms+reverse)
           and tuple(s["arm"] for s in samples) == order, "unexpected comparison order")
     times = [s["ns"][field] for s in samples]
     check(min(times) > 0, "nonpositive time")
     values = [COUNTS[field]*1e9/t for t in times]
     # Each adjacent pair contains one control and one candidate.
-    ia, ib = ([i for i, label in enumerate(order) if label == arm] for arm in ARMS[:2])
+    ia, ib = ([i for i, label in enumerate(order) if label == arm] for arm in arms[:2])
     control, candidate = (median(values[i] for i in group) for group in (ia, ib))
     old_ns, new_ns = (sum(times[i] for i in group) for group in (ia, ib))
     pooled_delta = 100*(old_ns/new_ns-1)
-    metric = {ARMS: "abba", REVERSE: "baab", ARMS+REVERSE: "abba_baab"}[order]
+    metric = {arms: "abba", reverse: "baab", arms+reverse: "abba_baab"}[order]
     return dict({metric: values}, control=control, candidate=candidate,
                 pooled_pct=pooled_delta, loss_limit_pct=LIMITS.get(field),
                 loss=pooled_delta < -LIMITS[field] if field in LIMITS else None,

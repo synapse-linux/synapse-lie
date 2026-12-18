@@ -1,3 +1,44 @@
+## December 18 — Q2 C8 sparse task controls
+
+Halo G01.B/C `g01-q2-c8-sparse-tasks-20261218-r1`, plan
+`08dc0ccac9593ba9097a33fb936968bd9d6c3f07b0e1507a642e7ca4303e7453`.
+The local draft retained the old runner length and failed validation.
+It never ran. This version passed. Use the same `82d3ee526` probe,
+one masked identity check, then two sets of eight distinct original
+Q2 tasks at 8K each, PP2048, context 16K. AR and depth-two MTP,
+automatic and sparse, 8 probe commands. Thinking off, real stop,
+128 output limit, no retention. Grade offline. No throughput claim.
+15 s masked, 249 s per model command, 1400 s total. Owner waiver
+of five FDs, exclusive boot registry through review and strong
+closure. Require exact release, empty KFD, 90 GiB RAM, unchanged
+model metadata, CPU at most 100 C, 300 GiB free, 28 GiB campaign,
+48 MiB stage. Verify externally. No build, install, tuning, cleanup
+or future grant.
+
+## December 18 — g01-q2-c8-sparse-mtp-20261218-r1 released
+
+Both probes and all eight measurements passed. Review, collection
+and external checks exited 0. Verified 79 hashes, two clear scans
+and unchanged model metadata. Strong closure
+`db4e46694a0dd3c31cbee9b7bb336e86f62036276309848c32da571047dcee8e`,
+release `0c38c217ae3ca99b8eaa4421b1f63d19a35c9f41f1196473ca6712c0ada6e4a2`
+at 11:34:35 UTC. 377.37 GiB free. No continuing claim.
+
+## December 18 — Q2 C8 sparse attention with MTP
+
+Halo G01.B `g01-q2-c8-sparse-mtp-20261218-r1`, plan
+`e37fcd0b8b8ac98db255c8dc65b00f5f9c7174bf39790e23361fe1f1ba287919`.
+Reuse the AR screen binaries at `82d3ee526` on eight disjoint 8K
+prompts, 16K capacity, PP2048, original Q2, depth-two MTP, TG128,
+cache off. Only B enables `LIE_DIAG_QWEN_C8_F32_SPARSE=1`.
+Two masked checks, two untimed probes, ABBA then BAAB timed.
+15 s masked, 249 s per model command, 1600 s total. Owner waiver
+of five FDs, exclusive boot registry through review and strong
+closure. Require exact release, empty KFD, 90 GiB RAM, unchanged
+model metadata, CPU at most 100 C, 300 GiB free, 28 GiB campaign,
+48 MiB stage. Verify externally. No build, install, tuning, cleanup
+or future grant.
+
 ## December 18 — g01-q2-c8-reverse-20261218-r1 released
 
 Preflight, workload, review, collection and external checks exited 0.

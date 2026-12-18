@@ -1,3 +1,38 @@
+## December 18 — Q2 C8 sparse MTP on Halo
+
+**G01.B/C.** Two untimed probes and eight original Q2 MTP
+cohorts at `82d3ee526`, depth two. Identical binaries and
+physical inputs to the AR comparison below. 16K capacity, eight
+cold 8K prompts, PP2048, TG128, thinking on, no cache. Only B
+enables grouped attention on the last three blocks of each prompt.
+
+| ABBA then BAAB | Control | B | Median rate change |
+| --- | ---: | ---: | ---: |
+| PP tokens/s | 1154.77 | 1330.90 | +15.25% |
+| Aggregate TG tokens/s | 85.15 | 85.19 | +0.05% |
+| Output tokens per wall second | 14.79 | 16.61 | +12.30% |
+
+The mean cohort took 69.27 vs 61.62 seconds. Prefill saved
+7.43 seconds. All four PP pairs improved. A slow control at 77.82
+TG raises the pooled TG change to +1.88%. Keep the observation.
+The median comparison supplies no convincing decode gain.
+At fixed work B needed 121.33 ms per decode call. Matching the
+earlier sparse AR window would require 118.25 ms over 99 calls.
+This cross-window comparison estimates a cost, with no randomized
+claim about modes. 694 rows plus 330 accepted drafts account for
+1,024 outputs. There were 686 proposals per cohort.
+
+Every cold prompt held all four chunks. One decode batch followed
+each complete grant with width rising from one to eight. No new
+decode started inside a grant. All 80 streams matched. The probes
+showed 0 vs 288 grouped host calls and equal logits and 1,080
+typed MTP sections. All 1,016 shared target sections matched AR.
+The predictor cursor and seven additional sections have a separate
+contract. No task quality claim follows from these probes.
+Recheck with `bash evidence/g01-q2-c8-sparse-mtp-20261218-r1/recheck.sh`.
+The first two accounting tests lacked a fixture wall clock. After
+supplying it all nine tests passed. Review and release passed.
+
 ## December 18 — Q2 C8 sparse prefill on Halo
 
 **G01.B/C, development build `82d3ee526`.** Original AR, eight

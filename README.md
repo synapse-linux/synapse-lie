@@ -22,7 +22,10 @@ On Halo, the [C8 attention diagnostics](docs/reference/ABI.md#isolated-c8-prefil
 separate the first prompt chunk from later chunks. In the
 [Q2 AR screen](docs/PROGRESS.md#december-18--q2-c8-sparse-prefill-on-halo),
 the sparse option cut mean cohort time from 68.22 to 61.29 seconds.
-Median aggregate decode fell 2.27%. Both new switches default off.
+Median aggregate decode fell 2.27%. In the separate
+[MTP screen](docs/PROGRESS.md#december-18--q2-c8-sparse-mtp-on-halo),
+median PP increased 15.25% and median TG changed by +0.05%.
+Both new switches default off.
 The [Spark Q2 staggered HTTP check](docs/PROGRESS.md#december-18--spark-q2-staggered-http-turns)
 found one prompt at a time, zero decode starts during ten cold turns
 and 47 eight-row decode batches. All 11 completed responses matched
