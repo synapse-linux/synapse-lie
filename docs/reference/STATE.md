@@ -297,6 +297,16 @@ diagnostic suffixes follow the same capacity rule. A per-request chunk
 or an aligned tail can still execute exactly 2,048 rows. Runtime switches
 must remain fixed for the lifetime of the process.
 
+In the gfx1151 Q2 C1 lazy MTP diagnostic, Panel16 and deferred HC can
+each continue for two more full chunks ending at 10,240 and 12,288
+tokens. Selection still requires a shared target prompt, the existing
+late option and a 262,273-position allocation at dispatch. When enabled,
+the SSD suffix uses `/q2-prompt-panel16-v4` or `/q2-prompt-hc-v3`
+respectively. Both can occur together. The key conservatively separates
+these configurations even if the request never reaches those chunks.
+With both switches unset the existing v3 and v2 markers remain in use.
+Neither switch changes AR, C8 or Q4 identity.
+
 The [C8 restart check](../PROGRESS.md#q2-c8-ssd-restarts-on-december-16)
 used 4K session capacity. The C8 identity includes the permitted switches
 at this size. The Panel16 and deferred HC dispatches both require a 16K

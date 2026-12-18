@@ -54,6 +54,16 @@ int main(void) {
   assert(!lie_qwen_q2_mtp_later_full_chunk(8192, 2048, 262273));
   assert(!lie_qwen_q2_mtp_later_full_chunk(4096, 2047, 262273));
   assert(!lie_qwen_q2_mtp_later_full_chunk(4096, 2048, 16384));
+  for (uint32_t p = 0; p <= 262144; ++p)
+    assert(lie_qwen_q2_mtp_extended_chunk(p, 2048, 262273) == (p == 8192 || p == 10240));
+  for (uint32_t p = 8192; p <= 10240; p += 2048) {
+    assert(!lie_qwen_q2_mtp_extended_chunk(p, 1, 262273));
+    assert(!lie_qwen_q2_mtp_extended_chunk(p, 2047, 262273));
+    assert(!lie_qwen_q2_mtp_extended_chunk(p, 2049, 262273));
+    assert(!lie_qwen_q2_mtp_extended_chunk(p, 2048, 16384));
+    assert(!lie_qwen_q2_mtp_extended_chunk(p, 2048, 262272));
+    assert(!lie_qwen_q2_mtp_extended_chunk(p, 2048, 262274));
+  }
   for (uint32_t p = 0; p <= 6144; p += 2048) {
     assert(lie_qwen_q2_mtp_c8_prompt(true, true, p, 2048, 16384));
     assert(!lie_qwen_q2_mtp_c8_prompt(true, true, p, 2048, 4096));

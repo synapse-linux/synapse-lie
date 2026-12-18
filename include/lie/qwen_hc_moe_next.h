@@ -132,6 +132,14 @@ static inline bool lie_qwen_q2_mtp_later_full_chunk(
     uint32_t prefix, uint32_t rows, uint32_t capacity) {
   return (prefix == 4096 || prefix == 6144) && rows == 2048 && capacity == 262273;
 }
+/* Only the next two complete release-walk intervals. These controls
+ * never admit a partial chunk, another allocation or a decode row. */
+#define LIE_QWEN_Q2_PANEL_12K_ENV "LIE_DIAG_QWEN_Q2_MTP_12K_PANEL16"
+#define LIE_QWEN_Q2_HC_12K_ENV "LIE_DIAG_QWEN_Q2_MTP_12K_HC"
+static inline bool lie_qwen_q2_mtp_extended_chunk(
+    uint32_t prefix, uint32_t rows, uint32_t capacity) {
+  return (prefix == 8192 || prefix == 10240) && rows == 2048 && capacity == 262273;
+}
 /* Use the same allocation gate at provider construction and in SSD identity.
  * The gfx1151 Q2 route still checks the actual target call and tensor types. */
 static inline bool lie_qwen_q2_mtp_c8_default(

@@ -25,9 +25,19 @@ def fixture():
 #include <set>
 #include "lie/kernel_plan.h"
 #include "lie/prefill.h"
+#include "lie/qwen_hc_moe_next.h"
 #define LIE_HIP_ARCHITECTURE arch
 #define LIE_QWEN_Q2_OPTIMIZED 1
-struct Runtime {unsigned chunk, width, drafts, state_quant;};
+struct Context {
+    unsigned capacity;
+    unsigned MaxContext() const { return capacity; }
+};
+static const Context native{16384};
+struct Runtime {
+    unsigned chunk, width, drafts, state_quant;
+    const Context *model=&native;
+    bool vision_admitted=false;
+};
 struct Model { Runtime *runtime; };
 static std::string policy(Runtime r, const char *arch) {
     Model model{&r};
@@ -52,13 +62,15 @@ int main() {
             const bool eligible = q==2 && !strcmp(arch,"gfx1151") && chunk>=2048 &&
                                   (width==1 || width==8);
             std::set<std::string> policies;
-            for (unsigned mask=0; mask<16; ++mask) {
+            for (unsigned mask=0; mask<64; ++mask) {
                 flag("LIE_DIAG_QWEN_Q2_MTP_SHORT_HC",mask&8);
                 flag("LIE_DIAG_QWEN_Q2_MTP_GDN_PANEL16",mask&1);
                 flag("LIE_DIAG_QWEN_Q2_MTP_PREFILL_HC",mask&2);
                 flag("LIE_DIAG_QWEN_Q2_MTP_C8_PANEL16",mask&1);
                 flag("LIE_DIAG_QWEN_Q2_MTP_C8_HC",mask&2);
                 flag("LIE_DIAG_QWEN_MTP_TARGET_PREFILL",!(mask&4));
+                flag("LIE_DIAG_QWEN_Q2_MTP_12K_PANEL16",mask&16);
+                flag("LIE_DIAG_QWEN_Q2_MTP_12K_HC",mask&32);
                 auto text=policy({chunk,width,2,q},arch);
                 if (mask&8) {
                     assert(!unsetenv("LIE_DIAG_QWEN_Q2_MTP_SHORT_HC"));
@@ -66,8 +78,14 @@ int main() {
                 }
                 assert(policy({chunk,width,0,q},arch).empty());
                 auto has=[&](const char *marker){return text.find(marker)!=std::string::npos;};
-                if (has("/q2-prompt-panel16-v3")!=(eligible && width==1 && (mask&1)) ||
-                    has("/q2-prompt-hc-v2")!=(eligible && width==1 && (mask&2)) ||
+                const bool panel=eligible && width==1 && (mask&1);
+                const bool hc=eligible && width==1 && (mask&2);
+                const bool panel12=panel && !(mask&4) && (mask&16);
+                const bool hc12=hc && !(mask&4) && (mask&32);
+                if (has("/q2-prompt-panel16-v4")!=panel12 ||
+                    has("/q2-prompt-hc-v3")!=hc12 ||
+                    has("/q2-prompt-panel16-v3")!=(panel && !panel12) ||
+                    has("/q2-prompt-hc-v2")!=(hc && !hc12) ||
                     has("/q2-first-hc-v1")!=(eligible && width==1 && (mask&14)==10) ||
                     has("/q2-c8-panel16-v1")!=(eligible && width==8 && (mask&1)) ||
                     has("/q2-c8-hc-v1")!=(eligible && width==8 && (mask&2)) ||
@@ -77,10 +95,15 @@ int main() {
                            chunk,width,q,arch,mask,text.c_str());
                     return 1;
                 }
+                if (!(mask&48)) {
+                    assert(!unsetenv("LIE_DIAG_QWEN_Q2_MTP_12K_PANEL16"));
+                    assert(!unsetenv("LIE_DIAG_QWEN_Q2_MTP_12K_HC"));
+                    assert(text==policy({chunk,width,2,q},arch));
+                }
                 policies.insert(text);
                 ++cases;
             }
-            assert(policies.size()==(eligible?(width==1?10:8):chunk>=2048?2:1));
+            assert(policies.size()==(eligible?(width==1?19:8):chunk>=2048?2:1));
           }
         }
       }

@@ -830,6 +830,12 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_PANEL16"));
             const bool late_hc=resumed_hc &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_HC"));
+            // Distinguish the two experimental C1 prompt continuations
+            // independently. Leave the existing C8 and AR domains intact.
+            const bool extend_panel=share_target && late_panel &&
+                lie_kernel_variant_enabled(false,std::getenv(LIE_QWEN_Q2_PANEL_12K_ENV));
+            const bool extend_hc=share_target && late_hc &&
+                lie_kernel_variant_enabled(false,std::getenv(LIE_QWEN_Q2_HC_12K_ENV));
             const bool c8_q2_prompt=q2_prompt && m->runtime->width==8;
             const bool c8_default=c8_q2_prompt && share_target && lie_qwen_q2_mtp_c8_default(
                 m->runtime->width,m->runtime->model->MaxContext(),m->runtime->chunk,m->runtime->vision_admitted);
@@ -853,8 +859,10 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
             const int length=std::snprintf(mtp_policy,sizeof(mtp_policy),"/mode=mtp/drafts=%u/predictor-history-v1%s%s%s%s%s%s%s%s",
                 m->runtime->drafts,target_policy,grouped_target?"":"/q4-routed-control-v1",
                 serial_q2_gate?"/q2-serial-gate-v1":"",
-                c8_panel?"/q2-c8-panel16-v1":late_panel?"/q2-prompt-panel16-v3":panel16?"/q2-prompt-panel16-v2":"",
-                c8_hc?"/q2-c8-hc-v1":late_hc?"/q2-prompt-hc-v2":resumed_hc?"/q2-prompt-hc-v1":"",hc_policy,
+                c8_panel?"/q2-c8-panel16-v1":extend_panel?"/q2-prompt-panel16-v4":
+                late_panel?"/q2-prompt-panel16-v3":panel16?"/q2-prompt-panel16-v2":"",
+                c8_hc?"/q2-c8-hc-v1":extend_hc?"/q2-prompt-hc-v3":
+                late_hc?"/q2-prompt-hc-v2":resumed_hc?"/q2-prompt-hc-v1":"",hc_policy,
                 c8_resume?"/q2-c8-resume-v1":"",short_hc?"/q2-first-hc-v1":"");
             if(length<0||static_cast<size_t>(length)>=sizeof(mtp_policy))
                 return error(e,LIE_INVALID,"SSD MTP policy identity overflow");
