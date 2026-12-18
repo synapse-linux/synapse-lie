@@ -1,0 +1,764 @@
+{
+  "artifacts": 52,
+  "backend": "GB10 SM121 CUDA",
+  "binary_sha256": "6d025357ae1e9312332eaa78019a6f173179e51b5d33b092e8d09782bdf0a93c",
+  "capacity": 262144,
+  "chunk": 2048,
+  "collection_sha256": "69a3d53c6c6d3b9f4bb0ec1c2007b5b914a7cf07dde2ad27b60ccbd3644ccf09",
+  "commit": "01c2806c8ad25d4ce2327e953ce53abb41fed570",
+  "comparison": {
+    "argmax": [
+      7189,
+      7189
+    ],
+    "max_abs": 0.875,
+    "max_abs_index": 17593,
+    "rel_l2": 0.04018255646008049,
+    "top10_overlap": 10,
+    "top2_margins": [
+      6.25,
+      6.5
+    ],
+    "unequal": 235181,
+    "words": 248320
+  },
+  "controls": {
+    "joined": {
+      "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+      "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+      "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+      "tg_logits": "fa517d01f1bdd61317976dd305ab8e4f0bc0e84e4a6ac2023868110ffa8ba11c"
+    },
+    "serial": {
+      "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+      "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+      "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+      "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84"
+    }
+  },
+  "cuts": {
+    "common": 670,
+    "first_step": 2141,
+    "only_joined": [],
+    "only_serial": [],
+    "total_steps": 35
+  },
+  "diagnostic": "First peer per-layer cuts at position 2141 and per-step BF16 logits, no performance claim.",
+  "ended_utc": "2026-12-18T04:19:09.113851+00:00",
+  "exit_code": 0,
+  "history_match": {
+    "joined": [],
+    "serial": []
+  },
+  "kv_bits": 8,
+  "matches_saved_widths": true,
+  "mode": "AR",
+  "model": "Antirez Qwen3.8 Flash Next Q2",
+  "output_per_user": 128,
+  "peak_sampled_gpu_c": 58.0,
+  "plan_sha256": "e223be0e0727f6f87c3d34d4f07605605777f530883c88a820d664f617c0e11d",
+  "previous_probe": {
+    "artifacts": 52,
+    "ended_utc": "2026-12-18T04:13:28.947711+00:00",
+    "exit_code": 0,
+    "peak_sampled_gpu_c": 58.0,
+    "plan_sha256": "ee64e68aac3fb9d0a64600dfc5260977cbff4b1ba22d2934dd41a10e29fd3c1c",
+    "registry_sha256": "e91af27d47b7158876a076afd6086e9304b440424ce72c6617ede0991368c1e3",
+    "release_scans": 2,
+    "scope": "g01-spark-first-decode-20261218-r3"
+  },
+  "probe_boundaries": {
+    "FFN PSS": {
+      "changed": 46,
+      "count": 48,
+      "first_changed_layer": 2
+    },
+    "FFN residual input": {
+      "changed": 46,
+      "count": 48,
+      "first_changed_layer": 2
+    },
+    "GDN branch": {
+      "changed": 34,
+      "count": 36,
+      "first_changed_layer": 2
+    },
+    "GDN input": {
+      "changed": 34,
+      "count": 36,
+      "first_changed_layer": 2
+    },
+    "GDN packed": {
+      "changed": 34,
+      "count": 36,
+      "first_changed_layer": 2
+    },
+    "GDN values": {
+      "changed": 34,
+      "count": 36,
+      "first_changed_layer": 2
+    },
+    "MoE input": {
+      "changed": 46,
+      "count": 48,
+      "first_changed_layer": 2
+    },
+    "attention branch": {
+      "changed": 12,
+      "count": 12,
+      "first_changed_layer": 3
+    },
+    "attention gate": {
+      "changed": 12,
+      "count": 12,
+      "first_changed_layer": 3
+    },
+    "attention input": {
+      "changed": 12,
+      "count": 12,
+      "first_changed_layer": 3
+    },
+    "attention projection": {
+      "changed": 12,
+      "count": 12,
+      "first_changed_layer": 3
+    },
+    "attention values": {
+      "changed": 12,
+      "count": 12,
+      "first_changed_layer": 3
+    },
+    "expert outputs": {
+      "changed": 46,
+      "count": 48,
+      "first_changed_layer": 2
+    },
+    "residual": {
+      "changed": 47,
+      "count": 48,
+      "first_changed_layer": 1
+    },
+    "route IDs": {
+      "changed": 42,
+      "count": 48,
+      "first_changed_layer": 2
+    },
+    "route weights": {
+      "changed": 47,
+      "count": 48,
+      "first_changed_layer": 1
+    }
+  },
+  "probe_samples": {
+    "0": {
+      "bytes": [
+        20480,
+        20480
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "079cadcdf2981e3d869fe4f780c55a356f436271bdc1dde19f7df56d305eaac1",
+        "079cadcdf2981e3d869fe4f780c55a356f436271bdc1dde19f7df56d305eaac1"
+      ],
+      "idx": 0,
+      "label": "embedding",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 10240
+    },
+    "1": {
+      "bytes": [
+        20480,
+        20480
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "5442714b1fd0c785fa74367979a02cce2dfb302ecd07a803e588c2a574aa6fb6",
+        "5442714b1fd0c785fa74367979a02cce2dfb302ecd07a803e588c2a574aa6fb6"
+      ],
+      "idx": 0,
+      "label": "0: residual",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 10240
+    },
+    "2": {
+      "bytes": [
+        20480,
+        20480
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "2ae2e8d0b4b82fa71db93fca3211e6b17d99e05b4f57d8264c0f36594c3e0f1d",
+        "b70d1ca5149676e95616f665c0bbc69e53a2b6ce56c1024ad45a4c7f1f255099"
+      ],
+      "idx": 7599,
+      "label": "1: residual",
+      "max_abs": 0.0001220703125,
+      "rel_l2": 0.0003088741872186024,
+      "unequal": 862,
+      "words": 10240
+    },
+    "501": {
+      "bytes": [
+        20480,
+        20480
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "b9e8eca2c8a7d88e4ae9a56024baeee03f5e4e31a5cee98cd87349572fa26880",
+        "b9e8eca2c8a7d88e4ae9a56024baeee03f5e4e31a5cee98cd87349572fa26880"
+      ],
+      "idx": 0,
+      "label": "1: PLE residual",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 10240
+    },
+    "1020": {
+      "bytes": [
+        5120,
+        5120
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "fce0af69c214775f1093ab3cb51cb48db51774798d1dbcaf252b009dbd362009",
+        "fce0af69c214775f1093ab3cb51cb48db51774798d1dbcaf252b009dbd362009"
+      ],
+      "idx": 0,
+      "label": "1: GDN input",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 2560
+    },
+    "1021": {
+      "bytes": [
+        32960,
+        32960
+      ],
+      "dtype": "packed",
+      "hashes": [
+        "2199b1b9626a09a051989e688383ec5ffe02db68487ff6a7ba7599ad02f8e57b",
+        "2199b1b9626a09a051989e688383ec5ffe02db68487ff6a7ba7599ad02f8e57b"
+      ],
+      "label": "1: GDN packed"
+    },
+    "1022": {
+      "bytes": [
+        12288,
+        12288
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "8693faf300ffb81b4ec9cc1e28f5e4cc0a45a414525e9fc2fce06db8e3fd4ff5",
+        "8693faf300ffb81b4ec9cc1e28f5e4cc0a45a414525e9fc2fce06db8e3fd4ff5"
+      ],
+      "idx": 0,
+      "label": "1: GDN values",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 6144
+    },
+    "1023": {
+      "bytes": [
+        5120,
+        5120
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "5af1120fdfe07b7f9f992584acb9b137895f709c973596122a31b800c8022579",
+        "5af1120fdfe07b7f9f992584acb9b137895f709c973596122a31b800c8022579"
+      ],
+      "idx": 0,
+      "label": "1: GDN branch",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 2560
+    },
+    "1024": {
+      "bytes": [
+        20480,
+        20480
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "5031a76ddf0588be45f7fa83deff4db30b5d0016370f825f0d2a598d24c17055",
+        "5031a76ddf0588be45f7fa83deff4db30b5d0016370f825f0d2a598d24c17055"
+      ],
+      "idx": 0,
+      "label": "1: FFN residual input",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 10240
+    },
+    "1025": {
+      "bytes": [
+        160,
+        160
+      ],
+      "dtype": "f32",
+      "hashes": [
+        "a4f29db99dd36f9d53fc22e4da5b3723d07b10f482ce93a59bd1ec52524368f3",
+        "a4f29db99dd36f9d53fc22e4da5b3723d07b10f482ce93a59bd1ec52524368f3"
+      ],
+      "idx": 0,
+      "label": "1: FFN PSS",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 40
+    },
+    "1026": {
+      "bytes": [
+        5120,
+        5120
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "3e18096c71c6357aaa7ba7d3293eb22d3943bcd0b18f5412eb062ebc4a25ddd8",
+        "3e18096c71c6357aaa7ba7d3293eb22d3943bcd0b18f5412eb062ebc4a25ddd8"
+      ],
+      "idx": 0,
+      "label": "1: MoE input",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 2560
+    },
+    "1027": {
+      "bytes": [
+        44,
+        44
+      ],
+      "control": [
+        437,
+        471,
+        447,
+        323,
+        170,
+        424,
+        148,
+        107,
+        338,
+        289,
+        512
+      ],
+      "dtype": "i32",
+      "hashes": [
+        "c53f610d3b03b5b4eff3df1517ef014d11a9881b2dc40ec840168a0fbe506d12",
+        "c53f610d3b03b5b4eff3df1517ef014d11a9881b2dc40ec840168a0fbe506d12"
+      ],
+      "idx": 0,
+      "joined": [
+        437,
+        471,
+        447,
+        323,
+        170,
+        424,
+        148,
+        107,
+        338,
+        289,
+        512
+      ],
+      "label": "1: route IDs",
+      "max_abs": 0,
+      "unequal": 0,
+      "words": 11
+    },
+    "1028": {
+      "bytes": [
+        44,
+        44
+      ],
+      "dtype": "f32",
+      "hashes": [
+        "c1b3609667e80616d140b1861117876b93ec7828a1d22ce6030d37c726f2357c",
+        "71aec7bf668c98119026158c217c8a4fb59281def36a07043314140d6b82cac3"
+      ],
+      "idx": 10,
+      "label": "1: route weights",
+      "max_abs": 0.0009765625,
+      "rel_l2": 0.0023780187393585075,
+      "unequal": 1,
+      "words": 11
+    },
+    "1029": {
+      "bytes": [
+        112640,
+        112640
+      ],
+      "dtype": "f32",
+      "hashes": [
+        "002852a564d7075118105b919b3d2b7db2fd157db6cffb9728ec1a5a46ef87c9",
+        "002852a564d7075118105b919b3d2b7db2fd157db6cffb9728ec1a5a46ef87c9"
+      ],
+      "idx": 0,
+      "label": "1: expert outputs",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 28160
+    },
+    "1040": {
+      "bytes": [
+        5120,
+        5120
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "587c2c0f83209e62364675985b33fbe14fb76dd805cf827eabdbefefae6f233d",
+        "2f569f8641a9284935e8b2ba3e47fcbd30f2fb06875452876d89ea1887a97e7c"
+      ],
+      "idx": 1392,
+      "label": "2: GDN input",
+      "max_abs": 0.015625,
+      "rel_l2": 0.002930743930827751,
+      "unequal": 909,
+      "words": 2560
+    },
+    "1041": {
+      "bytes": [
+        32960,
+        32960
+      ],
+      "dtype": "packed",
+      "hashes": [
+        "a779d3f7b764f45a97672f49cf389e928b40af19a053b217a216e84d2e067353",
+        "4c9314d43e3e542ed06898a0356c8d449a94e247c03c414980967a8074167581"
+      ],
+      "label": "2: GDN packed"
+    },
+    "1042": {
+      "bytes": [
+        12288,
+        12288
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "2844d274b12290ce3a5484adf09c32f1bdc4d5dc3d8904815bd0405ce464e28d",
+        "dca9a1592de00f3a25f807f3f71157dd2db61e81c896bfafc6da6dec3f29d0ee"
+      ],
+      "idx": 4001,
+      "label": "2: GDN values",
+      "max_abs": 0.005859375,
+      "rel_l2": 0.0037286884841509276,
+      "unequal": 2298,
+      "words": 6144
+    },
+    "1043": {
+      "bytes": [
+        5120,
+        5120
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "ae375ac48cdd391427eb068be619611ece9fdd6df65163ba8cccb9147033b49c",
+        "59c16806252e55674c2c2c1e9a735dc6ff6539543e7ef335acb8504683fc9dd6"
+      ],
+      "idx": 73,
+      "label": "2: GDN branch",
+      "max_abs": 0.001953125,
+      "rel_l2": 0.004098568826193196,
+      "unequal": 1596,
+      "words": 2560
+    },
+    "1044": {
+      "bytes": [
+        20480,
+        20480
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "6b56384ff461b05f1fc3d3a3b8ff451c620b37e4dd2f6d4d8d69e8e6173ac1f3",
+        "ac02ed38162ae6fbca4c50864e1f7cf3b9324f884c1a4b97d8eedd904cab0efa"
+      ],
+      "idx": 6164,
+      "label": "2: FFN residual input",
+      "max_abs": 0.00048828125,
+      "rel_l2": 0.0007817862823385338,
+      "unequal": 1770,
+      "words": 10240
+    },
+    "1045": {
+      "bytes": [
+        160,
+        160
+      ],
+      "dtype": "f32",
+      "hashes": [
+        "8a84f7cc72ff8b3a984aefd380bfcc3d9da5e1a6cd907a5accf7143350098cfe",
+        "aecf933dfeddcbae485af5a5ff42feb57ce2fb7c3ab783a99b06229b98ccf366"
+      ],
+      "idx": 18,
+      "label": "2: FFN PSS",
+      "max_abs": 6.413459777832031e-05,
+      "rel_l2": 0.00010580718935441598,
+      "unequal": 40,
+      "words": 40
+    },
+    "1046": {
+      "bytes": [
+        5120,
+        5120
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "8693dfc19b95ff708701f00b4039e7738b6e01bcfc2551b4c2164df642604b3b",
+        "e8fdd5103cf330b3fa399fff54c166d51c3a0b43358359cae22bb952374ed49f"
+      ],
+      "idx": 1067,
+      "label": "2: MoE input",
+      "max_abs": 0.015625,
+      "rel_l2": 0.004038797335046645,
+      "unequal": 1275,
+      "words": 2560
+    },
+    "1047": {
+      "bytes": [
+        44,
+        44
+      ],
+      "control": [
+        457,
+        494,
+        277,
+        135,
+        298,
+        1,
+        294,
+        266,
+        455,
+        119,
+        512
+      ],
+      "dtype": "i32",
+      "hashes": [
+        "6c0964c60a60fc62ee808092f6131668c04c3e163b4c6a1001ff8a3bcad4c087",
+        "84df77e7e5ff741c8d4d3b519e23171f11cb92580ec6a054caa09c118043e0a3"
+      ],
+      "idx": 5,
+      "joined": [
+        457,
+        494,
+        277,
+        135,
+        298,
+        294,
+        1,
+        266,
+        455,
+        119,
+        512
+      ],
+      "label": "2: route IDs",
+      "max_abs": 293,
+      "unequal": 2,
+      "words": 11
+    },
+    "1049": {
+      "bytes": [
+        112640,
+        112640
+      ],
+      "dtype": "f32",
+      "hashes": [
+        "358a43eb02d0a2a69f94806a58ba89810f0dcc48dd0c5b250c505179abe82b5d",
+        "92ed462e087de886b6e548047dfe4e010780d01322c928651af34c79f3635973"
+      ],
+      "idx": 15840,
+      "label": "2: expert outputs",
+      "max_abs": 0.06826004199683666,
+      "rel_l2": 0.4126868212977876,
+      "unequal": 28159,
+      "words": 28160
+    },
+    "1070": {
+      "bytes": [
+        5120,
+        5120
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "fe3fd66cd05454818531da01753b7df263d296661009294803458791e12c5905",
+        "0eb6faa0a02ff1884c19b9b170c76641359408fac9e1853494a02b8016fe44fa"
+      ],
+      "idx": 5,
+      "label": "3: attention input",
+      "max_abs": 0.0078125,
+      "rel_l2": 0.0048836354051033995,
+      "unequal": 1538,
+      "words": 2560
+    },
+    "1071": {
+      "bytes": [
+        27904,
+        27904
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "b24d99a793231c3f874499de8d00236f5f6f6023ca0b4c2d92e60e9e2d8b12e5",
+        "628a357fd75490d62b673109733f691aebcc1802efc954f13438b51752a00a6f"
+      ],
+      "idx": 420,
+      "label": "3: attention projection",
+      "max_abs": 0.015625,
+      "rel_l2": 0.002298043471607052,
+      "unequal": 5950,
+      "words": 13952
+    },
+    "1072": {
+      "bytes": [
+        12288,
+        12288
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "01517954478edf19d7c1157316fe908e090f70596fe424b8b83e33a565ba2c6c",
+        "e9de27c77722644eada88d92fd244bbb98d670a8b757dba6cd9153c3c039d06d"
+      ],
+      "idx": 3452,
+      "label": "3: attention values",
+      "max_abs": 0.015625,
+      "rel_l2": 0.0030270338910567025,
+      "unequal": 2489,
+      "words": 6144
+    },
+    "1073": {
+      "bytes": [
+        12288,
+        12288
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "ef0cb26ecd015b377f6303f006b30ebd96376d843040a15d2fa54b5fec5322c1",
+        "d527bb60840363b3ee220515ac9d6036c7ba0b25550d5141fbf68a42f06d5b96"
+      ],
+      "idx": 22,
+      "label": "3: attention gate",
+      "max_abs": 0.00390625,
+      "rel_l2": 0.0036985480521270833,
+      "unequal": 2726,
+      "words": 6144
+    },
+    "1074": {
+      "bytes": [
+        5120,
+        5120
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "c23f1391ea4f731ccb637194a0f1c4e12ca7c8bec85db87d27053f1379019d11",
+        "c92bcddb6b0278bba4584b5451446b968fb3c1d07003c6a76a552ab7592e1534"
+      ],
+      "idx": 951,
+      "label": "3: attention branch",
+      "max_abs": 0.00390625,
+      "rel_l2": 0.0054038386774559344,
+      "unequal": 1765,
+      "words": 2560
+    },
+    "2048": {
+      "argmax": [
+        2015,
+        2015
+      ],
+      "bytes": [
+        496640,
+        496640
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "f7ffdcb2df21cab6b83bfbf619f738cb8a9da49c1a20a24c08d9260475ec609d",
+        "f7ffdcb2df21cab6b83bfbf619f738cb8a9da49c1a20a24c08d9260475ec609d"
+      ],
+      "idx": 0,
+      "label": "logits 2048",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 248320
+    },
+    "2141": {
+      "argmax": [
+        440,
+        440
+      ],
+      "bytes": [
+        496640,
+        496640
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "64b87ecda2add831d310c2cf45f216c92c5421589187af7be761640411018483",
+        "bd1523bba99b75644fca46cb40599efa15fbe2b5834072a5c3f3fe932b50ba9c"
+      ],
+      "idx": 29812,
+      "label": "logits 2141",
+      "max_abs": 1.1015625,
+      "rel_l2": 0.06277170713879111,
+      "unequal": 239793,
+      "words": 248320
+    }
+  },
+  "prompt_per_user": 2048,
+  "registry_sha256": "66649f6066f693ca74465e1c0268d855dc376765bcad8e2cfa6c2ced2ebf878f",
+  "release_scans": 2,
+  "reserve_gib": 6,
+  "review_sha256": "5c654c483e470a217c0165d9bfa98a4666bb828ea964e9f9d4daabc609bc51c7",
+  "samples": {
+    "joined": {
+      "active": 8,
+      "decode_batches": 128,
+      "decode_rows": 1024,
+      "decode_singles": 0,
+      "observed": {
+        "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+        "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+        "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+        "tg_logits": "fa517d01f1bdd61317976dd305ab8e4f0bc0e84e4a6ac2023868110ffa8ba11c"
+      },
+      "receipt_sha256": "abff73a449c252949ec1b101a5d385c58ee343f83d2dab1bea24eccbc9e4ac74"
+    },
+    "serial": {
+      "active": 1,
+      "decode_batches": 0,
+      "decode_rows": 0,
+      "decode_singles": 128,
+      "observed": {
+        "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+        "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+        "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+        "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84"
+      },
+      "receipt_sha256": "fdb97257afb5a4de0741fc241d8ab3bb75813a953c634fb9a3b1a09b4f25d303"
+    }
+  },
+  "scope": "g01-spark-first-decode-20261218-r4",
+  "scope_limit": "Two widths on one prompt. Does not qualify task quality or identify a causal kernel.",
+  "source_archive_sha256": "55de20a58a943f9dedd886a288f3544f154e621e94bf15e222c3f5e8c9fdd5c5",
+  "state_slots": 8,
+  "step_count": 128,
+  "synthetic": false,
+  "widths": {
+    "joined": [
+      8,
+      1
+    ],
+    "meaning": "Forward width for positions 2048 to 2174, then 2175 outside decode timing",
+    "serial": [
+      1,
+      1
+    ]
+  },
+  "witness_complete": true,
+  "witness_sha256": "ee1a355da93b1ab98c71605e176098dd50e8ca9e7a2830411a8709df9f48bd60"
+}

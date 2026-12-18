@@ -690,8 +690,25 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>All 768 generated IDs and six prefill-logit hashes match. At 262,015 tokens, prefix replay takes 63.24 s on native and 66.25 s on the candidate. The <a href="#g01-spark-qsa-long">opt-in refinement comparison</a> repeats the deep-context case with the recovered path. <a href="data/g01-spark-native-combined-q8-walk256k-2026-12-11.json">Download results and comparison identities</a>.</p>
 </section>
 
+<section class="manual-section" aria-labelledby="g01-spark-c8-gate">
+  <h2 id="g01-spark-c8-gate">Spark Q2 · serial prefill after the decode correction</h2>
+  <p>Development build <code>874914760</code> finishes eight cold 2,048-token prompts one at a time. It then generates 128 tokens per user in 128 eight-row batches. The four walks match the single active user on output IDs and both frontier hashes. This is a synchronized AR benchmark with KV8 and automatic reserve.</p>
+  <div class="suite-map-table">
+  <table id="g01-spark-c8-gate-table">
+    <thead><tr><th scope="col">QSA prefill</th><th scope="col">Aggregate PP</th><th scope="col">Aggregate TG</th><th scope="col">Mean PP per prompt (s)</th><th scope="col">Decode interval (s)</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">OFF A</th><td data-label="Aggregate PP">2,425.19</td><td data-label="Aggregate TG">82.78</td><td data-label="Mean PP per prompt (s)">0.844</td><td data-label="Decode interval (s)">12.370</td></tr>
+    <tr><th scope="row">ON A</th><td data-label="Aggregate PP">2,426.91</td><td data-label="Aggregate TG">80.55</td><td data-label="Mean PP per prompt (s)">0.844</td><td data-label="Decode interval (s)">12.712</td></tr>
+    <tr><th scope="row">ON B</th><td data-label="Aggregate PP">2,420.72</td><td data-label="Aggregate TG">80.87</td><td data-label="Mean PP per prompt (s)">0.846</td><td data-label="Decode interval (s)">12.662</td></tr>
+    <tr><th scope="row">OFF B</th><td data-label="Aggregate PP">2,439.93</td><td data-label="Aggregate TG">81.85</td><td data-label="Mean PP per prompt (s)">0.839</td><td data-label="Decode interval (s)">12.511</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Median aggregate PP / TG across the four runs is 2,426.05 / 81.36 tokens/s. The deep QSA prefill option is ineligible at 2K. Mean prefill time divides the complete serial interval by eight. The decode interval covers the entire group. <a href="data/g01-spark-serial-c8-gate-2026-12-18.json">Standard C8 timings and output checks</a>.</p>
+  <p>A <a href="data/g01-spark-shared-gate-2026-12-18.json">single-gate substitution</a> isolated a rounding difference. The <a href="data/g01-spark-parallel-gate-2026-12-18.json">parallel decode correction</a> keeps each row’s reduction order. All 128 observed score vectors match on this prompt. Instrumented runs are excluded from the timing table. Task quality remains open.</p>
+</section>
 <section class="manual-section" aria-labelledby="g01-spark-c8-serial">
-  <h2 id="g01-spark-c8-serial">Spark Q2 · eight serial prompts, eight-row decode</h2>
+  <h2 id="g01-spark-c8-serial">Spark Q2 · earlier eight-user control at 912417322</h2>
   <p>The standard benchmark prefills each prompt separately before starting decode. Each walk processes 8 × 2,048 input tokens and returns 8 × 128 output tokens in 128 batches, with zero single calls. This development check uses automatic reserve, KV8 and AR on identical prompts.</p>
   <div class="suite-map-table">
   <table id="g01-spark-c8-serial-table">
@@ -705,7 +722,7 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   </table>
   </div>
   <p>Median PP / TG in tokens/s is 2,411.48 / 80.71 for OFF and 2,415.05 / 81.87 for ON. The deep path is ineligible at 2K and decode dispatch is unchanged. The four walks agree on output IDs and frontier hashes. Against one active request the 128 IDs and prefill logits match, but final decode logits differ. <a href="data/g01-spark-decode-plan-2026-12-18.json">C8 counters, timings and hashes</a>.</p>
-  <p>A separate diagnostic on the earlier build reproduced both final hashes. The relative L2 difference was 4.0183% with the same next-token choice and top ten candidates. This one prompt leaves task quality open. <a href="data/g01-spark-decode-width-2026-12-18.json">Numerical comparison</a>.</p>
+  <p>A separate diagnostic on the earlier build reproduced both final hashes. The relative L2 difference was 4.0183% with the same next-token choice and top ten candidates. The <a href="data/g01-spark-first-decode-2026-12-18.json">first 93 score vectors</a> matched. The remaining 35 differed, starting with a <a href="data/g01-spark-first-drift-2026-12-18.json">shared route weight at position 2141</a>. Task quality remains open. <a href="data/g01-spark-decode-width-2026-12-18.json">Numerical comparison</a>.</p>
 </section>
 <section class="manual-section" aria-labelledby="g01-spark-serial-qsa">
   <h2 id="g01-spark-serial-qsa">Spark Q2 · one active prompt with eight resident states</h2>

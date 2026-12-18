@@ -1,0 +1,503 @@
+{
+  "artifacts": 52,
+  "backend": "GB10 SM121 CUDA",
+  "binary_sha256": "185a96a28c286ec717ce4f028955a238a6c6259358c941b6ff7e22330eb333dd",
+  "capacity": 262144,
+  "chunk": 2048,
+  "collection_sha256": "768a7fbb9a6b3dfa9f2394aa9f7f9a057ff9462d7bdfc6cc09e1b57b82c38c8f",
+  "commit": "01c2806c8ad25d4ce2327e953ce53abb41fed570",
+  "comparison": {
+    "argmax": [
+      7189,
+      7189
+    ],
+    "max_abs": 0.0,
+    "max_abs_index": 0,
+    "rel_l2": 0.0,
+    "top10_overlap": 10,
+    "top2_margins": [
+      6.25,
+      6.25
+    ],
+    "unequal": 0,
+    "words": 248320
+  },
+  "controls": {
+    "joined": {
+      "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+      "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+      "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+      "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84"
+    },
+    "serial": {
+      "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+      "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+      "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+      "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84"
+    }
+  },
+  "cuts": {
+    "common": 672,
+    "first_step": null,
+    "only_joined": [],
+    "only_serial": [],
+    "total_steps": 0
+  },
+  "diagnostic": "Shared gate before and after the singleton intervention at layer 1 of 2141, no performance claim.",
+  "ended_utc": "2026-12-18T04:28:22.036076+00:00",
+  "exit_code": 0,
+  "first_remaining_difference": null,
+  "history_match": {
+    "joined": [
+      2141,
+      2142,
+      2143,
+      2144,
+      2145,
+      2146,
+      2147,
+      2148,
+      2149,
+      2150,
+      2151,
+      2152,
+      2153,
+      2154,
+      2155,
+      2156,
+      2157,
+      2158,
+      2159,
+      2160,
+      2161,
+      2162,
+      2163,
+      2164,
+      2165,
+      2166,
+      2167,
+      2168,
+      2169,
+      2170,
+      2171,
+      2172,
+      2173,
+      2174,
+      2175
+    ],
+    "serial": []
+  },
+  "internal_differences": [
+    800
+  ],
+  "intervention": {
+    "joined": {
+      "shared_logit_after": -1.2929686307907104,
+      "shared_logit_before": -1.29296875,
+      "weight_after": 0.2158203125,
+      "weight_before": 0.21484375
+    },
+    "serial": {
+      "shared_logit_after": -1.2929686307907104,
+      "shared_logit_before": -1.2929686307907104,
+      "weight_after": 0.2158203125,
+      "weight_before": 0.2158203125
+    }
+  },
+  "kv_bits": 8,
+  "matches_saved_widths": true,
+  "mode": "AR",
+  "model": "Antirez Qwen3.8 Flash Next Q2",
+  "output_per_user": 128,
+  "paths": {
+    "joined": {
+      "K": 2560,
+      "bytes": 10240,
+      "mode": 0,
+      "rows": 8,
+      "type": 0
+    },
+    "serial": {
+      "K": 2560,
+      "bytes": 10240,
+      "mode": 0,
+      "rows": 1,
+      "type": 0
+    }
+  },
+  "peak_sampled_gpu_c": 58.0,
+  "plan_sha256": "f5cdb09354d9ee2997e33d791f7d5802d5bfc48eafe228b399d7866039148f87",
+  "previous_probe": {
+    "artifacts": 52,
+    "ended_utc": "2026-12-18T04:19:09.113851+00:00",
+    "exit_code": 0,
+    "peak_sampled_gpu_c": 58.0,
+    "plan_sha256": "e223be0e0727f6f87c3d34d4f07605605777f530883c88a820d664f617c0e11d",
+    "registry_sha256": "66649f6066f693ca74465e1c0268d855dc376765bcad8e2cfa6c2ced2ebf878f",
+    "release_scans": 2,
+    "scope": "g01-spark-first-decode-20261218-r4"
+  },
+  "prior_joined": {
+    "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+    "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+    "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+    "tg_logits": "fa517d01f1bdd61317976dd305ab8e4f0bc0e84e4a6ac2023868110ffa8ba11c"
+  },
+  "probe_boundaries": {
+    "FFN PSS": {
+      "changed": 0,
+      "count": 48,
+      "first_changed_layer": null
+    },
+    "FFN residual input": {
+      "changed": 0,
+      "count": 48,
+      "first_changed_layer": null
+    },
+    "GDN branch": {
+      "changed": 0,
+      "count": 36,
+      "first_changed_layer": null
+    },
+    "GDN input": {
+      "changed": 0,
+      "count": 36,
+      "first_changed_layer": null
+    },
+    "GDN packed": {
+      "changed": 0,
+      "count": 36,
+      "first_changed_layer": null
+    },
+    "GDN values": {
+      "changed": 0,
+      "count": 36,
+      "first_changed_layer": null
+    },
+    "MoE input": {
+      "changed": 0,
+      "count": 48,
+      "first_changed_layer": null
+    },
+    "attention branch": {
+      "changed": 0,
+      "count": 12,
+      "first_changed_layer": null
+    },
+    "attention gate": {
+      "changed": 0,
+      "count": 12,
+      "first_changed_layer": null
+    },
+    "attention input": {
+      "changed": 0,
+      "count": 12,
+      "first_changed_layer": null
+    },
+    "attention projection": {
+      "changed": 0,
+      "count": 12,
+      "first_changed_layer": null
+    },
+    "attention values": {
+      "changed": 0,
+      "count": 12,
+      "first_changed_layer": null
+    },
+    "expert outputs": {
+      "changed": 0,
+      "count": 48,
+      "first_changed_layer": null
+    },
+    "residual": {
+      "changed": 0,
+      "count": 48,
+      "first_changed_layer": null
+    },
+    "route IDs": {
+      "changed": 0,
+      "count": 48,
+      "first_changed_layer": null
+    },
+    "route weights": {
+      "changed": 0,
+      "count": 48,
+      "first_changed_layer": null
+    }
+  },
+  "probe_samples": {
+    "0": {
+      "bytes": [
+        20480,
+        20480
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "079cadcdf2981e3d869fe4f780c55a356f436271bdc1dde19f7df56d305eaac1",
+        "079cadcdf2981e3d869fe4f780c55a356f436271bdc1dde19f7df56d305eaac1"
+      ],
+      "idx": 0,
+      "label": "embedding",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 10240
+    },
+    "2": {
+      "bytes": [
+        20480,
+        20480
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "2ae2e8d0b4b82fa71db93fca3211e6b17d99e05b4f57d8264c0f36594c3e0f1d",
+        "2ae2e8d0b4b82fa71db93fca3211e6b17d99e05b4f57d8264c0f36594c3e0f1d"
+      ],
+      "idx": 0,
+      "label": "1: residual",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 10240
+    },
+    "501": {
+      "bytes": [
+        20480,
+        20480
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "b9e8eca2c8a7d88e4ae9a56024baeee03f5e4e31a5cee98cd87349572fa26880",
+        "b9e8eca2c8a7d88e4ae9a56024baeee03f5e4e31a5cee98cd87349572fa26880"
+      ],
+      "idx": 0,
+      "label": "1: PLE residual",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 10240
+    },
+    "800": {
+      "bytes": [
+        4,
+        4
+      ],
+      "dtype": "f32",
+      "hashes": [
+        "e0c1d64c1a1aadeb6a0d312423a722269606d6337963062e86b7f1821062c4c0",
+        "8b72dd1ca12b5ffb74d23c7e24dc97ceab8d4fc14cea62daaf3774939bcef755"
+      ],
+      "idx": 0,
+      "label": "shared logit 800",
+      "max_abs": 1.1920928955078125e-07,
+      "rel_l2": 9.21981297240593e-08,
+      "unequal": 1,
+      "words": 1
+    },
+    "801": {
+      "bytes": [
+        4,
+        4
+      ],
+      "dtype": "f32",
+      "hashes": [
+        "e0c1d64c1a1aadeb6a0d312423a722269606d6337963062e86b7f1821062c4c0",
+        "e0c1d64c1a1aadeb6a0d312423a722269606d6337963062e86b7f1821062c4c0"
+      ],
+      "idx": 0,
+      "label": "shared logit 801",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 1
+    },
+    "1026": {
+      "bytes": [
+        5120,
+        5120
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "3e18096c71c6357aaa7ba7d3293eb22d3943bcd0b18f5412eb062ebc4a25ddd8",
+        "3e18096c71c6357aaa7ba7d3293eb22d3943bcd0b18f5412eb062ebc4a25ddd8"
+      ],
+      "idx": 0,
+      "label": "1: MoE input",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 2560
+    },
+    "1027": {
+      "bytes": [
+        44,
+        44
+      ],
+      "control": [
+        437,
+        471,
+        447,
+        323,
+        170,
+        424,
+        148,
+        107,
+        338,
+        289,
+        512
+      ],
+      "dtype": "i32",
+      "hashes": [
+        "c53f610d3b03b5b4eff3df1517ef014d11a9881b2dc40ec840168a0fbe506d12",
+        "c53f610d3b03b5b4eff3df1517ef014d11a9881b2dc40ec840168a0fbe506d12"
+      ],
+      "idx": 0,
+      "joined": [
+        437,
+        471,
+        447,
+        323,
+        170,
+        424,
+        148,
+        107,
+        338,
+        289,
+        512
+      ],
+      "label": "1: route IDs",
+      "max_abs": 0,
+      "unequal": 0,
+      "words": 11
+    },
+    "1028": {
+      "bytes": [
+        44,
+        44
+      ],
+      "dtype": "f32",
+      "hashes": [
+        "c1b3609667e80616d140b1861117876b93ec7828a1d22ce6030d37c726f2357c",
+        "c1b3609667e80616d140b1861117876b93ec7828a1d22ce6030d37c726f2357c"
+      ],
+      "idx": 0,
+      "label": "1: route weights",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 11
+    },
+    "1029": {
+      "bytes": [
+        112640,
+        112640
+      ],
+      "dtype": "f32",
+      "hashes": [
+        "002852a564d7075118105b919b3d2b7db2fd157db6cffb9728ec1a5a46ef87c9",
+        "002852a564d7075118105b919b3d2b7db2fd157db6cffb9728ec1a5a46ef87c9"
+      ],
+      "idx": 0,
+      "label": "1: expert outputs",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 28160
+    },
+    "2048": {
+      "argmax": [
+        2015,
+        2015
+      ],
+      "bytes": [
+        496640,
+        496640
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "f7ffdcb2df21cab6b83bfbf619f738cb8a9da49c1a20a24c08d9260475ec609d",
+        "f7ffdcb2df21cab6b83bfbf619f738cb8a9da49c1a20a24c08d9260475ec609d"
+      ],
+      "idx": 0,
+      "label": "logits 2048",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 248320
+    },
+    "2141": {
+      "argmax": [
+        440,
+        440
+      ],
+      "bytes": [
+        496640,
+        496640
+      ],
+      "dtype": "bf16",
+      "hashes": [
+        "64b87ecda2add831d310c2cf45f216c92c5421589187af7be761640411018483",
+        "64b87ecda2add831d310c2cf45f216c92c5421589187af7be761640411018483"
+      ],
+      "idx": 0,
+      "label": "logits 2141",
+      "max_abs": 0.0,
+      "rel_l2": 0.0,
+      "unequal": 0,
+      "words": 248320
+    }
+  },
+  "prompt_per_user": 2048,
+  "reference_steps": 128,
+  "registry_sha256": "f8f0d320c2fa9d7e2cfa1713348f3d436f57212526fe14b832dba87f3b9be7c4",
+  "release_scans": 2,
+  "reserve_gib": 6,
+  "review_sha256": "414a4af811139007cf41f224ed9ac3d1ca983fac9d8a43196a353578f43f70c9",
+  "samples": {
+    "joined": {
+      "active": 8,
+      "decode_batches": 128,
+      "decode_rows": 1024,
+      "decode_singles": 0,
+      "observed": {
+        "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+        "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+        "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+        "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84"
+      },
+      "receipt_sha256": "4343ac4d54886134954929bd6e61a50317332115540accd36927d0a402592dc8"
+    },
+    "serial": {
+      "active": 1,
+      "decode_batches": 0,
+      "decode_rows": 0,
+      "decode_singles": 128,
+      "observed": {
+        "input_sha256": "7ff5375e6f70484b5bcfa6a188086ea7edf0e16e9a8ee2cd6883d42520377299",
+        "output_ids_sha256": "f04bf32b363644fe4aa21718aab59012e3d5c2e8212e77864fd49d67096a942d",
+        "pp_logits": "bbcf916e362dd621117f63bf771c723a21f2ebfe9014f25c7ce84524b47a7462",
+        "tg_logits": "cfd43b36dfd307ebcab0b6d56ba97932d5b28106ddf547ccaa20fb17cc704f84"
+      },
+      "receipt_sha256": "b6128deadb5a35c6f893e2aeff4496016023720a243d8b2f8c156cc42ac57eaf"
+    }
+  },
+  "scope": "g01-spark-first-decode-20261218-r5",
+  "scope_limit": "Two widths on one prompt. Does not qualify task quality or identify a causal kernel.",
+  "source_archive_sha256": "55de20a58a943f9dedd886a288f3544f154e621e94bf15e222c3f5e8c9fdd5c5",
+  "state_slots": 8,
+  "step_count": 128,
+  "synthetic": false,
+  "widths": {
+    "joined": [
+      8,
+      1
+    ],
+    "meaning": "Forward width for positions 2048 to 2174, then 2175 outside decode timing",
+    "serial": [
+      1,
+      1
+    ]
+  },
+  "witness_complete": true,
+  "witness_sha256": "4cd8a58d29e5c793114b3a5fc2350290085783dfd88768d9c253a5200f66473e"
+}
