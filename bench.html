@@ -456,6 +456,9 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p id="g01-halo-q4-ar-pages16k">The <a href="data/g01-halo-q4-ar-pages16k-2026-12-18.json">Q4 observer through 16K</a>
     measures 1604.865 ms of additional prefill at 10K relative to 8K. Exposed waiting for original PLE rows accounts
     for 1563.197 ms of that difference. These are separate diagnostic clocks from one instrumented walk.</p>
+  <p id="g01-halo-q4-ar-sealed-backing16k">The <a href="data/g01-halo-q4-ar-sealed-backing16k-2026-12-18.json">same-build Q4 row backing comparison</a>
+    measures 795.59 → 1184.89 and 804.63 → 1293.07 incremental prefill tokens/s across 10K–16K in the two orders.
+    All 32 output streams match. This development comparison covers C1 AR with the existing lossless backing through 16K.</p>
   <p>The <a href="data/g01-halo-q4-ar-pages-2026-12-18.json">separate Q4 reader diagnostic</a>
     measured 259–380 ms of exposed wait for the first block in four current-build starts.
     Outside the wait, first-block prefill took 1213–1234 ms.
