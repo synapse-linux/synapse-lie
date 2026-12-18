@@ -1,3 +1,45 @@
+## December 18 — Q2 C1 SSD restart matrix reconciled
+
+**G01.B / ECO-P0-03, 05.** All **15 distinct cases** verified across
+two windows on the original Halo Q2. Historical split-policy build
+`4c5c78840`, executable SHA256
+`732d89595db78c7e72a13615e32da264c7e3f2a1987fbc43bab96e55bb3a94ee`.
+One MTP user, chunk and capacity 2048 for prefill, context capacity
+262273, YaRN2, deterministic TG128, live and RAM retention disabled.
+The SSD quota was 1200 MiB. No throughput inference or claim about
+a newer binary follows from this state check.
+
+| State per policy | Physical input | Restored | Computed | PP calls | Writes | Drafted / accepted / decode calls |
+|---|---:|---:|---:|---:|---:|---:|
+| Seed | 8192 | 0 | 8192 | 4 | 1 | 74 / 52 / 76 |
+| Partial | 14336 | 8192 | 6144 | 3 | 1 | 82 / 45 / 83 |
+| Full | 14336 | 14336 | 0 | 0 | 0 | 82 / 45 / 83 |
+
+Each row held for control, first only, first plus late, late only
+and return to control. Every successful case matched its reference
+128 IDs and speculation counts. No checkpoint replay, skipped writes
+or drain errors. The last three are independent return controls.
+
+R1 hit the shared 1300 s deadline during late full (exit −9).
+Keep that failure and its 11 prior successes. R2 repeated only late
+seed and partial before completing late full and all return controls.
+The two overlaps agreed. Hence 17 successful executions cover 15
+cases. No result was inferred from the interrupted process.
+Same executable, source, options and physical inputs. Only the
+private paths, window identity and time budget changed for execution.
+The new budget allowed repeated full-file identity reads. Six
+processes took 92.46–108.38 s each, including startup
+and checks. Both windows released. Replay independently with
+
+~~~sh
+bash evidence/g01-q2-split-restart-20261218-r2/recheck.sh
+~~~
+
+Ten offline tests cover the split routes, overlap, missing cases
+and false cache hits. A separate replay passed 27 Halo release
+and serial cohort checks. Results include all hashes and the first
+failure. Keep the 256K walk, other models and serving tests distinct.
+
 ## December 18 — Q2 layer 0 F32 answer and cost check
 
 **G01.B / ECO-P0-02, 05.** Retain the existing compact Q2 route.

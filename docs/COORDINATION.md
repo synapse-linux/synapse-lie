@@ -1,3 +1,16 @@
+## December 18 — Q2 SSD return controls released
+
+`g01-q2-split-restart-20261218-r2` finished the masked identity and
+six MTP jobs. Independent review, 57 hashes, two external scans,
+model metadata and registry checks passed. Maximum observed CPU
+temperature 80.75 C. Strong
+`d2bd5c566362d8daa88446752579a195f867553324c240902c19a1e54ffffa1a`,
+release `3a204fb13fbfe976b3b6018dd1d81ae563df7da21cc94335c6a0b5e7e18773fb`
+at 13:56:31 UTC. Rechecked raw and archived copies, then retired
+only two owned SSD scratch files (1,007,817,153 bytes) with
+registry exclusion. Verified empty payload and 1,390,276,167 bytes
+of campaign headroom. No retained job, reservation or future grant.
+
 ## December 18 — Finish the Q2 SSD restart matrix
 
 After the first-down release, verified raw and archived local copies
