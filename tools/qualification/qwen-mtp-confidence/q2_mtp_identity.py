@@ -125,8 +125,21 @@ int main() {
                 assert((key.find("/q2-prompt-panel16-v5")!=std::string::npos)==(panel12 && chunk==2048));
                 assert((key.find("/q2-prompt-hc-v4")!=std::string::npos)==(hc12 && chunk==2048));
                 assert((key!=text)==((panel12 || hc12) && chunk==2048));
+                // The first prompt switch is independent of the late range.
+                flag(LIE_QWEN_Q2_FIRST_ENV,true);
+                const bool first=eligible && width==1 && chunk==2048 && (mask&14)==10;
+                const auto cold=policy(trial,arch);
+                assert((cold!=key)==first);
+                assert((cold.find("/q2-first-hc-v2")!=std::string::npos)==first);
+                assert(!first || cold.find("/q2-first-hc-v1")==std::string::npos);
+                assert(policy({chunk,width,2,q},arch)==text);
+                assert(policy({chunk,width,0,q,&cap},arch).empty());
+                flag(LIE_QWEN_Q2_32K_ENV,false);
+                assert((policy(trial,arch)!=text)==first);
+                flag(LIE_QWEN_Q2_32K_ENV,true);
                 trial.vision_admitted=true;
                 assert(policy(trial,arch)==text);
+                assert(!unsetenv(LIE_QWEN_Q2_FIRST_ENV));
                 assert(!unsetenv(LIE_QWEN_Q2_32K_ENV));
                 policies.insert(text);
                 ++cases;

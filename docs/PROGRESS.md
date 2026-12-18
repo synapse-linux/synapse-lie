@@ -1,3 +1,21 @@
+## December 18 — Release-sized first block in the Q2 executor
+
+The first-block trial now has a per-executor option and a separate
+[SSD marker](reference/STATE.md). The measured path below used a
+private relink. Verify the integrated device calls, restarts, answers
+and timings before promotion. No C8, AR or decode dispatch change.
+
+In `evidence/g01-q2-first-integrated-20261218-r1` the local edit
+guard rejected a stale match before writing. After fixing the match,
+the temporary script name shadowed Python's select module during
+host compilation. Renaming it fixed the import. The three masked
+host compilations passed with the prior narrowing warning. Both
+normal and sanitized CPU key checks passed for 5,120 AR and 5,120
+MTP cases, including independent first and late switches. Normal
+CTest passed both composed source contracts but failed the initial
+expert-stream snapshot at test_core_execution.c line 57 (10/11,
+CTest exit 8). Track that readiness race separately in G01.C.
+
 ## December 18 — Q2 C1 first block with the release allocation
 
 Halo Q2 C1 MTP, cold 2K at 262,273 positions. The private

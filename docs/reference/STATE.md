@@ -321,6 +321,13 @@ executor captures the two limits at construction. The SSD identity
 must agree even when a short prompt never reaches the extended range.
 The default limit remains 12,288.
 
+The independent `LIE_DIAG_QWEN_Q2_MTP_FIRST_HC=1` trial changes the
+first HC marker from `/q2-first-hc-v1` to `/q2-first-hc-v2` only for
+that release profile. The target, prefill HC and short HC switches
+must all admit the path. Only the full 2,048 rows at offset zero
+are eligible. The native 4,096-position policy retains its old key.
+The first-block and continuation options may be tested independently.
+
 The [C8 restart check](../PROGRESS.md#q2-c8-ssd-restarts-on-december-16)
 used 4K session capacity. The C8 identity includes the permitted switches
 at this size. The Panel16 and deferred HC dispatches both require a 16K

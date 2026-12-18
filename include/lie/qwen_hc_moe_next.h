@@ -140,6 +140,17 @@ static inline bool lie_qwen_q2_mtp_12k_default(
     uint32_t width, uint32_t capacity, uint32_t chunk, bool vision) {
   return width == 1 && capacity == 262273 && chunk == 2048 && !vision;
 }
+/* Only the release profile may opt into the cold 2K residual.
+ * The native 4096 allocation keeps its own qualification above. */
+#define LIE_QWEN_Q2_FIRST_ENV "LIE_DIAG_QWEN_Q2_MTP_FIRST_HC"
+static inline bool lie_qwen_q2_mtp_first_enabled(
+    bool release_profile, bool short_hc, const char *enable_first) {
+  return release_profile && short_hc && lie_kernel_variant_enabled(false, enable_first);
+}
+static inline bool lie_qwen_q2_mtp_release_first(
+    bool enabled, uint32_t prefix, uint32_t rows, uint32_t capacity) {
+  return enabled && prefix == 0 && rows == 2048 && capacity == 262273;
+}
 static inline bool lie_qwen_q2_mtp_extended_chunk(
     uint32_t prefix, uint32_t rows, uint32_t capacity) {
   return (prefix == 8192 || prefix == 10240) && rows == 2048 && capacity == 262273;

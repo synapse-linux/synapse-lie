@@ -43,6 +43,17 @@ int main(void) {
   assert(!lie_qwen_q2_mtp_short_hc(true, 0, 2047, 4096));
   assert(!lie_qwen_q2_mtp_short_hc(true, 0, 2048, 16384));
   assert(!lie_qwen_q2_mtp_short_hc(true, 0, 2048, 262273));
+  assert(!lie_qwen_q2_mtp_first_enabled(true, true, NULL));
+  assert(!lie_qwen_q2_mtp_first_enabled(true, true, "0"));
+  assert(!lie_qwen_q2_mtp_first_enabled(false, true, "1"));
+  assert(!lie_qwen_q2_mtp_first_enabled(true, false, "1"));
+  assert(lie_qwen_q2_mtp_first_enabled(true, true, "1"));
+  assert(lie_qwen_q2_mtp_release_first(true, 0, 2048, 262273));
+  assert(!lie_qwen_q2_mtp_release_first(false, 0, 2048, 262273));
+  assert(!lie_qwen_q2_mtp_release_first(true, 2048, 2048, 262273));
+  assert(!lie_qwen_q2_mtp_release_first(true, 0, 2047, 262273));
+  assert(!lie_qwen_q2_mtp_release_first(true, 0, 1, 262273));
+  assert(!lie_qwen_q2_mtp_release_first(true, 0, 2048, 4096));
   assert(lie_qwen_hc_moe_half_resume_mtp_default(2048, 2048, 262273));
   assert(!lie_qwen_hc_moe_half_resume_mtp_default(0, 2048, 262273));
   assert(!lie_qwen_hc_moe_half_resume_mtp_default(4096, 2048, 262273));

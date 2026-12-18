@@ -3874,3 +3874,8 @@ python3 -B "$q/c1_q2_first_release.py" evidence --table
 python3 -B "$q/c1_q2_first_release.py" evidence | cmp - "$v/g01-halo-q2-boundary-first-2026-12-18.json"
 PYTHONPATH="$q:tools/qualification" python3 -B -m unittest test_c1_q2_first_release
 ~~~
+
+In an integrated build, `LIE_DIAG_QWEN_Q2_MTP_FIRST_HC=1` selects
+the release first-block trial with its own SSD marker. Record the
+effective switches at model construction. Keep the 32K extension
+off when measuring the isolated first block.
