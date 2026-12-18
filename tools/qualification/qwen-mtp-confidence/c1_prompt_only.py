@@ -57,6 +57,11 @@ def frontier(lines, model, mode, expected):
     calls = value.pop("calls")
     check(calls == ([0, 46, 46] if model == "q2" else [0, 0, 0]), "HC route")
     check(value == expected, "archived state or logits changed")
+    return state_parts(lines, value["logits"])
+
+
+def state_parts(lines, logits):
+    """Match typed state by role across decoders with different predictor sections."""
     parts = {}
     for row in lines:
         if row.startswith("G01_PART "):
@@ -64,7 +69,7 @@ def frontier(lines, model, mode, expected):
             key = int(role), int(layer)
             check(key not in parts, "duplicate state")
             parts[key] = (tuple(map(int, shape)), digest)
-    check(parts[2, 0][1] == value["logits"], "logits differ from saved frontier")
+    check(parts[2, 0][1] == logits, "logits differ from saved frontier")
     return parts
 
 

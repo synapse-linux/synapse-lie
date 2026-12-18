@@ -1,3 +1,63 @@
+## December 18 — g01-qwen-decode-seam-device-20261218-r1 released
+
+Nine commands, independent review, 62 hashes and external checks
+passed. Two clean scans, unchanged model metadata. Strong
+`79563981eb54df702edd1fc5f7a8420f1d199b193c8e354261ad3be76da867ca`,
+release `6405ca3d28101fab59900f31aa10c14c80b5c959c7ae03c11eb49d84bd8fe1b7`
+at 13:09:56 UTC. No continuing claim.
+
+## December 18 — Qwen C1 first draft boundary
+
+Halo `g01-qwen-decode-seam-device-20261218-r1`, plan
+`3b68b0c10be18ae208efc6bbd33cfb9e621bd1e00755e8f9d68fbcaa58512cb5`.
+Masked check then eight correctness probes on `e53de50f4`. Original
+Antirez Q2 and Q4 C1 AR and MTP, same PP2048 TG128, one chunk
+or four 512-token chunks. Observe all prompt returns, final state,
+logits and draft phase. No speed claim. Previous release `58067452`.
+Same live registry, KFD, model, memory, storage and thermal checks.
+120 s per request, 1200 s overall, independent review, owned retirement,
+release and external verification. No service changes or future grant.
+
+## December 18 — g01-q4-prompt-backed-20261218-r1 released
+
+Nine commands, review and external verification passed, 62 hashes
+and two clean scans. All eight model processes reused the recorded
+table with no new copy or change in model metadata. Strong
+`8c8ff814ea42d4ee124074fc6c70a4a1bc6876e740870a4409f9d122c3981387`,
+release `5806745218117a67cde1b60dd870d94ab336eb50c31b4fd8149b564abb11256e`
+at 13:02:26 UTC. No continuing claim.
+
+## December 18 — Q4 sealed store diagnostic
+
+Halo `g01-q4-prompt-backed-20261218-r1`, plan
+`b8255ab37b37980a9be07f02bd568fdde0934eefc7b57e6d723854f4b480a549`.
+Same masked check and eight Q4 processes as the direct reader
+comparison below, same artifact. Restore the cache directory of
+the verified Q4 table. Require its original metadata and reuse
+without copy. No new table, KV reuse or deployment. Same admission,
+thermal and storage limits, 120 s per command, 1200 s total, review,
+owned closure and external verification.
+
+## December 18 — g01-q4-prompt-io-20261218-r1 released
+
+Nine commands, review and external verification passed, 62 hashes
+and two clean scans. Strong
+`86148f70a86fd639a3cd06f5f091a6192ace5b2a3041019b0075366ea94e345d`,
+release `149ddbbedeaafd9d5384b7c0827b3facc92a72af42701602d7a4f3678a233700`
+at 12:55:29 UTC. No continuing claim.
+
+## December 18 — Q4 prompt read diagnostic
+
+Halo `g01-q4-prompt-io-20261218-r1`, plan
+`4795055bcc9051d3b01244219edfd5a459119dc102f2bf2c25667fa59fd8920a`.
+One masked check and eight C1 commands, AR/MTP ABBA then BAAB,
+PP2048 TG128, one warmup then three repetitions. Host observation
+of row readiness, process reads and first decode publication,
+47 unchanged device bundles. Diagnostic only. Predecessor
+`c567e2ac`, live registry, KFD, model, memory, storage and
+100 °C CPU checks. 120 s per command and 1200 s overall.
+Review, owned retirement, release and external check. No other work.
+
 ## December 18 — g01-q4-prompt-only-order-20261218-r1 released
 
 All five commands, independent review, 38 hashes and external

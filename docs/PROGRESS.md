@@ -1,3 +1,117 @@
+## December 18 — Qwen predictor starts in decode
+
+**G01.B / ECO-P0-02, 03, 05.** Build `e53de50f4` removes the
+upstream prompt predictor call and its cursor prerequisite during
+composition. Previously a constant helper left the call unreachable.
+The standard executor now contains neither that branch nor the
+runtime switch. The target still retains the bounded hidden tail
+and publishes the position needed by the first draft. The separate
+full-replay experiment edits the upstream source directly and keeps
+a distinct SSD identity. No change to weight precision or acceptance.
+
+Only the ROCm Qwen executor changed among 1,032 provider inputs.
+A local masked recompile produced different host instructions. No
+binary identity or speed improvement is inferred from removing dead
+code. The provider, bench and server rebuilt and both masked client
+identities passed. Build logs retain the existing HC narrowing
+warning and the libcurl / libcrypto 4 vs 3 linker warning. The
+five composition tests passed, including the guard on Halo and
+Point and the separate replay composition. Thirteen focused CPU
+tests passed in both normal and ASan/UBSan builds. The first
+sanitized run exited 8 because LeakSanitizer rejected ptrace.
+The untraced repeat retained leak detection and exited zero.
+See `evidence/g01-qwen-decode-seam-20261218-r1/`.
+
+**Original weights on Halo.** Eight C1 probes used one fixed input
+of 2048 physical tokens, native RoPE, capacity 4096, TG128 and no
+prefix reuse. At each chunk size, both decoders agreed on all
+248,320 logits, 127 shared state sections and all generated IDs.
+No predictor calls occurred before the last prompt chunk returned.
+The AR control had none anywhere. All four predictor prefill entries
+on each MTP request recorded zero launches and zero route masks.
+The private observer detected the following host submissions.
+
+| Model | Chunk size | Target dense submissions per prompt | MTP hidden calls after PP | Accepted / drafted | MTP decode calls |
+|---|---:|---:|---:|---:|---:|
+| Q2 | 2048 | 174 | 11 | 57 / 78 | 71 |
+| Q2 | 512 | 1024 | 11 | 57 / 79 | 71 |
+| Q4 | 2048 | 174 | 16 | 67 / 89 | 61 |
+| Q4 | 512 | 1024 | 12 | 58 / 75 | 70 |
+
+At chunk 2048 all four runs matched their own archived logits,
+typed state, ID stream and counts. Across chunk sizes the first
+difference was generated token 72 on Q2 (50 differing IDs total)
+and 69 on Q4 (60 differing IDs total), counting from one. Both
+decoders changed together. The observed route masks changed for
+`hc.attn.down`, `hc.ffn.down`, `ssm.input.stack` and `attn.qkv.stack`.
+Only the single chunk reached the observed Panel16 calls. Changing
+chunk geometry also changes the arithmetic schedule. No single
+kernel is implicated yet. Preserve this negative result for the
+first differing activation and quality comparison. This test
+establishes decoder parity on one input per shape. It provides
+no rate, C8 or task-quality qualification.
+
+Reproduce the two reader windows and the eight new captures with
+`bash evidence/g01-qwen-decode-seam-device-20261218-r1/recheck.sh`.
+[Offline audit](../tools/qualification/qwen-mtp-confidence/c1_decode_seam.py)
+checks the exact observation source, both old and new receipts, the
+order of chunks and draft events, typed state and cross-chunk drift.
+
+## December 18 — Q4 prompt read boundaries
+
+**G01.B / ECO-P0-01, 02, 05.** An isolated launch with neither
+`XDG_CACHE_HOME` nor `HOME` bypasses the existing encoded row store.
+Both decoders then read the original Q4 GGUF. The comparison below
+first reproduces that environment, then supplies only the verified
+cache root. All eight processes in the second window reused the same
+102,400,491,520-byte lossless table with zero copy and scratch.
+This is a weight source. Live, RAM and SSD prefix reuse stayed off.
+
+Same private host link of `9bc218034`, 47 unchanged HIP bundles,
+PP2048, TG128, 4096 positions, C1, native RoPE, chunk 2048. Each
+window used AR/MTP in ABBA then BAAB order. Each process had one
+warmup and three independent jobs. Entries are medians of process
+medians over all measured jobs in the indicated order, in ms.
+The last two columns include every measured job.
+
+| Row source | Mode | ABBA PP | BAAB PP | Combined PP | PP outside join | Positive readiness gaps | Max gap |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Original | AR | 1176.90 | 1181.78 | 1180.74 | 1180.74 | 0/12 | 0 |
+| Original | MTP | 1211.20 | 1181.04 | 1182.36 | 1176.65 | 5/12 | 113.91 |
+| Sealed | AR | 1179.72 | 1181.52 | 1180.90 | 1180.90 | 0/12 | 0 |
+| Sealed | MTP | 1179.60 | 1182.80 | 1180.43 | 1180.43 | 0/12 | 0 |
+
+A blocking join can expose the time between the consumer asking
+for rows and the reader marking them ready. The service time before
+that call may overlap other work. The original MTP request taking
+1284.00 ms waited 113.91 ms for readiness. The process read 169.63
+MB during the prompt, all before the join returned. Process counters
+cover all threads. The observer keeps actual reader bytes and process
+reads separate. The sealed runs had no measured prompt reads charged
+by the OS after warmup. The same 32,768 row IDs, 32,055 unique,
+were requested each time. Row cache hits could vary.
+
+The sealed median difference was 0.47 ms (0.04%). The original
+difference depended on order. Warmups still waited up to 1592 ms
+on the original file and 304 ms on the sealed file. The two
+storage conditions ran sequentially with different filesystem
+history. The experiment identifies a delay at the row consumer,
+without identifying the cause of every eviction or estimating a
+general speedup. Always record the selected row source, first load
+and steady samples separately. Keep the whole wait in reported PP.
+The diagnostics include sampling overhead and are excluded from
+the release throughput series.
+
+All 64 streams retained their 128 expected IDs, counts, target
+dispatch and zero predictor submissions during prefill. Both
+reviews passed and both releases passed independent verification
+(62 hashes each). A local print error after preparing the second
+plan preceded validation. The corrected preparation completed
+before its only submission. Replay both checks from the branch root
+with `bash evidence/g01-q4-prompt-backed-20261218-r1/recheck.sh`.
+The [reader audit](../tools/qualification/qwen-mtp-confidence/c1_prompt_io.py)
+binds the captured observer to its source and both plans.
+
 ## December 18 — Shared Halo prompt dispatch at C1
 
 **G01.B / ECO-P0-01, 02, 05.** The default F32 gfx1151 build

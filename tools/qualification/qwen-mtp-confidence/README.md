@@ -1,5 +1,53 @@
 # Greedy vector proposal confidence on Halo
 
+## Qwen C1 first draft boundary
+
+The [December 18 build](../../../docs/PROGRESS.md#december-18--qwen-predictor-starts-in-decode)
+removes prompt predictor forwarding from the normal provider. Replay
+the evidence with the same Python path as the reader diagnostic.
+
+```sh
+export PYTHONPATH=tools/qualification/qwen-mtp-confidence:tools/qualification
+python3 -B -m unittest test_c1_decode_seam
+python3 -B tools/qualification/qwen-mtp-confidence/c1_decode_seam.py evidence
+```
+
+Generate the private observer with `python3 -B tools/qualification/qwen-mtp-confidence/c1_decode_seam_probe.py`.
+Use the recorded `link.json` in the device evidence directory. The
+capture adds one mark per returned prompt call and hashes the final
+state only. A draft between two calls fails the check even when its
+inside-prefill flag is clear. The MTP decode arm must produce a
+positive witness. Compare only identical physical tokens, model and
+chunk size across decoders. Preserve cross-chunk differences separately.
+
+## Q4 prompt read diagnostic
+
+Replay the [December 18 reader comparison](../../../docs/PROGRESS.md#december-18--q4-prompt-read-boundaries)
+with the three retained windows from the branch root.
+
+```sh
+export PYTHONPATH=tools/qualification/qwen-mtp-confidence:tools/qualification
+python3 -B -m unittest test_c1_prompt_io
+python3 -B tools/qualification/qwen-mtp-confidence/c1_prompt_io.py evidence
+```
+
+The C17 probe is private to the C1 benchmark relink. Compile with
+`cc -O2 -Wall -Wextra -Werror -std=c17 -Iinclude -Isrc -c`. Use the
+saved `link.json` in `evidence/g01-q4-prompt-io-20261218-r1/` for the
+six linker wrappers. Verify the 47 device bundles against the native
+bench before use. `G01_READ_CLOCK=1` collects process reads, reader
+counters, monotonic clocks and a digest of the submitted row indices.
+The final mark precedes first decode publication. It is separate
+from the prompt clock and client TTFT. This observer is specific to
+the single-chunk BF16/160 prompt, a single owner and buffered I/O.
+
+When comparing storage, verify the recorded source and table metadata
+before admission. The isolated direct environment omits both home
+variables. Only the backed arm supplies the verified `XDG_CACHE_HOME`.
+Require the actual storage event to match the plan. A missing table
+can trigger expensive preparation. Do not run that arm with an empty
+directory. This is separate from the benchmark's KV cache switches.
+
 ## C1 Q2 prompt continuation after 8K
 
 Run the following checks from the qualification checkout with its

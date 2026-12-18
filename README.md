@@ -330,7 +330,15 @@ belong to historical builds. A [C1 phase check](docs/PROGRESS.md#december-18--sh
 on `9bc218034` observed zero predictor calls in PP2048, followed by
 active drafting only in MTP decode. Q2 and Q4 each matched 127
 common state sections and all logits across decoders. Q4 prefill
-still varied by run. Longer contexts and C8 need separate checks.
+still varied by run. [Reader diagnostics](docs/PROGRESS.md#december-18--q4-prompt-read-boundaries)
+located waits for n-gram rows on the original file. Record the
+weight source independently of the KV cache settings.
+
+[Build e53de50f4](docs/PROGRESS.md#december-18--qwen-predictor-starts-in-decode)
+also excludes the unused predictor call from the standard target
+source. Q2 and Q4 each matched across AR and MTP at both 2048 and
+512 tokens per chunk. Changing chunk size changed the output in
+both modes. Longer contexts, C8 and task quality need separate checks.
 
 The earlier grouped F32 experiment at 262,273 allocated positions
 measured 256K MTP prefill gains of 33.16% on Q2 and 30.62% on Q4 with
