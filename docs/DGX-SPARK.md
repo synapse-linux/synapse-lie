@@ -80,7 +80,12 @@ walks. All arms match at both frontiers and on every selected token.
 One active request and eight agree on prefill and generated IDs but
 differ on the last decode hash. A [comparison on the prior build](PROGRESS.md#numerical-check-across-widths)
 reproduced both hashes. The 4.0183% relative L2 difference therefore
-predates the storage change. Keep the cross-width quality gate open.
+predates the storage change. The [per-step witness](PROGRESS.md#december-18--locate-the-spark-q2-width-difference)
+first sees different logits at position 2141. At that step the first
+observed discrepancy is a shared-expert weight in layer 1. The first
+127 numerical decode forwards use eight rows in the joined run.
+The last, untimed frontier uses one row per peer. Keep the cross-width
+quality gate open.
 
 Keep the fixed physical PP2048/chunk2048 comparison separate from
 the single-request long increment. Before promotion, verify task

@@ -1,3 +1,80 @@
+## December 18 — Development Spark first-decode witness r4 released
+
+Exit 0 at 04:19 UTC. All 52 collected hashes, independent replay and
+both release scans passed. Original lock confirmed, GPU clients
+and owned processes absent, model metadata unchanged. Only the private
+source, build and archive retired. No reservation or future grant.
+Strong collection
+`69a3d53c6c6d3b9f4bb0ec1c2007b5b914a7cf07dde2ad27b60ccbd3644ccf09`,
+registry `66649f6066f693ca74465e1c0268d855dc376765bcad8e2cfa6c2ced2ebf878f`.
+
+## December 18 — Development Spark witness at the first differing logits
+
+The r3 witness exited 0 at 04:13 UTC. All 52 collected hashes, both
+scans, lock, unchanged model metadata and retirement passed. Collection
+`8793f6582fe9ed92e31e2b6e68bb8982a120b8ee99f99963de7b63df2a8aeb1d`,
+registry `e91af27d47b7158876a076afd6086e9304b440424ce72c6617ede0991368c1e3`.
+Both widths agree at all first-step cuts. First unequal logits at 2141.
+
+`g01-spark-first-decode-20261218-r4`, plan
+`e223be0e0727f6f87c3d34d4f07605605777f530883c88a820d664f617c0e11d`.
+04:14 UTC preflight. G01 owner. Repeat the two r3 commands with the
+same source, original Q2 and bounds as r1. Move the eager slot-zero
+cuts to position 2141 and include attention before and after the gate.
+Seven locally verified host overlays. Original lock and checks before
+stage, masked build, review, retirement of only this private source,
+build and archive, release and external check. No performance use,
+service change or future grant.
+
+## December 18 — Development Spark first-decode witness r3
+
+Both r2 commands passed and reproduced their controls. The collector
+then failed on an unexpected joined file name. It assumed eight rows
+through final logits. The temporary source, build and archive retired
+including the checked r1 copy. Exit 1, two clean scans and original
+lock independently verified, registry
+`08dcfc8d7ae30b3fe10cbd415db938fc8fcfbc687addf06a221a19cc93c5a145`.
+
+`g01-spark-first-decode-20261218-r3`, plan
+`ee64e68aac3fb9d0a64600dfc5260977cbff4b1ba22d2934dd41a10e29fd3c1c`.
+04:09 UTC preflight. Same owner, inputs, masked build, five host
+overlays, two commands, original lock, checks, limits and release
+contract as r1. Record observed row counts, allowing a single row
+for the post-timer final forward. Retire only private r3 staging
+inputs and build. No service changes or future grant.
+
+## December 18 — Development Spark first-decode witness r2
+
+The r1 admission below ended with exit 1 at the host overlay hash
+check before compilation or model use. Two clear scans and original
+lock independently verified, registry
+`0c5c40b113be5a2c1484b6025b6125ab8e0e0887f06b7200315e9199b6c469cd`.
+Locally reproduced the five whitespace changes from indenting multiline
+strings and checked the corrected final payload against all five hashes.
+
+`g01-spark-first-decode-20261218-r2`, plan
+`b9dd46b663a6959cbf55f0b5b4daf45ba984a986b6223801225f43e36b168e4d`.
+04:03 UTC preflight, same owner, scope, lock, checks, limits, retirement
+and release contract as r1. Also retire the private failed r1 archive
+and source only after checking the r1 plan, all members and reproduced
+hashes, preserving the r1 receipt. No future grant.
+
+## December 18 — Development Spark first-decode witness r1
+
+`g01-spark-first-decode-20261218-r1`, plan
+`2ecbcdc30496c7da6cde6000b7e03986ed79fddab37d60b2f9804cc21d70f066`.
+04:01 UTC preflight confirmed the preceding width r2 release, no GPU
+clients and the original lock. G01 owner only. Original lock and live
+checks before staging through review. One private masked build (720 s)
+of `01c2806c8` with five hash-pinned host capture overlays. Original Q2
+AR, OFF, 6 GiB reserve and eight resident slots. One active user, then
+eight. Serial PP2048, chunk2048, TG128, capacity 262144. Slot-zero cuts
+at the first eager decode and logits per step. No performance use.
+270 s per model command, 1950 s overall, 110000 MiB admission, ACPI
+100 °C and GPU firmware margin above 5 °C. Collect under lease, retire
+only this private source, archive and build, release and verify twice.
+No service change, deployment, external cleanup or future grant.
+
 ## December 18 — Development Spark width diagnostic r2 released
 
 Exit 0 at 03:52 UTC. Both captures, offline vector review and 33

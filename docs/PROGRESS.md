@@ -1,3 +1,58 @@
+## December 18 — Locate the Spark Q2 width difference
+
+G01.B/C, ECO-P0-04/05, SP14/17/18. Replayed the [earlier width check](#numerical-check-across-widths)
+on source `01c2806c8`, with one active sequence and eight in turn,
+eight resident slots in both, original Q2, AR, PP2048, chunk2048,
+TG128, KV8, capacity 262144, reserve 6 GiB and the multislot QSA
+prefill option off. Prefill runs one whole prompt at a time.
+The 128 generated IDs agree. Each final logit hash reproduces the
+respective uninstrumented run. These diagnostic copies invalidate
+throughput comparisons.
+
+At position 2048 all 482 observed internal cuts agree, including
+the embedding, the PLE residual, 48 layer residuals, 36 sets of
+recurrent boundaries and 48 FFN paths. The first 93 decode vectors
+are identical. The first changed vector follows ID 424 at position
+2141. Here 239,793 of 248,320 BF16 logits differ, with maximum
+absolute delta 1.1015625 and relative L2 6.27717%. Both choose 440.
+The following 34 vectors differ as well.
+
+`src/cuda_qwen4exp_executor.c` uses the ready token from prefill for
+the first request. The next 127 steps require a numerical forward.
+At C8 peer zero participates in eight-row forwards at 2048–2174.
+The untimed final frontier in `tools/lie-bench.c` consumes the last
+pending ID separately at width one. The 128 eight-row API calls
+include the initial cached choice. The last width-one read happens
+after the first numerical difference.
+
+With the eager observation moved to 2141, the 128 per-position hashes
+match the previous run separately at each width. Of 542 internal cuts,
+the first unequal one is the route weight at zero-based layer 1.
+The joined value for the shared expert (ID 512) is 0.21484375 against
+0.2158203125. The MoE input, all 11 IDs and all 28,160 expert output
+values agree. After weighting, 862 of 10,240 residual BF16 words
+differ. At layer 2 the order of IDs 1 and 294 swaps. The first expert
+set change is at layer 7, with ID 498 replacing 51. Check the original
+scalar shared-router projection and its postprocessing at equal inputs
+before assigning the difference to a kernel. No quality acceptance
+follows from matching tokens on one prompt.
+
+The r1 staging check rejected unintended whitespace differences. Both
+r2 commands passed but the collector wrongly required a joined final
+read. The next reader verified actual widths and checked the same
+two model commands. r3 and r4 each passed all 52 artifact hashes and
+two clear release scans. The initial local summary check looked for
+a different CTest summary string. The corrected check matched both
+six-test logs. The earlier attempts are retained. Offline replay:
+
+~~~sh
+d=evidence/g01-spark-first-decode-20261218-r4
+python3 -B "$d/recheck.py"
+python3 -B "$d/ordered.py"
+python3 -B "$d/route.py"
+python3 -B "$d/negative.py"
+~~~
+
 ## December 18 — Guard the serial C8 corpus walk
 
 G01.C, ECO-SCHED-02-P0. The native walk already completes each prompt
