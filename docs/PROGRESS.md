@@ -1,3 +1,15 @@
+## December 18 — Q2 C8 serial prefill and decode paths
+
+[Reproduce the diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#c8-host-submissions).
+On Halo, the Q2 MTP observer recorded eight FIFO turns with four
+2048-token chunks each. Zero decode starts or other prompt chunks
+occurred within any cold turn. The first batch after each release
+served 1 through 8 eligible users. The same 1,024 IDs came from 694
+target rows plus 330 accepted drafts. The 47 device images and 52,364
+selected submissions match the historical profile at full target width.
+The older kernel timings identify work to investigate. This diagnostic
+does not measure a speed change. No scheduling or provider defaults changed.
+
 ## December 17 — Q2 C8 four-chunk turns
 
 For eight distinct Q2 prompts of 8192 tokens each, all 96 cold chunks

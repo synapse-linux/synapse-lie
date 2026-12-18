@@ -1,5 +1,40 @@
 # Greedy vector proposal confidence on Halo
 
+## C8 host submissions
+
+Replay the Q2 C8 diagnostic from the unified checkout without a GPU.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B -m unittest discover -s "$q" -p 'test_c8*.py'
+python3 -B "$q/c8_target_shapes.py" evidence
+~~~
+
+`g01-q2-c8-target-paths-20261218-r1` contains the exact commands and
+link inputs. Compile `c8_launch_observer.c` separately as C17 with
+the HIP headers. The diagnostic executable links it with the original
+four-chunk observer and wraps `hipLaunchKernel`. The two batch hooks
+run on the owner thread at eight-row DECODE_BEGIN and DECODE_END.
+The wrapper forwards arguments once and retains successful submissions
+only. A bounded table encodes executable-relative symbol offsets,
+grids in blocks, block sizes and dynamic shared memory. The parser
+converts grids to global work items before comparing to rocprof.
+An unresolvable symbol, missing return or overflow invalidates the run.
+No timing from this link enters the ordinary comparison.
+
+Validate prompt grants independently of the launch log. Reconstruct
+the accepted drafts as well as decode rows. The leading draft block
+can have the same embedding extent as the target. Split by markers,
+then isolate the 76 full sixteen-position targets from the final
+fifteen-position case. Match exact demangled symbols and grid/block
+sizes in order for the 689 Q8 projections and routed IQ2/Q2 launches
+per full target. Distinguish the two 81920-work-item Q8 paths using the
+associated quantizer. One uses K6144 and two slices. Shared down has
+K640 padded to 1024 and one slice per quantization. Compare the
+executable GPU sections and dynamic bindings separately. Host
+submission is evidence of selection. All kernel times in the JSON
+originate from the older device trace on `6975adca9`.
+
 ## Fixed C8 serial prompt comparison
 
 Use the Q2 input archive from the first two-position resume trial.

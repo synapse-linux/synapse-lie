@@ -18,6 +18,10 @@ pauses decode. After release up to eight eligible sequences can decode
 together. A full KV hit skips prefill. Direct C1 and single-user benchmarks keep
 `fair`. Check the `scheduler_policy` fields before comparing historical
 benchmark results.
+The [eight-user 8K trace](docs/PROGRESS.md#december-18--q2-c8-serial-prefill-and-decode-paths)
+records four consecutive chunks per cold prompt and zero decode starts
+inside those turns. A decode batch can run between complete prompts.
+
 The [fixed Q2 C8 comparison](docs/PROGRESS.md#december-17--fixed-q2-c8-prompt-ownership)
 checks 24 one-chunk prompts alongside the four-chunk controls. Raw
 decode grants differed between MTP probes and the frozen review failed.

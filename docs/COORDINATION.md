@@ -1,3 +1,15 @@
+## December 18 — Q2 launch diagnostic released
+
+The masked check, single cohort and independent review below exited 0.
+The model command took 87.35 s including startup and instrumentation.
+Maximum CPU 88.75 °C. Release at 00:17:21 UTC. Verified 20 artifact
+hashes and an exact review replay. Both external scans were empty.
+Strong `d937c7e3acf3d8a69070d8cb7b5773c3a36a62cd488ecd4d4e76d44efa43762a`.
+Release `a755db68759837f1b9591005a8b48e829dd251aefab377070b8615a782830516`.
+377.32 GiB free with 264,158,788 bytes left in the campaign budget.
+Removed only the local transport duplicate after matching all 22
+regular files. No service changes, retained ownership or future grant.
+
 ## December 18 — Q2 serial 8K turns and full-width decode submissions
 
 G01.B/C Halo diagnostic `g01-q2-c8-target-paths-20261218-r1`, plan
