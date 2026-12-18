@@ -2,12 +2,14 @@
 # SPDX-License-Identifier: MIT
 """Compare a closed integrated Halo campaign with the published and retained walks."""
 import argparse
+from hashlib import sha256
 import json
 from pathlib import Path
 from statistics import median
 
 import c1_factored_walk as prior
 from c1_attention import release
+from c8_retained import id_hash
 from report import check, read, sha
 
 PLAN = "0d3758b64eea3d8a4322491e38154c9e613d98178cb3b1ce4df3940e318aed36"
@@ -54,6 +56,7 @@ def report(evidence, validation):
     old = prior.verify(evidence, validation)
     plan, review, record = release(root, PLAN)
     historical = read(validation / prior.RESULT)
+    archived = prior.read_archive(evidence / prior.ARCHIVE / "sealed.tar.gz")
     proof = read(root / "device-proof.json")
     check(plan["historic_plan_sha256"] == old["plan_sha256"]
           and plan["tokens_sha256"] == old["token_asset_sha256"]
@@ -71,8 +74,19 @@ def report(evidence, validation):
         cell = "q2-"+mode
         full = review["cases"][f"walk-{cell}-262144"]
         short = review["cases"][f"walk-{cell}-8192"]
-        check(plan["expected"][cell] == old["retained_outputs"][cell], "historical output reference changed")
-        for r, h in zip(full["rows"], old["retained_outputs"][cell], strict=True):
+        baseline = [json.loads(line) for line in archived[cell+"-new-a.jsonl.factored"].splitlines()
+                    if line.startswith(b'{"event":"job",')]
+        tokens = [j["output_ids"] for j in baseline]
+        check([id_hash(ids) for ids in tokens] == old["retained_outputs"][cell],
+              "historical output reference changed")
+        # The frozen campaign hashes JSON arrays. The archival verifier uses
+        # little-endian token words. Bind both encodings to the same IDs.
+        compare_ids = [sha256(json.dumps(ids, separators=(",",":")).encode()).hexdigest() for ids in tokens]
+        compare_counts = [[j[k] for k in ("mtp_drafted_tokens","mtp_accepted_tokens","decode_calls")]
+                          for j in baseline]
+        check(plan["expected"][cell] == compare_ids and plan["expected"][cell+"-counts"] == compare_counts,
+              "frozen output reference differs")
+        for r, h in zip(full["rows"], compare_ids, strict=True):
             check(r["identical_output"] == (r["ids"] == h), "wrong output comparison")
         result[cell] = compare(full["rows"], short["rows"], historical["cases"][cell]["rows"])
     cross = [a["frontier"] for a,b in zip(review["cases"]["walk-q2-ar-262144"]["rows"],

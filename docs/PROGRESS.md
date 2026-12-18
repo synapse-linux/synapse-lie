@@ -1,3 +1,89 @@
+## December 18 — Point original binary replay in the current container
+
+The archived October bench matches its published SHA256
+`a59bd3302056cdb86c12181c36b97a4d4984aa8d58a3d6799738abf86fdf26d4`. The isolated Docker runner used the same
+Fedora 43 ROCm 10 image, original UD-Q4_K_XL shards, physical
+PP2048/chunk2048 and AR TG128 for all current samples. Each width
+has one warmup and three measured repetitions. C8 is aggregate.
+
+| Width | October PP / TG | October binary replay PP / TG | Integrated PP / TG | Integrated PP vs replay |
+| --- | ---: | ---: | ---: | ---: |
+| C1 | 479.881 / 10.440 | 479.180 / 10.405 | 450.909 / 10.436 | -5.90% |
+| C8 | 474.092 / 32.837 | 475.757 / 32.929 | 442.991 / 32.803 | -6.89% |
+
+The replay reproduced all October output IDs at both widths.
+Both October logit-boundary hashes matched.
+The integrated PP was lower than the replay at both widths.
+The first output differences from the integrated build, zero-based,
+were 11, 11.
+
+Both current executables ran sequentially in the same environment.
+This comparison distinguishes a binary-dependent difference from
+the old Distrobox transport and host state. The individual code
+change and the effect on task quality remain open. Preserve the
+qualified precision constraints for a focused attribution check.
+
+The masked preflight and original-model commands exited 0.
+The historical command also covered widths 2, 4 and 6. Both current
+runs selected widths 1 and 8 only. The first offline review treated
+the archived width list as identical and rejected the command.
+The corrected replay checks that exact selection and retains the
+original review error. All benchmark results are from the same
+released attempt.
+All 7 hashes and independent retirement verified, with the
+original model metadata and Point lock preserved. Peak sensor
+81.00 C. Release at 14:31:58 UTC.
+Strong `20a448e9e7e0a73d20030763df881b40c1f15b184f4af402356308d7b7d2dd52`, release `3f46e1b373076cea417e5bda1c6e6b42eec4914e56dbb23800232c9cf040eaa1`.
+
+Replay from the unified checkout with
+`python3 -B evidence/g01-point-october-replay-20261218-r1/review.py evidence/g01-point-october-replay-20261218-r1`.
+
+## December 18 — Integrated Halo Q2 release walk through 256K
+
+Build `e53de50f4` uses the benchmark stdout transport in
+`a837bf91b` with 47 identical HIP bundles. Original Antirez Q2
+C1 AR and MTP. Physical corpus identical to the December 5 and 12
+walks, with all 128 frontiers, PP2048, TG128, YaRN2, 262,273 allocated
+positions, no prefix retention and snapshot restore without replay.
+PP and TG clocks exclude checkpoint capture and restore.
+
+| Mode and point | Dec 5 release PP / TG | Dec 12 unified PP / TG | Integrated PP / TG |
+| --- | ---: | ---: | ---: |
+| AR 2K | 1391.54 / 30.31 | 1547.36 / 30.24 | 1684.12 / 30.17 |
+| AR 256K | 1035.80 / 29.79 | 1207.83 / 29.78 | 1069.88 / 29.80 |
+| AR pooled | 1135.30 / 28.63 | 1291.27 / 28.71 | 1162.81 / 28.61 |
+| MTP 2K | 1513.68 / 35.57 | 1586.73 / 37.61 | 1567.25 / 37.62 |
+| MTP 256K | 1183.04 / 42.31 | 1169.07 / 45.30 | 1202.35 / 45.31 |
+| MTP pooled | 1257.34 / 40.29 | 1243.10 / 42.95 | 1279.39 / 42.97 |
+
+Rates in tokens/s. Pooled rates divide the total measured token
+count by summed phase time across the complete walk. All 264
+output streams and speculation counts match the December 12
+controls, including both 8K repeats. All 128 AR/MTP long-walk
+pairs have identical token IDs. At 256K MTP decode is 52.03%
+faster than integrated AR on this corpus.
+
+The short repeated samples preserve all IDs and counts. Across
+the first four blocks, pooled PP is 1425.71 / 1429.97 AR and
+1350.69 / 1431.06 MTP (full walk / independent 8K repeat).
+Startup order and file residency may contribute to this spread.
+The 2K AR/MTP PP separation requires a separate attribution
+check before assigning it to the draft kernel. The current AR pooled PP is 2.42% above December 5,
+0.71% above the retained December 12 control and 9.95% below the
+December 12 unified arm. The long curves are single observations
+per build and mode. Use a matched repetition to resolve that
+last difference. Keep the current Q4 walk open.
+
+Independent review, 38 hashes and external retirement passed.
+The first local summary compared the JSON-array digest in the
+frozen plan to the binary token-word digest in the archive index.
+It failed before producing results. The corrected summary
+binds both digests to the same archived IDs and replays the
+same sealed measurements. No rerun or state change resulted.
+
+Replay from the unified checkout with
+`bash evidence/g01-halo-final-walk-20261218-r1/recheck.sh`.
+
 ## December 18 — Integrated Strix Point checkpoint
 
 The integrated `a837bf91b` gfx1150 build ran original Unsloth

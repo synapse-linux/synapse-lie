@@ -1,3 +1,18 @@
+## December 18 — Halo Q2 release walk and Point replay closed
+
+Halo all four Q2 AR/MTP runs and the masked preflight exited 0.
+Independent review, 38 hashes and two external scans passed.
+Strong `f18e4845b8b4aa4178c10f5856d616736b72088ba6913c80e0387ac1847a4812`,
+release `ae84a93398adbfbfc96d25bdd6a76a8a7aa36d80e82ff480a418d9b42355a53f`
+at 14:32:06 UTC. No active GPU process or reservation.
+
+Point original binary replay exited 0. Seven files checked.
+Original lock reacquired twice, owned container retired, model
+metadata unchanged and KFD empty. Strong
+`20a448e9e7e0a73d20030763df881b40c1f15b184f4af402356308d7b7d2dd52`,
+release `3f46e1b373076cea417e5bda1c6e6b42eec4914e56dbb23800232c9cf040eaa1`
+at 14:31:58 UTC. No active Point job or reservation.
+
 ## December 18 — Repeat the original Point executable
 
 Scope `g01-point-october-replay-20261218-r1`, manifest
