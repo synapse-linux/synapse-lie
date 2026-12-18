@@ -1,29 +1,344 @@
 {
   "schema_version": 1,
   "platforms": [
-    {"id": "strix-halo", "name": "AMD Strix Halo", "detail": "HIP · gfx1151"},
-    {"id": "strix-point", "name": "AMD Strix Point", "detail": "HIP · gfx1150"},
-    {"id": "dgx-spark", "name": "NVIDIA DGX Spark", "detail": "CUDA"}
+    {
+      "id": "strix-halo",
+      "name": "AMD Strix Halo",
+      "detail": "HIP · gfx1151"
+    },
+    {
+      "id": "strix-point",
+      "name": "AMD Strix Point",
+      "detail": "HIP · gfx1150"
+    },
+    {
+      "id": "dgx-spark",
+      "name": "NVIDIA DGX Spark",
+      "detail": "CUDA"
+    }
   ],
   "models": [
-    {"id": "qwen-q2", "name": "Qwen3.8 Flash Next · Q2", "chart_name": "Q2", "detail": "Antirez compressed weights"},
-    {"id": "qwen-q4", "name": "Qwen3.8 Flash Next · Antirez Q4", "chart_name": "Q4", "detail": "Original Antirez Q4 GGUF"},
-    {"id": "qwen-ud-q4", "name": "Qwen3.8 Flash Next · UD-Q4_K_XL", "chart_name": "UD-Q4", "detail": "Unsloth weights"},
-    {"id": "glm53-flash", "name": "GLM-5.3 Flash", "detail": "Awaiting an integrated benchmark"}
+    {
+      "id": "qwen-q2",
+      "name": "Qwen3.8 Flash Next · Q2",
+      "chart_name": "Q2",
+      "detail": "Antirez compressed weights"
+    },
+    {
+      "id": "qwen-q4",
+      "name": "Qwen3.8 Flash Next · Antirez Q4",
+      "chart_name": "Q4",
+      "detail": "Original Antirez Q4 GGUF"
+    },
+    {
+      "id": "qwen-ud-q4",
+      "name": "Qwen3.8 Flash Next · UD-Q4_K_XL",
+      "chart_name": "UD-Q4",
+      "detail": "Unsloth weights"
+    },
+    {
+      "id": "glm53-flash",
+      "name": "GLM-5.3 Flash",
+      "detail": "Awaiting an integrated benchmark"
+    }
   ],
   "workloads": [
-    {"id": "single", "name": "One request", "detail": "Measured context frontiers through 256K"},
-    {"id": "concurrent", "name": "Several requests", "detail": "Serialized prompts and native batched generation"}
+    {
+      "id": "single",
+      "name": "One request",
+      "detail": "Measured context frontiers through 256K"
+    },
+    {
+      "id": "concurrent",
+      "name": "Several requests",
+      "detail": "Serialized prompts and native batched generation"
+    }
   ],
   "campaigns": [
-    {"id": "alpha-corpus", "name": "Dec 5 alpha · C1 through 256K", "detail": "Incremental 2K steps · AR and MTP · 262,273 allocated positions · YaRN2"},
-    {"id": "alpha-c8", "name": "Dec 5 alpha · C8 at 8K", "detail": "Eight distinct cold prompts · AR and MTP · native 16K allocation"},
-    {"id": "nov29-cohorts", "name": "Nov 29 reference · C1–C8 at 8K", "detail": "Shared prompt per session · measured C1, C2, C4, C6 and C8 · AR and MTP"},
-    {"id": "counting-full", "name": "Counting · 2K–128K", "detail": "Repeated counting chat · warmup + measured pass · IOMMU on"},
-    {"id": "promessi-single", "name": "Promessi · C1", "detail": "I promessi sposi · one measured pass · IOMMU off"},
-    {"id": "promessi-concurrent", "name": "Promessi · C1–C8", "detail": "I promessi sposi · native batch · IOMMU off"}
+    {
+      "id": "halo-integrated-walk",
+      "name": "Dec 18 integrated · Halo C1 through 256K",
+      "detail": "Incremental PP2048 and TG128 at each context frontier, with the December 5 reference."
+    },
+    {
+      "id": "halo-serial-c8",
+      "name": "Dec 18 integrated · Halo C8 at 8K",
+      "detail": "Eight 8K prompts, cold-exclusive prefill, pooled decode and full-request rates."
+    },
+    {
+      "id": "spark-fixed-c1",
+      "name": "Dec 18 integrated · Spark C1 at 2K",
+      "detail": "Fixed physical PP2048 and TG32 on original Q2 and Q4."
+    },
+    {
+      "id": "spark-fixed-c8",
+      "name": "Dec 18 integrated · Spark C8 at 2K",
+      "detail": "Fixed physical PP2048 per request and TG32, aggregate decode service and whole-request rates."
+    },
+    {
+      "id": "point-ud-c1",
+      "name": "Dec 18 integrated · Point UD-Q4 C1 at 2K",
+      "detail": "Original Unsloth UD-Q4_K_XL. Median of three measured AR samples."
+    },
+    {
+      "id": "point-ud-c8",
+      "name": "Dec 18 integrated · Point UD-Q4 C8 at 2K",
+      "detail": "Original Unsloth UD-Q4_K_XL. Aggregate PP and TG."
+    },
+    {
+      "id": "alpha-corpus",
+      "name": "Dec 5 alpha · C1 through 256K",
+      "detail": "Incremental 2K steps · AR and MTP · 262,273 allocated positions · YaRN2"
+    },
+    {
+      "id": "alpha-c8",
+      "name": "Dec 5 alpha · C8 at 8K",
+      "detail": "Eight distinct cold prompts · AR and MTP · native 16K allocation"
+    },
+    {
+      "id": "nov29-cohorts",
+      "name": "Nov 29 reference · C1–C8 at 8K",
+      "detail": "Shared prompt per session · measured C1, C2, C4, C6 and C8 · AR and MTP"
+    },
+    {
+      "id": "counting-full",
+      "name": "Counting · 2K–128K",
+      "detail": "Repeated counting chat · warmup + measured pass · IOMMU on"
+    },
+    {
+      "id": "promessi-single",
+      "name": "Promessi · C1",
+      "detail": "I promessi sposi · one measured pass · IOMMU off"
+    },
+    {
+      "id": "promessi-concurrent",
+      "name": "Promessi · C1–C8",
+      "detail": "I promessi sposi · native batch · IOMMU off"
+    }
   ],
   "datasets": [
+    {
+      "id": "halo-integrated-walk-q2",
+      "platform": "strix-halo",
+      "model": "qwen-q2",
+      "workload": "single",
+      "campaign": "halo-integrated-walk",
+      "comparison_group": "halo-integrated-walk",
+      "row_model": "q2",
+      "title": "Integrated Halo C1 walk through 256K",
+      "intro": "Original Q2 and Q4 on integrated build e53de50f4, with December 5 reference curves. Each point times the next 2,048 input tokens.",
+      "conditions": [
+        "Original Antirez Q2 and Q4 · Strix Halo gfx1151",
+        "Greedy C1 AR or embedded MTP · 128 output tokens per frontier",
+        "262,273 allocated positions · YaRN2 · serving KV cache off · original GGUF"
+      ],
+      "caveat": "One full walk per model and mode. Cache checkpoint I/O is outside the rate. The first 2K point uses the full allocation and can vary with startup order. Use the independent short repeats for variability.",
+      "report": "bench.html#g01-halo-q2-integrated-walk",
+      "quality": "data/g01-halo-q2-integrated-walk-2026-12-18.json",
+      "format": "release-corpus-v1",
+      "csv": "data/halo-integrated-walk-2026-12-18.csv",
+      "series_label": "Dec 18",
+      "baseline_label": "Dec 5"
+    },
+    {
+      "id": "halo-serial-c8-q2",
+      "platform": "strix-halo",
+      "model": "qwen-q2",
+      "workload": "concurrent",
+      "campaign": "halo-serial-c8",
+      "comparison_group": "halo-serial-c8",
+      "row_model": "q2",
+      "title": "Integrated Halo cold-exclusive C8 at 8K",
+      "intro": "One prompt holds prefill across chunks. The charts use pooled phase rates on the December 18 audited cohorts.",
+      "conditions": [
+        "Timed binary e689239b5 · original Antirez Q2/Q4",
+        "Eight cold prompts · 8,192 physical input tokens and 128 output tokens per request",
+        "Native 16K allocation · chunk2048 · serving KV retention off"
+      ],
+      "caveat": "Decode t/s is aggregate phase throughput. The table also gives output over the full request window. Q4 uses existing lossless row backing. The report lists each mode and build flag.",
+      "report": "bench.html#g01-halo-serial8k",
+      "quality": "data/g01-halo-release-audit-2026-12-18.json",
+      "format": "release-summary-v1",
+      "users": 8,
+      "csv": "data/platform-summaries-2026-12-18.csv"
+    },
+    {
+      "id": "spark-fixed-c1-q2",
+      "platform": "dgx-spark",
+      "model": "qwen-q2",
+      "workload": "single",
+      "campaign": "spark-fixed-c1",
+      "comparison_group": "spark-fixed-c1",
+      "row_model": "q2",
+      "title": "Integrated Spark C1 at 2K",
+      "intro": "Original Antirez Q2 and Q4, fixed at 2,048 physical prompt tokens per request.",
+      "conditions": [
+        "Integrated CUDA build e53de50f4 · DGX Spark",
+        "Greedy AR · KV8 · chunk2048 · 32 output tokens per request",
+        "Two samples · 4,096-position capacity"
+      ],
+      "caveat": "Decode uses the executor service clock. The report also distinguishes per-user and whole-request rates. These fixed 2K runs use their own protocol.",
+      "report": "bench.html#g01-spark-fixed2k-integrated",
+      "quality": "data/g01-spark-fixed2k-integrated-2026-12-18.json",
+      "format": "release-summary-v1",
+      "users": 1,
+      "csv": "data/platform-summaries-2026-12-18.csv"
+    },
+    {
+      "id": "spark-fixed-c8-q2",
+      "platform": "dgx-spark",
+      "model": "qwen-q2",
+      "workload": "concurrent",
+      "campaign": "spark-fixed-c8",
+      "comparison_group": "spark-fixed-c8",
+      "row_model": "q2",
+      "title": "Integrated Spark C8 at 2K",
+      "intro": "Original Antirez Q2 and Q4, fixed at 2,048 physical prompt tokens per request.",
+      "conditions": [
+        "Integrated CUDA build e53de50f4 · DGX Spark",
+        "Greedy AR · KV8 · chunk2048 · 32 output tokens per request",
+        "Two samples · 4,096-position capacity"
+      ],
+      "caveat": "Decode uses the executor service clock. The report also distinguishes per-user and whole-request rates. These fixed 2K runs use their own protocol.",
+      "report": "bench.html#g01-spark-fixed2k-integrated",
+      "quality": "data/g01-spark-fixed2k-integrated-2026-12-18.json",
+      "format": "release-summary-v1",
+      "users": 8,
+      "csv": "data/platform-summaries-2026-12-18.csv"
+    },
+    {
+      "id": "halo-integrated-walk-q4",
+      "platform": "strix-halo",
+      "model": "qwen-q4",
+      "workload": "single",
+      "campaign": "halo-integrated-walk",
+      "comparison_group": "halo-integrated-walk",
+      "row_model": "q4",
+      "title": "Integrated Halo C1 walk through 256K",
+      "intro": "Original Q2 and Q4 on integrated build e53de50f4, with December 5 reference curves. Each point times the next 2,048 input tokens.",
+      "conditions": [
+        "Original Antirez Q2 and Q4 · Strix Halo gfx1151",
+        "Greedy C1 AR or embedded MTP · 128 output tokens per frontier",
+        "262,273 allocated positions · YaRN2 · serving KV cache off · original GGUF"
+      ],
+      "caveat": "One full walk per model and mode. Cache checkpoint I/O is outside the rate. The first 2K point uses the full allocation and can vary with startup order. Use the independent short repeats for variability.",
+      "report": "bench.html#g01-halo-q4-integrated-walk",
+      "quality": "data/g01-halo-q4-integrated-walk-2026-12-18.json",
+      "format": "release-corpus-v1",
+      "csv": "data/halo-integrated-walk-2026-12-18.csv",
+      "series_label": "Dec 18",
+      "baseline_label": "Dec 5"
+    },
+    {
+      "id": "halo-serial-c8-q4",
+      "platform": "strix-halo",
+      "model": "qwen-q4",
+      "workload": "concurrent",
+      "campaign": "halo-serial-c8",
+      "comparison_group": "halo-serial-c8",
+      "row_model": "q4",
+      "title": "Integrated Halo cold-exclusive C8 at 8K",
+      "intro": "One prompt holds prefill across chunks. The charts use pooled phase rates on the December 18 audited cohorts.",
+      "conditions": [
+        "Timed binary e689239b5 · original Antirez Q2/Q4",
+        "Eight cold prompts · 8,192 physical input tokens and 128 output tokens per request",
+        "Native 16K allocation · chunk2048 · serving KV retention off"
+      ],
+      "caveat": "Decode t/s is aggregate phase throughput. The table also gives output over the full request window. Q4 uses existing lossless row backing. The report lists each mode and build flag.",
+      "report": "bench.html#g01-halo-serial8k",
+      "quality": "data/g01-halo-release-audit-2026-12-18.json",
+      "format": "release-summary-v1",
+      "users": 8,
+      "csv": "data/platform-summaries-2026-12-18.csv"
+    },
+    {
+      "id": "spark-fixed-c1-q4",
+      "platform": "dgx-spark",
+      "model": "qwen-q4",
+      "workload": "single",
+      "campaign": "spark-fixed-c1",
+      "comparison_group": "spark-fixed-c1",
+      "row_model": "q4",
+      "title": "Integrated Spark C1 at 2K",
+      "intro": "Original Antirez Q2 and Q4, fixed at 2,048 physical prompt tokens per request.",
+      "conditions": [
+        "Integrated CUDA build e53de50f4 · DGX Spark",
+        "Greedy AR · KV8 · chunk2048 · 32 output tokens per request",
+        "Two samples · 4,096-position capacity"
+      ],
+      "caveat": "Decode uses the executor service clock. The report also distinguishes per-user and whole-request rates. These fixed 2K runs use their own protocol.",
+      "report": "bench.html#g01-spark-fixed2k-integrated",
+      "quality": "data/g01-spark-fixed2k-integrated-2026-12-18.json",
+      "format": "release-summary-v1",
+      "users": 1,
+      "csv": "data/platform-summaries-2026-12-18.csv"
+    },
+    {
+      "id": "spark-fixed-c8-q4",
+      "platform": "dgx-spark",
+      "model": "qwen-q4",
+      "workload": "concurrent",
+      "campaign": "spark-fixed-c8",
+      "comparison_group": "spark-fixed-c8",
+      "row_model": "q4",
+      "title": "Integrated Spark C8 at 2K",
+      "intro": "Original Antirez Q2 and Q4, fixed at 2,048 physical prompt tokens per request.",
+      "conditions": [
+        "Integrated CUDA build e53de50f4 · DGX Spark",
+        "Greedy AR · KV8 · chunk2048 · 32 output tokens per request",
+        "Two samples · 4,096-position capacity"
+      ],
+      "caveat": "Decode uses the executor service clock. The report also distinguishes per-user and whole-request rates. These fixed 2K runs use their own protocol.",
+      "report": "bench.html#g01-spark-fixed2k-integrated",
+      "quality": "data/g01-spark-fixed2k-integrated-2026-12-18.json",
+      "format": "release-summary-v1",
+      "users": 8,
+      "csv": "data/platform-summaries-2026-12-18.csv"
+    },
+    {
+      "id": "point-ud-c1-ud-q4",
+      "platform": "strix-point",
+      "model": "qwen-ud-q4",
+      "workload": "single",
+      "campaign": "point-ud-c1",
+      "comparison_group": "point-ud-c1",
+      "row_model": "ud-q4",
+      "title": "Integrated Strix Point C1 at 2K",
+      "intro": "The integrated gfx1150 checkpoint on the original Unsloth UD-Q4_K_XL model.",
+      "conditions": [
+        "Integrated build a837bf91b · Ryzen AI 9 HX 370 · ROCm 10 image",
+        "Greedy AR · PP2048 · chunk2048 · TG128 · 4,096-position capacity",
+        "One warmup and three measured repetitions, medians reported"
+      ],
+      "caveat": "C8 rates are aggregate. The exact October replay remains faster in prefill. The linked report includes the output difference and measured variation.",
+      "report": "bench.html#g01-point-integrated-final",
+      "quality": "data/g01-point-october-replay-2026-12-18.json",
+      "format": "release-summary-v1",
+      "users": 1,
+      "csv": "data/platform-summaries-2026-12-18.csv"
+    },
+    {
+      "id": "point-ud-c8-ud-q4",
+      "platform": "strix-point",
+      "model": "qwen-ud-q4",
+      "workload": "concurrent",
+      "campaign": "point-ud-c8",
+      "comparison_group": "point-ud-c8",
+      "row_model": "ud-q4",
+      "title": "Integrated Strix Point C8 at 2K",
+      "intro": "The integrated gfx1150 checkpoint on the original Unsloth UD-Q4_K_XL model.",
+      "conditions": [
+        "Integrated build a837bf91b · Ryzen AI 9 HX 370 · ROCm 10 image",
+        "Greedy AR · PP2048 · chunk2048 · TG128 · 4,096-position capacity",
+        "One warmup and three measured repetitions, medians reported"
+      ],
+      "caveat": "C8 rates are aggregate. The exact October replay remains faster in prefill. The linked report includes the output difference and measured variation.",
+      "report": "bench.html#g01-point-integrated-final",
+      "quality": "data/g01-point-october-replay-2026-12-18.json",
+      "format": "release-summary-v1",
+      "users": 8,
+      "csv": "data/platform-summaries-2026-12-18.csv"
+    },
     {
       "id": "alpha-corpus-q2",
       "platform": "strix-halo",
@@ -154,7 +469,12 @@
       "csv": "data/q2-core-model-flow-2k8k.csv",
       "title": "One request, from 2K to 8K",
       "intro": "Prefill and decode throughput for one complete request at each prompt length. These four points use exact prefixes of I promessi sposi and 128 output tokens.",
-      "conditions": ["Original Q2 weights · Strix Halo/gfx1151", "Fresh complete prompt at each point · chunk 2K", "Greedy AR · 128 output tokens · no warmup", "Core inference only · model loading and HTTP excluded"],
+      "conditions": [
+        "Original Q2 weights · Strix Halo/gfx1151",
+        "Fresh complete prompt at each point · chunk 2K",
+        "Greedy AR · 128 output tokens · no warmup",
+        "Core inference only · model loading and HTTP excluded"
+      ],
       "caveat": "One measured sample per point; no variability estimate. These are separate from the repeated-counting campaign."
     },
     {
@@ -169,7 +489,12 @@
       "csv": "data/q2-counting-curve128.csv",
       "title": "One request, through 128K",
       "intro": "Each point starts with an empty sequence and reads every prompt token before generating 128 tokens. Choose the prefill chunk size to see how the same Q2 weights behave as the prompt grows.",
-      "conditions": ["Original Q2 weights · Strix Halo/gfx1151 · IOMMU on", "Repeated counting chat, not I promessi sposi", "One warmup + one measured pass per point · greedy AR", "Core inference only · context capacity 133,760"],
+      "conditions": [
+        "Original Q2 weights · Strix Halo/gfx1151 · IOMMU on",
+        "Repeated counting chat, not I promessi sposi",
+        "One warmup + one measured pass per point · greedy AR",
+        "Core inference only · context capacity 133,760"
+      ],
       "caveat": "The repeated counting text is a controlled diagnostic. It is separate from the literary-prompt runs; do not rank their rates as matched runs. Matching continuations here do not establish broad model quality."
     },
     {
@@ -184,7 +509,12 @@
       "csv": "data/q2-counting-curve128.csv",
       "title": "UD-Q4 full-prompt context, through 128K",
       "intro": "This is the UD-Q4_K_XL control from the same repeated-counting campaign. Each measured point starts empty, reads the whole prompt and then generates 128 tokens.",
-      "conditions": ["Original UD-Q4_K_XL weights · Strix Halo/gfx1151 · IOMMU on", "Repeated counting chat · exact same physical prompts as Q2", "2K chunks · one warmup + one measured pass · greedy AR", "Core inference only · context capacity 133,760"],
+      "conditions": [
+        "Original UD-Q4_K_XL weights · Strix Halo/gfx1151 · IOMMU on",
+        "Repeated counting chat · exact same physical prompts as Q2",
+        "2K chunks · one warmup + one measured pass · greedy AR",
+        "Core inference only · context capacity 133,760"
+      ],
       "caveat": "This is one measured pass per point. The Q2 and UD continuations matched on these prompts, but that alone is not a broad quality or performance qualification."
     },
     {
@@ -198,7 +528,12 @@
       "quality": "data/q2-core-model-flow-2k8k-quality.json",
       "title": "Several users, one GPU owner",
       "intro": "Every user in a group receives the same complete literary prompt. Prompt reading is serialized; ready users generate together in native batches.",
-      "conditions": ["Original Q2 weights · Strix Halo/gfx1151 · IOMMU off", "Exact 2K/4K/6K/8K prefixes of I promessi sposi", "One run per arm · no warmup · 128 outputs per user", "Core inference only · model loading and HTTP excluded"],
+      "conditions": [
+        "Original Q2 weights · Strix Halo/gfx1151 · IOMMU off",
+        "Exact 2K/4K/6K/8K prefixes of I promessi sposi",
+        "One run per arm · no warmup · 128 outputs per user",
+        "Core inference only · model loading and HTTP excluded"
+      ],
       "caveat": "C1 matches the saved single-user reference. C2–C8 agree with each other but produce different continuations from C1, so batch output equivalence is not qualified."
     }
   ]

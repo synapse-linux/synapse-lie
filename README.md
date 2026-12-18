@@ -191,11 +191,22 @@ on the five affected pages; benchmark data/option tables keep their own styles.
 
 ## Qwen Q2 and Q4 release measurements
 
-The home preview and default explorer use the December 5 corpus-walk CSV from
-`0.1.0-alpha`. The AR and MTP curves for the original Antirez Q2 and Q4 share
-512 measured rows. The CSV also provides the matching November 29 inputs for
-the dashed reference curves. The December 5 C8 receipt and November 29 C1–C8
-CSV are independent campaigns. The explorer reads the original published files.
+The home preview and default explorer use the December 18 integrated Halo
+walk on `e53de50f4`, with the December 5 release as the dashed reference.
+The AR and MTP curves for original Antirez Q2/Q4 cover all 512 measured rows.
+The Halo C8 and the Spark and Point C1/C8 checks have their own campaigns
+because their inputs, hardware and timing definitions differ. Every catalog
+entry links to the corresponding method and receipt. The December 5 and
+November 29 campaigns remain selectable with their published files.
+
+The source repository's `export_pages_december18.py` reads the sealed walk
+receipts and published platform summaries to regenerate the two explorer
+CSVs. Run it from the qualification worktree with `evidence`,
+`docs/development/validation`, this site's `data/` directory and `--check`
+to compare existing files byte for byte.
+
+The [documentation entry point](docs.html#release-0-1-1-alpha) includes the
+engine release notes. The former standalone URL forwards to that section.
 
 
 [`qwen-q2-q4-release-20261129.html`](qwen-q2-q4-release-20261129.html) renders the verified original Antirez Strix Halo

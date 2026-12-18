@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT
 "use strict";
 
-const CATALOG_URL = "data/catalog.json?v=alpha-charts1";
+const CATALOG_URL = "data/catalog.json?v=alpha011-explorer1";
 const RELEASE_MODES = ["ar", "mtp"];
 const FORMAT = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
 const INTEGER = new Intl.NumberFormat("en-US");
 const SERIES_COLORS = ["#1b9f9a", "#e88147", "#5272d8", "#9472d9", "#a3a02f", "#375a72"];
 const csvCache = new Map();
-const state = { platform: "strix-halo", model: "qwen-q2", workload: "single", campaign: "alpha-corpus", selectedSeries: [], request: 0 };
+const state = { platform: "strix-halo", model: "qwen-q2", workload: "single", campaign: "halo-integrated-walk", selectedSeries: [], request: 0 };
 let catalog = null;
 let activeDataset = null;
 let activeSeries = [];
@@ -99,7 +99,20 @@ function releaseDataset(dataset) {
 function releaseRows(dataset, csv) {
   const measured = csv.rows.filter(row => row.model === dataset.row_model);
   const rows = [];
-  if (dataset.format === "release-corpus-v1") {
+  if (dataset.format === "release-summary-v1") {
+    const records = measured.filter(row => row.campaign === dataset.campaign);
+    const modes = new Set(records.map(row => row.mode));
+    if (!records.length || modes.size !== records.length || records.some(row => !RELEASE_MODES.includes(row.mode))) {
+      throw new Error("Missing or duplicate benchmark summary modes.");
+    }
+    for (const row of records) {
+      const users = numeric(row, "users");
+      if (users !== dataset.users) throw new Error("Unexpected request count in benchmark summary.");
+      rows.push({ prompt: numeric(row, "prompt_tokens"), users, chunk: 2048, mode: row.mode,
+        prefillTps: numeric(row, "prefill_tps"), decodeTps: numeric(row, "decode_tps"),
+        ...(row.wall_tps === "" ? {} : { wallTps: numeric(row, "wall_tps") }) });
+    }
+  } else if (dataset.format === "release-corpus-v1") {
     for (const mode of RELEASE_MODES) {
       const curve = measured.filter(row => row.mode === mode).sort((a, b) => Number(a.prompt_tokens) - Number(b.prompt_tokens));
       if (curve.length !== 128) throw new Error("Missing release context frontiers.");
@@ -156,19 +169,23 @@ function campaignsForWorkload() {
   return catalog.campaigns.filter(campaign => ids.has(campaign.id));
 }
 
-function chooseCampaign() {
-  const candidates = catalog.datasets.filter(dataset => dataset.workload === state.workload);
-  const selected = candidates.find(dataset => dataset.campaign === state.campaign && dataset.model === state.model && dataset.platform === state.platform);
+function chooseCampaign(chooseModel) {
+  const candidates = catalog.datasets.filter(dataset => dataset.workload === state.workload && dataset.platform === state.platform);
+  const selected = candidates.find(dataset => dataset.campaign === state.campaign && dataset.model === state.model);
   if (selected) return;
-  const next = candidates.find(dataset => dataset.model === state.model && dataset.platform === state.platform)
-    || candidates.find(dataset => dataset.model === state.model)
-    || candidates[0];
-  if (next) state.campaign = next.campaign;
+  const next = candidates.find(dataset => dataset.model === state.model) || (chooseModel && candidates[0]);
+  if (next) {
+    state.campaign = next.campaign;
+    state.model = next.model;
+  }
+  if (!campaignsForWorkload().some(campaign => campaign.id === state.campaign)) {
+    state.campaign = campaignsForWorkload()[0]?.id;
+  }
 }
 
 function select(type, id) {
   state[type] = id;
-  if (type === "workload" || type === "model") chooseCampaign();
+  if (type !== "campaign") chooseCampaign(type === "platform");
   renderOptions();
   showSelection();
 }
@@ -224,9 +241,11 @@ function renderInsights() {
       ? choices[choices.length - 1]
     : choices.find(series => series.model === state.model && series.chunk === 2048) || choices.find(series => series.model === state.model) || choices[0];
   const last = focused.rows[focused.rows.length - 1];
-  const label = focused.label + " · " + (activeDataset.format === "release-cohort-v1" ? "C" + last.users : formatContext(last.prompt));
+  const label = focused.label + " · " + (state.workload === "concurrent" ? "C" + last.users + " · " : "") + formatContext(last.prompt);
+  const prefillNote = activeDataset.format === "release-corpus-v1"
+    ? "input tokens per second · final 2,048-token block" : "input tokens per second · longest measured prompt";
   target.append(
-    makeInsight(label + " prefill", FORMAT.format(last.prefillTps), "input tokens per second · longest measured prompt", true),
+    makeInsight(label + " prefill", FORMAT.format(last.prefillTps), prefillNote, true),
     makeInsight(label + " decode", FORMAT.format(last.decodeTps), state.workload === "concurrent" ? "combined output tokens per second · longest prompt" : "output tokens per second · longest measured prompt")
   );
 }
@@ -288,11 +307,13 @@ function drawChart(host, config, index) {
   article.append(heading, element("p", "chart-description", config.description));
   const long = ["full-prefill-v1", "release-corpus-v1"].includes(activeDataset.format);
   const cohort = activeDataset.format === "release-cohort-v1";
-  const bars = activeDataset.format === "release-c8-v1";
+  const bars = activeDataset.format === "release-c8-v1" || activeDataset.format === "release-summary-v1";
   const x = row => cohort ? row.users : row.prompt;
-  const xName = cohort || bars ? "Concurrent requests" : "Prompt tokens";
+  const xName = cohort || (bars && state.workload === "concurrent") ? "Concurrent requests" : "Prompt tokens";
   const context = value => cohort ? "C" + value : formatContext(value);
   const series = chartSeries();
+  const fixed = series[0].rows[0];
+  const fixedAxis = state.workload === "concurrent" ? "C" + fixed.users : formatContext(fixed.prompt);
   const key = element("div", "chart-key");
   key.setAttribute("aria-label", "Visible curves");
   for (const item of series) {
@@ -320,16 +341,18 @@ function drawChart(host, config, index) {
       trigger: "axis", confine: true, axisPointer: { type: "line" },
       formatter: items => {
         if (!items.length) return "";
-        const at = bars ? "C8 · 8K prompts" : context(items[0].value[0]) + (cohort ? " requests" : " prompt");
+        const at = bars ? "C" + fixed.users + " · " + formatContext(fixed.prompt) + " prompt"
+          : context(items[0].value[0]) + (cohort ? " requests" : " prompt");
         return "<strong>" + escapeHtml(at) + "</strong><br>" + items.map(item =>
           escapeHtml(item.seriesName) + ": <strong>" + FORMAT.format(bars ? item.value : item.value[1]) + " " + escapeHtml(config.unit) + "</strong>"
         ).join("<br>");
       }
     },
     xAxis: bars ? {
-      type: "category", data: ["C8"], name: xName, nameLocation: "middle", nameGap: 28
+      type: "category", data: [fixedAxis], name: xName, nameLocation: "middle", nameGap: 28
     } : {
-      type: "value", min: cohort ? 1 : 0, name: xName, nameLocation: "middle", nameGap: 28,
+      type: "value", min: cohort ? 1 : 0, max: long ? "dataMax" : undefined,
+      name: xName, nameLocation: "middle", nameGap: 28,
       axisLabel: { color: "#657987", hideOverlap: true, formatter: context },
       axisLine: { lineStyle: { color: "#aebfc5" } }, splitLine: { show: false }
     },
@@ -361,7 +384,7 @@ function renderTable(rows) {
     ...(state.workload === "concurrent" ? [["Requests", "users"]] : []),
     ...(long ? [["Chunk tokens", "chunk"]] : []),
     ["Prefill t/s", "prefillTps"], ["Decode t/s", "decodeTps"],
-    ...(state.workload === "concurrent" ? [["Whole-group t/s", "wallTps"]] : []),
+    ...(state.workload === "concurrent" && rows.some(row => row.wallTps !== undefined) ? [["Whole-group t/s", "wallTps"]] : []),
     ...(!releaseDataset(activeDataset) ? [["Prefill seconds", "prefillSeconds"], ["Decode seconds", "decodeSeconds"]] : [])
   ];
   const tr = element("tr");
@@ -375,7 +398,8 @@ function renderTable(rows) {
   for (const row of rows) {
     const record = element("tr");
     for (const [, field] of columns) {
-      const value = field === "seriesLabel" ? row[field] : ["prompt", "users", "chunk"].includes(field) ? INTEGER.format(row[field]) : FORMAT.format(row[field]) + (field.endsWith("Seconds") ? " s" : "");
+      const value = field === "seriesLabel" ? row[field] : row[field] === undefined ? "—"
+        : ["prompt", "users", "chunk"].includes(field) ? INTEGER.format(row[field]) : FORMAT.format(row[field]) + (field.endsWith("Seconds") ? " s" : "");
       record.append(element("td", "", value));
     }
     body.append(record);
@@ -447,12 +471,13 @@ async function showSelection() {
     if (releaseDataset(dataset)) {
       for (const source of sources) {
         const model = catalog.models.find(item => item.id === source.item.model);
-        for (const mode of RELEASE_MODES) {
+        for (const mode of RELEASE_MODES.filter(mode => source.rows.some(row => row.mode === mode))) {
           const label = model.chart_name + " " + mode.toUpperCase();
           const rows = source.rows.filter(row => row.mode === mode);
-          series.push({ id: source.item.id + ":" + mode, label, model: model.id, mode, rows });
+          const measuredLabel = source.item.series_label ? label + " · " + source.item.series_label : label;
+          series.push({ id: source.item.id + ":" + mode, label: measuredLabel, model: model.id, mode, rows });
           if (dataset.format === "release-corpus-v1") {
-            series.push({ id: source.item.id + ":" + mode + ":nov29", label: label + " · Nov 29",
+            series.push({ id: source.item.id + ":" + mode + ":baseline", label: label + " · " + (source.item.baseline_label || "Nov 29"),
               model: model.id, mode, historical: true, rows: rows.map(row => ({ ...row,
                 prefillTps: row.historicalPrefillTps, decodeTps: row.historicalDecodeTps })) });
           }
@@ -603,7 +628,7 @@ async function initExplorer() {
     if (linked) Object.assign(state, { campaign: linked.campaign, workload: linked.workload, model: linked.model, platform: linked.platform });
     renderOptions();
     await showSelection();
-    const preview = await loadDataset(catalog.datasets.find(item => item.id === "alpha-corpus-q2"));
+    const preview = await loadDataset(catalog.datasets.find(item => item.id === "halo-integrated-walk-q2"));
     const example = preview.find(row => row.prompt === 2048 && row.mode === "ar");
     document.querySelector("[data-hero='prefill']").textContent = FORMAT.format(example.prefillTps);
     document.querySelector("[data-hero='decode']").textContent = FORMAT.format(example.decodeTps);

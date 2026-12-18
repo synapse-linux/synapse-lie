@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="assets/site.css?v=alpha-charts1">
     <link rel="preload" as="image" href="assets/hero-compute-v1.webp" type="image/webp">
     <script src="assets/vendor/echarts-6.1.0.min.js" defer></script>
-    <script src="assets/site.js?v=alpha-charts1" defer></script>
+    <script src="assets/site.js?v=alpha011-explorer1" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -33,18 +33,18 @@
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-copy">
-          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> SYNAPSE LIE · 0.1.0-alpha</p>
+          <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> SYNAPSE LIE · 0.1.1-alpha</p>
           <h1 id="hero-title">Local inference on supported GPUs.</h1>
           <p class="hero-lede">Serve supported GGUF models through the OpenAI-compatible API or measure the same inference core with the native benchmark. The alpha documents tested models, build targets and current limits.</p>
           <div class="hero-actions"><a class="button button-primary" href="#benchmarks">Explore results <span aria-hidden="true">↗</span></a><a class="button button-ghost" href="#how-to-read">Understand the numbers <span aria-hidden="true">↓</span></a></div>
-          <p class="hero-footnote"><a href="release-0.1.1-alpha.html">0.1.1-alpha release notes</a> · <a href="manual.html">Build and serve a model</a> · <a href="models.html">Supported model profiles</a></p>
+          <p class="hero-footnote"><a href="docs.html#release-0-1-1-alpha">0.1.1-alpha release notes</a> · <a href="manual.html">Build and serve a model</a> · <a href="models.html">Supported model profiles</a></p>
         </div>
         <div class="hero-measure" aria-label="Example of measured single-user prefill and decode throughput">
-          <div class="measure-top"><span class="measure-pulse" aria-hidden="true"></span><span>ANTIREZ Q2 AR · STRIX HALO</span><span>DEC 5 ALPHA</span></div>
-          <div class="measure-row"><div class="measure-step">01</div><div class="measure-label"><strong>Prefill</strong><span>Input tokens per second</span></div><strong class="measure-value" data-hero="prefill">1,391.54</strong></div>
-          <div class="measure-row"><div class="measure-step">02</div><div class="measure-label"><strong>Decode</strong><span>Output tokens per second</span></div><strong class="measure-value" data-hero="decode">30.31</strong></div>
+          <div class="measure-top"><span class="measure-pulse" aria-hidden="true"></span><span>ANTIREZ Q2 AR · STRIX HALO</span><span>DEC 18 INTEGRATED</span></div>
+          <div class="measure-row"><div class="measure-step">01</div><div class="measure-label"><strong>Prefill</strong><span>Input tokens per second</span></div><strong class="measure-value" data-hero="prefill">1,684.12</strong></div>
+          <div class="measure-row"><div class="measure-step">02</div><div class="measure-label"><strong>Decode</strong><span>Output tokens per second</span></div><strong class="measure-value" data-hero="decode">30.17</strong></div>
           <div class="measure-bottom"><span>C1 · 2,048 input · 128 output</span><span>256K allocation · YaRN2</span></div>
-          <p class="measure-reference"><a href="qwen-q2-q4-release-20261129.html">Nov 29 corpus-walk reference</a> <strong data-hero="reference">1,572.61</strong> prefill tok/s</p>
+          <p class="measure-reference"><a href="qwen-q2-q4-release-20261205.html">Dec 5 corpus-walk reference</a> <strong data-hero="reference">1,391.54</strong> prefill tok/s</p>
         </div>
         <div class="hero-index" aria-hidden="true">01 / UNDERSTAND &nbsp;&nbsp; 02 / EXPLORE &nbsp;&nbsp; 03 / BUILD</div>
       </section>
@@ -59,8 +59,7 @@
 
       <section class="benchmark-section section-shell" id="benchmarks" aria-labelledby="benchmark-title">
         <div class="section-heading benchmark-heading"><div><p class="section-kicker">02 / EXPLORE</p><h2 id="benchmark-title">Compare the curves.<br><span>Keep the context.</span></h2></div><p class="section-intro">One-request measurements share a prompt-length view. Choose the source campaign, GPU and model, then select the curves to compare. Different campaigns retain their own measurement rules.</p></div>
-        <p class="benchmark-release-note"><strong>December 5 first frontier at 2K.</strong> In the 256K corpus walk, Q2 AR prefill goes from 1,572.61 to 1,391.54 tok/s versus November 29. The separate matched 2K replay at 4,096 allocated positions confirms slower MTP prefill on Q2 and Q4. AR measurements vary by build order. <a href="qwen-q2-q4-release-20261205.html">Release walk</a> · <a href="qwen-q2-q4-release-20261205.html#matched-first2k">Matched replay and samples</a></p>
-        <p class="benchmark-release-note"><strong>December 18 development results.</strong> In the <a href="bench.html#g01-halo-q4-ar-sealed-backing32k">single-user Halo Q4 AR comparison</a>, reusing the existing lossless row backing raised incremental prefill from 669.21 to 1,130.66 and from 707.11 to 1,157.09 tok/s across the 18K–32K band. The <a href="bench.html#g01-q2-c8-down16">eight-user Q2 comparison</a> reports aggregate rates and time to the first token.</p>
+        <p class="benchmark-release-note"><strong>December 18 integrated campaign.</strong> The explorer opens on the 256K Halo Q2/Q4 C1 walk. Switch to several requests for Halo C8 and pick the platform for the available Spark and Point measurements. <a href="bench.html#g01-halo-q2-integrated-walk">Integrated method and receipts</a> · <a href="qwen-q2-q4-release-20261205.html">December 5 release archive</a></p>
         <div class="explorer-frame">
           <div class="explorer-controls">
             <div class="filter-intro"><div><p class="dataset-overline">BENCHMARK FILTERS</p><h3>Build your comparison.</h3></div><p>Pick a run, then show only the measured series you need.</p></div>
@@ -85,8 +84,8 @@
             <div id="dataset-empty" class="dataset-empty" hidden><div class="empty-glyph" aria-hidden="true">∅</div><p class="dataset-overline">AWAITING VERIFIED DATA</p><h3>No result for this combination yet.</h3><p id="empty-description">We will show a chart here when a measured CSV and its method are available.</p><p class="empty-help">Choose Qwen Q2, AMD Strix Halo and a measured campaign to see the curves.</p></div>
           </div>
         </div>
-        <p class="catalog-note">This explorer reads <a href="data/catalog.json">the dataset catalog</a>. New models and platforms need a qualified CSV and measurement contract before they show a graph.</p>
-        <noscript><p class="load-status">Enable JavaScript to use the interactive explorer. Source files: <a href="data/qwen-q2-q4-release-20261205-corpus-walk-256k.csv">release corpus-walk CSV</a> · <a href="data/qwen-q2-q4-release-20261205-c8.json">release C8 receipt</a>.</p></noscript>
+        <p class="catalog-note">The <a href="data/catalog.json">dataset catalog</a> links each measured campaign to its report and source data.</p>
+        <noscript><p class="load-status">Enable JavaScript to use the interactive explorer. <a href="data/halo-integrated-walk-2026-12-18.csv">Integrated Halo walk CSV</a> · <a href="data/platform-summaries-2026-12-18.csv">Platform summary CSV</a> · <a href="data/qwen-q2-q4-release-20261205-corpus-walk-256k.csv">December 5 release archive CSV</a>.</p></noscript>
       </section>
 
       <section class="install-section" id="install" aria-labelledby="install-title">
