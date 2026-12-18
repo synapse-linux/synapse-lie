@@ -830,12 +830,14 @@ extern "C" lie_status lie_model_state_identity(lie_model *m,lie_state_identity *
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_PANEL16"));
             const bool late_hc=resumed_hc &&
                 lie_kernel_variant_enabled(true,std::getenv("LIE_DIAG_QWEN_Q2_MTP_LATE_HC"));
-            // Distinguish the two experimental C1 prompt continuations
-            // independently. Leave the existing C8 and AR domains intact.
+            // Match the provider's automatic text profile. An explicit
+            // override keeps its own identity even on a shorter request.
+            const bool extend_default=lie_qwen_q2_mtp_12k_default(
+                m->runtime->width,m->runtime->model->MaxContext(),m->runtime->chunk,m->runtime->vision_admitted);
             const bool extend_panel=share_target && late_panel &&
-                lie_kernel_variant_enabled(false,std::getenv(LIE_QWEN_Q2_PANEL_12K_ENV));
+                lie_kernel_variant_enabled(extend_default,std::getenv(LIE_QWEN_Q2_PANEL_12K_ENV));
             const bool extend_hc=share_target && late_hc &&
-                lie_kernel_variant_enabled(false,std::getenv(LIE_QWEN_Q2_HC_12K_ENV));
+                lie_kernel_variant_enabled(extend_default,std::getenv(LIE_QWEN_Q2_HC_12K_ENV));
             const bool c8_q2_prompt=q2_prompt && m->runtime->width==8;
             const bool c8_default=c8_q2_prompt && share_target && lie_qwen_q2_mtp_c8_default(
                 m->runtime->width,m->runtime->model->MaxContext(),m->runtime->chunk,m->runtime->vision_admitted);

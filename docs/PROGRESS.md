@@ -1,3 +1,22 @@
+## December 18 — Select Q2 C1 prompt continuation at model construction
+
+G01.B / ECO-P0-02 and ECO-P0-05. The two prefill continuation
+options now belong to the model executor. The C17 allocation predicate
+is shared with the adapter's SSD identity. Only Q2 C1 text on the
+existing gfx1151 route with 262,273 positions and 2,048-token
+capacity selects both by default. Keep the two opt-outs and the
+existing full-target checks on each invocation. No new decode
+selection, C8 policy or quantization change. The measurements below
+used the explicit overrides before this change.
+
+Logs in `evidence/g01-q2-boundary-default-20261218-r1/`. The 11
+focused CTest checks passed normally. The traced sanitizer attempt
+exited 8 when LeakSanitizer rejected ptrace. The untraced repeat
+passed 11/11 with ASan, UBSan and leak checks enabled. The SSD
+identity fixture passed 5,120 AR and 5,120 MTP cases in each build.
+The composed engine, executor and adapter compiled with GPUs masked.
+Check device selection separately on the rebuilt binary.
+
 ## December 18 — Q2 C1 quality and prompt state through 12K
 
 The integrated Q2 C1 server passed 15/15 HTTP cases across AR

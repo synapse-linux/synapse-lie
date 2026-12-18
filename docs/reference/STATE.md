@@ -297,15 +297,21 @@ diagnostic suffixes follow the same capacity rule. A per-request chunk
 or an aligned tail can still execute exactly 2,048 rows. Runtime switches
 must remain fixed for the lifetime of the process.
 
-In the gfx1151 Q2 C1 lazy MTP diagnostic, Panel16 and deferred HC can
-each continue for two more full chunks ending at 10,240 and 12,288
-tokens. Selection still requires a shared target prompt, the existing
-late option and a 262,273-position allocation at dispatch. When enabled,
-the SSD suffix uses `/q2-prompt-panel16-v4` or `/q2-prompt-hc-v3`
-respectively. Both can occur together. The key conservatively separates
-these configurations even if the request never reaches those chunks.
-With both switches unset the existing v3 and v2 markers remain in use.
-Neither switch changes AR, C8 or Q4 identity.
+For gfx1151 Q2 C1 lazy MTP text, the automatic Panel16 and deferred
+HC continuations cover full target prompt chunks ending at 10,240
+and 12,288 tokens with a 262,273-position allocation and chunk
+capacity 2,048. Each requires shared target prefill and its existing
+late option. A single generated token or partial final block cannot
+select either continuation. The provider records both choices when
+the model is constructed. Keep overrides fixed while it is loaded.
+
+Panel16 uses `/q2-prompt-panel16-v4` and deferred HC uses
+`/q2-prompt-hc-v3`. Both can occur together. The key conservatively
+distinguishes the configuration even for shorter requests that
+never reach those blocks. Setting `LIE_DIAG_QWEN_Q2_MTP_12K_PANEL16=0`
+or `LIE_DIAG_QWEN_Q2_MTP_12K_HC=0` independently restores the prior
+v3 or v2 marker when the corresponding late path is enabled.
+AR, C8, Q4, vision and other capacities retain their prior defaults.
 
 The [C8 restart check](../PROGRESS.md#q2-c8-ssd-restarts-on-december-16)
 used 4K session capacity. The C8 identity includes the permitted switches

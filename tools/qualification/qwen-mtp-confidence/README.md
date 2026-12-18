@@ -1403,6 +1403,13 @@ each integrated diagnostic. The private binary used the corresponding
 the 8K control, verification or correction. Qualify integrated restore
 and real tasks separately before changing the default.
 
+The integrated controls above use the opt-in build at `758edba95`.
+In the subsequent automatic profile, leaving both variables unset
+selects the continued prefill for Q2 C1 text at 262,273 positions
+with 2,048-token capacity. Use explicit zero for both switches to
+recreate the 8K gate on that build. The two environment variables
+are independent. Keep the decode path and serial C8 policy fixed.
+
 ### December 12 C1 archive
 
 The separate December 12 C1 archive stores the corpus once. Each input

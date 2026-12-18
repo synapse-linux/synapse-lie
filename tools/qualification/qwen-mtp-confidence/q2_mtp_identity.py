@@ -100,6 +100,19 @@ int main() {
                     assert(!unsetenv("LIE_DIAG_QWEN_Q2_MTP_12K_HC"));
                     assert(text==policy({chunk,width,2,q},arch));
                 }
+                if ((mask&48)==48) {
+                    const Context allocation{262273};
+                    Runtime release{chunk,width,2,q,&allocation};
+                    auto enabled=policy(release,arch);
+                    flag("LIE_DIAG_QWEN_Q2_MTP_12K_PANEL16",false);
+                    flag("LIE_DIAG_QWEN_Q2_MTP_12K_HC",false);
+                    auto disabled=policy(release,arch);
+                    assert(!unsetenv("LIE_DIAG_QWEN_Q2_MTP_12K_PANEL16"));
+                    assert(!unsetenv("LIE_DIAG_QWEN_Q2_MTP_12K_HC"));
+                    assert(policy(release,arch)==(width==1 && chunk==2048?enabled:disabled));
+                    release.vision_admitted=true;
+                    assert(policy(release,arch)==disabled);
+                }
                 policies.insert(text);
                 ++cases;
             }

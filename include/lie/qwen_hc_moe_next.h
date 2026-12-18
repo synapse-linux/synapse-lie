@@ -136,6 +136,10 @@ static inline bool lie_qwen_q2_mtp_later_full_chunk(
  * never admit a partial chunk, another allocation or a decode row. */
 #define LIE_QWEN_Q2_PANEL_12K_ENV "LIE_DIAG_QWEN_Q2_MTP_12K_PANEL16"
 #define LIE_QWEN_Q2_HC_12K_ENV "LIE_DIAG_QWEN_Q2_MTP_12K_HC"
+static inline bool lie_qwen_q2_mtp_12k_default(
+    uint32_t width, uint32_t capacity, uint32_t chunk, bool vision) {
+  return width == 1 && capacity == 262273 && chunk == 2048 && !vision;
+}
 static inline bool lie_qwen_q2_mtp_extended_chunk(
     uint32_t prefix, uint32_t rows, uint32_t capacity) {
   return (prefix == 8192 || prefix == 10240) && rows == 2048 && capacity == 262273;
