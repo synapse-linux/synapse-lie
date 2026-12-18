@@ -14,10 +14,15 @@ static inline bool lie_qwen4exp_q4_grouped_prefill(void) {
     return lie_kernel_variant_enabled(LIE_SPARK_Q4_GROUPED_PREFILL,
         getenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL"));
 }
+enum { LIE_Q4_GROUPED_TAIL_MIN = 512u };
+static inline unsigned lie_qwen4exp_q4_grouped_tail_min(void) {
+    return lie_kernel_variant_enabled(true, getenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL"))
+        ? LIE_Q4_GROUPED_TAIL_MIN : 0u;
+}
 static inline bool lie_qwen4exp_moe_q4_grouped_rows(uint32_t rows) {
-    return rows == 2048u ||
-        (rows >= 1024u && rows < 2048u && lie_kernel_variant_enabled(true,
-            getenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL")));
+    if (rows == 2048u) return true;
+    if (rows < LIE_Q4_GROUPED_TAIL_MIN || rows > 2048u) return false;
+    return lie_qwen4exp_q4_grouped_tail_min() != 0u;
 }
 static inline bool lie_qwen4exp_q4_shared_q8_prefill(bool grouped) {
     return lie_kernel_variant_enabled(grouped, getenv("LIE_DIAG_SPARK_Q4_SHARED_Q8_PREFILL"));

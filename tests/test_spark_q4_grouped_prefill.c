@@ -293,7 +293,7 @@ static void run(const lie_cuda_qwen4exp_q4_experts_args *weights, unsigned rows,
         compare_mma(&direct, grouped.output, ids, ids[0]);
     }
 
-    if (rows == 2048 && !mma) {
+    if (rows >= 512 && !mma) {
         cudaEvent_t begin, end;
         CUDA(cudaEventCreate(&begin));
         CUDA(cudaEventCreate(&end));
@@ -379,7 +379,8 @@ int main(int argc, char **argv) {
     }
     const bool mma = argc == 2 && !strcmp(argv[1], "--mma-numerics");
     const bool decode_c1 = argc == 2 && !strcmp(argv[1], "--decode-c1");
-    REQUIRE(argc == 1 || mma || decode_c1);
+    const bool tails = argc == 2 && !strcmp(argv[1], "--short-prefill");
+    REQUIRE(argc == 1 || mma || decode_c1 || tails);
     if (mma) REQUIRE(setenv("LIE_DIAG_SPARK_Q4_DOWN_MMA", "1", 1) == 0);
     int devices = 0;
     if (cudaGetDeviceCount(&devices) != cudaSuccess || !devices) return 77;
@@ -400,6 +401,10 @@ int main(int argc, char **argv) {
     CUDA(cudaDeviceSynchronize());
     if (decode_c1) {
         check_decode_c1(&weights);
+    } else if (tails) {
+        const unsigned sizes_to_check[] = {512, 739, 803, 1023};
+        for (size_t i = 0; i < sizeof(sizes_to_check) / sizeof(*sizes_to_check); ++i)
+            run(&weights, sizes_to_check[i], false);
     } else {
         if (!mma) run(&weights, 13, false);
         run(&weights, 2048, mma);

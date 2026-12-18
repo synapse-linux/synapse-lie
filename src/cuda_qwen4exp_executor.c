@@ -748,9 +748,9 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
              * Keep both the singleton and Q2 cohort identities unchanged. */
             n+=added;left-=(size_t)added;
             const int grouped=lie_qwen4exp_q4_grouped_prefill();
-            added=snprintf(policy+n,left,"/q4-pp=%d%d%d",grouped,
-                grouped&&lie_qwen4exp_moe_q4_grouped_rows(1024u),
-                lie_qwen4exp_q4_shared_q8_prefill(grouped));
+            const unsigned min_rows=grouped?lie_qwen4exp_q4_grouped_tail_min():0u;
+            added=snprintf(policy+n,left,"/q4-pp=%d%d%d/tail-min=%u",grouped,
+                min_rows!=0u,lie_qwen4exp_q4_shared_q8_prefill(grouped),min_rows);
             if(added<0||(size_t)added>=left)return LIE_RESOURCE_LIMIT;
         }
     }

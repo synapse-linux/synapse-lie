@@ -6050,6 +6050,7 @@ head. Exclude FP8 prefill budgets and experimental down MMA. The model
 file identity, semantic scope and admitted width still apply. The Q4
 cohort policy adds `/q4-pp=GTS` with three binary digits for grouped full
 chunks, grouped tails and the shared Q8 prefill option at full size.
-Changing one of these decisions separates incompatible prefix stores.
+The suffix `/tail-min=512` records the first grouped tail size, or
+`/tail-min=0` when disabled. This separates incompatible prefix stores.
 This does not enable Q2 attention variants on Q4. C1 is unchanged.
 See the [Spark plan](../DGX-SPARK.md) for the scope of device evidence.

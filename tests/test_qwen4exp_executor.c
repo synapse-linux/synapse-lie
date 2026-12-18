@@ -99,18 +99,18 @@ static void check_multislot_identity(lie_model *m) {
     config.down_logical_width=config.down_physical_width=config.expert_width; /* Q4 */
     assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
     assert(!strstr(identity_policy,"/qsa-"));
-    assert(strstr(identity_policy,"/slot-checkpoint=1/width=8/q4-pp=111"));
+    assert(strstr(identity_policy,"/slot-checkpoint=1/width=8/q4-pp=111/tail-min=512"));
     assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL","0",1)==0);
     assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
-    assert(strstr(identity_policy,"/q4-pp=101"));
+    assert(strstr(identity_policy,"/q4-pp=101/tail-min=0"));
     assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL")==0);
     assert(setenv("LIE_DIAG_SPARK_Q4_SHARED_Q8_PREFILL","0",1)==0);
     assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
-    assert(strstr(identity_policy,"/q4-pp=110"));
+    assert(strstr(identity_policy,"/q4-pp=110/tail-min=512"));
     assert(unsetenv("LIE_DIAG_SPARK_Q4_SHARED_Q8_PREFILL")==0);
     assert(setenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL","0",1)==0);
     assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
-    assert(strstr(identity_policy,"/q4-pp=000"));
+    assert(strstr(identity_policy,"/q4-pp=000/tail-min=0"));
     assert(unsetenv("LIE_DIAG_SPARK_Q4_GROUPED_PREFILL")==0);
     m->width=m->plan.resolved.sessions=1;
     assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
