@@ -169,13 +169,27 @@ def prefill_spans(evidence, traces):
 
         reached = [r for r in kernels if start <= interval(r)[0] < end]
         require(all(interval(r)[1] <= end for r in reached), "kernel crosses the vocabulary head")
-        chosen = [interval(r) for r in reached if family in r["Kernel_Name"]]
+        attention = [i for i, r in enumerate(reached) if family in r["Kernel_Name"]]
+        chosen = [interval(reached[i]) for i in attention]
         other = [interval(r) for r in reached if family not in r["Kernel_Name"]]
         copies = [(max(start, a), min(end, b)) for a, b in map(interval, records(copy_file))
                   if a < end and start < b]
         require(len(chosen) == trace["attention"]["calls"]
                 and sum(b-a for a, b in chosen) == trace["attention"]["ns"]
                 and copies, "missing prefill work")
+        gate = []
+        for i in attention:
+            offset = 2 if arm == "integrated" else 1
+            rows = reached[i:i+offset+1]
+            require(len(rows) == offset+1 and "QuantizeQ8TiledVec4Kernel" in rows[-1]["Kernel_Name"]
+                    and grid(rows[-1]) == (3145728, 1, 1)
+                    and len({r["Stream_Id"] for r in rows}) == 1
+                    and all(interval(a)[1] <= interval(b)[0] for a, b in zip(rows, rows[1:])),
+                    "wrong post-attention boundary")
+            if arm == "integrated":
+                require("SigmoidMulKernel" in rows[1]["Kernel_Name"]
+                        and grid(rows[1]) == (12582912, 1, 1), "different gate geometry")
+                gate.append(interval(rows[1]))
         device = union_ns(chosen + other + copies)
         other_busy = union_ns(other + copies)
         parts = dict(attention_only=device-other_busy, remaining_device=other_busy,
@@ -184,7 +198,8 @@ def prefill_spans(evidence, traces):
                 "prefill accounting does not close")
         measurements[arm] = dict(window=trace["window"], binary_sha256=trace["binary_sha256"],
             prefill_ns=trace["prefill_ns"], landmark_ns=width, kernels=len(reached), transfers=len(copies),
-            copy_trace_sha256=copied, copy_union_ns=union_ns(copies), time_ns=parts)
+            copy_trace_sha256=copied, copy_union_ns=union_ns(copies),
+            post_attention_gates=len(gate), post_attention_gate_ns=union_ns(gate), time_ns=parts)
     old, new = measurements["october"], measurements["integrated"]
     delta = {k: v-old["time_ns"][k] for k, v in new["time_ns"].items()}
     require(sum(delta.values()) == new["prefill_ns"] - old["prefill_ns"], "wrong prefill delta")

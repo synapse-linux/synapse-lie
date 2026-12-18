@@ -1,3 +1,40 @@
+## December 18 — Original Halo Q2 AR in both orders through 64K
+
+The exact December 12 unified and current integrated binaries use
+ABBA, physical PP2048, chunk2048 and TG128 through 32 frontiers at
+release allocation. Both write ordinary output files, use the same
+weights and corpus and restore the previous prompt snapshot without
+replay. Serving cache is disabled. All 128 streams match.
+
+| Frontiers | First A/B pair PP | Reverse B/A pair PP | Integrated minus reference PP in reverse |
+| --- | ---: | ---: | ---: |
+| 2K–8K | 1238.51 → 1431.56 | 1369.85 → 1429.22 | +4.33% |
+| 10K–32K | 1173.61 → 1276.90 | 1275.55 → 1275.09 | −0.036% |
+| 34K–64K | 1138.37 → 1364.14 | 1362.73 → 1362.08 | −0.048% |
+
+Rows report pooled prefill in tokens/s, with reference followed by
+integrated in each cell. The first process read 47.31 GB, and the
+last three processes all read 41.70 GB. The reverse-order comparison
+adds 11.47 ms in the 34K–64K band against the earlier single-run
+difference of 3.336 s. The paired measurements are within 0.05% from 10K through 64K. TG over the last band is 29.6431 and 29.6424 tok/s
+in reverse order. At 2K the same two runs yield 1545.89 and
+1665.33 PP and 30.185 and 30.232 TG. Keep the 256K validation and
+page-level attribution open.
+
+Both masked checks, four workloads and independent review exit 0.
+The read-only external verification finds two empty owned-process
+and KFD scans, with model and backing metadata verified by the
+runner. Forty-one hashes match. Peak sampled CPU 92.000 C.
+Strong closure `f99ef8a3ad4190dbfc470484c27b08f18343d2fb0b77aca61417117980a4234b` and
+release `ba47d4f3632b4fb8c211707db45145c1774ed8cc966f7633ee1f8bdf6b1f6114` at 15:50:40 UTC. Local evidence
+`evidence/g01-q2-original-ar-order64k-20261218-r1/`. The initial
+focused CTest launch used an unpopulated build directory and
+reported six absent test executables. All eight tests pass after
+building the targets, normally and under ASan/UBSan with leak
+checking. The full offline confidence suite passes 707 tests.
+Replay with
+`python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_ar_order.py evidence`.
+
 ## December 18 — Original Q4 first-block page and reader attribution
 
 Four current-build AR diagnostic walks use PP2048, chunk2048,
@@ -175,8 +212,15 @@ closes the 419.431 ms delta.
 The replay verifies the exact gfx1150 bodies from both executables.
 The October body contains F16-input WMMA instructions. The
 integrated body contains paired F32 MACs and F32 FMAs. These are
-static properties of the device image. The trace establishes the
-cost of attention and the compensating gains elsewhere. The
+static properties of the device image. On October the attention
+launch is immediately followed by the Q8 activation quantizer.
+The integrated path inserts twelve separate F32 sigmoid multiplies
+before the same quantization geometry, totaling 27.871 ms. The
+first quantizer's input is a common post-gate boundary for the
+next paired numerical capture. Match query and live K/V operands
+and preserve the existing precision rule before changing the path.
+The trace establishes the cost of attention and the compensating
+gains elsewhere. The
 unprofiled PP gaps below remain the performance reference.
 Task quality and the first differing operator output remain open.
 Reproduce with

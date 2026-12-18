@@ -1,3 +1,24 @@
+## December 18 — Original Q4 AR 32K counterbalance admitted
+
+Scope `g01-q4-original-ar-order32k-20261218-r1`, plan
+`91c78c18b2429e6011095328a40ac8ee251eeb7963a3d7b12a3530791acd6602`
+and predecessor `ba47d4f3632b`. Supervisor 3002478/start 239781384.
+Exclusive registry admission and current model and backing checks under
+the owner five-FD waiver. PP2048, chunk2048 and TG128 through 16
+frontiers at release allocation, ABBA, private regular output files.
+Both executables are retained read-only. CPU ceiling 100 C,
+1040-second overall limit and maximum 17 MiB stage. Frozen archived
+rehearsal passed. The two masked checks and the first reference arm exit 0.
+
+## December 18 — Original Q2 AR 64K counterbalance released
+
+All four workloads, both masked identities and the independent review
+exit 0. Forty-one artifact hashes and two empty external owned-process
+and KFD scans verify. Original model metadata matches.
+Strong `f99ef8a3ad4190dbfc470484c27b08f18343d2fb0b77aca61417117980a4234b` and release
+`ba47d4f3632b4fb8c211707db45145c1774ed8cc966f7633ee1f8bdf6b1f6114` at 15:50:40 UTC. Registry
+`c3df589da9d1c38aca5ba60fb58c49a49234f81acfdd6f4967cff1a9f2ae0423`.
+
 ## December 18 — Original Q2 AR 64K counterbalance admitted
 
 Scope `g01-q2-original-ar-order64k-20261218-r1`, plan

@@ -17,12 +17,12 @@ PLAN = "f8480b223e0f9c3aa084f168e2600c88ca93c2687f1f218411385d91721dbcac"
 ORDER = "abbabaab"
 
 
-def compare(trials):
+def compare(trials, order=ORDER, frontiers=(2048, 4096, 6144, 8192)):
     """Keep process-disjoint pairs and keep first loads visible."""
-    check(len(trials) == len(ORDER), "incomplete trial order")
-    check("".join(row["arm"] for row in trials) == ORDER, "wrong trial order")
-    for r in trials:
-        check([p["frontier"] for p in r["rows"]] == [2048,4096,6144,8192], "wrong trial points")
+    check(len(trials) == len(order), "incomplete trial order")
+    check("".join(row["arm"] for row in trials) == order, "wrong trial order")
+    for run in trials:
+        check(tuple(p["frontier"] for p in run["rows"]) == frontiers, "wrong trial points")
     check(all([point["ids"] for point in r["rows"]] ==
               [point["ids"] for point in trials[0]["rows"]] for r in trials), "output drift")
     rows = [dict(arm=t["arm"], initial=rates(t["rows"][:1]), total=rates(t["rows"]),
