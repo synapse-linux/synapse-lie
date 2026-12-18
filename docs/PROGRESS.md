@@ -159,13 +159,28 @@ The prefill logits already differ between the two executables.
 | October | `WmmaCausalAttentionKernel<16,16,false,false>` | 12 | 199.727 | 4,758.397 |
 | Integrated | `AttentionPointDenseFullTiles` | 12 | 892.068 | 5,177.828 |
 
-Attention adds 692.341 ms of device work, while the profiled
-PP interval grows 419.431 ms. The two binaries also differ in
-other operators and transfers. Summed device durations can
-overlap. The unprofiled PP gaps below remain the performance
-reference. This trace isolates a major cost of the selected
-F32 prefill path. It leaves absolute task quality and the
-location of the first differing operator output open.
+An independent interval replay of the same traces brackets each
+prefill from the first prompt embedding to the first vocabulary
+head. The resulting device interval fits the measured prefill
+timer on both builds, within 1.30 ms. Its disjoint partition
+closes the 419.431 ms delta.
+
+| Interval | October (ms) | Integrated (ms) | Change (ms) |
+| --- | ---: | ---: | ---: |
+| Selected attention only | 199.727 | 892.068 | +692.341 |
+| Remaining GPU work and copies | 4514.642 | 4277.672 | −236.970 |
+| Between device intervals | 43.317 | 6.791 | −36.526 |
+| Outside the two landmarks | 0.710 | 1.297 | +0.587 |
+
+The replay verifies the exact gfx1150 bodies from both executables.
+The October body contains F16-input WMMA instructions. The
+integrated body contains paired F32 MACs and F32 FMAs. These are
+static properties of the device image. The trace establishes the
+cost of attention and the compensating gains elsewhere. The
+unprofiled PP gaps below remain the performance reference.
+Task quality and the first differing operator output remain open.
+Reproduce with
+`python3 -B tools/qualification/point_prefill_route.py evidence --prefill-spans`.
 
 Keep the current F32 rule established by `b7344f790` and the
 passing Point dense specialization. The earlier opt-in WMMA

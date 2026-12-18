@@ -8,6 +8,14 @@ from hashlib import sha256
 import json
 from pathlib import Path
 
+import subprocess
+from tempfile import TemporaryDirectory
+
+from amdgpu_function_isa import count_function
+from hip_codeobjects import extract_codeobjects
+
+from row_residency_records import union_ns
+
 RUNS = {
     "october": ("g01-point-route-old-20261218-r2",
                 "63908364f49aebed49d5742453650684790b7a95d588d78f532ac3c0bd4ef229",
@@ -121,7 +129,113 @@ def report(evidence):
     return traces
 
 
+def prefill_spans(evidence, traces):
+    """Use matched token-embedding and vocabulary-head launches as landmarks."""
+    measurements = {}
+    for arm, (run, _, _, family) in RUNS.items():
+        remote = evidence / run / "remote"
+        trace = traces[arm]
+        kernel_file = remote / read(remote / "result.json")["trace_file"]
+        copy_file = remote / "pointtrace_memory_copy_trace.csv"
+        copied = read(remote / "strong.json")["files"][copy_file.name]
+        require(digest(copy_file) == copied, "memory-copy trace changed")
+
+        def records(path):
+            with path.open(newline="") as stream:
+                return list(csv.DictReader(stream))
+
+        def interval(row):
+            a, b = int(row["Start_Timestamp"]), int(row["End_Timestamp"])
+            require(a < b, "invalid GPU interval")
+            return a, b
+
+        def grid(row):
+            return tuple(int(row["Grid_Size_" + axis]) for axis in "XYZ")
+
+        kernels = sorted(records(kernel_file), key=interval)
+        embed, = [r for r in kernels if "::EmbedKernel(" in r["Kernel_Name"]
+                  and grid(r) == (524288, 1, 1)]
+        first_head, decode_head = [r for r in kernels if "mul_mat_vec_q8<" in r["Kernel_Name"]
+                                   and grid(r) == (7946240, 1, 1)]
+        start, end = interval(embed)[0], interval(first_head)[1]
+        width = end - start
+        _, sample = workload(remote, 0)
+        require(0 < width <= trace["prefill_ns"] and end < interval(decode_head)[0],
+                "unexpected prefill landmarks")
+        if "prefill_begin_monotonic_ns" in sample:
+            require(sample["prefill_begin_monotonic_ns"] <= start < end
+                    <= sample["prefill_end_monotonic_ns"] < interval(decode_head)[0],
+                    "landmark outside the owner clock")
+
+        reached = [r for r in kernels if start <= interval(r)[0] < end]
+        require(all(interval(r)[1] <= end for r in reached), "kernel crosses the vocabulary head")
+        chosen = [interval(r) for r in reached if family in r["Kernel_Name"]]
+        other = [interval(r) for r in reached if family not in r["Kernel_Name"]]
+        copies = [(max(start, a), min(end, b)) for a, b in map(interval, records(copy_file))
+                  if a < end and start < b]
+        require(len(chosen) == trace["attention"]["calls"]
+                and sum(b-a for a, b in chosen) == trace["attention"]["ns"]
+                and copies, "missing prefill work")
+        device = union_ns(chosen + other + copies)
+        other_busy = union_ns(other + copies)
+        parts = dict(attention_only=device-other_busy, remaining_device=other_busy,
+                     between_device_intervals=width-device, outside_landmarks=trace["prefill_ns"]-width)
+        require(min(parts.values()) >= 0 and sum(parts.values()) == trace["prefill_ns"],
+                "prefill accounting does not close")
+        measurements[arm] = dict(window=trace["window"], binary_sha256=trace["binary_sha256"],
+            prefill_ns=trace["prefill_ns"], landmark_ns=width, kernels=len(reached), transfers=len(copies),
+            copy_trace_sha256=copied, copy_union_ns=union_ns(copies), time_ns=parts)
+    old, new = measurements["october"], measurements["integrated"]
+    delta = {k: v-old["time_ns"][k] for k, v in new["time_ns"].items()}
+    require(sum(delta.values()) == new["prefill_ns"] - old["prefill_ns"], "wrong prefill delta")
+    return dict(runs=measurements, delta_ns=delta, profiled=True)
+
+
+def prefill_isa(evidence, traces):
+    """Match the selected kernels to the full executable bodies."""
+    result = {}
+    with TemporaryDirectory(prefix="lie-point-isa-") as directory:
+        for arm, (_, _, baseline, family) in RUNS.items():
+            binary = evidence / baseline / "bench"
+            trace = traces[arm]
+            require(digest(binary) == trace["binary_sha256"], "unexpected Point executable")
+            objects = extract_codeobjects(binary, Path(directory) / arm)
+            text = "WmmaCausalAttentionKernelILj16ELj16ELb0ELb0EE" if arm == "october" else family
+            hits = []
+            for device in objects:
+                if text.encode() not in device.read_bytes():
+                    continue
+                names = subprocess.check_output(["llvm-nm", "--defined-only", str(device)], text=True)
+                for line in names.splitlines():
+                    fields = line.split()
+                    if len(fields) == 3 and fields[1] in ("t", "T") and text in fields[2]:
+                        hits.append((device, fields[2]))
+            (device, symbol), = hits
+            metadata = subprocess.check_output(["llvm-readelf", "-h", str(device)], text=True)
+            require("gfx1150" in metadata, "unexpected Point ISA target")
+            asm = subprocess.check_output(["llvm-objdump", "--triple=amdgcn-amd-amdhsa", "--mcpu=gfx1150",
+                                          "--disassemble-symbols=" + symbol, str(device)], text=True)
+            data = count_function(device, symbol, asm)
+            opcodes = data["instructions"]
+            important = {name: n for name, n in opcodes.items() if any(
+                choice in name for choice in ("wmma", "fmac_f32", "fma_f32", "cvt_f32_f16", "barrier"))}
+            require(any("wmma" in name for name in important) == (arm == "october")
+                    and any("fma" in name for name in important), "unexpected attention arithmetic")
+            result[arm] = dict(binary_sha256=trace["binary_sha256"], codeobject_sha256=digest(device),
+                selected=trace["attention"]["name"], symbol=symbol, arch="gfx1150",
+                code_sha256=data["code_sha256"], bytes=data["byte_size"],
+                static_packets=data["instruction_packets"], selected_static_opcodes=important)
+    return result
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("evidence", type=Path)
-    print(json.dumps(report(cli.parse_args().evidence), indent=2, sort_keys=True))
+    cli.add_argument("--prefill-spans", action="store_true", help="partition the profiled prefill interval")
+    args = cli.parse_args()
+    traces = report(args.evidence)
+    data = traces
+    if args.prefill_spans:
+        data = prefill_spans(args.evidence, traces)
+        data["isa"] = prefill_isa(args.evidence, traces)
+    print(json.dumps(data, indent=2, sort_keys=True))
