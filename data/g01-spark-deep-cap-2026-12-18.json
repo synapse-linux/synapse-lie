@@ -1,0 +1,267 @@
+{
+  "artifacts": 33,
+  "binaries_sha256": {
+    "server-ON": "a15f360ac2faf57bdafcc04d6dedb48bb0c1ef19102a7364a9cab0eae58420df"
+  },
+  "both_labels_in_order": true,
+  "bounded_transient_bytes": 750000000,
+  "cohort_reserved_bytes": 21793280,
+  "collection_sha256": "55ec3e1d8c570aa2c63653ebee69f0fe93eb59138a5a30996d469614202f6fb3",
+  "commit": "357b30ce5b68c182d9a6157dd334b6b2f944a82e",
+  "diagnostic": {
+    "archive_chunks": 73,
+    "archive_exclusive_ms": 76747.072459,
+    "archive_tokens": 149067,
+    "cancel_to_retire_ms": 857.936181,
+    "cold_turns": 10,
+    "decode_batches_by_width": {
+      "1": 18,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2,
+      "6": 2,
+      "7": 84,
+      "8": 6
+    },
+    "decode_during_cold": 0,
+    "decode_mask": 0,
+    "descriptor_counts": {
+      "cohort_sizing": 99,
+      "pp": 83,
+      "tg": 17
+    },
+    "events": 442,
+    "first_resumed_width": 8,
+    "gpu_client_samples": 113,
+    "max_prefill_workspace_bytes": 743187712,
+    "min_sampled_free_bytes": 11844993024,
+    "ninth": 429,
+    "overlapping_prefills": 0,
+    "peak": 8,
+    "peak_sampled_client_mib": 57803,
+    "peer_max_content_gap_ms": [
+      76898.931406,
+      76899.828815,
+      76899.378809,
+      76898.679317,
+      76898.595768,
+      76899.819485,
+      76898.894736
+    ],
+    "prefill_calls": 83,
+    "requested_prefill_mask": 7,
+    "results_sha256": "661803aaa02a6a74f9e663c85224321ce4f002f4d81cdfc7f25b46147efb564f",
+    "resume_ms": 0.011216,
+    "server_log_sha256": "18f0db46b090a491d44bdc2cc2a33e2ae87b3398d2f3c0b9941c52290f017b89"
+  },
+  "elapsed_s": 232.54306505608838,
+  "ended_utc": "2026-12-18T06:27:06.986383+00:00",
+  "exact_streams": 9,
+  "exact_tokens": 693,
+  "exit": 0,
+  "failed_first_review": {
+    "artifacts": 33,
+    "binaries_sha256": {
+      "server-ON": "c026800f71b02f1af5d93592706053157b027ef20e0243c267b0da8219ca3229"
+    },
+    "both_labels_in_order": true,
+    "bounded_transient_bytes": 750000000,
+    "cohort_reserved_bytes": 21793280,
+    "collection_sha256": "fc5d40d3d1fc23e9584796939c80f7b007367540e723be38c7e2b7d3a759e3d2",
+    "commit": "11a94856e5b90781ef7a2b2d2dc79d2b5cb4c2a4",
+    "diagnostic": {
+      "archive_chunks": 73,
+      "archive_exclusive_ms": 76829.665888,
+      "archive_tokens": 149067,
+      "cancel_to_retire_ms": 886.226949,
+      "cold_turns": 10,
+      "decode_batches_by_width": {
+        "1": 18,
+        "2": 2,
+        "3": 2,
+        "4": 2,
+        "5": 2,
+        "6": 2,
+        "7": 84,
+        "8": 6
+      },
+      "decode_during_cold": 0,
+      "decode_mask": 0,
+      "descriptor_counts": {
+        "cohort_sizing": 99,
+        "pp": 83,
+        "tg": 17
+      },
+      "events": 442,
+      "first_resumed_width": 8,
+      "gpu_client_samples": 112,
+      "max_prefill_workspace_bytes": 743187712,
+      "min_sampled_free_bytes": 11667210240,
+      "ninth": 429,
+      "overlapping_prefills": 0,
+      "peak": 8,
+      "peak_sampled_client_mib": 57803,
+      "peer_max_content_gap_ms": [
+        76980.330955,
+        76980.699309,
+        76979.242215,
+        76981.215534,
+        76981.895203,
+        76979.788216,
+        76981.177301
+      ],
+      "prefill_calls": 83,
+      "requested_prefill_mask": 7,
+      "results_sha256": "54e60d78b68f271e96614e5079fcff42778dbe4cc4c0ffe0e2e7b800d2951ca2",
+      "resume_ms": 0.012943,
+      "server_log_sha256": "6c2573f731136e28e14f90595503ac20a0557b13ab3926ea4d2ec4599e3886ec"
+    },
+    "elapsed_s": 261.8429316210095,
+    "ended_utc": "2026-12-18T06:21:46.791850+00:00",
+    "exact_streams": 9,
+    "exact_tokens": 693,
+    "exit": 1,
+    "original_workspace_bytes": 9686649448,
+    "peak_sampled_gpu_c": 68.0,
+    "plan_sha256": "de87fdb1d66a7ec5683f861a232a24899a9bf8e0e16e28f63336d69baf2d6b6a",
+    "reference_sha256": "7e5a3f7854500ee0c87bcd3668b3fa0aff7f0e87406d85eb079bce4849288696",
+    "registry_sha256": "425bce05a7f9214fd829c4f9dcbc80306893472fa0cd0b9790fabb1a4cd03015",
+    "release_scans": 2,
+    "retirements_after_decode_event": null,
+    "retry_windows": [
+      {
+        "frontier": 133120,
+        "requested_bytes": 778842368,
+        "retry_bytes": 741090560,
+        "rows": 2048
+      },
+      {
+        "frontier": 135168,
+        "requested_bytes": 778842368,
+        "retry_bytes": 741090560,
+        "rows": 2048
+      },
+      {
+        "frontier": 137216,
+        "requested_bytes": 778842368,
+        "retry_bytes": 741090560,
+        "rows": 2048
+      },
+      {
+        "frontier": 139264,
+        "requested_bytes": 778842368,
+        "retry_bytes": 741090560,
+        "rows": 2048
+      },
+      {
+        "frontier": 141312,
+        "requested_bytes": 783036672,
+        "retry_bytes": 743187712,
+        "rows": 2048
+      },
+      {
+        "frontier": 143360,
+        "requested_bytes": 783036672,
+        "retry_bytes": 743187712,
+        "rows": 2048
+      },
+      {
+        "frontier": 145408,
+        "requested_bytes": 783036672,
+        "retry_bytes": 743187712,
+        "rows": 2048
+      },
+      {
+        "frontier": 147456,
+        "requested_bytes": 783036672,
+        "retry_bytes": 743187712,
+        "rows": 2048
+      }
+    ],
+    "runtime_start_jobs": [
+      1,
+      10
+    ],
+    "scope": "g01-spark-deep-cap-20261218-r1",
+    "source_sha256": "bcb3cd89427c6696e7315edcfa358977c0858d26563f4afb8c012afe25f04d53",
+    "tail": {
+      "bytes": 643923968,
+      "frontier": 149067,
+      "mask": 7,
+      "rows": 1611
+    }
+  },
+  "original_workspace_bytes": 9849379432,
+  "peak_sampled_gpu_c": 69.0,
+  "plan_sha256": "073fc8687c9ec73285341714e51eca742cafc2b7399a7c3d09e0d4624c9ea492",
+  "reference_sha256": "7e5a3f7854500ee0c87bcd3668b3fa0aff7f0e87406d85eb079bce4849288696",
+  "registry_sha256": "cab9827dfc7f1470970e987fbd2a0546aa09815b070c57342ff15959232a318d",
+  "release_scans": 2,
+  "retirements_after_decode_event": [
+    403,
+    441
+  ],
+  "retry_windows": [
+    {
+      "frontier": 133120,
+      "requested_bytes": 778842368,
+      "retry_bytes": 741090560,
+      "rows": 2048
+    },
+    {
+      "frontier": 135168,
+      "requested_bytes": 778842368,
+      "retry_bytes": 741090560,
+      "rows": 2048
+    },
+    {
+      "frontier": 137216,
+      "requested_bytes": 778842368,
+      "retry_bytes": 741090560,
+      "rows": 2048
+    },
+    {
+      "frontier": 139264,
+      "requested_bytes": 778842368,
+      "retry_bytes": 741090560,
+      "rows": 2048
+    },
+    {
+      "frontier": 141312,
+      "requested_bytes": 783036672,
+      "retry_bytes": 743187712,
+      "rows": 2048
+    },
+    {
+      "frontier": 143360,
+      "requested_bytes": 783036672,
+      "retry_bytes": 743187712,
+      "rows": 2048
+    },
+    {
+      "frontier": 145408,
+      "requested_bytes": 783036672,
+      "retry_bytes": 743187712,
+      "rows": 2048
+    },
+    {
+      "frontier": 147456,
+      "requested_bytes": 783036672,
+      "retry_bytes": 743187712,
+      "rows": 2048
+    }
+  ],
+  "runtime_start_jobs": [
+    1,
+    10
+  ],
+  "scope": "g01-spark-deep-cap-20261218-r2",
+  "source_sha256": "cfebcb42100864e987fbaef5972fbdd536a596e835149d64c9141eadc40d7aa5",
+  "tail": {
+    "bytes": 643923968,
+    "frontier": 149067,
+    "mask": 7,
+    "rows": 1611
+  }
+}
