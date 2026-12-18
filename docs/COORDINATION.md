@@ -1,3 +1,31 @@
+## December 18 — Point original and integrated attention traces released
+
+Two serial C1 PP2048/TG1 diagnostics on the same original Point
+weights and the same retained Docker image. R1 of the first arm
+stopped at its predecessor assertion before stage. R2 exits 0,
+strong `97d6df3a369561c00165606b5c62dbbcb376bb347e5e07a514be1475f8839690`,
+release `d8204728fc1642ffa95bc9e7f56c526a309940086a28e0670a657fd877bb8418`
+at 14:45:54 UTC. The integrated arm exits 0, strong
+`a24fa49c5bbc010f25e614f364c5a52e38728e90a7b1ded98f93c81a02a2f210`,
+release `63deb1cb659768172b91fedb1c385f80fb5d3215e1f32fdaa2e9268c459c3596`
+at 14:47:03 UTC. Ten files and two external retirement scans
+verified each time. Model metadata and the original lock inode
+match, KFD and owned containers are empty. Future runs require
+fresh admission.
+
+## December 18 — Integrated Halo Q4 release walk admitted
+
+Scope `g01-halo-final-q4-walk-20261218-r1`, plan
+`faa97c3ae05c90628795a7a9570ab34dc1ae9715588d8cac1fdc0e4c6995e948`.
+The exclusive runner admitted the reserved device scope after the Q2
+release below and repeated the live registry, KFD and model checks.
+Recorded supervisor PID 2996993, start 239338431. One masked identity
+check followed by four bounded original Q4 C1 jobs, full AR/MTP through
+262,144 and one independent repeat per mode through 8,192. Same
+physical tokens, PP2048, chunk2048 and TG128 as the reference. The
+existing encoded backing is read-only. CPU ceiling 100 C. The scope
+ends with independent review, owned retirement and external verification.
+
 ## December 18 — Halo Q2 release walk and Point replay closed
 
 Halo all four Q2 AR/MTP runs and the masked preflight exited 0.

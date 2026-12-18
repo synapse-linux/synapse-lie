@@ -12,8 +12,12 @@ from c1_attention import release
 from c8_retained import id_hash
 from report import check, read, sha
 
-PLAN = "0d3758b64eea3d8a4322491e38154c9e613d98178cb3b1ce4df3940e318aed36"
-RUN = "g01-halo-final-walk-20261218-r1"
+CAMPAIGNS = {
+    "q2": ("g01-halo-final-walk-20261218-r1",
+           "0d3758b64eea3d8a4322491e38154c9e613d98178cb3b1ce4df3940e318aed36"),
+    "q4": ("g01-halo-final-q4-walk-20261218-r1",
+           "faa97c3ae05c90628795a7a9570ab34dc1ae9715588d8cac1fdc0e4c6995e948"),
+}
 BUILD = "e53de50f4f796e216b165234b5cc94b140132412"
 DEPTHS = (2048, 8192, 32768, 65536, 131072, 262144)
 
@@ -51,10 +55,15 @@ def compare(rows, short, historical):
             same_counts=[r["counts"] == t["counts"] for r,t in zip(short,rows[:4],strict=True)]))
 
 
-def report(evidence, validation):
-    root = evidence / RUN
+def report(evidence, validation, model="q2"):
+    name, digest = CAMPAIGNS[model]
+    root = evidence / name
     old = prior.verify(evidence, validation)
-    plan, review, record = release(root, PLAN)
+    predecessor = None
+    if model == "q4":
+        name, prior_digest = CAMPAIGNS["q2"]
+        _, _, predecessor = release(evidence / name, prior_digest)
+    plan, review, record = release(root, digest, predecessor)
     historical = read(validation / prior.RESULT)
     archived = prior.read_archive(evidence / prior.ARCHIVE / "sealed.tar.gz")
     proof = read(root / "device-proof.json")
@@ -68,10 +77,10 @@ def report(evidence, validation):
     check(sha(root/"offline-review.json") == sha(root/"remote/review.stdout")
           and sha(root/"review.py") == plan["review_sha256"], "review changed")
     result = {}
-    check(set(review["cases"]) == {f"walk-q2-{mode}-{n}" for mode in ("ar","mtp") for n in (8192,262144)},
+    check(set(review["cases"]) == {f"walk-{model}-{mode}-{n}" for mode in ("ar","mtp") for n in (8192,262144)},
           "missing trials")
     for mode in ("ar","mtp"):
-        cell = "q2-"+mode
+        cell = f"{model}-{mode}"
         full = review["cases"][f"walk-{cell}-262144"]
         short = review["cases"][f"walk-{cell}-8192"]
         baseline = [json.loads(line) for line in archived[cell+"-new-a.jsonl.factored"].splitlines()
@@ -89,8 +98,8 @@ def report(evidence, validation):
         for r, h in zip(full["rows"], compare_ids, strict=True):
             check(r["identical_output"] == (r["ids"] == h), "wrong output comparison")
         result[cell] = compare(full["rows"], short["rows"], historical["cases"][cell]["rows"])
-    cross = [a["frontier"] for a,b in zip(review["cases"]["walk-q2-ar-262144"]["rows"],
-                      review["cases"]["walk-q2-mtp-262144"]["rows"],strict=True) if a["ids"] != b["ids"]]
+    cross = [a["frontier"] for a,b in zip(review["cases"][f"walk-{model}-ar-262144"]["rows"],
+                      review["cases"][f"walk-{model}-mtp-262144"]["rows"],strict=True) if a["ids"] != b["ids"]]
     return dict(build=BUILD, window=record, corpus_sha256=plan["tokens_sha256"],
                 historic_plan_sha256=old["plan_sha256"], cases=result, different_ar_mtp=cross,
                 trial_witnesses={k:v["raw_sha256"] for k,v in review["cases"].items()})
@@ -100,5 +109,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("evidence",type=Path)
     cli.add_argument("validation",type=Path)
+    cli.add_argument("--model", choices=CAMPAIGNS, default="q2")
     arg = cli.parse_args()
-    print(json.dumps(report(arg.evidence,arg.validation),indent=2,sort_keys=True,allow_nan=False))
+    print(json.dumps(report(arg.evidence,arg.validation,arg.model),indent=2,sort_keys=True,allow_nan=False))

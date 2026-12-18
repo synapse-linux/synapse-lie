@@ -1,3 +1,40 @@
+## December 18 — Point prefill attention traced on the original binaries
+
+The October and integrated executables each ran one profiled
+C1 request on the original UD-Q4_K_XL shards with physical
+PP2048, chunk2048, capacity 4096 and AR TG1. Both jobs used the
+same gfx1150 host, retained Fedora 43 ROCm 10 image and input.
+Each reproduced its own unprofiled TG128 prefill logits hash
+and first output ID. Both selected ID 760 at that boundary.
+The prefill logits already differ between the two executables.
+
+| Executable | Reached attention kernel | Dispatches | Summed kernel time (ms) | Profiled core PP time (ms) |
+| --- | --- | ---: | ---: | ---: |
+| October | `WmmaCausalAttentionKernel<16,16,false,false>` | 12 | 199.727 | 4,758.397 |
+| Integrated | `AttentionPointDenseFullTiles` | 12 | 892.068 | 5,177.828 |
+
+Attention adds 692.341 ms of device work, while the profiled
+PP interval grows 419.431 ms. The two binaries also differ in
+other operators and transfers. Summed device durations can
+overlap. The unprofiled PP gaps below remain the performance
+reference. This trace isolates a major cost of the selected
+F32 prefill path. It leaves absolute task quality and the
+location of the first differing operator output open.
+
+Keep the current F32 rule established by `b7344f790` and the
+passing Point dense specialization. The earlier opt-in WMMA
+test changed generated IDs and did not reproduce the October
+stream. The next correctness gate is a paired operator-boundary
+comparison that preserves the F32 and continuation contracts.
+
+R1 refused to stage before GPU work because its runner still
+named the wrong predecessor directory. The frozen r2 bound the
+verified October replay release. Both profiled jobs exited 0.
+Each verified ten sealed files and two independent release
+checks. Last Point release
+`63deb1cb659768172b91fedb1c385f80fb5d3215e1f32fdaa2e9268c459c3596`.
+Replay with `python3 -B tools/qualification/point_prefill_route.py evidence`.
+
 ## December 18 — Point original binary replay in the current container
 
 The archived October bench matches its published SHA256
@@ -73,6 +110,20 @@ check before assigning it to the draft kernel. The current AR pooled PP is 2.42%
 December 12 unified arm. The long curves are single observations
 per build and mode. Use a matched repetition to resolve that
 last difference. Keep the current Q4 walk open.
+
+The sealed Q2 records localize the AR deficit. Pooled PP for
+increments after 32K through 64K is 1,365.6 on December 12
+unified and 1,198.9 on the integrated build, against 1,201.2
+on the December 12 retained arm. This band accounts for
+3.336 s of the full difference. Across increments after 128K
+through 256K, integrated AR adds 11.981 s over unified and
+saves 0.464 s over retained. Integrated MTP saves 3.239 s
+over unified across the same late band. The actual command
+environments agree with the archived controls. Repeat AR
+through 64K at the same 262,273 allocation with the exact
+December 12 and integrated binaries and reversed orders,
+then profile the reached routes if the gap repeats. An 8K
+repeat would omit the strongest separation.
 
 Independent review, 38 hashes and external retirement passed.
 The first local summary compared the JSON-array digest in the
