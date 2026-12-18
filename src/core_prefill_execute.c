@@ -8,11 +8,12 @@
 
 /* Optional synchronous provider hint. Only the owner knows whether restore
  * actually missed and the job holds the cold interval. Never carry the hint
- * across calls, even if the provider refuses the first chunk. */
+ * across calls. Recheck every chunk, including after an asynchronous wait. */
 extern void lie_sequence_isolated_prefill(lie_sequence *, bool) __attribute__((weak));
 
-static bool isolated_first_chunk(const lie_core *w, const lie_job *j) {
-    return w->prompt.owner == j && w->prompt.cold && !j->fed && !j->replay_until &&
+static bool isolated_cold_chunk(const lie_core *w, const lie_job *j) {
+    return w->prompt.owner == j && w->prompt.cold && !j->replay_until &&
+           !j->info.checkpoint_replay_calls &&
            !j->explicit_checkpoint && !j->resume_checkpoint && !j->info.cached_tokens &&
            !w->options.live_session_cache && !w->options.prefix_cache_bytes && !w->store &&
            !j->request.image_count && !j->schedule && !w->steering_path;
@@ -98,7 +99,7 @@ static lie_status dispatch_prefill_call(lie_core *w, lie_job *j, size_t add,
 
   uint64_t started = 0;
   bool started_ok = lie_worker_clock_ns(&started);
-  const bool isolated = lie_sequence_isolated_prefill && isolated_first_chunk(w, j);
+  const bool isolated = lie_sequence_isolated_prefill && isolated_cold_chunk(w, j);
   if (isolated) lie_sequence_isolated_prefill(j->sequence, true);
   lie_status rc =
       lie_sequence_prefill(j->sequence, j->prompt, j->fed + add, error);

@@ -389,10 +389,24 @@ if(ar_quad_owner_gate LESS 0 OR ar_quad_weight_gate LESS 0)
 endif()
 string(JSON paired_executor_header GET "${paired_changed}" src/models/qwen38_flash_next/kernels/rocm/executor.hpp)
 string(FIND "${paired_engine}"
-  "if (options.decode_concurrency == 8 && options.max_context == 16384 &&\n            exec.max_batch == 2048 && !(m->vision_ && *m->vision_) &&\n            lie_kernel_variant_enabled(automatic_c8, c8_setting)) {\n          exec.lie_c8_q4_f32_automatic = automatic_c8;\n          const auto& layers = m->weights_->layers;\n          exec.lie_c8_q4_f32_prefill = layers.size() == 48"
+  "if (options.decode_concurrency == 8 && options.max_context == 16384 &&\n            exec.max_batch == 2048 && !(m->vision_ && *m->vision_)) {"
   c8_q4_owner)
+foreach(binding IN ITEMS
+    "return layers.size() == 48 &&"
+    "layer.ffn_gate_exps.type == gate && layer.ffn_up_exps.type == gate &&"
+    "layer.ffn_down_exps.type == down"
+    "const bool q4 = matches(core::GgmlType::kQ4_K, core::GgmlType::kMXFP4)"
+    "const bool q2 = matches(core::GgmlType::kIQ2_XXS, core::GgmlType::kQ2_K)"
+    "exec.lie_c8_q4_f32_prefill = q4 && lie_kernel_variant_enabled(automatic_c8, c8_setting)"
+    "exec.lie_c8_q2_f32_dense = q2 && lie_kernel_variant_enabled(\n              false, std::getenv(\"LIE_DIAG_QWEN_Q2_C8_F32_PREFILL\"))"
+    "exec.lie_c8_f32_sparse = (q2 || q4) && lie_kernel_variant_enabled(\n              false, std::getenv(\"LIE_DIAG_QWEN_C8_F32_SPARSE\"))")
+  string(FIND "${paired_engine}" "${binding}" has_c8_binding)
+  if(has_c8_binding LESS 0)
+    message(FATAL_ERROR "Missing C8 prefill admission ${binding}")
+  endif()
+endforeach()
 string(FIND "${paired_executor}"
-  "(options_.lie_c1_f16_stack || mtp_f32_prefill ||\n       (options_.lie_c8_q4_f32_prefill &&\n        (!options_.lie_c8_q4_f32_automatic || s.lie_isolated_prefill) &&\n        lie_qwen_attention_q4_c8_dense_prefill(&f32_request, antirez_attention && !antirez_q2)))"
+  "(options_.lie_c1_f16_stack || mtp_f32_prefill ||\n       lie_qwen_attention_c8_cold_prefill(&f32_request, s.lie_isolated_prefill,\n           options_.lie_c8_q2_f32_dense && antirez_q2, options_.lie_c8_f32_sparse) ||\n       (options_.lie_c8_q4_f32_prefill &&\n        (!options_.lie_c8_q4_f32_automatic || s.lie_isolated_prefill) &&\n        lie_qwen_attention_q4_c8_dense_prefill(&f32_request, antirez_attention && !antirez_q2)))"
   c8_q4_prompt)
 string(REGEX MATCHALL "options_\\.lie_c8_q4_f32_prefill" c8_q4_consumers "${paired_executor}")
 list(LENGTH c8_q4_consumers c8_q4_count)

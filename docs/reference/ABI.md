@@ -4498,8 +4498,8 @@ SSD identity includes the Q4 diagnostic environment.
 
 With the override absent, require the C17 row reader to have selected
 and reused the existing 102,400,491,520-byte table. This is weight
-storage, separate from prompt KV. The synchronous core marks only the
-first call of a cold owner after restore classification. The mark is
+storage, separate from prompt KV. The synchronous core marks each
+ordinary call of a cold owner after restore classification. The mark is
 private to that sequence and is cleared on return, including errors.
 Withhold it during replay, checkpoint operations, steering, image
 requests and whenever live, RAM or SSD state retention is enabled.
@@ -4511,11 +4511,24 @@ The C17 guard `lie_qwen_attention_q4_c8_dense_prefill` validates
 the initial full dense prompt chunk and the attention geometry.
 Use the existing head-group dispatch only under ordinary prompt
 admission. This includes AR and eligible shared lazy MTP target
-prefill. Later sparse chunks, partial rows, draft and verification
-work, decode and last-only calls retain their prior selection.
+prefill. The Q4 dense control does not select later sparse chunks, partial
+rows, draft or verification work, decode or last-only calls.
 The switch never sets the C1 MTP mode or enables speculation.
 Compare the automatic route separately from forced diagnostic runs.
 The cold owner still spans the entire prompt including later chunks.
+
+### Isolated C8 prefill diagnostics
+
+On the same gfx1151 provider, two independent switches default off.
+`LIE_DIAG_QWEN_Q2_C8_F32_PREFILL=1` selects the dense first chunk
+for original IQ2_XXS / IQ2_XXS / Q2_K routed layers.
+`LIE_DIAG_QWEN_C8_F32_SPARSE=1` selects sparse chunks starting at
+2,048, 4,096 and 6,144 on that layout or the Q4 layout above.
+Both require the synchronous cold mark even when explicitly enabled.
+The provider verifies all 48 layers. The C17 planner also checks
+the 2,048-row geometry, 16K capacity and sparse mask coverage.
+Neither switch changes decode or requests a different scheduler.
+An eligible chunk never extends the mark to the next call.
 
 ### Qualified F32 head-group prefill on gfx1151
 

@@ -1,3 +1,22 @@
+## December 18 — Isolate Q2 C8 attention cost
+
+**G01.B / ECO-P0-02, 05.** In the historical 8K Q2 MTP trace
+(`6975adca9`, old scheduling), generic attention consumed
+2.638 of 11.798 summed kernel seconds in eight dense chunks
+and 15.900 of 43.857 in 24 sparse chunks. Count from each
+PP2048 embedding to its vocabulary projection. These diagnostic
+durations neither measure wall time nor predict the gain on the
+current scheduler. Reproduce from the sealed trace with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_prefill_attention.py evidence`.
+
+The old first-call-only mark failed the multi-chunk fixture (exit 8).
+The scheduler, attention planner, provider recipe, sanitizer and
+trace accounting checks now pass. [Two opt-in controls](reference/ABI.md#isolated-c8-prefill-diagnostics)
+isolate each phase. Compare current default and sparse first on the
+same cold prompts, then isolate dense. Require identical output
+and separate state checks before rollout. CPU logs are under
+`evidence/g01-c8-prefill-selection-20261218-r1/`.
+
 ## December 18 — Q2 C1 independent prefill paths through 32K
 
 Halo Q2 C1 diagnostic through 32K. All 10,240 output IDs matched

@@ -605,6 +605,45 @@ static int mtp_first_chunk_default() {
  c8.context_capacity = 16384;
  c8.mask_words = c8.context_capacity / 128;
  CHECK(lie_qwen_attention_q4_c8_dense_prefill(&c8, true));
+ CHECK(!lie_qwen_attention_c8_cold_prefill(nullptr, true, true, true));
+ for (unsigned flags = 0; flags < 8; ++flags) {
+  const bool isolated = flags & 1, dense = flags & 2, sparse = flags & 4;
+  for (unsigned i = 0; i <= 4; ++i) {
+   auto request = c8;
+   request.start_pos = i * chunk;
+   request.sparse = i != 0;
+   const auto admitted = [&]() {
+    return lie_qwen_attention_c8_cold_prefill(&request, isolated, dense, sparse);
+   };
+   CHECK(admitted() == (isolated && i < 4 && (i ? sparse : dense)));
+   request.sparse = !request.sparse;
+   CHECK(!admitted());
+   request.sparse = i != 0;
+   ++request.start_pos;
+   CHECK(!admitted());
+   --request.start_pos;
+   request.ordinary_prefill = false;
+   CHECK(!admitted());
+   request.ordinary_prefill = true;
+   request.last_only = true;
+   CHECK(!admitted());
+   request.last_only = false;
+   if (i) {
+    request.mask_words = 0;
+    CHECK(!admitted());
+    request.mask_words = c8.mask_words;
+   }
+   for (unsigned n : {1u, 2u, 8u, 16u, 2047u, 2049u}) {
+    request.rows = n;
+    CHECK(!admitted());
+   }
+   request.rows = chunk;
+   for (unsigned cap : {4096u, 8192u, 16383u, 16385u, 262273u}) {
+    request.context_capacity = cap;
+    CHECK(!admitted());
+   }
+  }
+ }
  CHECK(!lie_qwen_attention_q4_c8_dense_prefill(nullptr, true));
  CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&qualified, true));
  CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&c8, false));

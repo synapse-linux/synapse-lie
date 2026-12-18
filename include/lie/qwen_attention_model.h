@@ -96,6 +96,10 @@ bool lie_qwen_attention_mtp_f32_prefill_default(const lie_qwen_attention_model_r
  * at the measured 16K allocation only. No draft or decode policy input. */
 bool lie_qwen_attention_q4_c8_dense_prefill(const lie_qwen_attention_model_request *request,
                                           bool antirez_q4);
+/* Independent cold-owner routes at C8. The engine admits the weight
+ * family once. Neither switch grants ownership or enables decode. */
+bool lie_qwen_attention_c8_cold_prefill(const lie_qwen_attention_model_request *request,
+                                        bool isolated, bool dense, bool sparse);
 /* Original Q2 wave-local keys at the measured 256K allocation. */
 bool lie_qwen_attention_q2_wave_keys_default(const lie_qwen_attention_model_request *request);
 /* Original Q4 four-head finalization at the measured 256K allocation. */

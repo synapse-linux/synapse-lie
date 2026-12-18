@@ -18,6 +18,8 @@ pauses decode. After release up to eight eligible sequences can decode
 together. A full KV hit skips prefill. Direct C1 and single-user benchmarks keep
 `fair`. Check the `scheduler_policy` fields before comparing historical
 benchmark results.
+On Halo, the [C8 attention diagnostics](docs/reference/ABI.md#isolated-c8-prefill-diagnostics)
+separate the first prompt chunk from later chunks. Both new switches default off.
 The [Spark Q2 staggered HTTP check](docs/PROGRESS.md#december-18--spark-q2-staggered-http-turns)
 found one prompt at a time, zero decode starts during ten cold turns
 and 47 eight-row decode batches. All 11 completed responses matched

@@ -9,14 +9,14 @@
 #include <time.h>
 /* Only one fixture core at a time. Read the counters after its worker stops. */
 static lie_sequence *isolated_sequence;
-static unsigned isolated_calls, prefill_before, isolated_at[LIE_SCHEDULER_ROWS];
+static unsigned isolated_calls, prefill_before, isolated_at[3*LIE_SCHEDULER_ROWS];
 void lie_sequence_isolated_prefill(lie_sequence *sequence, bool active) {
     assert(sequence);
     if(active) {
         assert(!isolated_sequence);
         isolated_sequence=sequence;
         prefill_before=fake_calls_snapshot().prefill;
-        if(isolated_calls<LIE_SCHEDULER_ROWS) isolated_at[isolated_calls]=prefill_before;
+        if(isolated_calls<3*LIE_SCHEDULER_ROWS) isolated_at[isolated_calls]=prefill_before;
         ++isolated_calls;
     } else {
         assert(isolated_sequence==sequence);
@@ -489,14 +489,14 @@ static void isolated_prefill_scope(void){
         lie_job_release(job);
     }
     stop(core);
-    assert(!isolated_sequence && isolated_calls==2);
-    assert(isolated_at[0]==3 && isolated_at[1]==9);
+    assert(!isolated_sequence && isolated_calls==4);
+    assert(isolated_at[0]==3 && isolated_at[1]==4 && isolated_at[2]==5 && isolated_at[3]==9);
     core=start_with(LIE_SCHEDULE_COLD_EXCLUSIVE,LIE_SCHEDULER_ROWS,1u<<20);
     lie_job *miss=submit(core,6,1);
     retired(miss);
     lie_job_release(miss);
     stop(core);
-    assert(!isolated_sequence && isolated_calls==2);
+    assert(!isolated_sequence && isolated_calls==4);
 }
 /* Give successive users output budgets from eight tokens down to one.
  * All can then decode together after the eighth release. The one-token
@@ -714,8 +714,8 @@ int main(void){
     isolated_prefill_scope();
     for(unsigned keep=0;keep<2;++keep){
         cold_fifo_at_capacity(keep!=0);
-        assert(!isolated_sequence && isolated_calls==LIE_SCHEDULER_ROWS);
-        for(unsigned i=0;i<LIE_SCHEDULER_ROWS;++i)assert(isolated_at[i]==3*i);
+        assert(!isolated_sequence && isolated_calls==3*LIE_SCHEDULER_ROWS);
+        for(unsigned i=0;i<3*LIE_SCHEDULER_ROWS;++i)assert(isolated_at[i]==i);
     }
     mixed_ram_at_capacity();validated_reuse();rejected_restore();cold_fatal_prefill_retires_peers();
     puts("Mixed arrivals, live controls, cancelled/faulted frontiers and batch trace: PASS (NOT-INFERENCE)");}
