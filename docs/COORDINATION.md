@@ -1,3 +1,12 @@
+## December 18 — Integrated Strix Point checkpoint released
+
+Manifest `2a193626d28081861eb6cec6fa89e3f332e3e22a931e22a1de476c7be4b563d8`.
+Masked identity and native benchmark exited 0. Seven sealed files,
+two external lock and retirement scans, unchanged model metadata,
+empty KFD and owned payload retirement verified. Point router stays
+inactive. Strong `a366f850664aa61f9701b2966a0d2c14e74a010f05ff0ab86a7f9155f865e82e`. Release `db2b6a4df101ecaab83389719aaa2992803d066d2fdade2d8cd7b721ed7a04ae` at 14:21:21 UTC.
+No active Point job or reservation.
+
 ## December 18 — Integrated Strix Point C1 and C8 checkpoint
 
 Scope `g01-point-integrated-20261218-r1`, manifest

@@ -1,3 +1,35 @@
+## December 18 — Integrated Strix Point checkpoint
+
+The integrated `a837bf91b` gfx1150 build ran original Unsloth
+UD-Q4_K_XL on Point in the retained ROCm 10 image. The test
+used direct reactive multi, physical PP2048, chunk2048, AR TG128,
+capacity 4096, one warmup and three measured repetitions per width.
+The C8 rates are aggregate.
+
+| Width | October PP / TG | December control PP / TG | Integrated PP / TG | PP vs October |
+| --- | ---: | ---: | ---: | ---: |
+| C1 | 479.881 / 10.440 | 449.272 / 10.431 | 450.909 / 10.436 | −6.04% |
+| C8 | 474.092 / 32.837 | 443.167 / 32.925 | 442.991 / 32.803 | −6.56% |
+
+All eight C1/C8 samples, including warmups, match both December
+logit hashes and all 128 output IDs per sequence, with full-width
+decode confirmed for C8. The first different ID from October is
+still at zero-based index 11 (30825 → 4364). The integrated PP
+ranges are 448.772–451.938 at C1 and 442.901–443.534 at C8.
+Both overlap the December control ranges. The latest decode is
+within 0.11% of October at both widths. The PP gap against
+October and the quality effect of its different output remain open.
+
+Peak observed device GTT usage was 81.93 GiB. Maximum sampled
+temperature 81 °C. All seven sealed files verified. The external
+check reacquired the same Point lock twice and verified retirement,
+unchanged model metadata and empty KFD. Release at 14:21:21 UTC.
+Strong `a366f850664aa61f9701b2966a0d2c14e74a010f05ff0ab86a7f9155f865e82e`, release `db2b6a4df101ecaab83389719aaa2992803d066d2fdade2d8cd7b721ed7a04ae`.
+
+Replay locally from `worktrees/g01-unified-qualification` with
+`python3 -B evidence/g01-point-integrated-20261218-r1/review.py evidence/g01-point-integrated-20261218-r1`.
+The original runtime, container and logs are bound by the receipts.
+
 ## December 18 — Stream bounded Halo release walk receipts
 
 The integrated `e53de50f4` HIP build repeats the published Q2 C1
