@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: MIT -->
 # Synapse LIE
 
-[0.1.0-alpha release notes](docs/releases/0.1.0-alpha.md) · [Quickstart](docs/guides/USAGE.md) · [Model support](docs/guides/MODELS.md)
+[0.1.1-alpha release notes](docs/releases/0.1.1-alpha.md) · [0.1.0-alpha release notes](docs/releases/0.1.0-alpha.md) · [Quickstart](docs/guides/USAGE.md) · [Model support](docs/guides/MODELS.md)
 
 On Strix Halo gfx1151, the optimized Qwen Flash Next provider selects
 guarded multi-session AR and greedy MTP decode for the admitted original
