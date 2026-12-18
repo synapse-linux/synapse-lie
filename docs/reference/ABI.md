@@ -1686,6 +1686,16 @@ the profile and Chat choices. With two to eight users the default is
 and `--scheduler cold-exclusive` to request exclusivity explicitly. The
 single-user corpus walk keeps its existing policy and rejects this override.
 
+The native `corpus-walk` sample in `tools/lie-bench.c` uses a fixed
+sequence order. At C8 each of the eight sequences finishes every chunk
+of its prompt increment before the next sequence starts. Only then can
+the decode loop start. PP divides eight times the increment length by
+the elapsed time of that serial phase. The timer excludes the subsequent
+logits read, checkpoint capture and replay. In the reactive server,
+eligible decode rows can also advance **between** complete cold prompts.
+A validated partial hit keeps one serial prefill turn for the suffix
+and allows eligible decode work when no cold prompt holds exclusion.
+
 The requested `identity.scheduler_policy` and the observed
 `core_ready.scheduler_policy` must match before sampling. The native and
 Python reports accept legacy pairs with both fields absent. They reject

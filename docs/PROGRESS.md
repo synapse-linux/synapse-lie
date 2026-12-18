@@ -1,3 +1,31 @@
+## December 18 — Guard the serial C8 corpus walk
+
+G01.C, ECO-SCHED-02-P0. The native walk already completes each prompt
+before moving to the next sequence. Added a synthetic backend check in
+`tests/bench_executor.c` for exactly three 128-token chunks per prompt.
+`tests/test_walk_bench.c` exercises eight sequences at one cold frontier,
+then 16 eight-row decode calls, 128 rows and no single calls. Separate
+core tests cover the server's staggered requests, RAM reuse, cancellation
+and cold exclusion. See [multi-user scheduling](reference/ABI.md#multi-user-benchmark-scheduling).
+
+The six focused CPU tests passed normally and with ASan/UBSan. Temporary
+copies alternating the chunks or starting decode after the first prompt
+both failed. The unmodified control passed. The first mutation harness
+used too little corpus input and failed before the phase under test.
+The corrected harness uses the contract test's 2,048-byte input.
+Replay from the unified worktree root with the existing normal and
+sanitizer build trees.
+
+~~~sh
+d=evidence/g01-serial-corpus-guard-20261218-r1
+bash "$d/run.sh" normal
+bash "$d/run.sh" sanitizer
+python3 -B "$d/negative.py"
+~~~
+
+These checks cover call order and counts. No production dispatch or
+timing change.
+
 ## December 18 — Spark prefill and decode storage
 
 G01.B/C, ECO-P0-04/05, SP14/17/18. One prefill turn runs through

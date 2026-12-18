@@ -233,6 +233,19 @@ int main(int argc,char **argv){
           "real C4 ready batches and matching output");
   report(argv[2],modern_c4,"corpus-c4-report",0,NULL);
   json_object_put(m4);c2[16]="2";
+  char serial_c8[2600];path(serial_c8,"serial-c8.jsonl");
+  char *c8[]={argv[1],"-m",":serial-walk:","--suite","corpus-walk",
+    "--prompt-file",corpus,"--ctx-start","384","--ctx-max","384",
+    "--step-incr","384","--prefill-chunk","128","--ctx-alloc","512",
+    "--concurrency","8","--gen-tokens","16","--output",serial_c8,NULL};
+  run(c8,0);
+  json_object *m8=load(serial_c8),*eight=nth(m8,"sample",0);
+  require(count(m8,"sample")==1&&nb_number(eight,"users")==8&&
+          nb_number(eight,"prefill_tokens_per_user")==384&&
+          nb_number(eight,"decode_batches")==16&&nb_number(eight,"decode_batch_rows")==128&&
+          nb_number(eight,"decode_single_calls")==0,
+          "C8 completes eight serial three-chunk prompts before full decode batches");
+  json_object_put(m8);
   char modern_eos[2600];path(modern_eos,"corpus-c2-eos.jsonl");
   c2[2]=":eos:";c2[18]=modern_eos;run(c2,0);c2[2]=":fixture:";
   json_object *eos_fixed=load(modern_eos);
