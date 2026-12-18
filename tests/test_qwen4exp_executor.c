@@ -133,7 +133,7 @@ lie_status lie_cuda_qwen4exp_runtime_sampling_begin(lie_cuda_qwen4exp_runtime *r
 lie_status lie_cuda_qwen4exp_runtime_sampling_advance(lie_cuda_qwen4exp_runtime *r,uint32_t *ready,int32_t *t,lie_error *e){(void)r;(void)e;*ready=1;*t=pick;return LIE_OK;}
 int lie_cuda_qwen4exp_runtime_sampling_fd(const lie_cuda_qwen4exp_runtime *r,unsigned k){(void)r;(void)k;return -1;}
 lie_status lie_cuda_qwen4exp_runtime_checkpoint_logits_read(lie_cuda_qwen4exp_runtime *r,float *x,size_t n,lie_error *e) {
-    (void)e;assert(r&&n==config.vocabulary);for(size_t i=0;i<n;++i)x[i]=(float)(i+active_slot);return LIE_OK;
+    (void)e;assert(r&&n==config.vocabulary);for(size_t i=0;i<n;++i)x[i]=(float)(i%128+active_slot);return LIE_OK;
 }
 lie_status lie_cuda_qwen4exp_runtime_sampling_configure_slots(lie_cuda_qwen4exp_runtime *r,
     const lie_cuda_qwen4exp_sampling_slots_options *o,lie_error *e) {
@@ -187,6 +187,87 @@ static void *wrong_thread(void *q) {
     assert(lie_cuda_qwen4exp_model_profile_snapshot(((lie_sequence *)q)->model,&p,&e)==LIE_WRONG_OWNER);
     assert(!memcmp(&p,&saved,sizeof(p)));return NULL;
 }
+#if LIE_SPARK_QSA_MULTISLOT_PREFILL
+/* The runtime and transfer are separate fixtures. Use different head values
+ * for each slot to catch captures that consult the last device head. */
+static int slot_cookie[4];
+static unsigned writes;
+lie_status lie_qwen4exp_state_config(const lie_qwen4exp_gguf *m,lie_qwen_mlx_config *o,lie_error *e) {
+    (void)e;assert(m);o->vocab=config.vocabulary;o->layers=1;return LIE_OK;
+}
+lie_status lie_cuda_qwen_checkpoint_extend(lie_state_layout *l,const lie_qwen_mlx_config *c,
+                                            uint32_t bits,lie_error *e) {
+    (void)e;assert(l&&c&&bits==8);return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_runtime_checkpoint_slot(lie_cuda_qwen4exp_runtime *r,uint32_t slot,
+    uint32_t position,lie_cuda_qwen_state **state,lie_error *e) {
+    (void)e;assert(r&&((slot==1&&position==2)||(slot==3&&!position)));
+    *state=(void *)&slot_cookie[slot];return LIE_OK;
+}
+lie_status lie_cuda_qwen_checkpoint_read(lie_cuda_qwen_state *s,const lie_state_layout *l,
+                                        void *payload,size_t bytes,lie_error *e) {
+    (void)e;assert(s==(void *)&slot_cookie[1]&&l&&payload&&bytes);return LIE_OK;
+}
+lie_status lie_cuda_qwen_state_cache_ensure(lie_cuda_qwen_state *s,uint32_t n,lie_error *e) {
+    (void)e;assert(s==(void *)&slot_cookie[3]&&n==2);return LIE_OK;
+}
+lie_status lie_cuda_qwen_checkpoint_write(lie_cuda_qwen_state *s,const lie_state_layout *l,
+                                         const void *payload,size_t bytes,lie_error *e) {
+    (void)e;assert(s==(void *)&slot_cookie[3]&&l&&payload&&bytes);++writes;return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_runtime_checkpoint_slot_logits_write(lie_cuda_qwen4exp_runtime *r,
+    uint32_t slot,uint32_t position,const float *head,size_t n,lie_error *e) {
+    (void)e;assert(r&&slot==3&&position==2&&n==config.vocabulary&&writes==1);
+    for(size_t i=0;i<n;++i)assert(head[i]==(float)(i%128+1));
+    active_slot=1; /* Simulate restoring the slot-one values into slot three. */
+    return LIE_OK;
+}
+lie_status lie_cuda_qwen4exp_runtime_checkpoint_state(lie_cuda_qwen4exp_runtime *r,
+    lie_cuda_qwen_state **s,lie_error *e){(void)r;(void)s;(void)e;abort();}
+lie_status lie_cuda_qwen4exp_runtime_checkpoint_logits_write(lie_cuda_qwen4exp_runtime *r,
+    const float *x,size_t n,lie_error *e){(void)r;(void)x;(void)n;(void)e;abort();}
+lie_status lie_cuda_qwen_checkpoint_read_q2_c1(lie_cuda_qwen_state *s,const lie_state_layout *l,
+    void *p,size_t n,lie_error *e){(void)s;(void)l;(void)p;(void)n;(void)e;abort();}
+const lie_qwen4exp_layer *lie_qwen4exp_gguf_layer(const lie_qwen4exp_gguf *m,uint32_t layer) {
+    (void)m;(void)layer;abort();
+}
+
+static void check_checkpoint(lie_model *m,lie_sequence **peers) {
+    lie_sequence *dst=NULL;lie_state_layout l={0};lie_error e={0};
+    const lie_qwen4exp_config original=config;
+    assert(lie_sequence_create(m,&dst,&e)==LIE_OK&&dst->slot==3);
+    m->state_domain=27;m->plan.resolved.kv_bits=8;
+    config.expert_width=config.down_physical_width=640;
+    assert(lie_sequence_state_describe(peers[1],NULL,&l,&e)==LIE_UNSUPPORTED);
+    config.down_physical_width=768;
+    assert(active_slot==2&&lie_sequence_state_describe(peers[1],NULL,&l,&e)==LIE_OK);
+    uint64_t n=0;assert(l.model_data[2]==4&&lie_state_validate(&l,&n));
+    char *payload=calloc(1,n);assert(payload);
+    assert(lie_sequence_state_read(peers[1],&l,payload,n,&e)==LIE_OK&&active_slot==2);
+    l.model_data[2]=8;
+    assert(lie_sequence_state_write(dst,&l,payload,n,&e)==LIE_INVALID);
+    l.model_data[2]=4;
+    dst->cache_scope[0]=1;
+    assert(lie_sequence_state_write(dst,&l,payload,n,&e)==LIE_INVALID);
+    dst->cache_scope[0]=0;
+    float *head=(float *)(void *)(payload+state_part(&l,LIE_STATE_LOGITS)->offset);
+    assert(head[0]==1.0f);
+    head[0]=0.1f;
+    assert(lie_sequence_state_write(dst,&l,payload,n,&e)==LIE_INVALID);
+    head[0]=INFINITY;
+    assert(lie_sequence_state_write(dst,&l,payload,n,&e)==LIE_INVALID);
+    assert(!dst->started&&!writes&&!m->failed&&active_slot==2);
+    head[0]=1.0f;
+    assert(lie_sequence_state_write(dst,&l,payload,n,&e)==LIE_OK);
+    assert(dst->ready&&writes==1&&dst->count==2&&dst->cached_token==251);
+    assert(!memcmp(dst->prefix,peers[1]->prefix,2*sizeof(int32_t)));
+    assert(!memcmp(dst->cached_logits,peers[1]->cached_logits,config.vocabulary*sizeof(float)));
+    assert(lie_sequence_state_write(dst,&l,payload,n,&e)==LIE_INVALID);
+    assert(lie_sequence_close(&dst,&e)==LIE_OK);
+    free(payload);config=original;
+}
+#endif
+
 int main(void) {
     char path[]="/tmp/lie-executor-fixture-XXXXXX";int fd=mkstemp(path);assert(fd>=0);close(fd);fixture(path);
     lie_model m={.owner=pthread_self(),.model=(void *)&config,.width=1};lie_error e={0};
@@ -255,6 +336,9 @@ int main(void) {
         assert(lie_sequence_prefill(seq[i],ids,2,&e)==LIE_OK);
     }
     assert(seq[0]->runtime==seq[1]->runtime&&seq[1]->runtime==seq[2]->runtime);
+#if LIE_SPARK_QSA_MULTISLOT_PREFILL
+    check_checkpoint(&m,seq);
+#endif
     profile_check(&m,1);
     lie_sequence *order[]={seq[2],seq[0],seq[1]};lie_decode_outcome results[3];
     const int before_calls=calls;

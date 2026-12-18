@@ -2010,7 +2010,7 @@ lie_status lie_cuda_qwen4exp_runtime_checkpoint_slot(
 static lie_status checkpoint_logits(lie_cuda_qwen4exp_runtime *r,
     float *values,size_t count,int restore,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
-    if(!values||count!=r->vocabulary||r->sampling_active||r->grammar_pending||
+    if(!values||!count||count!=r->vocabulary||r->sampling_active||r->grammar_pending||
        (restore?r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE:
         r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits)||
        !r->compute.head.logits.data)
@@ -2032,13 +2032,15 @@ static lie_status checkpoint_logits(lie_cuda_qwen4exp_runtime *r,
                     return fail(e,LIE_INVALID,"Qwen4Exp checkpoint logits are not exact BF16 values");}
                 bf16[i]=(uint16_t)(bits>>16);
             }
-        }
-        s=cuda_ok(cudaMemcpy(restore?r->compute.head.logits.data:bf16,
-            restore?bf16:r->compute.head.logits.data,count*sizeof(*bf16),
-            restore?cudaMemcpyHostToDevice:cudaMemcpyDeviceToHost),e);
-        if(s==LIE_OK&&!restore)for(size_t i=0;i<count;++i) {
-            uint32_t bits=(uint32_t)bf16[i]<<16;
-            memcpy(&values[i],&bits,sizeof(bits));
+            s=cuda_ok(cudaMemcpy(r->compute.head.logits.data,bf16,
+                count*sizeof(*bf16),cudaMemcpyHostToDevice),e);
+        } else {
+            s=cuda_ok(cudaMemcpy(bf16,r->compute.head.logits.data,
+                count*sizeof(*bf16),cudaMemcpyDeviceToHost),e);
+            if(s==LIE_OK)for(size_t i=0;i<count;++i) {
+                uint32_t bits=(uint32_t)bf16[i]<<16;
+                memcpy(&values[i],&bits,sizeof(bits));
+            }
         }
         free(bf16);
     }

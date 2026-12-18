@@ -1904,6 +1904,7 @@ if(BUILD_TESTING)
     target_link_options(${target} PRIVATE -Wl,--gc-sections)
     target_link_libraries(${target} PRIVATE lie_qwen_gguf_tokenizer lie_qwen_chat lie_sampling Threads::Threads)
   endforeach()
+  target_sources(test-qwen4exp-executor-multislot PRIVATE src/state_layout.c)
   target_compile_definitions(test-qwen4exp-executor-multislot PRIVATE
     LIE_SPARK_QSA_MULTISLOT_PREFILL=1 LIE_SPARK_QSA_REFINE_PREFILL=1
     LIE_SPARK_QSA_NATIVE_SCORE=1 LIE_SPARK_QSA_NATIVE_SELECT=1)
