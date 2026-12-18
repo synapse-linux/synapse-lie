@@ -1,3 +1,95 @@
+## December 18 — Spark prefill and decode storage
+
+G01.B/C, ECO-P0-04/05, SP14/17/18. One prefill turn runs through
+all chunks of a prompt. Cold prefill also suspends decode, starting
+after retirement of an already accepted batch. A validated cached
+suffix keeps its own serial turn but does not impose a cold pause.
+The [core contract](reference/ABI.md) covers cold, partial and full hits.
+
+### One active sequence with eight resident states
+
+At `01c2806c8` the first original Q2 AR control stopped on a device
+workspace refusal with automatic memory reserve. No timed sample.
+The next probe reserved 6 GiB in both arms. With the private link
+wrapper in `tools/qualification/spark-serial-slots.cmake`, four
+independent walks reserved eight states while advancing one prompt.
+The cold PP2048 medians were 1,677.20 and 1,716.98 tokens/s with
+opposite pair signs. The next 131,072 tokens reached 1,939.35 and
+2,034.82 PP with gains in both pairs, ending at 133,120. Replay
+of the prefix was excluded. All 128 selected IDs and prefill and
+decode logits at each frontier matched. This is a long increment
+diagnostic. The QSA option affects eligible prefill only.
+
+### Eight active sequences
+
+In `912417322` the shared GDN cycle now reserves one row per distinct
+decode slot, exactly the paired binding contract. Per-state prefill
+and the graph retain their full capacities. The shared planner prices
+mandatory metadata, pinned and device loans at admission before
+optional storage. The runtime debits those device loans once. At
+eight slots and chunk2048 the planned GDN device allocation falls
+from 5,575,419,168 to 21,788,448 bytes. The single-slot path has no
+shared owner. In the previous `src/cuda_qwen4exp_runtime.c`,
+`lie_cuda_qwen4exp_runtime_create` used the graph row capacity for
+the shared GDN owner. The new `lie_qwen4exp_plan_decode_cohort` in
+`src/cuda_qwen4exp_decode_plan.c` supplies both that constructor
+and `lie_cuda_qwen4exp_admit` in `src/cuda_qwen4exp_admission.c`.
+The actual caller in `src/cuda_qwen4exp_executor.c` passes one
+pending token per selected slot to
+`lie_cuda_qwen4exp_runtime_begin_decode_cohort`. The paired binding
+in `src/cuda_qwen4exp_state_bind.c` rejects multi-row participants.
+Tensor formats, algorithm and per-state storage remain unchanged. The first budget test caught a missing metadata refusal
+and was retained after correcting the planner. Eleven CPU tests passed
+normally and with ASan/UBSan, including the 2–16 slot host fixture.
+The server retains its eight-request limit.
+
+Four unwrapped `synapse-lie-bench` runs on original Q2 with automatic
+reserve completed. The benchmark prefills eight identical 2048-token
+prefixes serially and then submits 128 batches of eight rows. Zero
+single calls, 1024 selected tokens per walk. Aggregate median PP / TG
+is 2,411.48 / 80.71 for OFF and 2,415.05 / 81.87 for ON. The 2K
+prefill difference is within control variation. The decode change
+cannot be attributed to a prefill switch. Peer IDs and both frontier
+hashes agree within and between all four walks. Staggered HTTP
+behavior, quality, peak memory and an original-weight dispatch trace
+are separate gates. The released service is unchanged.
+
+**Reproduction.** Both checks use the full `dgx-spark-cuda-release`
+preset, KV8, native RoPE, AR, 262144 capacity, chunk2048 and TG128.
+ABBA toggles only `LIE_SPARK_QSA_MULTISLOT_PREFILL` between builds.
+Use the private include only for the first check. The second uses
+`--suite corpus-walk --ctx-start 2048 --ctx-max 2048 --step-incr 2048
+--ctx-alloc 262144 --concurrency 8 --prefill-chunk 2048 --gen-tokens 128
+--warmups 0 --repetitions 1 --rope-scaling native --restore auto`.
+Each evidence directory retains the full build, corpus, command,
+release and offline export. Both scopes passed two release scans.
+
+~~~sh
+python3 -B evidence/g01-spark-serial-qsa-model-20261218-r2/export.py
+python3 -B evidence/g01-spark-decode-plan-20261218-r1/export.py
+~~~
+
+### Numerical check across widths
+
+On `01c2806c8`, the same qualification binary with eight slots,
+6 GiB reserve and OFF policy reproduces both hashes from the
+previous comparisons. The diagnostic wraps `lie_sequence_logits`
+at link time and writes the F32 vector already read by the benchmark
+after the last timed step. All 128 IDs and the prefill hashes agree.
+At the next-token frontier, 235,181 of 248,320 logits differ with
+4.0183% relative L2 and maximum absolute error 0.875. The top ten
+IDs overlap completely and both rows select 7189. The difference
+predates the shared buffer change. It remains a quality investigation,
+with no rate claim or general numerical acceptance.
+
+The first plan correctly refused two mismatched source hashes before
+building. The second checked the archive against the old Git revision.
+A local parse during transfer failed and was repeated after collection.
+Verify the raw vectors and the two earlier hashes with
+`python3 -B evidence/g01-spark-decode-width-20261218-r2/export.py`.
+The next diagnostic should isolate the first decode step with matching
+inputs at both widths. Check which layer first changes before tuning.
+
 ## December 18 — Spark serial QSA device parity
 
 SP14/17/18, G01.B/C. Source `62a55bb44` shares the existing
@@ -27,8 +119,7 @@ without arguments and with `--native-prefill`, then both variants with
 outputs, failures and offline `python3 -B replay.py` check. All seven
 focused host checks passed in normal and sanitizer builds. LeakSanitizer
 required an untraced retry after failing under ptrace. All eight C17
-feature combinations passed syntax checks. The production eight-slot
-model, task quality, memory and trace gates remain open.
+feature combinations passed syntax checks. Original-weight follow-up is recorded above.
 
 ## December 18 — Point dense F32 prefill
 

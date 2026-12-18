@@ -1,3 +1,121 @@
+## December 18 — Development Spark width diagnostic r2 released
+
+Exit 0 at 03:52 UTC. Both captures, offline vector review and 33
+artifact hashes verified. Strong collection
+`1029cfe83560a30128ab492f2273ec0b71eaa106efe1112a7e5ae3aa5de950df`.
+All 14,089 r1 source entries were verified before removing that private
+copy and archive. The r2 build, source and archive retired. The controller
+verified container absence. Two external scans found no owned processes
+or compute clients and confirmed the original lock, unchanged Q2 metadata
+and registry `df88b3dcbb6caf70ab7f074105beddb5d690adeb50b0bacc29c7baf439113b5e`.
+No lease or future grant.
+
+## December 18 — Development Spark width diagnostic r2
+
+The r1 check below failed at the per-file hash gate before compilation.
+Its archive was correct but two file hashes came from the working tree.
+Exit 1, two clean release scans and original lock verified. Registry
+`83af80d1617108b021ab2dccfedcc0d09b3c1c13788b73fd14002301f0115d74`.
+The private r1 source copy remains alongside that run's receipt.
+
+`g01-spark-decode-width-20261218-r2`, plan
+`60ec68f4e0ba7b029e595bf52238ec0a012d119bc0c5e0817a632d2d6c228cbc`.
+03:47 UTC preflight confirmed the r1 release and all inputs. Reuse
+the r1 scope, original exclusive lock before stage, limits and release
+checks below. Recreated the file manifest from `01c2806c8` and compared
+it to the archive locally. Retire only the r1 archive and 14,089 checked
+source entries after exact verification inside this lease. Preserve the
+r1 failure receipt and logs. No future grant.
+
+## December 18 — Development Spark width diagnostic
+
+G01.B/C SP18 `g01-spark-decode-width-20261218-r1` on prior `01c2806c8`,
+plan `7719c261b34c53fac0072c5516791996f03d4d8d1b8f1be36a157fdd1078fcb5`.
+03:45 UTC control verified release, empty compute, stable metadata,
+original lease and image. Require a fresh exclusive lease and live
+GPU, boot, registry, model and thermal checks before stage. One masked
+diagnostic build, Q2 OFF, 6 GiB reserve and eight resident slots.
+One single and one eight-user AR walk. Each uses 2048 physical tokens
+per prompt, chunk2048, TG128 and capacity 262144. Capture existing
+post-timer logits with a private link probe. No performance use.
+Same 270 s per command, 1950 s overall, admission 110000 MiB, ACPI
+100 °C and GPU firmware margin above 5 °C. Collect and review under
+the original lease, retire only this private archive, build and source,
+release and check independently. No other workload, service change,
+installation, tuning or future grant.
+
+## December 18 — Development Spark decode workspace released
+
+Exit 0 at 03:42 UTC. Four C8 walks and review passed. 41 files
+verified, strong collection
+`c75c4f0e39d359e48d2c1badc903a25b2bd6b2439dd961abfa0ae1b20fceb9a6`.
+Two external scans were empty. Original lock verified, model unchanged,
+private build retired and container absent. Registry
+`1c6c213b9bc06be15a684276249b59c9a016819dd36763c8f09d043d2bde48d3`.
+
+## December 18 — Development Spark decode workspace check
+
+G01.B/C SP14/17/18 `g01-spark-decode-plan-20261218-r1` at `912417322`,
+plan `0a43664f0a70cb445f0698705568fea53b70ed6842b6defeb18d1746ae1038c5`.
+03:35 UTC preflight confirmed the serial r2 registry, no compute client,
+unchanged Q2, original lease and image. Require a fresh exclusive lease
+before stage, GPU, boot, registry, model and thermal checks throughout.
+Masked OFF/ON build of the unwrapped benchmark. Original Q2 AR C8, four
+ABBA runs with automatic reserve, 262144 capacity, PP2048 serial per
+prompt, chunk2048 and TG128 per user. Require 128 decode batches of eight,
+identical output IDs and frontier hashes across arms and peers. Limit
+270 s per walk, 1950 s overall, admission 110000 MiB, ACPI 100 °C and GPU
+firmware margin above 5 °C. Collect and review under the lease, retire
+only this private build, source and archive, then check release externally.
+No service change, installation, tuning or future grant.
+
+## December 18 — Development Spark serial Q2 r2 released
+
+Exit 0 at 03:34 UTC. All four walks and the independent review passed.
+41 collected files verified. Strong collection
+`a7175757e0bce92d4ccb153cafc979fec81d7ac871e5e6b143bfb70e8cd9e3d9`.
+Private source, archive and build retired, container absent. Two empty
+external scans verified release, stable Q2 metadata and original lock.
+Registry `276bd3915d288b5ce97bb2cbfe554cfe4c3548a984f22f39a2a3eec83a7466bb`.
+
+## December 18 — Development Spark serial Q2 with service reserve
+
+G01.B/C `g01-spark-serial-qsa-model-20261218-r2`, plan
+`28bab411e5fd902b19b0786077e11c8ac123fcef0c6831da511dda873b6fc206`.
+The 03:23 UTC preflight confirmed the preceding failed window closed,
+no clients and unchanged Q2 metadata. Retain the r1 scope, original
+exclusive lease before stage, all limits, source, compile flags,
+inputs, ABBA, review, retirement and external verification below.
+Use the deployed server's explicit 6 GiB runtime memory reserve
+in both arms. No host configuration or service changes.
+
+## December 18 — Development Spark serial Q2 r1 released
+
+Exit 1. With the default automatic reserve, OFF admitted eight slots
+but rejected the device workspace for the GDN and QSA owners on its
+first prefill. No timed sample and no ON run. The controller removed
+the private build, archive and source. Two external scans checked
+the original lease, no compute or owned processes, no build container
+and unchanged Q2 metadata. Registry
+`ffd419fe47e7913f639c814f8b5c1998800d454aa4b3b3412ece2f0773cabd8f`.
+
+## December 18 — Development Spark serial Q2 model check
+
+G01.B/C SP14/17/18 `g01-spark-serial-qsa-model-20261218-r1`, source
+`01c2806c8`, plan
+`53af4b24e08438797a1425bbb593d5f6d195c7be6a15e9ce0c7dd853b5a8a312`.
+The dedicated Spark preflight at 03:16 UTC matched the previous
+release below, the original Q2 metadata and image, with no compute
+clients. Require the same exclusive original lease, GPU, boot, registry,
+model and thermal guards before staging. Masked OFF/ON build and four
+Q2 AR walks in ABBA order. One active prompt in eight slots at capacity
+262144. PP2048, chunk2048 and TG128 plus a separate extension by
+131072 and TG128. No other workload. Limit 270 s per walk, 1950 s
+overall, admission 110000 MiB, ACPI 100 °C and GPU firmware margin
+above 5 °C. Collect and review under the lease, remove only this
+window's private archive, source and build, verify release independently.
+No reference service change, installation, tuning or future reservation.
+
 ## December 18 — Development Spark serial QSA released
 
 Exit 0 at 03:11:23 UTC. The four fixed-operand CUDA checks passed.
