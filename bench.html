@@ -433,6 +433,13 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p>MTP measured 1,738.32 / 37.21 and 1,734.19 / 37.20 PP / TG in tokens/s. All 43 streams matched their reference IDs. The three probes matched the prior build on logits and state for each mode.</p>
   <h3 id="g01-prompt-routes">When does the predictor start?</h3>
   <p id="g01-halo-qwen-prompt-only"><a href="data/g01-halo-qwen-prompt-only-2026-12-18.json">December 18 development measurements</a>. Halo C1, build 9bc218034, PP2048 and TG128 at 4K capacity. The four probes observed zero predictor calls in prefill and drafting only in MTP decode. Median PP / TG in tokens/s, AR then MTP. Q2 ABBA gave 1699.17 / 30.66 vs 1703.58 / 37.35. Q4 BAAB gave 1740.24 / 28.96 vs 1658.87 / 37.06. Q4 ABBA gave 1736.48 / 28.97 vs 1704.62 / 36.44. Q4 prefill variation remains open.</p>
+  <p id="g01-halo-decode-only"><a href="data/g01-halo-decode-only-2026-12-18.json">Prompt and row diagnostics</a>. On e53de50f4, Q2 and Q4 began drafting only after all 2048 tokens,
+    in one chunk or four chunks of 512.
+    In a separate Q4 diagnostic on 9bc218034, five of twelve measured MTP prompts waited for rows
+    from the original file. With the existing lossless row table, neither decoder waited after warmup.
+    Median prefill was 1180.90 ms in AR and 1180.43 ms in MTP.
+    AR and MTP matched at each chunk size. Changing the chunk size changed both outputs.
+    First loads still incurred I/O. These are development diagnostics.</p>
   <p>These are fresh requests with native RoPE and cache reuse disabled. A is AR and B is MTP.
     The initial comparisons kept one timed job per process after a warmup. The Q4 repeat kept three
     and used the median from each process. Its MTP prefill ranged from 1560.27 to 1740.58 tokens/s.

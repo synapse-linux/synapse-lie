@@ -1,0 +1,3166 @@
+{
+  "boundary": {
+    "build": "e53de50f4f796e216b165234b5cc94b140132412",
+    "chunk_comparison": {
+      "q2": {
+        "changed_masks": [
+          "hc.attn.down",
+          "hc.ffn.down",
+          "ssm.input.stack",
+          "attn.qkv.stack"
+        ],
+        "differences": 50,
+        "first_difference": 72
+      },
+      "q4": {
+        "changed_masks": [
+          "hc.attn.down",
+          "hc.ffn.down",
+          "ssm.input.stack",
+          "attn.qkv.stack"
+        ],
+        "differences": 60,
+        "first_difference": 69
+      }
+    },
+    "pairs": {
+      "q2-2048": {
+        "ar": {
+          "after_prompt": 0,
+          "counts": [
+            0,
+            0,
+            128
+          ],
+          "matches_2048": true
+        },
+        "common": 127,
+        "mtp": {
+          "after_prompt": 11,
+          "counts": [
+            78,
+            57,
+            71
+          ],
+          "matches_2048": true
+        },
+        "target_submissions": 174
+      },
+      "q2-512": {
+        "ar": {
+          "after_prompt": 0,
+          "counts": [
+            0,
+            0,
+            128
+          ],
+          "matches_2048": false
+        },
+        "common": 127,
+        "mtp": {
+          "after_prompt": 11,
+          "counts": [
+            79,
+            57,
+            71
+          ],
+          "matches_2048": false
+        },
+        "target_submissions": 1024
+      },
+      "q4-2048": {
+        "ar": {
+          "after_prompt": 0,
+          "counts": [
+            0,
+            0,
+            128
+          ],
+          "matches_2048": true
+        },
+        "common": 127,
+        "mtp": {
+          "after_prompt": 16,
+          "counts": [
+            89,
+            67,
+            61
+          ],
+          "matches_2048": true
+        },
+        "target_submissions": 174
+      },
+      "q4-512": {
+        "ar": {
+          "after_prompt": 0,
+          "counts": [
+            0,
+            0,
+            128
+          ],
+          "matches_2048": false
+        },
+        "common": 127,
+        "mtp": {
+          "after_prompt": 12,
+          "counts": [
+            75,
+            58,
+            70
+          ],
+          "matches_2048": false
+        },
+        "target_submissions": 1024
+      }
+    },
+    "window": {
+      "hashes": 62,
+      "plan_sha256": "3b68b0c10be18ae208efc6bbd33cfb9e621bd1e00755e8f9d68fbcaa58512cb5",
+      "release_sha256": "6405ca3d28101fab59900f31aa10c14c80b5c959c7ae03c11eb49d84bd8fe1b7",
+      "released": "2026-12-18T13:09:56.776423+00:00",
+      "strong_sha256": "79563981eb54df702edd1fc5f7a8420f1d199b193c8e354261ad3be76da867ca"
+    }
+  },
+  "reader": {
+    "backed": {
+      "orders": {
+        "ABBA": {
+          "ar": {
+            "after_join_ns": {
+              "maximum": 1162598444,
+              "median": 1161107771.5,
+              "minimum": 1159191368,
+              "nonzero": 6
+            },
+            "before_join_ns": {
+              "maximum": 21863832,
+              "median": 18559249.0,
+              "minimum": 18211163,
+              "nonzero": 6
+            },
+            "cache_hits": {
+              "maximum": 4157,
+              "median": 4136.5,
+              "minimum": 4135,
+              "nonzero": 6
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 2130,
+              "median": 900.0,
+              "minimum": 590,
+              "nonzero": 6
+            },
+            "median_mhz": {
+              "maximum": 2855.0,
+              "median": 2847.75,
+              "minimum": 2846.0,
+              "nonzero": 6
+            },
+            "outside_join_ns": {
+              "maximum": 1181748530,
+              "median": 1179716115.5,
+              "minimum": 1177727952,
+              "nonzero": 6
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_pp_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "prefill_ns": {
+              "maximum": 1181749689,
+              "median": 1179716990.5,
+              "minimum": 1177730082,
+              "nonzero": 6
+            },
+            "reader_bytes": {
+              "maximum": 8934400,
+              "median": 8933920.0,
+              "minimum": 8927360,
+              "nonzero": 6
+            },
+            "residual_ns": {
+              "maximum": 45959,
+              "median": 23690.0,
+              "minimum": 17460,
+              "nonzero": 6
+            },
+            "row_service_ns": {
+              "maximum": 5089482,
+              "median": 4409754.5,
+              "minimum": 3962420,
+              "nonzero": 6
+            },
+            "sample_and_hash_ns": {
+              "maximum": 497355,
+              "median": 420784.5,
+              "minimum": 404420,
+              "nonzero": 6
+            },
+            "wait_for_ready_ns": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            }
+          },
+          "mtp": {
+            "after_join_ns": {
+              "maximum": 1161186299,
+              "median": 1160697091.0,
+              "minimum": 1159334320,
+              "nonzero": 6
+            },
+            "before_join_ns": {
+              "maximum": 19996678,
+              "median": 18821907.5,
+              "minimum": 18409518,
+              "nonzero": 6
+            },
+            "cache_hits": {
+              "maximum": 4105,
+              "median": 4085.5,
+              "minimum": 4080,
+              "nonzero": 6
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 3390,
+              "median": 1645.0,
+              "minimum": 790,
+              "nonzero": 6
+            },
+            "median_mhz": {
+              "maximum": 2844.5,
+              "median": 2838.75,
+              "minimum": 2758.5,
+              "nonzero": 6
+            },
+            "outside_join_ns": {
+              "maximum": 1181202637,
+              "median": 1179598260.5,
+              "minimum": 1178726816,
+              "nonzero": 6
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_pp_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "prefill_ns": {
+              "maximum": 1181204677,
+              "median": 1179599470.5,
+              "minimum": 1178728066,
+              "nonzero": 6
+            },
+            "reader_bytes": {
+              "maximum": 8952000,
+              "median": 8950240.0,
+              "minimum": 8944000,
+              "nonzero": 6
+            },
+            "residual_ns": {
+              "maximum": 47349,
+              "median": 22999.5,
+              "minimum": 19580,
+              "nonzero": 6
+            },
+            "row_service_ns": {
+              "maximum": 4859428,
+              "median": 4095782.0,
+              "minimum": 3885452,
+              "nonzero": 6
+            },
+            "sample_and_hash_ns": {
+              "maximum": 966875,
+              "median": 499406.5,
+              "minimum": 427828,
+              "nonzero": 6
+            },
+            "wait_for_ready_ns": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            }
+          }
+        },
+        "BAAB": {
+          "ar": {
+            "after_join_ns": {
+              "maximum": 1163136185,
+              "median": 1162236772.5,
+              "minimum": 1159689670,
+              "nonzero": 6
+            },
+            "before_join_ns": {
+              "maximum": 20487227,
+              "median": 19970490.5,
+              "minimum": 18442548,
+              "nonzero": 6
+            },
+            "cache_hits": {
+              "maximum": 4158,
+              "median": 4139.5,
+              "minimum": 4133,
+              "nonzero": 6
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 1690,
+              "median": 1040.0,
+              "minimum": 700,
+              "nonzero": 6
+            },
+            "median_mhz": {
+              "maximum": 2849.0,
+              "median": 2844.75,
+              "minimum": 2843.0,
+              "nonzero": 6
+            },
+            "outside_join_ns": {
+              "maximum": 1183406927,
+              "median": 1181519389.5,
+              "minimum": 1179669566,
+              "nonzero": 6
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_pp_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "prefill_ns": {
+              "maximum": 1183408087,
+              "median": 1181520429.5,
+              "minimum": 1179670896,
+              "nonzero": 6
+            },
+            "reader_bytes": {
+              "maximum": 8935040,
+              "median": 8932960.0,
+              "minimum": 8927040,
+              "nonzero": 6
+            },
+            "residual_ns": {
+              "maximum": 23879,
+              "median": 22789.0,
+              "minimum": 20739,
+              "nonzero": 6
+            },
+            "row_service_ns": {
+              "maximum": 5219869,
+              "median": 4306412.5,
+              "minimum": 3661539,
+              "nonzero": 6
+            },
+            "sample_and_hash_ns": {
+              "maximum": 484357,
+              "median": 430854.0,
+              "minimum": 420478,
+              "nonzero": 6
+            },
+            "wait_for_ready_ns": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            }
+          },
+          "mtp": {
+            "after_join_ns": {
+              "maximum": 1166367419,
+              "median": 1162398810.5,
+              "minimum": 1156442273,
+              "nonzero": 6
+            },
+            "before_join_ns": {
+              "maximum": 29319586,
+              "median": 20785184.5,
+              "minimum": 17995140,
+              "nonzero": 6
+            },
+            "cache_hits": {
+              "maximum": 4094,
+              "median": 4077.5,
+              "minimum": 4076,
+              "nonzero": 6
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 2140,
+              "median": 1450.0,
+              "minimum": 780,
+              "nonzero": 6
+            },
+            "median_mhz": {
+              "maximum": 2840.5,
+              "median": 2838.25,
+              "minimum": 2834.0,
+              "nonzero": 6
+            },
+            "outside_join_ns": {
+              "maximum": 1191489558,
+              "median": 1182796196.5,
+              "minimum": 1177641122,
+              "nonzero": 6
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 4096,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 1
+            },
+            "physical_pp_bytes": {
+              "maximum": 4096,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 1
+            },
+            "prefill_ns": {
+              "maximum": 1191491628,
+              "median": 1182797656.5,
+              "minimum": 1177642622,
+              "nonzero": 6
+            },
+            "reader_bytes": {
+              "maximum": 8953280,
+              "median": 8952800.0,
+              "minimum": 8947520,
+              "nonzero": 6
+            },
+            "residual_ns": {
+              "maximum": 34339,
+              "median": 20589.0,
+              "minimum": 15760,
+              "nonzero": 6
+            },
+            "row_service_ns": {
+              "maximum": 4944207,
+              "median": 4188620.0,
+              "minimum": 3144601,
+              "nonzero": 6
+            },
+            "sample_and_hash_ns": {
+              "maximum": 601006,
+              "median": 428912.5,
+              "minimum": 404790,
+              "nonzero": 6
+            },
+            "wait_for_ready_ns": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            }
+          }
+        },
+        "combined": {
+          "ar": {
+            "after_join_ns": {
+              "maximum": 1163136185,
+              "median": 1162193647.0,
+              "minimum": 1159191368,
+              "nonzero": 12
+            },
+            "before_join_ns": {
+              "maximum": 21863832,
+              "median": 19246858.0,
+              "minimum": 18211163,
+              "nonzero": 12
+            },
+            "cache_hits": {
+              "maximum": 4158,
+              "median": 4137.5,
+              "minimum": 4133,
+              "nonzero": 12
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 2130,
+              "median": 900.0,
+              "minimum": 590,
+              "nonzero": 12
+            },
+            "median_mhz": {
+              "maximum": 2855.0,
+              "median": 2846.25,
+              "minimum": 2843.0,
+              "nonzero": 12
+            },
+            "outside_join_ns": {
+              "maximum": 1183406927,
+              "median": 1180899859.0,
+              "minimum": 1177727952,
+              "nonzero": 12
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_pp_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "prefill_ns": {
+              "maximum": 1183408087,
+              "median": 1180900719.0,
+              "minimum": 1177730082,
+              "nonzero": 12
+            },
+            "reader_bytes": {
+              "maximum": 8935040,
+              "median": 8933600.0,
+              "minimum": 8927040,
+              "nonzero": 12
+            },
+            "residual_ns": {
+              "maximum": 45959,
+              "median": 22789.0,
+              "minimum": 17460,
+              "nonzero": 12
+            },
+            "row_service_ns": {
+              "maximum": 5219869,
+              "median": 4306412.5,
+              "minimum": 3661539,
+              "nonzero": 12
+            },
+            "sample_and_hash_ns": {
+              "maximum": 497355,
+              "median": 429695.0,
+              "minimum": 404420,
+              "nonzero": 12
+            },
+            "wait_for_ready_ns": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            }
+          },
+          "mtp": {
+            "after_join_ns": {
+              "maximum": 1166367419,
+              "median": 1161624042.5,
+              "minimum": 1156442273,
+              "nonzero": 12
+            },
+            "before_join_ns": {
+              "maximum": 29319586,
+              "median": 19196488.5,
+              "minimum": 17995140,
+              "nonzero": 12
+            },
+            "cache_hits": {
+              "maximum": 4105,
+              "median": 4079.0,
+              "minimum": 4076,
+              "nonzero": 12
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 3390,
+              "median": 1645.0,
+              "minimum": 780,
+              "nonzero": 12
+            },
+            "median_mhz": {
+              "maximum": 2844.5,
+              "median": 2838.25,
+              "minimum": 2758.5,
+              "nonzero": 12
+            },
+            "outside_join_ns": {
+              "maximum": 1191489558,
+              "median": 1180429376.5,
+              "minimum": 1177641122,
+              "nonzero": 12
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 4096,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 1
+            },
+            "physical_pp_bytes": {
+              "maximum": 4096,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 1
+            },
+            "prefill_ns": {
+              "maximum": 1191491628,
+              "median": 1180430161.5,
+              "minimum": 1177642622,
+              "nonzero": 12
+            },
+            "reader_bytes": {
+              "maximum": 8953280,
+              "median": 8952320.0,
+              "minimum": 8944000,
+              "nonzero": 12
+            },
+            "residual_ns": {
+              "maximum": 47349,
+              "median": 22574.5,
+              "minimum": 15760,
+              "nonzero": 12
+            },
+            "row_service_ns": {
+              "maximum": 4944207,
+              "median": 4095782.0,
+              "minimum": 3144601,
+              "nonzero": 12
+            },
+            "sample_and_hash_ns": {
+              "maximum": 966875,
+              "median": 450792.5,
+              "minimum": 404790,
+              "nonzero": 12
+            },
+            "wait_for_ready_ns": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            }
+          }
+        }
+      },
+      "processes": [
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1142475258,
+              "before_join_ns": 27523198,
+              "cache_hits": 0,
+              "decode_ns": 4463919792,
+              "first_publish_bytes": 0,
+              "join_ns": 304456606,
+              "median_mhz": 1949.0,
+              "outside_join_ns": 1170021225,
+              "physical_after_join_bytes": 233472,
+              "physical_before_join_bytes": 248279040,
+              "physical_pp_bytes": 248512512,
+              "pp": 1388.9662882289886,
+              "pre_token_polls": 6,
+              "pre_token_read_ceiling": 249438208,
+              "pre_token_read_floor": 61657088,
+              "prefill_ns": 1474477831,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": -304425577,
+              "residual_ns": 22769,
+              "row_service_ns": 328862343,
+              "sample_and_hash_ns": 604984,
+              "tg": 28.674350338775085,
+              "turn_read_ceiling": 256352256,
+              "wait_for_ready_ns": 304425577,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1159917973,
+              "before_join_ns": 18244471,
+              "cache_hits": 4135,
+              "decode_ns": 4414817193,
+              "first_publish_bytes": 0,
+              "join_ns": 800,
+              "median_mhz": 2847.0,
+              "outside_join_ns": 1178188454,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1738.2606343140183,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 172032,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1178189254,
+              "reader_bytes": 8934400,
+              "ready_lead_ns": 11055852,
+              "residual_ns": 26010,
+              "row_service_ns": 5089482,
+              "sample_and_hash_ns": 429430,
+              "tg": 28.99327297242407,
+              "turn_read_ceiling": 172032,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1161587674,
+              "before_join_ns": 18758689,
+              "cache_hits": 4137,
+              "decode_ns": 4416108013,
+              "first_publish_bytes": 0,
+              "join_ns": 590,
+              "median_mhz": 2846.0,
+              "outside_join_ns": 1180371042,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1735.0467805888443,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1180371632,
+              "reader_bytes": 8933760,
+              "ready_lead_ns": 12244213,
+              "residual_ns": 24679,
+              "row_service_ns": 4060668,
+              "sample_and_hash_ns": 429160,
+              "tg": 28.984798293700614,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1159191368,
+              "before_join_ns": 18490625,
+              "cache_hits": 4142,
+              "decode_ns": 4414674778,
+              "first_publish_bytes": 0,
+              "join_ns": 2130,
+              "median_mhz": 2855.0,
+              "outside_join_ns": 1177727952,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1738.9383452973566,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1177730082,
+              "reader_bytes": 8932160,
+              "ready_lead_ns": 12222033,
+              "residual_ns": 45959,
+              "row_service_ns": 3962420,
+              "sample_and_hash_ns": 497355,
+              "tg": 28.994208279593455,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "ar",
+          "name": "timing-q4-ar-auto-1"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1144649472,
+              "before_join_ns": 23627257,
+              "cache_hits": 0,
+              "decode_ns": 3801482605,
+              "first_publish_bytes": 1310720,
+              "join_ns": 198064795,
+              "median_mhz": 1819.0,
+              "outside_join_ns": 1168298458,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 56037376,
+              "physical_pp_bytes": 56037376,
+              "pp": 1498.8693493501028,
+              "pre_token_polls": 6,
+              "pre_token_read_ceiling": 61595648,
+              "pre_token_read_floor": 28405760,
+              "prefill_ns": 1366363253,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": -197668135,
+              "residual_ns": 21729,
+              "row_service_ns": 218348286,
+              "sample_and_hash_ns": 727962,
+              "tg": 33.67107344688218,
+              "turn_read_ceiling": 63082496,
+              "wait_for_ready_ns": 197668135,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1161186299,
+              "before_join_ns": 19996678,
+              "cache_hits": 4095,
+              "decode_ns": 3445514418,
+              "first_publish_bytes": 0,
+              "join_ns": 2040,
+              "median_mhz": 2758.5,
+              "outside_join_ns": 1181202637,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1733.8231382570118,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 12288,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1181204677,
+              "reader_bytes": 8947200,
+              "ready_lead_ns": 12984944,
+              "residual_ns": 19660,
+              "row_service_ns": 4859428,
+              "sample_and_hash_ns": 442840,
+              "tg": 37.1497502176466,
+              "turn_read_ceiling": 12288,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1161099913,
+              "before_join_ns": 19075521,
+              "cache_hits": 4085,
+              "decode_ns": 3446465570,
+              "first_publish_bytes": 0,
+              "join_ns": 790,
+              "median_mhz": 2837.0,
+              "outside_join_ns": 1180198404,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1735.3002869446123,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1180199194,
+              "reader_bytes": 8950400,
+              "ready_lead_ns": 12055028,
+              "residual_ns": 22970,
+              "row_service_ns": 4108286,
+              "sample_and_hash_ns": 966875,
+              "tg": 37.13949766804141,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1160554810,
+              "before_join_ns": 18998673,
+              "cache_hits": 4091,
+              "decode_ns": 3451693687,
+              "first_publish_bytes": 0,
+              "join_ns": 3390,
+              "median_mhz": 2844.0,
+              "outside_join_ns": 1179597452,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1736.180517239746,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1179600842,
+              "reader_bytes": 8948480,
+              "ready_lead_ns": 12572505,
+              "residual_ns": 43969,
+              "row_service_ns": 4085437,
+              "sample_and_hash_ns": 539185,
+              "tg": 37.083244229371275,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "mtp",
+          "name": "timing-q4-mtp-auto-2"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1145555984,
+              "before_join_ns": 27028062,
+              "cache_hits": 0,
+              "decode_ns": 3551942623,
+              "first_publish_bytes": 0,
+              "join_ns": 24517405,
+              "median_mhz": 1975.0,
+              "outside_join_ns": 1172605546,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 8019968,
+              "physical_pp_bytes": 8019968,
+              "pp": 1710.768303530754,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 8019968,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1197122951,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": -24504515,
+              "residual_ns": 21500,
+              "row_service_ns": 48098873,
+              "sample_and_hash_ns": 855580,
+              "tg": 36.0366181511936,
+              "turn_read_ceiling": 8073216,
+              "wait_for_ready_ns": 24504515,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1159334320,
+              "before_join_ns": 19644217,
+              "cache_hits": 4105,
+              "decode_ns": 3447890451,
+              "first_publish_bytes": 0,
+              "join_ns": 1630,
+              "median_mhz": 2829.0,
+              "outside_join_ns": 1178998117,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1737.0656823389463,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1178999747,
+              "reader_bytes": 8944000,
+              "ready_lead_ns": 13221879,
+              "residual_ns": 19580,
+              "row_service_ns": 4248423,
+              "sample_and_hash_ns": 481556,
+              "tg": 37.1241493368433,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1160294269,
+              "before_join_ns": 18409518,
+              "cache_hits": 4080,
+              "decode_ns": 3445419415,
+              "first_publish_bytes": 0,
+              "join_ns": 1250,
+              "median_mhz": 2844.5,
+              "outside_join_ns": 1178726816,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1737.4660526662983,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1178728066,
+              "reader_bytes": 8952000,
+              "ready_lead_ns": 12188854,
+              "residual_ns": 23029,
+              "row_service_ns": 4083278,
+              "sample_and_hash_ns": 427828,
+              "tg": 37.150774574131205,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1160737280,
+              "before_join_ns": 18568294,
+              "cache_hits": 4080,
+              "decode_ns": 3449929142,
+              "first_publish_bytes": 0,
+              "join_ns": 890,
+              "median_mhz": 2840.5,
+              "outside_join_ns": 1179352923,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1736.5441798931972,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1179353813,
+              "reader_bytes": 8952000,
+              "ready_lead_ns": 12489057,
+              "residual_ns": 47349,
+              "row_service_ns": 3885452,
+              "sample_and_hash_ns": 459628,
+              "tg": 37.102211301011124,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "mtp",
+          "name": "timing-q4-mtp-auto-3"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1152736874,
+              "before_join_ns": 26441677,
+              "cache_hits": 0,
+              "decode_ns": 4422955803,
+              "first_publish_bytes": 0,
+              "join_ns": 1680,
+              "median_mhz": 2190.0,
+              "outside_join_ns": 1179200420,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 1032192,
+              "physical_pp_bytes": 1032192,
+              "pp": 1736.7675990400628,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 1032192,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1179202100,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": 16165665,
+              "residual_ns": 21869,
+              "row_service_ns": 7186379,
+              "sample_and_hash_ns": 602144,
+              "tg": 28.939922916068983,
+              "turn_read_ceiling": 1032192,
+              "wait_for_ready_ns": 0,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1159861098,
+              "before_join_ns": 21863832,
+              "cache_hits": 4157,
+              "decode_ns": 4416429448,
+              "first_publish_bytes": 0,
+              "join_ns": 1159,
+              "median_mhz": 2852.0,
+              "outside_join_ns": 1181748530,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1733.0235151007516,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1181749689,
+              "reader_bytes": 8927360,
+              "ready_lead_ns": 15645208,
+              "residual_ns": 23600,
+              "row_service_ns": 4139256,
+              "sample_and_hash_ns": 404420,
+              "tg": 28.982688732402455,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1162297570,
+              "before_join_ns": 18211163,
+              "cache_hits": 4136,
+              "decode_ns": 4417841691,
+              "first_publish_bytes": 0,
+              "join_ns": 1000,
+              "median_mhz": 2848.5,
+              "outside_join_ns": 1180530103,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1734.8124033289448,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1180531103,
+              "reader_bytes": 8934080,
+              "ready_lead_ns": 10987724,
+              "residual_ns": 21370,
+              "row_service_ns": 4961256,
+              "sample_and_hash_ns": 421581,
+              "tg": 28.973423891752574,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1162598444,
+              "before_join_ns": 18627873,
+              "cache_hits": 4135,
+              "decode_ns": 4415615470,
+              "first_publish_bytes": 0,
+              "join_ns": 950,
+              "median_mhz": 2847.0,
+              "outside_join_ns": 1181243777,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1733.7643531339124,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1181244727,
+              "reader_bytes": 8934400,
+              "ready_lead_ns": 11599649,
+              "residual_ns": 17460,
+              "row_service_ns": 4758841,
+              "sample_and_hash_ns": 412139,
+              "tg": 28.988031423850412,
+              "turn_read_ceiling": 536576,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "ar",
+          "name": "timing-q4-ar-auto-4"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1149726959,
+              "before_join_ns": 24544175,
+              "cache_hits": 0,
+              "decode_ns": 3475410892,
+              "first_publish_bytes": 974848,
+              "join_ns": 66680719,
+              "median_mhz": 2042.5,
+              "outside_join_ns": 1174291034,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 17469440,
+              "physical_pp_bytes": 17469440,
+              "pp": 1650.3195943413225,
+              "pre_token_polls": 6,
+              "pre_token_read_ceiling": 37179392,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1240971753,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": -66669459,
+              "residual_ns": 19900,
+              "row_service_ns": 88108572,
+              "sample_and_hash_ns": 639924,
+              "tg": 36.83017748912551,
+              "turn_read_ceiling": 38154240,
+              "wait_for_ready_ns": 66669459,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1158301487,
+              "before_join_ns": 19317456,
+              "cache_hits": 4094,
+              "decode_ns": 3443445951,
+              "first_publish_bytes": 0,
+              "join_ns": 1500,
+              "median_mhz": 2837.5,
+              "outside_join_ns": 1177641122,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 4096,
+              "physical_pp_bytes": 4096,
+              "pp": 1739.0674910541748,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 36864,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1177642622,
+              "reader_bytes": 8947520,
+              "ready_lead_ns": 12290262,
+              "residual_ns": 22179,
+              "row_service_ns": 4835189,
+              "sample_and_hash_ns": 441957,
+              "tg": 37.172065954114345,
+              "turn_read_ceiling": 36864,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1162148172,
+              "before_join_ns": 29319586,
+              "cache_hits": 4076,
+              "decode_ns": 3449306594,
+              "first_publish_bytes": 0,
+              "join_ns": 2070,
+              "median_mhz": 2836.5,
+              "outside_join_ns": 1191489558,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1718.8538734743001,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1191491628,
+              "reader_bytes": 8953280,
+              "ready_lead_ns": 24030428,
+              "residual_ns": 21800,
+              "row_service_ns": 3144601,
+              "sample_and_hash_ns": 425019,
+              "tg": 37.108907692535496,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1166367419,
+              "before_join_ns": 18530286,
+              "cache_hits": 4078,
+              "decode_ns": 3463997619,
+              "first_publish_bytes": 0,
+              "join_ns": 2140,
+              "median_mhz": 2838.0,
+              "outside_join_ns": 1184932044,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1728.366037248192,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1184934184,
+              "reader_bytes": 8952640,
+              "ready_lead_ns": 11988870,
+              "residual_ns": 34339,
+              "row_service_ns": 4374570,
+              "sample_and_hash_ns": 447968,
+              "tg": 36.95152655357526,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "mtp",
+          "name": "timing-q4-mtp-auto-5"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1154197715,
+              "before_join_ns": 26668532,
+              "cache_hits": 0,
+              "decode_ns": 4419871674,
+              "first_publish_bytes": 0,
+              "join_ns": 1500,
+              "median_mhz": 2145.5,
+              "outside_join_ns": 1180889106,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 4222976,
+              "physical_pp_bytes": 4222976,
+              "pp": 1734.2842678181148,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 4222976,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1180890606,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": 1574140,
+              "residual_ns": 22859,
+              "row_service_ns": 22113456,
+              "sample_and_hash_ns": 630164,
+              "tg": 28.960116818088416,
+              "turn_read_ceiling": 4308992,
+              "wait_for_ready_ns": 0,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1159689670,
+              "before_join_ns": 20487227,
+              "cache_hits": 4158,
+              "decode_ns": 4412584604,
+              "first_publish_bytes": 0,
+              "join_ns": 1690,
+              "median_mhz": 2845.0,
+              "outside_join_ns": 1180199666,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1735.2971080639904,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1180201356,
+              "reader_bytes": 8927040,
+              "ready_lead_ns": 12883367,
+              "residual_ns": 22769,
+              "row_service_ns": 5219869,
+              "sample_and_hash_ns": 438860,
+              "tg": 29.007942393663846,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1162155710,
+              "before_join_ns": 19865843,
+              "cache_hits": 4133,
+              "decode_ns": 4412096118,
+              "first_publish_bytes": 0,
+              "join_ns": 700,
+              "median_mhz": 2849.0,
+              "outside_join_ns": 1182044722,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1732.5899342639643,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1182045422,
+              "reader_bytes": 8935040,
+              "ready_lead_ns": 13354176,
+              "residual_ns": 23169,
+              "row_service_ns": 4198685,
+              "sample_and_hash_ns": 420478,
+              "tg": 29.011154013122976,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1162089724,
+              "before_join_ns": 18442548,
+              "cache_hits": 4141,
+              "decode_ns": 4413114506,
+              "first_publish_bytes": 0,
+              "join_ns": 770,
+              "median_mhz": 2845.5,
+              "outside_join_ns": 1180555941,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1734.7747727131425,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1180556711,
+              "reader_bytes": 8932480,
+              "ready_lead_ns": 12045048,
+              "residual_ns": 23669,
+              "row_service_ns": 4003480,
+              "sample_and_hash_ns": 429960,
+              "tg": 29.00445928288814,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "ar",
+          "name": "timing-q4-ar-auto-6"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1156538313,
+              "before_join_ns": 25164720,
+              "cache_hits": 0,
+              "decode_ns": 4417917838,
+              "first_publish_bytes": 0,
+              "join_ns": 1470,
+              "median_mhz": 2093.5,
+              "outside_join_ns": 1181726682,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 901120,
+              "physical_pp_bytes": 901120,
+              "pp": 1733.0550994608107,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 29663232,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1181728152,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": 15754886,
+              "residual_ns": 23649,
+              "row_service_ns": 6465318,
+              "sample_and_hash_ns": 603263,
+              "tg": 28.972924507338924,
+              "turn_read_ceiling": 29667328,
+              "wait_for_ready_ns": 0,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1160899116,
+              "before_join_ns": 18748041,
+              "cache_hits": 4154,
+              "decode_ns": 4412306136,
+              "first_publish_bytes": 0,
+              "join_ns": 1330,
+              "median_mhz": 2844.0,
+              "outside_join_ns": 1179669566,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1736.0774152726067,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1179670896,
+              "reader_bytes": 8928320,
+              "ready_lead_ns": 11592150,
+              "residual_ns": 22409,
+              "row_service_ns": 4870458,
+              "sample_and_hash_ns": 484357,
+              "tg": 29.00977313329376,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1162383821,
+              "before_join_ns": 20075138,
+              "cache_hits": 4138,
+              "decode_ns": 4412295383,
+              "first_publish_bytes": 0,
+              "join_ns": 1310,
+              "median_mhz": 2846.0,
+              "outside_join_ns": 1182482838,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1731.9471076748844,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1182484148,
+              "reader_bytes": 8933440,
+              "ready_lead_ns": 13377765,
+              "residual_ns": 23879,
+              "row_service_ns": 4414140,
+              "sample_and_hash_ns": 431748,
+              "tg": 29.009843831663524,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1163136185,
+              "before_join_ns": 20250003,
+              "cache_hits": 4133,
+              "decode_ns": 4412076695,
+              "first_publish_bytes": 0,
+              "join_ns": 1160,
+              "median_mhz": 2843.0,
+              "outside_join_ns": 1183406927,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1730.5949000160922,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1183408087,
+              "reader_bytes": 8935040,
+              "ready_lead_ns": 14272992,
+              "residual_ns": 20739,
+              "row_service_ns": 3661539,
+              "sample_and_hash_ns": 421959,
+              "tg": 29.011281727050758,
+              "turn_read_ceiling": 3915776,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "ar",
+          "name": "timing-q4-ar-auto-7"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1158908149,
+              "before_join_ns": 26226854,
+              "cache_hits": 0,
+              "decode_ns": 3491386782,
+              "first_publish_bytes": 0,
+              "join_ns": 970,
+              "median_mhz": 2114.5,
+              "outside_join_ns": 1185156003,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1728.0411343451633,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 48492544,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1185156973,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": 18300522,
+              "residual_ns": 21000,
+              "row_service_ns": 4985336,
+              "sample_and_hash_ns": 580306,
+              "tg": 36.66164993804459,
+              "turn_read_ceiling": 48496640,
+              "wait_for_ready_ns": 0,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1156442273,
+              "before_join_ns": 22252913,
+              "cache_hits": 4085,
+              "decode_ns": 3464734279,
+              "first_publish_bytes": 0,
+              "join_ns": 1300,
+              "median_mhz": 2839.0,
+              "outside_join_ns": 1178727925,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1737.4643442814443,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1178729225,
+              "reader_bytes": 8950400,
+              "ready_lead_ns": 15153571,
+              "residual_ns": 32739,
+              "row_service_ns": 4002670,
+              "sample_and_hash_ns": 601006,
+              "tg": 36.943670045872516,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1162649449,
+              "before_join_ns": 17995140,
+              "cache_hits": 4077,
+              "decode_ns": 3453165281,
+              "first_publish_bytes": 0,
+              "join_ns": 780,
+              "median_mhz": 2840.5,
+              "outside_join_ns": 1180660349,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1734.621348747732,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1180661129,
+              "reader_bytes": 8952960,
+              "ready_lead_ns": 10897297,
+              "residual_ns": 15760,
+              "row_service_ns": 4944207,
+              "sample_and_hash_ns": 404790,
+              "tg": 37.067440908282435,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1163168779,
+              "before_join_ns": 22947846,
+              "cache_hits": 4076,
+              "decode_ns": 3455185279,
+              "first_publish_bytes": 0,
+              "join_ns": 830,
+              "median_mhz": 2834.0,
+              "outside_join_ns": 1186135624,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1726.6141623870874,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1186136454,
+              "reader_bytes": 8953280,
+              "ready_lead_ns": 17255369,
+              "residual_ns": 18999,
+              "row_service_ns": 3532541,
+              "sample_and_hash_ns": 415868,
+              "tg": 37.04577024507518,
+              "turn_read_ceiling": 18857984,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "mtp",
+          "name": "timing-q4-mtp-auto-8"
+        }
+      ],
+      "row_sha256": "eb869ef6760e8111d46343e13a2d47c8e9599f66d820020a99757fa52ba06299",
+      "window": {
+        "hashes": 62,
+        "plan_sha256": "b8255ab37b37980a9be07f02bd568fdde0934eefc7b57e6d723854f4b480a549",
+        "release_sha256": "5806745218117a67cde1b60dd870d94ab336eb50c31b4fd8149b564abb11256e",
+        "released": "2026-12-18T13:02:26.321244+00:00",
+        "strong_sha256": "8c8ff814ea42d4ee124074fc6c70a4a1bc6876e740870a4409f9d122c3981387"
+      }
+    },
+    "direct": {
+      "orders": {
+        "ABBA": {
+          "ar": {
+            "after_join_ns": {
+              "maximum": 1161537954,
+              "median": 1158264291.0,
+              "minimum": 1154454539,
+              "nonzero": 6
+            },
+            "before_join_ns": {
+              "maximum": 20285606,
+              "median": 18501040.5,
+              "minimum": 18305564,
+              "nonzero": 6
+            },
+            "cache_hits": {
+              "maximum": 4143,
+              "median": 4140.0,
+              "minimum": 4133,
+              "nonzero": 6
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 1200,
+              "median": 920.0,
+              "minimum": 510,
+              "nonzero": 6
+            },
+            "median_mhz": {
+              "maximum": 2859.0,
+              "median": 2851.25,
+              "minimum": 2843.5,
+              "nonzero": 6
+            },
+            "outside_join_ns": {
+              "maximum": 1180028285,
+              "median": 1176897551.5,
+              "minimum": 1173795296,
+              "nonzero": 6
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 958464,
+              "median": 106496.0,
+              "minimum": 0,
+              "nonzero": 3
+            },
+            "physical_pp_bytes": {
+              "maximum": 958464,
+              "median": 106496.0,
+              "minimum": 0,
+              "nonzero": 3
+            },
+            "prefill_ns": {
+              "maximum": 1180029485,
+              "median": 1176898426.5,
+              "minimum": 1173795946,
+              "nonzero": 6
+            },
+            "reader_bytes": {
+              "maximum": 8935040,
+              "median": 8932800.0,
+              "minimum": 8931840,
+              "nonzero": 6
+            },
+            "residual_ns": {
+              "maximum": 25790,
+              "median": 23619.0,
+              "minimum": 21008,
+              "nonzero": 6
+            },
+            "row_service_ns": {
+              "maximum": 5082581,
+              "median": 4404933.0,
+              "minimum": 3856122,
+              "nonzero": 6
+            },
+            "sample_and_hash_ns": {
+              "maximum": 753770,
+              "median": 428989.0,
+              "minimum": 423278,
+              "nonzero": 6
+            },
+            "wait_for_ready_ns": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            }
+          },
+          "mtp": {
+            "after_join_ns": {
+              "maximum": 1162525426,
+              "median": 1151977642.0,
+              "minimum": 1149738970,
+              "nonzero": 6
+            },
+            "before_join_ns": {
+              "maximum": 21526873,
+              "median": 20200717.0,
+              "minimum": 18271666,
+              "nonzero": 6
+            },
+            "cache_hits": {
+              "maximum": 4123,
+              "median": 4112.0,
+              "minimum": 4104,
+              "nonzero": 6
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 113928174,
+              "median": 40766604.0,
+              "minimum": 1910,
+              "nonzero": 6
+            },
+            "median_mhz": {
+              "maximum": 2849.0,
+              "median": 2805.25,
+              "minimum": 2719.5,
+              "nonzero": 6
+            },
+            "outside_join_ns": {
+              "maximum": 1182771793,
+              "median": 1172886746.0,
+              "minimum": 1168030535,
+              "nonzero": 6
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 169631744,
+              "median": 72982528.0,
+              "minimum": 106496,
+              "nonzero": 6
+            },
+            "physical_pp_bytes": {
+              "maximum": 169631744,
+              "median": 72982528.0,
+              "minimum": 106496,
+              "nonzero": 6
+            },
+            "prefill_ns": {
+              "maximum": 1284003722,
+              "median": 1211196470.5,
+              "minimum": 1178040029,
+              "nonzero": 6
+            },
+            "reader_bytes": {
+              "maximum": 8944320,
+              "median": 8941760.0,
+              "minimum": 8938240,
+              "nonzero": 6
+            },
+            "residual_ns": {
+              "maximum": 22209,
+              "median": 20199.0,
+              "minimum": 18580,
+              "nonzero": 6
+            },
+            "row_service_ns": {
+              "maximum": 131846908,
+              "median": 57824135.0,
+              "minimum": 4566384,
+              "nonzero": 6
+            },
+            "sample_and_hash_ns": {
+              "maximum": 489667,
+              "median": 449713.5,
+              "minimum": 428227,
+              "nonzero": 6
+            },
+            "wait_for_ready_ns": {
+              "maximum": 113914054,
+              "median": 40753909.0,
+              "minimum": 0,
+              "nonzero": 4
+            }
+          }
+        },
+        "BAAB": {
+          "ar": {
+            "after_join_ns": {
+              "maximum": 1162929006,
+              "median": 1161407994.0,
+              "minimum": 1160359321,
+              "nonzero": 6
+            },
+            "before_join_ns": {
+              "maximum": 20978840,
+              "median": 19550471.5,
+              "minimum": 18714457,
+              "nonzero": 6
+            },
+            "cache_hits": {
+              "maximum": 4177,
+              "median": 4154.5,
+              "minimum": 4136,
+              "nonzero": 6
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 2930,
+              "median": 1430.0,
+              "minimum": 720,
+              "nonzero": 6
+            },
+            "median_mhz": {
+              "maximum": 2851.5,
+              "median": 2845.25,
+              "minimum": 2811.0,
+              "nonzero": 6
+            },
+            "outside_join_ns": {
+              "maximum": 1182692052,
+              "median": 1181780092.5,
+              "minimum": 1179143937,
+              "nonzero": 6
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 8093696,
+              "median": 3248128.0,
+              "minimum": 0,
+              "nonzero": 3
+            },
+            "physical_pp_bytes": {
+              "maximum": 8093696,
+              "median": 3248128.0,
+              "minimum": 0,
+              "nonzero": 3
+            },
+            "prefill_ns": {
+              "maximum": 1182693242,
+              "median": 1181781367.5,
+              "minimum": 1179145877,
+              "nonzero": 6
+            },
+            "reader_bytes": {
+              "maximum": 8934080,
+              "median": 8928160.0,
+              "minimum": 8920960,
+              "nonzero": 6
+            },
+            "residual_ns": {
+              "maximum": 70159,
+              "median": 26849.0,
+              "minimum": 19429,
+              "nonzero": 6
+            },
+            "row_service_ns": {
+              "maximum": 12183383,
+              "median": 7562029.5,
+              "minimum": 3125321,
+              "nonzero": 6
+            },
+            "sample_and_hash_ns": {
+              "maximum": 517908,
+              "median": 462244.0,
+              "minimum": 412099,
+              "nonzero": 6
+            },
+            "wait_for_ready_ns": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            }
+          },
+          "mtp": {
+            "after_join_ns": {
+              "maximum": 1175124487,
+              "median": 1161956640.5,
+              "minimum": 1154721304,
+              "nonzero": 6
+            },
+            "before_join_ns": {
+              "maximum": 18975190,
+              "median": 18468159.0,
+              "minimum": 18335108,
+              "nonzero": 6
+            },
+            "cache_hits": {
+              "maximum": 4115,
+              "median": 4096.5,
+              "minimum": 4085,
+              "nonzero": 6
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 73467879,
+              "median": 1310.0,
+              "minimum": 540,
+              "nonzero": 6
+            },
+            "median_mhz": {
+              "maximum": 2848.0,
+              "median": 2837.5,
+              "minimum": 2765.0,
+              "nonzero": 6
+            },
+            "outside_join_ns": {
+              "maximum": 1194141526,
+              "median": 1180351126.0,
+              "minimum": 1173082812,
+              "nonzero": 6
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 19275776,
+              "median": 4685824.0,
+              "minimum": 0,
+              "nonzero": 5
+            },
+            "physical_pp_bytes": {
+              "maximum": 19275776,
+              "median": 4685824.0,
+              "minimum": 0,
+              "nonzero": 5
+            },
+            "prefill_ns": {
+              "maximum": 1246550691,
+              "median": 1181041200.5,
+              "minimum": 1178767601,
+              "nonzero": 6
+            },
+            "reader_bytes": {
+              "maximum": 8950400,
+              "median": 8946720.0,
+              "minimum": 8940800,
+              "nonzero": 6
+            },
+            "residual_ns": {
+              "maximum": 41849,
+              "median": 22329.5,
+              "minimum": 19900,
+              "nonzero": 6
+            },
+            "row_service_ns": {
+              "maximum": 89522655,
+              "median": 6554329.5,
+              "minimum": 4161794,
+              "nonzero": 6
+            },
+            "sample_and_hash_ns": {
+              "maximum": 466750,
+              "median": 429685.0,
+              "minimum": 409210,
+              "nonzero": 6
+            },
+            "wait_for_ready_ns": {
+              "maximum": 73450230,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 1
+            }
+          }
+        },
+        "combined": {
+          "ar": {
+            "after_join_ns": {
+              "maximum": 1162929006,
+              "median": 1160830961.0,
+              "minimum": 1154454539,
+              "nonzero": 12
+            },
+            "before_join_ns": {
+              "maximum": 20978840,
+              "median": 18886622.5,
+              "minimum": 18305564,
+              "nonzero": 12
+            },
+            "cache_hits": {
+              "maximum": 4177,
+              "median": 4140.5,
+              "minimum": 4133,
+              "nonzero": 12
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 2930,
+              "median": 1055.0,
+              "minimum": 510,
+              "nonzero": 12
+            },
+            "median_mhz": {
+              "maximum": 2859.0,
+              "median": 2845.25,
+              "minimum": 2811.0,
+              "nonzero": 12
+            },
+            "outside_join_ns": {
+              "maximum": 1182692052,
+              "median": 1180744098.0,
+              "minimum": 1173795296,
+              "nonzero": 12
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 8093696,
+              "median": 106496.0,
+              "minimum": 0,
+              "nonzero": 6
+            },
+            "physical_pp_bytes": {
+              "maximum": 8093696,
+              "median": 106496.0,
+              "minimum": 0,
+              "nonzero": 6
+            },
+            "prefill_ns": {
+              "maximum": 1182693242,
+              "median": 1180744918.0,
+              "minimum": 1173795946,
+              "nonzero": 12
+            },
+            "reader_bytes": {
+              "maximum": 8935040,
+              "median": 8932640.0,
+              "minimum": 8920960,
+              "nonzero": 12
+            },
+            "residual_ns": {
+              "maximum": 70159,
+              "median": 23994.0,
+              "minimum": 19429,
+              "nonzero": 12
+            },
+            "row_service_ns": {
+              "maximum": 12183383,
+              "median": 4404933.0,
+              "minimum": 3125321,
+              "nonzero": 12
+            },
+            "sample_and_hash_ns": {
+              "maximum": 753770,
+              "median": 432080.0,
+              "minimum": 412099,
+              "nonzero": 12
+            },
+            "wait_for_ready_ns": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            }
+          },
+          "mtp": {
+            "after_join_ns": {
+              "maximum": 1175124487,
+              "median": 1156668694.0,
+              "minimum": 1149738970,
+              "nonzero": 12
+            },
+            "before_join_ns": {
+              "maximum": 21526873,
+              "median": 19365884.0,
+              "minimum": 18271666,
+              "nonzero": 12
+            },
+            "cache_hits": {
+              "maximum": 4123,
+              "median": 4107.5,
+              "minimum": 4085,
+              "nonzero": 12
+            },
+            "first_publish_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "join_ns": {
+              "maximum": 113928174,
+              "median": 6583583.0,
+              "minimum": 540,
+              "nonzero": 12
+            },
+            "median_mhz": {
+              "maximum": 2849.0,
+              "median": 2836.75,
+              "minimum": 2719.5,
+              "nonzero": 12
+            },
+            "outside_join_ns": {
+              "maximum": 1194141526,
+              "median": 1176644823.5,
+              "minimum": 1168030535,
+              "nonzero": 12
+            },
+            "physical_after_join_bytes": {
+              "maximum": 0,
+              "median": 0.0,
+              "minimum": 0,
+              "nonzero": 0
+            },
+            "physical_before_join_bytes": {
+              "maximum": 169631744,
+              "median": 22097920.0,
+              "minimum": 0,
+              "nonzero": 11
+            },
+            "physical_pp_bytes": {
+              "maximum": 169631744,
+              "median": 22097920.0,
+              "minimum": 0,
+              "nonzero": 11
+            },
+            "prefill_ns": {
+              "maximum": 1284003722,
+              "median": 1182355322.0,
+              "minimum": 1178040029,
+              "nonzero": 12
+            },
+            "reader_bytes": {
+              "maximum": 8950400,
+              "median": 8943200.0,
+              "minimum": 8938240,
+              "nonzero": 12
+            },
+            "residual_ns": {
+              "maximum": 41849,
+              "median": 20435.0,
+              "minimum": 18580,
+              "nonzero": 12
+            },
+            "row_service_ns": {
+              "maximum": 131846908,
+              "median": 18812148.0,
+              "minimum": 4161794,
+              "nonzero": 12
+            },
+            "sample_and_hash_ns": {
+              "maximum": 489667,
+              "median": 439213.5,
+              "minimum": 409210,
+              "nonzero": 12
+            },
+            "wait_for_ready_ns": {
+              "maximum": 113914054,
+              "median": 6576893.0,
+              "minimum": 0,
+              "nonzero": 5
+            }
+          }
+        }
+      },
+      "processes": [
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1151993014,
+              "before_join_ns": 26742898,
+              "cache_hits": 0,
+              "decode_ns": 4417316146,
+              "first_publish_bytes": 16384,
+              "join_ns": 1660,
+              "median_mhz": 2159.0,
+              "outside_join_ns": 1178756512,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 5144576,
+              "physical_pp_bytes": 5144576,
+              "pp": 1737.4216770223163,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 5935104,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1178758172,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": 17506604,
+              "residual_ns": 20600,
+              "row_service_ns": 6224371,
+              "sample_and_hash_ns": 615136,
+              "tg": 28.976870970828628,
+              "turn_read_ceiling": 7106560,
+              "wait_for_ready_ns": 0,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1154454539,
+              "before_join_ns": 19315258,
+              "cache_hits": 4141,
+              "decode_ns": 4408847922,
+              "first_publish_bytes": 0,
+              "join_ns": 650,
+              "median_mhz": 2859.0,
+              "outside_join_ns": 1173795296,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 958464,
+              "physical_pp_bytes": 958464,
+              "pp": 1744.7666325472212,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 958464,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1173795946,
+              "reader_bytes": 8932480,
+              "ready_lead_ns": 12296927,
+              "residual_ns": 25499,
+              "row_service_ns": 4874646,
+              "sample_and_hash_ns": 753770,
+              "tg": 29.03252783142834,
+              "turn_read_ceiling": 1277952,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1155701644,
+              "before_join_ns": 18305564,
+              "cache_hits": 4139,
+              "decode_ns": 4409645991,
+              "first_publish_bytes": 0,
+              "join_ns": 830,
+              "median_mhz": 2858.5,
+              "outside_join_ns": 1174029868,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 212992,
+              "physical_pp_bytes": 212992,
+              "pp": 1744.4177596793982,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 212992,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1174030698,
+              "reader_bytes": 8933120,
+              "ready_lead_ns": 11604345,
+              "residual_ns": 22660,
+              "row_service_ns": 4397128,
+              "sample_and_hash_ns": 425050,
+              "tg": 29.02727345035077,
+              "turn_read_ceiling": 212992,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1158804563,
+              "before_join_ns": 18439131,
+              "cache_hits": 4133,
+              "decode_ns": 4412249703,
+              "first_publish_bytes": 0,
+              "join_ns": 510,
+              "median_mhz": 2855.0,
+              "outside_join_ns": 1177269484,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1739.6179384828524,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1177269994,
+              "reader_bytes": 8935040,
+              "ready_lead_ns": 12266538,
+              "residual_ns": 25790,
+              "row_service_ns": 3856122,
+              "sample_and_hash_ns": 429740,
+              "tg": 29.010144170437492,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "ar",
+          "name": "timing-q4-ar-auto-1"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1143557637,
+              "before_join_ns": 24223834,
+              "cache_hits": 0,
+              "decode_ns": 3483627134,
+              "first_publish_bytes": 1044480,
+              "join_ns": 946231286,
+              "median_mhz": 1414.0,
+              "outside_join_ns": 1167803870,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 995483648,
+              "physical_pp_bytes": 995483648,
+              "pp": 968.7634541873248,
+              "pre_token_polls": 9,
+              "pre_token_read_ceiling": 1269891072,
+              "pre_token_read_floor": 740581376,
+              "prefill_ns": 2114035156,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": -946218826,
+              "residual_ns": 22399,
+              "row_service_ns": 967784897,
+              "sample_and_hash_ns": 597434,
+              "tg": 36.743312379998244,
+              "turn_read_ceiling": 1480138752,
+              "wait_for_ready_ns": 946218826,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1149880083,
+              "before_join_ns": 20175477,
+              "cache_hits": 4107,
+              "decode_ns": 3541592299,
+              "first_publish_bytes": 0,
+              "join_ns": 113928174,
+              "median_mhz": 2719.5,
+              "outside_join_ns": 1170075548,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 169631744,
+              "physical_pp_bytes": 169631744,
+              "pp": 1595.010952779777,
+              "pre_token_polls": 6,
+              "pre_token_read_ceiling": 169631744,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1284003722,
+              "reader_bytes": 8943360,
+              "ready_lead_ns": -113914054,
+              "residual_ns": 19988,
+              "row_service_ns": 131846908,
+              "sample_and_hash_ns": 489667,
+              "tg": 36.14193537639607,
+              "turn_read_ceiling": 280043520,
+              "wait_for_ready_ns": 113914054,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1150980451,
+              "before_join_ns": 20251595,
+              "cache_hits": 4123,
+              "decode_ns": 3442962888,
+              "first_publish_bytes": 0,
+              "join_ns": 68367682,
+              "median_mhz": 2773.0,
+              "outside_join_ns": 1171250626,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 110288896,
+              "physical_pp_bytes": 110288896,
+              "pp": 1652.1214528561159,
+              "pre_token_polls": 6,
+              "pre_token_read_ceiling": 110288896,
+              "pre_token_read_floor": 94494720,
+              "prefill_ns": 1239618308,
+              "reader_bytes": 8938240,
+              "ready_lead_ns": -68354032,
+              "residual_ns": 18580,
+              "row_service_ns": 86353204,
+              "sample_and_hash_ns": 444418,
+              "tg": 37.17728136022824,
+              "turn_read_ceiling": 110395392,
+              "wait_for_ready_ns": 68354032,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1159439162,
+              "before_join_ns": 18576748,
+              "cache_hits": 4108,
+              "decode_ns": 3443524759,
+              "first_publish_bytes": 0,
+              "join_ns": 1910,
+              "median_mhz": 2849.0,
+              "outside_join_ns": 1178038119,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 106496,
+              "physical_pp_bytes": 106496,
+              "pp": 1738.4808237275952,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 106496,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1178040029,
+              "reader_bytes": 8943040,
+              "ready_lead_ns": 11790950,
+              "residual_ns": 22209,
+              "row_service_ns": 4566384,
+              "sample_and_hash_ns": 428227,
+              "tg": 37.17121523969272,
+              "turn_read_ceiling": 106496,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "mtp",
+          "name": "timing-q4-mtp-auto-2"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1144177236,
+              "before_join_ns": 24971616,
+              "cache_hits": 0,
+              "decode_ns": 3485455893,
+              "first_publish_bytes": 122880,
+              "join_ns": 593331668,
+              "median_mhz": 1493.0,
+              "outside_join_ns": 1169169311,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 785637376,
+              "physical_pp_bytes": 785637376,
+              "pp": 1161.9851701654004,
+              "pre_token_polls": 7,
+              "pre_token_read_ceiling": 1028964352,
+              "pre_token_read_floor": 504332288,
+              "prefill_ns": 1762500979,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": -593318938,
+              "residual_ns": 20459,
+              "row_service_ns": 615387298,
+              "sample_and_hash_ns": 605864,
+              "tg": 36.72403379341802,
+              "turn_read_ceiling": 1064640512,
+              "wait_for_ready_ns": 593318938,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1149738970,
+              "before_join_ns": 18271666,
+              "cache_hits": 4104,
+              "decode_ns": 3455867941,
+              "first_publish_bytes": 0,
+              "join_ns": 13165526,
+              "median_mhz": 2837.5,
+              "outside_join_ns": 1168030535,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 35676160,
+              "physical_pp_bytes": 35676160,
+              "pp": 1733.835785285437,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 35676160,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1181196061,
+              "reader_bytes": 8944320,
+              "ready_lead_ns": -13153786,
+              "residual_ns": 19899,
+              "row_service_ns": 29295066,
+              "sample_and_hash_ns": 433898,
+              "tg": 37.0384523324585,
+              "turn_read_ceiling": 77115392,
+              "wait_for_ready_ns": 13153786,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1152974833,
+              "before_join_ns": 21526873,
+              "cache_hits": 4120,
+              "decode_ns": 3450202942,
+              "first_publish_bytes": 0,
+              "join_ns": 16051373,
+              "median_mhz": 2836.5,
+              "outside_join_ns": 1174522866,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 41439232,
+              "physical_pp_bytes": 41439232,
+              "pp": 1720.1783248058334,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 41439232,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1190574239,
+              "reader_bytes": 8939200,
+              "ready_lead_ns": -16036773,
+              "residual_ns": 21160,
+              "row_service_ns": 35416061,
+              "sample_and_hash_ns": 477467,
+              "tg": 37.09926695668559,
+              "turn_read_ceiling": 42504192,
+              "wait_for_ready_ns": 16036773,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1162525426,
+              "before_join_ns": 20225957,
+              "cache_hits": 4116,
+              "decode_ns": 3440593514,
+              "first_publish_bytes": 0,
+              "join_ns": 2840,
+              "median_mhz": 2840.5,
+              "outside_join_ns": 1182771793,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 1064960,
+              "physical_pp_bytes": 1064960,
+              "pp": 1731.521747981215,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 1064960,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1182774633,
+              "reader_bytes": 8940480,
+              "ready_lead_ns": 13331632,
+              "residual_ns": 20410,
+              "row_service_ns": 4637292,
+              "sample_and_hash_ns": 455009,
+              "tg": 37.202883595274955,
+              "turn_read_ceiling": 1064960,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "mtp",
+          "name": "timing-q4-mtp-auto-3"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1146952791,
+              "before_join_ns": 26091089,
+              "cache_hits": 0,
+              "decode_ns": 4508718968,
+              "first_publish_bytes": 0,
+              "join_ns": 1592167375,
+              "median_mhz": 1263.0,
+              "outside_join_ns": 1173068940,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 2123694080,
+              "physical_pp_bytes": 2123694080,
+              "pp": 740.62386237684,
+              "pre_token_polls": 13,
+              "pre_token_read_ceiling": 2126548992,
+              "pre_token_read_floor": 1985773568,
+              "prefill_ns": 2765236315,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": -1592156515,
+              "residual_ns": 25060,
+              "row_service_ns": 1615161882,
+              "sample_and_hash_ns": 608735,
+              "tg": 28.389438531978158,
+              "turn_read_ceiling": 2233937920,
+              "wait_for_ready_ns": 1592156515,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1159458621,
+              "before_join_ns": 20285606,
+              "cache_hits": 4143,
+              "decode_ns": 4421826626,
+              "first_publish_bytes": 0,
+              "join_ns": 920,
+              "median_mhz": 2843.5,
+              "outside_join_ns": 1179765235,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 106496,
+              "physical_pp_bytes": 106496,
+              "pp": 1735.9372374943237,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 2662400,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1179766155,
+              "reader_bytes": 8931840,
+              "ready_lead_ns": 13081108,
+              "residual_ns": 21008,
+              "row_service_ns": 5082581,
+              "sample_and_hash_ns": 443899,
+              "tg": 28.947313141444727,
+              "turn_read_ceiling": 2662400,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1161537954,
+              "before_join_ns": 18467772,
+              "cache_hits": 4138,
+              "decode_ns": 4422601750,
+              "first_publish_bytes": 0,
+              "join_ns": 1200,
+              "median_mhz": 2844.0,
+              "outside_join_ns": 1180028285,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1735.5498536547161,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1180029485,
+              "reader_bytes": 8933440,
+              "ready_lead_ns": 12111173,
+              "residual_ns": 22559,
+              "row_service_ns": 4021468,
+              "sample_and_hash_ns": 428238,
+              "tg": 28.94223971217847,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1160826938,
+              "before_join_ns": 18562950,
+              "cache_hits": 4141,
+              "decode_ns": 4421783254,
+              "first_publish_bytes": 0,
+              "join_ns": 1190,
+              "median_mhz": 2853.0,
+              "outside_join_ns": 1179411627,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1736.4573035668477,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1179412817,
+              "reader_bytes": 8932480,
+              "ready_lead_ns": 11847770,
+              "residual_ns": 21739,
+              "row_service_ns": 4412738,
+              "sample_and_hash_ns": 423278,
+              "tg": 28.947597077312555,
+              "turn_read_ceiling": 25083904,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "ar",
+          "name": "timing-q4-ar-auto-4"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1145667930,
+              "before_join_ns": 24139559,
+              "cache_hits": 0,
+              "decode_ns": 3494570468,
+              "first_publish_bytes": 0,
+              "join_ns": 175510718,
+              "median_mhz": 1978.5,
+              "outside_join_ns": 1169834308,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 285437952,
+              "physical_pp_bytes": 285437952,
+              "pp": 1522.2860756315756,
+              "pre_token_polls": 6,
+              "pre_token_read_ceiling": 287494144,
+              "pre_token_read_floor": 46325760,
+              "prefill_ns": 1345345026,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": -175493809,
+              "residual_ns": 26819,
+              "row_service_ns": 196669073,
+              "sample_and_hash_ns": 639184,
+              "tg": 36.62824978694921,
+              "turn_read_ceiling": 312807424,
+              "wait_for_ready_ns": 175493809,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1160418190,
+              "before_join_ns": 18556291,
+              "cache_hits": 4096,
+              "decode_ns": 3445541358,
+              "first_publish_bytes": 0,
+              "join_ns": 1640,
+              "median_mhz": 2839.0,
+              "outside_join_ns": 1178994381,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 851968,
+              "physical_pp_bytes": 851968,
+              "pp": 1737.0711720154313,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 958464,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1178996021,
+              "reader_bytes": 8946880,
+              "ready_lead_ns": 11602687,
+              "residual_ns": 19900,
+              "row_service_ns": 4779429,
+              "sample_and_hash_ns": 423360,
+              "tg": 37.14945975116633,
+              "turn_read_ceiling": 1810432,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1163550726,
+              "before_join_ns": 18364285,
+              "cache_hits": 4085,
+              "decode_ns": 3445857649,
+              "first_publish_bytes": 0,
+              "join_ns": 540,
+              "median_mhz": 2844.0,
+              "outside_join_ns": 1181935471,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 851968,
+              "physical_pp_bytes": 851968,
+              "pp": 1732.7503189172226,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 851968,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1181936011,
+              "reader_bytes": 8950400,
+              "ready_lead_ns": 11207196,
+              "residual_ns": 20460,
+              "row_service_ns": 4903456,
+              "sample_and_hash_ns": 425361,
+              "tg": 37.14604984832906,
+              "turn_read_ceiling": 1384448,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1175124487,
+              "before_join_ns": 18975190,
+              "cache_hits": 4086,
+              "decode_ns": 3444482239,
+              "first_publish_bytes": 0,
+              "join_ns": 2500,
+              "median_mhz": 2795.0,
+              "outside_join_ns": 1194141526,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 532480,
+              "physical_pp_bytes": 532480,
+              "pp": 1715.0360052129927,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 532480,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1194144026,
+              "reader_bytes": 8950080,
+              "ready_lead_ns": 12680250,
+              "residual_ns": 41849,
+              "row_service_ns": 4161794,
+              "sample_and_hash_ns": 457907,
+              "tg": 37.16088257060105,
+              "turn_read_ceiling": 532480,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "mtp",
+          "name": "timing-q4-mtp-auto-5"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1144189875,
+              "before_join_ns": 25341680,
+              "cache_hits": 0,
+              "decode_ns": 4422222026,
+              "first_publish_bytes": 0,
+              "join_ns": 200910112,
+              "median_mhz": 1999.0,
+              "outside_join_ns": 1169560574,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 321392640,
+              "physical_pp_bytes": 321392640,
+              "pp": 1494.377093155862,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 321499136,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1370470686,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": -200896013,
+              "residual_ns": 29019,
+              "row_service_ns": 223273898,
+              "sample_and_hash_ns": 659914,
+              "tg": 28.94472490242171,
+              "turn_read_ceiling": 325349376,
+              "wait_for_ready_ns": 200896013,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1162929006,
+              "before_join_ns": 19210295,
+              "cache_hits": 4166,
+              "decode_ns": 4415933840,
+              "first_publish_bytes": 0,
+              "join_ns": 2930,
+              "median_mhz": 2834.0,
+              "outside_join_ns": 1182170510,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1732.402311457784,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 212992,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1182173440,
+              "reader_bytes": 8924480,
+              "ready_lead_ns": 12013277,
+              "residual_ns": 31209,
+              "row_service_ns": 4881086,
+              "sample_and_hash_ns": 490068,
+              "tg": 28.985941510391832,
+              "turn_read_ceiling": 212992,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1160834984,
+              "before_join_ns": 20978840,
+              "cache_hits": 4140,
+              "decode_ns": 4415475825,
+              "first_publish_bytes": 0,
+              "join_ns": 1830,
+              "median_mhz": 2851.5,
+              "outside_join_ns": 1181837224,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1732.8924721758265,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1181839054,
+              "reader_bytes": 8932800,
+              "ready_lead_ns": 15568627,
+              "residual_ns": 23400,
+              "row_service_ns": 3125321,
+              "sample_and_hash_ns": 456298,
+              "tg": 28.988948206957968,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1160359321,
+              "before_join_ns": 18714457,
+              "cache_hits": 4136,
+              "decode_ns": 4415503538,
+              "first_publish_bytes": 0,
+              "join_ns": 1940,
+              "median_mhz": 2846.0,
+              "outside_join_ns": 1179143937,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1736.8504100701698,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1179145877,
+              "reader_bytes": 8934080,
+              "ready_lead_ns": 12446695,
+              "residual_ns": 70159,
+              "row_service_ns": 3950241,
+              "sample_and_hash_ns": 517908,
+              "tg": 28.988766263785518,
+              "turn_read_ceiling": 0,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "ar",
+          "name": "timing-q4-ar-auto-6"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1146404087,
+              "before_join_ns": 24625429,
+              "cache_hits": 0,
+              "decode_ns": 4582502954,
+              "first_publish_bytes": 0,
+              "join_ns": 279783599,
+              "median_mhz": 1715.5,
+              "outside_join_ns": 1171050896,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 297447424,
+              "physical_pp_bytes": 297447424,
+              "pp": 1411.601397029094,
+              "pre_token_polls": 6,
+              "pre_token_read_ceiling": 297553920,
+              "pre_token_read_floor": 263471104,
+              "prefill_ns": 1450834495,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": -279766029,
+              "residual_ns": 21380,
+              "row_service_ns": 301456312,
+              "sample_and_hash_ns": 617325,
+              "tg": 27.932333330690092,
+              "turn_read_ceiling": 299683840,
+              "wait_for_ready_ns": 279766029,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1160736691,
+              "before_join_ns": 19890648,
+              "cache_hits": 4169,
+              "decode_ns": 4417184539,
+              "first_publish_bytes": 0,
+              "join_ns": 920,
+              "median_mhz": 2811.0,
+              "outside_join_ns": 1180649828,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 425984,
+              "physical_pp_bytes": 425984,
+              "pp": 1734.6366005944376,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 532480,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1180650748,
+              "reader_bytes": 8923520,
+              "ready_lead_ns": 5315936,
+              "residual_ns": 22489,
+              "row_service_ns": 12183383,
+              "sample_and_hash_ns": 455106,
+              "tg": 28.977734316931603,
+              "turn_read_ceiling": 7028736,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1161981004,
+              "before_join_ns": 20688258,
+              "cache_hits": 4167,
+              "decode_ns": 4415994582,
+              "first_publish_bytes": 0,
+              "join_ns": 1190,
+              "median_mhz": 2851.0,
+              "outside_join_ns": 1182692052,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 6496256,
+              "physical_pp_bytes": 6496256,
+              "pp": 1731.6409084546033,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 6496256,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1182693242,
+              "reader_bytes": 8924160,
+              "ready_lead_ns": 7188349,
+              "residual_ns": 22790,
+              "row_service_ns": 11173818,
+              "sample_and_hash_ns": 434420,
+              "tg": 28.985542808802297,
+              "turn_read_ceiling": 14589952,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1162761300,
+              "before_join_ns": 18942232,
+              "cache_hits": 4177,
+              "decode_ns": 4411388545,
+              "first_publish_bytes": 0,
+              "join_ns": 720,
+              "median_mhz": 2844.5,
+              "outside_join_ns": 1181722961,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 8093696,
+              "physical_pp_bytes": 8093696,
+              "pp": 1733.0616563991832,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 8093696,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1181723681,
+              "reader_bytes": 8920960,
+              "ready_lead_ns": 7691826,
+              "residual_ns": 19429,
+              "row_service_ns": 8976653,
+              "sample_and_hash_ns": 412099,
+              "tg": 29.01580731198095,
+              "turn_read_ceiling": 8093696,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            }
+          ],
+          "mode": "ar",
+          "name": "timing-q4-ar-auto-7"
+        },
+        {
+          "jobs": [
+            {
+              "after_join_ns": 1143267242,
+              "before_join_ns": 24460024,
+              "cache_hits": 0,
+              "decode_ns": 3484441976,
+              "first_publish_bytes": 0,
+              "join_ns": 199770304,
+              "median_mhz": 2027.0,
+              "outside_join_ns": 1167755145,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 265281536,
+              "physical_pp_bytes": 265281536,
+              "pp": 1497.5955303044602,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 265388032,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1367525449,
+              "reader_bytes": 10257600,
+              "ready_lead_ns": -199753035,
+              "residual_ns": 27879,
+              "row_service_ns": 221245233,
+              "sample_and_hash_ns": 635826,
+              "tg": 36.734719901101315,
+              "turn_read_ceiling": 269115392,
+              "wait_for_ready_ns": 199753035,
+              "warmup": 1
+            },
+            {
+              "after_join_ns": 1160362555,
+              "before_join_ns": 18380027,
+              "cache_hits": 4107,
+              "decode_ns": 3450031652,
+              "first_publish_bytes": 0,
+              "join_ns": 820,
+              "median_mhz": 2836.0,
+              "outside_join_ns": 1178766781,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 0,
+              "physical_pp_bytes": 0,
+              "pp": 1737.407779330372,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 0,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1178767601,
+              "reader_bytes": 8943360,
+              "ready_lead_ns": 11227937,
+              "residual_ns": 24199,
+              "row_service_ns": 4973895,
+              "sample_and_hash_ns": 434009,
+              "tg": 37.10110889150764,
+              "turn_read_ceiling": 8519680,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1161168518,
+              "before_join_ns": 18954783,
+              "cache_hits": 4093,
+              "decode_ns": 3455102848,
+              "first_publish_bytes": 0,
+              "join_ns": 980,
+              "median_mhz": 2848.0,
+              "outside_join_ns": 1180145410,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 8519680,
+              "physical_pp_bytes": 8519680,
+              "pp": 1735.377930529449,
+              "pre_token_polls": 4,
+              "pre_token_read_ceiling": 8519680,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1180146390,
+              "reader_bytes": 8947840,
+              "ready_lead_ns": 8475177,
+              "residual_ns": 22109,
+              "row_service_ns": 8329230,
+              "sample_and_hash_ns": 409210,
+              "tg": 37.04665407401499,
+              "turn_read_ceiling": 27795456,
+              "wait_for_ready_ns": 0,
+              "warmup": 0
+            },
+            {
+              "after_join_ns": 1154721304,
+              "before_join_ns": 18335108,
+              "cache_hits": 4115,
+              "decode_ns": 3452987509,
+              "first_publish_bytes": 0,
+              "join_ns": 73467879,
+              "median_mhz": 2765.0,
+              "outside_join_ns": 1173082812,
+              "physical_after_join_bytes": 0,
+              "physical_before_join_bytes": 19275776,
+              "physical_pp_bytes": 19275776,
+              "pp": 1642.9335884905463,
+              "pre_token_polls": 5,
+              "pre_token_read_ceiling": 19275776,
+              "pre_token_read_floor": 0,
+              "prefill_ns": 1246550691,
+              "reader_bytes": 8940800,
+              "ready_lead_ns": -73450230,
+              "residual_ns": 26400,
+              "row_service_ns": 89522655,
+              "sample_and_hash_ns": 466750,
+              "tg": 37.06934927113865,
+              "turn_read_ceiling": 20127744,
+              "wait_for_ready_ns": 73450230,
+              "warmup": 0
+            }
+          ],
+          "mode": "mtp",
+          "name": "timing-q4-mtp-auto-8"
+        }
+      ],
+      "row_sha256": "eb869ef6760e8111d46343e13a2d47c8e9599f66d820020a99757fa52ba06299",
+      "window": {
+        "hashes": 62,
+        "plan_sha256": "4795055bcc9051d3b01244219edfd5a459119dc102f2bf2c25667fa59fd8920a",
+        "release_sha256": "149ddbbedeaafd9d5384b7c0827b3facc92a72af42701602d7a4f3678a233700",
+        "released": "2026-12-18T12:55:29.647575+00:00",
+        "strong_sha256": "86148f70a86fd639a3cd06f5f091a6192ace5b2a3041019b0075366ea94e345d"
+      }
+    }
+  }
+}
