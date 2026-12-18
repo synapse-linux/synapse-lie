@@ -1,3 +1,21 @@
+## December 18 — Q2 serial 8K turns and full-width decode submissions
+
+G01.B/C Halo diagnostic `g01-q2-c8-target-paths-20261218-r1`, plan
+`654b0760136da93ded272b4672ce708869871e1c73b314a6ba9c8af6787ef8fe`.
+Use the same owner waiver, boot registry guard, released 8K predecessor,
+KFD, model, RAM, thermal and storage checks before stage. One locally
+linked diagnostic probe with the same 47 GPU images. One masked identity
+check and one original Q2 MTP cohort with narrow pairs, eight distinct
+8192-token prompts, FIFO, four exclusive 2048 chunks per prompt, native
+16K, greedy TG128, no prefix reuse. Capture host launch geometry during
+eight-row decode only. Require all output IDs, 330/686 drafts accepted,
+prompt ownership, resumption and a complete call ledger. Diagnostic
+only. No throughput decision. CPU limit 100 °C, 249 s per model command,
+480 s overall, 32 MiB retained, no profiler scratch, 300 GiB free.
+Independent review, retirement and strong closure under the registry
+guard, release and external check. No remote build, service change or
+future grant.
+
 ## Q2 fixed 8K C8 release
 
 Released at 2026-12-18 00:01:08 UTC. Both masked checks, three probes,
