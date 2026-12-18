@@ -3,7 +3,41 @@
 #include <assert.h>
 #include <string.h>
 
+static void pending_head_boundaries(void) {
+    lie_qwen_mtp_length s;
+    lie_qwen_mtp_length_init(&s, 7, 8);
+    assert(!lie_qwen_mtp_length_defer_head(NULL, true, false, 1, 8));
+    assert(!lie_qwen_mtp_length_defer_head(&s, true, false, 1, 8));
+    lie_qwen_mtp_length_set_ds4_cycle(&s, true);
+    for (unsigned width = 1; width <= 8; ++width) {
+        s.concurrency = width;
+        assert(lie_qwen_mtp_length_defer_head(&s, true, false, 1, 8) == (width == 8));
+        assert(lie_qwen_mtp_length_defer_head(&s, true, true, 1, 2) == (width == 8));
+        assert(lie_qwen_mtp_length_defer_head(&s, true, true, 2, 3) == (width == 8));
+        assert(!lie_qwen_mtp_length_defer_head(&s, true, true, 1, 8));
+        assert(!lie_qwen_mtp_length_defer_head(&s, true, true, 2, 4));
+    }
+    assert(!lie_qwen_mtp_length_defer_head(&s, false, false, 1, 8));
+    assert(!lie_qwen_mtp_length_defer_head(&s, false, true, 1, 2));
+    assert(!lie_qwen_mtp_length_defer_head(&s, true, true, 0, 1));
+    assert(!lie_qwen_mtp_length_defer_head(&s, true, true, 2, 2));
+    assert(!lie_qwen_mtp_length_defer_head(&s, true, true, SIZE_MAX, 1));
+    s.limit = 1;
+    assert(!lie_qwen_mtp_length_defer_head(&s, true, true, 1, 2));
+    s.limit = 7;
+
+    /* Deferred projection does not invalidate the predictor. A switch
+     * to vector preparation must still discard the scalar parent. */
+    lie_qwen_mtp_length_set_ds4_pending(&s, 8193, 42);
+    int32_t parent = -1;
+    assert(lie_qwen_mtp_length_get_ds4_pending(&s, 8193, &parent) && parent == 42);
+    lie_qwen_mtp_length_set_ds4_cycle(&s, false);
+    assert(!lie_qwen_mtp_length_get_ds4_pending(&s, 8193, &parent));
+    assert(!lie_qwen_mtp_length_defer_head(&s, true, true, 1, 2));
+}
+
 int main(void) {
+    pending_head_boundaries();
     lie_qwen_mtp_length a, b;
     lie_qwen_mtp_length_init(&a,7,1);
     assert(a.retry_period==16);

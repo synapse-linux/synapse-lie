@@ -36,7 +36,8 @@ typedef struct {
  * state, not MTP/vision.
  * With the original cycle constructor, current is PLE parity; decode uses the
  * cycle-owned selected recurrent/conv loans rather than deriving them from it.
- * Device IDs/position are staged by begin. Host tokens/history are immutable.
+ * Device IDs/position are staged by begin. Host tokens/history are immutable
+ * and ordered from oldest to newest.
  * Consumer work on another stream/thread (including PLE I/O) requires hold;
  * release only after that consumer completes. Raw CUDA spans are not owned
  * allocations and must never be freed or used after the loan ends. */

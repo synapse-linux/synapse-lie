@@ -20,6 +20,7 @@ struct FakeRoot {std::uintptr_t next;unsigned live{},packs{},allocs{},drains{};}
 static FakeRoot mirrors{UINT64_C(0x8000000000)};
 static unsigned submits=0,residencies=0;static bool pack_failure=false,submit_failure=false;
 static lie_hcp_binding submitted{};
+static unsigned submitted_variant=LIE_HCP_NATIVE;
 static const char* fake_arch="gfx1151";
 static int fake_warp=32;
 static bool fake_host_known=true;
@@ -60,10 +61,14 @@ extern "C" bool lie_qualify_hcp_pack(const lie_hcp_pack* p,void*) {
   CHECK(lie_hcp_pack_valid(p));++mirrors.packs;return !pack_failure;
 }
 extern "C" bool lie_qualify_hcp_submit(const lie_hcp_binding* b,unsigned variant,void*) {
-  CHECK(variant==1&&lie_hcp_valid(b));submitted=*b;++submits;return !submit_failure;
+  CHECK(variant==LIE_HCP_RESIDENT||variant==LIE_HCP_SSM_PANEL);
+  CHECK(lie_hcp_valid(b));
+  if(variant==LIE_HCP_SSM_PANEL)CHECK(b->kind==LIE_HCP_DEFERRED&&!b->inject&&b->rows==2048);
+  submitted=*b;submitted_variant=variant;++submits;return !submit_failure;
 }
 extern "C" const void* lie_qualify_hcp_function(unsigned kind,unsigned variant) {
-  CHECK(kind<2&&variant<2);return reinterpret_cast<void*>(std::uintptr_t(128+32*kind+16*variant));
+  CHECK(kind<2&&(variant<2||(kind==LIE_HCP_DEFERRED&&variant==LIE_HCP_SSM_PANEL)));
+  return reinterpret_cast<void*>(std::uintptr_t(128+64*kind+16*variant));
 }
 extern "C" const void* lie_qualify_hcp_pack_function() {return reinterpret_cast<void*>(std::uintptr_t(64));}
 struct DeviceTensor {
@@ -104,7 +109,7 @@ struct Executor {
   lie_gpu_weight_mirror_borrow lie_hc_panel_borrow_{};
   bool LieBindHcUpPanels(std::string*);bool LieDropHcUpPanels(std::string*);
   bool LieHcUpPanelMix(const DeviceMixer&,const lie_qwen_hqv_binding*,const float*,float*,float*,std::uint32_t,
-      bool,bool,const float*,const float*,bool*,std::string*)const;
+      bool,bool,const float*,const float*,bool*,std::string*,bool=false)const;
 };
 #include "hip/qwen-hc-up-panel-executor.inc"
 static void test_mode(const char* mode, bool mtp=false) {
@@ -112,7 +117,7 @@ static void test_mode(const char* mode, bool mtp=false) {
   mirrors={UINT64_C(0x8000000000)};submits=0;residencies=0;
   DeviceModel model;model.has_mtp_=mtp;const size_t original=model.bytes_;std::string error;
   CHECK(model.LiePrepareHcUpPanels(GiB,8,GiB,false,mtp,&error));
-  CHECK(model.bytes_==original+96u*LIE_HC_UP_PANEL_BYTES&&mirrors.packs==96&&residencies==5);
+  CHECK(model.bytes_==original+96u*LIE_HC_UP_PANEL_BYTES&&mirrors.packs==96&&residencies==6);
   CHECK(!model.LiePrepareHcUpPanels(GiB,8,GiB,false,mtp,&error)&&mirrors.packs==96);
   Executor e{&model};CHECK(e.LieBindHcUpPanels(&error));bool handled=true;
   const auto* res=reinterpret_cast<float*>(UINT64_C(0x5200000000));
@@ -124,7 +129,10 @@ static void test_mode(const char* mode, bool mtp=false) {
   CHECK(e.LieHcUpPanelMix(mixer,nullptr,res,mixed,inject,2048,true,true,scales,gamma,&handled,&error));
   const bool panel=!LIE_QWEN_HC_UP_PANEL_MODEL_DIAGNOSTIC || (mode&&std::strcmp(mode,"1")==0);
   CHECK(handled==panel&&submits==(panel?1u:0u));
-  if(panel)CHECK(submitted.inject&&submitted.span[LIE_HCP_INJECT].data==inject);
+  if(panel)CHECK(submitted_variant==LIE_HCP_RESIDENT&&submitted.inject&&submitted.span[LIE_HCP_INJECT].data==inject);
+  CHECK(e.LieHcUpPanelMix(mixer,nullptr,res,mixed,inject,2048,true,false,scales,gamma,&handled,&error,true));
+  CHECK(handled==panel&&submits==(panel?2u:0u));
+  if(panel)CHECK(submitted_variant==LIE_HCP_SSM_PANEL&&!submitted.inject&&submitted.span[LIE_HCP_HALF].data==e.s_.x_half);
   CHECK(e.LieHcUpPanelMix(mixer,nullptr,res,mixed,inject,1,true,false,scales,gamma,&handled,&error)&&!handled);
   CHECK(e.LieHcUpPanelMix(mixer,nullptr,res,mixed,inject,2048,false,false,scales,gamma,&handled,&error)&&!handled);
   if (mtp) {
@@ -144,6 +152,8 @@ static void test_mode(const char* mode, bool mtp=false) {
     CHECK(submitted.kind==LIE_HCP_VIEW&&!submitted.inject&&submitted.span[LIE_HCP_LOW].data==view.span[LIE_QWEN_HQV_LOW_HALF].data);
     submit_failure=true;const unsigned before=submits;
     CHECK(!e.LieHcUpPanelMix(mixer,nullptr,res,mixed,inject,2048,true,false,scales,gamma,&handled,&error)&&handled&&submits==before+1);
+    CHECK(!e.LieHcUpPanelMix(mixer,nullptr,res,mixed,inject,2048,true,false,scales,gamma,&handled,&error,true));
+    CHECK(handled&&submits==before+2&&submitted_variant==LIE_HCP_SSM_PANEL);
     submit_failure=false;
   }
   CHECK(mirrors.allocs==96&&mirrors.packs==96&&mirrors.drains==96);

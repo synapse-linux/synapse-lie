@@ -31,6 +31,18 @@
     "model_256k": "docs/development/validation/qwen-hc-up-panel-model256k-r647-2026-10-31.json"
   },
   "normal_delivery": "Current shared source and binaries prepared; actual normal GPU caller qualification remains pending before selected-artifact promotion",
+  "q2_deferred_ssm_input": {
+    "source": "afe9b36ac188fcb2b4737c69da581f52567dbede",
+    "implementation": "LIE HC mixer with a packed F16 destination, reusing the existing Grid4 and alpha/beta readers",
+    "consumer": "HcMixDeferredSsmPanelKernel",
+    "guard": "gfx1151 Q2 C1 first 2048 physical tokens, capacity 4096, eligible deferred HC panel and compatible weight mirror",
+    "qualified": ["AR ordinary prefill", "lazy MTP target prefill"],
+    "exclusions": "Decode, draft verification, Q4, other capacities, concurrency, vision and steering",
+    "control": "LIE_DIAG_QWEN_Q2_SSM_PANEL=0",
+    "evidence": "docs/development/validation/g01-halo-c1-ssm-2026-12-13.json",
+    "rejected_source": "bca3a7ecf500559e19e776e4f026ad608effc585",
+    "rejection": "Both arms ran fixed readers because selection also required the Q4 GDN output panel"
+  },
   "new_precision_narrowing": false,
   "model_files_modified": false
 }

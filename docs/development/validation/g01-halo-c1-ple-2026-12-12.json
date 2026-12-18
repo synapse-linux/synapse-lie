@@ -1,0 +1,239 @@
+{
+  "acquisition_order": [
+    "probe-q4-candidate-a",
+    "probe-q4-control-a",
+    "probe-q2-control-a",
+    "probe-q2-candidate-a",
+    "probe-q4-control-b",
+    "probe-q4-candidate-b",
+    "probe-q2-candidate-b",
+    "probe-q2-control-b"
+  ],
+  "device_sha256": "35ad79439a4f8f03053114acfc189ad661e89d38160c06f6e8e8c902fa3d1f7c",
+  "diagnostic_only": true,
+  "earlier_cold_q4": {
+    "archive": {
+      "hashes": 45,
+      "plan_sha256": "79118a2de2c14618bd28eb31ffcaabac945228a47e749ba0b565ca303ea6abb1",
+      "release_sha256": "f841176f836fd3b6150cca07da29fe638c6d5980b7c9f3d8098e7e1c8cb4f996",
+      "released": "2026-12-12T04:24:12.509149+00:00",
+      "strong_sha256": "054067db7920f600585c153fff06f7eb16e58f8d98fec489e79f24551d151bdb"
+    },
+    "pairs": [
+      {
+        "cold_ns": 3581914800,
+        "extra_ns": 122361612,
+        "original_ns": 3459553188,
+        "tg_pct": -3.4160949891940517
+      },
+      {
+        "cold_ns": 3575789414,
+        "extra_ns": 117836930,
+        "original_ns": 3457952484,
+        "tg_pct": -3.295410225743234
+      }
+    ]
+  },
+  "observed_sha256": "2b1c6515397f82e3d14ef93264c5609a67249928c908f8b33f46a41d37b2b9fd",
+  "runs": {
+    "probe-q2-candidate-a": {
+      "blocked_ns": 0,
+      "decode_ns": 3435125217,
+      "decode_service_ns": 3434742947,
+      "dispatches": 71,
+      "matched_ids": 128,
+      "max_call_ns": 63853440,
+      "median_call_ns": 46848351,
+      "other_prefill_ns": 1241069097,
+      "outside_ns": 382270,
+      "pages_before": {
+        "absent": 0,
+        "partial": 0,
+        "resident": 32055
+      },
+      "pp_ns": 1244572500,
+      "read_calls": 32055,
+      "read_union_ns": 8248539,
+      "service_ns": 11068916,
+      "small_inside_decode": 0,
+      "small_stages": 0,
+      "small_wait_ns": null,
+      "tail_ns": 3503403
+    },
+    "probe-q2-candidate-b": {
+      "blocked_ns": 0,
+      "decode_ns": 3435466179,
+      "decode_service_ns": 3435067817,
+      "dispatches": 71,
+      "matched_ids": 128,
+      "max_call_ns": 64132004,
+      "median_call_ns": 46791372,
+      "other_prefill_ns": 1251544394,
+      "outside_ns": 398362,
+      "pages_before": {
+        "absent": 0,
+        "partial": 0,
+        "resident": 32055
+      },
+      "pp_ns": 1255247792,
+      "read_calls": 32055,
+      "read_union_ns": 8870369,
+      "service_ns": 12773204,
+      "small_inside_decode": 0,
+      "small_stages": 0,
+      "small_wait_ns": null,
+      "tail_ns": 3703398
+    },
+    "probe-q2-control-a": {
+      "blocked_ns": 0,
+      "decode_ns": 3435240229,
+      "decode_service_ns": 3434843314,
+      "dispatches": 71,
+      "matched_ids": 128,
+      "max_call_ns": 63968788,
+      "median_call_ns": 46852011,
+      "other_prefill_ns": 1245398478,
+      "outside_ns": 396915,
+      "pages_before": {
+        "absent": 0,
+        "partial": 0,
+        "resident": 32055
+      },
+      "pp_ns": 1249177594,
+      "read_calls": 32055,
+      "read_union_ns": 7897584,
+      "service_ns": 11375198,
+      "small_inside_decode": 0,
+      "small_stages": 0,
+      "small_wait_ns": null,
+      "tail_ns": 3779116
+    },
+    "probe-q2-control-b": {
+      "blocked_ns": 0,
+      "decode_ns": 3437703018,
+      "decode_service_ns": 3437311286,
+      "dispatches": 71,
+      "matched_ids": 128,
+      "max_call_ns": 63943329,
+      "median_call_ns": 46823602,
+      "other_prefill_ns": 1246840542,
+      "outside_ns": 391732,
+      "pages_before": {
+        "absent": 0,
+        "partial": 0,
+        "resident": 32055
+      },
+      "pp_ns": 1250641358,
+      "read_calls": 32055,
+      "read_union_ns": 8867464,
+      "service_ns": 11414457,
+      "small_inside_decode": 0,
+      "small_stages": 0,
+      "small_wait_ns": null,
+      "tail_ns": 3800816
+    },
+    "probe-q4-candidate-a": {
+      "blocked_ns": 0,
+      "decode_ns": 3455079114,
+      "decode_service_ns": 3454719823,
+      "dispatches": 61,
+      "matched_ids": 128,
+      "max_call_ns": 71756254,
+      "median_call_ns": 59421089,
+      "other_prefill_ns": 1191071226,
+      "outside_ns": 359291,
+      "pages_before": {
+        "absent": 0,
+        "partial": 0,
+        "resident": 32055
+      },
+      "pp_ns": 1196385785,
+      "read_calls": 32055,
+      "read_union_ns": 7778216,
+      "service_ns": 12467031,
+      "small_inside_decode": 0,
+      "small_stages": 0,
+      "small_wait_ns": null,
+      "tail_ns": 5314559
+    },
+    "probe-q4-candidate-b": {
+      "blocked_ns": 0,
+      "decode_ns": 3459244945,
+      "decode_service_ns": 3458878877,
+      "dispatches": 61,
+      "matched_ids": 128,
+      "max_call_ns": 71493172,
+      "median_call_ns": 59758212,
+      "other_prefill_ns": 1197270115,
+      "outside_ns": 366068,
+      "pages_before": {
+        "absent": 0,
+        "partial": 0,
+        "resident": 32055
+      },
+      "pp_ns": 1202327910,
+      "read_calls": 32055,
+      "read_union_ns": 8186280,
+      "service_ns": 11052766,
+      "small_inside_decode": 0,
+      "small_stages": 0,
+      "small_wait_ns": null,
+      "tail_ns": 5057795
+    },
+    "probe-q4-control-a": {
+      "blocked_ns": 0,
+      "decode_ns": 3455190969,
+      "decode_service_ns": 3454822963,
+      "dispatches": 61,
+      "matched_ids": 128,
+      "max_call_ns": 71463141,
+      "median_call_ns": 59348372,
+      "other_prefill_ns": 1194260761,
+      "outside_ns": 368006,
+      "pages_before": {
+        "absent": 0,
+        "partial": 0,
+        "resident": 32055
+      },
+      "pp_ns": 1198567375,
+      "read_calls": 32055,
+      "read_union_ns": 8032740,
+      "service_ns": 11322640,
+      "small_inside_decode": 0,
+      "small_stages": 0,
+      "small_wait_ns": null,
+      "tail_ns": 4306614
+    },
+    "probe-q4-control-b": {
+      "blocked_ns": 0,
+      "decode_ns": 3457367694,
+      "decode_service_ns": 3456990235,
+      "dispatches": 61,
+      "matched_ids": 128,
+      "max_call_ns": 71895992,
+      "median_call_ns": 59782341,
+      "other_prefill_ns": 1197165866,
+      "outside_ns": 377459,
+      "pages_before": {
+        "absent": 0,
+        "partial": 0,
+        "resident": 32055
+      },
+      "pp_ns": 1202282959,
+      "read_calls": 32055,
+      "read_union_ns": 8109912,
+      "service_ns": 11387889,
+      "small_inside_decode": 0,
+      "small_stages": 0,
+      "small_wait_ns": null,
+      "tail_ns": 5117093
+    }
+  },
+  "window": {
+    "hashes": 69,
+    "plan_sha256": "8682baf4f305aaebc2e1051a9461412a919e3b13088ce91bf9be5d1ff5ab297d",
+    "release_sha256": "ba47bd1bc5c46e7966644656ba0443c88bdb9a4940f37aac8d6a40d2430392e7",
+    "released": "2026-12-12T23:08:18.665861+00:00",
+    "strong_sha256": "f42305f9d7a63796d7dbe076719444510c8607c0f5e78a5c5f47a0d99f2fbd29"
+  }
+}

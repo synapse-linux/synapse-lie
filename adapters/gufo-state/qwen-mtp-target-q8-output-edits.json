@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Guarded gfx1151 9-16 row MTP output. Original Q2 matrix control or Q2/Q4 one-tile biased WMMA. Ordinary AR, prefill and draft unchanged.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "#include \"lie/hip_qwen_hc_pair.h\"",
+      "new": "#include \"lie/hip_qwen_hc_pair.h\"\n#include \"lie/hip_qwen_vector.h\"",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "  const bool steering_ffn = std::ranges::any_of(items, [](const auto& item) {",
+      "new": "  const auto q8_target = MtpBatchTargetScope::Current();\n  const char* target_q8 = rows > kDecodeRows && rows <= 16 &&\n      (q8_target == MtpBatchTarget::kQ2 || q8_target == MtpBatchTarget::kQ4)\n      ? std::getenv(\"LIE_DIAG_QWEN_BATCH_Q8_OUTPUT\") : nullptr;\n  const bool biased_output = target_q8 && std::strcmp(target_q8, \"gufo\") == 0;\n  const bool grouped_output = biased_output || (target_q8 &&\n      q8_target == MtpBatchTarget::kQ2 && std::strcmp(target_q8, \"1\") == 0);\n  const bool steering_ffn = std::ranges::any_of(items, [](const auto& item) {",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "      if (!DenseBatch(l.linear ? l.ssm_out : l.attn_out,\n                      l.linear ? base.gdn_out : base.ctx, base.block_out, rows,\n                      error)) {\n        return false;\n      }",
+      "new": "      const auto& projection = l.linear ? l.ssm_out : l.attn_out;\n      const float* values = l.linear ? base.gdn_out : base.ctx;\n      const lie_qwen_dense_request request{\n          static_cast<std::uint32_t>(projection.type), projection.cols,\n          projection.rows, rows, false, 0};\n      lie_qwen_vector_plan output_plan{};\n      if (grouped_output && lie_qwen_vector_target_output_plan_make(&request, &output_plan)) {\n        if (!QuantizeBatch(values, rows, projection.cols, error)) return false;\n        const int rc = biased_output\n            ? lie_hip_qwen_q8_target_output_biased(projection.data, base.x_q8t, base.block_out,\n                                                  &request, stream_)\n            : lie_hip_qwen_q8_target_output(projection.data, base.x_q8t, base.block_out,\n                                            &request, stream_);\n        if (rc != 0)\n          return Fail(error, \"grouped Q8 target output projection failed\");\n      } else if (!DenseBatch(projection, values, base.block_out, rows, error)) {\n        return false;\n      }",
+      "count": 1
+    }
+  ]
+}

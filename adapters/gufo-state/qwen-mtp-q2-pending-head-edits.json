@@ -1,0 +1,21 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Defer Q2 C8 draft heads only when the guarded batch target API is present. Shared draft vocabulary keeps eager completion.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "                if (!exec.MtpHeads({&head, 1}, b.detail)) return LIE_BACKEND_FAILED;\n              }",
+      "new": "                if (!exec.MtpHeads({&head, 1}, b.detail)) return LIE_BACKEND_FAILED;\n                if (b.owner->draft_length_.concurrency == 8 &&\n                    lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_C8_PENDING_HEAD\")) &&\n                    lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_BATCH_WITNESS\")) &&\n                    exec.SelectMtpBatchTarget() == rocm::MtpBatchTarget::kQ2)\n                  std::fprintf(stderr, \"LIE_QWEN_Q2_PENDING_HEAD materialized base=%u\\n\",\n                               static_cast<unsigned>(position));\n              }",
+      "count": 1
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "    if(!LieSyncDraftVocab(parent,error_msg))return false;\n    const bool lie_head_was_projected = exec.MtpPosition(*session_) < tokens_.size();\n    lie_qwen_mtp_vocab_pending_head_clear(lie_host_.mtp_vocab);\n    if(!DraftCatchUp(parent,true,error_msg,nullptr))return false;",
+      "new": "    if(!LieSyncDraftVocab(parent,error_msg))return false;\n    const bool defer_projection = draft_length_.concurrency == 8 &&\n        lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_Q2_C8_PENDING_HEAD\")) &&\n        !sampler.config().uses_random_sampling() &&\n        lie_qwen_mtp_length_defer_head(&draft_length_,\n            lie_host_.mtp_vocab && exec.LieHasDraftVocab(*session_),\n            pending.state.speculative, result->tokens.size(), request.max_tokens) &&\n        exec.SelectMtpBatchTarget() == rocm::MtpBatchTarget::kQ2;\n    const bool lie_head_was_projected = !defer_projection &&\n        exec.MtpPosition(*session_) < tokens_.size();\n    lie_qwen_mtp_vocab_pending_head_clear(lie_host_.mtp_vocab);\n    if(!DraftCatchUp(parent,!defer_projection,error_msg,nullptr))return false;\n    if(defer_projection &&\n        lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_BATCH_WITNESS\")))\n      std::fprintf(stderr, \"LIE_QWEN_Q2_PENDING_HEAD deferred base=%u emitted=%zu grant=%zu\\n\",\n                   static_cast<unsigned>(base), result->tokens.size(), static_cast<std::size_t>(request.max_tokens));",
+      "count": 1
+    }
+  ]
+}

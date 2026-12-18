@@ -1,0 +1,315 @@
+{
+  "bench_sha256": "2cc1efdb7a9a599a0db35018fc8fdb820ccfa2f6f39894b62e490e32d541e8d3",
+  "event_fields": [
+    "group",
+    "user",
+    "base",
+    "width",
+    "kept",
+    "anchor",
+    "draft",
+    "gpu_greedy"
+  ],
+  "first_difference_vs_run_1": {},
+  "hip_image_sha256": "203ce4ed69528f2ac1513fc00303d284f279a8665792113193a826a4e108a32a",
+  "plan_sha256": "b82c492c765c609d966f4ebaef45d78d48dbac4f34d7a57e7449f1e242ce8ec3",
+  "release_sha256": "2c7fc55a1a57ca6a7734e4e090aacd0e0d630f431727d950a994218dc3fd1b37",
+  "review_exit": 0,
+  "runs": {
+    "mtp-dec11-off1": {
+      "accepted": 330,
+      "advances": 694,
+      "batch_rows": 687,
+      "calls": 99,
+      "exact_output_ids": 1024,
+      "full_groups": 77,
+      "gpu_drafts": 4,
+      "host_drafts": 682,
+      "log_sha256": "a8042f8accbf1545a80acfe0581f7550d26353e7295b340483fd30ea26cf82dd",
+      "median_ppt_w": 139.698,
+      "median_sclk_mhz": 2898.5,
+      "offered": 686,
+      "per_user": [
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 89
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 33,
+          "calls": 95,
+          "offered": 93
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "rejected": 356,
+      "replayed_corrections": 0,
+      "samples_in_target": 8,
+      "single_calls": 7,
+      "target_positions": 1380,
+      "trace_sha256": "12bc777f70ab90f66c9ad1c539a4c2cebdb410806ae40a93bb42ece66e031ecf",
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "mtp-dec11-off2": {
+      "accepted": 330,
+      "advances": 694,
+      "batch_rows": 687,
+      "calls": 99,
+      "exact_output_ids": 1024,
+      "full_groups": 77,
+      "gpu_drafts": 4,
+      "host_drafts": 682,
+      "log_sha256": "a835ca32f888b14836082bf9b48d382343c9bc1ab4dbdf248823a61295ffa9fc",
+      "median_ppt_w": 139.691,
+      "median_sclk_mhz": 2897.0,
+      "offered": 686,
+      "per_user": [
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 89
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 33,
+          "calls": 95,
+          "offered": 93
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "rejected": 356,
+      "replayed_corrections": 0,
+      "samples_in_target": 9,
+      "single_calls": 7,
+      "target_positions": 1380,
+      "trace_sha256": "12bc777f70ab90f66c9ad1c539a4c2cebdb410806ae40a93bb42ece66e031ecf",
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "mtp-dec11-off3": {
+      "accepted": 330,
+      "advances": 694,
+      "batch_rows": 687,
+      "calls": 99,
+      "exact_output_ids": 1024,
+      "full_groups": 77,
+      "gpu_drafts": 4,
+      "host_drafts": 682,
+      "log_sha256": "27ba8ffd01322b6326c95d1278df39fd74a2fdac37b0aacd8dac4d03149527f7",
+      "median_ppt_w": 139.849,
+      "median_sclk_mhz": 2899.0,
+      "offered": 686,
+      "per_user": [
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 89
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 33,
+          "calls": 95,
+          "offered": 93
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "rejected": 356,
+      "replayed_corrections": 0,
+      "samples_in_target": 9,
+      "single_calls": 7,
+      "target_positions": 1380,
+      "trace_sha256": "12bc777f70ab90f66c9ad1c539a4c2cebdb410806ae40a93bb42ece66e031ecf",
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "mtp-dec11-off4": {
+      "accepted": 330,
+      "advances": 694,
+      "batch_rows": 687,
+      "calls": 99,
+      "exact_output_ids": 1024,
+      "full_groups": 77,
+      "gpu_drafts": 4,
+      "host_drafts": 682,
+      "log_sha256": "37c55b2796c875be1dce49a453f8ae91a3cc273f0ff719be6fdd2d4a722b6515",
+      "median_ppt_w": 120.037,
+      "median_sclk_mhz": 2845.0,
+      "offered": 686,
+      "per_user": [
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 89
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 33,
+          "calls": 95,
+          "offered": 93
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "rejected": 356,
+      "replayed_corrections": 0,
+      "samples_in_target": 9,
+      "single_calls": 7,
+      "target_positions": 1380,
+      "trace_sha256": "12bc777f70ab90f66c9ad1c539a4c2cebdb410806ae40a93bb42ece66e031ecf",
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    }
+  },
+  "scope": "Diagnostic only. Host verification decisions checked against the next reference token. No host prediction ID or throughput inferred.",
+  "strong_sha256": "a48fa40b4680d741eb5b66b695d5eff50be0cd3e2ccb6808cccbd79532f0bac0",
+  "verified_files": 38
+}

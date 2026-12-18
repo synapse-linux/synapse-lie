@@ -123,6 +123,12 @@ no new checkpoint. PP/TG use whole owner-phase elapsed time, including readiness
 and orchestration; PP counts only new physical tokens. Per-call timers remain
 separate in job records.
 
+For a thermally paced diagnostic, set `LIE_BENCH_WALK_PAUSE_MS` to the
+desired pause between completed frontiers, up to 300,000 milliseconds.
+The core benchmark retains the checkpoint and records each actual wait
+as a `walk_pause` event. PP/TG exclude the pause. The full invocation
+includes it. Keep paced diagnostics distinct from continuous-run results.
+
 `--restore cache` with positive `--kv-cache-ram-mb` retains the previous
 `core-corpus-walk-v1` diagnostic. With row preparation, that route uses
 `prepared_phase_elapsed`: it includes the asynchronous row preparation from
@@ -195,6 +201,19 @@ records the timed cohort and all completed jobs. The default still rejects
 a differing output witness. The diagnostic is limited to raw JSONL and is
 unavailable in corpus walks and functional probes. Keep its output drift
 counts alongside PP, TG and cohort-wall rates.
+
+For **different physical prompts** in a single core cohort, supply
+`--suite core --tokens-file tokens.json --users 8 --cohort-length 8192
+--cohort-stride 8192`. Both cohort flags are required together. For C2–C8,
+user `i` (zero based) consumes exactly `length` IDs starting at
+`i * stride`. The last slice must fit the file. Each prompt plus its
+output budget must fit one context. Without these flags the same prompt
+is submitted to all users. Corpus walks and probes have separate protocols.
+
+For a physical cohort, compare repetitions within each user. In both
+reports `cohort_input_sha256` and `cohort_output_ids` preserve user order.
+The single input digest and output stream describe user zero. Check all
+rows when comparing runs, including the stride and output budget.
 
 The physical-ID `corpus-walk-core` default uses a separate temporary checkpoint,
 even with a zero serving RAM budget. To measure genuinely cold full prefixes,
@@ -346,6 +365,14 @@ repetitions. On a mismatch it writes `output_drift` with both output sequences,
 the first differing index, reference/current user and repetition, and executed
 batch counters, then exits with failure. A missing token is `null`. This is
 a reproducibility check; task correctness requires a separate evaluator.
+
+Regular core samples include `decode_service` when the shared executor
+ledger covers every emitted token. Its denominator is the sum of completed
+decode calls, with a concurrent batch counted once. The existing per-job
+decode durations can overlap. `output_per_total_wall_tps` still uses the
+entire cohort from admission through completion. Summary JSON and CSV
+export the measured decode-service rate separately and leave it unavailable
+for older receipts or paths without a complete synchronous ledger.
 
 Add `--diagnostics` to this `core` suite for the same optional pipeline ledger
 used by the server. Each sample records cumulative counters, including warmups,

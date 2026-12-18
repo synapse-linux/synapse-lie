@@ -15,6 +15,26 @@ typedef struct lie_qwen_rollback_rows {
     float *rows[7];
 #endif
 } lie_qwen_rollback_rows;
+
+/* The allocation owner never changes. Only the current device views and
+ * the complete first rollback row may exchange roles. Later rows can be
+ * compressed updates and must stay in their original slots. */
+typedef struct lie_qwen_linear_state {
+    float *conv_state, *state;
+    lie_qwen_rollback_rows conv_snapshots, state_snapshots;
+} lie_qwen_linear_state;
+
+typedef bool (*lie_qwen_restore_copy)(void *ctx, float *to, const float *from, size_t bytes);
+typedef bool (*lie_qwen_restore_wait)(void *ctx);
+
+/* After the verifier drains, publish row zero as the live recurrent state.
+ * Restore the original addresses before graph replay or freeing row zero.
+ * On copy/drain failure the live pointers stay valid for retirement. */
+bool lie_qwen_gdn_take_first(lie_qwen_linear_state *layers, size_t count, bool *rotated);
+bool lie_qwen_gdn_restore_views(lie_qwen_linear_state *layers, size_t count, bool *rotated,
+                                size_t state_bytes, size_t conv_bytes, void *ctx,
+                                lie_qwen_restore_copy copy, lie_qwen_restore_wait wait);
+
 /* Device-accessible per-request views, matching the original batched layout.
  * Buffers/history/rollback are disjoint across requests; no ownership transfer. */
 typedef struct lie_qwen_gdn_batch_item {

@@ -14,6 +14,26 @@ static void refuse(lie_qwen_mtp_cache_request r) {
 }
 
 int main(void) {
+    lie_qwen_mtp_kv_view view = {0};
+    for (unsigned n = 0; n <= 9; ++n) {
+        assert(lie_qwen_mtp_batch_kv_view(n,true,2560,13312,6144,512,&view) ==
+               (n >= 2 && n <= 8));
+    }
+    assert(view.rows == 1024 && view.offset_bytes == 33423360);
+    assert(!lie_qwen_mtp_batch_kv_view(8,false,2560,13312,6144,512,&view));
+    assert(!lie_qwen_mtp_batch_kv_view(8,true,2560,13311,6144,512,&view));
+    assert(!lie_qwen_mtp_batch_kv_view(8,true,2559,13312,6144,512,&view));
+    assert(!lie_qwen_mtp_batch_kv_view(8,true,2560,13312,6143,513,&view));
+    assert(!lie_qwen_mtp_batch_kv_view(8,true,2560,13312,6144,512,NULL));
+    assert(view.rows == 1024 && view.offset_bytes == 33423360);
+    assert(lie_qwen_mtp_cache_can_export(8192,8192,0,false));
+    assert(!lie_qwen_mtp_cache_can_export(8192,8192,1,true));
+    assert(!lie_qwen_mtp_cache_can_export(8192,8193,2,true));
+    assert(!lie_qwen_mtp_cache_can_export(8192,8191,0,true));
+    assert(!lie_qwen_mtp_cache_can_export(8192,8190,1,true));
+    assert(lie_qwen_mtp_cache_can_export(8192,8191,1,true));
+    assert(lie_qwen_mtp_cache_can_export(8192,8190,2,true));
+    assert(!lie_qwen_mtp_cache_can_export(1,0,UINT32_MAX,true));
     unsigned cases = 0;
     uint32_t scratch_rows = 0;
     assert(lie_qwen_mtp_hidden_scratch_rows(2048,4,&scratch_rows) && scratch_rows==8192);

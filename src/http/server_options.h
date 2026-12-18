@@ -27,6 +27,7 @@ typedef struct {
   size_t sampling_token_count;
   lie_loop_options loop_options;
   lie_worker_options options;
+  lie_schedule_mode schedule_mode;
   lie_generation_policy generation_policy;
   lie_prefill_options prefill;
   lie_model_config *model_config;

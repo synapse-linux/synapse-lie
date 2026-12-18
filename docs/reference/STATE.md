@@ -258,6 +258,17 @@ cannot reuse a prefix calculated by a different numerical implementation. RAM
 checkpoints remain confined to the loaded model's state domain. DS4KVC framing
 and tensor layout do not change.
 
+The same build can resolve the routed Q4 and GDN prompt profile differently
+at process startup. The sorted SSD environment digest includes
+`LIE_QWEN_Q4_*`, `LIE_QWEN_GDN_*`, `LIE_DIAG_QWEN_Q4_*` and the individual
+`LIE_DIAG_QWEN_MIXED_GATE_ORDER`, `LIE_DIAG_QWEN_GDN_SSM_PANEL16` and
+`LIE_DIAG_QWEN_LATE_GDN_PANEL16` settings. It distinguishes an absent
+setting from an explicit zero. A single explicit profile field can change
+the defaults of the other four. Keep startup settings fixed for the process
+lifetime. A key change causes a conservative miss even if a particular
+request does not use the affected path. Recompute the prefix on demand.
+No cached payload is rewritten or deleted by the identity check.
+
 The guarded gfx1151 Qwen decode recipe adds its own numerical identity
 suffix. Finished checkpoints can include tokens produced during decode.
 Each build therefore selects SSD entries with its matching recipe hash.
@@ -270,6 +281,66 @@ call. The row staging owner verifies the original key and the exact
 row IDs for each forward. It retains the staged rows until the final
 copy completes or the owner cancels the ticket. The provider recipe
 hash also identifies this numerical prefill policy.
+
+On the optimized HIP provider, MTP models with a configured prefill
+capacity of at least 2,048 record `/target-2k-on-v1` or
+`/target-2k-off-v1` in the SSD policy. These distinguish the shared
+target prefill setting for all widths and quantizations in that build.
+The key describes the permitted path. A given call can still be ineligible.
+Both values deliberately miss older entries that omitted the setting.
+The first request may need to recompute the prefix. No file migration
+or deletion is required. AR and sub-2K allocations retain their normal keys.
+
+For gfx1151 Q2 the C1 Panel16 and deferred HC choices, including the
+later-chunk options, also apply to wider allocations. The independent C8
+diagnostic suffixes follow the same capacity rule. A per-request chunk
+or an aligned tail can still execute exactly 2,048 rows. Runtime switches
+must remain fixed for the lifetime of the process.
+
+For gfx1151 Q2 C1 lazy MTP text, the automatic Panel16 and deferred
+HC continuations cover full target prompt chunks ending at 10,240
+and 12,288 tokens with a 262,273-position allocation and chunk
+capacity 2,048. Each requires shared target prefill and its existing
+late option. A single generated token or partial final block cannot
+select either continuation. The provider records both choices when
+the model is constructed. Keep overrides fixed while it is loaded.
+
+Panel16 uses `/q2-prompt-panel16-v4` and deferred HC uses
+`/q2-prompt-hc-v3`. Both can occur together. The key conservatively
+distinguishes the configuration even for shorter requests that
+never reach those blocks. Setting `LIE_DIAG_QWEN_Q2_MTP_12K_PANEL16=0`
+or `LIE_DIAG_QWEN_Q2_MTP_12K_HC=0` independently restores the prior
+v3 or v2 marker when the corresponding late path is enabled.
+AR, C8, Q4, vision and other capacities retain their prior defaults.
+
+For that C1 release profile only, `LIE_DIAG_QWEN_Q2_MTP_32K=1`
+extends eligible full aligned continuations through 32,768 tokens.
+The new markers are `/q2-prompt-panel16-v5` and `/q2-prompt-hc-v4`.
+Each requires the corresponding 12K policy to be enabled. The
+executor captures the two limits at construction. The SSD identity
+must agree even when a short prompt never reaches the extended range.
+The default limit remains 12,288.
+
+The independent `LIE_DIAG_QWEN_Q2_MTP_FIRST_HC=1` trial changes the
+first HC marker from `/q2-first-hc-v1` to `/q2-first-hc-v2` only for
+that release profile. The target, prefill HC and short HC switches
+must all admit the path. Only the full 2,048 rows at offset zero
+are eligible. The native 4,096-position policy retains its old key.
+The first-block and continuation options may be tested independently.
+
+The [C8 restart check](../PROGRESS.md#q2-c8-ssd-restarts-on-december-16)
+used 4K session capacity. The C8 identity includes the permitted switches
+at this size. The Panel16 and deferred HC dispatches both require a 16K
+session. Switching the policy still invalidated all eight prompts. Each
+compatible restart reproduced every output ID but changed two users'
+speculative counts. Output equality alone cannot qualify draft parity.
+
+The [Q2 C1 restart check](../PROGRESS.md#q2-c1-ssd-restarts-on-december-16)
+changes policy between processes on the same physical prompt. The text
+key can stay the same while the stored identity no longer matches. Expect
+a miss, recomputation and replacement of that entry. A subsequent process
+with the same policy can restore the full prefix. The store worker's
+read and the sequence restore have separate clocks.
 
 ## Reasoning prompt identity
 
@@ -499,6 +570,81 @@ ordinary token into the sampler, fill the caller's result, rewind the device
 and defer a sampled correction in their original order. The provider still
 prepares and verifies proposals and owns device execution; this publication
 boundary does not qualify original-model output or retire `Session`.
+
+The guarded gfx1151 Qwen vector target can test
+`LIE_DIAG_QWEN_BATCH_COST_AWARE=1` (default off). Automatic greedy batches
+with room for at least two positions per user let the existing model-local
+C17 controller choose zero or one proposal. It uses per-session acceptance,
+physical batch size, maximum position and elapsed group time including
+predictor catch-up. A zero-proposal step still updates predictor KV. Count
+it separately from an AR run with MTP disabled. Transition cycles and
+partial groups supply no steady timing sample. Explicit batch diagnostics,
+the second-draft experiment, clipped groups, C1 and random sampling keep
+their existing width rules. The controller's timings stay local to the
+loaded model. Session history and snapshot layouts remain unchanged.
+
+The additional diagnostic `LIE_DIAG_QWEN_BATCH_KV_ONLY=1` requires cost
+pricing above. A complete greedy group of 2–8 anchors with zero proposals
+may keep just the predictor K/V and per-session indexer state. Each input
+must have known retained target rows ending at the current target position.
+The C17 gate admits only a stacked 2560-column Q8_0 projection with 12,288
+query/gate and 1,024 K/V output rows. Unsupported groups retain full catch-up.
+The target still evaluates each anchor. Proposal rounds still need a valid
+predictor residual and verification by the target.
+
+After compact catch-up no head or recursive step may consume the old residual.
+An export with that residual absent requires a lagging predictor and enough
+retained rows to reconstruct it. Its reserved payload is zero-filled. On
+restore the diagnostic conservatively treats a lagging residual as absent.
+The next proposing round rebuilds it from known rows. The trace marker
+`LIE_QWEN_MTP_KV_ONLY` records selection only with batch witnesses enabled.
+Check both width transitions, emitted IDs and acceptance before comparing
+timings with witnesses disabled. This switch defaults off.
+
+The guarded gfx1151 vector provider can opt into per-user greedy filtering
+with `LIE_DIAG_QWEN_BATCH_FILTER=1` (default off). It requires automatic
+single-draft selection, at least two active heads, greedy requests, and
+neither cost pricing nor adaptive second drafts. After predictor catch-up
+the HIP head returns its top probability on the actual candidate set and
+checks the selected token against the remapped ID. C17 discards a proposal
+below 0.60F before appending it. The target still consumes the original
+anchor at the same position. Other users retain their own widths. The
+round driver rechecks readiness before append. Invalid scores or inconsistent
+IDs fail the operation. With batch witnesses enabled, `LIE_QWEN_MTP_FILTER`
+records head count, head index, request slot, base, proposed ID, probability
+bits and whether the target should verify the proposal. A retained proposal
+still needs a target decision before it can count as an accepted token.
+
+The gfx1151 original Q2 verifier can opt into a single Q8 output tile with
+`LIE_DIAG_QWEN_BATCH_Q8_OUTPUT=1` (default off). Only target batches with
+9–16 positions and Q8_0 SSM or attention output weights (K6144, M2560)
+qualify. The caller stages the same Q8_1 rows on the same stream and borrows
+the existing scratch for one 16-column WMMA tile. Partial tiles mask the
+tail. The generic dense route remains the control. This selector leaves
+prefill, ordinary AR, cache identity, proposal acceptance and rollback
+unchanged.
+
+The guarded gfx1151 original Q2 batch target has a separate, default-off
+diagnostic `LIE_DIAG_QWEN_BATCH_HC_UP=1`. Only target calls with 9–16
+positions can select the existing packed HC up projection (F16 weights,
+10,240 outputs, 320 inputs). The helper takes complete aligned groups
+of eight and preserves the generic reduction for tails and misalignment.
+The predictor, prefill, ordinary eight-row decode and Q4 retain their
+existing routes. No new state or snapshot format is introduced.
+
+For the guarded Halo Q2 two-position greedy target, the diagnostic
+`LIE_DIAG_QWEN_BATCH_FIRST_VIEW=1` exchanges live GDN and convolution
+views with the complete first rollback row after rejection and a successful
+stream drain. The next grouped launch binds these current pointers.
+The session retains both allocations and the accounting is unchanged.
+Later rows may contain partial updates and never exchange roles. PLE,
+ngram history and the logit frontier still follow ordinary rollback.
+Capture reads the current views. Before single-session graph use or freeing
+row zero, the adapter copies a rotated frontier to the original addresses,
+drains and restores the bindings. A failed transfer keeps the borrowed
+allocation live and fails the transition. Reset and cache restore also use
+the row retirement guard. No serialized pointers or new checkpoint fields
+are introduced. The ordinary copy path remains the default.
 
 The owned C17 compact/speculative probability component uses borrowed rows and
 caller-owned scratch only. It retains no proposal, model state or pointers, and

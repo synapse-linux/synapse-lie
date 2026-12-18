@@ -16,7 +16,9 @@
   const std::uint32_t lane = i % kWave;
   const std::uint32_t wave = i / kWave;
   const std::uint32_t n_kv = *start_pos + row + 1;
+#if !defined(LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT)
   const std::uint32_t* words = mask ? mask + std::size_t{row} * mask_words : nullptr;
+#endif
   const auto* k_head = k_cache + kv_head * kDim;
   const auto* v_head = v_cache + kv_head * kDim;
   constexpr std::size_t kKvStride = kDim * kKvHeads;
@@ -24,7 +26,7 @@
   const std::size_t q_base = (std::size_t{row} * kHeads + head) * kDim;
 
   // Query fragments are in registers before the shared rows hold weights.
-  // The key publication barrier in every tile separates the two uses.
+  // The first max reduction synchronizes their readers before reuse.
   __shared__ float weights[kGroup][kTile];
 #if defined(LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE)
   __shared__ float shared[kWaves][kGroup];
@@ -33,9 +35,11 @@
   __shared__ float shared[kGroup][kWaves];
 #endif
   __shared__ float partial[kWaves][kDim];
+#if !defined(LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT)
   __shared__ std::uint32_t keys[kTile];
   __shared__ std::uint32_t list[kWindow + kCarry];
   __shared__ std::uint32_t wave_total[kWaves];
+#endif
 
 #pragma unroll
   for (std::uint32_t h = 0; h < kGroup; ++h) {
@@ -70,6 +74,17 @@
         return keys[wave * kWave + key_lane];
       }
     };
+#elif defined(LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT)
+#if defined(LIE_QWEN_ATTENTION_GROUP_FULL_TILES)
+  const auto tile_step = [&]<bool full_tile>(std::uint32_t tile) {
+#else
+  const auto tile_step = [&](std::uint32_t tile) {
+    constexpr bool full_tile = false;
+#endif
+    const auto dense_key = [&](std::uint32_t key_lane) {
+      const std::uint32_t key = tile + wave * kWave + key_lane;
+      return full_tile || key < n_kv ? key : n_kv;
+    };
 #else
   const auto tile_step = [&]() {
 #endif
@@ -80,16 +95,41 @@
 #else
     float score[kGroup] = {-INFINITY, -INFINITY, -INFINITY};
 #endif
+#if defined(LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH)
+    uint4 next_key{};
+    if constexpr (full_tile) {
+      next_key = ReadValuePacket(k_head + std::size_t{dense_key(0)} * kKvStride, lane);
+    }
+#endif
     for (std::uint32_t kk = 0; kk < kWave; ++kk) {
 #ifdef LIE_QWEN_ATTENTION_GROUP_WAVE_KEYS
       const auto key = key_at(kk);
+#elif defined(LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT)
+      const auto key = dense_key(kk);
 #else
       const auto key = keys[wave * kWave + kk];
 #endif
+#if defined(LIE_QWEN_ATTENTION_GROUP_FULL_TILES)
+      const bool valid_key = full_tile || key < n_kv;
+#else
+      const bool valid_key = key < n_kv;
+#endif
       float dot[kGroup] = {};
-      if (key < n_kv) {
+      if (valid_key) {
         float packet[kLaneValues];
+#if defined(LIE_QWEN_ATTENTION_GROUP_SCORE_PREFETCH)
+        if constexpr (full_tile) {
+          const uint4 current_key = next_key;
+          if (kk + 1 < kWave) {
+            next_key = ReadValuePacket(k_head + std::size_t{dense_key(kk + 1)} * kKvStride, lane);
+          }
+          DecodeValuePacket(current_key, packet);
+        } else {
+          LoadValues(k_head + std::size_t{key} * kKvStride, lane, packet);
+        }
+#else
         LoadValues(k_head + std::size_t{key} * kKvStride, lane, packet);
+#endif
         // The qualified gfx1151 scalar body reassociates this dot under
         // fast math. Bind each head to its emitted product order explicitly.
         constexpr std::uint32_t order[] = {3, 5, 1, 6, 2, 4, 0};
@@ -102,12 +142,42 @@
           }
         }
       }
+#if defined(LIE_QWEN_ATTENTION_GROUP_SCATTER_SCORE)
+      static_assert(kGroup == 4 && kWave == 32);
+      // One octet completes one head. Its four registers hold four key octets.
+      const float reduced = lie::qwen_hip::vector::native_q8::scatter_reduce_sum<4>(dot, lane);
+#pragma unroll
+      for (std::uint32_t part = 0; part < kGroup; ++part) {
+        if (kk == part * 8 + (lane & 7)) score[part] = valid_key ? reduced * scale : -INFINITY;
+      }
+#else
 #pragma unroll
       for (std::uint32_t h = 0; h < kGroup; ++h) {
+#if defined(LIE_QWEN_ATTENTION_GROUP_DPP_SCORE_SUM)
+        // The native helper preserves XOR offsets 16, 8, 4, 2, 1 in F32.
+        dot[h] = lie::qwen_hip::vector::native_q8::warp_reduce_sum<32>(dot[h]);
+#else
         dot[h] = scalar::WaveSum(dot[h]);
-        if (lane == kk) score[h] = key < n_kv ? dot[h] * scale : -INFINITY;
+#endif
+        if (lane == kk) score[h] = valid_key ? dot[h] * scale : -INFINITY;
       }
+#endif
     }
+#if defined(LIE_QWEN_ATTENTION_GROUP_SCATTER_SCORE)
+    // Exchange one bit of the register number with the corresponding
+    // bit of the lane octet. Restore score[head] for key lane.
+    const auto swap_slot = [&]<int Offset>(float& low, float& high) {
+      const bool upper = (lane & Offset) != 0;
+      const float sent = upper ? low : high;
+      const float other = lie::qwen_hip::vector::native_q8::xor_lane<Offset>(sent);
+      low = upper ? other : low;
+      high = upper ? high : other;
+    };
+    swap_slot.template operator()<8>(score[0], score[1]);
+    swap_slot.template operator()<8>(score[2], score[3]);
+    swap_slot.template operator()<16>(score[0], score[2]);
+    swap_slot.template operator()<16>(score[1], score[3]);
+#endif
 #if defined(LIE_QWEN_ATTENTION_GROUP_SIX)
     float tile_max[kGroup] = {score[0], score[1], score[2], score[3], score[4], score[5]};
 #elif defined(LIE_QWEN_ATTENTION_GROUP_FOUR)
@@ -116,7 +186,12 @@
     float tile_max[kGroup] = {score[0], score[1], score[2]};
 #endif
 #if defined(LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE)
-    ReduceHeadLane<true>(tile_max, shared, lane, wave);
+#if defined(LIE_QWEN_ATTENTION_GROUP_DPP_SOFTMAX)
+    constexpr bool kDppSoftmax = true;
+#else
+    constexpr bool kDppSoftmax = false;
+#endif
+    ReduceHeadLane<true, kDppSoftmax>(tile_max, shared, lane, wave);
 #else
     Reduce<true>(tile_max, shared, lane, wave);
 #endif
@@ -140,7 +215,7 @@
     }
 #if defined(LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE)
     // Each wave can publish the sum while peers still read the maximum.
-    ReduceHeadLane<false>(tile_sum, sum_shared, lane, wave);
+    ReduceHeadLane<false, kDppSoftmax>(tile_sum, sum_shared, lane, wave);
 #else
     Reduce<false>(tile_sum, shared, lane, wave);
 #endif
@@ -182,6 +257,8 @@
         float packet[kLaneValues];
 #ifdef LIE_QWEN_ATTENTION_GROUP_WAVE_KEYS
         LoadValues(v_head + std::size_t{key_at(kk)} * kKvStride, lane, packet);
+#elif defined(LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT)
+        LoadValues(v_head + std::size_t{dense_key(kk)} * kKvStride, lane, packet);
 #else
         LoadValues(v_head + std::size_t{keys[slot]} * kKvStride, lane, packet);
 #endif
@@ -204,11 +281,29 @@
   };
   const auto tile_step = [&]() __attribute__((always_inline)) {
     step.template operator()<false>(0);
+#elif defined(LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT) && \
+      defined(LIE_QWEN_ATTENTION_GROUP_READLANE) && defined(LIE_QWEN_ATTENTION_GROUP_HEAD_FINALIZE)
+    // The following max barrier retires all prior sum readers before reuse.
 #else
     __syncthreads();
 #endif
   };
 
+#if defined(LIE_QWEN_ATTENTION_GROUP_DENSE_IMPLICIT)
+  // Visit the same ordered dense keys and tail sentinel without publishing
+  // a shared index array before each tile.
+#if defined(LIE_QWEN_ATTENTION_GROUP_FULL_TILES)
+  const std::uint32_t full_end = n_kv / kTile * kTile;
+  for (std::uint32_t tile = 0; tile < full_end; tile += kTile)
+    tile_step.template operator()<true>(tile);
+  if (full_end < n_kv)
+    tile_step.template operator()<false>(full_end);
+#else
+  for (std::uint32_t tile = 0; tile < n_kv; tile += kTile) {
+    tile_step(tile);
+  }
+#endif
+#else
   constexpr std::uint32_t split = 0;
   constexpr std::uint32_t splits = 1;
   constexpr std::uint32_t ratio = 4;
@@ -242,6 +337,7 @@
   }
 #else
 #include "attention_scalar_tiles.inc"
+#endif
 #endif
 #pragma unroll
   for (std::uint32_t h = 0; h < kGroup; ++h) {

@@ -1,0 +1,134 @@
+{
+  "binary_sha256": "cadcd6e742d3d39a2338967e57e2340ddd9503b6f8b759a9a154b748544fda2f",
+  "build": "715e22041aaf2c5f9a7e5e9b0bac27ca095ee9d1",
+  "cache_policy": "off",
+  "cases": {
+    "q2-128k-c1": {
+      "aggregate_decode_service_tg": 26.684388152426774,
+      "aggregate_total_tg": 1.8535291321918812,
+      "decode_batch_rows": 0,
+      "decode_batches": 0,
+      "decode_service": {
+        "calls": 128,
+        "duration_ns": 4796812251,
+        "scope": "completed_executor_calls",
+        "tokens": 128,
+        "tokens_per_second": 26.684388152426774
+      },
+      "decode_single_calls": 128,
+      "exact_c1": true,
+      "exact_ids": 128,
+      "first_differences": [
+        null
+      ],
+      "gpu_peak_c": 68.0,
+      "minimum_gpu_firmware_margin_c": 22.0,
+      "peak_cuda_mib": 55722,
+      "platform_peak_c": 75.1,
+      "pp": 2039.9913913091677,
+      "prompt": 131072,
+      "same_build_exact_c1": true,
+      "tg": 26.684388152426774,
+      "thermal_observations": 94,
+      "trace_sha256": "4404cc93f7360ef0b7e4066721517b81c1e7130c41c0d9feb4112c04c61eaf47",
+      "ttft_ms": [
+        64262.839721
+      ],
+      "wall_ns": 69057452498,
+      "width": 1
+    },
+    "q2-128k-c2": {
+      "aggregate_decode_service_tg": 32.71158968112295,
+      "aggregate_total_tg": 1.8062925915812509,
+      "decode_batch_rows": 254,
+      "decode_batches": 127,
+      "decode_service": {
+        "calls": 129,
+        "duration_ns": 7825972461,
+        "scope": "completed_executor_calls",
+        "tokens": 256,
+        "tokens_per_second": 32.71158968112295
+      },
+      "decode_single_calls": 2,
+      "exact_c1": true,
+      "exact_ids": 256,
+      "first_differences": [
+        null,
+        null
+      ],
+      "gpu_peak_c": 70.0,
+      "minimum_gpu_firmware_margin_c": 19.0,
+      "peak_cuda_mib": 63612,
+      "platform_peak_c": 77.9,
+      "pp": 1958.0317690764127,
+      "prompt": 131072,
+      "same_build_exact_c1": true,
+      "tg": 16.402207741340014,
+      "thermal_observations": 158,
+      "trace_sha256": "10e776e69ef4eb349d2041f1bac6bfbe7b38c990fdb9b3f61a7e79b605e1cfa0",
+      "ttft_ms": [
+        132706.96071,
+        133974.38818
+      ],
+      "wall_ns": 141726761873,
+      "width": 2
+    },
+    "q2-128k-c4": {
+      "aggregate_decode_service_tg": 48.119878622053506,
+      "aggregate_total_tg": 1.8365401252897813,
+      "decode_batch_rows": 510,
+      "decode_batches": 129,
+      "decode_service": {
+        "calls": 131,
+        "duration_ns": 10640093339,
+        "scope": "completed_executor_calls",
+        "tokens": 512,
+        "tokens_per_second": 48.119878622053506
+      },
+      "decode_single_calls": 2,
+      "exact_c1": true,
+      "exact_ids": 512,
+      "first_differences": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "gpu_peak_c": 74.0,
+      "minimum_gpu_firmware_margin_c": 15.0,
+      "peak_cuda_mib": 67679,
+      "platform_peak_c": 82.1,
+      "pp": 1958.9750037593117,
+      "prompt": 131072,
+      "same_build_exact_c1": true,
+      "tg": 12.252985479320731,
+      "thermal_observations": 285,
+      "trace_sha256": "f7e49296471bbbc4b3da503caa74eb35f70c8e11601b140799e05ec579631690",
+      "ttft_ms": [
+        264568.851067,
+        265919.077599,
+        267210.018186,
+        268496.576197
+      ],
+      "wall_ns": 278785087758,
+      "width": 4
+    }
+  },
+  "chunk": 2048,
+  "mode": "AR",
+  "observations_per_width": 1,
+  "output": 128,
+  "physical_input_sha256": "e82766580fd06f8535d300a96835d9b96ab4d4ec3ed7643377c3cc5176f6a079",
+  "plan_sha256": "6c97b4f00f12620d4ae8097941aeccfd684d654fcc4c5452332ccdb321fedee1",
+  "registry_sha256": "5cb4122996f7b66456962b007a5e881311694b5d401e2937e5252dfca26a218c",
+  "rope": "native",
+  "scope": "Original Antirez Q2 unified Spark native build, one matched cold observation per width",
+  "sealed_files": 24,
+  "strong_collection_sha256": "f703f509fb32535ae1792c2cf0df89cb539808fbc9582da62636fb2847bd641e",
+  "thermal": {
+    "acpi_limit_c": 100,
+    "gpu_margin_c": 5,
+    "policy": "service-acpi-100-gpu-firmware-margin"
+  },
+  "verified_files": 29
+}

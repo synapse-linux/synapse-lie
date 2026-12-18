@@ -18,6 +18,13 @@
 #include <unistd.h>
 
 enum { CAPACITY = 131072 };
+#ifdef LIE_ROW_SUBMISSION_PROBE
+#include "lie/row_async_diagnostic.h"
+#define OUTPUT_VARIABLE "LIE_DIAG_ROW_SUBMISSION_PAGES"
+extern lie_row_status lie_row_reader_async_describe(lie_row_reader *,
+    lie_row_async_diagnostic *) __attribute__((weak));
+#else
+#define OUTPUT_VARIABLE "LIE_DIAG_ROW_SERVICE_EVENTS"
 typedef struct {
     uint64_t begin, end, cpu_ns, requested, offset;
     int64_t returned;
@@ -33,8 +40,11 @@ typedef struct {
 } frame;
 _Static_assert(sizeof(record) == 128 && sizeof(frame) == 88, "Probe wire layout");
 static record records[CAPACITY];
-static _Atomic bool active, poisoned;
+static _Atomic bool active;
 static _Atomic unsigned count, completed, inflight;
+static _Thread_local int checked_fd = -1;
+#endif
+static _Atomic bool poisoned;
 static uint64_t sequence;
 static int output_fd = -1;
 static struct {
@@ -46,7 +56,6 @@ static struct {
     ino_t inode;
     bool enabled;
 } mapping;
-static _Thread_local int checked_fd = -1;
 
 static uint64_t stamp(clockid_t clock) {
     struct timespec t;
@@ -56,7 +65,7 @@ static uint64_t stamp(clockid_t clock) {
     return (uint64_t)t.tv_sec * 1000000000 + (uint64_t)t.tv_nsec;
 }
 static bool enabled(void) {
-    const char *p = getenv("LIE_DIAG_ROW_SERVICE_EVENTS");
+    const char *p = getenv(OUTPUT_VARIABLE);
     return p && *p;
 }
 lie_row_status __real_lie_row_reader_create(const lie_row_reader_options *, lie_row_reader **);
@@ -103,10 +112,26 @@ lie_row_status __wrap_lie_row_reader_create(const lie_row_reader_options *o, lie
 lie_row_status __real_lie_row_reader_close(lie_row_reader **, int *);
 lie_row_status __wrap_lie_row_reader_close(lie_row_reader **owner, int *error) {
     bool tracked = owner && *owner && *owner == mapping.owner;
+#ifdef LIE_ROW_SUBMISSION_PROBE
+    int entry = errno;
+    if (tracked && lie_row_reader_async_describe) {
+        lie_row_async_diagnostic async = {0};
+        lie_row_status status = lie_row_reader_async_describe(*owner, &async);
+        fprintf(stderr, "{\"row_submission_reader\":true,\"valid\":%s,\"rings\":%u,"
+                "\"width\":%u,\"workers_per_ring\":%u,\"batches\":%" PRIu64
+                ",\"rows\":%" PRIu64 ",\"failures\":%" PRIu64 "}\n",
+                status == LIE_ROW_OK ? "true" : "false", async.rings, async.width,
+                async.bounded_workers_per_ring, async.batches, async.rows, async.failures);
+    }
+    errno = entry;
+#endif
     lie_row_status rc = __real_lie_row_reader_close(owner, error);
     int saved = errno;
     if (tracked && !*owner) {
-        bool valid = !atomic_load(&active) && !atomic_load(&inflight);
+        bool valid = true;
+#ifndef LIE_ROW_SUBMISSION_PROBE
+        valid = !atomic_load(&active) && !atomic_load(&inflight);
+#endif
         if (mapping.address && munmap(mapping.address, mapping.map_bytes)) valid = false;
         if (!valid) atomic_store(&poisoned, true);
         fprintf(stderr, "{\"row_residency_close\":true,\"valid\":%s,\"frames\":%" PRIu64 "}\n",
@@ -118,6 +143,7 @@ lie_row_status __wrap_lie_row_reader_close(lie_row_reader **owner, int *error) {
     errno = saved;
     return rc;
 }
+#ifndef LIE_ROW_SUBMISSION_PROBE
 bool lie_row_service_begin(void) {
     if (!enabled()) return false;
     bool expected = false;
@@ -212,6 +238,7 @@ static int by_begin(const void *a, const void *b) {
     const record *x = a, *y = b;
     return (x->begin > y->begin) - (x->begin < y->begin);
 }
+#endif
 static bool write_all(const void *p, size_t n) {
     const unsigned char *s = p;
     while (n) {
@@ -224,6 +251,7 @@ static bool write_all(const void *p, size_t n) {
     return true;
 }
 static void close_output(void) { if (output_fd >= 0) (void)close(output_fd); }
+#ifndef LIE_ROW_SUBMISSION_PROBE
 void lie_row_service_end(lie_row_ticket t, const lie_row_completion *c) {
     if (!c || c->rows < 512 || !atomic_exchange(&active, false)) return;
     unsigned n = atomic_load(&count);
@@ -242,7 +270,7 @@ void lie_row_service_end(lie_row_ticket t, const lie_row_completion *c) {
             errors += e->returned <= 0;
         }
         if (output_fd < 0) {
-            output_fd = open(getenv("LIE_DIAG_ROW_SERVICE_EVENTS"),
+            output_fd = open(getenv(OUTPUT_VARIABLE),
                              O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
             if (output_fd < 0 || atexit(close_output)) valid = false;
         }
@@ -260,3 +288,77 @@ void lie_row_service_end(lie_row_ticket t, const lie_row_completion *c) {
         ",\"errors_or_EOF\":%" PRIu64 "}\n",
         sequence, valid ? "true" : "false", n, resident, partial, absent, errors);
 }
+#else
+/* Only called by the owning submitter, before the row reader sees this gather.
+ * The highest bit of a saved page number records presence at the probe. */
+static int by_page(const void *left, const void *right) {
+    uint64_t a = *(const uint64_t *)left, b = *(const uint64_t *)right;
+    return (a > b) - (a < b);
+}
+
+void lie_row_submission_residency(lie_row_reader *reader, const uint32_t *ids,
+                                  size_t rows, uint64_t tag) {
+    if (!enabled()) return;
+    int saved = errno;
+    uint64_t begin = stamp(CLOCK_MONOTONIC);
+    uint64_t *pages = NULL;
+    size_t gathered = 0, unique = 0, resident = 0;
+    bool valid = begin && mapping.enabled && reader == mapping.owner &&
+                 ids && rows && rows <= CAPACITY && !atomic_load(&poisoned);
+    if (valid) {
+        pages = malloc(2 * rows * sizeof(*pages));
+        valid = pages != NULL;
+    }
+    for (size_t i = 0; valid && i < rows; ++i) {
+        uint64_t row_offset = (uint64_t)ids[i] * 320;
+        if (row_offset >= mapping.bytes) {
+            valid = false;
+            break;
+        }
+        uint64_t at = mapping.offset - mapping.map_offset + row_offset;
+        uint64_t first = at / 4096, last = (at + 319) / 4096;
+        pages[gathered++] = first;
+        if (last != first) pages[gathered++] = last;
+    }
+    if (valid) {
+        qsort(pages, gathered, sizeof(*pages), by_page);
+        for (size_t i = 0; i < gathered; ++i)
+            if (!unique || pages[i] != pages[unique - 1]) pages[unique++] = pages[i];
+    }
+    for (size_t i = 0; valid && i < unique;) {
+        /* Bound each query. Gaps in the queried window are never reported. */
+        size_t end = i + 1;
+        while (end < unique && pages[end] - pages[i] < 64) ++end;
+        uint64_t first = pages[i];
+        size_t bytes = (size_t)(pages[end - 1] - first + 1) * 4096;
+        unsigned char vec[64];
+        valid = !mincore((unsigned char *)mapping.address + first * 4096, bytes, vec);
+        if (valid) {
+            for (; i < end; ++i) {
+                uint64_t present = vec[pages[i] - first] & 1u;
+                resident += present;
+                pages[i] |= present << 63;
+            }
+        }
+    }
+    uint64_t end = stamp(CLOCK_MONOTONIC);
+    ++sequence;
+    valid = valid && end >= begin && unique;
+    if (valid && output_fd < 0) {
+        output_fd = open(getenv(OUTPUT_VARIABLE),
+                         O_WRONLY | O_CREAT | O_EXCL | O_NOFOLLOW | O_CLOEXEC, 0600);
+        valid = output_fd >= 0 && !atexit(close_output);
+    }
+    const uint64_t header[] = {
+        UINT64_C(0x003150535252494c), sequence, tag, rows, unique, resident, begin, end,
+    };
+    if (valid)
+        valid = write_all(header, sizeof(header)) && write_all(pages, unique * sizeof(*pages));
+    if (!valid) atomic_store(&poisoned, true);
+    fprintf(stderr, "{\"row_submission_residency\":true,\"valid\":%s,\"sequence\":%" PRIu64
+            ",\"tag\":%" PRIu64 ",\"rows\":%zu,\"pages\":%zu,\"resident\":%zu}\n",
+            valid ? "true" : "false", sequence, tag, rows, unique, resident);
+    free(pages);
+    errno = saved;
+}
+#endif

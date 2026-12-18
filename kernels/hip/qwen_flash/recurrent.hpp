@@ -268,7 +268,7 @@ __device__ __forceinline__ float GdnLastUpdate(float state, float decay,
   return value;
 }
 
-template<bool kBatch>
+template<bool kBatch, bool kDeferredPair = false>
 __global__ void GdnKernel(const float* conv_out, const float* qn,
                           const float* kn, const float* alpha_beta,
                           const float* a, const float* dt, float* state,
@@ -304,6 +304,18 @@ __global__ void GdnKernel(const float* conv_out, const float* qn,
 #pragma unroll
   for (std::uint32_t i = 0; i < slice; ++i) {
     row[i] = S[i];
+  }
+  if constexpr (kDeferredPair) {
+    static_assert(kBatch);
+    if (const float* update = batch[blockIdx.z].state_snapshots.rows[1]) {
+#pragma unroll
+      for (unsigned i = 0; i < slice; ++i) {
+        const auto k = i0 + i;
+        float value = row[i];
+#include "gdn_apply_update.inc"
+        row[i] = value;
+      }
+    }
   }
   const float q_scale = rsqrtf(static_cast<float>(d));
   for (std::uint32_t t = 0; t < n_tokens; ++t) {
@@ -348,7 +360,17 @@ __global__ void GdnKernel(const float* conv_out, const float* qn,
       raw[static_cast<std::size_t>(t) * v_heads * d + h * d + j] =
           acc * q_scale;
     }
-    if ((kBatch ? batch[blockIdx.z].state_snapshots.rows[0]
+    // A deferred pair keeps its unconditional first state in place.
+    // The following update is written to a separate bank from the input.
+    if constexpr (kDeferredPair) {
+      if (t == 0) {
+#pragma unroll
+        for (unsigned i = 0; i < slice; ++i) S[i] = row[i];
+      } else {
+        float* snap = batch[blockIdx.z].state_snapshots.rows[0];
+#include "gdn_save_update.inc"
+      }
+    } else if ((kBatch ? batch[blockIdx.z].state_snapshots.rows[0]
                 : snapshots.rows[0]) != nullptr &&
         t + 1 < n_tokens) {
       float* snap = kBatch ? batch[blockIdx.z].state_snapshots.rows[t]
@@ -359,24 +381,13 @@ __global__ void GdnKernel(const float* conv_out, const float* qn,
         for (std::uint32_t i = 0; i < slice; ++i)
           snap[i] = row[i];
       } else {
-        if (j == 0 && h < k_heads) {
-#pragma unroll
-          for (std::uint32_t i = 0; i < slice; ++i)
-            snap[h * d + i0 + i] = kr[i];
-        }
-        if (lane == 0) {
-          if (j == 0) {
-            snap[k_heads * d + h] = decay;
-            snap[k_heads * d + v_heads + h] = b;
-          }
-          snap[k_heads * d + 2 * v_heads + h * d + j] = error;
-        }
+#include "gdn_save_update.inc"
       }
     }
   }
+  if constexpr (!kDeferredPair) {
 #pragma unroll
-  for (std::uint32_t i = 0; i < slice; ++i) {
-    S[i] = row[i];
+    for (std::uint32_t i = 0; i < slice; ++i) S[i] = row[i];
   }
 }
 
@@ -397,14 +408,7 @@ __global__ void RestoreGdnStateKernel(float* state, RollbackRows snapshots,
   float value = snapshots.rows[0][i];
   for (std::uint32_t t = 1; t < keep; ++t) {
     const auto* update = snapshots.rows[t];
-    const float key = update[(h % k_heads) * d + k];
-    const float decay = update[k_heads * d + h];
-    const float beta = update[k_heads * d + v_heads + h];
-    const float error = update[k_heads * d + 2 * v_heads + h * d + j];
-    const float correction = __fmul_rn(error, key);
-    value = (k + 1) % (d / kGdnLanes) == 0
-                ? GdnLastUpdate(value, decay, error, key, beta)
-                : __fmaf_rn(beta, correction, __fmul_rn(value, decay));
+#include "gdn_apply_update.inc"
   }
   state[i] = value;
 }

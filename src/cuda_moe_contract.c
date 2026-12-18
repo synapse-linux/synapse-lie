@@ -12,6 +12,7 @@ lie_status lie_cuda_moe_layout(const lie_cuda_moe_args *a,lie_cuda_moe_sizes *s,
         !a->dims || !a->width || a->dims%32 || a->width%32 || a->dims>1048576 || a->width>1048576 ||
         a->input_stride<a->dims || a->input_stride>INT_MAX || a->input_stride%8 ||
         a->plan.slots<2 || a->plan.slots>33 || a->plan.experts<2 || a->plan.rows>1048576 ||
+        a->plan.route_tile == LIE_CUDA_EXPERT_Q4_COMPACT_ROUTE_TILE ||
         !isfinite(a->limit) || a->limit<0)
         return bad(e,"Invalid MoE ABI, dimensions, top-k or clip");
     lie_cuda_expert_plan_sizes p;lie_status status=lie_cuda_expert_plan_layout(&a->plan,&p,e);

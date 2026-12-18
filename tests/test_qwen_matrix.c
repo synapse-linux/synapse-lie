@@ -197,6 +197,19 @@ static int planar_observation(void) {
     o=prepared;r.rows=1;r.prefill=false;
     lie_qwen_matrix_observer_record(&o,output[1],&r,LIE_QWEN_DENSE_Q8_VEC);
     CHECK(o.failed); /* A selected mirror cannot silently fall back here. */
+    /* A shrinking AR cohort keeps the regular route until the last row.
+     * Refill must not leak the singleton choice into the next batch. */
+    o=prepared;
+    for(r.rows=8;r.rows>1;--r.rows)
+        lie_qwen_matrix_observer_record(&o,output[1],&r,LIE_QWEN_DENSE_Q8_VEC);
+    CHECK(!o.failed&&o.plan.entries[output[1]].dispatch_count==7);
+    lie_qwen_matrix_observer_record(&o,output[1],&r,LIE_QWEN_DENSE_Q8_PLANAR);
+    r.rows=2;
+    lie_qwen_matrix_observer_record(&o,output[1],&r,LIE_QWEN_DENSE_Q8_VEC);
+    CHECK(!o.failed&&o.plan.entries[output[1]].dispatch_count==9);
+    CHECK(o.plan.entries[output[1]].observed_route_mask==
+          ((UINT64_C(1)<<LIE_QWEN_DENSE_Q8_PLANAR)|(UINT64_C(1)<<LIE_QWEN_DENSE_Q8_VEC)));
+    r.rows=1;
     o=prepared;
     lie_qwen_matrix_observer_record(&o,output[0],&r,LIE_QWEN_DENSE_Q8_PLANAR);
     CHECK(o.failed); /* A singleton prefill head must keep the native route. */

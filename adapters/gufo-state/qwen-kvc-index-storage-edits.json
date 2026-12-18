@@ -1,0 +1,42 @@
+{
+  "schema": "synapse-lie.gufo-kvc-index-storage.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Optimized gfx1151 DS4 sessions only. Bound raw index storage by the accepted context for trunk and predictor. Preserve the logical mask, raw F32 keys and payload format.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  // LIE DS4 payload capture retains every raw index row. SessionBytes uses\n  // this same function, so admission includes the complete device allocation.\n  (void)c; (void)batch;\n  return static_cast<std::uint32_t>(std::bit_ceil(context));",
+      "new": "  // Keep the power-of-two kernel mask. Storage and SessionBytes use the\n  // exact context because a valid session can never reach the padded rows.\n  (void)c; (void)batch;\n  return static_cast<std::uint32_t>(std::bit_ceil(context));"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "///< [index_capacity_][indexer_dim] raw ring",
+      "new": "///< [max_context_][indexer_dim] raw keys"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "///< power-of-two raw indexer ring rows",
+      "new": "///< power-of-two modulus for raw row addressing"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  // Before sparse attention starts, pooling can lag by indexer_top_k\n  // rows. Afterwards only an incomplete block precedes the current batch.\n  // Completed block keys remain in block_k; their raw rows are dead.",
+      "new": "  // KVC retains all raw keys. The modulus covers the entire context, so\n  // every admitted store and complete block stays in [0, max_context)."
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "static_cast<std::size_t>(s->index_capacity_) * c.indexer_head_dim",
+      "new": "static_cast<std::size_t>(max_context) * c.indexer_head_dim"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "std::size_t{s->index_capacity_} * c.indexer_head_dim",
+      "new": "std::size_t{max_context} * c.indexer_head_dim"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "std::size_t{IndexerCapacity(c, options_.max_batch, max_context)} *\n          c.indexer_head_dim * sizeof(float)",
+      "new": "std::size_t{max_context} * c.indexer_head_dim * sizeof(float)"
+    }
+  ]
+}

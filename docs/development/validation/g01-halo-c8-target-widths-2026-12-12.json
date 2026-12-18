@@ -1,0 +1,353 @@
+{
+  "diagnostic_only": true,
+  "phase": "forward plan return to completion entry",
+  "sources": {
+    "adaptive": {
+      "binary_sha256": "1a9ff7aaff36379b4b8a7b264100af61937ff39a9ffd991ae607b2635b58efb2",
+      "plan_sha256": "6689a28428f75c42f642b107dedec3d6b9795b9e5a122cba819308a1e8f1d333",
+      "scope": "g01-unified-mtp-price-trace-c8-20261212-r1"
+    },
+    "filtered": {
+      "binary_sha256": "e6640f8d963f9bef41b98e7dea9a210441714818f1be0e8c4915cd01dc8aa96a",
+      "plan_sha256": "3c680bfd86a870bc5d23db6d2ff3ecb1cb32eefa11d27c1e9f1b276ebd14e1c6",
+      "scope": "g01-unified-filter-trace-c8-20261212-r1"
+    },
+    "fixed": {
+      "binary_sha256": "cb2d47fede4dafdc962485425aa76e389a6d7a4db85ce450acb4fa0f123ef153",
+      "plan_sha256": "3230517238471c94c0bc5705e45246b63235384204e6a6ffa5a768a882971ee5",
+      "scope": "g01-unified-confidence-trace-c8-20261212-r1"
+    },
+    "kv": {
+      "binary_sha256": "2db2f39670bc1b91956f320ef3c4ade2726bec762270656d712d8199de8f2168",
+      "plan_sha256": "f9e7c13fddc67986150868a94ecedd854d166247483dd5815bbdd7dc8bd11ed6",
+      "scope": "g01-unified-vector-kv-trace-c8-20261212-r1"
+    }
+  },
+  "tokens_sha256": "9488e607efd1ff261f446f984f94af8c71383b2e8a911cf6ca3055e3e27fe796",
+  "trace_sha256": "a2f0bf1aa469a48aa640bfccbd61375d7177fce2ff011821e1b8f4daccfa1302",
+  "trials": {
+    "q2": {
+      "adaptive": {
+        "full_calls": 112,
+        "log_sha256": "5fabf23617df58b797ac140133006f7e01d095bcfed8dcd5deb54d0433b978d1",
+        "widths": {
+          "15": {
+            "accepted": 3,
+            "calls": 1,
+            "max_ns": 124525054,
+            "median_absolute_deviation_ns": 0,
+            "median_ns": 124525054,
+            "min_ns": 124525054,
+            "proposed": 7
+          },
+          "16": {
+            "accepted": 33,
+            "calls": 10,
+            "max_ns": 130028080,
+            "median_absolute_deviation_ns": 403035.0,
+            "median_ns": 126562989.0,
+            "min_ns": 125684905,
+            "proposed": 80
+          },
+          "8": {
+            "accepted": 0,
+            "calls": 101,
+            "max_ns": 87305772,
+            "median_absolute_deviation_ns": 210984,
+            "median_ns": 86143809,
+            "min_ns": 85380118,
+            "proposed": 0
+          }
+        }
+      },
+      "filtered": {
+        "full_calls": 83,
+        "log_sha256": "29ca1a9ec28f6b8d5952429627b17376133536803e5d051558b6d82bbf5ca54f",
+        "widths": {
+          "10": {
+            "accepted": 10,
+            "calls": 6,
+            "max_ns": 101385055,
+            "median_absolute_deviation_ns": 97308.0,
+            "median_ns": 100964606.5,
+            "min_ns": 100393621,
+            "proposed": 12
+          },
+          "11": {
+            "accepted": 27,
+            "calls": 15,
+            "max_ns": 109282986,
+            "median_absolute_deviation_ns": 412220,
+            "median_ns": 104996635,
+            "min_ns": 104099277,
+            "proposed": 45
+          },
+          "12": {
+            "accepted": 86,
+            "calls": 30,
+            "max_ns": 110867686,
+            "median_absolute_deviation_ns": 503857.0,
+            "median_ns": 109059081.5,
+            "min_ns": 107872361,
+            "proposed": 120
+          },
+          "13": {
+            "accepted": 57,
+            "calls": 17,
+            "max_ns": 115490358,
+            "median_absolute_deviation_ns": 443198,
+            "median_ns": 114175432,
+            "min_ns": 112808206,
+            "proposed": 85
+          },
+          "14": {
+            "accepted": 47,
+            "calls": 11,
+            "max_ns": 119961086,
+            "median_absolute_deviation_ns": 393270,
+            "median_ns": 118633879,
+            "min_ns": 117862988,
+            "proposed": 66
+          },
+          "15": {
+            "accepted": 11,
+            "calls": 2,
+            "max_ns": 125109695,
+            "median_absolute_deviation_ns": 448859.0,
+            "median_ns": 124660836.0,
+            "min_ns": 124211977,
+            "proposed": 14
+          },
+          "16": {
+            "accepted": 10,
+            "calls": 2,
+            "max_ns": 127167252,
+            "median_absolute_deviation_ns": 1016754.0,
+            "median_ns": 126150498.0,
+            "min_ns": 125133744,
+            "proposed": 16
+          }
+        }
+      },
+      "fixed": {
+        "full_calls": 77,
+        "log_sha256": "4195fe10334227262951769fccbf6691d66a16586691ec5073b2934fbc6a3929",
+        "widths": {
+          "15": {
+            "accepted": 5,
+            "calls": 1,
+            "max_ns": 124218160,
+            "median_absolute_deviation_ns": 0,
+            "median_ns": 124218160,
+            "min_ns": 124218160,
+            "proposed": 7
+          },
+          "16": {
+            "accepted": 287,
+            "calls": 76,
+            "max_ns": 129274697,
+            "median_absolute_deviation_ns": 561432.0,
+            "median_ns": 126549238.5,
+            "min_ns": 124722648,
+            "proposed": 608
+          }
+        }
+      },
+      "kv": {
+        "full_calls": 112,
+        "log_sha256": "0949d0ff28aa1099174ea228572a8077a18faebe8d1d17b6d975e6648b8cb688",
+        "widths": {
+          "15": {
+            "accepted": 3,
+            "calls": 1,
+            "max_ns": 124163637,
+            "median_absolute_deviation_ns": 0,
+            "median_ns": 124163637,
+            "min_ns": 124163637,
+            "proposed": 7
+          },
+          "16": {
+            "accepted": 33,
+            "calls": 10,
+            "max_ns": 130519007,
+            "median_absolute_deviation_ns": 593790.5,
+            "median_ns": 126523847.0,
+            "min_ns": 125354597,
+            "proposed": 80
+          },
+          "8": {
+            "accepted": 0,
+            "calls": 101,
+            "max_ns": 87143022,
+            "median_absolute_deviation_ns": 229424,
+            "median_ns": 86168416,
+            "min_ns": 85396685,
+            "proposed": 0
+          }
+        }
+      }
+    },
+    "q4": {
+      "adaptive": {
+        "full_calls": 71,
+        "log_sha256": "46324c04c4756af368b2ec929ce811d1f56ca091606d6a28dc897ada0b072038",
+        "widths": {
+          "15": {
+            "accepted": 3,
+            "calls": 1,
+            "max_ns": 129908113,
+            "median_absolute_deviation_ns": 0,
+            "median_ns": 129908113,
+            "min_ns": 129908113,
+            "proposed": 7
+          },
+          "16": {
+            "accepted": 270,
+            "calls": 64,
+            "max_ns": 206799429,
+            "median_absolute_deviation_ns": 671544.0,
+            "median_ns": 133652187.0,
+            "min_ns": 130660655,
+            "proposed": 512
+          },
+          "8": {
+            "accepted": 0,
+            "calls": 6,
+            "max_ns": 131499525,
+            "median_absolute_deviation_ns": 272178.5,
+            "median_ns": 130905039.0,
+            "min_ns": 130593686,
+            "proposed": 0
+          }
+        }
+      },
+      "filtered": {
+        "full_calls": 72,
+        "log_sha256": "c3178fceb3d1cd201582b15a4f698bc66490351ff3c0a90ccef7bc670abf6b59",
+        "widths": {
+          "10": {
+            "accepted": 7,
+            "calls": 5,
+            "max_ns": 108050386,
+            "median_absolute_deviation_ns": 395209,
+            "median_ns": 106957433,
+            "min_ns": 106562224,
+            "proposed": 10
+          },
+          "11": {
+            "accepted": 16,
+            "calls": 7,
+            "max_ns": 115181805,
+            "median_absolute_deviation_ns": 674813,
+            "median_ns": 113079138,
+            "min_ns": 112229489,
+            "proposed": 21
+          },
+          "12": {
+            "accepted": 79,
+            "calls": 26,
+            "max_ns": 119816456,
+            "median_absolute_deviation_ns": 1144140.0,
+            "median_ns": 117010107.0,
+            "min_ns": 113351650,
+            "proposed": 104
+          },
+          "13": {
+            "accepted": 73,
+            "calls": 19,
+            "max_ns": 192478323,
+            "median_absolute_deviation_ns": 1235309,
+            "median_ns": 122289673,
+            "min_ns": 117530234,
+            "proposed": 95
+          },
+          "14": {
+            "accepted": 51,
+            "calls": 11,
+            "max_ns": 129470749,
+            "median_absolute_deviation_ns": 588294,
+            "median_ns": 125502142,
+            "min_ns": 124406899,
+            "proposed": 66
+          },
+          "15": {
+            "accepted": 15,
+            "calls": 3,
+            "max_ns": 134565520,
+            "median_absolute_deviation_ns": 344531,
+            "median_ns": 131529088,
+            "min_ns": 131184557,
+            "proposed": 21
+          },
+          "9": {
+            "accepted": 1,
+            "calls": 1,
+            "max_ns": 102861738,
+            "median_absolute_deviation_ns": 0,
+            "median_ns": 102861738,
+            "min_ns": 102861738,
+            "proposed": 1
+          }
+        }
+      },
+      "fixed": {
+        "full_calls": 69,
+        "log_sha256": "15eed175a4c101d65dd0405fb26b19dcc67081e2202a70461bd30ede519eb038",
+        "widths": {
+          "15": {
+            "accepted": 5,
+            "calls": 1,
+            "max_ns": 130608217,
+            "median_absolute_deviation_ns": 0,
+            "median_ns": 130608217,
+            "min_ns": 130608217,
+            "proposed": 7
+          },
+          "16": {
+            "accepted": 285,
+            "calls": 68,
+            "max_ns": 144018651,
+            "median_absolute_deviation_ns": 1339967.0,
+            "median_ns": 134085498.0,
+            "min_ns": 131075436,
+            "proposed": 544
+          }
+        }
+      },
+      "kv": {
+        "full_calls": 71,
+        "log_sha256": "a3f901e68747ae5c0e3de7d0d5a86d094e5c211b92d12eda65c8ca1119e8058f",
+        "widths": {
+          "15": {
+            "accepted": 3,
+            "calls": 1,
+            "max_ns": 130254601,
+            "median_absolute_deviation_ns": 0,
+            "median_ns": 130254601,
+            "min_ns": 130254601,
+            "proposed": 7
+          },
+          "16": {
+            "accepted": 270,
+            "calls": 64,
+            "max_ns": 202036595,
+            "median_absolute_deviation_ns": 943671.0,
+            "median_ns": 133835501.0,
+            "min_ns": 130158213,
+            "proposed": 512
+          },
+          "8": {
+            "accepted": 0,
+            "calls": 6,
+            "max_ns": 131216087,
+            "median_absolute_deviation_ns": 215154.5,
+            "median_ns": 130964718.0,
+            "min_ns": 130657331,
+            "proposed": 0
+          }
+        }
+      }
+    }
+  },
+  "users": 8
+}

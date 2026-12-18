@@ -1,11 +1,14 @@
 /* SPDX-License-Identifier: MIT */
 /* Lossless, component-wise CUDA text-prefill checkpoint transfer. */
 #include "lie/cuda_qwen_checkpoint.h"
+#include "cuda_checkpoint_prefault_policy.h"
 #include "cuda_qwen_state_internal.h"
 #include "cuda_qwen_cycle_internal.h"
+#include "host_write_prefault.h"
 #include <cuda_runtime_api.h>
 #include <pthread.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 
 enum {
@@ -98,8 +101,38 @@ static lie_cuda_span component(lie_cuda_qwen_state *s,
         default:return (lie_cuda_span){0};
     }
 }
+
+static lie_status submitted_error(lie_cuda_qwen_state *s,cudaError_t first,lie_error *e) {
+    /* Earlier copies may already own the caller's payload. Retire that work
+       before returning the first error from this synchronous interface. */
+    s->status.phase=LIE_QWEN_STATE_FAILED;
+    failure(e,LIE_BACKEND_FAILED,cudaGetErrorString(first));
+    cudaError_t drained=cudaStreamSynchronize(s->stream);
+    if(drained!=cudaSuccess&&e) {
+        size_t used=strlen(e->message);
+        snprintf(e->message+used,sizeof(e->message)-used,
+                 "; checkpoint drain: %s",cudaGetErrorString(drained));
+    }
+    return LIE_BACKEND_FAILED;
+}
+
+enum { CHECKPOINT_PREFAULT=1u,CHECKPOINT_BATCH=2u };
+
+static unsigned checkpoint_capture_policy(const lie_cuda_qwen_state *s,
+    const lie_state_layout *l,size_t bytes,bool q2_c1) {
+    const char *value=getenv("LIE_DIAG_SPARK_CHECKPOINT_CAPTURE");
+    if(!value) {
+        return q2_c1&&lie_checkpoint_prefault_default_shape(s->options.max_rows,l->token_count,bytes)
+            ?CHECKPOINT_PREFAULT:0u;
+    }
+    if(!strcmp(value,"prefault"))return CHECKPOINT_PREFAULT;
+    if(!strcmp(value,"batch"))return CHECKPOINT_BATCH;
+    if(!strcmp(value,"combined"))return CHECKPOINT_PREFAULT|CHECKPOINT_BATCH;
+    return 0u;
+}
+
 static lie_status transfer(lie_cuda_qwen_state *s,const lie_state_layout *l,
-    void *payload,size_t bytes,int write,lie_error *e) {
+    void *payload,size_t bytes,bool write,bool q2_c1,lie_error *e) {
     lie_status rc=check_state(s,l,payload,bytes,write,e);if(rc!=LIE_OK)return rc;
     checkpoint_scalar scalar={LIE_CUDA_QWEN_CHECKPOINT_VERSION,l->token_count,s->status.current,0u};
     const lie_state_section *meta=NULL,*history=NULL;
@@ -116,10 +149,12 @@ static lie_status transfer(lie_cuda_qwen_state *s,const lie_state_layout *l,
         if(scalar.version!=LIE_CUDA_QWEN_CHECKPOINT_VERSION||
            scalar.position!=l->token_count||scalar.current>1u||scalar.reserved)
             return failure(e,LIE_INVALID,"Invalid CUDA Qwen checkpoint frontier");
-    } else {
-        memcpy((char*)payload+meta->offset,&scalar,sizeof(scalar));
-        memcpy((char*)payload+history->offset,s->history,sizeof(s->history));
     }
+    /* For the synchronous read and write paths, validate the entire disjoint
+       payload plan before publishing metadata or enqueuing any component. */
+    void *destinations[LIE_STATE_MAX_SECTIONS];
+    const void *sources[LIE_STATE_MAX_SECTIONS];
+    size_t sizes[LIE_STATE_MAX_SECTIONS],copies=0,largest=0;
     for(uint32_t i=0;i<l->section_count;++i) {
         const lie_state_section *p=&l->sections[i];
         if(p->role==LIE_STATE_TOKENS||p->role==LIE_STATE_LOGITS||
@@ -128,25 +163,61 @@ static lie_status transfer(lie_cuda_qwen_state *s,const lie_state_layout *l,
         if(!v.data||p->bytes>v.bytes||p->bytes>SIZE_MAX) {
             return failure(e,LIE_INVALID,"CUDA Qwen checkpoint component extent mismatch");
         }
-        cudaError_t ce=cudaMemcpyAsync(write?v.data:(char*)payload+p->offset,
-            write?(const char*)payload+p->offset:v.data,(size_t)p->bytes,
+        destinations[copies]=write?v.data:(char*)payload+p->offset;
+        sources[copies]=write?(const char*)payload+p->offset:v.data;
+        sizes[copies]=(size_t)p->bytes;
+        if(sizes[copies]>sizes[largest])largest=copies;
+        ++copies;
+    }
+    unsigned policy=0u;
+    if(!write&&copies&&lie_checkpoint_prefault_shape(s->options.kv_bits,
+            s->options.rope_axes,s->options.capacity,s->options.max_rows,l->token_count,bytes)) {
+        policy=checkpoint_capture_policy(s,l,bytes,q2_c1);
+        if(policy) {
+            struct cudaDeviceProp device={0};
+            cudaError_t ce=cudaGetDeviceProperties(&device,s->device);
+            if(ce!=cudaSuccess) {
+                s->status.phase=LIE_QWEN_STATE_FAILED;
+                return failure(e,LIE_BACKEND_FAILED,cudaGetErrorString(ce));
+            }
+            if(device.major!=12||device.minor!=1)policy=0u;
+        }
+    }
+    if(policy&CHECKPOINT_PREFAULT) {
+        rc=lie_host_write_prefault_if_cold(payload,bytes,destinations[largest],sizes[largest],NULL,e);
+        if(rc!=LIE_OK)return rc;
+    }
+    if(!write) {
+        memcpy((char*)payload+meta->offset,&scalar,sizeof(scalar));
+        memcpy((char*)payload+history->offset,s->history,sizeof(s->history));
+    }
+#if defined(CUDART_VERSION) && CUDART_VERSION >= 13030
+    if(policy&CHECKPOINT_BATCH) {
+        struct cudaMemcpyAttributes attributes={0};
+        attributes.srcAccessOrder=cudaMemcpySrcAccessOrderStream;
+        size_t first_attribute=0;
+        cudaError_t ce=cudaMemcpyBatchAsync(destinations,sources,sizes,copies,
+            &attributes,&first_attribute,1,s->stream);
+        if(ce!=cudaSuccess)return submitted_error(s,ce,e);
+    } else
+#endif
+    for(size_t i=0;i<copies;++i) {
+        cudaError_t ce=cudaMemcpyAsync(destinations[i],sources[i],sizes[i],
             write?cudaMemcpyHostToDevice:cudaMemcpyDeviceToHost,s->stream);
-        if(ce!=cudaSuccess){s->status.phase=LIE_QWEN_STATE_FAILED;
-            return failure(e,LIE_BACKEND_FAILED,cudaGetErrorString(ce));}
+        if(ce!=cudaSuccess)return submitted_error(s,ce,e);
     }
     if(write) {
-        memcpy(s->history,(const char*)payload+history->offset,sizeof(s->history));
-        memcpy(s->candidate_history,s->history,sizeof(s->history));
         s->host[0]=scalar.position;
         cudaError_t ce=cudaMemcpyAsync(s->arena,&s->host[0],sizeof(uint32_t),
                                       cudaMemcpyHostToDevice,s->stream);
-        if(ce!=cudaSuccess){s->status.phase=LIE_QWEN_STATE_FAILED;
-            return failure(e,LIE_BACKEND_FAILED,cudaGetErrorString(ce));}
+        if(ce!=cudaSuccess)return submitted_error(s,ce,e);
     }
     cudaError_t ce=cudaStreamSynchronize(s->stream);
     if(ce!=cudaSuccess){s->status.phase=LIE_QWEN_STATE_FAILED;
         return failure(e,LIE_BACKEND_FAILED,cudaGetErrorString(ce));}
     if(write) {
+        memcpy(s->history,(const char*)payload+history->offset,sizeof(s->history));
+        memcpy(s->candidate_history,s->history,sizeof(s->history));
         s->status.position=scalar.position;s->status.current=scalar.current;
         s->status.numerical_status=0u;
         if(s->cycle) {
@@ -157,9 +228,13 @@ static lie_status transfer(lie_cuda_qwen_state *s,const lie_state_layout *l,
 }
 lie_status lie_cuda_qwen_checkpoint_read(lie_cuda_qwen_state *s,
     const lie_state_layout *l,void *payload,size_t bytes,lie_error *e) {
-    return transfer(s,l,payload,bytes,0,e);
+    return transfer(s,l,payload,bytes,false,false,e);
+}
+lie_status lie_cuda_qwen_checkpoint_read_q2_c1(lie_cuda_qwen_state *s,
+    const lie_state_layout *l,void *payload,size_t bytes,lie_error *e) {
+    return transfer(s,l,payload,bytes,false,true,e);
 }
 lie_status lie_cuda_qwen_checkpoint_write(lie_cuda_qwen_state *s,
     const lie_state_layout *l,const void *payload,size_t bytes,lie_error *e) {
-    return transfer(s,l,(void*)payload,bytes,1,e);
+    return transfer(s,l,(void*)payload,bytes,true,false,e);
 }

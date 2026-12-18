@@ -1,0 +1,31 @@
+{
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "scope": "Select the qualified Q4 grouped experts for single-sequence device-verified text decode. Preserve the reference routes for prefill, AR, host verification and cohorts.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    std::uint32_t max_speculative{1};",
+      "new": "    std::uint32_t max_speculative{1};\n    bool lie_c1_grouped_q4_verify{false};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        exec.lie_steering_values=options.lie_steering_values;",
+      "new": "        exec.lie_c1_grouped_q4_verify = options.decode_concurrency == 1 && m->HasMtp() &&\n            !static_cast<bool>(m->vision_ && *m->vision_) && !MtpPromptLookupCandidate() &&\n            lie_kernel_variant_enabled(true, std::getenv(\"LIE_DIAG_QWEN_MTP_C1_Q4_ROUTED\"));\n        exec.lie_steering_values=options.lie_steering_values;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "      return ForwardBody(session, n, 0, false, speculative,",
+      "new": "      // A prefix with no output rows still uses the caller's verification mode.\n      return ForwardBody(session, n, 0, logits != nullptr, speculative,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const auto& layers = model_->layers();\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res",
+      "new": "#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n  const bool grouped_mtp_q4 = options_.lie_c1_grouped_q4_verify && speculative &&\n      !prefill_phase && !download_logits && n >= 2 && n <= 3 && MtpVectorExactPair() &&\n      !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0 &&\n      MtpTracePosition() == UINT32_MAX && lie_gufo::activation_observer == nullptr &&\n      SelectMtpBatchTarget() == MtpBatchTarget::kQ4;\n#endif\n  const auto& layers = model_->layers();\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    if (speculative && n >= 2 && n <= 3 && MtpVectorExactPair()) {\n      // Keep the verifier's two output rows",
+      "new": "#if LIE_QWEN_Q4_WIDE_DOWN_GFX1151\n    if (grouped_mtp_q4) {\n      const MtpBatchTargetScope routed_scope(MtpBatchTarget::kQ4);\n      if (!MoeBatch(l, s_.mixed, s_.block_out, n, error_msg, true))\n        return false;\n    } else\n#endif\n    if (speculative && n >= 2 && n <= 3 && MtpVectorExactPair()) {\n      // Keep the verifier's two output rows"
+    }
+  ]
+}

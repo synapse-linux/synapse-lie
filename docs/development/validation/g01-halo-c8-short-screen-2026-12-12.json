@@ -1,0 +1,112 @@
+{
+  "capture": {
+    "plan_sha256": "b4e088c6df6da1eb43fbb8c0a73086fe9baad87e78f9561c02735ad950c378f8",
+    "release_sha256": "de35edacdef166c9177675c3269839336737217a0d69fc9afec654c1399ae6a5",
+    "scope": "g01-unified-halo-c8-mtp-routes-20261212-r1",
+    "strong_sha256": "5324931b6d799ec910d000ee6e4c8fdc67c94b23e36c6553d71bf88707c3b44d",
+    "verified_files": 20
+  },
+  "gate_groups_by_size": {
+    "1": 139245,
+    "2": 59969,
+    "3": 22920,
+    "4": 12503,
+    "5": 7565,
+    "6": 5485,
+    "7": 4330,
+    "8": 13085
+  },
+  "pairs": 1939,
+  "route_sha256": "67a0ac8fec4987c8891d437fd7ca66e23b69ff43f5f87b74b8eb7da22dc50cd0",
+  "sample_slots": 7680,
+  "synthetic": true,
+  "target_witness": {
+    "input_sha256": "0cb902c7178f13639479c1a1e1e070eee5cab3825badd83290044ca93e99d6d3",
+    "plan_sha256": "44bdc43b39b9afa52342d6d98af4af711ae9d7bb8ea9fdf950bd784d5dc4d2b5",
+    "release_sha256": "5cd1628f1493240e192b0c5581c7f6169e28cf39ffc9a45b4deb735e060ccbba",
+    "scope": "g01-unified-halo-c8-mtp-witness-20261212-r1",
+    "shared": {
+      "ar": {
+        "all_accepted": 0,
+        "all_drafts": 0,
+        "all_rejected": 0,
+        "calls": 133,
+        "extra_positions": 0,
+        "full_eight_position_slices": 121,
+        "singleton_calls": 2,
+        "target_positions": 1022,
+        "users_advanced": 1022
+      },
+      "mtp": {
+        "all_accepted": 330,
+        "all_drafts": 686,
+        "all_rejected": 356,
+        "calls": 92,
+        "extra_positions": 682,
+        "full_eight_position_slices": 163,
+        "singleton_calls": 7,
+        "target_positions": 1369,
+        "users_advanced": 687
+      }
+    },
+    "strong_sha256": "67f66ba80153bac70a6415f5f564aa9d0ac3095ed96667d22139cd122483155b",
+    "verified_files": 32
+  },
+  "timing": "Sum of 48 layer medians in us, six alternating pairs",
+  "trials": {
+    "short-20261212-r1": {
+      "arms": {
+        "single": {
+          "base_sum_us": 19653.2455825,
+          "cases": 96,
+          "change_pct": -1.264250464163763,
+          "improved": 47,
+          "observed_layer_samples": 48,
+          "order_pct": [
+            -1.2641448038217318,
+            -1.2859732346942487
+          ],
+          "test_sum_us": 19404.779334
+        },
+        "single_and_double": {
+          "base_sum_us": 19780.700165,
+          "cases": 96,
+          "change_pct": -4.2694987586653905,
+          "improved": 48,
+          "observed_layer_samples": 48,
+          "order_pct": [
+            -4.2170404397948165,
+            -4.3103558842158325
+          ],
+          "test_sum_us": 18936.163417
+        }
+      },
+      "fixture_sha256": "8d68083751844bc27ba2571d365aba3d8fdc1dcedad1b31d4f8c14ffd2488887",
+      "plan_sha256": "d3a2b185ce7bc03da4dc89475473c6f677b89473ecfcc415cd2cd2781fc48904",
+      "probe_object": "e9ef4e0d1d7986877ed6a6d011350e140e31f1a125b1c5aff9bf5f0b3876fef8",
+      "probe_sha256": "2663a11ddcbcf447af1855cb5d2186f1a805748a242a2915b3b18fe8cb770dc6",
+      "release_sha256": "d758f8e0767088ac757c2b9bde98ca33923f7eee778137d2e0976dfa1d883bca",
+      "scope": "g01-unified-iq2-gate-short-20261212-r1",
+      "static_isa": {
+        "original": {
+          "dot": 256,
+          "scratch": 0,
+          "vgpr": 100
+        },
+        "single": {
+          "dot": 144,
+          "scratch": 0,
+          "vgpr": 112
+        },
+        "single_and_double": {
+          "dot": 176,
+          "scratch": 0,
+          "vgpr": 105
+        }
+      },
+      "strong_sha256": "ed2aa182b3cbeda2a715e9e24f5a202959089438f5c288fab37e08b2051261e1",
+      "timed": true,
+      "verified_files": 24
+    }
+  }
+}

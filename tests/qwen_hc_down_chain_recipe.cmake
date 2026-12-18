@@ -29,7 +29,7 @@ foreach(fragment "lie_qwen_hc_down_chain_eligible(&projection_request, ordinary_
   endif()
 endforeach()
 foreach(scope
-    "LazyMtpPrefill() && prefill_phase && !speculative && !correction_hidden"
+    "prefill_phase && !speculative && !correction_hidden"
     "const bool optimized_prompt = prefill_phase && !speculative &&\n      (!session.mtp_enabled_ || share_mtp_prompt);"
     "optimized_prompt, &deferred_inject,"
     "&next_inject,\n               optimized_prompt,")

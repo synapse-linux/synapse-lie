@@ -12,8 +12,8 @@
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "old": "bool LazyMtpPrefill() { return true; }",
-      "new": "bool LazyMtpPrefill() { return true; }\n\n// Automatic for qualified Q8 proposal heads; 0 is an internal diagnostic control.\nbool LieDraftSubsetEnabled() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DRAFT_SUBSET\");\n  return !value || std::strcmp(value, \"1\") == 0;\n}\nlie_qwen_mtp_vocab_device LieDraftTablePlan(const DeviceTensor& head) {\n  lie_qwen_mtp_vocab_device plan{};\n  if (LieDraftSubsetEnabled() && head.rows > LIE_QWEN_MTP_DRAFT_PREFIX)\n    (void)lie_qwen_mtp_vocab_device_plan(static_cast<std::uint32_t>(head.type),\n        head.cols, LIE_QWEN_MTP_DRAFT_TABLE, &plan);\n  return plan;\n}",
+      "old": "using core::GgmlType;",
+      "new": "using core::GgmlType;\n\n// Automatic for qualified Q8 proposal heads; 0 is an internal diagnostic control.\nbool LieDraftSubsetEnabled() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DRAFT_SUBSET\");\n  return !value || std::strcmp(value, \"1\") == 0;\n}\nlie_qwen_mtp_vocab_device LieDraftTablePlan(const DeviceTensor& head) {\n  lie_qwen_mtp_vocab_device plan{};\n  if (LieDraftSubsetEnabled() && head.rows > LIE_QWEN_MTP_DRAFT_PREFIX)\n    (void)lie_qwen_mtp_vocab_device_plan(static_cast<std::uint32_t>(head.type),\n        head.cols, LIE_QWEN_MTP_DRAFT_TABLE, &plan);\n  return plan;\n}",
       "count": 1
     },
     {

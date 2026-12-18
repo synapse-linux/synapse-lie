@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 #include "lie/qwen_attention_model.h"
+#include "lie/qwen_point_attention.h"
 #include "lie/qwen_indexer.h"
 #include "reference/qwen_attention_launch.hpp"
 #include <cstdio>
@@ -10,6 +11,53 @@ namespace ref=lie::attention_reference;
 static bool grid(const lie_qwen_launch_grid& actual,const ref::Launch& old) {
  return actual.x==old.grid.x&&actual.y==old.grid.y&&actual.z==old.grid.z&&
      actual.threads==old.block.x&&old.block.y==1&&old.block.z==1;
+}
+static int point_first_block() {
+ const lie_qwen_attention_model_request valid{
+     2048,0,24,2,256,4,0,2048,4096,false,false,true};
+ lie_qwen_attention_plan plan{};
+ for (auto gate : {LIE_GGUF_Q4_K, LIE_GGUF_Q5_K})
+  for (auto down : {LIE_GGUF_Q5_1, LIE_GGUF_Q8_0}) {
+   CHECK(lie_qwen_point_f32_plan(&valid,gate,gate,down,&plan));
+   CHECK(plan.heads_per_block==3 && !plan.sparse && plan.launch.x==8 &&
+         plan.launch.y==2048 && plan.launch.z==1 && plan.launch.threads==256);
+  }
+ CHECK(!lie_qwen_point_f32_plan(&valid,LIE_GGUF_IQ2_XXS,LIE_GGUF_IQ2_XXS,LIE_GGUF_Q2_K,&plan));
+ CHECK(!lie_qwen_point_f32_plan(&valid,LIE_GGUF_Q4_K,LIE_GGUF_Q4_K,LIE_GGUF_MXFP4,&plan));
+ CHECK(!lie_qwen_point_f32_plan(&valid,LIE_GGUF_Q5_K,LIE_GGUF_Q4_K,LIE_GGUF_Q5_1,&plan));
+ CHECK(!lie_qwen_point_f32_plan(&valid,LIE_GGUF_Q4_K,LIE_GGUF_Q4_K,LIE_GGUF_Q5_1,nullptr));
+ auto admitted = [&](const lie_qwen_attention_model_request *r) {
+   return lie_qwen_point_f32_plan(r,LIE_GGUF_Q4_K,LIE_GGUF_Q4_K,LIE_GGUF_Q5_1,&plan);
+ };
+ CHECK(!admitted(nullptr));
+ auto r=valid;
+ r.rows=1; CHECK(!admitted(&r));
+ r=valid; r.ordinary_prefill=false; CHECK(!admitted(&r));
+ r=valid; r.last_only=true; CHECK(!admitted(&r));
+ r=valid; r.sparse=true; CHECK(!admitted(&r));
+ r=valid; r.scratch_rows=4096; CHECK(!admitted(&r));
+ r=valid; r.context_capacity=262273; CHECK(!admitted(&r));
+ r=valid; r.kv_heads=4; CHECK(!admitted(&r));
+ r=valid; r.head_dim=128; CHECK(!admitted(&r));
+ r=valid; r.start_pos=2048; CHECK(!admitted(&r));
+ for (unsigned split=1;split<2048;++split) {
+   r=valid; r.rows=split; CHECK(!admitted(&r));
+   r.start_pos=split; r.rows=2048-split; CHECK(!admitted(&r));
+   r.rows=2048; CHECK(!admitted(&r));
+ }
+ // Retained Q2 immediate-EOS cases, q2-eos-f32-attention-gpu-2026-10-10.json.
+ // Check selection for the complete and restored paths, including chunk zero.
+ for (unsigned length : {9765u,9753u}) {
+   for (unsigned start : {0u,9475u}) {
+     for (unsigned pos=start;pos<length;pos+=2048) {
+       r=valid; r.start_pos=pos; r.context_capacity=length;
+       r.rows=(length-pos<2048) ? length-pos : 2048;
+       CHECK(!admitted(&r));
+       CHECK(!lie_qwen_point_f32_plan(&r,LIE_GGUF_IQ2_XXS,LIE_GGUF_IQ2_XXS,LIE_GGUF_Q2_K,&plan));
+     }
+   }
+ }
+ return 0;
 }
 static int q8_merge_plan() {
  const lie_qwen_dense_request output{LIE_GGUF_Q8_0, 6144, 2560, 1, false, 8192};
@@ -334,6 +382,38 @@ static int head_pair_plan() {
  CHECK(!lie_qwen_attention_head_pair_compact_workspace(&plan,63488,512,workspace_bytes));
  return 0;
 }
+static int f32_bitmap_dpp_selection() {
+ constexpr unsigned chunk = 2048, full = 262144+129;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(nullptr,true));
+ for (unsigned capacity : {16384u,32768u,131201u,full-1,full,full+1}) {
+  for (unsigned start : {0u,2048u,2049u,4096u,6144u,8192u,30720u}) {
+   const lie_qwen_attention_model_request request{chunk,start,24,2,256,4,(capacity+127)/128,
+       chunk,capacity,start!=0,false,true};
+   const bool sparse_window = start==2048 || start==4096 || start==6144;
+   const bool native = capacity==16384 && sparse_window;
+   CHECK(lie_qwen_attention_f32_bitmap_dpp_default(&request)==native);
+   CHECK(lie_qwen_attention_f32_bitmap_dpp_select(&request,false)==native);
+   CHECK(lie_qwen_attention_f32_bitmap_dpp_select(&request,true)==
+         (native || (capacity==full && sparse_window)));
+  }
+ }
+ const lie_qwen_attention_model_request good{chunk,6144,24,2,256,4,2050,chunk,full,true,false,true};
+ auto bad=good;
+ bad.ordinary_prefill=false;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ bad=good; bad.last_only=true;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ bad=good; bad.sparse=false;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ bad=good; --bad.rows;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ bad=good; bad.mask_words=63;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ bad=good; bad.heads=12;
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_select(&bad,true));
+ return 0;
+}
+
 static int f32_compact_route() {
  constexpr unsigned chunk = 2048, bitmap_limit = 65536, compact_limit = 262144;
  constexpr std::size_t workspace_bytes = 4202496;
@@ -343,6 +423,13 @@ static int f32_compact_route() {
  for (unsigned start = 0; start < 8192; start += chunk) {
   const lie_qwen_attention_model_request request{chunk,start,24,2,256,4,short_capacity/128,
       chunk,short_capacity,start!=0,false,true};
+  CHECK(lie_qwen_attention_f32_bitmap_dpp_default(&request)==request.sparse);
+  auto unqualified = request;
+  unqualified.start_pos += 1;
+  CHECK(!lie_qwen_attention_f32_bitmap_dpp_default(&unqualified));
+  unqualified = request;
+  unqualified.context_capacity *= 2;
+  CHECK(!lie_qwen_attention_f32_bitmap_dpp_default(&unqualified));
   const unsigned default_heads = lie_qwen_attention_f32_compact_default_heads(start,true);
   CHECK(default_heads==3);
   lie_qwen_attention_plan ordinary{}, measured{};
@@ -356,7 +443,19 @@ static int f32_compact_route() {
   CHECK(ordinary.sparse==measured.sparse&&ordinary.launch.x==measured.launch.x&&
         ordinary.launch.y==measured.launch.y&&ordinary.launch.z==measured.launch.z&&
         ordinary.launch.threads==measured.launch.threads);
+  CHECK(lie_qwen_attention_f32_prefill_early_compact_route(&request,512,workspace_bytes,
+        &measured,&measured_bytes)==request.sparse);
+  CHECK(measured.heads_per_block==3&&measured.launch.x==ordinary.launch.x);
+  CHECK(measured_bytes==(request.sparse?workspace_bytes:0));
+  CHECK(!lie_qwen_attention_f32_prefill_early_compact_route(&request,512,workspace_bytes-1,
+        &measured,&measured_bytes));
+  CHECK(!lie_qwen_attention_f32_prefill_early_compact_route(&request,513,workspace_bytes,
+        &measured,&measured_bytes));
+  CHECK(measured.heads_per_block==3&&measured_bytes==(request.sparse?workspace_bytes:0));
  }
+ lie_qwen_attention_model_request later{chunk,8192,24,2,256,4,short_capacity/128,
+      chunk,short_capacity,true,false,true};
+ CHECK(!lie_qwen_attention_f32_bitmap_dpp_default(&later));
  for (unsigned start = 0; start < compact_limit; start += chunk) {
   const lie_qwen_attention_model_request r{chunk,start,24,2,256,4,(start+chunk)/128,
       chunk,compact_limit,start!=0,false,true};
@@ -368,6 +467,8 @@ static int f32_compact_route() {
   lie_qwen_attention_plan plan{};
   std::size_t bytes{};
   CHECK(lie_qwen_attention_f32_prefill_route(&r,true,512,workspace_bytes,&plan,&bytes));
+  if (start >= 8192)
+   CHECK(!lie_qwen_attention_f32_prefill_early_compact_route(&r,512,workspace_bytes,&plan,&bytes));
   CHECK(plan.heads_per_block==(start<8192?3u:2u));
   CHECK(bytes==(start>=32768?workspace_bytes:0u));
   const auto control = plan;
@@ -455,6 +556,242 @@ static int q4_quad_finalize_default() {
  CHECK(!lie_qwen_attention_q4_quad_finalize_default(nullptr));
  return 0;
 }
+static int mtp_first_chunk_default() {
+ for (const char* knob : {static_cast<const char*>(nullptr), "0", "1", "invalid"}) {
+  const bool enabled = knob == nullptr || (knob[0] == '1' && knob[1] == 0);
+  CHECK(lie_qwen_attention_f32_quad_scores(LIE_QWEN_QUAD_DENSE_DPP, false, knob) ==
+        (enabled ? LIE_QWEN_QUAD_SCATTER_AR : LIE_QWEN_QUAD_DENSE_DPP));
+  CHECK(lie_qwen_attention_f32_quad_scores(LIE_QWEN_QUAD_SCORE_PREFETCH, true, knob) ==
+        (enabled ? LIE_QWEN_QUAD_SCATTER_PREFETCH : LIE_QWEN_QUAD_SCORE_PREFETCH));
+  CHECK(lie_qwen_attention_f32_quad_scores(LIE_QWEN_QUAD_SOFTMAX_DPP, true, knob) == LIE_QWEN_QUAD_SOFTMAX_DPP);
+  CHECK(lie_qwen_attention_f32_quad_scores(LIE_QWEN_QUAD_DENSE_DPP, true, knob) == LIE_QWEN_QUAD_DENSE_DPP);
+  CHECK(lie_qwen_attention_f32_quad_scores(LIE_QWEN_QUAD_SCORE_PREFETCH, false, knob) == LIE_QWEN_QUAD_SCORE_PREFETCH);
+  for (auto variant : {LIE_QWEN_QUAD_DENSE_DPP, LIE_QWEN_QUAD_SCORE_PREFETCH,
+                       LIE_QWEN_QUAD_SOFTMAX_DPP, LIE_QWEN_QUAD_SCATTER_AR,
+                       LIE_QWEN_QUAD_SCATTER_PREFETCH}) {
+   const bool opt_in = variant == LIE_QWEN_QUAD_SCATTER_AR && knob && knob[0]=='1' && !knob[1];
+   CHECK(lie_qwen_attention_f32_quad_key_load(variant, 4096, knob) ==
+         (opt_in ? LIE_QWEN_QUAD_SCATTER_PREFETCH : variant));
+   CHECK(lie_qwen_attention_f32_quad_key_load(variant, 262273, knob) == variant);
+   CHECK(lie_qwen_attention_f32_quad_key_load(variant, 4095, knob) == variant);
+   for (bool halo_antirez_c1 : {false, true}) {
+    const bool prefetch = variant == LIE_QWEN_QUAD_SCATTER_AR &&
+                          (knob ? enabled : halo_antirez_c1);
+    CHECK(lie_qwen_attention_f32_quad_key_select(variant, 4096, halo_antirez_c1, knob) ==
+          (prefetch ? LIE_QWEN_QUAD_SCATTER_PREFETCH : variant));
+    for (auto cap : {4095u, 4097u, 16384u, 262273u})
+     CHECK(lie_qwen_attention_f32_quad_key_select(variant, cap, halo_antirez_c1, knob) == variant);
+   }
+  }
+ }
+ // Overrides never authorize Q4 or AR. Score lookahead is a prerequisite.
+ for (const char* knob : {static_cast<const char*>(nullptr), "0", "1", "invalid"}) {
+  CHECK(lie_qwen_attention_f32_quad_variant(false, true, "1", knob) == LIE_QWEN_QUAD_DENSE_DPP);
+  CHECK(lie_qwen_attention_f32_quad_variant(true, true, "0", knob) == LIE_QWEN_QUAD_DENSE_DPP);
+  CHECK(lie_qwen_attention_f32_quad_variant(true, false, nullptr, knob) == LIE_QWEN_QUAD_SCORE_PREFETCH);
+ }
+ CHECK(lie_qwen_attention_f32_quad_variant(true, true, nullptr, nullptr) == LIE_QWEN_QUAD_SCORE_PREFETCH);
+ CHECK(lie_qwen_attention_f32_quad_variant(true, true, nullptr, "1") == LIE_QWEN_QUAD_SOFTMAX_DPP);
+ CHECK(lie_qwen_attention_f32_quad_variant(true, true, "1", "1") == LIE_QWEN_QUAD_SOFTMAX_DPP);
+ CHECK(lie_qwen_attention_f32_quad_variant(true, true, nullptr, "0") == LIE_QWEN_QUAD_SCORE_PREFETCH);
+ CHECK(lie_qwen_attention_f32_quad_variant(true, true, "1", "10") == LIE_QWEN_QUAD_SCORE_PREFETCH);
+ constexpr unsigned chunk = 2048, capacity = 4096;
+ const lie_qwen_attention_model_request qualified{
+     chunk,0,24,2,256,4,capacity/128,chunk,capacity,false,false,true};
+ CHECK(lie_qwen_attention_mtp_f32_prefill_default(&qualified));
+ // Eight configured decode slots only affect prompt admission. A decode
+ // row, verifier, partial prompt or restored suffix must stay on its path.
+ auto c8 = qualified;
+ c8.context_capacity = 16384;
+ c8.mask_words = c8.context_capacity / 128;
+ CHECK(lie_qwen_attention_q4_c8_dense_prefill(&c8, true));
+ CHECK(!lie_qwen_attention_c8_cold_prefill(nullptr, true, true, true));
+ for (unsigned flags = 0; flags < 8; ++flags) {
+  const bool isolated = flags & 1, dense = flags & 2, sparse = flags & 4;
+  for (unsigned i = 0; i <= 4; ++i) {
+   auto request = c8;
+   request.start_pos = i * chunk;
+   request.sparse = i != 0;
+   const auto admitted = [&]() {
+    return lie_qwen_attention_c8_cold_prefill(&request, isolated, dense, sparse);
+   };
+   CHECK(admitted() == (isolated && i < 4 && (i ? sparse : dense)));
+   request.sparse = !request.sparse;
+   CHECK(!admitted());
+   request.sparse = i != 0;
+   ++request.start_pos;
+   CHECK(!admitted());
+   --request.start_pos;
+   request.ordinary_prefill = false;
+   CHECK(!admitted());
+   request.ordinary_prefill = true;
+   request.last_only = true;
+   CHECK(!admitted());
+   request.last_only = false;
+   if (i) {
+    request.mask_words = 0;
+    CHECK(!admitted());
+    request.mask_words = c8.mask_words;
+   }
+   for (unsigned n : {1u, 2u, 8u, 16u, 2047u, 2049u}) {
+    request.rows = n;
+    CHECK(!admitted());
+   }
+   request.rows = chunk;
+   for (unsigned cap : {4096u, 8192u, 16383u, 16385u, 262273u}) {
+    request.context_capacity = cap;
+    CHECK(!admitted());
+   }
+  }
+ }
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(nullptr, true));
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&qualified, true));
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&c8, false));
+ for (unsigned rows : {1u,2u,3u,8u,16u,2047u,2049u}) {
+  auto other = c8;
+  other.rows = rows;
+  CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ }
+ auto other = c8;
+ other.ordinary_prefill = false;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ other = c8;
+ other.last_only = true;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ other = c8;
+ other.start_pos = chunk;
+ other.sparse = true;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ other = c8;
+ other.context_capacity = 262273;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ other = c8;
+ --other.scratch_rows;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ other = c8;
+ --other.heads;
+ CHECK(!lie_qwen_attention_q4_c8_dense_prefill(&other, true));
+ lie_qwen_attention_plan wide{};
+ CHECK(lie_qwen_attention_f32_quad_dense_plan(&qualified, &wide));
+ CHECK(wide.heads_per_block == 4 && !wide.sparse &&
+       wide.launch.x == 6 && wide.launch.y == chunk &&
+       wide.launch.z == 1 && wide.launch.threads == 256);
+ auto full = qualified;
+ full.context_capacity = 262273;
+ full.mask_words = ((full.context_capacity + 3u) / 4u + 31u) / 32u;
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&full, &wide));
+ for (const char* knob : {static_cast<const char*>(nullptr), "", "0", "1", "10", "invalid"}) {
+  for (bool enabled : {false,true}) {
+   lie_qwen_attention_plan candidate{};
+   const bool opt_in = knob && knob[0]=='1' && knob[1]=='\0';
+   CHECK(lie_qwen_attention_f32_quad_dispatch(&full, enabled, knob, &candidate) == opt_in);
+   if (opt_in) {
+    CHECK(!candidate.sparse && candidate.heads_per_block == 4 &&
+          candidate.launch.x == 6 && candidate.launch.y == chunk &&
+          candidate.launch.z == 1 && candidate.launch.threads == 256);
+   } else {
+    CHECK(candidate.launch.x == 0);
+   }
+   CHECK(lie_qwen_attention_f32_quad_dispatch(&qualified, enabled, knob, &candidate) == enabled);
+   for (bool release_default : {false,true}) {
+    const bool automatic = knob ? opt_in : release_default;
+    candidate.launch.x = 37;
+    CHECK(lie_qwen_attention_f32_quad_select(&full, enabled, release_default, knob, &candidate) == automatic);
+    CHECK(candidate.launch.x == (automatic ? 6u : 37u));
+    if (automatic) {
+     CHECK(candidate.heads_per_block == 4 && !candidate.sparse && candidate.launch.y == chunk &&
+           candidate.launch.z == 1 && candidate.launch.threads == 256);
+    }
+    CHECK(lie_qwen_attention_f32_quad_select(&qualified, enabled, release_default, knob, &candidate) == enabled);
+   }
+  }
+ }
+ auto reject = [](const lie_qwen_attention_model_request& r) {
+  lie_qwen_attention_plan sentinel{};
+  sentinel.launch.x = 37;
+  return !lie_qwen_attention_f32_quad_dispatch(&r, true, "1", &sentinel) &&
+         !lie_qwen_attention_f32_quad_select(&r, true, true, nullptr, &sentinel) &&
+         sentinel.launch.x == 37;
+ };
+ CHECK(!lie_qwen_attention_f32_quad_dispatch(nullptr, true, "1", &wide));
+ CHECK(!lie_qwen_attention_f32_quad_dispatch(&full, true, "1", nullptr));
+ for (unsigned other : {8192u,16384u,262144u,262272u,262274u}) {
+  auto wrong=full; wrong.context_capacity=other; CHECK(reject(wrong));
+ }
+ auto bad=full; bad.ordinary_prefill=false; CHECK(reject(bad));
+ bad=full; bad.last_only=true; CHECK(reject(bad));
+ bad=full; bad.sparse=true; CHECK(reject(bad));
+ bad=full; bad.start_pos=chunk; CHECK(reject(bad));
+ bad.sparse=true; CHECK(reject(bad));
+ bad=full; bad.rows=1; CHECK(reject(bad));
+ bad=full; bad.rows=chunk-1; CHECK(reject(bad));
+ bad=full; bad.scratch_rows=chunk-1; CHECK(reject(bad));
+ bad=full; bad.kv_heads=4; CHECK(reject(bad));
+ bad=full; bad.head_dim=128; CHECK(reject(bad));
+ for (unsigned allocation : {capacity-1,capacity+1,8192u}) {
+  auto request=qualified;
+  request.context_capacity=allocation;
+  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+  CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
+ }
+ auto request=qualified;
+ request.start_pos=chunk;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
+ request=qualified;request.sparse=true;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
+ request=qualified;request.rows=chunk-1;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
+ request=qualified;request.last_only=true;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
+ request=qualified;request.ordinary_prefill=false;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
+ request=qualified;request.kv_heads=4;
+ CHECK(!lie_qwen_attention_f32_quad_dense_plan(&request, &wide));
+ CHECK(wide.heads_per_block == 4 && wide.launch.x == 6);
+ return 0;
+}
+static int mtp_16k_prefill_default() {
+ constexpr unsigned chunk = 2048, frontier = 8192, capacity = 16384;
+ for (unsigned start = 0; start < capacity; start += chunk) {
+  const lie_qwen_attention_model_request request{chunk,start,24,2,256,4,capacity/128,
+      chunk,capacity,start!=0,false,true};
+  CHECK(lie_qwen_attention_mtp_f32_prefill_default(&request) == (start < frontier));
+  auto unqualified = request;
+  ++unqualified.start_pos;
+  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&unqualified));
+  unqualified = request;
+  unqualified.sparse = !request.sparse;
+  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&unqualified));
+ }
+ const lie_qwen_attention_model_request sparse{chunk,frontier-chunk,24,2,256,4,
+     capacity/128,chunk,capacity,true,false,true};
+ for (unsigned allocation : {capacity-1,capacity+1,32768u}) {
+  auto request = sparse;
+  request.context_capacity = allocation;
+  CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ }
+ auto request = sparse;
+ --request.rows;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request = sparse;
+ request.last_only = true;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request = sparse;
+ request.ordinary_prefill = false;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request = sparse;
+ request.mask_words = frontier/128-1;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ request = sparse;
+ request.kv_heads = 4;
+ CHECK(!lie_qwen_attention_mtp_f32_prefill_default(&request));
+ return 0;
+}
 static int grouped_softmax_default() {
  constexpr unsigned chunk = 2048, frontier = 65536, capacity = 67584, deep = 262144;
  for (bool q2 : {false,true})
@@ -518,11 +855,15 @@ static int grouped_softmax_default() {
  return 0;
 }
 int main() {
+ CHECK(mtp_first_chunk_default() == 0);
+ CHECK(mtp_16k_prefill_default() == 0);
+ CHECK(point_first_block() == 0);
  CHECK(q8_merge_plan() == 0);
  CHECK(compact_decode_plan() == 0);
  CHECK(compact_decode_native_capacity() == 0);
  CHECK(!head_pair_plan());
  CHECK(!f32_compact_route());
+ CHECK(!f32_bitmap_dpp_selection());
  CHECK(!grouped_softmax_default());
  CHECK(!q4_quad_finalize_default());
  lie_qwen_attention_plan plan;lie_qwen_indexer_plan index;

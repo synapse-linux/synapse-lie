@@ -1,0 +1,158 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Opt-in zero-proposal greedy vector KV maintenance. Adapted from gufo-org/gufo 4e65a596212dcc9e19c7918fc7c02923432e6202 src/families/qwen/qwen4exp_engine/rocm/batch.cpp MtpForwardBatch and engine.cpp DraftCatchUpBatch. Retain the pinned model geometry, per-user indexer, LIE C17 planning and snapshot layout. See third_party/gufo/LICENSE.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/engine.hpp",
+      "old": "  static bool DraftCatchUpBatch(std::span<const AdvanceRequest> requests,\n                                std::string* error_msg);",
+      "new": "  static bool DraftCatchUpBatch(std::span<const AdvanceRequest> requests,\n                                std::string* error_msg, bool cache_only = false);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "bool Session::DraftCatchUpBatch(std::span<const AdvanceRequest> requests,\n                                std::string* error_msg) {",
+      "new": "bool Session::DraftCatchUpBatch(std::span<const AdvanceRequest> requests,\n                                std::string* error_msg, bool cache_only) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  return items.empty() || exec.MtpForwardBatch(items, error_msg);",
+      "new": "  return items.empty() || exec.MtpForwardBatch(items, error_msg,\n      cache_only && items.size() == requests.size());"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (!DraftCatchUpBatch(catchup, error_msg))",
+      "new": "  // Only an entire group of known anchors can discard its predictor residual.\n  const bool cache_only = price_vector && *batch_drafts == 0 &&\n      rocm::Executor::LieVectorKvEnabled() && catchup.size() == requests.size() &&\n      std::ranges::all_of(pending, [](const auto& p) {\n        return !p.state.speculative && p.chain.size() == 1;\n      });\n  if (!DraftCatchUpBatch(catchup, error_msg, cache_only))"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "#define LIE_GUFO_DS4_MTP_STATE 1",
+      "new": "#define LIE_GUFO_DS4_MTP_STATE 1\n#define LIE_GUFO_VECTOR_KV 1\n#include \"lie/qwen_mtp_cache.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    __half* block_k{nullptr};  ///< [max_context/ratio][indexer_dim]",
+      "new": "    __half* block_k{nullptr};  ///< [max_context/ratio][indexer_dim]\n    bool lie_kv_only{false};"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    std::uint32_t position{0};\n    std::uint8_t* draft_rows",
+      "new": "    std::uint32_t position{0};\n    bool lie_residual_absent{false};\n    std::uint8_t* draft_rows"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  [[nodiscard]] bool MtpForwardBatch(std::span<const MtpBatchItem> items,\n                                     std::string* error_msg) const;",
+      "new": "  [[nodiscard]] static bool LieVectorKvEnabled() noexcept;\n  [[nodiscard]] bool MtpForwardBatch(std::span<const MtpBatchItem> items,\n                                     std::string* error_msg, bool cache_only = false) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "    session.mtp_.position = position;\n    session.mtp_.blocks =",
+      "new": "    if (LieVectorKvEnabled())\n      session.mtp_.lie_residual_absent = !lie_qwen_mtp_residual_after_rewind(\n          !session.mtp_.lie_residual_absent, session.mtp_.position, position);\n    session.mtp_.position = position;\n    session.mtp_.blocks ="
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  mtp_.position = 0;\n  mtp_.blocks = 0;",
+      "new": "  mtp_.position = 0;\n  mtp_.blocks = 0;\n  mtp_.lie_residual_absent = false;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (!l.attn_qkv.empty()) {\n    const lie_qwen_fused_qkv_request fused_request{",
+      "new": "  if (s.lie_kv_only) {\n    // K/V are already projected in the compact subview. Keep the existing\n    // per-session indexer projection and pooling order below.\n    prepared = PrepareAttention(s_.qg, 2 * kv_row, nullptr, l.attn_k_norm.f32(),\n        nullptr, nullptr, s.k_cache, s.v_cache, n_tokens, 0, c.num_kv_heads,\n        c.head_dim, c.rotary_dim, pos, c.rope_theta, c.rms_eps, stream_, s.rope);\n    if (!prepared) {\n      AssignError(error_msg, \"MTP cache-only K/V preparation failed\");\n      return false;\n    }\n  } else if (!l.attn_qkv.empty()) {\n    const lie_qwen_fused_qkv_request fused_request{"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const auto attention_route = lie_qwen_attention_host_route_make(",
+      "new": "  if (s.lie_kv_only) return true;\n  const auto attention_route = lie_qwen_attention_host_route_make("
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (session.LieSteeringActive()) return 0;\n  SnapshotHeader h =",
+      "new": "  if (session.LieSteeringActive() || !lie_qwen_mtp_cache_can_export(\n          session.position_, session.mtp_.position, hidden_rows,\n          session.mtp_.lie_residual_absent)) return 0;\n  SnapshotHeader h ="
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    AssignError(error_msg, \"steered snapshot requires LIE steering-history state\");\n    return false;\n  }",
+      "new": "    AssignError(error_msg, \"steered snapshot requires LIE steering-history state\");\n    return false;\n  }\n  if (!lie_qwen_mtp_cache_can_export(session.position_, session.mtp_.position,\n                                      hidden_rows, session.mtp_.lie_residual_absent)) {\n    AssignError(error_msg, \"MTP snapshot lacks retained catch-up rows\");\n    return false;\n  }"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "                        transfer.Copy(payload.data() + offset, device, bytes);",
+      "new": "                        if (session.mtp_.lie_residual_absent && device == session.mtp_.h)\n                          std::memset(payload.data() + offset, 0, bytes);\n                        else\n                          transfer.Copy(payload.data() + offset, device, bytes);"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  session.mtp_.position = h.mtp_position;",
+      "new": "  session.mtp_.lie_residual_absent = LieVectorKvEnabled() && session.mtp_enabled_ &&\n      h.mtp_position < h.position;\n  session.mtp_.position = h.mtp_position;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  if (n == 0 || n > options_.max_batch || (hidden_row < 0 && n != 1) ||",
+      "new": "  if (n == 0 || n > options_.max_batch ||\n      (hidden_row < 0 && (n != 1 || session.mtp_.lie_residual_absent)) ||"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  session.mtp_.position = pos + n;",
+      "new": "  session.mtp_.lie_residual_absent = false;\n  session.mtp_.position = pos + n;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const std::uint32_t pos = session.mtp_.position;",
+      "new": "  if (LieVectorKvEnabled()) session.mtp_.lie_residual_absent = true;\n  const std::uint32_t pos = session.mtp_.position;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "#include \"lie/qwen_moe_vector.h\"",
+      "new": "#include \"lie/qwen_moe_vector.h\"\n#include \"lie/kernel_plan.h\""
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "bool Executor::MtpForwardBatch(std::span<const MtpBatchItem> items,\n                               std::string* error) const {",
+      "new": "bool Executor::LieVectorKvEnabled() noexcept {\n  static const bool enabled = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_BATCH_COST_AWARE\")) &&\n      lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_BATCH_KV_ONLY\"));\n  return enabled;\n}\n\nbool Executor::MtpForwardBatch(std::span<const MtpBatchItem> items,\n                               std::string* error, bool request_kv) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "        (item.hidden_row < 0 && n != 1) ||",
+      "new": "        (item.hidden_row < 0 && (n != 1 || item.session->mtp_.lie_residual_absent)) ||"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "  if (!AllocateBatch(error) ||\n      (batch_controls_ == nullptr &&",
+      "new": "  const auto& qkv = model_->mtp().attn_qkv;\n  lie_qwen_mtp_kv_view view_kv{};\n  bool kv_only = request_kv && LieVectorKvEnabled() &&\n      lie_qwen_mtp_batch_kv_view(static_cast<std::uint32_t>(items.size()),\n          !qkv.empty() && qkv.type == core::GgmlType::kQ8_0 && qkv.experts == 1,\n          qkv.cols, qkv.rows, c.AttentionQDim(), c.AttentionKvDim(), &view_kv);\n  if (kv_only) {\n    for (const auto& item : items) {\n      const auto& session = *item.session;\n      const auto& state = session.mtp_;\n      const lie_qwen_mtp_cache_request req{\n          static_cast<std::uint32_t>(item.tokens.size()), kDecodeRows,\n          static_cast<std::uint32_t>(options_.max_speculative), state.position,\n          session.max_context_, state.blocks, c.compress_ratio, item.hidden_row,\n          !state.lie_residual_absent, true, false, false, false};\n      lie_qwen_mtp_cache_plan plan{};\n      if (!lie_qwen_mtp_cache_plan_make(&req, &plan) ||\n          plan.next_position != session.position_) {\n        kv_only = false;\n        break;\n      }\n    }\n  }\n  if (!AllocateBatch(error) ||\n      (batch_controls_ == nullptr &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "    if (!HcMixBatch(l.hc_attn, base.mtp_res, false, base.mixed, base.inject,\n                    rows, error))\n      return false;\n    if (!l.attn_qkv.empty()) {",
+      "new": "    if (!HcMixBatch(l.hc_attn, base.mtp_res, false, base.mixed,\n                    kv_only ? nullptr : base.inject, rows, error))\n      return false;\n    if (kv_only) {\n      // Preserve the Q8_0 codes and per-block scales. A new view has no\n      // inherited dispatch plan from the larger packed projection.\n      DeviceTensor kv{};\n      kv.data = static_cast<std::uint8_t*>(qkv.data) + view_kv.offset_bytes;\n      kv.type = kv.lie_source_type = qkv.type;\n      kv.cols = qkv.cols;\n      kv.rows = view_kv.rows;\n      if (!DenseBatch(kv, base.mixed, base.qg, rows, error)) return false;\n    } else if (!l.attn_qkv.empty()) {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "      if (l.attn_qkv.empty())\n        view.qg = base.qg + std::size_t{offsets[i]} * 2 * c.AttentionQDim();",
+      "new": "      if (kv_only)\n        view.qg = base.qg + std::size_t{offsets[i]} * view_kv.rows;\n      else if (l.attn_qkv.empty())\n        view.qg = base.qg + std::size_t{offsets[i]} * 2 * c.AttentionQDim();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "      Session::AttentionState attention;\n      attention.rope = session.vision_input_.rope();",
+      "new": "      if (LieVectorKvEnabled()) session.mtp_.lie_residual_absent = true;\n      Session::AttentionState attention;\n      attention.lie_kv_only = kv_only;\n      attention.rope = session.vision_input_.rope();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "    // Attention retains every catch-up KV row.",
+      "new": "    if (kv_only) return true;\n    // Attention retains every catch-up KV row."
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "    item.session->mtp_.position += item.tokens.size();",
+      "new": "    item.session->mtp_.lie_residual_absent = kv_only;\n    item.session->mtp_.position += item.tokens.size();"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "  return true;\n}\n\nbool Executor::MtpHeads",
+      "new": "  if (request_kv && lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_BATCH_WITNESS\")))\n    std::fprintf(stderr,\n        \"LIE_QWEN_MTP_KV_ONLY users=%zu rows=%u packed=%u kv=%u selected=%d\\n\",\n        items.size(), rows, qkv.rows, view_kv.rows, int(kv_only));\n  return true;\n}\n\nbool Executor::MtpHeads"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "        !item.session->mtp_enabled_ || item.session->mtp_.position == 0 ||",
+      "new": "        !item.session->mtp_enabled_ || item.session->mtp_.position == 0 ||\n        item.session->mtp_.lie_residual_absent ||"
+    }
+  ]
+}

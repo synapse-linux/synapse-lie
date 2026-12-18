@@ -46,6 +46,11 @@ bool lie_hip_qwen_gdn_prefill_boundary_panel16(const lie_qwen_gdn_bindings *,
 bool lie_hip_qwen_gdn_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
                             uint32_t max_tokens, uint32_t active,
                             const lie_qwen_gdn_batch_parameters *parameters, void *stream);
+/* Complete Q2 pairs only, two to eight sessions. Bind each live row with
+ * lie_qwen_gdn_pair_bind before submitting the mapped descriptors. */
+bool lie_hip_qwen_gdn_pair_batch(const lie_qwen_gdn_batch_item *items, uint32_t count,
+                                 uint32_t active, const lie_qwen_gdn_batch_parameters *parameters,
+                                 void *stream);
 #ifdef __cplusplus
 }
 #endif

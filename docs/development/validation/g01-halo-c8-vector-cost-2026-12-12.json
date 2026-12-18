@@ -1,0 +1,1008 @@
+{
+  "bench_sha256": "d71b2d7bd75fc46e14cd845f9669c6ae1290e5108a28d9880062cc317cae51c3",
+  "diagnostic_only": false,
+  "exact_ids": 12288,
+  "hip_image_sha256": "62db2ce9191f287fca9f3e5a2547430088af3a7a2508be1c4521ccb57b05b62b",
+  "object_sha256": "bdde858d6fc2efb9749d8da22939b72383ccf8af5236f21c622b1217d71bb47a",
+  "order": [
+    "ar-dec11-a",
+    "mtp-dec04-fixeda",
+    "mtp-dec11-priceda",
+    "ar-dec04-a",
+    "mtp-dec11-fixeda",
+    "mtp-dec04-priceda",
+    "mtp-dec04-pricedb",
+    "mtp-dec11-fixedb",
+    "ar-dec04-b",
+    "mtp-dec11-pricedb",
+    "mtp-dec04-fixedb",
+    "ar-dec11-b"
+  ],
+  "parent_build_id": "37cad5b94e1632ab085c6c655e3da88d80841f97",
+  "parent_sha256": "68b50c9b4d11499d73c06b6f7a99dc96b702045baf52722e06528451bc708b9c",
+  "physical_prompt_matrix_sha256": {
+    "dec04": "15ea4d62027d71c3047bce3af150f58761196c1441e883cbf16ae0d6a7dfbcc1",
+    "dec11": "e847d44675333041a50c3af298971c0f8ccc16a3534895e952c4b7ecbb7baa0e"
+  },
+  "plan_sha256": "77520262987210c2d67ccaa641798b8bfa7fcf5cc42e0978b85aac9e939feb5e",
+  "pooled": {
+    "dec04": {
+      "ar": {
+        "accepted": 0,
+        "calls": 270,
+        "ms_per_call": 87.14482674814815,
+        "offered": 0,
+        "positions": 2048,
+        "pp": 1176.9164054419696,
+        "tg": 87.04114137614454,
+        "tg_spread_pct": 0.1609986300363131
+      },
+      "fixed": {
+        "accepted": 948,
+        "calls": 162,
+        "ms_per_call": 126.40451883950617,
+        "offered": 1088,
+        "parity_ms_per_call": 145.24137791358027,
+        "positions": 2188,
+        "pp": 1125.834122432182,
+        "pp_vs_ar_pct": -4.340349303789715,
+        "tg": 100.01205197967086,
+        "tg_spread_pct": 2.2629297618531163,
+        "tg_vs_ar_pct": 14.902045628598891
+      },
+      "priced": {
+        "accepted": 920,
+        "calls": 166,
+        "ms_per_call": 125.25746303012048,
+        "offered": 1052,
+        "parity_ms_per_call": 141.7415856746988,
+        "positions": 2180,
+        "pp": 1157.222491050554,
+        "pp_vs_ar_pct": -1.6733486168051037,
+        "tg": 98.4959227109974,
+        "tg_spread_pct": 0.5228435872586257,
+        "tg_vs_ar_orders_pct": [
+          12.95668846887541,
+          13.36475956107732
+        ],
+        "tg_vs_ar_pct": 13.160192012362891,
+        "tg_vs_fixed_orders_pct": [
+          -2.87104624172152,
+          -0.15376184073150334
+        ],
+        "tg_vs_fixed_pct": -1.5159465671013672
+      }
+    },
+    "dec11": {
+      "ar": {
+        "accepted": 0,
+        "calls": 270,
+        "ms_per_call": 85.38469067777778,
+        "offered": 0,
+        "positions": 2048,
+        "pp": 1160.0640613873354,
+        "tg": 88.83542383270945,
+        "tg_spread_pct": 2.574975148397196
+      },
+      "fixed": {
+        "accepted": 660,
+        "calls": 198,
+        "ms_per_call": 132.33574241919192,
+        "offered": 1372,
+        "parity_ms_per_call": 116.43366910606062,
+        "positions": 2760,
+        "pp": 1133.6913350160578,
+        "pp_vs_ar_pct": -2.2733853456108455,
+        "tg": 78.16054948080522,
+        "tg_spread_pct": 0.033322943261460125,
+        "tg_vs_ar_pct": -12.016461329668038
+      },
+      "priced": {
+        "accepted": 124,
+        "calls": 254,
+        "ms_per_call": 96.89809002755905,
+        "offered": 268,
+        "parity_ms_per_call": 90.76325387007874,
+        "positions": 2192,
+        "pp": 1137.8642067031667,
+        "pp_vs_ar_pct": -1.9136748928864855,
+        "tg": 83.21105321777792,
+        "tg_spread_pct": 0.012153867255526585,
+        "tg_vs_ar_orders_pct": [
+          -7.527488649692582,
+          -5.134816075942439
+        ],
+        "tg_vs_ar_pct": -6.331225058961931,
+        "tg_vs_fixed_orders_pct": [
+          6.472969725482747,
+          6.450437889866567
+        ],
+        "tg_vs_fixed_pct": 6.4617044922554046
+      }
+    }
+  },
+  "promoted": false,
+  "release_sha256": "d68a119a81624034a9639f8679776dae015fc2740758a2e66da544703d0b8506",
+  "runs": {
+    "ar-dec04-a": {
+      "accepted": 0,
+      "advances": 1024,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 11774014377,
+      "exact_output_ids": 1024,
+      "log_sha256": "4885a57ba07795c66a316edea8ccb138a6dbaf3994c9ebbe2cf16169d3cf2288",
+      "ms_per_call": 87.21492131111111,
+      "offered": 0,
+      "peak_cpu_mc": 86750,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [
+        1,
+        5,
+        6
+      ],
+      "pp": 1176.7096419819793,
+      "prefill_ns": 55694283162,
+      "rejected": 0,
+      "single_calls": 2,
+      "target_positions": 1024,
+      "tg": 86.97118647997723,
+      "unique_ids": [
+        79,
+        2,
+        2,
+        86,
+        80,
+        2,
+        2,
+        64
+      ]
+    },
+    "ar-dec04-b": {
+      "accepted": 0,
+      "advances": 1024,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 11755088845,
+      "exact_output_ids": 1024,
+      "log_sha256": "d61ad9c49223e91f8cc514b903ecdd3bc2b7f7b2cef6954b72b56b9580c69f3d",
+      "ms_per_call": 87.07473218518518,
+      "offered": 0,
+      "peak_cpu_mc": 87000,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [
+        1,
+        5,
+        6
+      ],
+      "pp": 1177.1232415768834,
+      "prefill_ns": 55674714155,
+      "rejected": 0,
+      "single_calls": 2,
+      "target_positions": 1024,
+      "tg": 87.11120889873632,
+      "unique_ids": [
+        79,
+        2,
+        2,
+        86,
+        80,
+        2,
+        2,
+        64
+      ]
+    },
+    "ar-dec11-a": {
+      "accepted": 0,
+      "advances": 1024,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 11380411853,
+      "exact_output_ids": 1024,
+      "log_sha256": "c1c596fe193f103f2a3fc9d440b55d7522aa04aef991a841e37a9cd578376393",
+      "ms_per_call": 84.29934705925926,
+      "offered": 0,
+      "peak_cpu_mc": 91625,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1173.2784576638244,
+      "prefill_ns": 55857157840,
+      "rejected": 0,
+      "single_calls": 2,
+      "target_positions": 1024,
+      "tg": 89.97916887604225,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "ar-dec11-b": {
+      "accepted": 0,
+      "advances": 1024,
+      "batch_rows": 1022,
+      "calls": 135,
+      "decode_ns": 11673454630,
+      "exact_output_ids": 1024,
+      "log_sha256": "19216d7f608036cceebc5247ecf1fb28c1e66ff49c760e8ba08536149aca75f4",
+      "ms_per_call": 86.47003429629629,
+      "offered": 0,
+      "peak_cpu_mc": 86875,
+      "per_user": [
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        },
+        {
+          "accepted": 0,
+          "calls": 128,
+          "offered": 0
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1147.1440120483305,
+      "prefill_ns": 57129705871,
+      "rejected": 0,
+      "single_calls": 2,
+      "target_positions": 1024,
+      "tg": 87.72039061756306,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "mtp-dec04-fixeda": {
+      "accepted": 474,
+      "advances": 550,
+      "batch_rows": 544,
+      "calls": 81,
+      "decode_ns": 10124214099,
+      "exact_output_ids": 1024,
+      "log_sha256": "6a2db7436c171ec55ffae121b4adbeb813b1872e0401732070b4fce41dac8316",
+      "ms_per_call": 124.99029751851853,
+      "offered": 544,
+      "peak_cpu_mc": 90625,
+      "per_user": [
+        {
+          "accepted": 53,
+          "calls": 75,
+          "offered": 73
+        },
+        {
+          "accepted": 64,
+          "calls": 64,
+          "offered": 64
+        },
+        {
+          "accepted": 63,
+          "calls": 65,
+          "offered": 64
+        },
+        {
+          "accepted": 56,
+          "calls": 72,
+          "offered": 72
+        },
+        {
+          "accepted": 56,
+          "calls": 72,
+          "offered": 71
+        },
+        {
+          "accepted": 64,
+          "calls": 64,
+          "offered": 64
+        },
+        {
+          "accepted": 64,
+          "calls": 64,
+          "offered": 64
+        },
+        {
+          "accepted": 54,
+          "calls": 74,
+          "offered": 72
+        }
+      ],
+      "period_two_users": [
+        1,
+        5,
+        6
+      ],
+      "pp": 1097.8082535016076,
+      "prefill_ns": 59697128156,
+      "rejected": 70,
+      "single_calls": 6,
+      "target_positions": 1094,
+      "tg": 101.14365322451485,
+      "unique_ids": [
+        79,
+        2,
+        2,
+        86,
+        80,
+        2,
+        2,
+        64
+      ]
+    },
+    "mtp-dec04-fixedb": {
+      "accepted": 474,
+      "advances": 550,
+      "batch_rows": 544,
+      "calls": 81,
+      "decode_ns": 10353317953,
+      "exact_output_ids": 1024,
+      "log_sha256": "c7db65781695f3dad27533bd762ad1ec0b73e8e83ccd19146627d98ad180218e",
+      "ms_per_call": 127.81874016049382,
+      "offered": 544,
+      "peak_cpu_mc": 86875,
+      "per_user": [
+        {
+          "accepted": 53,
+          "calls": 75,
+          "offered": 73
+        },
+        {
+          "accepted": 64,
+          "calls": 64,
+          "offered": 64
+        },
+        {
+          "accepted": 63,
+          "calls": 65,
+          "offered": 64
+        },
+        {
+          "accepted": 56,
+          "calls": 72,
+          "offered": 72
+        },
+        {
+          "accepted": 56,
+          "calls": 72,
+          "offered": 71
+        },
+        {
+          "accepted": 64,
+          "calls": 64,
+          "offered": 64
+        },
+        {
+          "accepted": 64,
+          "calls": 64,
+          "offered": 64
+        },
+        {
+          "accepted": 54,
+          "calls": 74,
+          "offered": 72
+        }
+      ],
+      "period_two_users": [
+        1,
+        5,
+        6
+      ],
+      "pp": 1155.3284195975866,
+      "prefill_ns": 56724996017,
+      "rejected": 70,
+      "single_calls": 6,
+      "target_positions": 1094,
+      "tg": 98.90549142299677,
+      "unique_ids": [
+        79,
+        2,
+        2,
+        86,
+        80,
+        2,
+        2,
+        64
+      ]
+    },
+    "mtp-dec04-priceda": {
+      "accepted": 460,
+      "advances": 564,
+      "batch_rows": 558,
+      "calls": 83,
+      "decode_ns": 10423476942,
+      "exact_output_ids": 1024,
+      "log_sha256": "a19556e9fbc6963675eb7525a3cc32cfbbeb426fde2433d23f0ce5266547af17",
+      "ms_per_call": 125.58405954216866,
+      "offered": 526,
+      "peak_cpu_mc": 86750,
+      "per_user": [
+        {
+          "accepted": 53,
+          "calls": 75,
+          "offered": 69
+        },
+        {
+          "accepted": 62,
+          "calls": 66,
+          "offered": 62
+        },
+        {
+          "accepted": 61,
+          "calls": 67,
+          "offered": 62
+        },
+        {
+          "accepted": 54,
+          "calls": 74,
+          "offered": 70
+        },
+        {
+          "accepted": 54,
+          "calls": 74,
+          "offered": 69
+        },
+        {
+          "accepted": 62,
+          "calls": 66,
+          "offered": 62
+        },
+        {
+          "accepted": 62,
+          "calls": 66,
+          "offered": 62
+        },
+        {
+          "accepted": 52,
+          "calls": 76,
+          "offered": 70
+        }
+      ],
+      "period_two_users": [
+        1,
+        5,
+        6
+      ],
+      "pp": 1156.8222832847412,
+      "prefill_ns": 56651744133,
+      "rejected": 66,
+      "single_calls": 6,
+      "target_positions": 1090,
+      "tg": 98.23977216987257,
+      "unique_ids": [
+        79,
+        2,
+        2,
+        86,
+        80,
+        2,
+        2,
+        64
+      ]
+    },
+    "mtp-dec04-pricedb": {
+      "accepted": 460,
+      "advances": 564,
+      "batch_rows": 558,
+      "calls": 83,
+      "decode_ns": 10369261921,
+      "exact_output_ids": 1024,
+      "log_sha256": "e507cc32f247528da0ad3a0dbd21aa2ce49f9a52bbdb52137a09c4666185af55",
+      "ms_per_call": 124.93086651807228,
+      "offered": 526,
+      "peak_cpu_mc": 86500,
+      "per_user": [
+        {
+          "accepted": 53,
+          "calls": 75,
+          "offered": 69
+        },
+        {
+          "accepted": 62,
+          "calls": 66,
+          "offered": 62
+        },
+        {
+          "accepted": 61,
+          "calls": 67,
+          "offered": 62
+        },
+        {
+          "accepted": 54,
+          "calls": 74,
+          "offered": 70
+        },
+        {
+          "accepted": 54,
+          "calls": 74,
+          "offered": 69
+        },
+        {
+          "accepted": 62,
+          "calls": 66,
+          "offered": 62
+        },
+        {
+          "accepted": 62,
+          "calls": 66,
+          "offered": 62
+        },
+        {
+          "accepted": 52,
+          "calls": 76,
+          "offered": 70
+        }
+      ],
+      "period_two_users": [
+        1,
+        5,
+        6
+      ],
+      "pp": 1157.622975819477,
+      "prefill_ns": 56612559848,
+      "rejected": 66,
+      "single_calls": 6,
+      "target_positions": 1090,
+      "tg": 98.75341251880023,
+      "unique_ids": [
+        79,
+        2,
+        2,
+        86,
+        80,
+        2,
+        2,
+        64
+      ]
+    },
+    "mtp-dec11-fixeda": {
+      "accepted": 330,
+      "advances": 694,
+      "batch_rows": 687,
+      "calls": 99,
+      "decode_ns": 13103420995,
+      "exact_output_ids": 1024,
+      "log_sha256": "db55655f73a23c1201ca56248552d3b68d48294b68e5abfc064b7893860b1045",
+      "ms_per_call": 132.35778782828282,
+      "offered": 686,
+      "peak_cpu_mc": 86125,
+      "per_user": [
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 89
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 33,
+          "calls": 95,
+          "offered": 93
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1135.3734767830038,
+      "prefill_ns": 57721975491,
+      "rejected": 356,
+      "single_calls": 7,
+      "target_positions": 1380,
+      "tg": 78.14753112112766,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "mtp-dec11-fixedb": {
+      "accepted": 330,
+      "advances": 694,
+      "batch_rows": 687,
+      "calls": 99,
+      "decode_ns": 13099056004,
+      "exact_output_ids": 1024,
+      "log_sha256": "027ef75d54ea17b92798e3803ef82373ae5c9623b98e6959ab60f6dad0b2332d",
+      "ms_per_call": 132.313697010101,
+      "offered": 686,
+      "peak_cpu_mc": 86375,
+      "per_user": [
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 89
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 45,
+          "calls": 83,
+          "offered": 83
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 86
+        },
+        {
+          "accepted": 33,
+          "calls": 95,
+          "offered": 93
+        },
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 87
+        },
+        {
+          "accepted": 50,
+          "calls": 78,
+          "offered": 77
+        },
+        {
+          "accepted": 43,
+          "calls": 85,
+          "offered": 85
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1132.0141703159816,
+      "prefill_ns": 57893268228,
+      "rejected": 356,
+      "single_calls": 7,
+      "target_positions": 1380,
+      "tg": 78.17357217858338,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "mtp-dec11-priceda": {
+      "accepted": 62,
+      "advances": 962,
+      "batch_rows": 961,
+      "calls": 127,
+      "decode_ns": 12306805219,
+      "exact_output_ids": 1024,
+      "log_sha256": "377a75be2f4bb05d4ecd715c12edf5236b486964bd272f7067ae4cb4098ffb1b",
+      "ms_per_call": 96.9039781023622,
+      "offered": 134,
+      "peak_cpu_mc": 87000,
+      "per_user": [
+        {
+          "accepted": 6,
+          "calls": 122,
+          "offered": 18
+        },
+        {
+          "accepted": 10,
+          "calls": 118,
+          "offered": 16
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 17
+        },
+        {
+          "accepted": 7,
+          "calls": 121,
+          "offered": 17
+        },
+        {
+          "accepted": 5,
+          "calls": 123,
+          "offered": 19
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 16
+        },
+        {
+          "accepted": 10,
+          "calls": 118,
+          "offered": 15
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 16
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1142.314001911867,
+      "prefill_ns": 57371265598,
+      "rejected": 72,
+      "single_calls": 1,
+      "target_positions": 1096,
+      "tg": 83.20599715181045,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "mtp-dec11-pricedb": {
+      "accepted": 62,
+      "advances": 962,
+      "batch_rows": 961,
+      "calls": 127,
+      "decode_ns": 12305309648,
+      "exact_output_ids": 1024,
+      "log_sha256": "f2591647930b3c82ffc83bcd022d56d551cbc76bb3d7feacc2abc3dc418a5258",
+      "ms_per_call": 96.89220195275591,
+      "offered": 134,
+      "peak_cpu_mc": 86625,
+      "per_user": [
+        {
+          "accepted": 6,
+          "calls": 122,
+          "offered": 18
+        },
+        {
+          "accepted": 10,
+          "calls": 118,
+          "offered": 16
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 17
+        },
+        {
+          "accepted": 7,
+          "calls": 121,
+          "offered": 17
+        },
+        {
+          "accepted": 5,
+          "calls": 123,
+          "offered": 19
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 16
+        },
+        {
+          "accepted": 10,
+          "calls": 118,
+          "offered": 15
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 16
+        }
+      ],
+      "period_two_users": [],
+      "pp": 1133.4489446345065,
+      "prefill_ns": 57819984138,
+      "rejected": 72,
+      "single_calls": 1,
+      "target_positions": 1096,
+      "tg": 83.21610989825292,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    }
+  },
+  "scope": "g01-unified-mtp-price-q2-c8-20261212-r1",
+  "source": "394d78ea50671cd3f645e6b1130ba5829d9047bb",
+  "strong_sha256": "198971092349685524aac488be24753c76f32b262a7256dba39ab4ec46815992",
+  "verified_files": 87
+}

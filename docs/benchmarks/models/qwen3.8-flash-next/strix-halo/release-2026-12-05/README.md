@@ -29,6 +29,28 @@ Each cell reports prefill / decode in tokens per second.
 
 **Q4 rates vs November 29.** MTP PP -7.31%, TG +0.69%. AR PP -0.42%, TG +7.84%.
 
+## Separate matched 2K replay
+
+These December 5 controls use a single first frontier with 4,096 allocated
+positions, native RoPE, exactly 2,048 physical IDs, chunk2048 and TG128.
+Serving KV is off. Each cell is the harmonic mean of two samples in opposite
+build orders. The scope differs from the 256K walk above.
+
+| Model / mode | Nov 28 build | Dec 5 alpha build | Dec 5 comparison build |
+| --- | ---: | ---: | ---: |
+| Q2 AR | 1,612.94 / 27.92 | 1,557.55 / 30.70 | 1,553.67 / 30.66 |
+| Q2 MTP | 1,754.68 / 35.30 | 1,399.14 / 35.29 | 1,397.32 / 35.31 |
+| Q4 AR | 1,290.98 / 26.32 | 1,598.86 / 28.91 | 1,599.27 / 28.98 |
+| Q4 MTP | 1,855.47 / 32.31 | 1,467.83 / 33.69 | 1,469.05 / 33.69 |
+
+Both orders reproduce the MTP prefill drop in the alpha. The two historical
+AR pairs disagree in direction for both models. The alpha and comparison
+build match all 128 output IDs in both orders for every cell. Each original
+256K measurement retains its own context, cache and timing scope.
+
+[Build identities and raw PP samples](matched-first2k.json) ·
+[G01 evidence and open cases](../../../../../development/validation/G01-RETAINED-BASELINES-2026-12-10.md)
+
 ## Concurrent C8 at 8K
 
 Each C8 comparison starts with eight distinct 8,192-token inputs, PP2048, TG128, an allocated context of 16,384, greedy sampling, one draft at a time and serving KV off. PP and aggregate TG are harmonic means of two runs per mode in AR/MTP/MTP/AR order. The cohort executable shares the 1,370 device functions of the C1 client. Q4 reuses the existing lossless row backing in all four arms.

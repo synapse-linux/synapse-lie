@@ -1,3 +1,11208 @@
+## December 18 — Q4 AR with existing lossless row backing through 32K
+
+G01.B / ECO-P0-01, 02, 05. The same binary, original Q4 GGUF and
+backing used in the 16K comparison repeat the unprofiled C1 ABBA
+through 32K. All sixteen frontiers use physical PP2048, chunk2048
+and TG128 at 262,273 allocated positions. Prefix restore replays
+zero tokens. The sealed arm reuses the already existing lossless
+table. Every generated stream matches its archived result.
+
+| Physical frontiers | GGUF → sealed, order AB PP | GGUF → sealed, order BA PP | Prefill gain by pair |
+| --- | ---: | ---: | ---: |
+| 2K–8K | 1024.46 → 1420.39 | 745.29 → 1293.56 | +38.65%, +73.56% |
+| 10K–16K | 1268.41 → 1293.98 | 744.82 → 1215.14 | +2.02%, +63.14% |
+| 18K–32K | 669.21 → 1130.66 | 707.11 → 1157.09 | +68.95%, +63.64% |
+
+Throughout 18K–32K the pooled decode rates rise from 26.884 to
+28.120 and 26.692 to 28.183 tok/s. At the final 32K frontier the
+original rates are 697.24 and 726.70 PP, and the sealed rates are
+1122.05 and 1119.19 PP. At 2K the sealed runs measure 1706.56 and
+1519.50 PP. Keep both samples and the variation between orders.
+From core readiness through the last completed frontier, original
+arms attribute 28.00–48.14 GB of reads to the process. The sealed
+read bounds are 1.11–1.81 GB. The timing gate passes in both orders.
+Carry this existing sealed row source into longer Q4 qualification.
+Measure the 256K case and MTP separately, with the same physical
+input and model identity in both arms.
+
+All four commands and reviews exit 0. Sixty-four streams or 8,192
+IDs match. Peak CPU 88.500 °C. All 38 hashes and two empty external
+retirement scans verify. Strong
+`553a2b987ee0f4001dd6cb5323693a21ffa11b250c9a356427bb8c8c3423191c`,
+release `09aae71856d251a38664c370aa1db3a7e3a7252e0836d47d48b71bf18c0a1c82`
+at 16:36:07 UTC. Local evidence
+`evidence/g01-q4-sealed-backing32k-20261218-r1/`.
+Replay `python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_ar_order32k.py evidence --sealed-backing 32`.
+
+## December 18 — Q4 AR with existing lossless row backing
+
+G01.B / ECO-P0-01, 02, 05. Four C1 AR processes on the original
+Halo Antirez Q4 run PP2048, chunk2048 and TG128 through 16K at the
+262,273-position allocation. Both arms use the same `e53de50f4`
+device code, physical corpus and continuation snapshots with zero
+replay. Live and persisted KV reuse stay off. The host relink only
+disallows creating a new row backing. The sealed arm reuses the
+existing 102,400,491,520-byte lossless table with zero copy or
+scratch. The controls read the original GGUF. The independent
+review checks the actual row source and all 4,096 generated IDs.
+
+| Physical frontiers | GGUF → sealed, order AB PP | GGUF → sealed, order BA PP | Prefill gain by pair |
+| --- | ---: | ---: | ---: |
+| 2K–8K | 730.48 → 1254.54 | 733.67 → 1415.28 | +71.74%, +92.90% |
+| 10K–16K | 795.59 → 1184.89 | 804.63 → 1293.07 | +48.93%, +60.70% |
+
+Rates pool incremental prefill tokens and time within each band.
+TG at 10K–16K is 27.815 → 28.287 and 27.993 → 28.350 tok/s.
+At 10K each original run measures below 800 PP and the two
+sealed runs measure 1194.00 and 1304.53 PP. The original arms
+read 93.54–97.27 GB and the sealed arms read 71.59–74.46 GB.
+Whole-process physical reads also bracket the completed walk after
+core readiness. The controls read 24.092–24.134 GB and
+21.692–21.694 GB during that interval. The corresponding sealed
+read bounds are 1.212–1.266 GB and zero. These counters include
+all process threads and work between benchmark points. Initial
+residency differs between arms and orders. The result covers the
+combined storage effects for this workload.
+
+The 32K follow-up above tests the same row backing against the
+original source at deeper frontiers. The 16K test preserves the
+weights and runtime defaults.
+
+All four commands and reviews exit 0. Peak CPU 86.375 °C. All 38
+hashes verify and both external retirement and KFD scans are empty.
+Strong `a5dceca3a94b150d463336badadca587d3973ca4938559cf74c91d9c76922bec`,
+release `abf9453bf3b45ad5a3549913d9272cee8133655240f5739fb15711a899df616c`
+at 16:23:52 UTC. Local evidence
+`evidence/g01-q4-sealed-backing16k-20261218-r1/`.
+Replay `python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_ar_order32k.py evidence --sealed-backing`.
+
+## December 18 — Q4 AR prefill and exposed reader wait across 8K
+
+The enlarged original-Q4 observer covers eight physical PP2048
+increments at the 262,273-position allocation. The host relink
+retains the complete HIP image and reproduces the uninstrumented
+bench before adding the hooks. All eight TG128 output streams
+match the earlier native evidence.
+
+| Frontier | Prefill (ms) | Exposed PLE wait (ms) | Rest of prefill (ms) | Missing pages |
+| --- | ---: | ---: | ---: | ---: |
+| 8K | 1813.876 | 292.005 | 1521.871 | 3,740 / 33,973 |
+| 10K | 3418.741 | 1855.203 | 1563.539 | 23,637 / 34,020 |
+
+The instrumented prefill step adds 1604.865 ms. The consumer's
+additional wait accounts for 1563.197 ms (97.4%). The remainder,
+including the page survey, rises 41.668 ms. The 14K and 16K requests
+observe 109.378 and 68.662 ms of wait respectively. This localizes
+the observed step to waiting for the original PLE reads. The
+instrumented run does not quantify the benefit of a storage change.
+Keep the native timings separate. The 8K→10K switch in the automatic
+profile is insufficient as a sole explanation for the matched walk.
+
+R1's four-frontier observer exited −6 after its fourth point and
+retired cleanly. The resumed diagnostic uses the existing capacity
+for ten frontiers and the same HIP image. R2's masked check, workload,
+frozen and offline reviewers exit 0. Twenty hashes and both empty
+external scans verify. Peak sampled CPU 85.625 C.
+Strong `e823eb432e6f8e7bc4f362e1da336533fd9cfa53df95f33ee03548a0b076f13e` and
+release `ccd48f442a2d2501a42352e1893a045ddd0814efef7338bb362c122c61a904a1` at 16:10:14 UTC.
+Reproduce with
+`python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_ar_order32k.py evidence --pages`.
+Local evidence `evidence/g01-q4-original-ple16k-20261218-r{1,2}/`.
+
+## December 18 — Original Halo Q4 AR in both orders through 32K
+
+The exact retained December 12 and integrated executables run ABBA on
+the original Q4 layout, release allocation, PP2048, chunk2048 and TG128.
+All 64 streams match. Both executables see the same marked slowdown
+at the first increment beyond 8K.
+
+| Frontier | December 12 PP median | Integrated PP median |
+| --- | ---: | ---: |
+| 8K | 1347.73 | 1346.40 |
+| 10K | 716.16 | 750.68 |
+| 32K | 749.33 | 746.04 |
+
+The reverse pair over 18K–32K measures 709.23 and 710.43 PP and
+28.154 and 27.987 TG. The PP change is +0.17% in reverse order
+and −3.15% in the first pair. Process reads range from 103.13 to
+107.21 GB over the four commands. Differences between the two
+images are much smaller than the drop between adjacent frontiers.
+The current comparison does not separate device and reader work
+at that boundary. The release-geometry timings retain explicit
+legacy profile overrides, so the 8K automatic-profile predicate
+alone cannot identify the cause. The uninstrumented full-walk
+comparison beyond 32K retains its own scope.
+
+Both masked checks, four workloads and independent reviews exit 0.
+Forty-one hashes and the two external retirement scans verify.
+Peak sampled CPU 88.750 C. Strong
+`6eaf32ef2e12afd0945ca405c0c955aa627401b506db8ca2728b751c1b2dd347` and
+release `d1dbbdfc7bcecb9fa14f6260cbd5bf83cc90c4aad69dff8b77ea2b7017b933b1` at 16:01:35 UTC.
+Replay `python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_ar_order32k.py evidence`.
+Local evidence `evidence/g01-q4-original-ar-order32k-20261218-r1/`.
+
+## December 18 — Original Halo Q2 AR in both orders through 64K
+
+The exact December 12 unified and current integrated binaries use
+ABBA, physical PP2048, chunk2048 and TG128 through 32 frontiers at
+release allocation. Both write ordinary output files, use the same
+weights and corpus and restore the previous prompt snapshot without
+replay. Serving cache is disabled. All 128 streams match.
+
+| Frontiers | First A/B pair PP | Reverse B/A pair PP | Integrated minus reference PP in reverse |
+| --- | ---: | ---: | ---: |
+| 2K–8K | 1238.51 → 1431.56 | 1369.85 → 1429.22 | +4.33% |
+| 10K–32K | 1173.61 → 1276.90 | 1275.55 → 1275.09 | −0.036% |
+| 34K–64K | 1138.37 → 1364.14 | 1362.73 → 1362.08 | −0.048% |
+
+Rows report pooled prefill in tokens/s, with reference followed by
+integrated in each cell. The first process read 47.31 GB, and the
+last three processes all read 41.70 GB. The reverse-order comparison
+adds 11.47 ms in the 34K–64K band against the earlier single-run
+difference of 3.336 s. The paired measurements are within 0.05% from 10K through 64K. TG over the last band is 29.6431 and 29.6424 tok/s
+in reverse order. At 2K the same two runs yield 1545.89 and
+1665.33 PP and 30.185 and 30.232 TG. Keep the 256K validation and
+page-level attribution open.
+
+Both masked checks, four workloads and independent review exit 0.
+The read-only external verification finds two empty owned-process
+and KFD scans, with model and backing metadata verified by the
+runner. Forty-one hashes match. Peak sampled CPU 92.000 C.
+Strong closure `f99ef8a3ad4190dbfc470484c27b08f18343d2fb0b77aca61417117980a4234b` and
+release `ba47d4f3632b4fb8c211707db45145c1774ed8cc966f7633ee1f8bdf6b1f6114` at 15:50:40 UTC. Local evidence
+`evidence/g01-q2-original-ar-order64k-20261218-r1/`. The initial
+focused CTest launch used an unpopulated build directory and
+reported six absent test executables. All eight tests pass after
+building the targets, normally and under ASan/UBSan with leak
+checking. The full offline confidence suite passes 707 tests.
+Replay with
+`python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_ar_order.py evidence`.
+
+## December 18 — Original Q4 first-block page and reader attribution
+
+Four current-build AR diagnostic walks use PP2048, chunk2048,
+TG128, original Q4 GGUF and the production 262,273-position
+allocation. The host observer relink reproduces the uninstrumented
+bench byte for byte before adding the hooks. The complete HIP
+image is identical. Exact pre-submit page signatures and all
+16 output streams match. The table is instrumented evidence.
+
+| First block | Missing of 34,002 pages | Exposed PLE wait (ms) | Remaining prefill (ms) |
+| --- | ---: | ---: | ---: |
+| 1 | 5,922 | 380.03 | 1,233.65 |
+| 2 | 5,600 | 370.57 | 1,214.14 |
+| 3 | 5,277 | 258.88 | 1,215.28 |
+| 4 | 5,079 | 335.22 | 1,213.00 |
+
+The consumer waited for 17.56–23.55% of the first-block time.
+The total first-block spread was 139.53 ms. The remainder after
+the measured wait spans 20.65 ms. At later frontiers, 11 of 12
+samples measured zero exposed waits and one measured 59.97 ms
+at 4K. The page survey itself adds about 23–26 ms per prompt.
+This quantifies the reader contribution in the observed starts.
+It leaves the 256K integrated difference and the historical
+peak unqualified and establishes no storage policy benefit.
+
+Frozen and offline review agree. All workloads and the masked
+identity exit 0. Thirty-eight hashes and two empty retirement
+scans verify. Local evidence
+`evidence/g01-q4-original-ar-ple-20261218-r1/`. The offline
+confidence suite initially failed two C8 driver tests because the
+host stdout transport had changed the exact source digest. Both
+drivers now admit the explicitly reviewed digest and retain the
+historical one. The archived reducers recover their original pinned
+source from the sealed diagnostic loop. Both archived reviews and
+all 707 tests pass.
+Replay with
+`python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_order.py evidence --pages`.
+
+## December 18 — Original Halo Q4 AR with the two binaries in both orders
+
+The exact December 12 unified reference and the current integrated
+build ran eight separate processes on the original Q4 GGUF. Both
+used regular output files, identical PP2048, chunk2048 and TG128,
+the four physical frontiers through 8K, YaRN2 and an allocation
+of 262,273 positions. The served cache was off. The order was
+ABBA, then BAAB, without a change to the host cache policy.
+
+| Executable | 2K PP median (range) | 2K TG median (range) | PP pooled through 8K, median (range) |
+| --- | ---: | ---: | ---: |
+| December 12 unified | 1039.69 (804.59–1105.72) | 28.602 (22.646–28.617) | 1185.45 (1090.48–1222.81) |
+| Integrated | 1070.47 (890.19–1105.32) | 28.523 (28.163–28.565) | 1203.27 (1137.84–1209.93) |
+
+Rates in tokens/s. Integrated minus reference PP through 8K is
++4.34%, +3.12%, −1.53% and +0.43% in successive adjacent
+pairs. The last A/B pair measures 1105.72 and 1104.43 PP at
+2K. The 6K and 8K PP differences in all four pairs lie within
+0.34%. All 32 output streams match. The paired PP gap is much smaller in these short walks. The first 2K points changed
+throughout the sequence on both images. Per-process physical
+reads fell from 76.41 to 74.45 GB from first to last. Whole-file
+residency and I/O counts motivate the separate page and reader
+wait trace. They cannot assign the earlier 256K gap. The
+older 2K peak still needs its own matched receipt.
+
+Both masked checks, eight workloads, the frozen review and
+independent replay exit 0. Sixty-five hashes and two empty
+external retirement scans verify. Peak sampled CPU 86.250 C.
+Strong closure `7bfc31f70112851259fe55b955f9f6d12d053e93927902a12bff0959c6362b94`.
+Release `43f83f36f6e6e2e720b8a595ca8ae88da2ef59d656fcacd8368bc78ddb2dca9c`
+at 15:30:27 UTC. Replay with
+`python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_order.py evidence`.
+Local evidence `evidence/g01-q4-original-ar-order-20261218-r1/`.
+
+## December 18 — Integrated Spark fixed-2K repeat
+
+On development Spark `e53de50f4`, the original Q2 and Q4
+share the December 12 physical 2,048-token input, chunk2048,
+AR TG32, 4,096-position allocation, no serving cache and two
+samples per width. The standard masked build and all four
+unprofiled C1/C8 commands pass. All 36 output streams match
+the retained witness.
+
+| Model | C1 PP / TG | C8 aggregate decode-service TG | C8 end-to-end TG |
+| --- | ---: | ---: | ---: |
+| Q2 | 2383.48 / 27.06 | 72.77 | 25.37 |
+| Q4 | 480.12 / 25.22 | 66.12 | 6.90 |
+
+Rates in tokens/s. C8 decode service counts only completed
+executor calls. The measured changes from December 12 are
++7.03% Q2 and +7.54% Q4. The wall rates include prefill.
+Keep this fixed-input comparison separate from concurrent
+long-context, MTP and task quality. The SP12/16–18 gates remain
+open, including the porting gap in original Q4 PP.
+
+R1 and r2 failed before any inference after an inherited
+server library check and an omitted runner import. Both
+released. R3 passed a replay of the archived events before
+admission. Four host prefill, mixed scheduler and region
+checks passed normally and with ASan/UBSan outside the tracer.
+The first sanitizer attempt exited 8 because LeakSanitizer
+cannot work under ptrace. Actual GPU and host evidence remain
+separate. R3 collection and independent review pass, 34 hashes,
+GPU peak 67 C and two empty retirement scans. Logs in
+`evidence/g01-spark-fixed2k-integrated-20261218-r3/`.
+
+## December 18 — Integrated Halo Q4 release walk through 256K
+
+The `e53de50f4` device build and `a837bf91b` stdout transport
+run the original Antirez Q4 at physical PP2048, chunk2048 and
+TG128. Both modes use YaRN2, 262,273 allocated positions, no
+serving retention and snapshot restore without replay. Logged
+row storage stays on the original GGUF in all four runs and
+in the December 12 arms. PP and TG exclude snapshot I/O.
+
+| Mode | Full-walk 2K PP / TG | 256K PP / TG | Whole-walk PP / TG | Independent 2K PP / TG |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 731.13 / 27.05 | 684.09 / 27.75 | 733.52 / 26.43 | 1560.55 / 28.55 |
+| MTP | 887.89 / 33.42 | 728.73 / 42.24 | 754.16 / 40.20 | 843.47 / 33.26 |
+
+Rates in tokens/s. The independent 2K points come from the
+separate runs through 8K, with identical allocation and input.
+Across the first four increments the first and repeated sets
+pool to 685.31 and 1334.32 PP in AR, and 813.49 and 795.16 PP
+in MTP. Preserve this order effect in the results. At 2K the
+same AR build reproduces the range between slow and fast
+December 12 observations. Its full-walk PP is lower than both
+December 12 arms, and the sample does not isolate a code cause.
+The AR HC tile12 mirrors are ready for both starts and selected
+only for ordinary single-row decode. Their model admission
+does not identify the prefill difference. Run matched
+counterbalanced builds and check row residency and blocked
+reader time before changing the dispatch.
+
+All 264 output streams and counts match the December 12
+witnesses. All 128 long-walk AR/MTP pairs have identical
+output IDs. The 256K decode points show a 52.22% MTP gain for
+this input. The PP separation needs matched repetition in
+both orders. No quality claim beyond this corpus follows.
+
+All four workloads and masked identity exit 0. Strong closure
+`979d64d0d0b83f364f631a0c18e99758d24d72373ebe2cd4e7489a203961121e`,
+release `9b00c876fc92eed9384322f54c87d4677254b1811ec8c500c0da44a796fee002`.
+Independent review matches byte for byte, all 38 hashes pass
+and both external retirement scans are empty. Peak sampled
+CPU temperature 91.125 C. Replay with
+`python3 -B tools/qualification/qwen-mtp-confidence/c1_integrated_walk.py evidence docs/development/validation --model q4`.
+
+## December 18 — Point prefill attention traced on the original binaries
+
+The October and integrated executables each ran one profiled
+C1 request on the original UD-Q4_K_XL shards with physical
+PP2048, chunk2048, capacity 4096 and AR TG1. Both jobs used the
+same gfx1150 host, retained Fedora 43 ROCm 10 image and input.
+Each reproduced its own unprofiled TG128 prefill logits hash
+and first output ID. Both selected ID 760 at that boundary.
+The prefill logits already differ between the two executables.
+
+| Executable | Reached attention kernel | Dispatches | Summed kernel time (ms) | Profiled core PP time (ms) |
+| --- | --- | ---: | ---: | ---: |
+| October | `WmmaCausalAttentionKernel<16,16,false,false>` | 12 | 199.727 | 4,758.397 |
+| Integrated | `AttentionPointDenseFullTiles` | 12 | 892.068 | 5,177.828 |
+
+An independent interval replay of the same traces brackets each
+prefill from the first prompt embedding to the first vocabulary
+head. The resulting device interval fits the measured prefill
+timer on both builds, within 1.30 ms. Its disjoint partition
+closes the 419.431 ms delta.
+
+| Interval | October (ms) | Integrated (ms) | Change (ms) |
+| --- | ---: | ---: | ---: |
+| Selected attention only | 199.727 | 892.068 | +692.341 |
+| Remaining GPU work and copies | 4514.642 | 4277.672 | −236.970 |
+| Between device intervals | 43.317 | 6.791 | −36.526 |
+| Outside the two landmarks | 0.710 | 1.297 | +0.587 |
+
+The replay verifies the exact gfx1150 bodies from both executables.
+The October body contains F16-input WMMA instructions. The
+integrated body contains paired F32 MACs and F32 FMAs. These are
+static properties of the device image. On October the attention
+launch is immediately followed by the Q8 activation quantizer.
+The integrated path inserts twelve separate F32 sigmoid multiplies
+before the same quantization geometry, totaling 27.871 ms. The
+first quantizer's input is a common post-gate boundary for the
+next paired numerical capture. Match query and live K/V operands
+and preserve the existing precision rule before changing the path.
+The trace establishes the cost of attention and the compensating
+gains elsewhere. The
+unprofiled PP gaps below remain the performance reference.
+Task quality and the first differing operator output remain open.
+Reproduce with
+`python3 -B tools/qualification/point_prefill_route.py evidence --prefill-spans`.
+
+For a Point-only F32 candidate, the reached first-block geometry has
+24 query heads, two KV heads of dimension 256, and 2,048 causal rows.
+Each of the eight three-head workgroups per row loads K for that row's
+valid prefix. Counting `2048 × 2049 / 2` valid query/key pairs and
+512 bytes per K packet gives 8.594 GB of logical K loads per launch.
+Grouping four query heads within each KV head would issue 6.446 GB
+of logical K loads at the same shape. V loads depend on nonzero
+attention probabilities.
+On-chip reuse and device traffic need a measured comparison.
+All twelve current launches report 96 VGPRs, 11,776 bytes of LDS
+and zero scratch in the dispatch trace.
+Compile the Point-only four-head body with the exact per-head F32
+operation order, check VGPR and spill changes, then capture the
+post-gate quantizer input against the current three-head arm. The
+separate gate takes 27.871 ms across all twelve layers, so its fused
+version has a smaller isolated time budget than the attention body.
+
+Keep the current F32 rule established by `b7344f790` and the
+passing Point dense specialization. The earlier opt-in WMMA
+test changed generated IDs and did not reproduce the October
+stream. The next correctness gate is a paired operator-boundary
+comparison that preserves the F32 and continuation contracts.
+
+R1 refused to stage before GPU work because its runner still
+named the wrong predecessor directory. The frozen r2 bound the
+verified October replay release. Both profiled jobs exited 0.
+Each verified ten sealed files and two independent release
+checks. Last Point release
+`63deb1cb659768172b91fedb1c385f80fb5d3215e1f32fdaa2e9268c459c3596`.
+Replay with `python3 -B tools/qualification/point_prefill_route.py evidence`.
+
+## December 18 — Point original binary replay in the current container
+
+The archived October bench matches its published SHA256
+`a59bd3302056cdb86c12181c36b97a4d4984aa8d58a3d6799738abf86fdf26d4`. The isolated Docker runner used the same
+Fedora 43 ROCm 10 image, original UD-Q4_K_XL shards, physical
+PP2048/chunk2048 and AR TG128 for all current samples. Each width
+has one warmup and three measured repetitions. C8 is aggregate.
+
+| Width | October PP / TG | October binary replay PP / TG | Integrated PP / TG | Integrated PP vs replay |
+| --- | ---: | ---: | ---: | ---: |
+| C1 | 479.881 / 10.440 | 479.180 / 10.405 | 450.909 / 10.436 | -5.90% |
+| C8 | 474.092 / 32.837 | 475.757 / 32.929 | 442.991 / 32.803 | -6.89% |
+
+The replay reproduced all October output IDs at both widths.
+Both October logit-boundary hashes matched.
+The integrated PP was lower than the replay at both widths.
+The first output differences from the integrated build, zero-based,
+were 11, 11.
+
+Both current executables ran sequentially in the same environment.
+This comparison distinguishes a binary-dependent difference from
+the old Distrobox transport and host state. The individual code
+change and the effect on task quality remain open. Preserve the
+qualified precision constraints for a focused attribution check.
+
+The masked preflight and original-model commands exited 0.
+The historical command also covered widths 2, 4 and 6. Both current
+runs selected widths 1 and 8 only. The first offline review treated
+the archived width list as identical and rejected the command.
+The corrected replay checks that exact selection and retains the
+original review error. All benchmark results are from the same
+released attempt.
+All 7 hashes and independent retirement verified, with the
+original model metadata and Point lock preserved. Peak sensor
+81.00 C. Release at 14:31:58 UTC.
+Strong `20a448e9e7e0a73d20030763df881b40c1f15b184f4af402356308d7b7d2dd52`, release `3f46e1b373076cea417e5bda1c6e6b42eec4914e56dbb23800232c9cf040eaa1`.
+
+Replay from the unified checkout with
+`python3 -B evidence/g01-point-october-replay-20261218-r1/review.py evidence/g01-point-october-replay-20261218-r1`.
+
+## December 18 — Integrated Halo Q2 release walk through 256K
+
+Build `e53de50f4` uses the benchmark stdout transport in
+`a837bf91b` with 47 identical HIP bundles. Original Antirez Q2
+C1 AR and MTP. Physical corpus identical to the December 5 and 12
+walks, with all 128 frontiers, PP2048, TG128, YaRN2, 262,273 allocated
+positions, no prefix retention and snapshot restore without replay.
+PP and TG clocks exclude checkpoint capture and restore.
+
+| Mode and point | Dec 5 release PP / TG | Dec 12 unified PP / TG | Integrated PP / TG |
+| --- | ---: | ---: | ---: |
+| AR 2K | 1391.54 / 30.31 | 1547.36 / 30.24 | 1684.12 / 30.17 |
+| AR 256K | 1035.80 / 29.79 | 1207.83 / 29.78 | 1069.88 / 29.80 |
+| AR pooled | 1135.30 / 28.63 | 1291.27 / 28.71 | 1162.81 / 28.61 |
+| MTP 2K | 1513.68 / 35.57 | 1586.73 / 37.61 | 1567.25 / 37.62 |
+| MTP 256K | 1183.04 / 42.31 | 1169.07 / 45.30 | 1202.35 / 45.31 |
+| MTP pooled | 1257.34 / 40.29 | 1243.10 / 42.95 | 1279.39 / 42.97 |
+
+Rates in tokens/s. Pooled rates divide the total measured token
+count by summed phase time across the complete walk. All 264
+output streams and speculation counts match the December 12
+controls, including both 8K repeats. All 128 AR/MTP long-walk
+pairs have identical token IDs. At 256K MTP decode is 52.03%
+faster than integrated AR on this corpus.
+
+The short repeated samples preserve all IDs and counts. Across
+the first four blocks, pooled PP is 1425.71 / 1429.97 AR and
+1350.69 / 1431.06 MTP (full walk / independent 8K repeat).
+Startup order and file residency may contribute to this spread.
+The 2K AR/MTP PP separation requires a separate attribution
+check before assigning it to the draft kernel. The current AR pooled PP is 2.42% above December 5,
+0.71% above the retained December 12 control and 9.95% below the
+December 12 unified arm. The long curves are single observations
+per build and mode. Use a matched repetition to resolve that
+last difference. Keep the current Q4 walk open.
+
+The sealed Q2 records localize the AR deficit. Pooled PP for
+increments after 32K through 64K is 1,365.6 on December 12
+unified and 1,198.9 on the integrated build, against 1,201.2
+on the December 12 retained arm. This band accounts for
+3.336 s of the full difference. Across increments after 128K
+through 256K, integrated AR adds 11.981 s over unified and
+saves 0.464 s over retained. Integrated MTP saves 3.239 s
+over unified across the same late band. The actual command
+environments agree with the archived controls. Repeat AR
+through 64K at the same 262,273 allocation with the exact
+December 12 and integrated binaries and reversed orders,
+then profile the reached routes if the gap repeats. An 8K
+repeat would omit the strongest separation.
+
+The first clear step is at the 16K endpoint, where PP falls
+from 1,298.9 to 1,193.6 against unified. The prepared prefill
+interval adds 139.016 ms. The difference between core and
+prepared PP clocks stays near 0.008 ms in both builds. At 44K
+the prepared interval adds 514.966 ms and the two restore
+times differ by 0.185 ms. Restore is timed separately.
+Both builds retain the
+same instruction bytes for all 106 common entry symbols in the
+audited attention, GDN, SSM, HC and routed MoE families. Entries
+are matched by name and code range, with both binary hashes
+verified. The new image adds distinct attention and HC variants
+and replaces GDN symbols. Entry identity does not show which
+variant ran or account for host waits. Inspect achieved dispatch
+and prefill phase time at 14K, 16K and the first compact 34K
+endpoint before attributing the difference. Replay the static
+scan with `python3 -B evidence/g01-halo-final-walk-20261218-r1/long-ar-code-audit.py`.
+
+Independent review, 38 hashes and external retirement passed.
+The first local summary compared the JSON-array digest in the
+frozen plan to the binary token-word digest in the archive index.
+It failed before producing results. The corrected summary
+binds both digests to the same archived IDs and replays the
+same sealed measurements. No rerun or state change resulted.
+
+Replay from the unified checkout with
+`bash evidence/g01-halo-final-walk-20261218-r1/recheck.sh`.
+
+## December 18 — Integrated Strix Point checkpoint
+
+The integrated `a837bf91b` gfx1150 build ran original Unsloth
+UD-Q4_K_XL on Point in the retained ROCm 10 image. The test
+used direct reactive multi, physical PP2048, chunk2048, AR TG128,
+capacity 4096, one warmup and three measured repetitions per width.
+The C8 rates are aggregate.
+
+| Width | October PP / TG | December control PP / TG | Integrated PP / TG | PP vs October |
+| --- | ---: | ---: | ---: | ---: |
+| C1 | 479.881 / 10.440 | 449.272 / 10.431 | 450.909 / 10.436 | −6.04% |
+| C8 | 474.092 / 32.837 | 443.167 / 32.925 | 442.991 / 32.803 | −6.56% |
+
+All eight C1/C8 samples, including warmups, match both December
+logit hashes and all 128 output IDs per sequence, with full-width
+decode confirmed for C8. The first different ID from October is
+still at zero-based index 11 (30825 → 4364). The integrated PP
+ranges are 448.772–451.938 at C1 and 442.901–443.534 at C8.
+Both overlap the December control ranges. The latest decode is
+within 0.11% of October at both widths. The PP gap against
+October and the quality effect of its different output remain open.
+
+Peak observed device GTT usage was 81.93 GiB. Maximum sampled
+temperature 81 °C. All seven sealed files verified. The external
+check reacquired the same Point lock twice and verified retirement,
+unchanged model metadata and empty KFD. Release at 14:21:21 UTC.
+Strong `a366f850664aa61f9701b2966a0d2c14e74a010f05ff0ab86a7f9155f865e82e`, release `db2b6a4df101ecaab83389719aaa2992803d066d2fdade2d8cd7b721ed7a04ae`.
+
+Replay locally from `worktrees/g01-unified-qualification` with
+`python3 -B evidence/g01-point-integrated-20261218-r1/review.py evidence/g01-point-integrated-20261218-r1`.
+The original runtime, container and logs are bound by the receipts.
+
+## December 18 — Stream bounded Halo release walk receipts
+
+The integrated `e53de50f4` HIP build repeats the published Q2 C1
+AR/MTP geometry through 256K. The host bench now accepts
+`--output -` for JSONL. It still creates path outputs exclusively
+and requires a path for graph export. Inference and checkpoint
+clocks are untouched. All 47 HIP bundles retain identical bytes.
+
+`walk_capture.py` compares each emitted physical prefix to the
+frozen corpus and stores only its byte count in the receipt. The
+review reconstructs the exact JSONL bytes, verifies the raw hash
+and recomputes each input digest. Each 128-frontier receipt fits
+the stage allowance. The historical AR and MTP streams reconstructed
+byte for byte. Both failure paths and the initial incorrect timing
+field in the offline draft are retained under
+`evidence/g01-halo-final-walk-20261218-r1/`.
+
+The synthetic file/stdout comparison preserved the same events and
+prompt/output IDs. The native walk contract and two capture tests
+passed. The core suite ran 42 cases with one skip after a loopback
+socket required the untraced host. The operative plan is
+`0d3758b64eea3d8a4322491e38154c9e613d98178cb3b1ce4df3940e318aed36`.
+Live preflight passed. Throughput and numerical conclusions await
+collection and independent review.
+
+## December 18 — Q2 C1 SSD restart matrix reconciled
+
+**G01.B / ECO-P0-03, 05.** All **15 distinct cases** verified across
+two windows on the original Halo Q2. Historical split-policy build
+`4c5c78840`, executable SHA256
+`732d89595db78c7e72a13615e32da264c7e3f2a1987fbc43bab96e55bb3a94ee`.
+One MTP user, chunk and capacity 2048 for prefill, context capacity
+262273, YaRN2, deterministic TG128, live and RAM retention disabled.
+The SSD quota was 1200 MiB. No throughput inference or claim about
+a newer binary follows from this state check.
+
+| State per policy | Physical input | Restored | Computed | PP calls | Writes | Drafted / accepted / decode calls |
+|---|---:|---:|---:|---:|---:|---:|
+| Seed | 8192 | 0 | 8192 | 4 | 1 | 74 / 52 / 76 |
+| Partial | 14336 | 8192 | 6144 | 3 | 1 | 82 / 45 / 83 |
+| Full | 14336 | 14336 | 0 | 0 | 0 | 82 / 45 / 83 |
+
+Each row held for control, first only, first plus late, late only
+and return to control. Every successful case matched its reference
+128 IDs and speculation counts. No checkpoint replay, skipped writes
+or drain errors. The last three are independent return controls.
+
+R1 hit the shared 1300 s deadline during late full (exit −9).
+Keep that failure and its 11 prior successes. R2 repeated only late
+seed and partial before completing late full and all return controls.
+The two overlaps agreed. Hence 17 successful executions cover 15
+cases. No result was inferred from the interrupted process.
+Same executable, source, options and physical inputs. Only the
+private paths, window identity and time budget changed for execution.
+The new budget allowed repeated full-file identity reads. Six
+processes took 92.46–108.38 s each, including startup
+and checks. Both windows released. Replay independently with
+
+~~~sh
+bash evidence/g01-q2-split-restart-20261218-r2/recheck.sh
+~~~
+
+Ten offline tests cover the split routes, overlap, missing cases
+and false cache hits. A separate replay passed 27 Halo release
+and serial cohort checks. Results include all hashes and the first
+failure. Keep the 256K walk, other models and serving tests distinct.
+
+## December 18 — Q2 layer 0 F32 answer and cost check
+
+**G01.B / ECO-P0-02, 05.** Retain the existing compact Q2 route.
+The private candidate preserved all 47 device bundles of HIP build
+`e53de50f4`. Its only numerical change was to keep the first routed
+down output in F32 at the start of the first PP2048 block. As in
+the previous eager control, disable deferred Q2 retirement at that
+layer. One marker per request confirms which path was selected.
+
+Eight isolated single-user HTTP processes using the original Q2
+served the same three fixed prompts (3051, 3062, 3369 tokens).
+Capacity 4096, chunk 2048, cold-exclusive, cache and thinking off.
+A uses the compact control, B the private F32 variant. All **24/24**
+passed exact recall, structured arithmetic and typed tool checks.
+All twelve paired answers matched, including tool arguments, ignoring
+generated call IDs. The server never ran a proposed tool.
+
+Median of two runs per arm. Each observation sums three prepared
+prefill and three synchronous decode phase clocks, in milliseconds.
+Each triplet produced only 31 completion tokens. These are diagnostic
+HTTP elapsed times, excluded from benchmark throughput.
+
+| Order | Phase | A | B | Time change |
+|---|---|---:|---:|---:|
+| AR ABBA | PP | 7368.32 | 7372.36 | +0.05% |
+| AR ABBA | TG | 1091.46 | 1091.75 | +0.03% |
+| MTP BAAB | PP | 7384.50 | 7404.88 | +0.28% |
+| MTP BAAB | TG | 1014.80 | 970.65 | −4.35% |
+
+The MTP recall case accepted 2 of 3 drafted tokens with F32 versus
+1 of 4 with the compact control. Both returned six completion tokens
+in five decode calls. Other tasks retained their counts. The savings
+are concentrated in this one answer. A prefill change can alter
+later speculation through target state even with zero draft work
+in prefill. No demonstrated task gain or repeatable cost advantage
+across modes met the selection criterion. Keep the candidate out
+of production. This small set cannot establish broad quality parity.
+
+Independent review, 102 hashes, retirement and external checks passed.
+The first status poll preceded admission. The later check observed
+the owned supervisor. Offline replay passed 57 tests including
+negative route and clock controls. Reproduce from the unified checkout
+with `bash evidence/g01-q2-first-down-20261218-r1/recheck.sh`.
+
+## December 18 — Precision of the first routed expert output
+
+**G01.B / ECO-P0-01, 02, 05.** Seven original C1 AR probes in
+`g01-qwen-chunk-experts-20261218-r1` reproduce all four controls on
+the same 47 HIP bundles from `e53de50f4`. In layer 0 the router,
+assignment, weights, shared output and injected input agree between
+one PP2048 chunk and four chunks of 512, in both models. Measurements
+below refer to 32 contiguous 64-token spans and one TG128 stream.
+
+| Change at 2048 vs unmodified 512 | Unequal residual spans | Unequal output IDs | First different ID (1-based) |
+|---|---:|---:|---:|
+| Q2 default | 32 | 50 | 72 |
+| Q2 eager retirement only | 32 | 50 | 72 |
+| Q2 eager plus F32 down at layer 0 | 0 | 0 | none |
+| Q4 default | 32 | 60 | 69 |
+| Q4 generic expert route at layer 0 | 31 | 99 | 30 |
+
+The Q2 compact IQ2 epilogue keeps F16 at 2048. All 52,428,800
+down values agree after rounding the 512 F32 reference to half.
+Eager retirement reproduced the compact control logits and state.
+F32 restored agreement at the first residual and generated IDs,
+but final logits and saved state still differ across chunk sizes.
+Q4 has a different gate and down path. Changing its route made
+output agreement worse. Reject that change. These traces synchronize
+the device and establish neither throughput nor task accuracy.
+
+Replay with `bash evidence/g01-qwen-chunk-experts-20261218-r1/recheck.sh`.
+All 55 offline tests passed. The first cast check read the empty stdout
+stream. The corrected stderr check matched 512 words including ties
+and subnormals and rejected corruption. Keep the failed receipt.
+
+## December 18 — First Qwen layer where prompt chunk sizes differ
+
+**G01.B / ECO-P0-01, 02, 05.** An untimed private host observer on
+the Halo `e53de50f4` build preserves all 47 device bundles. Each of
+the eight Q2/Q4 C1 AR/MTP jobs reproduced its archived target route
+ledger, typed checkpoint, logits, draft count and TG128 output. All
+observed spans agreed between AR and MTP for a fixed chunk size.
+The probe synchronizes between operations. It cannot measure speed.
+
+With one PP2048 chunk versus four 512-token chunks, layer 0 input,
+Z and alpha/beta projections, convolution output, logical GDN half
+rows, SSM output projection, expert IDs and router weights agreed
+for all 32 spans of 64 tokens in both models. The post-FFN residual
+changed in every span, as did the layer 1 input. The largest absolute
+differences in the two sampled residual rows were
+
+| Model | Position 0 | Position 2047 |
+|---|---:|---:|
+| Q2 | 1.4041e-5 | 8.9295e-6 |
+| Q4 | 7.7016e-4 | 2.8939e-4 |
+
+The Q2 block scratch called `ffn` by the probe still holds the
+attention projection in all 32 spans. Both expert epilogues hand
+their operands to the residual consumer. Exclude that scratch as an
+FFN measurement. Q4 scratch differs and also requires a producer
+check. Compare the actual routed and shared operands before judging
+the combine. A span mismatch does not quantify every row or imply
+task-quality loss.
+
+Replay from this checkout with
+`bash evidence/g01-qwen-chunk-rows-20261218-r1/recheck.sh`.
+Private composition and stage records are in the same directory.
+The host layout fixture verifies the Panel16 inverse and pitched
+Z copies, including a one-bit fault. LeakSanitizer rejected ptrace
+on the first run. ASan/UBSan with leak detection passed untraced.
+The existing host narrowing and libcrypto linker warnings remain.
+
+## December 18 — Qwen predictor starts in decode
+
+**G01.B / ECO-P0-02, 03, 05.** Build `e53de50f4` removes the
+upstream prompt predictor call and its cursor prerequisite during
+composition. Previously a constant helper left the call unreachable.
+The standard executor now contains neither that branch nor the
+runtime switch. The target still retains the bounded hidden tail
+and publishes the position needed by the first draft. The separate
+full-replay experiment edits the upstream source directly and keeps
+a distinct SSD identity. No change to weight precision or acceptance.
+
+Only the ROCm Qwen executor changed among 1,032 provider inputs.
+A local masked recompile produced different host instructions. No
+binary identity or speed improvement is inferred from removing dead
+code. The provider, bench and server rebuilt and both masked client
+identities passed. Build logs retain the existing HC narrowing
+warning and the libcurl / libcrypto 4 vs 3 linker warning. The
+five composition tests passed, including the guard on Halo and
+Point and the separate replay composition. Thirteen focused CPU
+tests passed in both normal and ASan/UBSan builds. The first
+sanitized run exited 8 because LeakSanitizer rejected ptrace.
+The untraced repeat retained leak detection and exited zero.
+See `evidence/g01-qwen-decode-seam-20261218-r1/`.
+
+**Original weights on Halo.** Eight C1 probes used one fixed input
+of 2048 physical tokens, native RoPE, capacity 4096, TG128 and no
+prefix reuse. At each chunk size, both decoders agreed on all
+248,320 logits, 127 shared state sections and all generated IDs.
+No predictor calls occurred before the last prompt chunk returned.
+The AR control had none anywhere. All four predictor prefill entries
+on each MTP request recorded zero launches and zero route masks.
+The private observer detected the following host submissions.
+
+| Model | Chunk size | Target dense submissions per prompt | MTP hidden calls after PP | Accepted / drafted | MTP decode calls |
+|---|---:|---:|---:|---:|---:|
+| Q2 | 2048 | 174 | 11 | 57 / 78 | 71 |
+| Q2 | 512 | 1024 | 11 | 57 / 79 | 71 |
+| Q4 | 2048 | 174 | 16 | 67 / 89 | 61 |
+| Q4 | 512 | 1024 | 12 | 58 / 75 | 70 |
+
+At chunk 2048 all four runs matched their own archived logits,
+typed state, ID stream and counts. Across chunk sizes the first
+difference was generated token 72 on Q2 (50 differing IDs total)
+and 69 on Q4 (60 differing IDs total), counting from one. Both
+decoders changed together. The observed route masks changed for
+`hc.attn.down`, `hc.ffn.down`, `ssm.input.stack` and `attn.qkv.stack`.
+Only the single chunk reached the observed Panel16 calls. Changing
+chunk geometry also changes the arithmetic schedule. No single
+kernel is implicated yet. Preserve this negative result for the
+first differing activation and quality comparison. This test
+establishes decoder parity on one input per shape. It provides
+no rate, C8 or task-quality qualification.
+
+The saved AR state already differs **before decode** across chunk
+sizes on both models. Descriptors, physical tokens, n-gram history
+and the layer 0 convolution and recurrent digests match. Layer 1 is
+the first linear layer with different saved digests. Both roles
+differ on 35 of 36 linear layers, and the final prompt logits differ.
+MTP agrees with AR for each shape. These hashes cover completed
+state. They cannot locate the first changed activation, quantify the
+numerical error or establish a quality loss. Start with the layer 0
+output and residual path through the layer 1 input projection.
+The offline check pins this observation only to the archived run.
+
+Reproduce the two reader windows and the eight new captures with
+`bash evidence/g01-qwen-decode-seam-device-20261218-r1/recheck.sh`.
+[Offline audit](../tools/qualification/qwen-mtp-confidence/c1_decode_seam.py)
+checks the exact observation source, both old and new receipts, the
+order of chunks and draft events, typed state and cross-chunk drift.
+
+## December 18 — Q4 prompt read boundaries
+
+**G01.B / ECO-P0-01, 02, 05.** An isolated launch with neither
+`XDG_CACHE_HOME` nor `HOME` bypasses the existing encoded row store.
+Both decoders then read the original Q4 GGUF. The comparison below
+first reproduces that environment, then supplies only the verified
+cache root. All eight processes in the second window reused the same
+102,400,491,520-byte lossless table with zero copy and scratch.
+This is a weight source. Live, RAM and SSD prefix reuse stayed off.
+
+Same private host link of `9bc218034`, 47 unchanged HIP bundles,
+PP2048, TG128, 4096 positions, C1, native RoPE, chunk 2048. Each
+window used AR/MTP in ABBA then BAAB order. Each process had one
+warmup and three independent jobs. Entries are medians of process
+medians over all measured jobs in the indicated order, in ms.
+The last two columns include every measured job.
+
+| Row source | Mode | ABBA PP | BAAB PP | Combined PP | PP outside join | Positive readiness gaps | Max gap |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Original | AR | 1176.90 | 1181.78 | 1180.74 | 1180.74 | 0/12 | 0 |
+| Original | MTP | 1211.20 | 1181.04 | 1182.36 | 1176.65 | 5/12 | 113.91 |
+| Sealed | AR | 1179.72 | 1181.52 | 1180.90 | 1180.90 | 0/12 | 0 |
+| Sealed | MTP | 1179.60 | 1182.80 | 1180.43 | 1180.43 | 0/12 | 0 |
+
+A blocking join can expose the time between the consumer asking
+for rows and the reader marking them ready. The service time before
+that call may overlap other work. The original MTP request taking
+1284.00 ms waited 113.91 ms for readiness. The process read 169.63
+MB during the prompt, all before the join returned. Process counters
+cover all threads. The observer keeps actual reader bytes and process
+reads separate. The sealed runs had no measured prompt reads charged
+by the OS after warmup. The same 32,768 row IDs, 32,055 unique,
+were requested each time. Row cache hits could vary.
+
+The sealed median difference was 0.47 ms (0.04%). The original
+difference depended on order. Warmups still waited up to 1592 ms
+on the original file and 304 ms on the sealed file. The two
+storage conditions ran sequentially with different filesystem
+history. The experiment identifies a delay at the row consumer,
+without identifying the cause of every eviction or estimating a
+general speedup. Always record the selected row source, first load
+and steady samples separately. Keep the whole wait in reported PP.
+The diagnostics include sampling overhead and are excluded from
+the release throughput series.
+
+All 64 streams retained their 128 expected IDs, counts, target
+dispatch and zero predictor submissions during prefill. Both
+reviews passed and both releases passed independent verification
+(62 hashes each). A local print error after preparing the second
+plan preceded validation. The corrected preparation completed
+before its only submission. Replay both checks from the branch root
+with `bash evidence/g01-q4-prompt-backed-20261218-r1/recheck.sh`.
+The [reader audit](../tools/qualification/qwen-mtp-confidence/c1_prompt_io.py)
+binds the captured observer to its source and both plans.
+
+## December 18 — Shared Halo prompt dispatch at C1
+
+**G01.B / ECO-P0-01, 02, 05.** The default F32 gfx1151 build
+`9bc218034` takes the decoder choice out of the text prompt selectors.
+Earlier decisions in the Gufo overlay tied attention and some GDN,
+SSM and residual routes to predictor availability. That could select
+different target operations even though the lazy predictor had no
+prompt work. This change keeps both the earlier AR fast paths and the
+MTP verifier. It also changes the SSD recipe identity to reject
+incompatible snapshots. No new quantization or sampling rule.
+
+**Controlled input.** Original Antirez Q2 and Q4, native RoPE, 4,096
+positions, same 2,048 physical IDs, fresh core jobs. Private observer
+linked into the benchmark only. All 47 HIP bundles matched the ordinary
+binary after accounting for link order. Capture and clock samples are
+separate. No inference service participated. The selected flags were
+
+~~~sh
+synapse-lie-bench --suite core --model "$model" --tokens-file tokens.json \
+  --ctx-alloc 4096 --prefill-chunk 2048 --gen-tokens 128 --users 1 \
+  --warmups 1 --repetitions 1 --ignore-eos --kv-live-session-cache off \
+  --kv-cache-ram-mb 0 --output "$output"
+~~~
+
+Append `--mtp` for B. A is AR. The four probes used zero warmups.
+The Q4 follow-up used three repetitions. The input file SHA256 is
+`e6d20d94f0ec251a0c2db2988aae96f7cd204fa71533b6de766717be0f758ab5`.
+These are direct PP and TG rates. The allocation and RoPE mode differ
+from the 256K incremental release walk.
+
+**Phase checks.** All four prompt captures showed twelve attention
+key prefetch submissions and 36 successful GDN Panel16 calls.
+Q2 produced and resumed 46 HC residuals in either mode. Neither Q4
+probe used those Q2 calls. The dense ledger reported the same 20
+target entries and 174 submissions per prompt for each model.
+All four predictor entries in each MTP prompt ledger had zero
+submissions and zero route masks. The separate `MtpHidden` wrapper
+observed zero calls in prefill and in AR. It observed 11 Q2 and 16
+Q4 calls after the prompt in the MTP probes. Host counts include
+graph capture effects. They do not measure tokens or GPU durations.
+
+At the prompt boundary each model agreed across decoders on all
+248,320 logits and 127 common typed sections. The predictor cursor
+was 0 vs 2,047. The seven additional MTP sections include four
+zero-history buffers. Lazy MTP still keeps the final hidden rows
+for the first draft. All sections matched their own earlier mode
+(128 AR and 135 MTP). Q2 accepted 57/78 drafts and Q4 accepted
+67/89. Decode took 71 and 61 calls respectively vs 128 in AR.
+These counts and all 128 generated IDs matched each model's archived
+controls. One fixed prompt cannot establish general task quality.
+
+**Results in tokens/s.** The first order used one measured job
+after one warmup in each of four processes per model. The Q4 repeat
+reversed the order and kept the same binary and inputs. It used the
+median of three measurements per process, then the median across
+the two processes in each mode. Ranges include every measured job.
+
+| Model and order | Decoder | Jobs | Median PP | PP range | Median TG | TG range |
+|---|---|---:|---:|---:|---:|---:|
+| Q2 ABBA | AR | 2 | 1699.17 | 1695.51–1702.83 | 30.66 | 30.64–30.68 |
+| Q2 ABBA | MTP | 2 | 1703.58 | 1702.66–1704.51 | 37.35 | 37.34–37.36 |
+| Q4 BAAB | AR | 2 | 1740.24 | 1739.94–1740.55 | 28.96 | 28.96–28.96 |
+| Q4 BAAB | MTP | 2 | 1658.87 | 1610.00–1707.74 | 37.06 | 37.04–37.07 |
+| Q4 ABBA | AR | 6 | 1736.48 | 1685.02–1739.38 | 28.97 | 28.93–29.00 |
+| Q4 ABBA | MTP | 6 | 1704.62 | 1560.27–1740.58 | 36.44 | 34.17–37.18 |
+
+**Interpretation.** Q2 PP +0.26%, TG +21.82%. Q4 PP −4.68%,
+TG +27.94% in BAAB and PP −1.83%, TG +25.80% in ABBA. The Q4 repeat
+gave 1712.19 vs 1707.80 PP on the first measured job and 1736.54 vs
+1702.73 on later jobs. Order and repetition count both changed.
+Keep both results. No threshold or sample exclusion based on speed.
+
+**Open Q4 variation.** The five lowest Q4 PP samples out of 16 had
+the five highest upper bounds on process reads before first token
+(49.79–327.67 MiB, four MTP, one AR). The others were at most
+37.06 MiB. All lower bounds were zero, including the 1560.27 and
+1610.00 samples. Read accounting can straddle submission, the first
+token and early decode. All measured Q2 upper bounds were zero.
+GPU clock samples in the slowest Q4 job had a median of 2653 MHz,
+but a job at 2704 MHz achieved 1740.58 PP. Neither metric isolates
+causation. The measured loads used no encoded row backing.
+The decoder still changes allocations and work between prompts.
+Measure process read counters at the actual prefill edges and
+separate cold row fetch, retained pages, power and clock effects
+before attributing any remaining cost. No change to device settings.
+
+**Checks and custody.** 36 matching streams including warmups and
+diagnostics (20 reported timings, 12 warmups, four probes). Build
+and test logs in `evidence/g01-qwen-prompt-only-20261218-r1/`.
+Normal and ASan/UBSan focused tests passed 4/4 each. The SSD checks
+covered 5,120 AR and 5,120 MTP suffixes per variant. Source test
+403 initially rejected the prior identity expectation. Correcting
+the expected recipe fingerprint cleared it. The other four source
+tests passed. The observer link setup had missing Python imports,
+then a different bundle order and two GOT references. The final
+check compared each complete bundle and all nine call sites or
+references. The initial four-job telemetry reader rejected a
+two-job sample. The replay now checks each order's exact job count.
+
+- `g01-qwen-prompt-only-device-20261218-r1` (plan
+  `4447df92fe7c06d03e1aca308037ede548305c461f52d137d464734033c13b35`).
+  86 hashes. CPU peak 83.25 °C.
+- `g01-q4-prompt-only-order-20261218-r1` (plan
+  `347a5ce104d0b7417e4211c29b3078f6b7351085ab0c64fde0da9f07bf056cb1`).
+  38 hashes. CPU peak 85.75 °C.
+
+In both windows, workload, independent review and external release checks
+returned zero. The two private directories under `evidence/`
+contain commands, raw JSONL, reviews, inventories and post-release
+scans. Replay from the unified checkout with
+
+~~~sh
+bash evidence/g01-q4-prompt-only-order-20261218-r1/recheck.sh
+python3 -B tools/qualification/qwen-mtp-confidence/c1_prompt_order.py evidence
+~~~
+
+The Antirez CUDA provider uses `LIE_CUDA_QMM_PREFILL` in
+`src/cuda_qwen4exp_executor.c`. Its optional MTP API still returns
+unavailable in `src/cuda_qwen4exp_executor_optional.c`. The separate
+serial draft warmup and collective absorb implementations serve
+different contracts. No CUDA, Point, concurrent, long-context or
+production-service qualification follows from this C1 comparison.
+
+## December 18 — Gufo Q8 MTP target on Q2 C8
+
+**G01.B / ECO-P0-02, 05.** `bb571b6f7` on gfx1151. Original
+Antirez Q2, depth two, cache off, 16K capacity, thinking on,
+PP2048, TG128 per user. Both arms enable the same sparse attention.
+Only B selects `LIE_DIAG_QWEN_BATCH_Q8_OUTPUT=gufo`. A is the ordinary
+split path. This comparison measures grouping plus bias. The incremental
+effect of bias over the existing single tile is isolated only in the
+synthetic test. No Q4 or C1 inference result follows.
+
+The median aggregate decode changed by +1.22%.
+Pooled changes by order were +1.34% and +1.62%.
+B won 4/4 adjacent pairs. Mean service per call went from
+119.60 to 117.86 ms. Median PP changed by -0.11%.
+Mean decode time saved was 172.9 ms per cohort.
+Wall output changed by +0.14% at the median.
+Paired TG changes were +1.41%, +1.28%, +1.16% and +2.08%.
+The control range was 85.18–88.47 TG and the candidate range
+was 86.95–89.71. The pooled improvement of 1.48% lies within
+the earlier 2.16% TG spread. Neither order exceeded the declared
+PP or TG loss screen. The end-of-run sampled frequencies moved
+from 2898 to 2788 MHz across the block. The two fastest trials
+came first. Preserve the small gain as an opt-in and keep the
+opposite orders together. Peak CPU was 90.75 °C.
+
+Both diagnostic streams had 288 grouped prompt calls. All 32 chunks
+ran under eight complete cold turns, with seven intervening decode
+resumptions. All 1,080 typed sections and eight logit vectors agreed
+with the prior sparse MTP capture. The Gufo probe recorded 4,128
+successful host submissions, including 3,648 at width 16. The control
+had zero. No probe clock enters the phase results.
+
+Every cohort delivered 1,024 IDs in 99 calls. The target evaluated
+694 anchor positions and 686 proposals, accepting 330. For that fixed
+work, 150 aggregate tokens/s would need 68.96 ms per call on average,
+a further 41.49% reduction. This budget assumes the same inputs,
+acceptance history and number of calls.
+
+Replay from the unified checkout with
+`bash evidence/g01-q2-c8-gufo-mtp-20261218-r1/recheck.sh`.
+The same directory holds the frozen plan, raw JSONL, both probes,
+clock samples and release. A stale local storage check stopped before
+submission. Refreshing the predecessor fixed the check. The initial
+test command named an absent module. The corrected suite passed all
+14 CPU checks. No change to a default, release or running service.
+
+## December 18 — Q2 C8 sparse task replay and Gufo projection fixture
+
+**G01.B/C, ECO-P0-05.** The Q2 prompt comparison on `82d3ee526`
+used the December 17 independent task oracle, thinking off, greedy
+stopping and eight distinct physical 8K prompts per set. Run
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_sparse_tasks.py evidence`
+to check `evidence/g01-q2-c8-sparse-tasks-20261218-r1/results.log`.
+Each of AR, sparse AR, MTP and sparse MTP matched all 596 IDs from
+the two sets, the archived grades and all eight logits per set.
+The 8/8 direct and 4/8 corrected scores include the same wrong values
+on deduplication, filtering, ordering and paths. No timing inference
+or broad model quality guarantee. Input states match within mode.
+All 127 shared sections per prompt also match across modes.
+
+**G01.B, device only.** Linked `q8_output_check.cpp` to the masked
+`bb571b6f7` provider's vector object and C17 planner. Four patterns
+at widths 9 through 16 gave 1,024,000 bit-identical values against
+the split reference for each single-tile variant. Guards and inputs
+were unchanged. At width 16 the median of six balanced HIP event
+intervals divided by 32 was 74.63 µs for split, 43.89 for the old
+tile and 42.24 for Gufo bias. The operand is repeatedly reused.
+See `evidence/g01-c8-gufo-q8-device-20261218-r1/remote/q8-device.stdout`.
+This hot synthetic comparison cannot price a whole model.
+
+## December 18 — Gufo Q8 target verification port
+
+**G01.B.** Testing a shared dense projection identified in the earlier
+Q2 verification trace. Widths 9–16 crossed the eight-row split. Compare
+two vector calls, the existing matrix and a single tile with Gufo
+`04e41f8a`'s biased integer accumulator. The arithmetic port preserves
+four K8 contributions and the second scale multiplication. See
+`third_party/gufo-NOTICE` and the [selector](reference/ABI.md).
+
+Local evidence in `evidence/g01-q2-c8-gufo-matrix-20261218-r1/`.
+The standalone C fixture `q8_bias_check.c --all-dots` passed finite
+half scale boundary checks (63,488 encodings) and the signed K8 dot
+range for every normalized significand. Three host tests, masked
+provider build and fixture link exited 0. See `cpu-all.log`, `host.log`,
+`provider.argv.json`, `manifest.sha256`, `masked.log`. The two fixtures
+live in `tools/qualification/qwen-mtp-confidence/`. Device parity,
+selection and model performance need separate checks.
+
+## December 18 — Q2 C8 sparse MTP on Halo
+
+**G01.B/C.** Two untimed probes and eight original Q2 MTP
+cohorts at `82d3ee526`, depth two. Identical binaries and
+physical inputs to the AR comparison below. 16K capacity, eight
+cold 8K prompts, PP2048, TG128, thinking on, no cache. Only B
+enables grouped attention on the last three blocks of each prompt.
+
+| ABBA then BAAB | Control | B | Median rate change |
+| --- | ---: | ---: | ---: |
+| PP tokens/s | 1154.77 | 1330.90 | +15.25% |
+| Aggregate TG tokens/s | 85.15 | 85.19 | +0.05% |
+| Output tokens per wall second | 14.79 | 16.61 | +12.30% |
+
+The mean cohort took 69.27 vs 61.62 seconds. Prefill saved
+7.43 seconds. All four PP pairs improved. A slow control at 77.82
+TG raises the pooled TG change to +1.88%. Keep the observation.
+The median comparison supplies no convincing decode gain.
+At fixed work B needed 121.33 ms per decode call. Matching the
+earlier sparse AR window would require 118.25 ms over 99 calls.
+This cross-window comparison estimates a cost, with no randomized
+claim about modes. 694 rows plus 330 accepted drafts account for
+1,024 outputs. There were 686 proposals per cohort.
+
+Every cold prompt held all four chunks. One decode batch followed
+each complete grant with width rising from one to eight. No new
+decode started inside a grant. All 80 streams matched. The probes
+showed 0 vs 288 grouped host calls and equal logits and 1,080
+typed MTP sections. All 1,016 shared target sections matched AR.
+The predictor cursor and seven additional sections have a separate
+contract. No task quality claim follows from these probes.
+Recheck with `bash evidence/g01-q2-c8-sparse-mtp-20261218-r1/recheck.sh`.
+The first two accounting tests lacked a fixture wall clock. After
+supplying it all nine tests passed. Review and release passed.
+
+## December 18 — Q2 C8 sparse prefill on Halo
+
+**G01.B/C, development build `82d3ee526`.** Original AR, eight
+distinct 8K prompts, PP2048, TG128, 16K capacity, cache off.
+Only B sets `LIE_DIAG_QWEN_C8_F32_SPARSE=1` for the three later
+chunks. Across ABBA and BAAB, median PP rose from 1167.51 to 1332.52
+tokens/s (+14.13%). All four pairs improved (+13.38% to +14.99%).
+Mean cohort wall time fell from 68.22 to 61.29 s. Median aggregate
+decode fell from 88.77 to 86.75 tokens/s (−2.27%). Two pairs lost,
+two gained. Pooling tokens over summed decode seconds gives −1.07%
+within the earlier 2.16% screening band. This leaves an unresolved
+decode cost of 0.125 s per cohort on average.
+
+The two separate probes recorded serial cold turns and seven decode
+resumptions each. The candidate made 288 grouped bitmap submissions.
+The first chunk was unchanged. All 1,024 typed state sections, eight
+logit vectors and 80 streams agreed across the applicable comparisons.
+No MTP, retention or general quality claim. Replay with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_sparse_attention.py evidence --both`.
+See `evidence/g01-q2-c8-prompt-20261218-r1/` and
+`evidence/g01-q2-c8-reverse-20261218-r1/`.
+
+## December 18 — Isolate Q2 C8 attention cost
+
+**G01.B / ECO-P0-02, 05.** In the historical 8K Q2 MTP trace
+(`6975adca9`, old scheduling), generic attention consumed
+2.638 of 11.798 summed kernel seconds in eight dense chunks
+and 15.900 of 43.857 in 24 sparse chunks. Count from each
+PP2048 embedding to its vocabulary projection. These diagnostic
+durations neither measure wall time nor predict the gain on the
+current scheduler. Reproduce from the sealed trace with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_prefill_attention.py evidence`.
+
+The old first-call-only mark failed the multi-chunk fixture (exit 8).
+The scheduler, attention planner, provider recipe, sanitizer and
+trace accounting checks now pass. [Two opt-in controls](reference/ABI.md#isolated-c8-prefill-diagnostics)
+isolate each phase. Compare current default and sparse first on the
+same cold prompts, then isolate dense. Require identical output
+and separate state checks before rollout. CPU logs are under
+`evidence/g01-c8-prefill-selection-20261218-r1/`.
+
+## December 18 — Q2 C1 independent prefill paths through 32K
+
+Halo Q2 C1 diagnostic through 32K. All 10,240 output IDs matched
+their own AR or MTP reference. The four MTP settings agreed across
+135 state sections at each of 16 boundaries. State capture excludes
+these runs from throughput comparisons.
+
+**G01.B / ECO-P0-01, 02, 05.** The integrated build `4c5c78840`
+exposes separate MTP prefill choices for the first block and the
+ten increments beyond 12K. Neither switch changes the decode
+policy. The AR control sets both flags to check isolation. Each
+row below describes host submissions per physical 2,048-token
+block. A deferred pair consists of one producer and one resume.
+
+| Walk | First 2K | 4K–12K | 14K–32K |
+|---|---|---|---|
+| AR with both MTP switches | Deferred | Deferred | Deferred |
+| MTP default | Mixed | Deferred | Ordinary |
+| MTP first only | Deferred | Deferred | Ordinary |
+| MTP late only | Mixed | Deferred | Deferred |
+| MTP both | Deferred | Deferred | Deferred |
+
+Deferred uses 36 Panel16 calls and 46 deferred HC pairs. Mixed
+uses 36 Panel16 calls and 46 ordinary HC calls. Ordinary uses
+46 ordinary HC calls without Panel16. Each column includes both
+endpoints. The two switches are `LIE_DIAG_QWEN_Q2_MTP_FIRST_HC=1`
+and `LIE_DIAG_QWEN_Q2_MTP_32K=1` with automatic parent policies.
+Both remain opt-in for this allocation.
+
+Original Antirez Q2 on gfx1151. C1, 262,273 positions, YaRN2,
+16 incremental PP2048 steps and TG128 per step with snapshot
+restore. All 80 call groups matched. At each depth all five logits
+hashes agree. The earlier probes cover state at 2K, 4K and 8K–32K.
+At 6K the new comparison is across current arms only. All scopes
+match their historical AR or MTP counts and generated IDs.
+AR has 128 state sections. Compare the 135-section MTP hashes
+only within MTP. This check covers the same prompt and build,
+leaving persisted cache restarts, task quality, longer walks
+and uninstrumented timing open. Keep the two earlier timing
+screens attributed to their own builds.
+
+Replay with `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_split_state.py evidence`.
+
+## December 18 — C8 admission and masked Q2 integration
+
+**G01.C.** At eight slots the server and core benchmark default to
+`cold-exclusive`. One prompt owns prefill, including every chunk of a
+partially restored suffix. During cold ownership there is no new decode.
+A real partial hit permits peer decode. Full hits bypass prefill. The
+reactive owner can resume decode between two cold turns. The fixed
+corpus walk completes all eight prompt increments before decode.
+
+The reference Spark service reported readiness UP with eight slots
+and the exclusive policy at 10:10 UTC. No inference or service change
+was requested by this check. Replaying the December 16 HTTP records
+independently reproduced the admission receipt. Six established
+decoders received two cold arrivals of 4,870 and 5,560 tokens. Each
+arrival kept its three chunks together. The decode counters stayed
+at 14 and 15 during the respective turns. Batches resumed with seven
+and eight rows. All eight requests returned 200. Overflow returned
+429. The sampled counters do not measure throughput.
+
+**CPU controls.** In `evidence/g01-stream-ready-20261218-r1` the
+11 focused CTests, two streaming client tests, HTTP AR and MTP
+generation tests and the native benchmark test passed in both
+normal and sanitized builds (16/16 each). The separate physical
+C8 cohort test passed in both. It rejects a report comparison
+between the default and either interleaving control. Those programs
+use synthetic executors.
+
+**Integrated HIP build.** Source `4c5c78840`, local branch
+`feature/g01-unified-qualification`. The masked provider, bench
+and server builds passed. The composed executor and engine match
+the CPU checks. Both clients contain the first-block and 32K
+selectors and distinct SSD markers. All 47 device image hashes agree
+across the two clients and the matching instrumented probe.
+
+The legacy link check returned 1 after the probe linked. Its comparison
+with an older build requires complete object equality. Keep that
+failure. Relative to the measured `1a271e339` probe, **zero** complete
+device images are byte-identical across builds. The separate ELF
+check found all 47 code sections unchanged. Differences include
+debug information, symbols, string tables, dynamic metadata, hashes
+and padding. Preserve the linker warning about the libcrypto versions
+used by libcurl. This is a compilation and payload check only. Verify
+calls, quality, persistence and phase timings on the integrated binary
+before moving either option into the default path.
+
+| Component | SHA-256 |
+| --- | --- |
+| Bench | `5449c3f7cb1b91e01d62cd0e95fb12cf49a649213de32e4e8baf56a49cf05884` |
+| Server | `13b6e8b42f14ed6c600c5e0b69185797739766507795aaaf936377872a9a9d54` |
+| Instrumented probe | `d614c93753bd1a47e6027e18cbad0f87b4797bf42066f4bc05458c7433698ab4` |
+| Reconstructed HIP payload | `dd90a28b8680464667b7c9ac9a5410cf156891fe0ec7abb11bdcedacf929c0f6` |
+
+Local evidence `evidence/g01-q2-prompt-split-20261218-r1`.
+The first reader preflight collided with a module name. A separate
+log check expected different CTest summary wording. The corrected
+readers and the full offline replay passed. Recheck without launching
+inference from the qualification worktree.
+
+~~~sh
+bash evidence/g01-q2-prompt-split-20261218-r1/recheck.sh
+~~~
+
+## December 18 — Atomic expert-stream readiness and serial C8
+
+G01.C. A ready worker could expose an unavailable stream between
+admission and the first publication of cache counters. Holding the
+first owner snapshot reproduced this race on `476d8807f` (CTest
+exit 8). The owner now samples outside the gate and publishes the
+result alongside readiness. The regression fixture also injects a
+snapshot error and requires failed admission without a ready interval.
+
+In `evidence/g01-stream-ready-20261218-r1` the fixed fixture passed
+once and then 20 consecutive times. The 11 focused tests passed
+normally and with ASan, UBSan and leak detection. The key matrix
+and 78 offline reader tests also passed. All final commands exited
+zero. These are CPU checks and replays of retained device records.
+
+At eight slots the asynchronous region tests cover cold, mixed
+and all-restored prefixes with three chunks and two output tokens
+per row. A single prompt owns all its chunks across waits. Only a
+validated suffix is exempt from the cold decode pause. The prior
+8K Halo cohorts still show zero new decode during a cold turn.
+FAIR and SWEEP remain explicit controls. This change affects the
+initial streaming snapshot and leaves scheduling and numerics intact.
+
+## December 18 — Release-sized first block in the Q2 executor
+
+The first-block trial now has a per-executor option and a separate
+[SSD marker](reference/STATE.md). The measured path below used a
+private relink. Verify the integrated device calls, restarts, answers
+and timings before promotion. No C8, AR or decode dispatch change.
+
+In `evidence/g01-q2-first-integrated-20261218-r1` the local edit
+guard rejected a stale match before writing. After fixing the match,
+the temporary script name shadowed Python's select module during
+host compilation. Renaming it fixed the import. The three masked
+host compilations passed with the prior narrowing warning. Both
+normal and sanitized CPU key checks passed for 5,120 AR and 5,120
+MTP cases, including independent first and late switches. Normal
+CTest passed both composed source contracts but failed the initial
+expert-stream snapshot at test_core_execution.c line 57 (10/11,
+CTest exit 8). Track that readiness race separately in G01.C.
+
+## December 18 — Q2 C1 first block with the release allocation
+
+Halo Q2 C1 MTP, cold 2K at 262,273 positions. The private
+deferred HC trial changed prefill from 1674.24
+to 1696.03 tokens/s (+1.301%).
+PP cleared the screen. TG within bounds. The 4K row is a restored increment.
+
+**G01.B / ECO-P0-01, 02, 05.** The previous automatic first-block
+HC policy admitted the native 4,096-position allocation. The release
+walk allocates 262,273 positions, even at 2K. The host selector therefore
+kept ordinary HC on MTP at 2K while AR already used deferred HC.
+This trial changes only that MTP decision. The separate 14K–32K
+trial is absent. All 47 device images match the earlier probe.
+
+Original Antirez Q2, one user, YaRN2, two physical PP2048 steps,
+TG128 per step, no retained KV, no warmup. The second step restores
+a snapshot without replay. Exclude capture and restore from both
+timers. The two AR runs bracket four MTP pairs AB BA BA AB with
+control A and trial B. All rates in tokens/s. MTP rates are medians
+of four readings. Keep AR anchors separate.
+
+| Frontier | First AR PP / TG | Last AR PP / TG | MTP control PP / TG | MTP trial PP / TG | PP change | Control range | TG change |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1685.89 / 30.199 | 1677.10 / 30.191 | 1674.24 / 37.510 | 1696.03 / 37.533 | +1.301% | 0.288% | +0.063% |
+| 4,096 | 1374.89 / 30.188 | 1369.56 / 30.085 | 1371.38 / 35.771 | 1370.69 / 35.786 | -0.051% | 0.330% | +0.041% |
+
+The registered 2K screen requires at least three wins, positive
+median PP change in each order and a gain above control range /
+median and the absolute PP change at the unchanged second step.
+The first block won 4/4 pairs (+1.199%, +1.399%, +1.147%, +1.559%).
+By order the medians are +1.379% AB and +1.273% BA.
+The 4K PP shift was -0.051%.
+At each depth the TG guard requires at least −1% median paired
+change and no pair below −2%. The 2K TG changes were +0.056%, -0.115%, -0.137%, +0.130%.
+The 4K TG changes were +0.127%, -0.114%, +0.005%, -0.013%.
+
+The three separate probes requested 36 Panel16 operations per
+block. At 2K AR and the MTP trial used 46 deferred HC pairs while
+the MTP control used 46 ordinary calls. At 4K all used 46 pairs.
+The two MTP states match across all 135 typed sections at both
+boundaries. All three logits hashes agree at each boundary.
+Across ten timed and three diagnostic walks, all 3,328 IDs and
+the draft, acceptance and decode counts match the historical
+mode. No extrapolation to HTTP quality, SSD compatibility, other
+models or concurrent jobs. No change to defaults.
+
+Replay with `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_first_release.py evidence --table`.
+
+## December 18 — Q2 MTP continuation selection in the executor
+
+G01.B. The provider can opt into the 14K–32K route measured below
+with `LIE_DIAG_QWEN_Q2_MTP_32K=1`. Each prompt path has its own limit
+and [SSD identity](reference/STATE.md). The default stops at 12K.
+No decode, AR, C8 or model format change.
+
+Local logs in `evidence/g01-q2-32k-time-20261218-r1` have exit 0.
+The normal and sanitized source runs passed 11/11 each. The identity
+checks covered 5,120 AR and 5,120 MTP cases per run. All 74 replay tests
+passed. Masked host compilation covered the composed executor, engine
+and adapter with an existing narrowing warning for `max_half_cols`.
+The private timing below predates this integration. A full rebuild,
+device dispatch, restart and quality checks are pending.
+
+## December 18 — Q2 C1 timing from 14K through 32K
+
+Halo Q2 C1 MTP, four pairs from 14K through 32K. The private
+extension measured PP 1245.46 to 1270.74 (+2.030%) and
+TG 35.389 to 35.371 (-0.050%) in tokens/s.
+PP cleared the screen. TG within bounds. All 16,384 generated IDs matched the historical MTP run.
+
+**G01.B / ECO-P0-01, 02, 05.** Original Antirez Q2 on gfx1151.
+The same uninstrumented binary based on `1a271e339` ran all eight
+walks with YaRN2 and capacity 262,273. PP2048, chunk 2,048, TG128,
+no warmup or retained KV. Every continuation restored a temporary
+snapshot without replay. Each phase excludes capture and restore.
+A keeps the automatic 10K and 12K choices. B also uses Panel16
+and deferred HC for the next ten full prompt increments. No decode
+switch changed. The previous instrumented check observed those calls
+and compared state. Both binaries have identical GPU images.
+
+The table reports median tokens/s. At each depth PP measures the new
+2,048 tokens only. Each range uses its total tokens divided by the sum
+of its phase times per walk, then the median of four walks per arm.
+Changes use the unrounded medians.
+
+| End depth | Control PP | Extended PP | Change | Control TG | Extended TG | Change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1668.93 | 1672.10 | +0.190% | 37.582 | 37.565 | -0.046% |
+| 4,096 | 1366.99 | 1368.44 | +0.106% | 35.803 | 35.780 | -0.067% |
+| 6,144 | 1359.43 | 1361.42 | +0.146% | 37.649 | 37.611 | -0.102% |
+| 8,192 | 1366.42 | 1366.47 | +0.004% | 35.469 | 35.457 | -0.033% |
+| 10,240 | 1315.09 | 1315.87 | +0.060% | 33.287 | 33.269 | -0.052% |
+| 12,288 | 1309.11 | 1310.41 | +0.099% | 34.122 | 34.121 | -0.005% |
+| 14,336 | 1279.65 | 1306.84 | +2.125% | 31.527 | 31.510 | -0.052% |
+| 16,384 | 1269.48 | 1297.12 | +2.177% | 36.134 | 36.104 | -0.084% |
+| 18,432 | 1262.36 | 1288.43 | +2.064% | 34.506 | 34.496 | -0.028% |
+| 20,480 | 1255.72 | 1280.79 | +1.997% | 37.134 | 37.112 | -0.058% |
+| 22,528 | 1245.73 | 1269.54 | +1.912% | 34.331 | 34.331 | -0.001% |
+| 24,576 | 1239.90 | 1265.24 | +2.044% | 37.779 | 37.778 | -0.002% |
+| 26,624 | 1234.77 | 1258.51 | +1.922% | 37.028 | 36.990 | -0.103% |
+| 28,672 | 1228.85 | 1253.14 | +1.977% | 35.744 | 35.736 | -0.021% |
+| 30,720 | 1223.63 | 1247.94 | +1.987% | 35.406 | 35.394 | -0.033% |
+| 32,768 | 1219.06 | 1242.43 | +1.917% | 35.108 | 35.125 | +0.046% |
+| 2K–12K | 1387.96 | 1389.58 | +0.117% | 35.582 | 35.554 | -0.081% |
+| 14K–32K | 1245.46 | 1270.74 | +2.030% | 35.389 | 35.371 | -0.050% |
+
+| Pair | A PP | B PP | PP change | A TG | B TG | TG change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 AB | 1248.11 | 1271.98 | +1.913% | 35.397 | 35.359 | -0.107% |
+| 2 BA | 1245.28 | 1270.81 | +2.051% | 35.381 | 35.402 | +0.060% |
+| 3 BA | 1243.79 | 1269.27 | +2.049% | 35.342 | 35.383 | +0.116% |
+| 4 AB | 1245.64 | 1270.66 | +2.009% | 35.401 | 35.352 | -0.139% |
+
+The four pairs each cover 20,480 prompt tokens and 1,280 output
+tokens per arm after 12K. PP improved in 4/4 pairs. Median
+paired changes by order were +1.961% AB and +2.050% BA.
+The gate requires at least three wins, positive results in both
+orders and a pooled gain above both control range / median
+(0.347%) and the absolute PP change over the first six
+unchanged blocks (+0.117% signed). TG requires median
+paired change at least −1% and worst pair at least −2%. Observed
+-0.023% and -0.139%, respectively.
+The change is positive at 10/10 individual PP depths. Keep all ten
+in the result. No individual-depth selection from this run.
+
+Each walk matched all 16 historical output streams and the draft,
+acceptance and decode counts. Peak sampled CPU 90.38 C.
+Where sampled, pre-token median frequencies ranged from 2729.5
+to 2765.0 MHz over the last ten steps. The sum of observed
+pre-token read lower bounds ranged from 0 to 0 bytes
+per walk over those steps. Polls do not isolate device time or
+prove a cause. No corrections or exclusions. This covers one
+corpus and one allocation. HTTP quality, SSD compatibility, later
+depths, Q4 and C8 require separate evidence. Defaults unchanged.
+
+Replay with `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_timing32.py evidence --table`.
+
+## December 18 — Q2 C1 prefill routes through 32K
+
+On Halo Q2 C1, a private build based on 1a271e339 extended the
+MTP prefill path from 14K through 32K to match the AR calls.
+All 6,144 generated IDs matched their historical mode. Logits
+matched at 13 boundaries. No timing claim. Defaults unchanged.
+
+**G01.B / ECO-P0-02 and ECO-P0-05.** Three sequential walks on
+original Antirez Q2. Each used the same first 32,768 physical IDs
+of the December 12 corpus, 16 increments of 2,048 and TG128 per
+frontier. One user, YaRN2, 262,273 positions, no retained KV.
+Restore the temporary prompt checkpoint with zero replay. Rebuilding
+the original host object reproduced its SHA-256. The private change
+only extends the two existing MTP text predicates for aligned full
+blocks. The probe retains all 47 device images from the timing build.
+These counts come from host calls at prefill boundaries.
+
+| Mode | Blocks ending at 14K through 32K | Panel16 per block | Ordinary HC | Deferred HC produced / resumed |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 10 | 36 | 0 | 46 / 46 |
+| MTP default | 10 | 0 | 46 | 0 / 0 |
+| MTP trial | 10 | 36 | 0 | 46 / 46 |
+
+The first six blocks matched their respective earlier dispatches.
+At 2K the two MTP walks use ordinary HC while AR uses deferred HC.
+From 4K to 12K all three agree. At every measured state boundary
+from 8K to 32K, the two MTP hashes over 135 typed sections agree.
+AR has 128 sections. All three agree on the hash of 248,320 logits
+at each boundary. Generated IDs, proposed, accepted and decode counts
+match each historical mode for all 48 samples. This does not establish
+broader task quality, causal speedup, SSD compatibility or 256K parity.
+Keep the late trial private until separately timed and qualified.
+The previous 10K and 12K timing gains remain unconfirmed.
+
+**G01.C / ECO-SCHED-02-P0.** Separate C8 replay. The retained GPU
+audit reproduces the four serial Q2/Q4 AR/MTP cohorts at 8K per user.
+Each of 32 cold turns holds all four chunks. Zero new decode starts
+inside a turn. In the asynchronous CPU fixture, all eight users finish
+with zero, four or eight restored prefixes. One prompt at a time owns
+the remaining chunks even on a partial hit. Only a cold owner pauses
+decode. Five repeats passed normally and five with ASan/UBSan and leak
+detection. See `normal-c8.log`, `sanitizer-c8.log` and `c8-audit.log`
+in `evidence/g01-q2-32k-route-20261218-r1/`. The C8 GPU audit reuses
+previous receipts. This campaign added only C1 GPU diagnostics.
+
+Run `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_routes32.py evidence`
+in the qualification checkout with the private receipts.
+
+## December 18 — Q2 C1 automatic prefill timing through 12K
+
+Halo Q2 C1 build 1a271e339 compared automatic MTP against a control
+with both continuations disabled in four PP2048 / TG128 pairs between two AR walks.
+At 10K median prefill changed by +2.592% (4/4 wins), below the 3.116%
+control range. At 12K median prefill changed by +1.051% (2/4 wins). The prefill
+gain remains unconfirmed. Decode stayed within bounds at both depths
+(+0.030% and +0.075%).
+
+**G01.B / ECO-P0-01, 02, 05.** The same uninstrumented benchmark
+ran every arm. Original Antirez Q2, one user, 262,273 positions,
+YaRN2, the first 12,288 physical IDs from December 12. No warmup
+or persistent cache. Restore each previous prompt snapshot with
+zero replay. Each clock excludes capture and restore. Rates are
+incremental tokens/s. The benchmark and preceding dispatch probe
+share all 47 device images. Their executable hashes differ.
+
+MTP control disables Panel16 and deferred HC continuation at
+10K and 12K. The automatic trial leaves both unset. Keep the two
+AR runs separate. Use the ratio of MTP arm medians and the control
+range divided by its median. Keep all samples including slow ones.
+Only the final two rows exercise the change.
+
+| Frontier | First AR PP / TG | Last AR PP / TG | MTP control PP / TG | MTP trial PP / TG | PP change | Control range | TG change |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1639.33 / 29.888 | 1674.57 / 30.107 | 1671.25 / 37.476 | 1658.59 / 37.504 | -0.757% | 1.066% | +0.073% |
+| 4,096 | 1355.02 / 30.214 | 1365.28 / 30.164 | 1366.15 / 35.758 | 1362.70 / 35.761 | -0.253% | 4.663% | +0.009% |
+| 6,144 | 1348.49 / 30.304 | 1359.27 / 30.235 | 1356.21 / 37.549 | 1360.62 / 37.578 | +0.325% | 1.822% | +0.077% |
+| 8,192 | 1372.74 / 30.388 | 1364.50 / 30.345 | 1366.69 / 35.424 | 1366.35 / 35.470 | -0.025% | 0.242% | +0.128% |
+| 10,240 | 1268.63 / 30.140 | 1316.93 / 30.084 | 1283.65 / 33.252 | 1316.93 / 33.262 | +2.592% | 3.116% | +0.030% |
+| 12,288 | 1318.90 / 30.112 | 1308.18 / 30.070 | 1284.98 / 34.110 | 1298.48 / 34.136 | +1.051% | 0.585% | +0.075% |
+
+| Frontier | PP pair 1 AB | PP pair 2 BA | PP pair 3 BA | PP pair 4 AB | Worst TG pair |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 10,240 | +3.194% | +2.019% | +0.106% | +5.210% | -1.652% |
+| 12,288 | +2.487% | +1.769% | -0.115% | -3.795% | -0.057% |
+
+A is control and B is automatic. Each changed row requires at
+least three PP wins, a positive median in both orders and a gain
+above control spread. The TG guard requires a median paired change
+of at least −1% and no pair below −2%. The guard tests for harm.
+It cannot establish a decode gain. All 7,680 generated IDs and
+the draft, acceptance and decode counts match the historical mode.
+These checks cover this input. The earlier HTTP tasks used a
+different build. No new C8 or application quality claim.
+
+**Variation.** The 10K trial wins all four pairs but the PP gain
+falls below the control range. At 12K only two pairs improve.
+Keep the earlier opt-in result separate. The median sampled GPU
+frequency before the first token in the slower 12K automatic run
+was 2,651.5 MHz. That process read at least 7,780 KiB inside
+the pre-token interval, with an upper bound of 8,064 KiB for
+the whole turn. The two 10K AR controls sampled 2,683 and
+2,743 MHz. Their pre-token read lower bounds were 12,684 and
+0 KiB, and whole-turn upper bounds were 57,104 and 28 KiB.
+
+In the first four increments the eight MTP runs share the same
+route. Within each depth, Pearson correlations between PP and
+median GPU frequency in the pre-token interval were
+0.329, 0.928, 0.920, 0.836 at 2K, 4K, 6K and 8K.
+This is a post hoc diagnostic with only eight observations per
+depth. Samples may also cover preparation and restore. These
+observations cannot establish lost time due to I/O, throttling
+or any kernel. No frequency adjustment, exclusion or change to
+the timing criteria.
+
+**Historical scope.** Replaying the December 12 256K archive
+separately locates the remaining comparison. Each row sums
+2,048 / PP over equal work. Positive seconds indicate slower
+prefill for Q2 MTP on `795e47d80`. The two references are
+the December 5 published values and the retained `ab45b9fcd`
+rerun. The count compares each increment with the publication.
+
+| End frontiers | Slower | Δ published, s | Δ rerun, s |
+| --- | ---: | ---: | ---: |
+| 10–12K | 2/2 | +0.0259 | +0.0111 |
+| 14–32K | 10/10 | +0.1220 | +0.0655 |
+| 34–64K | 16/16 | +0.1828 | +0.1419 |
+| 66–128K | 32/32 | +0.7240 | +0.2431 |
+| 130–256K | 64/64 | +1.4553 | +0.5103 |
+
+Above 12K the older unified build spent 2.4842 s more than the
+publication. The last 96 increments account for 2.1794 s of this
+difference. Only one sample per binary and depth is available.
+The current MTP continuation predicate ends at 12K. Runtime
+selection and causal impact after 12K require a separate comparison.
+
+Replay from the qualification worktree with retained evidence
+using `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_auto_time.py evidence --table`.
+
+## December 18 — Q2 C1 automatic prefill through 12K
+
+Halo Q2 C1 build 1a271e339 now selects Panel16 and deferred
+HC for full text prompt blocks ending at 10K and 12K with MTP.
+All five observed paths matched their controls. The speed figures
+come from the earlier opt-in build.
+
+G01.B / ECO-P0-02 and ECO-P0-05. Rebuilt from the pinned provider.
+The full allocation is 262,273 positions with prefill capacity
+2,048. Use one AR walk and four MTP walks. Disable both switches
+for the retained 8K control, disable only HC, disable only Panel16,
+then leave both unset for the new default. The profile names in
+the evidence map these cases to the earlier probe roles. The old
+`auto` role is the current control and `both` is the current
+default. Each probe used the first 12,288 physical IDs from the
+December 12 comparison with TG128.
+
+The two builds have different device image digests. The first
+equality check exited 1.
+All 47 corresponding executable `.text` sections match. Differences
+include debug and symbol tables. Within the rebuild all 47 complete
+images match between the server, bench and probe. The initial local
+plan validation also failed because it retained the previous probe
+identity. Regenerating all field checks against the new plan passed
+before any remote submission.
+
+Both builds made the same observed host calls over all six
+increments in each corresponding arm. At 10K and 12K the default
+requested 36 Panel16 operations and 46 paired HC operations per
+block. The earlier opt-in and automatic builds agree on typed
+checkpoint hashes and all 248,320 logits at 8K, 10K and 12K.
+All 3,840 committed IDs, draft, acceptance and decode counts
+match the historical modes. This is a dispatch and state check.
+It supplies no new speed estimate, HTTP score or evidence for
+later blocks. The 15 HTTP results use the opt-in server.
+No changes to AR, C8 scheduling, weight precision or decode
+selection. The existing generic Qwen `kMXFP4` switch warning
+also appeared in the prior build. Its impact on Q4 remains unproven.
+
+Run `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_boundary_default.py evidence`
+in the qualification checkout with the private receipts.
+
+## December 18 — Select Q2 C1 prompt continuation at model construction
+
+G01.B / ECO-P0-02 and ECO-P0-05. The two prefill continuation
+options now belong to the model executor. The C17 allocation predicate
+is shared with the adapter's SSD identity. Only Q2 C1 text on the
+existing gfx1151 route with 262,273 positions and 2,048-token
+capacity selects both by default. Keep the two opt-outs and the
+existing full-target checks on each invocation. No new decode
+selection, C8 policy or quantization change. The measurements below
+used the explicit overrides before this change.
+
+Logs in `evidence/g01-q2-boundary-default-20261218-r1/`. The 11
+focused CTest checks passed normally. The traced sanitizer attempt
+exited 8 when LeakSanitizer rejected ptrace. The untraced repeat
+passed 11/11 with ASan, UBSan and leak checks enabled. The SSD
+identity fixture passed 5,120 AR and 5,120 MTP cases in each build.
+The composed engine, executor and adapter compiled with GPUs masked.
+The rebuilt binary passed the [five selection checks](#december-18--q2-c1-automatic-prefill-through-12k).
+
+## December 18 — Q2 C1 quality and prompt state through 12K
+
+The integrated Q2 C1 server passed 15/15 HTTP cases across AR
+and four MTP configurations. The separate probe matched logits
+at 8K, 10K and 12K and all 135 MTP state sections. These controls
+cover three prompts and a physical walk. They provide no timing
+or general quality estimate.
+
+G01.B / ECO-P0-05. Halo, original Antirez Q2, `758edba95`.
+Use the same 47 HIP images as the integrated timing comparison.
+The HTTP cases extend the retained task controls with 570 log lines.
+Each cold request makes six 2,048-token prefill calls and a final
+partial call. No retained prefix. Use greedy generation, thinking
+off, YaRN2, 262,273 positions, 96 output tokens maximum and one
+slot. Check the original label, an integer in a single-key JSON
+object and the typed inventory tool argument. No tool ran.
+All normalized visible results matched. The four MTP configurations
+also matched each other's token and dispatch counts.
+
+| Task | Prompt tokens | MTP output | Proposed | Accepted | Decode calls |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `exact_recall` | 13,611 | 6 | 4 | 1 | 5 |
+| `structured_math` | 13,622 | 8 | 4 | 3 | 6 |
+| `typed_tool` | 13,929 | 16 | 9 | 6 | 10 |
+
+**Instrumented physical walk.** Compare AR and MTP with both
+selectors unset, then MTP with Panel16 only, deferred HC only and
+both. In five diagnostic walks all 3,840 committed IDs and draft,
+acceptance and decode counts matched their historical modes.
+At 8K the five paths submitted 36 Panel16 calls and 46 paired HC
+operations each. At 10K and 12K AR and combined MTP continued both
+paths. Unmodified MTP submitted zero Panel16 and 46 regular HC
+calls per increment. The individual controls selected only their
+respective continuation. These are host observations. Compare
+checkpoint hashes within MTP and logit hashes across all five
+configurations at each frontier. AR carries 128 sections. The MTP
+predictor adds seven. Exclude these probes from PP and TG rates.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/c1_q2_boundary_http.py" evidence
+python3 -B "$q/c1_q2_boundary_state.py" evidence
+~~~
+
+## December 18 — Integrated Q2 C1 prefill and SSD recovery
+
+On Halo Q2 C1 the integrated Panel16 and HC diagnostic raised
+median MTP prefill by +1.844% at 10K and +1.909% at 12K in a PP2048 /
+TG128 walk. Decode changed by -0.043% and -0.101%. The AR controls
+already used the prompt paths. All four SSD policies restored both
+partial and complete prefixes. The frozen review failed on an incomplete
+event list. Offline replay verified the device logs.
+
+G01.B / ECO-P0-02 and ECO-P0-05. Integrated build `758edba95`,
+original Antirez Q2 on gfx1151. Same physical corpus, YaRN2 with
+262,273 positions, C1. Each row clocks one incremental block of 2,048
+prompt tokens and 128 generated tokens in tokens/s. Restore the previous
+snapshot without replay. Both clocks exclude checkpoint work. Bracket
+eight MTP walks with two individual AR walks. Use four adjacent pairs
+in AB BA BA AB order. A leaves both switches unset. B enables both
+for full target chunks ending at 10K and 12K. No persistent cache in
+these walks. Measure SSD recovery separately.
+
+| Frontier | First AR PP / TG | Last AR PP / TG | MTP control PP / TG | MTP trial PP / TG | PP change | Control range | TG change |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1681.98 / 30.157 | 1674.83 / 30.195 | 1674.73 / 37.564 | 1674.00 / 37.546 | -0.044% | 0.531% | -0.047% |
+| 4,096 | 1381.21 / 30.150 | 1367.84 / 30.087 | 1368.58 / 35.806 | 1369.28 / 35.785 | +0.051% | 0.781% | -0.059% |
+| 6,144 | 1370.48 / 30.239 | 1360.18 / 30.227 | 1360.02 / 37.637 | 1360.08 / 37.596 | +0.004% | 0.488% | -0.107% |
+| 8,192 | 1375.43 / 30.316 | 1366.45 / 30.338 | 1368.65 / 35.477 | 1365.92 / 35.443 | -0.199% | 0.452% | -0.096% |
+| 10,240 | 1323.85 / 30.012 | 1317.08 / 30.068 | 1292.19 / 33.277 | 1316.03 / 33.262 | +1.844% | 0.428% | -0.043% |
+| 12,288 | 1320.96 / 30.056 | 1310.74 / 29.996 | 1286.45 / 34.135 | 1311.01 / 34.100 | +1.909% | 0.417% | -0.101% |
+
+The two changed increments won all eight PP pairs, including each
+start order. Each gain exceeded the MTP control range divided by its
+median. The worst paired decode change was -0.175%. These figures
+qualify the comparison through 12K only. Dispatch observations belong
+to the earlier private relink. The integrated HIP payload differs.
+All 47 objects match between this benchmark and the prepared server.
+The AR samples have pre-token read lower bounds and whole-turn upper
+bounds in bytes of 0, 17,494,016 for the first walk and
+0, 37,064,704 for the last, summed over six increments.
+Do not convert those bounds into time saved.
+
+**Separate SSD restarts.** Every policy uses three fresh processes
+in one shared test directory. Seed 10K, extend to 12K, repeat 12K.
+The first row starts with an empty store. Each subsequent policy
+changes one switch with the previous checkpoints still present.
+The three numbers in each cell follow that process order. The
+`auto` row has both overrides unset.
+
+| Policy | SSD tokens | Recomputed tokens | Prefill calls | Evictions |
+| --- | ---: | ---: | ---: | ---: |
+| auto | 0 / 10240 / 12288 | 10240 / 2048 / 0 | 5 / 1 / 0 | 0 / 0 / 0 |
+| panel | 0 / 10240 / 12288 | 10240 / 2048 / 0 | 5 / 1 / 0 | 1 / 0 / 0 |
+| both | 0 / 10240 / 12288 | 10240 / 2048 / 0 | 5 / 1 / 0 | 1 / 0 / 0 |
+| hc | 0 / 10240 / 12288 | 10240 / 2048 / 0 | 5 / 1 / 0 | 1 / 0 / 0 |
+
+Each new policy missed on its first load. No replay or live cache
+accounted for a restored token. Startup took 82.88–102.51 s
+per SSD process. The state identity includes a digest of the weights.
+Process reads include more than this digest. A full hit avoids prefill
+after loading. Peak sampled CPU temperature was 86.25 C.
+
+All 60 walk and 12 SSD sequences matched the December 12 IDs
+and draft, acceptance and decode counts at their corresponding
+frontiers, 9,216 generated IDs in total. The original reviewer
+expected the seven events of a CPU fixture. It omitted the device
+`kernel_dispatch` event and exited 1. Preserve that failure. A
+corrected offline review of the unchanged records exited 0.
+The separate reader verifies all eight events and reconciles host
+submissions, output tokens, SSD counters and release receipts. Host
+dispatch counts do not measure device kernel duration. Keep the
+options diagnostic pending task quality and integrated state checks.
+
+Run `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_integrated.py evidence --table`
+in the qualification checkout with its private receipts.
+
+## December 18 — All eight users continue after serial prefill
+
+G01.C, ECO-SCHED-02-P0. The asynchronous C17 provider fixture in
+`tests/test_core_execution.c` now requires two generated tokens for
+every user with zero, four or eight restored prefixes. Each user has
+three remaining chunks. The owner must remain the same through all
+three, across device waits, including suffixes after a partial hit.
+No new decode may begin during a cold turn. Eligible decodes may
+advance between complete cold turns and during a reused suffix.
+All 16 outputs per case must be accounted for. The explicit FAIR
+and SWEEP comparison modes retain their historical behavior.
+
+The first run lost events in the fixture (CTest exit 8). Reading
+admissions before releasing the held fence and reading the rest
+after retirement preserves the complete trace without resizing the
+128-event production buffer. Assert consecutive serial numbers, no
+drops and no pending events. The focused case passed five consecutive
+runs normally and five with ASan/UBSan and leak detection. The wider
+suite passed 11/11 in each build. CPU scheduling evidence only.
+Logs under `evidence/g01-q2-boundary-integrated-20261218-r1/`, including
+`c8-normal`, `c8-multi{,-san}` and `c8-fixed{,-san}`. Reproduce with
+`ctest --test-dir BUILD -R '^expert-stream-core-region-lifetimes$' --repeat until-fail:5 --output-on-failure`
+in both configured fixture builds.
+
+## December 18 — Q2 C1 prompt continuation at 10K and 12K
+
+On Halo Q2 C1, a private relink of `e689239b5` kept Panel16 and
+deferred HC active in two additional MTP prompt increments. In the
+PP2048 / TG128 walk, median prefill increased by +1.941% at 10K and
++1.886% at 12K. Decode changed by less than 0.1% at both points.
+The AR brackets had different I/O conditions. These diagnostic results
+do not qualify a new default or a full 256K walk.
+
+G01.B / ECO-P0-02 and ECO-P0-05. Original Antirez Q2, one user,
+YaRN2, 262,273 allocated positions and the first 12,288 physical
+IDs from the December 12 walk. Each frontier times 2,048 new tokens
+and 128 committed output tokens. Restore the exact previous snapshot
+without replay. Exclude capture and restore from both clocks. No retained
+live or SSD prefix. The release-shaped MTP control permits both paths
+through 8K. The trial changes only the next two full target chunks.
+First and last AR are individual observations. Each MTP column is the
+median of four independent processes, in tokens/s. The control range
+is 100 times the difference between maximum and minimum divided by
+the median. Changes compare the two MTP medians.
+
+| Frontier | First AR PP / TG | Last AR PP / TG | MTP control PP / TG | MTP trial PP / TG | PP change | Control range | TG change |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1222.50 / 24.384 | 1687.71 / 30.238 | 1671.45 / 37.531 | 1676.01 / 37.559 | +0.273% | 0.451% | +0.076% |
+| 4,096 | 1041.45 / 25.343 | 1369.01 / 30.220 | 1369.69 / 35.771 | 1369.84 / 35.795 | +0.011% | 0.379% | +0.068% |
+| 6,144 | 1035.37 / 29.306 | 1361.05 / 30.299 | 1361.77 / 37.619 | 1362.06 / 37.624 | +0.021% | 0.380% | +0.013% |
+| 8,192 | 1251.64 / 30.340 | 1366.06 / 30.404 | 1368.86 / 35.445 | 1367.46 / 35.464 | -0.102% | 0.426% | +0.054% |
+| 10,240 | 1211.91 / 30.043 | 1316.66 / 30.114 | 1292.17 / 33.260 | 1317.25 / 33.264 | +1.941% | 0.294% | +0.012% |
+| 12,288 | 1204.03 / 29.622 | 1312.69 / 30.114 | 1288.51 / 34.103 | 1312.81 / 34.122 | +1.886% | 0.273% | +0.057% |
+
+* In AB BA BA AB order the joint gain was positive in all four pairs
+  at each changed frontier and exceeded the MTP control range. At 8K
+  the change stayed inside the control range. The worst paired TG
+  change across the two later increments was −0.063%.
+* Five separate probes counted successful host submissions. AR kept
+  36 Panel16 calls and 46 HC producer/resume pairs per increment.
+  In MTP these counts dropped to zero after 8K, with 46 regular HC
+  calls instead. Enabling only Panel16 restored 36. Enabling only HC
+  restored 46 pairs. The joint trial recovered both. No individual
+  kernel duration or separate speedup follows from these counts.
+* All 90 outputs matched the December 12 record for their mode,
+  11,520 generated IDs total. Draft, acceptance and decode call
+  counts matched too. At 8K, 10K and 12K the probes agreed on
+  248,320 finite logits per frontier. All 135 MTP sections matched
+  the MTP control including shapes and payload digests. AR has 128
+  sections and no identical-layout claim. This corpus does not
+  establish task quality or cross-build SSD compatibility.
+* The first AR process had 15 major faults. Complete I/O sample
+  intervals between admission and first token give a lower bound of
+  615,612,416 bytes read across its six increments. The final AR had
+  zero major faults and zero bytes in the turn upper bounds. Both
+  processes read model data at startup. The difference is a confounder,
+  not a measurement of how much time storage cost. Avoid using either
+  bracket to infer a causal AR versus MTP advantage.
+* All 47 device objects matched the retained HIP payload. Timing and
+  probe binaries have distinct SHA256 values in the receipt. Their
+  embedded revision identifies the base. Source integration on the
+  qualification branch uses independent diagnostic switches and SSD
+  identities for the two opt-ins. Existing defaults, C8 selection,
+  Q4 and the decode path stay unchanged. Test the integrated build on
+  real tasks and checkpoint restore before selecting a default.
+
+The stale CPU identity stub lacked the model context and vision flag.
+It now covers 5,120 AR and 5,120 MTP policy cases. The first object
+check mixed provider headers from the earlier C8 build with a newer
+executor. Recomposition with the actual application configuration and
+matching executor header passed. A pre-existing narrowing warning in
+the HC projection remains. Both normal and sanitized runs passed all
+11 host contracts. Compilation alone supplies no GPU evidence.
+
+## December 18 — Halo serial C8 with original release inputs
+
+Halo C8 at 8K per user, build `e689239b5`. The cold-exclusive
+scheduler ran one prompt at a time, four chunks of 2,048 tokens
+each, with no decode during any cold prompt. The batch resumed
+at widths one through eight. Pooled PP / aggregate TG in tokens/s
+were Q2 AR 1154.24 / 88.31, Q2 MTP 1151.58 / 86.87,
+Q4 AR 1205.26 / 72.82 and Q4 MTP 1209.93 / 70.73. These are direct
+core cohorts. Per-user latency and C1 walks use separate clocks.
+
+G01.B/C/D, ECO-P0-01/02/03/05/06 and ECO-SCHED-02-P0.
+The December 17 Q2 and December 18 Q4 tests used the same two
+executables for both models, one timed client and a separate probe.
+Every timed input and output stream matched the December 5 C8
+hashes by user index. All eight inputs are distinct, native capacity
+16,384 each, greedy TG128, thinking on, no early stop, no retained KV.
+Q4 reused its lossless row backing. Both models kept the same explicit
+LIE environment, including the mixed gate, GDN and Q4 wide projection
+settings. The audit lists these flags and the model header hashes.
+This comparison does not certify an unconfigured process.
+
+The owner starts a new cold prompt
+only after any previously submitted batch finishes. The trace check
+requires grant, four consecutive begin/end pairs for that owner and
+release. In these simultaneous arrivals the scheduler ran exactly
+one decode batch between completed prompts. A real partial restore
+serializes its suffix against other prompts while keeping the KV
+exemption from a cold pause. A full hit has no prefill.
+
+### C1 through 256K, December 5 to December 12
+
+| Model | Release PP / TG | Unified PP / TG | Δ PP s | Δ TG s | Slower PP after 8K |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2-AR | 1135.30 / 28.63 | 1291.27 / 28.71 | -27.891 | -1.687 | 0/124 |
+| Q2-MTP | 1257.34 / 40.29 | 1243.10 / 42.95 | +2.388 | -25.142 | 124/124 |
+| Q4-AR | 795.57 / 27.06 | 807.29 / 27.06 | -4.783 | -0.059 | 32/124 |
+| Q4-MTP | 729.76 / 36.37 | 788.92 / 40.13 | -26.941 | -42.225 | 11/124 |
+
+### C1 at 2K with two allocations
+
+| Model | YaRN2 PP / TG | Native PP / TG | Native PP first process turn |
+| --- | ---: | ---: | ---: |
+| Q2 AR | 1681.89 / 30.24 | 1697.66 / 30.72 | 1696.94 |
+| Q2 MTP | 1676.84 / 37.63 | 1700.55 / 37.38 | 1697.19 |
+| Q4 AR | 1707.77 / 28.55 | 1733.65 / 29.00 | 1730.14 |
+| Q4 MTP | 1058.37 / 32.75 | 1736.26 / 37.21 | 1732.27 |
+
+### C8 at 8K per user, aggregate tokens/s
+
+| Model | Dec 5 PP / TG | Dec 16 FAIR PP / TG | Serial PP / TG | Serial PP range | Serial TG range |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 AR | 1083.65 / 88.38 | 1162.45 / 89.14 | 1154.24 / 88.31 | 1151.13–1160.12 | 88.00–88.57 |
+| Q2 MTP | 1153.84 / 79.99 | 1141.16 / 79.02 | 1151.58 / 86.87 | 1151.20–1152.12 | 86.67–87.06 |
+| Q4 AR | 1167.19 / 72.62 | 1132.22 / 72.84 | 1205.26 / 72.82 | 1201.03–1209.52 | 72.62–73.02 |
+| Q4 MTP | 1194.54 / 71.17 | 1184.75 / 70.67 | 1209.93 / 70.73 | 1208.44–1211.43 | 70.40–71.07 |
+
+| Serial C8 | Calls per cohort AR / MTP | AR ms/call | MTP ms/call | MTP break-even ms | TG change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | 135 / 99 | 85.890 | 119.071 | 117.122 | -1.637% |
+| Q4 | 135 / 94 | 104.162 | 154.017 | 149.594 | -2.872% |
+
+### Serial control and remaining cost
+
+In both Q4 timed MTP trials the verifier accepted 344 of 667 drafts.
+All 48 Q4 streams from the four timed cohorts and the two probes
+reproduced the release IDs, including lengths and per-user order.
+The two prompt probes agreed on the logits for each user. AR had
+121 eight-row batches and MTP had 70. Both probes recorded zero
+decode starts inside all eight cold turns. Each showed seven
+inter-prompt batches, then an eight-row batch. Q2 repeated that
+ordering in the two automatic probes. No C8 MTP throughput gain
+over AR is established on either model. Even with fewer calls,
+the mean phase cost per call exceeded break-even by 1.95 ms
+on Q2 and 4.42 ms on Q4. The Q4 prefill ranges overlap.
+
+The offline negative control changed each of the 128 traced chunk
+starts into a decode or a different user's prefill. The reader
+rejected all 256 altered traces. Flipping the first output token
+in turn for each timed user also failed all 96 checks. Normal and
+sanitized CPU contract runs passed six cases each. LeakSanitizer
+required a rerun outside ptrace. These checks cover ordering,
+accounting and exact outputs on this corpus. They do not predict
+application quality or the effect of longer prompts.
+
+### Reading the evidence
+
+* C8 uses 65,536 physical prompt and 1,024 committed output IDs
+  per cohort. Pool equal work by phase elapsed time. The December 5
+  published client aggregated two cohorts per mode. December 16
+  uses the reconstructed client at `cb6048206` under FAIR.
+  Keep its first-start cost. The serial comparison uses four Q2
+  and two Q4 cohorts per mode on separate days. Only the automatic
+  arms of Q2 enter the serial table. Q4 ran AR/MTP/MTP/AR without
+  warmup followed by two independent probes. The spread covers
+  those repetitions only. These are descriptive differences across
+  revisions and control policies. No causal scheduler gain follows.
+* A decode call can serve multiple rows. Divide the entire aggregate
+  decode clock by the number of executor calls, including single
+  rows. Break-even divides AR phase time by MTP call count for the
+  same committed length. It describes the cost budget at the observed
+  acceptance and widths. It is not a device kernel measurement.
+* The complete C1 walk uses 128 increments of PP2048 and TG128 per
+  arm. The public release and `795e47d80` agree on all 65,536 IDs.
+  Reconstruct each phase from equal-sized increments, excluding
+  capture, restore and prefix replay. Δ seconds is unified minus
+  release. One sample per depth gives no estimate of repeated-run
+  noise. The older November comparison matched outputs at only
+  53/128 Q2 and 44/128 Q4 frontiers per mode. The per-band audit
+  isolates a Q2 MTP PP loss at every increment after 8K. Q2 AR
+  improved at every increment. Check the first 10K boundary on
+  a current build before extending any short-context selector.
+* The 2K rows verify the identical first 2,048 IDs. The December 16
+  YaRN2 walk used 262,273 positions, four pairs per mode and distinct
+  builds for Q2 (`41dc051f6`) and Q4 (`a34d51395`). Q4 failed that
+  timing gate. The December 17 native controls used 4,096 positions
+  and the medians of three jobs per process after a warmup. The last
+  column shows that excluded warmup separately. Native Q2 uses
+  `3cd7e3c8f`, Q4 `c3e7edde6`, four automatic AR starts and two MTP
+  brackets per model. The nine earlier HTTP responses per model
+  checked three distinct tasks on predecessor builds. The exact-ID
+  controls do not establish full task quality on the later images.
+
+Run from the unified qualification worktree with the retained evidence
+and the roadmap worktree present. The command performs no GPU work.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/halo_release_audit.py" evidence --check-table "$v/G01-RETAINED-BASELINES-2026-12-10.md" | cmp - "$v/g01-halo-release-audit-2026-12-18.json"
+PYTHONPATH="$q:tools/qualification" python3 -B -m unittest test_halo_release_audit test_c8_serial test_c8_serial_compare test_c8_serial_decode
+~~~
+
+## December 18 — Spark Q4 short task quality
+
+The development Spark ran original Qwen3.8 Flash Next Q4.
+The eight requests use the same facts, corrections, expectations
+and tool schema as the December 12 quality set. That archive,
+plan `65b2b54797e29ccf64400df580a5b1b59e78486c1d39d32fd475fa3e8309e7bd`,
+had tails of 1,345, 1,357 and 1,685 tokens. None tested the new
+range. The new fixture varies the number of unrelated survey lines
+per block from 42 to 33/34/35 for recall and arithmetic and 29/30
+for tool arguments. The reader checks exact typed fields, order,
+the single required call and finish status. No tool ran. The eight
+inputs cover three task types.
+
+One instrumented `bb12eabb1` binary ran three fresh loopback
+servers in sequence. All used greedy AR, thinking off, native
+KV8, no live or retained cache, 16K capacity, 2,048-token chunks,
+up to 128 output tokens and default scheduling. The direct C1
+control disabled only the grouped tail with
+`LIE_DIAG_SPARK_Q4_GROUPED_TAIL_PREFILL=0`. The two default arms
+used C1 and eight concurrent HTTP requests. All three kept full
+chunks grouped. The offline review matches by physical input IDs
+because C8 can admit the clients in a different order.
+
+| Task and lines per block | Input | Last chunk | Selected IDs (direct / C1 / C8) | Correct replies |
+|---|---:|---:|---:|---:|
+| late-correction 33 | 2,687 | 639 | 37 / 37 / 37 | 3/3 |
+| late-correction 34 | 2,766 | 718 | 37 / 37 / 37 | 3/3 |
+| late-correction 35 | 2,843 | 795 | 37 / 37 / 37 | 3/3 |
+| ordered-total 33 | 2,699 | 651 | 55 / 55 / 55 | 3/3 |
+| ordered-total 34 | 2,778 | 730 | 50 / 50 / 50 | 3/3 |
+| ordered-total 35 | 2,855 | 807 | 50 / 50 / 50 | 3/3 |
+| tool-result 29 | 2,709 | 661 | 32 / 32 / 32 | 3/3 |
+| tool-result 30 | 2,788 | 740 | 32 / 32 / 32 | 3/3 |
+
+All 330 selected IDs per arm matched by physical prompt along with
+finish status. Each prompt had two prefill calls on the same turn.
+The C8 trace shows a batch of eligible decoders after each release.
+The first such batches had widths 1 through 8 in order. All 29
+full-width batches followed the last release. No other prompt or
+decode advanced within a cold turn. This also distinguishes a turn
+from a blanket pause over the entire queue.
+
+Host observations verify 48 routed calls at each tail shape. The
+median owner interval for the last chunk across these eight different
+inputs was 5,262 ms at direct C1, 1,679 ms at grouped C1 and 1,700 ms
+at grouped C8. The C1 decrease ranged from 67.96% to 68.39% by input.
+There is one observation per input and mode. The full first chunk,
+queue time and decode are outside those intervals. Keep this check
+separate from repeated end-to-end throughput, release task coverage,
+MTP, other models and long-context qualification.
+
+The first driver exited 1 after readiness because it called a
+removed function. No task ran. The corrected driver passed 24 mock
+exchanges before the second admission. Both runs retired their
+private builds and passed two external scans. The reader verifies
+the predecessor including that failure, the configuration, physical
+tokens, typed grading, host dispatch and scheduler records.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+d=evidence/g01-spark-q4-short-tasks-20261218
+python3 -B "$q/spark_short_review.py" "$d-r2" "$d-r1" evidence/g01-spark-q4-slot-short-20261218-r1
+python3 -B -m unittest discover -s "$q" -p 'test_spark_*.py'
+~~~
+
+## December 18 — Spark Q4 serial prefill and cache reuse
+
+The two private servers on the development Spark used the same
+original Qwen3.8 Flash Next Q4 model, greedy AR, KV8, context
+16,384, chunk 2,048 and default scheduling. Each ran C1 with
+retention off and then staggered HTTP at eight slots with automatic
+RAM retention, live retention off and no SSD. The Q2 multislot
+attention experiment remained off. No inference service was replaced.
+
+The previous Q2-only checkpoint gate excluded Q4. Commit `51ab791c3`
+admits the original 640/640 Q4 expert layout after retirement and
+keys compatibility on its prefill policy. This does not admit FP8,
+the experimental down MMA or BF16 logits. The first CPU regression
+failed before that change. Three boundary checks failed at the old
+tail threshold. All eight focused tests passed after each change,
+both normally and under ASan/UBSan.
+
+The first instrumented binary `49ae28d2e` grouped routed gate/up and
+down starting at 1,024 rows. A 2,048-row prefill could then finish
+before a shorter direct chunk. The second binary `bb12eabb1` starts
+grouping at 512 rows on the grouped Q4 path. It records the tail
+threshold in checkpoint compatibility. Both binaries keep the same
+shared Q8 prefill mode at 2,048 rows and the same smaller-row Q8
+selection. A shared projection using a decode-shaped leaf during
+prefill does not advance another user's decode. The host trace
+checks dispatch choices, including graph capture. It cannot count
+device replays.
+
+| Owner interval | Direct or previous (ms) | Grouped or current (ms) |
+|---|---:|---:|
+| C1 803 rows at 2,048, first request | 5,845.55 | 1,837.63 |
+| C1 803 rows at 2,048, second request | 5,846.85 | 1,837.62 |
+| Eight slots, 739 rows at 2,048 | 5,413.38 | 1,681.57 |
+| Eight slots, 1,268 rows, already grouped | 2,807.10 | 2,811.40 |
+| C1 median of nine completed 2,048-row calls | 4,225.24 | 4,221.55 |
+| Eight slots, replacement turn including saves | 16,882.28 | 17,305.20 |
+| Replacement provider calls only | 13,386.62 | 13,394.89 |
+| Replacement prefix saves only | 3,495.55 | 3,910.21 |
+
+Each trial serialized all 21 prefill calls including the interrupted
+one. The tenth admission reused 2,787 of 8,215 tokens and retained
+its turn over four suffix calls. Two peer batches advanced between
+suffix chunks. The complete hit reused 2,851 tokens without prefill.
+Ten cold turns excluded decode in each trial. The ninth simultaneous
+request received HTTP 429. Cancellation during chunk two retired in
+4.229 and 4.206 s respectively. Both runs resumed eight rows on the
+first batch after the 6,235-token replacement, with 47 eight-row
+batches per run. Its chunks were 2,048 three times, 27 and 64.
+None crossed the new threshold. The two saves account for 415 ms
+of the 423 ms longer pause. These observations cannot establish a
+change in cache performance. The largest peer content gaps were
+16.986 and 17.414 s.
+
+Both binaries produced the same 720 selected IDs and response text
+over eleven completed requests at each width. The outputs repeat
+“echo”. This checks state continuity on one fixture. Broader task
+quality and the SP16–SP18 gates remain open.
+
+Before original weights, the second build passed a separate
+fixed-operand comparison of 108,310,400 BF16 words across valid
+routed activations and outputs. The invalid expert and upstream fault
+guards suppressed work on all four shapes. The two CUDA event pairs
+in opposite order are milliseconds for the fixture only.
+
+| Rows | Direct A | Grouped B | Grouped B | Direct A |
+|---:|---:|---:|---:|---:|
+| 512 | 89.98 | 24.53 | 23.67 | 85.03 |
+| 739 | 123.93 | 30.35 | 30.31 | 123.57 |
+| 803 | 135.21 | 33.22 | 31.91 | 134.14 |
+| 1,023 | 172.62 | 40.30 | 39.70 | 170.75 |
+
+Replay from the qualification worktree with the retained private
+records. The reader checks the preceding control digest, matching
+physical input and output, server configuration, cache and executor
+events, dispatch, both releases and the independent numeric gate.
+The original-model trials each ran once. Keep these records separate
+from uninstrumented PP2048, chunk2048, equal-output gain comparisons.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/spark_q4_short.py" evidence/g01-spark-q4-slot-short-20261218-r1 evidence/g01-spark-q4-slot-20261218-r1
+~~~
+
+## December 18 — Spark Q2 prefill under a workspace cap
+
+The G01 private server at `357b30ce5` repeated the staggered
+149,067-token cold prompt on original Q2 AR. The private link
+lowered transient workspace to 750,000,000 bytes after reserving
+21,793,280 bytes for the eight-slot decode cohort. No filler
+allocations or machine settings changed. This tests a planner limit.
+System-wide low-memory behavior remains unqualified.
+
+| End position | Rows | Uncapped request in bytes | Bound bytes | Prefill mask |
+|---|---:|---:|---:|---:|
+| 131,072 | 2,048 | 738,993,408 | 738,993,408 | 7 |
+| 133,120 | 2,048 | 778,842,368 | 741,090,560 | 6 |
+| 147,456 | 2,048 | 783,036,672 | 743,187,712 | 6 |
+| 149,067 | 1,611 | 643,923,968 | 643,923,968 | 7 |
+
+The runtime dropped refinement on eight consecutive full chunks
+from 133,120 through 147,456 and restored it for the 1,611-token
+tail. Mask 6 retains the full-warp and register permissions. The
+depth and shape guards still apply. Mask 7 adds refinement. The
+workspace observer checked the final descriptors against both
+uncapped controls. This is host binding evidence. No new kernel
+timings or device trace were taken.
+
+One user retained all 73 chunks. Across ten cold turns there were
+zero overlapping prefills and zero decode starts. The first batch
+after the long release served eight users. All nine completed
+responses matched C1 across 693 selected tokens and both labels.
+The server rejected the ninth request with 429 and recovered from
+a disconnect during chunk two. The sampled client peak was
+57,803 MiB across 113 samples.
+The private cap is absent from ordinary builds.
+
+The first window at `11a94856e` exited 1. Its server and workload
+exited 0, but the review expected one runtime creation. The trace
+showed two equal budgets when processing jobs 1 and 10. After the
+last sequence leaves, `lie_sequence_close` retires the shared runtime.
+The separate follow-up request needs a new one. The second probe
+observed two distinct lifetimes with identical admission limits,
+including a successful close before the follow-up and a second
+close after it. Both windows preserve all selected IDs. The first
+failure remains in the receipt. The external checks verified 33
+artifacts from that window and 33 from the repeat.
+
+The C17 change extracts the existing retry decision for testing.
+CPU fixtures replay the measured byte counts, including exact fit,
+one byte below each boundary, an ineligible window, a decode and
+a later fit. The below-floor refusal is a CPU budget check without
+optional reclaim credits. The cap run checks the successful fallback
+on the device. Seven focused CTests passed normally and with
+ASan/UBSan.
+
+Reproduce under fresh coordination with the same masked template
+as the preceding control. Link the additional private
+`tools/qualification/qwen-mtp-confidence/spark-workspace-cap.c`
+and `tools/qualification/qwen-mtp-confidence/spark-workspace-retire.c`
+into the ON server with `LINKER:--wrap=lie_cuda_qwen4exp_runtime_create`
+and `LINKER:--wrap=lie_cuda_qwen4exp_runtime_close`.
+Run only the guarded arm. Replay the two releases offline.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/spark_deep_cap_review.py" \
+  evidence/g01-spark-deep-cap-20261218-r2 \
+  evidence/g01-spark-deep-http-20261218-r1
+~~~
+
+## December 18 — Spark Q2 long prompt with seven active decoders
+
+Development Spark, original Antirez Q2 AR, KV8, context 262,144,
+chunk 2,048, reserve 6 GiB, temperature zero, no prefix reuse.
+The private server at `7e922bc46` used its default scheduler.
+The C1 control and both C8 runs received the same 149,067 physical
+prompt tokens for the document. Each ran 72 full chunks and one
+1,611-token tail. Only the C8 builds change the effective prefill
+policy. The single-slot path already admits the three QSA options.
+
+| Diagnostic | C1 OFF | C8 OFF | C8 ON |
+|---|---:|---:|---:|
+| Cold turns | 9 | 10 | 10 |
+| Scheduler events | 1,586 | 442 | 442 |
+| Provider prefill calls | 81 | 83 | 83 |
+| Other prefills or decode during a cold turn | 0 | 0 | 0 |
+| Long exclusive interval, seconds | 75.641 | 79.641 | 75.429 |
+| Largest gap between peer content frames, seconds | n/a | 79.795 | 75.592 |
+| First decode width after the long prompt | 1 | 8 | 8 |
+| Eight-row decode batches | 0 | 6 | 6 |
+| Peak sampled GPU client, MiB | 56,400 | 57,803 | 57,821 |
+| Max prefill workspace, bytes | 783,036,672 | 743,187,712 | 783,036,672 |
+
+At C8 seven streams produced content before an eighth prompt arrived.
+A ninth request got HTTP 429 `queue_full`. On disconnect during chunk
+two the interrupted prompt retired in 866.18 / 874.74 ms (OFF / ON).
+The seven peers resumed before the long replacement acquired the slot.
+No additional owner or decode appeared inside any cold interval.
+The scheduler dispatched all eight rows 11.49 / 16.21 microseconds
+after the long release. Client frame gaps include subsequent work
+and delivery. These are individual observations from an instrumented
+run per configuration. They cannot establish a throughput gain.
+
+All nine completed responses per arm match C1 by visible text,
+physical prompt and selected token stream, 693 generated tokens per
+arm. Every server returned both labels in order, `VIOLET CEDAR`.
+This checks one retrieval task and the interrupted cohort. Broader
+quality, numerical equivalence of logits and sustained pressure
+remain separate. The observed memory maximum covers 123 / 115 / 112
+client samples. A sample can miss a transient peak.
+
+The private workspace observer saw masks 7 / 0 / 7 across the
+12 QSA layers for actual prefill calls. No observed decode carried
+a prefill flag. Each C8 run also includes 99 eight-row workspace
+sizing records. The graph initially sets a multirow capacity descriptor
+to PREFILL. In `src/cuda_qwen4exp_runtime.c`, `cohort_workspace_bind`
+precedes binding the actual cohort with DECODE. These records fall
+inside scheduler decode calls with a zero mask. Only matched provider
+calls inside prefill intervals count as prefill. This instrumentation
+observes host descriptors. The separate device trace identifies
+kernel launches at the 128K boundary.
+
+Reproduction after fresh coordination uses the private
+`tools/qualification/qwen-mtp-confidence/spark-deep-http-build.sh.in`
+template with `@COMMIT@` set to the full tested revision and an isolated
+GPU-masked build at `/stage`. With the matching private libraries,
+`TENSORFOLD_MEMORY_RESERVE_GIB=6` and an empty evidence directory,
+invoke the driver sequentially for single/OFF, generic/OFF and
+guarded/ON. The last component of the output path selects the case.
+Run each invocation under the coordinated keeper, with one job at
+a time and output files hidden from other users. For each of the
+three pairs listed above, use the matching `case_name` and `mode`.
+
+~~~sh
+python3 -B "$source/tools/qualification/qwen-mtp-confidence/spark_deep_http.py" \
+  "$stage/build/server-$mode" "$model" "$stage/$case_name"
+~~~
+
+Keep the same model, host and lease throughout. For offline replay
+from the qualification worktree use the following command.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+d=evidence/g01-spark-deep-http-20261218-r1
+python3 -B "$q/spark_deep_http_review.py" "$d"
+~~~
+
+The external check verified 60 artifacts, two empty scans, model
+metadata and release of the original lock. Both builds and the local
+source archive were retired. Seven local fixture checks passed.
+The reader rejected 17 altered receipts. The prior device and
+unprofiled summaries reproduced byte for byte. No change to the
+reference service or release preset.
+
+## December 18 — Spark Q2 increments around 128K
+
+Development build `d333468c6`. The two private builds differ in
+`LIE_SPARK_QSA_MULTISLOT_PREFILL`. The slot wrapper is present in
+both builds. Neither records CUPTI activity or descriptor probes.
+
+One unprofiled ABBA comparison uses one active prompt with eight states
+on development Spark. Original Antirez Q2, AR, KV8, context 262,144,
+6 GiB reserve and 128 generated tokens per point. After setting up
+129,024 tokens, each increment adds exactly 2,048 tokens in one chunk.
+PP and TG are medians in tokens/s from two samples per arm. Replay,
+checkpoint and load are outside the timed phases.
+
+| End position | New tokens | OFF PP / TG | ON PP / TG | Paired PP changes |
+|---:|---:|---:|---:|---:|
+| 131,072 | 2,048 | 1,738.18 / 26.02 | 1,879.07 / 25.95 | +8.12%, +8.09% |
+| 133,120 | 2,048 | 1,620.56 / 26.18 | 1,807.02 / 26.16 | +12.07%, +10.95% |
+
+| Position | Arm | PP range | TG range | PP control spread | Both PP changes exceed spread |
+|---:|---|---:|---:|---:|---|
+| 129,024 | OFF | 1,954.59–1,959.87 | 26.09–26.22 | 5.28 | — |
+| 129,024 | ON | 2,009.00–2,036.02 | 25.75–26.14 | — | setup |
+| 131,072 | OFF | 1,734.19–1,742.17 | 25.92–26.12 | 7.98 | — |
+| 131,072 | ON | 1,874.48–1,883.66 | 25.89–26.00 | — | yes |
+| 133,120 | OFF | 1,616.53–1,624.60 | 26.16–26.20 | 8.07 | — |
+| 133,120 | ON | 1,802.47–1,811.57 | 26.15–26.17 | — | yes |
+
+The control spread is the absolute difference between the two OFF
+rates. Each pair compares ON with its adjacent OFF, including the
+reversed second pair. Both PP differences must exceed that spread
+at the same depth to retain the path for further quality checks.
+This is a screening rule. Two pairs cannot establish a confidence
+interval or qualify other contexts. The differences between median
+rates were +8.11% and +11.51% for prefill, −0.29% and −0.08% for
+decode. Both decode differences are smaller than the corresponding
+control spread. Retain the prefill candidate independently of decode.
+
+The prefill option improved both increments in both pairs. All
+selected IDs and prefill and decode logits hashes matched. The
+option remains experimental pending long-prompt quality and
+staggered-user tests. These are incremental rates with one prompt
+in flight. The eight-user throughput and fresh 2K comparisons have
+different denominators.
+
+All four runs verified the restored prefill hash after replay for
+both increments. The two replays took 63.34–65.91 s and
+64.33–67.05 s respectively across the four runs. Report these
+costs separately from PP. All three physical prefix digests match
+the frozen corpus and the final frontier matches the instrumented
+run. The prefill and final decode hashes are boundary checks.
+No per-token equality of all logits or general quality is implied.
+
+Reproduce with the Spark coordination procedure and the
+`dgx-spark-cuda-release` preset. Build `synapse-lie-bench` with
+`CMAKE_PROJECT_synapse_lie_INCLUDE` pointing to
+`tools/qualification/spark-serial-slots.cmake`, with the switch OFF
+and ON. Select the corresponding private binary for OFF, ON, ON,
+OFF. Only one process may execute at a time.
+
+~~~sh
+TENSORFOLD_MEMORY_RESERVE_GIB=6 "$bench" --suite corpus-walk \
+  --model "$model" --prompt-file "$corpus" --output "$out" \
+  --ctx-start 129024 --ctx-max 133120 --step-incr 2048 --ctx-alloc 262144 \
+  --gen-tokens 128 --concurrency 1 --prefill-chunk 2048 --warmups 0 \
+  --repetitions 1 --rope-scaling native --restore auto
+~~~
+
+Verified 41 artifacts, two clear scans and original lease release.
+Peak sampled GPU temperature 76 C. Both private builds and the
+local source archive were retired. No deployment or change to defaults.
+
+## December 18 — Spark Q2 prefill and decode at the QSA boundary
+
+Device activity and frontier digests from `d333468c6` on December 18. The development Spark ran two private
+CUDA builds of the original Q2 AR path, with the multislot prefill
+switch OFF then ON. The benchmark admitted one request and eight
+resident states. KV8, context 262,144, chunk 2,048, reserve 6 GiB.
+In each process a 2,048-token prompt and a 131,072-token extension
+each generated 128 tokens. Restoring the first snapshot excluded
+the first generation from the next input. Both processes and the
+earlier unprofiled `01c2806c8` control agree on physical inputs,
+selected IDs and both frontier logits hashes at both points.
+
+| End position | OFF score and selection | ON score and selection | Reserved workspace OFF / ON in bytes |
+|---:|---|---|---:|
+| 65,536 | Generic, small | Full warp, small | 724,572,928 / 724,572,928 |
+| 131,072 | Generic, small | Full warp, register | 738,993,408 / 738,993,408 |
+| 133,120 | Generic, tiled | Compact, rescore, fast and fallback | 741,090,560 / 778,842,368 |
+| 133,121, decode | Generic, tiled | Generic, tiled | 741,090,560 / 778,842,368 |
+
+Each captured prefill chunk contains eight tiles across 12 attention
+layers. CUPTI recorded 96 launches of each listed leaf per chunk,
+including both refinement selection kernels. Launches alone cannot
+identify how many rows needed fallback. The last chunk reserves 37,751,808
+additional bytes on refinement. The reservation persists into the first
+decode, but both plans request 666,112 bytes for that step. Both
+decode traces record 12 ordinary score and 12 tiled selection kernels.
+All 256 decode binds per arm have zero prefill flags. No dropped
+activities were reported. Exclude these instrumented runs from rates.
+
+The first host syntax check used an incomplete CUDA stub. The corrected
+stub and actual masked CUDA build passed. A first offline reader accepted
+a missing IQ2 activity captured by a broad name filter. The stricter
+reader accounts separately for routed IQ2 and both generic QSA selectors.
+It rejected 16 altered receipts. The shared release reader reproduced
+the HTTP receipt byte for byte. The external check verified 33 artifacts,
+two clear scans and release at 05:28:30 UTC. Peak sampled GPU temperature
+was 69 C. Private inputs and the local source archive were retired.
+
+The synchronous CPU control at `8ab1f0dfe` fills eight slots with one
+full RAM hit, one short and one long suffix from the same seed and five
+cold prompts. It pairs every prefill begin and end, holds one prompt
+across chunks, and checks for zero new decode during a cold turn. All
+seven focused tests passed normally and with ASan/UBSan. The mixed
+arrival test passed ten further repetitions. This fixture uses a
+synthetic provider. The earlier staggered HTTP evidence covers real
+requests at a different depth.
+
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+python3 -B "$q/spark_qsa_trace.py" evidence/g01-spark-serial-qsa-device-20261218-r1
+~~~
+
+## December 18 — Spark Q2 staggered HTTP turns
+
+On development Spark, `3167676d6` and `8d482e0d8` let each retired
+Q2 KV8 prompt save its accepted CUDA State and its own unsampled
+logits. Previously every checkpoint attempt at width above one was
+unsupported. The reference service keeps its existing cache settings.
+The [slot contract](reference/ABI.md#cuda-q2-prompt-checkpoints-with-multiple-slots)
+keeps C1 separate and excludes Q4.
+
+Original Q2 AR, 16,384 capacity, chunk 2,048, temperature zero, private
+loopback server. A single binary ran C1 without reuse, then eight slots
+with automatic RAM cache, live reuse off and no disk cache. The test
+staggered six streams, a cold request cancelled in its second chunk,
+a partial hit and a replacement. A ninth simultaneous request got
+HTTP 429 `queue_full`. At most one prompt advanced across chunks.
+Ten cold turns included zero new decode dispatches. A complete hit
+reused 2,851 tokens with zero prefill calls. A partial hit reused
+2,787 of 8,215 tokens. Its suffix kept the prefill slot while two
+peer decode batches ran between chunks. The cold replacement waited.
+
+Across 422 events the owner returned all 21 prefill calls and 149
+decode calls. Those include 50 single calls and 99 multi-row batches,
+47 with eight rows. All 11 completed replies matched C1 text and
+selected IDs, 720 tokens in each arm. The cancelled slot retired
+878.72 ms after disconnect in this one observation. The final queue
+was empty with zero failed jobs. Instrumentation excludes speed claims.
+These echo tasks cannot establish general quality, MTP, Q4 or long
+context parity.
+
+Replay the four attempted scopes from this checkout with
+
+~~~sh
+for i in 1 2 3 4; do
+  python3 -B tools/qualification/qwen-mtp-confidence/spark_http_slots.py \
+    "evidence/g01-spark-q2-slot-20261218-r$i"
+done
+~~~
+
+The first three scopes failed before inference at nested CMake setup,
+a BF16 compiler diagnostic and missing host libllhttp respectively.
+The final build used its own isolated runtime libraries. Every scope
+retired and released. The failed first status read preceded the build log.
+The sanitizer run under ptrace failed to start LeakSanitizer. All nine
+tests then passed normally and with sanitizers outside ptrace, plus
+six offline reader tests. The executor fixture also caught a misplaced
+test call and inexact simulated BF16 values during development. Both
+were corrected without relaxing the representation check.
+
+## December 18 — Standard Spark C8 after the gate correction
+
+G01.B/C, ECO-P0-04/05, SP14/17/18. Four uninstrumented Q2 AR
+`corpus-walk` runs at `874914760` on development GB10. Each
+process completes eight identical cold prompts serially, each
+PP2048, chunk2048, KV8, capacity 262144, automatic reserve. After
+the final prompt, 128 eight-row batches return 1,024 tokens and
+the single-call counter stays zero. All four walks match the
+archived one-active-user IDs, prefill and decode logits hashes.
+This includes the previously different decode boundary.
+
+Median aggregate PP / TG is 2,426.05 / 81.36 tok/s across the four walks.
+PP ranges from 2,420.72 to 2,439.93 over the serial prefill
+interval. TG ranges from 80.55 to 82.78 over the group
+decode interval. The prefill-only experiment is ineligible at this
+depth. This checks repeatability and numerical recovery on one prompt.
+The earlier control ran in another window. Keep speed attribution,
+diverse prompts, staggered HTTP latency, quality and SP18 open.
+
+Eight altered samples were rejected. The first local log check
+used an alternate CTest summary spelling. The replay matched the
+recorded pass counts for both normal and sanitizer builds.
+Review, 41 collected files and both release scans verified.
+
+~~~sh
+d=evidence/g01-spark-serial-c8-gate-20261218-r1
+python3 -B "$d/recheck.py"
+python3 -B "$d/precheck.py"
+python3 -B "$d/export.py" | cmp - "$d/export.log"
+python3 -B "$d/negative.py"
+~~~
+
+## December 18 — Spark Q2 shared gate order
+
+G01.B/C, ECO-P0-04/05, SP14/17/18. At position 2141, layer 1 of
+the earlier Q2 prompt, the K2560 N1 shared router used F32 weights.
+Its C1 four-warp result was -1.2929686307907104. The joined one-warp
+dot produced -1.29296875, one F32 step away. That changed the
+rounded shared weight from 0.2158203125 to 0.21484375. Substituting
+the singleton order only at this one gate restored all 128 vectors.
+The private substitution probe ran on `01c2806c8`.
+
+Commit `874914760` keeps the C1 merge order with one parallel CUDA
+block per row in a single launch. Check the original MoE phase to
+exclude Q4 prefill even when its router requests decode math. No
+prefill, singleton or Q4 dispatch changes. The device fixture matched
+70 FP32 outputs over widths 2–8 and two strides, with guard checks
+and seven rejections. Three CPU controls passed both normally and
+under ASan/UBSan.
+
+Against the archived singleton, all 542 observed internal results
+and 128 peer-zero logit hashes match at both widths. The final
+248,320 values are identical. Same original model and protocol as
+the first difference below. The private intervention has two extra
+fields, and the newer runtime contains the slot allocation change.
+The offline replay accounts for both after preserving two failed
+assumptions about file equality. Six negative controls passed.
+The two diagnostic releases verified 52 and 55 hashes respectively.
+No timing or general task-quality claims from the probes.
+
+~~~sh
+python3 -B evidence/g01-spark-first-decode-20261218-r5/verify-intervention.py
+d=evidence/g01-spark-shared-gate-20261218-r1
+python3 -B "$d/check-overlay.py"
+python3 -B "$d/export.py" | cmp - "$d/export-reconciled.log"
+python3 -B "$d/negative.py"
+~~~
+
+## December 18 — Locate the Spark Q2 width difference
+
+G01.B/C, ECO-P0-04/05, SP14/17/18. Replayed the [earlier width check](#numerical-check-across-widths)
+on source `01c2806c8`, with one active sequence and eight in turn,
+eight resident slots in both, original Q2, AR, PP2048, chunk2048,
+TG128, KV8, capacity 262144, reserve 6 GiB and the multislot QSA
+prefill option off. Prefill runs one whole prompt at a time.
+The 128 generated IDs agree. Each final logit hash reproduces the
+respective uninstrumented run. These diagnostic copies invalidate
+throughput comparisons.
+
+At position 2048 all 482 observed internal cuts agree, including
+the embedding, the PLE residual, 48 layer residuals, 36 sets of
+recurrent boundaries and 48 FFN paths. The first 93 decode vectors
+are identical. The first changed vector follows ID 424 at position
+2141. Here 239,793 of 248,320 BF16 logits differ, with maximum
+absolute delta 1.1015625 and relative L2 6.27717%. Both choose 440.
+The following 34 vectors differ as well.
+
+`src/cuda_qwen4exp_executor.c` uses the ready token from prefill for
+the first request. The next 127 steps require a numerical forward.
+At C8 peer zero participates in eight-row forwards at 2048–2174.
+The untimed final frontier in `tools/lie-bench.c` consumes the last
+pending ID separately at width one. The 128 eight-row API calls
+include the initial cached choice. The last width-one read happens
+after the first numerical difference.
+
+With the eager observation moved to 2141, the 128 per-position hashes
+match the previous run separately at each width. Of 542 internal cuts,
+the first unequal one is the route weight at zero-based layer 1.
+The joined value for the shared expert (ID 512) is 0.21484375 against
+0.2158203125. The MoE input, all 11 IDs and all 28,160 expert output
+values agree. After weighting, 862 of 10,240 residual BF16 words
+differ. At layer 2 the order of IDs 1 and 294 swaps. The first expert
+set change is at layer 7, with ID 498 replacing 51. Check the original
+scalar shared-router projection and its postprocessing at equal inputs
+before assigning the difference to a kernel. No quality acceptance
+follows from matching tokens on one prompt.
+
+The r1 staging check rejected unintended whitespace differences. Both
+r2 commands passed but the collector wrongly required a joined final
+read. The next reader verified actual widths and checked the same
+two model commands. r3 and r4 each passed all 52 artifact hashes and
+two clear release scans. The initial local summary check looked for
+a different CTest summary string. The corrected check matched both
+six-test logs. The earlier attempts are retained. Offline replay:
+
+~~~sh
+d=evidence/g01-spark-first-decode-20261218-r4
+python3 -B "$d/recheck.py"
+python3 -B "$d/ordered.py"
+python3 -B "$d/route.py"
+python3 -B "$d/negative.py"
+~~~
+
+## December 18 — Guard the serial C8 corpus walk
+
+G01.C, ECO-SCHED-02-P0. The native walk already completes each prompt
+before moving to the next sequence. Added a synthetic backend check in
+`tests/bench_executor.c` for exactly three 128-token chunks per prompt.
+`tests/test_walk_bench.c` exercises eight sequences at one cold frontier,
+then 16 eight-row decode calls, 128 rows and no single calls. Separate
+core tests cover the server's staggered requests, RAM reuse, cancellation
+and cold exclusion. See [multi-user scheduling](reference/ABI.md#multi-user-benchmark-scheduling).
+
+The six focused CPU tests passed normally and with ASan/UBSan. Temporary
+copies alternating the chunks or starting decode after the first prompt
+both failed. The unmodified control passed. The first mutation harness
+used too little corpus input and failed before the phase under test.
+The corrected harness uses the contract test's 2,048-byte input.
+Replay from the unified worktree root with the existing normal and
+sanitizer build trees.
+
+~~~sh
+d=evidence/g01-serial-corpus-guard-20261218-r1
+bash "$d/run.sh" normal
+bash "$d/run.sh" sanitizer
+python3 -B "$d/negative.py"
+~~~
+
+These checks cover call order and counts. No production dispatch or
+timing change.
+
+## December 18 — Spark prefill and decode storage
+
+G01.B/C, ECO-P0-04/05, SP14/17/18. One prefill turn runs through
+all chunks of a prompt. Cold prefill also suspends decode, starting
+after retirement of an already accepted batch. A validated cached
+suffix keeps its own serial turn but does not impose a cold pause.
+The [core contract](reference/ABI.md) covers cold, partial and full hits.
+
+### One active sequence with eight resident states
+
+At `01c2806c8` the first original Q2 AR control stopped on a device
+workspace refusal with automatic memory reserve. No timed sample.
+The next probe reserved 6 GiB in both arms. With the private link
+wrapper in `tools/qualification/spark-serial-slots.cmake`, four
+independent walks reserved eight states while advancing one prompt.
+The cold PP2048 medians were 1,677.20 and 1,716.98 tokens/s with
+opposite pair signs. The next 131,072 tokens reached 1,939.35 and
+2,034.82 PP with gains in both pairs, ending at 133,120. Replay
+of the prefix was excluded. All 128 selected IDs and prefill and
+decode logits at each frontier matched. This is a long increment
+diagnostic. The QSA option affects eligible prefill only.
+
+### Eight active sequences
+
+In `912417322` the shared GDN cycle now reserves one row per distinct
+decode slot, exactly the paired binding contract. Per-state prefill
+and the graph retain their full capacities. The shared planner prices
+mandatory metadata, pinned and device loans at admission before
+optional storage. The runtime debits those device loans once. At
+eight slots and chunk2048 the planned GDN device allocation falls
+from 5,575,419,168 to 21,788,448 bytes. The single-slot path has no
+shared owner. In the previous `src/cuda_qwen4exp_runtime.c`,
+`lie_cuda_qwen4exp_runtime_create` used the graph row capacity for
+the shared GDN owner. The new `lie_qwen4exp_plan_decode_cohort` in
+`src/cuda_qwen4exp_decode_plan.c` supplies both that constructor
+and `lie_cuda_qwen4exp_admit` in `src/cuda_qwen4exp_admission.c`.
+The actual caller in `src/cuda_qwen4exp_executor.c` passes one
+pending token per selected slot to
+`lie_cuda_qwen4exp_runtime_begin_decode_cohort`. The paired binding
+in `src/cuda_qwen4exp_state_bind.c` rejects multi-row participants.
+Tensor formats, algorithm and per-state storage remain unchanged. The first budget test caught a missing metadata refusal
+and was retained after correcting the planner. Eleven CPU tests passed
+normally and with ASan/UBSan, including the 2–16 slot host fixture.
+The server retains its eight-request limit.
+
+Four unwrapped `synapse-lie-bench` runs on original Q2 with automatic
+reserve completed. The benchmark prefills eight identical 2048-token
+prefixes serially and then submits 128 batches of eight rows. Zero
+single calls, 1024 selected tokens per walk. Aggregate median PP / TG
+is 2,411.48 / 80.71 for OFF and 2,415.05 / 81.87 for ON. The 2K
+prefill difference is within control variation. The decode change
+cannot be attributed to a prefill switch. Peer IDs and both frontier
+hashes agree within and between all four walks. Staggered HTTP
+behavior, quality, peak memory and an original-weight dispatch trace
+are separate gates. The released service is unchanged.
+
+**Reproduction.** Both checks use the full `dgx-spark-cuda-release`
+preset, KV8, native RoPE, AR, 262144 capacity, chunk2048 and TG128.
+ABBA toggles only `LIE_SPARK_QSA_MULTISLOT_PREFILL` between builds.
+Use the private include only for the first check. The second uses
+`--suite corpus-walk --ctx-start 2048 --ctx-max 2048 --step-incr 2048
+--ctx-alloc 262144 --concurrency 8 --prefill-chunk 2048 --gen-tokens 128
+--warmups 0 --repetitions 1 --rope-scaling native --restore auto`.
+Each evidence directory retains the full build, corpus, command,
+release and offline export. Both scopes passed two release scans.
+
+~~~sh
+python3 -B evidence/g01-spark-serial-qsa-model-20261218-r2/export.py
+python3 -B evidence/g01-spark-decode-plan-20261218-r1/export.py
+~~~
+
+### Numerical check across widths
+
+On `01c2806c8`, the same qualification binary with eight slots,
+6 GiB reserve and OFF policy reproduces both hashes from the
+previous comparisons. The diagnostic wraps `lie_sequence_logits`
+at link time and writes the F32 vector already read by the benchmark
+after the last timed step. All 128 IDs and the prefill hashes agree.
+At the next-token frontier, 235,181 of 248,320 logits differ with
+4.0183% relative L2 and maximum absolute error 0.875. The top ten
+IDs overlap completely and both rows select 7189. The difference
+predates the shared buffer change. It remains a quality investigation,
+with no rate claim or general numerical acceptance.
+
+The first plan correctly refused two mismatched source hashes before
+building. The second checked the archive against the old Git revision.
+A local parse during transfer failed and was repeated after collection.
+Verify the raw vectors and the two earlier hashes with
+`python3 -B evidence/g01-spark-decode-width-20261218-r2/export.py`.
+The next diagnostic should isolate the first decode step with matching
+inputs at both widths. Check which layer first changes before tuning.
+
+## December 18 — Spark serial QSA device parity
+
+SP14/17/18, G01.B/C. Source `62a55bb44` shares the existing
+`lie_cuda_qsa_tile_enqueue` decision between the attention caller in
+`src/cuda_qwen4exp_attention.c` and the fixed-operand test. The generic
+guarded score and select launchers remain an independent oracle. The
+private switch and release defaults have not changed. No re-encoding.
+
+Two builds from the same SM121 preset differ in the multislot policy.
+The two single-leaf controls covered 13 graphs. OFF/ON each replayed
+nine additional graphs four times at capacity 262144. The checks
+compared selected IDs, counts, sparse flags and row faults against the
+oracle on 124 replays. The 26 non-refinement graphs also compared the
+full score storage. For the eight-slot policy the captured scorer
+changed at 32768 and 98304 tokens. The register selector changed at
+65792. The deep graphs at 131328 and 261888 took the fast route for
+all 256 rows on the first replay. The decode mask was zero for
+one through eight slots. No model or throughput measurement here.
+
+Reproduce under the Spark coordination rules with the
+`dgx-spark-cuda-release` preset, `LIE_CORE_ONLY=ON`, `BUILD_TESTING=OFF`,
+`LIE_QWEN4EXP_GPU_TESTS=ON` and `LIE_SPARK_QSA_MULTISLOT_PREFILL`
+OFF then ON. Build `test-spark-qsa-deep-refine`. Run the OFF control
+without arguments and with `--native-prefill`, then both variants with
+`--serial-prefill`. A skipped test cannot qualify a device. Local
+`evidence/g01-spark-serial-qsa-20261218-r1/` retains the plan, commands,
+outputs, failures and offline `python3 -B replay.py` check. All seven
+focused host checks passed in normal and sanitizer builds. LeakSanitizer
+required an untraced retry after failing under ptrace. All eight C17
+feature combinations passed syntax checks. Original-weight follow-up is recorded above.
+
+## December 18 — Point dense F32 prefill
+
+On the original UD-Q4_K_XL Point profile, first-block attention
+now uses the existing ordered full-tile body. The previous kernel
+took a null mask but still published indices for every dense tile.
+This binding derives dense keys directly, handles the causal tail
+separately and reads probabilities from the wave. It keeps three
+Q heads per group, F32 arithmetic, F16 KV storage, the same masks
+on the fallback and the previous decode path. Only zero-start
+PP2048, capacity 4096 and the established Point AR gate qualify.
+The provider already hashes this translation unit into its state
+identity. Halo, MTP and the split/EOS fixtures remain out of scope.
+
+The ordered Q5_K control relink matched the executable byte for
+byte. One of 33 GPU objects gained one entry, preserving the nine
+original entries. Static group memory fell from 16,768 to 11,456
+bytes and vector registers from 128 to 94 per lane, with zero
+private segment bytes in both. These are compiler observations.
+We did not time individual GPU instructions.
+
+The isolated [dense replay](../tools/qualification/POINT-AR.md#dense-first-block)
+measured 449.272 / 10.431 tok/s at C1 and aggregate 443.167 / 32.925
+at C8. The PP gain over the ordered control was 4.09% and 4.00%
+respectively. Every timed PP value exceeded the corresponding
+control range. All 128 IDs and the prompt and decode logits hashes
+matched at both widths including warmups. The October PP gap is
+still 6.38% and 6.52%, with the first different token at index 11.
+Keep task quality and integrated branch qualification open.
+
+The local guard initially looked for a MoE-only compiler definition
+on the attention command. It stopped before compilation. Checking
+the actual gfx1150 target and absence of enabled Halo options passed.
+The product rebuild matched the measured module's ten instruction
+and descriptor signatures. The complete debug-bearing objects
+differ. The synthetic scheduler checks also passed. All six
+sanitizer tests failed under ptrace including two SSD child exits.
+All six passed outside the tracer with leak checking enabled.
+
+## December 18 — Point Q5_K grouped decode parity
+
+[Point AR replay](../tools/qualification/POINT-AR.md) isolates the
+layer 2 gated Q5_K carry on the original UD shards. The same 80
+packed blocks entered both projections. Changing the carry order
+only in grouped Point Q5_K restored all 128 logits vectors and IDs
+and the final logits hash between C1 and eight real decode rows.
+Earlier observations below describe the control. This closes the
+specific diagnostic split. October drift, task quality and the
+prefill deficit remain separate. The separate native repeat passed.
+No change to the exclusive cold prefill policy or the Spark service.
+
+The native repeat (one warmup and three timed reps per width,
+PP2048, TG128, AR, chunk2048, capacity 4096) measured C1
+431.615 / 10.402 and aggregate C8 426.119 / 32.875 tok/s.
+All eight samples agree with December C1 on IDs and both boundary
+hashes. The isolated arithmetic in `44fe9c863` is measured on the
+`9e624ce1b` control link plus the recorded patch. The compatible
+seven-argument helper call was restored after the compile fixture
+failed. Device entry code and constants matched on recompile for
+Point and the unchanged Halo control. The October PP gap is still
+10.06% at C1 and 10.12% at C8. The first different October ID
+remains index 11. No speed attribution or task-quality claim.
+
+Four CTests passed normally and with ASan/UBSan outside the sandbox
+that blocked LeakSanitizer. Twenty Point replay tests and 222 C8
+offline tests passed. The server still serializes complete prompt
+turns in multi-user mode, including restored suffixes. On the
+previous Halo 8K trace the 24 cold turns held all 96 chunks without
+a new decode start. The Point direct client measures a separate path.
+
+## December 18 — Point original UD first decode difference
+
+[Offline replay](../tools/qualification/POINT-AR.md) at the integrated
+F32 build finds the first different row-zero observation in layer 2
+routed expert outputs. Input, router, IDs, weights and shared result
+agree. After 32 identical choices the next score vector changes.
+The first different greedy choice is index 52. This remains an open
+cross-width correctness issue. Keep the separate October and prefill
+comparisons open. No policy, inference or service change.
+
+## December 18 — Actual Q2 C8 predictor handoff
+
+[Reproduce the 8K diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#c8-predictor-transition-at-8k).
+All 3,072 output IDs and the eight prompt frontiers per run matched.
+Each of 24 cold prompts ran for four chunks without a decode start.
+Only the automatic-depth opt-in reused the predictor at call 94.
+Proposals rose from 686 to 687 with 330 accepted and 99 calls in all
+three runs. The last user still needed six calls. Keep the experiment
+opt-in. There is no measured speed benefit. Four controller and
+scheduler tests passed in both Debug and ASan/UBSan, along with
+222 C8 tests. Halo is released.
+
+## December 18 — Serial prefill and C8 completion
+
+[Replay and definitions](../tools/qualification/qwen-mtp-confidence/README.md#c8-prompt-ownership-and-final-decode-batches).
+Five Q2 probes show 40 serial cold prompts, 160 chunks, zero in-turn
+decode starts and widths 1–8 after release. Separate HTTP replays
+cover 40 Q2 and 44 Q4 cold turns. The new asynchronous CPU cases
+exercise a first miss at full capacity and verify every decode row.
+Five repeats passed in Debug and five under ASan/UBSan.
+
+Of 1,024 output IDs, 75 remain after the first MTP user finishes
+versus 28 in AR. The last MTP user needs six solo calls for eight IDs.
+Across 11 ordinary cohorts the median duration spread is 459 ms in AR
+and 1,221 ms with narrow MTP. This locates an imbalance on this input.
+No new GPU timing, production policy change or speedup claim.
+
+## December 18 — Q2 C8 verifier clocks
+
+[Ordinary Halo replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-verifier-phase-clocks)
+on `dd2656a98`, eight simultaneous 8192-token prompts, cold-exclusive,
+native 16K capacity, prefix retention off, TG128 per user. Pooled
+PP/aggregate TG in tokens/s were AR 1158.94/88.41 · Narrow MTP 1156.96/87.26 · Narrow MTP + joined down 1158.54/87.26.
+Against narrow MTP, joined down changed pooled PP by +0.136%, aggregate TG by +0.007% and wall output by +0.108%. It won 2 of four decode pairs.
+Aggregate TG with joined down was -1.295% relative to AR. All 11,264 output IDs matched.
+With joined down, median time to the first token event was 6.98 s for slot 1 and 57.72 s for slot 8. This includes queue time. The combined screen failed.
+Keep the verifier option isolated from prefill. Promotion requires
+device cancellation and task quality evidence.
+
+## December 18 — Q2 down selection at C8
+
+The [eight-user verifier comparison](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-verifier-down-audit)
+at `dd2656a98` saw 8 serial cold turns and 32 prompt chunks in each
+arm. Decode resumed between turns and never started inside one.
+All 1,024 IDs, prompt states and logits matched. Across the 77 calls
+with eight users, joining the routed down for 76 full targets reduced
+Q2 down submissions from 7,392 to 3,744. Both epilogues remained.
+The last 15-position target kept the original split. This opt-in
+changes MTP decode only. Host counts do not measure throughput.
+
+## December 18 — Q2 C8 serial prefill and decode paths
+
+[Reproduce the diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#c8-host-submissions).
+On Halo, the Q2 MTP observer recorded eight FIFO turns with four
+2048-token chunks each. Zero decode starts or other prompt chunks
+occurred within any cold turn. The first batch after each release
+served 1 through 8 eligible users. The same 1,024 IDs came from 694
+target rows plus 330 accepted drafts. The 47 device images and 52,364
+selected submissions match the historical profile at full target width.
+The older kernel timings identify work to investigate. This diagnostic
+does not measure a speed change. No scheduling or provider defaults changed.
+
+## December 17 — Q2 C8 four-chunk turns
+
+For eight distinct Q2 prompts of 8192 tokens each, all 96 cold chunks
+across three separate traces ran serially. Each prompt held ownership
+through all four chunks. No new decode started inside a cold turn.
+One decode batch ran between successive prompts, reaching eight rows
+after the last release.
+
+Independent review and [local replay](../tools/qualification/qwen-mtp-confidence/README.md#four-chunk-c8-credit-review)
+confirmed the same prompt routes and all 14,336 output IDs. At native
+16K capacity with retention off, the eleven ordinary cohorts yielded
+pooled PP/aggregate TG in tokens/s of AR 1153.28/88.23, MTP 1152.17/86.28, MTP narrow 1151.41/86.55.
+The decode-only variant won all four pairs against MTP (+0.304%
+pooled TG), saving 35.93 ms per cohort. PP moved by -0.066% with
+overlapping ranges. Only the wall criterion failed (-0.005%).
+Keep the decode gain separate. The variant stays opt-in and its
+aggregate TG is 1.911% below AR.
+The [full target breakdown](../tools/qualification/qwen-mtp-confidence/README.md#full-two-position-verification-at-eight-users)
+uses a separate earlier build. Keep its profiled dispatch costs apart
+from these timings. Device cancellation and task quality remain open.
+
+## December 17 — Q2 C8 credit recheck
+
+The [second independent review](../tools/qualification/qwen-mtp-confidence/README.md#fixed-c8-credit-recheck)
+passed with seven raw grant differences and identical effective targets.
+The initial rejection remains below. The executable pair was unchanged.
+All three probes ran eight FIFO cold turns each with no decode starts
+during ownership, followed by eligible decode batches of one to eight.
+The separate 8K traces cover multiple chunks. The scheduler continues
+to serialize suffix prefill on actual partial hits while allowing
+eligible decode outside cold ownership. Full hits skip prefill.
+
+Eleven ordinary runs on Halo Q2 with 2048 tokens per user yielded
+pooled PP/aggregate TG in tokens/s of AR 1387.68/90.39, MTP 1387.08/93.04
+and MTP narrow 1387.95/93.32. The narrower groups improved all four
+decode pairs (+0.303% pooled), with +0.172% pooled wall output and
++0.063% PP. The prefill ranges overlap. All 14,336 IDs matched.
+The switch affects decode alone. Keep it opt-in until ordinary 8K,
+device cancellation and task checks are available.
+
+A host fixture exercises cancellation with a pending paired state.
+Only the two published IDs reached the cancelled consumer. Seven peers
+finished. Two failed drain attempts retained ownership until an explicit
+retry. Eight focused tests passed three times each in ordinary and
+ASan/UBSan builds. This includes asynchronous one, four and eight
+partial restores with three chunks per suffix, and two SSD suites.
+These are host fixtures with synthetic providers.
+
+## December 17 — Fixed Q2 C8 prompt ownership
+
+On Halo, all 24 observed 2048-token prompts ran one at a time under
+the default cold-exclusive scheduler. Batch widths resumed at 1 through
+8 after release. The eight retained 8K probes also passed the stricter
+check across 64 grants and 256 chunks. It matches every submit to its
+owner and return, rejects gaps and checks each release precedes decode.
+The host regression suite covers asynchronous execution, preparation,
+backpressure, SSD and mixed arrivals. Five tests passed three times
+each in normal and sanitizer builds. LeakSanitizer required execution
+outside the traced sandbox.
+
+The [offline report](../tools/qualification/qwen-mtp-confidence/README.md#fixed-c8-serial-prompt-comparison)
+reproduces the independent review failure. At seven MTP calls, some
+reserved outputs differed between six and eight. The observed target
+widths, cursors, users and emitted counts agree on all 93 calls. The
+14 cohorts matched all 14,336 reference IDs. Only the eleven unwrapped
+cohorts contribute rates. In pooled PP/aggregate TG tokens/s, AR reached
+1388.78/90.46, MTP 1387.67/92.97 and narrow MTP 1386.91/93.47.
+All four paired decode comparisons favored the narrow selector. Its
+prefill changes had mixed signs. Keep these diagnostic numbers separate
+from C1, 8K and task quality. No change to production or defaults.
+
+## December 17 — Q2 narrower MTP groups
+
+G01.B/C, ECO-P0-02/05. The [narrow probe](../tools/qualification/qwen-mtp-confidence/README.md#narrower-q2-verification)
+increased paired verifier calls from 76 to 87 per 99-call cohort.
+On Halo, `5711c91c6` used the `c8d173849` dispatch change. Only
+`LIE_DIAG_QWEN_GDN_NARROW` varied in order off, on, on, off.
+Each process received eight 8K physical prompts, cold-exclusive
+chunk 2K, capacity 16K, no cache and greedy TG128 per user. All
+32 grants ran serially. No new decode started within any grant.
+All 4,096 output IDs and the 135 prompt sections per user matched.
+Each cohort accepted 330 of 686 proposals.
+
+The 11 extra pair calls saved 62.91 and 63.03 ms. Four mixed groups
+in the tail cost 8.50 and 8.36 ms more. Calls 88 and 90 account
+for most of that increase. The cost of the 76 unchanged full pairs
+moved by +34.90 and −23.17 ms. Shared service across all 99 calls
+fell by 21.10 and 77.88 ms. Treat these as diagnostic intervals.
+Keep the option off pending ordinary matched timings and state checks.
+
+The first freeze rejected different whole-image hashes. Comparing
+all 47 native device images showed identical code, constants, kernel
+metadata and normalized symbol bindings. Compilation-unit identities
+and linker indices differ. Compact links preserve their own native
+payloads. The client link still warns about mixed libcrypto versions.
+Both external release scans were empty. No service was changed.
+
+## December 17 — Last position with eight Q2 users
+
+G01.B/C, ECO-P0-02/05. Both released [width probes](#december-17--q2-decode-by-batch-width)
+used deferred GDN for decode calls 8–83. At call 84 all eight users
+were present. User 7 had one token left at position 8,319. The
+provider reported 15 target positions and switched to ordinary
+verification. Call 85 retained seven users with 14 target positions.
+The change occurred after serial prefill, before the first retirement.
+
+The CPU ownership test replays the previous two acceptance vectors
+with independent scalar state for each user. Four pending updates
+must materialize once. A second flush for the seven survivors must
+do nothing. Normal and three ASan/UBSan runs passed. These counts
+belong to the fixture. The device trace establishes dispatch shape
+and output, without measuring individual device drains. No provider
+or scheduler default changed.
+
+## December 17 — Q2 decode by batch width
+
+G01.B/C, ECO-P0-02/05. [Clocks and replay](../tools/qualification/qwen-mtp-confidence/README.md#decode-service-by-width).
+The [ordinary balanced comparison](#december-17--rebuilt-q2-c8-controls)
+on Halo `e689239b5` remains the reference. For 1,024 output IDs,
+automatic MTP reduced mean per-user participation in decode calls by
+299.76 ms. Time spent in calls without that user rose by 492.72 ms.
+This accounts for 192.95 ms more shared service per cohort, from the
+unrounded clocks. The time-weighted width was 7.75 AR and 7.42 MTP.
+
+The separate ABBA probes recorded one duration per completed batch.
+All 32 prompt turns held their four chunks with zero new decode.
+Each group resumed with eight rows after its last cold prompt. The
+rates below divide total tokens by summed service across two probes
+per mode. The ID counts and calls are per cohort.
+
+| Decode stage | AR calls | MTP calls | AR IDs | MTP IDs | AR tokens/s | MTP tokens/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Between cold grants | 7 | 7 | 28 | 41 | 61.04 | 59.06 |
+| Eight active rows | 121 | 77 | 968 | 908 | 91.69 | 94.50 |
+| After the first completion | 7 | 15 | 28 | 75 | 69.14 | 64.40 |
+
+MTP had six singleton calls in its tail. The three six-row calls cost
+about 340 ms together. The prompt path stayed fixed. The stage token
+mix differs, so no individual kernel or preferred width follows from
+these probes. The full-cohort diagnostic gap of +45.99 ms differs
+from the ordinary +192.95 ms. Do not mix the two populations.
+
+Evidence `evidence/g01-q2-c8-width-cost-20261217-r1/`. The local linker
+warned about libcrypto major versions. All 47 device images matched.
+The original review exited 1 because the legacy trace parser rejected
+the new G01_COST line. The CPU replay reproduces the failure and keeps
+the frozen reviewer intact. The corrected parser sends only those
+lines to the timing check. All 468 shared intervals reconciled with
+per-user clocks, output IDs, proposal counts and prompt sections.
+All 177 C8 tests passed. No kernel or automatic policy change.
+
+## December 17 — Q2 corrected tasks at one and eight slots
+
+G01.B/C, ECO-P0-05. [Offline replay and scope](../tools/qualification/qwen-mtp-confidence/README.md#matched-q2-corrected-requests).
+The eight single-user controls used the same Halo Q2 probe from
+`c3e7edde6` as the earlier C8 cohort. Each fresh process consumed the
+same 8,192 physical IDs as its C8 row in four 2,048-token chunks with
+no KV reuse. All 128 observed sections per user matched at prefill
+return, including logits. All 331 output IDs and eight stops matched
+in AR. Filter omitted UV, deduplication used the wrong order, paths
+retained file.txt and order placed Eve before Gus in both modes.
+These failures reproduce without peers. The comparison cannot isolate
+a shared model, template or implementation issue.
+
+Local evidence `evidence/g01-q2-c1-corrected-20261217-r1/` includes the
+frozen plan, probe logs, 69 checked hashes, independent review, two
+external scans and four offline regression tests. Both scheduler CTests
+passed in the normal and ASan/UBSan builds. The first sandboxed run
+exited 8 because LeakSanitizer could not inspect the processes. The
+unrestricted repeat passed with leak detection. In the six-plus-two
+fixture, FAIR started seven decode batches inside incomplete prefills,
+SWEEP three and cold-exclusive zero. One batch ran between owners in
+cold-exclusive and eight rows resumed. These controls supply no GPU
+timings. No change to scheduling policy or kernel defaults.
+
+## December 17 — Two Q4 chat controls with natural stopping
+
+The [native chat replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/projection/natural/README.md)
+checks two 14,336-token inputs against the shared Qwen template.
+C1 AR build `170342c0c` ran with only the prefill observer. The
+decoder wrapper and token forcing were absent. All four requests
+stopped naturally, with identical answers within each task. Both
+profiles returned the corrected label VIOLET-42 (six IDs) and
+the single integer remaining = 362 in JSON (twelve IDs). Every late
+chunk selected 96 wide-down submissions in the extended profile
+and zero in the control. No late GDN panel or HC deferral in either.
+No automatic promotion, throughput or broader quality claim.
+
+Local evidence `evidence/g01-q4-natural-14k-20261217-r1` includes the
+rejected offline prompt length, the two corrected fixtures and a
+local linker warning about libcrypto major versions. The remote
+identity, four runs, review, collection, closure and independent
+grading all passed. Four focused fixture tests passed. The previous
+projection audit also passed after sharing the closure check.
+
+## December 17 — Separate Q4 prompt projections
+
+The [projection crossover](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/projection/README.md)
+replayed 252 score vectors in four C1 AR walks with one decoder.
+Both original endpoints matched 63/63 previous hashes each. The 14K
+margin for ID 11 over 248068 fell from +2.161860 to +0.072769 with
+only the gate/up change, +0.224381 with only down and −0.321753 with
+both. Only the combination flipped this choice. At layer zero of the
+10K frontier the relative L2 error in the ten observed expert outputs
+fell from 1.249697% to 0.055639% against a local F64 calculation on
+the same quantized weights. No speed or broad quality conclusion.
+Keep the two late prefill candidates separate from decode policy.
+
+Evidence `evidence/g01-q4-projection-20261217-r1` includes the failed
+initial link identity check, the corrected build with an identical HIP
+section, the released run and the failing stripped-environment replay
+(missing NumPy). The replay with the retained NumPy 2.4.6 path matched
+the receipt byte for byte. Five negative and positive controls passed.
+The scheduler remains unchanged. The retained Spark service replay
+confirmed 118 observations and two three-chunk cold intervals without
+a new decode. No live service was queried or changed for that replay.
+
+## December 17 — Resume eligible peers after cold release
+
+The [owner-clock replay](../tools/qualification/qwen-mtp-confidence/c8_http_pause.py)
+checks the same RAM and SSD traces, without a new GPU run. A cancelled
+cold turn lasted 3.23–3.28 s and the replacement 5.52–5.57 s. In each
+trace the waiting peers resumed within 35 µs of the relevant release.
+With RAM the replacement already had its final capture. On SSD seven
+eligible rows resumed first, then the replacement joined after its
+capture. Time from release to eight rows included three AR or two MTP
+peer batches. The 244.05 / 249.95 ms intervals cannot be attributed
+to disk writes alone. These diagnostic observations are specific to
+the four runs. Reproduce with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_http_pause.py evidence --table`.
+
+## December 17 — Q2 C8 HTTP SSD restart
+
+On the Halo `e689239b5` observer the default eight-slot policy
+kept all prefill turns serial after restart. Each mode wrote two SSD
+states, closed the first server and repeated the same HTTP bodies as
+the RAM control. We observed 10 cold turns, 21 provider prefill calls
+and zero new decode dispatches under cold ownership per mode. Six
+ongoing streams resumed after cancellation in chunk two. Request
+nine received 429. The 2,851-token hit skipped prefill. The partial
+hit restored 2,787 tokens and kept one turn for all four suffix chunks,
+with three peer decode batches between chunks. AR reached 43 eight-row
+batches and MTP 20. Both matched all 720 control IDs per mode.
+These diagnostic counts do not measure throughput or task quality.
+
+The [fixture](../tools/qualification/qwen-mtp-confidence/c8_http_ssd.py)
+reuses the released RAM driver and audits separately restarted job
+IDs. The [offline report](../tools/qualification/qwen-mtp-confidence/c8_http_ssd_result.py)
+recounts cold intervals and checks both sealed inventories, the cache
+source, output hashes and retirement of private files. Run
+`bash evidence/g01-q2-c8-http-ssd-20261217-r2/restart.sh` for the
+release chain, table and offline regression suite. The first AR
+status reader failed on a server-exit schema. Its corrected read
+passed independently of the observer. No provider or scheduler change.
+
+## December 17 — Eight-slot SSD fallbacks on the host
+
+The [synthetic core SSD fixtures](../tests/test_core_ssd.c) hold the
+first read until eight slots are occupied, then check every chunk
+against the scheduler trace. With a full hit and a partial hit they
+restore 8 tokens and compute 60. With an injected read error they
+compute all 68 and require eight exclusive cold turns. Each case
+delivers eight output tokens and drains the store. A failed mutating
+upload still fails the core in a separate control.
+
+The first fixture used different token IDs that rendered as the same
+byte. The two KVC tests missed the read barrier (CTest exit 8).
+Distinct literal bytes fixed the fixture. The three tests passed
+10 repetitions each and five each under ASan/UBSan. Logs and exit
+codes are in `evidence/g01-c8-ssd-serial-host-20261217-r1/`. This
+uses the synthetic executor and private temporary stores only. It
+does not qualify real-model SSD reuse or measure device performance.
+
+## December 17 — Staggered Q2 HTTP turns
+
+The private Halo server linked from `e689239b5` used the ordinary
+`cold-exclusive` default. Each AR and MTP trial ran 13 HTTP attempts
+with eight slots, 16K context, 2K chunks, automatic RAM and live
+retention disabled. Eleven requests finished, the ninth concurrent
+client received `429 queue_full` and one client disconnected inside
+its second cold chunk. Six peers resumed in the first eligible batch.
+
+| HTTP Q2 C8 | Cold turns | Prefill calls | Decode starts during cold turns | Suffix batches | Eight-row batches | Disconnect to retirement (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 10 | 21 | 0 | 2 | 47 | 1761.40 |
+| MTP | 10 | 21 | 0 | 2 | 23 | 1769.52 |
+
+All 42 calls stayed in prompt order, including two cancelled calls.
+Each full hit restored 2,851 tokens and skipped prefill. Each partial
+hit restored 2,787 of 8,215 tokens. Its four remaining chunks excluded
+other prompts while permitting two decode batches between chunks.
+The executor counters agreed with the scheduler events and physical
+token counts. All 11 completed streams matched across modes (720 IDs
+each way). The six concurrent prompts had indistinguishable outputs,
+so no client name is inferred from arrival order.
+
+The compressed observer failed before readiness during extraction.
+The native observer kept all 47 device images byte-identical to the
+application. Both releases and command histories are retained. Run
+`bash evidence/g01-q2-c8-http-turns-20261217-r2/restart.sh` for offline
+verification. See [the audit](../tools/qualification/qwen-mtp-confidence/c8_http_turns_result.py)
+and [coordination history](COORDINATION.md#december-17--native-q2-observer-released).
+One repetitive trace per mode establishes scheduling order. Latency
+percentiles, task quality, other backends and SSD require separate evidence.
+
+## December 17 — Mixed Q2 C8 prompt traces
+
+Halo `e689239b5`, direct core on the original Q2 weights. Four
+instrumented runs covered direct and corrected tasks in AR and MTP
+with automatic phase selectors, native 16K capacity, 2K chunks,
+thinking off and normal stop handling up to TG128. Each process
+seeded four 2K prefixes in RAM, then submitted eight 8K prompts.
+Exclude the seeds and their output from the following counts.
+
+| Mode | Cold turns | Validated RAM suffixes | Serial chunks | Matching states and outputs | Direct | Corrected |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 8 | 8 | 56 | 16/16 | 8/8 | 4/8 |
+| MTP | 8 | 8 | 56 | 16/16 | 8/8 | 4/8 |
+
+All 16 cold turns finished four chunks each without an intervening
+prompt or decode. All 16 partial hits finished three chunks each
+without another prompt advancing. Each cohort allowed a two-, four-
+and six-row decode between suffix chunks and reached eight rows.
+Reconstruction by event and job ID agreed with the independent
+review and the per-user cached and computed token counts. Four
+corrected tasks failed in both modes as in the cold control (filter,
+deduplicate, paths and order). The probes establish no speed result.
+
+The [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#mixed-c8-prompt-replay)
+checks the four released probes and chains to the earlier cold
+evidence. The mixed HTTP, SSD, cancellation and staggered cases
+still need separate evidence for this rebuilt candidate.
+
+## December 17 — Rebuilt Q2 C8 controls
+
+The provider, benchmark and probe were built together from `e689239b5`.
+On Halo, the core selected cold-exclusive scheduling without a policy
+override. Each direct process ran eight distinct 8K inputs, 2K chunks,
+16K native context, no reuse, greedy TG128, thinking on. Pooled rates
+in tokens/s use four balanced cohorts of 65,536 PP and 1,024 TG each.
+
+| Q2 C8 | Explicit PP | Automatic PP | Explicit TG | Automatic TG |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 1152.52 | 1154.24 | 88.55 | 88.31 |
+| MTP | 1151.06 | 1151.58 | 86.80 | 86.87 |
+
+Automatic leaves four C8 selectors unset on the same tuned build.
+The AR and MTP prefill difference was 0.23%. The remaining 1.64%
+MTP decode deficit accompanies 99 calls at 119.07 ms per call,
+versus 135 calls at 85.89 ms in AR. At this workload MTP needs a
+mean of 117.12 ms to match AR service time. All 128 timed sequences
+matched the earlier cold controls, including proposal counts.
+
+Four separate probes captured 32 exclusive prompt intervals and
+128 chunks with no interleaved prefill or new decode. One decode
+batch followed each release. Width rose from one to eight. All
+127 common target sections per user and the prompt logits matched
+across modes. These results cover the direct Halo core only.
+
+Replay the [linked controls](../tools/qualification/qwen-mtp-confidence/README.md#rebuilt-eight-user-controls)
+from `evidence/g01-q2-c8-integrated-20261217-r1/`. The initial
+payload identity assertion failed. Rechecking loaded sections and
+normalized symbols across 47 gfx1151 images passed, with distinct
+linker metadata. The first LeakSanitizer selector check failed under
+ptrace and passed outside it. All failures and exit codes are retained.
+
+## December 17 — Mixed eight-slot prefill regression
+
+The C17 region fixture holds the first resumed prompt at a device
+fence, admits seven peers and then lets the provider proceed. The
+three cases restore one, four alternating or all eight prefixes. Each
+request computes three chunks. The test associates events with the
+admission ID, checks that the same prompt owns all three chunks, and
+rejects a decode start during a cold turn. Restore notifications alone
+do not grant another prompt a turn. This exercises the default core
+policy with a synthetic provider.
+
+The region lifetime, owner retirement, mixed arrival and reactive
+preparation tests passed five repetitions and three ASan/UBSan
+repetitions. Logs and exit codes are in
+`evidence/g01-q2-c8-mixed-turns-20261217-r1/core-{normal,sanitized}.*`.
+
+## December 17 — Q2 C8 verification per executor
+
+The [fixed-prompt comparison](#december-17--q2-c8-verifier-comparison-with-serial-prefill),
+[HC numerical checks](#halo-hc-numerical-coverage-on-december-17) and
+[mixed task results](#december-17--q2-serial-task-quality) support
+selecting the verifier paths on the measured gfx1151 allocation.
+This keeps AR and C1 unchanged. The two independent defaults are
+bound at executor construction, alongside the separate prompt choices.
+The former process-wide GDN selector could not carry an instance-specific
+default. The packed HC choice no longer reads the environment in the
+inner projection loop.
+
+Only the existing Q2 grouped verification routes can consume the flags.
+GDN still requires eight eligible two-position speculative rows. Packed HC
+up requires 9–16 target positions and the expected F16 projection.
+Retain the existing fallback, cancellation and pending-state rules.
+The [host fixture](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-verification-at-fixed-prompt-selection)
+tested the unset policy, all 16 masks, nonmatching widths, context,
+vision, geometry and non-target routes. Both source contracts and the
+sanitized selector fixture passed. The adapter, engine and batch host
+objects compiled in isolation. Rebuild the entire provider and client
+together before qualification because the internal options layout
+changed. This commit does not replace a running service.
+
+## December 17 — Q2 C8 verifier comparison with serial prefill
+
+Halo `c3e7edde6`, original weights, direct core with one 8K prompt
+at a time, eight slots, chunk 2K, native 16K capacity, greedy TG128
+per user, no KV reuse. All five configurations used Panel16 and
+deferred prompt HC. Only target verification changed within MTP.
+Aggregate tokens/s count 65,536 PP and 1,024 TG per fresh process.
+
+| Fixed Q2 prefill | Pooled PP | Median PP | Pooled TG | Median TG | Calls per cohort | Mean ms per call |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR | 1151.58 | 1151.58 | 88.45 | 88.45 | 135 | 85.76 |
+| MTP | 1152.74 | 1151.83 | 78.75 | 78.76 | 99 | 131.35 |
+| MTP + GDN | 1151.94 | 1152.00 | 83.13 | 83.08 | 99 | 124.42 |
+| MTP + HC | 1151.94 | 1151.81 | 81.92 | 81.96 | 99 | 126.27 |
+| MTP + GDN and HC | 1152.28 | 1152.48 | 86.71 | 86.73 | 99 | 119.29 |
+
+Two AR brackets and four balanced orders of the MTP choices. GDN
+improved TG by 5.57%, packed HC by 4.02% and both by 10.11%. Every
+choice won four of four against ordinary verification and cleared
+the prior 2.160% spread. PP changes were within 0.07% in magnitude,
+inside the prior 1.361% spread. Combined TG ranged from 86.41 to
+86.96, still 1.96% below pooled AR. The same 330 of 686 proposals
+were accepted. At fixed call count the break-even cost is 116.95 ms.
+
+All 18,432 timed IDs matched. Five untimed probes showed 40 serial
+cold intervals with no competing prompt or decode start, 160 chunks,
+eight eligible rows after each last prompt and 76 GDN pairs per
+enabled probe. All 127 shared non-cursor sections per user and all
+135 MTP sections matched. Use the [earlier HC trace](#q2-c8-packed-hc-with-deferred-gdn-on-december-17)
+for device-level evidence on that build. The current probes check
+host events. The four corrected-task failures remain open.
+
+[Replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-verification-at-fixed-prompt-selection)
+in `evidence/g01-q2-c8-decode-serial-20261217-r1/`. The initial
+preflight comparison treated a tuple and its JSON list as different
+(exit 1). The corrected list comparison passed before admission. The
+first Pages check rejected a two-entry executable manifest (exit 1).
+Retaining both native and observer identities from the authenticated
+link record reconciled all four identities without changing a trial.
+The [closed window](COORDINATION.md#december-17--q2-serial-verifier-comparison)
+used explicit switches on the earlier binary.
+
+## December 17 — Automatic C8 Q2 prompt selection
+
+The [six-order comparison](#december-17--matched-q2-ar-and-mtp)
+measured a 1.75% MTP prefill gain, beyond the previous 1.36% control
+spread. All six orders favored the combined prompt path. The earlier
+two-order result alone was inconclusive. The [cold task](#december-17--q2-serial-task-quality)
+and [RAM](#december-17--q2-partial-ram-results) comparisons preserved
+the same IDs and grades, including the same four corrected errors.
+
+Enable the measured pair for optimized Halo Q2 lazy shared-target MTP
+text prefill at width eight, 16K capacity, 2K chunks and offsets
+0/2048/4096/6144. Preserve both diagnostic overrides. The provider
+and SSD policy use the same allocation guard. Existing per-call
+guards still exclude verification, correction, decode, steering and
+vision. No change to AR, C1, other capacities or the verifier selectors.
+
+The [CPU procedure](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-c8-prompt-check)
+passed for the unset defaults and 16 explicit combinations. The
+matched composition changed the host engine only among the three
+translation units compared. Both engine and adapter host objects
+compiled with the existing flags. Four shape and source checks and
+two instrumented shape checks passed. Private logs are in
+`evidence/g01-q2-c8-decode-serial-20261217-r1/`. The first automatic
+fixture invocation lacked the generated executor header (exit 1).
+Including that header in the matched composition fixed the fixture.
+Full GPU qualification of the rebuilt automatic default is pending.
+
+## December 17 — Serial turns for restored suffixes
+
+G01.C, C17 core, synthetic providers. Starting from `dd1551cc6`,
+`eight_slots_serialize_reused_suffix` in
+[`test_core_execution.c`](../tests/test_core_execution.c) exposed a cold
+grant while a restored suffix still owned an outstanding region. CTest
+exited 8. The earlier real RAM case had only a single synchronous suffix
+chunk and could not exercise this wait.
+
+The default multi-slot policy now holds one prompt turn, including across
+region fences. Only cold ownership pauses all decode. A complete restore
+can still decode while the suffix waits. The cancellation control holds a
+second suffix back through numerical retirement. Explicit FAIR and SWEEP
+remain diagnostic controls. No model or kernel changed.
+
+Local logs under `evidence/g01-q2-c8-decode-serial-20261217-r1/` include
+`region-original`, `serial-repeat`, `serial-san`, and `extended-{normal,sanitizer}`.
+The four scheduling, region and preparation cases passed 12 normal and
+five ASan/UBSan repetitions. The broader suite including HTTP, bench,
+MTP credits, resident state and SSD passed 21/21 in both builds (exit 0).
+To repeat the targeted checks use a Debug host build and repeat with
+`-DLIE_SANITIZERS=ON`.
+
+```sh
+cmake --build "$build" --target test-core-execution test-core-scheduler test-core-preparation test-core-preparation-owner -j3
+ctest --test-dir "$build" --output-on-failure -R '^(expert-stream-core-region-lifetimes|core-scheduler-mixed-arrival|core-preparation-reactive|core-preparation-owner-retirement)$'
+```
+
+Previous GPU receipts and the concurrent decoder campaign still describe
+the earlier binary. The new mixed multi-chunk case needs a real-provider
+check before any production qualification.
+
+## December 17 — Q2 partial RAM results
+
+Halo G01.B/C, `c3e7edde6`. The [diagnostic client](../tools/qualification/qwen-mtp-confidence/README.md#q2-eight-user-partial-ram-diagnostic)
+used separate warmup witnesses and the same 47 GPU images as the cold
+task controls. Logs in `evidence/g01-q2-c8-mixed-ram-20261217-r1/`.
+The first local compile used the log tail by mistake and exited 1.
+The full source compiled and linked. The linker warned about possible
+libcrypto.so.3 and .4 coexistence. Masked identity and all six runs passed.
+
+| Q2 C8 RAM | Restored IDs | New IDs | States matching cold | Streams matching cold | Direct | Corrected |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 98304 | 32768 | 16/16 | 16/16 | 8/8 | 4/8 |
+| MTP | 98304 | 32768 | 16/16 | 16/16 | 8/8 | 4/8 |
+| MTP + prompt | 98304 | 32768 | 16/16 | 16/16 | 8/8 | 4/8 |
+
+Each setting covers 16 users over two separate eight-user groups. Each
+6,144-token seed held a cold grant for all three chunks. Every validated
+RAM hit computed just its 2,048-token suffix without taking a cold grant.
+One completed suffix at a time, one decode batch between consecutive
+suffixes and eight rows at peak. Live and disk reuse were disabled.
+The one-chunk observations do not impose a new policy for longer suffixes.
+All typed state sections, output IDs, stop reasons and grades matched the
+cold controls. The same four corrected cases failed. No timing comparison.
+
+## December 17 — Mixed RAM reuse at capacity
+
+The [scheduler test](../tests/test_core_scheduler.c) fills eight slots
+while the first cold dispatch is held at a barrier. With cache enabled
+for every job, six misses each acquired an exclusive grant spanning four
+chunks. A full RAM hit used no prefill. The partial RAM hit processed just
+its final two tokens. Neither restored request acquired a cold grant.
+No decode started inside a grant. This fixture uses the real C core and
+a synthetic provider. The RAM result is independent of the cold GPU probes.
+
+Logs in `evidence/g01-q2-c8-mixed-ram-20261217-r1/`. The two scheduler
+CTest cases passed ten repetitions each. The traced sanitizer attempt
+exited 8 because LeakSanitizer rejected ptrace. Five repetitions each
+passed outside ptrace with ASan, UBSan and leak detection enabled.
+
+## December 17 — Q2 serial task quality
+
+G01.B/C on Halo `c3e7edde6`. The [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-eight-user-tasks-with-ordinary-stops)
+uses `evidence/g01-q2-c8-task-serial-20261217-r1/`. The unmodified default
+multi-user policy served the eight 8K inputs of each probe in FIFO order.
+Across 64 owners and 256 chunks there were zero overlapping cold prompts
+and zero decode starts during a grant. One batch resumed between prompts.
+The first batch after the last release contained eight rows in every run.
+
+| Q2 C8 probe | Direct | Corrected | Output IDs | Streams matching AR | Accepted / proposed | GDN C8 pairs |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 8/8 | 4/8 | 596 | 16/16 | n/a | 0 |
+| MTP | 8/8 | 4/8 | 596 | 16/16 | 287/306 | 0 |
+| MTP + prompt | 8/8 | 4/8 | 596 | 16/16 | 287/306 | 0 |
+| MTP + prompt + verifier | 8/8 | 4/8 | 596 | 16/16 | 287/306 | 15 |
+
+The prompt switches select Panel16 and deferred HC. The verifier arm
+adds GDN pairing and requests packed HC. Only the GDN pairs have a
+direct full-width dispatch witness here. All 127 shared state sections
+per user matched at prefill completion, including logits. All 135 MTP
+sections matched across the three MTP arms. No phase rates from probes.
+
+Each mode passed 12 of 16 unique cases. Four corrected arrays had wrong
+values in every mode. Filter omitted UV, deduplication changed order,
+paths included file.txt and order interchanged Eve and Gus. Comparable
+output under these selectors leaves the shared errors open. This test
+does not qualify partial KV reuse, long-context retention or HTTP.
+
+## December 17 — Matched Q2 AR and MTP
+
+G01.B/C on Halo `c3e7edde6`. The [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#matched-q2-ar-and-mtp-with-eight-serial-prompts)
+uses `evidence/g01-q2-c8-mode-serial-20261217-r1/`. Six orders of three
+modes used the preceding bench executable with the default cold-exclusive
+policy. Each of eight users supplied a distinct 8,192-token prompt in four
+chunks of 2,048 and received 128 generated tokens. Native 16K context,
+no cache reuse. Phase rates in tokens/s, with one charge per completed
+batch.
+
+| Eight-user Q2 | Pooled PP | Median PP | Pooled TG | Median TG | Calls per cohort | Mean ms per call |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 1152.10 | 1151.65 | 88.29 | 88.37 | 135 | 85.92 |
+| MTP | 1132.80 | 1132.91 | 78.58 | 78.70 | 99 | 131.63 |
+| MTP + Panel16 and HC | 1152.65 | 1152.49 | 78.74 | 78.75 | 99 | 131.36 |
+
+The prefill-only switches raised pooled MTP PP from 1132.80 to 1152.65
+(+1.75%) against 1152.10 AR. Aggregate TG was 88.29 AR, 78.58
+ordinary MTP and 78.74 with both switches. The two switches left the
+verification path unchanged.
+
+The prefill gain repeated in all six orders and exceeded the preceding
+1.361% control spread. The +0.20% pooled TG change between MTP modes
+stayed inside the separate 2.160% spread. Both MTP arms
+accepted 330 of 686 proposals per cohort. Their 99 calls cost more
+than the 135 AR calls. To match AR with the combined prefill selection
+would require 117.16 ms per call, a 10.81% reduction at fixed output.
+The two prompt switches remain available independently. No change
+to the default or the decoder follows from this measurement.
+
+All 144 timed outputs matched. The three separate probes showed
+24 complete FIFO prompt intervals and zero conflicting starts.
+One batch resumed between owners. The eighth release admitted eight
+decode rows. All 127 common non-cursor sections per user matched,
+including the logits. Both MTP captures matched on all 135 sections.
+The older short HTTP fixture could not exercise the 16K / 2K selector.
+The long fixture reproduced the original 16 task inputs before
+extension, then verified 131,072 physical IDs with both encoders.
+Long task grades and partial KV restore still require model runs.
+
+## December 17 — Eight serial Q2 prompts
+
+G01.B/C on Halo `c3e7edde6`.
+[Replay the C8 checks](../tools/qualification/qwen-mtp-confidence/README.md#eight-serial-q2-prompts-on-december-17).
+With KV reuse off, all eight cold owners held four consecutive 2,048-token
+chunks in both traces. Zero competing prefill or decode starts occurred
+inside the 16 intervals. One batch ran in each gap, with all eligible
+users. Both runs reached eight rows, 99 decode calls and 694 rows total.
+All eight prompt states and logits matched. The diagnostic probes are
+separate from the timed processes.
+
+| Q2 MTP at 16K capacity | Pooled PP | Aggregate TG | PP vs off | TG vs off |
+| --- | ---: | ---: | ---: | ---: |
+| Off | 1140.93 | 79.60 | control | control |
+| Panel16 | 1146.34 | 78.64 | +0.47% | -1.22% |
+| Deferred HC | 1143.18 | 78.45 | +0.20% | -1.44% |
+| Both | 1153.17 | 78.42 | +1.07% | -1.49% |
+
+Two starts per setting. The combined path improved PP in both
+orders but fell below the +1.26% follow-up criterion. The controls
+varied by 1.36% PP and 2.16% TG. Both selectors remain available
+independently for prefill. The TG observation alone cannot identify
+a decode regression. The CPU fixture verifies selection separately
+for target prefill, speculative verification, correction and decode.
+All 64 timed output streams and per-user speculation counts matched
+the current control and the December 16 FAIR archive. Each cohort
+accepted 330 of 686 proposals. No task, restore or AR speed claim.
+
+## December 17 — Automatic Q4 verification and scheduler recheck
+
+[Automatic replay](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q4-selection)
+on Halo `c3e7edde6` measured ordinary versus automatic C1 AR at
+1,718.95 / 28.99 and 1,733.65 / 29.00 PP / TG in tokens/s.
+The four PP pairs improved. Paired PP gained 0.917% versus a 0.151%
+control spread. TG changed +0.033% within 0.163% spread. Both phase
+times summed per turn fell from 5,608.73 to 5,595.05 ms at the median.
+MTP brackets measured 1,738.32 / 37.21 and 1,734.19 / 37.20.
+All 43 streams and the three probe frontiers matched their references.
+The nine HTTP checks below were on the previous build.
+
+The initial whole-image equality check failed. The new benchmark
+and server match each other. Relative to the prior build, all 47
+objects match on code, allocated data and normalized symbols.
+Compilation unit identifiers changed. The raw hashes remain distinct.
+The link warning about libcrypto.so.4 and libcrypto.so.3 persists.
+
+Separate CPU rechecks with six active decoders and two arriving
+prompts gave 7, 3 and 0 decode starts inside incomplete prefill on
+FAIR, SWEEP and cold-exclusive. The default resumed one batch between
+prompts and reached eight rows. The Q4 C8 HTTP replay again checks
+44 exclusive intervals, including four groups of eight. These are
+retained HTTP traces, separate from the new C1 GPU comparison.
+
+## December 17 — Shared automatic AR key selection on Halo
+
+The optimized gfx1151 build selects early key loads on the first
+dense AR block for the two qualified Antirez layouts. The existing
+C1, native 4,096-position and scatter guards stay in place. A zero
+diagnostic override still selects ordinary loads. The four matched
+Q4 pairs below used explicit selection on the previous build.
+The masked provider built successfully. Both attention launch tests,
+the composed source contract and the two scheduler tests passed
+in Debug and under ASan/UBSan. Eight cold arrivals still take FIFO
+ownership one prompt at a time in the CPU fixture.
+
+## December 17 — Q4 AR key loading
+
+The [Q4 controls](../tools/qualification/qwen-mtp-confidence/README.md#q4-ar-control-and-http-confirmation)
+on Halo at `3cd7e3c8f` improved all four paired PP measurements at
+2,048 tokens. The paired median rose 0.802% with TG inside the observed
+spread. The candidate matched AR logits, typed snapshot and output
+IDs. Nine HTTP responses passed on three distinct tasks. The earlier
+unmatched first-load results remain open. No multi-user policy changed.
+
+## December 17 — Automatic Q2 AR verification
+
+The [integrated replay](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-selection)
+on `3cd7e3c8f` compared forced ordinary loads with the automatic
+prefetch path in four pairs. AR PP rose from 1,682.33 to 1,697.66
+tokens/s. The paired median improved 0.908% against a 0.404% control
+spread. TG moved from 30.76 to 30.72, paired median −0.045%. The
+median sum of the two measured phases fell 4.50 ms. Pair A took
+2.45 ms longer and the other three pairs improved.
+
+The first link audit counted only direct calls and failed. Both
+attention entries load through function pointers. The revised check
+located both loads and three untimed captures showed twelve returned
+target submissions each. Ordinary AR took the ordinary entry, automatic
+AR and MTP took prefetch. All 43 jobs matched their 128 reference IDs.
+The three captures matched the earlier full vocabulary and typed state
+by mode. Thirty measured turns had a zero process read upper bound.
+Keep the earlier HTTP controls separate. This does not qualify Q4,
+long prompts or deployment.
+
+## December 17 — Q2 AR C1 key loading
+
+On `d5d67001f` a counterbalanced comparison isolated the same F32 key
+load used by the MTP target. All four AR prefill pairs improved, with
+a median gain of 0.934% against 0.266% control spread. The paired TG
+median moved −0.053%. All 43 jobs matched their 128 reference IDs.
+The AR captures agreed on 248,320 logits and all 128 state sections.
+Nine HTTP tasks passed on the same HIP payload. See the [replay
+instructions](../tools/qualification/qwen-mtp-confidence/README.md#q2-ar-control-and-http-confirmation).
+
+The automatic C17 decision runs after the four-head dense plan and AR
+scatter selection. The optimized gfx1151 provider passes the Antirez
+IQ2_XXS / IQ2_XXS / Q2_K and C1 stack checks to the selector.
+At 4,096 positions this permits the first 2,048-row prefill to use
+`AttentionScalarHeadQuadScatter` in AR. Later chunks, Q4, MTP,
+multi-user work and other capacities retain their prior defaults.
+These rates describe the explicit selection on the earlier build.
+
+## December 17 — Serial cold prompts at direct core creation
+
+The C17 core now starts with cold exclusion for two through eight
+configured slots. The native benchmark shares that width rule. Direct
+C1 stays on FAIR and the server keeps its existing cold policy.
+The [scheduler contract](reference/ABI.md#multi-user-benchmark-scheduling)
+explains explicit FAIR and SWEEP controls and the validated KV exception.
+
+The eight-prompt CPU fixture failed on `95a12d83f` with the old default.
+It now checks FIFO ownership across three chunks per prompt without
+calling the policy setter, including a case that grows to eight decode
+rows. In the six-plus-two control, decode began 7 times under FAIR,
+3 under SWEEP and 0 under cold exclusion while a cold prompt was
+incomplete. One batch ran between exclusive owners. Three test targets
+that intentionally overlap peer I/O now request FAIR explicitly.
+All 27 selected targets passed in both Debug and ASan/UBSan. These
+CPU fixtures test scheduling and make no new throughput claim.
+
+## December 17 — Automatic Q4 C8 route on original weights
+
+The [private host observer](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q4-c8-dispatch)
+on `a80caeb7a` confirmed 12 grouped launches per initial 2K prompt
+in both automatic arms and zero in both forced-off controls. All
+32/32 streams matched the earlier native AR controls. The 135 AR
+and 79 MTP executor calls per cohort also match across the two
+builds. MTP accepted 471 of 539 drafts on both settings. No new
+speed or general quality claim. The earlier HTTP trace covered
+multi-chunk exclusion. This run observed the new selector on the
+shared core with one full chunk per prompt.
+
+Private logs in `evidence/g01-q4-c8-auto-20261217-r1/`. The initial
+preflight assumed an HTTP-only receipt field. The second checked
+the native process groups and KFD plus live ports separately. Two
+polls preceded admission. A local syntax error was corrected before
+freezing. A check for direct calls missed the indirect launcher.
+The relocation and runtime counts confirmed that path. The masked
+links retained the libcrypto version warning. Local hash checks
+record the later fixture-only change separately from the provider
+inputs. Final replay, release and inventory checks passed.
+
+## December 17 — Select grouped Q4 prefill per cold owner
+
+The [provider contract](reference/ABI.md#q4-c8-dense-prefill-control)
+separates table eligibility at load time from the actual first call of
+an exclusive prompt. The decode selection stays independent. The
+multi-user core still releases exclusivity only after the whole cold
+prompt or safe retirement. A validated KV reuse keeps its exemption.
+
+Under `evidence/g01-q4-c8-auto-20261217-r1/`, the missing scope failed
+`red` with CTest exit 8. The scheduler fixture now checks each of the
+eight first chunks, a refused call, RAM retention and idle transitions
+through FAIR, cold exclusion and SWEEP. The scheduler, SSD identity and
+two attention fixtures passed five repetitions each in Debug and with
+ASan/UBSan (`normal-final`, `san-final`). The composed source contract
+passed (`recipe`). These are host checks. The measured rates below
+belong to the earlier forced arms.
+
+## December 17 — Q4 C8 cold-exclusive timings
+
+The [native replay](../tools/qualification/qwen-mtp-confidence/README.md#eight-user-q4-cold-exclusive-timing-replay)
+uses the `3b3ea9ea5` client and unchanged `3a881efe6` HIP image on
+Halo. Both policy records show `cold-exclusive`. Eight distinct PP2048
+prompts, TG128 per user, 16K capacity, no KV reuse, sealed row table
+on all arms. The selector `LIE_DIAG_QWEN_Q4_C8_F32_PREFILL` changes the
+first dense prefill only. Each cell below pools four cohorts per arm.
+
+| Mode | PP off / on (tok/s) | Aggregate TG off / on (tok/s) | Mean cohort time off / on (s) |
+|---|---:|---:|---:|
+| AR | 1,436.35 / 1,589.72 | 72.15 / 72.12 | 25.775 / 24.679 |
+| MTP | 1,437.14 / 1,589.99 | 85.95 / 85.81 | 23.531 / 22.455 |
+
+PP passed independently of TG in both orders. The improvements
+were 12.70% and 8.66% for AR, 10.51% and 10.76% for MTP. All 64
+paired prompt jobs ran faster. No repeatable TG improvement. Each
+MTP cohort accepted 471/539 drafts with 79 executor calls versus
+135 AR calls. All 128 output streams matched the AR control. The
+[HTTP trace](#december-17--q4-http-cold-intervals) tests multi-chunk
+ownership separately. Keep the gain scoped to this configuration.
+The diagnostic opt-in also allows runs without the sealed table and
+with explicit FAIR, where results were mixed. Qualify an automatic
+selection separately before changing the default.
+
+Local archive `evidence/g01-q4-c8-exclusive-20261217-r1/`. The initial
+offline plan size check failed at 30,000 bytes. The unchanged 32,625-byte
+plan passed after correcting that local limit to 32,768 within the
+64 KiB transport bound. The masked relink retained a libcrypto version
+warning. Submission, review, external checks and archive replay passed.
+The first offline replay ran 114 checks. A subsequent clock regression
+fixture brings the total to 115. All 128 rows have valid admission
+waits, first output times and completion times. The benchmark measures
+from each submission to the first token-bearing event it observes.
+For user eight the median fell from 11.932 to 10.997 s in AR and from
+13.517 to 12.444 s in MTP. With grouped prefill, the corresponding
+queue medians were 9.586 and 10.686 s. The last user waits longer
+in MTP despite the faster aggregate decode. Each setting has four
+samples per user. Do not infer tail latency or HTTP timing from them.
+
+## December 17 — Eight cold prompts with active decode demand
+
+The real core with the synthetic provider in
+[`cold_fifo_at_capacity`](../tests/test_core_scheduler.c) now checks
+two output patterns. All eight prompts enter behind a barrier. Each
+holds the owner across three two-token chunks in FIFO order. One-token
+requests retire immediately. With successive output budgets of eight
+down to one the eligible decode batch grows from one to eight rows.
+Check every job ID, chunk boundary and decode completion before the
+next acquisition. The test rejects a decode start during a cold prompt.
+
+Run `ctest --test-dir BUILD --repeat until-fail:10 -R '^core-scheduler-mixed-arrival$' --output-on-failure`.
+The final fixture passed ten times in Debug and ten with ASan/UBSan.
+An earlier traced run failed at LeakSanitizer startup. Untraced runs
+kept leak detection enabled. Logs under
+`evidence/g01-q4-c8-exclusive-20261217-r1/cold-*` are CPU checks only.
+
+## December 17 — Q4 HTTP cold intervals
+
+The retained server objects from `3a881efe6` ran with the original Halo
+Q4 weights, 16,384 positions, 2,048-token chunks and eight slots. No
+scheduler override, live reuse, RAM snapshots or SSD retention. Test
+both settings of `LIE_DIAG_QWEN_Q4_C8_F32_PREFILL` under AR and MTP.
+Each arm completed three controls and eight simultaneous copies of the
+typed-tool request. Every prompt had a partial second chunk. The host
+trace shows zero peer prefill or decode starts in 44 cold intervals.
+Each gap in the concurrent cohort contained one decode batch, growing
+from one to seven rows. After the last release AR reached eight rows
+ten times and MTP three times in each corresponding arm.
+
+All 44 outputs passed the task checks and matched the corresponding
+AR control IDs. MTP accepted 60/91 proposals in both settings.
+Each enabled arm recorded 132 grouped head submissions, all on the
+first chunk, versus zero in either control. Tracing affects elapsed
+time. Keep the option experimental and the earlier FAIR measurements
+separate from this check of server semantics.
+
+The original review expected the second provider argument to equal the
+suffix size. The core passes `j->fed + add` in
+[`core_prefill_execute.c`](../src/core_prefill_execute.c). The frozen
+review and supervisor exited 1. The corrected offline review and six
+fixture tests passed without repeating inference. The archive helper
+initially imported a namesake of Python's inspect module. Renaming that
+private status script restored verification. See
+[replay instructions](../tools/qualification/qwen-mtp-confidence/README.md#eight-user-q4-http-replay)
+and [closure](COORDINATION.md#december-17--q4-cold-ownership-and-prefill-quality).
+
+## December 17 — Match the server policy in multi-user core samples
+
+The direct core benchmark previously inherited FAIR. A single-chunk
+eight-user timing cannot establish exclusive ownership between chunks.
+The [multi-user client](reference/ABI.md#multi-user-benchmark-scheduling)
+now applies the server default at admission setup and verifies the effective
+policy at readiness. Keep the earlier timings under their original policies.
+The C1 corpus walk, model paths, public core default and HTTP default stay
+unchanged. This change carries no throughput claim.
+
+Local checks under `evidence/g01-q4-c8-http-20261217-r1/policy-*` cover
+eight two-chunk jobs in the native contract, four-chunk AR and MTP fixtures,
+Chat choices, diagnostic controls and rejection of mismatched reports.
+The two scheduler and four frontend/HTTP/native CTests passed normally and
+with ASan/UBSan. The Python core suite passed 41 tests in each build and
+skipped the optional matplotlib case. LeakSanitizer initially rejected the
+traced environment. The retry outside tracing kept leak checks enabled.
+All these tests use CPU fixtures.
+
+## December 17 — Q4 C8 dense prefill selection
+
+The December 12 private experiment improved prefill in both orders
+under FAIR and cold exclusion. Its aggregate TG loss exceeded the
+original allowance in three of the four comparisons. Keep those
+outcomes. The [new option](reference/ABI.md#q4-c8-dense-prefill-control)
+routes the measured geometry through the existing F32 prompt plan
+without borrowing a C1 MTP flag or changing any decode selector.
+AR and shared MTP target prefill can be measured independently.
+
+The pre-change composition test failed with CTest exit 8. After
+the change both launch fixtures, the expert route, the composed
+source contract and SSD identity passed. The four executable cases
+also passed with ASan/UBSan. Syntax checks of both generated host
+translation units passed with a narrowing warning in HcProjection.
+These checks do not qualify device execution or rates.
+
+Two native GPU runs at `3a881efe6` now cover the option. See
+[commands and replay](../tools/qualification/qwen-mtp-confidence/README.md#native-prompt-selector-december-17)
+and local `evidence/g01-q4-c8-prompt-20261217-r{1,2}/`. Both plans
+kept the same prompts across AR and MTP and evaluated each phase
+separately. R1 PP gains of 22.43% AR and 15.29% MTP were smaller
+than the control spreads. R2 reversed the order and measured
+−2.42% AR and −7.70% MTP. All 128 streams of 128 IDs match their
+AR controls. Every MTP cohort accepted 471 of 539 drafts. There
+were 79 executor calls with MTP and 135 with AR, with either setting.
+Neither phase passed its own timing criterion. Keep the independent
+prefill option and the original decode policy. The 96 scalar dense
+observations in each cohort precede the grouped F32 decision. The
+timing records cannot attribute individual stalls to I/O or kernels.
+
+The [paired host probe](../tools/qualification/qwen-mtp-confidence/README.md#per-prompt-crossover-inside-one-process)
+in `evidence/g01-q4-c8-cross-20261217-r1/` isolates prompt selection
+within a loaded instance. It confirms 192 grouped triple-head
+submissions in 16 enabled prompts and zero in 16 controls. All
+32 output streams, draft counts and batch counts match the native
+cohorts. Total call time improves in 7/8 AR and 6/8 MTP pairs. Time
+outside the reader wait improves in 8/8 for each mode. The median
+reductions outside the wait are 114.03 ms AR and 112.34 ms MTP.
+Keep all waits in user-facing results. Separate read residency
+qualification is needed before choosing an automatic default.
+The host relink preserved the HIP image and inherited the libcrypto
+3/4 linker warning. Both masked build identity and original-weight
+execution passed.
+
+The [independent page reconstruction](../tools/qualification/row-backing/residency/README.md#independent-q4-c8-page-sets)
+resets n-gram history at each C8 user boundary. Predicted demand
+is 33,815–34,063 distinct 4 KiB pages per prompt. Process reads
+exceeded this footprint in 11 of 32 observations and were zero
+in six. Reconcile issued jobs and physical page residency before
+assigning these reads to a specific cause.
+
+The [worker survey](../tools/qualification/row-backing/residency/README.md#c8-worker-reads)
+in `evidence/g01-q4-c8-residency-20261217-r1/` confirmed all 32 input
+signatures, output streams and decode counts. Of 79,470 initially
+missing pages needed after row hits, 79,440 fall in encoded extents.
+On all 32 prompts the workers' input blocks account for the process
+read bytes. Total call time improved on 6/8 AR and 4/8 MTP pairs.
+Time outside the reader wait improved on every pair. The median
+reductions there were 112.79 ms AR and 113.34 ms MTP. The survey
+adds its own cost. Keep the uninstrumented phase results above.
+The isolated environment lacked both HOME and XDG_CACHE_HOME.
+The older C8 run used an existing 102,400,491,520-byte row table.
+Both its data and receipt still match the recorded metadata.
+
+The [native backed comparison](../tools/qualification/qwen-mtp-confidence/README.md#native-c8-prefill-with-a-sealed-row-table)
+in `evidence/g01-q4-c8-backed-20261217-r1/` restores the verified row
+table on all eight commands with no creation or scratch. MTP prefill
+passes both pairs (+9.01% and +8.88%) and the spread check. The AR
+pairs improve by 48.68% and 8.97%, but the 28.82% pooled change falls
+below the 36.35% spread. The eight first-control jobs took 1.86–2.16 s
+each. The second control took 1.40–1.41 s each. Retain the slow runs.
+Aggregate TG changes by +0.89% AR and +0.10% MTP, with no decoder
+change. All 64 streams, proposals and batch counts match the original
+native control by mode. The first local freeze compared the checkout
+revision to the build ID and failed. The corrected script checks each
+revision independently before launch.
+
+The reverse order in `evidence/g01-q4-c8-backed-20261217-r2/`
+kept the executable and all inputs. AR passes its PP screen with
++8.87% and +8.77%. Aggregate AR TG is 72.13 tok/s in both arms.
+MTP PP gains 5.08% in one pair and loses 0.49% in the other.
+Six of the eight jobs in the second enabled MTP cohort take
+1.40–1.53 s. Native timings lack row readiness counters, so the
+exact cause of those particular delays remains unverified.
+
+Across both orders, 32/32 AR and 26/32 MTP jobs have lower prefill
+times. The paired median reductions are 114.97 ms and 112.88 ms.
+All 128 output streams, draft and batch counts match by user and
+mode. Keep the route available for both prefill modes independently
+of decode. The outstanding timing check concerns PP itself.
+The archived C1 HTTP answers for recall, integer JSON and typed tools
+still pass the original checks. Validate C8 execution and continuation
+on those prompts before any automatic promotion. Run
+`bash evidence/g01-q4-c8-backed-20261217-r2/restart.sh` to reconstruct
+the results. The C1 replay at the end of that script uses no GPU.
+
+## December 17 — Q4 expert arithmetic under matched decode
+
+The [component replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/components/README.md)
+compares raw scores before forcing identical continuation tokens.
+At 14K the logit difference for 11 versus 248068 falls from
++2.16186 to −0.32175 without requiring either the GDN panel or HC
+deferral. All extended variants agree at all 35 later short-control
+positions. At 10K–18K on the held-out corpus, wide and full agree at
+640/640 positions. Against the automatic cutoff mean negative log
+likelihood rises by 0.000993 and top-1 matches fall from 50 to 47.
+Keep the prefill paths available independently of decode and retain
+the default until the numerical and quality gates are resolved.
+
+The first submission failed on a forbidden forced stop token.
+The corrected inputs preserve all decision prefixes. All 11 new
+commands and the review passed. The previous binary was relinked
+with a host observer. Its HIP image is unchanged. No throughput was
+collected for acceptance. The local replay passed 47 CPU tests and
+reconstructed both the 12K and component reports byte for byte.
+
+## December 17 — Q4 prefill state and the first choice at 12K
+
+The [crossed prefill controls](../tools/qualification/row-backing/residency/late/profile/integrated/choices/README.md)
+changed only the fifth or sixth 2,048-token block. The 12K prompt
+ends with the same physical IDs in every case. The first generated
+ID is 11 with the original profile, 198 with either block changed
+alone, and 1789 with both changed. The decoder remained AR in all
+six runs. This result separates the inherited prefix effect from
+dispatch in the current block. Preserve the prefill candidate.
+Investigate the increase in next-token loss at four of the five
+sampled boundaries before promotion.
+
+All six commands passed. Original review and submission exited 1.
+The offline verifier recovers the original FP32 values before
+comparison with the log normalizer. Seven decimal conversions
+explain the failure. The original reviewer and error remain
+archived. The synthetic C test passed normally and with ASan and
+UBSan outside ptrace after a LeakSanitizer startup failure under
+ptrace. The link still warns about two libcrypto versions. All
+28 offline tests passed. The earlier score, integrated timing
+and shared MTP receipts replayed byte for byte.
+
+## December 17 — Isolate shared MTP target prefill on the fifth Q4 chunk
+
+The [provider edit](../adapters/gufo-state/qwen-q4-mtp-late-prefill-edits.json)
+keeps the previous trial intact and adds an independently selectable
+comparison for the two remaining late operations. Only the guarded
+gfx1151 C1 lazy target prompt qualifies. It must pass both the
+shared-prompt and automatic Q4 checks. Existing individual GDN and
+residual overrides remain available. No change to decode, predictor,
+Q2, C8 or default selection. Both Q4 recipes enter the dispatch receipt.
+
+The two modified translation units compiled against the measured
+provider inputs with GPUs masked. The five focused host checks passed,
+including the two composed-source tests and the saved-state identity
+check. The sanitizer build's three executable tests initially failed
+under ptrace and passed outside it with leak detection intact. The
+new native build on `170342c0c` subsequently passed both masked
+preflights. The linker warned about libcrypto.so.4 and libcrypto.so.3.
+Both local clients and the two remote executables reported the expected
+build identity. No compatibility claim for other systems follows.
+
+The [shared target comparison](../tools/qualification/row-backing/residency/late/profile/integrated/README.md#separate-mtp-prefill-paths-at-10k)
+retains the two prefill improvements individually and together.
+MTP median PP rose from 1378.08 to 1398.83 tok/s with both operations.
+The two TG changes were +1.267% and −0.233%. All timed and diagnostic
+streams agree, including AR. Six natural stops passed. Preserve
+the independent decode path and the existing default pending broader
+qualification. Replay with `shared/shared_result.py` from the linked
+instructions. The following earlier comparison used `d4b7a1403`.
+
+## December 17 — Check the Q4 prefill cutoff on the integrated client
+
+The [10K comparison](../tools/qualification/row-backing/residency/late/profile/integrated/README.md)
+on `d4b7a1403` measured the entire prompt and free TG128 separately.
+AR PP rose from 1039.65 to 1382.43 tok/s and MTP PP from 1075.15
+to 1375.69. AR TG was mixed. MTP TG fell from 33.92 to 33.22 with
+five more decode calls on a different continuation. The two profiles
+agree across AR and MTP within each setting. All eight independently
+graded chat outputs passed. The result supports retaining the prefill
+route while the wider quality and duration checks remain open.
+
+On the fifth block the extended AR observer counted 36 GDN panel,
+47 deferred HC resume and 96 wide down submissions. The MTP observer
+counted 0, 0 and 96. This identifies two additional session checks
+in the late prefill path. No inference about their individual speed
+contribution follows from the combined profile comparison.
+
+## December 17 — Separate Q4 prompt eligibility from decode timing
+
+The [matched AR continuation](../tools/qualification/row-backing/residency/late/profile/forced/README.md)
+on Halo compares the original Q4 C1 8K profile with its extension
+through the fifth 2,048-token block. In four fresh 10K runs the
+prefill benefit repeated in both orders. Forced decode did not show
+a consistent direction. Mean loss rose 0.00362 nats on this fixed
+128-token stream. Free generation and natural-stop quality remain
+separate gates.
+
+The integrated option belongs to each executor's prefill settings.
+Its C17 selector matches the experimental predicate and independent
+expectations on 54,526,160 cases. The optimized engine and executor
+objects compiled with matching generated headers. The ordinary
+host route, source composition and SSD identity tests pass. The
+route and identity tests also pass with sanitizers. Early checks
+selected format-only source and then used stale headers. The
+corrected check composes all selected headers and both translation
+units together. A pre-existing narrowing warning at max_half_cols
+remains. No integrated GPU qualification or default change is implied.
+
+## December 17 — Matched Q4 expert inputs in the fifth block
+
+The [10K comparison](../tools/qualification/row-backing/residency/late/profile/experts/README.md)
+matched all 30 weight slices, 2,560 input values and the ten routed
+expert IDs. All six full logits hashes matched the earlier controls
+within each profile. On this one layer-zero row, the extended path
+reduced relative down error from 1.24970% to 0.05564% against F64
+arithmetic on the same stored weights. Both standard activation
+conversions to Q8_1 contribute. Independent scalar decoding checked
+90 products. The first end marker also differs between the two TG128
+walks. The automatic C1 selector remains unchanged pending wider
+quality and same-work timing checks. This probe contributes no rates.
+
+## December 17 — Q4 AR decisions at 10K
+
+The [fifth-block diagnostic](../tools/qualification/row-backing/residency/late/profile/README.md#fifth-block-decisions-at-10k)
+reproduced the greedy change after IDs `[11, 198]` on a fresh prompt.
+The score margin for 11 over 1789 moved from +0.112916 to −0.037869.
+The panel, deferred residual and expert ordering controls left the
+three score rows unchanged within each profile. The two expert paths
+still differ in gate/up arithmetic and down projection. Two pre-rendered
+10K task checks passed under both profiles after the original chat
+control failed before inference. Keep the 8K cutoff pending separate
+numerical checks and broader qualification. No production change.
+
+## December 17 — Integrated F32 attention on Point
+
+The [native benchmark](benchmarks/models/qwen3.8-flash-next/strix-point/README.md#integrated-f32-attention-on-point)
+on `9e624ce1b` recovered 6.20% PP at C1 and 6.24% at C8 over the
+December scalar control. Output IDs and both logit hashes agree per
+width. The October gap and cross-width difference remain. Two
+ASan/UBSan planner tests and the CMake composition check passed. The
+generated Halo source and numerical identity match the parent.
+The separate host counter recorded 12 successful submissions at C1
+and 96 at C8 on an identical HIP payload. It contributed no timings.
+Both runs passed two independent post-release scans each.
+
+## December 17 — Shared F32 attention on Point
+
+The [F32 comparison](benchmarks/models/qwen3.8-flash-next/strix-point/README.md#shared-f32-attention-on-point)
+reproduces the December control's IDs and logit hashes per width with
+6.23% higher C1 and 6.15% higher C8 aggregate prefill throughput. The
+diagnostic still trails October by about 10%. No default changed. The
+replay rejects altered device objects, output IDs and frontier hashes.
+Point's original lock was released and the router remained inactive.
+
+## December 17 — Point prefill attribution
+
+The [controlled Point comparison](benchmarks/models/qwen3.8-flash-next/strix-point/README.md#isolating-the-point-prefill-loss)
+keeps the original UD shards, image, batch policy and device objects.
+Switching only the first-block attention route recovers the historical
+speed in the diagnostic. Both output streams still diverge. Keep the
+F32 correction and the Point qualification open. The fresh external
+check found the lock free and KFD empty. No service changes.
+
+## December 17 — Routed prefill shapes
+
+The [offline breakdown](../tools/qualification/qwen-mtp-confidence/README.md#routed-work-and-hyperconnections)
+checks every expert launch in six historical traces. The Q2 grid and
+kernel sequence match in AR and MTP across both sources. Q4 agrees
+between modes on the common source. In the latter comparison, Q2
+packing accounts for 14.26 ms of the 34.17 ms AR expert gap. Gate/up
+and down together account for the remaining 19.92 ms before rounding.
+Other work and gaps account for a further 39.99 ms on this older build.
+These costs do not predict a speedup or characterize the new default.
+All 430 offline tests passed. No GPU activity or runtime changes.
+
+## December 17 — Automatic Q2 first-block dispatch
+
+The [first-block protocol and offline replay](../tools/qualification/qwen-mtp-confidence/README.md#first-q2-residual-at-c1)
+now cover the trial, an HTTP quality screen and the default. The
+trial server on `3f7fb6094` passed three checks in each of AR, MTP
+control and MTP trial. Both MTP arms agreed on recall, structured
+arithmetic, the typed tool request and completion and proposal counts.
+These nine results cover three specific prompts, 3051–3369 tokens.
+
+On gfx1151, `d5d67001f` enables the residual path at zero prefix for
+the eligible original Q2 C1 lazy MTP target, 2048 rows and capacity
+4096. Set `LIE_DIAG_QWEN_Q2_MTP_SHORT_HC=0` to restore the control.
+AR already used the path. The separate key-prefetch switch stays
+opt-in given the mixed native results below. Q4 is unchanged.
+
+| Private core witness on the same binary | PP tokens/s | TG tokens/s |
+| --- | ---: | ---: |
+| AR | 1686.43 | 30.733 |
+| MTP explicit control | 1679.57 | 37.353 |
+| MTP default | 1698.11 | 37.346 |
+
+The two matched PP changes were +0.98% and +1.23%. TG moved in
+opposite directions. All three captures matched the trial frontiers,
+including the 46 producer/resume pairs in AR and default MTP. Each of
+27 jobs matched all 128 archived IDs. Only the diagnostic processes
+captured state. The rates above use two process medians per arm,
+three measured jobs each. No claim for long allocation, C8 or release
+throughput follows from these private links.
+
+Both post-release checks passed. Independent replay checked all 47
+HTTP and 68 automatic artifacts. LLVM compression preserved all
+device bundles. Across builds only six relative router descriptor
+offsets moved in the compared code and read-only sections. All 1,381
+kernel signatures matched. The Halo G01 inventory is 30,062,727,832
+logical bytes. Only 2,043,240 bytes remain under 28 GiB. Reconcile
+retention before staging more binaries.
+
+## December 17 — First Q2 MTP residual at 2K
+
+The [controlled C1 screen](../tools/qualification/qwen-mtp-confidence/README.md#first-q2-residual-at-c1)
+on `3f7fb6094` changed just the first-block HC selector on original Q2.
+Enabling it changed 46 ordinary host submissions into 46 producer and
+46 resume calls, as in AR. All 248,320 logits matched across three
+diagnostic processes. All 135 MTP sections matched between MTP arms.
+All 27 jobs matched the 128 archived IDs. MTP drafted 78, accepted 57
+and took 71 decode calls each time.
+
+At PP2048, chunk 2048, TG128 and capacity 4096 with reuse off, MTP
+prefill improved from 1,679.57 to 1,699.32 tokens/s. The two process
+pairs gave +1.22% and +1.13%. TG went from 37.373 to 37.357 tokens/s
+(−0.125% and +0.040%). Bracketing AR gave 1,685.50 and 30.729.
+These are medians of two process medians, three measured requests
+each. Diagnostic captures and warmups are excluded. The short selector
+was opt-in on this build. The AR key-prefetch trial is separate.
+
+The review and independent replay verified 68 hashes. Both release
+scans passed. The retained stage cost 47,187,769 logical bytes. All
+30,037,747,526 campaign bytes are accounted for in sealed runs, leaving
+27,023,546 bytes under the current limit. The bench alone needs
+46,286,480 bytes. The next two windows used smaller compressed links.
+
+## December 17 — Which prefill kernels differ
+
+The [six retained GPU traces](../tools/qualification/qwen-mtp-confidence/README.md#routed-work-and-hyperconnections)
+account for one prompt per cell. On `0ac672d25`, Q2 spent 34.17 ms
+more than Q4 in the routed gate/up, packing and down kernels in AR,
+35.72 ms more in MTP. With `261df4eb9` on Q2, the prefetching MTP
+attention kernel saved 10.41 ms relative to AR, but hyperconnection
+kernels cost 15.81 ms more. The first 2K prompt is outside the C1 MTP
+residual-resume admission in `include/lie/qwen_hc_moe_next.h`. Isolate
+that condition before changing kernel defaults. The symbol comparison
+to `923475623` checks code availability only. No new GPU run.
+
+## December 17 — Native C1 prefill and decode
+
+The [integrated comparison](../tools/qualification/qwen-mtp-confidence/README.md#native-short-c1-replay)
+of `923475623` used the ordinary benchmark with no private link wrapper.
+At 2K with 4,096 positions, Q2 AR PP was 1,685.98 → 1,693.48 and
+Q4 AR PP was 1,723.50 → 1,719.16 tokens/s. MTP measured 1,679.43
+and 1,733.30 PP respectively. The predictor had zero observed dense
+prefill calls. Each process submitted the same 696 common dense calls.
+The family counters cannot identify the attention leaf or MoE work.
+Keep the setting off by default. All 24 jobs matched the archived
+output IDs and per-mode counts. Independent review, 50 artifact hashes
+and two external release scans passed. Neither a task-quality check
+nor a full allocation run was part of this comparison.
+
+The separate [long Q4 replay](../tools/qualification/row-backing/residency/README.md#q4-profile-and-mode-comparison)
+holds the profile fixed across 60 AR/MTP pairs. Output differences
+track the change of profile after 8K. The first is at token 3 of the
+10K continuation. Keep the extension experimental pending numerical
+and task evidence.
+
+## December 17 — Separate key prefetch from speculative decode
+
+The [warm-process replay](../tools/qualification/qwen-mtp-confidence/README.md#warm-process-control)
+isolates the same host redirection with the model already loaded.
+AR PP increased in both orders on both models. All 48 requests,
+including the first request per process, matched their archived
+output IDs and per-mode counts. This experiment used the private
+benchmark link. It precedes the provider change.
+
+The C17 key-load decision now accepts `LIE_DIAG_F32_AR_KEY_PREFETCH=1`
+only after ordinary dense AR scatter selection at 4,096 positions.
+This keeps MTP, the 262,273-position route, the sparse path and the
+default unchanged. Both workspace tests and the source contract pass.
+The sanitizer workspace tests passed outside the tracing sandbox
+after LeakSanitizer reported an incompatible tracer inside it. The
+host syntax check passes with the existing narrowing warning on
+`max_half_cols()`. The subsequent native comparison above covers C1.
+
+## December 17 — Point UD load and output comparison
+
+The corrected gfx1150 build `9b95a36f1` loads all four original UD
+shards and completes C1 and C8. The [matched subset](benchmarks/models/qwen3.8-flash-next/strix-point/README.md#december-17-development-replay)
+has slower prefill and divergent output at both widths. These findings
+keep ECO-P0-03 open. Independently replay the sealed Point release from
+the qualification worktree with
+`python3 -B tools/qualification/report-g01-point-ud.py evidence/g01-point-ud-20261217-r2`.
+The pinned image, shard identities, 2,048 prompt IDs, decode budget,
+precision change and container transport difference are recorded separately.
+Two external checks found no remaining client, container or lease.
+
+## December 17 — Isolate key prefetch in AR
+
+The [2K crossover](../tools/qualification/qwen-mtp-confidence/README.md#c1-key-prefetch-in-ar)
+rerouted 12 dense F32 attention calls in a private host link of
+`41dc051f6`. The AR predictor counters stayed zero. The 128 output
+IDs matched within each model and against its archived sequence in
+all 20 launches. The same HIP image reached 1,700.70 versus 1,682.31
+median Q2 PP and 30.70 versus 30.68 TG. Q4 failed the first half of
+the paired gate, including 1,132.67 PP on the first trial. Neither
+the historical 1,732.49 Q4 MTP median nor a single 1,734.54 AR launch
+establishes an AR floor. Keep the two layouts separate and repeat
+with controlled residency before changing the selector. No change
+to production, precision, KV or speculative decoding.
+
+## December 17 — Scope deferred Q2 prediction to guarded batch builds
+
+The Point build stopped in `engine.cpp` at two references to
+`SelectMtpBatchTarget`. The opt-in diagnostic introduced in `6975adca9`
+compiled its callers even when the provider omitted the batch API.
+The shared draft vocabulary now completes the head eagerly again.
+Only the existing guarded composition includes the deferred-head
+edits. This leaves the generated Halo source manifest byte-identical
+to parent `129d792a4`. Comparing against the earlier `41dc051f6`
+provider instead shows intervening engine changes.
+
+The new Point source assertion failed on the old composition. Both
+source CTests passed after the repair. The initial local CTest lookup
+failed before the toolchain path was restored. Logs are retained in
+`evidence/g01-point-ud-20261217-r{1,2}/`. These checks precede original
+weight qualification on gfx1150.
+
+## December 17 — Verify the Q4 C1 automatic cutoff after 8K
+
+The [automatic profile replay](../tools/qualification/row-backing/residency/late/profile/README.md)
+compares eight original-weight AR and MTP walks with the same HIP
+image. Enabling the profile through 20K reproduced 5,120 archived
+IDs across four trial walks. All six default continuations after 8K
+differed from the archive in both modes and orders. Prefill improved
+in four pairs, decode time in one. No pair passed all comparability
+checks. Keep the production selector unchanged pending an equal-output
+control, numerical and task checks and uninstrumented confirmation.
+The canonical report's “Q4 automatic profile beyond 8K” tables
+separate the dispatch cutoff from the prior MTP exclusions. The local
+evidence directory is `evidence/g01-q4-profile-routing-20261217-r1/`.
+
+## December 17 — Separate Q4 prefill settings in the SSD identity
+
+The real file identity routine returned the same digest with automatic
+Q4 prefill disabled and enabled in one build. The new
+`state-ssd-bound-file-identity` assertions reproduced this before the
+fix. [The SSD key](reference/STATE.md) now distinguishes the Q4/GDN
+settings on both a single file and a shared target/predictor file.
+Eight focused checks passed in normal and ASan/UBSan builds. Logs and
+the negative fixture are in `evidence/g01-q4-profile-routing-20261217-r1/`.
+This is CPU identity coverage. A cache-disabled walk cannot prove SSD
+restart behavior or attribute a prefill slowdown to the SSD store.
+
+## December 17 — Q4 shared MTP prompts after 8K
+
+The [C1 host comparison](../tools/qualification/row-backing/residency/late/README.md)
+passed independent review and offline replay. All eight walks matched
+10,240 archived token IDs and exact draft counts. Both late paths
+together cut summed PP time by 471 and 2,531 ms. Reader waits account
+for 2,032 ms of the second difference. That order missed the full TG
+gate by 32 ms. Neither path alone passed both orders. Automatic profile
+selection also changes after 8K. Keep it separate from the MTP exclusions
+in the next test. Production and the device image are unchanged.
+
+Logs in `evidence/g01-q4-late-prefill-20261217-r1/` include all 62
+verified artifacts, release and two empty post-release scans. Available
+space finished at 377.66 GiB, up 304.58 GiB net since December 16.
+The inventory charged 69.90 MiB for this stage. It leaves 275.74 MiB
+under the cumulative 28 GiB cap before any further reservation.
+
+## December 17 — Q4 page coverage from sealed walks
+
+The [offline page replay](../tools/qualification/row-backing/residency/context/README.md#prompt-pages-and-waits)
+matched all 80 page signatures. The initial missing page counts differ
+in all eight runs. At 10K–20K the prefill remainder shows a consistent
+MTP cost across both allocation arms. Test the late panel and residual
+predicates independently before considering a runtime change. The 30
+residency tests run on CPU. No GPU stage, promotion or task-quality
+claim follows from the replay.
+
+## December 17 — Halo storage after closed build maintenance
+
+The fifth pass on the Halo run volume increased available space from
+404,126,629,888 to 405,517,725,696 bytes. Btrfs verified 1,875 equal
+ranges in 245 released runs. All 1,262 file digests matched before,
+after and in an independent read. The registry stayed unchanged.
+No evidence path was removed. The 5,164,761,088 bytes shared are logical.
+The net gain on the volume was 1.30 GiB this pass and 304.59 GiB since
+the initial December 16 reading. Replay the checks with
+`python3 -B evidence/g01-157-retention-20261217-r5/verify.py`.
+
+The [cold-run checks](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+now reject a weaker reserve, oversized stage or oversized profiler allowance.
+All three invalid plans failed before creation on Halo. The read-only
+probe left G01 at 29,702,336,157 bytes against 28 GiB. Free space and
+logical headroom are independent. The uncommitted allowance before a new
+reservation was 345.64 MiB. All 407 offline confidence tests passed,
+including 12 storage tests. No model or GPU work ran for this check.
+
+## December 17 — Q4 creation cost and restore
+
+G01.B / ECO-P0-02/05. The [C1 lifetime experiment](../tools/qualification/row-backing/residency/context/README.md#session-lifetime-and-initial-mapping)
+compares a fixed initial mapping with a prompt-sized alternative. The
+core knows the prompt and the output limit before requesting a sequence.
+The experimental C17 wrappers measure acquisition and close. Production
+has no new dispatch option. The executable reuses the same HIP image.
+The prior 112 client intervals were reconciled separately.
+
+All eight 20K walks passed independent review. The 80 sessions matched
+10,240 archived IDs, snapshot lengths and final mapped sizes. Moving
+the allocation earlier removed 20 growth events. Counting acquisition,
+restore and close at the last three depths saved 6.83 and 13.74 ms in
+AR, with the full ten-request total 5.18 seconds slower in one pair.
+MTP missed the client gate in a and the combined gate in b. At 2K, a
+1,029 ms PP difference in MTP a included 1,028 ms of exposed input
+reader wait with equal initial stride. The opposite order reversed the
+sign. The effect of residence and order needs a separate control. No
+promotion or task-quality claim follows.
+
+Local receipts are under `evidence/g01-q4-context-lifecycle-20261217-r1/`.
+The original source check missed its stage argument. The initial local
+freeze stopped on an old output label. Both were corrected before the
+single admission. Release at 04:31:57 UTC, 62 sealed hashes checked,
+two empty process and KFD scans, zero retained work or reservation.
+After collecting and removing the redundant local archive, Halo had
+376.37 GiB free, down 7.77 MiB over the window. No SSD store or profiler.
+G01 retained 29,702,336,157 bytes, leaving 345.64 MiB inside the 28 GiB
+logical cap. Recheck the separate 300 GiB free reserve at admission.
+
+## December 17 — Verified duplicate data from closed Halo runs
+
+At 04:17 UTC the Halo home volume had 404,135,714,816 bytes available
+(376.38 GiB). The fourth pass recovered another 5.09 GiB on the volume.
+The net increase since December 16 was 303.30 GiB. Directory totals count
+shared extents more than once. Use free bytes on this volume to assess
+the effect of maintenance, allowing for unrelated writes.
+
+The inventory matched full SHA-256 values across 7,550 files from 258
+released experiments. Only test artifacts from before December were
+eligible. Btrfs verified equality on 5,887 destinations totaling
+9,017,505,944 logical bytes. Another 743 had shared or unclassified
+extents and were skipped. Every file passed a second digest check and
+an independent reread. The registry was unchanged, both process/KFD scans
+were empty and all five device error counters read zero. No path was
+removed. The two protected package directories remain outside the audit.
+
+Reproduce the check from this worktree with
+`python3 -B evidence/g01-157-retention-20261217-r4/verify.py`.
+The original G01 inventory remained 29,629,688,103 logical bytes.
+Keep the [cumulative and free-space checks](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+before staging. Never count deduplicated bytes as new logical allowance.
+
+## December 17 — Q4 segment growth and Halo retention
+
+G01.B / ECO-P0-02/05. The [private 20K walk](../tools/qualification/row-backing/residency/context/README.md#ten-frontier-diagnostic)
+on Halo extended the 8K experiment without changing the shipped binaries.
+The first attempt exited −6 in the first control after four increments.
+The CPU observer reproduction reached the 516-ticket limit at request
+517. The ten-increment reader now allows 1,290 tickets and both decode
+arrays allow 1,280 calls. The four-increment generated sources remain
+byte-identical. Both host configurations passed 87 walk checks and
+two context checks apiece, including sanitizer runs. The context mock
+exercised 219 injected failures through 17 possible segments.
+
+The second window used the same device image, model, PP2048, TG128,
+input IDs and protocol. All eight walks passed independent review and
+offline replay. All 10,240 IDs matched. Forty candidate sessions retired.
+The five growing sessions per candidate covered decode at 12K, prefill at
+14K and restore at 16K, 18K and 20K. Median paired PP fell 4.143 s in AR
+and 4.324 s in MTP over ten increments, in line with smaller PLE waits.
+Initial page residency differed. The summed restore time rose 13.40 ms
+and 6.00 ms respectively. MTP readiness took 1.552 s longer. Keep
+the current control. Long-lived sessions and task quality remain open.
+
+Local receipts are under `evidence/g01-q4-context-segments-20261217-r{1,2}/`.
+The 15 and 62 sealed hashes, both retirements and external scans passed.
+The second release was at 03:53:31 UTC. Both temporary transfer archives
+were discarded after verifying all members against the retained copies.
+The [three maintenance checks](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+replayed successfully. They retired 52 unused test checkpoints and shared
+equal file ranges on disk. Free space was 371.29 GiB after both windows,
+up 298.21 GiB from the original reading. G01 holds 27.59 GiB logical.
+Reconcile retained files before exhausting the remaining 414.93 MiB.
+
+## December 17 — Halo storage after the Q4 checks
+
+The final volume reading at 03:22:57 UTC was 398,689,665,024 free
+bytes (371.31 GiB), up 298.23 GiB from the December 16 starting point.
+After five more stages the G01 inventory reached 29,510,450,150 logical
+bytes. The change in free space since the previous maintenance was
+−23.53 MiB before a final pass on older executables. Keep charging full
+logical sizes to the [28 GiB limit](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run).
+
+The first registry command used the wrong shell syntax. The corrected
+read checked the latest release. The first sharing attempt stopped before
+the first range because the occupancy check counted its two readers.
+Excluding only those two descriptors in that process allowed the kernel
+to share 163 equal ranges in 83 archived executables across 76 closed
+windows. All file hashes matched before, after and on an independent
+read. The registry stayed unchanged and five device error counters read
+zero. The free-space increase was 342.01 MiB. Replay the receipt with
+`python3 -B evidence/g01-157-retention-20261217-r3/verify.py`.
+
+## December 17 — Q4 C1 session backing through 8K
+
+G01.B / ECO-P0-02/05. The [private overlay](../tools/qualification/row-backing/residency/context/README.md)
+reserved the full session and initially mapped 480 MiB AR or 520 MiB
+MTP for K, V and the raw index. Pooled keys kept their full range.
+Both CTests passed in Debug and ASan/UBSan with leak checks. The new
+fixture retires resources after 35 injected failures. A first link
+changed device image order and was rejected before staging. Replacing
+objects in isolated archives preserved the exact HIP image.
+
+All eight original Q4 processes completed. The online review expected
+one session per walk and exited 1. The supervisor also exited 1 and
+released the window. Offline review checked each increment separately
+after verification of 62 sealed hashes. All 4,096 generated IDs and
+draft counters matched the controls. Both paired prefill times fell in
+each mode, explained by lower reader waits. The median paired AR restore
+delta was +0.24 ms and MTP load was +746.06 ms. Both miss the frozen
+criteria. No growth beyond the initial mapping occurred. No promotion.
+The [timing table](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-session-backing-through-8k)
+includes the slow first MTP candidate. Preserve all failures under
+`evidence/g01-q4-context-owner-20261217-r1/`.
+
+## December 17 — Q4 context allocation and retained space
+
+G01.B / ECO-P0-02/05. The 12 target attention layers account for the
+entire 9,739,296,768-byte difference in requested GPU allocations
+between 262,273 and 4,096 positions in both earlier Q4 AR pairs.
+This is an allocation difference. It does not measure storage or
+guarantee equivalent physical savings.
+
+The [fixed-address test](../tools/qualification/row-backing/residency/README.md#fixed-address-context-growth)
+on Halo reserved 256 MiB of address space and backed two 4 KiB pages.
+A captured fill replayed across growth and a 64-byte cross-page round
+trip matched. No inference, cache-format change or speed claim.
+The CPU fixture checked both capability states, 43 injected call
+failures and one bad copy. Debug and ASan/UBSan CTests passed. The
+first leak check stopped under ptrace. It passed outside the tracer.
+16 residency and 405 MTP tests passed.
+
+The runner released at 02:44:16 UTC. All 19 sealed hashes and two
+external PID, group and KFD scans passed. The stage retained 32,798
+logical bytes with 370.99 GiB free before and after the check.
+There was 599.40 MiB of logical headroom in the 28 GiB G01 inventory
+after adding this stage to the admission count. Keep the 300 GiB free
+reserve and check the inventory again before any new admission.
+
+## HTTP and cache contract check on December 16
+
+G01.D / ECO-P0-06. The HTTP reference described stateless Responses,
+no stored Chat output and fully buffered function streams. The current
+server accepts stored Chat output, defaults to retained Responses and
+streams provisional argument fragments. Execute only validated calls.
+The historical telemetry label still says `buffered-complete-turn`.
+The record defaults in `src/http/server_options.c` are 128 records,
+256 MiB and one hour. The OpenAI page previously said 64 MiB.
+These records expire on restart. The independent KV settings default to
+live retention, automatic RAM budgeting and opt-in SSD persistence.
+Requesting automatic retention does not guarantee a cache hit.
+
+The unified tree at `1b6ec6e35` passed 17/17 targeted CTests and
+`tests/test_ssd_http.py` in each of Debug and Debug with ASan/UBSan.
+Use the CTest selection below and run the Python fixture against each
+tree's synthetic server. The SSD test checks cross-request cached-token
+usage, telemetry and refusal of incomplete configuration. These are
+CPU fixtures with no model and give no GPU timing or quality evidence.
+
+```sh
+ctest --test-dir "$build" --output-on-failure --no-tests=error \
+  -R '^(cache-ram-auto-admission|core-prefix-cache|chat-parser-wire|http-synthetic|http-context-limits|http-responses-synthetic|http-prefix-cache|http-tools-synthetic|openai-generation-state-http|openai-sampling-defaults-http|openai-generation-state-mtp-http|semantic-http-contract|stored-admission-http|semantic-mtp-http-contract|mtp-http-contract|vision-http-contract|mtp-vision-http-contract)$'
+python3 -B tests/test_ssd_http.py "$build/test-synthetic-server"
+```
+
+Local logs and exits are under `evidence/g01-http-contract-20261216-r1/`
+in the unified worktree. The roadmap Pages check passed and rejected
+copies with the old 64 MiB quota or a zero default RAM budget.
+
+## MTP selector traces on December 16
+
+Two rocprofv3 captures on `4e70ddd51` confirm the selectors reached
+the intended kernels on **all 32 full prompt chunks**. The first run
+disabled both options and the second enabled both. Each used the same
+eight 8K physical prompts, FAIR, chunk 2K, capacity 16K, cache off and
+TG128 per user. All 16 sequences (2,048 output IDs) and proposal counts
+matched the corresponding unprofiled runs. This is diagnostic evidence.
+Use the separate repeated comparison for throughput.
+
+| MTP paths | Panel16 / fused | Resume / fence | GDN + projection (ms) | HC groups (ms) | Restores | Restore (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Off | 0 / 1152 | 0 / 1472 | 4920.73 | 9463.24 | 12816 | 361.74 |
+| Both | 1152 / 0 | 1472 / 0 | 4381.28 | 9000.53 | 12816 | 361.24 |
+
+Of 427,836 ordered launches per capture, 420,901 had the same complete
+symbol and grid and workgroup dimensions at the same dispatch index.
+The 6,720 changes inside full prompt calls comprise 1,152 GDN recurrences,
+1,152 immediate projections and 1,472 each of HC producer, mix and resume.
+The other 215 changed positions are runtime copy and fill launches before
+the first embedding (dispatch 1,891). The startup multisets of symbols
+and geometry match. This does not identify memory addresses or exact
+traffic. No later changes appeared outside a full prompt block.
+
+The summed GDN and projection duration fell by 539.45 ms. The HC
+producer chains saved 614.88 ms, while the residual chains cost 152.17 ms
+more. The net HC difference was 462.71 ms using unrounded timers.
+The total of these device differences is 1,002.16 ms across the cohort.
+It cannot be subtracted from a wall clock or treated as a decode gain.
+Both settings rejected 356 proposals and launched 12,816 restore kernels.
+This leaves the decode cost and broader quality qualification open.
+
+The local receipts in `evidence/g01-c8-q2-prefill-traces-20261216-r1/`
+include two independent launch counts, full traces and the reviewer.
+The first status lookup preceded admission. The unchanged submission
+completed, with 29 verified artifacts, peak CPU 97.75 °C, strong closure,
+release and two empty retirement scans. No change to either default.
+
+## Q2 C8 deferred GDN recheck on December 16
+
+G01.B / ECO-P0-02 and ECO-P0-05. On Halo, deferring the second GDN state
+update until the speculative decision improved median MTP decode by
+**4.78%**. The paired gains were 3.29% and 6.30%. AR remained faster.
+Both MTP arms accepted 330 of 686 proposals per cohort. Neither the number
+of accepted tokens nor the number of decode calls changed between them.
+
+| Q2 C8 | PP median | TG median | TG range | Wall median (s) | Mean decode call (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR | 1152.95 | 88.61 | 87.41–89.82 | 68.725 | 85.62 |
+| MTP ordinary | 1158.26 | 78.80 | 77.67–79.94 | 69.946 | 131.28 |
+| MTP deferred | 1151.58 | 82.57 | 82.56–82.57 | 69.699 | 125.27 |
+
+These are aggregate tokens/s for eight distinct 8,192-token prompts and
+128 output tokens per user on the direct FAIR bench. PP uses 65,536 tokens
+across 32 calls. TG uses 1,024 delivered tokens. Wall is the sample clock.
+Two independent processes per arm ran in order AR, ordinary, deferred,
+deferred, ordinary, AR. An earlier instrumented run supplied dispatch
+evidence only. The original Antirez Q2 weights, native RoPE, 16K context,
+2,048-token prefill chunk and capacity, greedy output, ignored EOS and
+cold starts were fixed. There were no warmups or cache restores.
+
+Build `4e70ddd51` used shared target prefill, Panel16 and deferred HC
+in both MTP arms. Only `LIE_DIAG_QWEN_GDN_PAIR` varied between them.
+The dispatch check found 76 full two-position batches and a 15-position
+tail using the ordinary path. All 56 rows matched the archived controls,
+including 7,168 output IDs and the per-user proposal counts for each mode.
+This fixture does not establish mixed-task quality or SSD restart parity.
+
+Median PP moved by −0.58% and both paired PP changes were negative.
+Median sample time improved by 0.247 s. Both directions passed the
+predeclared TG check, the median TG gain exceeded 1.83%, the PP change
+stayed within the 1.26% loss allowance and median wall time did not grow.
+Two samples support further validation only. Keep the default unchanged.
+
+MTP used 99 decode calls per cohort against AR's 135. With that call
+count, matching pooled AR time requires 116.75 ms per call. Deferred MTP
+still cost 125.27 ms, or 0.844 s extra per cohort (−6.80% pooled TG).
+The next check must include the draft and verification work, plus small
+tail batches. Separate kernel sums from elapsed time.
+
+Rebuild `g01-halo-q2-gdn-c8-recovery-2026-12-16.json` from the unified worktree
+with `python3 -B tools/qualification/qwen-mtp-confidence/c8_gdn_recovery.py evidence`.
+Use `--table --check-table docs/PROGRESS.md` to check the table. The receipts
+in `evidence/g01-q2-gdn-c8-recovery-20261216-r1/` include all 56 verified hashes,
+the frozen review and its byte-identical replay, strong closure, release
+and two empty external scans. Peak CPU was 94.5 °C. The verified binary
+clone shared storage and the disk cache budget was zero. Available space
+on the entire volume fell by 1,474,560 bytes. No runtime default changed.
+
+## Q2 C8 target and draft work on December 16
+
+G01.B / ECO-P0-02. The same 1,024 delivered IDs cost 1,024 target
+positions in AR and 1,380 in MTP. The MTP executor grouped 694 base rows
+and 686 verification positions in 99 calls. It accepted 330 proposals.
+The remaining 356 positions explain the extra target evaluations.
+Q2 down cost about 29% more in total even though its cost per position
+was about 4% lower. A smaller call count alone cannot predict decode speed.
+
+| Trace | Targets | Positions | Draft (ms) | Full head within draft (ms) | Restore (ms) | Q2 down (ms) | Q2 down per position (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 135 | 1024 | 0.00 | 0.00 | 0.00 | 1408.17 | 1.375 |
+| MTP | 99 | 1380 | 583.27 | 294.64 | 361.90 | 1823.93 | 1.322 |
+| Off | 99 | 1380 | 584.26 | 294.82 | 361.74 | 1821.64 | 1.320 |
+| Both | 99 | 1380 | 583.44 | 294.85 | 361.24 | 1822.26 | 1.320 |
+
+These are sums of profiled kernel durations on ordinary GDN. AR and MTP
+share build `cb6048206`. Off and Both use `4e70ddd51` in MTP mode,
+with the two prefill controls disabled or enabled together. The input,
+per-user outputs and counts agree across the applicable arms. The sums
+exclude the 32 prompt blocks and include narrow groups and single calls.
+They can include adjacent buffer operations between embeddings. They
+are unsuitable for computing throughput, estimating time saved by
+deferred GDN or subtracting costs from the unprofiled comparison.
+
+Each MTP trace contains 76 targets of width 16 and 23 narrower targets.
+The latter account for 1,698–1,701 ms of summed kernel time. Each trace
+has 12,816 restore launches, one per recurrent layer per rejection.
+The draft head and restore are separate. The full head column is a
+subset of the draft column. Its 95 projections include 90 mixed batches
+and five full-only batches. Three more used only the small head.
+
+In the integrated provider, `Executor::MtpHeads` in `rocm/batch.cpp`
+projects all 248,320 logits for each row in a mixed batch. It then
+gathers the small vocabulary for some rows. The trace shows 460 such
+gathers. The reduced path uses 98,304 prefix rows plus a 1,024-row
+table. Relative to computing just those outputs, the mixed path creates
+68,536,320 additional scalar logits out of 170,099,200 in full projections.
+At least one request in each mixed group still needs every weight row.
+This ratio gives neither a bandwidth saving nor an expected speedup.
+
+A candidate could share the prefix projection, then evaluate the remaining
+vocabulary only for full rows and the exact per-session table for small
+rows. The [cost comparison](#q2-c8-mixed-vocabulary-projection-on-december-17)
+favors retaining the single projection. Preserve FP32 accumulation order,
+index remapping, tie handling and cancellation in any future variant.
+
+The device traces contain 688 draft selections. All 686 verified proposals
+are accounted for. A separate host witness agrees on 92 vector groups,
+687 base rows and 682 proposals. Four more proposals come from the seven
+single calls. Each vector group has at most one proposal per user.
+
+Two selections have no associated verification. After the first plain
+token, one eager full head runs before the next prompt chunk. When the
+second user joins, only one new predictor body runs. The vector head
+projects both rows. At the end an eager reduced head runs after output
+1,023, with just one base token left. The two projection kernels for this
+last selection cover the 98,304-row prefix and the 1,024-row table.
+
+| MTP trace | Join projection (ms) | Final projection (ms) |
+| --- | ---: | ---: |
+| MTP | 2.988 | 1.194 |
+| Off | 2.988 | 1.190 |
+| Both | 2.981 | 1.185 |
+
+The replay matches device intervals against the independently captured
+host group sizes. It excludes the predictor bodies and labels these
+numbers as projection cost only. A 4.17–4.18 ms sum cannot explain the
+whole decode gap. In the C17 controller a change in DS4 cycle mode clears
+the pending parent, and a one-token grant has no draft slot. A short
+grant may be a temporary credit limit. Any deferred head must still be
+available on demand if the next call remains serial and has room.
+
+Rebuild `g01-halo-q2-c8-decode-work-2026-12-16.json` with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_decode_work.py evidence`
+in the unified worktree. The reader verifies both retained trace windows
+and the unprofiled control, then counts all target positions, restores,
+mixed gathers and draft selections. Use `--table --check-table docs/PROGRESS.md`.
+No model run or new device trace was needed.
+
+## Q2 C8 mixed vocabulary projection on December 17
+
+G01.B / ECO-P0-02 and ECO-P0-05. Keep the single mixed projection.
+Each of the three retained MTP traces has the same 90 mixed groups
+with 679 user rows. Of those rows, 460 use a reduced vocabulary. Every
+group has a full user. The trace reader checks the compiled vector width,
+32-thread workgroup, grid, zero scratch and ordered producer, gather and
+selection kernels. It excludes the separate target vocabulary projection.
+
+| Trace | Mixed projection (ms) | Gather (ms) | Table + mask estimate (ms) | Required saving (ms) | Estimated suffix saving (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| MTP | 279.58 | 1.53 | 7.30 | 5.78 | 2.79 |
+| Off | 279.75 | 1.53 | 7.25 | 5.72 | 3.30 |
+| Both | 279.83 | 1.60 | 7.47 | 5.87 | 3.43 |
+
+Only the first two numeric columns are device timing sums. For each
+trace, multiply the sum of the median table and mask times from three
+single-user cases by 460, then subtract the measured gathers. That is
+the saving required before any extra copies, packing or submission.
+To estimate the saving on the suffix, take the difference between
+median full projections at the original width and at the number of
+full users in each group. Multiply by 150,016 / 248,320 and sum across
+groups. The estimate assumes uniform cost per vocabulary row. The
+width controls are sparse and include singleton calls. The resulting
+2.42–2.99 ms extra per cohort is a sensitivity estimate. A new kernel
+could change the tradeoff. No split kernel ran.
+
+The Q8_0 row contains 80 blocks of 34 bytes. A prefix/suffix partition
+still covers 60,788,736,000 logical weight bytes across these groups.
+Evaluating the 1,024-row tables adds 1,281,228,800 bytes of packed
+weights while avoiding 274,145,280 bytes of FP32 output stores. Staging
+and copying just the reduced users' prefixes would move another
+361,758,720 bytes. Using separate full and prefix calls instead would
+duplicate 24,064,819,200 bytes of common weights. These are tensor
+extents. Actual DRAM traffic depends on reuse and was not measured.
+
+The matched ordinary GDN MTP minus AR difference sums to +1,169.75 ms
+of profiled kernel durations. Major increases include Q2 down (+415.75),
+rollback (+361.90), draft full head (+294.64), other draft work (+288.63)
+and small GEMM (+197.03). Q8 projection (−366.71) and IQ2 gate/up
+(−115.21) offset part of that increase. The sums exclude prompt chunks
+and do not give elapsed time. Keep the unprofiled deferred GDN
+comparison separate. The observed proposal counts and outputs carry
+over from the position ledger. No new quality or throughput result.
+
+Reproduce from the unified checkout with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_mixed_head.py evidence`.
+The analysis uses the retained CSVs and produces a compact JSON report.
+It requires no GPU window, additional capture or model access.
+
+### Wide target HC up projections
+
+The same captures identify a separate cost in target verification.
+Each trace has 86 targets with 9–16 positions and 97 HC up projections
+per target. In `kernels/hip/qwen_flash/small.hip`, `SmallGemmForType`
+uses a grouped kernel for complete sets of eight and a separate kernel
+for the remainder. For 76 full targets both sets run in one launch.
+The other ten have one full set and a tail. This accounts for 8,342
+grouped submissions plus 970 tails per trace. A count by grid alone
+would include a draft launch with the same shape. The replay verifies
+target boundaries, F16 specialization, grid, SiluScale producer and
+HC mixer consumer on the same stream.
+
+| Trace | Excluded chains | Sum of timestamp overlaps (ns) | Eligible grouped kernels (ms) | Unchanged tails (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| MTP | 8 | 2,671 | 1,002.00 | 32.55 |
+| Off | 14 | 6,491 | 1,003.49 | 32.00 |
+| Both | 37 | 283,779 | 1,001.14 | 30.89 |
+
+The first strict replay failed on overlapping timestamps. Keep all
+dispatch identities, exclude the entire affected chain from these timing
+columns and report its overlaps. The earlier family totals sum individual
+kernel durations, including such records. Neither measure establishes
+concurrent execution or time saved. The remaining grouped projections
+account for about one second of kernel durations per profiled cohort.
+The December 12 packed HC trial had paired TG gains but both PP pairs
+lost and the controls drifted. Isolate `LIE_DIAG_QWEN_BATCH_HC_UP` with
+deferred GDN fixed and paired controls before considering promotion.
+Verify the actual packed kernel independently of flag or binary presence.
+Keep AR, prefill and partial tails unchanged.
+
+## December 17 — Q4 MTP readiness and graph intervals
+
+G01.B / ECO-P0-02/05. The [four-increment comparison](../tools/qualification/row-backing/residency/README.md#mtp-waits-with-the-current-gpu-image)
+measured the original Q4 GGUF on the GPU image from `41dc051f6`.
+Within each selector, blocked PLE time explains more than half of
+35/35 prefill and 5/6 decode differences of at least 100 ms. At 2K,
+two four-head trials differ by 114.36 ms in TG and just 2.02 ms inside
+GPU graphs. The reader difference is 141.86 ms. These intervals overlap.
+The prefill remainder still rises from about 1.2 s to 1.5 s after 2K.
+No dispatch, precision or storage default changed.
+
+All eight walks, 4,096 generated IDs, independent review, 62 hashes
+and external retirement passed. The first offline comparison detected
+different output reservations in one call at position 4,202. The replay
+reports those three affected TG pairs separately. It also checks
+physical read sets. Fifteen residency tests and 405 MTP tests passed.
+The earlier replay tables reproduced after resolving module discovery.
+
+The runner released at 02:24:05 UTC. The stage shared 40,611,840 bytes
+of its executable, used 74,539,671 logical bytes and left 599.43 MiB
+under the cumulative limit. Free space fell by 11.44 MiB across the
+volume. No SSD store or profiler scratch was needed. At 02:32 UTC
+read-only checks still found the Point router and Spark qualification
+server occupying their respective GPUs. Both processes were left running.
+
+## December 17 — Q4 MTP first request and repeats
+
+G01.B / ECO-P0-02/05. Keep three heads by default. On the existing
+`41dc051f6` binary the four-head prefill diagnostic gained 4.82% PP
+and 0.03% TG by median paired change over repeats. One first request
+lost 13.74% TG against a maximum allowed loss of 2%. Each of the eight
+processes ran the same prompt four times without KV reuse. All 4,096
+output IDs matched. These are C1 prepared-phase timings at 262,273
+positions, separate from the published corpus walk.
+
+The [repeat replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-mtp-first-request-and-repeats)
+verifies the failed reviewer (exit 1), its offline environment check
+(exit 0), 62 hashes and release at 01:51:47 UTC. The stage shared the
+executable and added 64,981,198 logical bytes. Free space fell by 184 KiB
+at settlement. A subsequent read-only check at 02:03 UTC confirmed
+398,355,042,304 bytes free, up 297.92 GiB from the December 16 starting
+point. The [stage budget](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+has 670.52 MiB left before the next reservation. The local transfer
+archive was retired after checking all 64 entries.
+
+In the [December 16 reader data](../tools/qualification/row-backing/residency/README.md#matched-decode-calls),
+the first 2K MTP pair requested identical offsets. One arm spent
+259.36 ms waiting during reads of initially absent pages. The other
+spent zero. Check the current binary before attributing the variation
+to that mechanism. All 405 MTP and nine residency replay tests passed
+after isolating test discovery from a sibling module with the same name.
+No inference change or deployment.
+
+## December 17 — Q4 MTP first block and storage reconciliation
+
+The 01:35 UTC read-only inventory on Halo found 398,355,263,488 bytes
+free (371.00 GiB). It counted 29,296,697,478 logical bytes under G01
+against the 28 GiB cap. The increase of 67,305,836 bytes exactly matches
+the new stage, including the 64,319,384-byte shared executable. The
+volume had 288 KiB less free at settlement than on admission. Later
+volume readings include any other writers. The
+[storage checks](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+still reserve 300 GiB free. No new SSD store was created.
+
+On the existing `41dc051f6` build, the Q4 MTP first PP2048 block at
+262,273 positions reached a median 814.13 tok/s with three heads and
+869.07 with four. The four paired PP differences span −41.20% to +17.35%.
+Two TG128 pairs lost more than 2%. **Keep three heads** for this case.
+All eight requests matched the reference output IDs and MTP counts.
+Two separate traces show 51.75 ms less attention work and gaps of
+788–901 ms before the first PLE gate sequence. Process reads occur
+inside both timed phases. Their file and stall cost remain unknown.
+
+The [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-mtp-first-block-at-release-capacity)
+checks 78 sealed hashes and the independent review. The runner released
+at 01:27:39 UTC and passed both external checks. All 399 offline tests
+passed. No dispatch or default changed.
+
+## December 17 — Halo storage and campaign limits
+
+At 01:15 UTC the Halo volume held 398,355,709,952 free bytes (371.00 GiB).
+That is 20.04 GiB more than before this pass and 297.92 GiB above the
+December 16 starting point. Btrfs verified equal ranges for 3,481 pairs
+of numerical outputs and 52 pairs of binaries. A separate SHA-256 pass
+matched all 3,533 pairs. Sixty-four mismatches stayed separate. We kept
+the original paths, including the sole archived sampling trace.
+
+The first cache check rejected nested witness paths before removing
+anything. After validating descendants within each stage, seven locked
+stores yielded 37 disposable checkpoints across four released runs.
+All 830 sealed artifact hashes matched before and after disposal. The
+failed numerical comparisons and caches referenced by manifests remain
+intact. Five Btrfs device error counts were zero and the registry was
+unchanged. No GPU work or service change took place during maintenance.
+
+Run `python3 -B evidence/g01-157-retention-20261217-r2/verify.py` for the
+local receipt audit. The [cumulative check](COORDINATION.md#december-17--check-cumulative-storage-before-a-halo-g01-run)
+counted 29,229,391,642 logical bytes in 308 G01 directories with no SSD
+checkpoints or profiler scratch left. The read-only check for an 80 MiB
+stage plus 8 MiB scratch left 743,104,742 bytes below the 28 GiB limit.
+All 10 storage tests and all 394 offline checks in the MTP qualification
+directory passed.
+
+## Halo storage and archived C1 replay on December 17
+
+The two maintenance audits in [Coordination](COORDINATION.md) reproduced
+their saved results byte for byte. Free space on the Halo volume rose
+from 78,467,239,936 to 376,905,515,008 bytes after both passes. The net
+increase was 277.94 GiB. Keep using filesystem free bytes for this measure.
+Shared extents still count in the sum of individual file sizes.
+
+The [C1 archive command](../tools/qualification/qwen-mtp-confidence/README.md#c1-native-mtp-prefill-at-2k)
+reproduced the 2K report and checked its table using nine pinned archives.
+The independent manifest check verified 907 file entries, 1,399,429,594
+logical bytes, in temporary memory on the workstation. The first mount
+check rejected two identical tmpfs lines. Checking the filesystem type
+at the target path resolved the ambiguity. The temporary tree was removed.
+The C8 physical comparison, GDN recovery, pending head and mixed projection
+reports also reproduced byte for byte without new captures.
+
+The first HC capture stopped on the previously unbudgeted `.rocprofv3`
+directory before any timing trial. The failed process exited with signal
+9 and all owned processes retired. Strong closure, release and both
+external scans passed. The retained failure evidence includes one private
+12,582,936-byte trace fragment outside the flat 15-file hash inventory.
+See `evidence/g01-q2-hc-gdn-c8-20261217-r1/profile-meta.log`. The retry
+kept the same workload and added explicit scratch accounting. Its plan
+reserves 300 GiB free, with 224 MiB for retained files, 96 MiB for temporary
+profiler data and zero SSD checkpoint budget.
+
+## Q2 C8 cold handoff results on December 17
+
+G01.B / ECO-P0-02 and ECO-P0-05. Keep the handoff diagnostic off by
+default. On the original Q2 model it restored one proposal at each
+eligible transition, with **no reduction in decode calls**. The first
+extra proposal was accepted but changed subsequent frontiers. The
+second was rejected. All 6,144 output IDs matched the December 16
+16K cold reference by original prompt and position. These instrumented
+observations cover two transitions. They establish neither a throughput
+gain nor general quality or SSD restore parity.
+
+| Window | Original user and offset | Prior draft | Proposals off → on | Accepted off → on | Batches + singles in each arm |
+| --- | --- | --- | ---: | ---: | ---: |
+| R1, review failed | No eligible transition | — | 684 → 684 | 333 → 333 | 91 + 2 |
+| R2 | 3 at 116 | Accepted | 683 → 684 | 333 → 333 | 89 + 8 |
+| R3 | 1 at 121 | Rejected | 683 → 684 | 333 → 333 | 90 + 6 |
+
+The masked identity check and both model commands exited zero in each
+window. R1's frozen expected identity omitted `output_drift_policy`
+despite both commands specifying `--report-output-drift`. The reviewer
+exited 1 on that mismatch, reproduced offline. R1 remains failed. Its
+two singles were the initial seed and one final token. The offline audit
+checks the declared report policy and the actual IDs independently.
+R2 and R3 fixed the expected identity before launch. They reordered
+entire 2,048-token prefixes to put the selected user last, in identical
+order within each pair. The reviewer now requires eligible handoffs in
+both arms. Both reviews and byte-for-byte review replays passed.
+
+The provider rewound to 2,162 for the two retained hidden rows at
+position 2,164 in R2, and to 2,168 for one at 2,169 in R3. In R2 the
+candidate advanced at 116, 118 and 120, rejecting the draft at 120.
+The control advanced at 116, 117 and 119. Both resumed at 121. In R3
+both reached 122 on the next call. The proposal count alone cannot
+measure saved work.
+
+The instrumented build from `007c6c8aa` used the same 40,613,616-byte
+HIP image as the earlier control. The first relink reordered objects
+and was discarded before staging. All runs used the shared reactive
+core, C8 MTP, native 16K context per user, chunk 2048, prefill capacity
+4096, TG128, thinking on and zero live, RAM or SSD prefix reuse.
+No profiler ran. Peak CPU temperature across the six commands was
+91.375 °C. All three releases passed the independent retirement check.
+
+Across the eight historical cold and SSD controls the offline audit
+matched 5,531 preparations at 694 distinct user/offset pairs. Available
+grants varied at 520 pairs. At the five positions with different
+proposal counts, all six omissions had a peer with the same grant.
+Each omission followed a batch and used an unseeded single. Where a
+proposal was issued, its acceptance outcome agreed at the same position.
+The 21 absent anchors at user 3 offsets 90, 124, 125 and 126 each
+followed an accepted draft that covered that token. No difference in
+these counts remains unexplained. This does not establish hidden-state
+identity or validate the opt-in policy on restored sessions.
+
+The [replay](../tools/qualification/qwen-mtp-confidence/README.md#cold-handoff-audit)
+also checks the 80 MiB cap per window and 300 GiB free reserve.
+R1 wrote all executable blocks. R2 and R3 reused them without changes.
+The volume lost 23.79 MiB across all three windows, including 132 KiB
+between them. Final free space was 350.96 GiB, up 277.88 GiB from
+before the December 16 cleanup. Btrfs reported zero device errors.
+See `evidence/g01-q2-mtp-resume-c8-20261217-r3/retention-final.log`.
+
+## Q2 MTP transitions from two rows to one on December 17
+
+G01.B / ECO-P0-02 and ECO-P0-05. In the two December 16 row and
+component windows, all 8,192 output IDs agreed by user and position.
+The eight runs included 5,531 preparations. Of the 98 single-row
+decisions, eight were initial seeds. Six more issued only an anchor
+when two rows shrank to one and a draft still fit. Five happened
+without any SSD restore. At each of these six frontiers another
+recorded batch for the same user proposed a token.
+
+| Previous draft | User | Output offsets | Number of transitions |
+| --- | ---: | --- | ---: |
+| Rejected | 1 | 119 twice, 120 | 3 |
+| Rejected | 3 | 89 | 1 |
+| Accepted | 3 | 123, 125 | 2 |
+
+The isolated controller resets its seed when switching back from the
+group verifier. An unseeded cycle skips speculation. The fixed group
+budget allows one draft even at the same frontier. This explains the
+missed opportunities in the recorded controls. Whether the extra drafts
+improve throughput depends on verification cost and acceptance.
+
+The opt-in Q2 C8 adapter requests a new projection from the one or two
+kept hidden rows only after a committed frontier and matching predictor
+rewind. It clears the pending prediction and adaptive depth history.
+Initial seeds, prompt changes, mismatched positions, forced depth, C1,
+Q4, sampled generation, lookup, steering and vision retain their controls.
+The diagnostic has a separate SSD policy suffix. No checkpoint layout,
+kernel or default changed.
+
+CPU replay reproduced every recorded width and seed. Assuming the
+provider rewound to the previous base, only those six decisions grew
+from one to two rows. All later comparisons start from the recorded
+control again. This test provides no candidate token or speed evidence.
+The normal and ASan/UBSan outputs matched. The first sandbox sanitizer
+attempt failed under ptrace. Outside ptrace all three focused tests passed
+in each build. The first reader looked for the output cap in the readiness
+record. The corrected reader checks each job. The source composition
+check and both host syntax checks passed.
+
+[Replay instructions](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-transition-replay).
+See `evidence/g01-q2-mtp-transitions-20261217-r1/` for the CPU
+receipts, including `replay-normal-2.log` and `replay-san.log`.
+
+## Q2 C8 packed HC task results on December 17
+
+G01.B / ECO-P0-05. On Halo, the 16 greedy tasks produced the same
+physical prompts, output IDs, terminal tokens, text and grades across
+the three completed arms. Each produced 537 output IDs. The same
+four incorrect answers appear in all eight earlier Q2 controls in the
+December 13 reports, including the retained December 5 control.
+This matches answer evidence only. Host revisions, scheduling and
+transport differ across the historical tests.
+
+| Cold-exclusive Q2 HTTP | Direct | With correction | Accepted / drafted | Eight-session batches |
+| --- | ---: | ---: | ---: | ---: |
+| AR | 8/8 | 4/8 | 0/0 | 43 |
+| MTP with deferred GDN | 8/8 | 4/8 | 256/277 | 18 |
+| MTP with deferred GDN and packed HC | 8/8 | 4/8 | 256/278 | 21 |
+
+The failures concern descending sort, the updated filter, keeping the
+last occurrence, and ranking after two times changed. The correction
+input contains a fixed assistant acknowledgement. This fixture does
+not measure adaptation to the model's own earlier answer. The evidence
+cannot separate a shared inference issue from a model limitation.
+
+One server build (`6975adca9`) shared the full 40,613,616-byte HIP
+image with the earlier bench. The HTTP run used original Q2, native
+4K context, chunk 512, eight concurrent requests per group, thinking
+off, 128 output tokens maximum, no cache reuse and buffered answers.
+No timing or general quality claim follows. Do not promote HC on this
+result alone.
+
+* R1 accidentally enforced the 90 GiB admission threshold during model
+  load and stopped before the first request. R2 kept that admission
+  check and used a separate 48 GiB in-flight floor. Its AR and ordinary
+  MTP cohorts completed with normal client and server exits.
+* R2's profiled HC process retired all 16 requests before exceeding the
+  scratch budget during shutdown. The client receipt is missing. Its
+  1,442 observed packed projections are partial. The run failed. It
+  contributes neither a score nor a complete trace. Its request records
+  matched the physical IDs of the three completed arms.
+* R3 repeated only packed HC without profiling. The client, server and
+  reviewer exited successfully. Host diagnostics recorded 21 deferred
+  pairs. The separate 8K trace established GPU execution on its own
+  workload. R3 supplies no new GPU trace.
+
+The offline review checked 18, 234 and 90 sealed hashes respectively.
+All three windows released with two empty external scans. The last two
+reused the server by verified reflink with zero executable bytes changed.
+The failed capture exceeded both sampled limits. Two unsealed profiler
+fragments from this attempt and the earlier C8 screen (50,331,744 bytes
+total) were archived locally in 5,186,588 bytes. Both hashes matched
+before removal. An audit then verified all 249 sealed files in those
+two windows and zero remaining scratch. Final free space on the volume
+was 376,860,930,048 bytes (350.98 GiB), up 277.90 GiB since the start of
+maintenance. Keep the 300 GiB reserve and the separate child file limit
+for future captures.
+
+See the [offline grade comparison](../tools/qualification/qwen-mtp-confidence/README.md#hc-task-replay)
+and [profiler limits](COORDINATION.md#december-17--prevent-profiler-growth-between-space-checks).
+
+## Halo HC numerical coverage on December 17
+
+G01.B / ECO-P0-05. The packed F16 projection and the ordinary path
+matched bit for bit in 336,515,520 F32 output positions on gfx1151.
+The check covered 148 direct comparisons and 44 HIP Graph replays.
+It filled the previously untested widths 10 through 14. The C8 trace
+had reached 10, 11, 12 and 14. Both 320 × 10,240 and 10,240 × 320
+projections were checked, including unaligned fallback, short tails
+and widths 2,047 and 2,048. Every result was finite. The guards, input
+and weight checks passed, and the detector caught a single flipped bit.
+
+The trace matched all 560 projection calls in order, including 164
+packed launches. The other 144 records were runtime operations.
+The check retained 454,291 bytes under an 8 MiB limit, with no profiler
+scratch remaining. Free space was 376,880,537,600 bytes at admission
+and after release. These are volume observations. Short-lived writes
+can fall between samples. Peak observed CPU temperature was 69 °C.
+
+The initial local link failed because the HIP driver omitted the C++
+runtime. Adding `-DCMAKE_HIP_STANDARD_LIBRARIES=-lstdc++` resolved it.
+The first offline test underestimated the projection count by 20.
+Both direct routes require 148 groups or standalone launches and 94
+tails each. Graphs add 44 groups and 32 tails. All 380 offline tests
+then passed. The independent review, 21 sealed file hashes and two
+external retirement scans passed. This is a synthetic operator check.
+Task quality and the SSD restore discrepancy remain open. No default
+changed.
+
+See the [replay](../tools/qualification/qwen-mtp-confidence/README.md#hc-numerical-replay)
+and `evidence/g01-q2-hc-tail-numeric-20261217-r1/` in this worktree.
+
+## Q2 C8 packed HC with deferred GDN on December 17
+
+G01.B / ECO-P0-02 and ECO-P0-05. On Halo, packing the HC up projection
+during Q2 target verification raised median aggregate MTP decode from
+82.67 to 86.06 tokens/s (+4.10%). Both AR controls were faster. The change
+passes the screen for further validation. The default remains unchanged.
+
+| Q2 C8 | PP median | TG median | TG range | Wall median (s) | Mean decode call (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| AR | 1144.19 | 88.67 | 87.49–89.84 | 69.162 | 85.56 |
+| MTP HC default | 1152.20 | 82.67 | 82.54–85.00 | 69.631 | 124.31 |
+| MTP HC packed | 1153.12 | 86.06 | 85.77–86.30 | 69.111 | 120.21 |
+
+One build (`6975adca9`), original Q2, FAIR, eight different physical
+8,192-token inputs, four chunks of 2,048 each, capacity 16,384, greedy
+TG128 per user and no prefix store. These are direct core diagnostic
+rates over 65,536 prompt and 1,024 delivered tokens. Wall time excludes
+model loading. AR bracketed two mirrored blocks, ABBA then BAAB, where A
+uses ordinary HC and B enables `LIE_DIAG_QWEN_BATCH_HC_UP`. Deferred GDN,
+panel16 and the HC prefill path stayed enabled in both MTP arms.
+
+The four adjacent TG changes were +1.53%, +4.14%, +4.23% and +3.74%.
+Median PP changed by +0.08%. The first pair lost 1.20% PP and took
+0.521 s longer overall. The other three pairs improved both measures.
+The frozen screen required four positive TG changes, median TG gain
+above 1.83%, median PP loss at most 1.26% and no median wall loss.
+The per-cohort decode gap to AR fell from 756 to 350 ms when pooling
+equal-output cohorts. Both MTP arms accepted 330 of 686 proposals in 99
+executor calls. Matching the two AR runs at that call count would require
+116.68 ms per call. AR used 135 calls per cohort.
+
+The separate trace confirms 32 prefill chunks and 76 deferred pairs.
+Across 416,424 dispatches, 7,372 packed HC projections handled two
+groups of eight positions, 970 handled one group and 970 generic
+projections handled the partial tails. The trace contributes no time
+to the table. The independent review and offline replay matched all
+11,264 output IDs and the per-user proposal counts for 88 rows, including
+the trace. This covers one workload. Broader task quality, restored
+prefixes and other models still need their own checks.
+
+The reviewer verified 82 artifact hashes. Both external retirement scans
+were empty. Peak CPU was 96.5 °C in the trace and 94.5 °C in the timed
+runs. The verified clone and results accounted for 178.42 MiB logical,
+including the trace CSV. Sampled scratch reached 84.00 MiB and the
+released stage had zero scratch bytes. At least 96% of the sampled
+process reads had already occurred by the first ready observation in
+each timed process. These reads do not measure retained storage.
+The volume had 376,880,717,824 bytes available after release, down
+12.375 MiB from admission and up 277.92 GiB from before maintenance.
+Other activity on the volume can affect both deltas.
+
+See the [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-packed-hc-with-deferred-gdn)
+and `evidence/g01-q2-hc-gdn-c8-20261217-r2/` in this worktree.
+
+## Q2 C8 pending head on December 16
+
+G01.B / ECO-P0-02 and ECO-P0-05. Build `6975adca9` adds a diagnostic
+switch, `LIE_DIAG_QWEN_Q2_C8_PENDING_HEAD`, disabled by default.
+For greedy Q2 with eight configured slots, a tagged draft vocabulary
+and a serial DS4 cycle, the predictor can advance without eagerly
+projecting the next token. A fresh seed or a short grant with one
+remaining token can take this path. An invalid projection tag forces a
+new head when the same parent returns alone with credit to speculate.
+An ordinary full grant keeps the existing speculative path.
+
+The same binary ran twice with eight distinct 8,192-token inputs,
+chunk 2,048 and 128 generated IDs per user. Both runs enabled the same
+host witnesses and deferred GDN. Only the new control changed. All 2,048
+output IDs matched the earlier run, as did each user's draft counts.
+Both runs proposed 686, accepted 330 and reproduced all 92 vector groups,
+including 76 full GDN pairs and the ordinary 15-position tail.
+
+| Position after the step | Vector groups completed | Candidate observation |
+| ---: | ---: | --- |
+| 8,193 | 0 | Deferred the seed head before the second user joined |
+| 8,313 | 92 | Deferred the last user's seed, then projected once on the next serial call |
+| 8,319 | 92 | Deferred the head with only one base token left |
+
+These are host decisions. Both runs were instrumented. The pair supports
+the lifetime change on these inputs only. It establishes neither a measured
+speedup nor general task quality. Keep the switch off for production.
+
+Reproduce with `python3 -B tools/qualification/qwen-mtp-confidence/c8_pending_head.py evidence`
+in the unified checkout. The report checks all 26 hashes, the predecessor,
+the release, the two external scans, the output IDs and the stage budget.
+`evidence/g01-q2-pending-c8-20261216-r1/` contains the plan, negative
+controls, review, collection and release. The first status request preceded
+admission. Two local reviewer indentation failures were corrected before
+freezing. A first offline check required free space to remain constant
+between cleanup and admission. Separate samples show an intervening
+increase of 11,280,384 bytes. The measured volume change from admission
+through final collection was −18,571,264 bytes. The run shared its base
+executable via Btrfs, wrote 36,278,808 changed bytes and used zero SSD
+cache. Its 66,808,453 logical bytes stayed inside the 96 MiB budget.
+
+## Q2 C8 SSD section comparison on December 16
+
+G01.B / ECO-P0-02 and ECO-P0-05. All 136 checkpoint sections per user
+matched for eight distinct physical 2,048-token prefixes. This covers K,
+V, convolution, recurrent state, logits and both predictor tensors.
+Proposal counts changed even with **zero restored tokens**. Restoring
+a checkpoint is therefore unnecessary to reproduce that symptom.
+
+| Q2 checkpoint pair | Same identity | Sections compared | Changed sections | Users with different IDs |
+| --- | --- | ---: | ---: | ---: |
+| 16k-on / 16k-off | No | 1088 | 0 | 0 |
+| 4k-on / 16k-off | No | 1088 | 0 | 0 |
+| 4k-on / 16k-on | Yes | 1088 | 0 | 0 |
+
+Each of three fresh processes computed 16,384 input tokens and generated
+128 tokens for each user. All 3,072 output IDs matched by user and position
+across the three runs. Capacity was 4K or 16K with native RoPE, chunk 2K,
+prefill capacity 4K, original Antirez Q2, greedy MTP, shared target prefill
+and no live or RAM reuse. The two switches control Panel16 and deferred
+HC together. Only the 16K on case meets their capacity guard. The two
+16K starts used the same directory. Separate identities made the second
+a miss. This result preserves the existing native context growth policy
+for the tested prefixes. It cannot certify other lengths or devices.
+
+The observer validated each KVC checksum, length, section layout and
+physical token digest. It compared section SHA256 values after checking
+the three Qwen header capacity words against the allocation and zeroing
+only those words. Every tensor byte enters the comparison. Cache identity
+is reported separately. Both on runs accepted 333 of 683 drafts. The off
+run accepted 332 of 684. At output offset 119, user 1 had no proposal
+on the first serial step with the switches on. With them off a two-row
+batch proposed one token and rejected it. At offset 89, user 3 accepted
+a proposal in a batch of eight with the switches on. With them off a
+single row issued no proposal there and rejected one at offset 90.
+These observations locate the count differences at decode transitions.
+They do not establish that the switches caused those groupings. Strict
+proposal parity remains open. This diagnostic gives no throughput result.
+
+Component counts, aligned proposals and retirement in
+`evidence/g01-q2-mtp-ssd-components-20261216-r1/final-report.log`
+come from the instrumented build used in the five-start comparison.
+The sealed review and its offline replay agree. Two copies of 38 artifacts
+passed the independent storage audit. Both external scans were clear.
+This run reused the previous executable through a verified file
+clone. After collection, 16 private cache files (3,029,058,664 bytes)
+were retired against both inventories. Peak CPU temperature was 87.375 °C.
+Host free space moved from 376,548,704,256 to 376,548,311,040 bytes, a
+384 KiB decrease across the filesystem. Preserve the audit logs and
+section hashes without retaining private tensors for another run.
+
+Recheck the sealed evidence in the unified qualification worktree.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q2_ssd_component_report.py evidence --verify-storage --check-table docs/PROGRESS.md
+```
+
+## Q2 C8 SSD proposal tracking on December 16
+
+G01.B / ECO-P0-02 and ECO-P0-05. Five processes generated identical
+128-token sequences per user, including a 16K process that loaded all
+eight prefixes written at 4K. **Strict proposal counts still differ.**
+The observer locates the first difference at the transition from a group
+to a single user. The previous failed restart review remains a separate
+negative control.
+
+These are capacities. Each process used the same eight distinct physical
+2,048-token prompts, chunk 2K, prefill capacity 4K, original Antirez Q2,
+native RoPE and greedy MTP. Panel16, deferred HC and shared target prefill
+were requested throughout. The C8 specializations require 16K capacity.
+Live and RAM retention and capture at finish were disabled. Store A served
+both 4K processes and the last 16K process (growth). Store B served the
+other two 16K processes. Each cold start recorded 1,664 tracked host
+prefill dispatches. Each full hit recorded zero.
+
+| Q2 diagnostic | SSD hits | Computed | Restored | Batches + singles | Decode rows | Accepted / drafted |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4k-cold | 0 | 16384 | 0 | 105 + 11 | 692 | 332 / 684 |
+| 4k-hot | 8 | 0 | 16384 | 98 + 5 | 692 | 332 / 684 |
+| 16k-cold | 0 | 16384 | 0 | 98 + 14 | 691 | 333 / 683 |
+| 16k-hot | 8 | 0 | 16384 | 100 + 3 | 691 | 333 / 684 |
+| growth | 8 | 0 | 16384 | 101 + 2 | 691 | 333 / 684 |
+
+Offsets below count generated tokens from zero. The observer maps each flow
+to a user through its entire unique output. Matching by token position
+avoids an index shift when a proposal is accepted.
+
+* At 16K, user 1 entered a single unseeded cycle at offset 120 in the
+  cold run. It emitted the anchor with no draft. In the two restores
+  the group still had seven and six users respectively. Each proposed one
+  token and rejected it. The user accepted 39 out of 87 proposals cold and
+  39 out of 88 on both restores. This accounts for the entire count change.
+* The 4K totals hide a shift. At offset 123, user 3 made no proposal when
+  alone cold, then accepted one at 124. On restart a two-user group
+  accepted one at 123 and the first unseeded single followed at 125.
+  The two paths rejoined at 126. All eight users' totals matched at 4K.
+
+The C17 controller in `src/models/qwen_session_control.c` uses the group's
+draft budget when supplied. In `src/models/qwen_mtp_length.c`, the first
+unseeded serial DS4 cycle chooses zero. Both had room for a proposal here.
+This explains the observed counts in these runs. The earlier uninstrumented
+window lacks row events. Neither exact output nor identical file names
+establishes identical hidden state across capacity-dependent dispatch.
+The remaining checks concern the cache compatibility boundary and the
+cost of switching from vector to serial verification.
+
+The test-only observer in `tools/qualification/qwen-mtp-confidence/seed_peers/ssd-rows.c`
+links against the benchmark objects from `4e70ddd51`. All 47 device images
+and 1,381 entries matched the control for code and descriptors. This is
+host-side diagnostic evidence. The run carries no speed or quality claim.
+The local r1 validator rejected a stale storage clause before submission.
+Only r2 reached the GPU. Its masked check, five model calls, independent
+review and offline replay exited 0. The review requires exact output and
+row accounting and reports count parity separately as false.
+
+Reproduce from the unified qualification worktree.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q2_ssd_row_report.py evidence --verify-storage --check-table docs/PROGRESS.md --table
+```
+
+Local evidence in `evidence/g01-q2-mtp-ssd-rows-20261216-r2/` retains the raw rows,
+five commands, outputs, review, release and two empty retirement scans.
+Peak CPU temperature was 88.25 °C. Both copies of all 49 artifacts were
+checked before disposal. The two private stores used 3,029,058,664 bytes
+in 16 temporary prefix files. After removing only those files the release
+and model metadata still matched. Available space on the whole filesystem
+was 376,574,300,160 bytes before admission and 376,548,704,256 after
+reclamation. The 24.41 MiB difference includes other filesystem activity.
+
+## Q2 C8 SSD restarts on December 16
+
+G01.B / ECO-P0-02 and ECO-P0-05. **The strict restart check failed.**
+Every user generated the same 128 IDs across all four starts, but two
+users had different MTP counts on restart. The independent reviewer
+and its local replay both exited 1 on the first hot start. The offline
+diagnostic below checks both pairs and keeps that failure visible.
+
+Halo build `4e70ddd51` ran four independent processes on original Q2
+weights. Each prompt was the first 2,048 physical IDs of its own 8K
+segment from the C8 trace input. The eight distinct prompts used greedy
+MTP, native RoPE, chunk 2K, context and prefill capacity 4K. Live and
+RAM retention and capture at finish were off. A private 3 GiB SSD store
+persisted across starts. Both switches were off for A and on for B.
+The identity includes these flags. The C8 dispatch condition in
+`include/lie/qwen_hc_moe_next.h` requires **16K session capacity**.
+At 4K both arms are ineligible, so the switch tests conservative key
+invalidation only. See the separate 16K device trace for kernel selection.
+
+| C8 switches | Start | Ready (s) | Computed | SSD tokens | Median read (ms) | Median restore (ms) | Batches + singles | Accepted / drafted |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Off | cold | 97.88 | 16384 | 0 | 0.01 | 0.00 | 98 + 15 | 333 / 683 |
+| Off | hot | 85.39 | 0 | 16384 | 98.25 | 5.95 | 98 + 5 | 332 / 684 |
+| Both | cold | 85.45 | 16384 | 0 | 0.02 | 0.00 | 98 + 15 | 333 / 683 |
+| Both | hot | 86.56 | 0 | 16384 | 106.46 | 7.56 | 97 + 5 | 332 / 684 |
+
+Read and restore are the medians of eight per-user clocks, measured
+separately from process startup. A miss still incurs a lookup. Each cold
+start wrote eight entries. Each hot start restored them all, with no new
+writes, replay or prefill dispatch. Both cold starts recorded 1,664 tracked
+host prefill dispatches. The store held 1,514,529,332 bytes at the same
+eight text keys, with no pending writes, errors, skipped writes or evictions.
+The second cold start replaced the entries from the first pair.
+
+For both arms, zero-based user 1 accepted 39 proposals out of 87 cold and
+88 hot. User 3 accepted 38 then 37 out of 89. The other six users matched.
+Total target rows rose from 691 to 692. Rows plus acceptances always give
+1,024 tokens. Singles fell from 15 to 5. The C17 decode fixture demonstrates
+that an unseeded serial DS4 cycle can start with one anchor while a fixed
+vector group allows a draft at the same frontier. The aggregate counters
+cannot attribute individual transitions to those branches. Record group
+membership, anchor positions and draft widths on a matched replay before
+ascribing the change to restore, scheduling or numerics. No speed or
+quality promotion follows from this window.
+
+All four model commands exited 0. Peak CPU temperature was 88.25 °C.
+The supervisor released at 21:23:49 UTC. All 42 artifact hashes and two
+external scans passed. The review error was `q2-ssd-a-hot restart drift`.
+The transfer and external check exited 0. The collection wrapper exited 1
+when it replayed the same error. From the unified worktree, reconstruct
+the negative result without launching a model.
+
+```sh
+python3 -B tools/qualification/qwen-mtp-confidence/q2_ssd_cohort_report.py evidence --check-table docs/PROGRESS.md --table
+```
+
+Local receipts in `evidence/g01-q2-mtp-ssd-c8-20261216-r1/` retain the frozen
+review, commands, inputs, outputs, storage inventories, closure and release.
+The benchmark binary used a verified reflink. After release a separate
+disposal audit checked both copies of the failed run and the eight temporary
+prefix files against the inventory. Only those untracked cache files were
+removed. The negative result remains reproducible.
+
+## Q2 C1 SSD restarts on December 16
+
+On Halo build `4e70ddd51`, three pairs of independent bench processes
+used the same 2,048 physical IDs and one private SSD directory. The core
+used native RoPE, chunk 2K, allocation and prefill capacity 4K, greedy
+MTP and TG128. Live and RAM retention and capture at finish were off.
+A enabled Panel16 and deferred HC with shared target prefill. B disabled
+both options together. C also disabled shared target prefill. Each pair
+started with a miss and ended with full reuse on the next process start.
+
+| Policy | Start | Ready (s) | Computed | SSD tokens | Read (ms) | Restore (ms) | Writes | Accepted / drafted |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| A | cold | 144.08 | 2048 | 0 | 0.00 | 0.00 | 1 | 43 / 84 |
+| A | hot | 86.76 | 0 | 2048 | 114.48 | 10.66 | 0 | 43 / 84 |
+| B | cold | 83.43 | 2048 | 0 | 0.00 | 0.00 | 1 | 43 / 84 |
+| B | hot | 82.20 | 0 | 2048 | 110.13 | 10.18 | 0 | 43 / 84 |
+| C | cold | 81.93 | 2048 | 0 | 0.00 | 0.00 | 1 | 43 / 84 |
+| C | hot | 82.70 | 0 | 2048 | 112.89 | 10.09 | 0 | 43 / 84 |
+
+All six processes returned identical 128-token sequences. In each pair
+the restart needed no replay and no new prefill. Host counters recorded
+174, 208 and 208 prefill dispatches on the misses and zero on the hits.
+All six recorded 1,162 decode dispatches. These counters cover tracked
+host calls. They cannot establish GPU kernel timing or output quality.
+The directory held one 189,316,324-byte checkpoint at the same text key
+throughout. Each new policy replaced the prior entry. This test does
+not demonstrate simultaneous retention of multiple variants.
+
+Ready includes model startup and SSD identity checks. Read measures
+`read_state` on the store worker, including lookup. Miss times round to
+0.00 ms. Restore measures `lie_state_restore` after a successful read.
+This cold/hot distinction refers only to checkpoint reuse. OS page cache
+and model residency varied. Neither startup nor cache time is PP or TG.
+
+The original reviewer exited 1 with `incomplete C1 trial`. Its CPU fixture
+omitted the real provider's final `kernel_dispatch` event from
+`tools/core-bench.c`. The updated offline check requires that event and
+matches it against the ready plan, job and store counters. All 55 original
+hashes, six model exits, closure and independent retirement checks passed.
+The original review failure remains recorded. The proof covers these
+two policy transitions and three restarts on C1. C8 and task quality
+remain separate. Replay from the unified worktree with
+`python3 -B tools/qualification/qwen-mtp-confidence/q2_ssd_report.py evidence --table`.
+Local evidence is in `evidence/g01-q2-mtp-ssd-restart-20261216-r1/`.
+
+## MTP SSD policy verification on December 16
+
+On the optimized HIP adapter at `f77f52cd8`, changing the target prefill
+setting left the SSD key unchanged at capacities of 2K, 4K, 8K and 32K.
+For Q2 C1 at 4K and above in that set, enabling both Panel16 and deferred
+HC also produced the same suffix as disabling both. The executor checks
+the actual 2K call. The adapter checked only the configured capacity.
+
+Revision `4e70ddd51` distinguishes both target settings at capacities of
+at least 2K. Old unmarked MTP entries on this provider deliberately miss
+even with default settings. Rebuild the prefix on demand. No cache file
+was deleted. The Q2 C1 and C8 policy bits now cover full calls inside
+larger allocations. The fixture found zero aliases in those reproductions.
+This protects reuse across configurations. It does not explain a speed
+difference with cache disabled.
+
+Run `python3 -B tools/qualification/qwen-mtp-confidence/q2_mtp_identity.py --sanitize`
+from the unified worktree. The CPU check covers 640 AR and 640 MTP
+suffixes with a stub runtime. Five file-identity, store, core SSD and
+MTP tests passed in both normal and sanitizer builds. The GDN source
+contract passed. See `evidence/g01-q2-mtp-ssd-identity-20261216-r1/` for the
+before/after cases, command statuses and masked rebuild. Both binaries
+built and reported their identities. The bench kept the control device
+code and descriptors across 1,381 entries in 47 images. The restart
+check above covers the C1 policy transitions on original weights.
+Real-weight C8 restart coverage remains open.
+
+## Q2 C8 prefill selectors on December 16
+
+On Halo, the combined selectors raised aggregate MTP prefill **1.39%**.
+Decode changed by **−0.11%**. Only this combination passed the screen
+for further testing. Both selectors remain off by default.
+
+| Selectors | PP forward / reverse | PP pooled | PP vs off | TG forward / reverse | TG pooled | TG vs off |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Off | 1156.27 / 1133.62 | 1144.83 | control | 80.36 / 78.89 | 79.62 | control |
+| Panel16 | 1161.74 / 1144.95 | 1153.29 | +0.74% | 80.41 / 78.72 | 79.56 | -0.08% |
+| HC | 1147.87 / 1138.69 | 1143.26 | -0.14% | 78.32 / 78.56 | 78.44 | -1.48% |
+| Both | 1167.91 / 1153.67 | 1160.74 | +1.39% | 80.44 / 78.65 | 79.54 | -0.11% |
+
+One executable from `7fa4b0386` ran eight unprofiled cohorts on the
+original Q2 weights. The first four starts used Off, Panel16, Both, HC.
+The last four reversed that order. Keep the first start. The two switches
+select the recurrent panel and deferred HC residual path independently
+during eligible MTP text prefill. Each FAIR cohort submitted eight distinct
+8,192-token prompts together, with 2,048-token chunks, capacity 16,384,
+128 generated tokens per user and cache off. Divide 65,536 PP or 1,024 TG
+tokens by the corresponding diagnostic seconds. Pool by summing tokens and
+times. These rates exclude the other phase. They do not measure HTTP latency.
+
+Against the controls in the respective halves, Both gained 1.01% and
+1.77% in PP. The predeclared screen required two positive effects, pooled
+PP above +1.26% and pooled TG at least −1.83% relative to Off. These limits
+came from the earlier fixed-build MTP spreads. Off varied by 2.00% in PP
+in this run, more than the pooled improvement. With just two observations
+per setting, repeat the comparison before changing a default. Panel16
+alone gained 0.47% and 1.00%. HC alone changed sign. Adding HC to Panel16
+gained 0.65% pooled, while adding Panel16 to HC gained 1.53%. Do not add
+the isolated effects or infer AR parity from the earlier run.
+
+All 64 output sequences (8,192 IDs) and proposal counts matched the
+archive. Each cohort accepted 330 of 686 proposals in 99 decode dispatches.
+The sampled cohort intervals recorded no additional process read bytes
+or major faults. Median GPU busy was 99% and peak CPU temperature was
+94.50 °C. These samples exclude part of startup. Review and offline replay
+agreed, with 61 artifact hashes and two empty retirement scans. The raw
+receipts are in `evidence/g01-c8-q2-prefill-factorial-20261216-r1/` in the unified worktree.
+
+The measured binary predates `5dfa38121`. That follow-up separates the
+opt-in SSD policy suffixes even if the configured prefill capacity is
+larger than the final 2,048-token call. The previous selector identities
+collided at capacity 4,096 in the CPU fixture. All 256 cases passed after
+the change, including the sanitizer run. Bench and server rebuilt with
+devices masked. The bench retained the same device code and descriptors
+across 1,381 entries in 47 images. Candidate dispatch traces, numerical
+frontiers, restore with real weights and task quality remain open.
+
+## Q2 C8 prefill dispatch on December 16
+
+Two rocprofv3 runs confirm the path split suggested by the selector
+fixture. The executable, inputs, flags and output lengths match pair 1
+of the mode comparison below. AR ran first in this diagnostic. All 16
+outputs (2,048 IDs) and proposal counts matched the unprofiled references.
+These are sums of device durations from one trace per mode. Do not use
+them as throughput or subtract them from unprofiled wall time.
+
+| Mode | Panel16 / fused | Resume / fence | GDN + projection (ms) | HC groups (ms) | Restores | Restore (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AR | 1152 / 0 | 1472 / 0 | 4360.22 | 8968.74 | 0 | 0.00 |
+| MTP | 0 / 1152 | 0 / 1472 | 4990.86 | 9491.84 | 12816 | 361.90 |
+
+Each of the 32 full text chunks has 36 recurrent layers and 46 deferred
+residual opportunities. Delimit each block by the 2,048-row embedding
+and the next embedding of any size. This excludes the interleaved decode
+work once the first user finishes prefill. Count the projection immediately
+following each recurrence. AR used the dedicated Panel16 projection every
+time. MTP used the generic dense GEMM. The independent name counter misses
+the anonymous-namespace projection template. The offline reader strips that
+qualifier and checks the actual neighbor of each recurrent dispatch.
+
+The extra 630.64 ms in the recurrent chain splits into 208.85 ms for GDN
+and 421.79 ms for its projection. For HC, sum the 46 resume or fence
+chains and all 48 producer chains per chunk. Include the adjacent down
+and mix in each group. Exclude the two unpaired down projections. Comparing
+only the resume and fence groups would favor MTP by 120.52 ms, while
+including the producers gives AR a 523.11 ms advantage. Check the two
+selectors independently before attributing a speedup.
+
+The MTP run had 686 proposals, 330 accepted and 356 rejected. The trace
+contains 12,816 state restores, consistent with 36 layers per rejection.
+Their 361.90 ms sum covers only the restore kernel. It cannot explain the
+whole decode difference or establish the cost of full verification.
+Keep rollback correctness separate from any attempt to reduce this cost.
+
+Reproduce from the unified worktree with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_dispatch.py evidence --table`.
+The original review, 29 hashes and two external scans passed. Peak CPU
+was 98 °C. Release at 19:49:18 UTC. No inference code or setting changed.
+Scope `evidence/g01-c8-q2-dispatch-20261216-r1/`.
+Plan `227baac580b259a1c52c1cc75b3ecf19039bcf33aba71da2a0e4b91aaebaba9e`.
+Release `d251fc95ddac0345830a87887d7314df9acb0c9179f44456aeb93bea95b56501`.
+
+## Q2 C8 mode order on December 16
+
+In four adjacent pairs on the same Halo executable, MTP was slower in both
+phases whichever mode ran first. All four PP differences were negative and
+the ranges were disjoint, meeting the decision rule frozen before the run.
+The fastest MTP PP (1,147.43) was below the slowest AR PP (1,152.79).
+The order of starts alone cannot explain this result.
+
+| Pair | Order | AR PP | MTP PP | PP change | AR TG | MTP TG | TG change |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | MTP → AR | 1169.51 | 1147.43 | -1.89% | 89.99 | 80.33 | -10.73% |
+| 2 | AR → MTP | 1167.22 | 1141.13 | -2.23% | 89.96 | 79.00 | -12.18% |
+| 3 | AR → MTP | 1152.79 | 1133.50 | -1.67% | 89.23 | 78.89 | -11.59% |
+| 4 | MTP → AR | 1152.93 | 1133.16 | -1.72% | 88.52 | 78.90 | -10.87% |
+| Pooled | All eight | 1160.56 | 1138.77 | -1.88% | 89.42 | 79.28 | -11.34% |
+
+Rates in tokens/s are aggregate over eight simultaneous distinct 8,192-token
+prompts under FAIR, 2,048-token chunks and 128 generated IDs per user.
+PP and TG divide 65,536 and 1,024 tokens by the respective diagnostic
+intervals. Pool by total time, retaining the opening process. Each launch
+used B (`cb6048206`, ELF `eb60e129c164`), context 16,384, no KV reuse or
+warmup, the same diagnostic overrides and the original Q2 weights. This
+control has different arrivals and clocks from the staggered HTTP test.
+
+Median PP was 1,160.08 AR and 1,137.31 MTP. The high/low spreads were
+1.45% and 1.26%. Median TG was 89.60 AR and 78.95 MTP, with ranges
+88.52–89.99 and 78.89–80.33. All 64 rows (8,192 generated IDs) and
+per-user draft counts matched the respective archived runs. This checks
+replay on these prompts. Task quality needs a separate check.
+
+MTP accepted 1,320 of 2,744 proposals. It reduced dispatches from 540 to
+396 over four cohorts. Each MTP dispatch cost 130.47 ms on average, above
+the 115.67 ms needed to match AR at that count. The extra decode time per
+cohort was 1.465 s. Reader submission-to-ready totals ranged from 154 to
+177 ms per launch. The sampled cohort saw no additional read bytes or major
+faults. The attention counters agreed at 96 dense and 288 sparse scalar
+calls per launch. They do not identify the recurrent kernels.
+
+A CPU check compiled the measured provider's selector expressions. With
+eligible full text chunks, width eight and capacity 16,384, AR admits
+Panel16 recurrence and deferred residuals on four of four chunks. MTP
+admits neither. At capacity 262,273 only the single-user MTP control
+admits four Panel16 and three deferred chunks. Check actual device
+dispatch and numerical equivalence before changing either selector.
+
+Reproduce with `python3 -B tools/qualification/qwen-mtp-confidence/c8_modes.py evidence --table`
+in the unified qualification worktree. The review, 61 file hashes and two
+external retirement scans passed. Peak CPU temperature was 97.375 °C.
+The supervisor released at 19:41:55 UTC.
+Scope `evidence/g01-c8-q2-mode-order-20261216-r1/`.
+Plan `6127dc915354a4ed609ae1fd1af13a1ad92d865d4989d6787c38ebf244287baf`.
+Release `88f6ea628879da7582da20b0a85d3db06f3e1b48dad9f5cafd2b7197859ae6dd`.
+
+## Halo C8 start order on December 16
+
+G01.B/C/D, ECO-P0-02/03/05. Reversing all eight process pairs
+did not reproduce the first Q4 AR loss. The earlier 1,083.88 tok/s
+reading remains in the first window. Q2 still shows lower prefill
+with MTP on the development build in both windows.
+
+The comparison uses the [same two executables](#physical-c8-comparison-on-december-16),
+original Q2 and Q4 weights, boot, disk layout and physical tokens.
+A is the December 11 source rebuilt for this client. B is `cb6048206`.
+The core FAIR benchmark runs eight distinct simultaneous prompts
+(8,192 tokens each, chunk 2,048, TG128, context 16,384, no KV reuse).
+AB starts A first and BA starts B first. Both windows run AR, MTP,
+MTP, AR in pairs per model. The first table shows B relative to A
+in PP tokens/s. The last column checks whether the process launched
+first in each pair lost in both windows, regardless of magnitude.
+The next table pools two runs per build in the **reverse** window.
+Divide 131,072 by summed diagnostic PP seconds and 2,048 by summed
+diagnostic decode or wall seconds. Wall includes prefill and excludes
+startup. The final table sums 32 row-stage reads per process in ms.
+
+| Model | AR pair | Initial order | Initial PP change | New order | New PP change | First slower twice |
+| --- | --- | --- | ---: | --- | ---: | --- |
+| Q2 | First | AB | +5.004% | BA | +0.253% | No |
+| Q2 | Later | BA | -0.473% | AB | +0.060% | Yes |
+| Q4 | First | BA | -8.625% | AB | -0.002% | No |
+| Q4 | Later | AB | -0.049% | BA | +0.047% | No |
+
+| Model | Mode | PP A / B | TG A / B | TG range B | Wall TG A / B |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Q2 | AR | 1162.60 / 1164.41 | 89.26 / 89.33 | 88.62–90.05 | 15.03 / 15.05 |
+| Q2 | MTP | 1141.04 / 1141.28 | 79.79 / 79.48 | 79.33–79.64 | 14.51 / 14.50 |
+| Q4 | AR | 1185.90 / 1186.16 | 73.02 / 72.99 | 72.93–73.06 | 14.72 / 14.72 |
+| Q4 | MTP | 1186.89 / 1187.54 | 71.29 / 71.34 | 71.31–71.37 | 14.65 / 14.66 |
+
+| Model | Window | Opening build | First reader (ms) | Other seven (ms) |
+| --- | --- | --- | ---: | ---: |
+| Q2 | Original | A | 4301.3 | 157.3–174.6 |
+| Q2 | Reverse | B | 166.9 | 155.8–169.5 |
+| Q4 | Original | B | 6458.7 | 154.7–161.1 |
+| Q4 | Reverse | A | 157.4 | 155.0–163.0 |
+
+* **Opening pairs.** Q4 AR started at 1,186.72 on A and reached
+  1,186.70 on B. The B minus A prepared-time differences across the
+  eight users ran from −4.28 to +6.45 ms. Q2 AR started at 1,174.52
+  on B against 1,171.55 on A. The first-launch penalty did not repeat
+  on either model. Both later Q2 pairs penalized the first process
+  slightly. All A/B ranges overlap on PP, decode and wall rates in
+  each cell of the reverse window. Two readings per build are a screen.
+* **Reader.** Both original outliers coincide with longer submission
+  to ready intervals in `src/row_stage.c`. Each process consumed 640 MiB
+  of prepared rows without a failed or discarded request. The reader
+  includes queueing and can overlap other work. Its elapsed time cannot
+  be subtracted from PP. Only the reverse window sampled process I/O.
+  No additional process read bytes or major faults were observed between
+  the first and last samples on the flushed `core_ready` boundary
+  (at least 150 samples per run). This covers part of PP and TG together.
+  Whole-file residency cannot identify missing rows. The original slow
+  starts lack these observations. Neither a device cause nor a general
+  cold-start fix follows.
+* **MTP on B.** Q2 PP was 1.83% below AR originally and 1.99% below
+  in the repeat. A also lost 1.85% in the repeat. Q4 changed from
+  +4.64% to +0.12%. Reversing builds leaves mode order unchanged.
+  Isolate mode order and the actual prefill dispatch before attribution.
+  Q2 TG fell 11.02% in the repeat. MTP used 99 dispatches per cohort
+  against 135 AR, averaging 130.13 ms against a break-even 115.79 ms.
+  Q4 TG fell 2.27% with 94 dispatches averaging 152.71 ms against a
+  break-even 149.25 ms. All output IDs and speculation counts agreed
+  with the archive across 128 sequences per window. This checks these
+  prompts only. Keep the staggered HTTP result separate.
+
+Replay with `python3 -B tools/qualification/qwen-mtp-confidence/c8_start.py evidence --check-table docs/PROGRESS.md --table`
+in the unified tree. Local evidence is in
+`evidence/g01-c8-reverse-start-20261216-r1/`. The initial observer lost
+its SSH connection. A second observer found the same supervisor. No job
+was restarted. Both masked checks and all 16 runs exited zero. Independent
+review, byte-for-byte replay and 114 artifact hashes passed. Peak CPU
+was 97.25 °C. Strong closure
+`b58010e440ea63630178e3201db23021e64163ad1e30ea3e04a4a90c4df57b2e`,
+release `dc41ec584bc32d61fcfcea3360df29a44feab0351f193313e4bff53ee1da3ecf`
+at 19:24:13 UTC. Two independent scans found no owned processes or KFD
+clients. No reservation remains.
+
+Eight host checks for Q8, attention, n-gram I/O, GDN selection, QSA
+and scheduling passed in Debug and with ASan/UBSan. The first sanitizer
+attempt exited 8 because LeakSanitizer cannot run under the sandbox
+tracer. The untraced repeat passed with leak detection enabled. Point
+and Spark still require device qualification.
+
+## Physical C8 comparison on December 16
+
+On development Halo gfx1151, the core benchmark ran eight simultaneous
+streams under FAIR. Each used a distinct 8,192-token slice at stride
+8,192 with a 16,384-position context, native RoPE, chunk 2,048 and 128
+generated tokens. Serving KV reuse was off. The Q4 runs reused the
+lossless 102,400,491,520-byte disk layout. Q2 used the original layout
+without backing. The staggered HTTP test has different prompts, timers
+and scheduling.
+
+A is the December 11 source `67bce4242` rebuilt with the same physical
+cohort frontend as B, `cb6048206` (runtime from `41dc051f6`). The
+reconstructed executable differs from the original archived binary.
+All 1,373 GPU entry signatures matched the archive across 46 images.
+Nine MMQ words outside those entries differ, consistent with a change
+in diagnostic paths. The original client uses the default FAIR core.
+For each model the order was AR, MTP, MTP, AR with reversed A/B order
+in the second pair and reversed starting arm for Q4. No warmup was
+discarded. Keep both starts.
+
+Rates in tokens/s pool two equal-length repetitions by elapsed time.
+PP counts 65,536 tokens per cohort and TG counts 1,024. The first
+two columns of rates use the respective diagnostic phase clocks.
+Wall TG uses the full sample, including prefill and excluding startup.
+The range shows the two B decode rates.
+
+| Model | Mode | PP A / B | TG A / B | TG range B | Wall TG A / B |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Q2 | AR | 1136.94 / 1162.45 | 89.24 / 89.14 | 88.31–89.99 | 14.75 / 15.02 |
+| Q2 | MTP | 1134.50 / 1141.16 | 78.26 / 79.02 | 78.26–79.79 | 14.38 / 14.48 |
+| Q4 | AR | 1185.92 / 1132.22 | 72.95 / 72.84 | 72.58–73.11 | 14.72 / 14.18 |
+| Q4 | MTP | 1185.70 / 1184.75 | 70.81 / 70.67 | 70.36–70.99 | 14.62 / 14.60 |
+
+All 128 per-user streams matched the archived outputs, including
+16,384 token IDs. Per-user row calls and draft counts matched too.
+This is replay parity for this corpus. Each A/B decode range overlaps.
+There is no established decode gain between builds.
+
+* **Cost of MTP on B.** Q2 accepted 330 of 686 proposals per cohort.
+  Target row calls fell from 1,024 to 694 and dispatches from 135 to 99.
+  Mean decode time per dispatch rose from 85.09 to 130.90 ms. At 99
+  dispatches the break-even time was 116.03 ms. The cohort took 1.472 s
+  longer in decode (−11.36% TG). Q4 accepted 344 of 667 proposals,
+  used 680 row calls and 94 dispatches instead of 135. Mean time rose
+  from 104.13 to 154.14 ms against 149.55 ms at break-even (+0.431 s,
+  −2.98% TG). These ratios include singletons. Attribution to individual
+  kernels requires a separate trace.
+* **PP signal.** B changed pooled Q2 AR by +2.24% and MTP by +0.59%.
+  Q4 AR fell 4.53%. The first Q4 start was B at 1,083.88 against A at
+  1,186.20 (60.464 vs 55.249 s). In reverse order A reached 1,185.65
+  and B 1,185.07. Q4 MTP was slightly lower in both pairs (−0.08%
+  pooled). In Q4 AR the system recorded 26 and 19 major faults on the
+  first pair, then 45 and 1, with no direct or kswapd page scans and
+  no swap-out. The counters cover entire processes and other host
+  activity. Isolate startup and backing residency before assigning a
+  cause to prefill. Keep the first sample in the report.
+
+### First start by model
+
+The first AR start on **each** model lost time for all eight users.
+A ran first on Q2 and B ran first on Q4. The table shows signed B
+minus A per-user durations in milliseconds. Each duration covers
+the four prepared phases for one request. The diagnostic PP clock
+excludes preparation. Do not divide tokens by the sum of user times.
+
+| Model | Order | Slower users on B | Min Δ ms | Max Δ ms |
+| --- | --- | ---: | ---: | ---: |
+| Q2 AR | AB | 0/8 | -416.02 | -301.34 |
+| Q2 AR | BA | 8/8 | +24.19 | +40.22 |
+| Q4 AR | BA | 8/8 | +454.55 | +1076.59 |
+| Q4 AR | AB | 5/8 | -5.82 | +10.47 |
+
+This pattern spans the whole cohort. Only one first start was observed
+per model. A cold backing, power state or build effect cannot be
+separated here. Repeat with the starting build reversed for each model
+and record readiness and residency separately. Preserve the unmodified
+first samples and the predeclared warm comparison.
+
+The independent reviewer, 114 file hashes, release and external
+retirement checks passed. Peak CPU temperature was 97.375 °C. For
+offline verification in the unified worktree run
+`bash evidence/g01-c8-physical-pairs-20261216-r1/replay.sh`.
+Build and image checks are in `evidence/g01-c8-binary-bridge-20261216-r1/`.
+
+The separate December 12 C1 reference was recovered offline in
+`evidence/g01-physical-long-reference-20261216-r1/`. Reconstructing the
+eight streams and checking all 67 hashes reproduced 512 paired
+frontiers and 256 AR/MTP pairs through 256K. The first 8,192 input IDs
+match the December 16 C1 walk. The current build still needs its own
+long-context qualification.
+
+## Physical C8 benchmark recovery on December 16
+
+The [core benchmark](guides/BENCHMARKS.md) now supports a distinct slice
+per user. The previous default repeated one input across the cohort.
+The [host replay](../tools/qualification/qwen-mtp-confidence/README.md#host-replay-of-the-reconstructed-physical-cohort)
+reproduced 64/64 archived input slices with four calls per prompt in
+Debug, ASan/UBSan and Release. The native contract passed in all three
+builds, including drift confined to the last row. In each of Debug and
+ASan/UBSan, 52 Python checks passed and two plotting checks were skipped.
+The initial byte fixture rejected the corpus. The separate physical
+fixture covers the archived ID range. Local logs and replay are under
+`evidence/g01-c8-frontend-recovery-20261216-r1/`. The comparison
+above checks these slices on the original weights.
+
+## Q2 MTP cold prompt diagnostics on December 16
+
+G01.C, diagnostic only. Both sealed executables from the
+unprofiled comparison below
+ran in ABBA order with the same six streaming clients, two late
+1,916-token requests and one excess request. Added `--diagnostics`
+and a bounded observer of `/actuator/llm` at 75 ms intervals.
+Deltas use the internal server counters. The sampling interval
+does not determine the duration. The two builds ran 16 cohorts
+in total, including four warmups, in sequence. All 128 visible answers
+matched the original replies. The service refused all 16 excess
+requests with `429 queue_full`.
+
+Each row compares the median of three post-warmup observations on
+B (`41dc051f6`) minus A (`77c9273b2`) in a pair of adjacent starts.
+Prepared time covers the whole phase. Executor time covers a
+synchronous call. Other time is their difference **per sample**,
+reported in microseconds. It can include submission and owner delay.
+The dagger marks disjoint sample ranges in that pair.
+
+| Request | Call | Tokens | AB prepared ms | AB executor ms | AB other µs | BA prepared ms | BA executor ms | BA other µs |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| cold-A | 1 | 512 | +2.795 | +2.705 | +78.868† | -0.431 | -0.707 | +152.956† |
+| cold-A | 2 | 512 | +7.340† | +7.217† | +83.288 | +0.005 | +0.003 | +3.671 |
+| cold-A | 3 | 512 | +6.118 | +6.120 | -2.240 | -0.253 | -0.338 | -1.860 |
+| cold-A | 4 | 380 | +3.716 | +4.003 | -287.092† | -0.760† | -0.459 | -300.923† |
+| cold-B | 1 | 512 | +7.330† | +7.390 | -3.470 | -1.152 | -1.102 | -157.037† |
+| cold-B | 2 | 512 | +4.065† | +4.064† | -4.830 | -1.574 | -1.572 | -2.420 |
+| cold-B | 3 | 512 | +5.007† | +5.059† | -12.170† | -0.765 | -0.763 | -2.050 |
+| cold-B | 4 | 380 | +3.584† | +3.583† | +1.229 | -0.865† | -0.868† | -0.350 |
+
+All 128 prepared increments reconcile exactly to the 32 individual
+prompt clocks. For cold-B the median of the four-call sum changed
+by +18.875 ms in AB and −4.105 ms in BA. The executor changed by
++18.983 and −3.948 ms. The two other-time medians changed by
+−0.023 and −0.157 ms. No individual call shows a slower executor
+with separated ranges in both pairs. Preserve the earlier HTTP
+slowdown as an observation. Neither a specific kernel nor the
+scheduler is established as its cause. Keep normal measurements
+separate from these instrumented samples.
+
+Between the two cold spans the decode counter advanced by one call
+returning 14 tokens in every cohort. Its median duration changed by
++0.404 ms and −1.110 ms. No decode completion occurred between the
+first and third sampled chunk completions within either prompt.
+For dispatch ordering use the lossless owner traces and C17 tests.
+A sampled counter cannot exclude a new submission at a boundary.
+
+**Counter semantics.** `src/throughput.c` rolls the short rate
+window on the first update after it accumulates one second. In the
+unprofiled run it covered one 380-token call in every measured
+cohort and two calls (892 tokens) during warmup. The isolated
+final call on cold-B changed by +1.139 and +2.477 ms. The first
+three calls together changed by +2.945 and +17.061 ms.
+One post-warmup diagnostic cohort also has a two-call tail.
+The first offline attempt assumed this happened only at warmup
+and failed. The corrected verifier checks the rollover on every
+published increment, including that cohort, on the same raw files.
+
+Two masked identity checks, four server starts and independent CPU
+review passed. Peak sampled CPU temperature was 93.625 °C. All 59
+hashes, the review replay, both retirement scans and both external
+checks passed. Plan `3aaa0e0cc5b77029e336f93c751ddb73dfb305d408948e68c20e1e1f6f05f999`.
+Strong closure `2b18568b3fd7a6ab7e9e6292d8e9478c4e5c4ba48a2f040f21fbc9c89d1fcd5d`,
+release `f3debf99b9c136e5ba6042153b7985faab8e4b226e494e95b4e222bf97530622`
+at 17:47:19 UTC. In `worktrees/g01-unified-qualification` use
+`python3 -B tools/qualification/qwen-mtp-confidence/serving_chunks.py evidence --table`.
+Raw scope `evidence/g01-q2-mtp-staggered-chunks-20261216-r1/`.
+
+## December 16 — Q2 MTP staggered pairs
+
+G01.C. The same two retained servers ran sequentially in one window
+on December 16. A is `77c9273b2`, B is `41dc051f6`. Cold-exclusive
+started in ABBA order and FAIR in BAAB order. Every rate pair lists A
+first even if B ran first. Use the same 6 + 2 HTTP workload and timer
+definitions as the twelve-cell comparison. Each start has a warmup
+and three measurements. Each row compares adjacent starts by median.
+“Below” requires the highest TG on B to be below the lowest TG on A.
+A repeated directional signal requires both pairs to separate the same way.
+
+| Policy | Order | PP A / B | TG A / B | TG change | B range | HTTP A / B |
+| --- | --- | ---: | ---: | ---: | --- | ---: |
+| cold-exclusive | AB | 765.13 / 761.60 | 124.34 / 122.54 | -1.440% | below | 61.78 / 61.17 |
+| cold-exclusive | BA | 760.88 / 755.99 | 122.75 / 122.56 | -0.154% | overlap | 61.18 / 60.94 |
+| fair | BA | 757.61 / 759.15 | 123.48 / 122.46 | -0.824% | below | 61.26 / 61.06 |
+| fair | AB | 760.05 / 760.16 | 122.99 / 123.11 | +0.104% | overlap | 61.26 / 61.28 |
+
+**Result.** Both policies have overlapping executor TG ranges in one
+order. Neither shows a repeated directional signal for TG alone.
+The old cold-exclusive server moved from 124.34 to 122.75 tok/s
+between starts. The 1.22% drop across dates cannot be assigned to
+a single change from these measurements.
+
+**Repeated cost.** Cold-exclusive HTTP output fell 1.003% and 0.384%
+in the two adjacent comparisons. The corresponding peer p99
+content gaps increased from 2,356.09 to 2,359.88 ms and from
+2,362.79 to 2,382.86 ms. These ranges separate in both orders.
+Prepared PP fell 0.461% and 0.643%, with overlap in one order.
+The second pair's median prefill costs were 5,406.9 and 5,441.9 ms.
+Separate the cold chunks from the between-owner resume on the actual
+builds before assigning the increase to a specific dispatch. Retain
+the intended pause through the entire cold prompt.
+
+The per-request prepared durations add up to the exact PP phase time
+in all 32 cohorts. Median combined time for the two cold prompts
+increased by 19.96 ms in AB and 32.33 ms in BA. Median combined
+prefill for the first six requests grew by 4.50 and 1.37 ms. Compute
+each median after adding its per-cohort times. Medians of subsets
+need not sum to the median of the full cohort. The continuous cold
+span is the next interval to profile.
+
+All 256 visible replies match the archived text. All 32 ninth
+requests were refused as expected. Each cohort accepted 334 tokens
+in 51 batches and three single executor calls. All 24 timed cohorts
+offered 334 drafts each. This fixture has very high acceptance. The
+[retained simultaneous 8K workload](../tools/qualification/qwen-mtp-confidence/README.md#independent-replay-of-the-retained-8k-c8-inputs)
+offers much harder predictions on both models.
+
+**Preparation.** The two executables submit, bind and consume 14
+tickets and 42,127,360 bytes per cohort. All 32 cohorts retire with
+zero outstanding I/O, discards or failures. Cold-exclusive median
+reader calls in start order were 1,935 / 1,936 / 1,931 / 1,935.
+FAIR had 1,512 / 1,515 / 1,509 / 1,508. Reads averaged 320 bytes
+per call. The extra calls track scheduling policy across both builds.
+The reader volume does not show a consistent increase with B. Reader
+hits are distinct from prompt reuse. Submission-to-observation
+time includes owner delay and overlaps compute, so adding it to PP
+would double count. Only the empty pre-warmup sample on a newly
+started server has no reader timing.
+
+The image audit found 46 and 47 embedded gfx1151 code objects.
+All 1,167 common kernel names and four renamed MoE/GDN entries match in
+instruction bytes and normalized entry descriptors, including repeated
+entries. The newer executable also has 13 additional names. This does
+not prove identical dispatch, device memory traffic, code placement,
+synchronization or host work. A separate path witness is necessary
+before attributing a speed difference to a kernel.
+
+Plan `8581477a4f036aa756add46056d965f860518c69c3c50f383ba3bf5fcc25e38c`.
+The reviewer is the original staggered reviewer with the expected number
+of starts changed from 12 to 8. The two retained executables were
+verified by SHA256 at admission, preflight and collection. Raw files
+under `worktrees/g01-unified-qualification/evidence/g01-q2-mtp-staggered-pairs-20261216-r1/`.
+Replay locally using
+`python3 -B tools/qualification/qwen-mtp-confidence/serving_pairs.py evidence --table`.
+
+All eight starts, both preflights and independent review exited 0.
+The reviewer replay and 99 hashes matched. The peak sampled CPU
+temperature was 94.50 °C. Both retirement scans and both external
+checks passed. Strong closure
+`13b1167b24cb3bdb6806288ba26965ce4d51d5f859adef3b82e16f6c2e39fd54`,
+release `3b5561369df7a697fa011f00a3cd8c813d57bff1b58403962c619042e3752960`
+at 17:29:59 UTC.
+
+## December 16 — Staggered Halo HTTP replay
+
+In this Halo HTTP comparison, values within each cell follow December 10
+(`77c9273b2`) / December 16 (`41dc051f6`). The original driver, model
+metadata, command order and serving flags match. Six clients with 47
+prompt tokens and 96 output tokens each started streaming. Then A and B
+arrived with 1,916 tokens each, in chunks of 512 + 512 + 512 + 380,
+and generated 48 each. Context 4,096, eight slots, thinking off, no
+prefix reuse. All 384 completed streams matched the corresponding prior
+visible text. All 48 ninth requests received HTTP 429 `queue_full`.
+These counts include one warmup in each of 12 cells.
+
+Each figure is a median of three measured cohorts. PP divides 4,114
+tokens by the union of prepared prefill times. Aggregate TG divides
+672 output tokens by total executor decode time. HTTP uses the same
+672 tokens over the full cohort wall time. Rates are tokens/s. Cold
+TTFT uses the two new clients' median time to first content. Peer p99
+pools within-stream content gaps from the six earlier clients. These
+gaps can span several tokens during MTP.
+
+| Model | Mode | Policy | PP | TG | HTTP | Cold TTFT (ms) | Peer p99 (ms) |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Q2 | AR | fair | 768.42 / 766.14 | 95.46 / 95.26 | 53.88 / 53.74 | 4690.70 / 4707.63 | 664.54 / 669.35 |
+| Q2 | AR | sweep | 767.36 / 765.11 | 98.53 / 98.44 | 54.81 / 54.72 | 4721.06 / 4745.87 | 1265.13 / 1269.51 |
+| Q2 | AR | cold-exclusive | 764.64 / 765.75 | 95.36 / 95.33 | 53.72 / 53.73 | 3481.07 / 3476.67 | 2311.03 / 2305.89 |
+| Q2 | MTP | fair | 764.22 / 761.69 | 123.87 / 122.62 | 61.63 / 61.33 | 5018.73 / 5023.17 | 698.54 / 701.27 |
+| Q2 | MTP | sweep | 765.46 / 763.98 | 130.44 / 129.75 | 63.28 / 63.13 | 4927.92 / 4930.92 | 1298.15 / 1301.00 |
+| Q2 | MTP | cold-exclusive | 761.48 / 762.74 | 123.83 / 122.32 | 61.51 / 61.15 | 3587.65 / 3582.81 | 2363.71 / 2356.99 |
+| Q4 | AR | fair | 376.41 / 375.29 | 82.08 / 82.14 | 35.01 / 34.96 | 9846.59 / 9874.10 | 1398.52 / 1404.36 |
+| Q4 | AR | sweep | 376.09 / 375.28 | 88.54 / 88.64 | 36.12 / 36.08 | 10095.31 / 10102.69 | 2716.15 / 2722.73 |
+| Q4 | AR | cold-exclusive | 375.78 / 375.29 | 82.23 / 82.14 | 35.00 / 34.96 | 7500.47 / 7497.88 | 4976.52 / 4982.94 |
+| Q4 | MTP | fair | 375.30 / 375.02 | 99.26 / 99.27 | 37.67 / 37.66 | 10423.96 / 10425.83 | 1479.90 / 1477.67 |
+| Q4 | MTP | sweep | 375.38 / 375.30 | 123.26 / 123.18 | 40.70 / 40.69 | 10497.47 / 10478.18 | 2745.20 / 2744.00 |
+| Q4 | MTP | cold-exclusive | 375.80 / 374.97 | 99.58 / 99.51 | 37.75 / 37.70 | 7916.86 / 7922.95 | 5292.48 / 5302.49 |
+
+On December 16, cold-exclusive reduced cold TTFT by 24.0–28.7% relative
+to FAIR. The six peers' p99 content gap grew to 2.31–2.36 s on Q2 and
+4.98–5.30 s on Q4. HTTP output rate stayed within 0.30% of FAIR.
+SWEEP delivered the highest HTTP rate in all four groups. It permits
+decode during incomplete cold prompts.
+
+**Open drift.** The protocol flags disjoint three-sample ranges in
+either direction. 22 of 72 comparisons triggered, including Q4 AR PP
+under FAIR (−0.30%) and SWEEP (−0.22%). The largest TG loss was Q2 MTP
+cold-exclusive (−1.22%, 123.50–124.17 vs 122.24–122.73). FAIR also
+fell 1.01%. Both policies still return 334 accepted tokens and use 51
+batches plus three single calls. One current cold-exclusive trial
+offered 335 drafts, but both 334-draft trials were also slower than
+every prior trial. Several commits and machine conditions separate
+the two dates. A same-window comparison of the two server binaries
+is needed for attribution. The C1 bitmap change requires 262,273
+positions and cannot explain these 4,096-position results by selection.
+
+The Dec 10 replay rechecks 573 archive hashes across two owner-trace
+windows and the timing control. The original trace summaries
+reproduce with nearest-rank executor ITL, including the gap crossing
+A's admission and zero intervals for co-returned tokens. All eight
+staggered traces reach eight rows. Q2 FAIR and SWEEP start seven and
+three batches during incomplete prefill respectively. The exclusive
+Q2 and Q4 traces have no such starts. They resume seven rows between
+owners. Q2 RAM traces show a full 1,917-token hit with zero new prefill
+and a partial 1,853-token hit computing 13 + 64 without cold ownership.
+The new timings carry no owner instrumentation. The current C17
+synthetic tests at `b2c1cebc7` independently reproduce the 7 / 3 / 0
+counts. Same-prompt read preparation changed at `a2c114c58`. Its
+CPU retirement fixture passed five times in each of Debug, Release
+and ASan/UBSan with leak detection. The first attempt lacked CMake
+on PATH and ptrace blocked the first leak check. Both attempts remain
+in the evidence.
+
+Plan `6e19124d5f7654cc99d29ac4a6ab8cc179b165cf47509a4c7437ecfb12aa2fb0`.
+The reviewer replay is byte-identical. All 134 current hashes verify.
+Peak CPU 95.50 °C. Both retirement scans and both external checks
+were clean. Strong closure
+`474d3398d7071a7d15c7f68765e63a9c144402ee1586bc3e3f831b0d93d40bc6`,
+release `e8cc03a7f3a12afa89a0800bfffc5c52d7a01a0cc6865186d346840bb397de49`.
+In the unified worktree the local inputs are
+`evidence/g01-scheduler-reference-audit-20261216-r1/receipts/` and
+`evidence/g01-scheduler-metrics-20261216-r1/remote/`.
+Run `python3 -B tools/qualification/qwen-mtp-confidence/serving_metrics.py evidence --table`.
+This replay checks text, retirement and timing. It cannot establish
+raw token ID equivalence, general answer quality or throughput for
+eight simultaneous 8K prompts.
+
+## December 16 — Matched scheduler controls with six peers
+
+G01.C, ECO-SCHED-02-P0. The earlier mixed-arrival tests checked
+different prompt lengths. `six_plus_two` adds a common two-token
+chunk and eight-token prompts A and B on the real C core with a
+synthetic provider. It records both admissions, every chunk and
+the first full-width decode. The provider holds A's first chunk
+until B is admitted and the six peers have output credits.
+
+| Policy | Order of completed chunks | Decode batches with incomplete prefill | Peak rows |
+| --- | --- | ---: | ---: |
+| FAIR | A2 B2 A4 B4 A6 B6 A8 B8 | 7 | 8 |
+| SWEEP | A2 B2 A4 B4 A6 B6 A8 B8 | 3 | 8 |
+| COLD_EXCLUSIVE | A2 A4 A6 A8 B2 B4 B6 B8 | 0 | 8 |
+
+Exclusive mode gives the six peers and A one batch between the two
+intervals. The trace requires contiguous serials and zero drops.
+20 Debug and 12 ASan/UBSan repetitions passed. Release also passed
+all three focused tests with assertions enabled. The region test
+checks decode fences and retirement on cancellation. No numerical
+or performance assertion follows from this fixture.
+
+Reproduce after building `test-scheduler`, `test-core-scheduler` and
+`test-core-execution` in a CPU test tree.
+
+```sh
+ctest --test-dir "$build" -V --no-tests=error \
+  -R '^(core-scheduler-(bounded-contract|mixed-arrival)|expert-stream-core-region-lifetimes)$'
+```
+
+Commands and exits are under `evidence/g01-scheduler-six-two-20261216-r1/`.
+
+## December 16 — Q2 HTTP quality beyond 8K
+
+The three retained short tasks ended before 4,096 tokens. On the
+`41dc051f6` Halo server, extending their log passages to 370 entries
+reaches every affected sparse increment. Each request reports five
+prefill calls and zero cached tokens. Control disables the bitmap
+reduction. Automatic leaves it unset. Both use C1 cold-exclusive.
+
+All 12 requests passed. The two settings agreed within each mode on
+recall at 8,811 tokens, JSON arithmetic at 8,822 and typed tool selection
+at 9,129. Visible answers and token and call counts matched. The test
+never executed the tool. This covers the three prompts only.
+
+Run `bash evidence/g01-q2-sparse-dpp-auto-quality-20261216-r1/replay.sh`
+with the local archives and roadmap. [Quality review](../tools/qualification/qwen-mtp-confidence/README.md#extended-http-checks-for-sparse-q2).
+58 hashes verified, independent review exit 0, peak CPU 85.25 °C,
+two clear external scans after release.
+
+## December 16 — Automatic sparse attention on Q2
+
+G01.B, ECO-P0-02/05. Original Antirez Q2 C1, 262,273 positions,
+PP2048, chunk 2048 and TG128. With the bitmap override unset,
+`41dc051f6` beat `a34d51395` in all 24 sparse pairs at 4K, 6K and 8K.
+Median paired PP improved 3.12–3.37%. At 8K, AR PP rose from
+1,328.08 to 1,369.53 tok/s and MTP from 1,324.39 to 1,366.92.
+The unchanged 2K path measured 1,681.89 PP / 30.24 TG in AR
+and 1,676.84 / 37.63 in MTP on the rebuilt binary. All 8,192
+output IDs and counts matched the archived controls.
+
+Six separate TG1 traces show the expected Q2 reduction and the
+previous Q4 path. The Q2 attention savings were 50.23–53.40 ms per
+sparse increment. The benchmark and server call the same selector.
+These measurements cover the benchmark through 8K. Both CPU scheduler
+tests passed normally and with ASan/UBSan.
+
+Run `bash evidence/g01-q2-sparse-dpp-auto-walk8k-20261216-r1/replay.sh`
+with the local archives and roadmap. [Replay contract](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-bitmap-selection).
+Independent review exit 0, 162 verified hashes, peak CPU 98 °C and two
+clean external scans. The window is released.
+
+## December 16 — Sparse Q2 attention at release capacity
+
+G01.B, ECO-P0-02/05. [Offline replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-control-for-the-same-bitmap-reduction)
+verifies a second window on the identical HIP binary from `a34d51395`.
+The original Q2 C1 corpus walk with explicit bitmap DPP selection
+passed all eight timing checks. PP improved in all 24 affected pairs.
+AR at 8K rose from 1,324.44 to 1,368.36 tok/s. MTP at 8K rose
+from 1,324.01 to 1,365.17 tok/s. Separate device traces show
+50.37–53.42 ms less attention work at 4K–8K. No 2K or TG gain
+is attributed to the sparse kernel. All 8,192 output IDs and counts
+match the original Q2 reference. The automatic comparison above uses two builds.
+
+Run `bash evidence/g01-q2-sparse-dpp-walk8k-20261216-r1/replay.sh`
+from this checkout with the archived runs and local roadmap. Independent
+review exit 0, 141 verified hashes, peak CPU 97.875 °C, both external
+scans empty.
+
+## December 16 — Sparse Q4 attention at release capacity
+
+G01.B, ECO-P0-02/05. [Offline replay](../tools/qualification/qwen-mtp-confidence/README.md#ordered-bitmap-score-reduction-at-release-capacity)
+compares the same Q4 C1 benchmark from `a34d51395` with the ordered
+bitmap score reduction off and on. Separate TG1 traces show 49.20–54.16
+ms less attention time per block at 4K–8K. All 37,748,736 finite
+fixture words, 8,192 generated IDs and proposal counts match.
+The unchanged dense 2K control lost up to 30.471% PP in AR.
+Only MTP at 2K, 4K and 8K passed the unprofiled limits.
+Retain the existing default. Quality beyond this corpus remains open.
+
+Run `bash evidence/g01-q4-sparse-dpp-walk8k-20261216-r1/replay.sh`
+with the archived input and local roadmap checkout. Independent review
+exit 0, 151 verified hashes, peak CPU 96.500 °C, both external scans
+empty. The 16K native qualification remains separate.
+
+## December 16 — Direct waits across Q4 index layouts
+
+G01.B, ECO-P0-02/05. [Offline replay](../tools/qualification/row-backing/residency/README.md#physical-index-size-and-the-time-spent-waiting)
+of eight instrumented walks verifies all 4,096 generated IDs and
+the speculation counts. In 12 of 16 layout pairs for PP and 11 of
+16 for TG, the additional direct PLE wait accounts for over half the
+elapsed difference under the frozen rule. Repeats of a single layout
+also vary. Compact AR at 6K waited 11.86 and 1,404.35 ms. The candidate
+remains opt-in. The earlier uninstrumented losses still count.
+
+After subtracting survey and consumer wait, PP at 4K–8K still takes
+1,498–1,528 ms per increment. The retained GPU traces on `a34d51395`
+show 12 sparse three-head calls costing over 420 ms per increment.
+Qualify the existing ordered DPP variant at release capacity separately
+from the 16K native result. Archive `evidence/g01-q4-index-storage-observe-20261216-r1/`
+has 66 verified hashes, review exit 0 and two clean external scans.
+
+## December 16 — Q4 index storage at release capacity
+
+G01.B, ECO-P0-02/05. The
+[replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-raw-index-storage-at-release-capacity)
+compares `a34d51395` against `4224c0e07` in 16 Q4 C1 processes on
+Halo. Original model, YaRN2, 262,273 allocated positions and automatic
+attention selection in both arms. The compact layout saves raw index
+padding while keeping all valid F32 rows, including the predictor.
+All 47 device instruction sections matched. Six descriptors in one
+object changed address and still resolve to the same functions.
+
+Rates use total tokens divided by the corresponding total phase
+seconds per walk. Each walk has four PP2048 increments and four
+TG128 probes. Snapshot capture and restore stay outside both clocks.
+The table gives medians and ranges in tok/s, the median host
+low-water mark in GiB and whole-command background scan ranges.
+
+| Mode and layout | Reserved bytes | Low GiB | Scans | PP | PP range | TG | TG range |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Storage AR control | 9,986,313,236 | 36.692 | 477,908–750,403 | 1,240.22 | 883.94–1,423.34 | 28.41 | 28.11–28.52 |
+| Storage AR current | 8,376,493,076 | 38.108 | 403,968–525,108 | 1,145.20 | 1,114.65–1,218.75 | 28.10 | 26.21–28.48 |
+| Storage MTP control | 11,077,833,492 | 36.734 | 558,386–657,963 | 1,166.87 | 1,051.55–1,241.59 | 32.31 | 31.81–33.26 |
+| Storage MTP current | 9,333,861,652 | 38.314 | 448,669–487,831 | 1,212.51 | 1,057.77–1,317.55 | 33.06 | 31.63–33.28 |
+
+Only MTP 6K met the loss limits across all four pairs. AR 4K lost
+up to 30.013% PP and 19.025% TG. Higher available memory did not
+establish a stable throughput gain. Leave `LIE_QWEN_KVC_COMPACT_INDEX`
+off (`ce25ffb8d`). Both provider selections configure successfully.
+A crossed configuration and three unsupported scopes fail as intended.
+This experiment does not qualify Q2, C8 or GPU access at 256K.
+
+All 8,192 generated IDs and draft accounting matched the archive.
+The frozen review, offline replay, 114 hashes and two retirement
+checks passed. CPU peak 88.250 °C. See
+`evidence/g01-q4-index-storage-walk8k-20261216-r1/`. The two source contracts,
+six KVC checks in both normal and sanitizer builds and 259 Python
+tests pass. The original failing source test and the unchanged
+preexisting linker warning about libcrypto are in the build logs
+`evidence/g01-qwen-index-storage-build-20261216-r1/` and
+`evidence/g01-qwen-index-storage-build-20261216-r2/`.
+
+## December 16 — Q4 waits on the original GGUF through 8K
+
+G01.B, ECO-P0-02/05. [Reader and clock replay](../tools/qualification/row-backing/residency/README.md)
+uses the same HIP image as `a34d51395`. Four AR and two MTP C1
+processes used PP2048 increments and TG128 at full capacity.
+The two MTP processes ran the same executable with identical settings.
+
+| MTP second minus first | PP ms | PP wait ms | TG ms | TG wait ms |
+| --- | ---: | ---: | ---: | ---: |
+| 2K | +25.84 | +28.93 | −309.42 | −257.92 |
+| 4K | −0.25 | 0.00 | −18.91 | −8.87 |
+| 6K | +295.62 | +304.50 | +20.26 | +48.87 |
+| 8K | +933.14 | +953.75 | +24.35 | +76.64 |
+
+At 8K the second MTP process saw 17,284 missing pages out of
+33,973. Prompt workers incurred 1,642.03 MiB of input. The first
+saw all pages present and zero worker input. The 2K TG comparison
+has 259.36 ms of extra missing-page read coverage in the slower
+process. AR PP shows zero consumer wait at 4K and 6K in this sample.
+The earlier timing failures below remain open. No runtime policy changed.
+
+The sealed and local reviews agree on all 3,072 output IDs and
+speculation counts. All 49 hashes and both external scans passed
+in `evidence/g01-q4-residency-walk-20261216-r1/`. CPU peak 85.875 °C.
+The synthetic suite passed 86/86 in both normal and sanitizer builds.
+Five additional tests check the attribution rule.
+
+## December 16 — Q4 stability through 8K
+
+G01.B, ECO-P0-02/05. [Replay the walk](../tools/qualification/qwen-mtp-confidence/README.md#q4-automatic-selection-through-8k)
+in `evidence/g01-q4-quad-walk8k-20261216-r1/`.
+Four pairs per mode use original Antirez Q4 on Halo, C1, YaRN2,
+262,273 positions, 2,048-token increments and TG128. AR uses the
+first-block opt-out against the default on `a34d51395`. MTP compares
+`261df4eb9` with `a34d51395` at their defaults. Median rates in tok/s
+for each increment follow. A hold records a failed timing limit.
+
+| Mode and depth | A PP | B PP | PP median Δ | PP min Δ | A TG | B TG | TG median Δ | TG min Δ | Gate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| AR 2K | 1,588.36 | 1,707.77 | +7.359% | +7.190% | 28.55 | 28.55 | -0.060% | -0.257% | pass |
+| AR 4K | 1,219.62 | 1,201.28 | +0.078% | -12.830% | 28.10 | 28.41 | +0.779% | -0.137% | hold |
+| AR 6K | 1,213.98 | 1,344.52 | +11.980% | -29.361% | 28.57 | 28.48 | -0.160% | -0.335% | hold |
+| AR 8K | 1,350.30 | 1,350.32 | -0.008% | -0.298% | 28.54 | 28.34 | -0.055% | -1.960% | pass |
+| MTP 2K | 1,033.63 | 1,058.37 | -5.444% | -16.714% | 33.22 | 32.75 | -2.291% | -7.897% | hold |
+| MTP 4K | 1,344.69 | 1,346.42 | +0.231% | -4.666% | 33.13 | 32.93 | +0.170% | -2.406% | hold |
+| MTP 6K | 1,342.39 | 1,343.57 | +0.080% | -4.253% | 34.48 | 34.42 | -0.110% | -0.385% | hold |
+| MTP 8K | 1,348.03 | 1,341.43 | +0.126% | -2.110% | 30.29 | 31.03 | +1.476% | -3.617% | hold |
+
+AR gained PP at 2K in every pair. Separate TG1 traces match the
+standalone first block and isolate the 12 attention substitutions.
+Later AR and every MTP prefill keep the same launch sequences
+between arms. All 8,192 generated IDs and speculation counts match.
+The large variation at identical dispatch still needs attribution.
+In particular, MTP at 2K ranged from 932.00 to 1,656.16 PP on the
+current build. Its worst paired TG loss adds 320.148 ms inside decode
+calls. The preparation clock overlaps PP. It cannot isolate I/O.
+
+The offline review agrees with the sealed failure verdict.
+All 250 qualification unit tests passed. The supervisor verified
+146 hashes. Peak CPU was 94.750 °C. Both external scans passed.
+This check leaves Q4 stability open.
+
+## December 16 — Automatic first-block selection on Q4 AR
+
+G01.B, ECO-P0-02/05. At `a34d51395` the optimized gfx1151 provider
+selects four heads on the first dense 2,048-token block of ordinary
+C1 Antirez Q4 AR at 262,273 positions. The compiled executor comparison
+against `261df4eb9` changes the selection predicate alone. The layout
+check requires Q4_K gate/up and MXFP4 down. Existing Q2, Q4 MTP,
+4,096-position and sparse paths retain their conditions. Four-head
+attention can be disabled at the release allocation with
+`LIE_DIAG_F32_LONG_QUAD=0`. The numerical recipe fingerprint changes.
+
+The [matched automatic comparison](../tools/qualification/qwen-mtp-confidence/README.md#halo-q4-automatic-first-block-selection)
+used the same original Q4 C1 walk first point, PP2048, chunk2048,
+TG128, YaRN2 and four pairs on one build. Median PP rose from
+1,587.62 to 1,710.67 tok/s. All four PP pairs improved (+7.810%
+median). All TG pairs slipped (−0.097% median, worst −0.301%).
+Median TG was 28.58 → 28.55 tok/s. Every expected output ID matched.
+Separate device traces show 12 attention launches taking 216.24 →
+124.52 ms. All other first-block launches and TG1 suffixes match
+between the two full allocations. The short allocation changes other
+work and is excluded from the rates.
+
+Evidence in `evidence/g01-q4-quad-auto-build-20261216-r1/` and
+`evidence/g01-q4-quad-auto-20261216-r1/`. Both attention launch tests
+passed normally and under ASan/UBSan. The F32 and expert provider
+source contracts passed. All 47 device instruction sections match.
+The 85 verified artifacts include separate traces. Peak CPU
+90.875 °C. Both external retirement scans passed.
+
+The [HTTP replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-automatic-http-check)
+in `evidence/g01-q4-quad-auto-quality-20261216-r1/` checked six responses.
+Both selections passed exact recall, structured math and typed tool
+arguments. All three visible answers and counts match across settings
+and against the December 13 controls. The 36 hashes passed review,
+peak CPU was 78.125 °C and both external retirement scans were clear.
+The offline suite passed 246 tests.
+
+This qualifies first-block Q4 AR on the tested allocation. HTTP samples
+do not establish broad task quality or which kernel a request ran.
+Longer prompts, Q4 MTP and concurrency need their own comparisons.
+
+## December 16 — Full-capacity Q4 AR HTTP quality
+
+G01.B, ECO-P0-05. Both long-attention selections on `261df4eb9`
+passed all three held-out tasks on the original Q4 C1 server with
+YaRN2 and 262,273 positions. The six visible answers and decode
+counts also agree with their respective December 13 controls.
+No cached tokens or tool execution. These are HTTP checks. The
+separate benchmark owns kernel selection and token-ID evidence.
+
+The [quality replay](../tools/qualification/qwen-mtp-confidence/c1_q4_quad_quality.py)
+verified 36 hashes and both server exits. The two external scans
+passed after release. Peak CPU 78.375 °C. Local evidence in
+`evidence/g01-q4-quad-capacity-quality-20261216-r1/`. All 243 Python
+tests passed, including rejection of count drift and mixed overrides.
+
+## December 16 — Current Q4 AR at full capacity
+
+G01.B, ECO-P0-02/05. At 262,273 positions with YaRN2, the
+[first-block comparison](../tools/qualification/qwen-mtp-confidence/README.md#current-q4-ar-first-block-attention)
+on `261df4eb9` reached median PP 1,594.44 → 1,709.21 tok/s and
+TG 28.539 → 28.538 tok/s. The four paired PP changes were −7.66%,
++7.14%, +7.37% and +7.25%. The weakest TG pair lost 0.69% within
+the 2% bound. Replay still rejects the December 13 binary under
+that bound. All 1,024 expected output IDs matched on this build.
+
+Separate traces show 215.64 → 124.68 ms across 12 attention launches.
+The other prefill dispatches and TG1 suffix match at full capacity.
+Reducing capacity to 4,096 also changes routed, residual and recurrent
+work. Keep the override diagnostic pending same-build HTTP quality
+and a guarded automatic path. No inference code changed here.
+
+The [replay](../tools/qualification/qwen-mtp-confidence/c1_q4_capacity_quad.py)
+checks 85 artifacts, independent review and release in
+`evidence/g01-q4-quad-capacity-20261216-r1/`. The CPU peaked at
+90.375 °C. Both external retirement scans passed.
+
+## December 16 — Halo Q4 capacity at constant YaRN2
+
+G01.B, ECO-P0-02/05. The [allocation control](../tools/qualification/qwen-mtp-confidence/README.md#q4-capacity-with-yarn2-held-fixed)
+used original Q4 C1 AR, fixed PP2048, chunk2048 and TG128. With
+262,273 positions session creation requested 9.070 GiB more through
+hipMalloc than at 4,096. Only the larger arms saw background scans
+there. The two large arms lost 5,295 and 428 required pages by issue.
+Only the first waited for the reader (221.13 ms). Neither short
+control lost a page. After subtracting the wait the prefill stage
+still took 88.25 and 101.81 ms longer. The first dense attention
+selector depends on capacity. Keep its long Q4 override diagnostic
+pending a matched check of the actual leaf and decode guard.
+
+The four host dispatch summaries and all 512 expected IDs match.
+The [source and clocks](../tools/qualification/qwen-mtp-confidence/c1_ple_capacity.py)
+replay the independently reviewed 45 hashes. All 237 Python tests
+passed. The earlier startup replay remains byte-identical.
+Evidence in `evidence/g01-ple-capacity-20261216-r1/`. The GPU was
+released and two external retirement checks passed. No change to
+production capacity, model precision or cache policy.
+
+## December 16 — Q4 prompt pages during session allocation
+
+G01.B, ECO-P0-02/05. [Four C1 AR startup traces](../tools/qualification/qwen-mtp-confidence/README.md#q4-residency-during-session-creation)
+used original Q4 at 262,273 positions. The same 34,002 pages were
+present at every observation through the start of sequence creation.
+During creation, 9.300 GiB in successful HIP allocation requests
+coincided with background scans. By first issue, 5,618, 5,840,
+233 and zero required pages were absent. Reader waits were 189.86,
+282.05, zero and zero ms. No linked discard calls were observed.
+This identifies a pressure interval. The allocator and capacity
+still need a control. No production change.
+
+All 512 output IDs matched. All 45 hashes, independent review and both
+external retirement scans passed. See `evidence/g01-ple-startup-20261216-r1/`
+and `evidence/g01-ple-startup-build-20261216-r1/`. The initial
+fixture lacked the declaration of ftruncate. The first overlap
+test used two adjacent intervals. With both corrected, the plain
+and ASan/UBSan CTests, 233 replay tests and 15 negative controls pass.
+
+Read-only SP14/17/18 observation on the unchanged Q2 AR service.
+From 13:16:26 to 13:29:08 UTC, 105 completed PP calls processed
+210,998 tokens in 105.092 s of executor time (2,007.74 tok/s).
+Lifetime PP reached 1,674.37 tok/s with 30 completed requests and
+no errors. This traffic has variable prompt lengths. Keep separate
+from the fixed 2,048-token comparison.
+
+## December 16 — Halo Q4 startup and Spark live prefill
+
+G01.B, ECO-P0-02/05. Four identical C1 AR launches at release capacity
+read the original Q4 table. Of the 34,002 required pages, all were
+absent at the first launch. All were present at entry to each later
+process. Between entry and first submission 5,729, 2,149 and zero
+disappeared in those repeats. Waiting for the reader cost 1,193.39,
+204.52, 65.42 and zero ms respectively. The rest of the sequence
+prefill call varied by 13.09 ms. This localizes an intermittent delay
+without identifying the evictor. Keep the existing storage policy.
+The [diagnostic replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-startup-page-transitions-on-the-original-gguf)
+checks all 512 output IDs, unchanged HIP bytes, 45 artifacts and release.
+No inference change. CPU and ASan/UBSan fixtures and 229 replay tests
+passed. Local evidence lives in `evidence/g01-ple-ordinary-20261216-r1/`
+and `evidence/g01-ple-ordinary-build-20261216-r1/`. The initial offline
+negative control extended the last interval legally. Reversing its end
+correctly triggered rejection. An early status read preceded admission.
+Only one plan was submitted. External retirement checks passed.
+
+SP14/17/18 observation on the unchanged eight-slot reference service.
+At 13:03:20 UTC a single active Q2 AR request entered decode after
+243,492 computed prompt tokens in 150.007 s (1,623.20 tok/s). At
+13:12:07 UTC, 21 requests had completed with no failures or cancellations.
+The lifetime executor PP rate was 1,636.98 tok/s. Replay the counter
+extract with `python3 -B evidence/g01-ple-ordinary-20261216-r1/spark-report.py`.
+No traffic was generated to obtain these counters.
+
+## December 16 — Spark serial prefill across slots
+
+G01.B, SP14/17/18. The shared core passes max-active through batch
+admission to CUDA state slots. In the retained eight-slot server,
+two comparisons with one bypass the three native QSA prefill leaves.
+At 12:42:02 UTC the unchanged service was idle with 19 completed
+requests, zero failures and 2,141,379 computed prompt tokens over
+1,315.158 seconds. Three observed partial calls account for 5.680 s
+in total. The larger question is how the slot policy affects full
+calls at depth. The [candidate](DGX-SPARK.md#serial-prefill-with-multiple-state-slots)
+is disabled by default.
+
+Seven host tests passed in GCC Release, Clang Debug and Clang Debug
+with ASan/UBSan. The
+fixtures use opaque loans and CUDA declarations. They exercise the
+real C17 attention planner, phase binding and checkpoint identity.
+At a fixed prefix of 233,472 tokens, calls of 532, 1,220, 1,884 and
+2,048 tokens admit 2, 4, 7 and 8 full refinement tiles in the
+candidate with sufficient workspace. The three partial shapes still
+exclude the fixed-2048 IQ2 gate/up and Q2 down projections. Both
+configurations reject invalid layouts. On a constrained plan the
+fixture rebinds without deep refinement and checks the next slot.
+No new CUDA build, GPU result or service change follows from these tests.
+
+From the unified checkout with the documented host dependencies, run
+
+~~~bash
+set -eu
+for san in OFF ON; do
+  b="build/qsa-serial-$san"
+  cmake -S . -B "$b" -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=clang \
+    -DBUILD_TESTING=ON -DLIE_SANITIZERS="$san"
+  cmake --build "$b" --parallel 3 --target test-qsa-refine-model-arena \
+    test-qsa-refine-multislot test-qwen4exp-executor test-qwen4exp-executor-multislot \
+    test-qwen4exp-q2-experts-contract test-qwen4exp-resources test-qwen4exp-attention-multi
+  ctest --test-dir "$b" --no-tests=error --output-on-failure \
+    -R '^(qsa-refine-(model-arena|multislot)|qwen4exp-(executor-(lifecycle|multislot)|q2-experts-output-tile-contract|resource-lifecycle|attention-multi-storage))-cpu$'
+done
+~~~
+
+Local receipts in `evidence/g01-spark-serial-qsa-20261216-r1/` include
+the control, both test runs, two expected CMake rejections and the
+server disassembly. The first configure lacked libyaml metadata.
+The repeat used the retained package through PKG_CONFIG_PATH. The
+older GCC build directory needed explicit reconfiguration to discover
+the new targets after an incremental make failed.
+LeakSanitizer failed under tracing. All seven passed outside tracing
+with leak detection enabled. The AArch64 offset check uses only
+the project header and stddef after the host stdio probe failed.
+
+## December 16 — Q4 cold handoff and Spark service counters
+
+The [Q4 diagnostic replay](../tools/qualification/qwen-mtp-confidence/README.md#cold-q4-handoff-timing)
+checks two orders of the same PP2048/TG128 original-weight AR process.
+Even the immediate arms allowed 18.67 and 18.93 seconds for other setup
+between the cold-view marker and the first ticket. At least 437.29 and
+435.58 MiB of partition writes completed before submission. All four
+waits had zero writes even in their outer sample bounds. Adding 37 s
+to setup prolonged the two waits by 12.0 and 10.4 ms. This fails the
+overlap and savings criteria in both orders. Preserve the earlier
+outliers and the default reader. Do not add a production delay.
+
+All 512 output IDs matched the archived sequence across four processes.
+This only checks reproducibility on one prompt. All 45 hashes, review
+and external retirement checks passed in
+`evidence/g01-unified-ple-hold-20261216-r1/`.
+CPU peak 74.875 °C. Both CPU fixtures passed after resolving local
+tool path, include, record selection and sanitizer tracing issues.
+The build receipts and earlier failures remain in
+`evidence/g01-unified-ple-hold-build-20261216-r1/`.
+
+Separately, five completed requests on the running Spark Q2 service
+added 1,192,356 tokens over 731.243 s of executor prefill (1,630.59
+tok/s). At 12:25:47 UTC it was idle with 19 completions. The final
+1,884-token chunk ran at 730.76 tok/s. The accumulated rate was
+1,628.23 tok/s with zero reused tokens or failed prefill calls.
+Replay the counter differences with
+`python3 -B evidence/g01-ssm-auto-recover-20261216-r1/verify-live-pp-19.py`.
+These readings use existing traffic and exclude decode and idle time.
+
+## December 16 — Cold Q4 benchmark setup writes
+
+The [storage replay](../tools/qualification/qwen-mtp-confidence/README.md#ple-wait-and-mapping-only-control)
+reconciles all 32 retained Halo observer processes. During the five
+longest Q4 prefill waits (4.77–7.10 s), samples entirely inside the
+wait saw 208.66–342.25 MiB written to the model partition. Even samples
+bracketing the other eleven waits saw at most 21.04 MiB. All 16 Q2
+outer samples saw zero sectors written. None of these counters identifies
+the writer.
+
+A separate CPU-only ABBA test isolated the temporary Btrfs range clone
+used by the cold fixture. Empty anonymous inodes coincided with 3.97
+and 3.34 MiB of partition writes. Sharing the exact Q4 PLE extent gave
+739.71 and 739.20 MiB, including retirement. The middle 80% of held
+writes occurred within 7.06–7.46 and 9.57–9.98 s after the clone
+returned. Both ordered pairs cleared the predefined 128 MiB extra
+write threshold for setup plus hold and again for retirement.
+
+The CPU test reads no model rows. It cannot determine the cost in
+tokens/s or explain other workloads. Preserve the negative screen
+and the original release data. Separate view creation from inference
+and confirm cold pages before a repeat. No runtime policy changed.
+All 25 collected hashes, independent review and external retirement
+checks passed in `evidence/g01-unified-ple-view-20261216-r1/`. The
+offline archive replay, early partial-restore failure, timing tables
+and tests are in `evidence/g01-ple-pp-attribution-20261216-r1/`.
+Restoring the complete archive resolves its internal hard links.
+
+## December 16 — Native Q2 GDN selection
+
+On Halo gfx1151, native capacity 4,096, C1 and one full 2,048-token
+chunk, original Q2 previously needed an explicit override to select the
+Panel16 GDN output and its Q8 projection. Both AR and greedy MTP reached
+the same opportunity. With `4df7fe6a3`, matched ABBABAAB runs with and
+without `LIE_DIAG_QWEN_GDN_SSM_PANEL16=1` gave these medians in tokens/s.
+Each run generated 128 tokens with cache off.
+
+| Mode | Split PP / TG | Panel16 PP / TG | Median paired PP change |
+|---|---:|---:|---:|
+| AR | 1,625.38 / 30.72 | 1,686.50 / 30.68 | +3.776% |
+| MTP | 1,621.21 / 37.18 | 1,682.46 / 37.21 | +3.839% |
+
+Separate traces show five calls dropping to two at each of 36 recurrent
+layers. All other prefill launches match in name, order and geometry.
+All 2,048 generated IDs and proposal counts match. Twelve HTTP checks
+passed across both modes and arms on three short tasks. These results
+do not establish long-context, C8 or general quality. Do not combine
+this gain with the larger allocation below.
+
+`261df4eb9` selects this pair for C1 text on the qualified build.
+Explicit profiles, Window8, the final diagnostic override and all
+format, request and output guards remain in force. Packed SSM input
+still requires the deferred HC ticket. The new checkpoint identity
+separates the numerical recipes. The fresh local HIP build matched all
+47 prior device text sections. The two source checks, three normal and
+three sanitizer checks passed. LeakSanitizer initially failed under
+ptrace and passed outside it. An obsolete batch assertion still expected
+the old GatedDeltaNetBatch call. Its replacement checks both current
+launches, the grouped Q8 projection and the dense fallback in order.
+
+See [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#native-q2-gdn-and-output-projection)
+and local evidence under `evidence/g01-unified-gdn-q2-native-20261216-r1/`,
+`evidence/g01-unified-gdn-q2-native-quality-20261216-r1/`,
+`evidence/g01-unified-gdn-native-host-20261216-r1/` and
+`evidence/g01-unified-gdn-native-build-20261216-r1/`. The two independent
+reviews, strong closures, releases and external checks passed with
+141 and 58 hashes verified.
+
+The follow-up on `261df4eb9` compared the explicit opt-out
+`LIE_DIAG_QWEN_GDN_SSM_PANEL16=0` against the defaults on the same
+binary. Each of the four PP pairs per mode improved. Median rates
+in tokens/s and the median of paired PP changes were
+
+| Mode | Split PP / TG | Automatic PP / TG | Median paired PP change |
+|---|---:|---:|---:|
+| AR | 1,626.63 / 30.69 | 1,688.12 / 30.67 | +3.778% |
+| MTP | 1,621.32 / 37.20 | 1,683.39 / 37.20 | +3.937% |
+
+The complete prefill launch sequences reproduced all four R4 traces.
+The 16 timed runs matched all 2,048 reference IDs. All 12 HTTP cases
+matched the prior build, including tool arguments, lengths and draft
+counts. The reviews and external checks passed with 141 timing and 58
+HTTP hashes. Logs are under `evidence/g01-unified-gdn-q2-automatic-20261216-r1/`
+and `evidence/g01-unified-gdn-q2-automatic-quality-20261216-r1/`. The
+initial wrapper opened the local submit log twice before SSH. The
+successful attempt left log creation to the runner. The first HTTP
+status read preceded admission. Neither incident duplicated a workload.
+
+## December 16 — Q2 HTTP quality on the automatic build
+
+The [offline comparison](../tools/qualification/qwen-mtp-confidence/README.md#checking-http-answers-on-the-automatic-build)
+verified 18/18 answers on original Antirez Q2 at C1. Six came from the
+automatic settings. The other twelve isolate the baseline and the SSM
+change. Recall, structured arithmetic and typed tool arguments matched
+the corresponding December 13 results in AR and greedy MTP. The grader
+never executed a tool. Completion lengths, draft counts, accepted counts
+and decode calls also agreed. These short tasks leave long-context and
+general agent quality open.
+
+The server used the R4 build below. The target loader resolved curl and
+libcrypto.so.3 without loading libcrypto.so.4. The build host uses a
+different curl and requires separate packaging checks. The independent
+review and release passed with 80 hashes, two empty retirement scans
+and a peak sampled CPU temperature of 79.5 °C. The initial local replay
+test run found a circular import. Keeping the selector check with the
+automatic comparison restored the earlier replays. All 209 tests passed.
+See `evidence/g01-unified-ssm-auto-quality-20261216-r1/`.
+
+## December 16 — Automatic Q2 first-block selection
+
+On Halo, the [offline replay](../tools/qualification/qwen-mtp-confidence/README.md#automatic-q2-first-block-dispatch-at-release-allocation)
+compares `059984a8a` with `4df7fe6a3` on original Q2 at C1. The release
+recipe already requests fused GDN. Both builds have identical GPU code
+and constants in all 47 images. The automatic first block selected 12
+four-head attention launches and 34 packed SSM readers in both modes.
+The next three increments kept their prior launch signatures.
+
+| First PP2048, TG128 | Control PP / TG | Automatic PP / TG | Median paired PP change |
+| --- | ---: | ---: | ---: |
+| AR | 1,552.23 / 30.25 | 1,688.04 / 30.20 | +8.603% |
+| Greedy MTP | 1,602.01 / 37.57 | 1,673.79 / 37.57 | +4.475% |
+
+Rates are medians in tokens/s. Four pairs per mode met the first-block
+and later PP and TG gates through 8K. All 8,192 timed output IDs and
+proposal counters matched. These results cover the measured C1 corpus only.
+
+The local transport exited 143. The same supervised run finished all
+22 steps and the independent review. Two empty retirement scans, release,
+146 hashes and a second local replay passed. See the sealed receipts in
+`evidence/g01-unified-ssm-auto-walk8k-20261216-r1/` and the
+recovered build proof in `evidence/g01-unified-ssm-auto-build-20261216-r4/`.
+
+## December 16 — Spark Q2 serving at eight slots
+
+The owner authorized updating the persistent reference service. Spark
+`.156` serves the original Qwen3.8 Flash Next Q2 with the CUDA build
+`162ab9784` from `feature/g01-spark-serving`. The R23 release and its
+store remain available for rollback. The service retains the GPU lease
+and the existing thermal guards. Keep this node out of test rotations.
+
+The service uses `--max-active 8 --context 262144 --prefill-chunk 2048
+--prefill-capacity 2048 --scheduler cold-exclusive --temperature 0`,
+a 32,768-token output limit and a 6 GiB runtime memory reserve.
+The multi-slot CUDA executor accepts greedy sampling. R23's cross-request
+checkpoint settings caused a fatal error on the first long prompt, even
+though the initial single request succeeded. The [executor](../src/cuda_qwen4exp_executor.c)
+rejects multi-slot checkpoint serialization. R2 uses
+`--kv-cache-ram-mb 0 --kv-live-session-cache off` and omits the SSD
+store. KV within each sequence is retained. Per-slot checkpoint support
+and cross-request reuse on this provider remain open.
+
+Six 40-token requests started first. Two cold arrivals used three chunks
+each. Actuator recorded the following cumulative dispatch counts.
+
+| Cold prompt tokens | Prefill calls | Decode starts and returns during each sampled chunk | Next decode batch | First chunk sample to observed resume (ms) |
+| ---: | --- | ---: | ---: | ---: |
+| 4,870 | 8–10 | 14 / 14 | 7 | 2,654 |
+| 5,560 | 11–13 | 15 / 15 | 8 | 3,135 |
+
+The eight slots cover both prefill and decode. Sessions keep their state
+while the cold prompt holds the executor. The previous batch finished
+before the first chunk. Between prompts one batch ran for seven sessions.
+The next batch covered all eight. In the linked receipt, subtract the first
+sample's `elapsed_ms` from the resume sample (5391 − 2737 and 8619 − 5484)
+and take the change in cumulative `rows` (57 − 50 and 65 − 57). These
+intervals include polling uncertainty. They measure neither client TTFT
+nor exact GPU execution time.
+
+The six early clients each generated 96 tokens, the two arrivals 48 each.
+All eight returned HTTP 200. The ninth received HTTP 429 `queue_full`.
+The 118 sampled transitions establish at least 47 full eight-row batches.
+This checks application dispatch counters. The separate host scheduler
+test checks event order with a fake executor and passed three times each
+in regular and ASan/UBSan builds. A LAN completion also returned the
+expected answer. This run does not qualify eight full 256K prompts,
+sampling above zero, cache hits, MTP or SP18 throughput.
+
+[Service receipt](development/validation/g01-spark156-serving-2026-12-16.json).
+Private evidence in `worktrees/g01-unified-qualification/evidence/g01-spark156-c8-256k-20261216-r1/`.
+From that directory run `python3 -B review.py active` to check the saved
+counters and response lengths without sending any requests. The first
+client attempt failed before POST. The checkpoint failure and both returns
+to the original unit are retained separately. The final controller and
+offline replay exited zero.
+
+## December 13 — Row-reader clocks inside C1
+
+The [reader probe](../tools/qualification/qwen-mtp-confidence/README.md#c1-reader-clock-isolation)
+reproduces all 1,536 IDs across six Q4 AR and six Q2 MTP requests.
+Q4's slowest observed decode call took 664.37 ms, including a 626.20 ms
+read. On Q2 one 84.81 ms call included a 36.12 ms read. Repeated
+calls also show prefill waiting on the same reader. Keep these as
+diagnostic attributions. Two Q2 positions have unequal reservations
+and are retained separately in the comparison. The production reader,
+storage policy and selected kernels are unchanged.
+
+## December 13 — Opposite order and unchanged controls at 2K
+
+The [reverse-order check](../tools/qualification/qwen-mtp-confidence/README.md#opposite-order-at-the-first-block)
+on Halo reproduced a worst-pair TG failure for Q2 MTP (−7.091%) and
+Q4 AR (−2.597%). An unchanged Q2 MTP pair also differed by −5.077%.
+All 32 full requests matched the archived IDs and speculation counts.
+The eight probes ran after timing. Q4 AR had 29 calls more than 10 ms
+above the matched call median. The largest increase was in row-reader
+wait in every case. The Q2 probes missed the slow call pattern.
+Retain the original gate and the three-head default at this capacity.
+No new inference binary or policy was promoted.
+
+## December 13 — Four-head first prefill at the release allocation
+
+The [opt-in comparison](../tools/qualification/qwen-mtp-confidence/README.md#first-block-at-262273-positions)
+matches all 4,096 timed output IDs and the original speculation counts.
+The first 2,048-token block uses the 262,273-position allocation. Median
+paired PP gains range from 3.91% to 8.58%. Q2 AR and Q4 MTP pass the
+screen. Q2 MTP and Q4 AR each lose over 2% TG in one pair. The three-head
+default stays in place. The second and later blocks were outside this test.
+
+## December 13 — C1 after the AR singleton repair
+
+The [incremental replay](../tools/qualification/qwen-mtp-confidence/README.md#c1-after-the-singleton-repair)
+checks 16 Halo commands at four frontiers against the retained 256K
+walk. All 64 generated streams and speculation counts match. No PP or TG
+cell crosses the repeated loss screen. Q4 AR controls range from 603.19
+to 1,234.44 tok/s on the first block. The two paired PP differences have
+opposite signs at all four Q4 AR frontiers. Recovery remains open.
+
+## December 13 — Retained Qwen control and the AR singleton failure
+
+The [historical comparison](../tools/qualification/qwen-mtp-confidence/README.md#retained-december-5-server)
+reproduces the Q2 AR C8 failure after the cohort shrinks. Six requests
+finish and two fail. The repaired server finishes all eight. The earlier
+server retains a matching HIP image and a different host hash from the
+one recorded at release.
+
+All 160 replies in the second run finish normally. Per model, the retained
+and repaired servers match on AR C1 and MTP C8. The same incorrect
+corrections occur on both. Repaired FAIR and cold-exclusive C8 also agree
+on all tested outputs. This check covers a fixed set of short deterministic
+questions. Broader quality and uninstrumented timing remain open.
+
+## December 13 — All eight Q2 GDN banks exported at a shared SSD finish
+
+The [terminal cohort](../tools/qualification/qwen-mtp-confidence/README.md#q2-ssd-export-at-a-common-terminal-batch)
+uses ordered requests with separate output limits. Both SSD arms reach
+one final eight-row pair. The experimental path flushes eight distinct
+banks during those exports. All eight follow-ups restore a combined
+663 tokens and compute 216. The 415 output IDs and streamed text agree
+with cold AR and MTP. The review, 321 hashes, release checks and 125
+reader tests pass. The original staggered capture still covers two
+deferred exports. The scheduler, binary and defaults are unchanged.
+
+## December 13 — SSD continuation and partial deferred export coverage
+
+The [Q2 C8 SSD diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#q2-generated-checkpoint-export-and-ssd-restore)
+preserves two negative results. R1 exceeded a 100 s readiness deadline
+after two successful cold controls. R2 ran both SSD arms with the previous
+480 s startup allowance. The reviewer rejected the all-eight export claim.
+Both arms restore all eight continuations and match cold AR and MTP IDs.
+Only two captures actually flush a deferred bank. Seven flushes occur
+during a narrower decode. Keep the candidate opt-in. The 123 local reader
+tests pass. No throughput conclusion follows from this observer.
+
+## December 13 — C8 correction inputs verified independently
+
+The [GGUF replay](../tools/qualification/qwen-mtp-confidence/README.md#independent-check-of-the-c8-correction-prompts)
+matches all 96 physical prompts and all 96 streamed answers. Removing
+history preservation changes all 48 corrected prompts. Q2 still scores
+12/16 and Q4 13/16 on each mode. This rules out a lost correction in
+the measured text inputs. The cause of the wrong values remains open.
+
+## December 13 — Q2 and Q4 uneven cohorts recovered
+
+The [quality comparison](../tools/qualification/qwen-mtp-confidence/README.md#uneven-c8-answers-and-the-last-ar-row)
+on clean `36c51ff1f` completes all 96 HTTP requests. Every Q2 AR
+prefix retained by the two stopped controls matches. No AR, MTP or
+deferred-MTP output diverges within a model. Task scores are 12/16
+for Q2 and 13/16 for Q4 including the missed corrections. The
+independent review, 465 artifact hashes and external release checks
+pass. Both host suites pass 18/18. These observations measure correctness
+on short tasks. Longer quality, SSD coverage and timing remain separate.
+
+## December 13 — Last AR row of an uneven cohort
+
+The clean `d43bae038` server stopped during the first eight Q2 answers
+in `g01-unified-gdn-quality-20261213-r1`. A host-only observation wrapper
+in r2 recorded the first failing call after the real observer returned.
+It saw the bound output in decode, K2560 M248320 Q8, one row, variant
+12 (planar), route 2 (native vector). Both windows retired and released
+with 50 verified artifacts each. Both failures precede the MTP tests.
+
+`ForwardBatch` lost the ordinary-decode flag when the cohort shrank to
+one AR row. Route that output through the same flagged Dense call as C1.
+The [binding](../src/models/qwen_q8_planar_owner.c) still checks source,
+mirror and geometry. Preserve all matrix checks, multi-row dispatch,
+speculative verification, prefill and numerical kernels. The host regression
+covers shrink and refill. GPU qualification requires the same uneven tasks.
+
+## December 13 — Q2 generated RAM frontiers
+
+The [RAM replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-generated-checkpoint-export-and-ram-restore)
+matched all 896 generated IDs and all 16 streamed answers in each
+of four HTTP processes. Each RAM arm recovered 775 of 1,360 input tokens
+across eight follow-ups. All eight deferred GDN updates materialized
+inside their respective capture calls. All 319 recorded artifacts and
+both retirement checks passed. Repetitive input accepted all 438 drafts
+per MTP process. Independent quality and clean integration remain open.
+This diagnostic does not establish a timing benefit.
+
+Two superseded C1 build directories now omit 202 duplicate object files.
+All objects were recovered byte for byte from the six preserved libraries.
+The four associated server and benchmark binaries retain their hashes.
+
+## December 13 — Mixed Q2 verification and cancellation during decode
+
+[The mixed HTTP run](../tools/qualification/qwen-mtp-confidence/README.md#mixed-output-and-decode-disconnect)
+exercises both MTP outcomes and a real socket close inside eight-row
+decode. AR and both MTP configurations agree on all 1,488 generated IDs
+and streamed text across the 17 completed replies per arm. The two MTP
+arms each accept 353 of 434 proposals through the first cohort including
+the initial probe. Deferred batches keep one position 58 times and both
+positions 302 times in that portion. All seven survivors make progress
+after the disconnect in the second cohort. Separate cache and quality
+checks remain open. No timing or default selection follows from this test.
+
+## December 13 — Halo Q2 HTTP handoff with deferred GDN
+
+The [HTTP replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-http-handoff)
+checks 261 artifacts from three cold-exclusive server processes.
+AR, ordinary MTP and opt-in deferred MTP agree on 1,224 output IDs
+per process and on all physical prompts. After 23 full verification
+batches, seven distinct pending updates materialize during the first
+seven-row decode. One job has retired. The observer identifies storage
+within this run and cannot map a reused address back to a client.
+
+The owner handles a second-chunk disconnect with six active peers, rejects
+a ninth request at capacity, and reproduces the initial single-user stream
+after draining the cohort. The disconnect precedes the full cohort. All
+606 proposals per MTP arm were accepted on repetitive input. Keep the
+switch off pending mixed rejections, cancellation with pending state,
+cache export and restore, independent quality and clean integration.
+
+## December 13 — Halo Q2 C8 reverse comparison
+
+The [reverse replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-original-weight-comparison)
+starts with three separate MTP controls at 80.32–80.41 aggregate TG.
+The later controls slow to 78.29 and 78.24 tok/s. The two paired
+observations with deferred updates reach 82.38 and 82.95. All eight
+runs match the reference token IDs. The independent AR sample reaches
+87.48 tok/s.
+
+With the same binary and physical inputs as the first window, median
+MTP decode duration drops 5.33%, prefill duration drops 0.08% and
+sample wall time drops 1.05%. Across the two windows, all four pairs
+favor deferred updates in decode. The prefill loss from the first
+window does not repeat. Both windows show the same prefill attention
+dispatch counts. The first three controls understate later drift.
+Keep the option experimental pending cache and session transitions,
+cancellation, clean integration and independent quality checks.
+
+## December 13 — Deferred GDN update on eight original Q2 sessions
+
+The [model replay](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-original-weight-comparison)
+checks one physical 8K input per user and 128 generated tokens each.
+All six samples match all 1,024 expected IDs. Each MTP pass accepts
+330 of 686 proposals. The separate witness confirms 76 full pairs
+and an ordinary 15-position tail.
+
+With the update enabled, decode takes 2.64% and 5.13% less time across
+the two comparison orders. Median aggregate MTP TG rises from 79.33
+to 82.53 tok/s. The single AR observation reaches 89.96. Median PP
+falls 0.83% and the median sample takes 70.596 s versus 70.606 s.
+Wall time changes in opposite directions between pairs. Keep the
+switch disabled by default. See the reverse comparison above for
+the second order and remaining checks.
+
+## December 13 — Halo Q2 eight-user verification
+
+[Replay the position and GDN checks](../tools/qualification/qwen-mtp-confidence/README.md#q2-c8-positions-and-recurrent-rollback).
+In the retained full eight-user groups, 292 of 615 proposals survive.
+A single target call covers the base and proposed positions. The trace
+records no accepted-token replay. The 16-position groups take 15.54 ms
+more per call than AR at equal emitted count on this input.
+
+An isolated GDN fixture cuts median chain latency by 49.88% across
+12 paired comparisons. The first state survives rejection and a compact
+update carries the second state through acceptance. All tested state
+comparisons pass bitwise. The original-weight screen above tests the
+same approach inside the provider.
+
+## December 13 — Q2 prefill on Halo
+
+[Replay the packed SSM input comparison](../tools/qualification/qwen-mtp-confidence/README.md#q2-direct-hc-output-for-the-two-packed-ssm-readers)
+at `afe9b36ac`. On the first 2,048 tokens at C1 with capacity 4,096,
+all eight pairs improve prefill. Median paired changes are +0.925% AR
+and +0.332% MTP. Every timed output matches the reference. The worst
+paired decode change is −0.165%. These checks cover one input.
+
+The first build ran the same fixed readers on both arms. Independent
+review rejected that comparison. Correcting the host condition kept
+both device images unchanged. The new path remains enabled only for
+the qualified geometry. The decode and Q4 selectors are unchanged.
+
+## December 13 — Four-head F32 attention on Halo
+
+[Reproduce the C1 comparison](../tools/qualification/qwen-mtp-confidence/README.md#c1-four-head-f32-score-reduction)
+at source `0ac672d25`. The two gfx1151 kernels share the F32 score
+reduction but retain the existing AR and MTP key load schedules.
+The ordinary 2,048-token first prefill in a 4,096-position allocation
+wins every one of the 16 matched pairs. Median paired prefill gains
+are 1.020% for Q2 AR, 1.375% for Q2 MTP, 0.971% for Q4 AR and
+1.473% for Q4 MTP. The largest TG loss in any pair is 0.301%.
+All 4,096 timed output IDs match the archived references. The default
+stays enabled for this geometry. The earlier softmax diagnostic stays
+off. General quality, larger capacities and concurrent users require
+independent qualification.
+
+The separate AR and MTP numerical fixtures each match 37,748,736
+finite words and detect the injected one-bit error. The portable
+fixture compiled with masked GPU visibility and matched the four
+device code hashes. This check is separate from the timed GPU runs.
+
+Four additional superseded builds now retain the 404 redundant
+objects in 12 verified archives. The eight corresponding benchmark
+and server executables remain byte-identical.
+
+## December 12 — Integrated Q2 prefill and build retention
+
+[The native comparison](../tools/qualification/qwen-mtp-confidence/README.md#integrated-c1-q2-softmax-and-three-controls)
+at `592bcad5d` measured a 3.587% reduction in Q2 MTP attention time.
+Only two of four unprofiled pairs improved. Median paired PP changed
+by −0.016% and TG by +0.052%. The selector therefore keeps score
+prefetch as the default. The softmax diagnostic remains available on
+eligible Q2 MTP prompts. Q4 MTP and both AR controls kept their kernels.
+All 2,560 output IDs matched. This result is limited to one 2K prompt
+at C1. The restored default has CPU tests only.
+
+Build retention checks recovered every one of 630 duplicate HIP
+objects from the 15 retained archives and verified the ten related
+bench and server executables. The release binaries and active
+qualification build were excluded from cleanup.
+
+## December 12 — Halo C1 MTP order reversal and reader timing
+
+The [reversed comparison](../tools/qualification/qwen-mtp-confidence/README.md#reversed-order-and-ple-timings)
+retains 2,048 matching output IDs and passes on Q2 and Q4. Over both
+orders the prefill variant wins 7/8 pairs per model. The median gains
+are 0.436% on Q2 and 0.225% on Q4. Only Q2 passes both orders. The
+first Q4 failure stands. The trace reader now checks chronological
+dispatch IDs even when rocprofv3 writes the CSV out of order.
+
+Eight instrumented prompts find 256,440 resident row reads, zero
+exposed prefill wait and 528 decode calls. The earlier isolated Q4
+cold controls add 122.36 and 117.84 ms in decode. Storage is a plausible
+contributor to the earlier 134.94 ms outlier. Its exact cause remains
+open. There was no small-copy timing witness in the new probes.
+
+## December 12 — Halo C1 native MTP prefill at 2K
+
+The [seven-window replay](../tools/qualification/qwen-mtp-confidence/README.md#c1-native-mtp-prefill-at-2k)
+recovers the Q4 1,855.47 and 1,701.57 tok/s receipts with 16 changed
+output IDs. A wave vote increased synthetic latency 6.01%. DPP softmax
+cut it 2.37% with 37,748,736 matching finite words. On original weights,
+the private DPP build preserved 2,048 output IDs and speculation counts.
+Median paired prefill improved 0.383% on Q2 and 0.246% on Q4. The first
+Q4 candidate recorded 473.05 tok/s prefill and lost 3.759% decode,
+exceeding the 2% limit. Q2 passed this screen. The combined change stays
+private. C1 recovery and broader quality remain open.
+
+## December 12 — Q4 C8 cold owner and attention
+
+The [exclusive comparison](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-cold-owner-and-attention)
+preserved all 64 FIFO owner intervals, resumption between prompts and
+8,192 AR token IDs. The private selector improved aggregate prefill by
+5.65% and 8.66%. Decode fell 0.30% in ABBA against a 0.22% allowance
+and 0.09% in BAAB against 0.15%. Keep the default. The largest late
+ABBA difference was a single 26.09 ms paired contrast. This direct
+core screen covers the first 2K chunk, with no HTTP latency claim.
+
+## December 12 — Q4 C8 variation across identical controls
+
+The [generic control replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-control-variation)
+found 33 slow decode calls across six of eight unchanged cohorts. The
+median absolute gap between two generic pairs was 0.986% in decode and
+1.002% in prefill. Both original selector prefill gains stand out on
+this scale. The smaller generation differences remain inconclusive.
+Keep the original failed TG screen and production defaults.
+
+## December 12 — Q4 C8 generation after prompt processing
+
+The [owner probe](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-decode-waits)
+matched all 97 dispatches and all 664 row outcomes across twelve runs.
+Credit varied above the two-token limit. The earlier unprofiled late
+losses concentrate at different ordinals. None of the four instrumented
+runs reproduced a delay of 10 ms over the same-call control median.
+Stream synchronization spans include GPU work. The original timing
+decision stands. No production dispatch or scheduling change.
+
+## December 12 — Q4 C8 attention screen
+
+A [private host selector](../tools/qualification/qwen-mtp-confidence/README.md#q4-c8-dense-attention)
+reused the existing automatic F32 plan on the first dense Q4 prompt
+of each of eight MTP users. Under profiling the selected attention time
+fell from 329.17 to 214.85 ms per prompt, with matching launch names
+and geometry for the other 1,384 dispatches per prompt. Unprofiled PP
+rose 8.88% in ABBA and 8.01% in BAAB. Aggregate TG fell 0.26% and
+0.59%, respectively. Both losses exceeded the predeclared allowance.
+All 12,288 generated IDs across the trace and timing windows matched
+the AR control. The change remains confined to the qualification tools.
+
+## December 12 — Q4 late prefill waits
+
+The [eight-prompt diagnostic](../tools/qualification/qwen-mtp-confidence/README.md#all-eight-q4-prefills)
+caught a 290.84 ms total consumer wait in the last control. At least
+246.54 ms fell outside the recorded kernel intervals. The dispatch
+sequence and geometry matched by prompt across the four cohorts.
+All 4,096 generated tokens matched the AR control. The trace also shows
+about 330 ms per prompt in generic attention even with prepared rows
+ready. The recordings isolate two costs. They leave the source of the
+wait and the benefit of a different attention implementation open.
+
+## December 12 — Q4 prefill and row collection
+
+The [2K consumer trace](../tools/qualification/qwen-mtp-confidence/README.md#q4-consumer-wait-and-dispatch-overlap)
+separates time in the owner wait from reader activity. On the first
+three identical inputs the two controls differed by 67.6 ms per prefill
+before a split was possible. Mean wait fell from 83.16 to 0.001 ms.
+In the separate GPU traces the longest measured wait was only 4.09 ms,
+with at least 4.06 ms overlapping kernel execution. The slow case still
+needs a simultaneous trace. The six diagnostic cohorts matched all
+6,144 output IDs against the AR control. The split remains opt-in.
+
+## December 12 — Q4 cancellation and return to one user
+
+The corrected owner passed the [Q4 HTTP replay](../tools/qualification/qwen-mtp-confidence/README.md#q4-http-disconnect-and-return)
+in AR, standard MTP and opt-in MTP with ready peers batched separately.
+Disconnecting a cold client during chunk two released the exclusive
+after 1.248–1.261 s. All six peers resumed. A later six-plus-two
+cohort reached eight decode rows and refused overflow. After draining,
+the same process reproduced the initial single-user output. All three
+arms matched the 17 completed prompts and 1,224 generated token IDs.
+This repetitive fixture checks continuity. Keep the split off by default
+pending the separate prefill and general-workload checks.
+
+## December 12 — Cold prompt preparation
+
+A queued cold peer suppressed the next read even while exclusive prefill
+prevented that peer from running. The owner now uses the scheduler's
+eligibility rule when it yields a preparation slot. The policy still
+respects real reuse, in-flight work, boundaries and capacity limits.
+
+The CPU fixture first failed at the missing hint. It now covers promotion
+with two slots, refusal with one, and cancellation with a read outstanding.
+Preparation retirement and both scheduler tests passed three times in
+normal and ASan/UBSan builds. The initial [Q4 scheduler traces](../tools/qualification/qwen-mtp-confidence/README.md#q4-prefill-order-and-service-intervals)
+predate this change.
+
+On Halo, the [Q4 C8 AR read audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-cold-owner-read-promotion)
+shows three reused reads in each control and 24 in each repaired run on
+the repetitive 8K prompts. Traced TG fell 0.650%. The
+[reverse-order timing check](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-owner-timing)
+removed the added observers and passed the paired loss limits. TG was
+73.031 versus 73.035 tok/s, and PP was 1,210.28 versus 1,214.33 tok/s.
+Neither PP nor TG improved beyond control variation in both orders.
+The earlier TG loss remains recorded. The change fixes read eligibility.
+The two experiments matched all 8,192 output IDs to their AR reference.
+This result concerns one original-weight cohort with cache and MTP off.
+
+## December 12 — Halo C8 Q4 verification gate
+
+The [mixed Q4 comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-compact-expert-dispatch)
+qualified a single pass for further testing. Aggregate MTP decode
+rose from 71.015 to 71.308 tok/s in a qualification executable. The
+separate split by expert pairs lost all 16 captured-list trials.
+The composed provider now has a default-off diagnostic switch for
+full-width verification only. See the [selection and replay checks](../tools/qualification/qwen-mtp-confidence/README.md#single-pass-q4_k-comparison).
+
+On the integrated provider at `b766f0962`, the two decode pairs
+improved by 0.81% and 3.41%. The smaller gain fell within the 2.23%
+control spread. All 4,096 generated IDs matched the reference.
+The [repeat](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q4-c8-integrated-projection)
+keeps the original split enabled by default.
+
+## December 12 — Halo C8 filtered target decisions
+
+The [applied filter trace](development/validation/g01-halo-c8-filter-2026-12-12.json)
+at `77b40bd85` reproduces 2,048 greedy IDs. Q2 required 1,144 target
+positions in 108 calls, Q4 required 1,135 in 103. Both needed nine more
+calls than the fixed one-draft trace. All full groups still exceeded
+eight positions. HIP fixed-logit, reviewer, closure, release and external
+checks passed. Replay using the [confidence tools](../tools/qualification/qwen-mtp-confidence/README.md#applied-filter).
+Keep the gate off pending separate timing and quality evidence.
+
+## December 12 — Halo C8 single-draft filter
+
+The [greedy vector filter](reference/STATE.md) is experimental and off by
+default. It can remove one low-confidence proposal before verification
+while retaining the anchor and predictor history. Eight focused CPU tests
+passed three times each in ordinary and ASan/UBSan builds, including all
+256 eight-user width masks, cancellation and rollback. The guarded source
+recipe and replay of the preceding confidence and timing reports passed.
+See `evidence/g01-unified-vector-filter-20261212-r1/`. The CPU checks
+leave GPU selection, output identity and speed open.
+
+## December 12 — Halo C8 vector confidence diagnostic
+
+The [score trace](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-draft-confidence)
+at `0c830c770` on `25eb42d45` joins 681 Q2 and 639 Q4 vector proposals
+to target decisions on the mixed cohort. Below Gufo's 0.60F threshold
+are 242 rejected and 72 accepted proposals on Q2, 218 and 75 on Q4.
+Removing those rows at fixed positions would still leave every
+eight-user group above the eight-row boundary. Throughput under changed
+scheduling remains unmeasured. No filter is active. The HIP fixture passed
+18 numerical checks and rejected three invalid layouts. All 2,048
+reference IDs, the reviewer, 32 hashes and two external retirement scans
+passed in `evidence/g01-unified-confidence-trace-c8-20261212-r1/`.
+
+## December 12 — Halo C8 predictor maintenance timing
+
+The [two-order Q2 comparison](development/validation/g01-halo-c8-kv-cost-2026-12-12.json)
+keeps AR, fixed MTP, adaptive MTP and adaptive KV-only on the same
+untraced executable. Pooled aggregate TG was 88.87 / 78.13 / 84.62 / 84.73
+tok/s on mixed input and 87.32 / 100.29 / 98.18 / 98.34 on repetitive
+input. Both orders retain 16,384 expected output IDs in total. Neither
+cohort qualifies the extra switch. The [report](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-predictor-maintenance-cost)
+preserves per-order dispersion, the original reporter failure and both
+independently sampled CPU peaks. Review, all 111 sealed artifacts,
+retirement and external checks passed for
+`evidence/g01-unified-vector-kv-q2-c8-20261212-r1/`.
+
+## December 12 — Halo vector predictor cache maintenance experiment
+
+The [optional cache-only path](reference/STATE.md) limits work on complete
+zero-proposal greedy batches. It adapts the Gufo `4e65a5962` catch-up idea
+to the pinned layout with LIE's per-session indexer and C17 checks. In
+`evidence/g01-unified-vector-kv-20261212-r1/`, seven focused CPU tests
+passed three times each in normal and ASan/UBSan builds. Guarded recipe
+composition and syntax checks for the three affected translation units
+passed. These checks cover no real-weight inference or speed claim.
+
+## December 12 — Halo C8 vector proposal controller diagnostic
+
+The guarded greedy adapter can now price zero or one proposal per user
+via the existing C17 controller. The switch defaults off. The traced
+single-object relink retains the clean build's HIP image. Both transitions
+occurred for both original models. All 2,048 output IDs and the recorded
+verification decisions matched. Q2 retained 62 of 134 proposals and Q4
+retained 321 of 622. The two empty scans and all 26 artifact hashes passed.
+This diagnostic provides no throughput claim. The scope was
+`evidence/g01-unified-mtp-price-trace-c8-20261212-r1/`. The CPU fixtures
+and masked builds are in `evidence/g01-unified-mtp-price-20261212-r1/`.
+See the [controller contract](reference/STATE.md).
+
+## December 12 — Halo C8 full provider and both original models
+
+The [clean rebuild](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-clean-build-after-the-predictor-repair)
+at `37cad5b94` matches all 8,192 original Q4 and Q2 IDs on the December
+11 inputs. Each MTP pair has stable per-user counts. Against AR, MTP
+changes aggregate decode by -2.17% for Q4 and -10.31% for Q2.
+The remaining performance gap needs a separate experiment. The
+provider build and diagnostic relink have distinct identities.
+The scope closed and released. See `evidence/g01-c8-inject-full-replay-20261212-r1/`
+for offline replay and local preview checks.
+
+## December 12 — Halo Q2 C8 adaptive draft count
+
+The [two-order control](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-adaptive-mtp-verification)
+at `394d78ea5` matches all 12,288 archived output IDs on two sets of
+eight prompts. Relative to fixed MTP, adaptive decode changes by
++6.46% on mixed and -1.52% on repetitive inputs. Relative to AR it
+changes by -6.33% and +13.16% respectively. Keep the experiment off.
+The [diagnostic replay](development/validation/g01-halo-c8-vector-trace-2026-12-12.json)
+checks advances and the individual accept or reject decisions.
+Independent review, retirement and local replay passed. See
+`evidence/g01-c8-vector-replay-20261212-r1/` in the roadmap checkout.
+
+## December 12 — Halo C8 compact MTP predictor repair
+
+The [proposal audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-proposal-stability)
+found a shared buffer for injection input and normalized output in
+the compact predictor. Three trajectories occurred in four Q2 trials
+despite identical emitted IDs. The first reviewer incorrectly required
+GPU picks for host-verified rows. The failure remains recorded. The
+single-object relink of the repair in `cb4ab43c6` reproduces the same
+trajectory four times, including rejected proposals. Each trial verifies
+686 proposals, retains 330 and emits all 1,024 expected IDs. Both
+scopes released. The fixed vector width and host decisions remain cost
+candidates. Full build, Q4, timing and broader qualification are open.
+Replay checks are in `evidence/g01-c8-draft-replay-20261212-r1/`.
+
+## December 12 — Halo C8 control drift under fixed settings
+
+The [unchanged MTP control](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-run-order)
+reproduces a 2.74% first-to-last TG decline. **Review failed.**
+Off 1 accepted 329/687 and Off 2–4 accepted 330/686. The seventh
+stream accounts for the mismatch. All output IDs match. Lower late
+PPT and clock samples coincide with slower runs. The evidence cannot
+establish a cause or support a correction factor. Independent review
+and local replay both exit 1. All 54 hashes verify, retirement passes,
+and the GPU is released. The failed control and the earlier short IQ2
+experiment leave the production route unchanged. Replay and preview
+checks are in `evidence/g01-c8-order-replay-20261212-r1/`.
+
+## December 12 — Halo C8 short IQ2 groups and recurrence
+
+The [IQ2 comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-short-iq2-groups)
+passes 96 synthetic cases per variant. Specializing one and two
+positions saves 4.27% across 48 route samples. The separate relink
+records 4,128 successful submissions. AR reaches 89.99 aggregate TG.
+MTP off and on average 79.35 and 78.81 with 330/686 accepted in
+every arm. Both pairs must improve. Only the second improves.
+All 6,144 output IDs and 79 artifact hashes verify across two
+released scopes. The production binary stays unchanged.
+
+[Call budgets](development/validation/g01-halo-c8-cost-2026-12-12.json)
+show that the longest stream needs 95 advances on the December 11
+inputs. Repacking alone could remove at most four calls at fixed draft
+decisions. The [GDN trace](development/validation/g01-halo-c8-gdn-trace-2026-12-12.json)
+attributes 4.20 ms of extra target time to the recurrence kernel.
+Price the second update and first snapshot independently. Preserve
+rollback and the split-prompt F32 guard. Replay and preview logs are
+in `evidence/g01-c8-short-iq2-replay-20261212-r1/` in the roadmap
+checkout. Point remains occupied by the existing router.
+
+## December 12 — Halo C8 target position accounting and Q2 down
+
+The [replayed target windows](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-down-specialization)
+show 687 batched user advances, seven single calls and 330 accepted
+drafts for 1,024 outputs. The shared target processes 1,369 positions.
+MTP rejects 356 of 686 proposals on this input. The older 100.42 tok/s
+result used different inputs with four streams repeating two token IDs.
+
+Four rows per wave pass exact operator checks. Two rows diverge before
+timing. Pairing weights across ranks loses 13.16%. Fixed indexing
+alone saves 0.53 ms on 48 synthetic layer samples. Relinking that device
+object for the real model yields 79.29 → 78.54 mean aggregate MTP TG
+against 89.94 AR. Opposite paired signs rule out promotion under the
+plan. All six outputs match the archive. All four scopes released.
+The roadmap checkout contains the offline and preview checks in
+`evidence/g01-c8-down-replay-20261212-r1/`. The diagnostic relink
+leaves runtime defaults unchanged. Point still has a live KFD owner.
+
+## December 12 — Halo Q2 C8 Q8 output
+
+The [projection and model comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-target-q8-output)
+at `6226944e0` isolates the K6144 output in the verifier. Native width 16
+takes 91.07 µs versus 119.20 µs for two slices. The matched model
+uses the new tile 4,128 times in its separate witness.
+Mean per-run MTP TG 79.23 → 79.19, AR 89.79. Mean PP 1141.05 → 1135.59.
+The paired changes have opposite signs. Keep the tile off by default. The candidate would need
+15.42 ms less per scheduler call at this acceptance to match AR.
+All six arms retain the 1,024 IDs. The per-user audit also reconciles
+the earlier 694 advances plus 330 accepted drafts against 1,024 outputs.
+Both operator scopes and the original-model scope were released and
+independently verified. Preview checks and negative controls are in
+`evidence/g01-c8-q8-preview-20261212-r1/`. Point remains occupied.
+
+## December 12 — Halo C8 verifier measurements
+
+Two isolated experiments on the December 11 original Q2 cohort preserve
+1,024 IDs per run and the MTP counts of 330 accepted out of 686 proposed.
+The [recurrent exchange](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-rejection-without-recurrent-copies)
+increases mean per-run TG from 79.16 to 80.54. The separate
+[packed HC up comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-target-hc-projection)
+moves 79.41 to 80.96, against 89.98 in AR. Both have lower PP samples
+and stay off by default. The improved target still needs 12.82 ms less
+per scheduler call to break even with this AR run. All three windows
+closed, including the synthetic operator check. The development Pages
+preview exposes individual runs. The first checker pass shadowed a file
+path with a JSON object. The corrected checker passes and rejects a
+changed rate. Desktop and mobile Firefox previews passed under
+`evidence/g01-c8-verifier-preview-20261212-r1/`. Nothing was published.
+
+## December 12 — Embedded predictor SSD admission
+
+With explicit disk retention, Q2 MTP opens the same GGUF for target and
+predictor. The pre-fix host reproducer read two 1,048,593-byte payloads.
+A shared binding now reads one and retains both roles in a distinct
+identity. A separate sidecar still costs two reads. The fixture checks
+content and policy changes, file order, offsets, unreadable descriptors
+and descriptor substitution during the read. Five focused tests passed
+three times each in ordinary and ASan/UBSan builds. See
+`evidence/g01-unified-ssd-identity-host-20261212-r1/` in the unified tree,
+including the initial failure and sandbox LeakSanitizer limitation.
+Hardware restart cost requires separate measurement.
+
+## December 12 — Halo C8 speculation diagnosis
+
+Original Q2 at 8K C8 produces the same 1,024 output IDs in AR and MTP.
+MTP reduces scheduler calls from 135 to 99, with 330 accepted proposals
+out of 686. Aggregate decode falls from 89.27 to 80.20 tok/s. The
+reached automatic path verifies 16 positions in 76 full eight-user calls.
+The forced serial control produces the identical output IDs and no
+grouped marker. The three arms, 32 sealed hashes and independent release
+pass. The same-image phase profile attributes +40.55 ms per full cohort
+primarily to the target, with +7.92 ms in completion and +3.52 ms in
+proposals. Q2 routed down doubles its launch count and adds 10.01 ms of
+kernel work. Both arms, 37 sealed hashes and independent release pass.
+[Offline replay](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-rejected-state-cost)
+counts 2,736 recurrent restores across 16 full MTP batches. Completion
+uses the verified target rows and restores state on rejection. The mean
+restore kernel sum is 4.83 ms per MTP batch. Measured DRAM traffic
+remains unknown.
+[Matched results and source audit](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-c8-target-rows-and-serial-completion).
+
+## December 12 — Halo C8 inputs and server requalification
+
+One build reproduces both the fast and slow MTP cases. The December 4
+prompts produce four highly repetitive streams, 474/544 acceptance and
+100.42 aggregate TG. The December 11 set yields 330/686 and 79.16 TG,
+11.39% below AR. All outputs match their own references. A synthetic
+wide Q2 down reduces operator time by 1.83% with exact words. Reordering
+loses 1.08% and the zero-tail variant fails parity.
+[Input crossover and controls](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-q2-c8-input-crossover).
+
+All 14 server scenarios complete. The combined reviewer trips on the SSD
+directories, reproduced offline. All six archived reviewers pass on the
+sealed files. The distinct SSD admission fix at `bd4f04c56` preserves
+the AR and MTP outputs, full and partial reuse, and cold miss behavior.
+[Verified scope and timing limits](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#unified-halo-server-and-embedded-predictor-admission).
+
+## December 12 — Unified Halo release-allocation comparison
+
+Eight original-weight C1 walks reach 256K. All 512 unified streams
+match the published and retained walks. Median per-frontier Q2 AR PP
+gains 10.10% against the release. Q4 AR still varies sharply at its first
+four frontiers. All 67 sealed hashes, independent release and replay pass.
+[Matched frontiers](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#unified-halo-c1-release-walk-through-256k).
+
+## December 12 — Spark Q4 partial-chunk prefill
+
+Same-binary C1 AR ABBA on original Q4 raises whole-prompt PP from
+136–137 to 471 tok/s at 2,047 physical tokens and from 322–323 to
+480–481 tok/s at 7,676. TG stays within +0.34%. All measured output
+IDs and logit hashes agree. Both matched route counters and independent
+release pass. Three HTTP tasks preserve all 119 output IDs per arm.
+The 1,024-row cutoff check gives 136 → 461–462 PP with exact
+parity. `162ab9784` selects the measured geometry for the grouped Q4
+path. The rebuilt GPU default passes at 1,024 and 7,676 tokens.
+All 2,048 measured IDs and logit hashes match the earlier opt-in. The
+local replay and independent release pass over 53 sealed hashes.
+[Matched inputs and proof](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-prefill-at-partial-chunks).
+
+## December 12 — Select the aligned direct Q4_K decode transport
+
+Original Q4 at fixed physical PP2048, chunk2048, TG32 and cache off
+uses the same-binary relink in three ABBA groups. At C8, aggregate
+decode service moves from 64.17 to 66.21 tok/s with the common prompt
+and from 59.67 to 60.74 with eight mixed prompts. Both opposing pairs
+improve in each C8 group. Median PP changes are −0.09% and +0.00%.
+The C1 control falls 0.59% in decode service within its 2% gate.
+All 3,200 output IDs agree. In the separate mixed C8 traces, gate/up
+takes 44.767 → 42.121 ms and the full device round takes
+125.848 → 123.385 ms. All 112 sealed hashes, four binary traces,
+local replay and independent release pass. Scope
+`evidence/g01-spark-q4-cohort-words-model2k-20261212-r1/`, registry
+`37c735e028c504df1f4d3ce504f4f16e63c4b1e6e3cc47dd0700291c7565f29d`.
+
+`b4dddc394` selects the leaf for direct Q4 decode at two through eight
+rows with 16-byte aligned gate/up bases. The host fixture exercises
+fallbacks for width, prefill, either misaligned base and opt-out, with
+three normal and three sanitized passes. Scope
+`evidence/g01-spark-q4-cohort-words-auto-host-20261212-r1/`.
+
+## December 12 — Qualify the isolated aligned Q4_K decode transport
+
+In two original Q4 C8 AR route captures with physical PP2048, chunk2048,
+TG32 and cache off, every gate and up base is aligned. Common and mixed
+prompts use median 40 and 70 distinct routed experts per layer. All 512
+output IDs match. The scope is diagnostic since the capture fences the
+stream. All 33 sealed files and independent retirement pass. Scope
+`evidence/g01-spark-live-q4-routes-20261212-r1/`.
+
+Ten captured routes replay with synthetic original-format weights.
+The candidate changes only header and code transport in direct gate/up.
+All 422,400 BF16 words and all ten defect-rejection controls pass.
+The exact retained production control and private fixture have identical
+SASS instructions. The candidate reduces 432 instructions to 400 and
+uses 39 instead of 40 registers with no spills. At C8 median route
+concentration the paired latency gains are 6.95% common and 4.88% mixed.
+All 75 sealed hashes, 20 replayed arrays and two retirement scans pass.
+Scope `evidence/g01-spark-q4-cohort-gate-words-20261212-r3/`, registry
+`dae48dc48c80219d1c4b0da853768d8240c3ccceecf6912c66727245afa4128b`.
+Run `python3 replay.py | cmp - offline-review.json` in that scope. R1's
+relative CUDA response path and R2's overbroad SASS match are retained.
+The next step is a complete original-model comparison on the current
+selector before applying the specialization to the normal path.
+
+## December 12 — Compare historical MLX AR at the same weights and tokens
+
+On .158, the retained LIE `328d2fe3` executable and TensorFold v0.6.1
+share the Vontra MLX affine4 snapshot, PP2048, chunk2048, TG128 and
+INT8 KV with zero prefix reuse. The first run cuts off the assistant
+boundary and emits only EOS in all 48 requests. R2 preserves the start
+and end of the historical prompt, and all 48 streams match all 128 IDs.
+
+Across three measured repetitions per cell, native and TensorFold C1
+decode medians are 31.96 and 35.22 tok/s. At C5 with all five streams
+in decode, they reach 91.75 and 94.25 tok/s. The same first-to-last
+cohort clock gives 63.09 and 55.35 tok/s, and the complete requests
+give 58.81 and 50.37 tok/s. These values qualify the historical MLX AR
+comparison. Antirez C8 and QAD FP4/MTP need separate matched evidence.
+
+The 40 sealed hashes, 44 independently collected files and both
+retirement scans pass. The live .156 inference service stays assigned
+to R23. Registry
+`3316064d3cc7bb70518823d92b4216b9b42d2324f9d332f93b4686a187857150`.
+Run `python3 replay.py | cmp - offline-review.json` in
+`evidence/g01-spark-mlx-matched-cohorts-20261212-r2/`.
+
+## December 12 — Select the exact Spark F16 cohort decode path
+
+The same CUDA objects run on original Q2/Q4 with eight different
+2,048-token prompts, chunk2048, AR, TG32 and cache off. Each model
+has two ABBA samples per arm. Every enabled sample is above the
+fastest corresponding control by at least 6.00% for Q2 or 4.93%
+for Q4. Median end-to-end goodput changes +8.64% and +1.93%.
+All 2,048 output IDs and finish reasons agree between arms.
+The retained controls vary substantially. The conservative comparison
+uses 64.607 → 68.482 tok/s Q2 and 57.251 → 60.072 tok/s Q4.
+All 51 sealed artifacts, independent replay and two release scans pass.
+Scope `evidence/g01-spark-f16-hc-mixed-20261212-r1/`.
+
+The `631c8496c` Spark build automatically selects the existing exact
+F16 K10240/N4 FP32-output leaf at two through eight decode rows.
+The focused C17 selector test passes three repeats in normal and
+ASan/UBSan builds. The initial local command misses system CMake
+and is recovered with the cached tool already pinned by the build.
+
+The normal bench and server build under GPU masking. The first runner
+applies a bench-only field check to the server. A recovery attempt runs
+the server directly on the host and encounters the absent shared
+`libllhttp.so` dependency. R3 verifies and reuses the identical binaries
+and the server build-info generated in the original masked container.
+The two C1 checks and both automatic C8 traces match 576 archived
+output IDs. Full C8 F16 time is 2.595/2.608 ms per Q2/Q4 round, with 96
+selected launches and no generic F16 scalar calls per full-width
+round. C8 times come from device traces. The separate ABBA provides
+the aggregate throughput results. The server was checked in the
+masked build and does not have a new live HTTP result in this scope.
+
+All 28 sealed artifacts, four local trace hashes, replay, and both
+retirement scans pass. Scope `evidence/g01-spark-f16-hc-auto-20261212-r3/`.
+Registry `035dc38e1655f00b62884aac5a07715d6e4330883a191965ca1802b888397f11`.
+Run `python3 replay.py | cmp - offline-review.json` in both scopes.
+
+## December 12 — Qualify exact Spark F16 cohort decode on the fixed prompt
+
+Source `c690671ba` adds an opt-in one-warp projection for each input
+row and output column at K10240/N4, original F16 and FP32 output.
+The seven two-to-eight row synthetic CUDA cases match the scalar
+output bits, including odd strides. The two event pairs save
+75.37% and 75.48% kernel time at width eight.
+
+Original Q2/Q4 use the same binary per comparison, the same fixed
+2,048 physical IDs, chunk2048, TG32, AR, and cache off. C8 ABBA
+raises median aggregate decode service from 68.50 to 72.65 tok/s
+for Q2 (+6.05%) and 61.30 to 64.92 for Q4 (+5.91%). The single
+C4 pairs rise from 51.59 to 55.94 and 46.77 to 50.00 respectively.
+The largest observed prefill change across the four paired cells
+is 0.59% in absolute value. All 2,560 unprofiled output IDs match the
+retained witnesses. The two separate Nsight profiles verify 24 full
+width-eight forwards and 96 selected launches per forward in each
+model. The F16 launches take 2.568 ms per Q2 forward and 2.649 ms
+per Q4 forward, compared with 8.610/8.653 ms in the archived control
+profiles. Keep the candidate opt-in until mixed-prompt qualification.
+
+R1 exits at masked CMake configuration before any GPU command.
+R2 builds the normal bench and core-only fixture separately. All 76
+sealed stage hashes, four local trace hashes, replay, and independent
+two-scan release pass. Scope
+`evidence/g01-spark-f16-hc-cohort-20261212-r2/`. Run
+`python3 replay.py | cmp - offline-review.json` in that scope.
+Registry `4747cbedfedf3e998b8c2c779544149f8c9a92a870f93f41c249ab5bcf05ce73`.
+
+## December 12 — Replay real Spark Q2 routes in the down operator
+
+The fixed-operand CUDA fixture replays the twelve archived p10/p50/p90
+route matrices on both leaves. All twelve results satisfy the numeric
+oracle and the four malformed inputs are rejected. The grouped leaf
+saves 24.00–24.62% at eight rows and 30 experts. This concentration
+occurs in 12.41% of the fixed C8 layer observations and in none of the
+mixed C8 observations. The median C8 cases take 0.3545 → 0.3690 ms
+with the fixed prompt and 0.4666 → 0.6784 ms with mixed prompts.
+Keep the per-token production dispatch. Scope
+`evidence/g01-spark-q2-observed-down-20261212-r2/` verifies all 70 sealed
+artifacts, the offline review and two empty retirement scans. The initial
+runner exit on a mismatched receipt field remains in the R1 evidence.
+
+## December 12 — Measure real expert overlap in Spark Q2 cohorts
+
+The private benchmark witness uses a byte-identical relink of the
+`ca0b4c1a1` baseline to pin its CUDA objects. Six AR cohorts complete
+physical PP2048, chunk2048 and TG32. The 6,528 recorded route lists
+replay from their picks. All 768 captured IDs match their fixed or
+mixed-prompt controls. At C8 the fixed and mixed controls select a
+median of 40 and 70 distinct routed experts and put 34.73% and 0.90%
+of routed pairs in groups of at least four.
+
+The frozen reviewer exits 1 on the identity field name. The corrected
+offline reviewer and a post-release audit of 55 artifacts pass with
+two empty ownership scans. Twelve representative observed route
+matrices are exported for the down operator replay in
+`evidence/g01-spark-live-q2-routes-20261212-r2/`. The diagnostic
+synchronizes the CUDA stream and its elapsed times are excluded.
+
+## December 12 — Compare Spark Q2 grouped decode at fixed routes
+
+The fixture compares the current per-token CUDA leaf and the existing
+grouped leaf on the same packed IQ2_XXS/Q2_K weights and fused shared Q8.
+Both masked builds and archived C1 oracle cases pass. The second fixture
+poisons the destination before each oracle launch and reverses the order
+of the six cells. At four rows reusing ten experts, median down timing
+is 0.1482 → 0.0903 ms. At eight rows reusing those experts it is
+0.2896 → 0.0882 ms. At eight rows with 80 distinct experts it is
+0.5083 → 0.8278 ms. Both runs fail the concentrated eight-row gate/up
+oracle on the same output value. The other grouped gate/up pairs
+regress. Keep the existing dispatch and measure actual expert
+membership before trying a down-only policy.
+
+Both matrix exit codes are 1. Each of the 29-file sealed collections
+and independent GPU and owned-process release checks passes. The
+fixtures use synthetic operands and run no model forward. Scope
+`evidence/g01-spark-decode-grouped-fixture-20261212-r2/`, source
+`f7bfa0452`, with raw timings and `replay.py`. The initial scope stays
+in `evidence/g01-spark-decode-grouped-fixture-20261212-r1/`.
+
+The original current-branch host recheck at `f56ddaed4` passes six
+focused CTests three times each in normal and ASan/UBSan/LeakSanitizer
+builds. The initial ptrace-restricted LeakSanitizer exit is retained in
+`evidence/g01-spark-combined-scheduler-recheck-20261212-r1/`.
+
+## December 12 — Attribute Spark C8 decode on the original quantizations
+
+The normal `ca0b4c1a1` binary profiles original Q2 and Q4 at physical
+PP2048, chunk2048, TG32 and native AR. All 576 output IDs match the
+unprofiled samples. There are 24 full-width forwards in each C8 trace.
+The median CUDA span grows from 39.57 to 108.96 ms for Q2 and from
+43.02 to 120.92 ms for Q4. MoE gate/up and down explain about 54% and
+59% of additional mean span respectively. Q2 includes the fused shared
+Q8 slot in its MoE time. The observed Q2 narrow CUDA kernels take
+route-plan status, read experts per token and slot, and bypass the
+grouped weight decode. Q4 uses direct multirow Q4_K/MXFP4 kernels.
+The next operator comparison is existing Q2 grouped versus per-token
+CUDA at fixed widths 2/4/8, including shared Q8 and varied route overlap.
+Scope `evidence/g01-spark-decode-cohort-trace2k-20261212-r1/`. All 28
+sealed files and all eight local binary traces verify. The release
+checker reports two empty CUDA/owned-process scans.
+
+## December 12 — Qualify continuous original Spark Q4 C1 at 256K
+
+On `c469cfd5f` the cold single request processes all 262,015 physical
+IDs, chunk2048, TG128, native RoPE and cache off. PP/TG are
+440.57/23.51 tok/s and TTFT is 594.74 s. All 128 IDs match the
+same-build paced C1. The local replay, ten sealed hashes, fifteen
+retrieved files and independent release pass. The 100 °C ACPI profile
+records a platform peak of 83.9 °C with at least 12.0 °C firmware GPU
+headroom. Scope `evidence/g01-spark-sp18-q4-256k-c1-20261212-r1/`.
+
+## December 12 — Qualify Spark original Q4 C4 at 128K
+
+The repeat under the 100 °C ACPI profile completes the original Q4 AR
+workload on `c469cfd5f`, 131,072 physical tokens per user, chunk2048,
+TG128 and cache off. The per-user medians are 468.78/10.57 PP/TG and
+end-to-end TG is 0.45 tok/s. All 512 IDs match the paced C1 witness.
+Platform reaches 85.7 °C, GPU peaks at 77.0 °C and firmware headroom
+stays at least 11.0 °C. Ten sealed hashes, fifteen retrieved files,
+replay and empty retirement scans pass. SP18 remains open. See
+`evidence/g01-spark-sp18-q4-128k-c4-20261212-r2/` and native exports
+in `evidence/g01-spark-q4-128k-c4-native-exports-20261212-r2/`.
+
+## December 12 — Restore reference Spark R23 inference on .156
+
+The owner authorized restoring the installed R23 service. The absent
+transient unit and old boot pin are resolved with the persistent
+`synapse-lie-qwen156.service` running as `paperboy`. Its launcher checks
+the pinned plan and uses the existing supervisor with only the boot ID
+refreshed. The original model and original GPU lock verify. The first
+readiness poll times out during cold load. On completion Actuator
+reports `UP` and an independent LAN client receives `42` with stop,
+47 completion tokens and a 2.029 s wall time. The unit is enabled at
+boot and remains active. Existing bind addresses and firewall rules
+are preserved. The reference service serves R23 and is occupied for
+inference. See `evidence/g01-spark156-inference-restore-20261212-r1/`.
+
+## December 12 — Qualify matched original Spark Q2 C1 and C4 at 256K
+
+On `ca0b4c1a1`, each user has 262,015 physical tokens in a cold AR
+request with native RoPE, chunk2048, TG128 and cache off. C1 and C4
+per-user PP/TG are 1,876.36/25.88 and 1,633.01/11.32 tok/s. All 512
+C4 output IDs match the same-build C1 and both retained controls.
+C4 reaches four decode rows, 44.79 tok/s aggregate service and 0.78
+end-to-end. TTFT is 635.46–643.47 s. Platform and GPU peaks are 82.0 °C
+and 74.0 °C under the frozen legacy guard. Seventeen sealed hashes and
+22 retrieved files verify with independent retirement. SP18 stays open.
+Run `python3 replay.py | cmp - offline-review.json` in
+`evidence/g01-spark-sp18-q2-256k-c1-c4-20261212-r1/`. Native exports are
+under `evidence/g01-spark-q2-256k-native-exports-20261212-r1/`.
+
+## December 12 — Reuse firmware-aware ACPI telemetry for Spark benchmarks
+
+On the .158 host, the seven ACPI zones expose 104.8 °C critical trips.
+The automatic fan controller is active and reports 12/12 at a sampled
+79.6 °C. NVIDIA's GPU tool simultaneously reports 70 °C and 19 °C of
+firmware headroom. The legacy 85 °C value in earlier benchmark plans is
+a software cutoff. The owner's corrected ACPI benchmark limit is 100 °C.
+The benchmark keeper now accepts the same existing service thermal
+policy explicitly. It verifies the real ACPI critical trips, retains
+5 °C GPU firmware headroom and keeps sensor-specific NVMe bounds.
+Frozen prior runs retain their own recorded conditions. The 35 Spark
+CPU fixtures pass, including the ACPI policy selection and guard checks.
+
+## December 12 — Qualify matched original Spark Q2 C1 and C8 at 128K
+
+A cold original-Q2 AR C1 and C8 run on `ca0b4c1a1` uses 131,072
+physical tokens per user, native RoPE, chunk2048, TG128 and cache off.
+C1 and C8 median per-user PP/TG are 2,046.46/26.72 and 1,958.22/7.67 tok/s.
+C8 records 133 batches with 1,022 rows and two single calls. All 1,024
+C8 IDs match the same-build C1 and the two earlier references.
+Its aggregate decode-service and full-request rates are 59.33 and
+1.85 tok/s. TTFT is 527.16–536.58 s, peak CUDA 78,257 MiB and
+platform peak 83.9 °C. All 17 sealed hashes, 22 retrieved files and
+two empty retirement scans verify. SP18 remains open.
+Plan `bc573b9ef7141ca5a9a76becd57d5ce8c2dcee7cf7117b6e9e70e0cecddf1942`.
+Registry `44e333809c62720be3c31dc0dc2a54b901c0043c33b1210cc6a93f6e92a54ebb`.
+Run `python3 replay.py` in `evidence/g01-spark-sp18-q2-128k-c1-c8-20261212-r1/`.
+Native exports are under `evidence/g01-spark-q2-128k-native-exports-20261212-r1/`.
+
+## December 12 — Check Spark reference service readiness
+
+At 03:57 UTC, `.156` responds to SSH as `spark-c460`. Both configured
+inference ports 8000 and 8080 refuse localhost connections. No recognised
+inference process appears in the process listing. The alternate loopback
+listener at port 11000 returns HTTP 302 for `/v1/models`. The reference
+service is unavailable for inference at the time of this check.
+Scope `evidence/g01-spark156-inference-readiness-20261212-r2/`.
+
+## December 12 — Retire original Q4 C4 at 128K on the thermal guard
+
+A cold original-Q4 AR cohort on `c469cfd5f` starts with 131,072 physical
+IDs per user, chunk2048, TG128 and cache off. Two ACPI sensors reach the
+85.0 °C platform limit while the GPU reads 74.0 °C. The keeper exits
+125 and the external verifier confirms 11 hashes and two empty owned
+and CUDA scans. The raw receipt has no completed sample. The offline
+review reproduces the failure with exit 1. SP18 C4 remains open.
+Plan `6a8e9f6b0c41824380f8441c18fa67a3a7de1a819390957c9e8453d4964b5e2b`.
+Registry `e3612dc56d340f4a6cc241d4a8ad5007e7742bcf6a1290ca18372176fa9da0ce`.
+Scope `evidence/g01-spark-sp18-q4-128k-c4-20261212-r1/`.
+
+For the completed Q4 C2 runs at 128K and 256K, the native benchmark
+reporter exports JSON, CSV, SVG and PNG from the sealed records.
+`evidence/g01-spark-q4-deep-c2-native-exports-20261212-r1/export.json`
+records the input/output hashes and commands. The aggregate decode-service
+column is empty for both old receipts.
+
+## December 12 — Qualify original Q4 C2 at 256K
+
+One cold original Q4 AR cohort on normal `c469cfd5f` processes 262,015
+physical prompt tokens per user in a 262,144-token context. Native RoPE,
+chunk2048, TG128 and cache off remain fixed. The C17 core reports 127
+two-row and two single-row decode calls. All 256 IDs match the paced C1
+witness from the same binary and prompt. The C1 witness uses an
+incremental corpus walk.
+
+Median PP and TG per user are 440.76 and 13.83 tok/s. The aggregate
+end-to-end rate is 0.21 tok/s across both prompts. TTFT is
+1,173.92–1,189.00 s. Peak CUDA memory is 92,563 MiB. Platform and GPU
+peaks are 84.9 °C and 76.0 °C. Ten sealed artifact hashes, 15 retrieved
+files and the external checker pass with two empty owned/client scans.
+Plan `b47e7df230897532c1f5fabb0e47ef95c9d978df4946c82eed899dc0e14443e6`.
+Registry `038398bcca6dc020672f3b0ce6535d1551e58b04858e2f7896b5e79400d20cc4`.
+Run `python3 replay.py` from
+`evidence/g01-spark-sp18-q4-256k-c2-20261212-r1/`.
+
+## December 12 — Qualify aggregate decode service on original Spark Q2 and Q4
+
+The GPU-masked build of benchmark-only `ca0b4c1a1` reproduces the four
+audited original Q4 SASS hashes from `c469cfd5f`. The released native
+client uses the same fixed 2,048 physical IDs, chunk2048, TG32 and AR
+with cache off, at C1 and C8 on both original checkpoints. All 36 output
+streams match the archive across two samples per width and model.
+
+At C8, aggregate decode service is 67.99 tok/s Q2 and 61.48 tok/s Q4.
+Whole-request output throughput is 24.56 and 6.84 tok/s, including
+prefill. Both C8 samples per model count 256 tokens across 37 batched and
+two single decode calls. The local review verifies each numerator and
+duration, 25 files and 20 sealed artifact hashes. GPU peaks at 67 °C.
+Plan `7f18b050dc792eb0cac6afeeb676d2966403d96787e5321549a127568aa03992`.
+Registry `1836f9ef47e18c0e168f1bc5b018695a2387a1f5976a9623d7924f3955aed094`.
+Run `python3 replay.py` from
+`evidence/g01-spark-decode-service-native-model2k-20261212-r1/`.
+
+## December 12 — Qualify original Q4 C2 at 128K
+
+The normal `c469cfd5f` build serves two original-Q4 AR sequences, each
+with 131,072 physical input tokens, chunk2048, TG128 and cache off. The
+shared core issues 127 two-row decode calls and two single-row calls.
+All 256 output IDs match the archived same-build paced C1 frontier.
+Cold full-prompt PP/TG medians per user are 470.18/14.28 tok/s. The
+aggregate output rate including prefill is 0.45 tok/s. TTFT is
+553.06–557.63 s and peak CUDA use is 88,082 MiB.
+
+Platform peaks at 83.9 °C and GPU at 75.0 °C. The keeper exits 0 and
+the independent release verifies 15 files, ten sealed hashes and
+two empty scans. SP18 remains open. Plan
+`f9ae0c2a19d00f4262d099b01457a3d069403bff42dfe4089c91e8812e6b66be`.
+Registry `578a2c9d96562aefa2088711ead374ac942069826f3c52ce5f9100ea5934a1c4`.
+Run `python3 replay.py` from
+`evidence/g01-spark-sp18-q4-128k-c2-20261212-r1/`.
+
+## December 12 — Qualify original Q4 C8 against same-build C1 at 16K
+
+The normal `c469cfd5f` runs one cold C1 control and one cold C8 cohort,
+each with 16,384 physical tokens per user, native AR, chunk2048, TG128 and
+cache off. C1 measures 486.90/25.15 PP/TG. C8 reaches width eight and
+measures median per-user 487.28/7.82. The cohort's end-to-end output rate
+is 3.58 tok/s, including prefill. All 1,024 C8 output IDs match the
+same-build C1 sequence and the archived C1 sequence. The first-token
+range is 239.74–270.03 s and peak sampled CUDA use is 86,429 MiB.
+
+Platform and GPU peak at 81.4 °C and 73 °C. Two SSH status attempts
+time out. The same keeper finishes, and the independent release verifies
+22 files and two empty retirement scans. The window takes 587.89 seconds,
+including the two cooling intervals. This is one sample per width.
+Plan `c8093e5bc6f10deceb9e90cda1d439736715de8d05838150cd26c89c3c4b0f80`.
+Registry `db4f861ffe076183f7853f20d7242d0dbe287384cf2781b1fcba3190767badd7`.
+Run `python3 replay.py` from
+`evidence/g01-spark-sp18-q4-16k-c8-20261212-r1/`.
+
+The separate benchmark reporting change `ca0b4c1a1` exports aggregate
+decode service from the C17 ledger, excluding prefill and counting each
+decode batch once. Normal and ASan/UBSan core-bench fixtures pass, with
+one optional matplotlib fixture skipped per configuration. Native and
+Python reporters accept legacy records and reject an inconsistent token
+total in the new metric. The GPU receipt above predates the new field.
+
+## December 12 — Qualify normal original Q4 C4 at 16K and C2 at 64K
+
+On the normal `c469cfd5f` build, cold original Q4 native-RoPE cohorts
+reach the full requested AR decode widths at chunk2048 and TG128. At
+16,384 tokens C4, median per-user PP/TG are 486.26/11.03 tok/s and all
+512 output IDs match the archived C1 sequence. At 65,536 tokens C2,
+the corresponding rates are 478.30/13.85 and all 256 IDs match the
+same-build C1 first frontier. The whole-request aggregate rates are
+3.48 and 0.90 tok/s. Each case contributes one cold observation.
+
+Sampled CUDA memory peaks are 84,275 and 84,911 MiB. Platform temperatures
+peak at 77.1 °C and 82.1 °C. Both workloads, all 22 collected hashes,
+the independent replay and two empty retirement scans pass. The original
+lock was recovered. Wider SP18 qualification remains open.
+Plan `a413b98e3734390d3be1dd23dbd1e8a1dff443c043a5674cf3c9de8a65d08751`.
+Registry `77d6eb51facc8349a30fd1407721882c0a3f0951ec218057d38ec3a83e78a958`.
+Run `python3 replay.py` from
+`evidence/g01-spark-sp18-q4-final-cohorts-20261212-r1/`.
+
+## December 12 — Complete the retained SP16 ring response
+
+The original Q2 C1 AR pair reuses the physical 2,048-token SPSC input
+with chunk 2048, cache off and a cap of 2,047. The native `7382bac21`
+and current `c469cfd5f` builds both stop naturally after 1,238 tokens.
+Every emitted ID matches, including the first 1,024 IDs from the earlier
+truncated run. The answer completes the reader, writer and wraparound
+examples. The code uses acquire for the peer cursor and release to
+publish its own cursor. The prose later contradicts the peer-cursor
+ordering, and its blanket claims about lock-free atomics and x86
+instructions need qualification. Both builds share these limitations.
+
+The workload and independent replay exit 0. All 18 file hashes and
+two empty release scans verify. Plan
+`1924679e7a072dec33fc13c22d2babbabe68b1839c6f4c1450c6a1abfd6dfcc6`,
+released registry
+`c2762d60b732d86d5f329578f03ebcb8441db108bfb75018a10604c2ff42be93`.
+Scope `evidence/g01-spark-sp16-ring-eos-20261212-r1/`. The library
+ordering and missing memo rewrite still limit SP16 qualification.
+
+## December 12 — Qualify two deeper original Q2 cohorts
+
+The normal Spark build `c469cfd5f` runs the original Q2 GGUF with native
+RoPE, chunk2048, TG128 and cache off. C4 at 131,072 physical tokens and
+C2 at 262,015 reach their requested decode widths. All 768 IDs agree
+across peers and with both sealed earlier C1 walks, which supply the exact
+physical prompt and output anchors. The cohort requests prefill the whole
+prompt cold. The C1 references use incremental walks.
+
+| Physical tokens per user | Users | PP / TG per user (tok/s) | Full-request output (tok/s) | Peak CUDA | Peak platform |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 131,072 | 4 | 1,966.69 / 11.95 | 1.84 | 67,679 MiB | 81.9 °C |
+| 262,015 | 2 | 1,632.77 / 15.30 | 0.78 | 68,193 MiB | 80.0 °C |
+
+Each row is one cohort sample. The frozen review, 22 collected file hashes,
+local replay and two empty retirement scans pass. The original lock is
+reacquired and released in the independent check. Registry
+`a1e799b95c8adb08d0e84effb186a1f96ba5e7e0dd5016cf2b9da4fdb9c23765`.
+Scope `evidence/g01-spark-sp18-q2-deep-cohorts-20261212-r1/`.
+
+## December 11 — Check the restored Q4 C1 kernel build at C8
+
+Original Q4 at physical 8K C8, chunk2048 and TG128 AR compares the
+normal `b0e99e683` and `c469cfd5f` benches in a cooled ABBA. Every arm
+reaches batch width eight and all 4,096 IDs match the retained C1 IDs.
+The arm medians give 488.783 → 488.776 PP per user, 8.010 → 8.022 TG
+per user, and 6.789 → 6.791 aggregate TG measured over the entire request.
+TG changes by +0.46% and −0.16% in the two pairs. The spread does not
+support a C8 speedup or a clear regression for this C1 kernel change.
+
+The frozen reviewer, 37 text hashes, local replay and independent release
+pass. Both retirement scans are empty. Plan
+`82e21dc7ffc77210dadf0d335d8e12aaa1fa5d56df5790ea39e187ed7f7a73b7`,
+released registry `121806d9401249d76291ced265c27b051633a83d30acd590c6505b3aa5fe8024`.
+Scope `evidence/g01-spark-q4-c1-source-c8-20261211-r1/`.
+
+## December 11 — Verify restored Spark Q4 decode on cold HTTP requests
+
+Two private original-Q4 C1 AR servers use the normal `b0e99e683` and
+`c469cfd5f` binaries and the same three cold input requests. The
+late-correction, ordered-total and typed tool-result graders pass on
+both servers. Each build matches the earlier sealed task witness for
+physical prompt, all 119 emitted IDs, finish reasons and task grades.
+The local replay regrades the raw responses and checks the physical
+input and output IDs. All 21 text hashes, the raw archive and both
+independent retirement scans verify.
+
+Plan `407ae5b80aa0cd0a8fbe89679df09b2f2e9ec21de7431f9698889cf2c944f66f`.
+Registry `e8be65f2def5580d1e226b22fc74043517824f661dd8fa2594596dca96b5fc91`.
+Scope `evidence/g01-spark-q4-c1-source-task-quality-20261211-r1/`.
+Run `python3 offline-review.py` in the scope to regrade the responses.
+
+## December 11 — Verify restored Spark Q4 decode through 256K
+
+The `c469cfd5f` normal binary replays the original Q4 C1 AR history,
+chunk2048, TG128 and three 120-second pauses used by the aligned
+`b0e99e683` build. All 512 output IDs match both retained references.
+The three continuation points restore without replay. At the final
+262,015-token point, PP is 393.76 → 393.71 tok/s and TG is 23.300 →
+23.534 tok/s. Across four frontiers, PP changes by at most 0.081%
+and TG increases 1.00–1.41%. The last TG is 0.98% below the earlier
+`0032f15e95` observation, which had lower prefill at 373.36 tok/s.
+Each build contributes one sample per frontier.
+
+The runner, local replay, 13 collected hashes and two empty retirement
+scans pass. Peak platform is 79.8 °C and CUDA memory 82,946 MiB.
+Plan `1454d834b6b129e23327076d649793200d00a46fb223dd141c9f800ad4c742b4`.
+Released registry `168fa984e11284e778b338cff1a1d0f741f3faac7dd112ea635e1ada17c66780`.
+Scope `evidence/g01-spark-q4-c1-source-paced256k-20261211-r1/`.
+Run `python3 replay.py` then `python3 compare-paced.py` in the scope.
+
+## December 11 — Qualify the normal Spark original-Q4 C1 decode build
+
+`c469cfd5f` reproduces the retained single-row gate/up and F32 down
+instruction words, with identical grouped-prefill instructions to
+`b0e99e683` for the two reached kernels. The CUDA operand fixture
+matches all 7,040 BF16 activation and 28,160 F32 output words.
+
+On original Q4 C1 AR, the normal binaries use the same physical
+PP2048, chunk2048 and TG32 in both orders. Median PP is 492.12 →
+492.60 tok/s. The paired PP changes are +0.307% and −0.004%.
+Median TG is 25.623 → 25.932 tok/s, with +1.120% and +1.044% in the
+two pairs. Each measured sample matches the reference output IDs
+and prefill and decode logit hashes. Both timing guards pass.
+Separate CUDA traces confirm 1,536 launches of each direct function
+and 48 aligned grouped prefill launches on each binary. Gate/up
+time in the traces goes from 215.73 to 203.27 ms. Direct down goes
+from 87.86 to 88.48 ms. The full device decode span decreases by
+6.84 ms. The measured timings come from the unprofiled arms.
+
+The frozen review, 44 text hashes, two raw trace hashes and two
+independent empty retirement scans pass. Peak GPU and platform
+temperatures are 63.0 °C and 71.4 °C. The longer paced walk, original-Q4
+task quality and affected cohort checks remain separate evidence gates.
+Plan `e49669f24e4dee541020f690d0febe64ba4d5d6da0cfa0d33a7d1eb97ffbffcf`.
+Registry `1d124c5d6ae828ef3bde6bb37489068a4ea17b737670209e4a6d48062de00572`.
+Scope `evidence/g01-spark-q4-c1-source-model2k-20261211-r1/`.
+Run `python3 offline-review.py` in that scope to replay the review.
+
+## December 11 — Repeat the paced Spark Q4 walk with the current default
+
+The original Q4 C1 AR repeat on `b0e99e683` uses the physical histories,
+chunk2048, TG128 and 120-second pauses of `0032f15e95`. All 512
+output IDs match. The three continuation points restore without replay.
+
+| Physical prompt | Retained → current PP, tok/s | Retained → current TG, tok/s |
+| ---: | ---: | ---: |
+| 65,536 | 443.23 → 478.69 | 24.23 → 23.99 |
+| 131,072 | 429.04 → 460.67 | 24.37 → 23.99 |
+| 196,608 | 413.04 → 440.64 | 23.99 → 23.51 |
+| 262,015 | 373.36 → 393.76 | 23.77 → 23.30 |
+
+Prefill improves 5.46–8.00%. Decode is 1.0–2.0% lower. Each
+frontier has one sample per build. The current platform peaks at
+81.3 °C with the retained 85 °C guard. The 1,046.19-second invocation
+includes 360.01 seconds of pauses, outside phase throughput.
+The frozen review, 13 file hashes, offline replay and two empty
+retirement scans pass. The unpaced request and long cohorts have
+their own acceptance.
+
+Scope `evidence/g01-spark-q4-default-paced256k-20261211-r1/`.
+Plan `0dd581ac3cd2dec9a25aa0d730682cc33623bb1eb083e2a18ba94cce70aeed6d`.
+Registry `cae6ffa5619dd322796704f12154ce104a85fabd7a5687f8d7462621c21b26b7`.
+Repeat the review with `python3 replay.py` from the scope.
+
+The direct expert decode code is different in the two bench binaries.
+Read-only inspection verifies their SHA256 identities. The SM121
+gate/up instructions retain a count of 432 and register usage changes
+from 43 to 40. Both down variants retain 200 instructions and change
+from 34 to 36 registers. All three code hashes differ. There is no
+kernel timing in this audit. Isolate the older direct decode code at
+fixed input and output while keeping current aligned prefill.
+Scope `evidence/g01-spark-q4-paced-c1-decode-code-20261211-r1/`.
+
+The same-binary fixed-PP2048/chunk2048/TG32 original-Q4 C1 comparison
+selects the exact earlier direct kernels. Median TG improves
+25.562 → 25.900 tok/s with +1.168% and +1.672% in the two pairs.
+PP is 493.11 → 492.92 tok/s. All retained numeric witnesses agree.
+Both traces retain 48 grouped aligned prefill launches and 3,072
+direct decode launches. Direct gate/up time moves from 216.32 to
+201.61 ms. The diagnostic relink and model run both release cleanly.
+The subsequent normal build confirmation is recorded above. The
+deeper decode comparison uses a separate paced scope.
+
+The first masked relink exits 1 because the host has no development
+library links. The second uses the pinned build image with no GPU
+access and validates the three pairs of original SASS hashes.
+Model plan `2e5f7d354374583601898ea9ec9ab34ccf5795f0f214ab1b9169872dfc9e2289`.
+Scope `evidence/g01-spark-q4-decode-restore-model2k-20261211-r1/`.
+
+## December 11 — Preserve the incomplete Spark Q4 C8 comparison
+
+The paired scope runs original Q4 C8 at the historical 8,192 physical
+IDs, chunk2048 and TG128. The control is the earlier GDN parity binary
+and the candidate is the current aligned default. The first three arms
+reach eight decode rows and match all 3,072 retained output IDs.
+
+| Completed arm | Per-user median PP | Per-user median TG |
+| --- | ---: | ---: |
+| First control | 456.17 | 8.071 |
+| First candidate | 487.90 | 8.009 |
+| Second candidate | 488.16 | 7.926 |
+
+The final control reaches the 85 °C platform guard and exits without a
+completed sample. The keeper exits 125. Independent release verifies the
+original lock, unchanged model metadata and two empty retirement scans.
+All 33 collected files are retained. The incomplete comparison leaves
+the C8 decode difference unqualified. R2 requires at most 43 °C and 90
+seconds of cooling before each arm, with the original 85 °C stop limit.
+It uses the same model, binaries, timer, input, and ABBA order.
+
+R1 `evidence/g01-spark-q4-c8-matched-20261211-r1/`, plan
+`b3f7fede95c38b60ff72c8d419f26649ffc45eba60ac98f5230cf8ab72a648c4`.
+R2 `evidence/g01-spark-q4-c8-matched-20261211-r2/`, plan
+`485cb4158326f91e8e52d392946903452ed3fa73b8f709f2985866cd8a2ebf93`.
+
+R2 exits 1 before the first model command. Platform sensors settle at
+43.8 °C through the final ten observations, above the 43 °C start gate.
+No GPU client or thermal violation is observed. The independent release
+verifies both empty scans and all seven files. R3 uses the same ABBA
+input and binaries, permits a start at or below 44.5 °C after at least
+120 seconds idle and retains the original 85 °C stop guard.
+R3 `evidence/g01-spark-q4-c8-matched-20261211-r3/`, plan
+`fd64f2c41bc807c7031bc9d7521b6162a2b2524669e2391b422fb380bbcc029c`.
+
+R3 completes all four arms, reaches eight decode rows and preserves
+all 4,096 output IDs. Per-user median PP is 455.84 → 486.14 tok/s
+with paired changes +7.36% and +5.93%. Per-user median TG is 8.053 →
+7.954 tok/s, with paired changes −1.55% and −0.91%. The end-to-end
+aggregate including prefill is 6.384 → 6.757 tok/s. The two control TG
+observations differ by 0.95%. Candidate arms start at 44.5 °C and controls
+at 42.8 and 43.8 °C. Both binaries include the earlier GDN parity path
+under different implementation scopes. The small decode difference
+remains unattributed and the fixed2048 results answer a separate case.
+Independent replay verifies all 37 files and two empty retirement scans.
+Release registry `86a84fc86a317890a57d054af5ac355a0a1955eee44ae549d62ebaf5d75b628e`.
+
+## December 11 — Isolate the Spark Q4 gate/up transport at C8
+
+With `b0e99e683` fixed, four original Q4 C8 runs at physical 8K,
+chunk2048 and TG128 compare the aligned gate/up transport against its
+opt-out. Per-user PP is 439.94 → 488.25 tok/s and per-user TG is 7.998 →
+8.018 tok/s. The two PP gains are 10.93% and 11.03%. The two TG changes
+are +0.12% and +0.39%, with a 0.26% control spread. Aggregate output over
+the whole request improves from 6.180 to 6.783 tok/s. Both timer scopes
+retain the same 133 decode batches, 1,022 batched rows and two single
+calls per run. All 4,096 output IDs match. Median SM clock over the final
+sampled 15 seconds of each process is 2,392 MHz. Peak platform
+temperature is 82.0 °C. These measurements isolate the prefill transport
+at C8 and retain the earlier cross-binary TG difference as a separate
+unattributed observation.
+
+All 36 hashes and two empty retirement scans verify. The first collection
+attempt times out at SSH. The retry passes with the same released window.
+Plan `27ffcf20ed14367070aab1db28017e290e72e9687e02f2dd3ddfddc872cc1ba3`.
+Release registry `fd79ddbcafe2c2a6cc2da9b47b29049d0a2aefa4c6f9795129c3a080da3cf10d`.
+Replay `python3 evidence/g01-spark-q4-c8-gate-isolation-20261211-r1/replay.py`.
+
+## December 11 — Verify C8 on the current Spark aligned default
+
+The same `b0e99e683` public-core bench that qualified fixed-2048
+aligned prefill runs Q4 at physical 8K and Q2 at physical 32K. All
+2,304 output IDs match the respective same-build C1 and the retained
+histories. Both C8 arms reach eight decode rows. Median per-user
+PP/TG is 483.51/7.39 on Q4 and 2,249.14/8.39 on Q2, versus same-build
+C1 at 486.87/23.09 and 2,237.43/27.72. Cold TTFT spans 106.57–137.07 s
+and 110.21–117.60 s at C8. The earlier Q4 C8 TG is 8.10 in a separate
+window. This comparison verifies output parity and leaves the Q4
+C8 rate discrepancy to a matched repeated comparison.
+
+All four commands, 31 sealed artifacts, 36 collected hashes and
+both external retirement scans pass. The independent replay agrees.
+Plan `b602a705e59778eed99f732b50e2a9aabb2caad3cfee7fbd58a5dd535d1635b3`.
+Registry `b8b7eb9b5e9dadbe0961b7bac87bd35548e273563dbaf83a0432132bdeb356b6`.
+Scope `evidence/g01-spark-current-aligned-cohort-20261211-r1/`.
+
+## December 11 — Exact Q4 down transport screen fails the speed guard
+
+The experimental `f1bfb9cc2` leaf uses a coalesced warp read of the
+original MXFP4 byte stream and preserves the F32 reduction. The host
+selector checks pass normally and with ASan/UBSan with leak detection
+disabled for ptrace. The CUDA fixture matches 72,547,200 BF16 words.
+On original Q4 fixed PP2048, chunk2048 and TG32 C1 AR, prefill changes
+from 491.78 to 485.59 tok/s. Both pairs lose 1.27–1.30%. Decode medians
+are 25.579 and 25.588 tok/s. Logits and output IDs match. The trace
+reaches 48 candidate launches and measures an added 58.22 ms in the
+down family. All collected hashes and both release scans pass. The
+revert `d7579a847` returns the branch to the verified prefill source.
+Scope `evidence/g01-spark-q4-down-word-loads-model2k-20261211-r1/`.
+Registry `09ec486f6f63697188c9ae37fbc3e129b16e5e5cec7cb0a64c6cf86258484e62`.
+
+## December 11 — Spark original Q4 aligned gate/up default verified
+
+The rebuilt bench at `b0e99e683` selects the exact aligned Q4_K leaf on
+.158 without diagnostic environment overrides. The explicit opt-out
+uses the scalar byte loads with the same grouping and reduction. The
+physical PP2048, chunk2048, TG32 C1 AR repeat records PP 444.39 to 493.25
+tok/s and TG 25.627 to 25.650 tok/s. All logits and output IDs match the
+archived witness. Both device traces verify 3,072 direct decode launches.
+The normal arm reaches 48 aligned prefill launches, against zero with
+the opt-out. Regrade, 39 text hashes, two raw trace hashes and independent
+release scans pass. Registry `569a0fb11bd8422d0d25875022a3ff0266c378889a2b93e26b8b306875dc697b`.
+Evidence `evidence/g01-spark-q4-gate-word-loads-default-model2k-20261211-r1/`.
+
+## December 11 — Use aligned Q4_K loads in the grouped original-Q4 prefill
+
+The `6732ced5d` gate/up variant transports the original 16-byte Q4_K
+header and four code bytes with aligned loads. The paired prefill
+C17 selector checks the two weight bases and uses the existing general
+transport for a 2-byte-aligned loan. Host contracts pass normally and
+with sanitizers. The fixed-operand CUDA fixture matches 72,547,200
+BF16 words against the direct scalar route. Its trace confirms five
+aligned launches in the synthetic 2,048-row case. The rebuilt SM121
+PTX has zero of the former 56 static byte loads and the same 96
+explicit F32 FMA and 80 reduction shuffle instructions.
+
+On the original Q4, fixed PP2048, chunk2048, C1 and TG32, median PP
+increases from 442.71 to 491.94 tok/s. The two paired gains are 11.21%
+and 11.01%. TG is 25.670 → 25.592 tok/s within the frozen guard.
+The candidate reaches 48 aligned gate/up launches and both arms keep
+3,072 direct expert decode launches. Full logit hashes and generated
+IDs match the archived witness. Gate/up device time changes from
+2,276.67 to 1,817.28 ms. Both retirement scans, 39 text hashes and
+two raw traces pass independent replay.
+Scope `evidence/g01-spark-q4-gate-word-loads-model2k-20261211-r1/`.
+
+Both private HTTP servers pass the three original Q4 checks at
+3,393–3,733 physical prompt tokens. All 119 emitted IDs agree
+across control and candidate. The raw-response regrade, all 17
+seals and both retirement scans pass.
+Scope `evidence/g01-spark-q4-gate-word-loads-quality-20261211-r1/`.
+`b0e99e683` selects the measured aligned path by default with the
+existing phase, shape and alignment guards. Host normal and
+ASan/UBSan tests cover default selection, opt-out and fallback.
+
+## December 11 — Compare the integrated MXFP4 matrix path
+
+`06a5f1e7c` exposes the MXFP4 matrix leaf for the 2,048-row original Q4
+BF16 grouped prefill under `LIE_DIAG_SPARK_Q4_DOWN_MMA`. Other shapes
+and default execution use the existing scalar selection. The two
+focused host contracts pass normally and with ASan/UBSan. The
+masked build produces the normal bench and server as well as the
+grouped expert fixture. The device PTX verifies a BF16 matrix
+instruction in the compiled unit. Build plan
+`320a063143596821d7146aa2cc7d71235d88410b0244cbf060fc166d3f27f1e1`.
+
+The integrated fixture runs both the direct scalar kernel and the
+grouped matrix kernel. It fails at output word 4,099,245. The absolute
+error is 0.00002289, above the 0.00002025 bound for that scalar output.
+The comparison exits before exercising the additional exceptional
+fallback case. Both retirement scans pass, and the independent SQLite
+read confirms the candidate launch. Keep the default scalar path and
+the original failed tolerance. No original-model timing follows this
+failed gate.
+Scope `evidence/g01-spark-q4-mxfp4-mma-integrated-fixture-20261211-r1/`.
+
+The first-failure capture repeats the same mismatch and records the
+640 encoded weights and 640 BF16 inputs for synthetic pair 1,601,
+channel 685, expert 82. A wider independent sum gives −0.00127862254
+and rounds to the same BF16 word as the scalar result. The absolute
+products sum to 109.22342. That cancellation explains why the changed
+accumulation order matters on this synthetic output. The original
+default and numerical tolerance remain the reference. The corrected
+external verifier validates the diagnostic receipt and both empty
+retirement scans. Replay
+`python3 evidence/g01-spark-q4-mxfp4-mma-operands-capture-20261211-r1/review-operands.py`.
+
+## December 11 — Test the original MXFP4 operand layout with BF16 matrix instructions
+
+On GB10, the isolated K640/N2560 fixture uses the existing BF16
+matrix-instruction helper with original MXFP4 block geometry.
+Widths one through four match all 25,600 scalar-reference results
+for dyadic operands. Inactive slots stay unchanged. Nonfinite and
+subnormal cases each trigger the check without publishing the
+affected output. The masked build identity, device execution and
+independent artifact and retirement checks pass.
+
+The next original-model experiment needs full down output against
+the current scalar reduction, with a fallback for exceptional operands.
+The synthetic result gives no performance measurement or model-quality
+evidence. The released runtime still uses the scalar path.
+Scope `evidence/g01-spark-q4-mxfp4-mma-device-20261211-r1/`.
+Plan `9b370f4c1c1c7a8d3ad772e99c431325fcfd9fe88b3039602f3470647c308b06`.
+Registry `24004453ef71dbcb6281ea83df3b3292c214483810fcce15d22a1bde2f2cbde1`.
+
+## December 11 — Reattribute the selected original-Q4 prefill kernels
+
+Replaying the sealed CUDA trace after the two-output gate/up and
+down selections gives a 4,440.88 ms device interval. The union of
+kernel activity is 4,404.80 ms. The two routed operators use 85.69%
+of that time. The 48 grouped Q4_K gate/up launches sum to 2,092.83 ms,
+the 48 grouped MXFP4 down launches sum to 1,681.60 ms and the 363
+`dense_register_prefill` launches sum to 276.13 ms. This updates the
+earlier stage ranking from before both variants were selected.
+
+The current down leaf uses scalar FP32 FMAs and a warp XOR reduction.
+Its 640 × 2,560 output shape and ten routed slots yield 3.221 TFLOP of
+useful arithmetic over the measured prompt, about 1.916 TFLOP/s at
+the measured kernel time. This estimate excludes any repeated work
+and says nothing about DRAM utilization. The trace has no traffic
+counters. The valid MXFP4 weights occupy 870,400 encoded bytes per
+expert. Multiply by actual workgroup assignments before estimating
+weight reads.
+
+A CPU enumeration checks all 4,096 wire scale/code pairs using the
+existing down leaf's formula. All 4,072 finite F32 values are exactly
+representable in BF16, including eight subnormal combinations. The
+other 24 produce nonfinite F32. This supports a bounded operand and
+matrix-instruction experiment for MXFP4 down. Subnormal handling,
+nonfinite rejection and the effect of changing accumulation order
+require device checks. The result does not cover Q4_K gate/up.
+`python3 evidence/g01-spark-q4-original-prefill-attribution-20261211-r1/review.py`
+reproduces the trace and the encoding census.
+
+## December 11 — Verify the integrated GDN selector at long C2 frontiers
+
+The public CUDA bench at `e059f4d7e` reaches width two with original Q2
+at 131,072 physical prompt tokens and original Q4 at 32,768 per user.
+All 512 cohort output IDs match the same-build C1, archived C1 and
+the previous C2 runs. Each cell has one cold AR sample with chunk2048,
+TG128, native RoPE and cache off. Q2 median per-user PP/TG are
+1,960.82/15.63 tok/s and Q4 are 449.93/14.98 tok/s. Peak sampled owned
+GPU memory is 63,612 MiB on Q2 and 83,719 MiB on Q4. The current native
+and sanitized CUDA report exporters both render the jobs successfully.
+
+All four commands, all 37 collected hashes and two empty retirement
+scans pass. Plan
+`4aa0099aed4038efc529ae14fb8dc7df6549214cb2e017e3bc643392ed20e1c3`.
+Released registry `c8f50aaf4469ce2360cb5b6d83f249f27cf08a01ac61441c314f5038b1583f17`.
+Replay `python3 evidence/g01-spark-sp18-gdn-ds4-c2-20261211-r1/replay.py`.
+The six corrected C2/C4/C8 cells provide numerical and execution
+evidence. The full SP18 release qualification remains open.
+
+## December 11 — Retest Q4 C4 and Q2 C8 with the integrated GDN selector
+
+The public bench at `e059f4d7e` runs original Q4 C1/C4 with 16,384
+physical tokens and Q2 C1/C8 with 32,768. Both reach the configured
+decode width. All 512 Q4 cohort IDs and 1,024 Q2 cohort IDs match
+both their same-build and archived C1 controls. The historical Q4
+divergences at indices 81 and 117 are absent. Q2 C8 also matches
+the previous C8 build. All four commands, 37 collected hashes and
+the offline replay pass. A read-only observation times out. The
+repeat observes the same keeper and one owned GPU client. The
+completed run releases with two empty external scans.
+
+Plan `1bbe5af0b6814c17efe5758f651961e8e13fc61abbfff94f7c24c84d81a5ec98`.
+Released registry `1bad419ff38fe36f2ec7aa69fb44424fc8dce19f5baeed354d8233dfe2f0e4bd`.
+Replay `python3 evidence/g01-spark-sp18-gdn-ds4-long-cohorts-20261211-r1/replay.py`.
+
+## December 11 — Qualify the GDN reduction at Q4 C8 and shared Q2 C4
+
+Four original-model commands use the same staged candidate, chunk2048,
+TG128, native RoPE and cache off. At Q4 physical 8K, all eight C8
+sessions match the same-build C1 and archived direct-walk C1 for all
+1,024 IDs. The previous Q4 C8 first difference at output index 99 is
+absent. At Q2 physical 64K, all four C4 streams match the same-build C1,
+archived walk and previous C4 for all 512 IDs. Both singletons also
+match their archived 128 IDs. The run reaches the requested batch
+width in each cohort. These single observations serve numerical and
+execution qualification. The controlled fixed2048 rate comparison is
+separate.
+
+All 36 artifact hashes and both empty retirement scans pass. The local
+replay compares all arrays independently against the raw JSONL input
+hash and prior cohort. Plan
+`39d3dac67ae23ff17bb1b2e0871de38d7ca057ad8c423d7755eeb27726d8bcfc`.
+Released registry `5306ff02273eec14d12221edb1980664288f5c063bed041dca1ee989237b20da`.
+Replay `python3 evidence/g01-spark-sp18-gdn-ds4-cohorts-20261211-r1/replay.py`.
+
+`e059f4d7e` integrates the selector and registers a fixed-operand CUDA
+oracle for widths 2–8 on the feature branch. The host Q8 dispatcher
+CTest passes three times each in normal and sanitizer builds. The first
+masked compile builds the production bench but exits 1 on the fixture
+configuration. `LIE_QWEN4EXP_GPU_TESTS` requires `LIE_CORE_ONLY=ON`.
+Independent release passes. The retry separates the production bench
+from the core-only fixture build. Both binaries compile with GPUs
+masked. Ten text-artifact hashes, both binary identities and two empty
+retirement scans pass. The independent CUDA oracle and the original
+Q2/Q4 rate guard use the separate fixed2048 scope. SP18 stays open.
+Build plan `a5a0bcc4e9a7e9b83f5fc14266dbfa71794cbecdd73e17e38d2277bfc9419043`.
+Released registry `070575c30f8fe356eb94ad1a950e515ab113c81358548388f0617e63c9a18504`.
+
+The fixed2048 scope finishes the CUDA oracle at widths 2–8 and all 16
+model arms. All 2,304 IDs agree. Both Q2 cohorts and Q4 C8 pass their
+rate bounds. Q4 C1 fails with paired PP changes −5.96% and +0.28%
+and paired TG changes −11.91% and +0.63%. The first candidate is slow
+in both phases and each Q4 C1 arm has 32 singleton decode calls. The
+cohort selector excludes C1. Retain the slow sample and isolate Q4 C1
+with resident weights and reversed process order.
+Plan `0f3cd109f834167b7e042fc8c9163af82e638730cb9ea79ff505b3603d805fdf`.
+The 94 text hashes, including 89 sealed stage files, and both empty
+retirement scans pass. Released registry
+`5333769216b97a6d07c53b7b0b15e84085f107d5af5cdf6969bc0d5e183790ad`.
+Replay `python3 evidence/g01-spark-sp18-gdn-ds4-fixed2048-20261211-r1/replay.py`.
+
+The resident Q4 C1 follow-up reverses the earlier first arm and uses
+one warmup and three measured samples per process. Original input,
+physical PP2048, chunk2048, TG32 and cache-off execution are unchanged.
+After excluding four warmups the six samples per arm give PP
+459.787 → 460.081 and TG 25.980 → 25.961 tok/s. The two PP pairs
+change −0.045% and +0.017%. TG changes +0.034% and −0.225%.
+All 512 IDs across warmups and measured jobs match. The rates meet
+both frozen limits. The earlier slow process remains in the record.
+Independent replay, 30 verified files including 25 sealed artifacts,
+and two empty release scans pass.
+Plan `bddee5faf147b6c708ed6292f4781bf63d51587f10a930a0c416d1e8b6d2cdaa`.
+Released registry `daca2914c92bf586c867d62e07a543cc10818dc240021a7a89c8c8b6f20a38ab`.
+Replay `python3 evidence/g01-spark-sp18-q4-gdn-resident2k-20261211-r1/replay.py`.
+
+## December 11 — Recover Q4 cohort parity with the C1 GDN reduction
+
+The private rebind uses the existing DS4 raw Q8 four-warp reduction for
+the N2560/K6144 contiguous BF16 projection at decode widths 2–8.
+It uses the same kernel family as the width-one control and preserves
+the guarded launch. The C17 selector fixture covers the admitted widths,
+neighbor shape, stride, alignment, F32 output and prefill exclusions.
+The masked build and external container/lease verification pass.
+
+The original Q4 C1/C4 16K replay reaches the same first-decode widths
+1/2/3/4. The C1 output IDs, logits and all captured tensors match the
+control. Each C4 row matches C1 at all 66 first-decode cuts, including
+the layer-0 and layer-10 GDN projections and final BF16 logits. All
+512 C4 output IDs match the respective C1 positions. The control had
+its first C4 peer split at generated index 81, and three streams first
+split from C1 at index 117. This isolates a causal projection-path
+change for the retained fixture. Both runtime commands, review, 34
+hashes and independent retirement verification pass. Shape coverage,
+Q2 exclusion or qualification, varied original Q4 cohorts and repeated
+uninstrumented timing are still required before default selection.
+
+Build plan `9344ddfffa3a187855adaec36bd1ce60a39af00d162a9c7dcc5ee7cc8746d8c4`.
+Replay plan `d1dbea0adf43377a2e2cc459892d12df85d22638a7c378f36df094b012d99d48`.
+Released registry `662718ba28bdae5ba7791b2c514746d5a8eb484ae06f33d7abbf8a666caa5850`.
+Replay `python3 evidence/g01-spark-sp18-q4-stage-replay-20261211-r2/review-layer10.py evidence/g01-spark-sp18-q4-gdn-ds4-replay-20261211-r1 --match-gdn-ds4`.
+
+## December 11 — Identify the Q4 cohort GDN output projection split
+
+At physical 16,385, the original-Q4 replay reproduces all 640 output IDs,
+the reached widths 1/2/3/4, the original stage hashes and the first-decode
+BF16 logits. The first changed layer-10 boundary is GDN's dense output
+projection. Incoming HC partials, input, packed projection and recurrent
+value output agree. Width one stays exact. Each joined row differs by
+two of 2,560 BF16 words (max 0.00048828125). After GDN write-back, one
+residual word and one FP32 HC partial differ. The FFN input changes in
+13 of 2,560 words. All ordered expert IDs and route weights remain equal
+at this layer. The change reaches 530 of 10,240 words in its output
+residual and 245,024 of 248,320 BF16 logits at the head.
+
+For `ssm_out.weight` at N2560/K6144, the release Q8 dispatcher selects the
+source DS4 four-warp matvec at width one and the Spark split-K path at
+larger widths. The corresponding guarded DS4 template already keeps a
+separate accumulator and the same K traversal and warp reduction for
+each row. A private candidate preserves that dispatch for contiguous
+BF16-output decode at widths two through eight. The C17 host selection
+checks pass. The original weights and reduction for width one stay the
+controls. The subsequent original-model replay above isolates the effect
+of that change on the retained failure. Additional guards, numeric cases
+and throughput acceptance remain pending.
+
+The masked build, both replay commands, runtime review and typed offline
+review exit 0. The independent verifier checks 34 hashes and two empty
+retirement scans. Only the sampled forward uses eager copies. SP18 is open.
+Plan `c97186772f8444c2a70a5b011b7cd47de9a17c1f8f0e35807ac90b6ef60d6349`.
+Released registry `26cbe6d29a49f2be57be7475b550504fd4f38bdfd7d4c2e235808da592f25541`.
+Replay `python3 evidence/g01-spark-sp18-q4-stage-replay-20261211-r2/review-layer10.py evidence/g01-spark-sp18-q4-layer10-replay-20261211-r1`.
+
+## December 11 — Resolve the first Q4 C4 residual drift to layer 10
+
+The original Q4 C1 and staggered C4 arms replay the same 16,384
+physical prompt tokens and the first decode at 16,385. Their first two
+output IDs, effective widths 1/2/3/4 and all first-decode BF16 logit
+hashes reproduce the earlier witness. The width-one row matches C1
+at every sampled cut. The three joined rows agree with one another.
+
+| Cut in execution order | Changed BF16 words per joined row | Relative L2 |
+| --- | ---: | ---: |
+| Embedding, layer 0 GDN input, packed projection and recurrent value output | 0 at each cut | 0 |
+| Layer 0 GDN output projection | 1 / 2,560 | 3.36e-9 |
+| Layer 0–9 residuals and PLE output | 0 at each cut | 0 |
+| Layer 10 residual, the first changed residual | 530 / 10,240 | 3.64e-4 |
+| Final logits | 245,024 / 248,320 | 0.15472 |
+
+The maximum absolute difference in the layer 0 projection is 1.49e-8.
+Layer 10 is recurrent in this model's four-layer attention cadence.
+Compare its incoming HC partial state, GDN input, packed projection,
+recurrent value output, branch projection, FFN input, ordered expert
+IDs and FFN write-back. Reuse the matched histories and the width-one
+control. The earlier GDN difference is below the layer-0 residual
+rounding boundary in this observation. Unsampled state still prevents
+attributing the later drift to an individual kernel.
+
+The second masked build reads the active cohort operands at the GDN
+producer. The earlier build was superseded before inference because
+its two cohort probes read serial scratch. Only the witnessed decode
+uses eager copies. Both model commands and the runtime review exit 0,
+and independent release verifies 34 hashes and two empty GPU/owned
+process scans. The diagnostic has no throughput scope. SP18 stays open.
+Plan `5fd03081bf7f3c3938c9a1af649f7829fe6484ab9bb2f2102689a09bc9f4c877`.
+Released registry `6db420e6c898bab7b32966d1221c9e94f3b4e9b50e8e5cc7a4ffbde3125e86b4`.
+Replay `python3 evidence/g01-spark-sp18-q4-stage-replay-20261211-r2/replay-stages.py`.
+The next layer-10 overlay is generated by `prepare-layer10.py` in the same
+directory. It keeps both the width-one and layer-0 controls, and adds typed
+cuts for HC partials, recurrent outputs, the FFN input, ordered expert IDs,
+route weights and FP32 expert outputs. Four host translation units pass
+strict C17 syntax checks. Row selection, output size and file-ownership
+fixtures pass normally and with ASan, UBSan and LeakSanitizer. The initial
+sandboxed LeakSanitizer run fails under ptrace. The subsequent CUDA build
+and original-model result are recorded above.
+
+## December 11 — Locate the first Q4 C4 drift at joined decode
+
+The private follow-up captures direct greedy and cohort BF16 logits at
+the end of the same original Q4 16K prefill and for its first three
+decode forwards. At physical position 16,384 all five rows are
+bit-identical. At 16,385 the C4 provider reaches widths 1, 2, 3 and 4
+as rows join. Slot 0 still equals C1. Slots 1–3 agree with one another
+and differ from C1 in 245,024 of 248,320 BF16 words, with relative L2
+distance 0.15472 and maximum absolute error 3.27344. All rows still
+emit 9039. At 16,386 slot 0 also reaches width two and its row still
+equals C1. By 16,387 both groups differ from C1. The existing first
+emitted split at output index 81 replays.
+
+The first logit difference is visible in the forward when rows join
+decode. The stage witness above uses the same two schedules at
+physical position 16,385 to locate the first changed residual. The workload
+and independent release verify 29 hashes and two empty retirement
+scans. These captures have no throughput scope.
+Plan `50040e13122b42c3351a748c310efddde94275320a8ae95d3e500e8a26fd8da7`.
+Released registry `ac4a4f1b8ca9954c147859151b5f93af719057674830bd77849052d7e90c4d4a`.
+Replay `python3 evidence/g01-spark-sp18-q4-early-replay-20261211-r1/replay.py`.
+
+## December 11 — Locate Q4 C4 drift before GPU sampling
+
+The original Q4 C4 diagnosis reproduces all 512 emitted IDs of the
+16K workload, including its first peer mismatch at generated index 81.
+At physical position 16,465, all four histories still agree. The BF16
+logit row for the first slot differs from each peer in 242,041 of
+248,320 words, with relative L2 distance 0.07336 and maximum absolute
+error 0.85156. The three peers agree bit for bit. The first slot ranks
+271 over 198, 22.125 to 22.000. Its peers rank 198 over 271, 22.250 to
+22.125. The emitted IDs agree with the captured argmax in all rows.
+Later captures at position 16,501 have different histories.
+
+The first probe omitted the direct greedy entry point, so its successful
+C1 request produces no witness and the frozen review exits 1. The
+separate C4 probe verifies all 15 receipt hashes, the raw BF16 captures
+and both release scans. See
+`evidence/g01-spark-sp18-q4-logit-replay-20261211-r2/`.
+The follow-up above covers direct greedy and cohort sampling at the
+end of prefill, the first three decode forwards and the known mismatch.
+Neither build changes production selection or supports a throughput claim.
+
+## December 11 — Qualify original Q2/Q4 long-context cohort execution
+
+One cold shared-core AR observation per cell on build `0032f15e9`,
+native RoPE, chunk2048 and TG128. The bench inherits the core's FAIR
+schedule. The HTTP server's cold-exclusive policy is a separate scope.
+The PP and TG columns are medians over
+users. Aggregate TG divides all generated tokens by the full sample
+wall time. TTFT includes scheduler wait and the prompt computation.
+All cells demonstrably reach their requested decode batch width.
+The archive C1 comparison matches the physical prompt and the output
+limit. Its native corpus-walk transport and allocation differ.
+
+| Model | Users | Physical prompt per user | PP per user (tok/s) | TG per user (tok/s) | Aggregate end-to-end TG (tok/s) | TTFT range (s) | Peak CUDA (MiB) | Match user 1 | Match archived C1 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Q2 | C2 | 131,072 | 1,962.68 | 15.90 | 1.81 | 132.39–133.65 | 63,612 | 2/2 | 2/2 |
+| Q2 | C4 | 65,536 | 2,133.58 | 11.82 | 3.82 | 120.10–123.55 | 63,031 | 4/4 | 4/4 |
+| Q2 | C8 | 32,768 | 2,245.16 | 8.39 | 7.71 | 110.49–117.90 | 64,441 | 8/8 | 8/8 |
+| Q4 | C2 | 32,768 | 450.02 | 14.99 | 1.66 | 141.07–145.72 | 83,719 | 2/2 | 2/2 |
+| Q4 | C4 | 16,384 | 454.88 | 11.06 | 3.27 | 131.17–144.97 | 84,275 | 1/4 | 0/4 |
+| Q4 | C8 | 8,192 | 456.25 | 7.46 | 6.33 | 112.58–144.74 | 85,071 | 8/8 | 0/8 |
+
+All six commands exit 0. The final review exits 1 on Q4 C4 peer parity.
+For its common 81-token generated history, user 1 next emits ID 271 and
+users 2–4 emit ID 198. Those three match the archived C1 through token
+index 116. The Q4 C8 peers agree with one another and first differ
+from the archive at index 99. Q2 preserves all 14 archived streams.
+The native exporter produces CSV, SVG and PNG for five cells. It
+rejects the Q4 C4 drift. Retain the six raw logs and the original
+failure. These observations leave SP18 open.
+
+All 49 file hashes and both release scans pass. The original-window
+logs, native exports and the offline review are in
+`evidence/g01-spark-sp18-long-cohorts-20261211-r1/`. The masked witness build is a separate scope.
+
+## December 11 — Qualify the paced original Q4 checkpoint walk through 256K
+
+Development bench `0032f15e9` on original Q4, C1 AR, native RoPE, chunk2048 and TG128. The first point starts cold. The other points restore the full prefix with zero replay. The 120 s diagnostic waits occur after job retirement. PP/TG time the new suffix and decode. The complete invocation includes checkpoint capture, restore and pause durations.
+
+| Physical prompt | New tokens in PP | Restored tokens | PP (tok/s) | AR TG (tok/s) | First token (s) | Restore (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 65,536 | 65,536 | 0 | 443.23 | 24.23 | 158.73 | 0.00 |
+| 131,072 | 65,536 | 65,536 | 429.04 | 24.37 | 174.06 | 81.25 |
+| 196,608 | 65,536 | 131,072 | 413.04 | 23.99 | 189.77 | 103.41 |
+| 262,015 | 65,407 | 196,608 | 373.36 | 23.77 | 175.47 | 110.51 |
+
+Whole invocation 1090.27 s includes 360.01 s of measured pauses. Peak platform temperature 83.9 °C, GPU 74 °C and CUDA allocation 82,946 MiB. Both retained output references match. Build and model identities,
+raw observations and release checks are in `evidence/g01-spark-q4-core-paced256k-20261211-r1/`.
+The masked build archive included extra documentation and took longer to
+transfer. The compiled changes are limited to the benchmark and its fixture.
+Long-context concurrent cohorts and the continuous 256K thermal scope remain open.
+
+## December 11 — Restore a 64K original Q4 checkpoint through the shared core
+
+The `af8ce890a` Spark bench captures 1,224,194,128 bytes at 65,536
+physical tokens with a bounded 1.5 GiB temporary snapshot allowance.
+Core C1 AR, chunk2048 and TG128 measure 447.45 PP / 24.29 TG on the
+cold prompt. The 67,584-token point restores all 65,536 tokens in 63.77 ms
+and computes only its 2,048-token suffix at 434.28 PP / 24.62 TG, with
+zero replay. Capture takes 10.809 s outside the sample's PP/TG intervals.
+Total wall time is 184.24 s. The tokenizer replay matches all six stored
+physical corpus hashes, and the 128 IDs at 64K match the earlier native
+Q4 witness. Independent local review verifies 13 files and both release
+scans. Platform maximum 81.7 °C, GPU maximum 72 °C, peak owned allocation
+78,540 MiB. The measurement does not qualify 128K/256K or an extended
+continuation under the same temperature limit.
+Scope `evidence/g01-spark-q4-core-snapshot64k-20261211-r1/`.
+Plan `6977be668b4073b95961f39acb6f6c43325e7f361e77be9360ad345dfb13a1ea`.
+
+## December 11 — Attribute the 64K Q4 replay to the snapshot cap
+
+The released incremental Q4 trace records three successful checkpoint
+restores with size growing by exactly 16,900 bytes per token across the
+8K, 16K and 32K boundaries. Extrapolating the observed layout to 65,536
+physical tokens gives 1,224,210,616 bytes, which exceeds the native walk's
+fixed 1 GiB capture budget. The actual 65,536-token boundary retains zero
+bytes and replays the prefix in 166.47 s. The separate continuous cold
+256K run starts at 41.7 °C maximum platform temperature and hits the
+85.0 °C limit without replay. A bounded shared-core snapshot check can
+verify the replay remedy while the continuous thermal limit stays in force.
+See `evidence/g01-spark-gate-up-default-q4-cold256k-20261211-r1/snapshot-budget-replay.json`.
+
+## December 11 — Spark cold original Q4 at 256K stops at the thermal limit
+
+The `af8ce890a` default bench starts one cold original-Q4 C1 AR request
+with 262,015 physical tokens, chunk2048 and TG128. The keeper stops it
+after 267.79 s when two platform readings reach 85.2 °C against the
+85.0 °C limit. The GPU is 73 °C at the trip and peaks at 74 °C.
+The keeper exits 125 and the workload receives SIGTERM during prefill.
+No PP/TG sample completes. Local replay verifies 10 collected files and
+250 thermal samples. The independent release verifier sees no owned
+processes or GPU clients across both scans. Preserve the earlier complete
+128K row under its original protocol.
+Scope `evidence/g01-spark-gate-up-default-q4-cold256k-20261211-r1/`.
+Plan `4008b8cf89601cc9f0619e72a950aa76b0489813700a71f1fe4ec6de897775d0`.
+
+## December 11 — Reuse activations in original Q4 grouped gate/up
+
+`19aefa709` reuses a BF16 activation packet for two Q4_K output rows in
+one warp and keeps the original lane, arithmetic and reduction order for
+each row. Fixed operands reproduce 72,547,200 exact words and both fault
+guards. The initial masked build failed because the GPU fixture requires
+a core-only CMake configuration. The corrected build separates the client
+and fixture configurations.
+
+At fixed physical PP2048, chunk2048 and TG32, C1 AR, the original Q4
+ABBA improves 403.87 → 460.02 PP and records 26.026 → 26.027 TG.
+Both pairs improve PP by 14.01% and 13.81%. All generated IDs and logits
+match. The 48 gate/up launches sum to 2,729.76 → 2,091.46 ms. Decode retains
+3,072 direct routed calls in both traces. All three original-Q4 server
+quality cases pass with the same IDs in both arms. These scopes are
+`evidence/g01-spark-q4-gate-up-two-outputs-model2k-20261211-r1/` and
+`evidence/g01-spark-q4-gate-up-two-outputs-quality-20261211-r1/`.
+
+The rebuilt `af8ce890a` selects the two-output gate/up kernels for the
+qualified full grouped BF16 chunk. Normal dispatch reaches X grid 80,
+explicit opt-out reaches 160, and the compact, partial Q4 and original
+Q2 controls preserve their paths. The review replays 34 text hashes and
+three raw traces. Independent release passes both scans. See
+`evidence/g01-spark-q4-gate-up-default-device-20261211-r1/` and plan
+`d9b269cab9acab494355df803748fc69bd055ecb871ae3849a286b6c99726f57`.
+The long-context and concurrent Q4 experiments retain their earlier
+measurements until repeated on this build.
+
+## December 11 — Qualify cold original Q4 at 128K on Spark
+
+The original Q4 C1 AR corpus walk at `3f483474d`, native RoPE, chunk2048
+and TG128 completes 8K, 16K, 32K and 64K. The 64K increment measures
+390.55 / 24.16 tok/s. The next frontier first replays the 65,536-token
+prefix in 166.47 s. During the 128K extension, two platform sensors
+reach 85 °C and the keeper exits 125. Both release scans pass. The
+incomplete trace and ten retrieved file hashes are preserved in
+`evidence/g01-spark-current-q4-walk256k-20261211-r1/`.
+
+The separate cold 131,072-token request starts with platform sensors
+below 44 °C and completes with 387.61 / 24.24 tok/s, 128 generated IDs
+and finite logits. Total time is 355.14 s, peak owned CUDA allocation
+80,708 MiB and peak GPU temperature 74 °C. All 13 hashes, offline
+review and release pass. Native report export writes CSV, JSON, SVG
+and PNG in `evidence/g01-spark-current-q4-cold128k-20261211-r1/native-report/`.
+Plan `2ba3f9bc370743f02a0f7b131a992aaa958bf3d9e263b56874eb9dc67fea6635`.
+The 128K result is whole-prompt PP. Incremental 128K, 256K and the
+long-context cohorts remain open under SP18.
+
+The terminal diagnostic now distinguishes a signal interruption
+from an earlier backend message. A successful workspace resize keeps
+its expected fit failure local to the resize probe. Three focused
+host checks and their ASan/UBSan counterparts pass, including the
+synthetic mid-prefill SIGTERM. CUDA runtime syntax was checked against
+type-only stubs. Both Spark GPU scopes used the earlier binary.
+
+## December 11 — Recheck the retained SP16 prompts above the old cap
+
+The original Q2 C1 native `7382bac21` and current `3f483474d` clients
+replay all four frozen physical 2,048-ID prompts, chunk 2,048, natural EOS,
+with a 1,024-token cap. All 2,259 returned IDs and all finish reasons match
+per build. The prior 512-cap streams are exact prefixes.
+
+The ring reaches 1,024 and still truncates after both producer and
+consumer code examples. The library response finishes at 746 and gives
+a practical merge, with a contradictory example about sequential sorted
+insertion. The forecast passes at 479. The memo still stops after the
+exact ten-token quote without a rewrite. These limits are shared by both
+builds, so this is bounded non-regression evidence. Broader SP16 quality
+acceptance remains open.
+
+All eight commands, 45 artifact hashes, offline replay and two independent
+release scans pass. The first collection call's SSH quoting error is
+preserved. The corrected collector does not repeat inference. Plan
+`4ba8ec1a29a7a4bf6dbafd19030c5f39871a18cdae980ce30990a84048f0112d`.
+See `evidence/g01-spark-sp16-retained-quality-1024-20261211-r1/`.
+
+## December 11 — Compact original-Q4 grouped route items on Spark
+
+`6667b7eaa` gives each original-Q4 prefill consumer group its own route item
+when `LIE_DIAG_SPARK_Q4_COMPACT_ROUTES=1`. The four route members, their F32
+reduction order and the quantized weights are preserved. The grouped grid
+uses 6,145 slots instead of 7,684 and the route loan grows by 50,688 bytes.
+The host and sanitizer contracts verify the loan capacity and dispatch.
+The masked build, the original-Q4 device comparison and the independent
+artifact and retirement reviews pass. The 2,047-row Q4 and original-Q2
+dispatch controls also pass.
+
+With physical PP2048, chunk2048, TG32, C1 and one excluded warmup per arm,
+the same-binary ABBA reaches 318.007 PP from 316.478, with paired gains of
+0.329% and 0.638%. TG is 25.954 versus 26.054 with paired differences of
+−0.435% and −0.328%. All 128 output IDs and prefill and decode logit hashes
+match their references. Both traces execute 3,072 direct decode kernels.
+The compact selector remains opt-in while the decode timing guard is
+repeated. The four timing commands, 20 sealed artifacts, local replay and
+both external retirement scans pass. The timing plan is
+`e640a4216987a01870a9496de559d74a049a9874d336450f9ee08dc9d9fedb9a`.
+See `evidence/g01-spark-q4-compact-routes-{device,model2k}-20261211-r1/`.
+
+## December 11 — Qualify automatic grouped original-Q4 prefill on Spark
+
+The `dgx-spark-cuda-release` preset selects grouped prefill for original
+Q4_K/MXFP4 at 2,048 rows. `LIE_DIAG_SPARK_Q4_GROUPED_PREFILL=0` keeps the
+direct comparison. Host and sanitizer contracts verify the override and
+the route loans, and a separate host compile exercises the enabled default.
+The masked bench and server build at `8d5c7f53b` verifies the release setting.
+An initial SSH timeout stops before stage. The repeat live probe verifies
+the same release and the fresh build closes normally.
+
+The separate paired original-Q4 CUDA traces use one binary, the archived
+2,048 physical IDs, chunk2048, C1 AR, TG32 and zero reused tokens.
+Both preserve all archived output IDs and prefill and decode logit hashes.
+The default trace executes 48 grouped gate/up and 48 grouped down kernels.
+Both traces execute 3,072 direct routed decode kernels. A 2,047-row Q4
+control uses direct prefill, and original Q2 retains its own grouped
+prefill and archived output IDs.
+
+| Device prefill | Direct, ms | Automatic, ms |
+| --- | ---: | ---: |
+| Routed Q4_K gate/up | 9,882.83 | 2,841.25 |
+| Routed MXFP4 down | 4,194.82 | 3,178.14 |
+| Grouped route planning | 0.00 | 0.84 |
+| All kernels | 14,813.10 | 6,733.52 |
+| First prefill embedding to first decode embedding | 14,850.37 | 6,767.25 |
+
+MXFP4 down now accounts for 47.20% of device prefill kernel time.
+The measured kernel intervals are disjoint. The figures come from the
+profiled device interval. The unprofiled ABBA throughput remains the
+separate rate comparison below. No memory-bandwidth counter was collected.
+
+All four commands and the 28 sealed stage hashes pass. The independent
+release and local replay of both SQLite traces pass. Plan
+`be0de71077344af6ab03a8fcb78b6a7d7a38366a65b79f6fcc3107aa4d97c95a`.
+Release registry
+`cc1456a0f57d045c0122a17db289e18c462c3bfcd563a560291a98fd862b9002`.
+Replay `python3 evidence/g01-spark-q4-grouped-default-device-20261211-r1/offline-attribution.py`.
+
+## December 11 — Measure the grouped original-Q4 route through the core
+
+C17 reuses the admitted route-plan loans for both routed expert kernels
+in the existing MoE path. The diagnostic selects only original Q4 at
+2,048 prefill rows. Router, separate Q8 expert, decode mode, and model
+bytes retain their measured paths. Four host contract tests pass normally
+and with ASan/UBSan. The CUDA-masked bench and server build at `953b874a2`
+links the grouped leaf from the MoE owner.
+
+The same binary runs original Q4 C1 AR at physical PP2048, chunk2048,
+TG32, native RoPE, capacity 4,096 and zero reused tokens. One warmup
+precedes each ABBA sample. Median PP/TG changes from 141.77/25.867 to
+316.82/26.230 tok/s. The two PP gains are +126.13% and +120.89%.
+The owner submits both grouped operators in prefill. Host counters report
+96 grouped prefill enqueues including warmups, equivalent direct
+decode enqueues and graph captures, and identical resident weight
+bytes. Both arms match the archived prefill and decode logit hashes and
+all 128 generated IDs. The diagnostic remains opt-in.
+
+All four commands, 25 artifact hashes, offline review and independent
+release pass. Plan
+`71cdfc9655360f105624fb0cf655ecbf2d7e0a710a005c2b4a63e640f538e3e3`.
+Release registry
+`6986245004d43cb5635b1fd3f6985683a90da43d07d5fefea77ef9ec1b4d1b0c`.
+See `evidence/g01-spark-q4-grouped-model2k-20261211-r1/`.
+
+The same-source loopback server comparison verifies three original-Q4
+tasks at 3,393–3,733 physical prompt tokens. Each pair computes the full
+prompt with chunk2048 and no cache reuse. Both arms pass late correction,
+an ordered ledger sum and typed tool arguments. All 119 emitted IDs
+and finish reasons match. The tool case checks the returned call.
+All 21 artifact hashes, the raw archive, offline regrading and two
+independent release scans pass. Plan
+`a2117de24f98dc6b7fe1ac4f7a182b1057c6f763106687a7c86cd64dfb3af273`.
+Release registry
+`a3b57e87b195dfa5f17d09ac96b5330a32fd9e1539e25e6e6693479975d098e8`.
+Replay `python3 evidence/g01-spark-q4-grouped-task-quality-20261211-r1/offline-review.py`.
+
+## December 11 — Check grouped original-Q4 prefill at the existing precision
+
+The original Q4 C1 trace attributes 67.21% of device prefill time to
+Q4_K gate/up and 28.06% to MXFP4 down. The standalone candidate reuses
+each decoded weight packet across up to four same-expert routes. Each
+route keeps its F32 FMA and reduction order, with the original encoded
+weights and BF16 input and output boundaries. The fixture covers the
+small and wide route planners as well as sentinel routes and partial
+groups. Three focused CPU contracts pass normally and under ASan/UBSan.
+
+On GB10 all 72,547,200 synthetic BF16 output words match the direct
+control. The invalid-pick and upstream fault cases suppress both grouped
+outputs at each row count. The 2,048-row CUDA-event samples for both
+routed stages, including route planning, are 331.210 → 123.845 ms and
+318.471 → 123.615 ms. The two leaves use 40 and 46 registers with no
+stack, shared memory or local memory. No real model was loaded. The
+normal runtime still uses the direct route. A C17 owner integration and
+matched original-Q4 correctness, task and timing comparisons come next.
+
+The first masked build compiles at `224b0794d`. The final fixture at
+`3da9317ae` also orders operand copies explicitly before launch. The
+synthetic comparison, hashes and independent two-scan release all pass.
+Plan `40e7ff669173482696933e8895fada6e2c1f90da186cd99ff82820bc8588230a`.
+Release registry `11ef5c3dc1f287921954ebcb84d9504368e80eac218fe8c8bc94c48ef7b8d22e`.
+See `evidence/g01-spark-q4-grouped-prefill-oracle-20261211-r1/`.
+
+## December 11 — Select writable-page preparation in the Spark executor
+
+`77ab92b56` selects the measured capture transport for original Q2 C1
+snapshots at 8,192–32,768 positions, a 2,048-row prefill allocation and
+payloads up to 1 GiB. The matched walk uses physical chunk2048.
+The provider retains the GB10, KV8 and scalar text position guards.
+The original Q4 catalogue and checkpoint restore keep their serial
+transport. CUDA batch copy stays diagnostic. Capture bytes, state format,
+and the cache identity use the existing contracts.
+
+Six focused tests pass normally and with ASan/UBSan and leak detection.
+The host transfer fixture verifies the Q2 selector and serial override,
+non-GB10 and ordinary fallback, byte parity, and partial enqueue failure.
+The isolated CUDA 13.3 build passes for bench and server. The executor
+object links the Q2 capture entry point. Independent release verifies
+both binary hashes. The first collection had expected the bench JSON
+field `synthetic` in the server JSON. The corrected verifier accepted
+the same closed build without a rebuild.
+
+GPU ABBA through 262,015 positions passes under the normal selector.
+All 3,072 generated IDs and 24 prefill-logit hashes match `7382bac21`.
+The final PP/TG changes from 1,765.52/26.18 to 1,735.99/26.05 and all
+six frontiers pass the frozen rate bounds. Median whole-walk time is
+292.06 → 295.77 s (+1.27%). Median capture is 0.20 → 0.21 s and restore
+or replay is 93.90 → 94.73 s. This recovers the checkpoint capture gap
+within the predefined whole-walk and capture ceilings.
+
+All four commands, 26 artifact hashes, offline review and two independent
+release scans pass. Plan
+`0f9b99600ea40c04b624541111012ba0a7e2cfe826d164b5e5acb80b743c2352`.
+Replay `python3 evidence/g01-spark-checkpoint-auto-native-walk256k-20261211-r1/offline-review.py`.
+
+## December 11 — Recover Spark Q2 snapshot capture in the matched 64K walk
+
+Eight original-Q2 C1 AR walks use one CUDA 13.3 binary at `063b005dd`.
+Serial capture, page preparation, batch copy and both together run once in
+each order. Each walk uses the same four physical frontiers from 8,192 to
+65,536 tokens, a 262,144-position allocation, native RoPE, chunk2048 and
+TG128. All 4,096 generated IDs and 32 prefill-logit hashes match the
+archived native witness. Snapshot extents and restore methods agree.
+
+| Capture transport | Three captures, median s | Restore, median s | Whole command, median s |
+| --- | ---: | ---: | ---: |
+| Serial | 11.521 | 0.194 | 92.200 |
+| Writable-page preparation | 0.203 | 0.185 | 81.305 |
+| CUDA batch copy | 4.910 | 0.190 | 85.877 |
+| Page preparation and batch copy | 0.199 | 0.191 | 80.907 |
+
+Page preparation accounts for nearly all the recovery. Adding batch copy
+saves about 4 ms over all three captures. The two samples per mode leave
+that difference within observed variation. Page preparation alone is the
+candidate for automatic selection under the measured guard. The selector
+and a normal-entry repeated comparison through 256K are pending.
+
+All eight commands, 41 artifact hashes, offline replay and independent
+release with two empty owned-process and GPU scans pass. Plan
+`843ac923e09ef4f334e49f4b77cb106bb0ddfa075be7ef5b089e2e1a7aa37e60`.
+Replay `python3 evidence/g01-spark-checkpoint-transport-walk64k-20261211-r1/offline-review.py`.
+
+## December 11 — Validate the Spark checkpoint capture candidate on the host
+
+The current C17 checkpoint owner restores the historical writable-page
+preparation and CUDA batch copy as independently selectable diagnostics.
+`LIE_DIAG_SPARK_CHECKPOINT_CAPTURE` accepts `serial`, `prefault`, `batch`
+and `combined`. The default remains serial while the comparison is open.
+The capture guard requires GB10, KV8, scalar text positions, a bounded payload
+and no more than 2,048 prefill rows. Batch copy requires CUDA 13.3 or later.
+The byte layout stays unchanged. Restore submits serial copies and publishes
+the new history only after successful synchronization. A failed enqueue
+attempts to drain previously submitted copies before returning its error.
+
+All five focused CTests pass both normally and with ASan/UBSan and leak
+detection. The deferred-copy fixtures check full payload parity with the
+older-SDK serial fallback and the newer-SDK batched path, late extent
+rejection before submission, and partially accepted copy failure. These
+are host-only checks. See `evidence/g01-spark-checkpoint-transport-host-20261211-r3/`.
+The matched original-model capture comparison on `.158` is still open.
+
+## December 11 — Separate Spark phase-rate recovery from whole-walk time
+
+Four original Q2 C1 AR walks compare retained native `7382bac21` and the
+combined release preset from `1c6e4702c`. The same six physical frontiers
+run to 262,015 tokens, with native RoPE, chunk2048 and TG128. The matched
+PP median is 1,930.73 → 1,934.50 tok/s at 128K and 1,766.03 → 1,738.12
+at the final frontier. Final TG is 26.06 → 26.10. All 3,072 generated
+IDs and 24 prefill-logit hashes match the archive. Every tested frontier
+passes the frozen PP and TG median floors. All 26 artifact hashes, local
+replay and external retirement pass.
+
+Whole-walk median increases from 292.77 to 305.63 s. Median capture cost
+grows from 0.20 to 11.10 s across the three snapshot frontiers despite
+matching capture sizes. Restore and replay take 93.92 → 94.75 s.
+`7382bac21` has `cudaMemcpyBatchAsync` and writable destination prefault in
+its checkpoint transport, with separate bounds and a warm-buffer fallback.
+The current transfer submits one copy per component into pageable storage.
+The capture latency remains a confirmed end-to-end gap. Compare the
+qualified historical mechanisms separately on the current byte layout.
+
+Plan `6a124604a04ab6a0d8638324fca57f65e5c8b4c11fdb7c912f90d2c32bd0af63`.
+Replay `python3 evidence/g01-spark-combined-preset-native-walk256k-20261211-r1/offline-review.py`.
+
+## December 11 — Localize the remaining Spark 128K prefill gap
+
+The retained native `7382bac21` bench and release-preset candidate run
+the same original Q2 C1 AR workload under Nsight. Both replay the
+65,536-token prefix before timing the next 65,536 tokens, with native
+RoPE, chunk2048 and TG128. Both verify the physical IDs, 512 generated
+IDs across the two arms and four prefill-logit hashes. The CUDA reader
+expands the embedding sequence to isolate the timed append.
+
+| Timed 64K-to-128K append | Native | Preset candidate | Increase |
+| --- | ---: | ---: | ---: |
+| QSA scoring kernel sum | 4.152 s | 6.133 s | 1.981 s |
+| QSA selector kernel sum | 1.021 s | 1.502 s | 0.481 s |
+| Device window span | 33.653 s | 36.328 s | 2.675 s |
+
+The native binary launches 1,524 full-warp QT16 scorers, 1,548 QT32
+scorers and 3,072 register emit64 selectors. The preset uses 3,072
+generic scorers and 3,072 other selectors. Their combined additional
+kernel time is 2.461 s, or 92% of the difference in device-window span.
+This attribution uses profiled times. The next comparison restores
+the historical full-warp scorer and register selector independently,
+with fixed operands and their original phase and geometry guards.
+
+Both profiled commands, the independent release check, four raw profile
+hashes and all 19 stage hashes pass. The local SQLite replay reproduces
+the sealed device report. Plan
+`d08f0aa172c3f9ab1b7b2b999466cd88a7edc9d357062792682c35ccc795af80`.
+See `evidence/g01-spark-128k-native-preset-trace-20261211-r1/offline-review.json`.
+
+The candidate restores the full-warp scorer and the register emit64
+selector byte-for-byte from `7382bac21`. The current C17 attention owner
+calls the leaves on its existing tiled loans and sticky status stream.
+The scorer's private entry in `kernels/cuda/qsa_score.cu` evaluates the
+native width rule; the selector entry in `kernels/cuda/qsa_select.cu`
+uses the native bounded emit routine. The original weights, score
+layout and inner reduction order are preserved. Admission is limited
+to original Q2 C1 KV8 with full 256-row aligned tiles on GB10. The two
+switches default OFF until each leaf passes CUDA and model comparison.
+The deep refinement preset retains its existing bound and storage.
+
+The four host contracts pass three runs each in normal and sanitizer
+builds, including model geometry, format, range boundaries, ordinary
+arena size and invalid descriptor bits. The first sandboxed sanitizer
+invocation exits 8 because LeakSanitizer cannot run under the tracer.
+The untraced repeat passes with leak detection enabled. Evidence
+`evidence/g01-spark-native-qsa128k-host-20261211-r1/`.
+
+The masked build of `1c6e4702c` verifies four otherwise identical bench
+and server compositions and one fixture. Both restored scorer symbols
+report 96 registers and zero stack in the compiled object. The selector
+reports 128 registers, 152 stack bytes and 6,240 shared bytes. The fixed
+CUDA fixture exercises each leaf separately at five frontiers, including
+below the selector bound, the width switch, an odd score pitch and above
+the native band. All 40 graph replays compare 2,415,992,832 bytes of
+score buffers, along with exact IDs, counts, states and output guards.
+The adverse inputs include a sticky upstream fault, invalid position and
+score ties. Both the build and fixture retire independently.
+See `evidence/g01-spark-native-qsa128k-build-20261211-r1/` and
+`evidence/g01-spark-native-qsa128k-oracle-20261211-r1/`.
+
+The original-model R1 runner exits before its first inference call
+because it omits the timer import. Four masked client identities pass
+and the independent release verifies empty scans. R2 adds the import,
+corrects the reference to the plan digest found during local checking,
+and retains the same four binaries, inputs, order and thresholds.
+See `evidence/g01-spark-native-qsa128k-model-20261211-r1/` and
+`evidence/g01-spark-native-qsa128k-model-20261211-r2/`.
+
+The corrected unprofiled comparison completes both reversed blocks on
+the original Q2 C1 AR model. Each run reaches 65,536 tokens, replays that
+prefix, then times the 65,536-token append to 131,072. Each phase uses
+chunk2048, TG128 and native RoPE. The four-arm results at 128K are:
+
+| Enabled native leaves | PP median, tok/s | TG median, tok/s | Paired PP change |
+| --- | ---: | ---: | ---: |
+| Control | 1,813.72 | 26.882 | — |
+| Scorer | 1,908.84 | 26.850 | +5.06%, +5.43% |
+| Selector | 1,836.74 | 26.810 | +1.11%, +1.43% |
+| Scorer and selector | 1,933.28 | 26.840 | +6.42%, +6.77% |
+
+At 64K the combined PP median is 2,169.97 versus 2,133.92. The
+separate fixed physical PP2048, TG32 control and combined sentinel
+reports +0.79% and −0.28% PP by order. All 2,048 long generated IDs,
+16 prefill-logit hashes and 128 fixed short output IDs match the
+archived witness. The frozen performance gates pass. All 55 stage
+hashes, the offline replay and two empty retirement scans verify.
+Plan `fcd817a0068df1d2c594c20230405ae4aa6e8cdbaff5621316c93e94f343fb2d`.
+
+A separate device trace of the combined binary records 1,524 native
+QT16 scorer calls, 1,548 QT32 calls and 3,072 register emit64 calls in
+the timed append. Their kernel sums are 4.151 s for scoring and 1.025 s
+for selection, versus the earlier generic 6.133 and 1.502 s. The trace
+reproduces all 256 archived generated IDs and both prefill-logit hashes.
+All 11 stage hashes, the raw SQLite replay and independent release pass.
+Plan `4ed84551813f3b3cb7ebcc167d950ea9251b5015803b3e24aed5364c64a45e3f`.
+See `evidence/g01-spark-native-qsa128k-candidate-trace-20261211-r1/offline-review.json`.
+
+The local Spark release preset now selects the measured combination.
+The restored scorer covers aligned full 256-row tiles at 32,768–131,072
+positions. The register selector starts at 65,792 positions. Eligibility
+remains specific to original Q2 C1 KV8 on GB10. The deep refinement band
+has its own comparison. Broader task quality, other backends and the
+final combined 256K serving qualification remain open.
+
+At 113,745–114,085 physical tokens, the same-source C1 AR servers with
+both native leaves OFF or ON each pass all three tasks. The paired inputs
+match exactly. The tasks score a late correction, an ordered ledger sum
+and typed tool arguments. All 119 emitted IDs and finish reasons match.
+The 17 stage artifact hashes, private archive, independent retirement
+and local regrading pass. Plan
+`7d4e6445a4cb27409b78572779dec8d2c8e77323721badf5257f379fe9536a9c`.
+Replay `python3 evidence/g01-spark-native-qsa128k-task-quality-20261211-r1/offline-review.py`.
+
+## December 11 — Enable deep QSA in the Spark release preset
+
+The original Q2 preset comparison builds control and candidate from
+`0d9fdf585` with QSA refinement as the only differing cache setting.
+Four C1 AR walks use native RoPE, chunk2048, TG128 and the same six physical
+frontiers in a 262,144-position allocation. Offline review passes all
+frozen thresholds, verifies 26 artifact hashes and finds exact native
+prefill logits and output IDs at all 24 measured frontiers. Independent
+release verifies two empty process and CUDA-client scans.
+
+| Frontier | Control PP / TG | Refinement PP / TG | PP change |
+| ---: | ---: | ---: | ---: |
+| 8,192 | 2,335.14 / 28.51 | 2,326.42 / 28.47 | −0.37% |
+| 16,384 | 2,260.05 / 28.30 | 2,257.07 / 28.40 | −0.13% |
+| 32,768 | 2,181.12 / 28.04 | 2,185.07 / 27.91 | +0.18% |
+| 65,536 | 2,039.17 / 27.28 | 2,039.42 / 27.15 | +0.01% |
+| 131,072 | 1,813.18 / 26.93 | 1,811.51 / 26.93 | −0.09% |
+| 262,015 | 1,393.65 / 26.15 | 1,738.34 / 26.11 | +24.73% |
+
+Paired deep gains are +24.74% and +24.73%. The deepest median is within
+1.32% of the single archived native observation (1,761.52 PP). Capture,
+restore and replay have separate timers. The release preset now selects
+the qualified option. Device, format, tile, phase and budget guards still
+apply. This comparison covers only the tested outputs and configuration.
+The smaller gap against the archive at 128K, live memory-pressure
+qualification and the remaining SP16–SP18 work stay open.
+
+Plan `8934276bd4cf5e34da6f8fc438d958afb7e4b4ceafc6456c070a245e6c76c76d`.
+Replay `python3 evidence/g01-spark-preset-qsa-walk256k-20261211-r1/offline-review.py`
+from this worktree.
+
+### Deep QSA task quality
+
+Matched original Q2 C1 AR servers at `0d9fdf585` with refinement OFF and
+ON each answer all three expected results. The tasks check a late fact
+correction, an ordered sum across ledger records and typed tool arguments.
+Each pair uses the same physical input, at 243,062, 243,074 or 243,402
+tokens. The requests compute the whole prompt with chunk2048 and zero
+cache reuse. All 103 generated IDs and all finish reasons match. The
+typed tool call remains a result of the request and executes no tool.
+
+R1 fails before inference when the server cannot load `libllhttp.so`
+outside its build container. Independent release passes. R2 loads the
+rehashed library from the prior membership run. Both masked checks,
+six requests, collection, the independent release and local review pass.
+The verifier checks 17 stage hashes and the compressed private archive.
+Plan `51253de3a8663f05be7b3505c0ef48522b37bf988834e2b4f98a8c3e45dd2295`.
+Release registry `b687ef6ead535b5d33f4df60c34451a478290be13ac1706514f8b5842a52f2c8`.
+Replay `python3 evidence/g01-spark-deep-qsa-task-quality-20261211-r2/offline-review.py`
+from this worktree. Generalization beyond the three matched tasks remains
+open.
+
+## December 11 — Reproduce the Spark deep-context prefill gap
+
+The retained native `7382bac21` bench and combined `dd0a76796` build
+run the same six original-Q2 physical frontiers through 262,015 positions.
+The benchmark uses native RoPE, 262,144 allocated positions, C1 AR TG128
+and chunk2048. Each build contributes one walk. All 768 output IDs and
+all six prefill-logit hashes are exact.
+
+| Frontier | Native PP / TG | Candidate PP / TG | PP change |
+| ---: | ---: | ---: | ---: |
+| 131,072 | 1,957.54 / 27.13 | 1,828.17 / 26.85 | -6.61% |
+| 262,015 | 1,761.52 / 26.23 | 1,411.63 / 26.02 | -19.86% |
+
+Both use replay before the two deepest frontiers. At 262,015, replay
+takes 63.24 versus 66.25 s outside PP and TG. The candidate also spends
+more time capturing snapshots at earlier points. Both exit 0, the
+independent retirement passes, and all 18 collected hashes verify.
+
+Disassembly of the hashed binaries shows that the native attention owner
+calls matrix refinement, whereas the candidate uses the generic QSA
+scorer and selector. The native refinement gate accepts aligned 256-row
+prefill tiles from 131,328 positions. The compiled path calls the
+tile32x128 carrier, retained vector4 compaction and exact rescore.
+This is the leading source-level difference in the steepest regression
+band. A device trace and isolated same-source control remain necessary
+to attribute the elapsed time and qualify restoration.
+
+Plan `8c25e9f1690af92f6bf17e0ef09e46645b1e82a0690c230e3f714b4c875001ab`.
+Release registry SHA256 `3103f520c253086a388d7fe762adcced6d79085a1e993c18f890d5b4891b5b12`.
+Evidence `evidence/g01-spark-native-combined-q8-walk256k-20261211-r1/`.
+
+The opt-in restoration reuses five CUDA translation units and two
+kernel headers byte for byte from `7382bac21`. The current C17 attention
+owner prices and binds the score and selector arena before launching work.
+The option applies to original Q2 C1 KV8 with aligned full 256-row tiles at
+131,328–262,144 positions on the GB10 configuration. Small or unaligned
+tiles and decode use the generic path. The planner can select the generic
+path before dispatch when the refinement arena exceeds its budget.
+Five focused CPU contracts pass three runs each in normal and ASan/UBSan
+builds, including partial tails and overlapping or truncated loans.
+Evidence `evidence/g01-spark-deep-qsa-refine-host-20261211-r1/`.
+The first masked build reaches the public bench link and exits 2 because
+the retained vector4 launcher references a separate scalar packed
+fallback. The original lease and container retire in both release scans.
+The source now includes that unchanged CUDA fallback from the same
+revision. Evidence `evidence/g01-spark-deep-qsa-refine-build-20261211-r1/`.
+
+The corrected masked build `94775a8d1` supplies matched OFF and ON
+benchmarks. Original Q2 C1 AR TG128, native RoPE, chunk2048 and six
+physical frontiers through 262,015 positions run in ABBA. At 262,015,
+median PP rises from 1,409.14 to 1,757.29 tok/s (+24.65% and +24.77%
+by pair). The earlier single matched native run records 1,761.52 PP.
+Median TG is 26.10 → 26.08. All 1,536 paired IDs and 12 prefill-logit
+hashes are exact. All 26 hashes and external retirement pass. Restore
+and snapshot timing stay outside PP/TG. At 131,072 positions the
+refinement is ineligible and the gap to native remains 6.54%.
+Evidence `evidence/g01-spark-deep-qsa-refine-walk256k-20261211-r1/`.
+
+`6de05533d` verifies exact selected IDs and statuses for the generic
+and refined launchers, including an odd workspace pitch, upstream and
+position faults, recovery and replay of the seven-node graph. The first
+Nsight attempt terminates after capture under its default shutdown
+behavior. The separate repeat uses `--capture-range-end=stop` and
+retains four isolated device traces. Summed kernel time is 3.233 →
+1.678 ms at 131,328 positions and 7.800 → 3.321 ms at 261,888.
+Local SQLite replay and independent release pass. Evidence
+`evidence/g01-spark-deep-qsa-refine-oracle-trace-20261211-r2/`.
+The original-model CUDA trace reaches 262,015 positions with identical
+prefill logits and all 128 output IDs equal to the paired measurement.
+The five refinement kernels each launch 6,132 times, on one stream and
+within prefill. The matrix carrier covers the expected grids for 511
+eligible tiles across 12 attention layers. Inference exits 0. The sealed
+review exits 1 because it expects 127 single-row embeddings and omits the
+untimed final-frontier forward. The offline replay verifies the released
+SQLite hash and all 128 embeddings. Independent retirement passes.
+Evidence `evidence/g01-spark-deep-qsa-refine-model-trace-20261211-r1/`.
+The later release-preset comparison is recorded above.
+
+The historical binary with SHA256 `37ae0cef7729f9d4a4255307f84fe15623f4713fdfe8911a8170701786cd91af`
+contains a refinement lower bound of 131,328 positions. Its compiled
+query-width policy calls the full-warp scorer and chooses width 32
+from 98,304 through 131,072 for the admitted 256-row tiles. The binary
+also contains the small-register selector. The source bounds that
+selector to the 65,792–131,072 context range. Compare device dispatch
+of these two components at 128K before assigning the remaining PP gap.
+Read-only binary evidence is in `evidence/g01-spark-native-qsa128k-dispatch-20261211-r1/`.
+
+## December 11 — Qualify initial Spark Q4 original-weight admission
+
+The two same-source `dd0a76796` builds accept the original Antirez Q4
+on CUDA. Fixed physical PP2048/chunk2048, C1 AR and TG32 give
+141.40/23.15 and 142.35/25.57 PP/TG tok/s, one run per arm. All 32 IDs
+agree. Host dispatch reports 48 ungrouped routed prefill enqueues in
+both builds, with zero packed Q2 expert bytes and FP8 stages. The
+offline review verifies 18 hashes and the independent release finds no
+owned process or CUDA client in two scans. The raw Q4 MoE uses
+decode-mode shared dense projections and an ungrouped routed leaf
+during prefill. Measure their device costs separately. This initial
+guard has no historical original-Q4 comparator.
+Evidence `evidence/g01-spark-original-q4-guard-model2k-20261211-r1/`.
+
+The original Q4 C1 device trace uses the same candidate and physical IDs.
+All 32 generated IDs and prefill logits match the unprofiled guard.
+Between the 2,048-row embedding and the first decode embedding, 48
+routed Q4_K gate/up launches take 9,605.62 ms and 48 MXFP4 down
+launches take 4,010.96 ms. Together they account for 95.27% of the
+14,292.64 ms kernel total. Shared Q8 gate/up and down take 78.93 ms
+combined, with 3.47 ms for their activation and publication. The remaining
+kernels take 593.65 ms. The two routed leaves launch one block group per
+token and routed slot. A grouped gate/up prefill on the original packed
+weights is the first candidate to compare. Hardware memory traffic and
+throughput of any replacement remain unmeasured.
+
+The initial keeper runs without descendant tracking and aborts with exit
+125 while Nsight starts its child. The first release scan still sees a
+client. The repeat release check passes, and the next attempt uses the
+existing process-tree gate. The profile, all 11 stage hashes, offline
+SQLite replay and two retirement scans pass.
+Evidence `evidence/g01-spark-original-q4-pp2048-device-20261211-r2/`.
+
+## December 11 — Restore packed Q8 shared down at fixed 2K on Spark
+
+`dd0a76796` admits the original Q2 M2048/N2560/K640 shared-down projection
+through the existing packed Q8 model view and BF16 output loan. The exact
+shape uses the native CUDA schedule with the sticky fault guard. The C17
+dispatch validates the source, layout, extent and overlap and retains the
+general path for other shapes. The option
+defaults to OFF. Four focused host contracts pass three runs each in normal
+and ASan/UBSan builds.
+
+The first masked build exits 1 during CMake configuration because the GPU
+fixture requires core-only. Its release verifies. The second build separates
+that fixture from the normal ON/OFF builds and verifies the six clients and
+the fixture. The GPU fixture matches all 5,242,880 BF16 entries against the
+original raw down projection and passes output redzones, sticky suppression
+and graph replay.
+
+The separate trace uses original Antirez Q2 physical PP2048, chunk2048,
+C1 AR and TG32 in the public bench. All 32 output IDs match the reference.
+Local SQLite review finds 48 packed shared-down kernels, 48 joined GEMMs
+and 48 SwiGLU calls in the timed prefill. The packed down kernels take
+6.947 ms in this trace. The previous joined-pair trace measured 11.008 ms
+for the general down projection. The figures are device durations from
+separate diagnostic runs. The review verifies all 12 hashes and two empty
+retirement scans.
+
+Build plan `aed359b8d7714894597b871cfc2a02d5815f4d38399de9a377d824bb3a60701c`.
+Oracle and trace plan `c17dbd27afbb7ca0abe450aef3608771dffce4b12067389eb2605508a98048bb`.
+Trace release registry SHA256 `45fb3b33e8cf28f00f73543dc1fae6a8ce338a9544cf115c2a8a7da62c994722`.
+Evidence `evidence/g01-spark-q8-shared-down-build-20261211-r2/` and
+`evidence/g01-spark-q8-shared-down-oracle-trace-20261211-r1/`.
+
+The unprofiled ABBA and BAAB compare the same source with joined gate/up
+enabled in both arms. Packed shared down moves median PP from 2,400.26
+[2,236.20, 2,403.20] to 2,404.29 [2,390.95, 2,423.29] tok/s (+0.17%).
+Median TG moves from 29.018 to 28.963 tok/s (−0.19%). The four PP pair
+changes are +6.92%, −0.14%, +0.86% and +0.45%. The first control is
+unusually slow. The two order medians (+3.39% and +0.65%), individual PP
+and TG guards, and all 256 output IDs pass. The result qualifies only this
+timing gate. The release preset still uses the general down path.
+
+Timing plan `8465a42f15a615c34435ed5e47f349ed3e9140c33a0de2e49e908857ea318c02`.
+All 41 collected hashes and the independent release verify. The release
+registry SHA256 is `de3a283c17b7e92938a5a2b82d869607a930d368bdea14eace70c0c05b8d3c56`.
+Evidence `evidence/g01-spark-q8-shared-down-abba-20261211-r1/`.
+
+The combined candidate replays the four retained native quality prompts,
+each with 2,048 physical IDs and a 512-token generation cap. All 1,513
+generated IDs and all four finish reasons match. The same two responses
+hit the cap, and the same fourth response contains the quoted sentence
+without completing the requested memo rewrite. The comparison shows
+quality parity on the observed cases, including those limitations.
+The first read-only preflight checked a previous label and exited before
+admission. The corrected probe and all four model commands pass.
+Offline review verifies 28 hashes and the independent release passes.
+
+Quality plan `ff4e768e5aab5a2186ea905458a9a3de025a2ae88258d77d66af1489bb062a78`.
+Quality release registry SHA256 `783992bbd666c8563f26b85e5887d7097e3d87f30af7115f5a10c7386fe82b4b`.
+Evidence `evidence/g01-spark-q8-shared-down-quality-20261211-r1/`.
+
+The direct native comparison keeps the historical `7382bac21` public
+bench and replaces only the candidate executable with the combined
+`dd0a76796` build. Both use the same original Q2 input, physical PP2048,
+chunk2048, C1 AR TG32, 4K allocation and cache off. ABBA and BAAB each
+contribute two unprofiled samples per arm.
+
+| Rate (tok/s) | Native median [min, max] | Combined median [min, max] | Change |
+| --- | ---: | ---: | ---: |
+| PP | 2,410.07 [2,322.83, 2,425.89] | 2,409.57 [2,397.75, 2,426.76] | −0.02% |
+| TG | 29.153 [29.039, 29.208] | 28.968 [28.963, 29.029] | −0.63% |
+
+Both rates meet the predeclared median floor of −1% and the median per
+order floor of −1.5%. Every paired decode rate is lower, with a range
+of −0.82% to −0.26%. All 256 timed output IDs match. The scope qualifies
+original Q2 at fixed 2K with both Q8 changes selected. The release preset
+decision still requires evidence for longer prompts and real serving.
+
+Comparison plan `c0823504cd62e6721884e4fb53dfbe3cdd732a0b9cab1335d46cd6bcca988ab2`.
+All 41 collected hashes and the independent release verify. The release
+registry SHA256 is `6b59f969bcabfdade8e0f65f47f6892086f5aa952b3f27e975dbf5fd501c4355`.
+Evidence `evidence/g01-spark-native-combined-q8-fixed2048-20261211-r1/`.
+
+## December 11 — Bind the joined Spark Q8 pair to the C17 runtime
+
+`ce604b52d` admits the fixed M2048 joined gate/up for original Q2 C1 when
+the existing GDN prefill arena is present and shared fusion is disabled in
+prefill. One owner shares the GDN cuBLAS workspace across the ordered
+stream. The joined logits occupy the same total byte count as the two
+separate planes. At the workspace boundary, the owner can release the
+314,572,800-byte operand cache and reconstruct the same BF16 values in the
+shared-down output before that projection writes it. The prefix identity
+records the joined arithmetic and stays stable across that storage change.
+Partial prefill, decode and Q4 retain their established selection.
+
+Six focused CTests pass three times under normal and ASan/UBSan builds.
+The paired ON/OFF build masks the GPU and verifies the bench, diagnostic and
+server binaries. The first independent build verifier expects the bench's
+synthetic flag in the server build-info object and exits 1. The schema-specific
+verifier passes on the same closed build and verifies all six binaries.
+
+The original-model fixed PP2048, chunk2048, C1 AR TG32 boundary replay
+passes at 55,114 MiB device budget. The separate control and both joined
+trials retain 53,363,106,304 resident weight bytes after mandatory workspace
+allocation. The joined trial and its replacement runtime each issue 48
+transient gate/up enqueues. At 55,650 MiB the joined path issues 48 resident
+enqueues and retains the 300 MiB pair cache and the exact FP32 sidecar.
+All four trials retain 72 prepared GDN enqueues and match all 32 output IDs.
+Offline review verifies 15 stage hashes and 20 collected hashes. Both
+compile and model windows pass independent release.
+
+Build plan `82753e9b90d8ddc58678aff88f44bf10aff17d932653d8e1e61b22188fbbddc9`.
+Boundary plan `104668d7f70c99b8220128a056deaa7f86f6b9670f8251c1c6213e26739f5a59`.
+Evidence `evidence/g01-spark-q8-shared-pair-integrated-build-20261210-r1/` and
+`evidence/g01-spark-q8-shared-pair-boundary-20261211-r1/`.
+
+The unprofiled public-bench replay runs four original-Q2 fixed2048 pairs in
+ABBA then BAAB order. Prefill median is 2,377.95 → 2,398.07 tok/s (+0.85%).
+The OFF range is 2,368.96–2,393.04 and ON is 2,377.14–2,418.34. Decode
+median is 28.999 → 29.012 tok/s (+0.04%). Paired PP changes are +0.35%,
++0.80%, −0.05% and +2.01%. The snapshot preserves all eight 32-token
+streams. Decode meets the 1% pair bound. One PP pair misses the predeclared
+requirement for a positive change in each pairing, so the candidate remains
+opt-in. Offline replay verifies 36 stage hashes and 41 collected hashes,
+and the independent release verifies retirement.
+
+Timing plan `80d54d33eaee2e6380b68bb5b040ab3b727f56e44464df2d776a9e98898eb093`.
+Evidence `evidence/g01-spark-q8-shared-pair-abba-20261211-r1/`.
+
+The separate public CUDA trace and local SQLite replay match all 32 IDs
+and verify nine strong hashes. They count 48 joined GEMMs and 48 SwiGLU
+kernels in prefill, with all 48 weight preparations before first embedding
+and no pair-sized device copies in prefill. The joined operation takes
+11.500 ms versus 17.368 ms in the previous separate-path trace. Shared down
+still uses 48 separate original-Q8 projections at 11.008 ms. The two device
+traces identify the next independent kernel candidate. Unprofiled rates
+remain the throughput reference.
+
+Trace plan `9f6394d51e6b0d1b9778e9e4effa79fc6a72c845c89bbad8c015369f34d06157`.
+Evidence `evidence/g01-spark-q8-shared-pair-runtime-trace-20261211-r1/`.
+
+## December 10 — Qualify direct CUDA loans for the joined Spark Q8 pair
+
+`8784858ae` adapts `7382bac210:kernels/cuda/q8_shared_pair.cu` at
+M2048/N640/K2560. It keeps original Q8_0 reconstruction into rounded BF16
+operands, the joined BF16/FP32 cuBLAS GEMM, and the original BF16 SwiGLU.
+The caller supplies aligned runtime input, activation, logits and workspace.
+The standalone leaf owns no allocation or stream and the sticky guard
+suppresses activation writes without breaking graph replay.
+
+The masked Spark build and independent release pass. CUDA disassembly
+reports 18 registers for preparation and 17 for SwiGLU, zero local bytes,
+and no local-memory instructions or barriers. A separate GPU fixture
+checks 3,276,800 reconstructed BF16 words, 2,621,440 FP32 logits and
+1,310,720 BF16 activations. Direct loans and explicit staging produce
+identical GPU results. The logits also match the independent sparse CPU
+oracle exactly. The CPU activation oracle allows one BF16 unit for host
+and device `expf` rounding. Nine refusals, a two-kernel graph, sticky-fault
+suppression and replay after clearing the flag pass.
+
+The independent CUDA trace finds the same `Kernel2` BF16 128x256 GEMM and
+64x2 grid for all four calls. The two device copies belong to the staged
+control. The release checker verifies eight strong collection hashes and
+two empty scans. Four existing host workspace and admission contracts pass
+in normal and ASan/UBSan builds. CMake rejects the CUDA option in the
+CPU configuration. This qualifies the fixed-shape component. Runtime selection,
+model-weight and memory admission, persistent-prefix identity, and
+unprofiled original-Q2 throughput remain to be verified.
+
+Build plan `b303d5434887cfc42ac659f98e8fe45447cc05b9d94737b08596a59998094bf7`.
+Oracle plan `ecf8ed80b8cbf01a41f4f959bf03d22a352c9bf6a630e3562b5864cc2c3ad69b`.
+Evidence `evidence/g01-spark-q8-shared-pair-build-20261210-r1/` and
+`evidence/g01-spark-q8-shared-pair-oracle-20261210-r1/`.
+
+## December 10 — Account for the native shared Q8 pair copies on Spark
+
+The guarded preset `1908d8a84` runs the original Q2 physical PP2048,
+chunk2048, C1 AR TG32 trace on Spark. The replay of the archived native
+`7382bac21` trace and the new trace verifies both SQLite hashes, the 2,048
+input IDs and the 32 output IDs. At each layer, the native path copies the
+BF16 input into its private arena immediately before cuBLAS and copies the
+BF16 activation out after SwiGLU. The copies are on the same stream as the
+GEMM and activation. The guarded preset uses existing runtime loans.
+
+| Shared expert activity before first logits | Native, ms | Guarded preset, ms |
+| --- | ---: | ---: |
+| Q8 gate/up projections and SwiGLU | 10.052 | 17.368 |
+| Pair input/output device copies | 3.434 | 0.000 |
+| Gate/up, SwiGLU and pair copies | 13.486 | 17.368 |
+| Q8 down projection, 48 layers | 6.742 | 10.342 |
+
+The measured gate/up difference is 3.882 ms including copies. The separate
+shared-down difference is 3.600 ms. These are device events from one trace
+per executable. The paired unprofiled benchmark remains the throughput
+reference. For the joined candidate, test whether the current aligned
+runtime input/activation loans can feed the original library schedule
+directly. Keep FP32 accumulation and the original decoded Q8 operands.
+Check selected kernel, output, failure retirement and admission with the
+extra operand and workspace bytes before qualifying any timing. Keep the
+shared-down change independent so the gains remain attributable.
+
+Independent release and the nine file hashes in the strong collection pass.
+Plan `86a705575467502399124d922315ed35d2bb8f8cf9151547c2cf1aae7210b3d2`.
+Evidence `evidence/g01-spark-shared-q8-selected-trace2048-20261210-r1/`.
+
+## December 10 — Give mandatory Spark workspace priority over the exact FP32 cache
+
+The earlier 55,114 MiB run admitted the exact FP32 sidecar while leaving too
+little space for the actual prefill arena. The runtime now uses one workspace
+check for serial and joined decode. If the required layout only fits with the
+cache's admission debit returned, the sole runtime borrower clears CUDA decode
+captures and retires the optional arena before allocating workspace. The pool
+releases free segments and subsequent forward calls read original FP32 values.
+A replacement runtime uses the recovered budget and never re-creates the cache.
+The prefill arithmetic, kernel eligibility and underlying model weights stay
+the same. The change is under the existing exact-storage qualification switch.
+The runtime option structure is ABI12.
+
+The focused host fixtures verify the owner, mismatched and concurrent loans,
+faulted retirement and retry, accounting, and raw joined/router lookup after
+reclaim. Eight focused tests pass three times under normal and sanitizer
+configurations with leak checks enabled on the successful retry.
+Host evidence `evidence/g01-spark-native-f32-reclaim-host-20261210-r1/`.
+
+A guarded masked build of `d87b05bce` produces both options from the same
+source. The first upload attempt is stopped before extraction when a full-tree
+archive is detected, and independently releases. The second uses a 45 MB
+source archive and passes. The original-Q2 boundary replay retains all four
+32-ID streams. At 55,114 MiB the original path, the first reclaim and a
+replacement runtime each issue 336 raw F32 projection enqueues and retain the
+same resident bytes. At 55,202 MiB the compact control keeps its 143,523,840
+bytes and issues 336 compact enqueues. All four trials retain the 72 prepared
+GDN prefill enqueues. The separate review verifies 21 hashes and retirement.
+
+Original Q2 fixed2048 C1 AR TG32 unprofiled ABBA measures OFF → ON at
+2353.46 → 2369.44 PP and 28.390 → 29.041 TG (+2.29%). Both decode pairs
+improve (+2.21%, +2.38%) and prefill is within the frozen bound in both
+pairs. All 128 IDs match. The ON executable matches 1,513 output IDs and
+all four finish reasons of the retained native quality cases. The same two
+cases reach the token cap and the same memo rewrite remains incomplete.
+The keeper and independent review verify release and all 47 hashes.
+The release preset now selects the cache on Spark for original Q2 C1.
+This selection adds an explicit scope guard to the tested ON configuration.
+It also keeps raw weights usable when the optional host index or device
+allocation is declined before any compact storage has been acquired.
+
+Build evidence `evidence/g01-spark-native-f32-reclaim-build-20261210-r2/`.
+Boundary evidence `evidence/g01-spark-native-f32-reclaim-boundary-20261210-r1/`.
+Timing and quality evidence `evidence/g01-spark-native-f32-reclaim-qualified-20261210-r1/`.
+
+A fresh masked build uses the guarded preset `1908d8a84` without overriding
+the cache selection. Against the retained native executable, original Q2
+fixed2048 ABBA and BAAB measure 2386.49 → 2374.31 PP (−0.51%) and
+29.213 → 28.940 TG (−0.93%). All eight 32-ID streams match. PP ranges
+overlap and preserve the slow native sample. TG is lower in all four pairs.
+The independent release and local review verify all 41 collected hashes.
+Rebuilt preset evidence `evidence/g01-spark-native-f32-release-build-20261210-r1/`.
+Replay evidence `evidence/g01-spark-native-selected-f32-20261210-r1/`.
+
+Older fixed2048 device profiles show 10.05 ms in native joined shared Q8
+gate/up and SwiGLU, compared with 17.11 ms in the separate integrated path.
+The [current replay](#december-10--account-for-the-native-shared-q8-pair-copies-on-spark)
+also accounts for the native pair's copies. Historical kernel-only attribution
+`evidence/g01-spark-shared-q8-prefill-attribution-20261210-r1/`.
+
+## December 10 — Repeat the native Spark fixed-2K comparison
+
+The retained `7382bac21` and integrated `41bb5d70b` binaries run the same
+original Q2 physical PP2048, chunk2048, C1 AR TG32, 4K capacity and cache-off
+scope in ABBA followed by BAAB. The integrated binary uses both qualified
+HC prefill paths and leaves the exact F32 decode sidecar off. All eight
+output streams match the original 32 IDs. The independent release passes
+and local review verifies 41 collected hashes and recomputes the timings.
+
+Median PP is 2398.05 → 2372.27 tok/s (−1.07%), with overlapping sample
+ranges. Median TG is 29.144 → 28.482 tok/s (−2.27%), lower in every
+pair. Native TG spans 28.624–29.216 and integrated TG spans 28.431–28.515.
+Reserve the required runtime workspace before selecting optional exact F32
+storage, then replay the constrained-memory boundary and the matched decode
+comparison. This fixed-2K repeat leaves the broader SP qualification open.
+
+Evidence `evidence/g01-spark-native-current-fixed2048-20261210-r1/`.
+Release registry `d928b4a3ba34ab878f864e7aab66f3e41c469b5aff074db221d3cb66e45db0bb`.
+
+## December 10 — Restore parallel HC write and normalization on Spark
+
+The retained `7382bac21` original Q2 trace spends 47.18 ms in 46 grouped
+HC write/norm calls and 29.05 ms in 48 single-branch calls. The latest
+integrated trace with F16 HC injection enabled spends 53.01 and 29.64 ms
+in the corresponding prefill calls on the same tokens. These individual
+traces identify the grouped route as the larger of the two residuals.
+
+`41bb5d70b` adapts both retained schedules to the common checked CUDA
+entry points. Grouped prefill uses the original 11 ordered F32 route FMAs,
+one BF16 rounding and a fused BF16 residual update. Single-branch prefill
+preserves separate BF16 product and residual rounding. Both preserve the
+ten ordered PSS groups, all four streams and sticky-fault suppression.
+The qualification option selects full 2048-row prefill only. Other
+requests use the established paths.
+
+The three host contracts pass three times under normal and sanitizer
+builds. Masked builds create the two same-source executables and
+standalone GPU oracles, then release independently. Both selected
+functions report 40 registers, 6,480 static shared bytes and zero local
+bytes. The SHA-verified disassembly of both functions contains FP32 FMAs,
+shuffle reductions and no local load or store instructions. Two SSH
+attempts time out before connection. On the authenticated
+transport used for compilation, the read-only check finds an unchanged
+registry and absent stage before admission.
+
+Host evidence `evidence/g01-spark-hc-parallel-host-20261210-r1/`.
+Build evidence `evidence/g01-spark-hc-parallel-build-20261210-r1/`.
+
+The standalone GPU oracles check 52 grouped and 40 single-branch cases.
+They preserve all residual, PSS and normalized buffers, including
+in-place residuals, sticky faults and naturally aligned gamma loans
+that are ineligible for vector loads. Same-source original-Q2 C1 AR
+ABBA with PP2048, chunk2048 and TG32 increases median PP from 2356.55
+to 2375.68 tok/s (+0.81%). Both pairs improve (+0.62% and +1.00%).
+Median TG is 28.470 versus 28.495 tok/s and all 128 output IDs match.
+A separate verified trace observes 46 grouped calls in 48.58 ms and
+48 single-branch calls in 28.65 ms, all before first logits. All 37
+collection hashes and independent release pass.
+Model evidence `evidence/g01-spark-hc-parallel-model2048-20261210-r1/`.
+
+The same ON executable preserves all 1,513 IDs and four finish
+conditions of the retained native Q2 quality run. Two cases reach
+the 512-token cap and the memo rewrite remains incomplete. The
+independent release and 28 collected hashes pass. The DGX Spark
+release preset selects the measured M2048 prefill schedules.
+Quality evidence `evidence/g01-spark-hc-parallel-natural-quality-20261210-r1/`.
+
+## December 10 — Restore native F16 HC injection on Spark
+
+The original Q2 device traces identify 96 F16 HC injection projections
+with N4/K10240. Across the two revisions the original scalar leaf takes
+27.61 ms and the retained input-reuse leaf takes 22.27 ms. The latter
+comes from `7282c21ff` and runs in the native `7382bac21` comparison.
+`2377ba06e` restores it through `cuda_qwen4exp_hc_readout.c` and the
+common CUDA dense dispatcher for M2048 prefill. The operand formats,
+per-output FP32 FMA order and warp reduction remain the same.
+
+The guarded qualification build keeps the established decode, other
+row counts and alternate storage or output types. Four focused host
+tests pass three times in normal and sanitizer builds. The dedicated
+Spark build produces same-source OFF and ON executables, the server and
+the restored full-output CUDA fixture. The device is masked during
+compilation. The ON image reports 36 registers, 1,024 static shared
+bytes and zero local bytes for the leaf. The build independently releases.
+The SHA-verified binary's SASS shows scalar FFMA, the four shuffle
+reductions and four global stores. The disassembly contains no local
+load/store instructions or CTA barriers in the selected function.
+
+Build evidence `evidence/g01-spark-hc-inject-build-20261210-r1/`.
+Host evidence `evidence/g01-spark-hc-inject-host-20261210-r1/`.
+
+The original Q2 C1 AR run uses the same physical PP2048, chunk2048,
+TG32, cache policy and source in all four unprofiled arms. Median PP
+increases from 2334.54 to 2352.78 tok/s (+0.78%). Both pairs improve
+(+0.89% and +0.67%). Median TG is 28.476 versus 28.457 tok/s.
+All 128 output IDs agree. The independent CUDA oracle matches all
+9,768 output words across 18 frames. The separately collected device
+trace verifies that all 96 restored calls run during prefill. Those
+calls take 22.93 ms. All 34 collection hashes and independent release pass.
+Model evidence `evidence/g01-spark-hc-inject-model2048-20261210-r1/`.
+
+The same ON executable preserves all 1,513 IDs and four finish
+conditions of the retained native Q2 quality run. Two answers reach
+the 512-token cap and the memo rewrite remains incomplete. The
+independent release and all 28 collected hashes pass. The DGX Spark
+release preset selects the measured M2048 prefill leaf. Other prefill
+geometries and decode keep their established dispatch.
+Quality evidence `evidence/g01-spark-hc-inject-natural-quality-20261210-r1/`.
+
+## December 10 — Exact F32 decode views for the Spark Q2 router and GDN
+
+The shared admission and weight owner integrate the exact storage and
+CUDA leaf from `5230fe709`, with the output-type gates from `9b9ccf78c`.
+The affected callers are the N512 router and the joined N96 GDN rates,
+both K2560, in single-row decode. The complete source bit pattern must
+survive reconstruction from the high 16 bits. Computation retains the
+native F32 accumulation and both original output dtypes.
+
+Admission prices the sidecar after the selected GDN prefill allocation
+and against the full host, device and UMA budgets. The primary weights
+remain available. Failed certification leaves the affected tensor on
+its raw path. Uploads retire on the weight source stream before the
+staging block is reused. The shared core and the standalone CUDA
+diagnostic create resources from the same admission plan.
+
+Seven CPU contracts pass three times in normal and sanitizer builds,
+including wrong-owner and joined-loan checks, exact and inexact operands,
+allocation charges, retryable retirement and phase/type fallbacks. The
+first masked build catches a misspelled CUDA attribute call. `7876501c2`
+corrects it, and the same-source OFF and ON builds verify independently.
+The GPU oracle checks 48 complete frames and rejects all 108 deliberate
+output, source and guard corruptions.
+
+In original Q2 C1 AR ABBA, at PP2048, chunk2048 and TG32, median TG
+improves from 28.534 to 29.046 tok/s (+1.80%). Median PP changes from
+2343.16 to 2331.89 tok/s (−0.48%). Both pairs meet the frozen timing
+bounds and all 128 output IDs agree. The ABBA completes before the
+profiler is stopped on the changed process group. Independent retirement
+passes. A separate trace with verified process ancestry confirms 1,488
+router and 1,116 joined GDN launches in decode. The complete raw frame
+and trace hashes verify locally. The same ON executable preserves all
+1,513 IDs and four finish conditions of the retained native Q2 quality
+run. Two answers reach the 512-token cap and the memo rewrite remains
+incomplete. The independent release and 28 collected hashes pass.
+The 1,494 MiB host cap drops the 143,523,840-byte device sidecar and
+executes the original F32 projections. All 32 output IDs match the broad
+budget and retained core run. Both arms execute the same 72 GDN prefill
+calls. A separate metadata check declines the sidecar under a 54,429 MiB
+device cap and retains GDN. Independent release passes.
+
+A separate allocation trace observes 725,614,592 device bytes requested
+immediately before the first full-prompt embedding. At 55,114 MiB device
+budget the raw fallback has 801,830,440 bytes of workspace headroom
+and completes. The exact view leaves 650,431,664 bytes and the forward
+returns `LIE_RESOURCE_LIMIT`. At 55,202 MiB the exact path has
+742,706,352 bytes of headroom and completes. Both successful runs preserve
+all 32 reference output IDs and 72 prepared GDN prefill calls. The
+allocation trace and the three-run comparison release independently.
+The release preset keeps the exact view off while its allocation can
+take memory from a previously viable forward.
+
+An offline comparison of the independently released native and current
+traces reports device PP spans of 807.20 and 832.56 ms. Original F16
+HC injection uses 22.27 ms across 96 calls in the native reference and
+27.61 ms across the same number of generic F16 calls in the current
+trace. This is a candidate for the next matched comparison. The retained
+traces are single samples and use different revisions.
+
+Evidence `evidence/g01-spark-f32-exact-model-host-20261210-r3/`,
+`evidence/g01-spark-f32-exact-model2048-20261210-r2/`,
+`evidence/g01-spark-f32-exact-decode-trace2048-20261210-r1/`,
+`evidence/g01-spark-f32-exact-natural-quality-20261210-r1/` and
+`evidence/g01-spark-f32-exact-pressure-20261210-r1/`,
+`evidence/g01-spark-f32-workspace-allocation-20261210-r1/`,
+`evidence/g01-spark-f32-workspace-boundary-20261210-r1/` and
+`evidence/g01-spark-residual-fixed2048-offline-20261210-r1/`.
+
+## December 10 — Select the qualified packed QSA prefill projections
+
+The DGX Spark CUDA release preset selects the two paired Q8 QSA
+prefill kernels. Dispatch requires a 2,048-row prefill with the exact
+input or guarded output shape and group-major packed weights. Other
+shapes, decode and unsupported devices use their usual dispatch.
+
+On the original Q2 GGUF, the same-source fixed2048 ABBA passes both
+full-array oracles and preserves every output ID. Median PP improves
+from 2310.42 to 2344.10 tok/s (+1.46%). A separate trace confirms 12
+launches of each kernel. The matched 8K/16K/32K corpus walk preserves
+all 1,536 IDs with a 2.30–2.55% PP increase and <=0.05% median TG loss.
+The receipts are under `evidence/g01-spark-sp17-qsa-paired-*-20261210-r1/`.
+These results qualify the measured Q2 geometry and do not qualify
+original Q4 CUDA serving.
+
+## December 10 — Restore exact BF16 weight views on Spark
+
+The original Qwen C17 CUDA weight owner again checks every value before
+creating GDN and PLE BF16 views. The retained native reference
+`7382bac21` contains `d17394b3d`, which introduced this check. The integrated
+`8b62dd334` lacked that ancestry and called the rounded converter. Restore
+the exact API while preserving the explicit rounded converter and the
+DeepSeek Engram decoding path.
+
+Four CPU contracts pass three times in normal and ASan/UBSan builds. The
+weight-owner fixture confirms that one inexact final value rejects the
+whole view before allocating or uploading it. Its exact counterpart
+preserves the full operand. Evidence is in
+`evidence/g01-spark-exact-bf16-views-host-20261210-r1/`.
+The integrated CUDA build and original-model replay remain to be verified.
+
+## December 5 — Antirez Q4 CUDA autoregressive source integration
+
+The shared CUDA model admission selects the original Q2 or Q4 trunk by its
+first routed gate type, then validates every layer. Q4 gate and up borrow
+original Q4_K views. The down projection borrows original MXFP4 with logical
+and physical width 640. The Q4 route uses the DS4 four-warp layout with BF16
+activation boundaries and phase-appropriate BF16 or F32 output. Q2 keeps its
+existing grouped and packed selection. The C17 loader, residency planner,
+execution graph, PLE and state owners are shared.
+
+Eight focused CPU CTests and an ASan/UBSan replay passed. The checks cover
+transactional Q2 and Q4 bindings, phase dispatch, invalid spans, partial
+submission, and the GGUF metadata contract. CUDA compilation and
+original-weight inference still require device qualification. CUDA embedded
+MTP and vision remain open. See [DGX Spark integration](DGX-SPARK.md#original-antirez-q4-ar-integration).
+
+## December 12 — Observe partition I/O during the cold Q4 PLE gather
+
+Four diagnostic original-Q4 C1 MTP requests use PP2048, chunk2048 and
+TG128. Each begins with 34,002 identical manifest pages absent on its
+private backing. All requests read the same 32,055 rows and preserve
+512 output IDs. Encoded requests block for 953–979 ms in PLE compared
+with 121–131 ms for plain. The matching partition counter brackets
+show about 24× read sectors and 6.5–6.8× mean completed-read time for
+encoded. They also include partition writes and cannot attribute
+device service to the model. The prior 6.481-second plain stall does
+not recur. Retain the current storage policy.
+
+All 65 sealed hashes, exact offline replay and independent backing
+retirement pass. Scope `evidence/g01-halo-q4-ple-block-observer-20261212-r1/`.
+Run `python3 review.py remote "$(cat plan.sha256)" | cmp - offline-review.json`
+in the scope. Registry
+`a56b600b8fe566ccf76ec3538e89d33eb98c6cfdf32101e056752d723474b632`.
+
+## December 12 — Repeat Q4 cold storage with initial page parity
+
+All six short original Q4 AR-target MTP requests use new private inodes
+with exactly 34,002 absent PLE pages before launch. The timing pairs
+improve 0.33% and 55.31% in PP. The observed pair reverses blocked PLE
+time from 1.106 to 6.481 s on plain storage. The candidate misses its
+paired PP gate. All 768 IDs, speculation counters, 75 artifact hashes
+and independent closure pass. Scope
+`evidence/g01-halo-q4-short-mtp-ple-extent-20261212-r2/`.
+
+## December 12 — Compare encoded and plain extents on a short cold Q4 prompt
+
+Native original Q4 C1 MTP at PP2048/TG128 gains 73.90% and 77.37% in two
+counterbalanced pairs on plain exact-byte private storage. An observed
+pair sees 939.25 → 68.39 ms blocked PLE time. The 768 output IDs and
+MTP counters agree. The missing page sets overlap 98.35%, below the
+99% qualification gate. No dispatch or model storage change is adopted.
+All 69 hashes and independent retirement verify. Scope
+`evidence/g01-halo-q4-short-mtp-ple-extent-20261212-r1/`.
+
+## December 12 — Retain F32 value lookahead as a diagnostic
+
+Four native PP2048/TG128 original-model MTP pairs for each quantization
+and separate TG1 profiles complete. The selected F32 kernel gains 1.53%
+on Q2 and 0.41% on Q4. Median end-to-end PP rises 0.112% and 0.051%.
+Each quantization improves in two of four pairs, below the preset gate
+of three. All 2,048 output IDs and speculation counters match. The
+141 sealed hashes, local replay and independent release verify. The
+candidate stays out of normal dispatch. Scope
+`evidence/g01-halo-dense-f32-value-prefetch-model2k-20261212-r1/`.
+
+## December 12 — Reproduce the short Q4 MTP cold PLE loss
+
+The `ab45b9fcd` observer relink keeps the original HIP image. At the same
+physical 2K, native capacity 4,096 and TG128, both exact-byte private
+Btrfs reflinks take 1.27–1.35 s longer than the corresponding original
+path. Blocked PLE takes 1.29–1.36 s. The original path is resident in
+both orders and has zero PLE wait. All 512 IDs and MTP counts match,
+45 sealed hashes verify and both owned private paths are absent after
+release. This reproduces the timing mechanism under controlled cold
+residency. Scope `evidence/g01-halo-q4-short-mtp-ple-cold-20261212-r1/`.
+
+The full-tile F32 V lookahead verifies 37,748,736 words and its one-bit
+negative control in eight synthetic timing pairs. Median latency drops
+1.39%. The private model relink preserves the control device code and
+starts a matched original Q2/Q4 PP2048 comparison. No default change
+has been applied. Scope `evidence/g01-halo-dense-f32-value-prefetch-model2k-20261212-r1/`.
+
+## December 12 — Attribute the current short MTP device deficit
+
+Matched original Q2/Q4 TG1 profiles compare the same 2,048 physical
+input IDs at native capacity 4,096. Relative to the November binary,
+normal `ab45b9fcd` adds 81.17 ms device span on Q2 and 103.47 ms on Q4.
+Twelve current F32 attention launches account for 91.07 and 90.31 ms
+of extra leaf time versus historical F16-input WMMA. Q2's repeated
+loss and Q4's faster current sample agree with the new attribution.
+The large cold Q4 outlier still needs separate owner/PLE observation.
+The four profiles, review, 50 sealed hashes and independent release pass.
+Plan `26e0e57672accd1756c5659467ebf236af24eeefa70d7a8dcb85f9e4b9f5ba63`.
+Registry `ea4815131b01917f2f27ac450777c9caa749fec646d69331540523f293a8d51c`.
+Scope `evidence/g01-halo-mtp-current-historic-trace2k-20261212-r1/`.
+
+## December 12 — Repeat current versus historical short MTP recovery
+
+The original Q2/Q4 pairs use fixed physical PP2048/chunk2048/TG128, C1,
+capacity 4,096 and cache off. Against the retained November binary,
+`ab45b9fcd` Q2 has a repeatable PP deficit of 6.39–6.45%. Q4 PP is
+861.78 and 1,710.86 tok/s against 1,852.96 and 1,853.65. Preserve both
+Q4 observations. System-wide scan counters are flat. The cross-build
+output differs in 117/128 Q2 and 16/128 Q4 positions while both builds
+repeat their own outputs. Attribution and cross-build quality stay open.
+The original workload, review, 66 sealed hashes and independent release pass.
+Plan `bb9a7125b6b69f40ca292c95260df4ea7dc3aa8714fcb30996b211edc92a312d`.
+Registry `3b0de6dab13d06465062d7701b6c52927942d6929016fd5bf5fe6f8dc525938c`.
+Scope `evidence/g01-halo-mtp-current-historic-matched2k-20261212-r1/`.
+
+## December 12 — Qualify automatic paired HC on original-Q2 HTTP tasks
+
+The normal `ab45b9fcd` server runs exact recall, integer JSON arithmetic
+and typed tool arguments in two owned C1 MTP arms. The default and
+opt-out produce identical passing answers, finish/usage details and
+speculative counts at YaRN2 capacity 262,273. The three prompts use
+3,051–3,369 tokens across two cold prefill chunks. All 36 sealed files
+rehash, the offline review matches and independent retirement verifies.
+Plan `d36225afb833b347f847c3705add52f19ef56627ab1af37b6b498914f3d4df3f`.
+Registry `030abcb5b1f4398604f75e896e1ddef1747149ffd5dca7822652a7f883603d52`.
+Scope `evidence/g01-halo-q2-mtp-hc-pair-default-http-20261212-r1/`.
+
+## December 12 — Qualify automatic paired HC at 8K on one Halo build
+
+Original Q2 adaptive MTP on `ab45b9fcd`, C1, physical 8,192 IDs,
+chunk2048, TG96 and four sampled ABBA processes. Leave the selector
+unset for automatic HC and set it to `0` for the opt-out. Both pair
+orders gain 2.87–2.96% TG. The median rises 27.984 → 28.786 tok/s and
+PP changes stay inside the control spread. All 1,728 audited output
+IDs and the draft/acceptance counters match the corresponding archive.
+Greedy traces record 4,320 width-two and 768 width-three paired launches
+per family. Both RAM hit requests reuse 8,192 tokens with zero prefill.
+
+The masked bench/server build passes. Review and independent release
+pass, with 65 sealed hashes and byte-identical offline review. The
+first collector rejects the supplied absolute path. The retry with
+the scope name passes. Plan
+`885e284b0ae6c1f7f755ee715e19369472e6328a505adb9cbfc5a77a8477eccb`.
+Registry `c7e7b93668c27568a3115bae078cdc3f64e2074f2afdb5af9ec0ae4715fc9d53`.
+Scope `evidence/g01-halo-q2-mtp-hc-pair-default8k-20261212-r1/`.
+
+## December 12 — Qualify paired HC with fixed-seed sampling and RAM reuse
+
+Original Q2 adaptive MTP on `67bce4242`, C1, physical 8,192 tokens,
+chunk2048 and TG96. The two sampled pairs gain 3.06% and 2.97% TG.
+The median changes 27.958 → 28.805 tok/s and PP changes stay within
+control spread. Sampled output and counters match. Diagnostic traces
+reach 4,512 paired width-two launches per HC family. Both greedy RAM
+arms reuse all 8,192 tokens on the second request with zero new prefill.
+All 65 sealed hashes, CPU replay and independent release pass.
+Plan `d5cc37c3a73f31b20ede046492205d83438c9b214366776fc5244d02a659af04`.
+Registry `6bcee6add0d6e9e045f59c76469eccb00149ecbf430d82e110ef505d04813315`.
+Scope `evidence/g01-halo-q2-mtp-hc-pair-sampled-ram8k-20261212-r1/`.
+
+`ab45b9fcd` makes this a default candidate for the existing eligible
+original Halo Q2 C1 route. The host selector and recipe fixtures pass.
+Real-weight dispatch under the new default still needs a same-binary
+comparison against the explicit opt-out.
+
+## December 12 — Qualify paired HC on the original Q2 release corpus
+
+Four adaptive-MTP C1 ABBA walks use the normal `67bce4242` bench,
+official 2K–32K physical corpus, YaRN2 capacity 262,273, chunk2048 and
+TG128. Each continuation restores the prior temporary checkpoint with
+zero replay. All 8,192 output IDs and every MTP counter match.
+
+Using the summed decode timers, median TG improves from 34.100
+to 35.397 tok/s, with +4.68% and +2.94% in the opposing pairs. The
+prefill sums vary by 6.32% between the scalar samples, driven by the
+first scalar process beyond 8K. Keep both samples. Both reviews, all
+37 sealed hashes and independent release pass. Peak CPU is 89.50 °C.
+Plan `dacfbef5ff916e5b2ccddb06e33bd3c00994a663f2e304ef67481e2eeedc71c6`.
+Release `b5e39cea134165478122ae06a08c9c1457a08f8a88950e1027b44e9d24f6fff0`.
+Replay `review.py` from
+`evidence/g01-halo-q2-mtp-hc-pair-release-walk32k-20261212-r1/`.
+
+## December 12 — Qualify the existing paired HC verifier at 8K
+
+Original Q2 C1 adaptive MTP on normal `67bce4242`, exact physical 8K,
+chunk2048, TG96 and cache off. Changing only the existing HC pair
+selector improves median TG from 35.201 to 36.355 tok/s, with +3.21%
+and +3.32% in opposite order pairs. PP changes −0.53% and +0.16%,
+within the 1.67% control sample range. All 1,344 IDs match the
+archived AR continuation. Every request records 54 decode calls,
+61 proposals and 42 acceptances. The separate traces replace 10,944
+singleton launches in each HC family with 4,320 two-row and 768
+three-row kernels. Combined HC kernel time moves 462.25 → 364.23 ms.
+
+The frozen review, local replay, 53 hashes and both external scans
+pass. The release-capacity walk and serving/cache checks are distinct
+qualification gates. Plan `2db4969807de16db59f8c1f12ebb94fa4d5d839dcfd2fd237809af6a985ca6c5`.
+Release `1f969ba1a8bd4c3a3748e06e3406fb7c4cd6abfb8591a1527146ee5a4e254a96`.
+Run `python3 review.py remote "$(cat plan.sha256)"` from
+`evidence/g01-halo-q2-mtp-hc-pair-adaptive8k-20261212-r1/`.
+
+## December 12 — Restore one checkpoint for the Halo Q4 24K comparison
+
+Each process retains one 22K checkpoint and restores that same handle
+before every 2K continuation. Across two opposing four-arm orders, the
+private plain backing gains 35.74–53.85% PP on that suffix. Each arm
+starts with all 33,947 selected pages absent and executes 34,206 PLE row
+reads including TG128. All 1,280 output IDs match the archive.
+
+The frozen reviewer exits one because it compares different decode
+timers. The corrected offline replay uses both matching raw fields.
+All 35 sealed hashes and independent retirement pass. Both model copies
+are absent and original metadata is unchanged. The earlier complete
+walk still loses time with the plain backing, so the existing serving
+policy remains selected. Replay `review-offline.py` in
+`evidence/g01-halo-q4-ple-shared-checkpoint-model24k-20261212-r1/`.
+Release `e025cc9e6693aff846228b17b2c5591897d67b5f44359c4a5df6014f0a07efff`.
+
+## December 12 — Qualify the Halo Q4 private extent comparison at 24K
+
+The original Q4 C1 AR client runs the same physical 2K–24K snapshot
+walk on two private byte-identical GGUF layouts. Each rewrites and
+verifies only the 3.84 GiB selected PLE extent union. The uninstrumented
+24K suffix improves 886.39 → 1,176.41 and 892.52 → 1,177.08 PP in
+opposite orders. The sum of the prefill timers over all 12 points is
+slower in both pairs, from 716.74 → 703.50 and 767.29 → 712.99 tok/s.
+
+The diagnostic pair attributes the final improvement to 656.20 →
+98.66 ms of blocked PLE time. The plain arm observes a larger set of
+missing pages. All 9,216 IDs and 69 artifact hashes pass. The independent
+release confirms empty KFD and both private files absent. Keep the
+current storage policy. Next isolate suffix work after identical 22K
+checkpoint restore before extending it to a whole-walk remedy.
+Release `8922ee1b1cc4f4d31655c84ea43bcf56eb04c4f27abd1276727046fe12ac38bf`.
+Run the retained `review.py` and `prefill-walk-sum.py` from
+`evidence/g01-halo-q4-ple-extent-model24k-20261212-r1/`.
+
+## December 12 — Locate the long-frontier PLE wait below the reader
+
+Replaying the sealed 32K Q4 observations, at least 24 readers are in
+overlapping syscalls during 393.08 of 395.55 ms at 24K and 690.11 of
+692.45 ms at 26K in the slower current-binary arm. The largest post-read
+bookkeeping interval across all blocked chunks is 0.092 ms. Read-only
+FIEMAP of 32 rows matched by exact offset finds Btrfs encoded extents
+in every sample. The original inode stat matches the sealed plan.
+
+The private 4 MiB follow-up preserves every sampled byte and verifies
+file encoding and residency in both arms. Median cold group span is
+0.590 ms unencoded and 0.923 ms encoded in six opposing pairs. Resident
+spans are 0.492 and 0.487 ms. Both scratch copies are removed and
+the original stat is unchanged. The 24K frontier's observed read union
+reaches 31,432 encoded extents, with a combined unencoded size of 3.84 GiB.
+The effect on full-model PP remains open.
+Run `python3 blocked-read-partition.py` and `python3 select-extent-sample.py`
+in `evidence/g01-halo-q4-ple-residency-observed32k-20261211-r1/`.
+The same scope retains `extent-flags.json` and `extent-encoding-result.json`.
+
+## December 12 — Retain synchronous PLE after the confirmation run
+
+The same original Q4 C1 MTP workload runs with physical PP2048,
+chunk2048 and TG128. With per-request probes absent from the timing
+binary, async first-request PP changes 811.94 → 886.30 and 848.06 →
+758.83 tok/s in opposite orders. Pooled repeat PP is 1,652.24 →
+1,652.34 tok/s. Separate diagnostics verify the same 34,002 missing
+pages on the first request and zero missing pages on repeats. The
+blocked async interval is longer in both diagnostic pairs. These
+timings do not establish which lower-level wait changed.
+
+All 4,096 IDs, speculation counters, 86 artifact hashes, eight
+private-file retirement receipts and the external release verify.
+CPU peaks at 86.625 °C. Reader selection stays synchronous.
+Release `3dbd6901876569a86878532d85348f5c8933ef831d772e6e7fe51b178964c1d8`.
+Run the retained `review.py` and `replay-host-attribution.py` from
+`evidence/g01-halo-q4-ple-current-async-confirmation-20261212-r1/`.
+
+## December 12 — Qualify the Q4 cold-page reader comparison
+
+The original Q4 C1 MTP comparison uses physical PP2048, chunk2048 and
+TG128 at release allocation. Each arm gets the original model bytes
+through its own temporary FICLONE inode. All 34,002 PLE pages are missing
+before the first gather in all four processes. The same binary and HIP
+image preserve all 512 emitted IDs and speculation counters.
+
+The synchronous reader measures 785.07 and 837.54 PP tok/s. The async
+reader reaches 884.13 and 890.88 in the two opposing pairs, gains of
+12.62% and 6.37%. The blocked wait falls by 282.51 and 144.46 ms and
+first-token latency by 293.61 and 151.41 ms. TG is 32.60 → 32.61 and
+33.01 → 32.42. These are instrumented cold-only results. A warm control
+and an uninstrumented confirmation are required before promotion.
+
+All 49 artifact hashes, independent replay and two empty retirement
+scans verify. All four private files are removed and their paths are
+independently checked. CPU peaks at 80.0 °C. Plan
+`0971746941894de1c296211d03fc066588a91b6aa0810311827d326978bd1d94`.
+Release `d6db38fc60ed5a46bfd2fa5496dad9aec36579916e4f375b649bde1ef3fc9fe5`.
+Run `bash collect-completed.sh` from
+`evidence/g01-halo-q4-ple-current-async-reflink-20261212-r1/`.
+
+## December 12 — Compare buffered PLE readers with exact page identities
+
+The diagnostic `d68ac1368` samples the original Q4 table pages before
+the host reader accepts each gather. The relink preserves the
+`912c8b9ec` HIP image, and one binary selects synchronous buffered
+reads or the existing opt-in io_uring backend. Normal and
+ASan/UBSan/LeakSanitizer fixtures each pass ten cases.
+
+On physical PP2048/TG128, the four C1 MTP processes reach the
+requested backend and all 2,048 output IDs are exact. Each request
+touches the same set of 34,002 pages. The eight paired observations
+have different missing-page sets. The first-request missing counts
+are 303 versus 1,649 and 3,383 versus 6,336. The differences in the
+first-token timings track the differences in blocked PLE time to
+within 10.11 ms. The raw steady PP medians are 1,620.61 versus
+1,543.06 tok/s, under different residency. The reader default remains
+synchronous. The two io_uring arms each report 32 rings, 16,028
+batches and no reader failure.
+
+All 41 hashes, independent review and two retirement scans pass.
+Plan `3d890769ab01c3ebee7301411aa951c75275671929952eb50c956adaf130ee23`.
+Release `7faf35c6884ca56c887ceed4430a9592538f2fe5ab1848b39589ee0ea8ac1622`.
+Run `bash collect-completed.sh` from
+`evidence/g01-halo-q4-ple-current-async-pages-20261212-r1/`.
+
+## December 12 — Measure the Q4 encoded PLE cache capacity
+
+Original Q4 C1 at physical PP2048/TG128, chunk2048 and release context
+uses the `912c8b9ec` automatic profile at 8 and 32 MiB requested row
+cache. Steady AR PP is 1,582.32 and 1,582.68 tok/s. Steady MTP PP is
+1,650.87 and 1,648.38 tok/s. In the linked diagnostic both first
+requests read 32,055 rows. Median repeated MTP reads fall from 28,007
+to 13,094. Both requested capacities have zero measured blocked PLE
+wait in the linked samples. The throughput pairs support keeping the
+8 MiB default.
+
+The sealed review misclassifies its second masked preflight and exits 1.
+The local replay validates both identities and mask flags, 5,120 emitted
+IDs, execution counters and 80 hashes, with two empty release scans.
+Release `8cdf72a6dcdcd739a33d8df5bd936a670091a9f02d56f4194db66c1e066c2139`.
+Run `python3 replay-review.py` in
+`evidence/g01-halo-q4-ple-cache-resident-20261212-r1/`.
+
+## December 12 — Verify Q4 steady prefill at release capacity
+
+On `912c8b9ec`, eight original-Q4 C1 processes run one first and three
+steady prompts at physical PP2048/TG128, chunk2048, 262,273 positions
+and YaRN2. Cache reuse and checkpoint replay are zero. The same-binary
+steady PP medians are 1,576.85 explicit and 1,577.12 automatic in AR,
+and 1,644.10 explicit and 1,646.86 automatic in MTP. Reversing the
+order gives paired PP changes of −0.28% and −4.77% in AR and +5.91%
+and +0.01% in MTP. The pooled rates agree closely and the declared
+±2% paired margin is exceeded in one order of each mode.
+
+All 4,096 IDs and execution counters agree within each mode with
+its reference. The frozen and local reviews, all 61 sealed hashes
+and two independent empty retirement scans pass. Release
+`bf690542c6b8963e0bb893f546f1ae0ee123feef790521cfb6257896b351148c`.
+Scope `evidence/g01-halo-q4-profile-automatic-resident-20261212-r1/`.
+
+The link-only PLE diagnostic repeats the same protocol with the
+matching HIP image. One AR request waits 46.69 ms and seven MTP
+requests wait up to 430.05 ms. Across the two MTP pairs, the largest
+prefill delta remainder after accounting for the blocked wait and
+stage tail is 8.13 ms. On the affected requests the initial reader
+has 16.48–23.22 ms before its consumer reaches the dependency.
+Both reviews, all 4,096 emitted IDs, 69 artifact hashes and two
+empty retirement scans pass. Release
+`77b83a722e48ed81886c4fe9f1fd1ec04fdc9d9946d8186cfe337ceccbaaf0d2`.
+Scope `evidence/g01-halo-q4-automatic-ple-resident-20261212-r1/`.
+
+## December 12 — Qualify native Q4 automatic dispatch
+
+On `912c8b9ec`, original Q4 C1 at physical PP2048/TG128 and native
+4,096-position allocation matches all 1,024 IDs and execution counts
+across explicit and automatic profiles. Median PP is 1,700.53 →
+1,698.42 AR and 1,698.94 → 1,701.76 MTP. The native automatic traces
+match 2,791 ordered prefill signatures from the archived native explicit
+profiles, including half-wave gate/up, pad-alias down and fused GDN.
+
+Both rocprof directories pointed into the prior stage. The four CSVs
+were collected separately and two changed older CSVs restored under
+lock from exact bytes. All 93 older hashes verify again. The frozen
+review exits 1 and the local replay corrects the expected native kernel
+names against the archived launch sequences. All 73 native hashes and
+both external retirement scans pass. The plan retains the failure.
+Run `python3 replay-native-corrected.py` from
+`evidence/g01-halo-q4-profile-automatic-native-20261212-r2/`.
+
+`python3 tools/qualification/check-bench-plan-outputs.py PLAN.json`
+checks bench and profiler destinations before submission for this
+plan schema. The command rejects the original R2 paths and duplicate
+profiler names. The corrected paths and new resident plan pass.
+
+The resident comparison on the same binary is admitted on .157.
+Plan `d5e896c90de2cb811dbc01de9d7d5a2c2d384b24cc0f08ff7fe1885bf45874ab`.
+Each explicit/automatic AR/MTP process uses release allocation and
+measures one first prompt and three fully computed steady prompts.
+Scope `evidence/g01-halo-q4-profile-automatic-resident-20261212-r1/`.
+
+## December 12 — Verify Q4 automatic dispatch at release allocation
+
+The same `912c8b9ec` binary reproduces all 4,096 archived output IDs
+across explicit and automatic AR/MTP at 2K through 8K. Speculation
+and decode-call counts agree. Both automatic TG1 traces select the
+grouped routes and fused GDN for all full chunks. Both 2,047-token
+tails leave all three leaves unscheduled. A separate comparison
+against the older explicit traces matches 11,956 ordered GPU launch
+signatures. Summed device duration differs by −1.24% to +0.76% per
+chunk in the profiled samples.
+
+Unprofiled PP at 2K favors explicit selection in both pairs, with
+medians of 1,356.81 versus 1,114.48 tok/s in AR and 1,497.22 versus
+1,214.70 in MTP. Later PP differences sometimes reverse across
+orders. The impact of the automatic selector on throughput remains
+open pending matched resident and first-request samples.
+
+The first native-capacity command exits 2 because its 8,192-ID file
+exceeds the 4,096-position allocation with TG128. The frozen review
+exits 1. The completed release-allocation subset replay, 93 hashes
+and two independent empty retirement scans pass. The original
+failure is preserved. Release
+`1fc0e71ed75faabdea46da911bcf52cea2198561127bfdb28b41998187d32a21`.
+Scope `evidence/g01-halo-q4-profile-automatic-model-20261212-r1/`.
+
+The native R2 plan keeps the same binary and uses the exact historical
+2,048-ID file. The masked CLI reaches the deliberate missing-model
+error after accepting the corrected input. The R2 keeper admits the
+scope and all four native AR commands exit 0 before MTP collection.
+Plan `0d404d4bf8909686aab9a5879c4fab07ea6df04628c0a3bbccda46307f0b9aab`.
+Scope `evidence/g01-halo-q4-profile-automatic-native-20261212-r2/`.
+
+## December 12 — Restore the Q4 profile at release allocation
+
+The original Q4 C1 comparison holds `8087834f4`, YaRN2, 262,273
+allocated positions, physical input and chunk2048/TG128 constant.
+The corpus is the first 8,192 IDs from the retained release walk.
+Eight unprofiled arms alternate the default and explicit routed
+Q4/GDN profile in both AR and MTP. Subsequent points restore the
+exact frontier from the temporary checkpoint and perform zero replay.
+
+| Frontier | AR PP default → profile (tok/s) | MTP PP default → profile (tok/s) |
+| ---: | ---: | ---: |
+| 2,048 | 588.99 → 1,555.68 | 596.80 → 1,539.19 |
+| 4,096 | 538.41 → 1,222.85 | 550.05 → 1,332.86 |
+| 6,144 | 545.07 → 1,267.58 | 546.90 → 1,336.76 |
+| 8,192 | 526.00 → 1,327.28 | 546.86 → 1,343.71 |
+
+Both orders improve at every frontier. All 2,048 generated IDs in
+the four configured arms match the archived release continuations.
+Defaults repeat within each mode with different continuations.
+Separate TG1 traces select 48 mixed-width Q4_K gate/up, 96 wide
+MXFP4 down, and 36 fused GDN launches in each configured full
+increment. The configured 2,047-token tails reach a different
+F16 pair and narrower down path, so the automatic candidate keeps
+tails on the existing default. These tail traces cover one emitted
+ID per arm.
+
+The review, all 125 artifact hashes and both empty release scans
+pass. Plan `f5cf84f1eb731a1c3654adc6241491b575086688568f744eccda77029c77192f`,
+release `438bee616ea3f747ae1d47ffe2b2e014ebff4c2e5c56b4a8f777ab1d20858c06`.
+Scope `evidence/g01-halo-q4-profile-release-walk-20261212-r1/`.
+
+The separate candidate `912c8b9ec` resolves the five settings
+together in C17. The gfx1151 provider enables the profile on eligible
+original-Q4 C1 text prefill, with a full first 2K chunk at native 4K
+and complete aligned chunks through 8K at release capacity. Explicit
+legacy settings retain their individual behavior. A diagnostic
+opt-out can restore the old default. Four host source/policy tests
+pass normally and under ASan/UBSan with leak detection disabled after
+the sandbox rejects LeakSanitizer. The first test build's colliding
+fixture variable is fixed. Evidence
+`evidence/g01-halo-q4-profile-automatic-host-20261212-r1/`.
+
+The masked normal provider, bench and server build and report the
+candidate identity. The two linked benches have matching executable
+and constant sections for all 54 device objects. Whole ELF hashes
+differ. The automatic profile composition is explicitly scoped to
+gfx1151 in `0d2aa5d14`. The gfx1150 source check passes. The
+architecture fix leaves all 1,032 gfx1151 provider source hashes
+identical to the already built manifest. Evidence
+`evidence/g01-halo-q4-profile-automatic-build-20261212-r1/`
+and `evidence/g01-halo-q4-profile-automatic-host-20261212-r1/`.
+
+## December 12 — Reproduce the Q4 configuration effect in AR
+
+The same normal `8087834f4` binary uses original Q4 C1 with physical
+PP2048, chunk2048, TG128, 4K native allocation and fixed F32 attention.
+AR ABBA restores PP from 610.59 to 1,697.70 tok/s in the arm medians.
+Both pairs improve by over 177%. TG measures 29.016 and 28.943 tok/s
+across different output streams. Both grouped/GDN streams reproduce
+all 128 archived AR IDs. The default streams first differ at token 69.
+The recovered traces confirm the same 12 F32 attention launches and
+the expected 48 Q4_K gate/up, 96 MXFP4 down and 36 fused GDN launches
+under the combined profile.
+
+The trace launcher wrote four profiling files into the preceding
+scope because its output-directory argument was stale. The frozen
+review exits 1 on missing traces. All six model commands exit 0.
+The two AR kernel CSVs and unchanged agent CSVs were collected
+separately. The two overwritten files were restored byte-for-byte
+from the earlier MTP archive under the coordination lock. All
+93 original MTP hashes verify again. The corrected generator binds
+the profiler output directory to its own scope.
+
+The released AR inventory has 49 verified hashes. Independent
+retirement scans and the frozen reviewer replay with the four
+recovered profiling files pass. Plan
+`ebea36349af5bfbce59cebf370ade20cf7832c736befcb2e4dde22e87d2f001e`,
+release `143d0924ebb3d87e206ce26bea88a509b2a9f03ccb5f15b087232f06c3f51421`.
+Run `python3 replay-recovered.py` in
+`evidence/g01-halo-q4-prefill-config-ar-20261212-r1/`.
+Automatic selection and the release-allocation guards remain open.
+
+## December 12 — Compare task quality for the archived Q4 prefill profile
+
+The normal `8087834f4` server runs original Q4 C1 with the default
+route and with grouped routes plus fused GDN. Each uses AR and MTP,
+the same three retained cold prompts with 3,051, 3,062 and 3,369
+physical tokens, native 4K capacity and chunk2048. Each server
+computes two chunks with zero cache reuse. Exact recall, typed JSON
+arithmetic and a structured tool call pass in all 12 executions.
+Both arms preserve per-task completion counts (6, 12 and 16), finish
+reasons and the MTP draft and accept counters. The tool result is an
+output check, with no tool execution.
+
+The independent reviewer and its replay exit 0. All 58 artifact
+hashes and the empty process, KFD and private port scans verify. The
+offline reviewer rehearsal detects a mistyped JSON integer. Its first
+local invocation failed on a fixture filename and passed after the
+fixture correction. Plan
+`0e2e2e9513f229856754c3333e75d7410173da61693347b542e46f9e6e5d4e57`.
+Scope `evidence/g01-halo-q4-prefill-config-quality-20261212-r1/`.
+This is bounded task evidence for the 4K configured profile.
+
+## December 12 — Recover the archived Q4 prefill configuration on one binary
+
+The original Q4 C1 MTP comparison holds `8087834f4`, the physical
+PP2048 input, chunk2048, TG128, native 4K allocation and F32 attention
+constant. Two opposite orders vary the four routed Q4 switches and
+the fused GDN switch independently. Timing uses eight unprofiled runs.
+Four separate TG1 traces verify the reached operators.
+
+| Environment | Median prefill (tok/s) | Median decode (tok/s) | Exact archived IDs |
+| --- | ---: | ---: | --- |
+| Default with F32 lookahead off | 610.16 | 38.125 | No, first difference at token 69 |
+| Fused GDN only | 619.06 | 38.100 | No, first difference at token 69 |
+| Grouped Q4 route profile | 1,638.88 | 37.027 | Yes |
+| Grouped Q4 route profile and fused GDN | 1,699.41 | 36.982 | Yes |
+
+Both orders with grouped routing gain over 167% PP against the
+default. Fused GDN adds 3.37–4.02% PP over the grouped control and
+preserves its output IDs and speculation counters. The groups with
+wide routing each reach 48 half-wave Q4_K gate/up, 96 pad-alias MXFP4
+down and 46 deferred residual launches. The generic profile spends
+1,878.11 ms in its routed vector-matrix symbol in the TG1 trace. The
+F32 leaf stays identical in all four traces. Decode time across the
+two different emitted streams remains an end-to-end observation.
+
+All commands, the byte-identical local reviewer, 93 artifact hashes
+and two independent empty retirement scans pass. Plan
+`a28b258328b8f5a443db116ae523b137baccd525f1e57fffdcc2d48ae4dbf0d6`,
+release `d86d62e44ea0dd19f960138401baf28c8ab4ffde9d85ca58d0db23391399370b`.
+Scope `evidence/g01-halo-q4-prefill-config-factorial-20261212-r1/`.
+The original Q4 task comparison qualifies the selected options
+separately before automatic admission.
+
+## December 12 — Compare automatic F32 lookahead and audit the Q4 control
+
+The normal `8087834f4` binary compares automatic short-MTP lookahead with
+its diagnostic opt-out. The short F32 leaf appears 12 times for each model.
+It appears zero times in AR, the 4,097-position capacity, the 2,047-token
+tail and the 262,273-position YaRN control. The separate device sums
+decrease 140.40 → 134.95 ms on Q2 and 136.23 → 130.31 ms on Q4.
+With physical PP2048 and TG128, paired median PP changes by +0.325% and
++0.171%. TG changes by +0.058% and −0.354%. The same-binary arms produce
+identical IDs and speculative counters, including the snapshot continuations.
+
+The frozen reviewer exits 1 at Q4 output token 69 against the archived
+2K stream. Both current arms diverge at that same token. The archived
+commands enabled wide Q4 routed paths and fused GDN through environment
+overrides. The default commands leave them unset. The traces verify a
+change from Q4 grouped gate/up and wide down to different routed kernels.
+This leaves the archive gate open. A second mismatch in the reviewer
+expects `auto` for the emitted `snapshot-auto` label. The supplemental
+audit verifies snapshot reuse of 2,048 tokens with zero replay.
+
+All 181 sealed file hashes and the independent release verify. Run
+`python3 paired-audit.py` under
+`evidence/g01-halo-score-prefetch-default-20261212-r1/` to reproduce the
+same-binary result. Plan
+`d3fc2f70c65879b983ffe3aa74ba8230459bcd6cd988f738e86ad28db39fd806`,
+release `2ccd4dc8e48c157a7ac0d39c666d7436f35b0d015aef747c3615dd84e5c078f5`.
+Compare the archived Q4 overrides and current defaults on the same
+normal binary with lookahead held fixed to isolate the configuration gap.
+
+## December 12 — Qualify F32 key lookahead on original Q2 and Q4
+
+The private relink starts from `67bce4242` and replaces one attention
+object. All 45 other linked GPU objects and all 28 existing functions in
+the replaced object match in device bytes. The new leaf uses 114 VGPRs,
+38 SGPRs, 12,544 LDS bytes and no scratch. Its original control uses
+113 VGPRs and 37 SGPRs.
+
+Four paired C1 MTP comparisons per original model use physical PP2048,
+chunk2048, TG128 and native 4,096-position allocation with cache off.
+All 2,048 generated IDs and all draft, accept and decode-call counters
+are exact. Separate TG1 traces show 12 selected four-head launches per
+arm. Their attention sums decrease 139.491 → 132.795 ms on Q2 and
+137.700 → 131.461 ms on Q4. Median paired PP increases by 0.59% and
+0.40%, with three improving pairs each. The Q2 opening control and Q4
+opening candidate are slow outliers. Paired TG deltas stay within 0.65%.
+
+The frozen screen passes, as do the local replay, 141 sealed hashes and
+two empty release scans. Peak CPU temperature is 94.625 °C. The new leaf
+has short-MTP numerical and timing evidence. Automatic selection and
+adjacent, server and broader task scopes remain pending.
+Plan `4be9b3bc513e996a6fd86302893876cc78ac2c87fd9c3779266cc3bb304ad0c9`.
+Release `89e518f2bd7141108268055051b8f7ff494f4ff8121800d73ef1acbcf355e982`.
+Scope `evidence/g01-halo-dense-f32-score-prefetch-model2k-20261212-r1/`.
+
+## December 11 — Measure the F32 attention score and value costs
+
+The gfx1151 synthetic four-head fixture compares the current F32
+short-prefill leaf with a timestamped copy. Across three input patterns,
+all 37,748,736 finite output words match bit for bit. Among 3,456
+sampled wave intervals, score and wave reduction account for 49.20%,
+softmax and rescale for 11.98%, and value accumulation for 38.83%.
+Those percentages describe sums of sampled intervals. They cannot be
+applied directly to the whole kernel or request wall time.
+
+A separate candidate issues the next packed K load during the current
+score calculation for complete tiles. It preserves F32 operations and
+the existing partial-tile handling. Four ABBA cycles give 10.819 →
+10.370 ms in the arm medians and a 3.81% median paired latency reduction.
+All eight pairs improve and all 37,748,736 finite words are bit-exact.
+LLVM confirms 113 → 114 VGPRs and 37 → 38 SGPRs, with 12,544 bytes of
+LDS and no private segment in either kernel. This is a synthetic screen.
+The ordinary selector needs a real-weight 2K comparison before promotion.
+
+The frozen reviews, 19 and 18 sealed hashes, and both retirement scans
+for each scope pass. Scope `evidence/g01-halo-dense-f32-stage-split-20261211-r1/`,
+release `3452f884e8c4a2c026ed655fe93b0d55f095b7e319b2ffcbd38ea19eae1a7a2f`.
+Score scope `evidence/g01-halo-dense-f32-score-prefetch-20261211-r1/`,
+release `fcab0654dbb3aeab21e69fb28940eb8e904e6395094ef21e1836ef6a09e499b4`.
+
+## December 11 — Attribute Halo Q4 variation through 32K to PLE wait
+
+Identical link-only observers on `fb3c37da5` and `67bce4242` keep
+the underlying original Q4 device images. The 32K C1 AR ABBA uses
+the same physical history, PP2048, chunk2048 and TG128. All 8,192
+output IDs match. Earlier-to-current prefill time grows 384 ms at
+24K and 681 ms at 26K in one pair. The measured PLE wait grows
+396 ms and 692 ms. In the reverse pair both effects change sign.
+After subtracting PLE wait and the observed stage tail, the four
+residuals at 24K and 26K are between −9.81 and +4.14 ms.
+
+Of 2,041,208 buffered reads, 235,844 take at least 1 ms. All but
+13 of those reads observe at least one missing page. The snapshots
+describe the file page cache at read time. They do not measure
+physical device service. The instrumentation is diagnostic. Keep
+the ordinary binaries as the throughput reference.
+
+The frozen review, local replay, 46 sealed hashes and both empty
+retirement scans pass. Peak CPU temperature is 91.375 °C.
+Plan `11fbc843dae32cd9eb3eedbff0972c8bd91ee26e8b756d32e209d17d627c744d`.
+Release `c035f178875bda22c33828cd9af655863a6c97c2769fad6ce6a3c96c5f961252`.
+Scope `evidence/g01-halo-q4-ple-residency-observed32k-20261211-r1/`.
+
+## December 11 — Compare normal Q4 binaries with PLE residency snapshots
+
+The original Q4 C1 AR ABBA through 32K compares `fb3c37da5` and
+`67bce4242` with PP2048, chunk2048 and TG128. All 8,192 output IDs
+are exact and all continuation frontiers restore without replay.
+Aggregate PP improves 1,017.33 → 1,120.10 in the first pair and
+1,130.58 → 1,146.60 tok/s in the reverse pair. The reverse pair has
+24K and 26K losses of 27.69% and 24.99% with near-identical sampled
+page residency before and after the processes. A boundary sample
+does not identify the timed row-service cost. The next diagnostic
+measures actual per-read residency and blocked PLE time through
+those same frontiers.
+
+Both reviews, 76 sealed hashes and both empty external scans pass.
+Peak CPU temperature is 91.5 °C.
+Plan `6362be0c0d8d42c085c952b23ce7d98b663724deccac089d34e61ac1247ea246`.
+Release `b9d0af49fa0760a39c5c36a9deb56180dc7cd7e648c2bae8c3a7ebecad559570`.
+Scope `evidence/g01-halo-q4-ple-residency-normal32k-20261211-r1/`.
+
+## December 11 — Qualify adaptive Q2 grouped gate/up
+
+At physical 8K C1, chunk2048 and TG96, the `8ad12acde` diagnostic
+raises median TG 34.509 → 35.194 tok/s, with +2.12% and +1.86% in the
+two unprofiled pairs. PP varies within the serial sample spread.
+All 1,344 IDs, 54 calls, 61 proposals and 42 accepts per request match.
+The paired traces reach 2,160 two-row and 384 three-row grouped IQ2
+gate launches, removing 5,472 singleton launches and retaining all
+5,520 Rows4 down kernels. All 53 hashes and release scans verify.
+Scope `evidence/g01-halo-q2-mtp-grouped-gate-adaptive8k-20261211-r1/`.
+Release `9f2c2c1c778dbc8f92cf5e509dedf3a679ba5662e3772aa4f34f1051b5a026e9`.
+
+Source `67bce4242` selects the measured geometry in the original-Q2
+C1 device verifier. The CMake source checks pass for selection, the
+legacy alternatives and state identity isolation. The normal rebuild
+also passes its bench and server build-info checks. The bench ABBA
+at the same physical 8K moves TG from 34.496 to 35.240 tok/s with
+paired gains of +2.04% and +2.18%. PP changes from 1,379.66 to
+1,377.33 tok/s within the 1.42% serial spread. The automatic path
+reaches the grouped two-row and three-row device leaves. Output IDs,
+speculation counts and down-projection launches match. The frozen
+review, independent replay, 53 sealed hashes and two empty retirement
+scans pass. Broader release-allocation and server checks remain open.
+Scope `evidence/g01-halo-q2-mtp-grouped-gate-default8k-20261211-r1/`.
+Release `14eccc4f2f56c247d207869f551fcd307c14b0a13e3bd867f6276243f1277ccd`.
+
+## December 11 — Attribute Halo Q4 variation to prepared-row wait
+
+The R3 same-HIP-image observer measures the C17 row staging path on
+four original Q4 AR corpus walks. Across the eight matched storage
+comparisons, the change in prefill time agrees with the change in
+measured PLE wait within 2.33–17.59 ms. For the first chunk, original
+GGUF waits 848.14 and 985.34 ms. The two verified backing arms wait
+158.41 and less than 0.01 ms. Later chunks gain in one pair and lose in
+the other. Keep the published original-GGUF reference.
+
+R1 measured the unused demand-reader branch and lost the target-specific
+host define. R2 linked the uninstrumented stage object and was stopped.
+The initial R2 retirement retained a transient KFD entry. Its separate
+late release passes independent verification and preserves the original
+failure and 26 hashes. R3 verifies all four requests, all 2,048 IDs,
+both reviews, 37 hashes and both release scans.
+Scopes `evidence/g01-halo-q4-ple-reader-timing-20261211-r{1,2,3}/`.
+R3 release `8e7b6392396cb6c84749a3d253c1500444c9daaa5606008bd6ef27255e48bc25`.
+
+## December 11 — Measure target-only Halo Q2 verification
+
+The private host relink of `8ad12acde` preserves its HIP image. At the
+retained 8,192 physical Q2 input IDs, chunk2048 and TG96, the real
+verifier commits exact AR continuation IDs at widths two and three.
+Per-cycle target-only costs are 46.95 and 56.18 ms with the supplied
+proposals. Live MTP costs 49.59 and 66.58 ms and delivers 34.57 and
+31.34 tok/s. The two AR controls deliver 25.53 and 30.74 tok/s.
+The fixed-proposal rates describe full acceptance without neural
+proposal cost. They are diagnostic bounds with AR run-order variation.
+Keep the automatic policy. Both reviews, 49 sealed hashes and two
+empty retirement scans pass. All six 96-ID streams match the archived
+AR reference.
+Scope `evidence/g01-halo-q2-mtp-target-replay8k-20261211-r1/`.
+Release `397a21ec49daf97f0853e7630850f156ce34f5fa3273d7dd2baf872bed8a4dff`.
+
+## December 11 — Halo Q4 PLE storage and Q2 verifier accounting
+
+Original Q4 C1 AR traces at the release allocation (262,273 positions,
+YaRN2, PP2048/TG128 through 8K) show device gaps up to 1.06 s before
+PLE row consumption. Kernel time stays near 1.57 s in the slow and
+fast 6K/8K arms. The owner PP timer is within 5.60 ms of the device
+span. The host samples place I/O pressure inside the slow spans.
+Scope `evidence/g01-halo-q4-ar-prefill-attribution-20261211-r1/`.
+
+A same-binary ABBA exposes the existing verified PLE backing in the
+two middle arms. It preserves all 2,048 output IDs. At 4K both PP pairs
+lose 6.55–7.63%, and at 6K both lose 2.17–6.07%. At 2K the two control
+values are 893.08 and 1,582.68 PP. This test leaves original GGUF as
+the release reference. Per-chunk PLE reader attribution is still open.
+All 37 sealed hashes, local review and both external scans pass.
+Scope `evidence/g01-halo-q4-ar-verified-ple-backing-20261211-r1/`.
+Release `e86e3c3061056e2d6fb2a89b468f1229ba71655be4702ed0e153e833afd84518`.
+
+The paired 8K verifier replay compares fully accepted MTP cycles with
+successive AR steps at the exact same base. At width three, pooled
+serial/MTP times are 1.584× for Q2 (14 bases) and 1.265× for Q4 (15).
+The separate unprofiled workload runs slower at forced depth three.
+Keep the automatic policy. Replay
+`python3 evidence/g01-halo-mtp-width-device-20261211-r1/accepted-window-replay.py`.
+
+## December 11 — Attribute the 6K and 8K Q2 MTP continuation gap
+
+The marker relink preserves the device image of the integrated
+`e16f2c7e5` bench. Four original Q2 AR/MTP profiles through 8K use
+physical PP2048/TG128, YaRN2 and 262,273 positions. The 2,048
+generated IDs match the retained unprofiled walk.
+
+At 6K the additional MTP cost is 28.79 ms in the owner interval and
+27.80 ms of GPU kernel/copy union. At 8K those values are 34.68 ms
+and 35.12 ms. HC adds 13.51 and 14.43 ms respectively, recurrent
+kernels 5.77 and 6.52 ms, and attention 0.52 and 2.38 ms.
+The generic input and recurrence replace Panel16 at these
+frontiers. MTP also bypasses the HC half-residual resume. At 4K the
+current selectors reduce the owner gap to 0.53 ms in the profiles.
+
+The R1 freezer failed local validation because it retained the
+prior HTTP runner's port scope. R2 passes all commands, the exact
+local review replay, all 57 artifact hashes and both empty scans.
+Scope `evidence/g01-halo-q2-mtp-prefill-integrated-frontier8k-20261211-r2/`.
+Plan `2173a3a5ebd2c3fe328b2032486015ace4bf5758be99b9f02e58d224534a5f4d`.
+Release `547c8dc44f67d588c769db77c4b127ca254b6f29b907f8eea9d8798d374cb543`.
+
+The `f27bd5946` build adds independent HC and Panel16 diagnostics for
+the full third and fourth chunks. Source composition, host scope
+checks and GPU-masked bench and server builds pass. The original Q2
+oracle compares control, HC only, Panel16 only and both after restore
+and compares both versus control on a live prefix. The corresponding
+device paths reach 46 HC resume launches and 36 each Panel16 input
+and recurrence launches in each late chunk. All six arms match full
+logits, 135 serialized sections and 32 output IDs with the same MTP
+counters at 8K. Both reviewers, 55 seals and retirement checks pass.
+Scope `evidence/g01-halo-q2-mtp-prefill-late-oracle-20261211-r1/`.
+
+The same-binary unprofiled ABBA enables both diagnostics and
+preserves the physical 8K C1 corpus walk, PP2048/TG128, YaRN2
+and 262,273 allocated positions. Median MTP PP improves
+1,293.96 → 1,319.83 tok/s at 6K and 1,300.00 → 1,325.45 tok/s
+at 8K. Both values are within 0.28% of their AR anchors.
+The two control frontiers and all TG guard ranges pass.
+All 3,072 generator IDs and MTP counters agree. The sealed and
+offline reviews, 49 artifact hashes and retirement scans pass.
+Scope `evidence/g01-halo-q2-mtp-prefill-late-walk8k-20261211-r1/`.
+
+Three paired HTTP checks pass on the same binary with both
+later-chunk selectors toggled. The prompts contain 8,811–9,129
+physical tokens. Each computes five cold prefill chunks and
+preserves the answer, structured tool arguments when present,
+finish reason, usage and MTP counters. All 36 sealed hashes,
+both reviewers and independent retirement pass.
+Scope `evidence/g01-halo-q2-mtp-prefill-late-quality-20261211-r1/`.
+Release `04c9921787707ed16b74aa19083241063cfeae6b97debfc57fbe3244284fadc7`.
+
+Source `8ad12acde` selects the two qualified continuations by default
+in the original Q2 C1 full-chunk release-allocation scope. Source
+composition and host shape tests pass and both opt-outs remain.
+The rebuilt default bench and server pass their GPU-masked identity
+checks. In the original-weight oracle, the automatic arms set neither
+late selector. The late chunks each reach 46 HC resume and 36 each
+Panel16 input and recurrence launches. Both independent opt-outs
+isolate their intended path. All six full-logit, state and continuation
+witnesses match the retained diagnostic digest and both release scans
+are empty. All 55 sealed hashes and offline review pass. Scopes
+`evidence/g01-halo-q2-mtp-prefill-late-default-build-20261211-r1/`
+and `evidence/g01-halo-q2-mtp-prefill-late-default-oracle-20261211-r1/`.
+
+The same-binary default timing of `8ad12acde` reports median MTP
+PP 1,293.32 → 1,319.62 at 6K and 1,298.78 → 1,326.52 at 8K.
+Same-build AR anchors are 1,320.90 and 1,327.89 respectively.
+The per-pair throughput guards and all 3,072 generated IDs and
+matched MTP counters agree. Both reviews, 49 artifact hashes
+and external retirement pass.
+Plan `4401dfd32a6c29baaa183649ca59354213e592f9ed4675da9adea8e23787f866`.
+Release `c4bef4ada60c9382e7a117da4bc019d5e0c096936a86a3426dd3372060fb3f06`.
+Scope `evidence/g01-halo-q2-mtp-prefill-late-default-walk8k-20261211-r1/`.
+
+## December 11 — Qualify the integrated Q2 MTP continuation at 4K
+
+The rebuilt `e16f2c7e5` clients pass the GPU-masked build identity.
+On original Q2, the device witness finds 36 Panel16 recurrent and
+36 input launches per chunk with the automatic policy and zero
+with its opt-out. Both policies reach 46 HC resume launches.
+Live and restored runs match full logits, 135 serialized sections
+and 32 output IDs. Both verifiers and all 41 artifact hashes pass.
+Scope `evidence/g01-halo-q2-mtp-prefill-gdn-default-oracle-20261211-r1/`.
+
+The combined C1 MTP comparison uses control `857bcbcd1`, candidate
+`e16f2c7e5`, PP2048/TG128, YaRN2 and 262,273 allocated positions.
+The second-block median PP improves from 1,298.57 to 1,320.10 tok/s
+(+1.49% and +1.83% paired). The AR anchor is 1,325.22 tok/s.
+All throughput guards at 2K, 4K, 6K and 8K pass, and all 3,072 IDs
+and matched MTP counters agree. The 6K and 8K PP anchors are still
+2.27% and 2.17% below AR. The paired HTTP check passes recall,
+structured arithmetic and typed tool output. Those cases reach
+4,491–4,809 prompt tokens in three cold prefill calls each.
+All responses, usage and MTP counters match across the two servers.
+Both offline reviews, the 54 and 41 respective seals and empty
+retirement scans match.
+Scopes `evidence/g01-halo-q2-mtp-prefill-integrated-walk8k-20261211-r1/`
+and `evidence/g01-halo-q2-mtp-prefill-integrated-quality-20261211-r1/`.
+
+## December 11 — Attribute the Q2 MTP continuation gap at 4K
+
+Four original-weight AR/MTP profiles use the release allocation of
+262,273 positions, YaRN2, two 2,048-token chunks and TG128. The second
+chunk starts after a verified snapshot restore with zero prefix replay.
+The host-only marker build retains the original HIP image. All 1,024
+generated IDs match the archived unprofiled walk.
+
+At 4K the median owner prefill interval grows from 1,568.17 to 1,595.92
+ms. The executor marker grows 29.16 ms and the union of submitted device
+operations grows 29.50 ms. Host synchronization overlaps device work.
+Snapshot restore changes from 5.48 to 5.50 ms and falls outside PP.
+The attention family changes by 1.05 ms. MTP bypasses the Q2 half
+residual resume path. The HC family grows by 12.67 ms and the change
+from Panel16 input and recurrence to the generic input and fused-half
+recurrence accounts for another 17.51 ms in kernel sums. The two
+changes have separate selectors. At 2K the distinct dense-finalized
+attention choice saves 51.29 ms in the MTP trace.
+
+The four profiles, masked identity, independent replay, 57 sealed
+artifact hashes and both empty external scans pass. The samples are for
+attribution. Use the earlier unprofiled walk for throughput.
+Plan `515bf1bbb4ccbcd71a8f997ac29a949cd8e4ed2114bd544d0a840c33b7ab0af9`.
+Release `5747565eeedf14efd5127bab0937b98e0deb5e92a1314efa5b47a47aa2a9dd5e`.
+Scope `evidence/g01-halo-q2-mtp-prefill-frontier4k-20261211-r1/`.
+
+A same-binary HC-only comparison uses the unchanged HIP image and a
+private host selector. At the second chunk Q2 MTP PP changes from
+1,303.90 to 1,315.60 tok/s (+0.61% and +1.19% in the two pairs). TG is
+33.99 to 34.01 tok/s. The first chunk stays within its frozen guard.
+All 1,024 timed output IDs, draft and accepted counts, and decode calls
+match. The paired complete logit, serialized state and 32-token
+witnesses match after a real restore. The trace observes 46 half
+residual resume launches only in the candidate's second chunk.
+All 56 sealed hashes, local replay and independent release pass.
+Plan `9b7500b0689bd0a23be0ae9c3135d59eed64ed7c3692b62cdd762774c29fd03a`.
+Release `ad768619d5cc44027528d516ee71415ba5cf7e9769e7d5d9a3512993b690ccc7`.
+Scope `evidence/g01-halo-q2-mtp-prefill-hc-20261211-r1/`.
+
+`bd7b87229` binds automatic selection to the guarded gfx1151 provider,
+one decode sequence, a full second chunk and 262,273 allocated
+positions. The ordinary lazy-target and original expert-format
+checks remain at the launch site. The SSD identity records the
+selected HC policy. Both source composition checks and the normal
+and ASan/UBSan host policy checks pass. The masked build verifies both
+client identities. The rebuilt automatic path launches 46 half residual
+resume kernels in the second chunk. The explicit opt-out launches zero.
+Both live and restored prefixes reproduce the same full logits, state
+sections and 32-token trajectory in all four cases. The sealed and
+offline reviews, 41 artifact hashes and both release scans pass.
+Plan `732bd0bd865cf3504717b59532c53cea35c90c8c74db0d7c296db5c89213f997`.
+Release `2d890158d0175b95814990dc13f946d7139f83f70dff45c5692c8b5b1a1ed4e3`.
+Scope `evidence/g01-halo-q2-mtp-prefill-hc-default-oracle-20261211-r1/`.
+
+With HC active in both arms, the independent Panel16 continuation
+comparison raises median 4K PP from 1,317.26 to 1,329.68 tok/s
+(+0.84% and +1.04% in the two pairs). Both TG and first-chunk rate
+guards pass. All 1,024 timed output IDs, MTP counters and the separate
+full 4K state/logit and 32-ID restore probes agree. The candidate
+uses 36 Panel16 recurrent and 36 input launches in the second chunk.
+First-chunk kernel counts and the 46 HC calls match across arms.
+Offline review, 56 sealed hashes and both release scans pass.
+Plan `3a4eda8f391cbf962d63ec5d731283b0ece6afd705376ce474f309031929c38b`.
+Release `151eebeffa48c93d440dc955dbbad91dd2c590d60b94c10d804698179daae868`.
+Scope `evidence/g01-halo-q2-mtp-prefill-gdn-20261211-r1/`.
+
+## December 11 — Verify Panel16 against the retained Q2 MTP task prompts
+
+The first task control receives the build-info GPU mask and exits before
+inference with `HIP device properties unavailable`. Both release scans
+are empty and the 19 artifact hashes verify. The retry binds the original
+inference environment by phase name and reserves two ephemeral loopback
+ports in its frozen plan.
+
+The two servers use `bc3c3d59a`, original Q2 MTP, capacity 262,273,
+YaRN2, chunk2048, max-active one and both inference caches off. Recall,
+structured arithmetic and typed tool-call output all pass with Panel16
+off and on. The physical inputs span 3,051–3,369 tokens. Each request
+computes two prefill calls and exercises MTP. Paired visible outputs,
+decoded tool values, finish reasons, token usage and draft/accept
+counters match. There are 17 proposals and 10 acceptances per arm.
+The local review matches the sealed review. All 36 artifact hashes,
+ephemeral port closure and two empty retirement scans verify.
+Plan `ace1d615dab187e95feabbc846768c80d64064867eb58501f9d18e899ef899e3`.
+Release `6b1e628d05ab3ed8e17340b60ff6fb0aaed3eae3796b7ebeea6ed2bd5cef886f`.
+Scope `evidence/g01-halo-q2-mtp-panel16-long-quality-20261211-r2/`.
+
+The source-composition check fails before `857bcbcd1` and passes
+after it. This commit selects Panel16 automatically within the
+qualified fused-GDN profile and retains the capacity, shape, state
+and C1 guards. The SSD identity records the selection for the
+eligible Q2 profile. Device dispatch of the rebuilt automatic path
+passes on original weights. Both automatic cases at capacities 4,096
+and 262,273 select 36 Panel16 recurrent and 36 input kernels. Both
+explicit opt-outs and the neighboring 16,384 automatic control select
+36 fused-half calls. At each paired capacity all frontier logits,
+135 serialized sections, 32 output IDs and MTP cycle counts match.
+The five profiles and masked preflight pass. The independent replay
+agrees with the sealed review, and both release scans are empty.
+Plan `7f45c268c4053520f9309a294bc138320b65547d79b7f28b2823d232c44856dd`.
+Release `54fa8f4d68872ccbfbb47fc5691111e12bd745ecf9398ddb73766ef5505cf136`.
+Scope `evidence/g01-halo-q2-mtp-panel16-default-oracle-20261211-r1/`.
+The dispatch proof is profiled. The paired unprofiled walk below
+supplies the performance evidence for the leaf.
+
+## December 11 — Qualify the Q2 MTP Panel16 first chunk at release allocation
+
+`bc3c3d59a` extends the existing default-off C1 diagnostic to 262,273
+allocated positions. The source composition check fails on the parent,
+passes with the added allocation, and verifies the format-only build
+exclusion. Both HIP clients build with GPUs masked.
+
+At 262,273 positions with YaRN2, the original-Q2 numerical witness
+replaces 36 fused-half GDN launches with 36 Panel16 launches and 36
+Panel16 input projections. Across the two arms all 248,320 F32 logits,
+135 state sections, 32 output IDs and the 18 proposed / 12 accepted
+tokens match. The local review matches the sealed review byte for byte.
+Both profile commands, 27 files and independent release pass.
+Plan `d7a89ca389cf01a76330f12143ba6bbab6fdf4288d676f8ccd54beeccbfad4d1`.
+Release `89dd9909f8dd668c01adda9154df786e0e75b9e72d8cf50523e9579dc6be64eb`.
+
+The cache-off corpus-walk-core repeats through 8K with the same
+allocation, chunk2048 and TG128. Each arm uses a temporary checkpoint
+with zero prefix replay. All 3,072 generated IDs match across the two
+AR anchors and four MTP arms. At physical 2K the candidate increases
+prefill from 1,580.93 to 1,601.45 tok/s, with +1.06% and +1.54% in
+the two paired orders. Later increments change −0.21% to +0.19%.
+The first-chunk switch stays diagnostic pending task quality and
+qualification beyond this scope. All six commands, 49 collection
+hashes, offline replay and two retirement scans pass.
+Plan `a714ae772c23f489f2a923c3a5a4677d3c3d841a3bd511d644ed115185e638c5`.
+Release `a82858b3bad3bd810b66ba261d250d5c85da3f04f42eb795941389ad8219a056`.
+Scope `evidence/g01-halo-q2-mtp-panel16-long-walk8k-20261211-r1/`.
+
+## December 11 — Verify the grouped IQ2 launches and sampled width cap
+
+The greedy profile is independent of the unprofiled gate-only pairs.
+At configured depth two it replaces 5,280 singleton IQ2 gate/up calls
+with 2,640 grouped width-two launches. At depth three it replaces 6,432
+singleton calls with 48 width-two and 2,112 width-three launches. Q2_K
+Rows4 down counts are equal at 5,328 and 6,480. Recurrent rollback
+counts are equal at 540 and 936. Counting the group-map work, the
+gate-only kernel sums change 244.29 → 232.62 ms and 281.65 → 262.59 ms.
+All four 96-token outputs and paired MTP counters agree. Timing from
+those traces is attribution evidence. The unprofiled runs provide the
+token rates. Reviewer, 45 hashes and two empty retirement scans pass.
+Plan `2bddcad38b8b7944771267a16197dddbab869fb871bfeb10c5868cd49eb659e5`.
+Release `0baa3bb34371a9c3f902423320193e8e03739f03a06fcfc70bb75cf7450a10f7`.
+
+The seeded sampled follow-up uses the same Q2 prompt with seed 60261211,
+temperature 0.6 and top-p 0.95. All four commands exit 0. The frozen
+review exits 1 because requesting depth three reaches width two. The
+provider caps sampled non-lookup C1 verification at two. Both configured
+depths produce 2,256 grouped width-two launches, with matching 756
+recurrent rollback launches and matching output IDs and MTP counters.
+The independent offline checker accepts only the reached sampled scope
+and preserves the frozen review failure. All 45 hashes and both empty
+retirement scans verify.
+Plan `7727e608d943e74a0bfd27167afd2af1ae8116f66f85b2b121af6889b6384b59`.
+Release `56a9d06905e97f85d87085bed940156c3419766d6a38eb291fbeb04505a9a620`.
+Replay `python3 evidence/g01-halo-q2-mtp-grouped-gate-sampled8k-20261211-r1/verify-sampled-cap.py`.
+
+The sealed greedy traces give the explicit GDN restore launches
+14.893–14.998 ms at depth two and 29.035–29.086 ms at depth three,
+or 0.52–1.02% of the same profiled decode intervals. Price snapshot
+writes and copies before deciding whether to test recurrent replay.
+Replay `python3 evidence/g01-halo-q2-mtp-grouped-gate-device8k-20261211-r1/rollback-time.py`.
+
+The dynamic-chunk RAM scope exits 1 in the serial control after its
+changed-chunk case calls prefill three times against a two-call check.
+With chunk2048 fixed, each arm computes 8,192 cold tokens in four calls
+and restores all 8,192 with zero prefill calls on the repeat. All 384
+output IDs and MTP counters agree. Both commands, byte-identical local
+review, 25 collected hashes and two empty retirement scans pass.
+Plan `a10f6e22bf02a85d29a5233fcc7df6e01eeed6a8c9d3546ae24503195cba524c`.
+Release `ebc8a8a6fecc582f799bad3b81cb2b3f1823dd5d14f1630e86764d6d467d5caa`.
+
+## December 11 — Rebind and measure the original Q2 verifier gate grouping
+
+October's [R102/R103 gate-only experiment](development/MTP-PROMPT-LOOKUP-2026-10-18.md)
+already found bitwise gate/up component parity and a small greedy gain.
+The December diagnostic rebinds that idea in the current `73770f3cc`
+exact-vector verifier, using the existing IQ2 grouped device leaf and
+the C17 gate/down descriptors. Routing, the shared expert, fixed
+Q2_K down and epilogue still run one row at a time. The masked host
+relink passes and preserves the HIP device image exactly.
+
+All eight original-Q2 8K C1 requests share one binary, input, chunk2048,
+TG96 and cache-off mode. Two reversed pairs per depth switch only the
+gate-only route. The limits here refer to forced proposal depth. The
+detected logical verifier-width mix can still vary within a run.
+
+| Depth | Control PP | Grouped PP | Control TG | Grouped TG | Paired TG deltas |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 1397.67 | 1394.59 | 34.564 | 35.250 | +1.95%, +2.02% |
+| 3 | 1392.38 | 1391.49 | 34.260 | 35.140 | +2.49%, +2.64% |
+
+Every output ID matches the retained output. Decode calls and draft/accept
+counts are equal within each depth. Paired PP deltas range from -0.42% to
+-0.02%. The benchmark covers one input. Carry the candidate into actual GPU
+launch attribution, sampled and restore coverage, and a repeated prefill
+guard before any default change. The new comparison has no transport or
+server-concurrency result.
+
+All nine commands and the reviewer exit 0. External retirement and local
+verification of 61 hashes pass. The local and frozen reviews match bytewise.
+Plan `d0409c0924a03b24f8e2c4fb7c1641ec94e77693f7e087a8088f052951037fc9`.
+Release `9faa0ec02b8e4d01b247b00e5e57475540bb1ae7a4f6baaa6d1b64f6c8f18be4`.
+Evidence `evidence/g01-halo-q2-mtp-grouped-gate-model8k-20261211-r1/`.
+
+## December 11 — Count expert reuse in narrow Q2 verification
+
+The host-only witness on `73770f3cc` compares the original Q2 at C1
+with the retained 8,192 physical input IDs, chunk2048, 16,384 positions,
+TG96 and cache disabled. Both width controls preserve all 96 output
+IDs from the retained device attribution. The witness reads the
+per-row top-ten IDs after the existing singleton MoE path consumes
+them. It uses eager execution for the observed speculative window.
+The host overlay leaves the compiled HIP device image byte-identical.
+
+| Reached width | Captured cycles | Mean unique per layer at 33 shared bases | Repeated selections | Mean unique at 14 previously fully accepted bases |
+| --- | ---: | ---: | ---: | ---: |
+| 2 | 55 | 15.952 / 20 | 20.24% | 16.443 / 20 |
+| 3 | 44 | 21.104 / 30 | 29.65% | 22.076 / 30 |
+
+Across 33 matched bases and 48 layers, the first two rows' ordered
+top-ten IDs match in all 3,168 comparisons. The third row adds 5.15
+unique experts per layer on average against ten selections. The
+counts bound possible within-step weight reuse. Actual cache traffic
+and grouping overhead need a separate comparison. Adapt the existing
+IQ2 grouped gate/up launch at two and three rows while retaining
+per-row routing, Q2_K down and epilogue for the first candidate.
+
+The initial host link omitted source-specific compiler defines and
+failed its device-image identity check. The corrected link passes.
+The first runtime scope reads all 48 layers of one two-row cycle then
+exits 1 when the synchronous probe is reached during graph capture.
+Its 14 hashes and retirement verify. The retry limits eager execution
+to the observed verification windows, passes its reviewer and matches
+the local replay over 25 collected hashes. Both retirement scans pass.
+Plan `befa2cc7a41d4c7734e4b0fd13e4aee982a36284b1587b5bfdb9fbb2a2e8d4a7`.
+Release `c742cb81463f34dfbcccc626611281bc7150a4dbe0c33b0876d7ac933d78a786`.
+Replay `python3 evidence/g01-halo-q2-mtp-expert-union-model8k-20261211-r2/compare-histories.py`.
+
+## December 11 — Isolate Q2 C1 MTP prefill GDN routing at 2K
+
+The shared-attention TG1 capture at physical PP2048 and capacity 4,096
+shows Q2 AR → MTP device span 1,260.18 → 1,281.37 ms. The same attention
+leaf accounts for 138.77 → 137.11 ms. The GDN and input projection
+switch from Panel16 to fused-half and generic projection, adding
+16.14 ms. On Q4 the device span stays 1,222.59 → 1,222.51 ms and
+Panel16 remains selected. Replay
+`python3 evidence/g01-halo-dense-dpp-shared-short-default-dispatch-20261211-r1/attribute.py`.
+
+The default-off diagnostic at `73770f3cc` enables the existing Panel16
+route on the first full original-Q2 lazy target chunk at C1 and
+capacity 4,096. Its SSD identity is distinct from the ordinary path.
+Seven host composition checks and both masked client identities pass.
+The same-build original-model oracle verifies 36 Panel16 and 36
+Panel16 input launches in the ON arm and 36 fused-half GDN launches in
+OFF. The two affected families total 156.35 → 139.26 ms in separate
+traces. Both arms match all 248,320 F32 frontier logits, 135 typed
+state sections, 32 generated IDs and 18 proposed / 13 accepted tokens.
+
+The first oracle request prints state and exits 1 after the fixture
+exceeds the provider's per-call verified-output reservation. The retry
+reads the actual admissible width and passes. Both windows release
+independently, with 15 and 27 collected hashes. The retry's local review
+replays byte for byte. The first throughput wrapper also exits 2
+before GPU work because corpus-walk disallows in-process warmups or
+multiple repetitions. Its 13 artifacts and release verify. The
+corrected performance case uses one sample per process and matched
+orders with AR anchors.
+
+| Original Q2 C1 PP2048, chunk2048, TG128, cache off | PP tok/s | TG tok/s |
+| --- | ---: | ---: |
+| AR, two anchors | 1,661.18 | 30.684 |
+| Adaptive MTP, Panel16 off | 1,614.23 | 35.339 |
+| Adaptive MTP, Panel16 on | 1,639.12 | 35.320 |
+
+Unprofiled PP improves 1.32–1.74% in four pairs with opposing orders.
+TG changes range from −0.15% to +0.10%. All ten 128-ID streams match.
+Every MTP arm runs 71 decode calls with 78 proposals and 57 acceptances.
+The numerical and timing evidence applies to the scoped first chunk.
+Keep the diagnostic pending qualification of the release allocation,
+longer prefixes and task quality. All 73 timing collection hashes,
+byte-identical local review and both external retirement scans pass.
+Plan `5014ef74a24e94be4e7bc8c94b3cf33051d6378395bf17de07694b3daa385a75`.
+Release `87a040f9a9b21f227b83180e561e601173b0bcea1c85aa26b22c5f6b1eff10ce`.
+
+Scopes `evidence/g01-halo-q2-mtp-panel16-oracle-20261211-r1/`,
+`evidence/g01-halo-q2-mtp-panel16-oracle-20261211-r2/`,
+`evidence/g01-halo-q2-mtp-panel16-model2k-20261211-r1/` and
+`evidence/g01-halo-q2-mtp-panel16-model2k-20261211-r2/`.
+
+## December 11 — Account for the remaining short Halo attention gap
+
+Offline replay of the archived TG1 traces closes the historical-to-integrated
+prefill device deltas at 129.92 ms on Q2 and 129.02 ms on Q4. The replaced
+attention leaf accounts for 122.17 and 120.06 ms. The subsequently qualified
+four-head F32 leaf takes 138.62 and 138.29 ms in its separate comparison.
+Matching the historical mixed-precision leaf would take another reduction of
+69.7% and 70.0% at that boundary.
+
+The selected historical gfx1151 function contains twelve static
+`v_wmma_f32_16x16x16_f16` instructions. The selected four-head F32 function
+contains 72 scalar FMA, 32 DPP-encoded add and 80 LDS permutation instructions
+in its static body. Both have zero private segment allocation. The raw counts
+cover all branches of each function. The historical matrix route stages the
+query and the value-weight operand in F16. Keep the existing F32 qualification.
+
+At the reached shape, a move from four to six heads per group reduces the
+source K packet requests by one third. Even a calculation that scales the
+entire measured leaf by that ratio gives about 92 ms versus the historical
+42 ms. This is a conditional calculation. The trace has no physical byte
+counters. The next discriminator measures score construction and value
+accumulation separately on identical operands, and prices measured traffic
+before targeting either component. No selector changed.
+
+Scope `evidence/g01-halo-dense-f32-gap-budget-20261211-r1/`. The replays bind
+the sealed trace and binary hashes. The broad ISA script lacked its YAML
+parser and skipped metadata. The symbol-specific replay checks metadata
+directly with llvm-readelf and recognizes DPP encodings on vector additions.
+
+## December 11 — Verify HIP memory accounting and the Qwen weight upload path
+
+The .157 runtime reports 120 GiB total and 119.996 GiB free through
+`hipMemGetInfo`. DRM reports a 512 MiB VRAM aperture and approximately
+124.93 GiB of GTT, while Linux reports 124.93 GiB of host memory.
+The HIP heap limit is the observed device budget for this run.
+
+On original Q2 and Q4 C1 AR, the compiled prefill trace witnesses 3,247
+and 5,119 host-to-device copies before the first embedding. All correlate
+with `hipMemcpyAsync`. Each trace has 16 transfer streams and 22 pinned
+allocations. No `hipHostRegister` call is observed in this startup scope.
+The composed Qwen loader copies into device storage from the separate
+C17 pinned upload pipeline. See `kernels/hip/weight_upload.cpp` and
+`src/weight_upload.c`.
+
+The frozen reviewer expected a copy-size column that this ROCm CSV does
+not export. It exits 1 after the four device and preflight phases exit 0.
+Offline review verifies API identities, directions and correlation IDs
+against the collected raw traces. Copy counts are observed. Byte totals
+and a changed BIOS configuration remain unmeasured. All 39 hashes and
+both independent release scans verify.
+Scope `evidence/g01-halo-hip-memory-admission-20261211-r1/`.
+Plan `92690df4fc42aa76cdee3ca2357afb42ade8f1ae032cdbddbe90c387f548c878`.
+Release `a7d1a4ca329028a2e44e357c154a5c549f91a41f6d70889da3114e4443954709`.
+
+## December 11 — Verify automatic 16K MTP prefill dispatch
+
+`cbc66df95` selects the measured F32 route at 16,384 allocated positions
+for complete chunks through 8,192 physical tokens. Existing short and
+long allocation guards remain active. The new host fixture fails on the
+parent, then passes in both workspace configurations. The source
+contract passes. The three CPU fixtures pass with ASan, UBSan and
+LeakSanitizer in the native run. The initial sandbox run retains the
+LeakSanitizer ptrace failure. Both GPU-masked clients link successfully.
+
+The initial device scope exits after a successful profiler command
+because its monitor requires a server child receipt. R2 requires that
+receipt only for the owned server phases and verifies all six traces.
+Default Q2/Q4 runs dispatch the dense reader and three sparse DPP chunks.
+Explicit opt-out and the adjacent allocation use generic attention.
+The 8,191-token control uses generic attention only on the short final
+chunk. The paired output IDs and draft and accept counters agree. The
+8K attention sums are 671.44 → 378.68 ms Q2 and 673.78 → 374.92 ms Q4.
+These are traced kernel sums. The prior incremental PP comparison is
+reported separately.
+
+All twelve HTTP cases return their expected text. Both arms restore the
+full 6,240-token prompt with zero prefill calls. The edited prompt misses
+because this fixture requests zero trim and no alignment, leaving no
+stable earlier boundary. The frozen partial-hit review correctly fails.
+The independent offline review reproduces the traced geometry and the
+actual miss, and verifies all 108 hashes and the independent release.
+R3 restores the default aligned cache capture and checks the four
+server arms again. Exact repeats restore 6,240 tokens and execute no
+prefill. Edited prompts restore 6,144 and compute exactly 100 tokens.
+All twelve answers match their expected text and both selector arms
+agree. Frozen review and local replay match. All 54 hashes and both
+independent release scans pass.
+Scopes `evidence/g01-halo-mtp-f32-16k-default-device-20261211-r1/`,
+`evidence/g01-halo-mtp-f32-16k-default-device-20261211-r2/` and
+`evidence/g01-halo-mtp-f32-16k-default-cache-20261211-r3/`.
+Latest release `898292ee664b8e864473624eccf76059b93a55de1c7c90c09bc72ca247b687a1`.
+
+## December 11 — Qualify the Halo MTP F32 prefill diagnostic at 16K allocation
+
+`f36ea9034` compares the default generic prefill with the same binary
+and `LIE_DIAG_QWEN_MTP_C1_F32_PREFILL=1`, on original Q2 and Q4 C1 MTP.
+Input IDs, PP2048, chunk2048, TG128 and restored frontiers match. At 8K,
+last-chunk PP is 1,132.93 → 1,349.03 on Q2 and 1,170.72 → 1,385.25 on Q4.
+TG is 34.510 → 34.529 and 33.265 → 33.394. All 32 MTP streams and the
+drafted/accepted counts agree at each model/frontier. Both models also
+match AR on the four retained physical inputs. Separate device traces
+show generic attention becoming dense F32 in the first chunk and sparse
+DPP for the three later chunks. In the 8K chunk the summed attention
+kernel times fall 673.50 → 381.64 ms and 670.71 → 377.83 ms.
+
+The local replay matches the remote review byte for byte. All 93 hashes
+and both independent release scans verify. The experiment leaves the
+normal MTP selector unchanged while the narrower automatic policy,
+cache compatibility and real server task checks remain open.
+Scope `evidence/g01-halo-mtp-f32-sparse-model8k-20261211-r1/`.
+Release `6b402db395d28439985f564b8e3e41feabf498639f084f7b347ae2f21135cf63`.
+
+## December 11 — Reduce sparse F32 attention on Halo
+
+`7ec0a90ac` applies DPP and cross-half permutations to the lane exchange
+inside the ordered F32 bitmap score reduction. The gfx1151 build keeps
+128 VGPRs and zero scratch. The fixed-operand fixture verifies 37,748,736
+finite words. Both archived Q2 EOS prompts preserve full logits and
+outputs across full and split-at-9,475 state runs. The numerical scope
+`evidence/g01-halo-bitmap-dpp-eos-20261211-r1/` verifies 73 hashes.
+
+The original-model C1 AR ABBA uses PP2048, chunk2048, TG128 and a 16K
+allocation. At the 8K frontier, incremental PP is 1,336.19 → 1,376.65 on
+Q2 and 1,357.02 → 1,399.94 on Q4. All 32 output streams match. Separate
+traces measure 430.50 → 381.46 ms Q2 and 427.99 → 376.38 ms Q4 in the
+last sparse attention group. The dense first chunk retains its kernel.
+Scope `evidence/g01-halo-bitmap-dpp-model8k-20261211-r1/`, 93 hashes,
+release `dc3b66027e72c6db5fa4985095c59f06d5e768c9adb99f03f9dfe3336ccf11b3`.
+
+`f36ea9034` selects the measured geometry through the normal entry on Halo.
+Three host tests pass normally and with ASan/UBSan. The rebuilt original
+Q2/Q4 AR clients reach the three sparse DPP chunks. Diagnostic opt-out
+and alternate allocation use the original bitmap reader. At the same
+16K allocation the MTP requests use generic attention with or without
+the bitmap opt-out. The original reviewer expected the AR path in MTP
+and exits 1. The offline replay verifies the actual leaves and exact
+output IDs within every matched arm. Last-chunk attention is 377.43 ms AR
+versus 676.67 ms MTP on Q2, and 375.42 versus 668.54 ms on Q4. These
+are traced kernel sums. The scope verifies 85 hashes and independent
+release. See `evidence/g01-halo-bitmap-dpp-default-device-20261211-r1/`.
+
+## December 11 — Qualify the normal Q4 C1 grouped verifier
+
+`184907e74` enables grouped original Q4 experts for the one-sequence text
+device verifier at two or three causal rows. Host verification, cohorts,
+steering, vision and diagnostic prompt lookup retain their existing
+routes. The changed recipe is included in the Gufo SSD numerical identity.
+The diagnostic opt-out has its own marker.
+
+The same build at 8,192 physical input tokens, chunk 2,048, C1, adaptive
+MTP, TG96 and cache off measures 31.363 → 34.014 tok/s in decode.
+Paired gains are 8.44% and 8.48%. Whole input prefill is
+1,231.36 → 1,227.00 tok/s. All ordinary streams match the original
+96-ID AR witness and keep 57 proposals, 43 acceptances and 53 calls.
+
+The separate ordinary traces verify 42 → 2,778 grouped gate/up launches
+and 5,297 → 65 independent gate/up launches after prefill. Both
+host-check traces retain 42 grouped and 5,297 independent launches with
+matching output and speculative counters. The source contracts, masked
+clients, 69 artifact hashes, offline review and independent release pass.
+Plan `882721f4e4441e2b2b1e7b057b6f02c14fe798297eb9f183cfacf0399fc11d6f`.
+Release `f78efb53338d4ac2b66039d02daa5e40960888e39b57fb9966251f5fac39537b`.
+See `evidence/g01-halo-mtp-c1-q4-routed-default-model8k-20261211-r1/`.
+
+## December 11 — Reuse dense F32 attention K/V loads across four heads
+
+The narrow candidate changes the query-head grouping from three to
+four for the first 2,048-row MTP chunk at a 4,096-position allocation.
+This reduces workgroups per query row from eight to six. Half K/V and
+the F32 product, reduction, softmax and value accumulation order follow
+the same code as the three-head DPP control. The original weights and
+the request-side cache state use the existing paths.
+
+The gfx1151 synthetic comparison matches all 37,748,736 finite words
+across three patterns and every causal tail. The paired HIP-event
+samples are 12.014 → 10.936 ms and 11.292 → 10.861 ms. The candidate
+uses 113 VGPRs and 12,544 LDS bytes versus 94 and 11,456 in the
+control, with zero private memory in both. The fixed-operand review,
+18 artifact hashes and independent release pass. Plan
+`2c9962a9299de62d756f899f344a8480daebd4c59670992caf3c3a217fc02b60`.
+See `evidence/g01-halo-dense-dpp-head-sharing-oracle-20261211-r1/`.
+
+`93d388207` wires the measured geometry through the C17 planner and
+`LIE_DIAG_F32_DENSE_DPP_QUAD`. Both attention launcher contracts pass
+normally and with ASan/UBSan. The source-composition check confirms the
+diagnostic stays within the first short dense DPP gate. The masked HIP
+build and both client identities pass. Its device objects retain the
+fixture's register and LDS allocations. Their instruction encodings differ.
+
+Two order-balanced pairs per original model use physical PP2048, chunk2048,
+TG128, C1, capacity 4,096 and cache off. The timed arms use the same binary.
+
+| Model | PP control → four heads, tok/s | TG control → four heads, tok/s | Paired PP change | Attention kernel sum |
+| --- | ---: | ---: | ---: | ---: |
+| Q2 MTP | 1,611.29 → 1,617.91 | 35.357 → 35.352 | +0.30%, +0.52% | 146.653 → 138.622 ms |
+| Q4 MTP | 1,693.96 → 1,700.49 | 33.695 → 33.697 | +0.25%, +0.52% | 143.624 → 138.287 ms |
+
+All eight timed streams reproduce the archived 128 IDs and the same draft
+and acceptance counts. Separate TG1 traces confirm twelve selected launches
+at the planned geometry per arm. All 13 commands, 93 artifact hashes,
+review replay and two external retirement scans pass. The candidate stays
+opt-in pending the normal selector and full-allocation guards. Plan
+`221e66a8646e58a871871b2fa49a5fd7cd99271bd1b758c26261f812d8f2b5c0`.
+Release `90b7cbcb18cf59f084be5a94ce64459fc25f5984fcbbfdac43ffae2c5be2a78c`.
+See `evidence/g01-halo-dense-dpp-head-sharing-model2k-20261211-r1/`.
+
+## December 11 — Keep the F32 butterfly and remove its LDS score permutes
+
+The short original-Q2/Q4 MTP prefill uses the established gfx1151 F32
+dot-product order. The new leaf replaces the score's five wave shuffles
+with the native cross-row and row-XOR operations already used by the Q8
+kernel helper. Products, XOR order, softmax and V accumulation stay the
+same. The full-tile and partial-tile key address rules are shared.
+
+The fixed-operands fixture preserves all 37,748,736 finite words. The
+same-binary comparison uses physical PP2048, chunk2048, TG128, C1,
+capacity 4,096 and cache off. All eight streams reproduce the archived
+output IDs and exact speculative counts. The separate TG1 traces locate
+the change to the 12 candidate attention calls.
+
+| Model | Paired PP changes | Attention kernel sum |
+| --- | ---: | ---: |
+| Q2 MTP | +0.65% and +1.37% | 160.616 → 144.577 ms |
+| Q4 MTP | +0.95% and +1.65% | 160.423 → 143.564 ms |
+
+TG changes stay within 0.16%. Both leaves use 94 VGPR and 11,456 bytes
+of LDS with no private segment. All 13 commands, 93 artifact hashes,
+local replay and independent release pass. Plan
+`e3e236b82d0c8d0acbc28964a353d3af4b0bcd2ca5b759e484678b8a88d24f3f`.
+See `evidence/g01-halo-dense-dpp-model2k-20261211-r1/`.
+
+The normal selector uses DPP only within the qualified first short MTP
+prefill gate. The diagnostic override retains the full-tile control.
+The rebuilt default bench at `b0b27a96e` reaches 12 DPP launches in short
+Q2/Q4 MTP and zero in both short AR and full-allocation YaRN2 MTP controls.
+Both short MTP runs reproduce the first archived output ID. Four focused
+source and launch checks, six device traces, all 61 collected hashes,
+local review and independent release pass. Plan
+`5d6f8a3338cd7b7ac053b093ebf5951369149fc884cc9512cb61d1a80566ce1c`,
+release `c17da5b58513b30606e4bdc8131783814efc2f092a31022f2c36ce809f2e2887`.
+The remaining historical prefill gap stays open.
+
+## December 11 — Attribute the retained short MTP gap on Halo
+
+The retained November executable and integrated `fb3c37da5` run original
+Q2 and Q4 C1 MTP in one window with exactly 2,048 physical IDs, chunk2048,
+TG128, native RoPE, capacity 4,096 and cache off. Each model contributes
+two orders. Q2 historical PP is 1,552.81 / 1,759.42 versus integrated
+1,587.27 / 1,589.46. Q4 is 1,855.57 / 1,855.32 versus 654.03 / 1,663.93.
+The Q4 integrated low sample remains in the evidence. Both Q4 integrated
+samples have flat system-wide direct and background reclaim counters.
+Each binary repeats its own output. Across binaries the fixed stream
+differs at 117 of 128 Q2 IDs and 16 of 128 Q4 IDs.
+
+Separate TG1 captures compare the device interval from physical prefill
+embedding to the next decode embedding. There are 48 routed layers in
+each interval. Q2 device span is 1,187.42 → 1,317.34 ms. Q4 is
+1,120.91 → 1,249.92 ms. The replaced attention leaf accounts for
+41.98 → 164.15 ms on Q2 and 41.51 → 161.57 ms on Q4 across 12 launches.
+The other attention family is nearly unchanged. This isolates most of
+the measured device gap while leaving the slow individual Q4 PP sample
+unexplained. The first-chunk F32 correctness guard stays in place.
+All 14 commands, 98 stage hashes, local replay and independent release
+pass. Plan `0a924e8d0b8b8be172e0ffa27f026bb218937915683dafa3b826f0bac1d6acff`.
+Evidence `evidence/g01-halo-mtp-historic-matched2k-20261211-r1/`.
+
+The full-tile diagnostic specializes the existing F32 kernel at complete
+256-key tiles and retains the partial tile path. At the first 2,048 rows,
+1,837,056 of 2,098,176 valid query/key pairs fall in complete tiles. Key
+addresses, product order, softmax reductions and weighted sums are
+preserved. The standalone gfx1151 fixture verifies 37,748,736 finite
+output words bit for bit across three deterministic patterns, including
+every causal tail. The kernel uses 94 VGPRs and 31 SGPRs versus 92 and 21
+in the control, with equal 11,456-byte LDS and no spills. The first
+fixture link omitted the C++ standard library. The corrected build,
+GPU-masked identity, synthetic GPU execution and two external retirement
+scans pass. Plan `cb88321795df95a43eee0227c3b09af9af51a9275f7bb6f7a3d9a66390681a45`.
+See `evidence/g01-halo-dense-full-tiles-oracle-20261211-r1/`.
+
+The same-binary original-model comparison passes in both orders. Paired
+PP changes are +0.04% and +0.24% on Q2, and +0.25% and +0.34% on Q4.
+The separate TG1 traces measure 163.87 → 160.47 ms and 162.39 → 159.28 ms
+for the 12 attention launches. All eight streams reproduce the integrated
+reference and preserve the MTP proposal and acceptance counts. TG changes
+stay between −0.14% and +0.19%. The 13 commands, all 93 stage hashes,
+local review replay and independent release pass. Plan
+`6fd18d9f9fb099e0693c7d7ec8600c7d79778dcdefb12f69503037f948216b39`.
+See `evidence/g01-halo-dense-full-tiles-model2k-20261211-r1/`.
+
+The automatic provider selects the measured loop only on the qualified
+first dense MTP block with 4,096 positions. The rebuilt `57132a7b4` bench
+confirms 12 complete-tile launches in each Q2 and Q4 short MTP trace,
+and zero in the short AR and full-allocation MTP controls. Both short
+MTP runs match the reference first ID. R1 retains the two completed Q2
+cells and stops before long-context inference because the test requests
+native RoPE above its supported capacity. R2 uses the existing YaRN2
+profile in the four remaining cells. All 45 hashes, offline review and
+the independent release pass. Plan
+`ee09eb392c2b9fa1528f0ecf5aa94659cc377521a38a0e1df063dbc132b1a822`.
+The rest of the historical short prefill gap remains open.
+
+## December 11 — Confirm the Halo Q4 C8 release comparison
+
+The original December 5 and integrated `fb3c37da5` binaries use the
+same cohort frontend, eight distinct physical 8K inputs, chunk2048,
+TG128, native RoPE and the existing Q4 lossless row backing. They run
+in a single window in AR ABBA and MTP BAAB order. Rates are harmonic
+means of two samples per arm; TG is aggregate.
+
+| Mode | Release PP / TG | Integrated PP / TG |
+| --- | ---: | ---: |
+| AR | 1,192.75 / 73.02 | 1,189.23 / 72.99 |
+| MTP | 1,190.67 / 71.21 | 1,190.31 / 71.16 |
+
+The earlier lower AR TG and MTP PP do not repeat. The matched AR TG
+pairs differ by −0.11% and +0.05%; MTP PP pairs differ by +0.08% and
+−0.14%. The evidence leaves the cause of the earlier low sample open.
+All eight requests, 64 archived output streams, 66 artifact hashes,
+independent review and two empty retirement scans verify.
+Plan `58153ba128d389f7c331a8e8fabd7706d582d15b7ec64bb84a7f572d34fabafd`.
+Release SHA256 `3e9761033cbd3372c65784a3c9e2c58c8a357d0f9989b5633b9008b40600b7f5`.
+See `evidence/g01-halo-q4-c8-matched-abba-20261211-r1/`.
+
+## December 11 — Qualify the Halo cold-prefill policy under eight requests
+
+The original Q2 server preserves cold FIFO ownership both when an eighth
+prompt arrives after seven peers have started decode and when eight cold
+prompts arrive together. The AR and MTP traces show no decode dispatch
+during an exclusive interval. The server reaches eight decode rows and
+refuses the ninth request with HTTP 429. Each long cold prompt spans four
+chunks.
+
+The first AR attempt completed both workloads and lost scheduler trace
+events. A qualification-only link witness copies records while the existing
+scheduler lock is held and writes them after trace shutdown. Synthetic host
+checks capture 350 events without drops in normal and sanitizer builds.
+The repeated original Q2 AR cases record 262 and 302 events with zero
+drops and preserve all 1,536 generated IDs of the first attempt. The
+offline reviewer agrees with the sealed review. All 103 collected hashes
+and independent retirement pass. This run measures scheduling behavior.
+See `evidence/g01-halo-serving-cold8-late1-20261211-r2/`.
+
+## December 11 — Fixed-depth Halo verification and Spark grouped MXFP4 down
+
+The current Halo observer retains the original device image. C1 AR
+and forced MTP depth two and three produce the same 96 IDs per model
+at 8,192 physical input tokens. Matched fully accepted cycles
+attribute most of the extra target time to routed experts and HC
+work. The unprofiled comparison gives 34.57 versus 34.31 TG on Q2
+and 31.85 versus 29.32 on Q4. Automatic MTP selection stays in place.
+[Native and profiled receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#current-provider-fixed-width-verification-at-8k).
+
+On Spark original Q4 C1 at fixed PP2048, the grouped MXFP4 down
+candidate raises PP from 318.93 to 403.74 tok/s with matching IDs
+and logit hashes. The remote closure writer fails after the timing
+and trace review. External release and independent local replay
+verify the collected data. Both settings pass all three server tasks.
+The rebuilt development preset at `3f483474d` selects the two-output
+kernel for the qualified grouped prefill. Device replay verifies the
+default and four fallback controls.
+[Timing and failure evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-original-q4-grouped-mxfp4-down-at-fixed-2k).
+
+## December 11 — G01 matched AR/MTP and Halogen analysis
+
+The rebuilt Halo short default reaches the same four-head F32 attention
+path for AR and MTP. The original-Q2/Q4 oracle and unprofiled pairs confirm
+exact AR logits for this change and 6.15–6.70% higher PP at fixed physical
+2K. With 262,273 positions allocated, the guarded long AR variant
+saves 48 ms of attention on Q2 and 53 ms on Q4 in the first chunk.
+The output IDs and sampled full logits are exact. Both models restore
+and reuse 2,048 tokens with matching continuation outputs. Warmed Q4
+prefill improves in both pairs, from 1,591.68 to 1,639.12 tok/s overall.
+Cold Q4 results through 8K remain variable, so the long variant remains
+opt-in. [Paired runs and restores](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#rebuilt-short-default-and-long-allocation-ar-control).
+
+On the ten pinned Halogen prompts, the original LIE Q2 and Q4 decode gains
+are 1.211× and 1.171× with matching text, lengths and finishes. A separate
+lookup comparison on six prompts per model finds under 1% in three
+mixed cases. The older Halogen 8K archive verifies 1.654× with lookup off
+and exact IDs. REA and LLVM inspection connect the retained evidence to
+the 0.21.0 ELF and inventory the newest 0.22.4 Flash Next binary.
+[Sources, numerical scope and next probes](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#what-halogens-faster-path-changes).
+
+On Spark, the two Antirez variants match in metadata and sampled bytes
+for 1,109 shared tensors beyond the routed experts. The Q4 prefill
+selects the qualified shared Q8 matrix kernels at 2,048 rows by default
+in `d6941f687`. The unprofiled same-binary comparison measures 316.33
+to 319.06 tok/s PP and 26.099 to 26.131 tok/s TG. Three quality tasks
+preserve their outputs, with a different floating-point order in the
+changed path. The Q4_K and MXFP4 routed kernels still dominate original
+Q4 prefill. [Attribution and limits](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-common-q8-paths-and-routed-q4-attribution).
+
+Point bench and server link locally with exclusively `gfx1150` objects
+in a GPU-masked build. The host still returns no route, so the live
+original-model qualification is pending.
+[Point receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#point-current-source-cross-build).
+
+## December 10 — G01 recovery and cold-prefill server checks
+
+The same committed Halo build improves the original Q2/Q4 C1 MTP first
+PP2048 chunk at 4,096 allocated positions. Q2 moves from 1403.76 to
+1518.72 tok/s PP (+8.19%) and Q4 from 1469.39 to 1599.55 (+8.86%),
+with identical 128-token outputs and draft counts in every matched arm.
+Separate TG1 traces verify the grouped F32 prefill dispatch. The original
+review counted one-row decode launches as prefill and failed. The sealed
+trace replay splits both by grid geometry and passes. External release
+passed and 141 artifacts verified.
+Dense F32 finalization subsequently improves the already repaired short
+MTP path to 1592.17/1668.30 PP for Q2/Q4. Separate traces confirm the
+execution family and all generated IDs match. AR data remains variable.
+[Matched timings and receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#december-10-verification-of-the-committed-short-mtp-guard).
+The short MTP four-head F32 diagnostic `0c6cf778b` preserves IDs and
+speculation counts. It reduces profiled attention by about 2 ms in both
+models. Q2 and Q4 second timing pairs improve only 0.294% and 0.005%.
+Initial controls are slower and the per-pair gate fails. The variant
+stays diagnostic. All 93 stage hashes and the independent release verify.
+The full-allocation repeat with a discarded warmup per model isolates a
+first-block gain in both pairs, Q2 1517.27 → 1586.58 and Q4 1586.23 →
+1656.90. The four physical frontiers preserve all 128 output IDs and
+speculation counts. `2f9f9bf90` selects the dense leaf for this first
+MTP chunk. The default-route rebuild and integrated matrix remain open.
+
+In the repeated Q4 AR published-binary replay through 32K the candidate
+loses 5.25–5.80% PP at 2K and wins both pairings from 16K to 32K. Every
+output matches and intermediate samples show wider dispersion.
+[16-frontier comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#q4-ar-published-binary-replay-through-32k).
+The matched 256K replay verifies all 512 output sequences. Q4 AR has a
+9.78% median frontier loss on one long walk. The follow-up repeats the
+affected range with host memory samples at each frontier. The 64K ABBA
+measures 906.80 → 902.69 PP. A fresh 96K seed followed by 2K increments
+measures 803.43 → 820.44 PP at 128K. The longer incremental band varies
+by order and host counters do not isolate the cause. Both paired reviews
+and external release checks pass.
+[256K comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k).
+
+The separate C17 scheduler branch passes sanitized host checks for FIFO,
+mixed arrivals, cancellation, rejected restore and async decode retirement.
+Live original Q2/Q4 AR/MTP traces verify no new decode during a four-chunk
+cold prefill, eight-row decode after release and HTTP 429 on a ninth request.
+Q2 AR/MTP verified full RAM hits and partial hits bypass cold exclusivity.
+The uninstrumented 12-arm comparison finds 24–29% lower cold-prompt TTFT
+against FAIR, longer peer SSE gaps and similar cohort goodput. A real disconnect in
+the second cold chunk retires safely and resumes all six peers in Q2 AR/MTP.
+Mixed SSD hits now pass in original Q2 AR/MTP with five active peers and
+a cold miss. The full hit computes zero prompt tokens. The partial hit
+computes its suffix without acquiring cold ownership. An AR continuation
+with an exact generated prefix also reuses live KV during mixed traffic.
+The MTP negative control takes cold ownership because live retention is
+disabled while using drafts. The combined normal-server build passes all
+24 bounded original Q2/Q4 AR/MTP quality checks for exact recall, JSON
+arithmetic and typed tool-call output against its control. Additional
+failure cases remain open. Five normal and sanitized CTests pass five
+repeats on the updated combined branch.
+[Scheduler qualification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#halo-server-scheduler-qualification).
+
+The rebuilt full-allocation MTP default completes the Q2 and Q4 C1 256K
+walks with every output stream matching the release. First-block PP is
+1592.96 Q2 and 1573.43 Q4. Later Q2 frontiers are a median 7.12% slower
+than the preceding candidate in one walk. A same-binary Q2 ABBA through
+32K isolates the first-chunk switch before combined promotion.
+[256K default verification](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#rebuilt-full-allocation-mtp-default-through-256k).
+
+The integrated Halo build completes all four original-model C1 curves
+through 256K and matches all 512 release output sequences. Median PP across
+frontier comparisons changes by +5.27% Q2 AR, -0.61% Q2 MTP, -0.14% Q4 AR
+and +3.85% Q4 MTP. The Q4 MTP first frontier drops from a previous
+development sample at 1573.43 to 883.13 PP. The warmed ABBA repeat
+measures 1660.25 → 1656.52 PP at 2K with exact outputs and draft counts.
+That difference is under 0.27% in each pair. The cause of the earlier
+slow first samples remains open.
+[Integrated matrix and data](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#matched-halo-c1-release-walk-through-256k).
+
+On Spark the fixed PP2048 shared-core ABBA reproduces median PP 2400.42 →
+1121.46 and 10/32 matching IDs. The candidate has no CUDA host-dispatch
+event. Matched timing and ID checks replayed successfully offline, with
+independent release. A separate TG1 device trace finds routed IQ2 gate/up
+accounts for about 78% of the profiled PP gap. The opt-in IQ2 intake then
+raises the shared-core PP median 1118.44 → 1916.44 with exact output IDs
+and stable TG in the fixed2048 ABBA. Separate device timings confirm
+the selected leaves. A distinct policy repair reinstates original model
+weight precision. It measures 1794.73 PP versus 1917.22 in the matched FP8
+control, with identical output IDs in that scope. The native reference
+remains faster. The original Q2_K down intake subsequently raises matched
+PP from 1798.45 to 1923.87 with exact output together with a separate kernel
+trace. The broad original-format cuBLAS experiment takes 1009.83 PP and
+changes output. Its selector stays off. In a separate exact-history AR
+probe the historical native top two tokens tie at 22.875 while the current
+build separates them by 1.000 logit. The PLE trace and CPU regression
+fixtures expose the reversed history convention at that boundary.
+`76d831b0a` restores all 32 native IDs in both corrected original-model
+arms. The paired median is 2073.99 → 2054.66 PP and 28.765 → 28.883 TG.
+With that correction in both builds, the original F16 complete-tile HC
+option raises PP from 2066.74 to 2167.46. Both paired streams match
+the native baseline. The separate 96-call trace drops 101.501 → 50.678 ms.
+The prepared original Q8 GDN output projection then measures 2164.78 →
+2206.90 PP with source weights preserved and all 32 native IDs in every
+arm. The separate trace verifies the added 36 GEMMs. The original
+F16 HC-down exact-subset candidate passes the synthetic split and
+graph oracles, and measures 2210.55 → 2243.43 on the same original Q2
+prompt with exact native IDs. The opt-in Q8 QSA candidate restores
+the historical N13952/K2560 projection at 36.143 → 22.037 ms with
+exact BF16 outputs. Its unprofiled original-Q2 ABBA measures 2265.76 →
+2272.71 PP with exact native IDs. Both paired gains fall below the
+frozen 1% gate. The original-Q2 direct typed GDN candidate at
+`6422f3ec0` passes the numerical GPU guards and raises matched PP
+2259.70 → 2291.20 with exact native IDs and stable TG. The separate
+trace shows 36 → 0 projection packs and typed front and back execution
+in all 36 recurrent layers. The guarded QSA output candidate at
+`6606f2bc7` preserves the full BF16 fixture, graph fault semantics and
+all 32 native IDs. Its 12 device projections fall from 16.565 to 11.260 ms.
+Matched PP medians are 2297.72 → 2304.43 with two losing pairs. Keep the
+candidate opt-in. A separate original-Q2 SP16 quality comparison
+returns identical native and recovered output IDs on all four retained
+prompts. The shared quality limits are two truncations and an omitted
+rewrite. The post-workload reporter failed, and independent release and
+offline review verify all 43 artifact hashes. [SP16 text comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-sp12-and-retained-sp16-inputs).
+The Spark GDN arena is now optional at complete memory admission.
+The original Q2 device check selects 72 prepared projections when they fit
+and 72 original-Q8 projections at a 54,221 MiB cap. Both runs preserve the
+same 32 IDs. A lower cap refuses the mandatory plan before loading weights.
+[SP17 memory admission](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-gdn-arena-eligibility-under-a-bounded-memory-plan).
+The integrated Spark C1 samples report median 2311.56 PP and 28.94 TG.
+The raw C1 report is recovered locally after fixing the provider-state parser.
+Mixed C2 requests diverge at the third token. The direct C2 peers agree at
+that frontier and choose a different token than serial C1. A layer witness
+reproduces all three accepted BF16 logit vectors. It matches the C1 and C2
+prefill and decode embedding, then finds 10,217 of 10,240 differing BF16
+values after decoder layer 0. A substage capture matches the HC readout
+and finds 2,557 differing BF16 words at the GDN branch output. Holding the
+bank stable in a diagnostic reduces this to two words and recovers the
+same third output ID in both C2 peers. Both runs and independent release
+pass. The follow-up candidate `8173907ff` binds GDN state to each
+request's frontier and waits for the acceptance event before publication.
+Sixteen CPU fixture tests pass three times in normal and sanitizer builds.
+The masked CUDA build passes. Original Q2 produces exact native IDs in
+three C1 and three C2 trials. Each C2 trial executes 31 two-row batches and
+two single decode calls. The C4 arm stops on a QSA capacity-loan guard
+before output. `2f51b7ab4` binds the active cohort prefix of the reserved
+capacity array and passes five host tests repeatedly and the masked build.
+The corrected CUDA model replay completes C1/C2/C4/C8 and preserves all
+45 native 32-token streams. C1 median PP/TG is 2303.93/28.986. The
+separate cancellation fixture uses natural EOS. The fixed throughput
+prompt stops before output, and a repeat on the retained SP16 case
+passes with seven C2 decode batches, 32 peer tokens and cancelled
+retirement of the held request. The historical six-frontier C1 replay
+matches all 768 generated IDs. At 262,015 tokens it reports 1367.81 PP
+and 25.85 TG with one sample per frontier.
+[SP18 C1 and cohort evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-combined-release-build-and-initial-sp18-results).
+
+The staggered Spark HTTP replay exposes an invalid score loan in short
+native decode cohorts. `97af9ce2d` corrects the binding. The same
+original-Q2 AR workload then completes 12 requests, preserves the
+directed output IDs against the serial request, records 46 full
+eight-row dispatches and refuses a ninth request with HTTP 429. Two
+late prefills each hold exclusive ownership across four chunks.
+`8b62dd334` separately fixes terminal-error retirement with a focused
+normal and sanitizer fixture.
+[Staggered HTTP evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-staggered-http-decode-membership).
+
+The uninstrumented integrated build reproduces all 1,513 native output
+IDs across four retained SP16 prompts, with the same finish conditions
+and task limits. In a separate fixed2048 ABBA, native and integrated
+median rates are 2397.39 and 2292.13 PP, and 29.291 and 28.539 TG.
+The four model commands pass and preserve all 32 IDs per arm and trial.
+The frozen reviewer fails on the missing candidate dispatch event.
+Offline timing reconciliation, 23 hashes and independent retirement pass.
+[Matched replay](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-matched-uninstrumented-fixed2048-replay).
+
+A separate device trace attributes 19.99 ms of the additional prefill
+kernel time to two QSA Q8 projections. The integrated path also spends
+19.78 ms more on the exact F32 router and joined GDN projections during
+31 decode forwards. With both exact QSA alternatives enabled on the same
+source, the fixed2048 ABBA passes its numerical oracle and output-ID gate.
+Median PP improves from 2310.42 to 2344.10 tok/s (+1.46%). Median TG is
+28.532 and 28.491. A separate candidate-only trace confirms 12 launches
+of each specialization within prefill. The retained inference and
+offline symbol review pass after a frozen-review parser error. The 8K,
+16K and 32K continuation retains all 1,536 output IDs and passes timing
+guards. `1bc584084` enables both QSA kernels in the CUDA release preset.
+[Device attribution and paired QSA results](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-fixed2048-matched-cuda-attribution).
+
+`0e02a42e2` restores the native exact-only BF16 GDN and PLE weight view
+guard. The current rounded-call regression and original exact native
+reference are both recorded. Four normal and sanitizer CTests pass three
+times each. The rebuilt `1bc584084` passes masked build and original-Q2
+SP16 replay. All 1,513 native IDs and four finish conditions match,
+including the retained truncations and incomplete rewrite. The next
+decode slice can reuse the exact converter, which also passes the native
+F32 storage fixture with synthetic operands.
+[Exact-view evidence](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-exact-gdn-and-ple-weight-views).
+
+The exact F32 Spark decode slice `7876501c2` builds and verifies the
+candidate and control from a shared source. In the fixed2048 ABBA the
+original Q2 preserves all 128 IDs. Median TG improves 28.534 → 29.046
+tok/s (+1.80%), and median PP changes 2343.16 → 2331.89 tok/s (−0.48%).
+The numeric oracle validates 48 complete frames, and the recovered
+device trace records 2,604 verified launches across the two decode
+shapes. The natural-stop and memory-pressure checks remain open for
+the candidate preset.
+[Exact F32 scope and receipts](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-exact-f32-decode-integration).
+
+SP12 and SP16–SP18 remain open.
+Halo performance recovery, wider Spark SP gates and Point qualification
+are open. [Spark comparison](development/validation/G01-RETAINED-BASELINES-2026-12-10.md#spark-and-point).
+
+## December 10 — ECO roadmap intake
+
+P00 records all 60 ECO requirements, 58 source references, milestone contracts
+G01–G14, and the later owner decisions. The Spark SP01–SP18 and agent
+LA14–LA16 plans retain their existing scope. See the [roadmap and restart
+record](development/ROADMAP.md) for the first P0 comparison and the open
+evidence gaps. This update records planning and retained evidence.
+
 ## December 5 — Antirez Q2 and Q4 release benchmark and vision
 
 The same Strix Halo build completes all 128 physical frontiers through 256K
@@ -62562,7 +73767,7 @@ The selected normal R361 product is unchanged; no GPU run or new family closed.
 ## 2026-10-25 — R368 HC half-only qualifier ready, GPU gate pending
 
 The shared HC fixture adds a distinct half-only archive/schema without relaxing
-legacy full-F32 publication. Seven focused CPU CTests pass with ASan/UBSan/LSan;
+legacy full-F32 publication. Eight focused CPU CTests pass with ASan/UBSan/LSan;
 8097 graph row geometries/34 rejecting ABI cases per mode,219 reader controls
 and a complete60-record CPU archive pass. Changed graph input/output and three
 distinct timing operand contents are required independently. Every actual graph

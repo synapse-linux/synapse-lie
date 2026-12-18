@@ -228,10 +228,10 @@ int main() {
         assert(std::string(error.message)=="Cannot append Qwen session host history after forward");
         assert(std::bit_cast<std::uint32_t>(*static_cast<float*>(host.logits.data))==0x3f800000u);
     }
-    {
+    for(bool mtp : {false,true}) {
         // A lazy predictor must not replay every prompt chunk. The first
         // decode still catches up from the retained target frontier.
-        struct Counts { unsigned catchups=0, prefills=0, decodes=0; } counts;
+        struct Counts { unsigned catchups=0, prefills=0, decodes=0; std::vector<std::size_t> rows; } counts;
         lie::session_storage::QwenHost lazy_host;
         lie::session_storage::View<float> lazy_logits{&lazy_host.logits};
         lazy_logits.resize(1);
@@ -242,19 +242,26 @@ int main() {
             +[](void* raw,std::int32_t,lie_error*)->lie_status {
                 ++static_cast<Counts*>(raw)->catchups;return LIE_OK;
             },
-            +[](void* raw,const std::int32_t*,std::size_t,bool prefill,
+            +[](void* raw,const std::int32_t*,std::size_t rows,bool prefill,
                 float*,lie_error*)->lie_status {
                 auto& c=*static_cast<Counts*>(raw);
-                if(prefill)++c.prefills;else ++c.decodes;
+                if(prefill){++c.prefills;c.rows.push_back(rows);}else ++c.decodes;
                 return LIE_OK;
             }};
         const lie_qwen_session_execution execution{
-            &operations,&counts,16,4,2,true,nullptr,false};
-        const std::int32_t prompt[]{1,2,3,4,5,6};
+            &operations,&counts,16,4,mtp?2u:1u,mtp,nullptr,false};
+        const std::int32_t prompt[]{1,2,3,4,5,6,7,8,9,10,11,12,13,14,15};
         assert(lie_qwen_session_sync(&lazy_host,&execution,prompt,6,&error)==LIE_OK);
         assert(counts.prefills==2&&counts.catchups==0);
-        assert(lie_qwen_session_evaluate(&lazy_host,&execution,7,&error)==LIE_OK);
-        assert(counts.decodes==1&&counts.catchups==1);
+        // Exact hit, continuation, then a prefix mismatch. Only target
+        // forwards may run, including the final one-row prompt tail.
+        assert(lie_qwen_session_sync(&lazy_host,&execution,prompt,6,&error)==LIE_OK);
+        assert(lie_qwen_session_sync(&lazy_host,&execution,prompt,15,&error)==LIE_OK);
+        assert(lie_qwen_session_sync(&lazy_host,&execution,prompt+1,9,&error)==LIE_OK);
+        assert((counts.rows==std::vector<std::size_t>{4,2,4,4,1,4,4,1}));
+        assert(counts.decodes==0&&counts.catchups==0);
+        assert(lie_qwen_session_evaluate(&lazy_host,&execution,11,&error)==LIE_OK);
+        assert(counts.decodes==1&&counts.catchups==unsigned(mtp));
     }
     {
         // Recording state machine, not model arithmetic. Reject advancing the

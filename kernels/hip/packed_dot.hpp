@@ -522,9 +522,11 @@ static __device__ __forceinline__ float vec_dot_q4_K_q8_1_impl_mmq(
     return dm4f.x*sumf_d - dm4f.y*sumf_m;
 }
 
+template<bool ordered = false>
 static __device__ __forceinline__ float vec_dot_q5_K_q8_1_impl_vmmq(
     const int * __restrict__ vl, const int * __restrict__ vh, const int * __restrict__ u, const uint8_t * __restrict__ sc,
-    const uint8_t * __restrict__ m, const half2 & dm5, const float * __restrict__ d8) {
+    const uint8_t * __restrict__ m, const half2 & dm5, const float * __restrict__ d8,
+    float previous = 0.0f) {
 
     float sumf_d = 0.0f;
     float sumf_m = 0.0f;
@@ -550,6 +552,13 @@ static __device__ __forceinline__ float vec_dot_q5_K_q8_1_impl_vmmq(
 
     const float2 dm5f = __half22float2(dm5);
 
+    if constexpr (ordered) {
+        // Preserve the single-row carry even when fast math reassociates
+        // the two terms in a grouped projection.
+        float dot = __builtin_fmaf(dm5f.x, sumf_d, previous);
+        asm volatile("" : "+v"(dot));
+        return __builtin_fmaf(-dm5f.y, sumf_m, dot);
+    }
     return dm5f.x*sumf_d - dm5f.y*sumf_m;
 }
 

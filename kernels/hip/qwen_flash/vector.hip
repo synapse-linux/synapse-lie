@@ -139,7 +139,7 @@ void mul_mat_vec_q8_k_cooperative(const block_q8_0* __restrict__ weights,
 // Keep four separate K8 sums per wave: merging them into a K32 integer sum
 // would change the scalar kernel's rounded products, FMA chain and reduction.
 // Grouped tile offsets copied from Gufo a38917ab (MIT); arithmetic unchanged.
-template<int token_tiles, bool ragged, bool grouped = false>
+template<int token_tiles, bool ragged, bool grouped = false, bool biased = false>
 __launch_bounds__(256) static __global__ void mul_mat_q8_decode_batch(
     const block_q8_0* __restrict__ weights,
     const block_q8_1* __restrict__ input, float* __restrict__ output,
@@ -157,7 +157,19 @@ __launch_bounds__(256) static __global__ void mul_mat_q8_decode_batch(
   const int half = lane / 16;
   const int first_row = blockIdx.x * 16;
   const int blocks = k / QK8_0;
+  static_assert(!biased || (token_tiles == 1 && !grouped));
   float acc[token_tiles][4][8]{};
+  // Gufo 04e41f8a, mmvq.hip.cpp (MIT). A signed K8 dot fits within
+  // +/- 2^17. Adding its bits to this FP32 base encodes the exact
+  // integer offset. Half scales times the base are exactly representable.
+  constexpr int kBias = 0x4B400000;  // 1.5 * 2^23
+  constexpr Int8 start = biased ? Int8{kBias, kBias, kBias, kBias, kBias,
+                                       kBias, kBias, kBias}
+                                : Int8{};
+  const auto scaled = [](float d0, int dot, float bias) {
+    return biased ? __fmaf_rn(d0, __int_as_float(dot), bias)
+                  : __fmul_rn(d0, float(dot));
+  };
   for (int kb = wave; kb < blocks; kb += 8) {
     const auto* w = weights + min(first_row + sub, rows - 1) * blocks + kb;
     const float scale = __half2float(w->d);
@@ -165,6 +177,12 @@ __launch_bounds__(256) static __global__ void mul_mat_q8_decode_batch(
 #pragma unroll
     for (int i = 0; i < 8; ++i)
       scales[i] = __shfl(scale, 2 * i + half, 32);
+    float bias[8]{};
+    if constexpr (biased) {
+#pragma unroll
+      for (int i = 0; i < 8; ++i)
+        bias[i] = __fmul_rn(scales[i], -12582912.0f);
+    }
     Int4 codes[4];
 #pragma unroll
     for (int part = 0; part < 4; ++part)
@@ -181,13 +199,13 @@ __launch_bounds__(256) static __global__ void mul_mat_q8_decode_batch(
       for (int part = 0; part < 4; ++part) {
         const Int4 values = {get_int_b4(x->qs, 2 * part),
                               get_int_b4(x->qs, 2 * part + 1), 0, 0};
-        Int8 dots{};
+        Int8 dots = start;
         dots = __builtin_amdgcn_wmma_i32_16x16x16_iu8_w32(
             true, codes[part], true, values, dots, false);
 #pragma unroll
         for (int i = 0; i < 8; ++i)
           acc[tile][part][i] =
-              __fmaf_rn(x_scale, __fmul_rn(scales[i], float(dots[i])),
+              __fmaf_rn(x_scale, scaled(scales[i], dots[i], bias[i]),
                         acc[tile][part][i]);
       }
     }
@@ -375,17 +393,17 @@ static void launch_q8_batch(const void* weights, const block_q8_1* input,
   }
 }
 
-template<int token_tiles>
+template<int token_tiles, bool biased = false>
 static void launch_q8_matrix(const void* weights, const block_q8_1* input,
                              float* output, int k, int rows, int tokens,
                              int input_stride, hipStream_t stream,const lie_qwen_vector_plan& plan) {
   if (!plan.ragged)
-    mul_mat_q8_decode_batch<token_tiles, false>
+    mul_mat_q8_decode_batch<token_tiles, false, false, biased>
         <<<dim3(plan.grid_x,plan.grid_y), plan.threads, 0, stream>>>(
             static_cast<const block_q8_0*>(weights), input, output, k, rows,
             input_stride, tokens);
   else
-    mul_mat_q8_decode_batch<token_tiles, true>
+    mul_mat_q8_decode_batch<token_tiles, true, false, biased>
         <<<dim3(plan.grid_x,plan.grid_y), plan.threads, 0, stream>>>(
             static_cast<const block_q8_0*>(weights), input, output, k, rows,
             input_stride, tokens);
@@ -504,6 +522,33 @@ extern "C" int lie_hip_qwen_q8_vector(const void* weights,const void* gate,
   lie_qwen_vector_plan p{};
   if(!weights||!input||!output||!lie_qwen_vector_plan_make(rows,m,k,gate!=nullptr,&p))return -1;
   return q8_vector_enqueue<false>(weights,gate,input,output,m,rows,k,queue,p);
+}
+template<bool biased>
+static int target_output(const void* weights,
+    const void* input,float* output,const lie_qwen_dense_request* request,void* queue) {
+  lie_qwen_vector_plan p{};
+  if(!weights||!input||!output||
+     reinterpret_cast<uintptr_t>(weights)%alignof(block_q8_0)||
+     reinterpret_cast<uintptr_t>(input)%alignof(block_q8_1)||
+     reinterpret_cast<uintptr_t>(output)%alignof(float)||
+     !lie_qwen_vector_target_output_plan_make(request,&p))return -1;
+  if constexpr (biased) {
+    using namespace lie::qwen_hip::vector;
+    launch_q8_matrix<1, true>(weights, static_cast<const block_q8_1*>(input), output,
+                              request->k, request->m, request->rows, p.input_stride,
+                              static_cast<hipStream_t>(queue), p);
+    return hipGetLastError() == hipSuccess ? 0 : -3;
+  }
+  return q8_vector_enqueue<false>(weights,nullptr,input,output,request->m,
+                                   request->rows,request->k,queue,p);
+}
+extern "C" int lie_hip_qwen_q8_target_output(const void* weights,
+    const void* input,float* output,const lie_qwen_dense_request* request,void* queue) {
+  return target_output<false>(weights, input, output, request, queue);
+}
+extern "C" int lie_hip_qwen_q8_target_output_biased(const void* weights,
+    const void* input,float* output,const lie_qwen_dense_request* request,void* queue) {
+  return target_output<true>(weights, input, output, request, queue);
 }
 extern "C" int lie_hip_qwen_shared_gate_pack(const void* up, const void* gate,
     const void* input, void* packed, void* queue) {

@@ -13,8 +13,8 @@ typedef struct {
 } lie_qwen_moe_batch_group;
 typedef struct {
     uint32_t storage_type, k, m, tokens, used, input_stride;
-    /* fixed_q2_down keeps the original Rows4 arithmetic for1..8 complete
-     * ten-slot target rows. tokens is the flattened slot count(10..80). */
+    /* Rows4 handles 1..8 complete ten-slot rows and the diagnostic
+     * 16-position verification cohort. tokens counts flattened slots. */
     bool gated, fixed_q2_down;
 } lie_qwen_moe_vector_shape;
 /* Exact selected host routes for the existing expert launchers. A route does
@@ -41,6 +41,8 @@ bool lie_qwen_experts_mxfp4_mmq_candidate(const lie_qwen_experts_request *);
  * reject prefill, other shapes/types and incomplete slot groups. This pure
  * predicate never changes the ordinary selector or allocates workspace. */
 bool lie_qwen_experts_wide_down_candidate(const lie_qwen_experts_request *);
+/* After the wide IQ2 gate only. Keep the two epilogues and the Q2_K dots. */
+bool lie_qwen_experts_cohort_down_candidate(const lie_qwen_experts_request *);
 /* Diagnostic exact-verifier router reuse. This predicate admits only the
  * original stacked F16 router shape qualified against singleton arithmetic.
  * The caller must already own an exact target row group and its scratch view;
@@ -106,6 +108,23 @@ bool lie_qwen_moe_mxfp4_wide_down_eligible(const lie_qwen_moe_host_request *,
     lie_qwen_moe_host_dispatch, uint32_t pair_rows, uint32_t pair_tiles);
 /* Reuse the per-expert wide and tail tiles for the exact original Q4 prefill. */
 bool lie_qwen_moe_mxfp4_mixed_prefill_eligible(const lie_qwen_moe_host_request *);
+typedef struct {
+    const char *defer_residual, *wide_down, *mixed_tiles, *wide_pair, *fused_gdn;
+} lie_qwen_q4_prefill_overrides;
+typedef struct {
+    bool defer_residual, wide_down, mixed_tiles, wide_pair, fused_gdn;
+} lie_qwen_q4_prefill_plan;
+/* Explicit legacy profiles retain independent controls. An automatic profile
+ * groups the verified choices and never fills in a partly overridden one. */
+lie_qwen_q4_prefill_plan lie_qwen_q4_prefill_plan_resolve(bool recovered_default,
+    const lie_qwen_q4_prefill_overrides *);
+/* C1 text and original Q4/MXFP4 admission is supplied by the backend. */
+bool lie_qwen_q4_prefill_qualified_chunk(uint32_t prefix_tokens,
+    uint32_t chunk_tokens, uint32_t context_capacity);
+/* The experimental 20K range applies only to ordinary prompt chunks.
+ * The decode planner and speculative verifier never consume this switch. */
+bool lie_qwen_q4_prefill_chunk_selected(uint32_t prefix_tokens,
+    uint32_t chunk_tokens, uint32_t context_capacity, bool extended);
 /* Ordinary expert-major Q4 prefill is qualified through 128K. The diagnostic
  * can retain the 8K control or exercise the full 256K range. */
 uint32_t lie_qwen_moe_q4_mixed_gate_limit(const char *override);
@@ -120,7 +139,8 @@ typedef enum {
     LIE_QWEN_MOE_BATCH_WAVE64,
     LIE_QWEN_MOE_BATCH_SINGLE_WAVE64,
     LIE_QWEN_MOE_FIXED_Q2_DOWN,
-    LIE_QWEN_MOE_IQ2_FRAGMENT
+    LIE_QWEN_MOE_IQ2_FRAGMENT,
+    LIE_QWEN_MOE_BATCH_ALL_WAVE64
 } lie_qwen_moe_vector_operation;
 typedef struct {
     lie_qwen_moe_vector_operation operation;
@@ -157,6 +177,10 @@ bool lie_qwen_moe_mxfp4_plane128_plan_make(const lie_qwen_moe_vector_shape *,
  * Device IDs and borrowed buffer extents remain the admitted caller contract.
  * Refusal leaves plan unchanged; there is no allocation or GPU readback. */
 bool lie_qwen_moe_vector_plan_make(const lie_qwen_moe_vector_shape *, lie_qwen_moe_vector_plan *);
+/* Diagnostic only. The caller must establish gfx1151 and an MTP target
+ * before requesting one pass over the full Q4_K expert list. */
+bool lie_qwen_moe_q4_gate_one_plan_make(const lie_qwen_moe_vector_shape *, uint32_t experts,
+                                       lie_qwen_moe_vector_plan *);
 /* Same grouping, workspace and output slots; refusal leaves plan unchanged. */
 bool lie_qwen_moe_iq2_fragment_plan_make(const lie_qwen_moe_vector_shape *,
                                           lie_qwen_moe_vector_plan *);

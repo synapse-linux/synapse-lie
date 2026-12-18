@@ -140,6 +140,10 @@ bool NgramTable::LieOpen(int fd,std::uint64_t offset,std::uint64_t rows,
             *error = "cannot allocate n-gram staging owner";
         return false;
     }
+#ifdef LIE_GUFO_ISOLATED_PREFILL
+    table->lie_reused_backing_ = storage.selected && storage.reused &&
+                                 storage.bytes == UINT64_C(102400491520);
+#endif
     table->rows_ = rows;
     table->row_dim_ = dim;
     (void)lie_weight_row_bytes(o.encoding, dim, &table->row_bytes_);

@@ -1,0 +1,1011 @@
+{
+  "batches": {
+    "q2-ar-a": {
+      "2": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 275453,
+        "completed": 4,
+        "elapsed_ns": 91859682,
+        "emitted": 4,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 704793,
+        "restore_ns": 0,
+        "rounds_ns": 1080,
+        "select_ns": 261993,
+        "target_calls": 2,
+        "target_ns": 90878356,
+        "target_rows": 4,
+        "target_widths": {
+          "2": 2
+        },
+        "user_steps": 4
+      },
+      "3": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 479208,
+        "completed": 6,
+        "elapsed_ns": 103007100,
+        "emitted": 6,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 1009796,
+        "restore_ns": 0,
+        "rounds_ns": 1170,
+        "select_ns": 462610,
+        "target_calls": 2,
+        "target_ns": 101516926,
+        "target_rows": 6,
+        "target_widths": {
+          "3": 2
+        },
+        "user_steps": 6
+      },
+      "4": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 609256,
+        "completed": 8,
+        "elapsed_ns": 115036787,
+        "emitted": 8,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 815819,
+        "restore_ns": 0,
+        "rounds_ns": 1140,
+        "select_ns": 592976,
+        "target_calls": 2,
+        "target_ns": 113610572,
+        "target_rows": 8,
+        "target_widths": {
+          "4": 2
+        },
+        "user_steps": 8
+      },
+      "5": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 697093,
+        "completed": 10,
+        "elapsed_ns": 131037066,
+        "emitted": 10,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 1720956,
+        "restore_ns": 0,
+        "rounds_ns": 1420,
+        "select_ns": 677864,
+        "target_calls": 2,
+        "target_ns": 128617597,
+        "target_rows": 10,
+        "target_widths": {
+          "5": 2
+        },
+        "user_steps": 10
+      },
+      "6": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 813550,
+        "completed": 12,
+        "elapsed_ns": 144434242,
+        "emitted": 12,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 1223521,
+        "restore_ns": 0,
+        "rounds_ns": 1080,
+        "select_ns": 787061,
+        "target_calls": 2,
+        "target_ns": 142396091,
+        "target_rows": 12,
+        "target_widths": {
+          "6": 2
+        },
+        "user_steps": 12
+      },
+      "7": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 987276,
+        "completed": 14,
+        "elapsed_ns": 160641767,
+        "emitted": 14,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 1699529,
+        "restore_ns": 0,
+        "rounds_ns": 1170,
+        "select_ns": 967646,
+        "target_calls": 2,
+        "target_ns": 157953792,
+        "target_rows": 14,
+        "target_widths": {
+          "7": 2
+        },
+        "user_steps": 14
+      },
+      "8": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 121,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 55923843,
+        "completed": 968,
+        "elapsed_ns": 10575356576,
+        "emitted": 968,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 70588764,
+        "restore_ns": 0,
+        "rounds_ns": 19909,
+        "select_ns": 55277218,
+        "target_calls": 121,
+        "target_ns": 10448824060,
+        "target_rows": 968,
+        "target_widths": {
+          "8": 121
+        },
+        "user_steps": 968
+      }
+    },
+    "q2-mtp-a": {
+      "2": {
+        "accepted": 3,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 3263270,
+        "catchup_rows": 3,
+        "complete_ns": 976136,
+        "completed": 4,
+        "elapsed_ns": 129464525,
+        "emitted": 7,
+        "heads_ns": 10786077,
+        "keep_ns": 950,
+        "kept": 3,
+        "offered": 3,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 6039402,
+        "restore_ns": 0,
+        "rounds_ns": 10790907,
+        "select_ns": 529387,
+        "target_calls": 2,
+        "target_ns": 108394810,
+        "target_rows": 7,
+        "target_widths": {
+          "3": 1,
+          "4": 1
+        },
+        "user_steps": 4
+      },
+      "3": {
+        "accepted": 2,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 5128625,
+        "catchup_rows": 10,
+        "complete_ns": 7012659,
+        "completed": 6,
+        "elapsed_ns": 160144788,
+        "emitted": 8,
+        "heads_ns": 6440892,
+        "keep_ns": 1530,
+        "kept": 2,
+        "offered": 6,
+        "rejected": 4,
+        "replayed": 0,
+        "residual_ns": 5528685,
+        "restore_ns": 5062086,
+        "rounds_ns": 6447482,
+        "select_ns": 944066,
+        "target_calls": 2,
+        "target_ns": 136027337,
+        "target_rows": 12,
+        "target_widths": {
+          "6": 2
+        },
+        "user_steps": 6
+      },
+      "4": {
+        "accepted": 3,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 5348929,
+        "catchup_rows": 11,
+        "complete_ns": 7893958,
+        "completed": 8,
+        "elapsed_ns": 183576487,
+        "emitted": 11,
+        "heads_ns": 6485472,
+        "keep_ns": 1010,
+        "kept": 3,
+        "offered": 7,
+        "rejected": 4,
+        "replayed": 0,
+        "residual_ns": 5840418,
+        "restore_ns": 4969159,
+        "rounds_ns": 6492232,
+        "select_ns": 1355558,
+        "target_calls": 2,
+        "target_ns": 158000950,
+        "target_rows": 15,
+        "target_widths": {
+          "7": 1,
+          "8": 1
+        },
+        "user_steps": 8
+      },
+      "5": {
+        "accepted": 7,
+        "body_ns": 0,
+        "calls": 3,
+        "catchup_ns": 8184550,
+        "catchup_rows": 20,
+        "complete_ns": 14115845,
+        "completed": 15,
+        "elapsed_ns": 324915014,
+        "emitted": 22,
+        "heads_ns": 9858990,
+        "keep_ns": 1550,
+        "kept": 7,
+        "offered": 14,
+        "rejected": 7,
+        "replayed": 0,
+        "residual_ns": 7590736,
+        "restore_ns": 8698529,
+        "rounds_ns": 9869760,
+        "select_ns": 2587388,
+        "target_calls": 3,
+        "target_ns": 285154123,
+        "target_rows": 29,
+        "target_widths": {
+          "9": 1,
+          "10": 2
+        },
+        "user_steps": 15
+      },
+      "6": {
+        "accepted": 11,
+        "body_ns": 0,
+        "calls": 4,
+        "catchup_ns": 12383619,
+        "catchup_rows": 38,
+        "complete_ns": 23893448,
+        "completed": 24,
+        "elapsed_ns": 485505031,
+        "emitted": 35,
+        "heads_ns": 13315934,
+        "keep_ns": 2180,
+        "kept": 11,
+        "offered": 23,
+        "rejected": 12,
+        "replayed": 0,
+        "residual_ns": 9022870,
+        "restore_ns": 14981297,
+        "rounds_ns": 13327204,
+        "select_ns": 4207438,
+        "target_calls": 4,
+        "target_ns": 426877890,
+        "target_rows": 47,
+        "target_widths": {
+          "11": 1,
+          "12": 3
+        },
+        "user_steps": 24
+      },
+      "7": {
+        "accepted": 10,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 6712006,
+        "catchup_rows": 22,
+        "complete_ns": 10433735,
+        "completed": 14,
+        "elapsed_ns": 269541654,
+        "emitted": 24,
+        "heads_ns": 6796455,
+        "keep_ns": 2220,
+        "kept": 10,
+        "offered": 14,
+        "rejected": 4,
+        "replayed": 0,
+        "residual_ns": 7575817,
+        "restore_ns": 5096575,
+        "rounds_ns": 6802735,
+        "select_ns": 2611337,
+        "target_calls": 2,
+        "target_ns": 238017361,
+        "target_rows": 28,
+        "target_widths": {
+          "14": 2
+        },
+        "user_steps": 14
+      },
+      "8": {
+        "accepted": 292,
+        "body_ns": 0,
+        "calls": 77,
+        "catchup_ns": 274564333,
+        "catchup_rows": 907,
+        "complete_ns": 647399049,
+        "completed": 616,
+        "elapsed_ns": 11097549602,
+        "emitted": 908,
+        "heads_ns": 266644884,
+        "keep_ns": 47099,
+        "kept": 292,
+        "offered": 615,
+        "rejected": 323,
+        "replayed": 0,
+        "residual_ns": 116309783,
+        "restore_ns": 407205203,
+        "rounds_ns": 266880517,
+        "select_ns": 112668510,
+        "target_calls": 77,
+        "target_ns": 9792395920,
+        "target_rows": 1231,
+        "target_widths": {
+          "15": 1,
+          "16": 76
+        },
+        "user_steps": 616
+      }
+    },
+    "q4-ar-a": {
+      "2": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 362181,
+        "completed": 4,
+        "elapsed_ns": 113664290,
+        "emitted": 4,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 839760,
+        "restore_ns": 0,
+        "rounds_ns": 1520,
+        "select_ns": 343591,
+        "target_calls": 2,
+        "target_ns": 112460829,
+        "target_rows": 4,
+        "target_widths": {
+          "2": 2
+        },
+        "user_steps": 4
+      },
+      "3": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 512628,
+        "completed": 6,
+        "elapsed_ns": 120392027,
+        "emitted": 6,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 1210321,
+        "restore_ns": 0,
+        "rounds_ns": 920,
+        "select_ns": 496898,
+        "target_calls": 2,
+        "target_ns": 118668158,
+        "target_rows": 6,
+        "target_widths": {
+          "3": 2
+        },
+        "user_steps": 6
+      },
+      "4": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 656695,
+        "completed": 8,
+        "elapsed_ns": 137803713,
+        "emitted": 8,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 949917,
+        "restore_ns": 0,
+        "rounds_ns": 930,
+        "select_ns": 637735,
+        "target_calls": 2,
+        "target_ns": 136196171,
+        "target_rows": 8,
+        "target_widths": {
+          "4": 2
+        },
+        "user_steps": 8
+      },
+      "5": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 795360,
+        "completed": 10,
+        "elapsed_ns": 158494718,
+        "emitted": 10,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 1317148,
+        "restore_ns": 0,
+        "rounds_ns": 1060,
+        "select_ns": 777091,
+        "target_calls": 2,
+        "target_ns": 156381150,
+        "target_rows": 10,
+        "target_widths": {
+          "5": 2
+        },
+        "user_steps": 10
+      },
+      "6": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 948668,
+        "completed": 12,
+        "elapsed_ns": 179606824,
+        "emitted": 12,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 1408495,
+        "restore_ns": 0,
+        "rounds_ns": 1180,
+        "select_ns": 925958,
+        "target_calls": 2,
+        "target_ns": 177248481,
+        "target_rows": 12,
+        "target_widths": {
+          "6": 2
+        },
+        "user_steps": 12
+      },
+      "7": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 2,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 1217722,
+        "completed": 14,
+        "elapsed_ns": 200791027,
+        "emitted": 14,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 1620419,
+        "restore_ns": 0,
+        "rounds_ns": 1340,
+        "select_ns": 1192223,
+        "target_calls": 2,
+        "target_ns": 197951546,
+        "target_rows": 14,
+        "target_widths": {
+          "7": 2
+        },
+        "user_steps": 14
+      },
+      "8": {
+        "accepted": 0,
+        "body_ns": 0,
+        "calls": 121,
+        "catchup_ns": 0,
+        "catchup_rows": 0,
+        "complete_ns": 53237213,
+        "completed": 968,
+        "elapsed_ns": 13055063017,
+        "emitted": 968,
+        "heads_ns": 0,
+        "keep_ns": 0,
+        "kept": 0,
+        "offered": 0,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 63894624,
+        "restore_ns": 0,
+        "rounds_ns": 18629,
+        "select_ns": 52523493,
+        "target_calls": 121,
+        "target_ns": 12937912551,
+        "target_rows": 968,
+        "target_widths": {
+          "8": 121
+        },
+        "user_steps": 968
+      }
+    },
+    "q4-mtp-a": {
+      "2": {
+        "accepted": 2,
+        "body_ns": 0,
+        "calls": 1,
+        "catchup_ns": 1580541,
+        "catchup_rows": 2,
+        "complete_ns": 413029,
+        "completed": 2,
+        "elapsed_ns": 79855514,
+        "emitted": 4,
+        "heads_ns": 3235681,
+        "keep_ns": 390,
+        "kept": 2,
+        "offered": 2,
+        "rejected": 0,
+        "replayed": 0,
+        "residual_ns": 136867,
+        "restore_ns": 0,
+        "rounds_ns": 3237031,
+        "select_ns": 267862,
+        "target_calls": 1,
+        "target_ns": 74488046,
+        "target_rows": 4,
+        "target_widths": {
+          "4": 1
+        },
+        "user_steps": 2
+      },
+      "3": {
+        "accepted": 6,
+        "body_ns": 0,
+        "calls": 4,
+        "catchup_ns": 8994641,
+        "catchup_rows": 18,
+        "complete_ns": 9434831,
+        "completed": 12,
+        "elapsed_ns": 423326216,
+        "emitted": 18,
+        "heads_ns": 13021513,
+        "keep_ns": 500,
+        "kept": 6,
+        "offered": 12,
+        "rejected": 6,
+        "replayed": 0,
+        "residual_ns": 720102,
+        "restore_ns": 7281692,
+        "rounds_ns": 13024773,
+        "select_ns": 1275798,
+        "target_calls": 4,
+        "target_ns": 391151869,
+        "target_rows": 24,
+        "target_widths": {
+          "6": 4
+        },
+        "user_steps": 12
+      },
+      "4": {
+        "accepted": 1,
+        "body_ns": 0,
+        "calls": 1,
+        "catchup_ns": 2737973,
+        "catchup_rows": 6,
+        "complete_ns": 3252241,
+        "completed": 4,
+        "elapsed_ns": 121903399,
+        "emitted": 5,
+        "heads_ns": 3285640,
+        "keep_ns": 370,
+        "kept": 1,
+        "offered": 3,
+        "rejected": 2,
+        "replayed": 0,
+        "residual_ns": 269232,
+        "restore_ns": 2475990,
+        "rounds_ns": 3287040,
+        "select_ns": 481118,
+        "target_calls": 1,
+        "target_ns": 112356913,
+        "target_rows": 7,
+        "target_widths": {
+          "7": 1
+        },
+        "user_steps": 4
+      },
+      "6": {
+        "accepted": 8,
+        "body_ns": 0,
+        "calls": 3,
+        "catchup_ns": 9711904,
+        "catchup_rows": 27,
+        "complete_ns": 13576290,
+        "completed": 18,
+        "elapsed_ns": 357739225,
+        "emitted": 26,
+        "heads_ns": 10140802,
+        "keep_ns": 760,
+        "kept": 8,
+        "offered": 16,
+        "rejected": 8,
+        "replayed": 0,
+        "residual_ns": 1225381,
+        "restore_ns": 9777232,
+        "rounds_ns": 10145292,
+        "select_ns": 2394172,
+        "target_calls": 3,
+        "target_ns": 323080358,
+        "target_rows": 34,
+        "target_widths": {
+          "10": 1,
+          "12": 2
+        },
+        "user_steps": 18
+      },
+      "7": {
+        "accepted": 26,
+        "body_ns": 0,
+        "calls": 8,
+        "catchup_ns": 29022091,
+        "catchup_rows": 84,
+        "complete_ns": 47820284,
+        "completed": 56,
+        "elapsed_ns": 1086525598,
+        "emitted": 82,
+        "heads_ns": 27435472,
+        "keep_ns": 1870,
+        "kept": 26,
+        "offered": 55,
+        "rejected": 29,
+        "replayed": 0,
+        "residual_ns": 3767340,
+        "restore_ns": 35880275,
+        "rounds_ns": 27447171,
+        "select_ns": 7507334,
+        "target_calls": 8,
+        "target_ns": 978468712,
+        "target_rows": 111,
+        "target_widths": {
+          "13": 1,
+          "14": 7
+        },
+        "user_steps": 56
+      },
+      "8": {
+        "accepted": 290,
+        "body_ns": 0,
+        "calls": 69,
+        "catchup_ns": 272940768,
+        "catchup_rows": 829,
+        "complete_ns": 444919127,
+        "completed": 552,
+        "elapsed_ns": 10256717231,
+        "emitted": 842,
+        "heads_ns": 244619796,
+        "keep_ns": 25130,
+        "kept": 290,
+        "offered": 551,
+        "rejected": 261,
+        "replayed": 0,
+        "residual_ns": 39125758,
+        "restore_ns": 321032403,
+        "rounds_ns": 244728373,
+        "select_ns": 77938596,
+        "target_calls": 69,
+        "target_ns": 9255003205,
+        "target_rows": 1103,
+        "target_widths": {
+          "15": 1,
+          "16": 68
+        },
+        "user_steps": 552
+      }
+    }
+  },
+  "binary_sha256": "47371b0f5848b6f280535cc9e43f3c49ef14368966a6d01f3535ffa63dde7c31",
+  "instrumented": true,
+  "per_emitted_token": {
+    "q2": {
+      "2": {
+        "deltas_ns": {
+          "catchup_ns": 466181.4285714286,
+          "complete_ns": 70584.75,
+          "residual_ns": 686573.4642857143,
+          "rounds_ns": 1541288.142857143,
+          "target_ns": -7234616.142857144
+        },
+        "gap_without_predictor_and_restore_ns": -6477457.928571429,
+        "gap_without_predictor_ns": -6477457.928571429,
+        "mtp_minus_ar_ns": -4469988.357142858,
+        "nested_deltas_ns": {
+          "heads_ns": 1540868.142857143,
+          "restore_ns": 0.0,
+          "select_ns": 10128.46428571429
+        }
+      },
+      "3": {
+        "deltas_ns": {
+          "catchup_ns": 641078.125,
+          "complete_ns": 796714.375,
+          "residual_ns": 522786.2916666666,
+          "rounds_ns": 805740.25,
+          "target_ns": 83929.45833333209
+        },
+        "gap_without_predictor_and_restore_ns": 770669.375,
+        "gap_without_predictor_ns": 1403430.125,
+        "mtp_minus_ar_ns": 2850248.5,
+        "nested_deltas_ns": {
+          "heads_ns": 805111.5,
+          "restore_ns": 632760.75,
+          "select_ns": 40906.58333333333
+        }
+      },
+      "4": {
+        "deltas_ns": {
+          "catchup_ns": 486266.2727272727,
+          "complete_ns": 641475.5454545454,
+          "residual_ns": 428969.71590909094,
+          "rounds_ns": 590060.4090909091,
+          "target_ns": 162401.2272727266
+        },
+        "gap_without_predictor_and_restore_ns": 781104.761363636,
+        "gap_without_predictor_ns": 1232846.4886363633,
+        "mtp_minus_ar_ns": 2309173.170454545,
+        "nested_deltas_ns": {
+          "heads_ns": 589588.3636363636,
+          "restore_ns": 451741.7272727273,
+          "select_ns": 49110.545454545456
+        }
+      },
+      "5": {
+        "deltas_ns": {
+          "catchup_ns": 372025.0,
+          "complete_ns": 571920.0181818182,
+          "residual_ns": 172937.85454545452,
+          "rounds_ns": 448483.45454545453,
+          "target_ns": 99791.34545454569
+        },
+        "gap_without_predictor_and_restore_ns": 449261.53636363737,
+        "gap_without_predictor_ns": 844649.2181818192,
+        "mtp_minus_ar_ns": 1665157.6727272738,
+        "nested_deltas_ns": {
+          "heads_ns": 448135.9090909091,
+          "restore_ns": 395387.6818181818,
+          "select_ns": 49822.14545454546
+        }
+      },
+      "6": {
+        "deltas_ns": {
+          "catchup_ns": 353817.6857142857,
+          "complete_ns": 614874.1095238095,
+          "residual_ns": 155836.20238095237,
+          "rounds_ns": 380687.2571428571,
+          "target_ns": 330170.2261904776
+        },
+        "gap_without_predictor_and_restore_ns": 672843.48095238,
+        "gap_without_predictor_ns": 1100880.5380952372,
+        "mtp_minus_ar_ns": 1835385.4809523802,
+        "nested_deltas_ns": {
+          "heads_ns": 380455.2571428571,
+          "restore_ns": 428037.0571428572,
+          "select_ns": 54624.09761904762
+        }
+      },
+      "7": {
+        "deltas_ns": {
+          "catchup_ns": 279666.9166666667,
+          "complete_ns": 364219.24404761905,
+          "residual_ns": 194264.1130952381,
+          "rounds_ns": 283363.72023809527,
+          "target_ns": -1365023.6726190485
+        },
+        "gap_without_predictor_and_restore_ns": -1018897.6071428576,
+        "gap_without_predictor_ns": -806540.315476191,
+        "mtp_minus_ar_ns": -243509.6785714291,
+        "nested_deltas_ns": {
+          "heads_ns": 283185.625,
+          "restore_ns": 212357.29166666666,
+          "select_ns": 39688.136904761894
+        }
+      },
+      "8": {
+        "deltas_ns": {
+          "catchup_ns": 302383.62665198237,
+          "complete_ns": 655221.9822741837,
+          "residual_ns": 55172.1978100994,
+          "rounds_ns": 293900.7070803146,
+          "target_ns": -9662.72699967213
+        },
+        "gap_without_predictor_and_restore_ns": 252267.57312866213,
+        "gap_without_predictor_ns": 700731.4530846092,
+        "mtp_minus_ar_ns": 1297015.7868169062,
+        "nested_deltas_ns": {
+          "heads_ns": 293661.7665198238,
+          "restore_ns": 448463.8799559471,
+          "select_ns": 66979.69806495067
+        }
+      }
+    },
+    "q4": {
+      "2": {
+        "deltas_ns": {
+          "catchup_ns": 395135.25,
+          "complete_ns": 12712.0,
+          "residual_ns": -175723.25,
+          "rounds_ns": 808877.75,
+          "target_ns": -9493195.75
+        },
+        "gap_without_predictor_and_restore_ns": -9656207.0,
+        "gap_without_predictor_ns": -9656207.0,
+        "mtp_minus_ar_ns": -8452194.0,
+        "nested_deltas_ns": {
+          "heads_ns": 808920.25,
+          "restore_ns": 0.0,
+          "select_ns": -18932.25
+        }
+      },
+      "3": {
+        "deltas_ns": {
+          "catchup_ns": 499702.27777777775,
+          "complete_ns": 438719.27777777775,
+          "residual_ns": -161714.5,
+          "rounds_ns": 723445.1666666666,
+          "target_ns": 1952633.055555556
+        },
+        "gap_without_predictor_and_restore_ns": 1825099.3888888909,
+        "gap_without_predictor_ns": 2229637.8333333354,
+        "mtp_minus_ar_ns": 3452785.27777778,
+        "nested_deltas_ns": {
+          "heads_ns": 723417.3888888889,
+          "restore_ns": 404538.44444444444,
+          "select_ns": -11938.666666666657
+        }
+      },
+      "4": {
+        "deltas_ns": {
+          "catchup_ns": 547594.6,
+          "complete_ns": 568361.325,
+          "residual_ns": -64893.225,
+          "rounds_ns": 657291.75,
+          "target_ns": 5446861.2250000015
+        },
+        "gap_without_predictor_and_restore_ns": 5455131.325000001,
+        "gap_without_predictor_ns": 5950329.325000001,
+        "mtp_minus_ar_ns": 7155215.675000001,
+        "nested_deltas_ns": {
+          "heads_ns": 657128.0,
+          "restore_ns": 495198.0,
+          "select_ns": 16506.725000000006
+        }
+      },
+      "6": {
+        "deltas_ns": {
+          "catchup_ns": 373534.76923076925,
+          "complete_ns": 443109.3333333333,
+          "residual_ns": -70244.54487179487,
+          "rounds_ns": 390105.2051282051,
+          "target_ns": -2344539.134615384
+        },
+        "gap_without_predictor_and_restore_ns": -2347721.730769231,
+        "gap_without_predictor_ns": -1971674.3461538465,
+        "mtp_minus_ar_ns": -1208034.371794872,
+        "nested_deltas_ns": {
+          "heads_ns": 390030.8461538461,
+          "restore_ns": 376047.3846153846,
+          "select_ns": 14920.371794871797
+        }
+      },
+      "7": {
+        "deltas_ns": {
+          "catchup_ns": 353927.93902439025,
+          "complete_ns": 496194.0522648083,
+          "residual_ns": -69801.04355400697,
+          "rounds_ns": 334625.8832752613,
+          "target_ns": -2206850.8745644614
+        },
+        "gap_without_predictor_and_restore_ns": -2218022.1951219523,
+        "gap_without_predictor_ns": -1780457.8658536596,
+        "mtp_minus_ar_ns": -1091904.043554008,
+        "nested_deltas_ns": {
+          "heads_ns": 334578.9268292683,
+          "restore_ns": 437564.3292682927,
+          "select_ns": 6394.06794425087
+        }
+      },
+      "8": {
+        "deltas_ns": {
+          "catchup_ns": 324157.6817102138,
+          "complete_ns": 473410.3933840129,
+          "residual_ns": -19539.19689444652,
+          "rounds_ns": 290632.02951208263,
+          "target_ns": -2373921.872241907
+        },
+        "gap_without_predictor_and_restore_ns": -2301324.3135195626,
+        "gap_without_predictor_ns": -1920050.6757523417,
+        "mtp_minus_ar_ns": -1305260.9645300452,
+        "nested_deltas_ns": {
+          "heads_ns": 290522.32304038,
+          "restore_ns": 381273.6377672209,
+          "select_ns": 38303.84638846902
+        }
+      }
+    }
+  },
+  "plan_sha256": "056b651ffaaa9465e468e74a021cdc48969f2460580cd47404f6eccd9826f3eb",
+  "promoted": false,
+  "release_sha256": "45287f2c144ef51452abf5773bdb8de08a453a1fa1be07742152f50fc8de5755",
+  "source": "b766f096211f1e9b36a00c7a0cb261d9eddb9d18",
+  "strong_sha256": "d74b51e11525e1a5a3f653337b40b22054596c291b20ea00f104c4cd6f5b4900",
+  "verified_files": 38
+}

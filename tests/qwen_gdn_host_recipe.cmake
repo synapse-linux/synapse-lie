@@ -10,15 +10,41 @@ set(executor src/models/qwen38_flash_next/kernels/rocm/executor.cpp)
 set(batch src/models/qwen38_flash_next/kernels/rocm/batch.cpp)
 set(LIE_QWEN_Q2_OPTIMIZED ON)
 set(LIE_HIP_ARCHITECTURE gfx1151)
+lie_qwen_numerical_identity(ON native_identity)
+if(NOT native_identity MATCHES "/q2-native-gdn-")
+  message(FATAL_ERROR "Native Q2 GDN selection lost its checkpoint identity")
+endif()
 lie_variant_files(ON ON selected changed)
 string(JSON code GET "${changed}" "${executor}")
 string(JSON batch_code GET "${changed}" "${batch}")
+string(JSON engine_code GET "${changed}" "src/models/qwen38_flash_next/engine.cpp")
+file(READ "${REPOSITORY}/adapters/gufo.cpp" adapter)
+if(NOT native_identity MATCHES "/halo-prompt-" OR
+   code MATCHES "share_mtp_prompt|q2_mtp_panel|retain_q2_residual|share_late_q4" OR
+   engine_code MATCHES "MTP_(PREFILL|TARGET_PREFILL|LATE_|C8_HC|C8_PANEL16|GDN_PANEL16)")
+  message(FATAL_ERROR "The target prompt must have one numerical identity and no decoder policy")
+endif()
+foreach(guard "exec.lie_c1_q2_native_gdn = LIE_QWEN_F32_HEAD_PAIR_ENABLED &&\n            options.decode_concurrency == 1 && !static_cast<bool>(m->vision_ && *m->vision_)"
+              "const bool c8_default = lie_qwen_q2_mtp_c8_default("
+              "exec.lie_q2_verify_gdn_pair = lie_kernel_variant_enabled(\n            c8_default, std::getenv(\"LIE_DIAG_QWEN_GDN_PAIR\"))"
+              "exec.lie_q2_verify_gdn_narrow = c8_default && exec.lie_q2_verify_gdn_pair &&\n            lie_kernel_variant_enabled(false, std::getenv(\"LIE_DIAG_QWEN_GDN_NARROW\"))"
+              "exec.lie_q2_verify_hc_up = lie_kernel_variant_enabled(\n            c8_default, std::getenv(\"LIE_DIAG_QWEN_BATCH_HC_UP\"))"
+              "options.decode_concurrency, options.max_context, options.lie_prefill_capacity,"
+              "static_cast<bool>(m->vision_ && *m->vision_));"
+)
+  string(FIND "${engine_code}" "${guard}" at)
+  if(at LESS 0)
+    message(FATAL_ERROR "Q2 target or decode selection lost ${guard}")
+  endif()
+endforeach()
 string(REGEX MATCHALL "lie_qwen_gdn_host_route_make\\(" calls "${code}")
 list(LENGTH calls count)
 if(NOT count EQUAL 1)
   message(FATAL_ERROR "Selected GDN host route count changed")
 endif()
 foreach(fragment "gdn_route.probe_convolved_f16" "DenseF16Route(l.ssm_in, n_tokens)"
+                 "native_q2_gdn = !gdn_window8 && lie_qwen_ssm_q2_native_chunk(\n        options_.lie_c1_q2_native_gdn, q2_panel, start_pos, n, session.max_context_) &&\n        Q4PrefillPlan(true).fused_gdn"
+                 "profile_panel_gdn || native_q2_gdn, panel_gdn_override"
                  "gdn_route.tiled && !half_output ? s_.x_q8t : nullptr"
                  "gdn_route.row_split"
                  "gdn_route.output == LIE_QWEN_GDN_OUTPUT_SKIP"
@@ -27,22 +53,22 @@ foreach(fragment "gdn_route.probe_convolved_f16" "DenseF16Route(l.ssm_in, n_toke
                  "GatedDeltaNet(" "DenseF16SsmGemm(" "DenseF16Gemm(" "W8A8Gemm("
                  "q4_fixed_prefill_position = start_pos == 0"
                  "allow_q4_fixed_continuation && start_pos <= 6144"
-                 "const bool optimized_prompt = prefill_phase && !speculative &&"
-                 "(!session.mtp_enabled_ || share_mtp_prompt)"
+                 "const bool optimized_prompt = prefill_phase && !speculative && !correction_hidden &&\n      !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0 &&\n      MtpTracePosition() == UINT32_MAX && lie_gufo::activation_observer == nullptr;"
+                 "const bool prepare_next = prefill_phase ? optimized_prompt : !session.mtp_enabled_ && !speculative;"
+                 "optimized_prompt && !speculative && !correction_hidden"
                  "enable_packed_ssm && optimized_prompt && q4_fixed_prefill_position"
                  "true, std::getenv(\"LIE_DIAG_QWEN_Q2_GDN_PANEL16\")"
-                 "q2_panel_enabled && !session.mtp_enabled_"
                  "((start_pos <= 6144 && start_pos % 2048 == 0) || q2_late_panel)"
                  "true, std::getenv(\"LIE_DIAG_QWEN_LATE_GDN_PANEL16\")"
                  "late_panel_enabled && !speculative"
                  "start_pos >= 8192 && start_pos % 2048 == 0"
                  "q2_late_panel = late_panel_position && start_pos < q2_panel_limit"
                  "#if LIE_QWEN_ATTENTION_QK_TAGGED_MODEL_DEFAULT\n    constexpr std::uint32_t q2_panel_limit = 32768;\n    constexpr std::uint32_t q4_panel_limit = 262144;\n#else\n    constexpr std::uint32_t q2_panel_limit = 262144;\n    constexpr std::uint32_t q4_panel_limit = 262144;"
-                 "q4_late_panel = late_panel_position && start_pos < q4_panel_limit &&\n        !session.mtp_enabled_"
+                 "q4_late_panel = late_panel_position && start_pos < q4_panel_limit &&\n        optimized_prompt"
                  "q4_fixed_prefill_position || q4_late_panel"
                  "MtpTracePosition() == UINT32_MAX && (q4_panel || q2_panel)"
                  "true, std::getenv(\"LIE_DIAG_QWEN_Q4_LATE_RESIDUAL\")"
-                 "late_residual_enabled && !session.mtp_enabled_"
+                 "late_residual_enabled && optimized_prompt"
                  "start_pos < 262144 && start_pos % 2048 == 0"
                  "(q4_fixed_prefill_position || late_residual) && n == 2048 && next_norm"
                  "SSM output F16 GEMM failed" "W8A8 GEMM failed"
@@ -59,7 +85,7 @@ if(panel_begin LESS 0 OR panel_end LESS panel_begin)
 endif()
 math(EXPR panel_length "${panel_end} - ${panel_begin}")
 string(SUBSTRING "${code}" ${panel_begin} ${panel_length} panel_code)
-set(q2_probe "const bool q2_panel = q2_panel_enabled && !session.mtp_enabled_ &&")
+set(q2_probe "const bool q2_panel = q2_panel_enabled && optimized_prompt &&")
 set(q4_probe "const bool q4_late_panel = late_panel_position && start_pos < q4_panel_limit &&")
 string(FIND "${panel_code}" "${q2_probe}" q2_begin)
 string(FIND "${panel_code}" "${q4_probe}" q4_begin)
@@ -70,7 +96,7 @@ math(EXPR q2_length "${q4_begin} - ${q2_begin}")
 string(SUBSTRING "${panel_code}" ${q2_begin} ${q2_length} q2_code)
 string(SUBSTRING "${panel_code}" ${q4_begin} -1 q4_code)
 foreach(model q2 q4)
-  foreach(guard "!session.mtp_enabled_" "!correction_hidden && first_layer == 0 && end_layer == c.num_layers"
+  foreach(guard "optimized_prompt" "!correction_hidden && first_layer == 0 && end_layer == c.num_layers"
                 "lie_gufo::activation_observer == nullptr")
     string(FIND "${${model}_code}" "${guard}" at)
     if(at LESS 0)
@@ -96,19 +122,34 @@ foreach(guard "l.ffn_gate_exps.type == GgmlType::kQ4_K"
     message(FATAL_ERROR "Panel16 Q4 or shared request lost the guard ${guard}")
   endif()
 endforeach()
-foreach(fragment "GatedDeltaNetBatch(" "DenseBatch(l.linear ? l.ssm_out : l.attn_out"
-                 "true, false))")
+# Guarded batches defer the projection until all session rows are bound.
+# Verify both recurrent launches and the grouped and ordinary consumers in order.
+set(previous -1)
+foreach(fragment "else if (!LinearAttention(l, session.linear_[il], s_.mixed,\n                                      s_.block_out, n, item.speculative, error,\n                                      true, false))"
+                 "if (l.linear && batch_gdn && gdn_active != 0)"
+                 "if (!(deferred_pair\n              ? lie_hip_qwen_gdn_pair_batch(group, items.size(), gdn_active, &params, stream_)"
+                 ": lie_hip_qwen_gdn_batch(group, items.size(), max_tokens, gdn_active, &params, stream_)"
+                 "const auto& projection = l.linear ? l.ssm_out : l.attn_out"
+                 "const float* values = l.linear ? base.gdn_out : base.ctx"
+                 "grouped_output && lie_qwen_vector_target_output_plan_make(&request, &output_plan)"
+                 "lie_hip_qwen_q8_target_output(projection.data, base.x_q8t, base.block_out,"
+                 "else if (!DenseBatch(projection, values, base.block_out, rows, error))")
   string(FIND "${batch_code}" "${fragment}" at)
-  if(at LESS 0)
+  if(at LESS_EQUAL previous)
     message(FATAL_ERROR "Batched GDN numerical/deferred-output path lost ${fragment}")
   endif()
+  set(previous ${at})
 endforeach()
 set(LIE_QWEN_Q2_OPTIMIZED OFF)
+lie_qwen_numerical_identity(ON legacy_identity)
+if(legacy_identity MATCHES "/q2-native-gdn-|/halo-prompt-")
+  message(FATAL_ERROR "Format-only source acquired native Q2 GDN checkpoint identity")
+endif()
 lie_variant_files(ON ON format_only changed)
 string(JSON code GET "${changed}" "${executor}")
 string(JSON batch_code GET "${changed}" "${batch}")
 if(code MATCHES "lie_qwen_gdn_host_route_make" OR
-   code MATCHES "q4_late_panel|late_residual_enabled" OR
+   code MATCHES "q4_late_panel|late_residual_enabled|lie_c1_q2_mtp_gdn_panel16|lie_c1_q2_native_gdn|lie_c8_q2_mtp_" OR
    batch_code MATCHES "lie_qwen_gdn_host_route_make")
   message(FATAL_ERROR "Format-only source acquired selected GDN host route")
 endif()

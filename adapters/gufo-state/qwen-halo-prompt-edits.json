@@ -1,0 +1,22 @@
+{
+  "SPDX-License-Identifier": "MIT",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "purpose": "Select the same target prompt for lazy and ordinary Halo text sessions. Keep decode and panel memory admission independent.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "  const auto& layers = model_->layers();\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res",
+      "new": "  // Target prompt selection is independent of the next decode strategy.\n  const bool optimized_prompt = prefill_phase && !speculative && !correction_hidden &&\n      !session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0 &&\n      MtpTracePosition() == UINT32_MAX && lie_gufo::activation_observer == nullptr;\n  const auto& layers = model_->layers();\n  bool normed = false;  ///< xn holds the next mixer's grouped norm of res"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
+      "old": "    // MTP keeps its prior prefill route pending separate phase admission.\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32(), n, &l.hc_ffn,\n                    session.mtp_enabled_ || speculative ? nullptr : &next_inject,",
+      "new": "    const bool prepare_next = prefill_phase ? optimized_prompt : !session.mtp_enabled_ && !speculative;\n    CombinePrepared(s_.res, l.hc_ffn.norm.f32(), n, &l.hc_ffn,\n                    prepare_next ? &next_inject : nullptr,"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "        const bool allow_mtp_target_panels = false;",
+      "new": "        // The target may borrow panels regardless of predictor presence.\n        // SessionBytes still budgets the actual decode mode.\n        const bool allow_mtp_target_panels = true;"
+    }
+  ]
+}

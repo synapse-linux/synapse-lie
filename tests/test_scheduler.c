@@ -5,7 +5,12 @@
 #include <stdio.h>
 #include <string.h>
 int main(void) {
-    lie_scheduler s;lie_scheduler_init(&s);
+    lie_scheduler s;
+    for(unsigned width=2;width<=LIE_SCHEDULER_ROWS;++width){
+        lie_scheduler_init(&s,width);
+        assert(s.info.mode==LIE_SCHEDULE_COLD_EXCLUSIVE&&s.info.revision==1&&s.info.counters_exact);
+    }
+    lie_scheduler_init(&s,1);
     assert(s.info.mode==LIE_SCHEDULE_FAIR&&s.info.revision==1&&s.info.counters_exact);
     assert(lie_scheduler_pick(0,0)==LIE_SCHEDULER_ROWS);
     assert(lie_scheduler_pick(256,0)==LIE_SCHEDULER_ROWS);

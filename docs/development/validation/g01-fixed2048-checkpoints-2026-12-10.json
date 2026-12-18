@@ -1,0 +1,943 @@
+{
+  "schema": "synapse-lie.g01-fixed2048-checkpoints.v1",
+  "date": "2026-12-10",
+  "status": "development-checkpoints",
+  "release_master": "34b186381e27c945fa8db5e2522749593139c013",
+  "protocol": {
+    "physical_prompt": 2048,
+    "chunk": 2048,
+    "capacity": 4096,
+    "users": 1,
+    "cache": "off",
+    "timer": "completed executor calls",
+    "order": "ABBA",
+    "unit": "tokens/s"
+  },
+  "rows": [
+    {
+      "case": "Halo Antirez Q2 MTP",
+      "tg_tokens": 128,
+      "control": [
+        1403.76,
+        35.297
+      ],
+      "candidate": [
+        1518.72,
+        35.291
+      ],
+      "candidate_commit": "3eec6e2731b0f66cb1e929b8110f91ba001cb74f",
+      "plan": "17baa2cecc8a3dcf10a22c4845ac5621d097c82a59f2ae005cde481ac51a6136",
+      "aggregation": "harmonic mean of paired rates"
+    },
+    {
+      "case": "Halo Antirez Q4 MTP",
+      "tg_tokens": 128,
+      "control": [
+        1469.39,
+        33.67
+      ],
+      "candidate": [
+        1599.55,
+        33.683
+      ],
+      "candidate_commit": "3eec6e2731b0f66cb1e929b8110f91ba001cb74f",
+      "plan": "17baa2cecc8a3dcf10a22c4845ac5621d097c82a59f2ae005cde481ac51a6136",
+      "aggregation": "harmonic mean of paired rates"
+    },
+    {
+      "case": "Halo Antirez Q2 MTP · dense F32 finalization",
+      "tg_tokens": 128,
+      "control": [
+        1523.62,
+        34.543
+      ],
+      "candidate": [
+        1592.17,
+        35.253
+      ],
+      "candidate_commit": "6a144ea6b55f2b02f4c3261f1f8a7a2a7b329379",
+      "plan": "e092968d062ddeeffb9e8706fb35ebcf300de7c3b9ff59bd3c8938150b941fae",
+      "aggregation": "harmonic mean of paired rates"
+    },
+    {
+      "case": "Halo Antirez Q4 MTP · dense F32 finalization",
+      "tg_tokens": 128,
+      "control": [
+        1598.0,
+        33.125
+      ],
+      "candidate": [
+        1668.3,
+        33.681
+      ],
+      "candidate_commit": "6a144ea6b55f2b02f4c3261f1f8a7a2a7b329379",
+      "plan": "e092968d062ddeeffb9e8706fb35ebcf300de7c3b9ff59bd3c8938150b941fae",
+      "aggregation": "harmonic mean of paired rates"
+    },
+    {
+      "case": "Halo Antirez Q2 MTP · verified short default",
+      "tg_tokens": 128,
+      "control": [
+        1518.05,
+        34.587
+      ],
+      "candidate": [
+        1586.27,
+        35.374
+      ],
+      "candidate_commit": "868fa36c68f0f6e588d18c41db72816e5893d42a",
+      "plan": "1b2941e3a712e8eb87a3e0ae01aadd74ea376efc87a098769b24ab0e543280a3",
+      "aggregation": "harmonic mean of paired rates"
+    },
+    {
+      "case": "Halo Antirez Q4 MTP · verified short default",
+      "tg_tokens": 128,
+      "control": [
+        1598.77,
+        32.647
+      ],
+      "candidate": [
+        1665.6,
+        33.565
+      ],
+      "candidate_commit": "868fa36c68f0f6e588d18c41db72816e5893d42a",
+      "plan": "1b2941e3a712e8eb87a3e0ae01aadd74ea376efc87a098769b24ab0e543280a3",
+      "aggregation": "harmonic mean of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · IQ2 kernel only",
+      "tg_tokens": 32,
+      "control": [
+        1118.44,
+        29.205
+      ],
+      "candidate": [
+        1916.44,
+        29.177
+      ],
+      "candidate_commit": "68a47c4b3",
+      "plan": "e80d78055077e0ac421d8847163e92939a216f2167040b02cf1dec7438e25e71",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · restore original weight precision",
+      "tg_tokens": 32,
+      "control": [
+        1917.22,
+        28.998
+      ],
+      "candidate": [
+        1794.73,
+        28.876
+      ],
+      "candidate_commit": "b4e6d6e84",
+      "plan": "c7440f39c7386abfaabd0600061b393a787c07adc23acba6d4b1377a1e44ea6b",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · original Q2_K down kernel",
+      "tg_tokens": 32,
+      "control": [
+        1798.45,
+        28.971
+      ],
+      "candidate": [
+        1923.87,
+        28.928
+      ],
+      "candidate_commit": "8d0cc364cbb8f74e2f43b2662c50d43a77a65cf9",
+      "plan": "af4c0c42c48b04740968d541b38cbfab38cbb8af5cad5c335e3f85fb62e4d928",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · original Q8 warp geometry",
+      "tg_tokens": 32,
+      "control": [
+        1924.19,
+        28.941
+      ],
+      "candidate": [
+        1952.71,
+        28.817
+      ],
+      "candidate_commit": "ebf7222e9ee0fd9cb72d97930773d3b8c03136d1",
+      "plan": "cb37ad47daf633360aa17fce3bfe337ea51a7ec61e764106bbf5d4c4fe7af801",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · GDN Q8 without code preparation",
+      "tg_tokens": 32,
+      "control": [
+        1952.29,
+        28.853
+      ],
+      "candidate": [
+        1751.12,
+        28.826
+      ],
+      "candidate_commit": "62e5475054926e50b60dae1f310e7d9f18d33dac",
+      "plan": "6f1305ab13d51f4452017edd165c99ea132a0797565348402f4c0e49924eff96",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · GDN Q8 with startup code preparation",
+      "tg_tokens": 32,
+      "control": [
+        1951.54,
+        28.786
+      ],
+      "candidate": [
+        2056.09,
+        28.85
+      ],
+      "candidate_commit": "2d10a7cb1d17e892d392c0cf0df41a8fa5dbf7ab",
+      "plan": "7baa5f3190a06630191317123c8dbabb8c8e30e5b69bb5f89122befb0baf8393",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · corrected PLE token history order",
+      "tg_tokens": 32,
+      "control": [
+        2073.99,
+        28.765
+      ],
+      "candidate": [
+        2054.66,
+        28.883
+      ],
+      "candidate_commit": "76d831b0abf3cc0a93d03a6d11fb7f791175cace",
+      "plan": "8d8298be60d4fa9bc7332e2ccec516c4b3957036987d27b31f5b03887701112f",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · original F16 complete-tile HC",
+      "tg_tokens": 32,
+      "control": [
+        2066.74,
+        28.795
+      ],
+      "candidate": [
+        2167.46,
+        28.75
+      ],
+      "candidate_commit": "16a46f79f5812c3b5ee0c840fa22d0e81730a275",
+      "plan": "7bc3e7a6a93ad7f76d6f42e92a063dec7c48037a77e790dfcec9983fa4caa5e1",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · original Q8 GDN output projection",
+      "tg_tokens": 32,
+      "control": [
+        2164.78,
+        28.777
+      ],
+      "candidate": [
+        2206.9,
+        28.733
+      ],
+      "candidate_commit": "1c971bb322ad121194ecb66075ba7ab8597afc45",
+      "plan": "d1c32007a48362520d4ec94914039a81daf56631adb380c95c0a10e84fa7e574",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · original F16 exact-subset HC-down",
+      "tg_tokens": 32,
+      "control": [
+        2210.55,
+        28.729
+      ],
+      "candidate": [
+        2243.43,
+        28.752
+      ],
+      "candidate_commit": "c29c9b52c73c0c0ff94798a6e5af8691749f0b56",
+      "plan": "8fa8e2b9a475a16bf9f815e3162ab8e201153f11c1b1dcef476afd619506d0d1",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · packed Q8 QSA candidate",
+      "tg_tokens": 32,
+      "control": [
+        2265.76,
+        28.766
+      ],
+      "candidate": [
+        2272.71,
+        28.604
+      ],
+      "candidate_commit": "ff94a388e8928dab9561011f0bafa988ac4dcc96",
+      "plan": "f0c9f2f00675e7505aa86dab22b7d93be208451ea5705c915d5f7595f6cc20a5",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · direct typed GDN prefill",
+      "tg_tokens": 32,
+      "control": [
+        2259.7,
+        28.611
+      ],
+      "candidate": [
+        2291.2,
+        28.679
+      ],
+      "candidate_commit": "6422f3ec0fdaec0e7c57ec8d220c1e31fa8d0adf",
+      "plan": "c7968988d008bef81c2f7a818c5ff4737bd60640b84b5e63b0b1216dad2386c1",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · guarded Q8 QSA output candidate",
+      "tg_tokens": 32,
+      "control": [
+        2297.72,
+        28.739
+      ],
+      "candidate": [
+        2304.43,
+        28.521
+      ],
+      "candidate_commit": "6606f2bc71a5a70c78d4c73f014a8e1934e88e01",
+      "plan": "b4c500e082d718af6ed9fea9e02403628de07c5776acf38364cb9c430735c664",
+      "aggregation": "median of four samples per arm; failed paired gain gate"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · original F16 HC injection",
+      "tg_tokens": 32,
+      "control": [
+        2334.54,
+        28.476
+      ],
+      "candidate": [
+        2352.78,
+        28.457
+      ],
+      "candidate_commit": "2377ba06e9e98561eeb99131903ff6410a3620c5",
+      "plan": "0d5005536abd9b26016cc6fc9e135874f0907d762182799f63b8a80af6f1fe72",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · parallel HC write and normalization",
+      "tg_tokens": 32,
+      "control": [
+        2356.55,
+        28.47
+      ],
+      "candidate": [
+        2375.68,
+        28.495
+      ],
+      "candidate_commit": "41bb5d70b927884a46435e92fe65997efbfcd904",
+      "plan": "9de92570e1fa4fe9f13870544c14f32e2c0add989cb9d1f47b8a1688081b6192",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · exact F32 decode with workspace reclaim",
+      "tg_tokens": 32,
+      "control": [
+        2353.46,
+        28.39
+      ],
+      "candidate": [
+        2369.44,
+        29.041
+      ],
+      "candidate_commit": "d87b05bce9f1cd93042cc4ae5d168cb8473bede1",
+      "plan": "7752f5c9930e207bc924b9d9b82d668c01bb2f2f8eda105bf8835b4d5df05b03",
+      "aggregation": "median of paired rates"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · native versus integrated without exact F32",
+      "tg_tokens": 32,
+      "control": [
+        2398.05,
+        29.144
+      ],
+      "candidate": [
+        2372.27,
+        28.482
+      ],
+      "control_build_id": "spark-sharedpair-7382bac21",
+      "candidate_commit": "41bb5d70b927884a46435e92fe65997efbfcd904",
+      "plan": "bfef7db7b5dc67ff6f3984cc0b683e659b5881582da9323e68a1b3983c31d7b5",
+      "order": "ABBA and BAAB",
+      "aggregation": "median of four samples per arm"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · native versus guarded release preset",
+      "tg_tokens": 32,
+      "control": [
+        2386.49,
+        29.213
+      ],
+      "candidate": [
+        2374.31,
+        28.94
+      ],
+      "control_build_id": "spark-sharedpair-7382bac21",
+      "candidate_commit": "1908d8a84f6b278d26f01a0c8a209ee83056cdb5",
+      "plan": "d59b8632c493e279b456af8ff68dfb83c857f2a170f590dc5212547b60a72104",
+      "order": "ABBA and BAAB",
+      "aggregation": "median of four samples per arm"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · packed shared down with joined gate/up",
+      "tg_tokens": 32,
+      "control": [
+        2400.26,
+        29.018
+      ],
+      "candidate": [
+        2404.29,
+        28.963
+      ],
+      "control_build_id": "dd0a767965d2c14155d3556eaf34143518e12890",
+      "candidate_commit": "dd0a767965d2c14155d3556eaf34143518e12890",
+      "plan": "8465a42f15a615c34435ed5e47f349ed3e9140c33a0de2e49e908857ea318c02",
+      "order": "ABBA and BAAB",
+      "aggregation": "median of four samples per arm"
+    },
+    {
+      "case": "Spark Antirez Q2 AR · native versus combined Q8 candidate",
+      "tg_tokens": 32,
+      "control": [
+        2410.07,
+        29.153
+      ],
+      "candidate": [
+        2409.57,
+        28.968
+      ],
+      "control_build_id": "spark-sharedpair-7382bac21",
+      "candidate_commit": "dd0a767965d2c14155d3556eaf34143518e12890",
+      "plan": "c0823504cd62e6721884e4fb53dfbe3cdd732a0b9cab1335d46cd6bcca988ab2",
+      "order": "ABBA and BAAB",
+      "aggregation": "median of four samples per arm"
+    },
+    {
+      "case": "Spark Antirez Q4 AR · exact grouped prefill candidate",
+      "tg_tokens": 32,
+      "control": [
+        141.77,
+        25.867
+      ],
+      "candidate": [
+        316.82,
+        26.23
+      ],
+      "control_build_id": "953b874a27940d4ac67a51f74e57befed1c64ab4",
+      "candidate_commit": "953b874a27940d4ac67a51f74e57befed1c64ab4",
+      "plan": "71cdfc9655360f105624fb0cf655ecbf2d7e0a710a005c2b4a63e640f538e3e3",
+      "order": "ABBA",
+      "aggregation": "median of two timed samples per arm; one warmup per process"
+    },
+    {
+      "case": "Spark Antirez Q4 AR · shared Q8 matrix prefill",
+      "tg_tokens": 32,
+      "control": [
+        316.3317348998893,
+        26.09873442673591
+      ],
+      "candidate": [
+        319.0566279884067,
+        26.131062277423702
+      ],
+      "control_build_id": "d40d9f93fac52010a6733ec85e4a15f314d4d56b",
+      "candidate_commit": "d40d9f93fac52010a6733ec85e4a15f314d4d56b",
+      "plan": "a3b73869ca751f6b305ff6af16b6e93d63b902eb0bd3ed56196a14c5d15519ff",
+      "order": "BAAB",
+      "aggregation": "median of four measured requests per setting after one warmup per process",
+      "output_ids_exact": true,
+      "logit_hashes_exact": false,
+      "automatic_dispatch_commit": "d6941f6874cbd2901d4a8b9e41ed22c733b1764c",
+      "automatic_dispatch_plan": "bdcc95f09bf6c163e4091baf56c714cbfeddaa8bf660a96e6fc96dea3801961e"
+    },
+    {
+      "case": "Spark Antirez Q4 AR · two outputs per warp in grouped MXFP4 down",
+      "tg_tokens": 32,
+      "control": [
+        318.92781145608836,
+        25.96797732846481
+      ],
+      "candidate": [
+        403.7404869672981,
+        26.04676723127369
+      ],
+      "control_build_id": "47aa5a7e4048351dd62f4f1b93fe4f5bc5f6c0eb",
+      "candidate_commit": "47aa5a7e4048351dd62f4f1b93fe4f5bc5f6c0eb",
+      "plan": "901cacc4b1b05cef975eb8550258d99f1422c57817d367645d265d80250dfffa",
+      "order": "ABBA",
+      "aggregation": "median of four measured requests per setting after one warmup per process",
+      "output_ids_exact": true,
+      "logit_hashes_exact": true,
+      "finalizer_exit": 1,
+      "independent_release_and_offline_replay_passed": true,
+      "quality_plan": "b69ced158c22632a427f127c654f7f0a83b64b877453f92a7af6d8c5b46f8e9f",
+      "automatic_dispatch_commit": "3f483474d1311bba4bd35818550fd78f7bf19632",
+      "automatic_dispatch_plan": "a7e67e684cfab9a485877427f3464f87fb26914574765f7ff69b4f787a33058a"
+    },
+    {
+      "case": "Spark Antirez Q4 AR · aligned grouped Q4_K gate/up default",
+      "tg_tokens": 32,
+      "control": [
+        444.3887025069679,
+        25.62652283846349
+      ],
+      "candidate": [
+        493.2477064350745,
+        25.649738452222344
+      ],
+      "control_build_id": "b0e99e683edf72c6a96f900fad2ea07e7f07f49f",
+      "candidate_commit": "b0e99e683edf72c6a96f900fad2ea07e7f07f49f",
+      "plan": "263fc56a420021aa486803bd3ca9888e005df101d97eeb94eb4c5109ad8bd3e0",
+      "order": "ABBA",
+      "aggregation": "median of four measured requests per setting after one warmup per process",
+      "output_ids_exact": true,
+      "logit_hashes_exact": true,
+      "independent_release_and_offline_replay_passed": true,
+      "candidate_artifact_sha256": "a12f124b61b35ac1685b318d2698bc829be385947dfeaaf707de2f906df9580a",
+      "registry_sha256": "569a0fb11bd8422d0d25875022a3ff0266c378889a2b93e26b8b306875dc697b"
+    },
+    {
+      "case": "Spark Antirez Q4 AR · restored single-row decode",
+      "tg_tokens": 32,
+      "control": [
+        492.1153860132761,
+        25.623249064275804
+      ],
+      "candidate": [
+        492.6028377906116,
+        25.93245751228759
+      ],
+      "control_build_id": "b0e99e683edf72c6a96f900fad2ea07e7f07f49f",
+      "candidate_commit": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+      "plan": "e49669f24e4dee541020f690d0febe64ba4d5d6da0cfa0d33a7d1eb97ffbffcf",
+      "order": "ABBA",
+      "aggregation": "median of four measured requests per build after one warmup per process",
+      "paired_pp_pct": [
+        0.30710843194650117,
+        -0.004348060882708449
+      ],
+      "paired_tg_pct": [
+        1.1196231467482942,
+        1.0444185905794434
+      ],
+      "output_ids_exact": true,
+      "logit_hashes_exact": true,
+      "independent_release_and_offline_replay_passed": true,
+      "candidate_artifact_sha256": "79fa1bdc498fb1be487ca0d989545b9f9792a9554e5f2b76cd8a0c2daaf94fa0",
+      "registry_sha256": "1d124c5d6ae828ef3bde6bb37489068a4ea17b737670209e4a6d48062de00572"
+    }
+  ],
+  "runtime_checks": {
+    "halo_shared_short_prefill": {
+      "source": "d94a84592f1d0c5edcdaba8c5abdd39f14c0bfbc",
+      "bench_sha256": "09458e08caf890e4dffa959a87e523d03879cdf66b2d58f014cd7a713a678661",
+      "oracle_plan_sha256": "89802c8a09b0921bafd0520127079c1c8f98d304cf44a9826c2c27fc037602c5",
+      "timing_plan_sha256": "2514764106b4f96153df3439bca9dc277b546e537ee0528405169d29d4c0428f",
+      "timing_release_sha256": "81fb8bd3731585798aefb5411a363c0d71952ef6a477697792a1ccf1d678c703",
+      "context_capacity": 4096,
+      "input_tokens": 2048,
+      "prefill_chunk": 2048,
+      "output_tokens": 128,
+      "concurrency": 1,
+      "cache": "off",
+      "exact_ar_logits_and_tokens": true,
+      "cases": {
+        "q2": {
+          "arms": {
+            "candidate": [
+              {
+                "pp": 1661.972837715721,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 30.755976702868576,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1663.3987176464552,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 30.64557265693484,
+                "token_ids_match": true
+              }
+            ],
+            "control": [
+              {
+                "pp": 1563.1859725931351,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 30.632908728989978,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1558.9170930043574,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 30.553883808555383,
+                "token_ids_match": true
+              }
+            ],
+            "mtp": [
+              {
+                "pp": 1617.1923721078788,
+                "speculation": [
+                  78,
+                  57
+                ],
+                "tg": 35.21302024576148,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1615.6090809158086,
+                "speculation": [
+                  78,
+                  57
+                ],
+                "tg": 35.33857292869306,
+                "token_ids_match": true
+              }
+            ]
+          },
+          "exact_archived_tokens": true,
+          "median": {
+            "candidate": {
+              "pp": 1662.685777681088,
+              "tg": 30.700774679901706
+            },
+            "control": {
+              "pp": 1561.0515327987464,
+              "tg": 30.59339626877268
+            },
+            "mtp": {
+              "pp": 1616.4007265118437,
+              "tg": 35.27579658722727
+            }
+          },
+          "pp_pairs_percent": [
+            6.319584928126654,
+            6.702192509849247
+          ],
+          "qualifies": true,
+          "residual_ar_vs_mtp_pp_percent": 2.863463892962126,
+          "tg_pairs_percent": [
+            0.4017508587492724,
+            0.3000890130824496
+          ]
+        },
+        "q4": {
+          "arms": {
+            "candidate": [
+              {
+                "pp": 1699.571974831241,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 28.965607172410603,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1698.951051775924,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 28.907261449445894,
+                "token_ids_match": true
+              }
+            ],
+            "control": [
+              {
+                "pp": 1601.155092046939,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 28.89358498833828,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1596.47721089195,
+                "speculation": [
+                  0,
+                  0
+                ],
+                "tg": 28.95108483919585,
+                "token_ids_match": true
+              }
+            ],
+            "mtp": [
+              {
+                "pp": 1700.8271855088274,
+                "speculation": [
+                  89,
+                  67
+                ],
+                "tg": 33.69184909801191,
+                "token_ids_match": true
+              },
+              {
+                "pp": 1702.3102999824926,
+                "speculation": [
+                  89,
+                  67
+                ],
+                "tg": 33.7213130399181,
+                "token_ids_match": true
+              }
+            ]
+          },
+          "exact_archived_tokens": true,
+          "median": {
+            "candidate": {
+              "pp": 1699.2615133035824,
+              "tg": 28.93643431092825
+            },
+            "control": {
+              "pp": 1598.8161514694445,
+              "tg": 28.922334913767067
+            },
+            "mtp": {
+              "pp": 1701.56874274566,
+              "tg": 33.70658106896501
+            }
+          },
+          "pp_pairs_percent": [
+            6.146617730733661,
+            6.418747488836485
+          ],
+          "qualifies": true,
+          "residual_ar_vs_mtp_pp_percent": -0.1355942539444377,
+          "tg_pairs_percent": [
+            0.24926704007617317,
+            -0.15137045811363103
+          ]
+        }
+      }
+    },
+    "halo_short_mtp_dpp": {
+      "cases": {
+        "trace-q2-ar-4096": {
+          "dpp_calls": 0,
+          "first_id": 11,
+          "trace_sha256": "95f5c90b1c9a211490e297264b022afa9e3c0b5bd226e94d377f777ec8cda323"
+        },
+        "trace-q2-mtp-262273": {
+          "dpp_calls": 0,
+          "first_id": 11,
+          "trace_sha256": "36ce76d9d7d319a10fa88a2e1a93ea3c0b36574e7f0a70dd9e9efe6f8bda4cbf"
+        },
+        "trace-q2-mtp-4096": {
+          "dpp_calls": 12,
+          "first_id": 11,
+          "trace_sha256": "a7d1fd69c51286c9025b699f13df3764623dd94d967c263a540824c303983494"
+        },
+        "trace-q4-ar-4096": {
+          "dpp_calls": 0,
+          "first_id": 11,
+          "trace_sha256": "75596521254313c3c46c543e00e271158e6e55341697cefc1528a661e888229b"
+        },
+        "trace-q4-mtp-262273": {
+          "dpp_calls": 0,
+          "first_id": 11,
+          "trace_sha256": "d5f27d387efc918895cb8f2ece9c7b7385cd4af9cf6f264dbc63bc60c0be1681"
+        },
+        "trace-q4-mtp-4096": {
+          "dpp_calls": 12,
+          "first_id": 11,
+          "trace_sha256": "0cb77275185cc8e689146aa2aca003ac100ad5eef84e33dbf814015cdbf35424"
+        }
+      },
+      "chunk": 2048,
+      "concurrency": 1,
+      "context_capacity": 4096,
+      "default_plan": "5d6f8a3338cd7b7ac053b093ebf5951369149fc884cc9512cb61d1a80566ce1c",
+      "default_release": "c17da5b58513b30606e4bdc8131783814efc2f092a31022f2c36ce809f2e2887",
+      "default_source": "b0b27a96e",
+      "exact_fixture_words": 37748736,
+      "measurement_plan": "e3e236b82d0c8d0acbc28964a353d3af4b0bcd2ca5b759e484678b8a88d24f3f",
+      "mode": "mtp",
+      "oracle_plan": "694a47ed75b0273166519ea0c3a8163562b7ddde0eb7c292537807dd2b280cf3",
+      "output_and_speculation_exact": true,
+      "pp_tokens": 2048,
+      "q2": {
+        "attention_ms": [
+          160.615967,
+          144.577496
+        ],
+        "paired_pp_percent": [
+          0.6490443914762389,
+          1.3729711787844767
+        ],
+        "paired_tg_percent": [
+          0.029420858212581003,
+          0.15815205024449774
+        ],
+        "pp_tps": [
+          1590.6855350971032,
+          1606.7444962772868
+        ]
+      },
+      "q4": {
+        "attention_ms": [
+          160.423214,
+          143.5638
+        ],
+        "paired_pp_percent": [
+          0.9477220087633853,
+          1.6457611165992425
+        ],
+        "paired_tg_percent": [
+          -0.14122593585866872,
+          -0.08746527708400897
+        ],
+        "pp_tps": [
+          1671.43724911326,
+          1693.1061177617078
+        ]
+      },
+      "tg_tokens": 128
+    },
+    "spark_q2_c1_packed_shared_down": {
+      "collection_sha256": "44a71f161d9acaefd095daacc4d046870d48831445eb83024c779cfed8604f28",
+      "release_registry_sha256": "de3a283c17b7e92938a5a2b82d869607a930d368bdea14eace70c0c05b8d3c56",
+      "control_bench_sha256": "56c54ff640790a3b4701b69f1056d5175b05157a5b064aac50d7b53cd3d08e2e",
+      "candidate_bench_sha256": "b51101e35cafc68b984c753bef55d1e00bb3ca65a3fbb5214954d588ef762121",
+      "median_pp_delta_percent": 0.16776391656572187,
+      "median_tg_delta_percent": -0.1895970041760231,
+      "rates": {
+        "reference": {
+          "prefill": {
+            "min": 2236.2021080644517,
+            "median": 2400.2619724284405,
+            "max": 2403.1972972328945
+          },
+          "decode": {
+            "min": 28.987207619171574,
+            "median": 29.017745570053986,
+            "max": 29.037176455813437
+          }
+        },
+        "candidate": {
+          "prefill": {
+            "min": 2390.9532232697243,
+            "median": 2404.2887459212243,
+            "max": 2423.2867204627246
+          },
+          "decode": {
+            "min": 28.927485784549855,
+            "median": 28.962728793773742,
+            "max": 29.077777223068694
+          }
+        }
+      },
+      "all_eight_output_streams_exact": true
+    },
+    "spark_q2_c1_retained_native_vs_combined_q8": {
+      "collection_sha256": "666aa5dda38e12d5864ff4e5157a82696c61f5ff8699e4230f50d2368012749f",
+      "release_registry_sha256": "6b59f969bcabfdade8e0f65f47f6892086f5aa952b3f27e975dbf5fd501c4355",
+      "control_bench_sha256": "37ae0cef7729f9d4a4255307f84fe15623f4713fdfe8911a8170701786cd91af",
+      "candidate_bench_sha256": "b51101e35cafc68b984c753bef55d1e00bb3ca65a3fbb5214954d588ef762121",
+      "median_pp_delta_percent": -0.02088556786383755,
+      "median_tg_delta_percent": -0.6333516372306724,
+      "rates": {
+        "reference": {
+          "prefill": {
+            "min": 2322.832861900907,
+            "median": 2410.073392281909,
+            "max": 2425.8871717246807
+          },
+          "decode": {
+            "min": 29.03931090811449,
+            "median": 29.153034918678564,
+            "max": 29.208150020930105
+          }
+        },
+        "candidate": {
+          "prefill": {
+            "min": 2397.7517798887284,
+            "median": 2409.570034767996,
+            "max": 2426.7606767842126
+          },
+          "decode": {
+            "min": 28.96336724443718,
+            "median": 28.968393694718685,
+            "max": 29.029333388440683
+          }
+        }
+      },
+      "all_eight_output_streams_exact": true
+    },
+    "spark_q2_c1_retained_native_vs_guarded_release_preset": {
+      "collection_sha256": "f9cca47cdc3d5c7e0962d1aadf66be786838988357cd8f5e1e74bd8cee119fd5",
+      "release_registry_sha256": "e29c1509a1ef046c88e7d7b2679c2e594afd6aed3d0e5da451f88060b538b141",
+      "control_bench_sha256": "37ae0cef7729f9d4a4255307f84fe15623f4713fdfe8911a8170701786cd91af",
+      "candidate_bench_sha256": "8858668d6738cc7bbd75428de82daff3e1943bf0e5dbef82b23014eca5d4643f",
+      "control_pp_range": [1985.4589369428227, 2437.0925282887806],
+      "candidate_pp_range": [2353.532333823546, 2405.959857673471],
+      "control_tg_range": [29.122098116702308, 29.267999860157495],
+      "candidate_tg_range": [28.88882159398392, 29.02775277586186],
+      "median_pp_delta_percent": -0.510078131182623,
+      "median_tg_delta_percent": -0.9334121047863686,
+      "all_eight_output_streams_exact": true
+    },
+    "spark_q2_c1_retained_native_vs_integrated": {
+      "collection_sha256": "5cc829ef82ba32e32a762122fdad7544153149ed832239ecf152325518b2193c",
+      "release_registry_sha256": "d928b4a3ba34ab878f864e7aab66f3e41c469b5aff074db221d3cb66e45db0bb",
+      "control_bench_sha256": "37ae0cef7729f9d4a4255307f84fe15623f4713fdfe8911a8170701786cd91af",
+      "candidate_bench_sha256": "84e82665774b9c366efac8e08c8ad4a8cc5c0c7b2c9dc43eafd6efe199f97b1d",
+      "control_pp_range": [2362.3323486298523, 2416.389706874561],
+      "candidate_pp_range": [2362.720532129334, 2384.961923506448],
+      "control_tg_range": [28.624443417488866, 29.21644778457223],
+      "candidate_tg_range": [28.43100262021364, 28.51540765982342],
+      "median_pp_delta_percent": -1.074806382262894,
+      "median_tg_delta_percent": -2.271780550589353,
+      "all_eight_output_streams_exact": true
+    },
+    "halo_q2_mtp_first_chunk_repeat": {
+      "plan_sha256": "3f017e7ff22705495b3617c021b7d0cd95dfa88a805d170f0d2186ea47891fd2",
+      "release_sha256": "c7d9585632546be8c18d1922d6e13301d9dc5577f72d440fecfab8eb20d70ee8",
+      "build_id": "2f9f9bf90b2e10713148e90a161b07d837f678ba",
+      "physical_chunk": 2048,
+      "context_capacity": 262273,
+      "last_frontier": 32768,
+      "output_tokens": 128,
+      "first_pp_control": 1512.2322802221204,
+      "first_pp_candidate": 1580.8822489312845,
+      "paired_first_pp_pct": [
+        4.259036356372881,
+        4.821471072666039
+      ],
+      "max_abs_pp_change_after_8k_pct": 0.494129278474853,
+      "exact_ids_and_speculation_counts": true
+    },
+    "spark_q2_c1_combined": {
+      "plan_sha256": "aec5c26a25bfae9f79d4fdc2e5ca2f46106b8f06c76c021fbdda2ff2b69fe638",
+      "raw_c1_sha256": "854b6de48ce1e62db862295d83db658cbc41ccc867843706b41e0dcfc4bb51ee",
+      "build_id": "aae707dd0d40519fe0d99a5ac7bcefe901374406",
+      "physical_prompt": 2048,
+      "physical_chunk": 2048,
+      "output_tokens": 32,
+      "samples": 3,
+      "executor_pp": {
+        "median": 2311.5648690876897,
+        "min": 2286.433113746292,
+        "max": 2328.889180141549
+      },
+      "executor_tg": {
+        "median": 28.941171207125524,
+        "min": 28.625352012774584,
+        "max": 28.975808381907065
+      },
+      "report_replay_commit": "1abefb5f0",
+      "cohort_qualified": false
+    }
+  }
+}

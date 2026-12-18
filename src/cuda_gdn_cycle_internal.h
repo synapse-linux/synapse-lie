@@ -19,7 +19,8 @@ typedef struct {
     lie_cuda_gdn_pending_view tables;
     lie_cuda_gdn_cycle_fields fields;
     lie_cuda_span common_guard,temporary_y,table_host[3];
-    uint32_t outcome,same_guard,convolution_attempted;
+    lie_cuda_span destination_convolution,destination_recurrent;
+    uint32_t outcome,same_guard,convolution_attempted,paired;
     void *event,*host;
 } lie_cuda_gdn_round;
 struct lie_cuda_gdn_cycle {

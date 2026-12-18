@@ -28,7 +28,9 @@ typedef struct {
 typedef struct { unsigned char bytes[32]; } lie_state_identity;
 
 /* Explicit SSD admission only: hashes the complete bound weight files and
- * executable/loaded libraries in C. FDs remain caller-owned. Runtime policy
+ * executable/loaded libraries in C. A pair bound to one regular file hashes
+ * the full payload once under a distinct two-role tag. No digest is cached.
+ * FDs remain caller-owned and stable for the whole call. Runtime policy
  * must identify device/arithmetic and all model execution options. */
 lie_status lie_state_identity_files(const int *,size_t,const char *policy,
                                     lie_state_identity *,lie_error *);

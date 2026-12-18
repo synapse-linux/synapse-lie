@@ -451,8 +451,10 @@ static __device__ __forceinline__ float vec_dot_q4_K_q8_1(
     return vec_dot_q4_K_q8_1_impl_vmmq(v, u, sc, m, bq4_K->dm, d8);
 }
 
-static __device__ __forceinline__ float vec_dot_q5_K_q8_1(
-    const void * __restrict__ vbq, const block_q8_1 * __restrict__ bq8_1, const int & kbx, const int & iqs) {
+template<bool ordered>
+static __device__ __forceinline__ float q5_K_q8_1_accumulate(
+    const void * __restrict__ vbq, const block_q8_1 * __restrict__ bq8_1, const int & kbx, const int & iqs,
+    float previous) {
 
     const block_q5_K * bq5_K = (const block_q5_K *) vbq + kbx;
 
@@ -494,7 +496,12 @@ static __device__ __forceinline__ float vec_dot_q5_K_q8_1(
         u[2*i+1] = q8[4];
     }
 
-    return vec_dot_q5_K_q8_1_impl_vmmq(vl, vh, u, sc, m, bq5_K->dm, d8);
+    return vec_dot_q5_K_q8_1_impl_vmmq<ordered>(vl, vh, u, sc, m, bq5_K->dm, d8, previous);
+}
+
+static __device__ __forceinline__ float vec_dot_q5_K_q8_1(
+    const void * __restrict__ vbq, const block_q8_1 * __restrict__ bq8_1, const int & kbx, const int & iqs) {
+    return q5_K_q8_1_accumulate<false>(vbq, bq8_1, kbx, iqs, 0.0f);
 }
 
 static __device__ __forceinline__ float vec_dot_q6_K_q8_1(

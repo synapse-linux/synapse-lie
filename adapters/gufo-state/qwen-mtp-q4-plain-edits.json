@@ -1,0 +1,53 @@
+{
+  "schema": "synapse-lie.gufo-source-edits.v1",
+  "source_pin": "f783fedb9bea2ec7de941f6da4e02f4a4596b29e",
+  "license": "MIT",
+  "scope": "Opt-in reuse of the existing guarded Q4 AR expert path for complete C17 zero-draft greedy batches on gfx1151. Preserve predictor maintenance and rollback. See third_party/gufo/LICENSE.",
+  "edits": [
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "  [[nodiscard]] bool ForwardBatch(std::span<const BatchItem> items,\n                                  std::string* error_msg) const;",
+      "new": "  [[nodiscard]] bool ForwardBatch(std::span<const BatchItem> items,\n                                  std::string* error_msg,\n                                  std::uint32_t* plain_q4_layers = nullptr) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
+      "old": "                bool allow_narrow_q4_down = false, bool allow_iq2_cohort = false) const;",
+      "new": "                bool allow_narrow_q4_down = false, bool allow_iq2_cohort = false,\n                std::uint32_t* plain_q4_layers = nullptr) const;"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "                        bool allow_narrow_q4_down, bool allow_iq2_cohort) const {",
+      "new": "                        bool allow_narrow_q4_down, bool allow_iq2_cohort,\n                        std::uint32_t* plain_q4_layers) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "    return true;\n  }\n  static const bool iq2_cohort",
+      "new": "    if (plain_q4_layers) ++*plain_q4_layers;\n    return true;\n  }\n  static const bool iq2_cohort"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "bool Executor::ForwardBatch(std::span<const BatchItem> items,\n                            std::string* error) const {",
+      "new": "bool Executor::ForwardBatch(std::span<const BatchItem> items,\n                            std::string* error,\n                            std::uint32_t* plain_q4_layers) const {"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/kernels/rocm/batch.cpp",
+      "old": "      if (!MoeBatch(l, base.mixed, base.block_out, rows, error, ordinary_ar, true))",
+      "new": "      // Reuse the AR expert submission only. Predictor hidden-state\n      // updates below still follow the actual session's MTP mode.\n      if (!MoeBatch(l, base.mixed, base.block_out, rows, error,\n                    ordinary_ar || plain_q4_layers != nullptr, true, plain_q4_layers))"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  // Only an entire group of known anchors can discard its predictor residual.\n  const bool cache_only = price_vector && *batch_drafts == 0 &&\n      rocm::Executor::LieVectorKvEnabled() && catchup.size() == requests.size() &&",
+      "new": "  // The C17 controller can choose a plain target step inside an MTP session.\n  // Keep the predictor and target decisions independent.\n  const bool plain_vector = price_vector && *batch_drafts == 0 &&\n      catchup.size() == requests.size() &&"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (!DraftCatchUpBatch(catchup, error_msg, cache_only))",
+      "new": "  const bool cache_only = plain_vector && rocm::Executor::LieVectorKvEnabled();\n  if (!DraftCatchUpBatch(catchup, error_msg, cache_only))"
+    },
+    {
+      "path": "src/models/qwen38_flash_next/engine.cpp",
+      "old": "  if (!items.empty() && !exec.ForwardBatch(items, error_msg))\n    return false;\n  std::array<std::uint32_t, 8> offsets{};",
+      "new": "  static const bool plain_q4_enabled = lie_kernel_variant_enabled(\n      false, std::getenv(\"LIE_DIAG_QWEN_BATCH_Q4_PLAIN\"));\n  // Recheck the packed rows after draft processing and cancellation.\n  const bool plain_q4 = plain_q4_enabled && plain_vector &&\n      target == rocm::MtpBatchTarget::kQ4 && items.size() == requests.size() &&\n      total_rows == items.size() && std::ranges::all_of(items, [](const auto& item) {\n        return !item.speculative && item.tokens.size() == 1;\n      });\n  std::uint32_t plain_layers = 0;\n  if (!items.empty() && !exec.ForwardBatch(items, error_msg,\n                                            plain_q4 ? &plain_layers : nullptr))\n    return false;\n  if (trace_batch && plain_q4)\n    std::fprintf(stderr, \"LIE_QWEN_Q4_PLAIN sessions=%zu layers=%u\\n\",\n                 items.size(), plain_layers);\n  std::array<std::uint32_t, 8> offsets{};"
+    }
+  ]
+}

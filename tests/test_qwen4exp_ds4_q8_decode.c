@@ -15,7 +15,7 @@ extern lie_status lie_test_q8_0_mm_ds4_enqueue(
     const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
 extern lie_status lie_test_q8_0_mm_ds4_packed_enqueue(
     const lie_cuda_q8_0_mm_args *,lie_cuda_span,lie_error *);
-static int selected_only,packed_source;
+static int selected_only,packed_source,gdn_cohort;
 static int good(cudaError_t c,const char *where) {
     if(c==cudaSuccess)return 1;
     fprintf(stderr,"%s: %s\n",where,cudaGetErrorString(c));return 0;
@@ -87,7 +87,8 @@ static int one(unsigned m,unsigned n,unsigned k,unsigned stride,unsigned offset,
         .m=m,.n=n,.k=k,.input_stride=stride,.output_f32=f32,.mode=LIE_CUDA_QMM_DECODE,
         .stream=stream,.x={(char *)dx+offset,xb},.weights={(char *)dw+2u,wb},
         .output={out,ob},.partials={scratch,pb}};
-    if(lie_cuda_q8_0_mm_ds4_decode_warps(&a)!=expected) {
+    if(lie_cuda_q8_0_mm_ds4_decode_warps(&a)!=expected ||
+       (gdn_cohort&&lie_cuda_q8_0_mm_ds4_decode_selected(&a)!=expected)) {
         fputs("Wrong DS4 selection\n",stderr);goto done;
     }
     if(n>=64u) {
@@ -105,6 +106,24 @@ static int one(unsigned m,unsigned n,unsigned k,unsigned stride,unsigned offset,
     for(size_t i=0;i<(size_t)m*n;++i) {
         const float v=f32?((float *)ho)[i]:fb(((uint16_t *)ho)[i]);
         if(!isfinite(v)) {fputs("Non-finite Q8 output\n",stderr);goto done;}
+    }
+    if(gdn_cohort) {
+        lie_cuda_q8_0_mm_args single=a;
+        single.m=1u;
+        single.x.bytes=(uint64_t)stride*2u;
+        single.output.bytes=(uint64_t)n*2u;
+        for(unsigned row=0;row<m;++row) {
+            single.x.data=(uint16_t *)a.x.data+(size_t)row*stride;
+            single.output.data=(uint16_t *)a.output.data+(size_t)row*n;
+            if(!launch(&single,(lie_cuda_span){0},0))goto done;
+        }
+        void *serial=malloc(ob);
+        if(!serial)goto done;
+        const int exact=good(cudaStreamSynchronize(stream),"singleton cohort reference")&&
+            good(cudaMemcpy(serial,out,ob,cudaMemcpyDeviceToHost),"singleton rows download")&&
+            memcmp(serial,ho,ob)==0;
+        free(serial);
+        if(!exact) {fputs("Grouped GDN output differs from singleton reductions\n",stderr);goto done;}
     }
     /* All small matrices; evenly spaced columns and both tails for full model
      * shapes. Oracle uses original bytes and FP64, never a CUDA reduction copy. */
@@ -194,7 +213,8 @@ done:
     return ok;
 }
 int main(int argc,char **argv) {
-    selected_only=argc==2&&strcmp(argv[1],"--selected-only")==0;
+    gdn_cohort=argc==2&&strcmp(argv[1],"--gdn-cohort-selected")==0;
+    selected_only=gdn_cohort||(argc==2&&strcmp(argv[1],"--selected-only")==0);
     packed_source=argc==2&&strcmp(argv[1],"--packed-source")==0;
     if(argc!=1&&!selected_only&&!packed_source)return 2;
     int devices=0;if(!good(cudaGetDeviceCount(&devices),"devices"))return 1;
@@ -211,13 +231,18 @@ int main(int argc,char **argv) {
         {1,13952,2560,2560,0,4,1},{1,248320,2560,2560,0,4,1},
         {1,4,10240,10240,0,8,0},{2,4,10240,10240,0,8,0},
         {4,4,10240,10240,0,8,0},{8,4,10240,10240,0,8,0}};
-    for(unsigned i=0;i<sizeof(shapes)/sizeof(shapes[0])&&ok;++i)
-        for(unsigned f=0;f<2u&&ok;++f) {
-            const unsigned *s=shapes[i];
-            if(selected_only&&i!=8u&&i!=9u&&s[1]!=4u)continue;
-            if(packed_source&&(s[1]<64u||!s[5]))continue;
-            ok=one(s[0],s[1],s[2],s[3],s[4],f,s[5],stream,s[6]&&f&&!selected_only&&!packed_source);
-        }
+    if(gdn_cohort) {
+        for(unsigned width=2u;width<=8u&&ok;++width)
+            ok=one(width,2560u,6144u,6144u,0u,0u,4u,stream,0);
+    } else {
+        for(unsigned i=0;i<sizeof(shapes)/sizeof(shapes[0])&&ok;++i)
+            for(unsigned f=0;f<2u&&ok;++f) {
+                const unsigned *s=shapes[i];
+                if(selected_only&&i!=8u&&i!=9u&&s[1]!=4u)continue;
+                if(packed_source&&(s[1]<64u||!s[5]))continue;
+                ok=one(s[0],s[1],s[2],s[3],s[4],f,s[5],stream,s[6]&&f&&!selected_only&&!packed_source);
+            }
+    }
     ok=good(cudaStreamDestroy(stream),"destroy stream")&&ok;
     return ok?0:1;
 }

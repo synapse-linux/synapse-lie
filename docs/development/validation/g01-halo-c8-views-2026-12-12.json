@@ -1,0 +1,88 @@
+{
+  "base_build": "f4bd3e816f067d936b508668357227c9aa542337",
+  "bench_sha256": "a47e41a3834dd95b6009ed9cba3c3fa74e4b873cad464a569146d43bccfea07f",
+  "both_pairs_lower_decode_ns": true,
+  "chunk": 2048,
+  "frontend_sha256": "79d2465ca0d1476f423b5290daa2fdef6cc0580760b8cb901117d9e179fa5c94",
+  "hip_image_sha256": "ea0fb2f2fd18cd31464ec14625da457afd0604250fb7af4793ac56f720041b4c",
+  "input_sha256": "0cb902c7178f13639479c1a1e1e070eee5cab3825badd83290044ca93e99d6d3",
+  "plan_sha256": "3aacff4177d1544b38f1d73ddc719dbf9a4bd0bb1061d90f53f5858c838ade3d",
+  "prompt_tokens_per_user": 8192,
+  "recipe_sha256": null,
+  "release_sha256": "40e226d6fcc7df5f0337030cd440533d96e1f69ba3506f6fa315aa15a8fe5b30",
+  "relink_diff_sha256": null,
+  "results": {
+    "control": {
+      "accepted": 0,
+      "calls": 135,
+      "decode_ns": 11415174446,
+      "exact_output_ids": 1024,
+      "log_sha256": "9a1bde7f57fb051561fee1177caeefc0e33f077c104e1bf1e3de6a85dcf37a29",
+      "mode": "ar",
+      "offered": 0,
+      "pp": 1169.20463,
+      "prefill_ns": 56051779205,
+      "tg": 89.70516
+    },
+    "off1": {
+      "accepted": 330,
+      "calls": 99,
+      "decode_ns": 12754277112,
+      "exact_output_ids": 1024,
+      "log_sha256": "ba9127a97406658090231f811bc75574194774be21470589a2968e6836b18e34",
+      "mode": "mtp",
+      "offered": 686,
+      "pp": 1146.3722,
+      "prefill_ns": 57168169392,
+      "tg": 80.28679
+    },
+    "off2": {
+      "accepted": 330,
+      "calls": 99,
+      "decode_ns": 13122934882,
+      "exact_output_ids": 1024,
+      "log_sha256": "fd9959f2344d5e614ddeb78a14404f763ea9de28af1d87747b3da17a678ebe01",
+      "mode": "mtp",
+      "offered": 686,
+      "pp": 1117.76588,
+      "prefill_ns": 58631240313,
+      "tg": 78.03133
+    },
+    "on1": {
+      "accepted": 330,
+      "calls": 99,
+      "decode_ns": 12740041504,
+      "exact_output_ids": 1024,
+      "log_sha256": "4c222c56f8dc0fe6eac471db95b4bd89a0fc24caaad4edc9493fb42d73af1264",
+      "mode": "mtp",
+      "offered": 686,
+      "pp": 1114.88906,
+      "prefill_ns": 58782530271,
+      "tg": 80.3765
+    },
+    "on2": {
+      "accepted": 330,
+      "calls": 99,
+      "decode_ns": 12689107624,
+      "exact_output_ids": 1024,
+      "log_sha256": "193962d38b1526aa3a82c3c2d22a4b5f2ebde4c40864d37a6d65085a18cf3247",
+      "mode": "mtp",
+      "offered": 686,
+      "pp": 1111.28183,
+      "prefill_ns": 58973339135,
+      "tg": 80.69913
+    }
+  },
+  "scope": "g01-unified-rollback-view-c8-20261212-r1",
+  "selector": "LIE_DIAG_QWEN_BATCH_FIRST_VIEW",
+  "strong_sha256": "295d6ecfbbb306c454e65e715e0b71b6e9abcc2adf5fa20bfcc87bb7741049ab",
+  "tg_per_user": 128,
+  "timer": "Shared core diagnostics, total tokens divided by aggregate phase time",
+  "users": 8,
+  "verified_files": 55,
+  "witness_markers": {
+    "G01_FIRST_VIEW take layers=36 old=0 new=1 success=1": 179,
+    "G01_FIRST_VIEW take layers=36 old=1 new=0 success=1": 175
+  },
+  "witness_timing_excluded": true
+}

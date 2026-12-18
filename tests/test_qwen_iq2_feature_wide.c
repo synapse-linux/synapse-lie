@@ -59,16 +59,16 @@ int main(void) {
     for (unsigned i = 0; i < sizeof(frontiers)/sizeof(*frontiers); ++i) {
         const uint32_t n = frontiers[i];
         if (n < 2048) continue;
-        lie_qwen_iq2_prefill_scope s = {n-2048,2048,UINT32_MAX,true};
+        lie_qwen_iq2_prefill_scope s = {n-2048,2048,UINT32_MAX,true,false};
         assert(lie_qwen_iq2_feature_wide_scope_allowed(&s,false) == (n<=8192));
         assert(lie_qwen_iq2_feature_wide_scope_allowed(&s,true) == (n<=262144));
         s.ordinary_prefill=false;
         assert(!lie_qwen_iq2_feature_wide_scope_allowed(&s,true));
     }
     const lie_qwen_iq2_prefill_scope invalid_scopes[] = {
-        {0,2047,8192,true},{0,1,8192,true},{0,0,8192,true},
-        {0,2048,0,true},{0,2048,2047,true},{UINT32_MAX-1024,2048,UINT32_MAX,true},
-        {8193,2048,8192,true},{0,2048,8192,false}};
+        {0,2047,8192,true,false},{0,1,8192,true,false},{0,0,8192,true,false},
+        {0,2048,0,true,false},{0,2048,2047,true,false},{UINT32_MAX-1024,2048,UINT32_MAX,true,false},
+        {8193,2048,8192,true,false},{0,2048,8192,false,false}};
     for (unsigned i=0;i<sizeof(invalid_scopes)/sizeof(*invalid_scopes);++i) {
         assert(!lie_qwen_iq2_feature_wide_scope_allowed(invalid_scopes+i,false));
         assert(!lie_qwen_iq2_feature_wide_scope_allowed(invalid_scopes+i,true));

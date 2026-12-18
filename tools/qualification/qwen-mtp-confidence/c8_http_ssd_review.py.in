@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: MIT
+"""Second part of the standalone audit assembled by c8_http_ssd.reviewer."""
+from collections import Counter, defaultdict
+from itertools import groupby
+
+check = require
+
+
+def joined(first, second, result):
+    """Validate both original trace sequences before shifting local IDs into one space."""
+    seed = list(events(first))
+    resumed = list(events(second))
+    require(seed[-1][2] == 11 and seed[-1][1] <= resumed[0][1]
+            and resumed[0][2] == 0 and {row[0] for *_, rows in seed for row in rows} == {1}
+            and all(1 <= row[0] <= 11 for *_, rows in resumed for row in rows), "lifetime boundary")
+    merged = first.copy()
+    for line in second:
+        fields = line.split()
+        if line.startswith("G01_HTTP "):
+            if fields[1] in ("tick", "trace"):
+                fields[2] = str(int(fields[2])+len(seed))
+            if fields[1] == "trace":
+                for i in range(6, len(fields), 4):
+                    fields[i] = str(1+int(fields[i]))
+            if fields[1] == "id":
+                require(1 <= int(fields[2]) <= 11, "publication outside resumed jobs")
+                fields[2] = str(1+int(fields[2]))
+            merged.append(" ".join(fields))
+    return merged, {k: v+len(seed) if k in ("second", "seven", "eight", "retired") else v
+                    for k,v in result.items()}
+
+
+def review(root, pin):
+    def read(name):
+        return json.loads((root/name).read_bytes())
+
+    def digest(name):
+        return sha256((root/name).read_bytes()).hexdigest()
+
+    p = read("plan.json")
+    server = p["server"]
+    mode = p["mode"]
+    counts = p["qualification"]["counts"]
+    stage = Path(p["scratch"]["path"]).parent/p["label"]
+    require(digest("plan.json") == pin and digest("serve-staggered.py") == p["driver_sha256"]
+            and digest("tokens.json") == p["tokens_sha256"]
+            and digest("review.py") == p["review_sha256"]
+            and [s["name"] for s in p["work"]] == ["preflight-server", "seed", "resume"], "scope")
+    lifetimes, logs, states, results, disks = [], [], [], {}, []
+    for step in p["work"]:
+        name = step["name"]
+        cmd, result = read(name+"-command.json"), read(name+"-exit.json")
+        expected = dict(PATH="/usr/bin:/bin", LANG="C", LC_ALL="C", LD_LIBRARY_PATH="/opt/rocm/lib",
+                        TMPDIR=str(stage))
+        expected.update(step["env"])
+        require(cmd == dict(argv=step["argv"], env=expected) and result["actual_exit_code"] == 0
+                and result["error"] is None, name+" invocation")
+        if name == "preflight-server":
+            require(read(name+".stdout") == server["identity"], "masked identity")
+            continue
+        seed = name == "seed"
+        require(read(name+".argv.json") == p["qualification"]["argv"]
+                and read(name+".server-exit.json") == {"exit": 0}, "server command")
+        life = read(name+".server-identity.json")
+        lifetimes.append([life["pid"], life["start_ticks"]])
+        responses = read(name+".result.json")
+        require((set(responses) == {"seed"} if seed else "seed" not in responses), "response lifetime")
+        results.update(responses)
+        logs.append((root/(name+".server.log")).read_text().splitlines())
+        for at in ("ready", "final"):
+            start = at == "ready"
+            snap = read(f"{name}.{at}.json")
+            state, cache = snap["scheduler"], snap["cache"]
+            disk = cache["ssd"]
+            require(snap["ready"] and snap["backend"]["build_id"] == server["identity"]["build_id"]
+                    and snap["backend"]["mtp"] == (mode == "mtp")
+                    and state["policy"] == "cold-exclusive" and state["max_active"] == 8
+                    and state["completed"] == (0 if start else (1 if seed else 10))
+                    and state["cancelled"] == int(not start and not seed)
+                    and all(state[k] == 0 for k in ("active", "queued", "output_blocked", "failed",
+                                                   "output_validation_errors")), "retirement")
+            require(disk["enabled"] and disk["quota_bytes"] == p["scratch"]["quota_bytes"]
+                    and disk["disk_bytes"] <= disk["quota_bytes"] and not cache["retained_bytes"]
+                    and disk["hits"] == (0 if seed or start else 2)
+                    and not disk["errors"] and not disk["pending"], "cache origin")
+            if start:
+                require(disk["entries"] == (0 if seed else 2), "restart entries")
+                if not seed:
+                    require(disk["disk_bytes"] == disks[0]["disk_bytes"], "restart bytes")
+        inventory = read(name+"-store.json")
+        require(len(inventory) == disk["entries"] and sum(v["bytes"] for v in inventory.values())
+                == disk["disk_bytes"], "private store size")
+        states.append(state)
+        disks.append(disk)
+    require(lifetimes[0] != lifetimes[1] and disks[0]["entries"] == disks[0]["writes"] == 2,
+            "missing server restart or anchor")
+    lines, result = joined(*logs, results)
+    summary = replies(result, counts, mode)
+    witness = schedule(lines, result, counts)
+    ids = calls(lines)
+    require(ids == p["ram"]["ids"] and {k:v["output"] for k,v in summary.items()} == p["ram"]["text"],
+            "RAM/SSD output mismatch")
+    for index,name in ((1,"full"),(9,"suffix")):
+        turn = witness["turns"][index]
+        require(turn["cached"] == summary[name]["cached"] == counts["seed"]-(64 if index == 9 else 0)
+                and len(turn["chunks"]) == summary[name]["calls"], "cache trace mismatch")
+    for seed, state in zip((True, False), states, strict=True):
+        metrics = state["executor"]
+        rows = list(events(logs[int(not seed)]))
+        batches = [len(row[-1]) for row in rows if row[2] == 3]
+        rows_out = [v for k,v in summary.items() if (k == "seed") == seed]
+        require(metrics["cancel_during_prefill"] == int(not seed)
+                and metrics["prefill_started"] == metrics["prefill_returned"] == sum(r[2] == 1 for r in rows)
+                and metrics["decode_started"] == metrics["decode_returned"] == len(batches)
+                and metrics["decode_batch_rows"] == sum(n for n in batches if n > 1)
+                and metrics["decode_single_calls"] == batches.count(1)
+                and metrics["mtp_accepted_tokens"] == sum(v["accepted"] for v in rows_out)
+                and metrics["mtp_drafted_tokens"] == sum(v["drafted"] for v in rows_out)
+                and state["generated_tokens"] == sum(v["generated"] for v in rows_out), "executor reconciliation")
+    require(sum(s["generated_tokens"] for s in states) == p["ram"]["generated"] == 720
+            and sum(len(t["chunks"]) for t in witness["turns"]) == 21, "incomplete trial")
+    return dict(plan_sha256=pin, mode=mode, lifetimes=lifetimes, disks=disks,
+                schedule=witness, replies=summary, ids=ids)
+
+
+if __name__ == "__main__":
+    print(json.dumps(review(Path(sys.argv[1]), sys.argv[2]), sort_keys=True))

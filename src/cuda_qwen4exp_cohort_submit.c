@@ -281,13 +281,15 @@ lie_status lie_cuda_qwen4exp_compute_accept_cohort(
         lie_error original={0};if(e)original=*e;
         return abort_accept(cycle,pending,s,&original,e);
     }
-    lie_status first=LIE_OK;lie_error first_error={0};
-    for(uint32_t i=0;i<count;++i) {
-        lie_error one={0};
-        s=lie_cuda_qwen_state_resolve(states[i],tickets[i],1u,&one);
-        if(s!=LIE_OK&&first==LIE_OK) {first=s;first_error=one;}
+    if(!lie_cuda_gdn_cycle_paired(cycle)) {
+        lie_status first=LIE_OK;lie_error first_error={0};
+        for(uint32_t i=0;i<count;++i) {
+            lie_error one={0};
+            s=lie_cuda_qwen_state_resolve(states[i],tickets[i],1u,&one);
+            if(s!=LIE_OK&&first==LIE_OK) {first=s;first_error=one;}
+        }
+        if(first!=LIE_OK)return abort_accept(cycle,pending,first,&first_error,e);
     }
-    if(first!=LIE_OK)return abort_accept(cycle,pending,first,&first_error,e);
     s=lie_cuda_gdn_cycle_accept_seal(cycle,pending,completion_status,e);
     if(s!=LIE_OK) {
         lie_error original={0};if(e)original=*e;
@@ -312,6 +314,7 @@ lie_status lie_cuda_qwen4exp_compute_poll_accept_cohort(
        overlap(ready,sizeof(*ready),states,states_bytes)||
        overlap(ready,sizeof(*ready),tickets,tickets_bytes))
         return fail(e,LIE_INVALID,"Invalid or aliased Qwen4Exp acceptance poll metadata");
+    const unsigned paired=lie_cuda_gdn_cycle_paired(cycle);
     lie_cuda_qwen_state_status before[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS]={{0}};
     uint8_t eligible[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS]={0};
     uint8_t synchronous[LIE_CUDA_QWEN4EXP_COHORT_MAX_SLOTS]={0};
@@ -338,20 +341,47 @@ lie_status lie_cuda_qwen4exp_compute_poll_accept_cohort(
         }
         if(before[i].generation!=tickets[i].generation||
            !(before[i].phase==LIE_QWEN_STATE_IDLE||
-             before[i].phase==LIE_QWEN_STATE_COMMITTING)) {
+             before[i].phase==LIE_QWEN_STATE_COMMITTING||
+             (paired&&before[i].phase==LIE_QWEN_STATE_READY))) {
             if(first==LIE_OK)first=fail(&first_error,LIE_INVALID,
                 "Qwen4Exp cohort State has no admitted acceptance commit");
             all_valid=0u;
+            if(paired)eligible[i]=0u;
         } else synchronous[i]=(uint8_t)(before[i].phase==LIE_QWEN_STATE_IDLE);
+        if(paired&&before[i].phase==LIE_QWEN_STATE_READY&&
+           (before[i].cancelled||before[i].numerical_status||before[i].holds)) {
+            all_valid=0u;
+            if(first==LIE_OK)first=fail(&first_error,before[i].cancelled?
+                LIE_CANCELLED:LIE_BACKEND_FAILED,"Qwen4Exp cohort State is not ready to publish");
+        }
     }
     *ready=0;
     uint32_t cycle_done=0;lie_error cycle_error={0};
     lie_status s=lie_cuda_gdn_cycle_accept_poll(cycle,pending,&cycle_done,&cycle_error);
     if(s!=LIE_OK&&first==LIE_OK) {first=s;first_error=cycle_error;}
+    if(paired&&!cycle_done) {
+        if(first!=LIE_OK&&e)*e=first_error;
+        return first;
+    }
+    const uint32_t publish=all_valid&&s==LIE_OK;
     uint32_t all_done=cycle_done&&all_valid;
     for(uint32_t i=0;i<count;++i) {
         if(!eligible[i]||synchronous[i])continue;
         uint32_t state_done=0;lie_error state_error={0};
+        if(paired&&before[i].phase==LIE_QWEN_STATE_READY) {
+            s=lie_cuda_qwen_state_resolve(states[i],tickets[i],publish,&state_error);
+            if(s!=LIE_OK) {
+                if(first==LIE_OK) {first=s;first_error=state_error;}
+                all_done=0u;continue;
+            }
+            lie_cuda_qwen_state_status after;
+            s=lie_cuda_qwen_state_snapshot(states[i],&after,&state_error);
+            if(s!=LIE_OK) {
+                if(first==LIE_OK) {first=s;first_error=state_error;}
+                all_done=0u;continue;
+            }
+            if(after.phase==LIE_QWEN_STATE_IDLE)continue;
+        }
         s=lie_cuda_qwen_state_poll(states[i],tickets[i],&state_done,&state_error);
         if(s!=LIE_OK&&first==LIE_OK) {first=s;first_error=state_error;}
         if(!state_done)all_done=0;
@@ -368,7 +398,7 @@ lie_status lie_cuda_qwen4exp_compute_poll_accept_cohort(
             }
         }
     }
-    *ready=all_done;
+    *ready=paired&&first!=LIE_OK?cycle_done:all_done;
     if(first!=LIE_OK&&e)*e=first_error;
     return first;
 }

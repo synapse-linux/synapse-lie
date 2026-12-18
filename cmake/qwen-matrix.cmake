@@ -11,6 +11,8 @@ list(APPEND LIE_QWEN_SSM_OPERAND_FILES include/lie/qwen_ssm_operand.h
   kernels/hip/qwen_flash/ssm_operand.hip third_party/gufo/qwen-ssm-operand.json)
 list(APPEND LIE_QWEN_MTP_CACHE_RECEIPT_FILES
   include/lie/qwen_mtp_cache.h src/models/qwen_mtp_cache.c
+  adapters/gufo-state/qwen-mtp-lazy-prefill-candidate-edits.json
+  adapters/gufo-state/qwen-mtp-ds4-default-candidate-edits.json
   adapters/gufo-state/qwen-mtp-cache-replay-candidate-edits.json
   third_party/gufo/qwen-mtp-cache-replay.json)
 list(APPEND LIE_QWEN_MTP_CACHE_RECEIPT_FILES
@@ -105,15 +107,22 @@ list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q4-mixed-gate-edits.json
   adapters/gufo-state/qwen-packed-ssm-edits.json
+  adapters/gufo-state/qwen-q2-ssm-panel-edits.json
+  adapters/gufo-state/qwen-q2-native-gdn-edits.json
   adapters/gufo-state/qwen-gdn-panel16-edits.json
   adapters/gufo-state/qwen-q4-route-wait-edits.json
   adapters/gufo-state/qwen-q4-compact-final-edits.json
+  adapters/gufo-state/qwen-q4-prefill-recovery-edits.json
+  adapters/gufo-state/qwen-q4-mtp-late-prefill-edits.json
   adapters/gufo-state/qwen-q2-prefill-deferred-residual-edits.json
+  adapters/gufo-state/qwen-q2-mtp-prefill-hc-edits.json
   adapters/gufo-state/qwen-q4-prefill-epilogue-edits.json
   adapters/gufo-state/qwen-q4-gate-ds-edits.json
   adapters/gufo-state/qwen-q4-gdn-packed-boundary-edits.json
   adapters/gufo-state/qwen-q4-terminal-ffn-edits.json
   adapters/gufo-state/qwen-q4-packed-dense-v-edits.json
+  adapters/gufo-state/qwen-halo-prompt-edits.json
+  adapters/gufo-state/qwen-target-prompt-bindings-edits.json
   adapters/gufo-state/qwen-mtp-target-prefill-edits.json)
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES kernels/hip/qwen_flash/shared_gate_pack.hpp)
 list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES ${LIE_QWEN_NUMERICAL_SOURCES}
@@ -345,6 +354,8 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   adapters/gufo-state/qwen-q8-fixed6144-model-edits.json)
 
 list(APPEND LIE_QWEN_NUMERICAL_CONTRACT_FILES
+  kernels/hip/qwen_flash/gdn_apply_update.inc
+  kernels/hip/qwen_flash/gdn_save_update.inc
   kernels/hip/qwen_flash/gdn_rows_body.inc
   kernels/hip/qwen_flash/gdn_epilogue_body.inc
   kernels/hip/qwen_flash/gdn_local_qk_c1.inc)
@@ -519,3 +530,9 @@ list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
   kernels/hip/qwen_flash/attention_fixed_surface.hip
   adapters/gufo-state/qwen-attention-fixed-surface-candidate-edits.json
   third_party/gufo/qwen-attention-fixed-surface.json)
+list(APPEND LIE_QWEN_DISPATCH_RECEIPT_FILES
+  include/lie/qwen_gdn_pair.h adapters/hip/qwen-gdn-pair.inc
+  adapters/gufo-state/qwen-mtp-deferred-pair-edits.json
+  adapters/hip/qwen-rollback-views.inc adapters/gufo-state/qwen-mtp-first-view-edits.json
+  adapters/gufo-state/qwen-mtp-target-q8-output-edits.json
+  adapters/gufo-state/qwen-mtp-target-hc-up-edits.json)

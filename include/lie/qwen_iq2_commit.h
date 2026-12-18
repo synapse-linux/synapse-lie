@@ -41,6 +41,7 @@ bool lie_hip_qwen_iq2_weight_global32(const lie_qwen_routed_request *,
 typedef struct {
     uint32_t prefix_tokens, chunk_tokens, context_capacity;
     bool ordinary_prefill;
+    bool automatic_q4_profile; /* Checked C1 geometry and original Q4 tensor types. */
 } lie_qwen_iq2_prefill_scope;
 bool lie_qwen_iq2_feature_wide_scope_allowed(const lie_qwen_iq2_prefill_scope *,
                                            bool diagnostic_context_range);

@@ -52,8 +52,33 @@ static lie_status launch(int gate,int source,lie_cuda_qwen4exp_gate_up_args *g,
 static int correctness_only;
 static unsigned cohort_rows=1u;
 static uint32_t iq2_kind=LIE_EXPERT_PACK_IQ2_PAIR;
+enum route_pattern { ROUTES_LEGACY, ROUTES_CONCENTRATED, ROUTES_DISPERSED, ROUTES_CAPTURED };
+static enum route_pattern routes;
+static int32_t captured_picks[8 * 11];
+
+/* Fixture input is an exact row-major array of little-endian int32 IDs. */
+static int load_picks(const char *path, unsigned rows) {
+    FILE *input=fopen(path,"rb");
+    if(!input)return 0;
+    unsigned char bytes[sizeof captured_picks];
+    const size_t size=rows*11u*sizeof(int32_t);
+    int ok=fread(bytes,1,size,input)==size&&fgetc(input)==EOF&&!ferror(input);
+    if(fclose(input)||!ok)return 0;
+    for(unsigned row=0;row<rows;++row)for(unsigned slot=0;slot<11u;++slot) {
+        const unsigned pair=row*11u+slot;
+        const unsigned char *p=bytes+pair*sizeof(int32_t);
+        const unsigned id=(unsigned)p[0]+256u*p[1];
+        if(p[2]||p[3]||(slot==10u?id!=512u:id>=512u))return 0;
+        for(unsigned prev=0;prev<slot;++prev)
+            if(captured_picks[row*11u+prev]==(int32_t)id)return 0;
+        captured_picks[pair]=(int32_t)id;
+    }
+    return 1;
+}
+
 static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
-    const unsigned E=gate?512u:16u,T=11u,N=gate?640u:2560u,P=gate?2560u:768u;
+    const int cohort_timing=routes!=ROUTES_LEGACY;
+    const unsigned E=gate||cohort_timing?512u:16u,T=11u,N=gate?640u:2560u,P=gate?2560u:768u;
     const unsigned K=gate?P:(odd?639u:640u),stride=K+odd;
     const unsigned inputs=gate?cohort_rows:cohort_rows*T;
     const size_t rb=(P/256u)*(gate?66u:84u),wb=(size_t)E*N*rb;
@@ -65,13 +90,27 @@ static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
     int32_t ids[8*11];void *output=malloc(ob),*raw_output=malloc(ob);
     allocation x={0},w[2]={{0}},s[2]={{0}},pw={0},picks={0},out={0},status={0};
     allocation members={0},items={0},counts={0};
+    unsigned differing_outputs=0;
     int ok=0;lie_error e={0};
     if(!hx||!hw[0]||(gate&&!hw[1])||!output||!raw_output||
        (shared&&(!hs[0]||(gate&&!hs[1]))))goto done;
     for(unsigned r=0;r<inputs;++r)for(unsigned i=0;i<stride;++i)
         hx[(size_t)r*stride+i]=oracle_bf16_bits((float)((int)((i*31u+r*19u)%71u)-35)*.03125f);
-    for(unsigned row=0;row<cohort_rows;++row)for(unsigned t=0;t<T;++t)
-        ids[row*T+t]=(int32_t)(t==T-1u?E:(t+row*7u)%E);
+    unsigned routed_experts=0;
+    bool seen[512]={0};
+    for(unsigned row=0;row<cohort_rows;++row) {
+        const unsigned offset=routes==ROUTES_CONCENTRATED?0u:
+            routes==ROUTES_DISPERSED?row*(T-1u):row*7u;
+        for(unsigned t=0;t<T;++t) {
+            const unsigned id=routes==ROUTES_CAPTURED?(unsigned)captured_picks[row*T+t]:
+                t==T-1u?E:(t+offset)%E;
+            ids[row*T+t]=(int32_t)id;
+            if(t<T-1u&&!seen[id]) {
+                seen[id]=true;
+                ++routed_experts;
+            }
+        }
+    }
     for(unsigned m=0;m<(gate?2u:1u);++m) {
         for(unsigned r=0;r<E*N;++r)for(unsigned block=0;block<P/256u;++block) {
             uint8_t *b=hw[m]+(size_t)r*rb+block*(gate?66u:84u);
@@ -138,15 +177,17 @@ static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
         .weight_type=LIE_CUDA_QWEN4EXP_EXPERT_Q2_K,.stream=stream,
         .x=span(x),.expert_ids=span(picks),.output=span(out),.status=span(status),
         .route_plan=route,.decode_launch=setup,.shared_weights=span(s[0])};
-    for(unsigned phase=0;phase<2u;++phase) {
+    for(unsigned phase=0;phase<(cohort_timing?3u:2u);++phase) {
         const unsigned use_packed=phase&&(gate||K%64u==0u);
-        g.grouped_decode=d.grouped_decode=phase;
+        g.grouped_decode=d.grouped_decode=phase!=0;
         g.gate_weights=d.weights=use_packed?(lie_cuda_span){0}:(lie_cuda_span){(uint8_t *)w[0].data+2u,wb};
         g.up_weights=(!gate||use_packed)?(lie_cuda_span){0}:(lie_cuda_span){(uint8_t *)w[1].data+2u,wb};
         g.packed_gate_up=d.packed_weights=use_packed?span(pw):(lie_cuda_span){0};
         g.packed_gate_up_kind=gate&&use_packed?iq2_kind:0u;
         uint32_t fault=1u;
-        if(launch(gate,1,&g,&d,&e)!=LIE_OK||!gpu(cudaStreamSynchronize(stream))||
+        /* An unwritten F32 or BF16 cell must fail the finite-value oracle. */
+        if(!gpu(cudaMemsetAsync(out.data,0xff,ob,stream))||
+           launch(gate,phase!=2u,&g,&d,&e)!=LIE_OK||!gpu(cudaStreamSynchronize(stream))||
            !gpu(cudaMemcpy(output,out.data,ob,cudaMemcpyDeviceToHost))||
            !gpu(cudaMemcpy(&fault,status.data,4u,cudaMemcpyDeviceToHost))||fault)goto done;
         for(unsigned row=0;row<cohort_rows;++row)for(unsigned t=0;t<T;++t)for(unsigned col=0;col<N;++col) {
@@ -167,28 +208,43 @@ static int run(cudaStream_t stream,int gate,int shared,unsigned odd) {
             const double got=gate?oracle_bf16(((uint16_t *)output)[at]):((float *)output)[at];
             const double tolerance=gate?.00001+.015625*fabs(want):.000005+2e-6*magnitude+1e-5*fabs(want);
             if(!isfinite(got)||fabs(got-want)>tolerance) {
-                fprintf(stderr,"DS4 oracle gate=%d shared=%d odd=%u phase=%u route=%u col=%u got=%.9g want=%.9g limit=%.9g\n",
-                    gate,shared,odd,phase,t,col,got,want,tolerance);goto done;
+                fprintf(stderr,"DS4 oracle gate=%d shared=%d odd=%u phase=%u row=%u route=%u col=%u got=%.9g want=%.9g limit=%.9g\n",
+                    gate,shared,odd,phase,row,t,col,got,want,tolerance);goto done;
             }
         }
         if(!phase)memcpy(raw_output,output,ob);
-        else if(memcmp(raw_output,output,ob)) {fputs("DS4 raw/packed output differs\n",stderr);goto done;}
+        else if(phase==1u) {
+            if(memcmp(raw_output,output,ob)) {fputs("DS4 raw/packed output differs\n",stderr);goto done;}
+        } else {
+            const size_t element_bytes=gate?sizeof(uint16_t):sizeof(float);
+            for(size_t offset=0;offset<ob;offset+=element_bytes)
+                differing_outputs+=memcmp((uint8_t *)raw_output+offset,
+                    (uint8_t *)output+offset,element_bytes)!=0;
+        }
     }
     if(!odd&&!correctness_only) {
         cudaEvent_t start=NULL,stop=NULL;float ms[4]={0.f};
         int timed=gpu(cudaEventCreate(&start))&&gpu(cudaEventCreate(&stop));
         for(unsigned pass=0;pass<4u&&timed;++pass) {
-            for(unsigned i=0;i<8u&&timed;++i)timed=launch(gate,pass&1u,&g,&d,&e)==LIE_OK;
+            const int per_token=cohort_timing?(pass==0u||pass==3u):(int)(pass&1u);
+            for(unsigned i=0;i<8u&&timed;++i)timed=launch(gate,per_token,&g,&d,&e)==LIE_OK;
             if(timed)timed=gpu(cudaEventRecord(start,stream));
-            for(unsigned i=0;i<64u&&timed;++i)timed=launch(gate,pass&1u,&g,&d,&e)==LIE_OK;
+            for(unsigned i=0;i<64u&&timed;++i)timed=launch(gate,per_token,&g,&d,&e)==LIE_OK;
             if(timed)timed=gpu(cudaEventRecord(stop,stream))&&gpu(cudaEventSynchronize(stop))&&
                 gpu(cudaEventElapsedTime(&ms[pass],start,stop));
         }
         if(start)cudaEventDestroy(start);
         if(stop)cudaEventDestroy(stop);
         if(!timed)goto done;
-        printf("{\"ds4_moe_fixed_routes\":{\"gate_up\":%d,\"shared\":%d,\"calls\":64,\"spark_ms\":[%.6f,%.6f],\"ds4_ms\":[%.6f,%.6f]}}\n",
-            gate,shared,ms[0],ms[2],ms[1],ms[3]);
+        if(cohort_timing)
+            printf("{\"ds4_moe_cohort\":{\"gate_up\":%d,\"rows\":%u,\"routed_experts\":%u,"
+                "\"shared\":%d,\"compared_outputs\":%zu,\"different_outputs\":%u,\"calls\":64,"
+                "\"per_token_ms\":[%.6f,%.6f],\"grouped_ms\":[%.6f,%.6f]}}\n",
+                gate,cohort_rows,routed_experts,
+                shared,ob/(gate?sizeof(uint16_t):sizeof(float)),differing_outputs,ms[0],ms[3],ms[1],ms[2]);
+        else
+            printf("{\"ds4_moe_fixed_routes\":{\"gate_up\":%d,\"shared\":%d,\"calls\":64,\"spark_ms\":[%.6f,%.6f],\"ds4_ms\":[%.6f,%.6f]}}\n",
+                gate,shared,ms[0],ms[2],ms[1],ms[3]);
     }
     /* Planner faults suppress writes. Invalid signed IDs still set the
      * public fault word. The existing fixture covers sticky continuation. */
@@ -220,14 +276,31 @@ int main(int argc,char **argv) {
     if(cohort)cohort_rows=8u;
     if(expanded)iq2_kind=LIE_EXPERT_PACK_IQ2_PAIR_EXPANDED;
     correctness_only=expanded||cohort||(argc==2&&strcmp(argv[1],"--correctness-only")==0);
-    if(argc!=1&&!correctness_only)return 2;
+    const int capture=argc==4&&strcmp(argv[1],"--cohort-route-file")==0;
+    if(argc==4&&(capture||strcmp(argv[1],"--cohort-timing")==0)) {
+        if(strlen(argv[2])!=1||strchr("248",argv[2][0])==NULL)return 2;
+        cohort_rows=(unsigned)(argv[2][0]-'0');
+        if(capture) {
+            if(!load_picks(argv[3],cohort_rows))return 2;
+            routes=ROUTES_CAPTURED;
+        } else if(strcmp(argv[3],"concentrated")==0)routes=ROUTES_CONCENTRATED;
+        else if(strcmp(argv[3],"dispersed")==0)routes=ROUTES_DISPERSED;
+        else return 2;
+    } else if(argc!=1&&!correctness_only)return 2;
     int count=0;if(cudaGetDeviceCount(&count)!=cudaSuccess||!count)return 77;
     cudaStream_t stream=NULL;if(!gpu(cudaStreamCreateWithFlags(&stream,cudaStreamNonBlocking)))return 1;
     int ok=1;
-    for(int gate=0;gate<2&&ok;++gate)for(int shared=0;shared<2&&ok;++shared)
-        ok=run(stream,gate,shared,0u);
-    if(ok)ok=run(stream,0,0,1u)&&run(stream,1,0,1u);
+    if(routes==ROUTES_LEGACY) {
+        for(int gate=0;gate<2&&ok;++gate)for(int shared=0;shared<2&&ok;++shared)
+            ok=run(stream,gate,shared,0u);
+        if(ok)ok=run(stream,0,0,1u)&&run(stream,1,0,1u);
+    } else if(routes==ROUTES_CAPTURED) {
+        ok=run(stream,0,1,0u);
+    } else {
+        ok=run(stream,0,1,0u)&&run(stream,1,1,0u);
+    }
     const int retired=gpu(cudaStreamDestroy(stream));
-    if(ok&&retired)printf("{\"scope\":\"ds4-moe-decode\",\"rows\":%u,\"cases\":6,\"source_codec_oracle\":true,\"packed_raw_exact\":true,\"planner_fault_suppression\":true,\"signed_invalid_id\":true}\n",cohort_rows);
+    if(ok&&retired)printf("{\"scope\":\"ds4-moe-decode\",\"rows\":%u,\"cases\":%d,\"source_codec_oracle\":true,\"packed_raw_exact\":true,\"planner_fault_suppression\":true,\"signed_invalid_id\":true}\n",
+        cohort_rows,routes==ROUTES_LEGACY?6:routes==ROUTES_CAPTURED?1:2);
     return ok&&retired?0:1;
 }

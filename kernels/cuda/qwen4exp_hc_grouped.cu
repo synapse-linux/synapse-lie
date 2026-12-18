@@ -7,6 +7,9 @@
 #include "hc_reduce.cuh"
 #include "bf16_vector.cuh"
 #include "ds4_spark_hc_writeback.cuh"
+#ifdef LIE_SPARK_HC_PARALLEL_PREFILL
+#include "hc_parallel_streams.cuh"
+#endif
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <cuda_runtime.h>
@@ -167,6 +170,13 @@ extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_kernel(
 extern "C" lie_status lie_cuda_qwen4exp_hc_grouped_norm_kernel(
     const lie_cuda_qwen4exp_hc_grouped_args *a,
     const lie_cuda_qwen4exp_hc_readout_args *r,lie_error *e) {
+#ifdef LIE_SPARK_HC_PARALLEL_PREFILL
+    if(a->mode==LIE_CUDA_QMM_PREFILL&&a->rows==2048u&&!a->expert_output_f32) {
+        lie_hc_parallel_streams::write_norm<true>
+            <<<a->rows,lie_hc_parallel_streams::THREADS,0,(cudaStream_t)a->stream>>>(*a,*r);
+        return backend_error(cudaGetLastError(),e);
+    }
+#endif
     if(lie_ds4_hc_writeback::selected(a->rows,a->mode)) {
         lie_status s=lie_cuda_qwen4exp_hc_grouped_kernel(a,e);if(s!=LIE_OK)return s;
         lie_ds4_hc_writeback::norm<<<dim3(10,4,a->rows),64,0,(cudaStream_t)a->stream>>>(*r,(const unsigned *)a->fault.data);

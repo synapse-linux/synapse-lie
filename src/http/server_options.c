@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "server_options.h"
+#include "../scheduler_policy.h"
 #include "lie/cli_options.h"
 #include "lie/state.h"
 #include "lie/wire.h"
@@ -59,6 +60,7 @@ int lie_http_server_options_parse(int argc, char **argv,
 #endif
   lie_worker_options options;
   lie_core_options_init(&options);
+  lie_schedule_mode schedule_mode = LIE_MULTIUSER_SCHEDULE_DEFAULT;
   lie_generation_policy generation_policy;
   lie_generation_policy_init(&generation_policy);
   lie_prefill_options prefill;
@@ -122,6 +124,7 @@ int lie_http_server_options_parse(int argc, char **argv,
           "FIRST-SHARD.gguf] [--mtp] [--model-vision PROJECTOR.gguf] [--model-id ID] [--context "
           "128..1048576] [--config-dir DIR --profile NAME] [--config-check] [--rope-scaling native|yarn2|yarn4] [--prefill-chunk "
           "1..32768] [--prefill-capacity 1..32768] [--max-active 1..8] "
+          "[--scheduler cold-exclusive|fair|sweep] "
           "[--max-output-tokens N] [--temperature 0..2] [--top-k N] [--top-p 0..1] [--thinking on|off] "
           "[--reasoning-effort none|minimal|low|medium|high|xhigh] "
           "[--reasoning-budget N] [--reasoning-answer-reserve N] [--require-reasoning-answer] [--require-reasoning-object] [--close-repeated-reasoning-object] [--recover-reasoning-draft-eos] [--recover-reasoning-eos] [--request-timeout-ms "
@@ -152,6 +155,8 @@ int lie_http_server_options_parse(int argc, char **argv,
           "with per-sequence sampling and configurable reasoning. OpenAI "
           "function "
           "tools (execution by client). Credit-driven native decode batching. "
+          "The default cold-exclusive scheduler pauses decode during cold "
+          "prefill. Fair and sweep are diagnostic controls. "
           "Idle live-KV retention is on by default and bounded by max-active; "
           "--kv-live-session-cache off disables it. The RAM snapshot budget "
           "defaults to auto; --kv-cache-ram-mb 0 disables RAM snapshots. "
@@ -361,6 +366,12 @@ int lie_http_server_options_parse(int argc, char **argv,
       record_options.ttl_seconds = (uint64_t)value;
     } else if (!strcmp(key, "--max-active"))
       options.max_active = (uint32_t)port_number(argv[++i]);
+    else if (!strcmp(key, "--scheduler")) {
+      if (!lie_schedule_parse(argv[++i], &schedule_mode)) {
+        fputs("Invalid scheduler policy\n", stderr);
+        return 2;
+      }
+    }
     else if (!strcmp(key, "--kv-cache-ram-mb")) {
       const char *v = argv[++i];
       if (!lie_cache_ram_parse_mb(v, &options.prefix_cache_bytes)) {
@@ -511,6 +522,7 @@ int lie_http_server_options_parse(int argc, char **argv,
       .debug_completions = debug_completions,
       .loop_options = loop_options,
       .options = options,
+      .schedule_mode = schedule_mode,
       .generation_policy = generation_policy,
       .prefill = prefill,
       .model_config = model_config,

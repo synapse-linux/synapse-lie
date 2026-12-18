@@ -110,6 +110,8 @@ static void overlap(lie_schedule_mode mode) {
 }
 static void four_rows(void) {
     lie_core *c=start(4,false);lie_job *jobs[4];
+    /* This control requires four simultaneous cold preparations. */
+    assert(lie_core_set_schedule_mode(c,LIE_SCHEDULE_FAIR,NULL)==LIE_OK);
     for(unsigned i=0;i<4;++i){jobs[i]=submit(c,(int32_t)i+1);submitted(i+1);}
     assert(rates(c).prefill.active==4);
     uint64_t sum=0;
@@ -161,7 +163,10 @@ static void chunks(void) {
     lie_job_release(a);stop(c);
 }
 static void capacity_and_stale(bool stale) {
-    lie_core *c=start(1,stale);lie_job *a=submit(c,4);submitted(4);
+    lie_core *c=start(1,stale);
+    /* Exercise the provider's one-ticket limit with two admitted peers. */
+    if(!stale)assert(lie_core_set_schedule_mode(c,LIE_SCHEDULE_FAIR,NULL)==LIE_OK);
+    lie_job *a=submit(c,4);submitted(4);
     lie_job *b=stale?NULL:submit(c,5);
     if(b) {
         for(unsigned n=0;n<3000&&fake_calls_snapshot().create!=2;++n)tick();
@@ -274,6 +279,7 @@ static void lookahead_cancel(bool stale) {
 }
 static void lookahead_capacity_and_priority(unsigned slots) {
     lie_core *c=start_options(slots,false,false,1);
+    if(slots==2)assert(lie_core_set_schedule_mode(c,LIE_SCHEDULE_FAIR,NULL)==LIE_OK);
     assert(lie_core_set_prefill_chunk(c,2,NULL)==LIE_OK);
     lie_job *a=submit(c,10);submitted(10);
     lie_job *b=slots==2?submit_count(c,11,2):NULL;
@@ -289,6 +295,7 @@ static void lookahead_capacity_and_priority(unsigned slots) {
 }
 static void lookahead_demand_first(void) {
     lie_core *c=start_options(2,false,false,1);
+    assert(lie_core_set_schedule_mode(c,LIE_SCHEDULE_FAIR,NULL)==LIE_OK);
     assert(lie_core_set_prefill_chunk(c,2,NULL)==LIE_OK);
     lie_job *a=submit(c,13);submitted(13);
     lie_job *b=submit_count(c,14,2);submitted(14);

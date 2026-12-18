@@ -76,7 +76,25 @@
       "displayName": "Release CUDA Qwen inference engine (headless client)",
       "inherits": "dgx-spark-cuda",
       "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
+        "CMAKE_BUILD_TYPE": "Release",
+        "LIE_SPARK_IQ2_FIXED2048_PREFILL": "ON",
+        "LIE_SPARK_Q2_FIXED2048_PREFILL": "ON",
+        "LIE_SPARK_Q8_WARP_REUSE": "ON",
+        "LIE_SPARK_Q8_GDN_PREFILL": "ON",
+        "LIE_SPARK_Q8_GDN_OUTPUT_PREFILL": "ON",
+        "LIE_SPARK_GDN_TYPED_PREFILL": "ON",
+        "LIE_SPARK_F16_HC_COMPLETE": "ON",
+        "LIE_SPARK_HC_F16_SUBSET_DIAGNOSTIC": "ON",
+        "LIE_SPARK_HC_INJECT_INPUT_REUSE": "ON",
+        "LIE_SPARK_HC_PARALLEL_PREFILL": "ON",
+        "LIE_SPARK_Q8_QSA_PREFILL": "ON",
+        "LIE_SPARK_Q8_QSA_OUTPUT_PREFILL": "ON",
+        "LIE_SPARK_QSA_REFINE_PREFILL": "ON",
+        "LIE_SPARK_QSA_NATIVE_SCORE": "ON",
+        "LIE_SPARK_QSA_NATIVE_SELECT": "ON",
+        "LIE_SPARK_Q4_GROUPED_PREFILL": "ON",
+        "LIE_SPARK_NATIVE_F32_EXACT_BF16_DIAGNOSTIC": "ON",
+        "LIE_DS4_CUBLAS_PREFILL_CANDIDATE": "OFF"
       }
     }
   ],

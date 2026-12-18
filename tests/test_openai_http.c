@@ -1082,6 +1082,12 @@ int main(int argc, char **argv) {
   require(ready, "readiness");
   char management[128];
   snprintf(management, sizeof(management), "http://127.0.0.1:%u", mp);
+  json_object *scheduler_status=json_transfer(management,"/actuator/llm","GET",NULL,200);
+  const char *scheduler_policy = json_object_get_string(
+      field(field(scheduler_status,"scheduler"),"policy"));
+  require(scheduler_policy && !strcmp(scheduler_policy,"cold-exclusive"),
+          "server selects exclusive cold prefill");
+  json_object_put(scheduler_status);
   if (sampling_defaults) {
     json_object *status=json_transfer(management,"/actuator/llm","GET",NULL,200);
     json_object *defaults=field(field(status,"backend"),"sampling_defaults");

@@ -1,3 +1,3331 @@
+## December 18 — Q4 AR sealed backing at 256K admitted
+
+R1 plan `ec1b7dc9ef8434149c12825000af29f77385d204f514302c7350c073081c92c9`
+requested a 168 MiB stage for regular output files. The supervisor
+rejected it at the 80 MiB pre-stage guard. The registry stayed at
+release `09aae71856d2` and there was no stage or GPU request.
+
+R2 plan `16b08c87f0de238bd9d7eb1857f4ccfd47e713ded4d21845f6775556e4329c82`
+retains the 80 MiB limit with the already-qualified stdout corpus
+walk transport. Each arm uses the same previously qualified HIP
+image, existing backing reuse-only host link and output transport.
+The 128-frontier offline receipt check recovered the exact digest
+from 526,446 retained bytes and rejected a resealed changed token.
+Supervisor `3006540`/`240101151` is live on Halo after the masked
+identity check exited 0. Four serial original/sealed/sealed/original
+C1 AR walks, PP2048, chunk2048 and TG128, hold the exclusive boot
+registry scope through review and release. The whole-window limit
+is 6,100 seconds at 100 °C. Both weight files and the existing backing
+are checked before stage and at release.
+
+## December 18 — Q4 sealed backing follow-up through 32K released
+
+Four workloads and the independent review pass, followed by exact
+local replay, 38 sealed hash checks, unchanged model and backing
+metadata, and two empty external owned-process and KFD scans.
+Strong `553a2b987ee0f4001dd6cb5323693a21ffa11b250c9a356427bb8c8c3423191c`,
+release `09aae71856d251a38664c370aa1db3a7e3a7252e0836d47d48b71bf18c0a1c82`
+at 16:36:07 UTC and registry
+`28eeebd71466e85ecb53909df424a64b20e8a189214228d223e5656d0803be60`.
+
+## December 18 — Q4 sealed backing follow-up through 32K admitted
+
+Plan `75c0181ccee294c739168f5245686c956ec6db2c7389d65931434e71844b46a8`
+follows `abf9453bf3b45ad5a3549913d9272cee8133655240f5739fb15711a899df616c`.
+Supervisor `3005229`/`239990593` owns the 890-second scope at a
+100 °C limit. The masked check exits 0. Four same-binary physical
+walks use PP2048, chunk2048 and TG128 through 32K, in the same
+original/sealed/sealed/original sequence. Each asset and the
+predecessor registry were verified before admission. The bounded
+evidence stage, reuse-only backing and external release checks
+match the 16K comparison protocol.
+
+## December 18 — Q4 sealed backing comparison released
+
+All four workloads and both reviews exit 0. The independent replay
+verifies 38 stage hashes and the selected row source in every arm.
+Both external owned-process and KFD scans are empty. The supervisor
+verified unchanged model and backing metadata before release. Strong
+`a5dceca3a94b150d463336badadca587d3973ca4938559cf74c91d9c76922bec`,
+release `abf9453bf3b45ad5a3549913d9272cee8133655240f5739fb15711a899df616c`
+at 16:23:52 UTC and registry
+`79b6ffa03b7d20068cb95c1d59a87aac866f486400ef03831766491014f376ad`.
+
+## December 18 — Q4 sealed backing comparison admitted
+
+Plan `de9cee870daaeec4ff4272136bb2d059968c98042d263272b8cc53f1f7f14101`
+follows release `ccd48f442a2d2501a42352e1893a045ddd0814efef7338bb362c122c61a904a1`.
+Supervisor `3004465`/`239939122` admitted the scope on Halo. The masked
+identity check exited 0. `.157` runs original/sealed/sealed/original
+in separate processes with PP2048, chunk2048 and TG128 through 16K.
+Both arms use the same executable and original Q4 GGUF. The sealed arm
+can only reuse the existing lossless row table. The budget permits a
+76 MiB evidence stage and no new backing or model copies. The boot
+registry, owner five-FD waiver, metadata checks, retirement and external
+verification remain scoped to this comparison.
+
+## December 18 — Q4 16K observer retry released
+
+The masked check, eight-frontier Q4 observation and both reviews
+exit 0. Supervisor 3003844/start 239881227. Original model metadata
+matches, all 20 stage hashes verify and two external owned-process
+and KFD scans are empty. Strong
+`e823eb432e6f8e7bc4f362e1da336533fd9cfa53df95f33ee03548a0b076f13e`, release
+`ccd48f442a2d2501a42352e1893a045ddd0814efef7338bb362c122c61a904a1` at 16:10:14 UTC and registry
+`2f62060705ab85d474fd72447d9acdc1ec2c5ffb311758b4e251a703ee61e296`.
+
+## December 18 — Q4 16K observer capacity retry
+
+R1 plan `14793af4c4553b3524bdf7fd6d56d73b87533d6c764feecc53d4bcee27f0f6f6`
+passed the masked check and recorded four complete frontiers. The
+four-frontier observer aborted before recording the fifth. The
+supervisor preserved exit −6 and 14 hashes, then
+retired the process. Two external scans, unchanged model metadata and
+released registry verify. Strong `7d23ff732ad64a0ab064ddac09048d8a80f316836de20f1fb2456ddf9a8d5eb5`,
+release `e140c929192d63c56997f7f2d460cdce43cc9d0e07e3e143fbc09adcb0e09c56` at 16:06:00 UTC.
+
+R2 plan `3ff6d9f57c36a9a6c770309f4343a1b9e269c8372759e733a9ed7227b7152d3c`
+binds the failed release and the same model, corpus, command geometry
+and exact HIP image. Only the private observer buffer capacity changes
+from four to ten frontiers. The relink reproduces the uninstrumented
+bench and preserves the HIP module hash. The archive rehearsal verifies
+eight native results and rejects a missing survey. The bounded stage
+has one masked check, one eight-frontier walk, a 100 C ceiling and a
+76 MiB maximum. Closeout and independent verification follow.
+
+## December 18 — Original Q4 AR 32K counterbalance released
+
+All four workload exits, both masked checks and independent reviews
+return zero. Forty-one hashes verify. Both independent scans find empty
+owned processes and KFD. Strong `6eaf32ef2e12afd0945ca405c0c955aa627401b506db8ca2728b751c1b2dd347`,
+release `d1dbbdfc7bcecb9fa14f6260cbd5bf83cc90c4aad69dff8b77ea2b7017b933b1` at 16:01:35 UTC and
+registry `41e59fd558f095de1eaa141986c8b00509724ae4aa661a2999d64b76afb82fd8`.
+
+## December 18 — Original Q4 AR 32K counterbalance admitted
+
+Scope `g01-q4-original-ar-order32k-20261218-r1`, plan
+`91c78c18b2429e6011095328a40ac8ee251eeb7963a3d7b12a3530791acd6602`
+and predecessor `ba47d4f3632b`. Supervisor 3002478/start 239781384.
+Exclusive registry admission and current model and backing checks under
+the owner five-FD waiver. PP2048, chunk2048 and TG128 through 16
+frontiers at release allocation, ABBA, private regular output files.
+Both executables are retained read-only. CPU ceiling 100 C,
+1040-second overall limit and maximum 17 MiB stage. Frozen archived
+rehearsal passed. The two masked checks and the first reference arm exit 0.
+
+## December 18 — Original Q2 AR 64K counterbalance released
+
+All four workloads, both masked identities and the independent review
+exit 0. Forty-one artifact hashes and two empty external owned-process
+and KFD scans verify. Original model metadata matches.
+Strong `f99ef8a3ad4190dbfc470484c27b08f18343d2fb0b77aca61417117980a4234b` and release
+`ba47d4f3632b4fb8c211707db45145c1774ed8cc966f7633ee1f8bdf6b1f6114` at 15:50:40 UTC. Registry
+`c3df589da9d1c38aca5ba60fb58c49a49234f81acfdd6f4967cff1a9f2ae0423`.
+
+## December 18 — Original Q2 AR 64K counterbalance admitted
+
+Scope `g01-q2-original-ar-order64k-20261218-r1`, plan
+`9eee9848e6841cda7dfbfcdd5c0810f60f86af93d05c27e6fa8321ed83de88d4`
+and predecessor `5c485fe775cb`. Supervisor 3001390/start 239688695.
+The retained binaries and the original model and backing identities
+were verified read-only. Exclusive admission, owner five-FD waiver,
+100 C thermal ceiling, 42 MiB stage allocation and 1320 seconds.
+PP2048, chunk2048, TG128, 32 frontiers, 262,273 allocated positions
+and a private regular output file with cache off in all four ABBA
+arms. The archived replay exercises all 128 checks before launch.
+Both masked checks and the first reference arm exit 0. Remaining
+arms are followed by frozen review and independent retirement.
+
+## December 18 — Original Q4 reader diagnostic released
+
+Scope `g01-q4-original-ar-ple-20261218-r1`, plan
+`c12267404bde93962897f22300a16ba4fb0b65d5a6238b104cb0285214073281`.
+Serial scope after release `43f83f36f6e6`, using the owner five-FD
+waiver and exclusive registry, KFD and model checks. Supervisor
+3000885/start 239664419. The masked check, four original Q4
+AR walks through 8K and frozen review exit 0. The host observer
+keeps the production HIP image. One staged executable, no
+model copy, and a 76 MiB maximum. Thirty-eight files verify.
+Strong `acbdd8387fa8734b1d75601f8c410713a83dc7c6219910da608d9e43748132f9`,
+release `5c485fe775cb0548c5b66fe7f1482c59d046beac1c952e36067f99556c2a5b7a`
+at 15:35:59 UTC. The external checker found unchanged model metadata,
+two empty owned and KFD scans and registry
+`c301115b74e1f24924d541e7dea336f7808ecf30b951bfedfedf1c4ce755f028`.
+
+## December 18 — Original Q4 AR counterbalance released
+
+Both masked checks and all eight Q4 workloads exit 0. The independent
+replay agrees with the frozen review. Sixty-five artifacts verify,
+with unchanged model metadata and two empty owned-process and KFD
+scans. Strong
+`7bfc31f70112851259fe55b955f9f6d12d053e93927902a12bff0959c6362b94`,
+release
+`43f83f36f6e6e2e720b8a595ca8ae88da2ef59d656fcacd8368bc78ddb2dca9c`
+at 15:30:27 UTC and registry
+`3f1f22d01ed85f48b955c7373e00ac252a6dfc2bd87bebdda043435e44a50719`.
+The two original executable assets remain unchanged.
+
+## December 18 — Original Q4 AR counterbalance admitted
+
+Scope `g01-q4-original-ar-order-20261218-r1`, plan
+`f8480b223e0f9c3aa084f168e2600c88ca93c2687f1f218411385d91721dbcac`.
+Previous Halo release `9b00c876fc92`. Exclusive registry guard before
+stage, owner five-FD waiver, both original model identities unchanged.
+Supervisor 2999903/start 239612101. Two masked checks and eight
+original-Q4 physical PP2048/TG128 C1 walks to 8K in ABBA/BAAB order.
+The December 12 and integrated executables are read-only retained
+assets checked by hash and inode. Both use a private regular output
+file. No new builds or model copies on Halo. 100 C CPU ceiling,
+1100 seconds overall, 12 MiB stage. Independent review precedes the
+two-check retirement and external release verification.
+
+## December 18 — Spark integrated fixed-2K repeat closed
+
+The masked build, both C1 commands and both C8 commands exit 0.
+The frozen and offline reviews agree. Thirty-four files verify.
+Strong collection
+`ee63411b4d3d3a98c0289340277048a64f3901e9e4244f766ea4ceb467d115ae`.
+The original lock and two empty CUDA and owned-process scans
+are confirmed at release. Registry
+`b87a9967a9564a53a6ec99f0a091e78a92b53517bad5517eb1cddba1d193f9de`
+at 15:14:17 UTC. The owned container and private build retired.
+
+## December 18 — Spark integrated fixed-2K repeat admitted
+
+Scope `g01-spark-fixed2k-integrated-20261218-r1` on development
+Spark, plan `61ff898ddd52ce433e64cde5d481d6d2c52745e47a735e9e639933ff60ab64c4`.
+Admission takes the original lock, checks the released registry
+`c74876bb4af6cad391b3b7b6e1f89545cb89e8e14016ea1c8e15d17b282c692d`,
+finds zero CUDA clients and verifies both original model identities.
+One masked private build of `e53de50f4`. Two PP2048, chunk2048,
+AR TG32 samples per original Q2/Q4 C1/C8 cell, with cache off.
+R1 built and linked the benchmark and printed its masked identity.
+Its inherited server-specific check for libllhttp stopped the
+workload before inference. All 14 files and both independent
+release scans passed. Registry
+`30da30d8c8091b024182c6bd579a113220f11d3d836895e67e4f02b711fc5492`.
+R2 replaces that check with validation of the executable's
+resolved dependencies, binds the r1 release and reuses the
+same source, commands, memory and model protocol. Plan
+`cadf326a9a40bafcd669c10c9f28476d495d17d5114b80c1f9970ea0bcccd0c1`.
+R2 passes the masked build and fails before inference on an
+import omitted from the adapted Python runner. Fifteen files
+and both release scans verify. Registry
+`b6a8f46c6a1c927aedcfd71ac3bc027a982f24e0806b1b6bbd43e23457398654`.
+R3 restores the import and passes a full local rehearsal of
+the command loop and review using archived events. Plan
+`f0823690f5a0edeee1a3283d6e502c46a08099262bc9412a0377200e40d9c4fa`.
+R3 reacquires the original lock, sees zero CUDA clients and
+verifies both original weights before stage. It ends with
+collection and external lock and retirement checks.
+
+## December 18 — Point original and integrated attention traces released
+
+Two serial C1 PP2048/TG1 diagnostics on the same original Point
+weights and the same retained Docker image. R1 of the first arm
+stopped at its predecessor assertion before stage. R2 exits 0,
+strong `97d6df3a369561c00165606b5c62dbbcb376bb347e5e07a514be1475f8839690`,
+release `d8204728fc1642ffa95bc9e7f56c526a309940086a28e0670a657fd877bb8418`
+at 14:45:54 UTC. The integrated arm exits 0, strong
+`a24fa49c5bbc010f25e614f364c5a52e38728e90a7b1ded98f93c81a02a2f210`,
+release `63deb1cb659768172b91fedb1c385f80fb5d3215e1f32fdaa2e9268c459c3596`
+at 14:47:03 UTC. Ten files and two external retirement scans
+verified each time. Model metadata and the original lock inode
+match, KFD and owned containers are empty. Future runs require
+fresh admission.
+
+## December 18 — Integrated Halo Q4 release walk closed
+
+Four workloads and the masked identity check exit 0. Frozen
+and offline reviews agree, 38 files verify and the two
+independent scans find empty owned groups and KFD.
+Strong `979d64d0d0b83f364f631a0c18e99758d24d72373ebe2cd4e7489a203961121e`,
+release `9b00c876fc92eed9384322f54c87d4677254b1811ec8c500c0da44a796fee002`
+at 15:11:50 UTC. Following registry
+`6d506ebf22b161c7eebb3c2e99dfc91dc8e4d9b034f3dcb3226ae82b81266e08`.
+One additional run requires fresh admission.
+
+## December 18 — Integrated Halo Q4 release walk admitted
+
+Scope `g01-halo-final-q4-walk-20261218-r1`, plan
+`faa97c3ae05c90628795a7a9570ab34dc1ae9715588d8cac1fdc0e4c6995e948`.
+The exclusive runner admitted the reserved device scope after the Q2
+release below and repeated the live registry, KFD and model checks.
+Recorded supervisor PID 2996993, start 239338431. One masked identity
+check followed by four bounded original Q4 C1 jobs, full AR/MTP through
+262,144 and one independent repeat per mode through 8,192. Same
+physical tokens, PP2048, chunk2048 and TG128 as the reference. The
+existing encoded backing is read-only. CPU ceiling 100 C. The scope
+ends with independent review, owned retirement and external verification.
+
+## December 18 — Halo Q2 release walk and Point replay closed
+
+Halo all four Q2 AR/MTP runs and the masked preflight exited 0.
+Independent review, 38 hashes and two external scans passed.
+Strong `f18e4845b8b4aa4178c10f5856d616736b72088ba6913c80e0387ac1847a4812`,
+release `ae84a93398adbfbfc96d25bdd6a76a8a7aa36d80e82ff480a418d9b42355a53f`
+at 14:32:06 UTC. No active GPU process or reservation.
+
+Point original binary replay exited 0. Seven files checked.
+Original lock reacquired twice, owned container retired, model
+metadata unchanged and KFD empty. Strong
+`20a448e9e7e0a73d20030763df881b40c1f15b184f4af402356308d7b7d2dd52`,
+release `3f46e1b373076cea417e5bda1c6e6b42eec4914e56dbb23800232c9cf040eaa1`
+at 14:31:58 UTC. No active Point job or reservation.
+
+## December 18 — Repeat the original Point executable
+
+Scope `g01-point-october-replay-20261218-r1`, manifest
+`410b8d1d6cbd3cd86dfa762be0b17656703b270744ad51caf039903cfd823267`.
+Use the original October bench, independently retrieved from its
+retained bundle and matched to release SHA256
+`a59bd3302056cdb86c12181c36b97a4d4984aa8d58a3d6799738abf86fdf26d4`.
+Keep the December Docker executor and original October image, model,
+physical prompts, greedy AR and PP2048/TG128 C1/C8 commands.
+The historical binary uses its own default chunk. Require the
+reported value to match 2048. One warmup and three measured
+samples per width. The local host lacks the historical ICU ABI.
+Use the isolated image for the GPU-masked ABI check.
+
+Predecessor `db2b6a4df101`. Point original lock before stage,
+inactive router, empty KFD, 96 GiB available memory, 48 GiB free,
+100 C thermal checks and 720 s model limit. Seal only this run,
+retire its owned container and temporary binary, release and
+verify externally. Retain the source historical bundle.
+
+## December 18 — Integrated Strix Point checkpoint released
+
+Manifest `2a193626d28081861eb6cec6fa89e3f332e3e22a931e22a1de476c7be4b563d8`.
+Masked identity and native benchmark exited 0. Seven sealed files,
+two external lock and retirement scans, unchanged model metadata,
+empty KFD and owned payload retirement verified. Point router stays
+inactive. Strong `a366f850664aa61f9701b2966a0d2c14e74a010f05ff0ab86a7f9155f865e82e`. Release `db2b6a4df101ecaab83389719aaa2992803d066d2fdade2d8cd7b721ed7a04ae` at 14:21:21 UTC.
+No active Point job or reservation.
+
+## December 18 — Integrated Strix Point C1 and C8 checkpoint
+
+Scope `g01-point-integrated-20261218-r1`, manifest
+`2a193626d28081861eb6cec6fa89e3f332e3e22a931e22a1de476c7be4b563d8`.
+Current source `a837bf91b`, masked `gfx1150` bench and server build.
+Run only the bench in the retained Fedora 43 ROCm 10 image.
+Original four read-only UD-Q4_K_XL shards, AR, PP2048, chunk2048,
+TG128, C1 and aggregate C8, one warmup and three measured samples
+per width. Compare physical IDs, boundaries, continuation, rates
+and memory with the October and December Point controls.
+Preserve any numerical differences for review.
+
+Original Point lock before stage, prior release `deb6fe0e4eac`,
+inactive router and empty KFD, 96 GiB available memory, 48 GiB free,
+100 C thermal checks, 100 MiB stage payload and 720 s model limit.
+Own container and process cleanup, seal, release and external check.
+The owner previously released this idle host for G01. No service
+change or future grant.
+
+## December 18 — Integrated Halo Q2 C1 release walk
+
+Scope `g01-halo-final-walk-20261218-r1`, plan
+`0d3758b64eea3d8a4322491e38154c9e613d98178cb3b1ce4df3940e318aed36`.
+One masked identity, original Antirez Q2 C1 AR and MTP through 256K
+and the 8K repeats in reverse mode order. Same 262,144 physical IDs,
+262,273 allocation, YaRN2, 2048-token increments and chunks, TG128,
+temporary snapshots and release timers. Compare against both sealed
+Q2 walks from December 12. Host-only bench stdout change on
+`e53de50f4`. All 47 HIP bundles are byte-identical. Verify emitted
+input prefixes and retain a reversible JSONL receipt, raw stream
+SHA256, output IDs, clocks, exact dispatch counters and read/host samples.
+
+Owner-waived five FDs, exclusive boot registry, original model and
+storage identity, KFD clear, 90 GiB RAM available before each GPU phase,
+CPU cap 100 C, 300 GiB free floor, 28 GiB campaign and 80 MiB stage.
+1,650 s per full walk, 200 s per short repeat, 3,850 s overall.
+Predecessor release `3a204fb13fbf`. Review, owned retirement, release
+and external verification. No service changes, profiling, persistent
+KV cache or future grant.
+
+## December 18 — Q2 SSD return controls released
+
+`g01-q2-split-restart-20261218-r2` finished the masked identity and
+six MTP jobs. Independent review, 57 hashes, two external scans,
+model metadata and registry checks passed. Maximum observed CPU
+temperature 80.75 C. Strong
+`d2bd5c566362d8daa88446752579a195f867553324c240902c19a1e54ffffa1a`,
+release `3a204fb13fbfe976b3b6018dd1d81ae563df7da21cc94335c6a0b5e7e18773fb`
+at 13:56:31 UTC. Rechecked raw and archived copies, then retired
+only two owned SSD scratch files (1,007,817,153 bytes) with
+registry exclusion. Verified empty payload and 1,390,276,167 bytes
+of campaign headroom. No retained job, reservation or future grant.
+
+## December 18 — Finish the Q2 SSD restart matrix
+
+After the first-down release, verified raw and archived local copies
+and retired only 16 duplicate G01 executables under registry exclusion.
+Two matching counts confirm 615,535,248 bytes retired, 1,404,376,844
+bytes of campaign headroom. Registry and all receipts preserved.
+
+Halo `g01-q2-split-restart-20261218-r2`, plan
+`48a225e169cf25bc8cddda809bab936245975e64b9b5d0f653c53c219bd21697`.
+One masked identity and six original Q2 MTP C1 SSD checks with
+the r1 executable, inputs and unchanged options. Rebuild late seed
+and partial, finish full and all three return controls. 235 s each
+and 1600 s overall including repeated file identity checks. One
+private 1200 MiB store, 48 MiB stage. Prior release `fc3c205e`.
+Owner waiver of five FDs, exclusive registry, KFD, model, memory,
+storage and thermal checks including CPU limit 100 C. Review, strong
+closure, release and external check before retiring verified private
+scratch under registry exclusion. No other changes or future grant.
+
+## December 18 — Q2 layer 0 HTTP comparison released
+
+`g01-q2-first-down-20261218-r1` passed masked identity, eight
+temporary HTTP processes, 24/24 answers, independent review and
+102 artifact hashes. External scans clear. Strong
+`4b6c79c2cd02acc63978facf667169688299a921b21480d88ff4ae9bf8a44f20`,
+release `fc3c205e2d18802ccb46041b5939aac86df334a9a29fef03f94c56b11fd71112`
+at 13:43:39 UTC. No process or reservation retained.
+
+## December 18 — C1 Q2 first down projection and answers
+
+Halo `g01-q2-first-down-20261218-r1`, plan
+`240c71aeea943ceaaea6bde643000e72ab9afc0418b3f64541d9478dcbb16891`.
+One masked identity and eight temporary loopback HTTP runs on the
+original Q2. Compare compact and F32 layer 0 output at the first
+2048 tokens under AR ABBA and MTP BAAB. Three fixed questions per
+run, no tool execution. 210 s per process, 1800 s overall, CPU at
+most 100 C, 72 MiB stage. Prior release `c6e0eeec`. Owner waiver
+of five FDs, exclusive registry, KFD, model, memory, port, storage
+and thermal checks. Retire only owned processes, collect, review,
+release and verify externally. No deployment or future grant.
+
+## December 18 — Qwen layer 0 experts released
+
+`g01-qwen-chunk-experts-20261218-r1` passed eight commands,
+review, 56 collected hashes, strong retirement and external checks.
+Strong `73b50195a9e74ad7a1e1041a71f0e93859f711063f0420a5e552fad740c62e5a`,
+release `c6e0eeec9886d3aeae16ea7ca4a9f794afc41d426a886c50880f08a913c888b1`
+at 13:34:31 UTC. No ownership retained.
+
+## December 18 — Qwen layer 0 experts
+
+Halo `g01-qwen-chunk-experts-20261218-r1`, plan
+`691d4b0940fb417a553e64469d03c5b3b766fa0dd58ec5c4eec7e63b92549b8b`.
+One masked identity and seven C1 AR numerical controls, PP2048
+TG128. Reproduce the four Q2 and Q4 AR controls from the previous
+row comparison. At chunk 2048 only, vary layer 0 Q2 retirement,
+Q2 expert output width and Q4 expert selection in a private host
+link. No speed or service change. Previous release `1809583e`.
+Owner waiver of five FDs, exclusive registry, KFD, model, memory,
+storage and thermal checks as before. 72 MiB stage, 120 s per
+request, 1200 s overall, review, owned retirement, release and
+external check. No other work or future grant.
+
+## December 18 — Qwen C1 row comparison released
+
+`g01-qwen-chunk-rows-20261218-r1` completed all nine commands,
+review, 62 verified hashes and external checks with two empty scans.
+Strong `bac7929e2df6d5f4a742f68bf9917abef83c858c3ac215f5d9e9292974943d0e`,
+release `1809583ea8c8b6c45c9bea4655d6a88ad32082b7ad62e020933afebc73a750b5`
+at 13:26:26 UTC. No resources held or future grant.
+
+## December 18 — Qwen C1 row comparison
+
+Halo `g01-qwen-chunk-rows-20261218-r1`, plan
+`6bd4e24769737afa2c756543e6aa57a97b4bdf2df472b81d73f00b643ec7e27b`.
+Recheck the eight Q2 and Q4 AR and MTP inputs of the prior decode
+boundary test using a private host link. One masked identity and
+eight C1 PP2048 TG128 captures with 2048 and 512 chunks. Untimed.
+Observe projections, recurrence, routing and residual state at layers
+0–1. Previous release `6405ca3d`. Owner waiver of five FDs, exclusive
+registry before staging, unchanged model, idle KFD, CPU at most 100 C,
+90 GiB available memory, 300 GiB free, 72 MiB total stage limit.
+120 s per request and 1200 s overall. Review and strong closure
+before release, independent external verification. No service changes,
+new model cache, remote compilation or future grant.
+
+## December 18 — g01-qwen-decode-seam-device-20261218-r1 released
+
+Nine commands, independent review, 62 hashes and external checks
+passed. Two clean scans, unchanged model metadata. Strong
+`79563981eb54df702edd1fc5f7a8420f1d199b193c8e354261ad3be76da867ca`,
+release `6405ca3d28101fab59900f31aa10c14c80b5c959c7ae03c11eb49d84bd8fe1b7`
+at 13:09:56 UTC. No continuing claim.
+
+## December 18 — Qwen C1 first draft boundary
+
+Halo `g01-qwen-decode-seam-device-20261218-r1`, plan
+`3b68b0c10be18ae208efc6bbd33cfb9e621bd1e00755e8f9d68fbcaa58512cb5`.
+Masked check then eight correctness probes on `e53de50f4`. Original
+Antirez Q2 and Q4 C1 AR and MTP, same PP2048 TG128, one chunk
+or four 512-token chunks. Observe all prompt returns, final state,
+logits and draft phase. No speed claim. Previous release `58067452`.
+Same live registry, KFD, model, memory, storage and thermal checks.
+120 s per request, 1200 s overall, independent review, owned retirement,
+release and external verification. No service changes or future grant.
+
+## December 18 — g01-q4-prompt-backed-20261218-r1 released
+
+Nine commands, review and external verification passed, 62 hashes
+and two clean scans. All eight model processes reused the recorded
+table with no new copy or change in model metadata. Strong
+`8c8ff814ea42d4ee124074fc6c70a4a1bc6876e740870a4409f9d122c3981387`,
+release `5806745218117a67cde1b60dd870d94ab336eb50c31b4fd8149b564abb11256e`
+at 13:02:26 UTC. No continuing claim.
+
+## December 18 — Q4 sealed store diagnostic
+
+Halo `g01-q4-prompt-backed-20261218-r1`, plan
+`b8255ab37b37980a9be07f02bd568fdde0934eefc7b57e6d723854f4b480a549`.
+Same masked check and eight Q4 processes as the direct reader
+comparison below, same artifact. Restore the cache directory of
+the verified Q4 table. Require its original metadata and reuse
+without copy. No new table, KV reuse or deployment. Same admission,
+thermal and storage limits, 120 s per command, 1200 s total, review,
+owned closure and external verification.
+
+## December 18 — g01-q4-prompt-io-20261218-r1 released
+
+Nine commands, review and external verification passed, 62 hashes
+and two clean scans. Strong
+`86148f70a86fd639a3cd06f5f091a6192ace5b2a3041019b0075366ea94e345d`,
+release `149ddbbedeaafd9d5384b7c0827b3facc92a72af42701602d7a4f3678a233700`
+at 12:55:29 UTC. No continuing claim.
+
+## December 18 — Q4 prompt read diagnostic
+
+Halo `g01-q4-prompt-io-20261218-r1`, plan
+`4795055bcc9051d3b01244219edfd5a459119dc102f2bf2c25667fa59fd8920a`.
+One masked check and eight C1 commands, AR/MTP ABBA then BAAB,
+PP2048 TG128, one warmup then three repetitions. Host observation
+of row readiness, process reads and first decode publication,
+47 unchanged device bundles. Diagnostic only. Predecessor
+`c567e2ac`, live registry, KFD, model, memory, storage and
+100 °C CPU checks. 120 s per command and 1200 s overall.
+Review, owned retirement, release and external check. No other work.
+
+## December 18 — g01-q4-prompt-only-order-20261218-r1 released
+
+All five commands, independent review, 38 hashes and external
+verification passed. Two clean scans and unchanged model metadata.
+Strong `9beaa33be2d37f99c5e60786e32dafea320e69f3458310cd52df6733d1a787f7`,
+release `c567e2acb63703f47e1bde2f5bc5f02157b9d71ae3d861b9418dbce28fffdb0d`
+at 12:38:57 UTC. No continuing claim.
+
+## December 18 — Q4 order and residency control
+
+Halo `g01-q4-prompt-only-order-20261218-r1`, plan
+`347a5ce104d0b7417e4211c29b3078f6b7351085ab0c64fde0da9f07bf056cb1`.
+Same bench and Q4 input as the preceding BAAB. One masked check
+and four ABBA C1 invocations (A AR, B MTP). One warmup then three
+fresh jobs per process to distinguish first and later positions.
+120 s each, 600 s overall. Same registry, ownership, model, memory,
+temperature and storage checks as the previous scope. Independent
+review, owned closure, release and external check. No other work.
+
+## December 18 — g01-qwen-prompt-only-device-20261218-r1 released
+
+All 13 commands and review exited zero. All 86 hashes and external
+checks passed. Two clean scans, unchanged model metadata. Strong
+`8b0f32f940e001aedd01aef1ffc2223f5d9e2cf32690df5900cdaaf07f091011`,
+release `aed6603d873a10491d9277432d2d03213efe75cb8caafe1f938a3536e5ab4fd8`
+at 12:33:41 UTC. No continuing claim.
+
+## December 18 — Qwen prompt dispatch independent of decode
+
+Halo `g01-qwen-prompt-only-device-20261218-r1`, plan
+`4447df92fe7c06d03e1aca308037ede548305c461f52d137d464734033c13b35`.
+G01.B `9bc218034`, predecessor Gufo Q8 MTP release `4e4e1aba`.
+One masked check (15 s), four untimed route and frontier probes,
+eight timing invocations with one warmup each. Original Q2 ABBA
+and Q4 BAAB (A AR, B MTP), C1 PP2048 TG128, 4096 slots, cache off.
+120 s each, 1200 s overall. Review, owned retirement, strong
+closure, registry release and external check. Owner waiver of five
+FDs, exclusive registry, exact predecessor and boot, KFD clear,
+90 GiB RAM, unchanged assets, CPU at most 100 C, 300 GiB free,
+28 GiB campaign and 72 MiB stage. No build, service, installation,
+tuning, cleanup or future grant.
+
+## December 18 — g01-q2-c8-gufo-mtp-20261218-r1 released
+
+All twelve commands, independent review, collection, offline checks
+and external verification passed. 79 hashes, two clean scans,
+unchanged metadata. Strong closure
+`af3b35f1374d9fa9d7774b8b755bacc33f5f1934620bba063d351196a609eca1`,
+release `4e4e1aba4fda234478eaa3886627fa9912566c2bd70d46c52299e43ce2dac067`
+at 12:03:46 UTC. No continuing claim.
+
+## December 18 — Gufo Q8 target on original Q2
+
+Halo `g01-q2-c8-gufo-mtp-20261218-r1`, plan
+`ae23dedb41a8d36b799b59f5a231d2cd5be1e17d7a0abae73beaacbe13d685a7`.
+The storage check rejected a stale predecessor before submission.
+The repeated read-only check matches the released synthetic window.
+G01.B/C, `bb571b6f7`, two masked checks (15 s each), two untimed
+observers, eight timed invocations (ABBA BAAB). Original Q2,
+depth-two MTP, same eight 8K physical prompts, cold-exclusive
+PP2048, TG128, 16K context, no retention. Sparse in both arms.
+Only B selects the Gufo Q8 target. 249 s per invocation, 1600 s
+overall. Independent review, owned retirement, strong closure,
+registry release and external check. Owner waiver of five FDs,
+exclusive registry, exact predecessor and boot, KFD clear, 90 GiB
+RAM, unchanged model, CPU at most 100 C, 300 GiB free, 28 GiB
+campaign and 48 MiB stage. No build, installation, tuning,
+cleanup or future grant.
+
+## December 18 — g01-c8-gufo-q8-device-20261218-r1 released
+
+Both commands and the reviewer exited 0. 19 hashes verified,
+two clear scans and unchanged model metadata. Strong closure
+`4a9d4065d6731f54ce0f725e70a1d135600221a45736e9bb9ac1c5a8e3486ef4`,
+release `99cf6dd31ca7b3bc354ddccfa421d3cfdc486a85851466b37d07630bc5d53b43`
+at 11:47:31 UTC. No continuing claim.
+
+## December 18 — Synthetic Q8 target tile check
+
+Halo `g01-c8-gufo-q8-device-20261218-r1`, plan
+`9c4ba345653ceede547b5bd0e0fc1711ffa67b0f8494e69ea713eb39961ae5ae`.
+G01.B, `bb571b6f7` fixture with the masked provider vector object.
+One masked identity check (15 s), then one standalone HIP command
+(90 s) for synthetic Q8 K6144/M2560, four patterns at widths 9–16
+and six balanced timing orders at 16. No model loads. Independent
+review, owned PID/group and KFD retirement, strong closure, registry
+release and external verification within a 240 s plan. Owner waiver
+of five FDs, exclusive boot registry, exact predecessor, clear KFD,
+model stat only, 90 GiB available RAM, CPU at most 100 C, 300 GiB
+free, 28 GiB campaign, 48 MiB stage. No remote build, installation,
+tuning, cleanup or future grant.
+
+## December 18 — g01-q2-c8-sparse-tasks-20261218-r1 released
+
+All eight probes, review, collection, external verification and offline
+rescore passed. 64 artifact hashes, two clean scans and unchanged
+metadata. Strong closure
+`aa48cb274653c8e733e55bd0a3e608dc14f71f7a264dc12b0533bb1919714e9f`,
+release `be4f9ce74ac58016730940575f66dd0a610ed19e9bc5a225e070a65f0843f437`
+at 11:46:10 UTC. No continuing claim.
+
+## December 18 — Q2 C8 sparse task controls
+
+Halo G01.B/C `g01-q2-c8-sparse-tasks-20261218-r1`, plan
+`08dc0ccac9593ba9097a33fb936968bd9d6c3f07b0e1507a642e7ca4303e7453`.
+The local draft retained the old runner length and failed validation.
+It never ran. This version passed. Use the same `82d3ee526` probe,
+one masked identity check, then two sets of eight distinct original
+Q2 tasks at 8K each, PP2048, context 16K. AR and depth-two MTP,
+automatic and sparse, 8 probe commands. Thinking off, real stop,
+128 output limit, no retention. Grade offline. No throughput claim.
+15 s masked, 249 s per model command, 1400 s total. Owner waiver
+of five FDs, exclusive boot registry through review and strong
+closure. Require exact release, empty KFD, 90 GiB RAM, unchanged
+model metadata, CPU at most 100 C, 300 GiB free, 28 GiB campaign,
+48 MiB stage. Verify externally. No build, install, tuning, cleanup
+or future grant.
+
+## December 18 — g01-q2-c8-sparse-mtp-20261218-r1 released
+
+Both probes and all eight measurements passed. Review, collection
+and external checks exited 0. Verified 79 hashes, two clear scans
+and unchanged model metadata. Strong closure
+`db4e46694a0dd3c31cbee9b7bb336e86f62036276309848c32da571047dcee8e`,
+release `0c38c217ae3ca99b8eaa4421b1f63d19a35c9f41f1196473ca6712c0ada6e4a2`
+at 11:34:35 UTC. 377.37 GiB free. No continuing claim.
+
+## December 18 — Q2 C8 sparse attention with MTP
+
+Halo G01.B `g01-q2-c8-sparse-mtp-20261218-r1`, plan
+`e37fcd0b8b8ac98db255c8dc65b00f5f9c7174bf39790e23361fe1f1ba287919`.
+Reuse the AR screen binaries at `82d3ee526` on eight disjoint 8K
+prompts, 16K capacity, PP2048, original Q2, depth-two MTP, TG128,
+cache off. Only B enables `LIE_DIAG_QWEN_C8_F32_SPARSE=1`.
+Two masked checks, two untimed probes, ABBA then BAAB timed.
+15 s masked, 249 s per model command, 1600 s total. Owner waiver
+of five FDs, exclusive boot registry through review and strong
+closure. Require exact release, empty KFD, 90 GiB RAM, unchanged
+model metadata, CPU at most 100 C, 300 GiB free, 28 GiB campaign,
+48 MiB stage. Verify externally. No build, install, tuning, cleanup
+or future grant.
+
+## December 18 — g01-q2-c8-reverse-20261218-r1 released
+
+Preflight, workload, review, collection and external checks exited 0.
+Verified 38 hashes, two clear scans and model metadata.
+Strong `2af103da2357e08a72f1e118b0fad60317ba2c22f1aef8f0c09ca96fab351c82`,
+release `f80b78642c2efa18996733a343b022a317a3235429f5936921e4676671036185`
+at 11:15:25 UTC. 377.39 GiB free with
+1,396,496,922 bytes in the campaign budget. No active claim.
+
+## December 18 — Q2 C8 sparse reverse order
+
+Halo G01.B `g01-q2-c8-reverse-20261218-r1`, plan
+`6149caab258c7467319d60d2c86db1ce5c8ae38dffd4931f29bee6b5897caa95`.
+Same `82d3ee526` binary and assets as the previous AR screen.
+One masked identity check and the identical four timed commands
+in BAAB order. Only B enables `LIE_DIAG_QWEN_C8_F32_SPARSE=1`.
+TG128, original Q2, eight disjoint 8K prompts, PP2048, 16K
+capacity, no cache. No probes. 249 s per command, 720 s total.
+Owner waiver of five FDs, exclusive boot registry through review
+and strong closure. Require exact release, KFD clear, 90 GiB RAM,
+model unchanged, CPU at most 100 C, 300 GiB free, 28 GiB campaign,
+48 MiB stage. Verify externally. No build, install, tuning, cleanup
+or future grant.
+
+## December 18 — g01-q2-c8-prompt-20261218-r1 released
+
+Both masked checks, both probes, four timed cohorts, independent
+review and external verification exited 0. Peak CPU 93.125 C in
+timed runs. Verified 55 hashes, two clear scans and model metadata.
+Strong `e5c1629fa5cc2fe2b784d5d92012ad638e8b0ec44c7c3042e7e1e2d6703429bc`,
+release `db82a0d0e1e462b0f5e7dcaed907fd479da715de59f7480c65d0fc5b209e7d61`
+at 11:07:29 UTC. Campaign usage rose 29,826,574 bytes. Remaining
+allowance 1,412,522,358 bytes. No live claim or future grant.
+
+## December 18 — Q2 C8 sparse prefill comparison
+
+Halo G01.B, `g01-q2-c8-prompt-20261218-r1` on `82d3ee526`.
+Frozen plan `3a318c095f515deacab255f1b3780516eff0c6d010a071a83a6b0deb19c843ed`.
+Two masked checks, two dispatch and state probes, then four ordinary
+AR cohorts ABBA. Original Q2, eight disjoint 8K prompts, PP2048,
+16K capacity, TG128, native RoPE, cache off. Only B sets
+`LIE_DIAG_QWEN_C8_F32_SPARSE=1`. Limit 249 s per cohort and
+1,150 s overall. Owner waiver of five FDs, exclusive boot registry
+before stage through review and strong closure. Require exact tail,
+empty KFD, model identity, 90 GiB RAM, 100 C CPU guard, 300 GiB free,
+28 GiB campaign and 48 MiB stage. External release and collection
+checks. No remote build, install, tuning, cleanup or future grant.
+
+## December 18 — SSD restart window released incomplete
+
+The 1,300 s budget expired in `ssd-late-full` (exit -9). Submission
+exit 1, no independent full review. Local replay of 11 completed
+commands passed. Three final controls never started. Strong
+`e5ce2ee24d1f3ae3ed03397fe124de58a08c361f28ca59ea9c536411ce2651be`,
+release `cb0b733e7a5cb69dda59700635abe25b25d353150279705476bd79925764d30c`.
+Collection and two external scans passed. After two verified copies of
+the results, retired exactly two private SSD snapshots (1,007,817,153
+bytes) under matching file and registry locks. No claim remains.
+
+## December 18 — Q2 C1 SSD restore across first and late policy changes
+
+Halo G01.B only, `g01-q2-split-restart-20261218-r1`.
+Plan `c44f9e5af14dbf3cd889bf301b0a6e5acaba8e9560fc4b9c1c2be3fb74e3785d`.
+One masked build check, then fifteen separate original Q2 MTP
+processes, source `4c5c78840`. Default, first, both, late, default.
+Each group uses 8K seed, 14K partial and 14K full restore with
+PP2048, TG128, 262273 positions and YaRN2. Private SSD store
+capped at 1,200 MiB. No retention in RAM. Require identical
+output IDs and counts against the mode history. Diagnostic only.
+
+Use the owner waiver of five FDs and hold the exclusive boot
+registry before stage through independent review and strong
+closure. Check exact predecessor, KFD, RAM and model metadata.
+CPU limit 100 C, 300 GiB free floor, 28 GiB campaign and 48 MiB
+stage. Limit 235 s per model command and 1,300 s overall.
+External collection and release checks. Retire only the exact
+owned scratch files after release, hash checks and exclusion.
+No other cleanup, deployment, remote build, tuning or future grant.
+
+## December 18 — g01-q2-prompt-split-state-20261218-r1 released
+
+The masked check, five original Q2 processes and review exited 0.
+Checked 44 hashes. Peak sampled CPU 86.00 C.
+Two clear scans after release at 2026-12-18T10:31:41.989191+00:00.
+Strong closure
+`c9d7d76d2924d4fe58eea08d38ffecb6e617d02bec28c40b1413a191debdba71`.
+Release
+`2f52f130f6b9226d7370f326a45a9d99447dbf36d2c7fee1bb4ddfe1696fd9f7`.
+No active claim or future grant.
+
+## December 18 — Integrated Q2 C1 prefill checks
+
+G01.B, Halo only, `g01-q2-prompt-split-state-20261218-r1`,
+plan `eda2336e3e75662c71fdd7b5a44915135341bcf92d90a6e7dc698f8cb1c4a584`.
+One GPU-masked build check and five instrumented original Q2 walks
+at `4c5c78840`. AR with both MTP overrides, MTP default and first,
+late and combined. Physical 2048–32768 in 2048 steps, capacity
+262273, YaRN2, TG128, snapshot restore, no persistent cache.
+Compare host submissions, typed state, logits and IDs. No speed claim.
+No deployment, service, tuning, cleanup, remote build or future grant.
+Owner waiver of five FDs. Hold the exclusive boot registry before
+stage through review and strong closure. Verify exact predecessor,
+KFD, asset metadata, free memory, CPU limit 100 C, 300 GiB free floor,
+28 GiB campaign and 40 MiB stage. Limit 310 s per walk and 1750 s
+overall. External release and collection checks follow.
+
+## December 18 — g01-q2-first-release-20261218-r1 released
+
+Two masked checks, thirteen original Q2 processes and review exited 0.
+Checked 97 hashes. Peak sampled CPU 85.75 C.
+Two clear scans after release at 2026-12-18T10:01:57.605162+00:00.
+Strong closure
+`7ad02efdc553d6eb5c0c1e2cd5fe2e29cd1b2c79c2938e90069dbacb3ad11374`.
+Release
+`b289a35cf5186fb3a241eaebafd50ecf699aee4ca53eb31d9b2ad68e3fe614db`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 first block with the release allocation
+
+G01.B, Halo only. Scope `g01-q2-first-release-20261218-r1`,
+plan `d4f00fa7ae145fc45166c5fb3a95f3200f7216e6dc716670747cebcc80f62f6e`.
+Original Q2 at `1a271e339`, chunk 2048, YaRN2 and capacity 262273.
+Two masked checks, then ten uninstrumented original Q2 walks
+to 4K with TG128. AR brackets and four paired MTP trials AB BA BA AB.
+Only the cold MTP block may change HC at capacity 262273.
+Separate AR, control and trial probes verify both boundaries and
+all historical token streams. No services, SSD or change to defaults.
+Limit 75 s per walk.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 36 MiB stage. Limit
+1150 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
+## December 18 — g01-q2-32k-time-20261218-r1 released
+
+The masked check, eight original Q2 walks and review exited 0.
+Checked 62 hashes. Peak sampled CPU 90.38 C.
+Two clear scans after release at 2026-12-18T09:55:32.002272+00:00.
+Strong closure
+`2340aaafd0b08e3a68cb2fb601f07a09416e78af896b6083656ceb7d79c9a85d`.
+Release
+`683d16df78ead5a5c6ddafa93d4b20b05cfedecd4d7d323ced31f5b4c8fb0e03`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 late prefill timing
+
+G01.B, Halo only. Scope `g01-q2-32k-time-20261218-r1`,
+plan `8d4663e9dbdb5f521daeca378beb088a8b3b145025ad6fa600eb8d187eaad001`.
+Original Q2 at `1a271e339`, chunk 2048, YaRN2 and capacity 262273.
+One masked check and eight uninstrumented original Q2 MTP walks to
+32K with TG128. Same private bench and 47 device images as checked
+for the paired trial. Four control/extended pairs AB BA BA AB.
+Only Panel16 and deferred HC change for full blocks ending at 14K
+through 32K. Compare pooled PP and TG separately. First six blocks
+are controls. No service, SSD, deployment or change to defaults.
+Limit 310 s per walk.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 40 MiB stage. Limit
+2600 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
+## December 18 — g01-q2-32k-route-20261218-r1 released
+
+The masked check, three original Q2 processes and review exited 0.
+Checked 32 hashes. Peak sampled CPU 86.12 C.
+Two clear scans after release at 2026-12-18T09:36:28.723862+00:00.
+Strong closure
+`e5989eb6da6c1c4033b3a024e4542546083dd03a77f0a688c9f704558ed93fa0`.
+Release
+`e7fe51e7fe0a3be3e7f2d448f30dc72628849d33209b96cc83a8a5e4ffd9ffa1`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 late prompt routes
+
+G01.B, Halo only. Scope `g01-q2-32k-route-20261218-r1`,
+plan `fe03d02d1620aed520f7a057452f33c207574da7e5567abae4b2e7fef522ee06`.
+Original Q2 at `1a271e339`, chunk 2048, YaRN2 and capacity 262273.
+One masked check and three sequential instrumented Q2 C1 walks to
+32K with TG128. Private host relink on the recorded base with all 47
+device images unchanged. AR, MTP control, MTP with Panel16 and deferred
+HC from 14K through 32K. Check calls, 13 state boundaries, logits and
+committed IDs. No speed inference, service, SSD or change to defaults.
+Limit 310 s per walk.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 32 MiB stage. Limit
+1100 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
+## December 18 — g01-q2-boundary-auto-time-20261218-r1 released
+
+The masked check, ten timed Q2 walks and review exited 0.
+Checked 74 hashes. Peak sampled CPU 88.12 C.
+Two clear scans after release at 2026-12-18T09:24:05.685407+00:00.
+Strong closure
+`f1ae1f542b5e1bdd9a8febec483efbd4683bde71a3d0bf0d66b9b721c49149fd`.
+Release
+`637bf95b565b45e13780ef71aac762765858c016b5a1b4349339077ef28a0342`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 automatic prefill timing
+
+G01.B, Halo only. Scope `g01-q2-boundary-auto-time-20261218-r1`,
+plan `660d6bb0d246228eb1bde023fa0ef30803a59ec22cd32414f9c2a31446d7bcef`.
+Original Q2 at `1a271e339`, chunk 2048, YaRN2 and capacity 262273.
+One masked check and ten sequential uninstrumented Q2 C1 walks to
+12K with TG128. AR brackets and four paired MTP comparisons in
+AB BA BA AB order. A disables both continuations. B is automatic.
+Reuse the physical increments and gates of the integrated build.
+No network service or persistent store. Limit 180 s per walk.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 24 MiB stage. Limit
+1150 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
+## December 18 — g01-q2-boundary-default-20261218-r1 released
+
+The masked check, five original Q2 processes and review exited 0.
+Checked 44 hashes. Peak sampled CPU 86.38 C.
+Two clear scans after release at 2026-12-18T09:12:28.129327+00:00.
+Strong closure
+`7c8b1e1021db9c1c69d5774e7a12c38d9dbc37483ecda209ee5482eb85dbe1ba`.
+Release
+`d4576417e60934c1cda318c8b3a4b2a106323d5de6e1cc0b7a181237dc1c4e01`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 automatic prefill
+
+G01.B, Halo only. Scope `g01-q2-boundary-default-20261218-r1`,
+plan `8bf323893e5691fdb81308c3dbef975bcc25d5a38db6e7569c40d255dec56434`.
+Original Q2 at `1a271e339`, chunk 2048, YaRN2 and capacity 262273.
+One masked check and five instrumented physical C1 walks to
+12K with TG128. AR, MTP with both continuations disabled, each
+singly disabled, then automatic. Compare each prompt route, 8K, 10K and 12K typed snapshots,
+logits and committed outputs. Diagnostic only. No timing claims,
+network service or persistent store. Limit 180 s per walk.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 24 MiB stage. Limit
+720 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
+## December 18 — g01-q2-boundary-state-20261218-r1 released
+
+The masked check, five original Q2 processes and review exited 0.
+Checked 44 hashes. Peak sampled CPU 86.25 C.
+Two clear scans after release at 2026-12-18T08:54:54.732368+00:00.
+Strong closure
+`90f305ca18dbf1f6624d825afd08486bc2746c800c24cbcd41ba70ab04167707`.
+Release
+`1035f752100913d9e4d5a066b777c8b117fe4ba2c3a35fb40d9451fd850ccc59`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 integrated state
+
+G01.B, Halo only. Scope `g01-q2-boundary-state-20261218-r1`,
+plan `ba29d677947027a32a400d978f52184acba8fc2c8d5900f9831a68005d3201bf`.
+Original Q2 at `758edba95`, chunk 2048, YaRN2 and capacity 262273.
+One masked check and five instrumented physical C1 walks to
+12K with TG128. AR and MTP unset, MTP Panel16 only, HC only and
+both. Compare each prompt route, 8K, 10K and 12K typed snapshots,
+logits and committed outputs. Diagnostic only. No timing claims,
+network service or persistent store. Limit 180 s per walk.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 24 MiB stage. Limit
+720 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
+## December 18 — g01-q2-boundary-http-20261218-r1 released
+
+The masked check, five original Q2 processes and review exited 0.
+Checked 69 hashes. Peak sampled CPU 86.50 C.
+Two clear scans after release at 2026-12-18T08:50:03.135630+00:00.
+Strong closure
+`2d90258b3e3978608592f3b0e7061764bd88a3f61d8f1e643314f5cee77537c6`.
+Release
+`646f8ca23fda3322ad2006af98a391baa71081cb3f7f4e6e60c3a2c859c34885`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 long HTTP answers
+
+G01.B, Halo only. Scope `g01-q2-boundary-http-20261218-r1`,
+plan `8fb4e08a09df85d3e447a1b70fc20f0c9e05fea30fcce3dfb1f990692f264614`.
+Original Q2 at `758edba95`, chunk 2048, YaRN2 and capacity 262273.
+One masked check then five sequential owned loopback servers
+on ports 55842 and 42261. AR and MTP unset, MTP Panel16 only, HC
+only and both. Three cold tasks per server with 570 filler lines
+and one nonempty tail after six full blocks. Compare exact recall,
+structured math and a typed tool request. Never execute a proposed
+tool. No persistent KV or service. Limit 300 s per server.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 24 MiB stage. Limit
+1800 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
+## December 18 — Q2 C1 integrated window released
+
+Masked preflight and 22 original-model processes exited 0.
+Frozen review exited 1 on an omitted dispatch event. Preserved
+the error. Offline device review and independent replay passed
+with all 159 hashes verified. Peak CPU sample 86.25 C.
+Two clear scans after release at 2026-12-18T08:44:37.717214+00:00.
+Strong closure
+`c633ca5cbcfb1fef62cc43cb01a01af02de09cf43973dae48666fdb3bf3bb827`.
+Release
+`2ee1fb0bc60ea1ea82a3a3174f65970909f9dca6072ebdcc50ccec490cf40eea`.
+After release, verified both retained copies, private inventory
+and registry exclusion. Retired 1,007,816,920
+bytes of private SSD scratch. Recount left
+1,608,724,861 bytes in the campaign budget.
+No service change, active claim or future grant.
+
+## December 18 — Integrated Q2 C1 continuation and SSD isolation
+
+G01.B, Halo only. Before staging, compared raw and archived local
+copies of 28 earlier released stages. Excluded six differing remote
+inventories after the first preview stopped. With registry exclusion,
+no KFD clients and matching release, file usage, identity and hash
+checks, retired only 26 redundant executables from the remaining 22
+stages. Two recounts agree on 1,476,901,776 logical bytes removed,
+1,627,604,209 bytes of campaign headroom and 377.54 GiB free.
+Registry unchanged. No model or receipt removed.
+
+Scope `g01-q2-boundary-integrated-20261218-r1` at
+`758edba95e1c21e6feb37e36c0f6cc2291265980`, plan
+`df5f89f62fcca4e6228c384f97ce71d33c247c3355c87e103f43924cce78b891`.
+Owner waiver of five FDs, exclusive boot registry through review
+and strong closure. Require exact predecessor, KFD clear, model
+metadata, at least 90 GiB available memory before each job, CPU
+below 100 C, 300 GiB free reserve, 28 GiB campaign, 48 MiB stage
+plus one fresh private 1200 MiB SSD quota. One masked identity,
+ten timed original Q2 C1 walks to 12K bracketed by AR, then twelve
+new core processes for unset, Panel16, both and HC in turn.
+PP2048 chunks, TG128, YaRN2 capacity 262273. Each SSD group seeds
+10K, extends to 12K, repeats 12K. No network service. Limits 180 s
+per walk, 235 s per SSD process, 1990 s overall. Collect and verify
+after release. Retire only that private scratch after hash, usage
+and registry checks. No build on the device, deployment or future grant.
+
+## December 18 — Q2 C1 boundary released
+
+Two masked preflights, ten timed walks, five diagnostic probes and
+review exited 0. All 109 hashes verified. Peak CPU sample
+87.75 C. Two external scans clear after release at 2026-12-18T08:02:03.116370+00:00.
+Strong closure
+`7e6632bc16028d71b6dbca79ed1f87dc7de1f5e92fc3ceb05dd907d10822a3bc`.
+Release
+`d5349abca8dd24dcbc72171385d4daa27949d06a3aedaf4241c47df5cdbacf26`.
+No remaining reservation, service changes or future grant.
+
+## December 18 — Halo Q2 C1 full-chunk boundary
+
+G01.B, `g01-q2-walk-boundary-20261218-r1`, plan
+`371a28ca258b8b82898356632b4cf62c18a80aaa8229559433caf1fd75e35c03`.
+Owner waiver of five FDs, exclusive boot registry through review and
+strong closure. Check released Q4 C8 predecessor before stage, KFD,
+model assets, backing, RAM, CPU at most 100 C, 300 GiB free, 28 GiB
+campaign and 48 MiB stage. Two masked identities. Original Q2, C1,
+PP2048/TG128, incremental 2K through 12K in 262273 positions.
+Local host-only relink of e689239b5. AR brackets and four balanced
+MTP pairs comparing the current range to Panel16 plus HC at 10K/12K.
+Five separate dispatch and state probes including each switch alone.
+180 s per walk and 1580 s total. Release, collect and check twice.
+No remote build, external profiler, service change or future grant.
+
+## December 18 — Halo Q4 C8 release-shaped serial turns released
+
+All eight commands and independent review exited 0. All 55
+artifact hashes verified. Peak CPU sample 92 C.
+Two clear scans after registry release at 2026-12-18T07:38:59.485059+00:00.
+Strong closure
+`cad7716fc87aaadf7d14207f55bc85bb2a9bf412bd47778b9acee2c004914ddf`.
+Release
+`a2bacb1f5e8922ad212cc5dfb8e89b7e7c682f0c9e472676c89f507448ca12ef`.
+No remaining reservation, service changes or future grant.
+
+## December 18 — Halo Q4 C8 release-shaped serial turns
+
+G01.B/C, `g01-q4-c8-serial8k-20261218-r1`, plan
+`9f95c8c2baa72fceef71b81ab14566f1bc16bfafc4d0f6b79c448115136b19ef`.
+Same owner waiver, exclusive boot registry before stage through review
+and strong closure. Verify released Q2 transition, both original model
+identities, lossless backing, KFD, RAM, CPU at most 100 C, 300 GiB free,
+28 GiB campaign and 48 MiB stage. Two masked identities on the same
+build as the integrated Q2 cohort. Four Q4 timed cohorts AR/MTP/MTP/AR,
+then one order probe per mode. Eight distinct original 8192-ID inputs,
+chunk 2048, TG128, native 16K, no retention. Require all output IDs,
+four serial chunks per user and resumed decode. 249 s per cohort,
+1620 s total. Release, collect and check twice. No remote build,
+profiling, service change or future grant.
+
+## December 18 — Development Spark Q4 short task quality r2 released
+
+Exit 0 at 07:13:06 UTC. Eight requests per arm, 24 correct replies,
+physical IDs matched. All 54 artifacts verified, peak GPU sample
+68 C. Private build, servers and container retired. Two scans
+clear, original lock released. No reservation or deployment.
+Collection `30fb11a3b3045ccc1273d351e793a119e2d43ff86a9be8578d44aa893fa90206`.
+Registry `c74876bb4af6cad391b3b7b6e1f89545cb89e8e14016ea1c8e15d17b282c692d`.
+
+## December 18 — Development Spark Q4 short task quality r2
+
+`g01-spark-q4-short-tasks-20261218-r2` plan
+`9a54b44aa7750eab55fdc556803d5b5b0dd0ea2e85259c722e4a44aac9cc7279`.
+G01, development Spark only. Registry matches the failed and released
+short task r1. The corrected driver passed 24 mock exchanges. Preflight clear. Original lease before stage
+through checks and private retirement. Check boot, registry, model,
+image and device. One masked build from `bb12eabb1`, up to 720 s.
+Three private HTTP servers in sequence, up to 360 s each. Direct
+routed tails C1, default C1, default C8. Eight graded tasks per arm
+on original Q4 AR, context 16,384, chunk 2,048, output at most 128,
+greedy, live off, RAM zero, no SSD. No tools executed. Verify physical
+IDs, output and scheduling. No throughput comparison. Keeper 1,950 s,
+110,000 MiB, ACPI 100 C, GPU firmware margin above 5 C. Collect,
+review, retire, release and verify twice. No deployment, installation,
+tuning or future reservation.
+
+## December 18 — Development Spark Q4 short task quality r1 released
+
+Exit 1 at 07:05:40 UTC. The driver referenced a removed function
+after readiness. Zero HTTP task requests. Do not score this arm.
+Private build, server and container retired, 29 files verified,
+two scans clear and original lease free. No reservation remains.
+Registry `3b79fd3d709bf62d2ac02b8eb1522749cbcda6f57f43bed767a8ee133e02faa6`.
+
+## December 18 — Development Spark Q4 short task quality r1
+
+`g01-spark-q4-short-tasks-20261218-r1` plan
+`b957a7b9becc1df380bb54468fb497ba4bee5749a3f3c1183c98c984d9c389ba`.
+G01, development Spark only. Registry matches the released short
+prefill diagnostic. Preflight clear. Original lease before stage
+through checks and private retirement. Check boot, registry, model,
+image and device. One masked build from `bb12eabb1`, up to 720 s.
+Three private HTTP servers in sequence, up to 360 s each. Direct
+routed tails C1, default C1, default C8. Eight graded tasks per arm
+on original Q4 AR, context 16,384, chunk 2,048, output at most 128,
+greedy, live off, RAM zero, no SSD. No tools executed. Verify physical
+IDs, output and scheduling. No throughput comparison. Keeper 1,950 s,
+110,000 MiB, ACPI 100 C, GPU firmware margin above 5 C. Collect,
+review, retire, release and verify twice. No deployment, installation,
+tuning or future reservation.
+
+## December 18 — Development Spark Q4 short prefill r1 released
+
+Exit 0 at 06:55:01 UTC. All 47 artifacts verified. Two external
+scans clear, original lock released. The private server, container
+and build retired. No reservation remains. Original model unchanged.
+GPU peak sample 66 C. Numeric, C1 and C8 reviews passed.
+Collection `4951b9b6626ae2e013ee98bb1494f81193b5240d59267c975c032173a4c95ad7`.
+Released registry `96cd04e90e4b82e524f2f778ea36c3077114941645cde7a11406411fdd04f285`.
+
+## December 18 — Development Spark Q4 short prefill r1
+
+`g01-spark-q4-slot-short-20261218-r1`, frozen plan
+`1abec711f5ee7db83d823a4433b120096d887774636227dd7a542904960e8f56`.
+G01, development Spark only. Registry matches released Q4 slot r1.
+Preflight clear. Original lease before stage through retirement,
+boot, registry, model, image and device checks. Masked private
+build at `bb12eabb1` up to 720 s. Check direct and grouped BF16
+words, bad pick and upstream failure on four fixed shapes within
+120 s before the original model. Same Q4 AR HTTP C1 and staggered
+C8, context 16,384, chunk 2,048, 440 s per arm. Match requests
+and generated tokens against the previous window. Host traces and
+fixed operand observations only. Keeper 1,950 s, 110,000 MiB, ACPI
+100 C, GPU firmware margin above 5 C. Collect, review and retire,
+then verify release twice. No deployment, installation, tuning or
+future reservation.
+
+## December 18 — Development Spark Q4 HTTP slot qualification r1 released
+
+Exit 0 at 06:44:16 UTC. Two clear scans, 43 artifacts verified,
+private server, container and build retired, original lock released.
+Model unchanged, GPU peak sample 66 C. No remaining job or reservation.
+Collection `bf0c23b007b45f99fdafc48b55dda9caeb235dd55ba6c2895bee3879c97279d1`.
+Released registry `4421e7cb7062dfac4642cd477429fbf207e546f0c18b61cb67b13403dfa14f0e`.
+
+## December 18 — Development Spark Q4 HTTP slot qualification r1
+
+`g01-spark-q4-slot-20261218-r1`, frozen plan
+`2bf4887226730bd214d23a07d6dea10b4897162bcc956aba717f4fa3878c6bd6`.
+G01, development Spark only. The first refresh timed out before stage.
+The next preflight found the expected Q2 cap r2 release, original
+lease free, model unchanged and no GPU clients. Acquire before stage.
+Check boot, registry, model, image, GPU and memory. One masked private
+build at `49ae28d2e` up to 720 s. Two original Q4 AR loopback server
+arms up to 440 s each, C1 without reuse then C8 with RAM auto,
+context 16,384, chunk 2,048, default scheduling, temperature zero.
+Check full and partial restore, cancellation, saturation, prompt
+exclusion, decode resumption, selected token parity and host dispatch.
+Diagnostic only. Original keeper 1,950 s, 110,000 MiB, ACPI 100 C,
+firmware margin above 5 C. Retire private builds, collect and review,
+release, verify twice externally. No other node, installation, service
+replacement, machine tuning or future reservation.
+
+## December 18 — Development Spark Q2 capped workspace r2 released
+
+Exit 0 at 06:27:06 UTC. Verified 33 artifacts, two clear scans,
+model metadata, private server and build retirement and original lock
+release. Peak sampled GPU temperature 69 C. No remaining job or reservation.
+Collection `55ec3e1d8c570aa2c63653ebee69f0fe93eb59138a5a30996d469614202f6fb3`.
+Released registry `cab9827dfc7f1470970e987fbd2a0546aa09815b070c57342ff15959232a318d`.
+
+## December 18 — Development Spark Q2 staggered HTTP with a capped workspace r2
+
+`g01-spark-deep-cap-20261218-r2`, frozen plan
+`073fc8687c9ec73285341714e51eca742cafc2b7399a7c3d09e0d4624c9ea492`.
+G01 owner on development Spark only. Preflight at 06:23 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. One masked private build from `357b30ce5` up to 720 s.
+One temporary loopback server up to 365 s with the private Q2
+prefill option ON, 750,000,000-byte transient workspace allowance
+after cohort reservation. No pressure allocations. AR KV8, eight
+slots, context 262144, reserve 6 GiB. Repeat the 149,067-token
+prompt after seven peers and check ninth refusal, cancellation,
+refinement retry, resumption and output parity against the previous
+control. Check two runtime lifetimes with a final-close observer.
+Instrumented SP18 correctness diagnostic only.
+Whole window 1250 s, ACPI 100 C, GPU firmware margin 5 C. Verify
+retirement and release. No changes to the reference service, no
+installation, tuning or future grant.
+
+## December 18 — Development Spark Q2 capped workspace r1 released
+
+Exit 1 at 06:21:46 UTC. Server and driver exited 0. The private
+review assumed only one runtime through the independent follow-up.
+Two identical budget records occur on jobs 1 and 10. The next check
+must verify the intervening retirement. Keep this failure.
+Verified 33 artifacts, two clear scans, model metadata, private
+build retirement, original lock reacquisition and release.
+Peak sampled GPU temperature 68 C. No remaining job or reservation.
+Collection `fc5d40d3d1fc23e9584796939c80f7b007367540e723be38c7e2b7d3a759e3d2`.
+Released registry `425bce05a7f9214fd829c4f9dcbc80306893472fa0cd0b9790fabb1a4cd03015`.
+
+## December 18 — Development Spark Q2 staggered HTTP with a capped workspace r1
+
+`g01-spark-deep-cap-20261218-r1`, frozen plan
+`de87fdb1d66a7ec5683f861a232a24899a9bf8e0e16e28f63336d69baf2d6b6a`.
+G01 owner on development Spark only. Preflight at 06:16 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. One masked private build from `11a94856e` up to 720 s.
+One temporary loopback server up to 365 s with the private Q2
+prefill option ON, 750,000,000-byte transient workspace allowance
+after cohort reservation. No pressure allocations. AR KV8, eight
+slots, context 262144, reserve 6 GiB. Repeat the 149,067-token
+prompt after seven peers and check ninth refusal, cancellation,
+refinement retry, resumption and output parity against the previous
+control. Instrumented SP18 correctness diagnostic only.
+Whole window 1250 s, ACPI 100 C, GPU firmware margin 5 C. Verify
+retirement and release. No changes to the reference service, no
+installation, tuning or future grant.
+
+## December 18 — Development Spark Q2 staggered HTTP at 128K r1 released
+
+Exit 0 at 06:07:02 UTC. Verified 60 artifacts, two empty scans,
+private server and build retirement, unchanged model metadata,
+original lease reacquisition and release. Peak sampled GPU temperature
+71 C. No remaining job or reservation.
+Collection `74dc01a507007d64b596d79507d84db6dbd617269db04abc0f5d11cb9bf8bcbc`.
+Released registry `5336efd9f003de10380457b950a465d09efae841164e1c93494aa697470c7a37`.
+
+## December 18 — Development Spark Q2 staggered HTTP at 128K r1
+
+`g01-spark-deep-http-20261218-r1`, frozen plan
+`6b34766a9b91d1db3c9dede77e197c32f0bcd46520287a333daf3970ea518bda`.
+G01 owner on development Spark only. Preflight at 05:58 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. Paired masked private builds from `7e922bc46` up to 720 s.
+Three sequential original Q2 AR private servers on loopback. C1 OFF,
+C8 OFF and C8 ON. KV8, reserve 6 GiB, capacity 262144, no cache
+reuse. Compare deep prompt after seven streaming peers, ninth
+refusal, cancellation and recovery. Up to 365 s per server.
+Instrumented SP18 correctness diagnostic only.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. Verify
+retirement and release. No changes to the reference service, no
+installation, tuning or future grant.
+
+## December 18 — Development Spark Q2 QSA boundaries r1 released
+
+Exit 0 at 05:49:04 UTC. External verification covered 41 artifacts,
+two clear scans, model metadata, removal of private builds and
+original lock reacquisition and release. Peak sampled GPU temperature
+76 C. No remaining job or reservation.
+Collection `6dafbea654243e10adefb9308f4ff1a3622d67f671e690ec2920d3c2c0b64d99`.
+Released registry `fd78e3c287937aeffba8b7c5e8a5a9b3d82286c0141b315c60b852d5864ff6fe`.
+
+## December 18 — Development Spark Q2 QSA boundaries r1
+
+`g01-spark-serial-qsa-boundary-20261218-r1`, frozen plan
+`f0755ab54c5dc5d87a8dcd277e2f0736a06a67f5cae350a38ae1ac9ebede0cea`.
+G01 owner on development Spark only. Preflight at 05:30 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. Paired masked private builds from `d333468c6` up to 720 s.
+Four unprofiled original Q2 AR walks OFF/ON/ON/OFF, one prompt at a
+time with eight slots. KV8, reserve 6 GiB, setup 129024 then two
+PP2048 increments ending at 131072 and 133120, chunk2048 TG128.
+Up to 295 s per walk. SP18 context diagnostic only.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. Verify
+retirement and release. No changes to the reference service, no
+installation, tuning or future grant.
+
+## December 18 — Development Spark Q2 QSA activity r1 released
+
+Exit 0 at 05:28:30 UTC. Verified 33 artifacts and two clear scans,
+including private build retirement and original lock reacquisition
+and release. Peak sampled GPU temperature 69 C. No remaining job.
+Collection `907f7e5de9dde62bbf8a8199c85564dec2652a950c75082c41197c6a8a7ba11f`.
+Released registry `c378cbd2c771b9d7c6091d0da36f78fc170cd43289e91e40fb65552a3fd5f996`.
+
+## December 18 — Development Spark Q2 QSA activity r1
+
+`g01-spark-serial-qsa-device-20261218-r1`, frozen plan
+`3a8cec6126f7465b28880874188d1c9568abd08a5ad7713d5ba6cf0cbd30c3fa`.
+G01 owner on development Spark only. Preflight at 05:22 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. Paired masked private builds from `d333468c6` up to 720 s.
+Two original Q2 AR walks, one active of eight slots, PP2048, chunk2048,
+TG128, long extension 131072, reserve 6 GiB. Observe CUDA activity in
+four windows per arm. Diagnostic only, up to 410 s per walk.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. Verify
+retirement and release. No changes to the reference service, no
+installation, tuning or future grant.
+
+## December 18 — Development Spark staggered Q2 AR r4 released
+
+Exit 0 at 05:12:59 UTC. The external check verified 43 artifacts,
+two clear scans, model metadata, removal of private inputs including
+the private HTTP libraries, and original lock reacquisition and release.
+Peak sampled GPU temperature 62 C. No remaining job or reservation.
+Collection `f3f2dc711325db5f58e7c119801d05d188c035afbfa3db4ee2f135c1de764ae0`.
+Released registry `bec6f23ccb6888e6282296d1c0e82bb739cdb3e496251e879a4684692c09adb8`.
+
+## December 18 — Development Spark staggered Q2 AR slot checks r4
+
+`g01-spark-q2-slot-20261218-r4`, frozen plan
+`2e7dc37d2037189ae170fe8f39c31e1114b9e8fa836c9e57645d5d78dae6600b`.
+G01 owner on development Spark only. Preflight at 05:08 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. One masked private build from `8d482e0d8` up to 720 s.
+Sequential ephemeral loopback servers for original Q2 C1 and staggered
+C8, up to 440 s each, context 16384, PP chunks 2048. Observe physical
+inputs, scheduler events and selected IDs. Verify retirement and release.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. No changes
+to reference service, no installation, tuning or future grant.
+
+## December 18 — Development Spark staggered Q2 AR r3 released
+
+Exit 1. Build passed. The host lacked libllhttp.so. The diagnostic child exited before model load.
+Temporary build retired, two clear scans and original lock verified.
+Released registry `7ae1ebf9f780b44fa767d673f3e43eeb52092e6c63b06f10a35b30f444e69581`. No remaining reservation.
+
+## December 18 — Development Spark staggered Q2 AR slot checks r3
+
+`g01-spark-q2-slot-20261218-r3`, frozen plan
+`9a0c717c1febee867130487d5ab1e3ed2da1d1229442a88244e5dac2e3ad0e21`.
+G01 owner on development Spark only. Preflight at 05:05 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. One masked private build from `8d482e0d8` up to 720 s.
+Sequential ephemeral loopback servers for original Q2 C1 and staggered
+C8, up to 440 s each, context 16384, PP chunks 2048. Observe physical
+inputs, scheduler events and selected IDs. Verify retirement and release.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. No changes
+to reference service, no installation, tuning or future grant.
+
+## December 18 — Development Spark staggered Q2 AR r2 released
+
+Exit 1. Masked compilation rejected the ambiguous BF16 copy with -Werror=maybe-uninitialized. No inference.
+Temporary build retired, two clear scans and original lock verified.
+Released registry `5c662851fe9857212061b96c93c0c6a8cbdff963f061b3ddc9d2d92a1e3d6c2f`. No remaining reservation.
+
+## December 18 — Development Spark staggered Q2 AR slot checks r2
+
+`g01-spark-q2-slot-20261218-r2`, frozen plan
+`388bffd53a4c472ebd1f53b8867ca329351e20f46b7bcdc3db68bcf302dbbe12`.
+G01 owner on development Spark only. Preflight at 05:02 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. One masked private build from `3167676d6` up to 720 s.
+Sequential ephemeral loopback servers for original Q2 C1 and staggered
+C8, up to 440 s each, context 16384, PP chunks 2048. Observe physical
+inputs, scheduler events and selected IDs. Verify retirement and release.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. No changes
+to reference service, no installation, tuning or future grant.
+
+## December 18 — Development Spark staggered Q2 AR r1 released
+
+Exit 1. The observer ran in nested libuv configuration before the server target existed. No inference.
+Temporary build retired, two clear scans and original lock verified.
+Released registry `b67c7c5002d60b9441307a91f17e4444d0cdf92eaa075785aff8426517eff0f8`. No remaining reservation.
+
+## December 18 — Development Spark staggered Q2 AR slot checks r1
+
+`g01-spark-q2-slot-20261218-r1`, frozen plan
+`33e516330b233c9637af532e8945967c14cf19f253339e6dc0dcb4478fe42342`.
+G01 owner on development Spark only. Preflight at 04:57 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. One masked private build from `3167676d6` up to 720 s.
+Sequential ephemeral loopback servers for original Q2 C1 and staggered
+C8, up to 440 s each, context 16384, PP chunks 2048. Observe physical
+inputs, scheduler events and selected IDs. Verify retirement and release.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. No changes
+to reference service, no installation, tuning or future grant.
+
+## December 18 — Development Spark serial C8 after correction released
+
+Exit 0 at 04:47 UTC, 41 hashes, two clear scans and original
+lock independently checked. No remaining owned client, lease or
+reservation. Model metadata unchanged, private build inputs retired,
+sampled GPU peak 59 C. No service changes.
+Collection `f2dc22dc37d42b506490a4e7271dd9ba186131b850007b312c8abb8271fc0e65`.
+Released registry `982617227aa174c500a3bbfdfb8a66e5deab04ee842ec89519bd78172779c0fd`.
+
+## December 18 — Development Spark serial C8 after the gate correction
+
+`g01-spark-serial-c8-gate-20261218-r1`, frozen plan
+`2e103b2ed2ab4dbabcc4bad75c34fe52795894b76c44b2c3ad34dd16d4dd66e2`.
+G01 owner on development Spark only. Preflight at 04:40 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. Masked private builds from `874914760` up to 720 s, four
+unwrapped Q2 AR C8 PP2048 TG128 walks with automatic reserve, up
+to 270 s each. Same ABBA order as the earlier C8 control with the
+multislot QSA prefill switch OFF/ON/ON/OFF. Require serial prefill
+timers before decode and equality with the saved singleton control.
+Whole window 1950 s, ACPI 100 C, firmware GPU margin 5 C, live
+ownership checks. Retire only private build inputs, collect, review,
+release and independently check. No service changes or future grant.
+
+## December 18 — Development Spark Q2 shared gate r1 released
+
+Exit 0 at 04:39 UTC. Fixed-operand GPU check and two original
+model runs passed. Verified 55 hashes, both external release scans,
+original lock, unchanged model metadata and private build retirement.
+No remaining owned jobs, lease or reservation. Sampled GPU peak 60 C.
+Collection `8472d8217d44f594c2ecdde9c7b4dd7cf3c5a8d9556abc8bdc6050cf970c3b2b`.
+Released registry `43237244939d01fb1478fd10ac98fa110b8aecaf41f6ad5c105a99ef8b6961d5`.
+
+## December 18 — Development Spark Q2 shared gate r1
+
+`g01-spark-shared-gate-20261218-r1`, frozen plan
+`efa4941ed93605736e49d5c323bc1291c5bcd60a82fd7907efdc20beb1bf8002`.
+G01 owner on development Spark only. 04:35 UTC preflight confirmed
+the r5 release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. Masked private build at `874914760` up to 720 s, fixed GPU
+singleton oracle up to 60 s and two Q2 AR original-weight PP2048
+TG128 walks, one then eight active users, up to 270 s each. Same
+seven readout probes as r4, no singleton replacement. No speed claim.
+Whole window 1950 s, ACPI 100 C, firmware GPU margin 5 C, live
+ownership checks. Retire only private build inputs, collect, review,
+release and independently check. No service changes or future grant.
+
+## December 18 — Development Spark one-gate intervention r5 released
+
+Exit 0 at 04:28 UTC. The intervention restored the C1 results at
+all 128 positions. Checked 52 artifacts, two independent release scans,
+original lock, unchanged model metadata and retirement of private
+build inputs. No remaining owned client, lease or reservation.
+Collection `768a7fbb9a6b3dfa9f2394aa9f7f9a057ff9462d7bdfc6cc09e1b57b82c38c8f`.
+Released registry `f8f0d320c2fa9d7e2cfa1713348f3d436f57212526fe14b832dba87f3b9be7c4`.
+
+## December 18 — Development Spark one-gate intervention r5
+
+`g01-spark-first-decode-20261218-r5`, plan
+`f5cdb09354d9ee2997e33d791f7d5802d5bfc48eafe228b399d7866039148f87`.
+04:24 UTC preflight confirmed the r4 release, clean GPU and original
+lock. G01 owner. Two original Q2 AR walks under the same inputs,
+source, lease checks and resource limits as r4. A private eighth
+overlay observes the raw shared logit and repeats the existing
+singleton projection for each row on the exact same operands only
+at layer 1 of position 2141. Consume the singleton result there.
+Compare outputs to C1 and the prior joined run. No timing use.
+Original lock before stage through masked build, workload, collection
+and review, retire only this private archive, source and build, release
+and independently verify. No service changes or future grant.
+
+## December 18 — Development Spark first-decode witness r4 released
+
+Exit 0 at 04:19 UTC. All 52 collected hashes, independent replay and
+both release scans passed. Original lock confirmed, GPU clients
+and owned processes absent, model metadata unchanged. Only the private
+source, build and archive retired. No reservation or future grant.
+Strong collection
+`69a3d53c6c6d3b9f4bb0ec1c2007b5b914a7cf07dde2ad27b60ccbd3644ccf09`,
+registry `66649f6066f693ca74465e1c0268d855dc376765bcad8e2cfa6c2ced2ebf878f`.
+
+## December 18 — Development Spark witness at the first differing logits
+
+The r3 witness exited 0 at 04:13 UTC. All 52 collected hashes, both
+scans, lock, unchanged model metadata and retirement passed. Collection
+`8793f6582fe9ed92e31e2b6e68bb8982a120b8ee99f99963de7b63df2a8aeb1d`,
+registry `e91af27d47b7158876a076afd6086e9304b440424ce72c6617ede0991368c1e3`.
+Both widths agree at all first-step cuts. First unequal logits at 2141.
+
+`g01-spark-first-decode-20261218-r4`, plan
+`e223be0e0727f6f87c3d34d4f07605605777f530883c88a820d664f617c0e11d`.
+04:14 UTC preflight. G01 owner. Repeat the two r3 commands with the
+same source, original Q2 and bounds as r1. Move the eager slot-zero
+cuts to position 2141 and include attention before and after the gate.
+Seven locally verified host overlays. Original lock and checks before
+stage, masked build, review, retirement of only this private source,
+build and archive, release and external check. No performance use,
+service change or future grant.
+
+## December 18 — Development Spark first-decode witness r3
+
+Both r2 commands passed and reproduced their controls. The collector
+then failed on an unexpected joined file name. It assumed eight rows
+through final logits. The temporary source, build and archive retired
+including the checked r1 copy. Exit 1, two clean scans and original
+lock independently verified, registry
+`08dcfc8d7ae30b3fe10cbd415db938fc8fcfbc687addf06a221a19cc93c5a145`.
+
+`g01-spark-first-decode-20261218-r3`, plan
+`ee64e68aac3fb9d0a64600dfc5260977cbff4b1ba22d2934dd41a10e29fd3c1c`.
+04:09 UTC preflight. Same owner, inputs, masked build, five host
+overlays, two commands, original lock, checks, limits and release
+contract as r1. Record observed row counts, allowing a single row
+for the post-timer final forward. Retire only private r3 staging
+inputs and build. No service changes or future grant.
+
+## December 18 — Development Spark first-decode witness r2
+
+The r1 admission below ended with exit 1 at the host overlay hash
+check before compilation or model use. Two clear scans and original
+lock independently verified, registry
+`0c5c40b113be5a2c1484b6025b6125ab8e0e0887f06b7200315e9199b6c469cd`.
+Locally reproduced the five whitespace changes from indenting multiline
+strings and checked the corrected final payload against all five hashes.
+
+`g01-spark-first-decode-20261218-r2`, plan
+`b9dd46b663a6959cbf55f0b5b4daf45ba984a986b6223801225f43e36b168e4d`.
+04:03 UTC preflight, same owner, scope, lock, checks, limits, retirement
+and release contract as r1. Also retire the private failed r1 archive
+and source only after checking the r1 plan, all members and reproduced
+hashes, preserving the r1 receipt. No future grant.
+
+## December 18 — Development Spark first-decode witness r1
+
+`g01-spark-first-decode-20261218-r1`, plan
+`2ecbcdc30496c7da6cde6000b7e03986ed79fddab37d60b2f9804cc21d70f066`.
+04:01 UTC preflight confirmed the preceding width r2 release, no GPU
+clients and the original lock. G01 owner only. Original lock and live
+checks before staging through review. One private masked build (720 s)
+of `01c2806c8` with five hash-pinned host capture overlays. Original Q2
+AR, OFF, 6 GiB reserve and eight resident slots. One active user, then
+eight. Serial PP2048, chunk2048, TG128, capacity 262144. Slot-zero cuts
+at the first eager decode and logits per step. No performance use.
+270 s per model command, 1950 s overall, 110000 MiB admission, ACPI
+100 °C and GPU firmware margin above 5 °C. Collect under lease, retire
+only this private source, archive and build, release and verify twice.
+No service change, deployment, external cleanup or future grant.
+
+## December 18 — Development Spark width diagnostic r2 released
+
+Exit 0 at 03:52 UTC. Both captures, offline vector review and 33
+artifact hashes verified. Strong collection
+`1029cfe83560a30128ab492f2273ec0b71eaa106efe1112a7e5ae3aa5de950df`.
+All 14,089 r1 source entries were verified before removing that private
+copy and archive. The r2 build, source and archive retired. The controller
+verified container absence. Two external scans found no owned processes
+or compute clients and confirmed the original lock, unchanged Q2 metadata
+and registry `df88b3dcbb6caf70ab7f074105beddb5d690adeb50b0bacc29c7baf439113b5e`.
+No lease or future grant.
+
+## December 18 — Development Spark width diagnostic r2
+
+The r1 check below failed at the per-file hash gate before compilation.
+Its archive was correct but two file hashes came from the working tree.
+Exit 1, two clean release scans and original lock verified. Registry
+`83af80d1617108b021ab2dccfedcc0d09b3c1c13788b73fd14002301f0115d74`.
+The private r1 source copy remains alongside that run's receipt.
+
+`g01-spark-decode-width-20261218-r2`, plan
+`60ec68f4e0ba7b029e595bf52238ec0a012d119bc0c5e0817a632d2d6c228cbc`.
+03:47 UTC preflight confirmed the r1 release and all inputs. Reuse
+the r1 scope, original exclusive lock before stage, limits and release
+checks below. Recreated the file manifest from `01c2806c8` and compared
+it to the archive locally. Retire only the r1 archive and 14,089 checked
+source entries after exact verification inside this lease. Preserve the
+r1 failure receipt and logs. No future grant.
+
+## December 18 — Development Spark width diagnostic
+
+G01.B/C SP18 `g01-spark-decode-width-20261218-r1` on prior `01c2806c8`,
+plan `7719c261b34c53fac0072c5516791996f03d4d8d1b8f1be36a157fdd1078fcb5`.
+03:45 UTC control verified release, empty compute, stable metadata,
+original lease and image. Require a fresh exclusive lease and live
+GPU, boot, registry, model and thermal checks before stage. One masked
+diagnostic build, Q2 OFF, 6 GiB reserve and eight resident slots.
+One single and one eight-user AR walk. Each uses 2048 physical tokens
+per prompt, chunk2048, TG128 and capacity 262144. Capture existing
+post-timer logits with a private link probe. No performance use.
+Same 270 s per command, 1950 s overall, admission 110000 MiB, ACPI
+100 °C and GPU firmware margin above 5 °C. Collect and review under
+the original lease, retire only this private archive, build and source,
+release and check independently. No other workload, service change,
+installation, tuning or future grant.
+
+## December 18 — Development Spark decode workspace released
+
+Exit 0 at 03:42 UTC. Four C8 walks and review passed. 41 files
+verified, strong collection
+`c75c4f0e39d359e48d2c1badc903a25b2bd6b2439dd961abfa0ae1b20fceb9a6`.
+Two external scans were empty. Original lock verified, model unchanged,
+private build retired and container absent. Registry
+`1c6c213b9bc06be15a684276249b59c9a016819dd36763c8f09d043d2bde48d3`.
+
+## December 18 — Development Spark decode workspace check
+
+G01.B/C SP14/17/18 `g01-spark-decode-plan-20261218-r1` at `912417322`,
+plan `0a43664f0a70cb445f0698705568fea53b70ed6842b6defeb18d1746ae1038c5`.
+03:35 UTC preflight confirmed the serial r2 registry, no compute client,
+unchanged Q2, original lease and image. Require a fresh exclusive lease
+before stage, GPU, boot, registry, model and thermal checks throughout.
+Masked OFF/ON build of the unwrapped benchmark. Original Q2 AR C8, four
+ABBA runs with automatic reserve, 262144 capacity, PP2048 serial per
+prompt, chunk2048 and TG128 per user. Require 128 decode batches of eight,
+identical output IDs and frontier hashes across arms and peers. Limit
+270 s per walk, 1950 s overall, admission 110000 MiB, ACPI 100 °C and GPU
+firmware margin above 5 °C. Collect and review under the lease, retire
+only this private build, source and archive, then check release externally.
+No service change, installation, tuning or future grant.
+
+## December 18 — Development Spark serial Q2 r2 released
+
+Exit 0 at 03:34 UTC. All four walks and the independent review passed.
+41 collected files verified. Strong collection
+`a7175757e0bce92d4ccb153cafc979fec81d7ac871e5e6b143bfb70e8cd9e3d9`.
+Private source, archive and build retired, container absent. Two empty
+external scans verified release, stable Q2 metadata and original lock.
+Registry `276bd3915d288b5ce97bb2cbfe554cfe4c3548a984f22f39a2a3eec83a7466bb`.
+
+## December 18 — Development Spark serial Q2 with service reserve
+
+G01.B/C `g01-spark-serial-qsa-model-20261218-r2`, plan
+`28bab411e5fd902b19b0786077e11c8ac123fcef0c6831da511dda873b6fc206`.
+The 03:23 UTC preflight confirmed the preceding failed window closed,
+no clients and unchanged Q2 metadata. Retain the r1 scope, original
+exclusive lease before stage, all limits, source, compile flags,
+inputs, ABBA, review, retirement and external verification below.
+Use the deployed server's explicit 6 GiB runtime memory reserve
+in both arms. No host configuration or service changes.
+
+## December 18 — Development Spark serial Q2 r1 released
+
+Exit 1. With the default automatic reserve, OFF admitted eight slots
+but rejected the device workspace for the GDN and QSA owners on its
+first prefill. No timed sample and no ON run. The controller removed
+the private build, archive and source. Two external scans checked
+the original lease, no compute or owned processes, no build container
+and unchanged Q2 metadata. Registry
+`ffd419fe47e7913f639c814f8b5c1998800d454aa4b3b3412ece2f0773cabd8f`.
+
+## December 18 — Development Spark serial Q2 model check
+
+G01.B/C SP14/17/18 `g01-spark-serial-qsa-model-20261218-r1`, source
+`01c2806c8`, plan
+`53af4b24e08438797a1425bbb593d5f6d195c7be6a15e9ce0c7dd853b5a8a312`.
+The dedicated Spark preflight at 03:16 UTC matched the previous
+release below, the original Q2 metadata and image, with no compute
+clients. Require the same exclusive original lease, GPU, boot, registry,
+model and thermal guards before staging. Masked OFF/ON build and four
+Q2 AR walks in ABBA order. One active prompt in eight slots at capacity
+262144. PP2048, chunk2048 and TG128 plus a separate extension by
+131072 and TG128. No other workload. Limit 270 s per walk, 1950 s
+overall, admission 110000 MiB, ACPI 100 °C and GPU firmware margin
+above 5 °C. Collect and review under the lease, remove only this
+window's private archive, source and build, verify release independently.
+No reference service change, installation, tuning or future reservation.
+
+## December 18 — Development Spark serial QSA released
+
+Exit 0 at 03:11:23 UTC. The four fixed-operand CUDA checks passed.
+Private build, source and archive retired. Peak observed GPU 43 °C.
+The external verifier acquired and released the original lock, checked
+the closing record and found no tasks from this run, build container
+or compute client in two scans. No continuing lease or service change.
+Strong `37206102231249e7fc1f2cb2046025882564bd6bbf8cd3f643b565610d26dce6`.
+Registry `f64fb51f3588fca4c31ecdcb08b1c8b533d52ec7c8e6e502445f6019398ca7be`.
+
+## December 18 — Development Spark serial QSA checks
+
+G01.B/C SP14/17/18 `g01-spark-serial-qsa-20261218-r1` on the dedicated
+development Spark, source `62a55bb44`, plan
+`657b98f3f5bbbd70ba0dabf14ec9e9c4415cf4837ef46a59a2f82bca0aaac553`.
+The 03:10 UTC preflight found the original lock available,
+the prior registry entry closed and no compute clients. Require
+exclusive original lease before staging, unchanged boot, GPU,
+image and registry, ACPI 100 °C and GPU firmware margin above
+5 °C. Only the masked test build and four fixed-operand CUDA
+runs, 120 s each within 1,950 s, admission budget 8,192 MiB.
+Review, hash and retire this run's private build under the lease,
+then verify release independently. No weights, inference, tuning,
+service changes, installation, or further reservation.
+
+## December 18 — Point dense check released
+
+Exit 0. Review and strong closure passed under the original lock.
+Release at 02:51:53 UTC, peak 81 °C. Both external checks reacquired
+the same lock, found KFD clear and the owned processes gone, and
+verified unchanged model metadata. Private runtime retired. No
+service changes, outstanding job, reservation or further grant.
+Strong `4159601d0067de77dcb6ee761c26f5c8b195757d2bca4c112387e20503d602ec`.
+Release `deb6fe0e4eac733b83cabb03a4040cbc005a5accfe8aaad1fe6ce4abf0b54a91`.
+
+## December 18 — Point dense F32 prefill check
+
+G01.D `g01-point-ud-dense-20261218-r1`, plan
+`0ab84b63c2f79e792df6fa03801aef47f49944853d04ba98ccd366c6d6c79b90`.
+Point only after the owner idle handover. The carry R2 release
+below matched the fresh preflight. Router inactive, KFD empty,
+original lock free. Require the original nonblocking lock before
+staging, repeat all admission guards, masked identity, then one
+direct reactive UD PP2048, chunk 2048, TG128, C1 and C8 run
+(one warmup, three timed each). Only the dense first block changes.
+Require both ordered control logits hashes and all IDs. Bound the
+command at 720 seconds with live temperature and ownership checks.
+Review under lease, retire owned files and container, verify
+release externally twice. No other node, service change or grant.
+
+## December 18 — Point native repeat released
+
+`g01-point-ud-carry-20261218-r2` exited 0 at 02:27:38 UTC. Review,
+strong closure and both external checks passed. The original lock
+was reacquired and released, KFD and owned processes were clear,
+model metadata was unchanged and runtime staging retired. Peak
+81 °C. No service change, waiter, reservation or future grant.
+Strong `d720a81777821bddc48b0c67ee8da1e805678ee775638e456f6c7c799c034ad6`.
+Release `8aa34ec0407228a9d3b45faf1f57854b21e9facc09d739605eafba524f5143ad`.
+
+## December 18 — Point native repeat after numerical parity
+
+Carry R1 released at 02:19:10 UTC. Review and two external checks
+passed, peak 73 °C. All 128 score and choice pairs agreed and final
+hashes matched. Release
+`1f3fb2ca2da452efc101b33ceb558a147a75f327c63ff16e30960c71861a568b`.
+
+G01.D `g01-point-ud-carry-20261218-r2`, plan
+`42155a7157a47cf7afabef04dc04d8ff3d911d59c9d570d326beff8995f44c9e`.
+Point only, same handover, live checks, R1 predecessor and original lock
+before staging. Masked identity, one original UD C1/C8 PP2048/TG128
+command with one warmup and three timed samples each. Native link of
+the R1 device code, no observer. Require the previous C1 choices,
+prefill and final logit hashes in all eight samples. The previous
+C8 token trajectory differed. Keep rate changes descriptive.
+720-second command timeout, CPU ceiling 100 °C. Review, release and
+two checks. No remote build, service change or future grant.
+
+## December 18 — Point Q5_K accumulation check
+
+R5 released at 02:10:59 UTC. Workload, review and both external
+checks passed at peak 71.125 °C. Release
+`2ea0913a66d7bc241d107ae293555b868228c10df7810fb1d65b1b4092d27f5f`.
+
+G01.D `g01-point-ud-carry-20261218-r1`, plan
+`70aabba90d9ee4c10441edf467a268c9de6028d62b39d31b1e0ada1e35f5ff85`.
+Same Point handover and R5 predecessor. Original lock and live
+idle, model, memory and temperature checks before staging. Masked
+identity then a single 360-second PP2048/TG128 original UD AR C1/C8
+test of grouped Q5_K accumulation. Require identical prefill and C1,
+record all 128 score and token pairs including residual differences.
+CPU ceiling 100 °C. Review, release and two external checks. No
+remote build, installation, service change or future grant.
+
+## December 18 — Point layer two vector observation
+
+G01.D `g01-point-ud-parity-20261218-r5`, frozen
+`902eada166724ac7c0f3621d985d3d666e685bcd34aad3ebac8d9f23d442a549`.
+The unsubmitted draft ddffa570 referenced the old label and is withdrawn.
+Point only, same handover, original campaign lock before staging,
+R4 receipt and idle checks. One masked identity and one original
+UD C1/C8 diagnostic, up to 360 seconds, CPU ceiling 100 °C.
+Check the packed input and output of each projection at the previously
+isolated step. Require unchanged device payload, scores and output
+per width. No time comparison, remote build, installation, service
+change or future grant. Review, release and two external checks.
+
+## December 18 — Point layer diagnostic released
+
+R4 closed at 02:00:21 UTC. The workload and review passed, two
+external checks found the original lock available and the owned
+process gone. Peak 75 °C. Release
+`8068caf171ed4b219c21d9a1fd9c28fc054aa62e45a9f0be28af1a4420ca10fa`.
+No service change or reservation. No timing inference.
+
+## December 18 — Point state released, layer diagnosis
+
+R3 passed the workload, review and external checks at 01:54 UTC.
+Release `9f13b6306240857d64d0929af493401f7ceadbf3e30b03d210ee2b92a357a53a`.
+All 128 typed sections match through position 2079. The layer 3
+attention inputs already differ at 2080.
+
+G01.D `g01-point-ud-parity-20261218-r4`, frozen
+`dcc7d0d4c079dc5678ee95056d3cbe0f6fc82f8c5737053c7e42dd3c9ab0747d`. Same Point handover,
+lock, limits and release protocol. One masked identity and one
+360-second C1/C8 diagnostic on original UD. Enable eager C1 only at
+step 31. Inspect the first four layers on the first row and match
+the original score observations and outputs. No time comparison,
+remote build, installation, service change or future grant.
+
+## December 18 — Point AR scores released, typed state check
+
+R2 all commands and review exited 0, two external checks passed.
+Released at 01:48:51 UTC, receipt
+`23eb62477fd42cbfd883a5e26d4918940aed2d18b630c976bbbdecd4632e7f59`.
+The first score difference at 2080 precedes the first changed token.
+
+G01.D `g01-point-ud-parity-20261218-r3`, plan
+`915f21af851f93a97d24d66d44bd4463c0b0f486685ffbbb0e445ad845cbaff3`. Same Point campaign handover,
+original lock, prior release, resource, thermal and shutdown controls.
+One masked identity and one diagnostic C1/C8 command limited to
+360 seconds. Read typed sections of row zero after 2048, 2049, 2079,
+2080 tokens to isolate the first disagreement. Require all previous
+AR observations unchanged. No clocks, services, build or future grant.
+
+## December 18 — Point UD split exit and AR retry
+
+The r1 direct command completed both widths with exit 0. The
+supervisor exited 1. Its final kernel client list contained only
+the last owned container PID, but the FD scan no longer saw the
+process. Docker recorded exit 10 ms after the sample began.
+The strong record remains failed. Both external scans passed,
+release `ea6f7383748d850ea4884cdea16d7138a2588c14b556e51fe2e87f9b01770135`.
+
+Same Point handover and limits for `g01-point-ud-parity-20261218-r2`,
+plan `068932ae9b2d0625e1af6ae3588ecdb2490d8cc3289310ed5bdb479a91ca7142`.
+Identical diagnostic executable and original workload. Require r1
+release and fresh admission. Only a sole retiring PID previously
+confirmed by start time and container, successful exit, absent PID
+on both sides of a second clean scan can reconcile a split snapshot.
+A foreign, reused or unresolved client still fails. No services changed.
+
+## December 18 — Point UD first differing AR scores
+
+G01.D `g01-point-ud-parity-20261218-r1` under the Point handover,
+frozen `f95ca9bcc29764628cf33ba26e814aa982ddc4234af92bddbaeea3b78d3164d8`.
+Require the previous r6 release, the original Point campaign lock,
+inactive router, unchanged UD shards, idle KFD, available memory,
+disk and live client and thermal checks. Masked identity, one
+diagnostic command, C1 then C8 AR with PP2048, chunk 2048 and TG128.
+Read host logits through output index 52. Same device code as the
+December 17 native comparison. Exclude all timings. CPU limit 100 °C,
+360 s command bound. Review, retire owned container and staged
+executables, release and check externally twice. No service changes,
+remote builds or future reservation.
+
+## December 18 — Q2 C8 transition released
+
+All four commands and CPU review exited 0. Final peak across commands
+92.75 °C. All 32 hashes passed. Two external scans found no owned
+processes or KFD clients. Strong closure
+`3406e1b5b76169152798cec86bafe22ef7771898cd6e43f37422bc5f114e2e91`.
+Released at 01:27:57 UTC, receipt
+`a78202934c06b3eae9dde5d06338a063c0fdeb910cfe70d5b94bbd15fb0e6181`.
+377.28 GiB free, 210,939,913 bytes left in the campaign budget.
+Removed only a redundant local archive after comparing all 34 members.
+No further Halo work, reservation, waiter or deployment.
+
+## December 18 — Q2 C8 transition at 8K
+
+G01.B/C Halo `g01-q2-c8-transition8k-20261218-r1`, frozen plan
+`ff5fd7cb17f8e6d905b465ddd3b8a107f9dd8b5481162726e9bc9aef56891b23`.
+Only after the released verifier clocks below. Use the same boot,
+exclusive registry guard under the owner waiver, KFD, model, RAM,
+thermal and storage checks before stage. One locally linked observer
+with identical 47 device images. Masked identity and three original
+Q2 MTP cohorts in order, forced depth two, automatic, then automatic
+with the batch seed option. Eight distinct 8192-token prompts, serial
+2048 chunks, native 16K capacity, greedy TG128, no prefix retention.
+Require exact output IDs, prompt states and validated predictor rewind.
+Diagnostic only. CPU 100 °C, 249 s per cohort, 960 s total, 32 MiB
+retained, 300 GiB free, no profiler scratch. Review and strong closure
+under the registry guard, release and external verification.
+No remote build, service change or future grant.
+
+## December 18 — Q2 C8 verifier clocks released
+
+The masked identity, 11 ordinary cohorts and independent review below
+exited 0. Peak CPU 92.25 °C. All 80 hashes passed. Both external scans
+found no owned processes or KFD clients. Strong closure
+`c932cbe7a6b13c872f0b86ef178e44697202867c438054b8ebe30875cd10dc63`.
+Release `0cdd5e16ed770b200424550a1c4799f0dcfe54e8d1c87ea6c2b9d0c217e914ca`
+at 00:58:30 UTC. Verified 377.29 GiB free with 227,014,223 bytes
+remaining in the campaign budget. Removed the local duplicate
+transport only after checking 82 regular files. No further work,
+lease, waiter or reservation on Halo. Only read-only Actuator GETs
+on the reference Spark, with no inference or service change.
+
+## December 18 — Q2 C8 verifier phase clocks
+
+G01.B/C Halo `g01-q2-c8-wide-clock-20261218-r1`, plan
+`e85131ae6c49235cc21f3c5f1c070317571995d1c118f33d55f45bb44068d285`.
+The exact released predecessor is the two-probe comparison below.
+Verify the same boot, registry guard under the owner waiver, KFD,
+model, RAM, thermal and storage gates before stage. One locally built
+unwrapped bench with the same 47 images as the probe. Masked identity
+then 11 sequential original Q2 cohorts R ABBA R BAAB R. R is AR,
+A is narrow MTP, B adds only the 16-position down. Same eight 8192
+token prompts, serial 2048 chunks, native 16K and greedy TG128, cache
+off. Require matching outputs and proposal counts. Separate PP, TG
+and wall gains. The prior combined screen requires four TG wins,
+absolute pooled PP change below 0.5% and positive wall change.
+No automatic promotion. CPU 100 °C, 249 s per command, 1850 s total,
+40 MiB retained, no profiler scratch, 300 GiB free. Review and
+strong retirement inside the guard, release and external check.
+No remote build, service change or future grant.
+
+## December 18 — Joined down diagnostic released
+
+Both cohorts below passed at 87.36 and 87.38 seconds including
+instrumentation. CPU peak 91.25 °C. All 26 artifact hashes verified.
+Strong `69642eb109efbeee0d9c104f19525611a08b53d68b844acc470210487e0fc48a`.
+Release `10a6febe4d27da61e2dc8c8f9019e41a5938baf8b9768f44badc31a94bc4e34d`
+at 00:41:19 UTC. Both external scans were empty. 377.30 GiB free,
+246,517,493 bytes of campaign headroom. Removed only the verified
+duplicate local archive. No GPU work or reservation carried forward.
+
+## December 18 — Q2 C8 verifier down comparison
+
+G01.B/C Halo diagnostic `g01-q2-c8-wide-down-20261218-r1`, plan
+`b90f25f2cbd2fa132cd157a2fcb0d93c4f30e895df92a8b2bc402adf6c6adc3f`.
+The owner waiver and live boot, registry, exact released target-paths
+predecessor, KFD, model, RAM, thermal and storage checks apply before
+stage. One masked identity and two sequential Q2 MTP cohorts on the same
+local build at `dd2656a98`. Change only the joined 16-position down
+switch from off to on. Keep 8 distinct 8192-token prompts, 4 exclusive
+2048 chunks per turn, native 16K, greedy TG128, no prefix reuse. Require
+serial turns, matching output, state, logits and launch geometry for
+each arm including the unjoined tail. No throughput inference.
+CPU 100 °C, 249 s per model command, 720 s total, 32 MiB retained,
+300 GiB free, no profiler scratch. Review, owned retirement and strong
+closure under the registry guard, release and external check.
+No remote build, deployment, other work or future grant.
+
+## December 18 — Q2 launch diagnostic released
+
+The masked check, single cohort and independent review below exited 0.
+The model command took 87.35 s including startup and instrumentation.
+Maximum CPU 88.75 °C. Release at 00:17:21 UTC. Verified 20 artifact
+hashes and an exact review replay. Both external scans were empty.
+Strong `d937c7e3acf3d8a69070d8cb7b5773c3a36a62cd488ecd4d4e76d44efa43762a`.
+Release `a755db68759837f1b9591005a8b48e829dd251aefab377070b8615a782830516`.
+377.32 GiB free with 264,158,788 bytes left in the campaign budget.
+Removed only the local transport duplicate after matching all 22
+regular files. No service changes, retained ownership or future grant.
+
+## December 18 — Q2 serial 8K turns and full-width decode submissions
+
+G01.B/C Halo diagnostic `g01-q2-c8-target-paths-20261218-r1`, plan
+`654b0760136da93ded272b4672ce708869871e1c73b314a6ba9c8af6787ef8fe`.
+Use the same owner waiver, boot registry guard, released 8K predecessor,
+KFD, model, RAM, thermal and storage checks before stage. One locally
+linked diagnostic probe with the same 47 GPU images. One masked identity
+check and one original Q2 MTP cohort with narrow pairs, eight distinct
+8192-token prompts, FIFO, four exclusive 2048 chunks per prompt, native
+16K, greedy TG128, no prefix reuse. Capture host launch geometry during
+eight-row decode only. Require all output IDs, 330/686 drafts accepted,
+prompt ownership, resumption and a complete call ledger. Diagnostic
+only. No throughput decision. CPU limit 100 °C, 249 s per model command,
+480 s overall, 32 MiB retained, no profiler scratch, 300 GiB free.
+Independent review, retirement and strong closure under the registry
+guard, release and external check. No remote build, service change or
+future grant.
+
+## Q2 fixed 8K C8 release
+
+Released at 2026-12-18 00:01:08 UTC. Both masked checks, three probes,
+eleven ordinary runs and the independent review exited 0. CPU peaked
+at 92.625 °C. Verified 103 sealed hashes and reproduced the review.
+Strong `118917ca147d30b4f09e9929483f1cf5b19943337a410fb32a0a707348a69fc5`.
+Release `cab7ea5384bef0804f2a46315c559cc56656824e8921a40d466d3472c21d09c4`.
+Two external checks found no owned processes or KFD clients.
+Free space was 377.33 GiB with 280,047,024 bytes of campaign
+headroom. Removed the local transfer duplicate after 105 comparisons.
+No service changes or future grant.
+
+## December 17 — Q2 fixed 8K C8 credit qualification
+
+Halo G01.B/C window `g01-q2-c8-narrow-8k-20261217-r1`, plan
+`0a1a1dd1f31fa3138652a10b0cd5990b44f28c8f9a9666c86b47acacf06e91f0`.
+Same owner waiver of the five descriptors. Require exclusive boot
+registry ownership, the released 2048 R2 inventory below, KFD, RAM,
+model, CPU and storage checks before stage. Clone the pinned R2 bench
+and the earlier 8K narrow observer by FICLONE only. No rebuild or
+overwrite. Two masked checks, three wrapped probes, eleven ordinary
+cohorts, R ABBA R BAAB R. R is AR. A/B are fixed MTP with narrow
+pairs off/on. FIFO cold 8192 per user, four 2048 chunks each, native
+16K context per user, greedy TG128, no cache. Require identical IDs,
+shared state and effective budgets. Require four TG wins, positive
+pooled wall effect and absolute pooled PP change below 0.5% for
+the speed screen. CPU limit 100 °C, 249 seconds per cohort, 2200
+seconds overall. Limit retained data to 48 MiB with 300 GiB free.
+Independent CPU review, owned retirement, strong closure, release and
+external verification. No service changes, promotion or future grant.
+
+## December 17 — Q2 fixed 2048 C8 credit release
+
+R2 released at 23:30:38 UTC. Both masked checks, three probes, eleven
+ordinary runs and independent review exited 0. Peak CPU 92.5 °C.
+Verified 103 sealed hashes and reproduced the review offline.
+Strong `852392d734e00bf0880450ae82d70193b037295daa396f825a82de13f6484c38`.
+Release `36bbcd5b9c734d87a06ebd69a4f573f4fbf138acd0a187dbd59b62294b58f495`.
+Two external scans found no owned processes or KFD clients. The
+released registry matched. Free space was 377.33 GiB with 314,022,246
+bytes of campaign headroom. Removed only the redundant local archive
+after comparing its 105 files. No service changes or future reservation.
+
+## December 17 — Q2 fixed 2048 C8 credit qualification
+
+Halo G01.B/C window `g01-q2-c8-narrow-2k-20261217-r2`, plan
+`a4b80ae2c84e83fea24fc8d1dd4855502193e4e1053a1f57baa7a9fb509cb953`.
+Same owner waiver of the five descriptors. Require exclusive boot
+registry ownership, the released R1 inventory below, KFD, RAM, model,
+CPU and storage checks before stage. Clone the two pinned R1 binaries
+into separate inodes by FICLONE only. No rebuild or overwrite. Two
+masked checks, three wrapped probes, eleven ordinary cohorts, R ABBA R
+BAAB R. R is AR. A/B are fixed MTP with narrow pairs off/on. Serial
+2048-token prompts, chunk and capacity 2048, native 16K context per
+user, greedy TG128, no cache. Preserve different raw credits in review.
+Require all four TG gains, positive pooled wall effect and absolute PP
+change below 0.5% for the speed screen. CPU limit 100 °C, 249 seconds
+per cohort, 2200 seconds overall. Cap at 40 MiB with 300 GiB free.
+Independent CPU review, owned retirement, strong closure, release and
+external verification. No service changes, promotion or future grant.
+
+## December 17 — Q2 fixed 2048 C8 release
+
+Released 23:12:22 UTC. Both masked checks and all 14 cohorts exited 0.
+The independent reviewer exited 1 on differing decode credit reservations.
+Preserve this failure. All 103 sealed hashes verified. Strong closure
+`68cd6abf4eba7d582eee09ee31155f69e00d98220bf18c2933b074a1132198f8`,
+release `4ba687b9d565392de49921cfd646f80e4610436d5f8997f9a52b735804d3ff20`.
+Two external scans were empty. Model metadata unchanged, peak CPU 93 °C.
+The post-release inventory passed with the refreshed registry digest,
+342,147,828 bytes remaining under the campaign limit and 377.33 GiB free.
+No ongoing grant, process or service change.
+
+## December 17 — Q2 fixed 2048 C8 comparison
+
+Halo G01.B/C window `g01-q2-c8-narrow-2k-20261217-r1`.
+Frozen plan `31e57b8cfdfb79a6618e85f3d15dcff4cc603c6858ce8b61e25bdc34ffdd3abc`.
+Same owner waiver of the five descriptors. Require exclusive boot
+registry ownership, the released narrow probe below, KFD, RAM, model,
+CPU and storage checks before stage. Two masked checks and three
+serial prompt probes precede eleven ordinary Q2 C8 measurements.
+Bracket MTP control and narrow ABBA then BAAB with AR. Use identical
+2048-token prompts, chunk and prefill capacity 2048, native 16K context,
+TG128, cache off. CPU limit 100 °C, 249 seconds per cohort, 2200 seconds
+overall. Cap at 40 MiB with 300 GiB free. Complete independent CPU
+review and owned retirement, strong closure, release and external check.
+No service changes or future grant.
+
+## December 17 — Q2 complete group probe release
+
+Released at 22:51:20 UTC. Preflight, four probes and independent
+review exited 0. Verified all 38 hashes, model metadata and two
+empty external process and KFD scans. Peak CPU 92.375 °C. Strong
+closure `c9a5d2ebb299bd05c96173464a681077fa9f7c04e61abde04d4d5f3ce0bf785e`,
+release `57773641bf3e428d53f88bd92253a8db6f6421db6f580aa9a35a92a8b1e70720`.
+The campaign grew by 16,739,787 bytes. Remaining campaign budget
+370,231,005 bytes. Free volume 377.35 GiB. No outstanding reservation.
+
+## December 17 — Q2 complete target pairs in shrinking groups
+
+Halo G01.B/C window `g01-q2-gdn-narrow-20261217-r1`.
+Frozen plan `1b66defd60bd3e30fdc7982798bdad3ea866c752cbc51210caec5a810b5c2d93`.
+Same owner waiver of the five descriptors. Require exclusive boot
+registry ownership, the released width probe below, KFD, RAM, model,
+CPU and storage checks before stage. One masked identity check and
+four diagnostic Q2 MTP C8 probes, narrow verification 0/1/1/0.
+Use serial 8K physical prompts, chunk 2K, TG128, cache off. No
+throughput promotion. CPU limit 100 °C, 249 seconds per probe,
+1,150 seconds overall, 20 MiB maximum retained with 300 GiB free.
+Complete independent CPU review, owned retirement, strong closure,
+release and external verification. No service changes or future grant.
+
+## December 17 — Q2 width probe retirement
+
+Released at 22:22:01 UTC. All four commands and preflight exited 0.
+Review and submission exited 1 on the new duration line. The unchanged
+failure receipt is retained. Collection verified all 38 hashes and
+both external scans were empty. The later CPU replay checked all 468
+decode intervals. CPU peak 92.375 °C. Strong closure
+`f7584ef65a166d64b96b8b29160f6d4d17fb99bfc58300ee8e9a4c3ec70e42f8`,
+release `cc6e7913ce9faade8f709cedbba2b85f3d2cdc8dfa5a4ed6dde8429dcb5e8036`.
+Added 16,702,001 bytes. Campaign headroom 386,970,792 bytes and
+volume free 377.37 GiB. No further reservation or service change.
+
+## December 17 — Q2 C8 decode service by width
+
+Halo G01.B/C window `g01-q2-c8-width-cost-20261217-r1`.
+Frozen plan `472dff6d6dbff1bd0373bc583e6cab1266195e794113ca1fd352a549aa53dc0c`.
+Use the Q2 C1 release as predecessor. Require pinned registry and boot,
+exclusive registry ownership, live KFD, RAM, model and space guards
+before stage. Same owner waiver of the five original descriptors.
+One masked preflight and four instrumented Q2 C8 controls in AR, MTP,
+MTP, AR order. Serial 8K prompts, chunk 2K, TG128, no cache. Use
+the recorded durations for attribution only. Preserve all 47 device
+images. Limit each model command to 249 seconds, the window to 1,150
+seconds and CPU to 100 °C. Retain at most 20 MiB with a 300 GiB free
+floor. Require independent review, retirement, strong closure, release
+and external verification. No service changes or future grant.
+
+## December 17 — Q2 C1 release
+
+Released at 22:03:41 UTC. The preflight, eight AR commands and review
+exited 0. Peak CPU sample 83.25 °C. All 69 hashes and two empty
+external scans verified. Strong closure
+`d239671f46e58ca89354ea8b9f398e30f065175c6b53d2df2c0f5391daabeaea`,
+release `6c24ff7853ef6d4d4c32262d78a774807c75b3f6aa5dac0552af93ab1c17ced5`.
+The campaign added 1,327,443 bytes, leaving 403,672,793 under the cap
+with 377.38 GiB free on the volume. No reservation carried over.
+
+## December 17 — Halo Q2 C1 corrected tasks
+
+One G01.B/C window `g01-q2-c1-corrected-20261217-r1`.
+Plan `6148e6179537475f98977ca8d047898b610d51d2421e0e63fa61ff0333f2e100`.
+Require the Q4 14K release, pinned registry and boot, exclusive registry
+lock, empty KFD, RAM, model identity, retained executable and space checks
+before staging. Same owner waiver of the five original descriptors.
+One masked preflight and eight single-user 8K AR jobs on the C8 probe
+with cold-exclusive scheduling, no SSD store or performance claims.
+Limit each model command to 249 seconds, the window to 2,180 seconds
+and CPU to 100 °C. Keep at most 14 MiB with a 300 GiB free floor.
+Require independent review, owned retirement, strong closure, release
+and external verification. No service changes or future grant.
+
+## December 17 — Halo 14K chat release
+
+Released at 21:51:51 UTC after the masked preflight, four chat jobs
+and independent review all exited 0. Peak observed CPU 83.625 °C.
+Strong closure `117917309f702ca0c29812ecedab1bc5362fe5c50edd6968c1128dae1dffda9c`,
+release `bd5ef9edabff2f7742d77716d71a8f4f5921268fa49d8b29baa6ac0907c53533`.
+All 39 hashes and the two external scans passed. The campaign added
+45,826,598 logical bytes, leaving 405,000,236. Volume free 377.38 GiB.
+No outstanding Halo reservation or service change.
+
+## December 17 — Q4 natural stops at 14K
+
+One Halo G01.B window `g01-q4-natural-14k-20261217-r1`.
+Frozen plan `dac948881e0b9d18d230294e12b5c7ce5771dbb1caa560402e9f598395f53fd3`.
+Require the Q4 projection release, pinned registry and boot, exclusive
+registry lock, empty KFD, RAM, backing identity, model header and
+space checks before stage. Same owner waiver of the five original
+descriptors. Masked preflight and four original Q4 C1 chat jobs.
+Two independently rendered 14,336-token tasks with the standard
+and extended expert profiles, AR, 64-token limit, natural EOS.
+No server, SSD store, timing or new authorization. Each job has
+210 seconds, the window has 1,000 seconds and the CPU limit is 100 °C.
+Retain at most 64 MiB with a 300 GiB free floor. Require independent
+review, owned group retirement, release and two external checks.
+
+## December 17 — Halo Q4 projection release
+
+Released at 21:39:42 UTC. Masked preflight, four forced histories,
+independent review, collection, closure and external verification
+all exited 0. Both scans were empty. Maximum observed CPU 84.375 °C.
+42 artifact hashes verified. Strong closure
+`8da758f0d469314e677ea0f17b36fecda0aaf4b77e00554cfd7bba41447fd673`,
+release `25fd03d06a5615e2ab327994482a606be3eac746086d66ba60b88c4b3daa7aee`.
+48,519,156 bytes added, 450,826,834 bytes remaining under the
+campaign cap. Volume free 377.40 GiB. No outstanding reservation.
+
+## December 17 — Halo Q4 projection crossover
+
+Single G01.B diagnostic `g01-q4-projection-20261217-r1` on Halo.
+Frozen plan `6c7d842318b601a221d5d6594e45c09023be64dc72eec19118dd48c0ea8cf41c`.
+Require the Q2 SSD MTP release above the previous registry records,
+its exact boot and registry digest, an exclusive registry lock, empty
+KFD, checked storage, RAM, model metadata and header before staging.
+Owner waiver of the five original descriptors continues. No other grant.
+One masked identity and four sequential original Q4 C1 jobs through
+18K with the same seven forced choices per frontier. Observe gate/up
+and down separately. No timing claims. Limit CPU to 100 °C and each
+job to 210 seconds within 1,000 seconds total, 64 MiB retained,
+300 GiB free floor, no SSD store or service. Review under ownership,
+retire owned groups, verify release and scan twice externally.
+
+## December 17 — Q2 C8 SSD MTP release
+
+MTP closed at 21:16:10 UTC. Masked preflight, seed, resume and
+independent review exited 0. Both copies matched all 40 hashes.
+Strong closure `6a3c3c761afb8dd52bb09aeccd1191e7667eb10759e2444d31e48283f5d9c583`
+and release `c69d4367ded45a8d1ad08f0952222c74367cd8cd66b7944689cd5dd52dac29de`.
+Two external scans were empty. Both ports were free. The maximum
+observed CPU temperature was 83.25 °C. With the registry and private
+store locked, retired the remaining 330,055,976-byte checkpoint
+after checking the inventory. No lease or reservation remains.
+The logical campaign has 499,345,990 bytes left, with 377.11 GiB
+free on the volume immediately after retirement. The settled read
+showed 377.41 GiB free with the same registry and inventory. Across
+the two probes the campaign grew by 867,498 logical bytes. Keep the
+two empty lock files and both receipts.
+
+## December 17 — Q2 C8 SSD AR release and MTP control
+
+AR exited 0 with review 0, 40 hashes, two empty external scans and
+free ports. Strong closure
+`20455443e262c2826d050c6226e2ab9f2559fe977e261890b0bd58cf78c95e96`,
+release `4b543828e1b215b473f8cf752017f870d8377165debed40c87fd41ae924eb38e`.
+After matching both copies and locking the registry and private store,
+retired its single remaining disposable snapshot (313,496,836 bytes).
+Keep the empty lock file. The campaign has 499,723,009 bytes left.
+Free space was 377.12 GiB. Logical retirement does not guarantee
+immediate physical reclamation.
+
+Freeze `g01-q2-c8-http-ssd-20261217-r2` (MTP) at
+`0c27635d3c275b3701dd2da9c6e626a8762dc83cb1cda4480ca0321b3d148c9a`.
+Same owner waiver, admission, AR reference executable, two lifetimes,
+storage, request, identity, retirement and time limits as the previous
+window. Enable embedded MTP and compare with its own RAM control.
+Use a distinct private directory. No other workload or future grant.
+
+## December 17 — Q2 C8 HTTP restart on private SSD
+
+Freeze `g01-q2-c8-http-ssd-20261217-r1` (AR) at
+`0cadc72169250ffd586186a8537212f06c754d46791c38e7958fc7a05c348366`.
+Same owner descriptor waiver and exclusive boot registry, live KFD,
+model, backing, private port, memory and CPU gates as the native
+observer below. Recheck that released binary and receipts. One masked
+identity check, two sequential localhost lifetimes (seed then resume)
+of the original Q2 observer, ports 59805/37297. Allow its ordinary
+SSD model identity check, read only. Same 13 attempts, max-active
+eight, 16K context and 2K chunks. Live and RAM reuse off. Limits of
+100 °C CPU, 500/620 s, 60 s review and 1,300 s overall. Reserve 16 MiB
+for evidence plus 440 MiB for a single new private sibling store
+named after the run with suffix `-ssd`. Bound staging RAM to 1 GiB.
+Charge both directories against 28 GiB and keep 300 GiB free.
+After collection, review, owned retirement, release, two external scans
+and duplicate inventory checks, retire only this unreferenced private
+store under the unchanged registry. Preserve all receipts and hashes.
+No shared cache change, remote build, install, deployment or future grant.
+
+## December 17 — Native Q2 observer released
+
+The r2 masked check, AR, MTP and independent review all exited 0.
+Verified 39/39 hashes. The owned servers, processes and groups
+retired before release at 20:45:17 UTC. Two external scans were
+empty, both loopback ports were free, model metadata matched and
+the CPU peak was 86.25 °C. Strong closure
+`e7c2e5a4c27107641ce331fd1b2aaf95deefb0c07cf7bf6b76a7c854917e3fa4`,
+release `e43f5cf4712eb77570df0fc1c9dcb41e1b230f37a8e44318c8ffba027979182f`.
+The 28 GiB campaign has 500,213,488 bytes of headroom. The volume
+has 377.41 GiB free. No service change or reservation.
+
+## December 17 — Native Q2 C8 HTTP observer
+
+The preceding r1 masked check passed. The AR server exited on SIGXFSZ
+before readiness, with zero requests. Its COMGR output matched the
+first 2 MiB of the 3,002,032-byte HC panel image. The extra directory
+and 2,680,192 file bytes are charged in the new inventory. Two scans
+and the external check passed. Strong closure
+`2f45e45fbd9d8ba227442740fd9dea9fa61b3da27a2d6097c1cc58b0023cd5bf`,
+release `6354115dc96cc0a3216d73ac6e5cc2f40b5406dad7ad6e6f9d7062aabd61e5b4`.
+
+Freeze `g01-q2-c8-http-turns-20261217-r2` at
+`6061b9380d22b79de8798598154eec28b8ead755face4468e3517ec315fa7978`.
+Same owner waiver, registry and runtime checks, private ports, model,
+workload, time and thermal limits, review and retirement as r1 below.
+Use all 47 native device images verified byte for byte with the rebuilt
+application. The 46,382,744-byte observer fits a 64 MiB stage. Preserve
+the child file limit, 28 GiB campaign and 300 GiB free floor. No new
+service or future reservation.
+
+## December 17 — Q2 C8 staggered HTTP turns
+
+Halo only. Freeze `g01-q2-c8-http-turns-20261217-r1` at
+`1f3a9eb5adb46b28b5db53726c0368c3280f115e099694e0d4c7606b769b2a71`.
+Same owner descriptor waiver. Under exclusive registry ownership check boot,
+the preceding mixed release below, KFD, loopback ports, model, backing,
+CPU, memory and storage before staging. One masked identity check and two
+sequential private HTTP observers (original Q2, AR then MTP, localhost
+59805/37297, 16K context, 2K chunks, eight slots, RAM auto). Each has
+thirteen attempts including saturation, disconnect and follow-up. No
+throughput claims. CPU 100 °C, 320 s per mode, 60 s review, 800 s total.
+32 MiB stage within the 28 GiB campaign and 300 GiB free floor. Review,
+collect hashes, verify owned groups and ports, release and check externally.
+No deployment, remote build, installation, tuning, cleanup or future grant.
+
+## December 17 — Mixed serial Q2 C8 prompts released
+
+Closed at 20:21:25 UTC. The masked check, all four original-model
+commands and independent review exited 0. Verified all 40 hashes.
+Peak CPU 91.875 °C. Strong closure
+`84ceafa717697f235cbca15a3621ea1fac2baa406f55647aaac2e2041f710cbe`,
+release `93314d18be3981ccd6aa61f028c8ee2061817ff3677cc50070ec283bceb5aa5e`.
+Two external scans found no owned processes or KFD clients. Model
+metadata matched. Remaining campaign budget 562,645,567 bytes with
+377.44 GiB free on the filesystem. No additional reservation.
+
+## December 17 — Mixed serial Q2 C8 prompts
+
+Halo only. `g01-q2-c8-mixed-turns-20261217-r1` freezes
+`8eab1665484cd6ea0dce5cd41819a0c00aae1e993a7a952e5350a73205827fda`.
+The verified predecessor is the integrated window below. Same owner
+descriptor waiver. Acquire the registry exclusively and check boot,
+predecessor, KFD, model, backing, CPU, memory and storage before staging.
+One masked identity check, four original Q2 probes (direct and corrected
+tasks, AR and MTP). Seed four alternating 2K prefixes then run eight 8K
+requests with 2K chunks, 16K capacity, automatic RAM, no live or SSD hit,
+stop or TG128. Diagnostic only. CPU limit 100 °C, 300 s per model command,
+90 s review, 1,540 s total, 30 MiB stage within the 28 GiB campaign and
+300 GiB free floor. Collect hashes, review, retire owned groups under the
+registry, release and verify externally. No remote build, install, tuning,
+cleanup, service change or future grant.
+
+## December 17 — Rebuilt controls released
+
+Closed at 20:14:54 UTC. Two masked checks, 20 original-model commands
+and independent review exited 0. Verified all 139 artifact hashes.
+Peak CPU 92.375 °C. Strong closure
+`c951ba2b04a743de8f622d91874cf65ee615886e20e11abbb0d9a8b12ca35f79`,
+release `e06add738a380ec0c45abaf27d8a76a515b886544354f30ad221ae28d76cc6c3`.
+Two external scans found no owned processes or KFD clients. Model
+metadata matched. Remaining campaign budget 578,226,119 bytes.
+
+## December 17 — Rebuilt serial Q2 C8 controls
+
+Two verified copies of each December 16 Q2 dispatch and prefill trace
+collection (62 files) preserved on the build host. After a read-only
+preview, registry exclusion and identity, digest, KFD and usage checks,
+retired only the two duplicate bench images and four duplicate kernel
+trace CSVs from those two released stages. Empty profiler directories,
+release and strong receipts, manifests and other records remain intact.
+External recount confirmed 609,829,646 logical bytes retired and
+615,271,050 bytes of campaign headroom. Registry unchanged.
+
+Halo only. `g01-q2-c8-integrated-20261217-r1` freezes
+`3d3500d76077efd8b5a7a3d9ce101c52d226801d4dda8a31ff2297204ae61825`.
+Same owner descriptor waiver. Hold the registry exclusively, verify boot,
+predecessor, KFD, model, backing, CPU, memory and storage before stage.
+Two masked build checks. Four diagnostic probes and sixteen timed
+original Q2 cohorts, C8, 8K each, PP2048, TG128, native 16K. Compare
+automatic and explicit prompt and verifier selectors on the same rebuilt
+image in AR and MTP. Four balanced orders, no reuse. CPU 100 °C maximum,
+249 s per model command, 90 s independent review, 3,900 s total.
+48 MiB stage within the 28 GiB campaign, 300 GiB free floor. Hash,
+retire owned groups, release and verify externally. No remote build,
+install, tuning, cleanup, service, deployment or future grant.
+
+## December 17 — Q2 serial verifier comparison
+
+Closed at 19:29:03 UTC. Both masked build checks, 23 original-model
+commands and independent review exited 0. All 155 hashes verified.
+Peak CPU was 94 °C. Strong closure
+`f32521b1cf0daa53f29090fb7a8381e8157d55dac7a30ffdab7559fcb0769ba8`,
+release `d70fc353a5818941db371809b0d24e9e452cc4a9ab46f4bc04e1b668052dd650`.
+Two external checks found no remaining owned processes or KFD clients.
+Registry SHA256 `1731a7091ae97682d2a2ddf01c971a2bf19b2820fb92a7fbe686ad67d53430d6`.
+377.44 GiB free on the volume. This run used 13,780,563 bytes,
+leaving 5,441,404 bytes under the campaign limit. Reconcile retained
+duplicates before another stage that would exceed this allowance.
+No reservation or future grant.
+
+`g01-q2-c8-decode-serial-20261217-r1` freezes
+`b48ddeb47bcc539a68d3cc1ab3ede54f7df42f5ddb1a2f997c7b815861a1f3ca`.
+Same Halo descriptor waiver. Under exclusive registry ownership check
+the current boot, predecessor, four sealed releases to both retained
+binaries, KFD, model, backing, CPU, memory and disk before staging.
+Recheck retained binaries before use and retirement. Two masked build
+checks, five instrumented controls and eighteen uninstrumented original
+Q2 cohorts. Eight distinct 8,192-token inputs, 2K chunks, native 16K
+context, TG128, greedy, no reuse. Fixed prompt selectors, four balanced
+orders of GDN and packed HC verification, AR before and after timing.
+Up to 249 s per model command, 90 s for independent review, 4,200 s
+overall, 100 °C CPU. Stage at most 18 MiB inside the 28 GiB campaign
+with 300 GiB free. Hash, retire owned groups, release and check externally.
+No new binary transfer, build, install, tuning, cleanup, service,
+deployment or future grant.
+
+## December 17 — Q2 partial RAM control released
+
+The masked preflight, six original-weight starts and independent review
+exited zero. Peak CPU was 89.5 °C. All 52 collection hashes verified.
+Strong closure
+`de8d30f3806f61b353230e3ed958717c0378cdb8bab15d1ef939b6bfc8d9fcc2`,
+release `0cd52f01134913c5226e04a9d1d7ee15fc9be59faf63e695169dbfa5861d98d4`
+at 18:50:32 UTC. Two external scans found no owned processes or KFD
+clients. Registry
+`c92c72938e7d6ce213f31a0323f4d083acacc36f6e354190f09ff54fb081bcc9`.
+377.44 GiB free, 19,221,967 bytes of campaign headroom. No reservation.
+
+## December 17 — Q2 partial RAM control
+
+`g01-q2-c8-mixed-ram-20261217-r1` freezes
+`9f61c46d5270276a3737a7ad682916de921bb1f5026dcd5afabf007a4d365847`.
+Same Halo descriptor waiver. Validate boot, predecessor, registry under
+exclusive ownership, KFD, model metadata, backing, CPU, memory and disk
+before staging. One masked identity and six original Q2 diagnostic
+starts. AR, ordinary MTP and MTP with the two prompt switches, each on
+the direct and corrected task groups. Seed eight 6,144-token prefixes,
+then submit the full 8,192-token inputs on the same core. Automatic RAM,
+live and SSD off, native 16K context, 2K chunks, greedy, thinking off,
+one seed output token and at most 128 continuation tokens. No timing
+claim. Local host driver, same 47 GPU images. At most 300 s per model
+command, 90 s for independent review and 2,120 s overall. CPU 100 °C.
+30 MiB stage within the 28 GiB campaign and 300 GiB free floor. Hash,
+retire owned groups, release and verify externally. No remote build,
+installation, service, tuning, deletion, deployment or future grant.
+
+## December 17 — Q2 serial task window released
+
+The masked check, eight cold cohorts and independent review exited zero.
+Peak CPU was 91.625 °C. All 63 collection hashes verified. Strong closure
+`53bf7dc85bd1703a0bcbf6617270651adc0a1b2073b0d736656c89819f2a9610`,
+release `0b10c7693a49dac1d543c9a50022ac53ce4c322aa950806070f3689d1ad01fd3`
+at 18:30:30 UTC. Two external scans found no owned processes or KFD
+clients. Registry
+`41b5ca30b122782faf1eeb6f755c2ef5e1656cc650c9925c636f809dc094bd1d`.
+377.45 GiB free, 36,750,350 bytes of campaign headroom. No reservation.
+
+## December 17 — Q2 serial task controls
+
+`g01-q2-c8-task-serial-20261217-r1` freezes
+`0ab46ec7976525b1dc2d2da02e0787a403a32f9b41241183879329891910ccd8`.
+Same Halo descriptor waiver. Exclusive registry and live boot, release,
+KFD, model, backing, CPU, memory and storage checks before stage. Follow
+the preceding two verified releases to the original instrumented binary.
+Recheck it before use and retirement. One masked identity and eight
+original Q2 cold core cohorts cover direct and corrected prompts in AR,
+ordinary MTP, MTP with both prompt selectors and that mode plus deferred
+GDN and packed HC verification. Eight physical 8K inputs, 16K context,
+2K chunks, greedy, thinking off, stop or 128 tokens. Quality only.
+Allow 249 s per command, 90 s for independent review, 2,280 s total,
+CPU up to 100 °C and 14 MiB under the 28 GiB cap with 300 GiB free.
+Hash, retire owned groups, release and verify externally. No build,
+installation, service, tuning, deletion, deployment or future grant.
+
+## December 17 — Matched Q2 mode window released
+
+Both masked checks, three untimed probes, 18 timed starts and the
+independent reviewer exited zero. All 143 collection hashes verified.
+Peak CPU was 92.75 °C. Strong closure
+`f23832f2e632860cf5aa79d2905d7727f26ca8b3a375822a993a3d2855f28676`
+preceded release
+`f0043b1f2bd3098edc3da28a170b6c76fc92063b2ab856139ddf579c5f34ad67`
+at 2026-12-17T18:12:07.856404+00:00. Two empty external scans. No remaining job
+or grant. Host free space was 377.46 GiB with
+41,756,964 bytes left under the campaign limit.
+Recount before further staging.
+
+## December 17 — Matched AR and MTP with serial Q2 prompts
+
+`g01-q2-c8-mode-serial-20261217-r1` freezes
+`a6de01d1a63fc71f25b615809a7eb60809960d25382d008003e86f896ac5262b`.
+Same Halo owner waiver for the descriptors, exclusive registry admission
+and live boot, predecessor, KFD, RAM, CPU, model, backing and space checks.
+Reuse only the two verified executables from the immediately preceding
+inventory, read-only. Check each hash before staging, on each invocation
+and at retirement. Two masked identities and three untimed witnesses precede
+all six orders of AR, MTP and MTP with Panel16 and deferred HC. Original Q2
+at eight cold 8K prompts, 2K chunks, 16K capacity, TG128, no cache hit.
+Limit each model command to 249 s, review to 90 s, total to 3,900 s,
+CPU to 100 °C and stage to 24 MiB under 28 GiB with 300 GiB free.
+Review, hash, retire owned groups, release and verify externally. No
+remote build, tuning, deployment, deletion or future grant.
+
+## December 17 — Serial Q2 check released
+
+The two masked checks, two probes, eight core cohorts and independent
+review all exited zero. One read-only SSH observation timed out. The
+same supervisor finished the original plan. All 79 hashes verified.
+Peak CPU was 91 °C. Strong closure
+`fc9e8a5956c3353ac75f45d283b11eba927d2b5364adca4c3f1425aa093d0297`
+preceded release
+`d462c4180565ac8d1682fa8a5f85cf66adaf63da5975699abaa16211bbd71657`
+at 17:35:01 UTC. Two clear external scans. No remaining job or grant.
+The host had 377.46 GiB available. The retained campaign had just
+54,191,998 bytes left under its separate cap. Recount before staging.
+
+## December 17 — Verify serial Q2 prefill with eight users
+
+`g01-q2-c8-serial-20261217-r1` freezes
+`abe1747527c3b7f6bb4620d8beb118e57f332218992d9cfbf9a4b218f06cbffa`.
+Same Halo owner waiver for the five descriptors. Require exclusive
+registry access and live predecessor, boot, KFD, RAM, CPU, model,
+backing and disk checks. Two masked checks, two untimed captures
+and eight Q2 MTP core cohorts on `c3e7edde6`. Eight distinct 8K prompts
+with four 2K chunks each, TG128, reuse off, cold-exclusive default.
+Compare Panel16 and deferred HC independently in both orders. Require
+FIFO, no peer prefill or decode during ownership, resumption and eight
+rows outside it. Limit model commands to 249 s, review to 90 s, window
+to 2,700 s, CPU to 100 °C and stage to 48 MiB within 28 GiB total.
+Leave 300 GiB free. Review, collect, retire owned groups, release and
+check externally. No remote build, tuning, deployment or future grant.
+
+## December 17 — Automatic Q4 AR check released
+
+The masked check, three probes, ten timed processes and independent
+review passed. Peak sampled CPU was 85.875 °C. All 92 hashes verified.
+Strong `6003731dc1ec9baedb0d617b44e278a8c15ddf336d386ff5192da359e8c72dc9`
+preceded release
+`9fc8c36f13f07a52d02c23b383fc42c0c2b3c30dae3a48b0e4847112483d5709`
+at 17:06:26 UTC. Two external scans clear. The runner wrote its
+legacy CCOB label. The staged 64,373,624-byte executable matches
+the native observer byte for byte with 47 uncompressed objects.
+Preserve the receipt and correct the label in any new runner.
+No job or reservation remains.
+
+## December 17 — Verify automatic Q4 AR key loading
+
+`g01-q4-ar-key-auto-20261217-r1` freezes
+`7eedab9b81c1e899bdf3d8f97160ace7b49ca8dfa7ccc3e294d493b9c5ecee9e`.
+Same Halo owner waiver of the five descriptors, exclusive registry,
+live boot, predecessor, KFD, RAM, CPU, model, backing and disk checks.
+One masked identity, three untimed captures and ten original Q4 C1
+processes at `c3e7edde6`. MTP brackets AR ABBA BAAB. A disables early
+key loads, B and M use defaults. Native capacity 4,096, PP2048,
+chunk2048, TG128, reuse off. Same gates as the forced run plus the
+previous typed states and logits. Limit each model command to 120 s,
+review to 90 s, total to 1,500 s, CPU to 100 °C and stage to 72 MiB
+within the 28 GiB campaign. Keep at least 300 GiB free. Review, collect,
+retire owned groups, release and verify externally. No remote build,
+tuning, profiling, deployment or future grant.
+
+## December 17 — Q4 AR key loading HTTP checks released
+
+The masked check, three C1 lifetimes and independent review passed.
+All 47 hashes verified. Peak CPU was 84.125 °C. Strong closure
+`74aa901a34c3145e4f73426adba7cfe13cfd7b5d99c9dad3dd49458bdb61da40`
+preceded release
+`ea83417e9a8abd5cc7408cded3645d619f01ef6de58e554ec4fe3ce6a0d41646`
+at 16:43:40 UTC. Both external scans passed. The local replay
+confirmed all three answers in all three modes. No reservation remains.
+
+## December 17 — Q4 AR key loading HTTP checks
+
+`g01-q4-ar-key-quality-20261217-r1` freezes
+`400490870e45a8ac7d708a7fdf5e0ef02be62e008dbec70db25237c463887016`.
+Same Halo owner waiver, registry, boot, KFD, RAM, model, backing,
+100 °C and disk controls. Verify both private loopback ports before
+admission and after retirement. One masked identity and three isolated
+Q4 C1 server lifetimes at native 4096, chunk2048, greedy, no reuse.
+Repeat the three original HTTP fixtures on ordinary AR, prefetched AR
+and MTP. No tools executed. Bind only to loopback. Limit each server
+test to 210 s, total to 1,800 s and stage to
+20 MiB. Independent grading, collection, owned retirement, release and
+external verification. No build, tuning, deployment or future grant.
+
+## December 17 — Q4 AR key loading timings released
+
+The private executable used a filesystem clone from its verified
+predecessor. Three probes and ten processes returned 0. Review and
+92 hashes passed, both external scans empty. CPU peak 86 °C.
+Strong closure `23162ad207362df42fcc154d1b12fadfa9ce2dcd0501f7e2acab7f0fd6a1b537`,
+release `9e8edb04413d89e30adcbacb0e1b56dfbd70e7f934523f69b83be604b6381f70`
+at 16:40:31 UTC. No ongoing reservation.
+
+## December 17 — Q4 AR controls with fixed key loading
+
+`g01-q4-ar-key-target-20261217-r1` freezes
+`050055abca3486c9385104de39f703f53c63cf4746bd82ea97e74ae1032e5e92`.
+Same Halo owner waiver, exclusive registry admission, boot, KFD, CPU,
+RAM, model and row backing checks after Q2. Reuse its verified
+`3cd7e3c8f` observer binary via a read-only source and private file
+clone if supported. Count the full size against the 72 MiB stage and
+28 GiB campaign. Keep 300 GiB free. Original Q4 C1, native 4096,
+PP2048, chunk2048, TG128, reuse off. One masked identity, three
+untimed probes, then ten timing processes in M ABBA BAAB M order.
+A and M use defaults. B enables AR key prefetch. Compare all
+typed AR sections and target logits, returned calls, IDs and counts.
+Keep one warmup apart from three measured jobs per process. Report
+read bounds and residency including warmups. Each command up to
+120 s, window 1,500 s, CPU 100 °C. Collect, review independently,
+retire owned groups, release and verify externally. No remote build,
+profiling, tuning, service changes or future grant.
+
+## December 17 — Automatic Q2 AR path released
+
+All commands and the independent review exited 0. The external check
+verified all 92 artifact hashes and found no owned process or KFD
+client in either scan. Peak observed CPU 85.750 °C. Strong closure
+`2fe43aec085036592e9dae7742b2f7970112cebb5e9914e7e909e3c2cc033ffc`,
+release at 16:22:46 UTC
+`af31e35aaa01385ae15446ab2caa3be96a9f8871de7df8d6a900c4803a203fe9`.
+No ongoing reservation, deployment or future grant.
+
+## December 17 — Verify the automatic Q2 AR path
+
+`g01-q2-ar-key-auto-20261217-r1` freezes
+`ff71685ba9f717c0b55942b039b9162264c3aadac00e8407e2afbbda3da64876`.
+Same Halo owner waiver, registry, boot, CPU, KFD, RAM, model and row
+backing guards after the HTTP release. Bench from `3cd7e3c8f`, matching
+the native client device image. One masked identity, three untimed
+route and frontier probes and ten C1 processes on original Q2 weights.
+PP2048, chunk2048, capacity 4096, TG128, no reuse. MTP brackets AR
+ABBA BAAB, A disables prefetch and B uses the default. Keep the same
+timing and exactness criteria as the previous matched run. Require
+twelve successful target submissions per probe. 120 s per command,
+1,500 s total, CPU 100 °C. Allow 72 MiB for this uncompressed stage
+within the 28 GiB campaign and keep 300 GiB free. Review, collect,
+retire owned groups, release and verify externally. No remote build,
+profiling, tuning, service changes or future grant.
+
+## December 17 — Q2 C1 key loading HTTP release
+
+The three servers exited normally. Independent review, collection
+and external checks passed with two empty owned, KFD and listener
+scans. All 47 hashes verified. CPU peak 81.375 °C. Release at
+16:02:05 UTC, strong closure
+`a1e6e82f9eb4c99978c0059c67d462933087d04bd41f3eceaea6add5085de794`,
+release `445dd2a4c76983d2be574f14e8c2d24656e9829b898bd57a2138565b3898122c`.
+No deployment, reservation or future grant.
+
+## December 17 — Q2 C1 key loading HTTP checks
+
+`g01-q2-ar-key-quality-20261217-r1` freezes
+`f48587a5ccec28415c638dc4017f73e6493590af453c2a05f71ecb23df4c3425`.
+Same owner waiver, registry, KFD, model, memory, temperature and
+retirement controls as the preceding Halo Q2 window. Require both
+private loopback ports idle before admission and after shutdown.
+One masked identity and three sequential temporary Q2 servers use
+AR control, AR key prefetch and MTP. Three requests each, C1, chunk
+2048, 4096 positions, cold-exclusive, cache and thinking off. No
+tool execution or timing claim. Grade retained requests independently
+and check returned host submissions. CPU 100 °C, 210 s per group,
+1,800 s total, 20 MiB stage, 28 GiB campaign and 300 GiB free reserve.
+No remote build, deployment, tuning, unrelated cleanup or future grant.
+
+## December 17 — Q2 C1 short AR key loading released
+
+The original Q2 screen, review and submission exited 0. Release
+at 15:59:15 UTC. All 92 hashes verified, CPU peak 84.375 °C,
+two empty external owned and KFD scans, unchanged model metadata.
+Strong `4bfe0f925eb338c853bd5d2586caaad14b05b1a5b0ea23f7b84ab78cc53f7b26`,
+release `bb35a6e3dab2a87c25315ec87eb192bdafe7189beb6a127f0e2dcf822329b972`.
+Retained campaign inventory 29,755,842,333 bytes.
+
+## December 17 — Q2 C1 short AR key loading
+
+The read-only inventory matched the last release and six archived
+copies of the same retired `a34d51395` executable. After verifying
+two distinct local files per stage, idle state, terminal receipts
+and identical SHA256, five remote copies were retired. Keep the
+`g01-q4-quad-auto-20261216-r1/bench` copy. All original plans, reports,
+traces, failures, collection hashes and release records remain intact.
+The inventory fell to 29,743,194,807 logical bytes. Resume the
+ordinary 28 GiB campaign accounting, with a 300 GiB free reserve.
+
+`g01-q2-ar-key-target-20261217-r1` freezes
+`5c21413aab83cb69f495462fbe9d5cc0f33bf1aefd3285947443e4206ccab74f`.
+Same owner waiver and live registry, boot, CPU, KFD, RAM, model and
+row backing checks as the preceding Halo window. One masked identity,
+three untimed captures, then ten sequential processes on the original
+Q2 with PP2048, chunk2048, 4096 positions, TG128 and no reuse.
+MTP brackets AR ABBA BAAB. One excluded warmup and three fresh jobs per
+timing process. Only AR key loading changes. Require exact frontiers
+within AR and archived outputs and counters by mode. Limit each process
+to 120 s, total 1,500 s, CPU 100 °C and stage 16 MiB. Independent
+review, owned retirement, release and external check. No remote build,
+profiling, tuning, service changes or future grant.
+
+## December 17 — Automatic Q4 cold prefill released
+
+`g01-q4-c8-auto-20261217-r1` ran from 15:23:18 to 15:26:20 UTC.
+The masked preflight, four original-weight cohorts, independent
+review and submission exited 0. Peak CPU 86.375 °C. Both external
+scans found no owned process or KFD client. Model metadata and registry
+checks passed. Strong closure
+`26fdf73ea819c01e5cd98b250664a3d61f11246da5e1d571b40f8e2ebcc93e01`,
+release `96da6a6e319c705bb076d196e2cd315ed33601da05c4ffeedc876648b7ef8cdc`.
+Checked the 40 files in both local copies and retired 37 temporary
+duplicates. Three receipts remain (1,407 bytes). Campaign total
+30,064,786,447 bytes. Only 786 bytes of receipt allowance remain,
+with 377.55 GiB free on the filesystem. Reconcile this allowance
+before another Halo window. No outstanding reservation or grant.
+
+## December 17 — Observe automatic Q4 C8 cold prefill
+
+Halo only, `g01-q4-c8-auto-20261217-r1`, plan SHA256
+`7e70596d2b5bf59ccff8e720f0d02392a0e4d0d9a101f4fb60e2d5f5cf4d7073`.
+Follow the released native timing window below. Same owner waiver,
+registry guard, boot, KFD, model, RAM, sealed table and CPU checks.
+One masked identity and four sequential original Q4 C8 cohorts with
+PP2048, chunk2048, TG128 and 16K capacity. AR off, MTP automatic,
+MTP off and AR automatic. Observe returned host calls without altering
+the route. Require exact output streams and per-mode token counts.
+No timing claim. Bound each cohort to 195 s, total to 1,100 s, CPU
+to 100 °C. Begin at 30,064,785,040 retained bytes. Allow 64 MiB
+transient and 1,600 new receipt bytes. Independent masked review,
+owned retirement, registry release, external verification, two local
+copies before retiring duplicates. No new table, profiler, service,
+remote build, tuning, deployment or future grant.
+
+## December 17 — Q4 cold-exclusive timing release
+
+`g01-q4-c8-exclusive-20261217-r1` ran from 14:41:25 to 14:53:13 UTC.
+The masked check, 16 cohorts, review and submission exited 0. Peak
+CPU 89.125 °C. Both external scans found no owned process or KFD
+client. Registry and model checks passed. Verified 110 hashes including
+closure details. Two matching local copies preceded the retirement of
+109 temporary duplicates. Three receipts (1,418 bytes) remain in this
+stage, 30,064,785,040 bytes in the campaign. The remaining 2,193 bytes
+are a receipt allowance. The filesystem has 377.55 GiB available.
+
+Strong `fbb72089fb448283d0e2b165633c18c05ba71545a7a95e128cef0dc1da24c369`
+and release `ff52d4655d8aace2d1c37b2fdb35e4c877085349fd01c2ea466b97db8b7f92c7`.
+No outstanding job or reservation. Recheck inventory and ownership
+before any future admission.
+
+## December 17 — Matched Q4 cold-exclusive C8 timings
+
+Halo only, `g01-q4-c8-exclusive-20261217-r1`, plan SHA256
+`e377afddbb41bb0d72f79b0732a1a7cfa0e328774189ddf7b514c45a31bd49d4`.
+Follow the released HTTP window below including its failed frozen review
+and verified offline correction. The existing five-descriptor waiver,
+single registry owner, boot, KFD, RAM, model header and metadata,
+sealed row backing and CPU guards apply. One masked identity and
+16 sequential original Q4 C8 cohorts in two opposite series, AR and MTP
+with the first dense prefill selector off and on. Require cold-exclusive
+in both requested and observed policy fields. Keep the same physical
+PP2048, chunk2048, TG128 and 16,384 positions. Independent masked review,
+owned retirement and registry release followed by external verification.
+195 seconds per cohort, 3,300 seconds total and 100 °C maximum CPU.
+Start at 30,064,783,622 bytes retained, 64 MiB transient and at most
+1,600 new receipt bytes. Verify two local copies before retiring any
+temporary duplicates. No new backing file, profiler, service, remote
+build, tuning, deployment or future grant.
+
+## December 17 — Q4 cold ownership and prefill quality
+
+Halo only, `g01-q4-c8-http-20261217-r1`, SHA256
+`fcd42811efca967366983fc54f3c771fa3a8f234dd6d844ccc974d1a47250bb7`.
+Follow the released reverse-order window below. Use its registry tail,
+the existing owner waiver of the five descriptors, a single registry
+holder and live boot, KFD, RAM, thermal, model, sealed row file and
+loopback port checks. One masked identity check and four temporary
+loopback servers, one at a time. Use the retained server objects from
+`3a881efe6` with a private trace link, without a scheduler override.
+Each AR and MTP control and candidate serves three fixed original inputs
+and eight simultaneous tool requests. The driver never executes tool
+output. Collect host events for qualification only. Maximum 275 s per
+arm, 1,200 s total, CPU ceiling 100 °C. Initial inventory 30,064,782,191
+bytes, 64 MiB transient, at most 1,600 additional retained bytes.
+Check both ports, process groups and KFD twice before release and again
+externally. Export and verify two copies before retiring duplicates.
+No profiler, remote build, deployment, model change or future grant.
+
+Released at 14:29:08 UTC, CPU peak 87.625 °C. All four servers exited
+zero. The frozen review and supervisor exited 1 on a prefix length check.
+Keep this failure. The [offline replay](PROGRESS.md#december-17--q4-http-cold-intervals)
+checks the cumulative provider argument against the scheduler increments.
+Both external scans passed. Strong closure
+`ca1942390bec965d6d3740dc2b391f3d48ce87c6ac21a2516095a2b42af91636`,
+release `950351b5e85489cecf12188b361165f3a48076b2f15beab9c6972e26af2c38c6`.
+The original success-only archive preview stopped before removal. The
+second preview verified this precise failure and all five successful phases.
+Two checked local copies retain the full evidence. Removing 62 temporary
+files leaves 1,431 bytes in three receipts on Halo. Inventory after
+retirement is 30,064,783,622 bytes with 3,611 bytes of receipt allowance.
+No further reservation.
+
+## December 17 — Q4 C8 native row table in reverse order
+
+Halo only, `g01-q4-c8-backed-20261217-r2`, plan
+`06c091e732ace514522b71b00ad3dedf6cd34e2146f2cade2afa509e20bfdea5`.
+Follow r1 below. Retain the same ownership waiver, live guards,
+original sealed row file, masked identity, executable, PP and TG
+criteria and all eight commands. Exchange positions of AR and MTP
+to check the first AR control delay. No creation, service, tuning,
+profiler, remote build, SSD store or future grant. CPU 100 °C,
+195 s each, 1,750 s total including review, strong closure and
+release. Require 300 GiB free, 30,064,780,779 bytes initially,
+64 MiB transient and at most 1,600 new receipt bytes. Verify
+retirement externally and preserve two local copies before
+removing temporary duplicates.
+
+Released 14:03:52 UTC. Masked identity, eight cohorts and the
+independent review passed. CPU peaked at 88.25 °C. Strong closure
+`28eea4dc92f97082ac83ac408a9b252e96cf37bfb19ce5ab4cde2495f356e1ce`,
+release `41970955879c57715055324cf6572992926d1f113b3f4d001bfea332be8c9f92`.
+Two external scans and both local copies verified. After retirement
+of the temporary duplicates the three receipts consume 1,412 bytes.
+Inventory 30,064,782,191 bytes. Receipt headroom 5,042 bytes.
+Registry `a61397d9b0ad3324831a1c6aac6011b2bc6509c21036b353b55b33bda89d170f`.
+No remaining reservation.
+
+## December 17 — Q4 C8 native prefill with existing row storage
+
+Halo only, `g01-q4-c8-backed-20261217-r1`, plan
+`3f8eba35089abda751a0d0ad1cd0d108fff0aed2a2bba85d428e169737ac8a73`.
+Follow the released residency diagnostic below with the same ownership
+waiver, registry exclusion, boot, KFD, model, RAM, disk and 100 °C
+guards. One masked identity and eight original Q4 C8 cohorts on the
+same production image and eight distinct 2K slices, TG128, AR ABBA
+and MTP BAAB. Both arms require reuse of the existing row table and
+the recorded receipt with unchanged metadata. No new backing, profiler,
+server, remote build, SSD store, tuning or future grant. Separate PP
+and TG decisions. Allow 195 s per cohort, 1,750 s total including
+review under ownership, strong closure and release. Require 300 GiB
+free, 30,064,779,367 bytes initially, at most 64 MiB transient and
+1,600 new receipt bytes. Verify two local copies before retiring
+temporary duplicates and checking externally.
+
+Released 13:55:02 UTC. All eight cohorts, masked identity and
+independent review passed. The review confirmed reuse with zero
+setup bytes. Strong closure
+`bfaf77d4e7ef42d3398f8139f86955bc8c802f928ea8f4e2c5387e03bfc1dec8`,
+release `8820301a2f52113eac3f7c4536218f0057fd6ce76dd2e4ec1ff4e6fa3926bdab`.
+After external checks and verified duplicate retirement, three
+receipts consume 1,412 bytes. Inventory 30,064,780,779 bytes,
+receipt headroom 6,454 bytes, registry
+`23e9381cf1b61fe3d59c47f75718603e5831976daaa903602da780f11038c5e5`.
+No remaining reservation.
+
+## December 17 — Q4 C8 sorted jobs and page residency
+
+Halo only, `g01-q4-c8-residency-20261217-r1`, plan
+`6f878217dca972af738c8db19f495587820ba2b10c832506942619403dba6a24`.
+Follow the released crossover below. Same owner waiver, registry
+exclusion, boot, KFD, model, RAM, disk and 100 °C CPU guards.
+One masked preflight and four original Q4 C8 cohorts with the same
+complementary masks and HIP section. Sample the sorted pages through
+a read-only file mapping before the pool starts each 2K gather.
+Count completed physical jobs, local cache hits and worker input
+blocks. All times are diagnostic. No profiler, server, tuning,
+remote build, SSD store, other work or future grant.
+
+195 seconds per cohort, 950 seconds total including masked review,
+strong closure and release. Initial inventory 30,064,777,949 bytes.
+At most 64 MiB transient and 1,600 new receipt bytes. Require 300 GiB
+free and two verified local copies before retiring temporary
+duplicates. Check retirement externally.
+
+Released at 13:36:46 UTC. All four cohorts and the independent review
+passed. The external check confirmed two empty scans, unchanged model
+metadata and the registry tail. Strong closure
+`10621c87b6bdd3c5a6fb5ec73bbd461b535794c4b32b38630297b753117767d2`,
+release `5a04d91d9749ffb50f457feda319ec8d6c73f485f584eccca7803a28991978c2`.
+After two local copies and retirement of the verified duplicates,
+three receipts consume 1,418 bytes. Retained inventory 30,064,779,367
+bytes, receipt headroom 7,866 bytes. Registry
+`a3a0db9c0215a9f0e1db9cf3839d27fa7d862e557a3e610679263f75511c4546`.
+The follow-up read-only extent query used the same file and release.
+No remaining reservation.
+
+## December 17 — Q4 C8 paired read and dispatch observation
+
+Halo only, `g01-q4-c8-cross-20261217-r1`, plan
+`543596ad9b73f85249db864e2c198583b42c01e39a0813549b1b2fea4dac8a61`.
+Follow the released reverse order below with the same guards and
+limits on storage. Initial inventory 30,064,776,539 bytes. One masked
+preflight and four original Q4 C8 cohorts with the same physical
+slices and TG128. Diagnostic host link with the same HIP image.
+Within each loaded model, leave four prompts on the reference path
+and allow grouped attention on four. Exchange assignments per mode.
+Observe host calls, row waits and process reads. No profiler, server,
+remote build, tuning, SSD store, other work or future grant. At most
+195 seconds each and 950 seconds total including masked review,
+strong closure and release. Verify external retirement and both
+local copies before removing temporary duplicates.
+
+Released. Masked preflight, four cohorts, independent review and
+external verification passed. Strong closure
+`7f4a99e9b6c661205035e09f2e46a4d1aae698e46478f958b772d0694f1c8519`,
+release `6df00bd19911f2ead489d7469790f435955c397f7fa7f7a30c16ee2f7bbe3daa`.
+After two local copies and duplicate retirement the three receipts
+occupy 1,410 bytes. Registry
+`dabb09a8f266b2ac55cec59adb2401d618c4af7f3b3c8bab013ae64bab2724f5`.
+Retained inventory 30,064,777,949 bytes. Receipt headroom 9,284
+bytes. No further use reserved.
+
+## December 17 — Q4 C8 reverse order
+
+Halo only, `g01-q4-c8-prompt-20261217-r2`, plan
+`3370f826f2d0aeb3d511dfd690d55eebf517215a07efd44dd334a92ff927377d`.
+Follow r1 with the same guards, binary, inputs, retention limits
+and review contract. Initial inventory 30,064,775,126 bytes. Invert
+the order to AR BAAB and MTP ABBA. Both control series varied more
+than the pooled prefill effect in r1. Keep all eight r1 observations.
+No other workload or grant.
+
+Released. Preflight, eight commands, review and external verification
+passed. Two local copies verified before removing 61 duplicate files.
+Kept 1,413 bytes. Strong closure
+`c08d80ab00f60aec3c97ab3a2d0cab1ae8b333ea4ec295a0075028372365f5bb`,
+release `baa904fc0a88f7f602675a406d7dd2482e424cf1d24b53fec3b20726802d014e`.
+The registry digest after retirement is
+`9bfb53682d1a475b9474f773ae2e97b8c436fbc8654c237614a65bf923aa5da4`.
+The retained inventory is 30,064,776,539 bytes, with 10,694 bytes
+left in the receipt allowance. This grants no additional window.
+
+## December 17 — Q4 C8 first dense prefill
+
+Halo only, `g01-q4-c8-prompt-20261217-r1`, plan
+`54bd8c9615cbcef49eed10646133ac50026a6834738fd836067c8cfd23d6cb71`.
+Follow the released r2 diagnostic below. Same owner waiver,
+exclusive registry, boot, KFD, model, RAM, disk, 100 °C CPU guards
+and verified export of this stage only. Initial retained inventory
+30,064,773,713 bytes. At most 64 MiB transient and 1,600 new receipt
+bytes in the shared ledger. Require at least 300 GiB free.
+
+One masked preflight and eight original Q4 C8 core cohorts, PP2048
+per user, TG128, context 16,384, AR ABBA and MTP BAAB on native
+`3a881efe6`. One independent masked review. Limit each cohort
+to 195 seconds, window to 1,750 seconds. No profiler, row cache
+creation, SSD store, remote build, service, tuning or future grant.
+No other work. Require two verified local copies before retiring
+temporary duplicates from this stage.
+
+Released. Preflight, eight commands, review and external verification
+passed. Two local copies verified before retiring temporary artifacts.
+Kept 1,413 bytes. Strong closure
+`2b0cb9733dceaca95afc0e15d980fcf835b8e3d97e729e1be059ed8b0a40e49f`,
+release `4b3b856df1800622b7c5461c7eddc87d08686fb9f6d2f86d29021a915cc3beb5`.
+
+## December 17 — Q4 matched continuations without forced stop tokens
+
+Halo only, `g01-q4-components-14k-20261217-r2`, plan
+`79133f6f441ee473fd6f9e0e1a8b23e2565630bdde00fc4d427240d0ac2908aa`.
+Use the same scope, controls, limits and closeout as r1 below with
+fresh admission and its released predecessor. Replace only the TG7
+tails starting at the disallowed stop token (offset 4 at 10K, 6 at
+16K) with physical corpus IDs. No comparison to free AR beyond those
+decisions. Verify the three retained predecessor receipts by size
+and digest within the same cumulative ledger. Reconciled inventory
+30,064,772,290 bytes. No other work or future grant.
+
+Admitted 12:29:15 UTC and released 12:40:09 UTC. Masked preflight,
+11 model commands and masked review exited zero. Peak sampled CPU
+86.25 °C. Both external ownership and KFD scans clear.
+Strong `539f4729899707999c79d376153ff56b2b3430a1a66af7fe96be34c5e3d0e49b`,
+release `9dc7515a7c6d23fbcc3f32e58be5fdc853269926095c72640fcd0d89993d26b0`.
+Verified both local copies of all 82 files. After the same three
+service exclusions, retired only the 79 verified temporary duplicates.
+Three receipts total 1,423 bytes. The final inventory is 30,064,773,713
+bytes with 13,520 receipt bytes remaining and 377.56 GiB free.
+
+## December 17 — Q4 prefill components under identical continuation
+
+Halo only, `g01-q4-components-14k-20261217-r1`, plan
+`6e6b64e12f3c97a36de69678e455c5e97a5303e6acec2def2e7f9de080a95030`.
+Follow the released 12K window below, with the same owner waiver,
+exclusive registry, boot, KFD, model, RAM, disk and 100 °C CPU guards.
+One masked build check, eight original Q4 C1 AR TG7 controls,
+three TG128 held-out walks to 18K and one independent masked review.
+Limit each model command to 210 seconds and the window to 2,100 seconds.
+The host observer reads logits before imposing common tokens. No timing
+claim, service, SSD store, tuning, build on Halo, profiler or future grant.
+
+Seal the reconciled 30,064,770,849 bytes at the previous release.
+The usual 28 GiB cap stays in place for ordinary stages. For verified
+exports only, allow a separate cumulative 16 KiB for the three closure
+receipts per window, at most 1,600 new bytes here. No new retained
+workload bytes. Require 300 GiB free and at most 64 MiB transient.
+Retain previous evidence including the reconciled December 11 release.
+Verify both local copies, then retire only this stage's verified
+duplicates as below. Keep all artifacts on any verification failure.
+
+Admitted 12:24:49 UTC, released 12:25:26 UTC. Masked preflight
+exited zero. The first model command exited 1 when the diagnostic
+attempted to force stop ID 248046 at 10K. The runner stopped before
+the other commands and review. All 33 available raw vector digests
+match free AR. Peak sampled CPU 75.125 °C. Both external scans clear.
+Strong `8754702cb6d92da84a5d700c43df2dfb9f5b2f0edf3db3df10dbdbdec7f843f8`,
+release `ae8f3ceb802c1d4c4b47143c759193b213f8c2635b5a6608c79ed9aad6c59051`.
+Verified the exact failure and both local copies of all 17 artifacts
+before retiring 14 remote duplicates. The three receipts use 1,441
+bytes. Ordinary stop-token policy remains intact.
+
+## December 17 — Q4 incremental scores across restored prefixes
+
+Halo only, `g01-q4-choice-12k-20261217-r1`, plan
+`2254ca22460f97768aff3bffaae75d8a9cbd1ef37ef451bc16b275227ba86b49`.
+Follow the released 10K window below, with the same owner waiver,
+exclusive registry, boot, KFD, model, RAM, disk and 100 °C CPU guards.
+One masked build check, four original Q4 C1 AR TG128 walks to 20K,
+two crossed controls to 12K and one independent masked review.
+Limit each model command to 210 seconds and the window to 1500 seconds.
+The host observer measures decisions only. No timing claims, service,
+SSD store, tuning, build on Halo, profiler, other job or future grant.
+Bound temporary storage to 64 MiB with a 300 GiB free reserve and
+1,600 new retained bytes above the reconciled 30,064,769,414 bytes.
+Apply the same verified export and retirement procedure below only to
+duplicates in this stage. Retain all artifacts on any verification error.
+
+Admitted at 11:55:34 UTC and released at 12:04:19. Peak sampled
+CPU temperature was 87 °C. All six model commands exited zero.
+The review and submission exited 1. Preserve that result. The
+[offline replay](../tools/qualification/row-backing/residency/late/profile/integrated/choices/README.md)
+resolved the decimal conversion error. Both empty ownership and
+KFD scans passed. Strong receipt
+`5b0f259dd9d9dd3fbda5819033419c3c6b039733e89e11518db6bfdfcbbb6ce7`,
+release `5d14c3d27a6bb4036435d8e8f3c12f3d45a5fc864a2dce4490b31e52cf2eb6d7`.
+All 52 artifacts, including the failed reviewer, remain in two
+verified local copies. The export checked the specific failure
+receipt, actual exits and corrected scores before retiring 49
+verified duplicates. Descriptor checks had the same three service
+exclusions as below. The three retained receipts total 1,435 bytes.
+Final inventory 30,064,770,849 bytes, 223 bytes left under the
+campaign limit and 377.58 GiB free on the volume. Reconcile retained
+storage before another window. No temporary allowance remains.
+
+## December 17 — Separate Q4 target prefill controls for MTP
+
+Halo only, `g01-q4-mtp-share-10k-20261217-r1`, plan
+`81bac3f3ec4dc5df743490f2638fa74dd3e2691f173ec0bec3f6dfe00dc5d41a`.
+Follow the released native observer window below. Keep its owner's
+five-FD waiver, boot, exclusive registry, KFD, model, RAM, disk and
+100 °C CPU guards. Limit each model call to 210 seconds and this
+window to 1800 seconds. Use one masked check per executable, five
+diagnostic walks, ten uninstrumented walks in opposite orders, six
+natural chat controls and an independent masked review. No service,
+SSD store, tuning, remote build, profiler, other job or future grant.
+Keep the 72 MiB temporary stage, 300 GiB free reserve and guarded
+executable turnover. All 47 device objects match in instruction bytes
+and kernel notes across builds. The observer and measured client
+share the identical HIP section within this build.
+
+The retained inventory is 30,064,767,997 bytes. Cap new permanent
+receipts at 3,072 bytes total. Before release, bind the full inventory,
+phase results, scans and owned identities in `closure-details.json`
+by SHA256 in the strong receipt. Release only after owned retirement,
+model and registry checks. After external verification, retain two
+independently checked local copies including those details. Only
+verified duplicates from this stage may retire after an exact guarded
+preview. Keep admission, strong and release on Halo. Preserve all
+evidence on error. No changes to earlier receipts.
+
+Released at 11:36:17 UTC after admission at 11:24:41. All 24 phases
+including review exited zero. Peak sampled CPU temperature was
+84.875 °C. Both external scans were empty. Strong SHA256
+`0fe435ecf83db8ea23858f841dcc9b83518c268ff6c33b0480a81ea4aa7c29ef`,
+release `a2f6d1cfbd8fa59d150d001604a5460b9405b21ebaa1fa3d0759f3931d251cbd`.
+The 147 bound hashes and both receipts verified against two local
+copies. The preview counted 61,720,560 bytes. The guarded removal
+retired only 146 duplicates. The three receipts total 1,417 bytes.
+Descriptor access remained restricted for the same three service
+roles as in the previous check. Final inventory 30,064,769,414 bytes,
+1,658 bytes of retention headroom and 377.55 GiB free on the volume.
+For another check use the local archived plan and closure details
+verified against the remote receipts. Reconcile the remaining storage
+before any further admission. The temporary allowance has ended.
+
+## December 17 — Native Q4 observer and separate throughput client
+
+The preceding compressed observer stopped during ROCm extraction.
+The two masked clients passed, then the first probe hit SIGXFSZ.
+The PID-owned COMGR input and partial output added 946,113 bytes
+outside the flat inventory. The initial export check refused the
+extra directory. Both regular files were copied and independently
+verified, including byte comparison with the executable images.
+After a fresh exact preview and idle checks, retirement covered the
+19 verified duplicates and those two files with their empty folders.
+The four original receipts remain intact at 29,372 bytes. Release
+`fcf766c38ab363cdd475c65485193a7d6649d563c88df4a2ad7b3b0bb93327fa`.
+No throughput or task result.
+
+For `g01-q4-integrated-10k-20261217-r2` only, plan
+`f5036f7cf1bb59af9e4835307218583557c0fde6f299565e467a048700254ed9`,
+use [the native limits](../tools/qualification/row-backing/residency/late/profile/integrated/native_stage.py).
+Preflight each native client masked before its own calls. Run four
+diagnostics, retire their groups, verify the private observer against
+both its original and a durable gzip copy, then replace only that
+executable with the measured client. Keep all 47 native device images
+unchanged. Eight timed walks and eight natural chat checks follow.
+The same registry, KFD, model, memory, temperature, CPU review,
+timeouts and file limits as r1 apply. Keep the 300 GiB free reserve,
+72 MiB temporary stage, zero profiler and zero SSD stores. Charge
+21 KiB for permanent receipts against 30,064,749,077 bytes already
+retained under the 28 GiB cap. Recheck all under the guard.
+
+After strong closure and external release verify two local copies
+of all files including the raw plan and exit details. Only verified
+duplicates of this stage may retire under the guarded preview and
+identity checks. Retain the original admission, strong closure and
+release on Halo. They bind the archived plan and phase details by
+SHA256. Preserve evidence on failed checks. No future allowance.
+
+The native run lasted from 10:57:36 to 11:08:25 UTC. All 23 phases
+including review exited zero. Peak sampled CPU temperature reached
+86.625 °C. Both external scans found no owned processes or KFD clients.
+Strong `8e03d5eb1b4c35f7b0a9b4bc252ddb9ba5110bc089789d8d49b895609bb4f02e`,
+release `2a8330535379510575f850a203caeee1036322cd822a87e255a854e6722d8b01`.
+All 140 artifact hashes and both receipts verified in two local copies.
+The guarded preview covered 61,597,328 bytes. After retirement of
+139 verified duplicates the three receipts occupy 18,920 bytes.
+Both native and failed-observer export scans excluded the known
+systemd, PAM and parent SSH service identities from access to
+restricted process details. The final inventory holds 30,064,767,997
+bytes with 3,075 bytes of retention headroom and 377.55 GiB of
+free volume space. Reconcile retained duplicates before another
+window. The full native plan is archived locally under the stage
+name. Check it against the release hash before use as a predecessor.
+
+## December 17 — Integrated Q4 10K AR and MTP
+
+The read-only registry and two retirement scans still match the
+previous release. The G01 inventory holds 30,064,719,705 bytes.
+For `g01-q4-integrated-10k-20261217-r1` only, apply
+[the integrated limits](../tools/qualification/row-backing/residency/late/profile/integrated/allowance.py).
+The exclusive registry guard must see that same inventory before
+staging. Charge at most 72 MiB temporary working space above the
+300 GiB free reserve and 50 KiB permanent space against the existing
+28 GiB cap. The binaries together occupy 57,606,128 bytes. No
+profiling scratch, model copy, SSD store, remote build or install.
+
+Plan `6e8e29930336b49dd604378f8cfb06184fcbb1b3337d481fc0e0b21ab5ed11f2`
+allows two masked identity checks, four host dispatch probes, eight
+full free TG128 runs, eight natural chat checks and independent review.
+The owner's five-FD waiver applies. Keep live registry, boot, KFD,
+memory, 100 °C CPU, original model and storage guards, a 210-second
+per-command limit and an 1800-second window. Retire only owned groups.
+After strong closure and release verify two local copies including
+every raw file. Retain the admission, plan, strong closure and release
+on Halo. Only this stage's exact verified duplicates may be retired
+under the registry guard after rechecking file identity, ownership,
+KFD and external release. Check both inventories again. A failed
+check leaves evidence in place. No future allowance.
+
+## December 17 — Matched Q4 continuation after the expert comparison
+
+The read-only inventory at 30,064,694,257 bytes leaves 76,815 bytes
+for G01 retention. The flat files comprise sealed artifacts and
+receipts. Keep all earlier directories intact. For
+`g01-q4-forced-10k-20261217-r1` only, apply
+[the fixed replay budget](../tools/qualification/row-backing/residency/late/profile/forced/quota.py).
+Charge a 56 MiB working set in full against the 300 GiB free-space
+reserve, with 40 KiB for the permanent record under 28 GiB.
+This covers one private host relink, four fixed-continuation calls
+and two separate scoring calls. No profiler, SSD store or remote build.
+Admission under the registry guard requires the exact inventory.
+
+Collect the entire sealed inventory and verify two local copies
+after release and external checks. Retain the plan, admission,
+storage, review output, strong closure and release on Halo. Only
+verified duplicates from this stage may be retired. Verify idle
+ownership, hashes and file identities under the registry guard and
+remeasure both limits. Preserve the full stage on failed validation
+or ambiguous ownership. No future allowance.
+
+Preflight, four fixed-token processes, two scoring processes,
+independent review and external verification exited zero. Two
+post-release scans found no owned process or KFD client. Release
+`3cbb817c97ea04c9ee84db3a148190e0e1fb4d182dcd266d743ec9f417f2c743`.
+All 51 sealed files rehash locally in both copies. Under the registry
+guard the verified export retired 45 duplicates from this stage.
+Six matching receipts occupy 25,448 of the original 48,376,299 bytes.
+The inventory is 30,064,719,705 bytes with 51,367 bytes of campaign
+headroom. The volume has 377.56 GiB free. Three service processes
+(systemd, PAM and the parent SSH session) denied inspection of private
+process files. Their identities were checked separately. No prior
+stage changed. No job or reservation remains from this window.
+
+## December 17 — One temporary Q4 expert comparison
+
+The reconciled Halo inventory before the Q4 expert check is
+30,064,647,457 logical bytes. All prior sealed directories remain
+immutable. The remaining 123,615 bytes cannot hold a private relink.
+For `g01-q4-expert-cuts-20261217-r1` only, separate a temporary
+working copy from the permanent record. The
+[admission check](../tools/qualification/row-backing/residency/late/profile/experts/workspace.py)
+requires that exact inventory under the registry guard, 300 GiB free
+in addition to the whole 48 MiB working set and room for 96 KiB of
+permanent metadata under the 28 GiB retention limit. Count every
+logical byte, including the complete binary, throughout the run.
+This permits a temporary peak of 30,114,979,105 bytes on the host.
+No profiler, prefix store or other concurrent stage is admitted.
+
+Collect the full sealed inventory to the qualification worktree.
+After release, verify both copies, the closed registry tail, file
+identities and two empty retirement scans. Only the five listed
+working copies in this new stage may then be retired. Keep all raw
+outputs locally and all receipts, hashes, commands and logs on the
+host. Record the settled inventory and check the retention limit
+again. On an incomplete transfer preserve the files for recovery.
+Outstanding bytes count against every future admission.
+
+The check closed and released on December 17 at 09:44:46 UTC.
+The complete sealed directory measured 46,914,204 bytes. Its five
+temporary copies were retired after local verification. The host
+kept 46,800 bytes, leaving 76,815 bytes of G01 retention headroom.
+The temporary allowance expired. Three service processes denied
+descriptor inspection, documented in the local preview logs. The
+owned process, KFD and registry checks passed independently.
+
+## December 17 — Check cumulative storage before a Halo G01 run
+
+The G01 cold-run helper now counts every regular file in sibling
+`run/g01-*` stages, including previous failures and shared executable
+extents. Its working limit is 28 GiB logical, chosen from the December 17
+inventory of 27.22 GiB plus room for short comparisons. The separate
+300 GiB free-space reserve applies to the whole filesystem. A change to
+one limit does not reset the other.
+
+For new G01 cold runs the helper enforces at least 300 GiB free, at most
+80 MiB of retained data per stage including the binary and up to 8 MiB
+of separately charged temporary profiler output. Use zero scratch for
+ordinary measurements. A stricter plan is valid. These are working bounds
+for this campaign. Stop and reconcile storage when a check fails.
+When preparing a new runner from an old one, refresh the embedded body
+of `halo_storage.py` through the end of `check_stage` before freezing its
+hash. Verify the embedded body against the current helper. Never change a
+previously sealed runner.
+
+Check a prepared runner locally with the following command. Set `runner`
+to the new file and `check` to the helper path.
+
+```bash
+python3 -B - "$check" "$runner" <<'PY'
+from pathlib import Path
+import sys
+helper, runner = map(Path, sys.argv[1:])
+body, separator, _ = helper.read_text().partition('if __name__ == "__main__":')
+if not separator or runner.read_text().count(body.rstrip()) != 1:
+    raise SystemExit("Missing or stale Halo storage check")
+PY
+```
+
+Use the current [storage helper](../tools/qualification/qwen-mtp-confidence/halo_storage.py)
+in new frozen runners. Run `check_stage(..., before=True)` under the registry
+guard before creating the stage. The helper adds the entire planned inventory
+and profiler allowance to the retained bytes. Capture that result and stop
+on overflow, unreadable entries, links or volume changes. Reconcile retained
+data before retrying. Keep the existing per-stage checks during each job.
+The inventory walk runs once outside the timed interval. This is a runner
+check. Existing sealed runners and unrelated workloads have no new quota.
+
+For a read-only estimate on the host, with a fresh `g01-*` stage name under
+the real run directory, use
+
+```bash
+python3 -B "$check" "$stage" --before --reserve-gib 300 --budget-mib 80 \
+    --profiler-mib 8 --closeout-mib 4
+```
+
+Save private SSD cache inventories separately. After final release, retire
+only disposable entries outside the sealed evidence. Check exact paths,
+identity, ownership, store locks and idle processes first. Recheck sealed
+hashes afterwards. Keep records of failed attempts. Use filesystem free
+bytes after settlement for the result of maintenance.
+
+## December 17 — Reuse one binary across cold Halo diagnostics
+
+For a read-only replay of a sealed diagnostic, the runner can execute
+the original private file in place. Require owner-only mode 0500, one
+link, verified paths, device, inode, metadata, SHA256, plan, closure and
+release before admission and after use. Validate the token file as well.
+Keep that stage immutable. Use a fresh registered directory for all
+outputs and check the cumulative inventory under the registry lock.
+The inventory already charges the original executable in full. Count
+every new file, including any copy, at its full logical size.
+
+When a separate executable is needed on the same filesystem, use the preceding sealed
+binary as the copy-on-write source. Verify the release, closure and
+binary hashes before cloning. Require a private inode, zero changed
+binary bytes and the complete expected digest before execution.
+Keep the prior directory immutable. Charge the full logical inventory
+to the admission budget even though the file shares its extents.
+
+The Q2 handoff checks use a 300 GiB free reserve and an 80 MiB cap per
+window including the full executable. They have no profiler scratch
+or SSD prefix stores. Compare admission and settled free bytes on the
+same volume. Report aggregate drift across windows separately from
+per-window deltas. When a new build changes every block, count all of
+them even if the device compresses the result. Retire redundant transfer
+archives only after every member matches the sealed local inventory.
+
+## December 17 — Prevent profiler growth between space checks
+
+The interrupted G01 HC task capture wrote 37,748,808 temporary bytes
+against a 32 MiB allowance. Its 85,827,002 retained bytes exceeded the
+80 MiB budget during finalization. A kernel name filter still yielded
+74,749 rows across many kernels. Do not rely on filtering to limit capture
+size. Use ordinary requests for scoring whenever a separate trace already
+establishes the dispatch.
+
+For future Halo captures, include the child file limit from
+[`halo_storage.py`](../tools/qualification/qwen-mtp-confidence/halo_storage.py)
+in the frozen command. Compute the prefix from the planned inventory,
+allowing for the full size of each cloned executable. Before launch under
+the registry guard, verify the prefix against `profiler_prefix(snapshot)`
+from the staged inventory. Reject an oversized planned limit. The prefix
+is a list of arguments for the child process. Prepend it to the profiler
+command only. This example shows how to inspect a staged inventory.
+
+```bash
+python3 -B "$check" "$stage" --reserve-gib 300 --budget-mib "$retained" \
+    --profiler-mib "$temporary" --closeout-mib "$closeout" --profiler-prefix
+```
+
+The Linux prefix sets a hard and soft file-size limit at the smaller
+of the scratch allowance and the remaining output allowance after
+closeout. It also disables core files in the child. It takes effect
+only when the supervisor launches the prefixed command. Continue sampling
+total storage and require zero scratch after capture. Multiple files can
+still exceed a shared budget. Never report a truncated trace as complete.
+During HTTP checks enforce the admission RAM requirement before loading
+the model. Record a separate in-flight floor if needed.
+
+The memory-only test passed locally and on the Halo host. A single 8 KiB
+write stopped at 4 KiB and a subsequent byte returned `EFBIG`. No GPU was
+used to check this limit. Reproduce locally with
+`python3 -B -m unittest discover -s tools/qualification/qwen-mtp-confidence -p test_halo_storage.py`.
+
+## December 16 — Halo G01 storage and release checks
+
+Plan storage before staging a comparison. Check the actual run mount and
+record available bytes, a reserve, the largest retained inventory and the
+maximum disposable workspace. Use no disk prefix store for cold controls.
+Give an SSD experiment its own bounded store. Size trace captures separately
+from ordinary trials. Exclude unrelated services, original weights, other
+owners' data, mounted media and any active run from maintenance.
+
+Reuse a sealed executable by verified reflink on Btrfs when available.
+For a changed build, clone to an independent inode, write only the changed
+blocks and verify the complete resulting binary against the frozen SHA256
+before execution. Budget a full executable if sharing cannot be guaranteed.
+Keep builds local. A shared block count does not measure free space gained.
+
+After review, retirement and external verification, reconcile both copies
+of the inventory before retiring any explicitly disposable, unreferenced
+scratch files from that run. Preserve failed receipts, raw evidence, hashes
+and release history. Check settled free bytes on the same volume against
+the admission sample. Log intervening changes separately. Recheck the
+registry and active processes before any later maintenance.
+
+The [Q2 C8 witness](PROGRESS.md#q2-c8-pending-head-on-december-16) used
+a 96 MiB inventory budget and a 300 GiB free-space reserve for this pair.
+Replay the storage and release checks offline with
+`python3 -B tools/qualification/qwen-mtp-confidence/c8_pending_head.py evidence`.
+
+### Space checks for flat cold stages
+
+Use the [read-only storage check](../tools/qualification/qwen-mtp-confidence/halo_storage.py)
+on the run host. For a cold stage with the witness budget, set `stage` to
+the exact path in the frozen plan. Under the registry guard, check before
+creation, between steps and after collection. For example, with 4 MiB
+set aside for review and release, the three checks are
+
+```sh
+check=tools/qualification/qwen-mtp-confidence/halo_storage.py
+python3 -B "$check" "$stage" --before --reserve-gib 300 --budget-mib 96
+python3 -B "$check" "$stage" --reserve-gib 300 --budget-mib 96 --closeout-mib 4
+python3 -B "$check" "$stage" --reserve-gib 300 --budget-mib 96
+```
+
+Stop new work on failure and preserve the release procedure. Budget each
+scope from its actual outputs. The check charges full logical file sizes,
+including hidden files and reflinks. It rejects nested directories, links,
+non-regular files and KV entries. It requires the free reserve plus the
+unspent budget. The checks sample space at the boundaries. Bound writes
+inside each step separately. A pass grants no device access or reservation.
+Use dedicated inventory checks for SSD stores. For a single rocprofv3
+capture, include `--profiler-mib` in **all** checks, including admission.
+Reserve that allowance in addition to the retained inventory. Pass
+`--capturing` only during that step. Only the stage owner's
+`.rocprofv3/` on the same filesystem is eligible. Count its regular
+files separately and reject nested trees, links and leftover files
+after capture. Charge the final CSV to the retained inventory. Keep
+failed captures identified and separate from completed evidence.
+These are sampled checks, so record the actual free-space change after
+retirement too. Do not equate the sum of file sizes with physical usage
+on a filesystem with shared extents.
+
+On December 16 the remote check and collected inventory both counted
+66,808,453 bytes for the released Q2 C8 witness. The 23:08 UTC volume
+sample and subsequent check found 376,898,064,384 bytes available,
+298,430,824,448 bytes more than before the cleanup. This net change also
+includes other writes on the volume. Reproduce the two cleanup audits with
+`python3 -B evidence/g01-157-retention-20261216-r1/verify.py` and
+`python3 -B evidence/g01-q2-draft-head-c8-20261216-r1/verify-retention.py`.
+
 ## November 22 — High-thinking cached-prompt replay released
 
 R1363 ran four numerical continuations. Independent review passed and the

@@ -4,6 +4,7 @@
 #include "lie/cuda_qwen4exp_gdn.h"
 #include "lie/cuda_qwen4exp_gdn_cycle.h"
 #include "cuda_qwen4exp_gdn_internal.h"
+#include "cuda_gdn_internal.h"
 #include "lie/gguf.h"
 #include <stdint.h>
 #include <stdio.h>
@@ -87,11 +88,22 @@ static lie_cuda_span slice(lie_cuda_span s,uint64_t offset,uint64_t bytes) {
     if(!s.data||offset>s.bytes||bytes>s.bytes-offset)return (lie_cuda_span){0};
     return (lie_cuda_span){(uint8_t *)s.data+offset,bytes};
 }
+static bool typed_prefill(const lie_cuda_qwen4exp_gdn_args *a) {
+#ifdef LIE_SPARK_GDN_TYPED_PREFILL
+    return a->rows==LIE_GDN_TYPED_PREFILL_ROWS && a->gdn.mode==LIE_GDN_PREFILL &&
+        a->gdn.convention==LIE_GDN_GGUF_TILED && a->projection_fused==1u &&
+        a->qkv.type==LIE_GGUF_Q8_0 && a->gate.type==LIE_GGUF_Q8_0 &&
+        a->beta.type==LIE_GGUF_F32 && a->alpha.type==LIE_GGUF_F32;
+#else
+    (void)a;
+    return false;
+#endif
+}
 static lie_cuda_gdn_args core_args(const lie_cuda_qwen4exp_gdn_args *a) {
     lie_cuda_gdn_args g=a->gdn;
     g.abi_version=LIE_CUDA_GDN_ABI;g.struct_bytes=sizeof(g);
     g.rows=a->rows;g.nk=NK;g.nv=NV;g.stream=a->stream;
-    g.buffers[LIE_GDN_PROJECTION]=a->packed_projection;
+    g.buffers[LIE_GDN_PROJECTION]=typed_prefill(a)?a->projected:a->packed_projection;
     g.buffers[LIE_GDN_CONV_WEIGHT]=a->convolution.encoded;
     g.buffers[LIE_GDN_A_LOG]=a->a_log.encoded;
     g.buffers[LIE_GDN_DT_BIAS]=a->dt_bias.encoded;
@@ -335,7 +347,8 @@ lie_status lie_cuda_qwen4exp_gdn_projection_validate(
     }
     return LIE_OK;
 }
-static lie_status projection_enqueue(const lie_cuda_qwen4exp_gdn_args *a,lie_error *e) {
+static lie_status projection_enqueue(const lie_cuda_qwen4exp_gdn_args *a,
+    bool direct_planes,lie_error *e) {
     lie_status s;
     const uint64_t qkv_bytes=(uint64_t)a->rows*CHANNELS*2u;
     const uint64_t gate_bytes=(uint64_t)a->rows*VALUE*2u;
@@ -356,8 +369,10 @@ static lie_status projection_enqueue(const lie_cuda_qwen4exp_gdn_args *a,lie_err
             s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&rates,a->rows,
                 a->input_stride,a->x,slice(a->projected,offset,(uint64_t)a->rows*2u*NV*2u),
                 0,a->stream,a->q8_partials,a->gdn.mode,e);if(s!=LIE_OK)return s;
-            s=lie_cuda_qwen4exp_gdn_pack_typed_enqueue(a->rows,a->projected,
-                a->packed_projection,a->stream,e);if(s!=LIE_OK)return s;
+            if(!direct_planes) {
+                s=lie_cuda_qwen4exp_gdn_pack_typed_enqueue(a->rows,a->projected,
+                    a->packed_projection,a->stream,e);if(s!=LIE_OK)return s;
+            }
         }
     } else {
         s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->qkv,a->rows,
@@ -381,16 +396,23 @@ lie_status lie_cuda_qwen4exp_gdn_projection_enqueue(
     const lie_cuda_qwen4exp_gdn_projection_args *p,lie_error *e) {
     lie_status s=lie_cuda_qwen4exp_gdn_projection_validate(p,e);if(s!=LIE_OK)return s;
     lie_cuda_qwen4exp_gdn_args a=projection_descriptor(p);
-    return projection_enqueue(&a,e);
+    return projection_enqueue(&a,false,e);
 }
 
 lie_status lie_cuda_qwen4exp_gdn_enqueue(const lie_cuda_qwen4exp_gdn_args *a,
     lie_error *e) {
     lie_cuda_qwen4exp_gdn_sizes z;
     lie_status s=lie_cuda_qwen4exp_gdn_validate(a,&z,e);if(s!=LIE_OK)return s;
-    s=projection_enqueue(a,e);if(s!=LIE_OK)return s;
+    const bool direct_planes=typed_prefill(a);
+    s=projection_enqueue(a,direct_planes,e);if(s!=LIE_OK)return s;
     lie_cuda_gdn_args g=core_args(a);
+#ifdef LIE_SPARK_GDN_TYPED_PREFILL
+    s=direct_planes?lie_cuda_gdn_typed_prefill_enqueue(&g,a->status,e):
+        lie_cuda_gdn_guard_enqueue(&g,a->status,e);
+#else
     s=lie_cuda_gdn_guard_enqueue(&g,a->status,e);if(s!=LIE_OK)return s;
+#endif
+    if(s!=LIE_OK)return s;
     s=lie_cuda_qwen4exp_dense_mm_enqueue_with_partials_mode(&a->output,a->rows,VALUE,
         a->value_output,a->branch_output,0,a->stream,a->q8_partials,a->gdn.mode,e);
     if(s!=LIE_OK)return s;

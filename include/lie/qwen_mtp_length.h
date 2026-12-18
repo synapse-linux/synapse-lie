@@ -45,6 +45,15 @@ void lie_qwen_mtp_length_reset(lie_qwen_mtp_length *);
 bool lie_qwen_mtp_length_set_retry_period(lie_qwen_mtp_length *, uint32_t tokens);
 void lie_qwen_mtp_length_set_exact_serial(lie_qwen_mtp_length *, bool enabled);
 void lie_qwen_mtp_length_set_ds4_cycle(lie_qwen_mtp_length *, bool enabled);
+/* Enter the single-row cycle after a committed greedy C8 verification.
+ * Only the ability to propose survives. Rebuild the head from kept rows. */
+void lie_qwen_mtp_length_enter_from_batch(lie_qwen_mtp_length *,
+    uint32_t hidden_base, size_t tokens, uint32_t predictor);
+/* With a tagged vocabulary the next serial step can project from the
+ * saved predictor hidden state. An untagged proposal cannot be deferred.
+ * The grant bounds this step and may grow again on the next step. */
+bool lie_qwen_mtp_length_defer_head(const lie_qwen_mtp_length *, bool tagged,
+    bool speculative, size_t emitted, size_t grant);
 void lie_qwen_mtp_length_set_ds4_depth(lie_qwen_mtp_length *, uint8_t depth);
 /* A changed prompt invalidates the pending predictor proposal. Keep the
  * measured depth window, as DS4 does, but require one ordinary target row. */
@@ -52,6 +61,14 @@ void lie_qwen_mtp_length_invalidate_ds4_draft(lie_qwen_mtp_length *);
 /* Candidate batch verification starts after an ordinary decode establishes
  * the frontier. Switching between isolated and batched policy preserves it. */
 bool lie_qwen_mtp_length_batch_seeded(const lie_qwen_mtp_length *);
+/* Preserve the original outcome slots. Only split a mixed cohort if at
+ * least two independent sessions can share the next verification pass. */
+typedef struct {
+    uint8_t ready[8], initial[8];
+    size_t ready_count, initial_count;
+} lie_qwen_mtp_seed_groups;
+bool lie_qwen_mtp_split_seeds(const lie_qwen_mtp_length *const *rows,
+    size_t count, lie_qwen_mtp_seed_groups *groups);
 /* Select a second draft for one row of the exact greedy C8 target. The
  * caller owns cohort eligibility and remaining proposal capacity. */
 bool lie_qwen_mtp_length_batch_second_draft(const lie_qwen_mtp_length *);

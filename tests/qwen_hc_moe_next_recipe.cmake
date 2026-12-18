@@ -27,7 +27,7 @@ else()
   set(prompt_gate "optimized_prompt")
   foreach(fragment
       "const bool share_mtp_prompt = session.mtp_enabled_ && share_prefill &&"
-      "LazyMtpPrefill() && prefill_phase && !speculative && !correction_hidden"
+      "prefill_phase && !speculative && !correction_hidden"
       "n == 2048 && start_pos % 2048 == 0"
       "first_layer == 0 && end_layer == c.num_layers"
       "!session.LieSteeringActive() && session.VisionLayout().PrefixLength() == 0"

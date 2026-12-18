@@ -1,0 +1,236 @@
+{
+  "bench_sha256": "fad2b2b04041fd9cfb358fbfceb389bacf8c6857b79f40d50ac58e9915c76fb5",
+  "build": "0032f15e95f6c2c53b16628152cec383f3de1422",
+  "chunk": 2048,
+  "cooling": [
+    {
+      "first_platform_c": 57.7,
+      "last_platform_c": 45.7,
+      "max_platform_c": 57.7,
+      "pause_s": 120.002138529,
+      "prompt_tokens": 65536,
+      "samples": 113
+    },
+    {
+      "first_platform_c": 54.6,
+      "last_platform_c": 46.7,
+      "max_platform_c": 54.6,
+      "pause_s": 120.002153277,
+      "prompt_tokens": 131072,
+      "samples": 112
+    },
+    {
+      "first_platform_c": 54.7,
+      "last_platform_c": 46.7,
+      "max_platform_c": 54.7,
+      "pause_s": 120.00141103,
+      "prompt_tokens": 196608,
+      "samples": 113
+    }
+  ],
+  "ctx_alloc": 262144,
+  "input_sha256": "1a83371ea272bc6bc864974e9b546094fa7d9ca4c484c18efeb8e18216fe1e8f",
+  "measurement_contract": "core-corpus-walk-v2",
+  "mode": "AR",
+  "model": "Original Antirez Qwen3.8 Flash Next Q4",
+  "output": 128,
+  "pause_ms": 120000,
+  "pause_seconds": 360.005702836,
+  "peak_cuda_mib": 82946,
+  "peak_gpu_c": 74.0,
+  "peak_platform_c": 83.9,
+  "plan_sha256": "0ae5dcbcf4e77d0e732155316b8da14d247ba6ee3cfdb28aab1cb613d32e32f0",
+  "platform": "DGX Spark",
+  "reference_checks": {
+    "131072": {
+      "exact": true,
+      "first_difference": null
+    },
+    "65536": {
+      "exact": true,
+      "first_difference": null
+    }
+  },
+  "released_registry_sha256": "88ccb0e0e30fc319a224d87ed777fef7d814bd7e50771c26938ecffcbc526523",
+  "rope": "native",
+  "rows": [
+    {
+      "capture_ms": 10834.433992,
+      "checkpoint_bytes": 1224194128,
+      "first_token_ms": 158732.402439,
+      "frontier": 65536,
+      "full_job_ms": 163986.618252,
+      "input_timed": 65536,
+      "pp": 443.2341838775518,
+      "replayed_tokens": 0,
+      "restore_ms": 0.0,
+      "reused_tokens": 0,
+      "tg": 24.233115834492477
+    },
+    {
+      "capture_ms": 21164.438963,
+      "checkpoint_bytes": 2331752528,
+      "first_token_ms": 174055.111147,
+      "frontier": 131072,
+      "full_job_ms": 179318.031923,
+      "input_timed": 65536,
+      "pp": 429.0371093265933,
+      "replayed_tokens": 0,
+      "restore_ms": 81.251169,
+      "reused_tokens": 65536,
+      "tg": 24.36566315937381
+    },
+    {
+      "capture_ms": 30868.703758,
+      "checkpoint_bytes": 3439310928,
+      "first_token_ms": 189767.509538,
+      "frontier": 196608,
+      "full_job_ms": 195111.0018,
+      "input_timed": 65536,
+      "pp": 413.035192887434,
+      "replayed_tokens": 0,
+      "restore_ms": 103.414487,
+      "reused_tokens": 131072,
+      "tg": 23.9915936349889
+    },
+    {
+      "capture_ms": 0.0,
+      "checkpoint_bytes": 0,
+      "first_token_ms": 175473.619505,
+      "frontier": 262015,
+      "full_job_ms": 180868.051388,
+      "input_timed": 65407,
+      "pp": 373.3615037074217,
+      "replayed_tokens": 0,
+      "restore_ms": 110.514302,
+      "reused_tokens": 196608,
+      "tg": 23.76602687877408
+    }
+  ],
+  "schema": "synapse-lie.g01.spark-q4-paced-walk.v1",
+  "snapshot_budget_bytes": 4294967296,
+  "users": 1,
+  "verified_files": 13,
+  "wall_seconds": 1090.274627097,
+  "matched_decode_comparison": {
+    "builds": [
+      {
+        "build": "0032f15e95f6c2c53b16628152cec383f3de1422",
+        "binary_sha256": "fad2b2b04041fd9cfb358fbfceb389bacf8c6857b79f40d50ac58e9915c76fb5",
+        "plan_sha256": "0ae5dcbcf4e77d0e732155316b8da14d247ba6ee3cfdb28aab1cb613d32e32f0",
+        "registry": "88ccb0e0e30fc319a224d87ed777fef7d814bd7e50771c26938ecffcbc526523",
+        "peak_gpu_c": 74.0,
+        "peak_platform_c": 83.9,
+        "memory_mib": 82946,
+        "wall_ns": 1090274627097,
+        "pause_ns": 360005702836,
+        "verified_files": 13
+      },
+      {
+        "build": "b0e99e683edf72c6a96f900fad2ea07e7f07f49f",
+        "binary_sha256": "a12f124b61b35ac1685b318d2698bc829be385947dfeaaf707de2f906df9580a",
+        "plan_sha256": "0dd581ac3cd2dec9a25aa0d730682cc33623bb1eb083e2a18ba94cce70aeed6d",
+        "registry": "cae6ffa5619dd322796704f12154ce104a85fabd7a5687f8d7462621c21b26b7",
+        "peak_gpu_c": 72.0,
+        "peak_platform_c": 81.3,
+        "memory_mib": 82946,
+        "wall_ns": 1046193676678,
+        "pause_ns": 360005181029,
+        "verified_files": 13
+      },
+      {
+        "build": "c469cfd5fc47d56b4594e59badd5812f4b70fdfb",
+        "binary_sha256": "79fa1bdc498fb1be487ca0d989545b9f9792a9554e5f2b76cd8a0c2daaf94fa0",
+        "plan_sha256": "1454d834b6b129e23327076d649793200d00a46fb223dd141c9f800ad4c742b4",
+        "registry": "168fa984e11284e778b338cff1a1d0f741f3faac7dd112ea635e1ada17c66780",
+        "peak_gpu_c": 71.0,
+        "peak_platform_c": 79.8,
+        "memory_mib": 82946,
+        "wall_ns": 1047473583321,
+        "pause_ns": 360004733830,
+        "verified_files": 13
+      }
+    ],
+    "rows": [
+      {
+        "frontier": 65536,
+        "pp": [
+          443.2341838775518,
+          478.6949559561687,
+          478.55745162044656
+        ],
+        "tg": [
+          24.233115834492477,
+          23.98845277743889,
+          24.297109244613043
+        ],
+        "last_vs_previous_pp_pct": -0.028724834889370943,
+        "last_vs_previous_tg_pct": 1.286687682768961,
+        "last_vs_legacy_tg_pct": 0.2640742138057206
+      },
+      {
+        "frontier": 131072,
+        "pp": [
+          429.0371093265933,
+          460.6721526198213,
+          461.04300735658353
+        ],
+        "tg": [
+          24.36566315937381,
+          23.985421055450615,
+          24.28284902796208
+        ],
+        "last_vs_previous_pp_pct": 0.08050296390897937,
+        "last_vs_previous_tg_pct": 1.2400364864300517,
+        "last_vs_legacy_tg_pct": -0.3398804738867556
+      },
+      {
+        "frontier": 196608,
+        "pp": [
+          413.035192887434,
+          440.63963581655423,
+          440.65190799159507
+        ],
+        "tg": [
+          23.9915936349889,
+          23.511434852466408,
+          23.8425577486796
+        ],
+        "last_vs_previous_pp_pct": 0.0027850819679597905,
+        "last_vs_previous_tg_pct": 1.40834831345249,
+        "last_vs_legacy_tg_pct": -0.6212004445254826
+      },
+      {
+        "frontier": 262015,
+        "pp": [
+          373.3615037074217,
+          393.7553991535107,
+          393.7072010357842
+        ],
+        "tg": [
+          23.76602687877408,
+          23.3000270714095,
+          23.53358746669776
+        ],
+        "last_vs_previous_pp_pct": -0.012240623958470476,
+        "last_vs_previous_tg_pct": 1.0024039653363959,
+        "last_vs_legacy_tg_pct": -0.9780322696004262
+      }
+    ],
+    "output_ids_identical": 512,
+    "samples_per_build_per_frontier": 1,
+    "protocol": {
+      "corpus_sha256": "6c613b22e4e44e5dfdeb76d81b6bc61b3de3a6714d83542c7fc6b9080761e8ab",
+      "tokens_sha256": "1a83371ea272bc6bc864974e9b546094fa7d9ca4c484c18efeb8e18216fe1e8f",
+      "chunk": 2048,
+      "output": 128,
+      "users": 1,
+      "ctx_alloc": 262144,
+      "mode": "AR",
+      "rope": "native",
+      "measurement_contract": "core-corpus-walk-v2",
+      "zero_replay": true,
+      "thermal_limit_c": 85
+    }
+  }
+}

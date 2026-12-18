@@ -2,11 +2,13 @@
 // Fixed F16 weights/F32 inputs. No model or host model-forward operation.
 #include "lie/hip_qwen_small.h"
 #include <hip/hip_runtime_api.h>
+#include <algorithm>
 #include <bit>
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <limits>
 #include <stdexcept>
 #include <vector>
 static void check(hipError_t e) {if(e!=hipSuccess)throw std::runtime_error(hipGetErrorString(e));}
@@ -34,7 +36,7 @@ struct Owned {
 };
 int main(int argc,char**argv) {
  if(argc==2&&!std::strcmp(argv[1],"--build-info")) {
-  std::puts("{\"synthetic\":true,\"target\":\"gfx1151\",\"operator\":\"hc-cache-packed-v1\",\"model_inference\":false}");return 0;
+  std::puts("{\"synthetic\":true,\"target\":\"gfx1151\",\"operator\":\"hc-cache-packed-v2\",\"model_inference\":false}");return 0;
  }
  if(argc!=2||std::strcmp(argv[1],"--qualify"))return 2;
  Owned o;unsigned cases=0,reports=0,failures=0;bool complete=false,detector=false;
@@ -63,13 +65,17 @@ int main(int argc,char**argv) {
      if(pattern==2)input[i]=i%17?0.0f:float(int(i%127)-63)*0.125f;
     }
     put(x,input);
-    for(uint32_t rows:{1u,7u,8u,9u,15u,16u,17u,31u,32u,33u,2047u,2048u}) {
+    // Grouped MTP verification may append any tail of 1–7 positions.
+    for(uint32_t rows:{1u,7u,8u,9u,10u,11u,12u,13u,14u,15u,16u,17u,31u,32u,33u,2047u,2048u}) {
      // Four misalignment combinations exercise refusal/fallback at the
      // grouped boundary and the real prompt-tail width.
      const unsigned alignments=pattern==1&&(rows==8||rows==2047)?4:1;
      for(unsigned alignment=0;alignment<alignments;++alignment) {
       const size_t wo=G+((alignment&1)?1:0),xo=G+((alignment&2)?1:0);
-      std::vector<float> blank(size_t(rows)*m+32,-83.125f);put(a,blank);put(b,blank);
+      std::vector<float> blank(size_t(rows)*m+2*G,-83.125f);
+      // Matching omitted writes must fail even when both kernels skip the same tail.
+      std::fill(blank.begin()+G,blank.end()-G,std::numeric_limits<float>::quiet_NaN());
+      put(a,blank);put(b,blank);
       launch(false,rows,m,k,wo,xo);launch(true,rows,m,k,wo,xo);check(hipStreamSynchronize(o.stream));
       auto control=get(a,blank.size());
       auto compare=[&](unsigned replay) {
@@ -83,7 +89,7 @@ int main(int argc,char**argv) {
        std::printf("{\"operation\":\"hc-cache-packed\",\"pattern\":%u,\"m\":%u,\"k\":%u,\"rows\":%u,\"alignment\":%u,\"replay\":%u,\"different_bits\":%llu,\"nonfinite\":%llu,\"guards_intact\":%s}\n",pattern,m,k,rows,alignment,replay,(unsigned long long)bits,(unsigned long long)nonfinite,guards?"true":"false");
       };
       ++cases;compare(0);
-      if(pattern==1&&alignment==0&&(rows==8||rows==9||rows==2047||rows==2048)) {
+      if(pattern==1&&alignment==0&&((rows>=8&&rows<=16)||rows==2047||rows==2048)) {
        check(hipStreamBeginCapture(o.stream,hipStreamCaptureModeThreadLocal));launch(true,rows,m,k,wo,xo);
        check(hipStreamEndCapture(o.stream,&o.graph));check(hipGraphInstantiate(&o.exec,o.graph,nullptr,nullptr,0));
        for(unsigned replay=1;replay<=2;++replay) {put(b,blank);check(hipGraphLaunch(o.exec,o.stream));check(hipStreamSynchronize(o.stream));compare(replay);}
@@ -99,5 +105,5 @@ int main(int argc,char**argv) {
  }catch(const std::exception&e) {std::fprintf(stderr,"Synthetic HC cache fixture: %s\n",e.what());}
  bool retired=o.close();
  std::printf("{\"synthetic\":true,\"model_inference\":false,\"complete\":%s,\"cases\":%u,\"reports\":%u,\"failures\":%u,\"detector_verified\":%s,\"retired\":%s,\"performance_assessed\":false}\n",complete?"true":"false",cases,reports,failures,detector?"true":"false",retired?"true":"false");
- return complete&&cases==108&&reports==124&&!failures&&detector&&retired?0:1;
+ return complete&&cases==148&&reports==192&&!failures&&detector&&retired?0:1;
 }

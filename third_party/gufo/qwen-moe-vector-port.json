@@ -34,6 +34,7 @@
   },
   "shared_owned_helpers": "vector_math.hpp original Q8 dot, DP4A, loads and 32-lane reduction",
   "fast_fp16_policy": "Original common.hpp unconditionally defines FAST_FP16_AVAILABLE; preserve its Q5_1 packed-half scale product",
+  "wave64_local_delta": "Optional all_groups template argument skips the singleton filter on the shared projection for full-width gfx1151 Q4 MTP verification only. The audit hashes the original section before applying both local edits.",
   "arithmetic_changed": false,
   "formats": [
     "Q5_1",

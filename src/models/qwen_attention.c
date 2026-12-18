@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/qwen_attention_model.h"
+#include "lie/kernel_plan.h"
 #include <limits.h>
 bool lie_qwen_attention_fused_qkv_select(const lie_qwen_fused_qkv_request *r) {
     if(!r || r->projections_ready || r->matrix.rows<1024 ||
@@ -90,6 +91,7 @@ bool lie_qwen_attention_q8_merge_default(uint32_t start_pos, bool antirez_q4, bo
 enum {
     F32_CHUNK_ROWS = 2048,
     F32_TRIPLE_FRONTIER = 8192,
+    F32_EARLY_CAPACITY = 16384,
     F32_FIRST_COMPACT_POSITION = 32768,
     F32_BITMAP_FRONTIER = 65536,
     F32_COMPACT_FRONTIER = 262144,
@@ -233,19 +235,78 @@ bool lie_qwen_attention_f32_prefill_plan(const lie_qwen_attention_model_request 
         bool enable_three_heads, lie_qwen_attention_plan *out) {
     return f32_prefill_plan(r, enable_three_heads, F32_TRIPLE_FRONTIER, F32_BITMAP_FRONTIER, out);
 }
+lie_qwen_quad_variant lie_qwen_attention_f32_quad_variant(bool automatic_mtp, bool antirez_q2,
+        const char *score_prefetch, const char *softmax_dpp) {
+    if (!automatic_mtp || !lie_kernel_variant_enabled(true, score_prefetch))
+        return LIE_QWEN_QUAD_DENSE_DPP;
+    /* The Q2 device gain did not carry through to the full prompt. */
+    if (antirez_q2 && lie_kernel_variant_enabled(false, softmax_dpp))
+        return LIE_QWEN_QUAD_SOFTMAX_DPP;
+    return LIE_QWEN_QUAD_SCORE_PREFETCH;
+}
+lie_qwen_quad_variant lie_qwen_attention_f32_quad_scores(lie_qwen_quad_variant base,
+        bool mtp_prefill, const char *scatter_override) {
+    if (!lie_kernel_variant_enabled(true, scatter_override))
+        return base;
+    if (mtp_prefill && base == LIE_QWEN_QUAD_SCORE_PREFETCH)
+        return LIE_QWEN_QUAD_SCATTER_PREFETCH;
+    if (!mtp_prefill && base == LIE_QWEN_QUAD_DENSE_DPP)
+        return LIE_QWEN_QUAD_SCATTER_AR;
+    return base;
+}
+lie_qwen_quad_variant lie_qwen_attention_f32_quad_key_load(lie_qwen_quad_variant scores,
+        uint32_t context_capacity, const char *ar_key_prefetch) {
+    return lie_qwen_attention_f32_quad_key_select(scores, context_capacity, false, ar_key_prefetch);
+}
+lie_qwen_quad_variant lie_qwen_attention_f32_quad_key_select(lie_qwen_quad_variant scores,
+        uint32_t context_capacity, bool halo_antirez_c1, const char *ar_key_prefetch) {
+    if (scores == LIE_QWEN_QUAD_SCATTER_AR && context_capacity == 2u * F32_CHUNK_ROWS &&
+        lie_kernel_variant_enabled(halo_antirez_c1, ar_key_prefetch))
+        return LIE_QWEN_QUAD_SCATTER_PREFETCH;
+    return scores;
+}
+bool lie_qwen_attention_f32_quad_dense_plan(const lie_qwen_attention_model_request *r,
+        lie_qwen_attention_plan *out) {
+    return lie_qwen_attention_f32_quad_dispatch(r, true, NULL, out);
+}
+bool lie_qwen_attention_f32_quad_dispatch(const lie_qwen_attention_model_request *r,
+        bool short_dpp, const char *release_override, lie_qwen_attention_plan *out) {
+    return lie_qwen_attention_f32_quad_select(r, short_dpp, false, release_override, out);
+}
+bool lie_qwen_attention_f32_quad_select(const lie_qwen_attention_model_request *r,
+        bool short_dpp, bool release_default, const char *release_override, lie_qwen_attention_plan *out) {
+    if (!r || !out || r->start_pos || r->sparse)
+        return false;
+    /* The dense kernel bounds each KV read by row + 1 and uses the same
+     * 2 x 256 stride for both allocations. Later chunks require a mask. */
+    if (r->context_capacity == 2u * F32_CHUNK_ROWS) {
+        if (!short_dpp)
+            return false;
+    } else if (r->context_capacity != F32_COMPACT_FRONTIER + 129u ||
+               !lie_kernel_variant_enabled(release_default, release_override)) {
+        return false;
+    }
+    lie_qwen_attention_plan plan;
+    if (!lie_qwen_attention_f32_prefill_plan(r, true, &plan))
+        return false;
+    plan.heads_per_block = 4;
+    plan.launch.x = r->heads / plan.heads_per_block;
+    *out = plan;
+    return true;
+}
 bool lie_qwen_attention_head_pair_prefill_plan(const lie_qwen_attention_model_request *r,
         lie_qwen_attention_plan *out) {
     return lie_qwen_attention_f32_prefill_plan(r,false,out);
 }
 static size_t compact_workspace(const lie_qwen_attention_plan *plan,
         uint32_t first_position, uint32_t selected_blocks, size_t available_bytes,
-        uint32_t frontier) {
+        uint32_t first_eligible_position, uint32_t frontier) {
     const size_t required = (size_t)F32_CHUNK_ROWS *
         (LIE_QWEN_ATTENTION_COMPACT_BLOCKS + 1u) * sizeof(uint32_t);
     if (!plan || !plan->sparse || plan->heads_per_block != 2 ||
         plan->launch.x != 12 || plan->launch.y != F32_CHUNK_ROWS || plan->launch.z != 1 ||
         plan->launch.threads != 256 || first_position % F32_CHUNK_ROWS != 0 ||
-        first_position < F32_FIRST_COMPACT_POSITION || first_position > frontier - F32_CHUNK_ROWS ||
+        first_position < first_eligible_position || first_position > frontier - F32_CHUNK_ROWS ||
         !selected_blocks || selected_blocks > LIE_QWEN_ATTENTION_COMPACT_BLOCKS ||
         available_bytes < required) {
         return 0;
@@ -256,7 +317,7 @@ static size_t compact_workspace(const lie_qwen_attention_plan *plan,
 size_t lie_qwen_attention_head_pair_compact_workspace(const lie_qwen_attention_plan *plan,
         uint32_t first_position, uint32_t selected_blocks, size_t available_bytes) {
     return compact_workspace(plan, first_position, selected_blocks, available_bytes,
-                             F32_BITMAP_FRONTIER);
+                             F32_FIRST_COMPACT_POSITION, F32_BITMAP_FRONTIER);
 }
 
 bool lie_qwen_attention_f32_compact_four_default(uint32_t first_position) {
@@ -276,9 +337,32 @@ static bool grouped_softmax_eligible(const lie_qwen_attention_model_request *r) 
         r->rows == F32_CHUNK_ROWS && lie_qwen_attention_f32_compact_four_default(r->start_pos);
 }
 
+bool lie_qwen_attention_c8_cold_prefill(const lie_qwen_attention_model_request *r,
+                                        bool isolated, bool dense, bool sparse) {
+    lie_qwen_attention_plan plan;
+    return isolated && r && (r->sparse ? sparse : dense) &&
+        r->context_capacity == F32_EARLY_CAPACITY &&
+        f32_prefill_plan(r, true, F32_TRIPLE_FRONTIER, F32_TRIPLE_FRONTIER, &plan);
+}
+
+bool lie_qwen_attention_q4_c8_dense_prefill(const lie_qwen_attention_model_request *r,
+                                          bool antirez_q4) {
+    return lie_qwen_attention_c8_cold_prefill(r, antirez_q4, true, false);
+}
+
 bool lie_qwen_attention_mtp_f32_prefill_default(const lie_qwen_attention_model_request *r) {
-    return r && r->ordinary_prefill && !r->last_only && r->rows == F32_CHUNK_ROWS &&
-        r->context_capacity == F32_COMPACT_FRONTIER + 129u &&
+    if (!r || !r->ordinary_prefill || r->last_only || r->rows != F32_CHUNK_ROWS)
+        return false;
+    /* The original Q2/Q4 replay qualified the first dense chunk at this
+     * exact short allocation, with unchanged target and restored logits. */
+    if (r->context_capacity == 2u * F32_CHUNK_ROWS)
+        return r->start_pos == 0 && !r->sparse;
+    /* The 16K Q2/Q4 replay qualified the first dense chunk and three sparse chunks. */
+    if (r->context_capacity == F32_EARLY_CAPACITY) {
+        lie_qwen_attention_plan plan;
+        return f32_prefill_plan(r, true, F32_TRIPLE_FRONTIER, F32_TRIPLE_FRONTIER, &plan);
+    }
+    return r->context_capacity == F32_COMPACT_FRONTIER + 129u &&
         r->start_pos <= F32_COMPACT_FRONTIER - F32_CHUNK_ROWS &&
         r->start_pos % F32_CHUNK_ROWS == 0;
 }
@@ -314,7 +398,7 @@ bool lie_qwen_attention_f32_prefill_compact_model_route(const lie_qwen_attention
     if (!f32_prefill_plan(r, enable_three_heads, three_head_frontier, frontier, &plan))
         return false;
     const size_t bytes = compact_workspace(&plan, r->start_pos, selected_blocks,
-                                           available_bytes, frontier);
+                                           available_bytes, F32_FIRST_COMPACT_POSITION, frontier);
     if (deep && !bytes)
         return false;
     if (bytes) {
@@ -325,6 +409,42 @@ bool lie_qwen_attention_f32_prefill_compact_model_route(const lie_qwen_attention
     *compact_bytes = bytes;
     return true;
 }
+
+bool lie_qwen_attention_f32_prefill_early_compact_route(const lie_qwen_attention_model_request *r,
+        uint32_t selected_blocks, size_t available_bytes, lie_qwen_attention_plan *out,
+        size_t *compact_bytes) {
+    lie_qwen_attention_plan plan;
+    if (!out || !compact_bytes || !f32_prefill_plan(r, false, F32_TRIPLE_FRONTIER,
+                                                    F32_TRIPLE_FRONTIER, &plan))
+        return false;
+    const size_t bytes = compact_workspace(&plan, r->start_pos, selected_blocks, available_bytes,
+                                           F32_CHUNK_ROWS, F32_TRIPLE_FRONTIER);
+    if (!bytes)
+        return false;
+    plan.heads_per_block = 3;
+    plan.launch.x = r->heads / plan.heads_per_block;
+    *out = plan;
+    *compact_bytes = bytes;
+    return true;
+}
+
+bool lie_qwen_attention_f32_bitmap_dpp_default(const lie_qwen_attention_model_request *r) {
+    return r && r->sparse && r->context_capacity == F32_EARLY_CAPACITY &&
+        r->start_pos >= F32_CHUNK_ROWS && r->start_pos <= F32_TRIPLE_FRONTIER - F32_CHUNK_ROWS &&
+        r->start_pos % F32_CHUNK_ROWS == 0;
+}
+
+bool lie_qwen_attention_f32_bitmap_dpp_select(const lie_qwen_attention_model_request *r,
+        bool antirez_q2) {
+    if (lie_qwen_attention_f32_bitmap_dpp_default(r))
+        return true;
+    /* Only the first three sparse increments passed at the release allocation.
+     * The caller has already selected the bitmap reader over compact attention. */
+    lie_qwen_attention_plan plan;
+    return antirez_q2 && r && r->sparse && r->context_capacity == F32_COMPACT_FRONTIER + 129u &&
+        f32_prefill_plan(r, true, F32_TRIPLE_FRONTIER, F32_TRIPLE_FRONTIER, &plan);
+}
+
 bool lie_qwen_attention_f32_prefill_compact_route(const lie_qwen_attention_model_request *r,
         bool enable_three_heads, uint32_t compact_heads,
         uint32_t selected_blocks, size_t available_bytes, lie_qwen_attention_plan *out,

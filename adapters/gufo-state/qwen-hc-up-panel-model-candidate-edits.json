@@ -45,7 +45,7 @@
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.hpp",
       "old": "  mutable lie_qwen_stage_cache stage_cache_{};",
-      "new": "  mutable lie_qwen_stage_cache stage_cache_{};\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  lie_gpu_weight_mirror_borrow lie_hc_panel_borrow_{};\n  bool LieHcUpPanelMix(const DeviceMixer&,const lie_qwen_hqv_binding*,const float*,\n      float*,float*,std::uint32_t,bool,bool,const float*,const float*,bool*,std::string*) const;\n#endif"
+      "new": "  mutable lie_qwen_stage_cache stage_cache_{};\n#if LIE_QWEN_HC_UP_PANEL_MODEL_ENABLED\n  lie_gpu_weight_mirror_borrow lie_hc_panel_borrow_{};\n  bool LieHcUpPanelMix(const DeviceMixer&,const lie_qwen_hqv_binding*,const float*,\n      float*,float*,std::uint32_t,bool,bool,const float*,const float*,bool*,std::string*,bool=false) const;\n#endif"
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

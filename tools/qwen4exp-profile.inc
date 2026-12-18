@@ -11,12 +11,52 @@ static lie_status qwen4exp_profile_write(FILE *out,
     const lie_qwen4exp_dispatch_profile *p,
     const lie_cuda_qwen4exp_weights_state *ws,
     const lie_qwen4exp_graph_profile *graphs) {
-    const char *paths[]={"q8_mma_k32","q8_mma_k64","q8_prefill",
-        "bf16_mm","f16_mm","f32_mm","fp8_prefill","q8_scalar","q8_packed_k32",
-        "q8_ds4_raw","q8_ds4_raw_split8","f16_ds4_native","f32_ds4_native","f16_ds4_tf32_prefill","f32_ds4_tf32_prefill","q8_ds4_packed","q8_ds4_packed_split8",
-        "f16_ds4_blas_prefill","q8_ds4_blas_prefill","f32_ds4_blas_prefill","q4_ds4_raw","q4_ds4_blas_prefill"};
-    const char *reasons[]={"selected","non_q8","decode","disabled","guarded",
-        "source_or_geometry","scratch","budget","unsupported"};
+    static const char *const paths[]={
+        [LIE_Q4_PATH_Q8_K32]="q8_mma_k32",
+        [LIE_Q4_PATH_Q8_K64]="q8_mma_k64",
+        [LIE_Q4_PATH_Q8_PREFILL]="q8_prefill",
+        [LIE_Q4_PATH_BF16]="bf16_mm",
+        [LIE_Q4_PATH_F16]="f16_mm",
+        [LIE_Q4_PATH_F32]="f32_mm",
+        [LIE_Q4_PATH_FP8]="fp8_prefill",
+        [LIE_Q4_PATH_Q8_SCALAR]="q8_scalar",
+        [LIE_Q4_PATH_Q8_PACKED_K32]="q8_packed_k32",
+        [LIE_Q4_PATH_Q8_DS4]="q8_ds4_raw",
+        [LIE_Q4_PATH_Q8_DS4_SPLIT8]="q8_ds4_raw_split8",
+        [LIE_Q4_PATH_F16_DS4]="f16_ds4_native",
+        [LIE_Q4_PATH_F32_DS4]="f32_ds4_native",
+        [LIE_Q4_PATH_F16_DS4_TC]="f16_ds4_tf32_prefill",
+        [LIE_Q4_PATH_F32_DS4_TC]="f32_ds4_tf32_prefill",
+        [LIE_Q4_PATH_Q8_DS4_PACKED]="q8_ds4_packed",
+        [LIE_Q4_PATH_Q8_DS4_PACKED_SPLIT8]="q8_ds4_packed_split8",
+        [LIE_Q4_PATH_F16_DS4_BLAS]="f16_ds4_blas_prefill",
+        [LIE_Q4_PATH_Q8_DS4_BLAS]="q8_ds4_blas_prefill",
+        [LIE_Q4_PATH_F32_DS4_BLAS]="f32_ds4_blas_prefill",
+        [LIE_Q4_PATH_Q4_DS4]="q4_ds4_raw",
+        [LIE_Q4_PATH_Q4_DS4_BLAS]="q4_ds4_blas_prefill",
+        [LIE_Q4_PATH_Q8_GDN_PREFILL]="q8_gdn_prepared_prefill",
+        [LIE_Q4_PATH_HC_COMPLETE_PREFILL]="hc_complete_prefill",
+        [LIE_Q4_PATH_HC_F16_SUBSET_PREFILL]="hc_f16_subset_prefill",
+        [LIE_Q4_PATH_Q8_QSA_PREFILL]="q8_qsa_prefill",
+        [LIE_Q4_PATH_NATIVE_F32_EXACT_BF16_DECODE]="f32_exact_bf16_decode",
+        [LIE_Q4_PATH_F16_HC_INPUT_REUSE_PREFILL]="f16_hc_input_reuse_prefill",
+        [LIE_Q4_PATH_SHARED_Q8_PREFILL_RESIDENT]="shared_q8_prefill_resident",
+        [LIE_Q4_PATH_SHARED_Q8_PREFILL_TRANSIENT]="shared_q8_prefill_transient",
+        [LIE_Q4_PATH_SHARED_Q8_DOWN_PREFILL]="shared_q8_down_prefill",
+        [LIE_Q4_PATH_F32_SHARED_GATE_COHORT_DECODE]="f32_shared_gate_cohort_decode",
+        [LIE_Q4_PATH_F16_HC_COHORT_DECODE]="f16_hc_cohort_decode",
+    };
+    static const char *const reasons[]={
+        [LIE_Q4_FP8_SELECTED]="selected",
+        [LIE_Q4_FP8_NON_Q8]="non_q8",
+        [LIE_Q4_FP8_DECODE]="decode",
+        [LIE_Q4_FP8_DISABLED]="disabled",
+        [LIE_Q4_FP8_GUARDED]="guarded",
+        [LIE_Q4_FP8_GEOMETRY]="source_or_geometry",
+        [LIE_Q4_FP8_SCRATCH]="scratch",
+        [LIE_Q4_FP8_BUDGET]="budget",
+        [LIE_Q4_FP8_UNSUPPORTED]="unsupported",
+    };
     fprintf(out,",\"execution_profile\":{\"schema\":\"synapse-lie.qwen4exp-dispatch.v1\","
         "\"compiled_q8_decode_k\":%u,\"overflow_calls\":%"PRIu64","
         "\"fp8\":{\"budget_bytes\":%"PRIu64",\"resident_bytes\":%"PRIu64","
@@ -51,11 +91,13 @@ static lie_status qwen4exp_profile_write(FILE *out,
         graphs->disabled,graphs->ple_pointer_invalidations,graphs->window_invalidations);
     for(uint32_t i=0;i<p->count;++i) {
         const lie_qwen4exp_dispatch_bin *b=&p->bins[i];const uint32_t *k=b->key;
+        const char *path=k[5]<sizeof(paths)/sizeof(*paths)?paths[k[5]]:NULL;
+        const char *reason=k[6]<sizeof(reasons)/sizeof(*reasons)?reasons[k[6]]:NULL;
         fprintf(out,"%s{\"phase\":\"%s\",\"gguf_type\":%u,\"m\":%u,\"n\":%u,\"k\":%u,"
             "\"path\":\"%s\",\"fp8_reason\":\"%s\",\"rows_per_cta\":%u,\"split_k\":%u,"
             "\"output_f32\":%u,\"direct_enqueues\":%"PRIu64",\"capture_enqueues\":%"PRIu64"}",
             i?",":"",k[0]==LIE_CUDA_QMM_PREFILL?"prefill":"decode",k[1],k[2],k[3],k[4],
-            paths[k[5]],reasons[k[6]],k[7],k[8],k[9],b->direct,b->captured);
+            path?path:"unknown",reason?reason:"unknown",k[7],k[8],k[9],b->direct,b->captured);
     }
     fputs("],\"moe\":[",out);unsigned comma=0;
     for(unsigned mode=0;mode<2;++mode)for(unsigned grouped=0;grouped<2;++grouped)

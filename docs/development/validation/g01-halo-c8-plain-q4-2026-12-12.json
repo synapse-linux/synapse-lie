@@ -1,0 +1,391 @@
+{
+  "bench_sha256": "37fca235465d326299ab892af02b128116ff37bbb4e8e65fd1f32a31004d3a22",
+  "diagnostic_only": true,
+  "exact_ids": 3072,
+  "gates": null,
+  "hip_image_sha256": "b20580d0fee22bedcd052e162450773be025a377675da8b5f2b5efde2baf1c70",
+  "plan_sha256": "c219aaee1c4b83329b79988885893f363b60133e87c37c09abfd78f41b9e7f70",
+  "promoted": false,
+  "release_sha256": "d86b239286600e46f5185f58fd5dfc8ef3893b2a06f68ac118d0722bb08511c3",
+  "source": "301952cbdac479603d36aea1118d523d1c0d30fd",
+  "strong_sha256": "55808345ca020815b9c32199b5e7d7ed09172c3f7e607d6fe2ba15773eb9105f",
+  "trials": {
+    "q2-mtp-a": {
+      "accepted": 62,
+      "advances": 962,
+      "batch_rows": 961,
+      "calls": 127,
+      "correction_replays": 0,
+      "decisions_sha256": "19dd2d0e7d8892484808669d00429e15dfd05427ee778ff69a5ec7b6a0d98029",
+      "exact_output_ids": 1024,
+      "full_groups_by_drafts": {
+        "0": {
+          "groups": 101,
+          "kept": 808,
+          "median_observation_ms": 89.8499,
+          "median_outside_target_ms": 3.7263,
+          "median_target_bracket_ms": 86.0677,
+          "observations_all_sizes": 103
+        },
+        "1": {
+          "groups": 10,
+          "kept": 113,
+          "median_observation_ms": 141.0949,
+          "median_outside_target_ms": 15.1656,
+          "median_target_bracket_ms": 126.353,
+          "observations_all_sizes": 18
+        }
+      },
+      "full_widths": {
+        "15": {
+          "accepted": 3,
+          "calls": 1,
+          "max_ns": 124805891,
+          "median_absolute_deviation_ns": 0,
+          "median_ns": 124805891,
+          "min_ns": 124805891,
+          "proposed": 7
+        },
+        "16": {
+          "accepted": 33,
+          "calls": 10,
+          "max_ns": 128964338,
+          "median_absolute_deviation_ns": 400330.0,
+          "median_ns": 126352958.5,
+          "min_ns": 125574032,
+          "proposed": 80
+        },
+        "8": {
+          "accepted": 0,
+          "calls": 101,
+          "max_ns": 87059906,
+          "median_absolute_deviation_ns": 197645,
+          "median_ns": 86067720,
+          "min_ns": 85311359,
+          "proposed": 0
+        }
+      },
+      "gpu_drafts": 0,
+      "host_drafts": 134,
+      "log_sha256": "5935960c0d1cae2c58a0c34d1b10f56731c4dc2efc31bb1f38d4792466efd849",
+      "offered": 134,
+      "peak_cpu_mc": 94125,
+      "per_user": [
+        {
+          "accepted": 6,
+          "calls": 122,
+          "offered": 18
+        },
+        {
+          "accepted": 10,
+          "calls": 118,
+          "offered": 16
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 17
+        },
+        {
+          "accepted": 7,
+          "calls": 121,
+          "offered": 17
+        },
+        {
+          "accepted": 5,
+          "calls": 123,
+          "offered": 19
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 16
+        },
+        {
+          "accepted": 10,
+          "calls": 118,
+          "offered": 15
+        },
+        {
+          "accepted": 8,
+          "calls": 120,
+          "offered": 16
+        }
+      ],
+      "period_two_users": [],
+      "plain_calls": 0,
+      "plain_layers": 0,
+      "rejected": 72,
+      "serialized_seed_sizes": [],
+      "single_calls": 1,
+      "target_positions": 1096,
+      "unique_ids": [
+        91,
+        74,
+        61,
+        76,
+        83,
+        94,
+        38,
+        62
+      ]
+    },
+    "q4-mtp-a": {
+      "accepted": 321,
+      "advances": 703,
+      "batch_rows": 700,
+      "calls": 99,
+      "correction_replays": 0,
+      "decisions_sha256": "c2200d9d67b54d38ee624b2a3cc9b22e0246acf100f442b500343a4f1c96cb1b",
+      "exact_output_ids": 1024,
+      "full_groups_by_drafts": {
+        "0": {
+          "groups": 6,
+          "kept": 48,
+          "median_observation_ms": 135.8513,
+          "median_outside_target_ms": 4.8539,
+          "median_target_bracket_ms": 130.9103,
+          "observations_all_sizes": 9
+        },
+        "1": {
+          "groups": 64,
+          "kept": 782,
+          "median_observation_ms": 148.4571,
+          "median_outside_target_ms": 14.5441,
+          "median_target_bracket_ms": 133.7606,
+          "observations_all_sizes": 75
+        }
+      },
+      "full_widths": {
+        "15": {
+          "accepted": 3,
+          "calls": 1,
+          "max_ns": 130079511,
+          "median_absolute_deviation_ns": 0,
+          "median_ns": 130079511,
+          "min_ns": 130079511,
+          "proposed": 7
+        },
+        "16": {
+          "accepted": 270,
+          "calls": 64,
+          "max_ns": 202058081,
+          "median_absolute_deviation_ns": 841695.0,
+          "median_ns": 133760601.0,
+          "min_ns": 130033903,
+          "proposed": 512
+        },
+        "8": {
+          "accepted": 0,
+          "calls": 6,
+          "max_ns": 131580055,
+          "median_absolute_deviation_ns": 103147.5,
+          "median_ns": 130910266.0,
+          "min_ns": 130685316,
+          "proposed": 0
+        }
+      },
+      "gpu_drafts": 29,
+      "host_drafts": 593,
+      "log_sha256": "5bbfba21d5e4a8ee2a04c67e139536eae6350aab0298e7a8d4d62f0d2fd89ed3",
+      "offered": 622,
+      "peak_cpu_mc": 91000,
+      "per_user": [
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 78
+        },
+        {
+          "accepted": 34,
+          "calls": 94,
+          "offered": 84
+        },
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 80
+        },
+        {
+          "accepted": 34,
+          "calls": 94,
+          "offered": 84
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 76
+        },
+        {
+          "accepted": 44,
+          "calls": 84,
+          "offered": 74
+        },
+        {
+          "accepted": 55,
+          "calls": 73,
+          "offered": 65
+        },
+        {
+          "accepted": 36,
+          "calls": 92,
+          "offered": 81
+        }
+      ],
+      "period_two_users": [],
+      "plain_calls": 0,
+      "plain_layers": 0,
+      "rejected": 301,
+      "serialized_seed_sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "single_calls": 3,
+      "target_positions": 1325,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    },
+    "q4-mtp-b": {
+      "accepted": 321,
+      "advances": 703,
+      "batch_rows": 700,
+      "calls": 99,
+      "correction_replays": 0,
+      "decisions_sha256": "c2200d9d67b54d38ee624b2a3cc9b22e0246acf100f442b500343a4f1c96cb1b",
+      "exact_output_ids": 1024,
+      "full_groups_by_drafts": {
+        "0": {
+          "groups": 6,
+          "kept": 48,
+          "median_observation_ms": 112.2497,
+          "median_outside_target_ms": 4.71,
+          "median_target_bracket_ms": 107.4917,
+          "observations_all_sizes": 9
+        },
+        "1": {
+          "groups": 64,
+          "kept": 782,
+          "median_observation_ms": 148.258,
+          "median_outside_target_ms": 14.5785,
+          "median_target_bracket_ms": 133.5605,
+          "observations_all_sizes": 75
+        }
+      },
+      "full_widths": {
+        "15": {
+          "accepted": 3,
+          "calls": 1,
+          "max_ns": 130156139,
+          "median_absolute_deviation_ns": 0,
+          "median_ns": 130156139,
+          "min_ns": 130156139,
+          "proposed": 7
+        },
+        "16": {
+          "accepted": 270,
+          "calls": 64,
+          "max_ns": 200246155,
+          "median_absolute_deviation_ns": 881123.5,
+          "median_ns": 133560530.5,
+          "min_ns": 129958155,
+          "proposed": 512
+        },
+        "8": {
+          "accepted": 0,
+          "calls": 6,
+          "max_ns": 108296461,
+          "median_absolute_deviation_ns": 472133.0,
+          "median_ns": 107491675.5,
+          "min_ns": 106921984,
+          "proposed": 0
+        }
+      },
+      "gpu_drafts": 29,
+      "host_drafts": 593,
+      "log_sha256": "82d684838e48f767c4b5933d127c7a83317f8b02c2e62eb81ca770159abd87af",
+      "offered": 622,
+      "peak_cpu_mc": 93375,
+      "per_user": [
+        {
+          "accepted": 40,
+          "calls": 88,
+          "offered": 78
+        },
+        {
+          "accepted": 34,
+          "calls": 94,
+          "offered": 84
+        },
+        {
+          "accepted": 37,
+          "calls": 91,
+          "offered": 80
+        },
+        {
+          "accepted": 34,
+          "calls": 94,
+          "offered": 84
+        },
+        {
+          "accepted": 41,
+          "calls": 87,
+          "offered": 76
+        },
+        {
+          "accepted": 44,
+          "calls": 84,
+          "offered": 74
+        },
+        {
+          "accepted": 55,
+          "calls": 73,
+          "offered": 65
+        },
+        {
+          "accepted": 36,
+          "calls": 92,
+          "offered": 81
+        }
+      ],
+      "period_two_users": [],
+      "plain_calls": 9,
+      "plain_layers": 432,
+      "rejected": 301,
+      "serialized_seed_sizes": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "single_calls": 3,
+      "target_positions": 1325,
+      "unique_ids": [
+        94,
+        91,
+        85,
+        93,
+        74,
+        78,
+        25,
+        96
+      ]
+    }
+  },
+  "verified_files": 32
+}

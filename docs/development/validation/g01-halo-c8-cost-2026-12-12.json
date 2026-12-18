@@ -1,0 +1,54 @@
+{
+  "cases": {
+    "dec04": {
+      "break_even_ms_per_call": 145.164896,
+      "control_sha256": "d2e9526150c69e9b2df55270f249732743c47119da9a965f6ae66b38b8a37d54",
+      "longest_user_calls": 75,
+      "max_calls_at_measured_mean_to_match_ar": 93,
+      "max_mean_ms_at_150_tg_with_observed_calls": 84.279835,
+      "mean_ms_per_call": 125.894604,
+      "mtp_sha256": [
+        "95ecb36a280d6128e1305450e07d7b4fc6a6d04284c65f97cc85a8d59b395a88",
+        "88ec27876399bb0ebd0adbdada66e4cccd3b427dab06988ba32808aad3af666b"
+      ],
+      "scheduler_calls": 81,
+      "user_calls": [
+        75,
+        64,
+        65,
+        72,
+        72,
+        64,
+        64,
+        74
+      ]
+    },
+    "dec11": {
+      "break_even_ms_per_call": 115.786992,
+      "control_sha256": "00290a5de1c1749da65f0d13981703bed98f72b2de3b41ec1f9cfe91e4087831",
+      "longest_user_calls": 95,
+      "max_calls_at_measured_mean_to_match_ar": 87,
+      "max_mean_ms_at_150_tg_with_observed_calls": 68.956229,
+      "mean_ms_per_call": 130.671214,
+      "mtp_sha256": [
+        "6943a32abe79dfc5bff7025db4ffe49056c1a60277fece2cc4537c3983dd2dbc",
+        "67006559784ec3a36e1e0e5c9b92228490db861f9f68f96458897a5f95385abe"
+      ],
+      "scheduler_calls": 99,
+      "user_calls": [
+        91,
+        87,
+        83,
+        87,
+        95,
+        88,
+        78,
+        85
+      ]
+    }
+  },
+  "max_mean_ms_at_150_tg_all_accepted": 106.666667,
+  "min_calls_all_accepted": 64,
+  "plan_sha256": "24e8755f583a6ab1d627d3c20ae7e81aff4570910e99c6867c26c7e8e38120f6",
+  "scope": "C8, TG128, at most one draft per user advance. Conditional arithmetic only."
+}

@@ -4,7 +4,7 @@
 [Model platforms](../README.md) · [Benchmark index](../../../README.md)
 
 Original Unsloth UD-Q4_K_XL weights, four verified shards, run on
-`pop@192.168.5.161` with Radeon 890M (`gfx1150`). The current ROCm 10
+`pop@192.168.5.161` with Radeon 890M (`gfx1150`). The October ROCm 10
 campaign uses Pop!_OS kernel `7.1.5-76070105-generic`, a pinned Fedora 43
 image through Docker-managed Distrobox. The initial AR baselines below use the
 older Point runtime. The later [modern MTP section](#modern-c17-core-mtp-vs-ar-on-the-gpu)
@@ -57,6 +57,148 @@ and full prefill/decode frontiers in the three-arm campaign. Earlier ROCm 7.2
 frontiers differ at every point, so the cross-stack rates are observations
 across changed kernel/runtime/container configurations, not a controlled
 quality-equivalent comparison.
+
+## December 17 development replay
+
+G01.D compared development build `9b95a36f1` with the October
+[`1877b03` multi-user reference](../../../2026-10-02/strix-point/rocm10-distrobox-multi/input/lie/measurements.jsonl).
+Both used the original Unsloth UD-Q4_K_XL shards (revision `38bb39ee`),
+the same Fedora 43 ROCm 10 image, identical physical IDs, 4,096 positions
+and no cached prefix. One warmup preceded three measurements per width.
+Use `synapse-lie-bench --suite multi --pp 2048 --prefill-chunk 2048 --tg 128
+--warmups 1 --repetitions 3 --users 1,8 --execution reactive` with the
+first shard as `--model` and a private JSONL path as `--output`. The original
+also tested C2, C4 and C6. This is the direct executor protocol.
+
+| Users | October PP / TG | December PP / TG | PP change | TG change |
+| ---: | ---: | ---: | ---: | ---: |
+| 1 | 479.881 / 10.440 | 407.149 / 10.436 | −15.16% | −0.04% |
+| 8 | 474.092 / 32.837 | 402.122 / 32.826 | −15.18% | −0.03% |
+
+Rates are median aggregate tokens/s. C8 used 128 batches. All repeated
+outputs and logit hashes were stable within each width. Both new outputs
+first differ from October at token 12 (30825 → 4364). The two new widths
+share a prefill logit hash but first differ at generated token 53
+(13398 versus 27224). October matched across widths. Numerical and task
+qualification remain open.
+
+The new binary contains 32 gfx1150 HIP objects. The benchmark process
+was the only observed KFD client in 340 active samples. Peak sampled
+device GTT was 87,971,520,512 bytes. The highest sampled sensor was
+81 °C. These readings do not identify individual kernels. All four
+shards retained the same device, inode, size, mtime and ctime as October.
+The December run used Docker directly. October used Distrobox. The
+current provider also enables the F32 prefill correction from
+`b7344f790`. Neither difference alone establishes cause. Preserve the
+EOS fix and isolate the first numerical difference before acceptance.
+The owner released the node with its router stopped. It remained stopped
+after removal of this run's container and staged runtime files.
+
+### Isolating the Point prefill loss
+
+The control relink reproduced the first December executable byte for
+byte. A second link routed only the first 2,048-row attention calls to
+the already compiled half WMMA entry. Both executables have the same
+32-object HIP section (SHA256 `3cd167060fef41b6e8d6fc446e6b0ddaff005a1255f674c8d6dcfcc64411e410`).
+The diagnostic counted 432 successful dense host submissions
+(12 attention layers × 4 repetitions including warmup × 9 prompts)
+and zero sparse calls. C8 still made 128 decode batches.
+
+| Users | F32 control PP / TG | WMMA diagnostic PP / TG | Diagnostic PP range | PP change | TG change |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 407.149 / 10.436 | 511.654 / 10.397 | 510.578–512.041 | +25.67% | −0.37% |
+| 8 | 402.122 / 32.826 | 507.676 / 32.829 | 507.453–508.023 | +26.25% | +0.01% |
+
+These are separate runs of the December protocol above. The attention
+change alone was sufficient to exceed October PP. The comparison does
+not isolate small TG changes or account for all changes since October.
+The WMMA diagnostic first differs from October at token 93 in C1 and
+62 in C8. The two widths have the same prefill logit hash within each
+build, but the hash changes between builds. The diagnostic widths also
+diverge at token 62. Preserve the F32 cache-boundary EOS correction.
+This experiment cannot establish task quality or qualify half WMMA
+for production.
+
+Replay both sealed runs with
+`python3 -B tools/qualification/report-g01-point-ud.py evidence/g01-point-ud-20261217-r2 evidence/g01-point-ud-20261217-r3`.
+The second window closed with its original lock released, its temporary
+runtime removed and the router still inactive.
+
+### Shared F32 attention on Point
+
+The same December control also supports a precision-preserving comparison.
+The diagnostic link uses the existing portable `AttentionScalarHeadTriple`
+for dense PP2048, sharing each KV packet across three query heads.
+It retains all 32 original GPU objects and adds a single gfx1150 object
+from the shared header. The gfx1151 specializations stay disabled.
+The wrapper reports 432 host submissions. The regular scalar path still
+handles decode. These are separate windows with the same multi protocol.
+
+| Users | Scalar F32 PP / TG | Three heads F32 PP / TG | Three heads PP range | PP change | TG change | PP vs October |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 407.149 / 10.436 | 432.513 / 10.406 | 431.805–433.206 | +6.23% | −0.28% | −9.87% |
+| 8 | 402.122 / 32.826 | 426.862 / 32.922 | 426.513–427.312 | +6.15% | +0.29% | −9.96% |
+
+Within each width, all four samples (including warmup) reproduce the
+control's 128 output IDs and both frontier logit hashes. The December
+differences from October and between widths remain. The small opposite
+TG movements do not establish a decode gain. This is a linked qualification
+probe. Production routing, split/EOS behavior, longer inputs and task
+quality require independent checks.
+
+Replay using `python3 -B tools/qualification/report-g01-point-ud.py evidence/g01-point-ud-20261217-r2 evidence/g01-point-ud-20261217-r4`.
+The original lock and external retirement checks passed again.
+
+### Integrated F32 attention on Point
+
+The ordinary benchmark on `9e624ce1b` uses the portable three-head
+kernel for the first eligible UD text block on gfx1150. The C17 planner
+checks dense AR prefill starting at zero, 2,048 rows, 2,048 scratch
+rows and 4,096 positions. The executor checks the UD expert layout,
+prefill state and exclusions for speculative work, vision, steering
+and activation observation. Partial restores and later blocks keep
+the existing attention implementation. Decode remains unchanged.
+Provider and SSD identities include the new binding.
+
+The same physical IDs, original four shards, ROCm 10 image and
+reactive multi command were used for both December builds in separate
+windows. Medians in tokens/s cover three repetitions after a warmup.
+PP2048 and TG128 are per user. C8 rates are aggregate.
+
+| Users | October PP / TG | Scalar PP / TG | Integrated PP / TG | PP vs scalar |
+| --- | ---: | ---: | ---: | ---: |
+| C1 | 479.881 / 10.440 | 407.149 / 10.436 | 432.390 / 10.415 | +6.20% |
+| C8 | 474.092 / 32.837 | 402.122 / 32.826 | 427.195 / 32.910 | +6.24% |
+
+Across widths, the integrated PP ranges are 432.179–434.073 at C1
+and 426.668–427.488 at C8. The eight samples reproduce all 128 output
+IDs and both logit hashes for the corresponding December scalar width.
+The first disagreement with October remains at index 11 and the first
+disagreement between C1 and C8 at index 52. The roughly 10% PP deficit
+against October remains open. This comparison does not establish
+task quality or a decode improvement.
+
+Both planner tests exercise every split inside 2K and exclude the
+[retained immediate-EOS cases](../../../../development/validation/q2-eos-f32-attention-gpu-2026-10-10.json).
+These CPU checks establish the route exclusions. No new GPU result
+for the original EOS prompts follows from them.
+
+For a separate count, the native link command was reproduced byte
+for byte and then repeated with the C17
+[counter](../../../../../tools/qualification/point-f32-count.c)
+before the libraries and `-Wl,--wrap=lie_hip_qwen_point_f32`.
+The complete HIP payload stayed identical. With one request per width
+and no warmup, the wrapper recorded 12 successful host submissions
+at C1 and 96 at C8. The dispatch trial reproduced the native IDs,
+both logit hashes and decode batch counts per width. The rates above
+exclude the counter run. The counter does not measure device time.
+
+```sh
+p=evidence/g01-point-ud-20261217
+python3 -B tools/qualification/report-g01-point-ud.py "$p-r2" "$p-r4" "$p-r5"
+python3 -B tools/qualification/report-g01-point-ud.py "$p-r2" "$p-r4" "$p-r5" "$p-r6"
+python3 -B tools/qualification/test-point-f32.py
+```
 
 ## Terminal Bench Core-19
 

@@ -18,7 +18,7 @@ int main(void) {
     for (unsigned c=0;c<sizeof(capacities)/sizeof(*capacities);++c) {
         for (uint32_t frontier=2048;frontier<=266240;frontier+=2048) {
             for (unsigned phase=0;phase<2;++phase) {
-                const lie_qwen_iq2_prefill_scope s={frontier-2048,2048,capacities[c],phase!=0};
+                const lie_qwen_iq2_prefill_scope s={frontier-2048,2048,capacities[c],phase!=0,false};
                 assert(lie_qwen_iq2_feature_wide_normal_scope_allowed(&s)==expected(&s,false));
                 ++normal_cases;
                 for (unsigned mode=0;mode<2;++mode) {
@@ -29,21 +29,21 @@ int main(void) {
         }
     }
     const lie_qwen_iq2_prefill_scope edges[]={
-        {6144,2048,8192,true},{6145,2048,262273,true},
-        {260096,2048,262144,true},{260097,2048,262273,true},
-        {UINT32_MAX,2048,UINT32_MAX,true},
-        {UINT32_MAX-1024,2048,UINT32_MAX,true},
-        {0,0,262273,true},{0,2047,262273,true},{0,2049,262273,true},
-        {0,2048,2047,true},{0,2048,262273,false},
-        {262144,2048,262273,true}};
+        {6144,2048,8192,true,false},{6145,2048,262273,true,false},
+        {260096,2048,262144,true,false},{260097,2048,262273,true,false},
+        {UINT32_MAX,2048,UINT32_MAX,true,false},
+        {UINT32_MAX-1024,2048,UINT32_MAX,true,false},
+        {0,0,262273,true,false},{0,2047,262273,true,false},{0,2049,262273,true,false},
+        {0,2048,2047,true,false},{0,2048,262273,false,false},
+        {262144,2048,262273,true,false}};
     for (unsigned i=0;i<sizeof(edges)/sizeof(*edges);++i) {
         assert(lie_qwen_iq2_feature_wide_context_select(edges+i,false)==expected(edges+i,false));
         assert(lie_qwen_iq2_feature_wide_context_select(edges+i,true)==expected(edges+i,true));
         assert(lie_qwen_iq2_feature_wide_normal_scope_allowed(edges+i)==expected(edges+i,false));
     }
     const char *overrides[]={NULL,"0","1","","true","01","1x","2"," 1"};
-    const lie_qwen_iq2_prefill_scope early={0,2048,262273,true};
-    const lie_qwen_iq2_prefill_scope late={8192,2048,262273,true};
+    const lie_qwen_iq2_prefill_scope early={0,2048,262273,true,false};
+    const lie_qwen_iq2_prefill_scope late={8192,2048,262273,true,false};
     for (unsigned i=0;i<sizeof(overrides)/sizeof(*overrides);++i) {
         const bool extend=lie_qwen_iq2_commit_enabled(false,overrides[i]);
         assert(lie_qwen_iq2_feature_wide_context_select(&early,extend));
