@@ -1,0 +1,607 @@
+{
+  "build": "9bc2180344123fa5627826de7489669671972280",
+  "q2": {
+    "common": 127,
+    "decode_hidden": {
+      "ar": 0,
+      "mtp": 11
+    },
+    "medians": {
+      "ar": {
+        "pp": 1699.1739613342868,
+        "tg": 30.659816931552882
+      },
+      "mtp": {
+        "pp": 1703.5838228594794,
+        "tg": 37.35069118866316
+      }
+    },
+    "panels": {
+      "lie_hip_qwen_gdn_prefill_panel16": 36
+    },
+    "processes": [
+      {
+        "jobs": [
+          {
+            "decode_ns": 5187652375,
+            "median_mhz": 1586.5,
+            "pp": 1149.1571029722052,
+            "pre_token_polls": 8,
+            "pre_token_read_ceiling": 241131520,
+            "pre_token_read_floor": 164159488,
+            "prefill_ns": 1782175818,
+            "tg": 24.673974034353062,
+            "turn_read_ceiling": 249294848,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 4171758438,
+            "median_mhz": 2660.0,
+            "pp": 1695.5139054091685,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 0,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1207893367,
+            "tg": 30.682505207891428,
+            "turn_read_ceiling": 0,
+            "warmup": 0
+          }
+        ],
+        "mode": "ar",
+        "name": "timing-q2-ar-auto-1"
+      },
+      {
+        "jobs": [
+          {
+            "decode_ns": 3589375394,
+            "median_mhz": 1990.0,
+            "pp": 1697.7112694303687,
+            "pre_token_polls": 4,
+            "pre_token_read_ceiling": 130322432,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1206329979,
+            "tg": 35.66080054317105,
+            "turn_read_ceiling": 131563520,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 3426130226,
+            "median_mhz": 2789.0,
+            "pp": 1702.6562924661227,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 0,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1202826436,
+            "tg": 37.359934257209986,
+            "turn_read_ceiling": 0,
+            "warmup": 0
+          }
+        ],
+        "mode": "mtp",
+        "name": "timing-q2-mtp-auto-2"
+      },
+      {
+        "jobs": [
+          {
+            "decode_ns": 3437853235,
+            "median_mhz": 2020.5,
+            "pp": 1705.944091300875,
+            "pre_token_polls": 4,
+            "pre_token_read_ceiling": 99516416,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1200508276,
+            "tg": 37.23253764787315,
+            "turn_read_ceiling": 99516416,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 3427826355,
+            "median_mhz": 2816.5,
+            "pp": 1704.5113532528362,
+            "pre_token_polls": 4,
+            "pre_token_read_ceiling": 0,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1201517371,
+            "tg": 37.34144812011634,
+            "turn_read_ceiling": 0,
+            "warmup": 0
+          }
+        ],
+        "mode": "mtp",
+        "name": "timing-q2-mtp-auto-3"
+      },
+      {
+        "jobs": [
+          {
+            "decode_ns": 4181686472,
+            "median_mhz": 2064.0,
+            "pp": 1703.1578619990246,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 0,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1202472211,
+            "tg": 30.60965972869331,
+            "turn_read_ceiling": 0,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 4177937216,
+            "median_mhz": 2833.0,
+            "pp": 1702.834017259405,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 0,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1202700897,
+            "tg": 30.637128655214333,
+            "turn_read_ceiling": 0,
+            "warmup": 0
+          }
+        ],
+        "mode": "ar",
+        "name": "timing-q2-ar-auto-4"
+      }
+    ],
+    "samples": {
+      "ar": [
+        {
+          "pp": 1695.5139054091685,
+          "tg": 30.682505207891428
+        },
+        {
+          "pp": 1702.834017259405,
+          "tg": 30.637128655214333
+        }
+      ],
+      "mtp": [
+        {
+          "pp": 1702.6562924661227,
+          "tg": 37.359934257209986
+        },
+        {
+          "pp": 1704.5113532528362,
+          "tg": 37.34144812011634
+        }
+      ]
+    }
+  },
+  "q4": {
+    "common": 127,
+    "decode_hidden": {
+      "ar": 0,
+      "mtp": 16
+    },
+    "medians": {
+      "ar": {
+        "pp": 1740.2440164466007,
+        "tg": 28.962136484621553
+      },
+      "mtp": {
+        "pp": 1658.8695812078058,
+        "tg": 37.055241895809615
+      }
+    },
+    "panels": {
+      "lie_hip_qwen_gdn_prefill_panel16": 36
+    },
+    "processes": [
+      {
+        "jobs": [
+          {
+            "decode_ns": 3522093621,
+            "median_mhz": 1272.0,
+            "pp": 767.3596654086447,
+            "pre_token_polls": 11,
+            "pre_token_read_ceiling": 2961563648,
+            "pre_token_read_floor": 2536947712,
+            "prefill_ns": 2668891906,
+            "tg": 36.342020903935534,
+            "turn_read_ceiling": 3046105088,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 3453065912,
+            "median_mhz": 2809.0,
+            "pp": 1707.7379506066916,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 0,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1199247226,
+            "tg": 37.068507599341764,
+            "turn_read_ceiling": 0,
+            "warmup": 0
+          }
+        ],
+        "mode": "mtp",
+        "name": "timing-q4-mtp-auto-1"
+      },
+      {
+        "jobs": [
+          {
+            "decode_ns": 4415801675,
+            "median_mhz": 1447.0,
+            "pp": 916.1238652894501,
+            "pre_token_polls": 10,
+            "pre_token_read_ceiling": 2475130880,
+            "pre_token_read_floor": 2357854208,
+            "prefill_ns": 2235505566,
+            "tg": 28.98680905998796,
+            "turn_read_ceiling": 2492383232,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 4419553599,
+            "median_mhz": 2847.5,
+            "pp": 1740.5522247323795,
+            "pre_token_polls": 4,
+            "pre_token_read_ceiling": 17358848,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1176638064,
+            "tg": 28.962201075910066,
+            "turn_read_ceiling": 46432256,
+            "warmup": 0
+          }
+        ],
+        "mode": "ar",
+        "name": "timing-q4-ar-auto-2"
+      },
+      {
+        "jobs": [
+          {
+            "decode_ns": 4433806161,
+            "median_mhz": 1427.0,
+            "pp": 930.1713542502183,
+            "pre_token_polls": 9,
+            "pre_token_read_ceiling": 2314928128,
+            "pre_token_read_floor": 1964335104,
+            "prefill_ns": 2201744862,
+            "tg": 28.869101478971942,
+            "turn_read_ceiling": 2337185792,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 4419573312,
+            "median_mhz": 2844.0,
+            "pp": 1739.935808160822,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 0,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1177054918,
+            "tg": 28.962071893333036,
+            "turn_read_ceiling": 23908352,
+            "warmup": 0
+          }
+        ],
+        "mode": "ar",
+        "name": "timing-q4-ar-auto-3"
+      },
+      {
+        "jobs": [
+          {
+            "decode_ns": 3492921948,
+            "median_mhz": 1512.0,
+            "pp": 984.765631444042,
+            "pre_token_polls": 9,
+            "pre_token_read_ceiling": 2028179456,
+            "pre_token_read_floor": 1804144640,
+            "prefill_ns": 2079682652,
+            "tg": 36.64553686156402,
+            "turn_read_ceiling": 2423541760,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 3455539179,
+            "median_mhz": 2729.0,
+            "pp": 1610.0012118089198,
+            "pre_token_polls": 6,
+            "pre_token_read_ceiling": 343588864,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1272048732,
+            "tg": 37.04197619227746,
+            "turn_read_ceiling": 345075712,
+            "warmup": 0
+          }
+        ],
+        "mode": "mtp",
+        "name": "timing-q4-mtp-auto-4"
+      }
+    ],
+    "samples": {
+      "ar": [
+        {
+          "pp": 1740.5522247323795,
+          "tg": 28.962201075910066
+        },
+        {
+          "pp": 1739.935808160822,
+          "tg": 28.962071893333036
+        }
+      ],
+      "mtp": [
+        {
+          "pp": 1707.7379506066916,
+          "tg": 37.068507599341764
+        },
+        {
+          "pp": 1610.0012118089198,
+          "tg": 37.04197619227746
+        }
+      ]
+    }
+  },
+  "repeat": {
+    "processes": [
+      {
+        "jobs": [
+          {
+            "decode_ns": 4424250207,
+            "median_mhz": 2144.0,
+            "pp": 1601.2532208332852,
+            "pre_token_polls": 6,
+            "pre_token_read_ceiling": 254750720,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1278998208,
+            "tg": 28.93145595551531,
+            "turn_read_ceiling": 270512128,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 4413994569,
+            "median_mhz": 2854.5,
+            "pp": 1739.3622000692403,
+            "pre_token_polls": 4,
+            "pre_token_read_ceiling": 0,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1177443088,
+            "tg": 28.998676368783723,
+            "turn_read_ceiling": 0,
+            "warmup": 0
+          },
+          {
+            "decode_ns": 4414844045,
+            "median_mhz": 2859.0,
+            "pp": 1739.3787009602706,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 0,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1177431918,
+            "tg": 28.993096629305736,
+            "turn_read_ceiling": 0,
+            "warmup": 0
+          },
+          {
+            "decode_ns": 4414043665,
+            "median_mhz": 2848.5,
+            "pp": 1735.9366091961401,
+            "pre_token_polls": 4,
+            "pre_token_read_ceiling": 0,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1179766582,
+            "tg": 28.998353825754464,
+            "turn_read_ceiling": 0,
+            "warmup": 0
+          }
+        ],
+        "mode": "ar",
+        "name": "timing-q4-ar-auto-1"
+      },
+      {
+        "jobs": [
+          {
+            "decode_ns": 3949570854,
+            "median_mhz": 1333.0,
+            "pp": 941.9973580819368,
+            "pre_token_polls": 9,
+            "pre_token_read_ceiling": 1939312640,
+            "pre_token_read_floor": 1373806592,
+            "prefill_ns": 2174103762,
+            "tg": 32.408584307423084,
+            "turn_read_ceiling": 2086064128,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 3459721124,
+            "median_mhz": 2687.0,
+            "pp": 1675.0246388518062,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 114376704,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1222668582,
+            "tg": 36.997201627630375,
+            "turn_read_ceiling": 114802688,
+            "warmup": 0
+          },
+          {
+            "decode_ns": 3555018088,
+            "median_mhz": 2839.0,
+            "pp": 1737.5401031021852,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 425984,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1178677831,
+            "tg": 36.005442681730734,
+            "turn_read_ceiling": 53960704,
+            "warmup": 0
+          },
+          {
+            "decode_ns": 3745688799,
+            "median_mhz": 2758.5,
+            "pp": 1671.2349455005144,
+            "pre_token_polls": 6,
+            "pre_token_read_ceiling": 52207616,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1225441106,
+            "tg": 34.17262000894805,
+            "turn_read_ceiling": 56832000,
+            "warmup": 0
+          }
+        ],
+        "mode": "mtp",
+        "name": "timing-q4-mtp-auto-2"
+      },
+      {
+        "jobs": [
+          {
+            "decode_ns": 4009504743,
+            "median_mhz": 1265.0,
+            "pp": 860.3053016252462,
+            "pre_token_polls": 11,
+            "pre_token_read_ceiling": 1285087232,
+            "pre_token_read_floor": 1197621248,
+            "prefill_ns": 2380550249,
+            "tg": 31.924142307966836,
+            "turn_read_ceiling": 1427496960,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 3560962951,
+            "median_mhz": 2704.0,
+            "pp": 1740.5772689444145,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 4472832,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1176621134,
+            "tg": 35.94533325994158,
+            "turn_read_ceiling": 146423808,
+            "warmup": 0
+          },
+          {
+            "decode_ns": 3470887171,
+            "median_mhz": 2653.0,
+            "pp": 1560.2737458232793,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 140533760,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1312590182,
+            "tg": 36.87817946646817,
+            "turn_read_ceiling": 179822592,
+            "warmup": 0
+          },
+          {
+            "decode_ns": 3442751305,
+            "median_mhz": 2835.0,
+            "pp": 1734.224037234454,
+            "pre_token_polls": 4,
+            "pre_token_read_ceiling": 38862848,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1180931619,
+            "tg": 37.17956618420337,
+            "turn_read_ceiling": 60583936,
+            "warmup": 0
+          }
+        ],
+        "mode": "mtp",
+        "name": "timing-q4-mtp-auto-3"
+      },
+      {
+        "jobs": [
+          {
+            "decode_ns": 4574234905,
+            "median_mhz": 1516.0,
+            "pp": 1072.6090324364723,
+            "pre_token_polls": 9,
+            "pre_token_read_ceiling": 1319145472,
+            "pre_token_read_floor": 1185554432,
+            "prefill_ns": 1909363000,
+            "tg": 27.98282175235161,
+            "turn_read_ceiling": 1495306240,
+            "warmup": 1
+          },
+          {
+            "decode_ns": 4424167042,
+            "median_mhz": 2804.5,
+            "pp": 1685.0166793120256,
+            "pre_token_polls": 4,
+            "pre_token_read_ceiling": 107683840,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1215418236,
+            "tg": 28.93199980580661,
+            "turn_read_ceiling": 107790336,
+            "warmup": 0
+          },
+          {
+            "decode_ns": 4422995425,
+            "median_mhz": 2850.0,
+            "pp": 1737.1343971432418,
+            "pre_token_polls": 5,
+            "pre_token_read_ceiling": 106496,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1178953110,
+            "tg": 28.939663666959365,
+            "turn_read_ceiling": 106496,
+            "warmup": 0
+          },
+          {
+            "decode_ns": 4421541960,
+            "median_mhz": 2848.5,
+            "pp": 1733.5902903524268,
+            "pre_token_polls": 4,
+            "pre_token_read_ceiling": 0,
+            "pre_token_read_floor": 0,
+            "prefill_ns": 1181363331,
+            "tg": 28.949176816134976,
+            "turn_read_ceiling": 0,
+            "warmup": 0
+          }
+        ],
+        "mode": "ar",
+        "name": "timing-q4-ar-auto-4"
+      }
+    ],
+    "summary": {
+      "ar": {
+        "pp": {
+          "first": 1712.189439690633,
+          "later": 1736.5355031696909,
+          "median": 1736.4762452108334,
+          "per_process": [
+            1739.3622000692403,
+            1733.5902903524268
+          ]
+        },
+        "tg": {
+          "first": 28.965338087295166,
+          "later": 28.971136722720356,
+          "median": 28.969008746356913,
+          "per_process": [
+            28.998353825754464,
+            28.939663666959365
+          ]
+        }
+      },
+      "mtp": {
+        "pp": {
+          "first": 1707.8009538981105,
+          "later": 1702.7294913674841,
+          "median": 1704.6243380431301,
+          "per_process": [
+            1675.0246388518062,
+            1734.224037234454
+          ]
+        },
+        "tg": {
+          "first": 36.471267443785976,
+          "later": 36.44181107409945,
+          "median": 36.44181107409945,
+          "per_process": [
+            36.005442681730734,
+            36.87817946646817
+          ]
+        }
+      }
+    },
+    "window": {
+      "hashes": 38,
+      "plan_sha256": "347a5ce104d0b7417e4211c29b3078f6b7351085ab0c64fde0da9f07bf056cb1",
+      "release_sha256": "c567e2acb63703f47e1bde2f5bc5f02157b9d71ae3d861b9418dbce28fffdb0d",
+      "released": "2026-12-18T12:38:57.882258+00:00",
+      "strong_sha256": "9beaa33be2d37f99c5e60786e32dafea320e69f3458310cd52df6733d1a787f7"
+    }
+  },
+  "window": {
+    "hashes": 86,
+    "plan_sha256": "4447df92fe7c06d03e1aca308037ede548305c461f52d137d464734033c13b35",
+    "release_sha256": "aed6603d873a10491d9277432d2d03213efe75cb8caafe1f938a3536e5ab4fd8",
+    "released": "2026-12-18T12:33:41.204428+00:00",
+    "strong_sha256": "8b0f32f940e001aedd01aef1ffc2223f5d9e2cf32690df5900cdaaf07f091011"
+  }
+}

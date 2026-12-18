@@ -431,6 +431,13 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
     <tr><th scope="row">Decode</th><td data-label="Ordinary">28.99</td><td data-label="Automatic">29.00</td><td data-label="Paired change">+0.033%</td></tr>
   </tbody></table></div>
   <p>MTP measured 1,738.32 / 37.21 and 1,734.19 / 37.20 PP / TG in tokens/s. All 43 streams matched their reference IDs. The three probes matched the prior build on logits and state for each mode.</p>
+  <h3 id="g01-prompt-routes">When does the predictor start?</h3>
+  <p id="g01-halo-qwen-prompt-only"><a href="data/g01-halo-qwen-prompt-only-2026-12-18.json">December 18 development measurements</a>. Halo C1, build 9bc218034, PP2048 and TG128 at 4K capacity. The four probes observed zero predictor calls in prefill and drafting only in MTP decode. Median PP / TG in tokens/s, AR then MTP. Q2 ABBA gave 1699.17 / 30.66 vs 1703.58 / 37.35. Q4 BAAB gave 1740.24 / 28.96 vs 1658.87 / 37.06. Q4 ABBA gave 1736.48 / 28.97 vs 1704.62 / 36.44. Q4 prefill variation remains open.</p>
+  <p>These are fresh requests with native RoPE and cache reuse disabled. A is AR and B is MTP.
+    The initial comparisons kept one timed job per process after a warmup. The Q4 repeat kept three
+    and used the median from each process. Its MTP prefill ranged from 1560.27 to 1740.58 tokens/s.
+    The faster and slower requests used the same observed prompt routes. All 36 output streams matched
+    their model’s reference, including warmups and probes. The 256K walk uses a separate protocol.</p>
   <p>In a <a href="data/g01-halo-q4-profile-join-2026-12-17.json">separate Q4 walk through 20K</a>, AR and MTP agreed in all 60 pairs with the same prefill settings. Changing the profile beyond 8K changed the third generated token at 10K. That extension remains experimental. The <a href="qwen-q2-q4-release-20261205.html">December 5 release walk</a> uses a different capacity and timer.</p>
 </section>
 
