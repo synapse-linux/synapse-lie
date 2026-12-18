@@ -1,3 +1,73 @@
+## December 18 — Q2 C1 prompt continuation at 10K and 12K
+
+On Halo Q2 C1, a private relink of `e689239b5` kept Panel16 and
+deferred HC active in two additional MTP prompt increments. In the
+PP2048 / TG128 walk, median prefill increased by +1.941% at 10K and
++1.886% at 12K. Decode changed by less than 0.1% at both points.
+The AR brackets had different I/O conditions. These diagnostic results
+do not qualify a new default or a full 256K walk.
+
+G01.B / ECO-P0-02 and ECO-P0-05. Original Antirez Q2, one user,
+YaRN2, 262,273 allocated positions and the first 12,288 physical
+IDs from the December 12 walk. Each frontier times 2,048 new tokens
+and 128 committed output tokens. Restore the exact previous snapshot
+without replay. Exclude capture and restore from both clocks. No retained
+live or SSD prefix. The release-shaped MTP control permits both paths
+through 8K. The trial changes only the next two full target chunks.
+First and last AR are individual observations. Each MTP column is the
+median of four independent processes, in tokens/s. The control range
+is 100 times the difference between maximum and minimum divided by
+the median. Changes compare the two MTP medians.
+
+| Frontier | First AR PP / TG | Last AR PP / TG | MTP control PP / TG | MTP trial PP / TG | PP change | Control range | TG change |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1222.50 / 24.384 | 1687.71 / 30.238 | 1671.45 / 37.531 | 1676.01 / 37.559 | +0.273% | 0.451% | +0.076% |
+| 4,096 | 1041.45 / 25.343 | 1369.01 / 30.220 | 1369.69 / 35.771 | 1369.84 / 35.795 | +0.011% | 0.379% | +0.068% |
+| 6,144 | 1035.37 / 29.306 | 1361.05 / 30.299 | 1361.77 / 37.619 | 1362.06 / 37.624 | +0.021% | 0.380% | +0.013% |
+| 8,192 | 1251.64 / 30.340 | 1366.06 / 30.404 | 1368.86 / 35.445 | 1367.46 / 35.464 | -0.102% | 0.426% | +0.054% |
+| 10,240 | 1211.91 / 30.043 | 1316.66 / 30.114 | 1292.17 / 33.260 | 1317.25 / 33.264 | +1.941% | 0.294% | +0.012% |
+| 12,288 | 1204.03 / 29.622 | 1312.69 / 30.114 | 1288.51 / 34.103 | 1312.81 / 34.122 | +1.886% | 0.273% | +0.057% |
+
+* In AB BA BA AB order the joint gain was positive in all four pairs
+  at each changed frontier and exceeded the MTP control range. At 8K
+  the change stayed inside the control range. The worst paired TG
+  change across the two later increments was −0.063%.
+* Five separate probes counted successful host submissions. AR kept
+  36 Panel16 calls and 46 HC producer/resume pairs per increment.
+  In MTP these counts dropped to zero after 8K, with 46 regular HC
+  calls instead. Enabling only Panel16 restored 36. Enabling only HC
+  restored 46 pairs. The joint trial recovered both. No individual
+  kernel duration or separate speedup follows from these counts.
+* All 90 outputs matched the December 12 record for their mode,
+  11,520 generated IDs total. Draft, acceptance and decode call
+  counts matched too. At 8K, 10K and 12K the probes agreed on
+  248,320 finite logits per frontier. All 135 MTP sections matched
+  the MTP control including shapes and payload digests. AR has 128
+  sections and no identical-layout claim. This corpus does not
+  establish task quality or cross-build SSD compatibility.
+* The first AR process had 15 major faults. Complete I/O sample
+  intervals between admission and first token give a lower bound of
+  615,612,416 bytes read across its six increments. The final AR had
+  zero major faults and zero bytes in the turn upper bounds. Both
+  processes read model data at startup. The difference is a confounder,
+  not a measurement of how much time storage cost. Avoid using either
+  bracket to infer a causal AR versus MTP advantage.
+* All 47 device objects matched the retained HIP payload. Timing and
+  probe binaries have distinct SHA256 values in the receipt. Their
+  embedded revision identifies the base. Source integration on the
+  qualification branch uses independent diagnostic switches and SSD
+  identities for the two opt-ins. Existing defaults, C8 selection,
+  Q4 and the decode path stay unchanged. Test the integrated build on
+  real tasks and checkpoint restore before selecting a default.
+
+The stale CPU identity stub lacked the model context and vision flag.
+It now covers 5,120 AR and 5,120 MTP policy cases. The first object
+check mixed provider headers from the earlier C8 build with a newer
+executor. Recomposition with the actual application configuration and
+matching executor header passed. A pre-existing narrowing warning in
+the HC projection remains. Both normal and sanitized runs passed all
+11 host contracts. Compilation alone supplies no GPU evidence.
+
 ## December 18 — Halo serial C8 with original release inputs
 
 Halo C8 at 8K per user, build `e689239b5`. The cold-exclusive

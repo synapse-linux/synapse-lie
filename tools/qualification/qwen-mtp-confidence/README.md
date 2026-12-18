@@ -1345,6 +1345,36 @@ chunk capacities. Each process starts with a clean selector environment.
 It checks the [SSD policy](../../../docs/reference/STATE.md#numerical-provider-identity).
 Actual checkpoint capture and restore require separate model evidence.
 
+### Q2 C1 prefill at 10K and 12K
+
+From the unified qualification checkout, run the following commands
+against the locally retained, released window. The tests also run
+without the private receipts.
+
+```sh
+q=tools/qualification/qwen-mtp-confidence
+PYTHONPATH="$q:tools/qualification" python3 -B -m unittest test_c1_q2_boundary
+python3 -B "$q/c1_q2_boundary.py" evidence --table
+```
+
+The timing and probe executables are private relinks of the
+`e689239b5` host path. Compare the binary digests as well as the
+embedded base revision. Restore the December 12 corpus and stream
+hashes, then check every input, token, draft count and core timer.
+The middle eight runs use the order AB BA BA AB. A is the retained
+8K gate. B permits both continuations. Compare only adjacent MTP
+pairs. The two AR brackets expose start-order sensitivity.
+
+The five probes isolate AR, MTP control, Panel16 alone, HC alone and
+both. They count successful host submissions and hash each typed
+section and the finite logits. These probes cannot establish individual
+speedups or device duration. Use `LIE_DIAG_QWEN_Q2_MTP_12K_PANEL16`
+and `LIE_DIAG_QWEN_Q2_MTP_12K_HC` independently in a new process for
+each integrated diagnostic. The private binary used the corresponding
+`G01_Q2_12K_PANEL` and `G01_Q2_12K_HC` switches. Neither affects
+the 8K control, verification or correction. Qualify integrated restore
+and real tasks separately before changing the default.
+
 ### December 12 C1 archive
 
 The separate December 12 C1 archive stores the corpus once. Each input

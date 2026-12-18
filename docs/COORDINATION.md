@@ -1,3 +1,29 @@
+## December 18 — Q2 C1 boundary released
+
+Two masked preflights, ten timed walks, five diagnostic probes and
+review exited 0. All 109 hashes verified. Peak CPU sample
+87.75 C. Two external scans clear after release at 2026-12-18T08:02:03.116370+00:00.
+Strong closure
+`7e6632bc16028d71b6dbca79ed1f87dc7de1f5e92fc3ceb05dd907d10822a3bc`.
+Release
+`d5349abca8dd24dcbc72171385d4daa27949d06a3aedaf4241c47df5cdbacf26`.
+No remaining reservation, service changes or future grant.
+
+## December 18 — Halo Q2 C1 full-chunk boundary
+
+G01.B, `g01-q2-walk-boundary-20261218-r1`, plan
+`371a28ca258b8b82898356632b4cf62c18a80aaa8229559433caf1fd75e35c03`.
+Owner waiver of five FDs, exclusive boot registry through review and
+strong closure. Check released Q4 C8 predecessor before stage, KFD,
+model assets, backing, RAM, CPU at most 100 C, 300 GiB free, 28 GiB
+campaign and 48 MiB stage. Two masked identities. Original Q2, C1,
+PP2048/TG128, incremental 2K through 12K in 262273 positions.
+Local host-only relink of e689239b5. AR brackets and four balanced
+MTP pairs comparing the current range to Panel16 plus HC at 10K/12K.
+Five separate dispatch and state probes including each switch alone.
+180 s per walk and 1580 s total. Release, collect and check twice.
+No remote build, external profiler, service change or future grant.
+
 ## December 18 — Halo Q4 C8 release-shaped serial turns released
 
 All eight commands and independent review exited 0. All 55
