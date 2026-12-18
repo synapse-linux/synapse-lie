@@ -20,8 +20,12 @@ TG at 10K–16K is 27.815 → 28.287 and 27.993 → 28.350 tok/s.
 At 10K each original run measures below 800 PP and the two
 sealed runs measure 1194.00 and 1304.53 PP. The original arms
 read 93.54–97.27 GB and the sealed arms read 71.59–74.46 GB.
-These are whole-process physical read counters. Initial residency
-differs between arms and between orders. The result covers the
+Whole-process physical reads also bracket the completed walk after
+core readiness. The controls read 24.092–24.134 GB and
+21.692–21.694 GB during that interval. The corresponding sealed
+read bounds are 1.212–1.266 GB and zero. These counters include
+all process threads and work between benchmark points. Initial
+residency differs between arms and orders. The result covers the
 combined storage effects for this workload.
 
 Use the existing backing as the qualified candidate in the next

@@ -1,3 +1,15 @@
+## December 18 — Q4 sealed backing follow-up through 32K admitted
+
+Plan `75c0181ccee294c739168f5245686c956ec6db2c7389d65931434e71844b46a8`
+follows `abf9453bf3b45ad5a3549913d9272cee8133655240f5739fb15711a899df616c`.
+Supervisor `3005229`/`239990593` owns the 890-second scope at a
+100 °C limit. The masked check exits 0. Four same-binary physical
+walks use PP2048, chunk2048 and TG128 through 32K, in the same
+original/sealed/sealed/original sequence. Each asset and the
+predecessor registry were verified before admission. The bounded
+evidence stage, reuse-only backing and external release checks
+match the 16K comparison protocol.
+
 ## December 18 — Q4 sealed backing comparison released
 
 All four workloads and both reviews exit 0. The independent replay
