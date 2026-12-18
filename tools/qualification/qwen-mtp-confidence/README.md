@@ -3830,3 +3830,22 @@ cold prompt excludes decode. A complete hit has no prefill.
 ~~~sh
 ctest --test-dir "$build" -R '^expert-stream-core-region-lifetimes$' --repeat until-fail:5 --no-tests=error --output-on-failure
 ~~~
+
+## Paired timing after the 32K route check
+
+The private Q2 C1 MTP trial changes two prefill decisions together
+for full blocks ending at 14K through 32K. The first six blocks are
+an unchanged control. The reader binds all eight uninstrumented walks
+to the corresponding instrumented commands and original release IDs.
+It retains raw phase clocks in acquisition order. Compare per-walk
+rates over equal work before taking medians. A single frontier cannot
+promote the whole path. The PP gate includes order, pair wins, control
+spread and early variation. TG has a separate regression limit.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+v=../eco-p00-roadmap/docs/development/validation
+python3 -B "$q/c1_q2_timing32.py" evidence --table
+python3 -B "$q/c1_q2_timing32.py" evidence | cmp - "$v/g01-halo-q2-boundary-time32-2026-12-18.json"
+PYTHONPATH="$q:tools/qualification" python3 -B -m unittest test_c1_q2_timing32 test_c1_q2_routes32
+~~~

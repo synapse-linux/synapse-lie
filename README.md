@@ -202,6 +202,12 @@ found overlapping decode ranges in one of two pairs per policy.
 Cold-exclusive HTTP output still fell 1.00% and 0.38%, with longer
 p99 content gaps for existing clients.
 
+[Q2 timing data](docs/PROGRESS.md#december-18--q2-c1-timing-from-14k-through-32k)
+Halo Q2 C1 MTP, four pairs from 14K through 32K. The private
+extension measured PP 1245.46 to 1270.74 (+2.030%) and
+TG 35.389 to 35.371 (-0.050%) in tokens/s.
+PP cleared the screen. TG within bounds. All 16,384 generated IDs matched the historical MTP run.
+
 A [private Q2 C1 probe](docs/PROGRESS.md#december-18--q2-c1-prefill-routes-through-32k)
 found different AR and MTP prefill calls on all ten increments
 ending at 14K through 32K. Extending the MTP selection to match AR

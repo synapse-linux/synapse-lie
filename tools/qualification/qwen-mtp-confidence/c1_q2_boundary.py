@@ -46,7 +46,7 @@ def compare(samples, phase):
                 control_range_pct=spread, ab_pct=ab, ba_pct=ba, passed=passed)
 
 
-def submissions(lines, arm, *, frontiers=FRONTIERS):
+def submissions(lines, arm, *, frontiers=FRONTIERS, capture_from=8192):
     """Report actual host submissions. A probe cannot supply throughput."""
     check(arm in PROBES, "unexpected arm")
     calls, state = [], []
@@ -59,7 +59,7 @@ def submissions(lines, arm, *, frontiers=FRONTIERS):
         check((size, 0) == (n, status) and produced == resumed and
               min(panel, regular, produced) >= 0, "prompt order or unpaired HC")
         calls.append([panel, regular, produced, resumed])
-        if size >= 8192:
+        if size >= capture_from:
             part = read_frontier(lines[begin:end], 128 if arm == "ar" else 135)
             check(part["calls"] == calls[-1][1:], "observer disagreement")
             state.append(part)
@@ -140,7 +140,7 @@ def walk(path, mode, tokens, history, reviewed, *, revision=BASE, frontiers=FRON
     return elapsed, exact
 
 
-def resources(remote, name):
+def resources(remote, name, *, frontiers=FRONTIERS):
     """I/O includes startup and teardown. It cannot be charged entirely to PP."""
     status = read(remote/(name+"-exit.json"))
     end = status["final_io"]
@@ -162,7 +162,7 @@ def resources(remote, name):
             check(prior is not None, "missing publication before turn")
             brackets.append(between(polls, prior, position, row))
             prior = None
-    check(len(brackets) == len(FRONTIERS), "missing I/O interval")
+    check(len(brackets) == len(frontiers), "missing I/O interval")
     return dict(model_before=status["resident_before"]["bytes"]["model"],
                 io_by_increment=brackets,
                 model_after=status["resident_after"]["bytes"]["model"],
@@ -171,11 +171,11 @@ def resources(remote, name):
                 seconds=status["seconds"])
 
 
-def paired_timings(samples):
-    check(len(samples) == len(CONTROL) and all(len(s) == len(FRONTIERS) for s in samples),
+def paired_timings(samples, *, frontiers=FRONTIERS):
+    check(len(samples) == len(CONTROL) and all(len(s) == len(frontiers) for s in samples),
           "missing walk or frontier")
     timings = []
-    for i, size in enumerate(FRONTIERS):
+    for i, size in enumerate(frontiers):
         row = dict(frontier=size)
         for key in ("pp", "tg"):
             values = [s[i][key] for s in samples]

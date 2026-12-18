@@ -1,3 +1,77 @@
+## December 18 — Q2 C1 timing from 14K through 32K
+
+Halo Q2 C1 MTP, four pairs from 14K through 32K. The private
+extension measured PP 1245.46 to 1270.74 (+2.030%) and
+TG 35.389 to 35.371 (-0.050%) in tokens/s.
+PP cleared the screen. TG within bounds. All 16,384 generated IDs matched the historical MTP run.
+
+**G01.B / ECO-P0-01, 02, 05.** Original Antirez Q2 on gfx1151.
+The same uninstrumented binary based on `1a271e339` ran all eight
+walks with YaRN2 and capacity 262,273. PP2048, chunk 2,048, TG128,
+no warmup or retained KV. Every continuation restored a temporary
+snapshot without replay. Each phase excludes capture and restore.
+A keeps the automatic 10K and 12K choices. B also uses Panel16
+and deferred HC for the next ten full prompt increments. No decode
+switch changed. The previous instrumented check observed those calls
+and compared state. Both binaries have identical GPU images.
+
+The table reports median tokens/s. At each depth PP measures the new
+2,048 tokens only. Each range uses its total tokens divided by the sum
+of its phase times per walk, then the median of four walks per arm.
+Changes use the unrounded medians.
+
+| End depth | Control PP | Extended PP | Change | Control TG | Extended TG | Change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,048 | 1668.93 | 1672.10 | +0.190% | 37.582 | 37.565 | -0.046% |
+| 4,096 | 1366.99 | 1368.44 | +0.106% | 35.803 | 35.780 | -0.067% |
+| 6,144 | 1359.43 | 1361.42 | +0.146% | 37.649 | 37.611 | -0.102% |
+| 8,192 | 1366.42 | 1366.47 | +0.004% | 35.469 | 35.457 | -0.033% |
+| 10,240 | 1315.09 | 1315.87 | +0.060% | 33.287 | 33.269 | -0.052% |
+| 12,288 | 1309.11 | 1310.41 | +0.099% | 34.122 | 34.121 | -0.005% |
+| 14,336 | 1279.65 | 1306.84 | +2.125% | 31.527 | 31.510 | -0.052% |
+| 16,384 | 1269.48 | 1297.12 | +2.177% | 36.134 | 36.104 | -0.084% |
+| 18,432 | 1262.36 | 1288.43 | +2.064% | 34.506 | 34.496 | -0.028% |
+| 20,480 | 1255.72 | 1280.79 | +1.997% | 37.134 | 37.112 | -0.058% |
+| 22,528 | 1245.73 | 1269.54 | +1.912% | 34.331 | 34.331 | -0.001% |
+| 24,576 | 1239.90 | 1265.24 | +2.044% | 37.779 | 37.778 | -0.002% |
+| 26,624 | 1234.77 | 1258.51 | +1.922% | 37.028 | 36.990 | -0.103% |
+| 28,672 | 1228.85 | 1253.14 | +1.977% | 35.744 | 35.736 | -0.021% |
+| 30,720 | 1223.63 | 1247.94 | +1.987% | 35.406 | 35.394 | -0.033% |
+| 32,768 | 1219.06 | 1242.43 | +1.917% | 35.108 | 35.125 | +0.046% |
+| 2K–12K | 1387.96 | 1389.58 | +0.117% | 35.582 | 35.554 | -0.081% |
+| 14K–32K | 1245.46 | 1270.74 | +2.030% | 35.389 | 35.371 | -0.050% |
+
+| Pair | A PP | B PP | PP change | A TG | B TG | TG change |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 AB | 1248.11 | 1271.98 | +1.913% | 35.397 | 35.359 | -0.107% |
+| 2 BA | 1245.28 | 1270.81 | +2.051% | 35.381 | 35.402 | +0.060% |
+| 3 BA | 1243.79 | 1269.27 | +2.049% | 35.342 | 35.383 | +0.116% |
+| 4 AB | 1245.64 | 1270.66 | +2.009% | 35.401 | 35.352 | -0.139% |
+
+The four pairs each cover 20,480 prompt tokens and 1,280 output
+tokens per arm after 12K. PP improved in 4/4 pairs. Median
+paired changes by order were +1.961% AB and +2.050% BA.
+The gate requires at least three wins, positive results in both
+orders and a pooled gain above both control range / median
+(0.347%) and the absolute PP change over the first six
+unchanged blocks (+0.117% signed). TG requires median
+paired change at least −1% and worst pair at least −2%. Observed
+-0.023% and -0.139%, respectively.
+The change is positive at 10/10 individual PP depths. Keep all ten
+in the result. No individual-depth selection from this run.
+
+Each walk matched all 16 historical output streams and the draft,
+acceptance and decode counts. Peak sampled CPU 90.38 C.
+Where sampled, pre-token median frequencies ranged from 2729.5
+to 2765.0 MHz over the last ten steps. The sum of observed
+pre-token read lower bounds ranged from 0 to 0 bytes
+per walk over those steps. Polls do not isolate device time or
+prove a cause. No corrections or exclusions. This covers one
+corpus and one allocation. HTTP quality, SSD compatibility, later
+depths, Q4 and C8 require separate evidence. Defaults unchanged.
+
+Replay with `python3 -B tools/qualification/qwen-mtp-confidence/c1_q2_timing32.py evidence --table`.
+
 ## December 18 — Q2 C1 prefill routes through 32K
 
 On Halo Q2 C1, a private build based on 1a271e339 extended the

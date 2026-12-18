@@ -1,3 +1,33 @@
+## December 18 — g01-q2-32k-time-20261218-r1 released
+
+The masked check, eight original Q2 walks and review exited 0.
+Checked 62 hashes. Peak sampled CPU 90.38 C.
+Two clear scans after release at 2026-12-18T09:55:32.002272+00:00.
+Strong closure
+`2340aaafd0b08e3a68cb2fb601f07a09416e78af896b6083656ceb7d79c9a85d`.
+Release
+`683d16df78ead5a5c6ddafa93d4b20b05cfedecd4d7d323ced31f5b4c8fb0e03`.
+No active claim or future grant.
+
+## December 18 — Q2 C1 late prefill timing
+
+G01.B, Halo only. Scope `g01-q2-32k-time-20261218-r1`,
+plan `8d4663e9dbdb5f521daeca378beb088a8b3b145025ad6fa600eb8d187eaad001`.
+Original Q2 at `1a271e339`, chunk 2048, YaRN2 and capacity 262273.
+One masked check and eight uninstrumented original Q2 MTP walks to
+32K with TG128. Same private bench and 47 device images as checked
+for the paired trial. Four control/extended pairs AB BA BA AB.
+Only Panel16 and deferred HC change for full blocks ending at 14K
+through 32K. Compare pooled PP and TG separately. First six blocks
+are controls. No service, SSD, deployment or change to defaults.
+Limit 310 s per walk.
+Owner waiver of five FDs. Require exact released predecessor and
+exclusive boot registry before stage through independent review and
+strong closure. Check KFD, model metadata, memory, CPU limit 100 C,
+300 GiB free floor, 28 GiB campaign and 40 MiB stage. Limit
+2600 s overall. Collect and verify after release.
+No remote build, deployment or future grant.
+
 ## December 18 — g01-q2-32k-route-20261218-r1 released
 
 The masked check, three original Q2 processes and review exited 0.
