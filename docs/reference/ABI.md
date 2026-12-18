@@ -7,6 +7,12 @@ When streaming is requested, a capable provider accepts the versioned
 `lie_model_load_options` envelope. It publishes its source catalogue
 and resource budgets before initialization of resident operands.
 
+For core-owned streaming the owner reads the first execution snapshot
+before exposing `LIE_READY`. The core publishes the admitted slot and
+byte budgets with the ready state under one gate. A failed initial
+snapshot fails admission. Stopping and failed workers expose no
+available stream.
+
 `lie_region_resources.max_window_keys` gives the provider's maximum
 number of routes per submission. The core copies the entire ordered key
 list and bounds its submissions by both cache and scratch capacity.

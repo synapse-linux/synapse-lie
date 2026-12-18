@@ -35,16 +35,19 @@ void lie_core_expert_stream_publish(lie_core *core) {
         lie_worker_poison(core,&e);return;
     }
     pthread_mutex_lock(&core->gate);
+    lie_core_expert_stream_publish_locked(core,&state);
+    pthread_mutex_unlock(&core->gate);
+}
+void lie_core_expert_stream_publish_locked(lie_core *core,const lie_core_execution_info *state) {
     lie_core_expert_stream_info *out=&core->execution_info;
     out->available=core->info.state==LIE_READY && !atomic_load(&core->stop);
-    out->cache_slots=state.cache_slots;out->pinned_slots=state.pinned;
-    out->cache_bytes=state.cache_bytes;out->occupied_bytes=state.cache.slot_bytes;out->read_bytes=state.cache.read_bytes;
-    out->transfer_bytes=state.cache.transfer_bytes;out->completed_loads=state.cache.completed_loads;
-    out->evictions=state.cache.evictions;
-    memcpy(out->calls_started,state.calls_started,sizeof(out->calls_started));
-    memcpy(out->calls_finished,state.calls_finished,sizeof(out->calls_finished));
-    memcpy(out->regions,state.regions,sizeof(out->regions));memcpy(out->windows,state.windows,sizeof(out->windows));
-    pthread_mutex_unlock(&core->gate);
+    out->cache_slots=state->cache_slots;out->pinned_slots=state->pinned;
+    out->cache_bytes=state->cache_bytes;out->occupied_bytes=state->cache.slot_bytes;out->read_bytes=state->cache.read_bytes;
+    out->transfer_bytes=state->cache.transfer_bytes;out->completed_loads=state->cache.completed_loads;
+    out->evictions=state->cache.evictions;
+    memcpy(out->calls_started,state->calls_started,sizeof(out->calls_started));
+    memcpy(out->calls_finished,state->calls_finished,sizeof(out->calls_finished));
+    memcpy(out->regions,state->regions,sizeof(out->regions));memcpy(out->windows,state->windows,sizeof(out->windows));
 }
 void lie_core_expert_stream_collect(lie_core *core) {
     if(!core->execution)return;

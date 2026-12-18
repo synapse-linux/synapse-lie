@@ -1,6 +1,8 @@
 /* SPDX-License-Identifier: MIT */
 /* Common-core file/region/fence lifetimes only. NOT-INFERENCE. */
 #include "lie/core.h"
+#include "../src/core_execution.h"
+#include <stdatomic.h>
 #include "lie/region_execution.h"
 #include "execution_fixture.h"
 #include "fake_executor.h"
@@ -51,6 +53,47 @@ static void stopped(lie_core *c) {
     assert(n.allocations==n.releases);
 }
 static void stop(lie_core *c) {lie_core_stop(c);stopped(c);}
+/* Hold publication at the first owner snapshot. This makes the gap between
+ * publishing READY and publishing cache statistics directly observable. */
+enum snapshot_gate { PASS, ARM, HELD, FAIL };
+static atomic_int snapshot_gate;
+
+lie_status __real_lie_core_execution_snapshot(lie_core_execution *,lie_core_execution_info *,lie_error *);
+lie_status __wrap_lie_core_execution_snapshot(lie_core_execution *x,lie_core_execution_info *out,lie_error *e) {
+    int armed=ARM;
+    if(atomic_compare_exchange_strong(&snapshot_gate,&armed,HELD)) {
+        for(unsigned n=0;n<5000 && atomic_load(&snapshot_gate)==HELD;++n)pause_short();
+        int reply=atomic_exchange(&snapshot_gate,PASS);
+        assert(reply==PASS || reply==FAIL);
+        if(reply==FAIL) {
+            snprintf(e->message,sizeof(e->message),"initial stream snapshot failed");
+            return LIE_BACKEND_FAILED;
+        }
+    }
+    return __real_lie_core_execution_snapshot(x,out,e);
+}
+
+static void initial_stream_publication(bool fail) {
+    execution_fixture_reset(5,EXEC_FIXTURE_OK);
+    lie_core_options o=options(2,true);
+    atomic_store(&snapshot_gate,ARM);
+    lie_core *c=lie_core_create(&o);assert(c);
+    for(unsigned n=0;n<5000 && atomic_load(&snapshot_gate)!=HELD;++n)pause_short();
+    assert(atomic_load(&snapshot_gate)==HELD);
+    assert(info(c).state==LIE_LOADING);
+    assert(!stream(c).available);
+    atomic_store(&snapshot_gate,fail?FAIL:PASS);
+    if(fail) {
+        lie_core_info state=wait_state(c,LIE_FAILED);
+        assert(!strcmp(state.error,"initial stream snapshot failed"));
+        assert(!stream(c).available);
+    } else {
+        wait_state(c,LIE_READY);
+        lie_core_expert_stream_info i=stream(c);
+        assert(i.available && i.requested && i.cache_slots==2 && !i.read_bytes);
+    }
+    stop(c);
+}
 static void parts_and_windows(unsigned parts) {
     execution_fixture_reset(parts,EXEC_FIXTURE_OK);lie_core_options o=options(2,true);lie_core *c=start(&o);
     lie_core_expert_stream_info i=stream(c);
@@ -461,6 +504,7 @@ static void failures(void) {
     }
 }
 int main(void) {
+    initial_stream_publication(false);initial_stream_publication(true);
     unsigned parts[]={1,2,3,5,16};
     for(unsigned i=0;i<sizeof(parts)/sizeof(*parts);++i)parts_and_windows(parts[i]);
     resident_and_seed();provider_window_limit();peer_and_cancel(LIE_SCHEDULE_FAIR);peer_and_cancel(LIE_SCHEDULE_SWEEP);

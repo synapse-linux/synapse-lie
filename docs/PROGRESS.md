@@ -1,3 +1,26 @@
+## December 18 — Atomic expert-stream readiness and serial C8
+
+G01.C. A ready worker could expose an unavailable stream between
+admission and the first publication of cache counters. Holding the
+first owner snapshot reproduced this race on `476d8807f` (CTest
+exit 8). The owner now samples outside the gate and publishes the
+result alongside readiness. The regression fixture also injects a
+snapshot error and requires failed admission without a ready interval.
+
+In `evidence/g01-stream-ready-20261218-r1` the fixed fixture passed
+once and then 20 consecutive times. The 11 focused tests passed
+normally and with ASan, UBSan and leak detection. The key matrix
+and 78 offline reader tests also passed. All final commands exited
+zero. These are CPU checks and replays of retained device records.
+
+At eight slots the asynchronous region tests cover cold, mixed
+and all-restored prefixes with three chunks and two output tokens
+per row. A single prompt owns all its chunks across waits. Only a
+validated suffix is exempt from the cold decode pause. The prior
+8K Halo cohorts still show zero new decode during a cold turn.
+FAIR and SWEEP remain explicit controls. This change affects the
+initial streaming snapshot and leaves scheduling and numerics intact.
+
 ## December 18 — Release-sized first block in the Q2 executor
 
 The first-block trial now has a per-executor option and a separate

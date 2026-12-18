@@ -4782,6 +4782,9 @@ results above apply to the single-slot configuration.
 Synapse LIE is a local GPU inference engine with an OpenAI-compatible HTTP API
 and a command-line benchmark tool. Its shared C17 core manages reactive
 scheduling, concurrent requests, cancellation, metrics and prompt caching.
+At eight users the default policy assigns one prompt at a time, including
+the suffix of a partial cache hit. The owner keeps its turn across
+asynchronous waits. Up to eight eligible sequences can decode together.
 With the default cold-exclusive scheduler, a cold prompt runs through all
 its chunks after the current decode batch drains. Ready generations resume
 between cold prompts. A validated partial hit takes its own prefill turn
