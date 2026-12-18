@@ -116,11 +116,18 @@ __global__ void narrow_four_f16_input_reuse(
 // Keep the original F16/F32 bytes and source-FMA dot product, partitioning K
 // across four warps before the final ordered four-part reduction. This path
 // does not change the wide Tensor Core or prefill policies.
-template<class Weight, bool OUTPUT_F32>
+template<class Weight, bool OUTPUT_F32, bool PER_ROW=false>
 __global__ void narrow_one_mm(const __nv_bfloat16 *__restrict__ x,
                               const Weight *__restrict__ weights,
                               void *__restrict__ output,
                               uint32_t m,uint32_t k,uint32_t stride) {
+    // A block per shared gate keeps the singleton K partition and merge
+    // order even when the owner submits several rows in one graph node.
+    if constexpr(PER_ROW) {
+        static_assert(OUTPUT_F32);
+        x+=(uint64_t)blockIdx.x*stride;
+        output=static_cast<float *>(output)+blockIdx.x;
+    }
     const unsigned lane=threadIdx.x&31u,warp=threadIdx.x>>5u;
     float accum[4]={0.f,0.f,0.f,0.f};
     for(uint32_t col=threadIdx.x;col<k;col+=128u) {
@@ -630,6 +637,20 @@ extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_n4_input_reuse_enqueue(
     return cuda_result(cudaGetLastError(),e);
 }
 #endif
+
+extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_shared_gate_decode_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {
+    if(!a||a->m<2u||a->m>8u||a->n!=1u||a->k!=2560u||
+       a->weight_type!=LIE_GGUF_F32||a->output_f32!=1u)return LIE_INVALID;
+    lie_cuda_qwen4exp_scalar_mm_sizes sizes;
+    lie_status st=lie_cuda_qwen4exp_scalar_mm_validate(a,&sizes,e);
+    if(st!=LIE_OK)return st;
+    narrow_one_mm<float,true,true><<<a->m,128,0,static_cast<cudaStream_t>(a->stream)>>>(
+        static_cast<const __nv_bfloat16 *>(a->x.data),
+        static_cast<const float *>(a->weights.data),a->output.data,
+        1u,a->k,a->input_stride);
+    return cuda_result(cudaGetLastError(),e);
+}
 
 extern "C" lie_status lie_cuda_qwen4exp_scalar_mm_n4_rowcta_decode_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *a,lie_error *e) {

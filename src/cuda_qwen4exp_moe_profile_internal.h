@@ -12,6 +12,14 @@
 
 enum { LIE_QWEN4EXP_MOE_ROUTES = 11u, LIE_QWEN4EXP_MOE_EXPERTS = 513u };
 
+/* Check the actual phase here. Q4 prefill also uses DECODE router math. */
+static inline bool lie_qwen4exp_moe_shared_gate_decode(const lie_cuda_qwen4exp_moe_args *a) {
+    return a && a->mode == LIE_CUDA_QMM_DECODE && a->rows >= 2u && a->rows <= 8u &&
+        a->input_stride == 2560u && a->shared_router.type == LIE_GGUF_F32 &&
+        a->gate_experts.type == LIE_GGUF_IQ2_XXS && a->up_experts.type == LIE_GGUF_IQ2_XXS &&
+        a->down_experts.type == LIE_GGUF_Q2_K;
+}
+
 static inline int lie_qwen4exp_moe_q4_profile(const lie_cuda_qwen4exp_moe_args *a) {
     return a && a->gate_experts.type == LIE_GGUF_Q4_K && a->up_experts.type == LIE_GGUF_Q4_K &&
         a->down_experts.type == LIE_GGUF_MXFP4;

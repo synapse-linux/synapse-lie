@@ -41,6 +41,10 @@ lie_status lie_cuda_qwen4exp_scalar_mm_validate(
     const lie_cuda_qwen4exp_scalar_mm_args *, lie_cuda_qwen4exp_scalar_mm_sizes *, lie_error *);
 lie_status lie_cuda_qwen4exp_scalar_mm_enqueue(
     const lie_cuda_qwen4exp_scalar_mm_args *, lie_error *);
+/* Shared gate, 2..8 decode rows. One independent singleton-order
+ * four-warp reduction per row, original F32 weights, BF16 input. */
+lie_status lie_cuda_qwen4exp_scalar_mm_shared_gate_decode_enqueue(
+    const lie_cuda_qwen4exp_scalar_mm_args *, lie_error *);
 /* Optional Spark N4/K10240 original-F16 HC injection. One warp reuses
  * each BF16 input element across the four F32 outputs. The shared caller
  * selects prefill. The entry point validates loans and performs no waits. */

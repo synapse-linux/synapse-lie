@@ -6009,3 +6009,15 @@ selection remains in the actual caller. Native MTP, batch and prefill paths
 remain valid observations of their existing route. Host counts are not GPU
 execution proof. R872 local normal/sanitized checks pass; actual normal provider
 link, CTest, GPU route and performance qualification remain pending.
+
+### Spark Q2 shared route gate in multi-row decode
+
+For the Qwen3.8 Antirez IQ2_XXS/IQ2_XXS/Q2_K profile, native decode
+with 2–8 packed rows uses one CUDA block per row for the K2560 N1
+original F32 shared gate. Each block uses the four-warp partition and
+ordered merge of C1. The stream, output loans and subsequent router
+selection are unchanged. The dispatch key is
+`f32_shared_gate_cohort_decode`. A host record describes dispatch
+or capture only. Check the actual MoE phase before choosing the path.
+Q4 can request decode router math even on a prefill turn. Q4, prefill,
+singletons and other source types keep their existing dispatch.

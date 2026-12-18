@@ -13,6 +13,8 @@ lie_status lie_cuda_qwen4exp_weights_shared_pair_enqueue(const lie_cuda_qwen4exp
 #ifdef __cplusplus
 extern "C" {
 #endif
+lie_status lie_cuda_qwen4exp_router_shared_gate_enqueue(
+    const lie_cuda_qwen4exp_router_args *, lie_error *);
 lie_status lie_cuda_qwen4exp_moe_swiglu_enqueue(
     lie_cuda_span gate, lie_cuda_span up, lie_cuda_span output,
     uint32_t rows, uint32_t width, float limit, void *stream, lie_error *);

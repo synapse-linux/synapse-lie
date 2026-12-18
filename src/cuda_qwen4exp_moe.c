@@ -80,7 +80,9 @@ lie_status lie_cuda_qwen4exp_moe_enqueue(
         .expert_ids = a->expert_ids, .weights = a->route_weights,
         .mode=router_mode,.q8_partials=a->q8_partials
     };
-    st = lie_cuda_qwen4exp_router_enqueue(&router, e);
+    st = lie_qwen4exp_moe_shared_gate_decode(a)
+        ? lie_cuda_qwen4exp_router_shared_gate_enqueue(&router, e)
+        : lie_cuda_qwen4exp_router_enqueue(&router, e);
     if (st != LIE_OK) return st;
 
     const uint32_t grouped_prefill = grouped && a->mode == LIE_CUDA_QMM_PREFILL;

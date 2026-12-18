@@ -1,5 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 #include "lie/cuda_qwen4exp_moe.h"
+#include "../src/cuda_qwen4exp_moe_profile_internal.h"
 #include <assert.h>
 #include <stdlib.h>
 
@@ -32,6 +33,18 @@ int main(void) {
         .shared_up = view(LIE_GGUF_Q8_0, 2, 2560, 640, 0),
         .shared_down = view(LIE_GGUF_Q8_0, 2, 640, 2560, 0)
     };
+    for (uint32_t rows = 1u; rows <= 9u; ++rows) {
+        lie_cuda_qwen4exp_moe_args probe = args;
+        probe.rows = rows;
+        assert(!lie_qwen4exp_moe_shared_gate_decode(&probe));
+        probe.mode = LIE_CUDA_QMM_DECODE;
+        assert(lie_qwen4exp_moe_shared_gate_decode(&probe) == (rows >= 2u && rows <= 8u));
+        probe.shared_router.type = LIE_GGUF_Q8_0;
+        assert(!lie_qwen4exp_moe_shared_gate_decode(&probe));
+        probe.shared_router = args.shared_router;
+        probe.down_experts.type = LIE_GGUF_MXFP4;
+        assert(!lie_qwen4exp_moe_shared_gate_decode(&probe));
+    }
     lie_cuda_qwen4exp_moe_sizes sizes;
     lie_error error = {0};
     assert(lie_cuda_qwen4exp_moe_plan(&args, &sizes, &error) == LIE_OK);

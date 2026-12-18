@@ -43,6 +43,14 @@ lie_status lie_cuda_qwen4exp_router_enqueue(
     return LIE_OK;
 }
 
+static unsigned shared_gate_calls;
+lie_status lie_cuda_qwen4exp_router_shared_gate_enqueue(
+    const lie_cuda_qwen4exp_router_args *a, lie_error *e) {
+    assert(!expected_q4 && a->rows == 2u && a->mode == LIE_CUDA_QMM_DECODE);
+    ++shared_gate_calls;
+    return lie_cuda_qwen4exp_router_enqueue(a, e);
+}
+
 lie_status lie_cuda_experts_route_enqueue(
     const lie_cuda_expert_plan *a, lie_error *e) {
     (void)e;
@@ -214,6 +222,9 @@ int main(void) {
 
     /* Multi-row prefill must build one route map and share it across both
      * routed projections, while preserving the same sticky status order. */
+    a.gate_experts.type = a.up_experts.type = LIE_GGUF_IQ2_XXS;
+    a.down_experts.type = LIE_GGUF_Q2_K;
+    a.shared_router.type = LIE_GGUF_F32;
     expected_rows=2;expected_grouped=1;used=0;
     a.rows=expected_rows;a.mode=LIE_CUDA_QMM_PREFILL;
     a.route_members=(lie_cuda_span){(void *)(uintptr_t)0x3100,1024};
@@ -229,6 +240,7 @@ int main(void) {
     assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
     assert(used==9u);
     for(uint32_t i=0;i<9u;++i)assert(order[i]==(int)i+1);
+    assert(shared_gate_calls == 1u);
     /* A retained launch descriptor must not change explicit prefill math. */
     expected_grouped=1u;expected_decode=0u;used=0u;a.mode=LIE_CUDA_QMM_PREFILL;
     assert(lie_cuda_qwen4exp_moe_enqueue(&a,&e)==LIE_OK);
@@ -258,6 +270,7 @@ int main(void) {
         profile.packed_down_prefill.captured==1u);
     assert(profile.packed_gate_up_decode.captured==2u&&
         profile.packed_down_decode.captured==2u);
+    assert(shared_gate_calls == 3u);
     expected_q4 = 1u;
     expected_grouped = expected_decode = expected_fused = expected_packed = expected_kind = 0u;
     a.decode_launch = (lie_cuda_qwen4exp_expert_launch){0};
