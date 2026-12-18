@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: MIT
+"""Replay the matching original Q4 AR binaries through 32K."""
+import argparse
+from hashlib import sha256
+import json
+from pathlib import Path
+import runpy
+
+from c1_attention import release, retired_inventory
+from c1_integrated_walk import CAMPAIGNS
+from c1_q2_ar_order import depth_bands, report as q2_report
+from c1_q4_order import compare, page_report
+from report import check, read, sha
+
+
+NAME = "g01-q4-original-ar-order32k-20261218-r1"
+PLAN = "91c78c18b2429e6011095328a40ac8ee251eeb7963a3d7b12a3530791acd6602"
+FRONTIERS = tuple(range(2048, 32769, 2048))
+BANDS = ((2048, 8192), (10240, 16384), (18432, 32768))
+
+
+def report(evidence):
+    scope = evidence / NAME
+    earlier = evidence / "g01-unified-halo-walk8k-20261212-r1"
+    recent = evidence / CAMPAIGNS["q4"][0]
+    predecessor = q2_report(evidence)["window"]
+    plan, review, record = release(
+        scope, PLAN, predecessor,
+        retained_assets={"a": earlier/"bench-candidate", "b": recent/"bench"})
+    check(sha(scope/"review.py") == plan["review_sha256"], "local replay changed")
+    replay = runpy.run_path(str(scope/"review.py"))["review"](scope/"remote", PLAN)
+    check(replay == review, "independent replay differs")
+    recent_plan, _, _ = release(recent, CAMPAIGNS["q4"][1])
+    check(plan["tokens_sha256"] == recent_plan["tokens_sha256"] and
+          plan["expected"] == recent_plan["expected"]["q4-ar"][:len(FRONTIERS)], "prior Q4 witness drift")
+    names = [entry["name"] for entry in plan["work"][2:]]
+    check(len(names) == 4 and set(names) == set(review["cases"]), "trial set mismatch")
+    trials = [review["cases"][name] for name in names]
+    return dict(
+        window=record, corpus_sha256=plan["tokens_sha256"],
+        input_frontiers=FRONTIERS, context_capacity=262273, output_tokens=128, outputs_matching=64,
+        binaries={arm: {"sha256": data["sha256"], "build": data["identity"]["build_id"],
+                        "source_plan": data["source_plan"]} for arm, data in plan["assets"].items()},
+        bands=depth_bands(trials, BANDS), **compare(trials, "abba", FRONTIERS))
+
+
+def prefill_pages(evidence):
+    """Replay the retained observer at the 8K→10K boundary."""
+    parent = report(evidence)
+    probe = evidence / "g01-q4-original-ar-ple-20261218-r1"
+    failed = evidence / "g01-q4-original-ple16k-20261218-r1"
+    failed_digest = "14793af4c4553b3524bdf7fd6d56d73b87533d6c764feecc53d4bcee27f0f6f6"
+    failed_plan, failure, failed_window = retired_inventory(
+        failed, failed_digest, parent["window"], retained_assets={"bench": probe/"bench"})
+    case = "observe-q4-ar-16k"
+    raw = [json.loads(line) for line in (failed/"remote"/(case+".jsonl")).read_bytes().splitlines()]
+    early = [sha256(json.dumps(e["output_ids"], separators=(",", ":")).encode()).hexdigest()
+             for e in raw if e["event"] == "job"]
+    check(failure == "Phase failed: "+case
+          and read(failed/"remote"/(case+"-exit.json"))["actual_exit_code"] == -6
+          and early == failed_plan["expected"][:4]
+          and [e["point"] for e in raw if e["event"] == "walk_point"] == list(range(4)),
+          "unexpected first observer failure")
+    scope = evidence / "g01-q4-original-ple16k-20261218-r2"
+    build = evidence / "g01-q4-original-ple16k-build-20261218-r2"
+    digest = "3ff6d9f57c36a9a6c770309f4343a1b9e269c8372759e733a9ed7227b7152d3c"
+    plan, review, record = release(scope, digest, failed_window)
+    check(sha(scope/"review.py") == plan["review_sha256"], "local observer reviewer changed")
+    replay = runpy.run_path(str(scope/"review.py"))["review"](scope/"remote", digest)
+    earlier = page_report(evidence)
+    proof = read(build/"proof.json")
+    check(replay == review and replay["exact"]
+          and sha(build/"proof.json") == plan["build_proof_sha256"]
+          and proof["frontier_capacity"] == 10
+          and proof["image"] == earlier["hip_image"]
+          and proof["production"] == earlier["original_binary"]
+          and proof["observed"] == plan["assets"]["bench"]["sha256"]
+          and failed_plan["expected"] == plan["expected"]
+          and parent["corpus_sha256"] == plan["tokens_sha256"]
+          and earlier["corpus_sha256"] == plan["tokens_sha256"], "different observer run")
+    rows = [dict(frontier=i*2048, **row)
+            for i, row in enumerate(review["runs"]["observe-q4-ar-16k"], 1)]
+    check(len(rows) == 8 and all(
+        r["pp_ns"] == r["wait_ns"] + r["pp_outside_wait_ns"] for r in rows), "invalid split clocks")
+    a, b = rows[3:5]
+    delta = {key: b[key]-a[key] for key in ("pp_ns", "wait_ns", "pp_outside_wait_ns")}
+    check(delta["pp_ns"] == delta["wait_ns"] + delta["pp_outside_wait_ns"], "wrong boundary delta")
+    return dict(
+        window=record, comparison_window=parent["window"], failed_observer=failed_window,
+        early_observer=earlier["window"], observer_binary=proof["observed"], hip_image=earlier["hip_image"],
+        corpus_sha256=plan["tokens_sha256"], diagnostic=True, rows=rows, boundary_delta_ns=delta)
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("evidence", type=Path)
+    cli.add_argument("--pages", action="store_true", help="replay the separate observer scope")
+    args = cli.parse_args()
+    result = prefill_pages(args.evidence) if args.pages else report(args.evidence)
+    print(json.dumps(result, indent=2, sort_keys=True, allow_nan=False))

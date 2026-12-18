@@ -19,10 +19,10 @@ FRONTIERS = tuple(range(2048, 65537, 2048))
 BANDS = ((2048, 8192), (10240, 32768), (34816, 65536))
 
 
-def depth_bands(trials):
+def depth_bands(trials, bands=BANDS):
     """Report each adjacent pair without pooling endpoints as repeated trials."""
     summaries = []
-    for low, high in BANDS:
+    for low, high in bands:
         pairs = []
         for left, right in zip(trials[::2], trials[1::2], strict=True):
             ordered = sorted((left, right), key=lambda r: r["arm"])

@@ -1,3 +1,68 @@
+## December 18 — Q4 AR prefill and exposed reader wait across 8K
+
+The enlarged original-Q4 observer covers eight physical PP2048
+increments at the 262,273-position allocation. The host relink
+retains the complete HIP image and reproduces the uninstrumented
+bench before adding the hooks. All eight TG128 output streams
+match the earlier native evidence.
+
+| Frontier | Prefill (ms) | Exposed PLE wait (ms) | Rest of prefill (ms) | Missing pages |
+| --- | ---: | ---: | ---: | ---: |
+| 8K | 1813.876 | 292.005 | 1521.871 | 3,740 / 33,973 |
+| 10K | 3418.741 | 1855.203 | 1563.539 | 23,637 / 34,020 |
+
+The instrumented prefill step adds 1604.865 ms. The consumer's
+additional wait accounts for 1563.197 ms (97.4%). The remainder,
+including the page survey, rises 41.668 ms. The 14K and 16K requests
+observe 109.378 and 68.662 ms of wait respectively. This localizes
+the observed step to waiting for the original PLE reads. The
+instrumented run does not quantify the benefit of a storage change.
+Keep the native timings separate. The 8K→10K switch in the automatic
+profile is insufficient as a sole explanation for the matched walk.
+
+R1's four-frontier observer exited −6 after its fourth point and
+retired cleanly. The resumed diagnostic uses the existing capacity
+for ten frontiers and the same HIP image. R2's masked check, workload,
+frozen and offline reviewers exit 0. Twenty hashes and both empty
+external scans verify. Peak sampled CPU 85.625 C.
+Strong `e823eb432e6f8e7bc4f362e1da336533fd9cfa53df95f33ee03548a0b076f13e` and
+release `ccd48f442a2d2501a42352e1893a045ddd0814efef7338bb362c122c61a904a1` at 16:10:14 UTC.
+Reproduce with
+`python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_ar_order32k.py evidence --pages`.
+Local evidence `evidence/g01-q4-original-ple16k-20261218-r{1,2}/`.
+
+## December 18 — Original Halo Q4 AR in both orders through 32K
+
+The exact retained December 12 and integrated executables run ABBA on
+the original Q4 layout, release allocation, PP2048, chunk2048 and TG128.
+All 64 streams match. Both executables see the same marked slowdown
+at the first increment beyond 8K.
+
+| Frontier | December 12 PP median | Integrated PP median |
+| --- | ---: | ---: |
+| 8K | 1347.73 | 1346.40 |
+| 10K | 716.16 | 750.68 |
+| 32K | 749.33 | 746.04 |
+
+The reverse pair over 18K–32K measures 709.23 and 710.43 PP and
+28.154 and 27.987 TG. The PP change is +0.17% in reverse order
+and −3.15% in the first pair. Process reads range from 103.13 to
+107.21 GB over the four commands. Differences between the two
+images are much smaller than the drop between adjacent frontiers.
+The current comparison does not separate device and reader work
+at that boundary. The release-geometry timings retain explicit
+legacy profile overrides, so the 8K automatic-profile predicate
+alone cannot identify the cause. The uninstrumented full-walk
+comparison beyond 32K retains its own scope.
+
+Both masked checks, four workloads and independent reviews exit 0.
+Forty-one hashes and the two external retirement scans verify.
+Peak sampled CPU 88.750 C. Strong
+`6eaf32ef2e12afd0945ca405c0c955aa627401b506db8ca2728b751c1b2dd347` and
+release `d1dbbdfc7bcecb9fa14f6260cbd5bf83cc90c4aad69dff8b77ea2b7017b933b1` at 16:01:35 UTC.
+Replay `python3 -B tools/qualification/qwen-mtp-confidence/c1_q4_ar_order32k.py evidence`.
+Local evidence `evidence/g01-q4-original-ar-order32k-20261218-r1/`.
+
 ## December 18 — Original Halo Q2 AR in both orders through 64K
 
 The exact December 12 unified and current integrated binaries use

@@ -1,3 +1,40 @@
+## December 18 — Q4 16K observer retry released
+
+The masked check, eight-frontier Q4 observation and both reviews
+exit 0. Supervisor 3003844/start 239881227. Original model metadata
+matches, all 20 stage hashes verify and two external owned-process
+and KFD scans are empty. Strong
+`e823eb432e6f8e7bc4f362e1da336533fd9cfa53df95f33ee03548a0b076f13e`, release
+`ccd48f442a2d2501a42352e1893a045ddd0814efef7338bb362c122c61a904a1` at 16:10:14 UTC and registry
+`2f62060705ab85d474fd72447d9acdc1ec2c5ffb311758b4e251a703ee61e296`.
+
+## December 18 — Q4 16K observer capacity retry
+
+R1 plan `14793af4c4553b3524bdf7fd6d56d73b87533d6c764feecc53d4bcee27f0f6f6`
+passed the masked check and recorded four complete frontiers. The
+four-frontier observer aborted before recording the fifth. The
+supervisor preserved exit −6 and 14 hashes, then
+retired the process. Two external scans, unchanged model metadata and
+released registry verify. Strong `7d23ff732ad64a0ab064ddac09048d8a80f316836de20f1fb2456ddf9a8d5eb5`,
+release `e140c929192d63c56997f7f2d460cdce43cc9d0e07e3e143fbc09adcb0e09c56` at 16:06:00 UTC.
+
+R2 plan `3ff6d9f57c36a9a6c770309f4343a1b9e269c8372759e733a9ed7227b7152d3c`
+binds the failed release and the same model, corpus, command geometry
+and exact HIP image. Only the private observer buffer capacity changes
+from four to ten frontiers. The relink reproduces the uninstrumented
+bench and preserves the HIP module hash. The archive rehearsal verifies
+eight native results and rejects a missing survey. The bounded stage
+has one masked check, one eight-frontier walk, a 100 C ceiling and a
+76 MiB maximum. Closeout and independent verification follow.
+
+## December 18 — Original Q4 AR 32K counterbalance released
+
+All four workload exits, both masked checks and independent reviews
+return zero. Forty-one hashes verify. Both independent scans find empty
+owned processes and KFD. Strong `6eaf32ef2e12afd0945ca405c0c955aa627401b506db8ca2728b751c1b2dd347`,
+release `d1dbbdfc7bcecb9fa14f6260cbd5bf83cc90c4aad69dff8b77ea2b7017b933b1` at 16:01:35 UTC and
+registry `41e59fd558f095de1eaa141986c8b00509724ae4aa661a2999d64b76afb82fd8`.
+
 ## December 18 — Original Q4 AR 32K counterbalance admitted
 
 Scope `g01-q4-original-ar-order32k-20261218-r1`, plan

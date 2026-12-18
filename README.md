@@ -352,6 +352,11 @@ Its AR samples vary by run order.
 
 ## G01 development checkpoints
 
+The [original Q2 AR repeat through 64K](docs/PROGRESS.md#december-18--original-halo-q2-ar-in-both-orders-through-64k)
+measures 1362.73 and 1362.08 tok/s in the 34K–64K band of the reverse
+pair. The [Q4 repeat through 32K](docs/PROGRESS.md#december-18--original-halo-q4-ar-in-both-orders-through-32k)
+shows the 8K→10K prefill step on both builds.
+
 The [original Q4 AR check](docs/PROGRESS.md#december-18--original-halo-q4-ar-with-the-two-binaries-in-both-orders)
 runs both retained binaries through 8K in both orders at the
 release allocation. Median pooled prefill is 1,185.45 and
