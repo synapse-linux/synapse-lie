@@ -1,3 +1,35 @@
+## December 18 — Spark serial QSA device parity
+
+SP14/17/18, G01.B/C. Source `62a55bb44` shares the existing
+`lie_cuda_qsa_tile_enqueue` decision between the attention caller in
+`src/cuda_qwen4exp_attention.c` and the fixed-operand test. The generic
+guarded score and select launchers remain an independent oracle. The
+private switch and release defaults have not changed. No re-encoding.
+
+Two builds from the same SM121 preset differ in the multislot policy.
+The two single-leaf controls covered 13 graphs. OFF/ON each replayed
+nine additional graphs four times at capacity 262144. The checks
+compared selected IDs, counts, sparse flags and row faults against the
+oracle on 124 replays. The 26 non-refinement graphs also compared the
+full score storage. For the eight-slot policy the captured scorer
+changed at 32768 and 98304 tokens. The register selector changed at
+65792. The deep graphs at 131328 and 261888 took the fast route for
+all 256 rows on the first replay. The decode mask was zero for
+one through eight slots. No model or throughput measurement here.
+
+Reproduce under the Spark coordination rules with the
+`dgx-spark-cuda-release` preset, `LIE_CORE_ONLY=ON`, `BUILD_TESTING=OFF`,
+`LIE_QWEN4EXP_GPU_TESTS=ON` and `LIE_SPARK_QSA_MULTISLOT_PREFILL`
+OFF then ON. Build `test-spark-qsa-deep-refine`. Run the OFF control
+without arguments and with `--native-prefill`, then both variants with
+`--serial-prefill`. A skipped test cannot qualify a device. Local
+`evidence/g01-spark-serial-qsa-20261218-r1/` retains the plan, commands,
+outputs, failures and offline `python3 -B replay.py` check. All seven
+focused host checks passed in normal and sanitizer builds. LeakSanitizer
+required an untraced retry after failing under ptrace. All eight C17
+feature combinations passed syntax checks. The production eight-slot
+model, task quality, memory and trace gates remain open.
+
 ## December 18 — Point dense F32 prefill
 
 On the original UD-Q4_K_XL Point profile, first-block attention

@@ -1,3 +1,28 @@
+## December 18 — Development Spark serial QSA released
+
+Exit 0 at 03:11:23 UTC. The four fixed-operand CUDA checks passed.
+Private build, source and archive retired. Peak observed GPU 43 °C.
+The external verifier acquired and released the original lock, checked
+the closing record and found no tasks from this run, build container
+or compute client in two scans. No continuing lease or service change.
+Strong `37206102231249e7fc1f2cb2046025882564bd6bbf8cd3f643b565610d26dce6`.
+Registry `f64fb51f3588fca4c31ecdcb08b1c8b533d52ec7c8e6e502445f6019398ca7be`.
+
+## December 18 — Development Spark serial QSA checks
+
+G01.B/C SP14/17/18 `g01-spark-serial-qsa-20261218-r1` on the dedicated
+development Spark, source `62a55bb44`, plan
+`657b98f3f5bbbd70ba0dabf14ec9e9c4415cf4837ef46a59a2f82bca0aaac553`.
+The 03:10 UTC preflight found the original lock available,
+the prior registry entry closed and no compute clients. Require
+exclusive original lease before staging, unchanged boot, GPU,
+image and registry, ACPI 100 °C and GPU firmware margin above
+5 °C. Only the masked test build and four fixed-operand CUDA
+runs, 120 s each within 1,950 s, admission budget 8,192 MiB.
+Review, hash and retire this run's private build under the lease,
+then verify release independently. No weights, inference, tuning,
+service changes, installation, or further reservation.
+
 ## December 18 — Point dense check released
 
 Exit 0. Review and strong closure passed under the original lock.

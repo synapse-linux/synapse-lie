@@ -65,7 +65,11 @@ submission under memory pressure. The checkpoint identity separates
 the experimental policy. Expert dispatch, precision and the release
 preset stay unchanged.
 
-Before any promotion, run fixed-operand QSA parity, check original
+On December 18 the [fixed-operand graph checks](PROGRESS.md#december-18--spark-serial-qsa-device-parity)
+passed through the shared tile launcher. This tests the eight-slot
+policy with one synthetic tile. It does not allocate eight model states.
+
+Before any promotion, check original
 Q2 output IDs, prefill logits, task quality and peak memory, then
 capture the selected kernels in a separate trace. Compare OFF and ON
 with the same slot capacity, prompt, context, chunk and cache state.
