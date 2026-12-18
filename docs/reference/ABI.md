@@ -6021,3 +6021,22 @@ selection are unchanged. The dispatch key is
 or capture only. Check the actual MoE phase before choosing the path.
 Q4 can request decode router math even on a prefill turn. Q4, prefill,
 singletons and other source types keep their existing dispatch.
+
+### CUDA Q2 prompt checkpoints with multiple slots
+
+The C17 executor retains a separate accepted State and a copy of the
+unsampled prompt logits for each live sequence. Capture at a retired
+text-prefill frontier borrows that sequence's State synchronously. A
+later peer can already own the shared device logits. No shared head,
+pending decode, generated frontier or sampler state is serialized by
+the cohort path. The identity includes slot format 1 and admitted width.
+The aligned layout carries the width in model_data[2] and omits the
+physical slot number. The single-slot representation is unchanged.
+
+Restore requires an empty destination with matching scope, layout and
+model identity. Check the physical token range and finite, exact BF16
+logits before writing State. Republish the head for the destination
+slot only, then use normal GPU selection and retire the shared head.
+No borrow spans a dispatch, recycle or close. The multi-slot path is
+restricted to the original Q2 layout with KV8. Q4 requires separate
+qualification. A cache miss or rejected restore conveys no reuse.

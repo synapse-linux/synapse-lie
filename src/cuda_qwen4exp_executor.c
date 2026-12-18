@@ -6,6 +6,7 @@
 #include "lie/qwen_gguf_tokenizer.h"
 #include "lie/qwen_chat.h"
 #include "lie/cuda_qwen_checkpoint.h"
+#include "cuda_qwen4exp_slot_checkpoint.h"
 #include "lie/state.h"
 #include "lie/store.h"
 #include "lie/cuda_qwen4exp_linear.h"
@@ -657,6 +658,12 @@ lie_status lie_sequence_close(lie_sequence **ptr,lie_error *e) {
 int lie_backend_prefix_state_supported(void) { return 1; }
 const char *lie_backend_state_format(void) { return "qwen4exp-cuda-aligned-v2"; }
 
+static int slot_checkpoint_supported(const lie_model *m) {
+    const lie_qwen4exp_config *cfg=lie_qwen4exp_gguf_config(m->model);
+    return cfg->down_physical_width!=cfg->expert_width&&m->plan.resolved.kv_bits==8u&&
+           !m->plan.runtime.output_f32;
+}
+
 lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
                                     uint64_t *domain,lie_error *e) {
     lie_status s=usable(m,e);if(s!=LIE_OK)return s;
@@ -725,6 +732,11 @@ lie_status lie_model_state_identity(lie_model *m,lie_state_identity *id,
         qsa_native&LIE_CUDA_QWEN4EXP_QSA_REGISTER_SELECT?"/qsa-register-select=1":"",
         m->plan.resolved.sessions>1u&&(qsa_native||*qsa_refine_policy)?"/qsa-multislot=1":"");
     if(n<0||(size_t)n>=sizeof(policy))return LIE_RESOURCE_LIMIT;
+    if(m->width>1u&&slot_checkpoint_supported(m)) {
+        size_t left=sizeof(policy)-(size_t)n;
+        int added=snprintf(policy+n,left,"/slot-checkpoint=1/width=%u",m->width);
+        if(added<0||(size_t)added>=left)return LIE_RESOURCE_LIMIT;
+    }
     int fd=lie_gguf_file_fd(m->file);
     if(fd<0)return LIE_INVALID;
     s=lie_state_identity_files(&fd,1,policy,id,e);
@@ -749,6 +761,7 @@ static lie_status state_description(lie_sequence *q,uint32_t count,
         .prefill_chunk=q->prefill_chunk,.domain=q->model->state_domain,
         .format=LIE_STATE_ALIGNED};
     l.model_data[0]=8u;l.model_data[1]=cfg.layers;
+    if(q->model->width>1u)l.model_data[2]=q->model->width;
     if(!lie_state_add(&l,LIE_STATE_TOKENS,0,LIE_STATE_I32,1,
                       (uint64_t[]){count})||
        !lie_state_add(&l,LIE_STATE_LOGITS,0,LIE_STATE_F32,1,
@@ -766,9 +779,13 @@ static lie_status state_description(lie_sequence *q,uint32_t count,
 lie_status lie_sequence_state_describe(lie_sequence *q,
     const lie_state_layout *source,lie_state_layout *out,lie_error *e) {
     lie_status s=q?usable(q->model,e):LIE_INVALID;if(s!=LIE_OK)return s;
-    if(q->model->width>1)
-        return fail(e,LIE_UNSUPPORTED,"CUDA cohort checkpoints require a separate per-slot format");
     if(!out||atomic_load(&q->cancelled))return LIE_INVALID;
+    const lie_model *m=q->model;
+    if(m->width>1u) {
+        if(!slot_checkpoint_supported(m)||!q->cached_logits)
+            return fail(e,LIE_UNSUPPORTED,"CUDA cohort checkpoints require Q2 KV8 and BF16 logits");
+        if(q->slot>=m->width||m->sequences[q->slot]!=q)return LIE_INVALID;
+    }
     uint32_t count=0;
     if(source) {
         if(q->started||q->count||q->stopped||
@@ -778,13 +795,21 @@ lie_status lie_sequence_state_describe(lie_sequence *q,
     } else {
         if(!q->runtime||!q->ready||q->emitted||!q->count)
             return fail(e,LIE_UNSUPPORTED,"CUDA checkpoint requires completed prompt prefill");
-        lie_cuda_qwen4exp_runtime_status runtime={0};
-        s=lie_cuda_qwen4exp_runtime_snapshot(q->runtime,&runtime,e);
-        if(s!=LIE_OK)return s;
-        if(runtime.phase!=LIE_QWEN4EXP_RUNTIME_READY||
-           runtime.state.phase!=LIE_QWEN_STATE_IDLE||
-           runtime.state.position!=q->count)
-            return fail(e,LIE_UNSUPPORTED,"CUDA checkpoint frontier is not retired");
+        if(m->width>1u) {
+            if(q->runtime!=m->shared_runtime||q->cached_token<0)return LIE_INVALID;
+            lie_cuda_qwen_state *state=NULL;
+            s=lie_cuda_qwen4exp_runtime_checkpoint_slot(q->runtime,q->slot,
+                (uint32_t)q->count,&state,e);
+            if(s!=LIE_OK)return s;
+        } else {
+            lie_cuda_qwen4exp_runtime_status runtime={0};
+            s=lie_cuda_qwen4exp_runtime_snapshot(q->runtime,&runtime,e);
+            if(s!=LIE_OK)return s;
+            if(runtime.phase!=LIE_QWEN4EXP_RUNTIME_READY||
+               runtime.state.phase!=LIE_QWEN_STATE_IDLE||
+               runtime.state.position!=q->count)
+                return fail(e,LIE_UNSUPPORTED,"CUDA checkpoint frontier is not retired");
+        }
         count=(uint32_t)q->count;
     }
     if(!count)return LIE_INVALID;
@@ -809,10 +834,15 @@ lie_status lie_sequence_state_read(lie_sequence *q,
     memcpy((char*)payload+tokens->offset,q->prefix,tokens->bytes);
     memcpy((char*)payload+scope->offset,q->cache_scope,scope->bytes);
     lie_cuda_qwen_state *state=NULL;
+    if(q->model->width>1u) {
+        s=lie_cuda_qwen4exp_runtime_checkpoint_slot(q->runtime,q->slot,l->token_count,&state,e);
+        if(s==LIE_OK)s=lie_cuda_qwen_checkpoint_read(state,l,payload,bytes,e);
+        /* The shared device head may already contain another request. */
+        if(s==LIE_OK)memcpy((char*)payload+logits->offset,q->cached_logits,logits->bytes);
+        return checked(q->model,s);
+    }
     s=lie_cuda_qwen4exp_runtime_checkpoint_state(q->runtime,&state,e);
     if(s==LIE_OK) {
-        /* Description has already confined the format to one active slot.
-         * The validated first gate discriminator selects the original Q2 trunk. */
         const lie_qwen4exp_layer *layer=lie_qwen4exp_gguf_layer(q->model->model,0u);
         if(layer->gate_experts.info->type==LIE_GGUF_IQ2_XXS)
             s=lie_cuda_qwen_checkpoint_read_q2_c1(state,l,payload,bytes,e);
@@ -840,13 +870,26 @@ lie_status lie_sequence_state_write(lie_sequence *q,
     uint32_t vocab=lie_qwen4exp_gguf_config(q->model->model)->vocabulary;
     for(uint32_t i=0;i<l->token_count;++i)
         if(ids[i]<0||(uint32_t)ids[i]>=vocab)return LIE_INVALID;
+    const float *head=(const float*)((const char*)payload+logits->offset);
+    const int cohort=q->model->width>1u;
+    /* Reject malformed heads before mutating any State in a shared runtime. */
+    if(cohort)for(uint32_t i=0;i<vocab;++i) {
+        uint32_t bits;memcpy(&bits,&head[i],sizeof(bits));
+        if((bits&UINT32_C(0xffff))||!isfinite(head[i]))return LIE_INVALID;
+    }
     s=start(q,e);
     lie_cuda_qwen_state *state=NULL;
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_checkpoint_state(q->runtime,&state,e);
+    if(s==LIE_OK)s=cohort?
+        lie_cuda_qwen4exp_runtime_checkpoint_slot(q->runtime,q->slot,0u,&state,e):
+        lie_cuda_qwen4exp_runtime_checkpoint_state(q->runtime,&state,e);
     if(s==LIE_OK)s=lie_cuda_qwen_state_cache_ensure(state,l->token_count,e);
     if(s==LIE_OK)s=lie_cuda_qwen_checkpoint_write(state,l,payload,bytes,e);
-    if(s==LIE_OK)s=lie_cuda_qwen4exp_runtime_checkpoint_logits_write(q->runtime,
-        (const float*)((const char*)payload+logits->offset),logits->shape[0],e);
+    if(s==LIE_OK&&cohort) {
+        s=lie_cuda_qwen4exp_runtime_checkpoint_slot_logits_write(q->runtime,q->slot,
+            l->token_count,head,logits->shape[0],e);
+        if(s==LIE_OK)s=cache_cohort_frontier(q,e);
+    } else if(s==LIE_OK)
+        s=lie_cuda_qwen4exp_runtime_checkpoint_logits_write(q->runtime,head,logits->shape[0],e);
     if(s!=LIE_OK){q->model->failed=1;return s;}
     memcpy(q->prefix,ids,tokens->bytes);q->count=l->token_count;q->ready=1u;
     return LIE_OK;

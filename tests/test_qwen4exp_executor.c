@@ -73,16 +73,19 @@ static void check_multislot_identity(lie_model *m) {
     lie_state_identity id;uint64_t domain;lie_error e={0};
     const lie_cuda_qwen4exp_admission saved=m->plan;
     const lie_qwen4exp_config original=config;
+    const unsigned original_width=m->width;
     config.down_physical_width=768;config.expert_width=640;
     m->plan.resolved.context=262144;m->plan.resolved.chunk=2048;
     m->plan.runtime.qsa_tile_rows=256;m->plan.resolved.kv_bits=8;
     for(unsigned slots=1;slots<=8;slots++) {
-        m->plan.resolved.sessions=slots;
+        m->width=m->plan.resolved.sessions=slots;
         assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
         assert(strstr(identity_policy,"/qsa-refine-deep=1"));
         assert(strstr(identity_policy,"/qsa-fullwarp=1"));
         assert(strstr(identity_policy,"/qsa-register-select=1"));
         assert(!!strstr(identity_policy,"/qsa-multislot=1")==(slots>1));
+        char suffix[40];snprintf(suffix,sizeof(suffix),"/slot-checkpoint=1/width=%u",slots);
+        assert(!!strstr(identity_policy,suffix)==(slots>1));
     }
     m->plan.resolved.context=65536;
     assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
@@ -91,8 +94,8 @@ static void check_multislot_identity(lie_model *m) {
     m->plan.resolved.context=262144;
     config.down_physical_width=config.expert_width; /* Q4 */
     assert(lie_model_state_identity(m,&id,&domain,&e)==LIE_OK);
-    assert(!strstr(identity_policy,"/qsa-"));
-    config=original;m->plan=saved;
+    assert(!strstr(identity_policy,"/qsa-")&&!strstr(identity_policy,"/slot-checkpoint="));
+    config=original;m->plan=saved;m->width=original_width;
 }
 #endif
 const lie_qwen4exp_config *lie_qwen4exp_gguf_config(const lie_qwen4exp_gguf *m){assert(m);return &config;}

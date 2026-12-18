@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 /* C17 owner for the complete original-weight Antirez Qwen4Exp AR window. */
-#include "lie/cuda_qwen4exp_runtime.h"
+#include "cuda_qwen4exp_slot_checkpoint.h"
 #if LIE_SPARK_Q8_SHARED_PAIR_PREFILL
 #include "cuda_qwen4exp_weights_internal.h"
 #endif
@@ -1992,11 +1992,26 @@ lie_status lie_cuda_qwen4exp_runtime_checkpoint_state(
     *out=r->states[0];return LIE_OK;
 }
 
+lie_status lie_cuda_qwen4exp_runtime_checkpoint_slot(
+    lie_cuda_qwen4exp_runtime *r,uint32_t slot,uint32_t position,
+    lie_cuda_qwen_state **out,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(!out||r->closing||r->state_slots<=1u||slot>=r->state_slots||
+       slot>=r->state_count||!r->states[slot]||r->cohort_count||
+       r->sampling_active||r->grammar_pending||r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE)
+        return fail(e,LIE_UNSUPPORTED,"CUDA slot checkpoint requires a retired cohort");
+    lie_cuda_qwen_state_status state={0};
+    s=lie_cuda_qwen_state_snapshot(r->states[slot],&state,e);if(s!=LIE_OK)return s;
+    if(state.phase!=LIE_QWEN_STATE_IDLE||state.position!=position||state.holds)
+        return fail(e,LIE_UNSUPPORTED,"CUDA slot checkpoint frontier is not retired");
+    *out=r->states[slot];return LIE_OK;
+}
+
 static lie_status checkpoint_logits(lie_cuda_qwen4exp_runtime *r,
     float *values,size_t count,int restore,lie_error *e) {
     lie_status s=owner(r,e);if(s!=LIE_OK)return s;
     if(!values||count!=r->vocabulary||r->sampling_active||r->grammar_pending||
-       (restore?r->state_slots!=1u||r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE:
+       (restore?r->phase!=LIE_QWEN4EXP_RUNTIME_IDLE:
         r->phase!=LIE_QWEN4EXP_RUNTIME_READY||!r->committed||!r->wants_logits)||
        !r->compute.head.logits.data)
         return fail(e,LIE_INVALID,"Qwen4Exp checkpoint logits are not available");
@@ -2042,7 +2057,21 @@ lie_status lie_cuda_qwen4exp_runtime_checkpoint_logits_read(
 }
 lie_status lie_cuda_qwen4exp_runtime_checkpoint_logits_write(
     lie_cuda_qwen4exp_runtime *r,const float *values,size_t count,lie_error *e) {
+    lie_status s=owner(r,e);if(s!=LIE_OK)return s;
+    if(r->state_slots!=1u)return fail(e,LIE_INVALID,"Expected a single CUDA State");
     return checkpoint_logits(r,(float *)values,count,1,e);
+}
+
+lie_status lie_cuda_qwen4exp_runtime_checkpoint_slot_logits_write(
+    lie_cuda_qwen4exp_runtime *r,uint32_t slot,uint32_t position,
+    const float *values,size_t count,lie_error *e) {
+    if(!position)return LIE_INVALID;
+    lie_cuda_qwen_state *state=NULL;
+    lie_status s=lie_cuda_qwen4exp_runtime_checkpoint_slot(r,slot,position,&state,e);
+    if(s!=LIE_OK)return s;
+    s=checkpoint_logits(r,(float *)values,count,1,e);
+    if(s==LIE_OK){r->state=state;r->active_slot=slot;}
+    return s;
 }
 
 static lie_status graph_close(lie_cuda_qwen4exp_runtime *r,lie_error *e) {
