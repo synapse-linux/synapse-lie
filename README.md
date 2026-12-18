@@ -10,6 +10,11 @@ on the isolated target path. `LIE_DIAG_QWEN_AR_BATCH=serial` and
 `LIE_DIAG_QWEN_MTP_BATCH=0` select the isolated reference for diagnosis.
 [Benchmark and regression notes](docs/benchmarks/models/qwen3.8-flash-next/strix-halo/release-2026-11-29/README.md#guarded-default-decode).
 
+[Development measurements](docs/PROGRESS.md#december-18--gufo-q8-mtp-target-on-q2-c8)
+cover a separate opt-in Q8 verification projection on Halo Q2.
+Both comparison arms use identical sparse prefill. The projection
+does not select a prompt path or change the shipped defaults.
+
 The server, multi-slot C17 core and multi-user `synapse-lie-bench --suite core` default to
 [`cold-exclusive`](docs/reference/ABI.md#multi-user-benchmark-scheduling).
 One prompt at a time owns prefill across chunks and asynchronous waits,

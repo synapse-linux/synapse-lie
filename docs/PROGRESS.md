@@ -1,3 +1,49 @@
+## December 18 — Gufo Q8 MTP target on Q2 C8
+
+**G01.B / ECO-P0-02, 05.** `bb571b6f7` on gfx1151. Original
+Antirez Q2, depth two, cache off, 16K capacity, thinking on,
+PP2048, TG128 per user. Both arms enable the same sparse attention.
+Only B selects `LIE_DIAG_QWEN_BATCH_Q8_OUTPUT=gufo`. A is the ordinary
+split path. This comparison measures grouping plus bias. The incremental
+effect of bias over the existing single tile is isolated only in the
+synthetic test. No Q4 or C1 inference result follows.
+
+The median aggregate decode changed by +1.22%.
+Pooled changes by order were +1.34% and +1.62%.
+B won 4/4 adjacent pairs. Mean service per call went from
+119.60 to 117.86 ms. Median PP changed by -0.11%.
+Mean decode time saved was 172.9 ms per cohort.
+Wall output changed by +0.14% at the median.
+Paired TG changes were +1.41%, +1.28%, +1.16% and +2.08%.
+The control range was 85.18–88.47 TG and the candidate range
+was 86.95–89.71. The pooled improvement of 1.48% lies within
+the earlier 2.16% TG spread. Neither order exceeded the declared
+PP or TG loss screen. The end-of-run sampled frequencies moved
+from 2898 to 2788 MHz across the block. The two fastest trials
+came first. Preserve the small gain as an opt-in and keep the
+opposite orders together. Peak CPU was 90.75 °C.
+
+Both diagnostic streams had 288 grouped prompt calls. All 32 chunks
+ran under eight complete cold turns, with seven intervening decode
+resumptions. All 1,080 typed sections and eight logit vectors agreed
+with the prior sparse MTP capture. The Gufo probe recorded 4,128
+successful host submissions, including 3,648 at width 16. The control
+had zero. No probe clock enters the phase results.
+
+Every cohort delivered 1,024 IDs in 99 calls. The target evaluated
+694 anchor positions and 686 proposals, accepting 330. For that fixed
+work, 150 aggregate tokens/s would need 68.96 ms per call on average,
+a further 41.49% reduction. This budget assumes the same inputs,
+acceptance history and number of calls.
+
+Replay from the unified checkout with
+`bash evidence/g01-q2-c8-gufo-mtp-20261218-r1/recheck.sh`.
+The same directory holds the frozen plan, raw JSONL, both probes,
+clock samples and release. A stale local storage check stopped before
+submission. Refreshing the predecessor fixed the check. The initial
+test command named an absent module. The corrected suite passed all
+14 CPU checks. No change to a default, release or running service.
+
 ## December 18 — Q2 C8 sparse task replay and Gufo projection fixture
 
 **G01.B/C, ECO-P0-05.** The Q2 prompt comparison on `82d3ee526`

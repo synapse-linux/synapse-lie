@@ -1,3 +1,12 @@
+## December 18 — g01-q2-c8-gufo-mtp-20261218-r1 released
+
+All twelve commands, independent review, collection, offline checks
+and external verification passed. 79 hashes, two clean scans,
+unchanged metadata. Strong closure
+`af3b35f1374d9fa9d7774b8b755bacc33f5f1934620bba063d351196a609eca1`,
+release `4e4e1aba4fda234478eaa3886627fa9912566c2bd70d46c52299e43ce2dac067`
+at 12:03:46 UTC. No continuing claim.
+
 ## December 18 — Gufo Q8 target on original Q2
 
 Halo `g01-q2-c8-gufo-mtp-20261218-r1`, plan
