@@ -1,3 +1,47 @@
+## December 18 — Q2 layer 0 F32 answer and cost check
+
+**G01.B / ECO-P0-02, 05.** Retain the existing compact Q2 route.
+The private candidate preserved all 47 device bundles of HIP build
+`e53de50f4`. Its only numerical change was to keep the first routed
+down output in F32 at the start of the first PP2048 block. As in
+the previous eager control, disable deferred Q2 retirement at that
+layer. One marker per request confirms which path was selected.
+
+Eight isolated single-user HTTP processes using the original Q2
+served the same three fixed prompts (3051, 3062, 3369 tokens).
+Capacity 4096, chunk 2048, cold-exclusive, cache and thinking off.
+A uses the compact control, B the private F32 variant. All **24/24**
+passed exact recall, structured arithmetic and typed tool checks.
+All twelve paired answers matched, including tool arguments, ignoring
+generated call IDs. The server never ran a proposed tool.
+
+Median of two runs per arm. Each observation sums three prepared
+prefill and three synchronous decode phase clocks, in milliseconds.
+Each triplet produced only 31 completion tokens. These are diagnostic
+HTTP elapsed times, excluded from benchmark throughput.
+
+| Order | Phase | A | B | Time change |
+|---|---|---:|---:|---:|
+| AR ABBA | PP | 7368.32 | 7372.36 | +0.05% |
+| AR ABBA | TG | 1091.46 | 1091.75 | +0.03% |
+| MTP BAAB | PP | 7384.50 | 7404.88 | +0.28% |
+| MTP BAAB | TG | 1014.80 | 970.65 | −4.35% |
+
+The MTP recall case accepted 2 of 3 drafted tokens with F32 versus
+1 of 4 with the compact control. Both returned six completion tokens
+in five decode calls. Other tasks retained their counts. The savings
+are concentrated in this one answer. A prefill change can alter
+later speculation through target state even with zero draft work
+in prefill. No demonstrated task gain or repeatable cost advantage
+across modes met the selection criterion. Keep the candidate out
+of production. This small set cannot establish broad quality parity.
+
+Independent review, 102 hashes, retirement and external checks passed.
+The first status poll preceded admission. The later check observed
+the owned supervisor. Offline replay passed 57 tests including
+negative route and clock controls. Reproduce from the unified checkout
+with `bash evidence/g01-q2-first-down-20261218-r1/recheck.sh`.
+
 ## December 18 — Precision of the first routed expert output
 
 **G01.B / ECO-P0-01, 02, 05.** Seven original C1 AR probes in

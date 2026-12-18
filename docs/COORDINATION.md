@@ -1,3 +1,44 @@
+## December 18 — Finish the Q2 SSD restart matrix
+
+After the first-down release, verified raw and archived local copies
+and retired only 16 duplicate G01 executables under registry exclusion.
+Two matching counts confirm 615,535,248 bytes retired, 1,404,376,844
+bytes of campaign headroom. Registry and all receipts preserved.
+
+Halo `g01-q2-split-restart-20261218-r2`, plan
+`48a225e169cf25bc8cddda809bab936245975e64b9b5d0f653c53c219bd21697`.
+One masked identity and six original Q2 MTP C1 SSD checks with
+the r1 executable, inputs and unchanged options. Rebuild late seed
+and partial, finish full and all three return controls. 235 s each
+and 1600 s overall including repeated file identity checks. One
+private 1200 MiB store, 48 MiB stage. Prior release `fc3c205e`.
+Owner waiver of five FDs, exclusive registry, KFD, model, memory,
+storage and thermal checks including CPU limit 100 C. Review, strong
+closure, release and external check before retiring verified private
+scratch under registry exclusion. No other changes or future grant.
+
+## December 18 — Q2 layer 0 HTTP comparison released
+
+`g01-q2-first-down-20261218-r1` passed masked identity, eight
+temporary HTTP processes, 24/24 answers, independent review and
+102 artifact hashes. External scans clear. Strong
+`4b6c79c2cd02acc63978facf667169688299a921b21480d88ff4ae9bf8a44f20`,
+release `fc3c205e2d18802ccb46041b5939aac86df334a9a29fef03f94c56b11fd71112`
+at 13:43:39 UTC. No process or reservation retained.
+
+## December 18 — C1 Q2 first down projection and answers
+
+Halo `g01-q2-first-down-20261218-r1`, plan
+`240c71aeea943ceaaea6bde643000e72ab9afc0418b3f64541d9478dcbb16891`.
+One masked identity and eight temporary loopback HTTP runs on the
+original Q2. Compare compact and F32 layer 0 output at the first
+2048 tokens under AR ABBA and MTP BAAB. Three fixed questions per
+run, no tool execution. 210 s per process, 1800 s overall, CPU at
+most 100 C, 72 MiB stage. Prior release `c6e0eeec`. Owner waiver
+of five FDs, exclusive registry, KFD, model, memory, port, storage
+and thermal checks. Retire only owned processes, collect, review,
+release and verify externally. No deployment or future grant.
+
 ## December 18 — Qwen layer 0 experts released
 
 `g01-qwen-chunk-experts-20261218-r1` passed eight commands,
