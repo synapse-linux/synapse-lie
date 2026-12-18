@@ -113,6 +113,21 @@ int main() {
                     release.vision_admitted=true;
                     assert(policy(release,arch)==disabled);
                 }
+                // Trial keys only apply to release-sized eligible text. Each parent
+                // option can be disabled independently, including diagnostic overrides.
+                const Context cap{262273};
+                Runtime trial{chunk,width,2,q,&cap};
+                flag(LIE_QWEN_Q2_PANEL_12K_ENV,mask&16);
+                flag(LIE_QWEN_Q2_HC_12K_ENV,mask&32);
+                flag(LIE_QWEN_Q2_32K_ENV,true);
+                const auto key=policy(trial,arch);
+                assert(policy({chunk,width,2,q},arch)==text);
+                assert((key.find("/q2-prompt-panel16-v5")!=std::string::npos)==(panel12 && chunk==2048));
+                assert((key.find("/q2-prompt-hc-v4")!=std::string::npos)==(hc12 && chunk==2048));
+                assert((key!=text)==((panel12 || hc12) && chunk==2048));
+                trial.vision_admitted=true;
+                assert(policy(trial,arch)==text);
+                assert(!unsetenv(LIE_QWEN_Q2_32K_ENV));
                 policies.insert(text);
                 ++cases;
             }

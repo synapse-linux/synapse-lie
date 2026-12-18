@@ -3849,3 +3849,12 @@ python3 -B "$q/c1_q2_timing32.py" evidence --table
 python3 -B "$q/c1_q2_timing32.py" evidence | cmp - "$v/g01-halo-q2-boundary-time32-2026-12-18.json"
 PYTHONPATH="$q:tools/qualification" python3 -B -m unittest test_c1_q2_timing32 test_c1_q2_routes32
 ~~~
+
+### Recheck the integrated continuation policy
+
+Use `LIE_DIAG_QWEN_Q2_MTP_32K=1` only for the Q2 C1 release profile.
+Toggle the 12K parent options separately to test independent rollback.
+For a CPU check of the actual adapter key construction, run
+`python3 -B tools/qualification/qwen-mtp-confidence/q2_mtp_identity.py`
+and repeat with `--sanitize`. Compare the [key versions](../../../docs/reference/STATE.md)
+before reusing SSD entries. Verify GPU dispatch separately.

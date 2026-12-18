@@ -144,6 +144,20 @@ static inline bool lie_qwen_q2_mtp_extended_chunk(
     uint32_t prefix, uint32_t rows, uint32_t capacity) {
   return (prefix == 8192 || prefix == 10240) && rows == 2048 && capacity == 262273;
 }
+/* The same limit selects the provider path and its SSD marker. Existing
+ * 12K overrides keep their original scope outside the release profile. */
+#define LIE_QWEN_Q2_32K_ENV "LIE_DIAG_QWEN_Q2_MTP_32K"
+static inline uint32_t lie_qwen_q2_mtp_limit(
+    bool release_profile, const char *enable_12k, const char *enable_32k) {
+  if (!lie_kernel_variant_enabled(release_profile, enable_12k)) return 0;
+  return release_profile && lie_kernel_variant_enabled(false, enable_32k) ? 32768 : 12288;
+}
+static inline bool lie_qwen_q2_mtp_continuation(
+    uint32_t limit, uint32_t prefix, uint32_t rows, uint32_t capacity) {
+  if (limit == 12288) return lie_qwen_q2_mtp_extended_chunk(prefix, rows, capacity);
+  return limit == 32768 && capacity == 262273 && rows == 2048 &&
+      prefix >= 8192 && prefix < limit && prefix % 2048 == 0;
+}
 /* Use the same allocation gate at provider construction and in SSD identity.
  * The gfx1151 Q2 route still checks the actual target call and tensor types. */
 static inline bool lie_qwen_q2_mtp_c8_default(

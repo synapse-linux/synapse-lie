@@ -313,6 +313,14 @@ or `LIE_DIAG_QWEN_Q2_MTP_12K_HC=0` independently restores the prior
 v3 or v2 marker when the corresponding late path is enabled.
 AR, C8, Q4, vision and other capacities retain their prior defaults.
 
+For that C1 release profile only, `LIE_DIAG_QWEN_Q2_MTP_32K=1`
+extends eligible full aligned continuations through 32,768 tokens.
+The new markers are `/q2-prompt-panel16-v5` and `/q2-prompt-hc-v4`.
+Each requires the corresponding 12K policy to be enabled. The
+executor captures the two limits at construction. The SSD identity
+must agree even when a short prompt never reaches the extended range.
+The default limit remains 12,288.
+
 The [C8 restart check](../PROGRESS.md#q2-c8-ssd-restarts-on-december-16)
 used 4K session capacity. The C8 identity includes the permitted switches
 at this size. The Panel16 and deferred HC dispatches both require a 16K

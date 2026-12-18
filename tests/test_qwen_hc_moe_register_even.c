@@ -64,6 +64,25 @@ int main(void) {
     assert(!lie_qwen_q2_mtp_extended_chunk(p, 2048, 262272));
     assert(!lie_qwen_q2_mtp_extended_chunk(p, 2048, 262274));
   }
+  assert(lie_qwen_q2_mtp_limit(true, NULL, NULL) == 12288);
+  assert(lie_qwen_q2_mtp_limit(true, "1", "0") == 12288);
+  assert(lie_qwen_q2_mtp_limit(true, NULL, "1") == 32768);
+  assert(lie_qwen_q2_mtp_limit(true, "0", "1") == 0);
+  assert(lie_qwen_q2_mtp_limit(false, "1", "1") == 12288);
+  assert(lie_qwen_q2_mtp_limit(false, NULL, "1") == 0);
+  for (uint32_t p = 0; p <= 262144; ++p) {
+    const bool full = p >= 8192 && p % 2048 == 0;
+    assert(lie_qwen_q2_mtp_continuation(12288, p, 2048, 262273) == (full && p < 12288));
+    assert(lie_qwen_q2_mtp_continuation(32768, p, 2048, 262273) == (full && p < 32768));
+    assert(!lie_qwen_q2_mtp_continuation(0, p, 2048, 262273));
+    assert(!lie_qwen_q2_mtp_continuation(32769, p, 2048, 262273));
+    assert(!lie_qwen_q2_mtp_continuation(32768, p, 2048, 262272));
+    assert(!lie_qwen_q2_mtp_continuation(32768, p, 2048, 262274));
+    assert(!lie_qwen_q2_mtp_continuation(32768, p, 2048, 16384));
+    assert(!lie_qwen_q2_mtp_continuation(32768, p, 2047, 262273));
+    assert(!lie_qwen_q2_mtp_continuation(32768, p, 2049, 262273));
+    assert(!lie_qwen_q2_mtp_continuation(32768, p, 1, 262273));
+  }
   for (uint32_t p = 0; p <= 6144; p += 2048) {
     assert(lie_qwen_q2_mtp_c8_prompt(true, true, p, 2048, 16384));
     assert(!lie_qwen_q2_mtp_c8_prompt(true, true, p, 2048, 4096));

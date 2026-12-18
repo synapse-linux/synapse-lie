@@ -1,3 +1,18 @@
+## December 18 — Q2 MTP continuation selection in the executor
+
+G01.B. The provider can opt into the 14K–32K route measured below
+with `LIE_DIAG_QWEN_Q2_MTP_32K=1`. Each prompt path has its own limit
+and [SSD identity](reference/STATE.md). The default stops at 12K.
+No decode, AR, C8 or model format change.
+
+Local logs in `evidence/g01-q2-32k-time-20261218-r1` have exit 0.
+The normal and sanitized source runs passed 11/11 each. The identity
+checks covered 5,120 AR and 5,120 MTP cases per run. All 74 replay tests
+passed. Masked host compilation covered the composed executor, engine
+and adapter with an existing narrowing warning for `max_half_cols`.
+The private timing below predates this integration. A full rebuild,
+device dispatch, restart and quality checks are pending.
+
 ## December 18 — Q2 C1 timing from 14K through 32K
 
 Halo Q2 C1 MTP, four pairs from 14K through 32K. The private
