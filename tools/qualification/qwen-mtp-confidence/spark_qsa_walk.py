@@ -92,14 +92,15 @@ def walk(plan, files, name, mode, frontiers):
                 log_sha256=digest(stderr.encode()), walk_sha256=digest(stdout.encode())), clocks
 
 
-def verify_build(plan, files):
+def verify_build(plan, files, *, http=False):
     require(not json.loads(files["masked-build-exit.json"])["exit"], "masked build failed")
     caches = []
     switch = "LIE_SPARK_QSA_MULTISLOT_PREFILL"
     for mode in ("OFF", "ON"):
         identity = json.loads(files[f"identity-{mode}.json"])
         require(identity["build_id"] == plan["commit"] and identity["engine"] == "qwen4exp-cuda"
-                and not identity["synthetic"], "wrong private build")
+                and (identity["ownership"] == "lie-owned-c17-cuda" and not identity.get("synthetic")
+                     if http else not identity["synthetic"]), "wrong private build")
         for stem in ("flags", "executor"):
             flags = files[f"{stem}-{mode}.txt"]
             require((f"-D{switch}=1" in flags) == (mode == "ON")

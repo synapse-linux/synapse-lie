@@ -1,3 +1,87 @@
+## December 18 — Spark Q2 long prompt with seven active decoders
+
+Development Spark, original Antirez Q2 AR, KV8, context 262,144,
+chunk 2,048, reserve 6 GiB, temperature zero, no prefix reuse.
+The private server at `7e922bc46` used its default scheduler.
+The C1 control and both C8 runs received the same 149,067 physical
+prompt tokens for the document. Each ran 72 full chunks and one
+1,611-token tail. Only the C8 builds change the effective prefill
+policy. The single-slot path already admits the three QSA options.
+
+| Diagnostic | C1 OFF | C8 OFF | C8 ON |
+|---|---:|---:|---:|
+| Cold turns | 9 | 10 | 10 |
+| Scheduler events | 1,586 | 442 | 442 |
+| Provider prefill calls | 81 | 83 | 83 |
+| Other prefills or decode during a cold turn | 0 | 0 | 0 |
+| Long exclusive interval, seconds | 75.641 | 79.641 | 75.429 |
+| Largest gap between peer content frames, seconds | n/a | 79.795 | 75.592 |
+| First decode width after the long prompt | 1 | 8 | 8 |
+| Eight-row decode batches | 0 | 6 | 6 |
+| Peak sampled GPU client, MiB | 56,400 | 57,803 | 57,821 |
+| Max prefill workspace, bytes | 783,036,672 | 743,187,712 | 783,036,672 |
+
+At C8 seven streams produced content before an eighth prompt arrived.
+A ninth request got HTTP 429 `queue_full`. On disconnect during chunk
+two the interrupted prompt retired in 866.18 / 874.74 ms (OFF / ON).
+The seven peers resumed before the long replacement acquired the slot.
+No additional owner or decode appeared inside any cold interval.
+The scheduler dispatched all eight rows 11.49 / 16.21 microseconds
+after the long release. Client frame gaps include subsequent work
+and delivery. These are individual observations from an instrumented
+run per configuration. They cannot establish a throughput gain.
+
+All nine completed responses per arm match C1 by visible text,
+physical prompt and selected token stream, 693 generated tokens per
+arm. Every server returned both labels in order, `VIOLET CEDAR`.
+This checks one retrieval task and the interrupted cohort. Broader
+quality, numerical equivalence of logits and sustained pressure
+remain separate. The observed memory maximum covers 123 / 115 / 112
+client samples. A sample can miss a transient peak.
+
+The private workspace observer saw masks 7 / 0 / 7 across the
+12 QSA layers for actual prefill calls. No observed decode carried
+a prefill flag. Each C8 run also includes 99 eight-row workspace
+sizing records. The graph initially sets a multirow capacity descriptor
+to PREFILL. In `src/cuda_qwen4exp_runtime.c`, `cohort_workspace_bind`
+precedes binding the actual cohort with DECODE. These records fall
+inside scheduler decode calls with a zero mask. Only matched provider
+calls inside prefill intervals count as prefill. This instrumentation
+observes host descriptors. The separate device trace identifies
+kernel launches at the 128K boundary.
+
+Reproduction after fresh coordination uses the private
+`tools/qualification/qwen-mtp-confidence/spark-deep-http-build.sh.in`
+template with `@COMMIT@` set to the full tested revision and an isolated
+GPU-masked build at `/stage`. With the matching private libraries,
+`TENSORFOLD_MEMORY_RESERVE_GIB=6` and an empty evidence directory,
+invoke the driver sequentially for single/OFF, generic/OFF and
+guarded/ON. The last component of the output path selects the case.
+Run each invocation under the coordinated keeper, with one job at
+a time and output files hidden from other users. For each of the
+three pairs listed above, use the matching `case_name` and `mode`.
+
+~~~sh
+python3 -B "$source/tools/qualification/qwen-mtp-confidence/spark_deep_http.py" \
+  "$stage/build/server-$mode" "$model" "$stage/$case_name"
+~~~
+
+Keep the same model, host and lease throughout. For offline replay
+from the qualification worktree use the following command.
+
+~~~sh
+q=tools/qualification/qwen-mtp-confidence
+d=evidence/g01-spark-deep-http-20261218-r1
+python3 -B "$q/spark_deep_http_review.py" "$d"
+~~~
+
+The external check verified 60 artifacts, two empty scans, model
+metadata and release of the original lock. Both builds and the local
+source archive were retired. Seven local fixture checks passed.
+The reader rejected 17 altered receipts. The prior device and
+unprofiled summaries reproduced byte for byte. No change to the
+reference service or release preset.
+
 ## December 18 — Spark Q2 increments around 128K
 
 Development build `d333468c6`. The two private builds differ in

@@ -1,3 +1,29 @@
+## December 18 — Development Spark Q2 staggered HTTP at 128K r1 released
+
+Exit 0 at 06:07:02 UTC. Verified 60 artifacts, two empty scans,
+private server and build retirement, unchanged model metadata,
+original lease reacquisition and release. Peak sampled GPU temperature
+71 C. No remaining job or reservation.
+Collection `74dc01a507007d64b596d79507d84db6dbd617269db04abc0f5d11cb9bf8bcbc`.
+Released registry `5336efd9f003de10380457b950a465d09efae841164e1c93494aa697470c7a37`.
+
+## December 18 — Development Spark Q2 staggered HTTP at 128K r1
+
+`g01-spark-deep-http-20261218-r1`, frozen plan
+`6b34766a9b91d1db3c9dede77e197c32f0bcd46520287a333daf3970ea518bda`.
+G01 owner on development Spark only. Preflight at 05:58 UTC found
+the prior release, original lease free, no GPU clients. Acquire before
+stage, verify registry, boot, model, image and memory with 110000 MiB
+budget. Paired masked private builds from `7e922bc46` up to 720 s.
+Three sequential original Q2 AR private servers on loopback. C1 OFF,
+C8 OFF and C8 ON. KV8, reserve 6 GiB, capacity 262144, no cache
+reuse. Compare deep prompt after seven streaming peers, ninth
+refusal, cancellation and recovery. Up to 365 s per server.
+Instrumented SP18 correctness diagnostic only.
+Whole window 1950 s, ACPI 100 C, GPU firmware margin 5 C. Verify
+retirement and release. No changes to the reference service, no
+installation, tuning or future grant.
+
 ## December 18 — Development Spark Q2 QSA boundaries r1 released
 
 Exit 0 at 05:49:04 UTC. External verification covered 41 artifacts,

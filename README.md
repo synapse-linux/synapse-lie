@@ -22,6 +22,10 @@ The [Spark Q2 staggered HTTP check](docs/PROGRESS.md#december-18--spark-q2-stagg
 found one prompt at a time, zero decode starts during ten cold turns
 and 47 eight-row decode batches. All 11 completed responses matched
 C1 token for token. This development check used a 16K context limit.
+A [longer Spark Q2 check](docs/PROGRESS.md#december-18--spark-q2-long-prompt-with-seven-active-decoders)
+kept all seven peer decoders paused for 73 chunks of one 149,067-token
+cold prompt. The first subsequent batch served all eight users.
+Both builds matched C1 across 693 generated tokens.
 
 In the [Spark Q2 development check](docs/PROGRESS.md#december-18--standard-spark-c8-after-the-gate-correction),
 eight serial PP2048 prompts precede 128 eight-row decode batches.
