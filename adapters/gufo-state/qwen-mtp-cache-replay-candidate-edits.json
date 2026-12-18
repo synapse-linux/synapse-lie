@@ -31,11 +31,6 @@
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "old": "bool LazyMtpPrefill() { return true; }",
-      "new": "bool LazyMtpPrefill() { return false; }"
-    },
-    {
-      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "  mtp_.position = 0;",
       "new": "  mtp_.position = 0;\n  mtp_.residual_valid = false;"
     },
@@ -43,21 +38,6 @@
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "if (!MtpForward(session, tokens.subspan(1), 0, {}, error_msg, s_.res))",
       "new": "if (!MtpForward(session, tokens.subspan(1), 0, {.kv_only = true}, error_msg, s_.res))"
-    },
-    {
-      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "old": "  if (session.mtp_enabled_ && prefill_phase && LazyMtpPrefill()) {\n    // The kept final trunk row seeds the first draft. Earlier predictor KV\n    // slots remain zero-filled; exact target verification gates all outputs.\n    session.mtp_.position = session.position_ - 1;\n    session.mtp_.blocks = session.mtp_.position / c.compress_ratio;\n  } else if (session.mtp_enabled_ && prefill_phase && n > 1) {\n",
-      "new": "  if (session.mtp_enabled_ && prefill_phase && n > 1) {\n"
-    },
-    {
-      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "old": "prefill_phase && !LazyMtpPrefill() &&",
-      "new": "prefill_phase &&"
-    },
-    {
-      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "old": "bool LazyMtpPrefill() { return false; }\n",
-      "new": ""
     },
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",

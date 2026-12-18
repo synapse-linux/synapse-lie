@@ -11,6 +11,8 @@ list(APPEND LIE_QWEN_SSM_OPERAND_FILES include/lie/qwen_ssm_operand.h
   kernels/hip/qwen_flash/ssm_operand.hip third_party/gufo/qwen-ssm-operand.json)
 list(APPEND LIE_QWEN_MTP_CACHE_RECEIPT_FILES
   include/lie/qwen_mtp_cache.h src/models/qwen_mtp_cache.c
+  adapters/gufo-state/qwen-mtp-lazy-prefill-candidate-edits.json
+  adapters/gufo-state/qwen-mtp-ds4-default-candidate-edits.json
   adapters/gufo-state/qwen-mtp-cache-replay-candidate-edits.json
   third_party/gufo/qwen-mtp-cache-replay.json)
 list(APPEND LIE_QWEN_MTP_CACHE_RECEIPT_FILES

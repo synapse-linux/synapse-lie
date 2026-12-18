@@ -435,7 +435,11 @@ function(lie_variant_files state_access kvc out_files out_changed)
         list(APPEND manifests qwen-mxfp4-mmq-candidate-edits.json)
       endif()
       list(APPEND manifests qwen-mtp-exact-target-owned-edits.json)
-      list(APPEND manifests qwen-mtp-lazy-prefill-candidate-edits.json)
+      # Never compile a prompt predictor into a decode-seeded provider.
+      # The private replay experiment edits upstream's original call directly.
+      if(NOT LIE_QWEN_MTP_CACHE_REPLAY_CANDIDATE)
+        list(APPEND manifests qwen-mtp-lazy-prefill-candidate-edits.json)
+      endif()
       list(APPEND manifests qwen-mtp-ds4-vector-candidate-edits.json)
       list(APPEND manifests qwen-mtp-ds4-cycle-candidate-edits.json)
       list(APPEND manifests qwen-mtp-ds4-session-candidate-edits.json)

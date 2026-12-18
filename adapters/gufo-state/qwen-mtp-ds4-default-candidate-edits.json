@@ -4,11 +4,6 @@
   "edits": [
     {
       "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
-      "old": "// DS4 0aaea5a keeps the predictor cold during prompt prefill and starts its\n// draft path at decode. This opt-in candidate tests the same phase boundary.\nbool LazyMtpPrefill() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_LAZY_PREFILL\");\n  return value != nullptr && std::strcmp(value, \"1\") == 0;\n}",
-      "new": "// The embedded predictor starts at decode; prompt prefill updates the target.\n// This helper is only called for a session whose --mtp admission succeeded.\nbool LazyMtpPrefill() { return true; }"
-    },
-    {
-      "path": "src/models/qwen38_flash_next/kernels/rocm/executor.cpp",
       "old": "bool MtpVectorExactPair() {\n  const char* value = std::getenv(\"LIE_QWEN_MTP_DS4_VECTOR\");\n  return value != nullptr && value[0] == '1' && value[1] == '\\0';\n}",
       "new": "// The causal two-row verifier is the normal --mtp path.\nbool MtpVectorExactPair() { return true; }"
     },

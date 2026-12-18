@@ -10,8 +10,11 @@ turns and its existing admission and resource checks.
 
 Prompt execution still has to publish the final target state. Lazy
 sessions keep the bounded hidden tail and record the next predictor
-position. No predictor forward or catch-up is required for those
-chunks. The first decode consumes the frontier. The decode verifier,
+position. The normal Qwen provider removes the upstream prompt
+predictor call and its cursor prerequisite during source composition.
+There is no lazy/eager runtime switch. Only the private full-replay
+experiment composes the upstream call with its own KV-only semantics.
+The first decode consumes the frontier. The decode verifier,
 correction, session byte budget and MTP checkpoint payload are distinct.
 The numerical identity includes a hash of the shared prompt recipes.
 The old MTP-only panel, residual and attention switches no longer
