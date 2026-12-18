@@ -114,6 +114,10 @@ foreach(fragment IN ITEMS "wide_q2 = target_forward && route == MtpBatchTarget::
 endforeach()
 # The wide Q8 switch is scoped to the target output at the layer boundary.
 foreach(fragment IN ITEMS "const char* target_q8 = rows > kDecodeRows && rows <= 16 &&"
+    "(q8_target == MtpBatchTarget::kQ2 || q8_target == MtpBatchTarget::kQ4)"
+    "target_q8 && std::strcmp(target_q8, \"gufo\") == 0"
+    "q8_target == MtpBatchTarget::kQ2 && std::strcmp(target_q8, \"1\") == 0"
+    "? lie_hip_qwen_q8_target_output_biased(projection.data, base.x_q8t"
     "LIE_DIAG_QWEN_BATCH_Q8_OUTPUT" "projection = l.linear ? l.ssm_out : l.attn_out"
     "grouped_output && lie_qwen_vector_target_output_plan_make("
     "lie_hip_qwen_q8_target_output(projection.data, base.x_q8t"

@@ -19,6 +19,9 @@ int lie_hip_qwen_q8_vector(const void *weights,const void *gate,const void *inpu
 /* Q2 wide target only. The caller has already staged all Q8_1 rows. */
 int lie_hip_qwen_q8_target_output(const void *weights,const void *input,
     float *output,const lie_qwen_dense_request *,void *stream);
+/* Isolated one-tile Q2/Q4 MTP verification, same staged input and limits. */
+int lie_hip_qwen_q8_target_output_biased(const void *weights,const void *input,
+    float *output,const lie_qwen_dense_request *,void *stream);
 /* Fixed gfx1151 gate/up with padded Q8_1 output. The original shared-down
  * vector consumes the borrowed output on the same stream. */
 int lie_hip_qwen_shared_gate_pack(const void *up,const void *gate,const void *input,

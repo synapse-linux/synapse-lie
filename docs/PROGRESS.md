@@ -1,3 +1,21 @@
+## December 18 — Gufo Q8 target verification port
+
+**G01.B.** Testing a shared dense projection identified in the earlier
+Q2 verification trace. Widths 9–16 crossed the eight-row split. Compare
+two vector calls, the existing matrix and a single tile with Gufo
+`04e41f8a`'s biased integer accumulator. The arithmetic port preserves
+four K8 contributions and the second scale multiplication. See
+`third_party/gufo-NOTICE` and the [selector](reference/ABI.md).
+
+Local evidence in `evidence/g01-q2-c8-gufo-matrix-20261218-r1/`.
+The standalone C fixture `q8_bias_check.c --all-dots` passed finite
+half scale boundary checks (63,488 encodings) and the signed K8 dot
+range for every normalized significand. Three host tests, masked
+provider build and fixture link exited 0. See `cpu-all.log`, `host.log`,
+`provider.argv.json`, `manifest.sha256`, `masked.log`. The two fixtures
+live in `tools/qualification/qwen-mtp-confidence/`. Device parity,
+selection and model performance need separate checks.
+
 ## December 18 — Q2 C8 sparse MTP on Halo
 
 **G01.B/C.** Two untimed probes and eight original Q2 MTP

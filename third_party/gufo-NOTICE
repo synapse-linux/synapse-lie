@@ -688,3 +688,14 @@ fixture leaves draft selection unchanged. The separate opt-in greedy batch
 filter uses the 0.60F threshold from mtp_policy.hpp and DecodeBatchImpl in
 engine.cpp at the same revision. LIE owns the C17 decision, position and
 history contracts. The embedded provider pin stays unchanged.
+
+The opt-in biased Q8 target projection in kernels/hip/qwen_flash/vector.hip
+adapts the WMMA accumulator bias and FP32 compensation from Gufo,
+copyright 2026 gufo contributors, MIT (see gufo-LICENSE).
+https://github.com/gufo-org/gufo/blob/04e41f8a19711afbdd72d73dd238cd007fe07e8c/src/families/qwen/qwen4exp_mmq/mmvq.hip.cpp#L137-L219
+SHA256 b9d2acbb9f43c318efbd99fd138d7bec418578e8deba7c491a6088d7917e26f9
+Upstream VENDOR.md identifies ggml via llama.cpp at
+5c0e9468378eba6bf3cc1989ff5d62fbbe4d9e3a. Retain the existing ggml
+notices. LIE keeps its K8 reduction order, C17 shape check and launch
+contract, and restricts this variant to a single tile of MTP target rows.
+The embedded Gufo provider revision is unchanged.

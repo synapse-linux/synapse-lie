@@ -1,3 +1,19 @@
+## 2026-12-18 — Diagnostic Q8 MTP output projection on gfx1151
+
+The HIP C entry `lie_hip_qwen_q8_target_output_biased` uses the same
+C17 plan, device pointers, stream and status convention as
+`lie_hip_qwen_q8_target_output`. Both require Q8_0 weights with
+K=6144, M=2560 and 9–16 target rows. The caller owns an already
+quantized input and the output until stream completion. No allocation
+or synchronization is added. An invalid direct request fails.
+
+On the guarded build, `LIE_DIAG_QWEN_BATCH_Q8_OUTPUT=gufo` selects
+the biased single tile in Q2 or Q4 target verification for eligible
+SSM/attention outputs. Value `1` retains the earlier Q2 matrix control.
+Unset, unsupported shape or other mode keeps the ordinary dense path.
+This changes neither the prompt selector nor AR, draft or sampling policy.
+No public server option or default changes.
+
 ## 2026-11-24 — Shared streamed-region execution ABI 2
 
 `lie_core_options.expert_stream` configures the explicitly enabled,
