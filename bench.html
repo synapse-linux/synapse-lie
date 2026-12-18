@@ -677,6 +677,9 @@ build/strix-halo/synapse-lie-bench --suite corpus-walk \
   <p id="g01-point-integrated-final">The <a href="data/g01-point-integrated-final-2026-12-18.json">integrated gfx1150 checkpoint</a> repeats the Point protocol on <code>a837bf91b</code>. C1 records 450.909 / 10.436 and C8 records 442.991 / 32.803 median PP / TG in tokens/s. C8 is aggregate. Both widths match the December control's IDs and logit hashes. PP remains 6.04% and 6.56% below October. The first output difference from October remains at index 11.</p>
   <p id="g01-point-october-replay">The <a href="data/g01-point-october-replay-2026-12-18.json">exact October binary replay</a> reproduced October's token IDs and logit boundary hashes in the December container. Median PP / TG reached 479.180 / 10.405 at C1 and 475.757 / 32.929 at aggregate C8. The integrated prefill gaps against the replay are 5.90% and 6.89%.</p>
   <p id="g01-point-prefill-route">The <a href="data/g01-point-prefill-route-2026-12-18.json">Point attention traces</a> use the same physical PP2048/TG1 input. Twelve prefill calls total 199.727 ms on the October WMMA path and 892.068 ms on the integrated F32 path. The first output ID agrees. The prefill logits hashes differ. Use the unprofiled replay for throughput.</p>
+  <p>The <a href="data/g01-point-prefill-spans-2026-12-18.json">Point timing breakdown</a> accounts for the 419.431 ms increase in profiled prefill.
+    The twelve attention launches add 692.341 ms, with 236.970 ms saved elsewhere in device work and 36.526 ms saved between device events.
+    This comparison keeps task quality and the first differing operator output open.</p>
 </section>
 <section class="manual-section" aria-labelledby="g01-halo-q4-c8">
   <h2 id="g01-halo-q4-c8">Matched Halo Q4 C8 repeat</h2>
